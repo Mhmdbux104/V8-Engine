@@ -34,6 +34,24 @@
       "parentUuid": "fa95c70f_b237076a",
       "revId": "eb6cebaa76f74c2347daddc43ff127c55cf81fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f4664c3_4439afac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-18T14:07:18Z",
+      "side": 1,
+      "message": "+1 votes are lost but OWNER approvals are sticky, so it is WAI that after changing the set of files you only need a single reviewer\u0027s +1. This should be able to land.",
+      "parentUuid": "6b2b45fc_d0fea485",
+      "revId": "eb6cebaa76f74c2347daddc43ff127c55cf81fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
