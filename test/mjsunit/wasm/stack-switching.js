@@ -781,3 +781,30 @@ function TestNestedSuspenders(suspend) {
   suspender.foo = "bar";
   gc();
 })();
+
+(function TestStackSwitchRegressStackLimit() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  suspend_index = builder.addImport('m', 'suspend', kSig_v_r);
+  builder.addFunction("leaf", kSig_v_v)
+      .addBody([
+      ]);
+  builder.addFunction("stackcheck", kSig_v_v)
+      .addBody([
+          kExprCallFunction, 1,
+      ]);
+  builder.addFunction("test", kSig_v_r)
+      .addBody([
+          kExprLocalGet, 0,
+          kExprCallFunction, suspend_index,
+          // This call should not throw a stack overflow.
+          kExprCallFunction, 2,
+      ]).exportFunc();
+  let suspend = new WebAssembly.Function(
+      {parameters: ['externref'], results: []},
+      () => Promise.resolve(),
+      {suspending: 'first'});
+  let instance = builder.instantiate({m: {suspend}});
+  let wrapped_export = ToPromising(instance.exports.test);
+  assertPromiseResult(wrapped_export(), v => assertEquals(undefined, v));
+})();
