@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8000a35_53e57ebf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363716
+      },
+      "writtenOn": "2024-04-18T05:40:39Z",
+      "side": 1,
+      "message": "CC myself to catch any update, and glad to see this is about to land based on our previous [proposal](https://chromium-review.googlesource.com/c/v8/v8/+/5371445).\n\nMaybe there is still some space to get these heuristics well-tuned to reach more progression without hitting the performance bound. Will take a look with our local platforms.\n\nThanks!",
+      "revId": "77f2b056480ec47ce3734ec4696d4d3e8aa55f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
