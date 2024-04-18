@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19bf8380_506f8dce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-18T07:49:22Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e0761239bc30bcb413c8f07d00908418adec0a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4a32086_e5aa9154",
@@ -84,6 +101,24 @@
       "side": 1,
       "message": "Yes, that is the motivation.  Pretenuring could be a good idea.\n\nI think with the existing code it\u0027s theoretically possible to have two heap objects that reference one EPT slot (the old and new arrays); e.g. concurrent marker has visited array already and the space is compacting, but then the references are moved to new_array.  Probably post-mark evacuation would relocate the wrong slot in that case.  I could be missing a detail but if so I think this is probably a correct change regardless.",
       "parentUuid": "c80796a2_42add7f6",
+      "revId": "e0761239bc30bcb413c8f07d00908418adec0a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b2e633_bfc683bb",
+        "filename": "src/objects/embedder-data-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-18T07:49:22Z",
+      "side": 1,
+      "message": "I think we assumed that handles are unique at some point as otherwise compaction wouldn\u0027t work. Nice catch!.",
+      "parentUuid": "62be8472_931058dc",
       "revId": "e0761239bc30bcb413c8f07d00908418adec0a68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
