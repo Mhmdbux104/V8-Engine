@@ -87,6 +87,30 @@
       },
       "revId": "ce503b32bdf7aac07363bb8de731a0108c6685f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b31256ae_a204681e",
+        "filename": "test/mjsunit/regexp-experimental.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-04-18T08:25:33Z",
+      "side": 1,
+      "message": "I\u0027ve reduced the input size by a factor of 10. On my computer, this reduces the runtime to around 1.20s, and has a memory consumption of ~2.5GB. Does this suit you, or should I go down even more ? I\u0027ve also tested with 300000 (a third of what I just pushed), and I get 0.4s for 800MB.",
+      "parentUuid": "5816026c_9c226ac9",
+      "range": {
+        "startLine": 119,
+        "startChar": 31,
+        "endLine": 119,
+        "endChar": 37
+      },
+      "revId": "ce503b32bdf7aac07363bb8de731a0108c6685f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
