@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea04cf8_d31c29cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-18T21:48:43Z",
+      "side": 1,
+      "message": "lgtm, thanks for the fix! I don\u0027t remember thinking getting number of waiters being so tricky, but I suppose this is because it originally didn\u0027t support taking mutexes.",
+      "revId": "8576d6357fbbe1d5e7ff509dde9998f25442288e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3faa7dd4_d26c2889",
+        "filename": "src/objects/js-atomics-synchronization.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-18T21:48:43Z",
+      "side": 1,
+      "message": "Nit: Since all the callers are in the `.cc` file, does this need to be `inline`?",
+      "revId": "8576d6357fbbe1d5e7ff509dde9998f25442288e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
