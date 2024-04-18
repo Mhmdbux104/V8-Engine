@@ -73,6 +73,115 @@
       },
       "revId": "8a263c73ac366e9618cc932f5359d92101e40495",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eff4b71_6b8ea483",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2157,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-18T11:52:14Z",
+      "side": 1,
+      "message": "Are you sure that you don\u0027t have to copy the WasmApiFunctionRef here? Maybe you are right, if you don\u0027t expect wrapper tier-up, but wrapper tier-up would require you to copy the WasmApiFunctionRef, and then tell the WasmApiFunctionRef how to find and update the call target.",
+      "range": {
+        "startLine": 2157,
+        "startChar": 73,
+        "endLine": 2157,
+        "endChar": 76
+      },
+      "revId": "8a263c73ac366e9618cc932f5359d92101e40495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c03782_4edb544d",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2362,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-18T11:52:14Z",
+      "side": 1,
+      "message": "Is it helpful to introduce this local variable?",
+      "range": {
+        "startLine": 2362,
+        "startChar": 7,
+        "endLine": 2362,
+        "endChar": 32
+      },
+      "revId": "8a263c73ac366e9618cc932f5359d92101e40495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43876622_5f5dd1db",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3475,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-18T11:52:14Z",
+      "side": 1,
+      "message": "You have to change the check here. It\u0027s probably best to move this check inside `InstallJSPromiseIntegration`, similar to how it is done for `InstallTypeReflection`.",
+      "range": {
+        "startLine": 3473,
+        "startChar": 4,
+        "endLine": 3475,
+        "endChar": 32
+      },
+      "revId": "8a263c73ac366e9618cc932f5359d92101e40495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d228d5_767a0c69",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3497,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-18T11:52:14Z",
+      "side": 1,
+      "message": "For all fields you are adding you have to check that they don\u0027t exist yet before you are adding any fields.",
+      "revId": "8a263c73ac366e9618cc932f5359d92101e40495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee7682b_66ff6819",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-18T11:52:14Z",
+      "side": 1,
+      "message": "Did you consider not using the `extern` keyword here so that you don\u0027t have to write all the boiler plate code?\n\nSee e.g. `WasmFastApiCallData`",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 6
+      },
+      "revId": "8a263c73ac366e9618cc932f5359d92101e40495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
