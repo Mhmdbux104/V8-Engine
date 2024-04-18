@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "932d49ce_a6eaa2de",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-18T12:57:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "032bf777_3adcabd3",
+      "range": {
+        "startLine": 322,
+        "startChar": 13,
+        "endLine": 322,
+        "endChar": 39
+      },
+      "revId": "8a263c73ac366e9618cc932f5359d92101e40495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5eff4b71_6b8ea483",
@@ -88,6 +112,30 @@
       "writtenOn": "2024-04-18T11:52:14Z",
       "side": 1,
       "message": "Are you sure that you don\u0027t have to copy the WasmApiFunctionRef here? Maybe you are right, if you don\u0027t expect wrapper tier-up, but wrapper tier-up would require you to copy the WasmApiFunctionRef, and then tell the WasmApiFunctionRef how to find and update the call target.",
+      "range": {
+        "startLine": 2157,
+        "startChar": 73,
+        "endLine": 2157,
+        "endChar": 76
+      },
+      "revId": "8a263c73ac366e9618cc932f5359d92101e40495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06aca72_d9c34d79",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2157,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-18T12:57:22Z",
+      "side": 1,
+      "message": "Good catch! Done.",
+      "parentUuid": "5eff4b71_6b8ea483",
       "range": {
         "startLine": 2157,
         "startChar": 73,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4b46a7_073b3d9c",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2362,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-18T12:57:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30c03782_4edb544d",
+      "range": {
+        "startLine": 2362,
+        "startChar": 7,
+        "endLine": 2362,
+        "endChar": 32
+      },
+      "revId": "8a263c73ac366e9618cc932f5359d92101e40495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43876622_5f5dd1db",
@@ -134,6 +206,30 @@
       "writtenOn": "2024-04-18T11:52:14Z",
       "side": 1,
       "message": "You have to change the check here. It\u0027s probably best to move this check inside `InstallJSPromiseIntegration`, similar to how it is done for `InstallTypeReflection`.",
+      "range": {
+        "startLine": 3473,
+        "startChar": 4,
+        "endLine": 3475,
+        "endChar": 32
+      },
+      "revId": "8a263c73ac366e9618cc932f5359d92101e40495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2939a512_4386dd8c",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3475,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-18T12:57:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43876622_5f5dd1db",
       "range": {
         "startLine": 3473,
         "startChar": 4,
@@ -161,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86cc3275_7d286308",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3497,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-18T12:57:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19d228d5_767a0c69",
+      "revId": "8a263c73ac366e9618cc932f5359d92101e40495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ee7682b_66ff6819",
@@ -174,6 +288,30 @@
       "writtenOn": "2024-04-18T11:52:14Z",
       "side": 1,
       "message": "Did you consider not using the `extern` keyword here so that you don\u0027t have to write all the boiler plate code?\n\nSee e.g. `WasmFastApiCallData`",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 6
+      },
+      "revId": "8a263c73ac366e9618cc932f5359d92101e40495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abddbd95_00527f00",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-18T12:57:22Z",
+      "side": 1,
+      "message": "As discussed offline, doing so hits this DCHECK:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/torque/implementation-visitor.cc;drc\u003d2da1da50d99e28407b66fdb59935f1d5d16b3281;l\u003d5102\n\nI will keep it like this for now.",
+      "parentUuid": "1ee7682b_66ff6819",
       "range": {
         "startLine": 268,
         "startChar": 0,
