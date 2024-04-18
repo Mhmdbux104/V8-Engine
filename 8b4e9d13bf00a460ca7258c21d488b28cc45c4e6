@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ad4b26_ba00f3bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-18T16:08:09Z",
+      "side": 1,
+      "message": "Yes, I had this very same idea in mind (possibly for a later refactoring change). However, if one day the up-side-down GC becomes the default (and only) world, we would probably have only a single space and no checks at all.",
+      "parentUuid": "d2d3082b_3ce20254",
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6fb008f_84c4cf53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-18T16:08:09Z",
+      "side": 1,
+      "message": "Thanks a lot for taking a look, Omer!",
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41966fe8_637b0d25",
@@ -31,6 +66,30 @@
       "writtenOn": "2024-04-18T13:10:45Z",
       "side": 1,
       "message": "Would it make sense to redirect to the young gen allocator for sticky space instead of returning nullptr? (here and below)\nWe could consider these methods as `YoungGen*` instead of `NewSpace*`.",
+      "range": {
+        "startLine": 193,
+        "startChar": 32,
+        "endLine": 193,
+        "endChar": 48
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06010561_9ea10454",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-18T16:08:09Z",
+      "side": 1,
+      "message": "sorry, I didn\u0027t follow. We return `nullptr` when neither sticky-space nor new-space is there (with `--single-generation-gc`).",
+      "parentUuid": "41966fe8_637b0d25",
       "range": {
         "startLine": 193,
         "startChar": 32,
@@ -64,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b564b6a_de43cb0b",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-18T16:08:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0003de70_c3f1b661",
+      "range": {
+        "startLine": 355,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 36
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbbc8dff_de52ace9",
@@ -77,6 +160,30 @@
       "writtenOn": "2024-04-18T13:10:45Z",
       "side": 1,
       "message": "nit: Please add a comment that IsToPage can\u0027t be called with sticky markbits (here and below).",
+      "range": {
+        "startLine": 141,
+        "startChar": 16,
+        "endLine": 141,
+        "endChar": 32
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0482fa_05a28ce9",
+        "filename": "src/heap/heap-verifier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-18T16:08:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbbc8dff_de52ace9",
       "range": {
         "startLine": 141,
         "startChar": 16,
@@ -112,6 +219,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2104a94_c2b958c5",
+        "filename": "src/heap/heap-write-barrier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-18T16:08:09Z",
+      "side": 1,
+      "message": "I assume that the write to `OLD_SPACE` will significantly dominate, so introducing another load and the check would increase the barrier cost even further. I\u0027d generally leave the write-barrier optimization for a followup.",
+      "parentUuid": "d6185512_a05139a8",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50e9f8a7_86da87ea",
         "filename": "src/heap/heap.cc",
         "patchSetId": 13
@@ -135,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25b2d9e0_6b37264b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5857,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-18T16:08:09Z",
+      "side": 1,
+      "message": "It was so in the previous PS. The reason I changed this is because currently the initialization order matter: `new_lo_space_` initialization requires `NewSpaceCapacity()`, which looks into the `new_space` (i.e. `sticky_space`).",
+      "parentUuid": "50e9f8a7_86da87ea",
+      "range": {
+        "startLine": 5857,
+        "startChar": 47,
+        "endLine": 5857,
+        "endChar": 63
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e36059e_0ebd5e73",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 13
@@ -146,6 +301,30 @@
       "writtenOn": "2024-04-18T13:10:45Z",
       "side": 1,
       "message": "Can we merge this call into the `Unmark` call above (maybe call it `UnmarkForMajorGC`). Iterating overall pages can be expensive and we\u0027re doing it twice here.",
+      "range": {
+        "startLine": 361,
+        "startChar": 12,
+        "endLine": 361,
+        "endChar": 31
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26303f55_dafa8d02",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-18T16:08:09Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "0e36059e_0ebd5e73",
       "range": {
         "startLine": 361,
         "startChar": 12,
@@ -181,6 +360,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2142ff1_85b4159e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2934,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-18T16:08:09Z",
+      "side": 1,
+      "message": "The problem is that there are some dchecks that check generation and happen on clearing (e.g. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l\u003d1102?q\u003dmark-compact.cc:1102).\nI added a TODO to consider fixing them and merging the phases.",
+      "parentUuid": "6a62221a_9156570d",
+      "range": {
+        "startLine": 2934,
+        "startChar": 12,
+        "endLine": 2934,
+        "endChar": 33
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a475a517_aba8b03f",
         "filename": "src/heap/memory-chunk.h",
         "patchSetId": 13
@@ -192,6 +395,30 @@
       "writtenOn": "2024-04-18T13:10:45Z",
       "side": 1,
       "message": "nit: I\u0027d prefer to have the read only and major gc checks called explicitly.\nMerging them like this feels artificial to me and it\u0027s not clear to me what is the advantage in doing so.",
+      "range": {
+        "startLine": 288,
+        "startChar": 7,
+        "endLine": 288,
+        "endChar": 33
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e1463f2_aef12b6f",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-18T16:08:09Z",
+      "side": 1,
+      "message": "The intent is that it\u0027s always used as a bottleneck in the `IsYoungGeneration()` checks. The generated code also checks for the `kIsInReadOnlyHeapOrMajorGCInProgressMask` flag. I guess for the C++ part the compiler will anyway be able to avoid extra reads, but the generated code it\u0027s better to check both flags at the same time. I would personally prefer keeping the C++ and the generated code similar.",
+      "parentUuid": "a475a517_aba8b03f",
       "range": {
         "startLine": 288,
         "startChar": 7,
@@ -225,6 +452,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "711e237d_33f2faff",
+        "filename": "src/heap/minor-gc-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-18T16:08:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c82c3497_38598f1e",
+      "range": {
+        "startLine": 43,
+        "startChar": 30,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80f7c970_91673f47",
@@ -238,6 +489,30 @@
       "writtenOn": "2024-04-18T13:10:45Z",
       "side": 1,
       "message": "Pretenured allocations are handled here, right?",
+      "range": {
+        "startLine": 478,
+        "startChar": 7,
+        "endLine": 478,
+        "endChar": 29
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2475a9c3_958be17e",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-18T16:08:09Z",
+      "side": 1,
+      "message": "Right",
+      "parentUuid": "80f7c970_91673f47",
       "range": {
         "startLine": 478,
         "startChar": 7,
@@ -273,6 +548,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbf08e46_93faee15",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-18T16:08:09Z",
+      "side": 1,
+      "message": "I guess it should also work.. Would you mind if this is addressed it in a followup? (added a TODO).",
+      "parentUuid": "6985993a_8270d2c1",
+      "range": {
+        "startLine": 491,
+        "startChar": 9,
+        "endLine": 491,
+        "endChar": 28
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e36a63ae_44137318",
         "filename": "src/heap/pretenuring-handler-inl.h",
         "patchSetId": 13
@@ -284,6 +583,30 @@
       "writtenOn": "2024-04-18T13:10:45Z",
       "side": 1,
       "message": "`v8_flags.sticky_mark_bits || chunk-\u003eIsToPage()`?\nAlternatively, please add a comment that `IsToPage` can\u0027t be called with sticky markbits.\n(sticky markbits imply minorms so it\u0027s not immediately clear why the DCHECK wouldn\u0027t hold as is)",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 47
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "264377d1_e86579b4",
+        "filename": "src/heap/pretenuring-handler-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-18T16:08:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e36a63ae_44137318",
       "range": {
         "startLine": 25,
         "startChar": 17,
@@ -307,6 +630,30 @@
       "writtenOn": "2024-04-18T13:10:45Z",
       "side": 1,
       "message": "Is there currently no max capacity for young gen?\nWith this patchset, when do we run a minor gc?",
+      "range": {
+        "startLine": 184,
+        "startChar": 59,
+        "endLine": 184,
+        "endChar": 67
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b0c7eb_12df9716",
+        "filename": "src/heap/pretenuring-handler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-18T16:08:09Z",
+      "side": 1,
+      "message": "The current counters are wrong, i.e. there is no target_capacity for young objects in the StickySpace nor max_capacity. This needs to be fixed in future CLs (and TODOs are there for them).\n\nI think currently minor GC runs through the allocation observer when `sticky_space-\u003eyoung_objects_size()` reaches `(sticky_space-\u003eCapacity() - sticky_space-\u003eold_objects_size()) * 0.8`.",
+      "parentUuid": "0eaa01a4_5e006271",
       "range": {
         "startLine": 184,
         "startChar": 59,
