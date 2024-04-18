@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf96c0b_4570c6a2",
+        "filename": "src/builtins/builtins-async-iterator-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-18T00:08:02Z",
+      "side": 1,
+      "message": "This actually does more than the spec AO of `AsyncFromSyncIteratorContinuation`. It refactors logic that the spec has in the methods themselves. For example, the spec for `.throw` [1] does the getting and calling of the underlying sync iterator\u0027s `.throw` inside the method itself. In our implementation, that\u0027s done in `Generate_AsyncFromSyncIteratorMethod` and handles the differences between the different methods with a lambda parameter.\n\nIn any case I\u0027ll add a comment explaining this.\n\n[1] https://tc39.es/ecma262/#sec-%asyncfromsynciteratorprototype%.throw",
+      "parentUuid": "568d6e64_aeb61eff",
+      "range": {
+        "startLine": 81,
+        "startChar": 46,
+        "endLine": 81,
+        "endChar": 73
+      },
+      "revId": "bc16f8cef5e7b77af9ad68907112729578735f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f523e9b_cb9aebb7",
