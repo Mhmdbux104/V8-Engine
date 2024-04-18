@@ -16,6 +16,23 @@
       "message": "ptal, this came up when trying to just disable the flag",
       "revId": "99961c4a20787fe9f7a5864f51dd78baa23576ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e34cfa55_f8d63109",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T07:14:52Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "99961c4a20787fe9f7a5864f51dd78baa23576ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
