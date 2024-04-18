@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d3082b_3ce20254",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T13:10:45Z",
+      "side": 1,
+      "message": "High level comment and food for thought:\nAfter going over the CL, I suspect it may be simpler in the long run to create a wrapper over `StickySpace` for the young gen (e.g. `YoungStickySpace`) and initialize `new_space_` to that. That way most code can remain as is (no need to check the sticky markbits flag every time we want to touch new space) and all the sticky markbits specific logic would be encapsulated.\nWdyt?",
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41966fe8_637b0d25",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T13:10:45Z",
+      "side": 1,
+      "message": "Would it make sense to redirect to the young gen allocator for sticky space instead of returning nullptr? (here and below)\nWe could consider these methods as `YoungGen*` instead of `NewSpace*`.",
+      "range": {
+        "startLine": 193,
+        "startChar": 32,
+        "endLine": 193,
+        "endChar": 48
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0003de70_c3f1b661",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T13:10:45Z",
+      "side": 1,
+      "message": "`return old_space_-\u003eContains(object) \u0026\u0026 (!v8_flags.sticky_mark_bits || !Heap::InYoungGeneration(object));`\n(I find the use of the word \"physically\" confusing here)",
+      "range": {
+        "startLine": 355,
+        "startChar": 2,
+        "endLine": 359,
+        "endChar": 36
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbc8dff_de52ace9",
+        "filename": "src/heap/heap-verifier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T13:10:45Z",
+      "side": 1,
+      "message": "nit: Please add a comment that IsToPage can\u0027t be called with sticky markbits (here and below).",
+      "range": {
+        "startLine": 141,
+        "startChar": 16,
+        "endLine": 141,
+        "endChar": 32
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6185512_a05139a8",
+        "filename": "src/heap/heap-write-barrier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T13:10:45Z",
+      "side": 1,
+      "message": "nit: Maybe check `chunk-\u003eowner-\u003e()identity()` before we do an atomic load for the markbits.",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e9f8a7_86da87ea",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5857,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T13:10:45Z",
+      "side": 1,
+      "message": "nit: Make this a nested if, so only `new_space_` is not initialized and we don\u0027t need to duplicate the `new_lo_space_` initialization.",
+      "range": {
+        "startLine": 5857,
+        "startChar": 47,
+        "endLine": 5857,
+        "endChar": 63
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e36059e_0ebd5e73",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T13:10:45Z",
+      "side": 1,
+      "message": "Can we merge this call into the `Unmark` call above (maybe call it `UnmarkForMajorGC`). Iterating overall pages can be expensive and we\u0027re doing it twice here.",
+      "range": {
+        "startLine": 361,
+        "startChar": 12,
+        "endLine": 361,
+        "endChar": 31
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a62221a_9156570d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2934,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T13:10:45Z",
+      "side": 1,
+      "message": "IIRC, at the end of the full GC we iterate all pages to turn off write barrier. Maybe we could reset this flag there as well to iterate pages as few times as possible.",
+      "range": {
+        "startLine": 2934,
+        "startChar": 12,
+        "endLine": 2934,
+        "endChar": 33
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a475a517_aba8b03f",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T13:10:45Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer to have the read only and major gc checks called explicitly.\nMerging them like this feels artificial to me and it\u0027s not clear to me what is the advantage in doing so.",
+      "range": {
+        "startLine": 288,
+        "startChar": 7,
+        "endLine": 288,
+        "endChar": 33
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c82c3497_38598f1e",
+        "filename": "src/heap/minor-gc-job.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T13:10:45Z",
+      "side": 1,
+      "message": "nit: Only compute the capacity in the branch, like you do in `MinorMSConcurrentMarkingTrigger` in `heap.cc`",
+      "range": {
+        "startLine": 43,
+        "startChar": 30,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f7c970_91673f47",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T13:10:45Z",
+      "side": 1,
+      "message": "Pretenured allocations are handled here, right?",
+      "range": {
+        "startLine": 478,
+        "startChar": 7,
+        "endLine": 478,
+        "endChar": 29
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6985993a_8270d2c1",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T13:10:45Z",
+      "side": 1,
+      "message": "I\u0027m wondering if it may be simpler to have a `allocated_young_size_` counter (that you increment whenever a young gen lab is allocated) instead. That way you don\u0027t need the `AdjustDifferenceInAllocatedBytes` method, and you simply reset the counter to 0 after each GC. May be simpler with pretenuring as well.",
+      "range": {
+        "startLine": 491,
+        "startChar": 9,
+        "endLine": 491,
+        "endChar": 28
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36a63ae_44137318",
+        "filename": "src/heap/pretenuring-handler-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T13:10:45Z",
+      "side": 1,
+      "message": "`v8_flags.sticky_mark_bits || chunk-\u003eIsToPage()`?\nAlternatively, please add a comment that `IsToPage` can\u0027t be called with sticky markbits.\n(sticky markbits imply minorms so it\u0027s not immediately clear why the DCHECK wouldn\u0027t hold as is)",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 47
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eaa01a4_5e006271",
+        "filename": "src/heap/pretenuring-handler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T13:10:45Z",
+      "side": 1,
+      "message": "Is there currently no max capacity for young gen?\nWith this patchset, when do we run a minor gc?",
+      "range": {
+        "startLine": 184,
+        "startChar": 59,
+        "endLine": 184,
+        "endChar": 67
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

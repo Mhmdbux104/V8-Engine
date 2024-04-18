@@ -46,6 +46,30 @@
       },
       "revId": "9c4f4d552f323d139a465ce433371f5975a6f1fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead1aef3_d63b86ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-04-18T13:10:45Z",
+      "side": 1,
+      "message": "Because the sticky markbits flag is not enabled anywhere, I would have been ok with submitting a \"broken\" state. E.g. 1st CL introduces StickySpace, 2nd CL adjust InYoungGeneration checks, and so on.\nRegardless, I reviewed it as is.",
+      "parentUuid": "6fa9e16e_d5677672",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "9c4f4d552f323d139a465ce433371f5975a6f1fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
