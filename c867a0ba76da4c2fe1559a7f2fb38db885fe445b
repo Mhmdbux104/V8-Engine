@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86dea2f_94a20385",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-18T14:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21abcd2f_d6483234",
+      "range": {
+        "startLine": 1020,
+        "startChar": 33,
+        "endLine": 1020,
+        "endChar": 44
+      },
+      "revId": "c867a0ba76da4c2fe1559a7f2fb38db885fe445b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "583e59a6_66bfc774",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b988bd_04b217b6",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2483,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-18T14:19:25Z",
+      "side": 1,
+      "message": "ouch",
+      "parentUuid": "583e59a6_66bfc774",
+      "range": {
+        "startLine": 2483,
+        "startChar": 41,
+        "endLine": 2483,
+        "endChar": 62
+      },
+      "revId": "c867a0ba76da4c2fe1559a7f2fb38db885fe445b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75fed4f0_c47675a6",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-04-18T13:12:36Z",
       "side": 1,
       "message": "Typo!",
+      "range": {
+        "startLine": 901,
+        "startChar": 42,
+        "endLine": 901,
+        "endChar": 51
+      },
+      "revId": "c867a0ba76da4c2fe1559a7f2fb38db885fe445b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bdacd5f_d9cdb117",
+        "filename": "src/objects/map.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-18T14:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75fed4f0_c47675a6",
       "range": {
         "startLine": 901,
         "startChar": 42,
