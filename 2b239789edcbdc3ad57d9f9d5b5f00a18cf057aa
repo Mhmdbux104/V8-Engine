@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8254f5a2_634b52f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-18T13:34:10Z",
+      "side": 1,
+      "message": "This may be a fix for b/335397250, if it was indeed caused by my CL.",
+      "revId": "2b239789edcbdc3ad57d9f9d5b5f00a18cf057aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
