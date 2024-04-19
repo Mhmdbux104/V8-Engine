@@ -16,6 +16,24 @@
       "message": "Moved (without changes other than the name to `LiftoffVarState`) to its own header, see CL description.",
       "revId": "162ba27c9e508a091229599d140944e1525ce3f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90a91d5_53faf18d",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-19T13:18:37Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "e6e5f037_c2de7eb1",
+      "revId": "162ba27c9e508a091229599d140944e1525ce3f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

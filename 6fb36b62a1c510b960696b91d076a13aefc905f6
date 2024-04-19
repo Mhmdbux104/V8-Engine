@@ -33,6 +33,24 @@
       "message": "My initial thought was: \"Let\u0027s build a representation of locations for wasm values in liftoff describing whether they are on the stack, in a register or a constant. Then translate the internal VarState to that representation.\nOn second thought, it doesn\u0027t look like the `VarState` exposes any liftoff internals that aren\u0027t also relevant to the deoptimizer, so exposing it to the deoptimizer instead of translating it doesn\u0027t sound wrong any more.\n\nWhat do you think?",
       "revId": "6fb36b62a1c510b960696b91d076a13aefc905f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "838dda1f_e90178ae",
+        "filename": "src/wasm/baseline/liftoff-varstate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-19T13:18:37Z",
+      "side": 1,
+      "message": "I agree that this class does not expose any excessive Liftoff internals. In any case I trust your judgement.",
+      "parentUuid": "f3ebd170_fd2dc5cf",
+      "revId": "6fb36b62a1c510b960696b91d076a13aefc905f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
