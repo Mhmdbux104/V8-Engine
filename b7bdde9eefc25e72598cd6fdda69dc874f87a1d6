@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "654c6ae8_3bf18186",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-04-19T13:54:02Z",
+      "side": 1,
+      "message": "Can you please take another look? `promise` and `suspend` were still used as booleans in many places, which is incorrect now.",
+      "revId": "b7bdde9eefc25e72598cd6fdda69dc874f87a1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
