@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77fe262f_33e5ccdc",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-19T11:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be32df43_5ac90b56",
+      "range": {
+        "startLine": 129,
+        "startChar": 28,
+        "endLine": 129,
+        "endChar": 29
+      },
+      "revId": "7514424491aaca0e151d5596c0363351b4f4f283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c96e5586_d0a3b6d0",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-04-19T10:36:58Z",
       "side": 1,
       "message": "Maybe replace with `bool FlagsAreUninitialized()` and use that in the DCHECK?",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "7514424491aaca0e151d5596c0363351b4f4f283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f75105c_75984297",
+        "filename": "src/handles/traced-handles.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-19T11:26:44Z",
+      "side": 1,
+      "message": "Done, I named it `FlagsAreCleared()` though to make it more clear that we expect them to be 0.",
+      "parentUuid": "c96e5586_d0a3b6d0",
       "range": {
         "startLine": 96,
         "startChar": 10,
