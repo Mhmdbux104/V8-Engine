@@ -8284,7 +8284,11 @@ class LiftoffCompiler {
                                                        __ pc_offset());
         LiftoffFrameDescription& frame =
             frame_descriptions_->descriptions.back();
+        // Let's just print the stack layout as a first step.
+        std::cout << "Liftoff: stack state for call_ref @"
+                  << decoder->pc_offset() << ":\n";
         for (const VarState& state : __ cache_state()->stack_state) {
+          std::cout << state << '\n';
           frame.var_state.push_back(state);
         }
         frame.trusted_instance = __ cache_state() -> cached_instance_data;
