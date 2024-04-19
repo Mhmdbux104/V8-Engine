@@ -50,6 +50,24 @@
       "message": "Really cool! \\o\nI think it could make sense to factor out the changes in src/sandbox into one CL (since they mostly seem to",
       "revId": "79b8c62b1f836fb82f3f57ddbb8a45a2c97a8b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50ff096_081641f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-19T08:58:33Z",
+      "side": 1,
+      "message": "I think your last question is about uploading depending changes? There\u0027s some documentation here: https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/contributing.md#uploading-dependent-changes\n\nBasically, you\u0027ll want to do something like\n```\ngit checkout -b base_feature\n...\ngit commit -a \u0026\u0026 git cl upload\ngit checkout -b dependent_feature --track\n...\ngit commit -a \u0026\u0026 git cl upload\n```\nAnd then you\u0027ll end up with 2 CLs where the 2nd depends on the 1st.",
+      "parentUuid": "962ded5a_8681078c",
+      "revId": "79b8c62b1f836fb82f3f57ddbb8a45a2c97a8b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
