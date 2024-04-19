@@ -373,7 +373,11 @@ class IsolateData final {
   // An offset that always generates an invalid address when added to any
   // start address of a Wasm memory. This is used to force an out-of-bounds
   // access on Wasm memory64.
+#if V8_TARGET_ARCH_ARM64 && V8_OS_DARWIN
+  int64_t wasm64_oob_offset_ = 0x00ff'ffff'ffff'ffff;
+#else
   int64_t wasm64_oob_offset_ = 0xf000'0000'0000'0000;
+#endif  // V8_TARGET_ARCH_ARM64 && V8_OS_DARWIN
 
   RootsTable roots_table_;
   ExternalReferenceTable external_reference_table_;

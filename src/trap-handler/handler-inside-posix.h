@@ -14,9 +14,11 @@ namespace internal {
 namespace trap_handler {
 
 #if V8_OS_LINUX || V8_OS_FREEBSD
-constexpr int kOobSignal = SIGSEGV;
+constexpr int kOobSignal1 = SIGSEGV;
+constexpr int kOobSignal2 = SIGSEGV;
 #elif V8_OS_DARWIN
-constexpr int kOobSignal = SIGBUS;
+constexpr int kOobSignal1 = SIGBUS;
+constexpr int kOobSignal2 = SIGSEGV;
 #else
 #error Posix trap handlers are only supported on Linux, MacOSX and FreeBSD.
 #endif
