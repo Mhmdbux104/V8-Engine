@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2cc54e_e6ee4db2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-19T10:36:58Z",
+      "side": 1,
+      "message": "Lets add a tracking bug.",
+      "revId": "7514424491aaca0e151d5596c0363351b4f4f283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54579609_ec17f97e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-19T10:36:58Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "7514424491aaca0e151d5596c0363351b4f4f283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be32df43_5ac90b56",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-19T10:36:58Z",
+      "side": 1,
+      "message": "nit: Please use `{}` here",
+      "range": {
+        "startLine": 129,
+        "startChar": 28,
+        "endLine": 129,
+        "endChar": 29
+      },
+      "revId": "7514424491aaca0e151d5596c0363351b4f4f283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96e5586_d0a3b6d0",
+        "filename": "src/handles/traced-handles.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-19T10:36:58Z",
+      "side": 1,
+      "message": "Maybe replace with `bool FlagsAreUninitialized()` and use that in the DCHECK?",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "7514424491aaca0e151d5596c0363351b4f4f283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
