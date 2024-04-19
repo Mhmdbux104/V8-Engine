@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b1edc5b_53e72c1c",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-19T14:01:33Z",
+      "side": 1,
+      "message": "Nit: maybe add a short comment here why zapping is necessary (and maybe also briefly explain the DCHECK following it, I guess just to make sure the old entry will be freed during the next gc?).",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
