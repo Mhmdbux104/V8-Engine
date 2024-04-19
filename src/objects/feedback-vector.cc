@@ -445,7 +445,7 @@ void FeedbackVector::set_osr_tiering_state(TieringState marker) {
 }
 
 void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
-    Isolate* isolate, Tagged<SharedFunctionInfo> shared, const char* reason) {
+    Isolate* isolate, Tagged<JSFunction> function, const char* reason) {
   Tagged<MaybeObject> slot = maybe_optimized_code();
   if (slot.IsCleared()) {
     set_maybe_has_maglev_code(false);
@@ -455,8 +455,12 @@ void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
 
   Tagged<Code> code = CodeWrapper::cast(slot.GetHeapObject())->code(isolate);
   if (code->marked_for_deoptimization()) {
-    Deoptimizer::TraceEvictFromOptimizedCodeCache(isolate, shared, reason);
+    Deoptimizer::TraceEvictFromOptimizedCodeCache(isolate, function->shared(),
+                                                  reason);
     ClearOptimizedCode();
+    function->raw_feedback_cell()->set_interrupt_budget(
+        TieringManager::InterruptBudgetFor(isolate, function,
+                                           CodeKind::BASELINE));
   }
 }
 
