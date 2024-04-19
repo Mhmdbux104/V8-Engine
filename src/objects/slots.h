@@ -8,6 +8,7 @@
 #include "src/base/memory.h"
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
+#include "src/sandbox/external-buffer.h"
 #include "src/sandbox/external-pointer-table.h"
 #include "src/sandbox/external-pointer.h"
 #include "src/sandbox/indirect-pointer-tag.h"
@@ -527,6 +528,57 @@ class IndirectPointerSlot
 
   // The tag associated with this slot.
   IndirectPointerTag tag_;
+#endif  // V8_ENABLE_SANDBOX
+};
+
+// An ExternalBufferSlot instance describes a 32-bit field ("slot") containing
+// an ExternalBufferHandle, i.e. an index to an entry in a pointer table which
+// contains the (pointer, size) tuple to the buffer located outside the V8
+// sandbox. These slots are used when the sandbox is enabled to securely
+// reference buffer data outside of the sandbox.
+class ExternalBufferSlot : public SlotBase<ExternalBufferSlot, ExternalBuffer_t,
+                                           kTaggedSize /* slot alignment */> {
+ public:
+  ExternalBufferSlot()
+      : SlotBase(kNullAddress)
+#ifdef V8_ENABLE_SANDBOX
+        ,
+        tag_(kExternalPointerNullTag)
+#endif
+  {
+  }
+
+  template <ExternalPointerTag tag>
+  explicit ExternalBufferSlot(ExternalBufferMember<tag>* member)
+      : SlotBase(member->storage_address())
+#ifdef V8_ENABLE_SANDBOX
+        ,
+        tag_(tag)
+#endif
+  {
+  }
+
+#ifdef V8_ENABLE_SANDBOX
+  inline void init(IsolateForSandbox isolate, Tagged<HeapObject> host,
+                   std::pair<Address, size_t> buffer);
+  // When sandboxed, the slot stores a handle to an entry in an
+  // ExternalBufferTable. These methods allow access to the
+  // underlying handle. Handles should generally be accessed atomically
+  // as they may be accessed from other threads, for example GC marking threads.
+  inline ExternalBufferHandle Relaxed_LoadHandle() const;
+  inline void Release_StoreHandle(ExternalBufferHandle handle) const;
+#endif  // V8_ENABLE_SANDBOX
+
+#ifdef V8_ENABLE_SANDBOX
+  ExternalPointerTag tag() const { return tag_; }
+#else
+  ExternalPointerTag tag() const { return kExternalPointerNullTag; }
+#endif  // V8_ENABLE_SANDBOX
+
+ private:
+#ifdef V8_ENABLE_SANDBOX
+  // The tag associated with this slot.
+  ExternalPointerTag tag_;
 #endif  // V8_ENABLE_SANDBOX
 };
 
