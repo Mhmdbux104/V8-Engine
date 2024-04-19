@@ -16,6 +16,23 @@
       "message": "Extracted from https://chromium-review.googlesource.com/c/v8/v8/+/5406741",
       "revId": "a0e4af7e84d5efdd61800d57974e4eb1c8ec659a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df74334_07d7efce",
+        "filename": "src/sandbox/external-buffer-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-19T11:26:59Z",
+      "side": 1,
+      "message": "I\u0027m wondering again if we should instead delete this method. It seems like currently you couldn\u0027t use this safely unless you knew that no other thread can perform a `Get` at the same time. I also don\u0027t think we actually need it.\n\nSo I think we should either add a comment here that it is only safe to use this in specific circumstances, or delete this and have a comment here that we currently don\u0027t support a `Set` because that would not be atomic and might interfere with a `Get`. WDYT?",
+      "revId": "a0e4af7e84d5efdd61800d57974e4eb1c8ec659a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
