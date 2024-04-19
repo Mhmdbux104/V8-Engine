@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea054a3e_fbcc271f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-19T17:56:36Z",
+      "side": 1,
+      "message": "@saelo@chromium.org can you trigger another dry run, addressed build failure for non-sandbox config. Thanks!",
+      "revId": "90ccfcef4fcf45b1a7ea49408636160a8a54b2a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
