@@ -100,6 +100,10 @@ inline bool IsSignallingNaN(float16 num) {
   return (float16classify(num) == FP_NAN) && ((num & kFP16QuietNaNMask) == 0);
 }
 
+inline bool IsSignallingNaN(_Float16 num) {
+  return IsSignallingNaN(static_cast<float16>(num));
+}
+
 template <typename T>
 inline bool IsQuietNaN(T num) {
   return std::isnan(num) && !IsSignallingNaN(num);
