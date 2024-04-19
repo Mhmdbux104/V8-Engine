@@ -51,6 +51,24 @@
       "parentUuid": "9df74334_07d7efce",
       "revId": "a0e4af7e84d5efdd61800d57974e4eb1c8ec659a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42fb76c7_6416ea58",
+        "filename": "src/sandbox/external-buffer-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-19T12:18:26Z",
+      "side": 1,
+      "message": "From a quick check looks like we should be fine removing this method for the array buffer scenario as well. `set_external_pointer` is only used in backing store initialization and updating offset during serialization, the latter is pointer compression specific also not needed in external backing store scenario.",
+      "parentUuid": "b3df3331_c24d57a4",
+      "revId": "a0e4af7e84d5efdd61800d57974e4eb1c8ec659a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
