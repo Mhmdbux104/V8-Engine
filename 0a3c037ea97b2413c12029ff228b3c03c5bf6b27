@@ -16,6 +16,24 @@
       "message": "Thanks for the fix!\n\nReady to land if there is nothing else from your side.",
       "revId": "0a3c037ea97b2413c12029ff228b3c03c5bf6b27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec859819_6b8eec37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-04-19T11:42:15Z",
+      "side": 1,
+      "message": "All good for me !",
+      "parentUuid": "248bd527_9167012e",
+      "revId": "0a3c037ea97b2413c12029ff228b3c03c5bf6b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
