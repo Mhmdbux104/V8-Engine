@@ -16,6 +16,92 @@
       "message": "Gentle ping, to not let this patch rot :)",
       "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e37f04_e6484332",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-19T12:52:04Z",
+      "side": 1,
+      "message": "I think this looks good now from my side % the questions I left behind",
+      "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b2b1bbe_76b67e50",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-19T12:52:04Z",
+      "side": 1,
+      "message": "This is unconditionally setting the mark. The comment suggests this should only happen for promoted objects that are marked. What\u0027s the reasoning here?",
+      "range": {
+        "startLine": 90,
+        "startChar": 56,
+        "endLine": 90,
+        "endChar": 64
+      },
+      "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60976181_30cbd6bc",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-19T12:52:04Z",
+      "side": 1,
+      "message": "What\u0027s the value of the EPT entries that are left behind?",
+      "range": {
+        "startLine": 461,
+        "startChar": 12,
+        "endLine": 461,
+        "endChar": 23
+      },
+      "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec33045_853f1696",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-19T12:52:04Z",
+      "side": 1,
+      "message": "Can you split this off?",
+      "range": {
+        "startLine": 346,
+        "startChar": 9,
+        "endLine": 346,
+        "endChar": 21
+      },
+      "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
