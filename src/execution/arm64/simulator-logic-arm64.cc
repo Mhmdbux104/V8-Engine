@@ -3261,7 +3261,9 @@ uint64_t Simulator::FPToUInt64(double value, FPRounding rmode) {
   LogicVRegister Simulator::FN(VectorFormat vform, LogicVRegister dst, \
                                const LogicVRegister& src1,             \
                                const LogicVRegister& src2) {           \
-    if (LaneSizeInBytesFromFormat(vform) == kSRegSize) {               \
+    if (LaneSizeInBytesFromFormat(vform) == kHRegSize) {               \
+      FN<_Float16>(vform, dst, src1, src2);                            \
+    } else if (LaneSizeInBytesFromFormat(vform) == kSRegSize) {        \
       FN<float>(vform, dst, src1, src2);                               \
     } else {                                                           \
       DCHECK_EQ(LaneSizeInBytesFromFormat(vform), kDRegSize);          \
