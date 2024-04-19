@@ -777,8 +777,8 @@ namespace {
 
 constexpr int kPushedStackSpace =
     (kNumCalleeSaved + 2) * kSystemPointerSize +
-    kNumCalleeSavedDoubles * kDoubleSize + 5 * kSystemPointerSize +
-    EntryFrameConstants::kNextExitFrameFPOffset - kSystemPointerSize;
+    kNumCalleeSavedDoubles * kDoubleSize + 7 * kSystemPointerSize +
+    EntryFrameConstants::kNextFastCallFramePCOffset - kSystemPointerSize;
 
 // Called with the native C calling convention. The corresponding function
 // signature is either:
@@ -842,35 +842,45 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
     __ mov(kRootRegister, r2);
   }
 
-  // save r6 to r0
-  __ mov(r0, r6);
-
   // Push a frame with special values setup to mark it as an entry frame.
   //   Bad FP (-1)
   //   SMI Marker
   //   SMI Marker
   //   kCEntryFPAddress
   //   Frame type
-  __ lay(sp, MemOperand(sp, -5 * kSystemPointerSize));
-  pushed_stack_space += 5 * kSystemPointerSize;
-
-  // Push a bad frame pointer to fail if it is used.
-  __ mov(r9, Operand(-1));
-
-  __ mov(r8, Operand(StackFrame::TypeToMarker(type)));
-  __ mov(r7, Operand(StackFrame::TypeToMarker(type)));
-  // Save copies of the top frame descriptor on the stack.
-  __ Move(r1, ExternalReference::Create(IsolateAddressId::kCEntryFPAddress,
-                                        masm->isolate()));
-  __ LoadU64(r6, MemOperand(r1));
-  __ StoreMultipleP(r6, r9, MemOperand(sp, kSystemPointerSize));
-
   // Clear c_entry_fp, now we've pushed its previous value to the stack.
   // If the c_entry_fp is not already zero and we don't clear it, the
   // StackFrameIteratorForProfiler will assume we are executing C++ and miss the
   // JS frames on top.
-  __ mov(r6, Operand::Zero());
-  __ StoreU64(r6, MemOperand(r1));
+  __ lay(sp, MemOperand(sp, -7 * kSystemPointerSize));
+  pushed_stack_space += 7 * kSystemPointerSize;
+
+  // Push a bad frame pointer to fail if it is used.
+  __ mov(r0, Operand(-1));
+  __ push(r0);
+
+  __ mov(r0, Operand(StackFrame::TypeToMarker(type)));
+  __ push(r0);
+  __ push(r0);
+
+  __ mov(r0, Operand::Zero());
+  __ Move(ip, ExternalReference::Create(IsolateAddressId::kCEntryFPAddress,
+                                        masm->isolate()));
+  __ LoadU64(r9, MemOperand(ip));
+  __ StoreU64(r0, MemOperand(ip));
+  __ push(r9);
+
+  __ Move(ip,
+          ExternalReference::fast_c_call_caller_fp_address(masm->isolate()));
+  __ LoadU64(r9, MemOperand(ip));
+  __ StoreU64(r0, MemOperand(ip));
+  __ push(r9);
+
+  __ Move(ip,
+          ExternalReference::fast_c_call_caller_pc_address(masm->isolate()));
+  __ LoadU64(r9, MemOperand(ip));
+  __ StoreU64(r0, MemOperand(ip));
+  __ push(r9);
 
 #ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
   // Initialize the pointer cage base register.
@@ -883,13 +893,10 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
   // Set up frame pointer for the frame to be pushed.
   // Need to add kSystemPointerSize, because sp has one extra
   // frame already for the frame type being pushed later.
-  __ lay(fp, MemOperand(sp, -EntryFrameConstants::kNextExitFrameFPOffset +
+  __ lay(fp, MemOperand(sp, -EntryFrameConstants::kNextFastCallFramePCOffset +
                                 kSystemPointerSize));
   pushed_stack_space +=
-      EntryFrameConstants::kNextExitFrameFPOffset - kSystemPointerSize;
-
-  // restore r6
-  __ mov(r6, r0);
+      EntryFrameConstants::kNextFastCallFramePCOffset - kSystemPointerSize;
 
   // If this is the outermost JS call, set js_entry_sp value.
   Label non_outermost_js;
@@ -945,7 +952,7 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
   // Invoke the function by calling through JS entry trampoline builtin and
   // pop the faked function when we return.
   USE(pushed_stack_space);
-  DCHECK_EQ(kPushedStackSpace, pushed_stack_space);
+  CHECK_EQ(kPushedStackSpace, pushed_stack_space);
   __ CallBuiltin(entry_trampoline);
 
   // Unlink this frame from the handler chain.
@@ -963,6 +970,16 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
   __ bind(&non_outermost_js_2);
 
   // Restore the top frame descriptors from the stack.
+  __ pop(r5);
+  __ Move(scrach,
+          ExternalReference::fast_c_call_caller_pc_address(masm->isolate()));
+  __ StoreU64(r5, MemOperand(scrach));
+
+  __ pop(r5);
+  __ Move(scrach,
+          ExternalReference::fast_c_call_caller_fp_address(masm->isolate()));
+  __ StoreU64(r5, MemOperand(scrach));
+
   __ pop(r5);
   __ Move(scrach, ExternalReference::Create(IsolateAddressId::kCEntryFPAddress,
                                             masm->isolate()));
