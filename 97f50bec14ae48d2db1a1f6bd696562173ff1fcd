@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9391e4a3_0e267345",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-19T05:36:55Z",
+      "side": 1,
+      "message": "Nit: instead of the constant here you could get the actual index from the return value of `addFunction`, probably the `index` field of it.\n\nI think it should be the following, although I\u0027m not 100% sure.\n\n`let leafIndex \u003d builder.addFunction(...).index;`",
+      "range": {
+        "startLine": 794,
+        "startChar": 29,
+        "endLine": 794,
+        "endChar": 30
+      },
+      "revId": "97f50bec14ae48d2db1a1f6bd696562173ff1fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
