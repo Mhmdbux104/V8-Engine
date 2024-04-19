@@ -68,6 +68,42 @@
       "parentUuid": "962ded5a_8681078c",
       "revId": "79b8c62b1f836fb82f3f57ddbb8a45a2c97a8b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f94ec92_8d9e317e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-19T09:44:33Z",
+      "side": 1,
+      "message": "Thanks for the doc link, my issue was more on the line of https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/contributing.md#review-etiquette. I was pushing rebase and new commits in the same patchset which was causing the files view to be harder to check the diff. I see the expected pattern is to isolate them.",
+      "parentUuid": "d50ff096_081641f4",
+      "revId": "79b8c62b1f836fb82f3f57ddbb8a45a2c97a8b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26923b04_20add93f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-19T09:44:33Z",
+      "side": 1,
+      "message": "Sounds great, I will do that shortly.",
+      "parentUuid": "ba2a9829_8806732e",
+      "revId": "79b8c62b1f836fb82f3f57ddbb8a45a2c97a8b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
