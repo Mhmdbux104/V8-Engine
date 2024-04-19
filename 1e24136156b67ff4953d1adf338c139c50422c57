@@ -33,6 +33,40 @@
       "message": "lgtm % rethrow question for Toon.",
       "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b3bf497_18dc15be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-04-19T12:14:32Z",
+      "side": 1,
+      "message": "throwing behaviour lgtm",
+      "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a36faba1_24341b39",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-04-19T12:14:32Z",
+      "side": 1,
+      "message": "We shouldn\u0027t have to rethrow if the error is unmodified. It shouldn\u0027t be observable?",
+      "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
