@@ -1055,6 +1055,7 @@ class OptimizedCodeCache : public AllStatic {
       return;
     }
 
+    function->shared()->set_non_function_context_specializing_compiled(true);
     feedback_vector->SetOptimizedCode(isolate, code);
   }
 };

@@ -538,6 +538,8 @@ class SharedFunctionInfo
   CachedTieringDecision cached_tiering_decision();
   void set_cached_tiering_decision(CachedTieringDecision decision);
 
+  DECL_BOOLEAN_ACCESSORS(non_function_context_specializing_compiled)
+
   // Is this function a top-level function (scripts, evals).
   DECL_BOOLEAN_ACCESSORS(is_toplevel)
 
