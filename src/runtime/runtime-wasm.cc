@@ -395,6 +395,7 @@ RUNTIME_FUNCTION(Runtime_WasmCompileLazy) {
   Tagged<WasmTrustedInstanceData> trusted_instance_data =
       WasmTrustedInstanceData::cast(args[0]);
   int func_index = args.smi_value_at(1);
+  std::cerr << "WasmCompileLazy function " << func_index << '\n';
 
   TRACE_EVENT1("v8.wasm", "wasm.CompileLazy", "func_index", func_index);
   DisallowHeapAllocation no_gc;
