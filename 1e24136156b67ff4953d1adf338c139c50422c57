@@ -77,6 +77,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e2abdd5_95c663d8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2620,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-19T12:39:40Z",
+      "side": 1,
+      "message": "ah wait, the catch would clear the rethrow if you did that. In which case... I guess this is fine? It\u0027s not great that this has an undefined value on fallthrough, but maybe it\u0027s ok. Do please rename it to body_continuation_result or similar, to distinguish from e.g. eval-like synthetic result.\n\nAlternatively, a `BuildTryFinally` overload that has an \"on exception\" callback which is called just before `RecordHandlerReThrowPath`, and then do the thing I mentioned with a separate register.\n\nOr even more alternatively, if you want to get super custom, use the `TryFinallyBuilder` directly instead of this helper.",
+      "parentUuid": "f8fb1d6d_b90d8d95",
+      "range": {
+        "startLine": 2620,
+        "startChar": 44,
+        "endLine": 2620,
+        "endChar": 64
+      },
+      "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8379551b_cb13d9ef",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-19T12:39:40Z",
+      "side": 1,
+      "message": "you could do this checking in Runtime_DisposeDisposableStack, if you pass in the continuation token.",
+      "range": {
+        "startLine": 2621,
+        "startChar": 9,
+        "endLine": 2637,
+        "endChar": 39
+      },
+      "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b51433d_42e7af70",
         "filename": "src/objects/js-disposable-stack-inl.h",
         "patchSetId": 17
@@ -105,6 +152,47 @@
       "writtenOn": "2024-04-19T12:14:32Z",
       "side": 1,
       "message": "We shouldn\u0027t have to rethrow if the error is unmodified. It shouldn\u0027t be observable?",
+      "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b84d6bf_56d9bce1",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-19T12:39:40Z",
+      "side": 1,
+      "message": "Alternatively, keep the rethrow here and remove rethrow handling from the bytecode.",
+      "parentUuid": "a36faba1_24341b39",
+      "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fbaf986_b975e6dc",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-19T12:39:40Z",
+      "side": 1,
+      "message": "what if you `throw \"\"`?",
+      "range": {
+        "startLine": 274,
+        "startChar": 9,
+        "endLine": 274,
+        "endChar": 17
+      },
       "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
