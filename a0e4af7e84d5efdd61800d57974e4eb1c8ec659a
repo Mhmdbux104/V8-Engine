@@ -69,6 +69,24 @@
       "parentUuid": "b3df3331_c24d57a4",
       "revId": "a0e4af7e84d5efdd61800d57974e4eb1c8ec659a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf84ac6d_cfc7224f",
+        "filename": "src/sandbox/external-buffer-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-19T12:32:03Z",
+      "side": 1,
+      "message": "Cool, thanks for checking! I guess it\u0027d be easy enough to introduce the method again should we realize that we actually need it. And then we can double check that this use is actually fine and not racy and add appropriate comments? I\u0027m fine either way though!",
+      "parentUuid": "42fb76c7_6416ea58",
+      "revId": "a0e4af7e84d5efdd61800d57974e4eb1c8ec659a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
