@@ -256,6 +256,11 @@ RUNTIME_FUNCTION(Runtime_AddDisposableValue) {
       Object::GetProperty(isolate, value,
                           isolate->factory()->dispose_symbol()));
 
+  if (!IsJSFunction(*dispose_method)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kNotCallable,
+                              isolate->factory()->dispose_symbol()));
+  }
   JSDisposableStack::Add(isolate, stack, value, dispose_method);
 
   return *value;
@@ -263,11 +268,17 @@ RUNTIME_FUNCTION(Runtime_AddDisposableValue) {
 
 RUNTIME_FUNCTION(Runtime_DisposeDisposableStack) {
   HandleScope scope(isolate);
-  DCHECK_EQ(1, args.length());
+  DCHECK_EQ(2, args.length());
 
   Handle<JSDisposableStack> disposable_stack = args.at<JSDisposableStack>(0);
+  Handle<JSObject> disposable_stack_error = args.at<JSObject>(1);
 
-  return JSDisposableStack::DisposeResources(isolate, disposable_stack);
+  MAYBE_RETURN(JSDisposableStack::DisposeResources(
+                   isolate, disposable_stack,
+                   IsHole(*disposable_stack_error) ? MaybeHandle<Object>()
+                                                   : disposable_stack_error),
+               ReadOnlyRoots(isolate).exception());
+  return ReadOnlyRoots(isolate).undefined_value();
 }
 
 namespace {

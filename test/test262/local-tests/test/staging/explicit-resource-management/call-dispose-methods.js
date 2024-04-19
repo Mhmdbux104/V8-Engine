@@ -188,4 +188,5 @@ function TestUsingWithoutDisposeMethod() {
     values.push(43);
   }
 }
-assert.throws(TypeError, TestUsingWithoutDisposeMethod, 'No dispose method');
+assert.throws(
+    TypeError, () => TestUsingWithoutDisposeMethod(), 'No dispose method');
