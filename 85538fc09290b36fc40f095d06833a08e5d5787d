@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68312a8c_6b515c7a",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-19T13:08:39Z",
+      "side": 1,
+      "message": "It is always valid to mark the slot: worst case, the promoted object dies on next GC but its external pointer survives to the following one.\n\nI did it like this because at the time I wasn\u0027t sure how to query the mark state on the object.  I\u0027ll take another look though to see if I can be more precise.",
+      "parentUuid": "4b2b1bbe_76b67e50",
+      "range": {
+        "startLine": 90,
+        "startChar": 56,
+        "endLine": 90,
+        "endChar": 64
+      },
+      "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60976181_30cbd6bc",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 30
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a23ccc91_09029198",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-19T13:08:39Z",
+      "side": 1,
+      "message": "Not sure I understand \"left behind\".  EPT entries can get evacuated via promotion or in-space compaction.  In either case the source EPT is zapped, and the pointer copied to the destination EPT.\n\nHere we have SweepAndCompact, which may compact but will not evacuate.  I don\u0027t think compaction is a relevant to your question though.\n\nThis code block wasn\u0027t needed before, because sweeping would always clear the mark bit, because you would only sweep the EPT after a major GC.  However sweeping after a scavenge can mean that you might need to preserve mark bits, because they were set by a concurrent major mark.",
+      "parentUuid": "60976181_30cbd6bc",
+      "range": {
+        "startLine": 461,
+        "startChar": 12,
+        "endLine": 461,
+        "endChar": 23
+      },
+      "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ec33045_853f1696",
         "filename": "src/objects/map.cc",
         "patchSetId": 30
@@ -94,6 +142,30 @@
       "writtenOn": "2024-04-19T12:52:04Z",
       "side": 1,
       "message": "Can you split this off?",
+      "range": {
+        "startLine": 346,
+        "startChar": 9,
+        "endLine": 346,
+        "endChar": 21
+      },
+      "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6f6ead_6bff1a55",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-19T13:08:39Z",
+      "side": 1,
+      "message": "Sure, will do.",
+      "parentUuid": "0ec33045_853f1696",
       "range": {
         "startLine": 346,
         "startChar": 9,
