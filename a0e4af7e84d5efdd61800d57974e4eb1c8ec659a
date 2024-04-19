@@ -87,6 +87,24 @@
       "parentUuid": "42fb76c7_6416ea58",
       "revId": "a0e4af7e84d5efdd61800d57974e4eb1c8ec659a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729277b0_4e332b0f",
+        "filename": "src/sandbox/external-buffer-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-19T12:35:44Z",
+      "side": 1,
+      "message": "Yup that sounds better, will update the CL to remove it for now.",
+      "parentUuid": "cf84ac6d_cfc7224f",
+      "revId": "a0e4af7e84d5efdd61800d57974e4eb1c8ec659a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
