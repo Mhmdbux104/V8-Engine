@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91462688_20b43613",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-19T00:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e26ff357_81f017dc",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd8d023e_6cd9c006",
@@ -558,6 +576,24 @@
       "side": 1,
       "message": "What would be more robust is to stash the `new Test262Error(...)` values you create in the `[Symbol.dispose]()` methods above somewhere, like\n\n```\nlet firstDisposeError \u003d new Test262Error(...);\nfunction Test() {\n  {\n    using x \u003d { ...\n      [Symbol.dispose]() { throw firstDisposeError; }\n    }\n  }\n}\n```\n\nThen you can use `assert.sameValue` to check if the right object is on `.suppressed` and `.error`.",
       "parentUuid": "5c00fe6b_2ea48481",
+      "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a680a6af_24f70a35",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/exception-handling.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-19T00:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d8f678d_92ab6b1b",
       "revId": "051d6e31f266bfd3ef15e72388b130aadc0adba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
