@@ -56,7 +56,15 @@ enum class DeoptimizationLiteralKind {
   kNumber,
   kSignedBigInt64,
   kUnsignedBigInt64,
-  kInvalid
+  kInvalid,
+
+  // These kinds are used by wasm only (as unoptimized JS doesn't have these
+  // types).
+  kWasmInt32,
+  kWasmFloat,
+  // kWasmS128, // TODO: This requires more space.
+  kWasmDouble = kNumber,
+  kWasmInt64 = kSignedBigInt64,
 };
 
 // A non-null Handle<Object>, a double, an int64_t, or a uint64_t.
@@ -68,14 +76,18 @@ class DeoptimizationLiteral {
       : kind_(DeoptimizationLiteralKind::kObject), object_(object) {
     CHECK(!object_.is_null());
   }
+  explicit DeoptimizationLiteral(float number)
+      : kind_(DeoptimizationLiteralKind::kWasmFloat), float_(number) {}
   explicit DeoptimizationLiteral(double number)
       : kind_(DeoptimizationLiteralKind::kNumber), number_(number) {}
   explicit DeoptimizationLiteral(int64_t signed_bigint64)
       : kind_(DeoptimizationLiteralKind::kSignedBigInt64),
-        signed_bigint64_(signed_bigint64) {}
+        int64_(signed_bigint64) {}
   explicit DeoptimizationLiteral(uint64_t unsigned_bigint64)
       : kind_(DeoptimizationLiteralKind::kUnsignedBigInt64),
-        unsigned_bigint64_(unsigned_bigint64) {}
+        uint64_(unsigned_bigint64) {}
+  explicit DeoptimizationLiteral(int32_t int32)
+      : kind_(DeoptimizationLiteralKind::kWasmInt32), int64_(int32) {}
 
   Handle<Object> object() const { return object_; }
 
@@ -89,17 +101,40 @@ class DeoptimizationLiteral {
       case DeoptimizationLiteralKind::kNumber:
         return base::bit_cast<uint64_t>(number_) ==
                base::bit_cast<uint64_t>(other.number_);
+      case DeoptimizationLiteralKind::kWasmInt32:
       case DeoptimizationLiteralKind::kSignedBigInt64:
-        return signed_bigint64_ == other.signed_bigint64_;
+        return int64_ == other.int64_;
       case DeoptimizationLiteralKind::kUnsignedBigInt64:
-        return unsigned_bigint64_ == other.unsigned_bigint64_;
+        return uint64_ == other.uint64_;
       case DeoptimizationLiteralKind::kInvalid:
         return true;
+      case DeoptimizationLiteralKind::kWasmFloat:
+        return base::bit_cast<uint32_t>(float_) ==
+               base::bit_cast<uint32_t>(other.float_);
     }
     UNREACHABLE();
   }
 
   Handle<Object> Reify(Isolate* isolate) const;
+
+#if V8_ENABLE_WEBASSEMBLY
+  double GetDouble() const {
+    DCHECK_EQ(kind_, DeoptimizationLiteralKind::kWasmDouble);
+    return number_;
+  }
+  float GetFloat() const {
+    DCHECK_EQ(kind_, DeoptimizationLiteralKind::kWasmFloat);
+    return float_;
+  }
+  int64_t GetInt64() const {
+    DCHECK_EQ(kind_, DeoptimizationLiteralKind::kWasmInt64);
+    return int64_;
+  }
+  int32_t GetInt32() const {
+    DCHECK_EQ(kind_, DeoptimizationLiteralKind::kWasmInt32);
+    return static_cast<int32_t>(int64_);
+  }
+#endif
 
   void Validate() const {
     CHECK_NE(kind_, DeoptimizationLiteralKind::kInvalid);
@@ -116,8 +151,9 @@ class DeoptimizationLiteral {
   union {
     Handle<Object> object_;
     double number_;
-    int64_t signed_bigint64_;
-    uint64_t unsigned_bigint64_;
+    float float_;
+    int64_t int64_;
+    uint64_t uint64_;
   };
 };
 
