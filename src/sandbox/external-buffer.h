@@ -17,7 +17,8 @@ class ExternalBufferMember {
  public:
   ExternalBufferMember() = default;
 
-  void Init(IsolateForSandbox isolate, std::pair<Address, size_t> value);
+  void Init(Address host_address, IsolateForSandbox isolate,
+            std::pair<Address, size_t> value);
 
   inline std::pair<Address, size_t> load(const IsolateForSandbox isolate) const;
   inline void store(IsolateForSandbox isolate,
@@ -32,7 +33,8 @@ class ExternalBufferMember {
 // Creates and initializes an entry in the external buffer table and writes the
 // handle for that entry to the field.
 template <ExternalPointerTag tag>
-V8_INLINE void InitExternalBufferField(Address field_address,
+V8_INLINE void InitExternalBufferField(Address host_address,
+                                       Address field_address,
                                        IsolateForSandbox isolate,
                                        std::pair<Address, size_t> value);
 
