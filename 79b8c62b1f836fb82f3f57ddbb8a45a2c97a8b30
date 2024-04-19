@@ -16,6 +16,40 @@
       "message": "Hi @saelo@chromium.org this now ready for some initial review. Some high level info,\n\n* Rewires all cached external string resource data and length access from the buffer table. There might be callsites I have missed, let me know.\n\n* In the compiler, I didn\u0027t create a separate method for buffer table access but instead reused the external pointer functions to reduce the overall change. It does look ugly now with a bunch of IsExternalBufferTag if-else. But I plan to follow this with introducing ExternalBufferTag which can make the implementation cleaner. I will create the ExternalBufferTag in a separate CL and adopt it here.\n\n* Also in the compiler, I avoided introducing a separate compiler type for buffer table data (Type::ExternalBuffer()), feels like that would just increase code complexity. Is choosing the table based on tag insecure ?\n\n* Didn\u0027t add any tests, let me know if we should test something.\n\nUnrelated beginner gerrit question, I isolated the compiler changes to a separate commit for easier review but when uploading looks like all commits in the branch are in the same patchset. Is there any step I should try to make review easier ?",
       "revId": "79b8c62b1f836fb82f3f57ddbb8a45a2c97a8b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2a9829_8806732e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-19T08:55:07Z",
+      "side": 1,
+      "message": "Really cool! \\o/\n\nI think it could make sense to factor out the changes in src/sandbox into one CL (since they mostly seem to remove comments and include the `Address host_address` that we now use in `ExternalPointerTable`) and the changes in src/objects/slots* into another CL as they just introduce the new slot type. Then this CL is really just about making ExternalStrings use the ExternalBufferTable. WDYT?",
+      "revId": "79b8c62b1f836fb82f3f57ddbb8a45a2c97a8b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "760c5664_caf60a3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-19T08:55:07Z",
+      "side": 1,
+      "message": "Really cool! \\o\nI think it could make sense to factor out the changes in src/sandbox into one CL (since they mostly seem to",
+      "revId": "79b8c62b1f836fb82f3f57ddbb8a45a2c97a8b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
