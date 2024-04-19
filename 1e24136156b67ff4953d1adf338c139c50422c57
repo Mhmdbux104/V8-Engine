@@ -54,6 +54,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8fb1d6d_b90d8d95",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2620,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-19T12:19:29Z",
+      "side": 1,
+      "message": "this isn\u0027t very clean -- I\u0027d prefer a new `BuildTryCatchFinally` helper which saves the exception value into a register that is initialized with the hole.",
+      "range": {
+        "startLine": 2620,
+        "startChar": 44,
+        "endLine": 2620,
+        "endChar": 64
+      },
+      "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b51433d_42e7af70",
         "filename": "src/objects/js-disposable-stack-inl.h",
         "patchSetId": 17
