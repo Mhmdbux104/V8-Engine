@@ -201,22 +201,42 @@ Node* WasmGraphAssembler::InitializeImmutableInObject(ObjectAccess access,
 Node* WasmGraphAssembler::BuildDecodeSandboxedExternalPointer(
     Node* handle, ExternalPointerTag tag, Node* isolate_root) {
 #if V8_ENABLE_SANDBOX
-  Node* index = Word32Shr(handle, Int32Constant(kExternalPointerIndexShift));
-  Node* offset = ChangeUint32ToUint64(
-      Word32Shl(index, Int32Constant(kExternalPointerTableEntrySizeLog2)));
-  Node* table;
-  if (IsSharedExternalPointerType(tag)) {
-    Node* table_address =
-        Load(MachineType::Pointer(), isolate_root,
-             IsolateData::shared_external_pointer_table_offset());
-    table = Load(MachineType::Pointer(), table_address,
-                 Internals::kExternalPointerTableBasePointerOffset);
+  Node* decoded_ptr;
+  if (IsExternalBufferTag(tag)) {
+    Node* index = Word32Shr(handle, Int32Constant(kExternalBufferHandleShift));
+    Node* offset = ChangeUint32ToUint64(
+        Word32Shl(index, Int32Constant(kExternalBufferTableEntrySizeLog2)));
+    Node* table;
+    if (IsSharedExternalPointerType(tag)) {
+      Node* table_address =
+          Load(MachineType::Pointer(), isolate_root,
+               IsolateData::shared_external_buffer_table_offset());
+      table = Load(MachineType::Pointer(), table_address,
+                   Internals::kExternalBufferTableBasePointerOffset);
+    } else {
+      table = Load(MachineType::Pointer(), isolate_root,
+                   IsolateData::external_buffer_table_offset() +
+                       Internals::kExternalBufferTableBasePointerOffset);
+    }
+    decoded_ptr = Load(MachineType::Pointer(), table, offset);
   } else {
-    table = Load(MachineType::Pointer(), isolate_root,
-                 IsolateData::external_pointer_table_offset() +
-                     Internals::kExternalPointerTableBasePointerOffset);
+    Node* index = Word32Shr(handle, Int32Constant(kExternalPointerIndexShift));
+    Node* offset = ChangeUint32ToUint64(
+        Word32Shl(index, Int32Constant(kExternalPointerTableEntrySizeLog2)));
+    Node* table;
+    if (IsSharedExternalPointerType(tag)) {
+      Node* table_address =
+          Load(MachineType::Pointer(), isolate_root,
+               IsolateData::shared_external_pointer_table_offset());
+      table = Load(MachineType::Pointer(), table_address,
+                   Internals::kExternalPointerTableBasePointerOffset);
+    } else {
+      table = Load(MachineType::Pointer(), isolate_root,
+                   IsolateData::external_pointer_table_offset() +
+                       Internals::kExternalPointerTableBasePointerOffset);
+    }
+    decoded_ptr = Load(MachineType::Pointer(), table, offset);
   }
-  Node* decoded_ptr = Load(MachineType::Pointer(), table, offset);
   return WordAnd(decoded_ptr, IntPtrConstant(~tag));
 #else
   UNREACHABLE();

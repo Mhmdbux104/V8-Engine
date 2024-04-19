@@ -92,12 +92,15 @@ class StatsCounter;
   EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_SANDBOX(V)
 
 #ifdef V8_ENABLE_SANDBOX
-#define EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_SANDBOX(V)         \
-  V(external_pointer_table_address,                             \
-    "Isolate::external_pointer_table_address()")                \
-  V(shared_external_pointer_table_address_address,              \
-    "Isolate::shared_external_pointer_table_address_address()") \
-  V(trusted_pointer_table_base_address,                         \
+#define EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_SANDBOX(V)                        \
+  V(external_pointer_table_address,                                            \
+    "Isolate::external_pointer_table_address()")                               \
+  V(shared_external_pointer_table_address_address,                             \
+    "Isolate::shared_external_pointer_table_address_address()")                \
+  V(external_buffer_table_address, "Isolate::external_buffer_table_address()") \
+  V(shared_external_buffer_table_address_address,                              \
+    "Isolate::shared_external_buffer_table_address_address()")                 \
+  V(trusted_pointer_table_base_address,                                        \
     "Isolate::trusted_pointer_table_base_address()")
 #else
 #define EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_SANDBOX(V)
@@ -232,6 +235,7 @@ class StatsCounter;
   V(string_write_to_flat_two_byte, "string_write_to_flat_two_byte")            \
   V(external_one_byte_string_get_chars, "external_one_byte_string_get_chars")  \
   V(external_two_byte_string_get_chars, "external_two_byte_string_get_chars")  \
+  V(is_external_string, "is_external_string")                                  \
   V(smi_lexicographic_compare_function, "smi_lexicographic_compare_function")  \
   V(string_to_array_index_function, "String::ToArrayIndex")                    \
   V(array_indexof_includes_smi_or_object,                                      \

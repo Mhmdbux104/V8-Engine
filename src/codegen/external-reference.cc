@@ -265,6 +265,18 @@ ExternalReference::shared_external_pointer_table_address_address(
       isolate->shared_external_pointer_table_address_address());
 }
 
+ExternalReference ExternalReference::external_buffer_table_address(
+    Isolate* isolate) {
+  return ExternalReference(isolate->external_buffer_table_address());
+}
+
+ExternalReference
+ExternalReference::shared_external_buffer_table_address_address(
+    Isolate* isolate) {
+  return ExternalReference(
+      isolate->shared_external_buffer_table_address_address());
+}
+
 ExternalReference ExternalReference::trusted_pointer_table_base_address(
     Isolate* isolate) {
   // TODO(saelo): maybe the external pointer table external references should
@@ -1146,6 +1158,11 @@ const uint16_t* ExternalTwoByteStringGetChars(Address string) {
   return ExternalTwoByteString::cast(Tagged<Object>(string))->GetChars();
 }
 
+bool IsExternalStringFromAddress(Address string) {
+  return IsExternalOneByteString(Tagged<Object>(string)) ||
+         IsExternalTwoByteString(Tagged<Object>(string));
+}
+
 }  // namespace
 
 FUNCTION_REFERENCE(string_write_to_flat_one_byte, StringWriteToFlatOneByte)
@@ -1155,6 +1172,7 @@ FUNCTION_REFERENCE(external_one_byte_string_get_chars,
                    ExternalOneByteStringGetChars)
 FUNCTION_REFERENCE(external_two_byte_string_get_chars,
                    ExternalTwoByteStringGetChars)
+FUNCTION_REFERENCE(is_external_string, IsExternalStringFromAddress)
 
 // See:
 // https://lemire.me/blog/2021/06/03/computing-the-number-of-digits-of-an-integer-even-faster/
