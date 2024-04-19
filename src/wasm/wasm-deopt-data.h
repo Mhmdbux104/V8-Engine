@@ -10,6 +10,7 @@
 
 #include "src/base/memory.h"
 #include "src/utils/utils.h"
+#include "src/wasm/baseline/liftoff-varstate.h"
 #include "src/zone/zone-containers.h"
 
 namespace v8::internal::compiler {
@@ -90,6 +91,21 @@ class WasmDeoptDataProcessor {
       base::Vector<const uint8_t> translation_array,
       base::Vector<wasm::WasmDeoptEntry> deopt_entries,
       const ZoneDeque<compiler::DeoptimizationLiteral>& deopt_literals);
+};
+
+struct LiftoffFrameDescription {
+  uint32_t wire_bytes_offset = 0;
+  uint32_t pc_offset = 0;
+  std::vector<LiftoffVarState> var_state = {};
+  Register trusted_instance = no_reg;
+  // TODO: This depends on the assembler and should be
+  // liftoff::kFeedbackVectorOffset.
+  uint32_t feedback_vector_offset = 24;
+};
+
+struct LiftoffFrameDescriptionsForDeopt {
+  std::vector<LiftoffFrameDescription> descriptions;
+  int total_frame_size = 0;
 };
 
 }  // namespace v8::internal::wasm
