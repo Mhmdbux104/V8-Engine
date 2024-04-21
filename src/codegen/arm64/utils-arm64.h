@@ -17,6 +17,9 @@ namespace internal {
 static_assert((static_cast<int32_t>(-1) >> 1) == -1);
 static_assert((static_cast<uint32_t>(-1) >> 1) == 0x7FFFFFFF);
 
+uint32_t float16_sign(_Float16 val);
+uint32_t float16_exp(_Float16 val);
+uint32_t float16_mantissa(_Float16 val);
 uint32_t float_sign(float val);
 uint32_t float_exp(float val);
 uint32_t float_mantissa(float val);
@@ -100,6 +103,10 @@ inline bool IsSignallingNaN(float16 num) {
   return (float16classify(num) == FP_NAN) && ((num & kFP16QuietNaNMask) == 0);
 }
 
+inline bool IsSignallingNaN(_Float16 num) {
+  return IsSignallingNaN(static_cast<float16>(num));
+}
+
 template <typename T>
 inline bool IsQuietNaN(T num) {
   return std::isnan(num) && !IsSignallingNaN(num);
@@ -117,6 +124,12 @@ inline float ToQuietNaN(float num) {
                                static_cast<uint32_t>(kSQuietNanMask));
 }
 
+inline float ToQuietNaN(_Float16 num) {
+  DCHECK(std::isnan(num));
+  return base::bit_cast<_Float16>(static_cast<uint16_t>(
+      base::bit_cast<uint16_t>(num) | static_cast<uint16_t>(kHQuietNanMask)));
+}
+
 // Fused multiply-add.
 inline double FusedMultiplyAdd(double op1, double op2, double a) {
   return fma(op1, op2, a);
@@ -124,6 +137,12 @@ inline double FusedMultiplyAdd(double op1, double op2, double a) {
 
 inline float FusedMultiplyAdd(float op1, float op2, float a) {
   return fmaf(op1, op2, a);
+}
+
+inline _Float16 FusedMultiplyAdd(_Float16 op1, _Float16 op2, _Float16 a) {
+  return static_cast<_Float16>(fmaf(static_cast<_Float16>(op1),
+                                    static_cast<_Float16>(op2),
+                                    static_cast<_Float16>(a)));
 }
 
 }  // namespace internal

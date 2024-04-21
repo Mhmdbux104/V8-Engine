@@ -12,6 +12,21 @@ namespace internal {
 
 #define __ assm->
 
+uint32_t float16_sign(_Float16 val) {
+  uint32_t bits = base::bit_cast<uint16_t>(val);
+  return unsigned_bitextract_32(15, 15, bits);
+}
+
+uint32_t float16_exp(_Float16 val) {
+  uint32_t bits = base::bit_cast<uint16_t>(val);
+  return unsigned_bitextract_32(14, 10, bits);
+}
+
+uint32_t float16_mantissa(_Float16 val) {
+  uint32_t bits = base::bit_cast<uint16_t>(val);
+  return unsigned_bitextract_32(9, 0, bits);
+}
+
 uint32_t float_sign(float val) {
   uint32_t bits = base::bit_cast<uint32_t>(val);
   return unsigned_bitextract_32(31, 31, bits);

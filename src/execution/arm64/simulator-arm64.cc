@@ -4815,6 +4815,95 @@ void Simulator::VisitNEON3Same(Instruction* instr) {
   }
 }
 
+void Simulator::VisitNEON3SameHP(Instruction* instr) {
+  NEONFormatDecoder nfd(instr);
+  SimVRegister& rd = vreg(instr->Rd());
+  SimVRegister& rn = vreg(instr->Rn());
+  SimVRegister& rm = vreg(instr->Rm());
+
+  if (instr->Mask(NEON3SameHPFixed) == NEON3SameHPFixed) {
+    VectorFormat vf = nfd.GetVectorFormat(nfd.FPHPFormatMap());
+    switch (instr->Mask(NEON3SameHPFixed)) {
+      case NEON_FADDH:
+        fadd(vf, rd, rn, rm);
+        break;
+      case NEON_FSUBH:
+        fsub(vf, rd, rn, rm);
+        break;
+      case NEON_FMULH:
+        fmul(vf, rd, rn, rm);
+        break;
+      case NEON_FDIVH:
+        fdiv(vf, rd, rn, rm);
+        break;
+      case NEON_FMAXH:
+        fmax(vf, rd, rn, rm);
+        break;
+      case NEON_FMINH:
+        fmin(vf, rd, rn, rm);
+        break;
+      case NEON_FMAXNMH:
+        fmaxnm(vf, rd, rn, rm);
+        break;
+      case NEON_FMINNMH:
+        fminnm(vf, rd, rn, rm);
+        break;
+      case NEON_FMLAH:
+        fmla(vf, rd, rn, rm);
+        break;
+      case NEON_FMLSH:
+        fmls(vf, rd, rn, rm);
+        break;
+      case NEON_FMULXH:
+        fmulx(vf, rd, rn, rm);
+        break;
+      case NEON_FACGEH:
+        fabscmp(vf, rd, rn, rm, ge);
+        break;
+      case NEON_FACGTH:
+        fabscmp(vf, rd, rn, rm, gt);
+        break;
+      case NEON_FCMEQH:
+        fcmp(vf, rd, rn, rm, eq);
+        break;
+      case NEON_FCMGEH:
+        fcmp(vf, rd, rn, rm, ge);
+        break;
+      case NEON_FCMGTH:
+        fcmp(vf, rd, rn, rm, gt);
+        break;
+      case NEON_FRECPSH:
+        frecps(vf, rd, rn, rm);
+        break;
+      case NEON_FRSQRTSH:
+        frsqrts(vf, rd, rn, rm);
+        break;
+      case NEON_FABDH:
+        fabd(vf, rd, rn, rm);
+        break;
+      case NEON_FADDPH:
+        faddp(vf, rd, rn, rm);
+        break;
+      case NEON_FMAXPH:
+        fmaxp(vf, rd, rn, rm);
+        break;
+      case NEON_FMAXNMPH:
+        fmaxnmp(vf, rd, rn, rm);
+        break;
+      case NEON_FMINPH:
+        fminp(vf, rd, rn, rm);
+        break;
+      case NEON_FMINNMPH:
+        fminnmp(vf, rd, rn, rm);
+        break;
+      default:
+        UNIMPLEMENTED();
+    }
+  } else {
+    UNIMPLEMENTED();
+  }
+}
+
 void Simulator::VisitNEON3Different(Instruction* instr) {
   NEONFormatDecoder nfd(instr);
   VectorFormat vf = nfd.GetVectorFormat();
