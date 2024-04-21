@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1422ba90_0028ab31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3401386
+      },
+      "writtenOn": "2024-04-21T01:19:39Z",
+      "side": 1,
+      "message": "This breaks tools/gen-keywords-gen-h.py, which needs the `single_wordlist_entry` regex on line 128 changed from `Token::[A-Z_]+` to `Token::[A-Za-z_]+`\n\n(I have no desire to go through whatever contributor process V8 needs, but it was a confusing bug to track down, so hopefully someone on your side can address this)",
+      "revId": "0a12b33e3feb914a052be97578201856c8743b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
