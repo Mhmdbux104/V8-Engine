@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "487d6fe5_21974a83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-22T10:47:04Z",
+      "side": 1,
+      "message": "PTAL 😊",
+      "revId": "edec3849aa301d4f69830cd0af5f9447057025ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9cf94d9_eab2bb72",
+        "filename": "src/compiler/turboshaft/copying-phase.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-22T10:47:04Z",
+      "side": 1,
+      "message": "I guess, it\u0027s fair to assume that lowering doesn\u0027t change the type? 😊 (I don\u0027t really want to wrap every `MapToNewGraph` with a cast to the input type as that also bypasses the whole concept.)",
+      "revId": "edec3849aa301d4f69830cd0af5f9447057025ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
