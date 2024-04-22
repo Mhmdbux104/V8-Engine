@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aaea687_87fc5d8b",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-22T14:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fa43c14_c1b535df",
+      "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b2b1bbe_76b67e50",
@@ -113,6 +131,30 @@
       "side": 1,
       "message": "I had the same question in my unpublished comment. I believe in the scavenger we usually copy the marking bit for regular objects (see [0]). I think it would be nice if we would have the same behavior both for regular objects and EPT entries (if possible obviously otherwise a comment would be good).\n\n0: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/incremental-marking-inl.h;l\u003d18;drc\u003d42debe0b0e6bf90175dd0d121eb0e7dc11a6d29c",
       "parentUuid": "68312a8c_6b515c7a",
+      "range": {
+        "startLine": 90,
+        "startChar": 56,
+        "endLine": 90,
+        "endChar": 64
+      },
+      "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f6ccee_1712bfad",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-22T14:03:56Z",
+      "side": 1,
+      "message": "Addressed.  PTAL to see if it works for you.",
+      "parentUuid": "480c467a_431532fe",
       "range": {
         "startLine": 90,
         "startChar": 56,
@@ -241,6 +283,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "657babd3_65852b67",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-22T14:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd6f6ead_6bff1a55",
+      "range": {
+        "startLine": 346,
+        "startChar": 9,
+        "endLine": 346,
+        "endChar": 21
+      },
+      "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9ab2ff3_9560435b",
@@ -254,6 +320,24 @@
       "writtenOn": "2024-04-22T06:16:48Z",
       "side": 1,
       "message": "Nit: else if?",
+      "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8afe30c_ddcd5413",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-22T14:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9ab2ff3_9560435b",
       "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

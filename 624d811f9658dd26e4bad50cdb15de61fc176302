@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07aa1f94_c8458564",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-22T14:03:56Z",
+      "side": 1,
+      "message": "Nice read -- I hadn\u0027t realized that we didn\u0027t actually start compacting during a scavenge.  I think as you say the first scavenge during an incremental mark would indeed finish the compaction, and no other young compaction would occur until after the next major GC.\n\nI think this behavior is probably fine.  Cc @saelo@chromium.org who might have opinions here.",
+      "parentUuid": "fd9e3490_c666b1bf",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d14840fa_da1e8118",
         "filename": "src/sandbox/compactible-external-entity-table.h",
         "patchSetId": 31
@@ -72,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82771e29_b6b1ee0b",
+        "filename": "src/sandbox/compactible-external-entity-table.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-22T14:03:56Z",
+      "side": 1,
+      "message": "Humm, there are a few of these and some are there already; would it be OK to address them all in one followup?",
+      "parentUuid": "d14840fa_da1e8118",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b1edc5b_53e72c1c",
         "filename": "src/sandbox/external-pointer-table-inl.h",
         "patchSetId": 31
@@ -83,6 +119,24 @@
       "writtenOn": "2024-04-19T14:01:33Z",
       "side": 1,
       "message": "Nit: maybe add a short comment here why zapping is necessary (and maybe also briefly explain the DCHECK following it, I guess just to make sure the old entry will be freed during the next gc?).",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59afacf0_55e6eb3a",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-22T14:03:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b1edc5b_53e72c1c",
       "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
