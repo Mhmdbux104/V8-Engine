@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d3db04_b2350a6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 32
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-22T14:43:31Z",
+      "side": 1,
+      "message": "Nit: You may want to link your design doc here?",
+      "revId": "0b8f0378803a2bdeba03839fbc0341fa936ad18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

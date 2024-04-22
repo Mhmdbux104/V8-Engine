@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5360c10c_30aa9aa5",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-22T14:43:31Z",
+      "side": 1,
+      "message": "IMHO not compacting during minor GCs is fine, sweeping alone should already fix our issue with running out of EPT entries, right? But finishing compaction at the first scavenge during incremental marking feels a bit surprising/by accident. That\u0027s why I was asking whether we could just not do anything here when marking. This would mirror MinorMS behavior a bit better and may allow us to get rid of the SweepMarkMode.\n\nIf we never compact here (outside of incremental marking) invoking `SweepAndCompact` is a bit misleading because when skimming through the code I would expect compaction to happen. Wdyt about adding a `Sweep()` method which we use outside of incremental marking, which CHECKs that compaction isn\u0027t enabled and then just calls `SweepAndCompact`. All the never-compacting call sites would use `Sweep()` instead of `SweepAndCompact`.",
+      "parentUuid": "07aa1f94_c8458564",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d14840fa_da1e8118",
         "filename": "src/sandbox/compactible-external-entity-table.h",
         "patchSetId": 31
