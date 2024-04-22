@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d8a9358_fd7ac662",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-22T08:40:30Z",
+      "side": 1,
+      "message": "Could the guard region around WasmNull be used here?",
+      "parentUuid": "8624351f_650fd0ee",
+      "range": {
+        "startLine": 377,
+        "startChar": 31,
+        "endLine": 377,
+        "endChar": 53
+      },
+      "revId": "7bc049d3eb1f9544b9c5c21d65cab87735b0cc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4ad6cb8_caf97e9c",
         "filename": "src/trap-handler/handler-inside-posix.cc",
         "patchSetId": 1
