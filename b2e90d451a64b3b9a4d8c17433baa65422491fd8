@@ -120,6 +120,23 @@
       "message": "Hi Igor,\n\nAccording to comment in the issue, this back merge has been approved, could you help to review and land it? Thanks!",
       "revId": "b2e90d451a64b3b9a4d8c17433baa65422491fd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1986db84_f39ea513",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-22T08:59:52Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b2e90d451a64b3b9a4d8c17433baa65422491fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
