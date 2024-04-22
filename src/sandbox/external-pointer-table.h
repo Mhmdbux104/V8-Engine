@@ -91,9 +91,11 @@ struct ExternalPointerTableEntry {
   // Returns true if this entry contains an evacuation entry.
   inline bool HasEvacuationEntry() const;
 
-  // Move the content of this entry into the provided entry.
-  // Used during table compaction. This invalidates the entry.
-  inline void MigrateInto(ExternalPointerTableEntry& other);
+  // Move the content of this entry into the provided entry, possibly clearing
+  // the marking bit. Used during table compaction and during promotion.
+  // Invalidates the source entry.
+  enum class EvacuateMarkMode { kLeaveMark, kLeaveUnmarked, kClearMark };
+  inline void Evacuate(ExternalPointerTableEntry& dest, EvacuateMarkMode mode);
 
   // Mark this entry as alive during table garbage collection.
   inline void Mark();
@@ -251,7 +253,22 @@ static_assert(sizeof(ExternalPointerTableEntry) == 8);
  *    marking bit using an atomic CAS operation.
  *  - When marking is finished, SweepAndCompact() iterates over a Space once
  *    while the mutator is stopped and builds a freelist from all dead entries
- *    while also removing the marking bit from any live entry.
+ *    while also possibly clearing the marking bit from any live entry.
+ *
+ * Generational collection for tables:
+ * -----------------------------------
+ * Young-generation objects with external pointer slots allocate their
+ * ExternalPointerTable entries in a spatially partitioned young external
+ * pointer space.  There are two different mechanisms:
+ *  - When using the semi-space nursery, promoting an object evacuates its EPT
+ *    entries to the old external pointer space.
+ *  - For the in-place MinorMS nursery, possibly-concurrent marking populates
+ *    the SURVIVOR_TO_EXTERNAL_POINTER remembered sets.  In the pause, promoted
+ *    objects use this remembered set to evacuate their EPT entries to the old
+ *    external pointer space.  Survivors have their EPT entries are left in
+ *    place.
+ * In a full collection, segments from the young EPT space are eagerly promoted
+ * during the pause, leaving the young generation empty.
  *
  * Table compaction:
  * -----------------
@@ -262,6 +279,10 @@ static_assert(sizeof(ExternalPointerTableEntry) == 8);
 class V8_EXPORT_PRIVATE ExternalPointerTable
     : public CompactibleExternalEntityTable<
           ExternalPointerTableEntry, kExternalPointerTableReservationSize> {
+  using Base =
+      CompactibleExternalEntityTable<ExternalPointerTableEntry,
+                                     kExternalPointerTableReservationSize>;
+
 #if defined(LEAK_SANITIZER)
   //  When LSan is active, we use "fat" entries, see above.
   static_assert(kMaxExternalPointers == kMaxCapacity * 2);
@@ -279,9 +300,7 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
 
   // The Spaces used by an ExternalPointerTable also contain the state related
   // to compaction.
-  using CompactibleSpace = CompactibleExternalEntityTable<
-      ExternalPointerTableEntry, kExternalPointerTableReservationSize>::Space;
-  struct Space : public CompactibleSpace {
+  struct Space : public Base::Space {
    public:
     // During table compaction, we may record the addresses of fields
     // containing external pointer handles (if they are evacuation candidates).
@@ -345,13 +364,35 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
   inline void Mark(Space* space, ExternalPointerHandle handle,
                    Address handle_location);
 
+  // Evacuate the specified entry from one space to another, updating the handle
+  // location in place.
+  //
+  // This method is not atomic and can be called only when the mutator is
+  // paused.
+  using EvacuateMarkMode = ExternalPointerTableEntry::EvacuateMarkMode;
+  inline void Evacuate(Space* from_space, Space* to_space,
+                       ExternalPointerHandle handle, Address handle_location,
+                       EvacuateMarkMode mode);
+
   // Frees unmarked entries and finishes space compaction (if running).
   //
   // This method must only be called while mutator threads are stopped as it is
   // not safe to allocate table entries while the table is being swept.
   //
   // Returns the number of live entries after sweeping.
-  uint32_t SweepAndCompact(Space* space, Counters* counters);
+  enum class SweepMarkMode { kLeaveMark, kClearMark };
+  inline uint32_t SweepAndCompact(Space* space, Counters* counters,
+                                  SweepMarkMode mode);
+
+  // Run SweepAndCompact on to_space, but before doing so, evacuate all segments
+  // from from_space, leaving from_space empty with an empty free list.
+  //
+  // This method must only be called while mutator threads are stopped as it is
+  // not safe to allocate table entries while the table is being swept.
+  //
+  // Returns the number of live entries after sweeping.
+  uint32_t EvacuateAndSweepAndCompact(Space* to_space, Space* from_space,
+                                      Counters* counters, SweepMarkMode mode);
 
   // A resource outside of the V8 heap whose lifetime is tied to something
   // inside the V8 heap. This class makes that relationship explicit.
@@ -402,6 +443,7 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
     // Table compaction was aborted because the freelist grew to short.
     kAborted = 2,
   };
+  CompactionResult FinishCompaction(Space* space, Counters* counters);
 };
 
 static_assert(sizeof(ExternalPointerTable) == ExternalPointerTable::kSize);
