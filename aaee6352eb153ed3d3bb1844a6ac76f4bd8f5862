@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "aaee6352eb153ed3d3bb1844a6ac76f4bd8f5862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "231df22b_a09cbc63",
+        "filename": "src/heap/incremental-marking-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-22T06:54:00Z",
+      "side": 1,
+      "message": "Can we have a DCHECK here that black allocation is off?",
+      "revId": "aaee6352eb153ed3d3bb1844a6ac76f4bd8f5862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
