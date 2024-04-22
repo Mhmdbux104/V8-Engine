@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e39785e_7594db9b",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-04-22T11:57:24Z",
+      "side": 1,
+      "message": "Hi all,\n\nI reached out to colleagues about what bit pattern would work here to guarantee faults. However, while there are possibilities, such a fixed bit pattern isn\u0027t something that\u0027s supported in the architecture for software to use, so ideally it would be best not to rely on it.\n\nSo if instead we can redirect the faulting memory access to a guard page, that would be a lot better. Also, as per recent discussion on https://groups.google.com/g/v8-arm-ports/c/oxJyGLfhv2c , we might want to consider not doing a `csel`, and instead branch to a `brk` instruction on failure to guarantee a crash.\n\nNow, if we really have to create a faulting address by adding an offset, you could try and set `bit[55]\u003d1`, which is normally used to disambiguate between userland and kernel addresses. \n\nWhile this should work on linux today to produce faults, and is likely to work for other platforms, it is not an architectural guarantee. It works because linux does not map anything in this range, so another platform could choose to map something and break the faulting behaviour in the future, even if it\u0027s unlikely.\n\nHope this is helpful!",
+      "parentUuid": "3d8a9358_fd7ac662",
+      "range": {
+        "startLine": 377,
+        "startChar": 31,
+        "endLine": 377,
+        "endChar": 53
+      },
+      "revId": "7bc049d3eb1f9544b9c5c21d65cab87735b0cc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4ad6cb8_caf97e9c",
         "filename": "src/trap-handler/handler-inside-posix.cc",
         "patchSetId": 1
