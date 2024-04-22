@@ -2111,7 +2111,7 @@ DEFINE_BOOL(
     merge_background_deserialized_script_with_compilation_cache, true,
     "After deserializing code cache data on a background thread, merge it into "
     "an existing Script if one is found in the Isolate compilation cache")
-DEFINE_BOOL(disable_old_api_accessors, false,
+DEFINE_BOOL(disable_old_api_accessors, true,
             "Disable old-style API accessors whose setters trigger through the "
             "prototype chain")
 DEFINE_BOOL(
