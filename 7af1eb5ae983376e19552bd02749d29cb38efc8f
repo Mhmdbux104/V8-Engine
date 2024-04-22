@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b49854ad_50a7094c",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-22T14:11:16Z",
+      "side": 1,
+      "message": "nit: Remove new line (the blocks above don\u0027t have it), or decide on a style :)",
+      "revId": "7af1eb5ae983376e19552bd02749d29cb38efc8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46983c8b_c414447c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 18318,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-22T14:11:16Z",
+      "side": 1,
+      "message": "Ouch, I see so many loads 😞",
+      "range": {
+        "startLine": 18318,
+        "startChar": 24,
+        "endLine": 18318,
+        "endChar": 34
+      },
+      "revId": "7af1eb5ae983376e19552bd02749d29cb38efc8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88da592f_0552b286",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3329,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-22T14:11:16Z",
+      "side": 1,
+      "message": "How would this work now?",
+      "range": {
+        "startLine": 3329,
+        "startChar": 43,
+        "endLine": 3329,
+        "endChar": 60
+      },
+      "revId": "7af1eb5ae983376e19552bd02749d29cb38efc8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "992eb353_ea3c1a42",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3741,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-22T14:11:16Z",
+      "side": 1,
+      "message": "`...GCInProgress...`",
+      "range": {
+        "startLine": 3741,
+        "startChar": 11,
+        "endLine": 3741,
+        "endChar": 32
+      },
+      "revId": "7af1eb5ae983376e19552bd02749d29cb38efc8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f558ccd_60c284bb",
+        "filename": "src/heap/main-allocator-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-22T14:11:16Z",
+      "side": 1,
+      "message": "I guess this should hold independently?",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "7af1eb5ae983376e19552bd02749d29cb38efc8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

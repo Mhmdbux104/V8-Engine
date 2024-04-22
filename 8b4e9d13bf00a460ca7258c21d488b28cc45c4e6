@@ -243,6 +243,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ddfe42b_f40759b6",
+        "filename": "src/heap/heap-write-barrier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-22T14:11:16Z",
+      "side": 1,
+      "message": "+1. We likely need to optimize this anyways because this just feels to slow overall.",
+      "parentUuid": "c2104a94_c2b958c5",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50e9f8a7_86da87ea",
         "filename": "src/heap/heap.cc",
         "patchSetId": 13
@@ -560,6 +584,30 @@
       "side": 1,
       "message": "I guess it should also work.. Would you mind if this is addressed it in a followup? (added a TODO).",
       "parentUuid": "6985993a_8270d2c1",
+      "range": {
+        "startLine": 491,
+        "startChar": 9,
+        "endLine": 491,
+        "endChar": 28
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aaf4a9a_9d3725d9",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-22T14:11:16Z",
+      "side": 1,
+      "message": "I think we should be tracking both sizes, indeed. Follow up is fine I think.",
+      "parentUuid": "bbf08e46_93faee15",
       "range": {
         "startLine": 491,
         "startChar": 9,
