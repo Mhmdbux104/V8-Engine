@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a61c80_4da12ce1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-04-22T08:53:19Z",
+      "side": 1,
+      "message": "Note that from a certain project size on it would be prudent to have a CI console as well. Depends on if e.g. simultaneous commit clashes are possible, or if anyone submits with notry, e.g. reverts.",
+      "revId": "1950925659a07f7e2a43949f03b9a8ad7fde6a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
