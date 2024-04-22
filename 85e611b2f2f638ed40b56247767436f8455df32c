@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc4851ff_a4257fec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-04-22T02:00:38Z",
+      "side": 1,
+      "message": "Just reminding, IsRequestTurbofan(osr_tiering_state) always return false because\n````\n  // Just one bit, since only {kNone,kInProgress} are relevant for OSR.\n  osr_tiering_state: TieringState: 1 bit;\n````",
+      "revId": "85e611b2f2f638ed40b56247767436f8455df32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
