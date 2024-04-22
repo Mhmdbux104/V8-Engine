@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22c020b_02ed9e7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-04-22T17:39:10Z",
+      "side": 1,
+      "message": "sigh, that last patch set was meant to be a new issue. gclient-new-workdir retained my original issue # :( \n\nI split that off into a separate patch,hopefully I can undo adding it to this one.",
+      "revId": "e8f0bbd3f32e0fe1bedfebca12e65722e5b6e442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
