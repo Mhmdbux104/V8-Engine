@@ -79,6 +79,44 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
     }
   }
 
+  void VisitExternalPointer(Tagged<HeapObject> host,
+                            ExternalPointerSlot slot) override {
+#ifdef V8_ENABLE_SANDBOX
+    DCHECK_NE(slot.tag(), kExternalPointerNullTag);
+    DCHECK(!IsSharedExternalPointerType(slot.tag()));
+    ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
+    Heap* heap = scavenger_->heap();
+    ExternalPointerTable& table = heap->isolate()->external_pointer_table();
+
+    // When we promote the slot from new space to old space, transfer its color.
+    // Because the EPT slot mark is used both during young-generation scavenge
+    // as well as a possibly-interleaved major GC marking phase, there are not
+    // very many invariants we can enforce:
+    //
+    //  - the slot will be marked (black) if the object is marked (black)
+    //  - it may be marked or not if the object is on a worklist (grey)
+    //  - it will be marked if the object survived a previous interleaved GC and
+    //    the slot was initialized
+    //  - or it may be unmarked if the object is promoted in the first scavenge,
+    //    or the slot was uninitialized on the previous scavenge, or if the
+    //    previous scavenges were not interleaved.
+    //
+    // Setting the mark unconditionally would be valid but sloppy: the slot
+    // would survive the next major GC and only be available for reclamation
+    // afterwards.  Leaving the mark as it is also valid and less sloppy.  We
+    // can be a bit more precise though and ensure the mark is cleared if the
+    // host has not been marked black already.  We can also clear EPT marks that
+    // were present simply because the object survived an interleaved scavenge.
+    auto mode =
+        heap->marking_state()->IsMarked(host)
+            ? ExternalPointerTable::EvacuateMarkMode::kLeaveMark
+            : ExternalPointerTable::EvacuateMarkMode::kEnsureMarkCleared;
+    table.Evacuate(heap->young_external_pointer_space(),
+                   heap->old_external_pointer_space(), handle, slot.address(),
+                   mode);
+#endif  // V8_ENABLE_SANDBOX
+  }
+
   // Special cases: Unreachable visitors for objects that are never found in the
   // young generation and thus cannot be found when iterating promoted objects.
   void VisitInstructionStreamPointer(Tagged<Code>,
@@ -439,6 +477,24 @@ void ScavengerCollector::CollectGarbage() {
         scavenger->Finalize();
       }
       scavengers.clear();
+
+#ifdef V8_ENABLE_SANDBOX
+      // External pointer table entries have marks, which are used both by the
+      // scavenger and by the major mark-compact collector.  (They are also used
+      // by MinorMS, but only the scavenger can run concurrently with major
+      // marking.)  When that is the case, we can't really know if the mark bits
+      // on EPT entries were set by the major marker or by the scavenger.  So if
+      // an incremental or concurrent mark is in progress, postpone clearing of
+      // mark bits until the major GC cycle completes.  This will result in some
+      // slop, but it's the best we can do.
+      DCHECK(heap_->concurrent_marking()->IsStopped());
+      auto mode = heap_->incremental_marking()->IsMajorMarking()
+                      ? ExternalPointerTable::SweepMarkMode::kLeaveMark
+                      : ExternalPointerTable::SweepMarkMode::kClearMark;
+      heap_->isolate()->external_pointer_table().SweepAndCompact(
+          heap_->young_external_pointer_space(), heap_->isolate()->counters(),
+          mode);
+#endif
 
       HandleSurvivingNewLargeObjects();
 
