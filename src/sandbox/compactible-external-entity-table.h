@@ -153,6 +153,12 @@ class V8_EXPORT_PRIVATE CompactibleExternalEntityTable
   // the new index is above the evacuation threshold, abort compaction.
   inline uint32_t AllocateEntry(Space* space);
 
+  struct CompactionResult {
+    uint32_t start_of_evacuation_area;
+    bool success;
+  };
+  CompactionResult FinishCompaction(Space* space);
+
   inline void MaybeCreateEvacuationEntry(Space* space, uint32_t index,
                                          Address handle_location);
 };
