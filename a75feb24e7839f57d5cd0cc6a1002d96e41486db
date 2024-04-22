@@ -16,6 +16,23 @@
       "message": "I\u0027m confused about the status of this. I approved it but it is not actually submitting and I don\u0027t have the option to tell it to submit. But the crash doesn\u0027t seem to be happening in 6424.1, so it\u0027s unclear if this is necessary to fix anything.",
       "revId": "a75feb24e7839f57d5cd0cc6a1002d96e41486db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f82bae3_7a09057a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-04-22T09:43:02Z",
+      "side": 1,
+      "message": "I think this change should be abandoned. We see no evidence of this crash in the M125 beta even though this change was never rolled back there.",
+      "revId": "a75feb24e7839f57d5cd0cc6a1002d96e41486db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
