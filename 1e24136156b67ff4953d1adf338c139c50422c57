@@ -141,6 +141,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81243073_035ce472",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-22T20:55:53Z",
+      "side": 1,
+      "message": "Yeah I think we do want a new message in the case that a SuppressedError is being made.",
+      "parentUuid": "0b51433d_42e7af70",
+      "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a36faba1_24341b39",
         "filename": "src/objects/js-disposable-stack-inl.h",
         "patchSetId": 17
@@ -170,6 +188,24 @@
       "side": 1,
       "message": "Alternatively, keep the rethrow here and remove rethrow handling from the bytecode.",
       "parentUuid": "a36faba1_24341b39",
+      "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc95ed5_24163db2",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-22T20:55:53Z",
+      "side": 1,
+      "message": "Even if there was just a single error and it\u0027s unmodified, you still have to rethrow because it was cleared from the isolate. I think the only case where you can avoid rethrowing is an error thrown by the very last iteration of the disposal loop.",
+      "parentUuid": "5b84d6bf_56d9bce1",
       "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
