@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fa43c14_c1b535df",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-22T06:16:48Z",
+      "side": 1,
+      "message": "Nit: Since we are here now, I think we could move this block of code into MarkCompactCollector::StartMarking() instead of duplicating this block here and in `MarkCompactCollector::Prepare`.",
+      "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b2b1bbe_76b67e50",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 30
@@ -72,6 +89,30 @@
       "side": 1,
       "message": "It is always valid to mark the slot: worst case, the promoted object dies on next GC but its external pointer survives to the following one.\n\nI did it like this because at the time I wasn\u0027t sure how to query the mark state on the object.  I\u0027ll take another look though to see if I can be more precise.",
       "parentUuid": "4b2b1bbe_76b67e50",
+      "range": {
+        "startLine": 90,
+        "startChar": 56,
+        "endLine": 90,
+        "endChar": 64
+      },
+      "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "480c467a_431532fe",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-22T06:16:48Z",
+      "side": 1,
+      "message": "I had the same question in my unpublished comment. I believe in the scavenger we usually copy the marking bit for regular objects (see [0]). I think it would be nice if we would have the same behavior both for regular objects and EPT entries (if possible obviously otherwise a comment would be good).\n\n0: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/incremental-marking-inl.h;l\u003d18;drc\u003d42debe0b0e6bf90175dd0d121eb0e7dc11a6d29c",
+      "parentUuid": "68312a8c_6b515c7a",
       "range": {
         "startLine": 90,
         "startChar": 56,
@@ -196,6 +237,23 @@
         "endLine": 346,
         "endChar": 21
       },
+      "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ab2ff3_9560435b",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-22T06:16:48Z",
+      "side": 1,
+      "message": "Nit: else if?",
       "revId": "85538fc09290b36fc40f095d06833a08e5d5787d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd9e3490_c666b1bf",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-22T06:16:48Z",
+      "side": 1,
+      "message": "So AFAIU we start compaction for the young space in \"incremental marking start\". Wouldn\u0027t the first scavenge that runs during incremental marking then finish/stop compaction for the young space here?\n\nAt the same time we don\u0027t seem to start compaction during a scavenge. So we would only ever compact the young space once we have a full GC again, right? A minor GC (both scavenge and minor ms) would only ever sweep the young space. (We may consider this behavior to be totally fine, I just want to make sure I understand what\u0027s going on here properly)",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d14840fa_da1e8118",
+        "filename": "src/sandbox/compactible-external-entity-table.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-22T06:16:48Z",
+      "side": 1,
+      "message": "Nit: I got asked a few times already to stick to the declaration order described here: https://google.github.io/styleguide/cppguide.html#Declaration_Order. Not sure we do this in this file all the time though.",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b1edc5b_53e72c1c",
         "filename": "src/sandbox/external-pointer-table-inl.h",
         "patchSetId": 31
