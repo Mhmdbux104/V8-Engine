@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab462968_d4da9817",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-22T15:40:24Z",
+      "side": 1,
+      "message": "I can\u0027t do it directly in `mark-compact.cc` because `ExternalEntityTable::Space::is_empty()` is protected by a lock that\u0027s not exposed.  Given that there is already a check that the from_space is completely empty in `EvacuateAndSweepAndMark`, do you think it might be enough or do you prefer that I add an accessor to `ExternalPointerTable::Space` ?",
+      "parentUuid": "e002fad0_cf9bd53f",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd9e3490_c666b1bf",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 31
@@ -172,6 +190,24 @@
       "writtenOn": "2024-04-22T08:36:55Z",
       "side": 1,
       "message": "Nit: IMHO SweepAndCompact() is already quite tricky and here we are adding even more logic to it. AFAICS we only use `EvacuateAndSweepAndCompact` to its full extent in the major GC. Could we do something like this instead:\n\n1. SweepAndCompact(young_space)\n2. SweepAndCompact(old_space)\n3. MergeSpaces(old_space, young_space)\n\nSo we would sweep/compact young \u0026 old space separately and merge spaces after that. Personally I like that this makes it obvious in mark-compact.cc that young_space will be empty. AFAIU the result should be mostly equivalent - I suppose except for the order in the free list and that is hopefully not an issue. Although I might have missed something. Wdyt?",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f64377_f49376e4",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-22T15:40:24Z",
+      "side": 1,
+      "message": "I understand the desire ;)  However the order of the freelist *is* important, because of how the compaction algorithm works: the freelist is sorted in increasing index order.  Worst case, the old space has segments both before and after the new space, so you would have to splice in the new freelist in the middle of the old.",
+      "parentUuid": "3b6441a9_819ad34a",
       "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
