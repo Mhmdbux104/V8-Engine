@@ -503,9 +503,10 @@ Handle<JSObject> CreateArrayLiteral(
       }
     }
   }
-  return isolate->factory()->NewJSArrayWithElements(
+  auto to_return = isolate->factory()->NewJSArrayWithElements(
       copied_elements_values, constant_elements_kind,
       copied_elements_values->length(), allocation);
+  return to_return;
 }
 
 template <typename LiteralHelper>
