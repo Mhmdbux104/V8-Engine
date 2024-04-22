@@ -33,6 +33,24 @@
       "message": "Can we have a DCHECK here that black allocation is off?",
       "revId": "aaee6352eb153ed3d3bb1844a6ac76f4bd8f5862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de7be2f_a5a4a314",
+        "filename": "src/heap/incremental-marking-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-22T07:15:46Z",
+      "side": 1,
+      "message": "Ah indeed, this should hold. We actually stop/pause black allocation for the scavenger if marking is on.",
+      "parentUuid": "231df22b_a09cbc63",
+      "revId": "aaee6352eb153ed3d3bb1844a6ac76f4bd8f5862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
