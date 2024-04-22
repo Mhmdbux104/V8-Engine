@@ -429,6 +429,10 @@ namespace internal {
   TFS(CloneFastJSArray, NeedsContext::kYes, kSource)                           \
   TFS(CloneFastJSArrayFillingHoles, NeedsContext::kYes, kSource)               \
   TFS(ExtractFastJSArray, NeedsContext::kYes, kSource, kBegin, kCount)         \
+  TFS(CreateArrayFromNonShallowBoilerplate, NeedsContext::kYes,                \
+      kAllocationSite, kBoilerplate)                                           \
+  TFS(CreateObjectFromNonShallowBoilerplate, NeedsContext::kYes,               \
+      kAllocationSite, kBoilerplate)                                           \
   /* ES6 #sec-array.prototype.entries */                                       \
   TFJ(ArrayPrototypeEntries, kJSArgcReceiverSlots, kReceiver)                  \
   /* ES6 #sec-array.prototype.keys */                                          \
