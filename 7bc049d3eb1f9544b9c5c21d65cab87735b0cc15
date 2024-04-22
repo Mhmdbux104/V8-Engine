@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8624351f_650fd0ee",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-22T08:11:22Z",
+      "side": 1,
+      "message": "TBI is a standard Arm64 feature, so I would imagine that we might see it on other platforms, too. I think there is also an equivalent feature on Intel chips, but I guess it\u0027s not enabled by default.\n\nAlso as a side note, if there was an easy way to force the OOB access to still go into the memory\u0027s guard regions instead of a non-canonical address, then that would allow us to get rid of this special handling: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/trap-handler/handler-inside.cc;l\u003d78;drc\u003d33e4006f1ee2f61e701a94b9bde9c5e16add6891 not super important though, but maybe if there are other reasons for refactoring this mechanism.",
+      "parentUuid": "24c62640_57e6215c",
+      "range": {
+        "startLine": 377,
+        "startChar": 31,
+        "endLine": 377,
+        "endChar": 53
+      },
+      "revId": "7bc049d3eb1f9544b9c5c21d65cab87735b0cc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4ad6cb8_caf97e9c",
         "filename": "src/trap-handler/handler-inside-posix.cc",
         "patchSetId": 1
