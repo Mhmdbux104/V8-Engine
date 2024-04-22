@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4878f894_509e3b5d",
+        "filename": "src/trap-handler/handler-outside-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-22T08:06:55Z",
+      "side": 1,
+      "message": "Why do we set it to `NULL` first?\nNit: `nullptr`.",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 47
+      },
+      "revId": "d2ef9a6926ff976e737cb744c8d8497888496505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

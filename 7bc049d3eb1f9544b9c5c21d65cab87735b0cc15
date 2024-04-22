@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24c62640_57e6215c",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-22T08:06:55Z",
+      "side": 1,
+      "message": "Is there a risk that we might see the same behavior on other arm64 chips? If yes, maybe we should use this bitmask on all arm64 platforms. Also, I don\u0027t think there is a guarantee that the OS is MacOS, so we might still hit apple silicon and linux and then I guess our check wouldn\u0027t work as expected.",
+      "parentUuid": "5d50fbe1_cd1102a8",
+      "range": {
+        "startLine": 377,
+        "startChar": 31,
+        "endLine": 377,
+        "endChar": 53
+      },
+      "revId": "7bc049d3eb1f9544b9c5c21d65cab87735b0cc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4ad6cb8_caf97e9c",
         "filename": "src/trap-handler/handler-inside-posix.cc",
         "patchSetId": 1
