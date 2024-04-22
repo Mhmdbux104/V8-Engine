@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1df3049_ab8a023c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2024-04-22T21:16:46Z",
+      "side": 1,
+      "message": "How is that tested?  Is there an automated test in V8 that exercises both cases?\n\nIs there a design doc for trap handling with memory64?  The linked issue does not have much context about how this is meant to work.",
+      "revId": "d2ef9a6926ff976e737cb744c8d8497888496505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c065b008_542dd465",
+        "filename": "src/trap-handler/handler-inside-posix.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2024-04-22T21:16:46Z",
+      "side": 1,
+      "message": "Can you add some comments to explain what situations cause different signals to be generated?",
+      "revId": "d2ef9a6926ff976e737cb744c8d8497888496505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4878f894_509e3b5d",
         "filename": "src/trap-handler/handler-outside-posix.cc",
         "patchSetId": 2
@@ -20,6 +54,63 @@
         "endLine": 60,
         "endChar": 47
       },
+      "revId": "d2ef9a6926ff976e737cb744c8d8497888496505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71da824f_01b04fb5",
+        "filename": "src/trap-handler/handler-outside-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2024-04-22T21:16:46Z",
+      "side": 1,
+      "message": "Should this function do the same for kOobSignal2?",
+      "revId": "d2ef9a6926ff976e737cb744c8d8497888496505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "557abbb3_54a8ff3e",
+        "filename": "src/trap-handler/handler-outside-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2024-04-22T21:16:46Z",
+      "side": 1,
+      "message": "It\u0027s not right to restore both signals to use g_old_handler.  The original handlers might have been different.  You would need to have g_old_handler1 and g_old_handler2 (or something similar).",
+      "range": {
+        "startLine": 101,
+        "startChar": 30,
+        "endLine": 101,
+        "endChar": 43
+      },
+      "revId": "d2ef9a6926ff976e737cb744c8d8497888496505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a420ea85_3d5b76df",
+        "filename": "src/trap-handler/handler-outside-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2024-04-22T21:16:46Z",
+      "side": 1,
+      "message": "The return value should be checked here.  The existing call above checks.",
       "revId": "d2ef9a6926ff976e737cb744c8d8497888496505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
