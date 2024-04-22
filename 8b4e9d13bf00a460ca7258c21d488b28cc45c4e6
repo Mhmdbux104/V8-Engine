@@ -265,6 +265,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c96b49_42a24c53",
+        "filename": "src/heap/heap-write-barrier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-22T18:23:57Z",
+      "side": 1,
+      "message": "absolutely true",
+      "parentUuid": "6ddfe42b_f40759b6",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50e9f8a7_86da87ea",
@@ -608,6 +632,30 @@
       "side": 1,
       "message": "I think we should be tracking both sizes, indeed. Follow up is fine I think.",
       "parentUuid": "bbf08e46_93faee15",
+      "range": {
+        "startLine": 491,
+        "startChar": 9,
+        "endLine": 491,
+        "endChar": 28
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "507c45a4_30ee29ca",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-04-22T18:23:57Z",
+      "side": 1,
+      "message": "We anyway track the overall size of the allocated objects in space (inside PagedSpaceBase::accounting_stats_), so we should probably track either young or old objects additionally.",
+      "parentUuid": "7aaf4a9a_9d3725d9",
       "range": {
         "startLine": 491,
         "startChar": 9,
