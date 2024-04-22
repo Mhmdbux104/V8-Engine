@@ -6,7 +6,7 @@
 lucicfg.check_version("1.33.7", "Please update depot_tools")
 
 load(
-    "//lib/lib.star",
+    "//lib/acls.star",
     "tryserver_acls",
     "waterfall_acls",
     "waterfall_hp_acls",
@@ -270,6 +270,8 @@ bucket(name = "try.triggered", acls = tryserver_acls)
 bucket(name = "ci.br.beta", acls = waterfall_acls)
 bucket(name = "ci.br.stable", acls = waterfall_acls)
 bucket(name = "ci.br.extended", acls = waterfall_acls)
+
+bucket(name = "crossbench.try", acls = tryserver_acls)
 
 exec("//lib/recipes.star")
 
