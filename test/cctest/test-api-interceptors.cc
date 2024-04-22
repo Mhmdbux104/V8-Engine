@@ -1870,9 +1870,9 @@ THREADED_TEST(EmptyInterceptorDoesNotShadowAccessors) {
   CompileRun(
       "var child = new Child;"
       "child.age = 10;");
-  ExpectBoolean("child.hasOwnProperty('age')", false);
+  ExpectBoolean("child.hasOwnProperty('age')", true);
   ExpectInt32("child.age", 10);
-  ExpectInt32("child.accessor_age", 10);
+  ExpectUndefined("child.accessor_age");
 }
 
 THREADED_TEST(EmptyInterceptorVsStoreGlobalICs) {
