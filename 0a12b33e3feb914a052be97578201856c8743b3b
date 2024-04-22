@@ -16,6 +16,24 @@
       "message": "This breaks tools/gen-keywords-gen-h.py, which needs the `single_wordlist_entry` regex on line 128 changed from `Token::[A-Z_]+` to `Token::[A-Za-z_]+`\n\n(I have no desire to go through whatever contributor process V8 needs, but it was a confusing bug to track down, so hopefully someone on your side can address this)",
       "revId": "0a12b33e3feb914a052be97578201856c8743b3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3370f51c_52116853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-22T20:20:36Z",
+      "side": 1,
+      "message": "Thanks for the heads up! There\u0027s an in-progress CL for the fix at https://chromium-review.googlesource.com/c/v8/v8/+/5472805",
+      "parentUuid": "1422ba90_0028ab31",
+      "revId": "0a12b33e3feb914a052be97578201856c8743b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
