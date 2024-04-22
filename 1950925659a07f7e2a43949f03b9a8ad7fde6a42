@@ -16,6 +16,24 @@
       "message": "Note that from a certain project size on it would be prudent to have a CI console as well. Depends on if e.g. simultaneous commit clashes are possible, or if anyone submits with notry, e.g. reverts.",
       "revId": "1950925659a07f7e2a43949f03b9a8ad7fde6a42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce0a6cf_4e609947",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-04-22T15:43:30Z",
+      "side": 1,
+      "message": "Ack – right now V8 is the parent project for crossbench, and we keep separating pieces as soon as we have a good reason (e.g. dedicated buckets https://crrev.com/c/5471981).",
+      "parentUuid": "38a61c80_4da12ce1",
+      "revId": "1950925659a07f7e2a43949f03b9a8ad7fde6a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
