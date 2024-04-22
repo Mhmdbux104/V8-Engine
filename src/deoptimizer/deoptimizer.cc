@@ -8,6 +8,7 @@
 #include "src/codegen/interface-descriptors.h"
 #include "src/codegen/register-configuration.h"
 #include "src/codegen/reloc-info.h"
+#include "src/compiler/backend/code-generator.h"
 #include "src/debug/debug.h"
 #include "src/deoptimizer/deoptimized-frame-info.h"
 #include "src/deoptimizer/materialized-object-store.h"
@@ -843,6 +844,8 @@ void Deoptimizer::DoComputeOutputFrames() {
     int parameter_count = static_cast<int>(native_module->module()
                                                ->functions[code->index()]
                                                .sig->parameter_count());
+    DeoptimizationLiteralProvider literals(
+        deopt_view.BuildDeoptimizationLiteralArray());
 
     Register fp_reg = JavaScriptFrame::fp_register();
     stack_fp_ = input_->GetRegister(fp_reg.code());
@@ -858,7 +861,7 @@ void Deoptimizer::DoComputeOutputFrames() {
         verbose_tracing_enabled() ? trace_scope()->file() : nullptr;
     translated_state_.Init(
         isolate_, input_->GetFramePointerAddress(), stack_fp_, &state_iterator,
-        Tagged<DeoptimizationLiteralArray>(), input_->GetRegisterValues(),
+        literals, input_->GetRegisterValues(),
         trace_file, parameter_count, parameter_count);
 
     wasm::WasmCompilationUnit unit(code->index(), wasm::ExecutionTier::kLiftoff,
@@ -924,17 +927,44 @@ void Deoptimizer::DoComputeOutputFrames() {
       }
       switch (liftoff_iter->loc()) {
         case wasm::LiftoffVarState::kIntConst:
+          std::cerr << "Skip liftoff constant " << liftoff_iter->i32_const()
+                    << ", raw input " << value.GetRawValue() << '\n';
           break;  // Nothing to be done for constants in liftoff frame.
         case wasm::LiftoffVarState::kRegister:
           if (liftoff_iter->is_gp_reg()) {
+            std::cerr << "Set liftoff register " << liftoff_iter->reg()
+                      << " to " << value.GetRawValue() << '\n';
             output_frame->SetRegister(liftoff_iter->reg().gp().code(),
                                       value.int64_value_);
+          } else if (liftoff_iter->is_fp_reg()) {
+            // TODO: These cases don't cover the cases where a double might be a
+            // word64 in Turboshaft due to optimizations etc.
+            Float64 double_value(0.0);
+            switch (value.kind()) {
+              case TranslatedValue::Kind::kDouble:
+                double_value = value.double_value();
+                break;
+              case TranslatedValue::Kind::kFloat: {
+                Float32 float_value = value.float_value();
+                // TODO: Does this conversion make sense?
+                std::memcpy(&double_value, &float_value, sizeof(float_value));
+                break;
+              }
+              default:
+                UNIMPLEMENTED();
+            }
+            std::cerr << "Set liftoff double register " << liftoff_iter->reg()
+                      << " to " << double_value.get_scalar() << '\n';
+            output_frame->SetDoubleRegister(liftoff_iter->reg().fp().code(),
+                                            double_value);
           } else {
             // Register pairs, floating point registers and potentially others.
             UNIMPLEMENTED();
           }
           break;
         case wasm::LiftoffVarState::kStack:
+          std::cerr << "Set liftoff frameslot offset " << liftoff_iter->offset()
+                    << " to " << value.GetRawValue() << '\n';
           output_frame->SetFrameSlot(base_offset - liftoff_iter->offset(),
                                      value.int64_value_);
           break;
@@ -1023,9 +1053,10 @@ void Deoptimizer::DoComputeOutputFrames() {
       verbose_tracing_enabled() ? trace_scope()->file() : nullptr;
   DeoptimizationFrameTranslation::Iterator state_iterator(translations,
                                                           translation_index);
+  DeoptimizationLiteralProvider literals(input_data->LiteralArray());
   translated_state_.Init(
       isolate_, input_->GetFramePointerAddress(), stack_fp_, &state_iterator,
-      input_data->LiteralArray(), input_->GetRegisterValues(), trace_file,
+      literals, input_->GetRegisterValues(), trace_file,
       IsHeapObject(function_)
           ? function_->shared()
                 ->internal_formal_parameter_count_without_receiver()
