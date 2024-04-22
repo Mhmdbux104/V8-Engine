@@ -93,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46636699_b18b2eb3",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6556,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-22T11:44:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "290b6f35_f61bed95",
+      "range": {
+        "startLine": 6556,
+        "startChar": 45,
+        "endLine": 6556,
+        "endChar": 62
+      },
+      "revId": "edec3849aa301d4f69830cd0af5f9447057025ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41374ca0_1295098c",
@@ -116,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9faa5480_70f6ae3a",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6604,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-22T11:44:22Z",
+      "side": 1,
+      "message": "Oops, done.",
+      "parentUuid": "41374ca0_1295098c",
+      "range": {
+        "startLine": 6602,
+        "startChar": 2,
+        "endLine": 6604,
+        "endChar": 3
+      },
+      "revId": "edec3849aa301d4f69830cd0af5f9447057025ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b67d2cda_a34f83f7",
@@ -129,6 +177,30 @@
       "writtenOn": "2024-04-22T11:00:58Z",
       "side": 1,
       "message": "I\u0027m surprised that the linter doesn\u0027t complain about `const` not being aligned with `V\u003cObject\u003e` (same later in this file and in wasm-lowering-reducer.h), but I guess that if the linter is fine with that, then so am I.",
+      "range": {
+        "startLine": 132,
+        "startChar": 45,
+        "endLine": 133,
+        "endChar": 72
+      },
+      "revId": "edec3849aa301d4f69830cd0af5f9447057025ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7cf1874_2e5b5a27",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-22T11:44:22Z",
+      "side": 1,
+      "message": "I think something broke on the presubmit, Jakob had a similar issue where something only caused a warning but didn\u0027t result in a presubmit error.\nRerunning `git cl format` fixes the formatting. 😊",
+      "parentUuid": "b67d2cda_a34f83f7",
       "range": {
         "startLine": 132,
         "startChar": 45,
