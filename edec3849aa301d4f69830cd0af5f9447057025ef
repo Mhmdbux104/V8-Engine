@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "683329f6_df5e9b80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-22T11:00:58Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "edec3849aa301d4f69830cd0af5f9447057025ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9cf94d9_eab2bb72",
@@ -31,6 +48,93 @@
       "writtenOn": "2024-04-22T10:47:04Z",
       "side": 1,
       "message": "I guess, it\u0027s fair to assume that lowering doesn\u0027t change the type? 😊 (I don\u0027t really want to wrap every `MapToNewGraph` with a cast to the input type as that also bypasses the whole concept.)",
+      "revId": "edec3849aa301d4f69830cd0af5f9447057025ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "118fbc63_f396a94f",
+        "filename": "src/compiler/turboshaft/copying-phase.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-22T11:00:58Z",
+      "side": 1,
+      "message": "The lowering could make a type be more specialized (ie, lowering an operation that returns a String could return a ConsString or a SeqString), but I think that this overload is fine regardless; we can add more things later when we need them :)",
+      "parentUuid": "a9cf94d9_eab2bb72",
+      "revId": "edec3849aa301d4f69830cd0af5f9447057025ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290b6f35_f61bed95",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6556,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-22T11:00:58Z",
+      "side": 1,
+      "message": "I think that this should be `OptionalV\u003cMap\u003e::Nullopt()`",
+      "range": {
+        "startLine": 6556,
+        "startChar": 45,
+        "endLine": 6556,
+        "endChar": 62
+      },
+      "revId": "edec3849aa301d4f69830cd0af5f9447057025ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41374ca0_1295098c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6604,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-22T11:00:58Z",
+      "side": 1,
+      "message": "Update like you did for WasmTypeCheckOp ?",
+      "range": {
+        "startLine": 6602,
+        "startChar": 2,
+        "endLine": 6604,
+        "endChar": 3
+      },
+      "revId": "edec3849aa301d4f69830cd0af5f9447057025ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b67d2cda_a34f83f7",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-22T11:00:58Z",
+      "side": 1,
+      "message": "I\u0027m surprised that the linter doesn\u0027t complain about `const` not being aligned with `V\u003cObject\u003e` (same later in this file and in wasm-lowering-reducer.h), but I guess that if the linter is fine with that, then so am I.",
+      "range": {
+        "startLine": 132,
+        "startChar": 45,
+        "endLine": 133,
+        "endChar": 72
+      },
       "revId": "edec3849aa301d4f69830cd0af5f9447057025ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
