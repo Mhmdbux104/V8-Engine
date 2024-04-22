@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc1a97bc_97d2e4fa",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-22T10:58:29Z",
+      "side": 1,
+      "message": "As the name of this function suggests it should \"decompress if needed\". If it is already decompressed, we should skip the decompression as the value could have a different base address than what the `V8HeapCompressionScheme::DecompressTagged` assumes. (This is the case for the `WasmTrustedInstance` that lives in the protected heap.",
+      "revId": "83811d28e15a51a3d1ba7435d0ffa2ae3ffa64de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

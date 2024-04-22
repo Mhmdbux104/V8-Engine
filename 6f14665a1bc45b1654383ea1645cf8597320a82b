@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9ee697_80d5eb29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-22T10:58:29Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL. I\u0027ll add component reviewers and I\u0027ll implement the missing platforms once the overall CL got through your review. 😊",
+      "revId": "6f14665a1bc45b1654383ea1645cf8597320a82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

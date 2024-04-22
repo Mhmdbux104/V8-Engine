@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e000ae0c_8aa1c9f3",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4864,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-22T10:58:29Z",
+      "side": 1,
+      "message": "Note: I only changed this one architecture first and I\u0027d like to get it reviewed prior to adapting the other architectures.\n\nQuestion:\nIs it a concern that we push code here to the shared JS and wasm deoptimization handler? We could in theory duplicate the builtin and have a wasm and a JS builtin which makes the implementation slightly less complex but makes the handling of \"which builtin do I have to call for a deopt node?\" more complex.",
+      "revId": "c64969c1e019fbbf4ed7f54847552f37711ae4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c796b03b_904a8609",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3835,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-22T10:58:29Z",
+      "side": 1,
+      "message": "The check doesn\u0027t make sense in case of deopts.",
+      "revId": "c64969c1e019fbbf4ed7f54847552f37711ae4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3fb4547_8e6606d7",
+        "filename": "test/mjsunit/wasm/deopt.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-22T10:58:29Z",
+      "side": 0,
+      "message": "Moved into subfolder as we need way more tests for deopts.",
+      "revId": "f642d96ebbe5e932db6800ebbb807f2abac7dde4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
