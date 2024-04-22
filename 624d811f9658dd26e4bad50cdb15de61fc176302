@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e002fad0_cf9bd53f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-22T08:36:55Z",
+      "side": 1,
+      "message": "Nit: Can we add a CHECK here (or somewhere else in mark-compact.cc) that the young space is fully empty?",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd9e3490_c666b1bf",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 31
@@ -14,6 +31,24 @@
       "writtenOn": "2024-04-22T06:16:48Z",
       "side": 1,
       "message": "So AFAIU we start compaction for the young space in \"incremental marking start\". Wouldn\u0027t the first scavenge that runs during incremental marking then finish/stop compaction for the young space here?\n\nAt the same time we don\u0027t seem to start compaction during a scavenge. So we would only ever compact the young space once we have a full GC again, right? A minor GC (both scavenge and minor ms) would only ever sweep the young space. (We may consider this behavior to be totally fine, I just want to make sure I understand what\u0027s going on here properly)",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87bae58a_5c9756a6",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-22T08:36:55Z",
+      "side": 1,
+      "message": "The reason I ask is because we might be able to choose to e.g. NOT invoke SweepAndCompact() here if incremental marking is running. We can assume that the young space will be swept/compacted/evacuated by the full GC very soon. Maybe that would help us to avoid the need for SweepMarkMode altogether.",
+      "parentUuid": "fd9e3490_c666b1bf",
       "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +83,23 @@
       "writtenOn": "2024-04-19T14:01:33Z",
       "side": 1,
       "message": "Nit: maybe add a short comment here why zapping is necessary (and maybe also briefly explain the DCHECK following it, I guess just to make sure the old entry will be freed during the next gc?).",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b6441a9_819ad34a",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-22T08:36:55Z",
+      "side": 1,
+      "message": "Nit: IMHO SweepAndCompact() is already quite tricky and here we are adding even more logic to it. AFAICS we only use `EvacuateAndSweepAndCompact` to its full extent in the major GC. Could we do something like this instead:\n\n1. SweepAndCompact(young_space)\n2. SweepAndCompact(old_space)\n3. MergeSpaces(old_space, young_space)\n\nSo we would sweep/compact young \u0026 old space separately and merge spaces after that. Personally I like that this makes it obvious in mark-compact.cc that young_space will be empty. AFAIU the result should be mostly equivalent - I suppose except for the order in the free list and that is hopefully not an issue. Although I might have missed something. Wdyt?",
       "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
