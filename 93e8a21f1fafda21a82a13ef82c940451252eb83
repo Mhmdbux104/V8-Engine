@@ -16,6 +16,74 @@
       "message": "PTAL, thanks!",
       "revId": "93e8a21f1fafda21a82a13ef82c940451252eb83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf700d7_ffd39beb",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-22T07:36:36Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "93e8a21f1fafda21a82a13ef82c940451252eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1c9b2f_ffe2f8af",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-22T07:36:36Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "93e8a21f1fafda21a82a13ef82c940451252eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d301a19_20a949b5",
+        "filename": "src/builtins/mips64/builtins-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-22T07:36:36Z",
+      "side": 1,
+      "message": "Shouldn\u0027t there also be the c_entry_fp somewhere?",
+      "revId": "93e8a21f1fafda21a82a13ef82c940451252eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2683f25_54fa4750",
+        "filename": "src/builtins/mips64/builtins-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-22T07:36:36Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "93e8a21f1fafda21a82a13ef82c940451252eb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
