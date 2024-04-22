@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d50fbe1_cd1102a8",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-22T07:33:07Z",
+      "side": 1,
+      "message": "That sounds like it might be caused by top-byte ignore (TBI) which IIRC is enabled on Apple silicon Macs",
+      "parentUuid": "6deb86f8_4a6cdb1f",
+      "range": {
+        "startLine": 377,
+        "startChar": 31,
+        "endLine": 377,
+        "endChar": 53
+      },
+      "revId": "7bc049d3eb1f9544b9c5c21d65cab87735b0cc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4ad6cb8_caf97e9c",
         "filename": "src/trap-handler/handler-inside-posix.cc",
         "patchSetId": 1
