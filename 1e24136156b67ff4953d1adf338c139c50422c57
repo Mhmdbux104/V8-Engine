@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3deab197_a3aad8e6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2620,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-23T23:29:37Z",
+      "side": 1,
+      "message": "I think with renaming the parameter to `body_continuation_result` and checking tokens in runtime (your next comment), the code is clean and clear now. Let me know if you still prefer doing any of the alternative approaches.",
+      "parentUuid": "4e2abdd5_95c663d8",
+      "range": {
+        "startLine": 2620,
+        "startChar": 44,
+        "endLine": 2620,
+        "endChar": 64
+      },
+      "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8379551b_cb13d9ef",
@@ -112,6 +136,30 @@
       "writtenOn": "2024-04-19T12:39:40Z",
       "side": 1,
       "message": "you could do this checking in Runtime_DisposeDisposableStack, if you pass in the continuation token.",
+      "range": {
+        "startLine": 2621,
+        "startChar": 9,
+        "endLine": 2637,
+        "endChar": 39
+      },
+      "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ccd9315_5853689f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-23T23:29:37Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "8379551b_cb13d9ef",
       "range": {
         "startLine": 2621,
         "startChar": 9,
@@ -152,6 +200,24 @@
       "writtenOn": "2024-04-22T20:55:53Z",
       "side": 1,
       "message": "Yeah I think we do want a new message in the case that a SuppressedError is being made.",
+      "parentUuid": "0b51433d_42e7af70",
+      "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6deacd_80bf8f6d",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-23T23:29:37Z",
+      "side": 1,
+      "message": "In the current version, we use `Throw` for all cases which (based on my understanding) adds a new message if it is needed. Please take a look at my response to your next comment.",
       "parentUuid": "0b51433d_42e7af70",
       "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -210,6 +276,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "746e1c4e_b10e5224",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-23T23:29:37Z",
+      "side": 1,
+      "message": "Toon, this if statement handles three cases: 1) A suppressed error is created because of having two or more exceptions (new error), 2) One single exception happens during disposal of resources (new error), 3) No exception occurs here, so we have just one exception from try block (unmodified exception). After applying comments from reviewers, (for some reason that I couldn\u0027t find) `ReThrow` was not having the correct behavior anymore and I had to use `Throw`. My question now is what is the downside of using `Throw` in all cases? I checked `error.stack` when using `Throw` and `ReThrow` and they seemed to be the same to me. If you disagree with having `Throw` in all three cases, I can separate the case (3) from the first two cases. So, we will `Throw` in cases (1) and (2) and do nothing (`return Just(true);`) in case (3). What do you think is the better approach?\n\nLeszek, We don\u0027t have rethrow handling in the bytecode. We pass the exception from try-block to the runtime and this function but we do not have any kind of handling to catch the rethrown/thrown error back in bytecode. I might not understand your comment here. Can you clarify that for me?",
+      "parentUuid": "5b84d6bf_56d9bce1",
+      "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fbaf986_b975e6dc",
@@ -223,6 +307,30 @@
       "writtenOn": "2024-04-19T12:39:40Z",
       "side": 1,
       "message": "what if you `throw \"\"`?",
+      "range": {
+        "startLine": 274,
+        "startChar": 9,
+        "endLine": 274,
+        "endChar": 17
+      },
+      "revId": "1e24136156b67ff4953d1adf338c139c50422c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccf99894_87bb3d9f",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-23T23:29:37Z",
+      "side": 1,
+      "message": "That\u0027s a good point. I changed it to `Object`.",
+      "parentUuid": "0fbaf986_b975e6dc",
       "range": {
         "startLine": 274,
         "startChar": 9,

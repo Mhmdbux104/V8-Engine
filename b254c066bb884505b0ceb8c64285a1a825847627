@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "860be0ab_a275cfac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-23T23:29:37Z",
+      "side": 1,
+      "message": "Toon and Leszek, thanks for your reviews. I have applied your suggestions and added clarifying questions on some of the comments. Let me know what do you think.",
+      "revId": "b254c066bb884505b0ceb8c64285a1a825847627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
