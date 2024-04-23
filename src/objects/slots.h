@@ -394,6 +394,52 @@ class ExternalPointerSlot
 #endif  // V8_COMPRESS_POINTERS
 };
 
+class ExternalBufferSlot : public SlotBase<ExternalBufferSlot, ExternalBuffer_t,
+                                           kTaggedSize /* slot alignment */> {
+ public:
+  ExternalBufferSlot()
+      : SlotBase(kNullAddress)
+#ifdef V8_ENABLE_SANDBOX
+        ,
+        tag_(kExternalPointerNullTag)
+#endif
+  {
+  }
+
+  template <ExternalPointerTag tag>
+  explicit ExternalBufferSlot(ExternalBufferMember<tag>* member)
+      : SlotBase(member->storage_address())
+#ifdef V8_ENABLE_SANDBOX
+        ,
+        tag_(tag)
+#endif
+  {
+  }
+
+#ifdef V8_ENABLE_SANDBOX
+  inline void init(IsolateForSandbox isolate, Tagged<HeapObject> host,
+                   std::pair<Address, size_t> buffer);
+  // When sandboxed, the slot stores a handle to an entry in an
+  // ExternalBufferTable. These methods allow access to the
+  // underlying handle. Handles should generally be accessed atomically
+  // as they may be accessed from other threads, for example GC marking threads.
+  inline ExternalBufferHandle Relaxed_LoadHandle() const;
+  inline void Release_StoreHandle(ExternalBufferHandle handle) const;
+#endif  // V8_ENABLE_SANDBOX
+
+#ifdef V8_ENABLE_SANDBOX
+  ExternalPointerTag tag() const { return tag_; }
+#else
+  ExternalPointerTag tag() const { return kExternalPointerNullTag; }
+#endif  // V8_ENABLE_SANDBOX
+
+ private:
+#ifdef V8_ENABLE_SANDBOX
+  // The tag associated with this slot.
+  ExternalPointerTag tag_;
+#endif  // V8_ENABLE_SANDBOX
+};
+
 // Similar to ExternalPointerSlot with the difference that it refers to an
 // `CppHeapPointer_t` which has different sizing and alignment than
 // `ExternalPointer_t`.

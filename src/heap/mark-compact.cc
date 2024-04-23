@@ -1153,6 +1153,10 @@ class MarkExternalPointerFromExternalStringTable : public RootVisitor {
       ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
       table_->Mark(space_, handle, slot.address());
     }
+    void VisitExternalBuffer(Tagged<HeapObject> host,
+                             ExternalBufferSlot slot) override {
+      UNREACHABLE();
+    }
     void VisitPointers(Tagged<HeapObject> host, ObjectSlot start,
                        ObjectSlot end) override {
       UNREACHABLE();
@@ -1180,6 +1184,76 @@ class MarkExternalPointerFromExternalStringTable : public RootVisitor {
   };
 
   MarkExternalPointerTableVisitor visitor;
+};
+
+class MarkExternalBufferFromExternalStringTable : public RootVisitor {
+ public:
+  explicit MarkExternalBufferFromExternalStringTable(
+      ExternalBufferTable* shared_table, ExternalBufferTable::Space* space)
+      : visitor(shared_table, space) {}
+
+  void VisitRootPointers(Root root, const char* description,
+                         FullObjectSlot start, FullObjectSlot end) override {
+    // Visit all HeapObject pointers in [start, end).
+    for (FullObjectSlot p = start; p < end; ++p) {
+      Tagged<Object> o = *p;
+      if (IsHeapObject(o)) {
+        Tagged<HeapObject> heap_object = HeapObject::cast(o);
+        if (IsExternalString(heap_object)) {
+          Tagged<ExternalString> string = ExternalString::cast(heap_object);
+          string->VisitExternalBuffers(&visitor);
+        } else {
+          // The original external string may have been internalized.
+          DCHECK(IsThinString(o));
+        }
+      }
+    }
+  }
+
+ private:
+  class MarkExternalBufferTableVisitor : public ObjectVisitor {
+   public:
+    explicit MarkExternalBufferTableVisitor(ExternalBufferTable* table,
+                                            ExternalBufferTable::Space* space)
+        : table_(table), space_(space) {}
+    void VisitExternalBuffer(Tagged<HeapObject> host,
+                             ExternalBufferSlot slot) override {
+      DCHECK_NE(slot.tag(), kExternalPointerNullTag);
+      DCHECK(IsSharedExternalPointerType(slot.tag()));
+      ExternalBufferHandle handle = slot.Relaxed_LoadHandle();
+      table_->Mark(space_, handle, slot.address());
+    }
+    void VisitExternalPointer(Tagged<HeapObject> host,
+                              ExternalPointerSlot slot) override {
+      UNREACHABLE();
+    }
+    void VisitPointers(Tagged<HeapObject> host, ObjectSlot start,
+                       ObjectSlot end) override {
+      UNREACHABLE();
+    }
+    void VisitPointers(Tagged<HeapObject> host, MaybeObjectSlot start,
+                       MaybeObjectSlot end) override {
+      UNREACHABLE();
+    }
+    void VisitInstructionStreamPointer(Tagged<Code> host,
+                                       InstructionStreamSlot slot) override {
+      UNREACHABLE();
+    }
+    void VisitCodeTarget(Tagged<InstructionStream> host,
+                         RelocInfo* rinfo) override {
+      UNREACHABLE();
+    }
+    void VisitEmbeddedPointer(Tagged<InstructionStream> host,
+                              RelocInfo* rinfo) override {
+      UNREACHABLE();
+    }
+
+   private:
+    ExternalBufferTable* table_;
+    ExternalBufferTable::Space* space_;
+  };
+
+  MarkExternalBufferTableVisitor visitor;
 };
 #endif
 
@@ -1967,6 +2041,14 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
   MarkExternalPointerFromExternalStringTable external_string_visitor(
       &shared_table, shared_space);
   heap->external_string_table_.IterateAll(&external_string_visitor);
+
+  ExternalBufferTable& shared_buffer_table =
+      client->shared_external_buffer_table();
+  ExternalBufferTable::Space* shared_buffer_table_space =
+      client->shared_external_buffer_space();
+  MarkExternalBufferFromExternalStringTable external_string_data_visitor(
+      &shared_buffer_table, shared_buffer_table_space);
+  heap->external_string_table_.IterateAll(&external_string_data_visitor);
 #endif  // V8_ENABLE_SANDBOX
 }
 
@@ -2920,6 +3002,15 @@ void MarkCompactCollector::ClearNonLiveReferences() {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_SWEEP_CODE_POINTER_TABLE);
     GetProcessWideCodePointerTable()->Sweep(heap_->code_pointer_space(),
                                             isolate->counters());
+  }
+#endif  // V8_ENABLE_SANDBOX
+
+#ifdef V8_ENABLE_SANDBOX
+  {
+    if (isolate->owns_shareable_data()) {
+      isolate->shared_external_buffer_table().SweepAndCompact(
+          isolate->shared_external_buffer_space(), isolate->counters());
+    }
   }
 #endif  // V8_ENABLE_SANDBOX
 

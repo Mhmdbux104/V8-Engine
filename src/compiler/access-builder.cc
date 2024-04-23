@@ -926,6 +926,25 @@ FieldAccess AccessBuilder::ForExternalStringResourceData() {
 }
 
 // static
+FieldAccess AccessBuilder::ForExternalStringResourceDataLength() {
+  FieldAccess access = {
+      kTaggedBase,
+      offsetof(ExternalString, resource_data_),
+      Handle<Name>(),
+      OptionalMapRef(),
+      Type::ExternalPointer(),
+      MachineType::Pointer(),
+      kNoWriteBarrier,
+      "ExternalStringResourceData",
+      ConstFieldInfo::None(),
+      false,
+      kExternalStringResourceDataTag,
+  };
+  access.is_external_pointer_size_access = true;
+  return access;
+}
+
+// static
 ElementAccess AccessBuilder::ForSeqOneByteStringCharacter() {
   ElementAccess access = {kTaggedBase, OFFSET_OF_DATA_START(SeqOneByteString),
                           TypeCache::Get()->kUint8, MachineType::Uint8(),
