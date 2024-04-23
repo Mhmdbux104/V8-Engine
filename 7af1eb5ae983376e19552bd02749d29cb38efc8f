@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35e40e1_f23b9cf0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3329,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-23T06:59:45Z",
+      "side": 1,
+      "message": "Ah misread and thought we always bail out.",
+      "parentUuid": "4cca3019_6e317076",
+      "range": {
+        "startLine": 3329,
+        "startChar": 43,
+        "endLine": 3329,
+        "endChar": 60
+      },
+      "revId": "7af1eb5ae983376e19552bd02749d29cb38efc8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "992eb353_ea3c1a42",
@@ -190,6 +214,30 @@
       "side": 1,
       "message": "sorry, didn\u0027t understand the question. We only have allocators with `black_allocation_ \u003d\u003d BlackAllocation::kAlwaysEnabled` when sticky-bits are on.",
       "parentUuid": "8f558ccd_60c284bb",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "7af1eb5ae983376e19552bd02749d29cb38efc8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81014736_a4914d5e",
+        "filename": "src/heap/main-allocator-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-23T06:59:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2641f857_7eec83fb",
       "range": {
         "startLine": 53,
         "startChar": 2,
