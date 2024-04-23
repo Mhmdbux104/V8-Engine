@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa64319_7ade5314",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-23T15:48:03Z",
+      "side": 1,
+      "message": "Shu, this is the CL to pull continuation token out to `bytecode-flags-and-tokens.cc` file.",
+      "revId": "92e026ac00acd93893525fe43d20707161869dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
