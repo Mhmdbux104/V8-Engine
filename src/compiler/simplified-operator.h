@@ -127,6 +127,10 @@ struct FieldAccess {
   bool is_immutable = false;  // Whether this field is known to be immutable for
                               // the purpose of loads.
   IndirectPointerTag indirect_pointer_tag = kIndirectPointerNullTag;
+#ifdef V8_ENABLE_SANDBOX
+  ExternalBufferTag external_buffer_tag = kExternalBufferNullTag;
+  bool is_external_buffer_size = false;
+#endif
 
   FieldAccess()
       : base_is_tagged(kTaggedBase),
@@ -148,7 +152,13 @@ struct FieldAccess {
               ExternalPointerTag external_pointer_tag = kExternalPointerNullTag,
               bool maybe_initializing_or_transitioning_store = false,
               bool is_immutable = false,
-              IndirectPointerTag indirect_pointer_tag = kIndirectPointerNullTag)
+              IndirectPointerTag indirect_pointer_tag = kIndirectPointerNullTag
+#ifdef V8_ENABLE_SANDBOX
+              ,
+              ExternalBufferTag external_buffer_tag = kExternalBufferNullTag,
+              bool is_external_buffer_size = false
+#endif
+              )
       : base_is_tagged(base_is_tagged),
         offset(offset),
         name(name),
@@ -162,20 +172,26 @@ struct FieldAccess {
         maybe_initializing_or_transitioning_store(
             maybe_initializing_or_transitioning_store),
         is_immutable(is_immutable),
-        indirect_pointer_tag(indirect_pointer_tag) {
-    DCHECK_GE(offset, 0);
-    DCHECK_IMPLIES(
-        machine_type.IsMapWord(),
-        offset == HeapObject::kMapOffset && base_is_tagged != kUntaggedBase);
-    DCHECK_IMPLIES(machine_type.IsMapWord(),
-                   (write_barrier_kind == kMapWriteBarrier ||
-                    write_barrier_kind == kNoWriteBarrier ||
-                    write_barrier_kind == kAssertNoWriteBarrier));
-    #if !defined(OFFICIAL_BUILD)
-      this->creator_mnemonic = creator_mnemonic;
-    #else
+        indirect_pointer_tag(indirect_pointer_tag)
+#ifdef V8_ENABLE_SANDBOX
+        ,
+        external_buffer_tag(external_buffer_tag),
+        is_external_buffer_size(is_external_buffer_size){
+#else
+  {
+#endif
+            DCHECK_GE(offset, 0);
+  DCHECK_IMPLIES(machine_type.IsMapWord(), offset == HeapObject::kMapOffset &&
+                                               base_is_tagged != kUntaggedBase);
+  DCHECK_IMPLIES(machine_type.IsMapWord(),
+                 (write_barrier_kind == kMapWriteBarrier ||
+                  write_barrier_kind == kNoWriteBarrier ||
+                  write_barrier_kind == kAssertNoWriteBarrier));
+#if !defined(OFFICIAL_BUILD)
+  this->creator_mnemonic = creator_mnemonic;
+#else
       this->creator_mnemonic = nullptr;
-    #endif
+#endif
   }
 
   int tag() const { return base_is_tagged == kTaggedBase ? kHeapObjectTag : 0; }

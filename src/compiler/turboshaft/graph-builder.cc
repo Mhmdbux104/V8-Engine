@@ -1531,7 +1531,16 @@ OpIndex GraphBuilder::Process(
       OpIndex value = __ Load(Map(object), kind, rep, access.offset);
 #ifdef V8_ENABLE_SANDBOX
       if (is_sandboxed_external) {
-        value = __ DecodeExternalPointer(value, access.external_pointer_tag);
+        if (access.external_buffer_tag != kExternalBufferNullTag) {
+#ifdef V8_ENABLE_SANDBOX
+          value = __ DecodeExternalBuffer(value, access.external_buffer_tag,
+                                          access.is_external_buffer_size);
+#else
+          UNREACHABLE();
+#endif  // V8_ENABLE_SANDBOX
+        } else {
+          value = __ DecodeExternalPointer(value, access.external_pointer_tag);
+        }
       }
       if (access.is_bounded_size_access) {
         DCHECK(!is_sandboxed_external);
