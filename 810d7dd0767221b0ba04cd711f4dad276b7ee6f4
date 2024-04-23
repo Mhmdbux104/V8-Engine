@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88eb5cb2_d483a9f0",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-23T06:36:19Z",
+      "side": 1,
+      "message": "edit: should be \"if the object is marked and visited (black)\"",
+      "revId": "810d7dd0767221b0ba04cd711f4dad276b7ee6f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b805200f_bdad9c87",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-23T06:36:19Z",
+      "side": 1,
+      "message": "edit: \"if the host has not been shaded (marked) already.  In this way we clear EPT marks...\"",
+      "revId": "810d7dd0767221b0ba04cd711f4dad276b7ee6f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
