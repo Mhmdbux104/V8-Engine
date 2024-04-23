@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64640e72_0c611246",
+        "filename": "tools/builtins-pgo/download_profiles.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-04-23T07:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d0a48b9_89bce29b",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 18
+      },
+      "revId": "ed4f12b0d51bfd0794a4a2252ac3f1254486c763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa152490_02a53c10",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-23T06:30:53Z",
       "side": 1,
       "message": "very optional nit: Maybe consider using:\nfrom pyfakefs import fake_filesystem_unittest\n\nThat might hide some more implementation details from the tests, e.g. where which path is exactly and the exact content of the version cache is not important IMO.",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 80
+      },
+      "revId": "ed4f12b0d51bfd0794a4a2252ac3f1254486c763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bcb1edc_fc87c6d8",
+        "filename": "tools/builtins-pgo/download_profiles_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-04-23T07:18:19Z",
+      "side": 1,
+      "message": "IIrc, we decided within the design phase to download real profiles for a fixed version to test the e2e-flow including using gsutil – as this script is only modified rarely and python tests are not executed often.",
+      "parentUuid": "fa152490_02a53c10",
       "range": {
         "startLine": 43,
         "startChar": 8,
