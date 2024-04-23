@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d985471_345d3bde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-04-23T07:56:13Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "8ae034826f6cf78edacac6d93e7dfc6eb7149cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc8eb784_4956ee0c",
+        "filename": "project.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-04-23T07:56:13Z",
+      "side": 1,
+      "message": "Updated based on latest Chromium configs.",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 95
+      },
+      "revId": "8ae034826f6cf78edacac6d93e7dfc6eb7149cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
