@@ -110,6 +110,7 @@ class MemoryLowering final : public Reducer {
                                            WriteBarrierKind);
   Reduction ReduceLoadExternalPointerField(Node* node);
   Reduction ReduceLoadBoundedSize(Node* node);
+  Reduction ReduceLoadExternalBufferField(Node* node);
   Reduction ReduceLoadMap(Node* node);
   Node* ComputeIndex(ElementAccess const& access, Node* node);
   void EnsureAllocateOperator();
