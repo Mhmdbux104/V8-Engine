@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f6db3c2_a8ce5a09",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-23T12:21:44Z",
+      "side": 1,
+      "message": "We often solve this by adding `AssertXXX` methods, which might be something like `AssertEmpty` in this case. Since this happens in the atomic pause, locking the mutex should not be necessary (you can run more tsan bots with \"Choose tryjobs\" above).",
+      "parentUuid": "ab462968_d4da9817",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd9e3490_c666b1bf",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 31
@@ -121,6 +139,24 @@
       "side": 1,
       "message": "Yeah I think it\u0027s fine to not always run compaction. Compaction is nice-to-have, but sweeping is what\u0027s actually important to free up dead entries.",
       "parentUuid": "5360c10c_30aa9aa5",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44bcfc7f_72606bcd",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-23T12:21:44Z",
+      "side": 1,
+      "message": "I just discussed this with Michael and he even suggested that the scavenger could not do anything to the external pointer table during incremental marking. We would skip `SweepAndCompact()` here and both `VisitExternalPointer` would bail out immediately during incremental marking. The idea is that the full GC will happen very soon and will sweep and compact the table anyways. I believe this should work but obviously could be that I might have missed something. This should make the logic in `VisitExternalPointer` for promoted objects much simpler. It has the disadvantage though that we can have old objects point into the young EPT space during marking. Wdyt?",
+      "parentUuid": "af8413db_0b263617",
       "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
