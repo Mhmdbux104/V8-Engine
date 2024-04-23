@@ -50,6 +50,24 @@
       "message": "What happens if I use a string_view in `br_on_null`? Is it just impossible to specify a matching type in the target block (i.e. a nullable string view)?",
       "revId": "2aedb003f69232fa249f256453581d780e6b17bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14323d3c_ad5a4fb7",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-23T14:39:15Z",
+      "side": 1,
+      "message": "Since string views are encoded as regular non-nullable references, `br_on_null` just works. Added a test to verify/demonstrate that.",
+      "parentUuid": "8099bf7e_777ec76b",
+      "revId": "2aedb003f69232fa249f256453581d780e6b17bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
