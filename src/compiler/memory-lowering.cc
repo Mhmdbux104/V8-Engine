@@ -506,6 +506,73 @@ Reduction MemoryLowering::ReduceLoadBoundedSize(Node* node) {
 #endif
 }
 
+Reduction MemoryLowering::ReduceLoadExternalBufferField(Node* node) {
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK_EQ(node->opcode(), IrOpcode::kLoadField);
+  FieldAccess const& access = FieldAccessOf(node->op());
+
+  ExternalBufferTag tag = access.external_buffer_tag;
+  DCHECK_NE(tag, kExternalBufferNullTag);
+
+  NodeProperties::ChangeOp(node, machine()->Load(MachineType::Uint32()));
+
+  Node* pointer;
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+  __ InitializeEffectControl(effect, control);
+
+  // Clone the load node and put it here.
+  // TODO(turbofan): consider adding GraphAssembler::Clone() suitable for
+  // cloning nodes from arbitrary locations in effect/control chains.
+  static_assert(kExternalBufferHandleShift > kSystemPointerSizeLog2);
+  Node* handle = __ AddNode(graph()->CloneNode(node));
+  Node* index =
+      __ Word32Shr(handle, __ Int32Constant(kExternalBufferHandleShift));
+  Node* offset =
+      __ Word32Shl(index, __ Int32Constant(kExternalBufferTableEntrySizeLog2));
+  if (access.is_external_buffer_size) {
+    offset = __ Int32Add(offset,
+                         __ Int32Constant(kExternalBufferTableEntrySize / 2));
+  }
+
+  // Uncomment this to generate a breakpoint for debugging purposes.
+  // __ DebugBreak();
+
+  // Decode loaded external pointer.
+  //
+  // Here we access the external pointer table through an ExternalReference.
+  // Alternatively, we could also hardcode the address of the table since it
+  // is never reallocated. However, in that case we must be able to guarantee
+  // that the generated code is never executed under a different Isolate, as
+  // that would allow access to external objects from different Isolates. It
+  // also would break if the code is serialized/deserialized at some point.
+  Node* table_address =
+      IsSharedExternalBufferType(tag)
+          ? __
+            Load(MachineType::Pointer(),
+                 __ ExternalConstant(
+                     ExternalReference::
+                         shared_external_buffer_table_address_address(
+                             isolate())),
+                 __ IntPtrConstant(0))
+          : __ ExternalConstant(
+                ExternalReference::external_buffer_table_address(isolate()));
+  Node* table = __ Load(MachineType::Pointer(), table_address,
+                        Internals::kExternalBufferTableBasePointerOffset);
+  if (access.is_external_buffer_size) {
+    pointer =
+        __ Load(MachineType::UintPtr(), table, __ ChangeUint32ToUint64(offset));
+  } else {
+    pointer =
+        __ Load(MachineType::Pointer(), table, __ ChangeUint32ToUint64(offset));
+    pointer = __ WordAnd(pointer, __ IntPtrConstant(~tag));
+  }
+  return Replace(pointer);
+#else
+  UNREACHABLE();
+#endif
+}
+
 Reduction MemoryLowering::ReduceLoadMap(Node* node) {
 #ifdef V8_MAP_PACKING
   NodeProperties::ChangeOp(node, machine()->Load(MachineType::AnyTagged()));
@@ -535,7 +602,15 @@ Reduction MemoryLowering::ReduceLoadField(Node* node) {
   }
 
   if (access.type.Is(Type::ExternalPointer())) {
+#ifdef V8_ENABLE_SANDBOX
+    if (access.external_buffer_tag != kExternalBufferNullTag) {
+      return ReduceLoadExternalBufferField(node);
+    } else {
+      return ReduceLoadExternalPointerField(node);
+    }
+#else
     return ReduceLoadExternalPointerField(node);
+#endif
   }
 
   if (access.is_bounded_size_access) {
