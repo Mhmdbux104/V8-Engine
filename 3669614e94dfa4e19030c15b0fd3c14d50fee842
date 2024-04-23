@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62f49bf6_57cbf7c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-23T13:54:47Z",
+      "side": 1,
+      "message": "This was reverted, probably unnecessarily, because of b/335397250.\nI reverted a few changes that were not necessary (see patchset 2) and went through it again to verify that it has no impact on ToT (only in the CSS build).\nLet\u0027s try to land it again.",
+      "revId": "3669614e94dfa4e19030c15b0fd3c14d50fee842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
