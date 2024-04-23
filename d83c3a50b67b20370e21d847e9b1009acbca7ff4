@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b2668be_f843515b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-23T12:08:59Z",
+      "side": 1,
+      "message": "PTAL! This issue isn\u0027t really important on its own as its just an OOB read, but I think Clusterfuzz is currently deduplicating some other crashes into this one, so it might hide other bugs.\nThere are probably more options for fixing this. For example, we could directly put this new check into `ArrayPrototypePush`. Or we could check that we indeed have at least one argument if `BuildAppendJSArray` bails out. LMK what you think!",
+      "revId": "d83c3a50b67b20370e21d847e9b1009acbca7ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
