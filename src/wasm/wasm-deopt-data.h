@@ -110,6 +110,7 @@ struct LiftoffFrameDescription {
 struct LiftoffFrameDescriptionsForDeopt {
   std::vector<LiftoffFrameDescription> descriptions;
   int total_frame_size = 0;
+  uint32_t parameter_slot_count = 0;
 };
 
 }  // namespace v8::internal::wasm

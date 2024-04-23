@@ -8,6 +8,7 @@
 #include "src/codegen/interface-descriptors.h"
 #include "src/codegen/register-configuration.h"
 #include "src/codegen/reloc-info.h"
+#include "src/compiler/backend/code-generator.h"
 #include "src/debug/debug.h"
 #include "src/deoptimizer/deoptimized-frame-info.h"
 #include "src/deoptimizer/materialized-object-store.h"
@@ -581,12 +582,16 @@ Deoptimizer::Deoptimizer(Isolate* isolate, Tagged<JSFunction> function,
                               deopt_data.deopt_exit_start_offset -
                               kEagerDeoptExitSize) /
         kEagerDeoptExitSize;
-    // TODO(mliedtke): We need to support parameter stack slots. Note that in
-    // wasm the first x parameters (depending on architecture) are passed in
-    // registers and are therefore not part of the "parameters" of these
-    // FrameDescriptions.
-    const int parameter_count = 0;
-    unsigned input_frame_size = fp_to_sp_delta;
+
+    const int parameter_count = code->first_tagged_parameter_slot() +
+                                code->num_tagged_parameter_slots();
+    unsigned input_frame_size =
+        fp_to_sp_delta + parameter_count * sizeof(intptr_t);
+    if (parameter_count > 0) {
+      // Why do we do this? I have no idea but it seems to work...
+      // TODO(mliedtke): Might be great to understand this. :)
+      input_frame_size += 2 * kSystemPointerSize;
+    }
     input_ = new (input_frame_size)
         FrameDescription(input_frame_size, parameter_count, isolate_);
     return;
@@ -828,6 +833,7 @@ void Deoptimizer::DoComputeOutputFramesWasmImpl() {
         wasm::GetWasmCodeManager()->LookupCode(isolate_, from_);
     DCHECK_NOT_NULL(code);
     DCHECK_EQ(code->kind(), wasm::WasmCode::kWasmFunction);
+    std::cerr << "Trying to deopt function #" << code->index() << '\n';
     wasm::WasmDeoptView deopt_view(code->deopt_data());
     wasm::WasmDeoptEntry deopt_entry =
         deopt_view.GetDeoptEntry(deopt_exit_index_);
@@ -840,6 +846,8 @@ void Deoptimizer::DoComputeOutputFramesWasmImpl() {
     int parameter_count = static_cast<int>(native_module->module()
                                                ->functions[code->index()]
                                                .sig->parameter_count());
+    DeoptimizationLiteralProvider literals(
+        deopt_view.BuildDeoptimizationLiteralArray());
 
     Register fp_reg = JavaScriptFrame::fp_register();
     stack_fp_ = input_->GetRegister(fp_reg.code());
@@ -853,10 +861,10 @@ void Deoptimizer::DoComputeOutputFramesWasmImpl() {
 
     FILE* trace_file =
         verbose_tracing_enabled() ? trace_scope()->file() : nullptr;
-    translated_state_.Init(
-        isolate_, input_->GetFramePointerAddress(), stack_fp_, &state_iterator,
-        Tagged<DeoptimizationLiteralArray>(), input_->GetRegisterValues(),
-        trace_file, parameter_count, parameter_count);
+    translated_state_.Init(isolate_, input_->GetFramePointerAddress(),
+                           stack_fp_, &state_iterator, literals,
+                           input_->GetRegisterValues(), trace_file,
+                           parameter_count, parameter_count);
 
     wasm::WasmCompilationUnit unit(code->index(), wasm::ExecutionTier::kLiftoff,
                                    wasm::ForDebugging::kNotForDebugging);
@@ -889,9 +897,9 @@ void Deoptimizer::DoComputeOutputFramesWasmImpl() {
 
     const uint32_t output_frame_size =
         result.liftoff_frame_descriptions->total_frame_size;
-    // TODO(mliedtke): Same as for the input frame, the output frame may also
-    // have parameter stack slots.
-    const uint32_t parameter_stack_slots = 0;
+    const uint32_t parameter_stack_slots =
+        wasm_code->first_tagged_parameter_slot() +
+        wasm_code->num_tagged_parameter_slots();
     FrameDescription* output_frame = new (output_frame_size)
         FrameDescription(output_frame_size, parameter_stack_slots, isolate());
 
@@ -909,6 +917,9 @@ void Deoptimizer::DoComputeOutputFramesWasmImpl() {
         output_frame->SetFrameSlot(base_offset - 16,
                                    wasm_trusted_instance.ptr());
         if (liftoff_description.trusted_instance != no_reg) {
+          std::cerr << "Set trusted instance register "
+                    << liftoff_description.trusted_instance << " to "
+                    << wasm_trusted_instance << '\n';
           DCHECK_EQ(liftoff_description.trusted_instance,
                     kWasmInstanceRegister);
           output_frame->SetRegister(liftoff_description.trusted_instance.code(),
@@ -918,19 +929,57 @@ void Deoptimizer::DoComputeOutputFramesWasmImpl() {
       }
       switch (liftoff_iter->loc()) {
         case wasm::LiftoffVarState::kIntConst:
+          std::cerr << "Skip liftoff constant " << liftoff_iter->i32_const()
+                    << ", raw input " << value.GetRawValue() << '\n';
           break;  // Nothing to be done for constants in liftoff frame.
         case wasm::LiftoffVarState::kRegister:
           if (liftoff_iter->is_gp_reg()) {
+            std::cerr << "Set liftoff register " << liftoff_iter->reg()
+                      << " to " << value.GetRawValue() << '\n';
             output_frame->SetRegister(liftoff_iter->reg().gp().code(),
                                       value.int64_value_);
+          } else if (liftoff_iter->is_fp_reg()) {
+            // TODO: These cases don't cover the cases where a double might be a
+            // word64 in Turboshaft due to optimizations etc.
+            Float64 double_value(0.0);
+            switch (value.kind()) {
+              case TranslatedValue::Kind::kDouble:
+                double_value = value.double_value();
+                break;
+              case TranslatedValue::Kind::kFloat: {
+                Float32 float_value = value.float_value();
+                // TODO: Does this conversion make sense?
+                std::memcpy(&double_value, &float_value, sizeof(float_value));
+                break;
+              }
+              default:
+                UNIMPLEMENTED();
+            }
+            std::cerr << "Set liftoff double register " << liftoff_iter->reg()
+                      << " to " << double_value.get_scalar() << '\n';
+            output_frame->SetDoubleRegister(liftoff_iter->reg().fp().code(),
+                                            double_value);
           } else {
             // Register pairs, floating point registers and potentially others.
             UNIMPLEMENTED();
           }
           break;
         case wasm::LiftoffVarState::kStack:
-          output_frame->SetFrameSlot(base_offset - liftoff_iter->offset(),
-                                     value.int64_value_);
+          switch (wasm::value_kind_size(liftoff_iter->kind())) {
+            case 4:
+              // TODO(mliedtke): The source might be 64 bits?
+              // TODO(mliedtke): This is also UB if we didn't write int32_value_
+              // but e.g. float_value_.
+              output_frame->SetLiftoffFrameSlot32(
+                  base_offset - liftoff_iter->offset(), value.int32_value_);
+              break;
+            case 8:
+              // TODO(mliedtke): The source might be 32 bits?
+              output_frame->SetFrameSlot(base_offset - liftoff_iter->offset(),
+                                         value.int64_value_);
+          }
+          std::cerr << "Set liftoff frameslot offset " << liftoff_iter->offset()
+                    << " to " << value.GetRawValue() << '\n';
           break;
       }
       ++liftoff_iter;
@@ -1037,9 +1086,10 @@ void Deoptimizer::DoComputeOutputFrames() {
       verbose_tracing_enabled() ? trace_scope()->file() : nullptr;
   DeoptimizationFrameTranslation::Iterator state_iterator(translations,
                                                           translation_index);
+  DeoptimizationLiteralProvider literals(input_data->LiteralArray());
   translated_state_.Init(
       isolate_, input_->GetFramePointerAddress(), stack_fp_, &state_iterator,
-      input_data->LiteralArray(), input_->GetRegisterValues(), trace_file,
+      literals, input_->GetRegisterValues(), trace_file,
       IsHeapObject(function_)
           ? function_->shared()
                 ->internal_formal_parameter_count_without_receiver()
