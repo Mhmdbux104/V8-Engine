@@ -19,6 +19,7 @@ import sys
 FILENAME = os.path.basename(__file__)
 PGO_PROFILE_BUCKET = 'chromium-v8-builtins-pgo'
 PGO_PROFILE_DIR = pathlib.Path(os.path.dirname(__file__)) / 'profiles'
+PGO_PROFILE_VERSION = PGO_PROFILE_DIR / 'profiles_version'
 
 V8_DIR = PGO_PROFILE_DIR.parents[2]
 DEPOT_TOOLS_DEFAULT_PATH = os.path.join(V8_DIR, 'third_party', 'depot_tools')
@@ -79,6 +80,12 @@ def parse_args(cmd_args):
       default=DEPOT_TOOLS_DEFAULT_PATH,
   )
 
+  parser.add_argument(
+      '--force',
+      help=('force download, overwriting existing profiles'),
+      action='store_true',
+  )
+
   return parser.parse_args(cmd_args)
 
 
@@ -109,13 +116,27 @@ def retrieve_version(args):
   return version
 
 
+def profiles_exist(version):
+  if not PGO_PROFILE_VERSION.is_file():
+    return False
+
+  with open(PGO_PROFILE_VERSION) as version_file:
+    return version_file.read() == version
+
+
 def perform_action(version, args):
   path = f'{PGO_PROFILE_BUCKET}/by-version/{version}'
 
   if args.action == 'download':
+    if not args.force and profiles_exist(version):
+      print('Profiles already downloaded, use --force to overwrite.')
+      return
+
     cmd = ['cp', '-R', f'gs://{path}/*.profile', str(PGO_PROFILE_DIR)]
     failure_hint = f'https://storage.googleapis.com/{path} does not exist.'
     call_gsutil(cmd, failure_hint)
+    with open(PGO_PROFILE_VERSION, 'w') as version_file:
+      version_file.write(version)
     return
 
   if args.action == 'validate':
