@@ -192,6 +192,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40fef87_0c812f0a",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-04-23T22:52:32Z",
+      "side": 1,
+      "message": "Removed the \"invalid bit pattern\", replaced it with logic to access the guard page.",
+      "parentUuid": "6dadb1fe_7ac25ba2",
+      "range": {
+        "startLine": 377,
+        "startChar": 31,
+        "endLine": 377,
+        "endChar": 53
+      },
+      "revId": "7bc049d3eb1f9544b9c5c21d65cab87735b0cc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4ad6cb8_caf97e9c",
@@ -205,6 +229,30 @@
       "writtenOn": "2024-04-22T07:27:22Z",
       "side": 1,
       "message": "On MacOS it is possible to receive both SIGBUS and SIGSGV for invalid memory accesses.",
+      "range": {
+        "startLine": 135,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 53
+      },
+      "revId": "7bc049d3eb1f9544b9c5c21d65cab87735b0cc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54dab67c_2e2d15c4",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-04-23T22:52:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4ad6cb8_caf97e9c",
       "range": {
         "startLine": 135,
         "startChar": 5,

@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d64b8806_d988840e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-04-23T22:52:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d8532e6_ee1a1bd1",
+      "revId": "d2ef9a6926ff976e737cb744c8d8497888496505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c065b008_542dd465",
@@ -49,6 +67,24 @@
       "writtenOn": "2024-04-22T21:16:46Z",
       "side": 1,
       "message": "Can you add some comments to explain what situations cause different signals to be generated?",
+      "revId": "d2ef9a6926ff976e737cb744c8d8497888496505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5479c8df_90d3407e",
+        "filename": "src/trap-handler/handler-inside-posix.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-04-23T22:52:32Z",
+      "side": 1,
+      "message": "Having removed the \"OOB bit pattern\", this does not apply anymore.",
+      "parentUuid": "c065b008_542dd465",
       "revId": "d2ef9a6926ff976e737cb744c8d8497888496505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -76,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1375e3ce_3acbe148",
+        "filename": "src/trap-handler/handler-outside-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-04-23T22:52:32Z",
+      "side": 1,
+      "message": "Change removed.",
+      "parentUuid": "4878f894_509e3b5d",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 47
+      },
+      "revId": "d2ef9a6926ff976e737cb744c8d8497888496505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71da824f_01b04fb5",
@@ -89,6 +149,24 @@
       "writtenOn": "2024-04-22T21:16:46Z",
       "side": 1,
       "message": "Should this function do the same for kOobSignal2?",
+      "revId": "d2ef9a6926ff976e737cb744c8d8497888496505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edfc7359_46fc3896",
+        "filename": "src/trap-handler/handler-outside-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-04-23T22:52:32Z",
+      "side": 1,
+      "message": "Change removed.",
+      "parentUuid": "71da824f_01b04fb5",
       "revId": "d2ef9a6926ff976e737cb744c8d8497888496505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -129,6 +207,48 @@
       "writtenOn": "2024-04-22T21:16:46Z",
       "side": 1,
       "message": "The return value should be checked here.  The existing call above checks.",
+      "revId": "d2ef9a6926ff976e737cb744c8d8497888496505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c37485c_8475ec1f",
+        "filename": "src/trap-handler/handler-outside-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-04-23T22:52:32Z",
+      "side": 1,
+      "message": "Change removed.",
+      "parentUuid": "a420ea85_3d5b76df",
+      "revId": "d2ef9a6926ff976e737cb744c8d8497888496505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6a11d4_fdc8a930",
+        "filename": "src/trap-handler/handler-outside-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-04-23T22:52:32Z",
+      "side": 1,
+      "message": "Change removed.",
+      "parentUuid": "557abbb3_54a8ff3e",
+      "range": {
+        "startLine": 101,
+        "startChar": 30,
+        "endLine": 101,
+        "endChar": 43
+      },
       "revId": "d2ef9a6926ff976e737cb744c8d8497888496505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
