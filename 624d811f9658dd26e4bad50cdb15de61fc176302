@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af8413db_0b263617",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-23T08:19:03Z",
+      "side": 1,
+      "message": "Yeah I think it\u0027s fine to not always run compaction. Compaction is nice-to-have, but sweeping is what\u0027s actually important to free up dead entries.",
+      "parentUuid": "5360c10c_30aa9aa5",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d14840fa_da1e8118",
         "filename": "src/sandbox/compactible-external-entity-table.h",
         "patchSetId": 31
