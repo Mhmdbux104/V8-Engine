@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "417d9e3f_99067d85",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-23T14:40:36Z",
+      "side": 1,
+      "message": "So, we would have the new\u003c-\u003enew / old\u003c-\u003eold invariant for MinorMS, but for the scavenger we\u0027d sometimes have old-\u003enew for objects promoted during an incremental mark, which is OK because we\u0027d avoid sweeping the new EPT space in that case.\n\nBut then the major marker gets more complex.  Right now we never need to go from ExternalPointerHandle to ExternalPointerTable::Space.  We would need to do that for old objects, if using the scavenger instead of MinorMS, so as to mark in the right space (and this is needed because of compaction).  This would be another interface in ExternalEntityTable or so.  I am not sure it is a net win; it\u0027s potentially more slop (because of not clearing EPT marks for white promoted objects) and slightly less complexity, pushed to a different place.  I\u0027m happy to look into it but I would like direction about which way maintainers would prefer :)",
+      "parentUuid": "44bcfc7f_72606bcd",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d14840fa_da1e8118",
         "filename": "src/sandbox/compactible-external-entity-table.h",
         "patchSetId": 31
