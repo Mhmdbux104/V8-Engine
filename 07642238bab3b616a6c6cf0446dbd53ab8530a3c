@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a3c92f9_25c32c32",
+        "filename": "tools/builtins-pgo/download_profiles.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-04-23T07:38:44Z",
+      "side": 1,
+      "message": "I forgot that Python requires the context generator to yield once in all cases. Would be really neat if it could just return before yielding in the generator. Still I guess this structure is slightly preferable.",
+      "range": {
+        "startLine": 151,
+        "startChar": 6,
+        "endLine": 152,
+        "endChar": 14
+      },
+      "revId": "07642238bab3b616a6c6cf0446dbd53ab8530a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
