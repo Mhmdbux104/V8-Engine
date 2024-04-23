@@ -2435,13 +2435,20 @@ IGNITION_HANDLER(CreateArrayLiteral, InterpreterAssembler) {
   TNode<Context> context = GetContext();
   TNode<Uint32T> bytecode_flags = BytecodeOperandFlag8(2);
 
-  Label fast_shallow_clone(this), call_runtime(this, Label::kDeferred);
-  // No feedback, so handle it as a slow case.
+  Label fast_shallow_clone(this), nonshallow_clone(this, Label::kDeferred),
+      call_runtime(this, Label::kDeferred);
+
+  TNode<UintPtrT> flags_raw =
+      DecodeWordFromWord32<CreateArrayLiteralFlags::FlagsBits>(bytecode_flags);
+  TNode<Smi> flags = SmiTag(Signed(flags_raw));
+  TNode<Object> constant_elements = LoadConstantPoolEntryAtOperandIndex(0);
+
+  //  No feedback, so handle it as a slow case.
   GotoIf(IsUndefined(feedback_vector), &call_runtime);
 
   Branch(IsSetWord32<CreateArrayLiteralFlags::FastCloneSupportedBit>(
              bytecode_flags),
-         &fast_shallow_clone, &call_runtime);
+         &fast_shallow_clone, &nonshallow_clone);
 
   BIND(&fast_shallow_clone);
   {
@@ -2453,13 +2460,20 @@ IGNITION_HANDLER(CreateArrayLiteral, InterpreterAssembler) {
     Dispatch();
   }
 
+  BIND(&nonshallow_clone);
+  {
+    TNode<JSArray> result = CAST(
+        CallBuiltin(Builtin::kCreateArrayFromNonShallowBoilerplate, context,
+                    feedback_vector, slot, constant_elements, flags));
+
+    SetAccumulator(result);
+    Dispatch();
+  }
+  // FIXME: do we need a depth limit to not run out of stack when doing this
+  // recursion? Maybe set a "cloneable" bit if it's shallow enough?
+
   BIND(&call_runtime);
   {
-    TNode<UintPtrT> flags_raw =
-        DecodeWordFromWord32<CreateArrayLiteralFlags::FlagsBits>(
-            bytecode_flags);
-    TNode<Smi> flags = SmiTag(Signed(flags_raw));
-    TNode<Object> constant_elements = LoadConstantPoolEntryAtOperandIndex(0);
     TNode<Object> result =
         CallRuntime(Runtime::kCreateArrayLiteral, context, feedback_vector,
                     slot, constant_elements, flags);
@@ -2523,28 +2537,27 @@ IGNITION_HANDLER(CreateObjectLiteral, InterpreterAssembler) {
   TNode<TaggedIndex> slot = BytecodeOperandIdxTaggedIndex(1);
   TNode<Uint32T> bytecode_flags = BytecodeOperandFlag8(2);
 
-  Label if_fast_clone(this), if_not_fast_clone(this, Label::kDeferred);
+  Label if_fast_clone(this), call_runtime(this, Label::kDeferred);
   // No feedback, so handle it as a slow case.
-  GotoIf(IsUndefined(feedback_vector), &if_not_fast_clone);
+  GotoIf(IsUndefined(feedback_vector), &call_runtime);
 
   // Check if we can do a fast clone or have to call the runtime.
   Branch(IsSetWord32<CreateObjectLiteralFlags::FastCloneSupportedBit>(
              bytecode_flags),
-         &if_fast_clone, &if_not_fast_clone);
+         &if_fast_clone, &call_runtime);
 
   BIND(&if_fast_clone);
   {
     // If we can do a fast clone do the fast-path in CreateShallowObjectLiteral.
     ConstructorBuiltinsAssembler constructor_assembler(state());
     TNode<HeapObject> result = constructor_assembler.CreateShallowObjectLiteral(
-        CAST(feedback_vector), slot, &if_not_fast_clone);
+        CAST(feedback_vector), slot, &call_runtime);
     SetAccumulator(result);
     Dispatch();
   }
 
-  BIND(&if_not_fast_clone);
+  BIND(&call_runtime);
   {
-    // If we can't do a fast clone, call into the runtime.
     TNode<ObjectBoilerplateDescription> object_boilerplate_description =
         CAST(LoadConstantPoolEntryAtOperandIndex(0));
     TNode<Context> context = GetContext();
