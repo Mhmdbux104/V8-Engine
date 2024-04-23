@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df1ab834_873de7e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-04-23T16:02:23Z",
+      "side": 1,
+      "message": "Orthogonal to the call_ref inlining stuff, but I just stumbled over it and thought it would be a bit cleaner to not have the explicit `FAIL`.",
+      "revId": "8f1d15b5c2ad20c724a4c5df768258de4fe115d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
