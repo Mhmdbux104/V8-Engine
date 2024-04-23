@@ -16,6 +16,40 @@
       "message": "Matthias: PTAL.\n\nAndy: FYI.\n\nA couple of the changed test cases demonstrate that the one potentially-relevant property we lose by making the views non-nullable is that it also makes them non-defaultable, which makes it impossible to use them in globals and tables. But that can be worked around for now with an indirection through a struct, so it\u0027s not an insurmountable blocker. In the future, this could possibly also be solved by making view creation instructions \"constant\", or by reverting this change entirely.",
       "revId": "2aedb003f69232fa249f256453581d780e6b17bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b25efae7_a7a7891c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-23T11:02:24Z",
+      "side": 1,
+      "message": "LGTM with one clarification question.",
+      "revId": "2aedb003f69232fa249f256453581d780e6b17bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8099bf7e_777ec76b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-23T11:02:24Z",
+      "side": 1,
+      "message": "What happens if I use a string_view in `br_on_null`? Is it just impossible to specify a matching type in the target block (i.e. a nullable string view)?",
+      "revId": "2aedb003f69232fa249f256453581d780e6b17bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
