@@ -3,6 +3,57 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0617449b_cfcb006f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-23T23:55:43Z",
+      "side": 1,
+      "message": "lgtm % the rethrow question.",
+      "revId": "967b9604ad43e37ddcc501abe5b6551403a96f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e1f3cd_b5199841",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-23T23:55:43Z",
+      "side": 1,
+      "message": "Sorry for not noticing before. We should set the `stack()` fixed array with an empty fixed array here, so the resources can be GCed.",
+      "revId": "967b9604ad43e37ddcc501abe5b6551403a96f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c9d0e5d_e55f44d7",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-23T23:55:43Z",
+      "side": 1,
+      "message": "I feel like always Throwing is fine. Did you see any difference between throwing/rethrowing wrt stack traces?",
+      "revId": "967b9604ad43e37ddcc501abe5b6551403a96f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bdb3f257_831bb93b",
         "filename": "src/runtime/runtime-scopes.cc",
         "patchSetId": 23
@@ -14,6 +65,30 @@
       "writtenOn": "2024-04-23T23:31:51Z",
       "side": 1,
       "message": "After merging this CL (https://chromium-review.googlesource.com/c/v8/v8/+/5474587) I will use the enum value here.",
+      "range": {
+        "startLine": 300,
+        "startChar": 34,
+        "endLine": 300,
+        "endChar": 49
+      },
+      "revId": "967b9604ad43e37ddcc501abe5b6551403a96f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a4a8464_366a96c3",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-23T23:55:43Z",
+      "side": 1,
+      "message": "You can set the upstream of your git branch of this CL to be the git branch of https://chromium-review.googlesource.com/c/v8/v8/+/5474587, then `git cl upload` will be able to link that one and this one as a stack, and you can write code on top of the dependent CL.",
+      "parentUuid": "bdb3f257_831bb93b",
       "range": {
         "startLine": 300,
         "startChar": 34,
