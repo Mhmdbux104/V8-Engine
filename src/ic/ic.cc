@@ -3512,6 +3512,47 @@ RUNTIME_FUNCTION(Runtime_StoreCallbackProperty) {
   return *value;
 }
 
+RUNTIME_FUNCTION(Runtime_ObjectAssignMap) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  auto source = Handle<HeapObject>::cast(args.at(0));
+  auto target = Handle<HeapObject>::cast(args.at(1));
+  DCHECK(IsJSObject(*source));
+  DCHECK(IsJSObject(*target));
+  Handle<Map> source_map = handle(source->map(), isolate);
+  Handle<Map> target_map = handle(target->map(), isolate);
+
+  DCHECK_EQ(target_map->NumberOfOwnDescriptors(), 0);
+  DCHECK(!source_map->is_dictionary_map());
+  DCHECK(!target_map->is_dictionary_map());
+  DCHECK_EQ(source_map->instance_size(), target_map->instance_size());
+  DCHECK_EQ(source_map->GetInObjectPropertiesStartInWords(),
+            target_map->GetInObjectPropertiesStartInWords());
+
+  ReadOnlyRoots roots(isolate);
+  if (MigrateDeprecated(isolate, source) ||
+      MigrateDeprecated(isolate, target)) {
+    return roots.undefined_value();
+  }
+
+  FastCloneObjectMode clone_mode = GetCloneModeForMap(
+      handle(source_map, isolate), ObjectLiteral::kNoFlags, isolate);
+  switch (clone_mode) {
+    case FastCloneObjectMode::kIdenticalMap:
+      return *source_map;
+    case FastCloneObjectMode::kDifferentMap:
+      if (CanFastCloneObjectWithDifferentMaps(source_map, target_map,
+                                              isolate)) {
+        return *source_map;
+      }
+      return roots.undefined_value();
+    case FastCloneObjectMode::kEmptyObject:
+      return roots.true_value();
+    case FastCloneObjectMode::kNotSupported:
+      return roots.undefined_value();
+  }
+}
+
 /**
  * Loads a property with an interceptor performing post interceptor
  * lookup if interceptor failed.
