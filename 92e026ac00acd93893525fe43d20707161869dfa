@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e93bb3da_1eb3c950",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-23T17:48:35Z",
+      "side": 1,
+      "message": "Please say why it\u0027s needed from the runtime (for explicit resource management).",
+      "revId": "92e026ac00acd93893525fe43d20707161869dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7fa64319_7ade5314",
@@ -14,6 +31,40 @@
       "writtenOn": "2024-04-23T15:48:03Z",
       "side": 1,
       "message": "Shu, this is the CL to pull continuation token out to `bytecode-flags-and-tokens.cc` file.",
+      "revId": "92e026ac00acd93893525fe43d20707161869dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06df1028_77b945b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-23T17:48:35Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "92e026ac00acd93893525fe43d20707161869dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d701ff_6cb4ef6c",
+        "filename": "src/interpreter/bytecode-flags-and-tokens.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-23T17:48:35Z",
+      "side": 1,
+      "message": "Naming nit: ContinuationScopeToken is too generic sounding. How about `TryFinallyContinuationToken`?",
       "revId": "92e026ac00acd93893525fe43d20707161869dfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
