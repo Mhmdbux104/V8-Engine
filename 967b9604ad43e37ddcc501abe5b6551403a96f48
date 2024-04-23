@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdb3f257_831bb93b",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-23T23:31:51Z",
+      "side": 1,
+      "message": "After merging this CL (https://chromium-review.googlesource.com/c/v8/v8/+/5474587) I will use the enum value here.",
+      "range": {
+        "startLine": 300,
+        "startChar": 34,
+        "endLine": 300,
+        "endChar": 49
+      },
+      "revId": "967b9604ad43e37ddcc501abe5b6551403a96f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
