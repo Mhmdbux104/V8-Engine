@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "588f336e_5184159b",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-04-24T14:38:48Z",
+      "side": 1,
+      "message": "Oops, it should be + kApiSystemPointerSize, otherwise it fails on 32-bit architectures.",
+      "parentUuid": "a4f03eb0_21f33973",
+      "range": {
+        "startLine": 855,
+        "startChar": 6,
+        "endLine": 855,
+        "endChar": 46
+      },
+      "revId": "b38574fb2978582f0ca7941c5ac3b68bf3e2ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62667fa6_c6ba9699",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-04-24T09:54:09Z",
       "side": 1,
       "message": "Just a nit, you can pass the immediate directly to `Cmp`, as `Cmp(index, oob_size)`. This way, the macro-assembler may be able generate a single instruction if the immediate fits. And if it doesn\u0027t fit, it will generate an extra `mov` automatically.\n\n`cmp` can take a 12-bit immediate, optionally shifted by 12, so I think it fits? The macro-assembler should be clever enough to know that, it should even generate a `cmn` instruction if the immediate can be negated and then fit IIRC.",
+      "revId": "b38574fb2978582f0ca7941c5ac3b68bf3e2ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee2b249_14f382ed",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3705,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-04-24T14:38:48Z",
+      "side": 1,
+      "message": "Thanks, I replaced with `Cmp(index, oob_size)`; unfortunately oob_size will almost always be \u003e 4GB, so it will never fit, but it\u0027s better to leave the macro-assembler to generate the extra `mov` when needed.",
+      "parentUuid": "62667fa6_c6ba9699",
       "revId": "b38574fb2978582f0ca7941c5ac3b68bf3e2ca3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c11c4cb_ac77c4e2",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3706,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-04-24T14:38:48Z",
+      "side": 1,
+      "message": "Great catch! I wasn\u0027t aware that `lt` was a signed less-than.\n\nAnd yes, the original implementation for arm64 wasn\u0027t good at all :(; I was trying to fix it by using a cmp with LSR on a different CL https://chromium-review.googlesource.com/c/v8/v8/+/5269381 before taking a step back and doing more perf testing...",
+      "parentUuid": "bec7ae00_11989f66",
+      "revId": "b38574fb2978582f0ca7941c5ac3b68bf3e2ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c92569da_c74019a4",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 4
@@ -71,6 +131,30 @@
       "writtenOn": "2024-04-24T08:08:22Z",
       "side": 1,
       "message": "Nit: `1ull` for readability (as depending on the font 1 and l are quite similar.)",
+      "range": {
+        "startLine": 141,
+        "startChar": 11,
+        "endLine": 141,
+        "endChar": 15
+      },
+      "revId": "b38574fb2978582f0ca7941c5ac3b68bf3e2ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b7d948_ed1fec2b",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-04-24T14:38:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c92569da_c74019a4",
       "range": {
         "startLine": 141,
         "startChar": 11,

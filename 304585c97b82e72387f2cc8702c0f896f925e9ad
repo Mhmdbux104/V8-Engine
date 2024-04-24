@@ -16,6 +16,24 @@
       "message": "So we are now no longer going to access non-canonical addresses? That\u0027d be really nice! Could you then also remove this special handling from the trap handler: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/trap-handler/handler-inside.cc;l\u003d82;drc\u003d98cde8514f5173135ba3d52b140553c7b26b4497 ? Thanks!",
       "revId": "304585c97b82e72387f2cc8702c0f896f925e9ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c2d088_431b43aa",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-04-24T14:38:48Z",
+      "side": 0,
+      "message": "Right! I forgot that.",
+      "parentUuid": "32e6500d_26f06599",
+      "revId": "304585c97b82e72387f2cc8702c0f896f925e9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
