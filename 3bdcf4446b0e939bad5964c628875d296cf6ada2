@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada4e8c5_aaa6c154",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-24T15:18:54Z",
+      "side": 1,
+      "message": "LGTM, removing @clemensb@chromium.org as reviewer as he is OOO until end of May.",
+      "revId": "3bdcf4446b0e939bad5964c628875d296cf6ada2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6580106e_8b1c49c0",
