@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb20b83_a03eda56",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-24T12:17:19Z",
+      "side": 1,
+      "message": "Whups indeed, good catch. And it can also write :D",
+      "parentUuid": "a5b60fec_2b6fa0eb",
+      "range": {
+        "startLine": 466,
+        "startChar": 55,
+        "endLine": 466,
+        "endChar": 68
+      },
+      "revId": "da4a76597423e3d512cb7c8d18c2cf7fb5ff542c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bf9fe0a_4e3659dd",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-04-24T09:46:50Z",
       "side": 1,
       "message": "Not sure if supported yet but if you add \"extra arguments\" here, does this result in a `FrameStateType::kInlinedExtraArguments` frame state when `inner` is inlined?",
+      "range": {
+        "startLine": 1333,
+        "startChar": 16,
+        "endLine": 1333,
+        "endChar": 18
+      },
+      "revId": "da4a76597423e3d512cb7c8d18c2cf7fb5ff542c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a69c25_0916384b",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-24T12:17:19Z",
+      "side": 1,
+      "message": "Actually, `inner` doesn\u0027t get inlined in Maglev, and `inner()` ends up being a regular JS function call, so no InlinedExtraArguments frame.\n\nStill, I\u0027ve made the example a bit more interesting by changing `v` from `inner` and outside of it as well.",
+      "parentUuid": "8bf9fe0a_4e3659dd",
       "range": {
         "startLine": 1333,
         "startChar": 16,
