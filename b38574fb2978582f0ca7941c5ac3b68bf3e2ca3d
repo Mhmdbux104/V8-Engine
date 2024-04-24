@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f03eb0_21f33973",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-24T08:08:22Z",
+      "side": 1,
+      "message": "I guess, looking at the bots this is not quite correct yet. I\u0027m not familiar with these offsets though.",
+      "range": {
+        "startLine": 855,
+        "startChar": 6,
+        "endLine": 855,
+        "endChar": 46
+      },
+      "revId": "b38574fb2978582f0ca7941c5ac3b68bf3e2ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92569da_c74019a4",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-24T08:08:22Z",
+      "side": 1,
+      "message": "Nit: `1ull` for readability (as depending on the font 1 and l are quite similar.)",
+      "range": {
+        "startLine": 141,
+        "startChar": 11,
+        "endLine": 141,
+        "endChar": 15
+      },
+      "revId": "b38574fb2978582f0ca7941c5ac3b68bf3e2ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
