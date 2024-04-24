@@ -1322,3 +1322,19 @@ let glob_b = 3.35;
   assertEquals(4.35, read());
   assertOptimized(write);
 }
+
+// Test inner functions
+{
+  function fun_with_inner(x) {
+    let v = 42;
+    function inner() {
+      return x + v;
+    }
+    return inner();
+  }
+
+  %PrepareFunctionForOptimization(fun_with_inner);
+  assertEquals(47, fun_with_inner(5));
+  %OptimizeFunctionOnNextCall(fun_with_inner);
+  assertEquals(47, fun_with_inner(5));
+}
