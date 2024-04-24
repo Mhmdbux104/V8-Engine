@@ -181,6 +181,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed8cdcc6_8d8fba22",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-24T07:29:42Z",
+      "side": 1,
+      "message": "Great catch! Thanks, totally missed that... Wdyt about not doing sweeping/compaction on the young space during incremental marking but still promoting young EPT entries into the old space? If that doesn\u0027t work out I think we can go with the current approach.",
+      "parentUuid": "417d9e3f_99067d85",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d14840fa_da1e8118",
         "filename": "src/sandbox/compactible-external-entity-table.h",
         "patchSetId": 31
