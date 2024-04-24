@@ -100,6 +100,10 @@ inline bool IsSignallingNaN(float16 num) {
   return (float16classify(num) == FP_NAN) && ((num & kFP16QuietNaNMask) == 0);
 }
 
+inline bool IsSignallingNaN(_Float16 num) {
+  return IsSignallingNaN(base::bit_cast<float16>(num));
+}
+
 template <typename T>
 inline bool IsQuietNaN(T num) {
   return std::isnan(num) && !IsSignallingNaN(num);
@@ -117,12 +121,24 @@ inline float ToQuietNaN(float num) {
                                static_cast<uint32_t>(kSQuietNanMask));
 }
 
+inline float16 ToQuietNaN(float16 num) {
+  return base::bit_cast<uint16_t>(num) | static_cast<uint16_t>(kHQuietNanMask);
+}
+
+inline _Float16 ToQuietNaN(_Float16 num) {
+  return base::bit_cast<_Float16>(ToQuietNaN(base::bit_cast<float16>(num)));
+}
+
 // Fused multiply-add.
 inline double FusedMultiplyAdd(double op1, double op2, double a) {
   return fma(op1, op2, a);
 }
 
 inline float FusedMultiplyAdd(float op1, float op2, float a) {
+  return fmaf(op1, op2, a);
+}
+
+inline _Float16 FusedMultiplyAdd(_Float16 op1, _Float16 op2, _Float16 a) {
   return fmaf(op1, op2, a);
 }
 
