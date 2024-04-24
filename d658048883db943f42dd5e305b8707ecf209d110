@@ -33,6 +33,24 @@
       "message": "LGTM.\n\nPlease make sure that the UBSan ignore does not stay around indefinitely. As a temporary measure it\u0027s okay, of course, but we really really don\u0027t want to rely on Undefined Behavior in production.",
       "revId": "d658048883db943f42dd5e305b8707ecf209d110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c336c71_1c179227",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-24T14:48:50Z",
+      "side": 1,
+      "message": "Yep, I\u0027ll keep an eye on that upstream bug.",
+      "parentUuid": "3bd47b4f_7ee79fef",
+      "revId": "d658048883db943f42dd5e305b8707ecf209d110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
