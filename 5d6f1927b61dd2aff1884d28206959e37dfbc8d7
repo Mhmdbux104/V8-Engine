@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26bb52c2_8a7070f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-24T15:24:44Z",
+      "side": 1,
+      "message": "well, that is not nothing. I think it\u0027s worth the bit.",
+      "parentUuid": "426ab965_86588fd7",
+      "revId": "5d6f1927b61dd2aff1884d28206959e37dfbc8d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c45b5f4_e6eb9bc2",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "No. As I know, the 1st level JSFunction instances are constructed by JSFunctionBuilder, the inner JSFunction instances are constructed by Builtin::kFastNewClosure （https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-constructor-gen.cc;drc\u003d56876de413c5ddd4930b067e405b121707ff34ef;l\u003d227) or slow Runtime::kNewClosure{_Tenured}. After both JSFunction instances compilation, OptimizedCodeCache::Insert() will be executed. And it doesn\u0027t matter whether it\u0027s set early or late， this CL changes tiering behavior when next time creating compilation job.",
       "parentUuid": "5c45b5f4_e6eb9bc2",
+      "revId": "5d6f1927b61dd2aff1884d28206959e37dfbc8d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e2f72d_f2081841",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-24T15:24:44Z",
+      "side": 1,
+      "message": "right, you might have to set it in multiple places. still it could increase the effectiveness -- probably not by much though.",
+      "parentUuid": "d872d203_bf21be95",
       "revId": "5d6f1927b61dd2aff1884d28206959e37dfbc8d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
