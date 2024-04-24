@@ -16,6 +16,23 @@
       "message": "Need a reviewer for the changes to isolate.cc, isolate-data.h, thanks.",
       "revId": "c46b0085dde772d6f303420c1a55d1346b4cc37f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2344a163_ae0cfe34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-24T17:28:02Z",
+      "side": 1,
+      "message": "Note that @jgruber@chromium.org is OOO. 😊\n@jkummerow@chromium.org: Plese component-review the changes in `src/execution`.",
+      "revId": "c46b0085dde772d6f303420c1a55d1346b4cc37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
