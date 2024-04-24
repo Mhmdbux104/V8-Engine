@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "e0cd4a26421b295e98fc8cc66ac8a5e936e19a58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58897bff_3b21d89a",
+        "filename": "tools/dev/gen-static-roots.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3401386
+      },
+      "writtenOn": "2024-04-24T02:16:25Z",
+      "side": 1,
+      "message": "This breaks on my system, as the output from `gm x64.release.gn_args` contains a blank line:\n\n```\n# echo \u003e out/static-roots/ptr-cmpr-wasm-intl/x64.release/args.gn \u003c\u003c EOF\nis_component_build \u003d false\nis_debug \u003d false\ntarget_cpu \u003d \"x64\"\nv8_enable_sandbox \u003d true\n\nv8_enable_backtrace \u003d true\nv8_enable_disassembler \u003d true\nv8_enable_object_print \u003d true\nv8_enable_verify_heap \u003d true\ndcheck_always_on \u003d false\nEOF\n```\n\nThe blank line causes `re.search` to fail and return `None`, which causes the next line to fail with an `AttributeError: \u0027NoneType\u0027 object has no attribute \u0027groups\u0027`. No idea if that\u0027s a fault in `gm` or in `gen-static-roots`, and this may be the result of running the build process on a non-Google machine, but in either case:\n\n1. There should probably be a check just above this line which does a `continue` if the line is blank\n2. The `len(result.groups()) !\u003d 2` check below should be altered to avoid breakage when the regex fails and `result` is `None`",
+      "revId": "e0cd4a26421b295e98fc8cc66ac8a5e936e19a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
