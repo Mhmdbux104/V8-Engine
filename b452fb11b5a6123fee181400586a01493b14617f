@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "b452fb11b5a6123fee181400586a01493b14617f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c56f6f44_2bbd8ad3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-24T11:43:59Z",
+      "side": 1,
+      "message": "omg, I stared at it for 5 mins before I saw the bug. good catch. is this part of your regression? thanks",
+      "revId": "b452fb11b5a6123fee181400586a01493b14617f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
