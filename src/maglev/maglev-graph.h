@@ -129,6 +129,8 @@ class Graph final : public ZoneObject {
 
   int NewObjectId() { return object_ids_++; }
 
+  ValueNode* osr_entry_context_ = nullptr;
+
  private:
   uint32_t tagged_stack_slots_ = kMaxUInt32;
   uint32_t untagged_stack_slots_ = kMaxUInt32;

@@ -835,6 +835,8 @@ void MaglevGraphBuilder::BuildRegisterFrameInitialization(
   int register_index = 0;
 
   if (compilation_unit_->is_osr()) {
+    DCHECK_NULL(graph()->osr_entry_context_);
+    graph()->osr_entry_context_ = GetContext();
     for (; register_index < register_count(); register_index++) {
       auto val =
           AddNewNode<InitialValue>({}, interpreter::Register(register_index));
@@ -2549,6 +2551,20 @@ void MaglevGraphBuilder::StoreAndCacheContextSlot(ValueNode* context,
     std::cout << "  * Recording context slot store "
               << PrintNodeLabel(graph_labeller(), context) << "[" << offset
               << "]: " << PrintNode(graph_labeller(), value) << std::endl;
+  }
+  // In OSR code an inlinee's context can alias the context register at the
+  // entrypoint. The reason is that the inlinee could originate from a
+  // CreateClosure instruction in the part of the code we don't compile.
+  // TODO(olivf): Instead we should track (Push|Pop)Context and
+  // CreateClosure up to the entrypoint_, such that we know precisely which
+  // closure contexts alias which contexts and set it accordingly in
+  // `TryBuildCallKnownJSFunction`.
+  if (graph_->is_osr() && context != graph()->osr_entry_context_) {
+    auto osr_function_slot = known_node_aspects().loaded_context_slots.find(
+        {graph()->osr_entry_context_, offset});
+    if (osr_function_slot != known_node_aspects().loaded_context_slots.end()) {
+      known_node_aspects().loaded_context_slots.erase(osr_function_slot);
+    }
   }
   known_node_aspects().loaded_context_slots[{context, offset}] = value;
 }
