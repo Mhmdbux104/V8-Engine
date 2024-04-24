@@ -26,6 +26,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62667fa6_c6ba9699",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3705,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-04-24T09:54:09Z",
+      "side": 1,
+      "message": "Just a nit, you can pass the immediate directly to `Cmp`, as `Cmp(index, oob_size)`. This way, the macro-assembler may be able generate a single instruction if the immediate fits. And if it doesn\u0027t fit, it will generate an extra `mov` automatically.\n\n`cmp` can take a 12-bit immediate, optionally shifted by 12, so I think it fits? The macro-assembler should be clever enough to know that, it should even generate a `cmn` instruction if the immediate can be negated and then fit IIRC.",
+      "revId": "b38574fb2978582f0ca7941c5ac3b68bf3e2ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec7ae00_11989f66",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3706,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-04-24T09:54:09Z",
+      "side": 1,
+      "message": "`lt` is a signed less than, is this correct? For unsigned less than, you\u0027ll  probably want `lo`. These are very easy to mix! If you prefer, we have `kSignedLessThan` and `kUnsignedLessThan` aliases in the enum that we can use.\n\nOh also, while I\u0027m here, you might have noticed that the previous code which used `lsr` was incorrect and probably didn\u0027t generate any traps on OOB 😮. The reason being that `lsr` does not set flags on Arm64. The only instructions that do set flags are comparisons, tests and a few select binary ops ending with `s` (`ands`, `subs`, `adds`, which are actually aliases of comparisons and tests).",
+      "revId": "b38574fb2978582f0ca7941c5ac3b68bf3e2ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c92569da_c74019a4",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 4
