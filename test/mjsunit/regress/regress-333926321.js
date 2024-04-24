@@ -4,4 +4,3 @@
 
 d8.test.enableJSPI();
 this.WebAssembly = this;
-d8.test.installConditionalFeatures();
