@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "477501e4_a6808c15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-04-24T15:54:53Z",
+      "side": 1,
+      "message": "Need a reviewer for the changes to isolate.cc, isolate-data.h, thanks.",
+      "revId": "c46b0085dde772d6f303420c1a55d1346b4cc37f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
