@@ -16,6 +16,23 @@
       "message": "Done. Thanks",
       "revId": "3d7fc621691d06ce56c9fc80cb24ad55b9ad3e5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d94fb2d_cfa76a7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-24T21:06:27Z",
+      "side": 1,
+      "message": "Leszek@ and Manos@, friendly ping for OWNER stamping of the files.",
+      "revId": "3d7fc621691d06ce56c9fc80cb24ad55b9ad3e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
