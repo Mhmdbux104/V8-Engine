@@ -8,6 +8,12 @@ extern class JSSynchronizationPrimitive extends AlwaysSharedSpaceJSObject {
   state: uint32;
 }
 
+extern class AsyncLockedWaiterWrapper extends Struct {
+  async_locked_waiter: ExternalPointer;
+  @if(TAGGED_SIZE_8_BYTES) optional_padding: uint32;
+  @ifnot(TAGGED_SIZE_8_BYTES) optional_padding: void;
+}
+
 extern class JSAtomicsMutex extends JSSynchronizationPrimitive {
   owner_thread_id: int32;
 }
