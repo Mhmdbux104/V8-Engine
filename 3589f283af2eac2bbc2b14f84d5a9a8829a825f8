@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "616fc558_7fc0c1e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-24T15:10:13Z",
+      "side": 1,
+      "message": "ok, let\u0027s keep this simple. if we regress stuff I can still try to be clever. ptal.",
+      "revId": "3589f283af2eac2bbc2b14f84d5a9a8829a825f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
