@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02468299_3b872308",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-24T17:04:30Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "9e830bad976fa267eda6b07546ae9c7d722b91c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24fd7b4_e930d0e6",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5259,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-24T17:04:30Z",
+      "side": 1,
+      "message": "I just moved it closer to `GetCreationContext()` and used inlinable `JSReceiver::GetCreationContext()` here.",
+      "revId": "9e830bad976fa267eda6b07546ae9c7d722b91c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
