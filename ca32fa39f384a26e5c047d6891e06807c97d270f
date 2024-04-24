@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b4e73d3_ea20251c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2562,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-24T14:33:37Z",
+      "side": 1,
+      "message": "also in the opposite direction -- if you store into the osr entry context, you need to remove _all_ other context\u0027s cached slots.",
+      "range": {
+        "startLine": 2562,
+        "startChar": 26,
+        "endLine": 2562,
+        "endChar": 64
+      },
+      "revId": "ca32fa39f384a26e5c047d6891e06807c97d270f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dd23b30_f36a6185",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2567,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-24T14:33:37Z",
+      "side": 1,
+      "message": "I think you can just do\n\n```\nknown_node_aspects().loaded_context_slots.erase({graph()-\u003eosr_entry_context_, offset});\n```",
+      "range": {
+        "startLine": 2563,
+        "startChar": 0,
+        "endLine": 2567,
+        "endChar": 5
+      },
+      "revId": "ca32fa39f384a26e5c047d6891e06807c97d270f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
