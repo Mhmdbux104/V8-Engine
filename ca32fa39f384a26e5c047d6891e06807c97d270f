@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51dd0bfc_a889dd4b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2562,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-24T15:03:10Z",
+      "side": 1,
+      "message": "nah, you are right, I\u0027m stupid. like this:\n```\nfunction issue2() {\n  let i \u003d 0;\n  function read() {\n    return i;\n  }\n  while (i \u003c 100) {\n    var prevI \u003d read();\n    i \u003d i + 1;\n    var curI \u003d read();\n    assertFalse(prevI \u003d\u003d curI);\n    if (i \u003d\u003d 20) %OptimizeOsr();\n  }\n}\n%PrepareFunctionForOptimization(issue2);\nissue2();\n```",
+      "parentUuid": "3db2fb07_320cb22c",
+      "range": {
+        "startLine": 2562,
+        "startChar": 26,
+        "endLine": 2562,
+        "endChar": 64
+      },
+      "revId": "ca32fa39f384a26e5c047d6891e06807c97d270f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5dd23b30_f36a6185",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 9
