@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e347a44f_348afa58",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-24T12:48:28Z",
+      "side": 1,
+      "message": "Ah, what could possibly go wrong in case of wrong `OpEffects`? 😂",
+      "parentUuid": "fcb20b83_a03eda56",
+      "range": {
+        "startLine": 466,
+        "startChar": 55,
+        "endLine": 466,
+        "endChar": 68
+      },
+      "revId": "da4a76597423e3d512cb7c8d18c2cf7fb5ff542c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bf9fe0a_4e3659dd",
