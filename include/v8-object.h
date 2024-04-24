@@ -682,13 +682,21 @@ class V8_EXPORT Object : public Value {
 
   /**
    * Returns the context in which the object was created.
+   * Prefer using version with Isolate parameter.
    */
-  MaybeLocal<Context> GetCreationContext();
+  MaybeLocal<Context> GetCreationContext(v8::Isolate* isolate);
+  MaybeLocal<Context> GetCreationContext() {
+    return GetCreationContext(GetIsolate());
+  }
 
   /**
-   * Shortcut for GetCreationContext().ToLocalChecked().
+   * Shortcut for GetCreationContext(...).ToLocalChecked().
+   * Prefer using version with Isolate parameter.
    **/
-  Local<Context> GetCreationContextChecked();
+  Local<Context> GetCreationContextChecked(v8::Isolate* isolate);
+  Local<Context> GetCreationContextChecked() {
+    return GetCreationContextChecked(GetIsolate());
+  }
 
   /** Same as above, but works for Persistents */
   V8_INLINE static MaybeLocal<Context> GetCreationContext(
@@ -706,8 +714,16 @@ class V8_EXPORT Object : public Value {
    * try to expand the embedder data attached to the context.
    * In case the Local<Context> is already available because of other reasons,
    * it's fine to keep using Context::GetAlignedPointerFromEmbedderData().
+   *
+   * Prefer using version with Isolate parameter if you have an Isolate,
+   * otherwise use the parameteress version.
    */
-  void* GetAlignedPointerFromEmbedderDataInCreationContext(int index);
+  void* GetAlignedPointerFromEmbedderDataInCreationContext(v8::Isolate* isolate,
+                                                           int index);
+  void* GetAlignedPointerFromEmbedderDataInCreationContext(int index) {
+    return GetAlignedPointerFromEmbedderDataInCreationContext(
+        GetIsolateForSandbox(), index);
+  }
 
   /**
    * Checks whether a callback is set by the
@@ -805,6 +821,8 @@ class V8_EXPORT Object : public Value {
   bool IsCodeLike(Isolate* isolate) const;
 
  private:
+  V8_INLINE Isolate* GetIsolateForSandbox();
+
   static void* Unwrap(v8::Isolate* isolate, internal::Address wrapper_obj,
                       CppHeapPointerTag tag);
   static void Wrap(v8::Isolate* isolate, internal::Address wrapper_obj,
@@ -818,6 +836,13 @@ class V8_EXPORT Object : public Value {
 };
 
 // --- Implementation ---
+
+Isolate* Object::GetIsolateForSandbox() {
+  using A = internal::Address;
+  using I = internal::Internals;
+  A obj = internal::ValueHelper::ValueAsAddress(this);
+  return I::GetIsolateForSandbox(obj);
+}
 
 Local<Data> Object::GetInternalField(int index) {
 #ifndef V8_ENABLE_CHECKS

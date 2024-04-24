@@ -5242,9 +5242,9 @@ Local<v8::Object> v8::Object::Clone() {
   return Utils::ToLocal(result);
 }
 
-MaybeLocal<v8::Context> v8::Object::GetCreationContext() {
+MaybeLocal<v8::Context> v8::Object::GetCreationContext(v8::Isolate* isolate) {
   auto self = Utils::OpenDirectHandle(this);
-  auto i_isolate = self->GetIsolate();
+  auto i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   i::Handle<i::NativeContext> context;
   if (self->GetCreationContext(i_isolate).ToHandle(&context)) {
     return Utils::ToLocal(context);
@@ -5252,8 +5252,18 @@ MaybeLocal<v8::Context> v8::Object::GetCreationContext() {
   return MaybeLocal<v8::Context>();
 }
 
+Local<v8::Context> v8::Object::GetCreationContextChecked(v8::Isolate* isolate) {
+  auto self = Utils::OpenDirectHandle(this);
+  auto i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  i::Handle<i::NativeContext> context;
+  Utils::ApiCheck(self->GetCreationContext(i_isolate).ToHandle(&context),
+                  "v8::Object::GetCreationContextChecked",
+                  "No creation context available");
+  return Utils::ToLocal(context);
+}
+
 void* v8::Object::GetAlignedPointerFromEmbedderDataInCreationContext(
-    int index) {
+    v8::Isolate* isolate_for_sandbox, int index) {
   const char* location =
       "v8::Object::GetAlignedPointerFromEmbedderDataInCreationContext()";
   auto maybe_context = Utils::OpenDirectHandle(this)->GetCreationContext();
@@ -5263,18 +5273,21 @@ void* v8::Object::GetAlignedPointerFromEmbedderDataInCreationContext(
   // but it doesn't try to expand the EmbedderDataArray instance.
   i::DisallowGarbageCollection no_gc;
   i::Tagged<i::NativeContext> native_context = maybe_context.value();
-  i::Isolate* i_isolate = native_context->GetIsolate();
 
-  DCHECK_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+  // This macro requires a real Isolate while isolate_for_sandbox might be
+  // nullptr if the V8 sandbox is not enabled.
+  DCHECK_NO_SCRIPT_NO_EXCEPTION(native_context->GetIsolate());
+  auto i_isolate_for_sandbox =
+      reinterpret_cast<i::Isolate*>(isolate_for_sandbox);
   // TODO(ishell): remove cast once embedder_data slot has a proper type.
   i::Tagged<i::EmbedderDataArray> data =
       i::EmbedderDataArray::cast(native_context->embedder_data());
   if (V8_LIKELY(static_cast<unsigned>(index) <
                 static_cast<unsigned>(data->length()))) {
     void* result;
-    Utils::ApiCheck(
-        i::EmbedderDataSlot(data, index).ToAlignedPointer(i_isolate, &result),
-        location, "Pointer is not aligned");
+    Utils::ApiCheck(i::EmbedderDataSlot(data, index)
+                        .ToAlignedPointer(i_isolate_for_sandbox, &result),
+                    location, "Pointer is not aligned");
     return result;
   }
   // Bad index, report an API error.
@@ -5282,14 +5295,6 @@ void* v8::Object::GetAlignedPointerFromEmbedderDataInCreationContext(
   Utils::ApiCheck(index < i::EmbedderDataArray::kMaxLength, location,
                   "Index too large");
   return nullptr;
-}
-
-Local<v8::Context> v8::Object::GetCreationContextChecked() {
-  Local<Context> context;
-  Utils::ApiCheck(GetCreationContext().ToLocal(&context),
-                  "v8::Object::GetCreationContextChecked",
-                  "No creation context available");
-  return context;
 }
 
 int v8::Object::GetIdentityHash() {
