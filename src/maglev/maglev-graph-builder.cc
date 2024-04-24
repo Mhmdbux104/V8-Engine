@@ -6137,6 +6137,17 @@ ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
   current_interpreter_frame_.set_known_node_aspects(
       inner_graph_builder.current_interpreter_frame_.known_node_aspects());
 
+  // In OSR code an inlinee's context can alias the context register at the
+  // entrypoint. The reason is that the inlinee could originate from a
+  // CreateClosure instruction in the part of the code we don't compile.
+  // TODO(olivf): Instead we should track (Push|Pop)Context and
+  // CreateClosure up to the entrypoint_, such that we know precisely which
+  // closure contexts alias which contexts and set it accordingly in
+  // `TryBuildCallKnownJSFunction`.
+  if (graph()->is_osr()) {
+    known_node_aspects().loaded_context_slots.clear();
+  }
+
   DCHECK(result.IsDoneWithValue());
   // Resume execution using the final block of the inner builder.
   current_block_ = inner_graph_builder.current_block_;
