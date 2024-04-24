@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924738d9_db95a1d6",
+        "filename": "test/mjsunit/regress/regress-333926321.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-24T21:55:18Z",
+      "side": 1,
+      "message": "This code is trying to test that we\u0027ll bail out from WasmJs::InstallConditionalFeatures if the WebAssembly object happens to be the global object.\n\nIn order to keep this testing the underlying code appropriately, please swap the order of this line and the one above.",
+      "revId": "c7d585c226be3dbac46c046bf7dd7aeb52303aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a69d4d_a1f9fb9e",
+        "filename": "test/mjsunit/regress/wasm/regress-336358915.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-24T21:55:18Z",
+      "side": 1,
+      "message": "Please remove this comment block, as discussed.",
+      "revId": "c7d585c226be3dbac46c046bf7dd7aeb52303aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
