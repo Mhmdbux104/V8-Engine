@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e033d384_0a359ade",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-24T19:07:44Z",
+      "side": 1,
+      "message": "A more descriptive sentence would be better than \"fix for bugno\"",
+      "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8c54239a_2cac3154",
@@ -52,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ca6296_0265036f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-24T19:07:44Z",
+      "side": 1,
+      "message": "lgtm % comments, which are organizational and naming nits.",
+      "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5cc8020_6f677b8f",
@@ -65,6 +99,40 @@
       "writtenOn": "2024-04-24T19:07:17Z",
       "side": 1,
       "message": "The usual naming scheme for mjsunit tests like this would be to put it in:\n\ntest/mjsunit/regress/wasm/regress-336358915.js\n\nPlease move it to that file.",
+      "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f835f34_05a45314",
+        "filename": "test/mjsunit/wasm/jspi-poc-336358915.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-24T19:07:44Z",
+      "side": 1,
+      "message": "Out of curiosity, what is `@fileoverview`? Does it integrate with another tool?",
+      "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "335bb021_52a91998",
+        "filename": "test/mjsunit/wasm/jspi-poc-336358915.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-24T19:07:44Z",
+      "side": 1,
+      "message": "The norm in other parts of mjsunit for committing regression tests that is a `regress` subdirectory or prefix, like `regress-336358915-jspi.js`. I\u0027d prefer to follow suit here than `poc`.",
       "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
