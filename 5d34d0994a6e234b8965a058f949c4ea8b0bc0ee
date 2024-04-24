@@ -16,6 +16,63 @@
       "message": "PTAL! :)",
       "revId": "5d34d0994a6e234b8965a058f949c4ea8b0bc0ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d5a89b_e6350c21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-24T09:22:12Z",
+      "side": 1,
+      "message": "LGTM with two nits",
+      "revId": "5d34d0994a6e234b8965a058f949c4ea8b0bc0ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651f2ace_a413d202",
+        "filename": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-24T09:22:12Z",
+      "side": 1,
+      "message": "Isn\u0027t everything in this `IF_NOT` the same as `CheckConstTrackingLetCell()` below? If there are slight differences, can we still just share the common parts?",
+      "revId": "5d34d0994a6e234b8965a058f949c4ea8b0bc0ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89be2467_305037f4",
+        "filename": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-24T09:22:12Z",
+      "side": 1,
+      "message": "Any reason to not convert this to `__ DeoptimizeIfNot([...]);` to make the graph slightly smaller? If there is a reason, this `IF_NOT` most certainly warrants an `UNLIKELY()` prediction. 😊",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 152,
+        "endChar": 7
+      },
+      "revId": "5d34d0994a6e234b8965a058f949c4ea8b0bc0ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
