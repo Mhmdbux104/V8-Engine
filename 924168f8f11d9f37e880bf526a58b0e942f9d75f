@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb83403_1425af35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-24T16:56:09Z",
+      "side": 1,
+      "message": "PTAL! This should fix the issue described here: https://g-issues.chromium.org/issues/333493383#comment16 and then we can reland the CL that turns ArrayBufferExtensions into EPT managed resources (next one in this chain)",
+      "revId": "924168f8f11d9f37e880bf526a58b0e942f9d75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d7d0f8_2fafd01e",
+        "filename": "src/sandbox/external-pointer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-24T16:56:09Z",
+      "side": 1,
+      "message": "I\u0027m a bit unhappy with this name as we\u0027re not really initializing the field, but also couldn\u0027t come up with anything better. Let me know if you have ideas.",
+      "revId": "924168f8f11d9f37e880bf526a58b0e942f9d75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
