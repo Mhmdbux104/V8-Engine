@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c79c2e9_f2c48e43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-24T13:20:09Z",
+      "side": 1,
+      "message": "This was reverted because of: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20PKU/3843/overview\nwhich turned out to be an unrelated issue. See b/336648794.\n\nLet\u0027s reland it again, without changes.",
+      "revId": "f5449dbd0927581c4669a006ffb2a8076fee424b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
