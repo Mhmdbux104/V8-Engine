@@ -3156,6 +3156,58 @@ class TurboshaftAssemblerOpInterface
     return CallBuiltin<typename BuiltinCallDescriptor::Typeof>(isolate,
                                                                {object});
   }
+  V<Object> CallBuiltin_CallWithSpread(Isolate* isolate, Zone* graph_zone,
+                                       V<turboshaft::FrameState> frame_state,
+                                       V<Context> context, V<Object> function,
+                                       int num_args_no_spread, V<Object> spread,
+                                       base::Vector<V<Object>> args_no_spread) {
+    Callable callable =
+        Builtins::CallableFor(isolate, Builtin::kCallWithSpread);
+    const CallInterfaceDescriptor& descriptor = callable.descriptor();
+    CallDescriptor* call_descriptor = Linkage::GetStubCallDescriptor(
+        graph_zone, descriptor, num_args_no_spread,
+        CallDescriptor::kNeedsFrameState);
+    V<Code> stub_code = __ HeapConstant(callable.code());
+
+    base::SmallVector<OpIndex, 16> arguments;
+    arguments.push_back(function);
+    arguments.push_back(Word32Constant(num_args_no_spread));
+    arguments.push_back(spread);
+    for (V<Object> arg : args_no_spread) {
+      arguments.push_back(arg);
+    }
+
+    arguments.push_back(context);
+
+    return Call<Object>(
+        stub_code, frame_state, base::VectorOf(arguments),
+        TSCallDescriptor::Create(call_descriptor, CanThrow::kYes, graph_zone));
+  }
+
+  V<Object> CallBuiltin_CallWithArrayLike(Isolate* isolate, Zone* graph_zone,
+                                          V<turboshaft::FrameState> frame_state,
+                                          V<Context> context,
+                                          V<Object> receiver,
+                                          V<Object> function,
+                                          V<Object> arguments_list) {
+    // CallWithArrayLike is a weird builtin that expects a receiver as top of
+    // the stack, but doesn't explicitly list it as an extra argument. We thus
+    // manually create the call descriptor with 1 stack argument.
+    constexpr int kNumberOfStackArguments = 1;
+    Callable callable =
+        Builtins::CallableFor(isolate, Builtin::kCallWithArrayLike);
+    const CallInterfaceDescriptor& descriptor = callable.descriptor();
+    CallDescriptor* call_descriptor = Linkage::GetStubCallDescriptor(
+        graph_zone, descriptor, kNumberOfStackArguments,
+        CallDescriptor::kNeedsFrameState);
+    V<Code> stub_code = __ HeapConstant(callable.code());
+
+    OpIndex arguments[] = {function, arguments_list, receiver, context};
+
+    return Call<Object>(
+        stub_code, frame_state, base::VectorOf(arguments),
+        TSCallDescriptor::Create(call_descriptor, CanThrow::kYes, graph_zone));
+  }
 
   template <typename Descriptor>
   std::enable_if_t<Descriptor::kNeedsFrameState, typename Descriptor::result_t>
