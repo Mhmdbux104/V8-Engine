@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c54239a_2cac3154",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-24T18:48:57Z",
+      "side": 1,
+      "message": "This is a fix for https://issues.chromium.org/u/1/issues/336358915\n\nIt arose because enabling JSPI via the d8 shell function test.enableJSPI did not force a re-run of installConditionalFeatures",
+      "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
