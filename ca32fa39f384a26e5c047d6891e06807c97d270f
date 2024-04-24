@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "715197bf_f14db612",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2562,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-24T14:53:27Z",
+      "side": 1,
+      "message": "don\u0027t you have the same issue if you flip the logic in the below example to write `i` in the loop, and read `i` in the function?",
+      "parentUuid": "54969d3a_ccb6d8b6",
+      "range": {
+        "startLine": 2562,
+        "startChar": 26,
+        "endLine": 2562,
+        "endChar": 64
+      },
+      "revId": "ca32fa39f384a26e5c047d6891e06807c97d270f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5dd23b30_f36a6185",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 9
