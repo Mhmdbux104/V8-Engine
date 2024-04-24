@@ -2550,6 +2550,20 @@ void MaglevGraphBuilder::StoreAndCacheContextSlot(ValueNode* context,
               << PrintNodeLabel(graph_labeller(), context) << "[" << offset
               << "]: " << PrintNode(graph_labeller(), value) << std::endl;
   }
+  // In OSR code an inlinee context can alias the initial context. The reason is
+  // that the inlinee could originate from a CreateClosure instruction in the
+  // part of the code we don't compile.
+  // TODO(olivf): Instead we should track Visit(Push|Pop)Context and
+  // CreateClosure up to the entrypoint_, such that we know precisely which
+  // closure contexts alias with which context and set it accordingly in
+  // `TryBuildCallKnownJSFunction`.
+  if (graph_->is_osr() && context != graph()->initial_context_) {
+    auto osr_function_slot = known_node_aspects().loaded_context_slots.find(
+        {graph()->initial_context_, offset});
+    if (osr_function_slot != known_node_aspects().loaded_context_slots.end()) {
+      known_node_aspects().loaded_context_slots.erase(osr_function_slot);
+    }
+  }
   known_node_aspects().loaded_context_slots[{context, offset}] = value;
 }
 
