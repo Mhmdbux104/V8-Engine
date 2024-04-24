@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6580106e_8b1c49c0",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-24T14:40:30Z",
+      "side": 1,
+      "message": "Nit: this \"Otherwise\" is kind of stale now :)",
+      "revId": "3bdcf4446b0e939bad5964c628875d296cf6ada2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -34,6 +34,29 @@
       "parentUuid": "32e6500d_26f06599",
       "revId": "304585c97b82e72387f2cc8702c0f896f925e9ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac20f048_571e3d47",
+        "filename": "src/trap-handler/handler-inside.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-24T14:40:30Z",
+      "side": 0,
+      "message": "\\o/",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "304585c97b82e72387f2cc8702c0f896f925e9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
