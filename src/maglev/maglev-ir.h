@@ -5972,6 +5972,7 @@ class CheckConstTrackingLetCell
 
   auto options() const { return std::tuple{index_}; }
 
+  int index() const { return index_; }
  private:
   int index_;
 };
@@ -6006,6 +6007,7 @@ class CheckConstTrackingLetCellTagged
 
   auto options() const { return std::tuple{index_}; }
 
+  int index() const { return index_; }
  private:
   int index_;
 };
