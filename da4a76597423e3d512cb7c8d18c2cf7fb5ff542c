@@ -16,6 +16,69 @@
       "message": "PTAL! :)",
       "revId": "da4a76597423e3d512cb7c8d18c2cf7fb5ff542c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bc98df0_de51ecd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-24T09:46:50Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "da4a76597423e3d512cb7c8d18c2cf7fb5ff542c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b60fec_2b6fa0eb",
+        "filename": "src/compiler/turboshaft/builtin-call-descriptors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-24T09:46:50Z",
+      "side": 1,
+      "message": "This builtin has new in its name, so shouldn\u0027t it also have some effect like `CanAllocate`?",
+      "range": {
+        "startLine": 466,
+        "startChar": 55,
+        "endLine": 466,
+        "endChar": 68
+      },
+      "revId": "da4a76597423e3d512cb7c8d18c2cf7fb5ff542c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bf9fe0a_4e3659dd",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-24T09:46:50Z",
+      "side": 1,
+      "message": "Not sure if supported yet but if you add \"extra arguments\" here, does this result in a `FrameStateType::kInlinedExtraArguments` frame state when `inner` is inlined?",
+      "range": {
+        "startLine": 1333,
+        "startChar": 16,
+        "endLine": 1333,
+        "endChar": 18
+      },
+      "revId": "da4a76597423e3d512cb7c8d18c2cf7fb5ff542c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
