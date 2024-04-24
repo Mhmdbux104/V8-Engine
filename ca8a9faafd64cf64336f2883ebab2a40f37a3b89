@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "65646ace_ed763cf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-24T19:07:17Z",
+      "side": 1,
+      "message": "Nit: the first line of the CL descriptions should say what it does (the \"fixes bug #\" is already clear from the `Bug:` line)",
+      "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8c54239a_2cac3154",
@@ -14,6 +31,40 @@
       "writtenOn": "2024-04-24T18:48:57Z",
       "side": 1,
       "message": "This is a fix for https://issues.chromium.org/u/1/issues/336358915\n\nIt arose because enabling JSPI via the d8 shell function test.enableJSPI did not force a re-run of installConditionalFeatures",
+      "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08253b52_f7f3ae31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-24T19:07:17Z",
+      "side": 1,
+      "message": "Code looks good to me!\n\nYou could do small cleanups to the existing usage of `d8.test.enableJSPI()` in mjsunit tests by getting rid of the subsequent calls to `installConditionalFeatures()` (except where those subsequent calls are intentionally \"extra\" to test idempotence).",
+      "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5cc8020_6f677b8f",
+        "filename": "test/mjsunit/wasm/jspi-poc-336358915.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-24T19:07:17Z",
+      "side": 1,
+      "message": "The usual naming scheme for mjsunit tests like this would be to put it in:\n\ntest/mjsunit/regress/wasm/regress-336358915.js\n\nPlease move it to that file.",
       "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
