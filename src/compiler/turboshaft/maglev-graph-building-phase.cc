@@ -124,6 +124,14 @@ class GraphBuilder {
       new_target_param_ = __ Parameter(
           new_target_index, RegisterRepresentation::Tagged(), "%new.target");
     }
+
+    // Maglev nodes often don't have the NativeContext as input, but instead
+    // rely on the MaglevAssembler to provide it during code generation, unlike
+    // Turboshaft nodes, which need the NativeContext as an explicit input if
+    // they use it. We thus emit a single NativeContext constant here, which we
+    // reuse later to construct Turboshaft nodes.
+    native_context_ =
+        __ HeapConstant(broker_->target_native_context().object());
   }
 
   void PostProcessGraph(maglev::Graph* graph) {}
@@ -2298,10 +2306,7 @@ class GraphBuilder {
   }
 
   V<Context> native_context() {
-    if (!native_context_.valid()) {
-      native_context_ =
-          __ HeapConstant(broker_->target_native_context().object());
-    }
+    DCHECK(native_context_.valid());
     return native_context_;
   }
 

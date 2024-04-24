@@ -1341,6 +1341,12 @@ DEFINE_BOOL(turboshaft_wasm_instruction_selection_staged, false,
             "architectures where we are staging the feature")
 DEFINE_EXPERIMENTAL_FEATURE(turboshaft_from_maglev,
                             "build the Turboshaft graph from Maglev")
+// const-tracking tests don't really work with Maglev as a frontend for
+// Turboshaft, because Maglev doesn't optimize const-tracking let stores/loads
+// like Turbofan would.
+// TODO(dmercadier): unify Maglev and Turbofan const-tracking behavior and
+// re-enable const_tracking_let for turboshaft_from_maglev.
+DEFINE_NEG_IMPLICATION(turboshaft_from_maglev, const_tracking_let)
 
 DEFINE_BOOL(turboshaft_csa, false, "run the CSA pipeline with turboshaft")
 DEFINE_IMPLICATION(turboshaft_csa, turboshaft_load_elimination)
