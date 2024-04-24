@@ -16,6 +16,46 @@
       "message": "PTAL! :)",
       "revId": "ea7f3253b41a9a685fab69bafd7bc22dba6881af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53d9028_0e18bc93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-24T09:28:47Z",
+      "side": 1,
+      "message": "LGTM with comment",
+      "revId": "ea7f3253b41a9a685fab69bafd7bc22dba6881af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f6f9ba_b2b0628f",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-24T09:28:47Z",
+      "side": 1,
+      "message": "Do we need to update the unchecked variant as well?",
+      "range": {
+        "startLine": 1670,
+        "startChar": 25,
+        "endLine": 1670,
+        "endChar": 41
+      },
+      "revId": "ea7f3253b41a9a685fab69bafd7bc22dba6881af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
