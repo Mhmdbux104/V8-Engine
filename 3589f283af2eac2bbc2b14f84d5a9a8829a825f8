@@ -16,6 +16,29 @@
       "message": "ok, let\u0027s keep this simple. if we regress stuff I can still try to be clever. ptal.",
       "revId": "3589f283af2eac2bbc2b14f84d5a9a8829a825f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b5b616_92f0f87d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6149,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-24T15:47:13Z",
+      "side": 1,
+      "message": "is it enough to do it after the inlining? I guess there\u0027s no way for the inlined function to access the OSR context (and thus alias it), so probably yes, but maybe double check.",
+      "range": {
+        "startLine": 6147,
+        "startChar": 0,
+        "endLine": 6149,
+        "endChar": 3
+      },
+      "revId": "3589f283af2eac2bbc2b14f84d5a9a8829a825f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
