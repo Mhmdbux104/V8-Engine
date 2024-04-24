@@ -16,6 +16,40 @@
       "message": "PTAL!",
       "revId": "8fbbf2b72a30d36be828d126342b9329dfe8f3bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da7d655_ea867fa4",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8304,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-24T15:20:35Z",
+      "side": 1,
+      "message": "maybe only set up these dependencies after checking that we have the initial map below?",
+      "revId": "8fbbf2b72a30d36be828d126342b9329dfe8f3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2674a7_4b36bb62",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8327,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-24T15:20:35Z",
+      "side": 1,
+      "message": "maybe use std::optional\u003cint\u003e",
+      "revId": "8fbbf2b72a30d36be828d126342b9329dfe8f3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

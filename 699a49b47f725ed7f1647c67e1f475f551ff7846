@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65bcb0d6_75448b4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-24T15:20:35Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "699a49b47f725ed7f1647c67e1f475f551ff7846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336a0ce3_eb219f02",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8268,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-24T15:20:35Z",
+      "side": 1,
+      "message": "is it a problem if `slack_tracking_prediction.instance_size()` were smaller than `map.instance_size()`?",
+      "revId": "699a49b47f725ed7f1647c67e1f475f551ff7846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f84a18f6_cc7851b2",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-24T15:20:35Z",
+      "side": 1,
+      "message": "nit: This could probably be done more efficiently by have the root as an immediate in the store. Or even paired stores. maybe leave a comment?",
+      "revId": "699a49b47f725ed7f1647c67e1f475f551ff7846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
