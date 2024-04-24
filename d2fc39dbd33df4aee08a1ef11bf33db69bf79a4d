@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "d2fc39dbd33df4aee08a1ef11bf33db69bf79a4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e78ecff_85b1b466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-04-24T07:28:34Z",
+      "side": 1,
+      "message": "Rubber stamped ✔",
+      "revId": "d2fc39dbd33df4aee08a1ef11bf33db69bf79a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
