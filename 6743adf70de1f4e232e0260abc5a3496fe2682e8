@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a74ae7f2_a15df7f3",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-24T20:59:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ee9ba5f_a0da1056",
+      "revId": "6743adf70de1f4e232e0260abc5a3496fe2682e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b31ccd54_973df175",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-24T17:14:24Z",
       "side": 1,
       "message": "This makes a new 0-lengthed FixedArray, which isn\u0027t necessary. You should use the canonical empty fixed array at `ReadOnlyRoots(isolate).empty_fixed_array()` instead.",
+      "revId": "6743adf70de1f4e232e0260abc5a3496fe2682e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e82e280d_0db01991",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-24T20:59:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b31ccd54_973df175",
       "revId": "6743adf70de1f4e232e0260abc5a3496fe2682e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
