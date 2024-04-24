@@ -37,6 +37,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0b897fd1_1e6e1d27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-24T20:39:36Z",
+      "side": 1,
+      "message": "The line after that attempts to convey what the technical change is. Is that enough?",
+      "parentUuid": "e033d384_0a359ade",
+      "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba9ded3_9b0d89af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-24T20:39:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "65646ace_ed763cf6",
+      "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8c54239a_2cac3154",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e63bc32f_9ac7c3ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-24T20:39:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "08253b52_f7f3ae31",
+      "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5cc8020_6f677b8f",
@@ -120,6 +174,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa4fc36_28701447",
+        "filename": "test/mjsunit/wasm/jspi-poc-336358915.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-24T20:39:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c5cc8020_6f677b8f",
+      "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea396e59_41f29aa8",
+        "filename": "test/mjsunit/wasm/jspi-poc-336358915.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-24T20:39:36Z",
+      "side": 1,
+      "message": "No idea. It\u0027s what I got when trying to create the file. I can definitely delete.",
+      "parentUuid": "8f835f34_05a45314",
+      "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "335bb021_52a91998",
@@ -133,6 +223,24 @@
       "writtenOn": "2024-04-24T19:07:44Z",
       "side": 1,
       "message": "The norm in other parts of mjsunit for committing regression tests that is a `regress` subdirectory or prefix, like `regress-336358915-jspi.js`. I\u0027d prefer to follow suit here than `poc`.",
+      "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d08905d_70e9f525",
+        "filename": "test/mjsunit/wasm/jspi-poc-336358915.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-24T20:39:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "335bb021_52a91998",
       "revId": "ca8a9faafd64cf64336f2883ebab2a40f37a3b89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
