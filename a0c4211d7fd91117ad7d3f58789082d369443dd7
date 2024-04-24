@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a89836_289b9f9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-24T10:21:52Z",
+      "side": 1,
+      "message": "PTAL.\n\nThis is technically not necessary any more after crrev.com/c/5481647, but it\u0027s prettier this way regardless of necessity, and simple enough to fix.",
+      "revId": "a0c4211d7fd91117ad7d3f58789082d369443dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
