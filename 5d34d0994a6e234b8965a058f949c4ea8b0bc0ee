@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "347d810f_319fa315",
+        "filename": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-24T12:00:42Z",
+      "side": 1,
+      "message": "Right, definitely, done.",
+      "parentUuid": "651f2ace_a413d202",
+      "revId": "5d34d0994a6e234b8965a058f949c4ea8b0bc0ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89be2467_305037f4",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-04-24T09:22:12Z",
       "side": 1,
       "message": "Any reason to not convert this to `__ DeoptimizeIfNot([...]);` to make the graph slightly smaller? If there is a reason, this `IF_NOT` most certainly warrants an `UNLIKELY()` prediction. 😊",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 152,
+        "endChar": 7
+      },
+      "revId": "5d34d0994a6e234b8965a058f949c4ea8b0bc0ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f6a5da1_490d840b",
+        "filename": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-24T12:00:42Z",
+      "side": 1,
+      "message": "No reason, good catch :)",
+      "parentUuid": "89be2467_305037f4",
       "range": {
         "startLine": 147,
         "startChar": 6,
