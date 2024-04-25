@@ -2435,13 +2435,20 @@ IGNITION_HANDLER(CreateArrayLiteral, InterpreterAssembler) {
   TNode<Context> context = GetContext();
   TNode<Uint32T> bytecode_flags = BytecodeOperandFlag8(2);
 
-  Label fast_shallow_clone(this), call_runtime(this, Label::kDeferred);
-  // No feedback, so handle it as a slow case.
+  Label fast_shallow_clone(this), nonshallow_clone(this, Label::kDeferred),
+      call_runtime(this, Label::kDeferred);
+
+  TNode<UintPtrT> flags_raw =
+      DecodeWordFromWord32<CreateArrayLiteralFlags::FlagsBits>(bytecode_flags);
+  TNode<Smi> flags = SmiTag(Signed(flags_raw));
+  TNode<Object> constant_elements = LoadConstantPoolEntryAtOperandIndex(0);
+
+  //  No feedback, so handle it as a slow case.
   GotoIf(IsUndefined(feedback_vector), &call_runtime);
 
   Branch(IsSetWord32<CreateArrayLiteralFlags::FastCloneSupportedBit>(
              bytecode_flags),
-         &fast_shallow_clone, &call_runtime);
+         &fast_shallow_clone, &nonshallow_clone);
 
   BIND(&fast_shallow_clone);
   {
@@ -2453,13 +2460,18 @@ IGNITION_HANDLER(CreateArrayLiteral, InterpreterAssembler) {
     Dispatch();
   }
 
+  BIND(&nonshallow_clone);
+  {
+    TNode<JSArray> result = CAST(
+        CallBuiltin(Builtin::kCreateArrayFromNonShallowBoilerplate, context,
+                    feedback_vector, slot, constant_elements, flags));
+
+    SetAccumulator(result);
+    Dispatch();
+  }
+
   BIND(&call_runtime);
   {
-    TNode<UintPtrT> flags_raw =
-        DecodeWordFromWord32<CreateArrayLiteralFlags::FlagsBits>(
-            bytecode_flags);
-    TNode<Smi> flags = SmiTag(Signed(flags_raw));
-    TNode<Object> constant_elements = LoadConstantPoolEntryAtOperandIndex(0);
     TNode<Object> result =
         CallRuntime(Runtime::kCreateArrayLiteral, context, feedback_vector,
                     slot, constant_elements, flags);
