@@ -16,6 +16,23 @@
       "message": "@nicohartmann@chromium.org: Please provide component-review for `src/codegen` and `src/deoptimizer`.\n@jkummerow@chromium.org: Please component-review the one-line `DCHECK` in `src/execution/isolate.cc`.",
       "revId": "8404a56d019c4b2dd82fd828686cf0ff4c0dee60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe0a3282_15f4f94b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-25T08:53:46Z",
+      "side": 1,
+      "message": "src/execution/ LGTM, didn\u0027t look at the rest.",
+      "revId": "8404a56d019c4b2dd82fd828686cf0ff4c0dee60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
