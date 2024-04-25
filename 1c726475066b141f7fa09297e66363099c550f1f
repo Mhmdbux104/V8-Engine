@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "459f652b_b6d44c18",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-25T22:39:06Z",
+      "side": 1,
+      "message": "Oh I see, I had forgotten that you can transition from executing -\u003e exhausted, so that makes sense. Let\u0027s leave it as-is.",
+      "parentUuid": "7dd1bf17_17401568",
+      "revId": "1c726475066b141f7fa09297e66363099c550f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e4dec28_ada7d6da",

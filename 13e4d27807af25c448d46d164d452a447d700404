@@ -16,6 +16,57 @@
       "message": "Thanks. I replied to one of the comments and left it unresolved. Let me know what you think about it.",
       "revId": "13e4d27807af25c448d46d164d452a447d700404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9f6987_b39af5c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-25T22:39:06Z",
+      "side": 1,
+      "message": "lgtm % fixing up the NullThis and UndefinedThis test cases.",
+      "revId": "13e4d27807af25c448d46d164d452a447d700404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908b79b9_1bad5181",
+        "filename": "src/objects/js-iterator-helpers.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-25T22:39:06Z",
+      "side": 1,
+      "message": "```suggestion\n  // sentinel values to track the status of the iterator.\n```",
+      "revId": "13e4d27807af25c448d46d164d452a447d700404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e87931_17e8103a",
+        "filename": "test/mjsunit/harmony/iterator-helpers.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-25T22:39:06Z",
+      "side": 1,
+      "message": "For the `NullThisValue` and `UndefinedThisValue` tests, we should be testing `Iterator.prototype.map.call(null, foo)` throws, not `[...Iterator.prototype.map.call(null, foo)]`. We want to check that the iterator helper throws before returning a new iterator, and `assertThrows(() \u003d\u003e [...Iterator.prototype.map.call(null, foo)])` can pass even if the helper returned a new iterator but threw during iteration.",
+      "revId": "13e4d27807af25c448d46d164d452a447d700404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
