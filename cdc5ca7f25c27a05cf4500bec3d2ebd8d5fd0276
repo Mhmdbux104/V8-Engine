@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78973991_5d9f43f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-25T14:57:41Z",
+      "side": 1,
+      "message": "Two high-level comments:\n\n1. IIUC, with this CL we effectively duplicate the length field of an ExternalString: we still store it inside the JSString, but now for cached external strings, we also store it in the ExternalBufferTable. I guess generally that\u0027s fine, and it would probably add a lot of complexity if some strings didn\u0027t have the in-object length. But it does mean that we need to decide when to use which length. I guess ideally we\u0027d always use the in-buffer length when also loading the pointer (because then, presumably, we want to access the buffer, and we\u0027re anyway accessing the table), but otherwise we use the in-sandbox length as that\u0027s faster (e.g. if we fetch the .length property in JavaScript). Does that sound reasonable? I\u0027m not sure how we\u0027d do that in the compiler though, but I could imagine a performance impact from loading the length always from the table. Also, could we add some code in diagnostics/objects-debug.cc to verify that the two lengths values are identical?\n\n2. There seems to be quite a bit of code duplication, at least in the compilers. I\u0027m wondering if we can reduce that somehow. In principle, loading the external pointer should be basically the same code, except for the entry size of the table, so maybe we can reuse the same routines?\n\nCc\u0027ing some more folks who might have opinions/feedback here and adding Darius as reviewer for compiler-related changes.",
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d94198a_b75e031b",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-25T14:57:41Z",
+      "side": 1,
+      "message": "I\u0027m a bit worried about performance here. `LoadStringLengthAsWord32` sounds like it might be quite performance sensitive (if this e.g. implement the JavaScript .length getter), and here we\u0027re now always performing a call do a C++ runtime function, which is quite expensive. Wouldn\u0027t just the instance type check for `IsCachedExternalStringInstanceType` be sufficient? Hopefully the overhead from that will be small enough.",
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b9a15d_095be8c6",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-25T14:57:41Z",
+      "side": 1,
+      "message": "I guess this comment is somewhat inaccurate now? (e.g. external pointer table -\u003e external buffer table)",
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93639d6_3b0e869c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-25T14:57:41Z",
+      "side": 1,
+      "message": "Could we combine this with the `MarkExternalPointerFromExternalStringTable` visitor?",
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
