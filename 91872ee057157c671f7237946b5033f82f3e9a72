@@ -34,6 +34,24 @@
       "parentUuid": "34084cd5_fa77c0d0",
       "revId": "91872ee057157c671f7237946b5033f82f3e9a72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b630869_db5b244c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-04-25T12:26:01Z",
+      "side": 1,
+      "message": "Thanks. Maybe my assumption was incorrect. INFRA_OWNERS already own .*, which should include .gn. Not sure why the file had the big red cross symbol in gerrit for me, while the DEPS file had not. Maybe it had to do with the original owner here being the auto roller or similar...",
+      "parentUuid": "ffd18d3b_c7d1fa73",
+      "revId": "91872ee057157c671f7237946b5033f82f3e9a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
