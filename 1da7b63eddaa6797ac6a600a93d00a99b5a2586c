@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b833f88a_a502354a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-25T10:57:15Z",
+      "side": 1,
+      "message": "PTAL! As it says in the comments, this is really crude, but at least we can then start writing testcases in a way that\u0027s \"forward compatible\".",
+      "revId": "1da7b63eddaa6797ac6a600a93d00a99b5a2586c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
