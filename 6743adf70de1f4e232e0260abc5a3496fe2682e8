@@ -69,6 +69,23 @@
       "parentUuid": "b31ccd54_973df175",
       "revId": "6743adf70de1f4e232e0260abc5a3496fe2682e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca15f7c_15bd474a",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-04-25T15:02:39Z",
+      "side": 1,
+      "message": "Why do we throw if the error didn\u0027t change? What about renaming the param `maybe_error` to `maybe_original_error`, and then initializing a variable `maybe_error` to that. In this branch we could then check if `maybe_error !\u003d maybe_original_error` and if so; and if there\u0027s an error, Throw. The other error was already thrown so doesn\u0027t need to be thrown again. Try/Finally should continue throwing it if we simply return `Just(true)` here.",
+      "revId": "6743adf70de1f4e232e0260abc5a3496fe2682e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
