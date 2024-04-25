@@ -16,6 +16,24 @@
       "message": "please only one title line",
       "revId": "4ced30c679e4a2f3611636b4b2a6dd6c7654278f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6fc3a43_1fdad5c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-04-25T01:54:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ea5a5fe_8ba33cfd",
+      "revId": "4ced30c679e4a2f3611636b4b2a6dd6c7654278f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

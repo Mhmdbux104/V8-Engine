@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6dcc7e12_a481f5da",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-04-25T01:54:08Z",
+      "side": 1,
+      "message": "Please let me confirm.\nThis CL want to change below sequence\n````\nAll native contexts:\n  One JSFunction instance hot and stable\n  Function context specializing maglev {and turbofan} compile\n  No deoptimization but multiple JSFunction instance hot and stable again\n  Non function context specializing maglev {and turbofan} compile\n````\nto\n````\n1st native context:\n  One JSFunction instance hot and stable\n  Function context specializing maglev {and turbofan} compile\n  No deoptimization but multiple JSFunction instances hot and stable again\n  Non function context specializing maglev {and turbofan} compile\nLater native contexts:\n  One JSFunction instance hot and stable\n  Non function context specializing maglev {and turbofan} compile\n````\nIs any other places setting it there can increase the effectiveness?",
+      "parentUuid": "90e2f72d_f2081841",
+      "revId": "5d6f1927b61dd2aff1884d28206959e37dfbc8d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d55b5c3_38853f08",
         "filename": "src/objects/shared-function-info.tq",
         "patchSetId": 1
