@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25f806c_8a938d2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-04-25T16:30:11Z",
+      "side": 1,
+      "message": "Only skimmed over string/CSA parts.",
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d94198a_b75e031b",
@@ -31,6 +48,24 @@
       "writtenOn": "2024-04-25T14:57:41Z",
       "side": 1,
       "message": "I\u0027m a bit worried about performance here. `LoadStringLengthAsWord32` sounds like it might be quite performance sensitive (if this e.g. implement the JavaScript .length getter), and here we\u0027re now always performing a call do a C++ runtime function, which is quite expensive. Wouldn\u0027t just the instance type check for `IsCachedExternalStringInstanceType` be sufficient? Hopefully the overhead from that will be small enough.",
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2164a7e8_d3a5fcca",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-04-25T16:30:11Z",
+      "side": 1,
+      "message": "I agree this should be a simple instance check.\nAlso the instance type check can be guarded by `#ifdef V8_ENABLE_SANDBOX` to even avoid that when the sandbox is not enabled.",
+      "parentUuid": "7d94198a_b75e031b",
       "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
