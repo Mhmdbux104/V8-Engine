@@ -1539,5 +1539,6 @@ TNode<HeapObject> ObjectBuiltinsAssembler::GetAccessorOrUndefined(
   BIND(&return_result);
   return result.value();
 }
+
 }  // namespace internal
 }  // namespace v8
