@@ -2431,6 +2431,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   std::atomic<bool> battery_saver_mode_enabled_ = false;
 
+#ifdef V8_ENABLE_WEBASSEMBLY
+  // TODO fgm: Remove after JSPI ships
+  bool jspi_installed_ = false;
+#endif
+
   // Helper function for RunHostImportModuleDynamicallyCallback.
   // Unpacks import attributes, if present, from the second argument to dynamic
   // import() and returns them in a FixedArray, sorted by code point order of
