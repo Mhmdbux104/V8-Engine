@@ -43,6 +43,14 @@ ALL_VARIANT_FLAGS = {
         "--no-wasm-to-js-generic-wrapper",
         "--no-liftoff",
     ]],
+    # Turboshaft with Maglev as a frontend
+    "turboshaft_maglev_frontend": [[
+        "--turboshaft",
+        "--turboshaft-from-maglev",
+        # TODO(dmercadier): re-enable OSR for this variants once it's better
+        # supported.
+        "--no-use-osr"
+    ]],
     "concurrent_sparkplug": [["--concurrent-sparkplug", "--sparkplug"]],
     "always_sparkplug": [["--always-sparkplug", "--sparkplug"]],
     "minor_ms": [["--minor-ms"]],
