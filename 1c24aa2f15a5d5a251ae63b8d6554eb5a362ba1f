@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e4cc7c3_45de03b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-25T10:55:55Z",
+      "side": 1,
+      "message": "PTAL! :)",
+      "revId": "1c24aa2f15a5d5a251ae63b8d6554eb5a362ba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ea4bf6_990ce503",
+        "filename": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-25T10:55:55Z",
+      "side": 1,
+      "message": "Inspired from https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d3945-3970;drc\u003deb56742fb4e821fac399492a4fc6fb26849390db.",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 3
+      },
+      "revId": "1c24aa2f15a5d5a251ae63b8d6554eb5a362ba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ccc476_75428bba",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-25T10:55:55Z",
+      "side": 1,
+      "message": "Inspired from: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d5206-5244;drc\u003deb56742fb4e821fac399492a4fc6fb26849390db.",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 3
+      },
+      "revId": "1c24aa2f15a5d5a251ae63b8d6554eb5a362ba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
