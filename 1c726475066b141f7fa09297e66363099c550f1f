@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff699610_1c9eaca2",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-25T22:07:21Z",
+      "side": 1,
+      "message": "That\u0027s right. Strange that I didn\u0027t see it myself. Done",
+      "parentUuid": "e330637f_98b91748",
+      "revId": "1c726475066b141f7fa09297e66363099c550f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1e00924_464fb7d1",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7dd1bf17_17401568",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-25T22:07:21Z",
+      "side": 1,
+      "message": "There is a difference between `MarkIteratorHelperAsExhausted` and `MarkIteratorHelperAsExecuting`. In `MarkIteratorHelperAsExecuting`, the existing value in `helper.underlying_object` is this value (JSReciever) so we can return a correct underlying. But in `MarkIteratorHelperAsExhausted`, the value in `helper.underlying_object` could be `kIteratorHelperExecuting: Undefined` so to return an `IteratorRecord` for iteration, we need to pass `underlying` as input as well. With this approach, we face two problems: 1) In `IteratorHelperPrototypeReturn` we still need to create `underlying` manually, 2) The two macros `MarkIteratorHelperAsExhausted` and `MarkIteratorHelperAsExecuting` will not be symmetric. So, we will not reach any of the goals after making this change. I think the current version is more clean. \n(I actually apply your comment first and then make conclusion based on my observations.)\nPlease let me know if you still think modifying `MarkIteratorHelperAsExhausted` to return `IteratorRecord` is a better option.",
+      "parentUuid": "b1e00924_464fb7d1",
+      "revId": "1c726475066b141f7fa09297e66363099c550f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e4dec28_ada7d6da",
         "filename": "src/objects/js-iterator-helpers.tq",
         "patchSetId": 3
@@ -65,6 +101,24 @@
       "writtenOn": "2024-04-25T18:52:44Z",
       "side": 1,
       "message": "Naming nit: the convention is underscore case for field names, like `underlying_object` and `underlying_next`.\n\nPlease also add a comment saying we can\u0027t reuse `IteratorRecord` because we use `Null` and `Undefined` as sentinel values.",
+      "revId": "1c726475066b141f7fa09297e66363099c550f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c03373_d3d80a46",
+        "filename": "src/objects/js-iterator-helpers.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-25T22:07:21Z",
+      "side": 1,
+      "message": "Okay, sure. I used `underlyingObject` and `underlyingNext` to be consistent with `innerIterator` and `innerAlive` in `JSIteratorFlatMapHelper`. I may change `innerIterator` and `innerAlive` in another CL.",
+      "parentUuid": "5e4dec28_ada7d6da",
       "revId": "1c726475066b141f7fa09297e66363099c550f1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +157,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a5a752_2fec1ecf",
+        "filename": "test/mjsunit/harmony/iterator-helpers.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-25T22:07:21Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "e021ab32_78fb9455",
+      "revId": "1c726475066b141f7fa09297e66363099c550f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6258644d_cc9e668f",
+        "filename": "test/mjsunit/harmony/iterator-helpers.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-25T22:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "235a6395_20e5ab44",
+      "revId": "1c726475066b141f7fa09297e66363099c550f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67744faf_b1a4316f",
@@ -116,6 +206,24 @@
       "writtenOn": "2024-04-25T18:52:44Z",
       "side": 1,
       "message": "```suggestion\n    }, TypeError)];\n```\n\nHere and below, please check the right kind of error is thrown.",
+      "revId": "1c726475066b141f7fa09297e66363099c550f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee8fdd07_a7cb2afb",
+        "filename": "test/mjsunit/harmony/iterator-helpers.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-25T22:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67744faf_b1a4316f",
       "revId": "1c726475066b141f7fa09297e66363099c550f1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
