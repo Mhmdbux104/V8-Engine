@@ -7642,7 +7642,13 @@ ReduceResult MaglevGraphBuilder::TryBuildCallKnownJSFunction(
   RETURN_IF_DONE(TryBuildCallKnownApiFunction(function, shared, args));
 
   ValueNode* closure = GetConstant(function);
-  ValueNode* context = GetConstant(function.context(broker()));
+  ValueNode* context;
+  if (auto alias = graph()->MaybeAliasesContext(shared)) {
+    context = *alias;
+    RETURN_IF_ABORT(BuildCheckValue(context, function.context(broker())));
+  } else {
+    context = GetConstant(function.context(broker()));
+  }
   if (MaglevIsTopTier() && TargetIsCurrentCompilingUnit(function) &&
       !graph_->is_osr()) {
     return BuildCallSelf(context, closure, new_target, shared, args);
@@ -9972,6 +9978,37 @@ void MaglevGraphBuilder::PeelLoop() {
     predecessors_[loop_header] = 0;
   }
   iterator_.SetOffset(loop_header);
+}
+
+void MaglevGraphBuilder::OsrAnalyzePrequel() {
+  // TODO(olivf) We might want to start collecting known_node_aspects_ here.
+
+  // This is an imprecise analysis to find out which closure contexts might
+  // alias with the osr context. Since we do not track the actual data flow it
+  // is not guaranteed that the closure matches.
+  int current_context = 0;
+  std::unordered_map<int, std::vector<compiler::SharedFunctionInfoRef>>
+      closures;
+  for (iterator_.SetOffset(0); iterator_.current_offset() != entrypoint_;
+       iterator_.Advance()) {
+    switch (iterator_.current_bytecode()) {
+      case interpreter::Bytecode::kPushContext:
+        ++current_context;
+        break;
+      case interpreter::Bytecode::kPopContext:
+        --current_context;
+        break;
+      case interpreter::Bytecode::kCreateClosure: {
+        compiler::SharedFunctionInfoRef shared_function_info =
+            GetRefOperand<SharedFunctionInfo>(0);
+        closures[current_context].push_back(shared_function_info);
+        break;
+      }
+      default:
+        continue;
+    }
+  }
+  graph()->SetMaybeOsrContextAliases(GetContext(), closures[current_context]);
 }
 
 void MaglevGraphBuilder::VisitJumpLoop() {

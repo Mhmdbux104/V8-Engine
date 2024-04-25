@@ -42,7 +42,8 @@ class Graph final : public ZoneObject {
         register_inputs_(),
         constants_(zone),
         inlined_functions_(zone),
-        is_osr_(is_osr) {}
+        is_osr_(is_osr),
+        maybe_closed_over_osr_context_(zone) {}
 
   BasicBlock* operator[](int i) { return blocks_[i]; }
   const BasicBlock* operator[](int i) const { return blocks_[i]; }
@@ -129,6 +130,24 @@ class Graph final : public ZoneObject {
 
   int NewObjectId() { return object_ids_++; }
 
+  void SetMaybeOsrContextAliases(
+      ValueNode* osr_context,
+      const std::vector<compiler::SharedFunctionInfoRef>& closures) {
+    DCHECK(is_osr_);
+    DCHECK_NULL(osr_context_);
+    DCHECK_NOT_NULL(osr_context);
+    osr_context_ = osr_context;
+    maybe_closed_over_osr_context_.insert(closures.begin(), closures.end());
+  }
+
+  std::optional<ValueNode*> MaybeAliasesContext(
+      compiler::SharedFunctionInfoRef shared) {
+    if (is_osr_ && maybe_closed_over_osr_context_.count(shared)) {
+      return osr_context_;
+    }
+    return {};
+  }
+
  private:
   uint32_t tagged_stack_slots_ = kMaxUInt32;
   uint32_t untagged_stack_slots_ = kMaxUInt32;
@@ -154,6 +173,9 @@ class Graph final : public ZoneObject {
   int total_inlined_bytecode_size_ = 0;
   bool is_osr_ = false;
   int object_ids_ = 0;
+  ValueNode* osr_context_ = nullptr;
+  ZoneUnorderedSet<compiler::SharedFunctionInfoRef>
+      maybe_closed_over_osr_context_;
 };
 
 }  // namespace maglev
