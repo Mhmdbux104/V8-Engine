@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ade738e_6cc2a452",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-25T11:54:44Z",
+      "side": 1,
+      "message": "Thanks, lgtm with comment",
+      "revId": "fed57f4a4ff9cc8cd79b925a696089999eb2e248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd107f27_4172f5de",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-04-25T11:54:44Z",
+      "side": 1,
+      "message": "This was initially a bit confusing for me, maybe checking for `MemoryChunk::kIsInReadOnlyHeapOrMajor` is better because here it looks like that during incremental marking we would jump back to regular execution. However, this can never actually happen because during incremental marking we jump directly to the stub call.",
+      "revId": "fed57f4a4ff9cc8cd79b925a696089999eb2e248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
