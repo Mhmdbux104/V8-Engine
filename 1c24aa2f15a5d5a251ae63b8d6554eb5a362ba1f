@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d07a33b_10d93794",
+        "filename": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-25T12:10:36Z",
+      "side": 1,
+      "message": "`TaggedSigned` means `Smi`, and it doesn\u0027t say all that much about the actual signedness of the value. It\u0027s basically just a 31-bit integer, and when untagging you can decide to interpret it as tagged or untagged.\nHere in particular, the length is always positive, so this is an unsigned int32 stored into a Smi, but the MemoryRepresentation is the same as if it was signed.\n\n`MemoryRepresentation::AnyTagged` could have worked as well, but `TaggedSigned` could in theory enable more compiler optimizations (like merging consecutive writes, removing writer barriers, reording things).",
+      "parentUuid": "a8b67348_ff5de4ed",
+      "range": {
+        "startLine": 170,
+        "startChar": 37,
+        "endLine": 170,
+        "endChar": 49
+      },
+      "revId": "1c24aa2f15a5d5a251ae63b8d6554eb5a362ba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38ea4bf6_990ce503",
         "filename": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
         "patchSetId": 2
@@ -118,6 +142,30 @@
       "writtenOn": "2024-04-25T11:58:41Z",
       "side": 1,
       "message": "Same as for the other CL, this could be `insert`.",
+      "range": {
+        "startLine": 418,
+        "startChar": 4,
+        "endLine": 420,
+        "endChar": 5
+      },
+      "revId": "1c24aa2f15a5d5a251ae63b8d6554eb5a362ba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23fd8e30_6f965175",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-25T12:10:36Z",
+      "side": 1,
+      "message": "This can\u0027t be a simple `insert` because of the `Map`. Do we have some kind of `insert_map` that would take a callback to apply on items before inserting?",
+      "parentUuid": "cb8ae84f_4288dee5",
       "range": {
         "startLine": 418,
         "startChar": 4,
