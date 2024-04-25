@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d94b7ab_bffad8d3",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3407,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-25T20:19:08Z",
+      "side": 1,
+      "message": "Follow this pattern to make the bit per-context.",
+      "revId": "78f81ca35a24125db98fdd015b73c475698c3c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
