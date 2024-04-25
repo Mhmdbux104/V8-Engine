@@ -24,6 +24,7 @@ no_check_targets = [
   "//third_party/icu:*",
 ]
 
+
 default_args = {
   # Disable rust dependencies.
   enable_rust = false
