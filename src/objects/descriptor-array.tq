@@ -15,11 +15,16 @@ struct DescriptorEntry {
       NumberDictionary;
 }
 
+bitfield struct DescriptorArrayBitField extends uint16 {
+  number_of_descriptors: uint16: 10bit;
+  only_trivial_fields: bool: 1bit;
+}
+
 @generateBodyDescriptor
 @generateUniqueMap
 extern class DescriptorArray extends HeapObject {
   const number_of_all_descriptors: uint16;
-  number_of_descriptors: uint16;
+  header: DescriptorArrayBitField;
   // Raw GC state that is maintained during marking.
   // See `DescriptorArrayMarkingState`.
   raw_gc_state: uint32;

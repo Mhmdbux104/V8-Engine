@@ -965,6 +965,11 @@ void DescriptorArray::DescriptorArrayVerify(Isolate* isolate) {
         CHECK(!value.IsWeakOrCleared());
         CHECK(!IsMap(Tagged<Object>::cast(value)));
       }
+      if (details.kind() != PropertyKind::kData || !details.IsEnumerable() ||
+          GetKey(descriptor)->IsPrivateName() || !details.IsConfigurable() ||
+          details.IsReadOnly()) {
+        CHECK(!only_trivial_fields());
+      }
     }
   }
 }

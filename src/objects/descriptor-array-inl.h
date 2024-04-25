@@ -33,8 +33,19 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(EnumCache)
 
 RELAXED_INT16_ACCESSORS(DescriptorArray, number_of_all_descriptors,
                         kNumberOfAllDescriptorsOffset)
-RELAXED_INT16_ACCESSORS(DescriptorArray, number_of_descriptors,
-                        kNumberOfDescriptorsOffset)
+RELAXED_INT16_ACCESSORS(DescriptorArray, header, kHeaderOffset)
+inline int16_t DescriptorArray::number_of_descriptors() const {
+  return Header::NumberOfDescriptorsBits::decode(header());
+}
+inline void DescriptorArray::set_number_of_descriptors(int16_t nof) {
+  set_header(Header::NumberOfDescriptorsBits::update(header(), nof));
+}
+inline bool DescriptorArray::only_trivial_fields() const {
+  return Header::OnlyTrivialFieldsBit::decode(header());
+}
+inline void DescriptorArray::set_only_trivial_fields(bool value) {
+  set_header(Header::OnlyTrivialFieldsBit::update(header(), value));
+}
 RELAXED_UINT32_ACCESSORS(DescriptorArray, raw_gc_state, kRawGcStateOffset)
 
 inline int16_t DescriptorArray::number_of_slack_descriptors() const {
@@ -136,6 +147,9 @@ void DescriptorArray::SetKey(InternalIndex descriptor_number,
   int entry_offset = OffsetOfDescriptorAt(descriptor_number.as_int());
   EntryKeyField::Relaxed_Store(*this, entry_offset, key);
   WRITE_BARRIER(*this, entry_offset + kEntryKeyOffset, key);
+  if (key->IsPrivate()) {
+    set_only_trivial_fields(false);
+  }
 }
 
 int DescriptorArray::GetSortedKeyIndex(int descriptor_number) {
@@ -200,6 +214,10 @@ void DescriptorArray::SetDetails(InternalIndex descriptor_number,
   DCHECK_LT(descriptor_number.as_int(), number_of_descriptors());
   int entry_offset = OffsetOfDescriptorAt(descriptor_number.as_int());
   EntryDetailsField::Relaxed_Store(*this, entry_offset, details.AsSmi());
+  if (details.kind() != PropertyKind::kData ||
+      details.attributes() != PropertyAttributes::NONE) {
+    set_only_trivial_fields(false);
+  }
 }
 
 int DescriptorArray::GetFieldIndex(InternalIndex descriptor_number) {

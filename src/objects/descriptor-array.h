@@ -13,6 +13,7 @@
 #include "src/objects/objects.h"
 #include "src/objects/struct.h"
 #include "src/utils/utils.h"
+#include "torque-generated/bit-fields.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -55,9 +56,15 @@ class DescriptorArray
     : public TorqueGeneratedDescriptorArray<DescriptorArray, HeapObject> {
  public:
   DECL_INT16_ACCESSORS(number_of_all_descriptors)
+  DECL_INT16_ACCESSORS(header)
   DECL_INT16_ACCESSORS(number_of_descriptors)
+  DECL_BOOLEAN_ACCESSORS(only_trivial_fields)
   inline int16_t number_of_slack_descriptors() const;
   inline int number_of_entries() const;
+
+  struct Header {
+    DEFINE_TORQUE_GENERATED_DESCRIPTOR_ARRAY_BIT_FIELD()
+  };
 
   void ClearEnumCache();
   inline void CopyEnumCacheFrom(Tagged<DescriptorArray> array);

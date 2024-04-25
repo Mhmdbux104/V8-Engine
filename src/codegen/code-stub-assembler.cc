@@ -2201,8 +2201,11 @@ TNode<Uint32T> CodeStubAssembler::LoadAndUntagBytecodeArrayLength(
 
 TNode<Int32T> CodeStubAssembler::LoadNumberOfDescriptors(
     TNode<DescriptorArray> array) {
-  return UncheckedCast<Int32T>(LoadObjectField<Int16T>(
-      array, DescriptorArray::kNumberOfDescriptorsOffset));
+  static_assert(DescriptorArray::Header::NumberOfDescriptorsBits::kShift == 0);
+  return Word32And(
+      UncheckedCast<Int32T>(
+          LoadObjectField<Int16T>(array, DescriptorArray::kHeaderOffset)),
+      Int32Constant(DescriptorArray::Header::NumberOfDescriptorsBits::kMask));
 }
 
 TNode<Int32T> CodeStubAssembler::LoadNumberOfOwnDescriptors(TNode<Map> map) {
