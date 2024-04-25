@@ -22,6 +22,30 @@
       },
       "revId": "5bc9d3f4f957b664a8655c61ec2cb62b8ccbec92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5fe79b_687b5fce",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-25T16:50:03Z",
+      "side": 0,
+      "message": "We don\u0027t have a setter in the buffer table unlike EPT https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/external-buffer-table.h;l\u003d220-221, so I moved the init calls to the callsite where the resource data gets added to the table. Looking at the `InitExternalPointerFieldsDuringExternalization` and `InitExternalPointerFields` callers today, all of them seem to call `SetResource` immediately so this should be fine ?",
+      "parentUuid": "d535ddab_54e6ba6e",
+      "range": {
+        "startLine": 185,
+        "startChar": 19,
+        "endLine": 185,
+        "endChar": 23
+      },
+      "revId": "5bc9d3f4f957b664a8655c61ec2cb62b8ccbec92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
