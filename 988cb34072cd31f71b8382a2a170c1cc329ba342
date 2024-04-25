@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba4bfac7_7daabd43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-04-25T15:44:12Z",
+      "side": 1,
+      "message": "It didn\u0027t need a change/refactoring of the vector layout after all.",
+      "revId": "988cb34072cd31f71b8382a2a170c1cc329ba342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
