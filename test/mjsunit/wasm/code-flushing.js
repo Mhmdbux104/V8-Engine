@@ -35,6 +35,8 @@ instance.exports.f3(3);
 
 %FlushWasmCode();
 
+WebAssembly.flush();
+
 assertTrue(%IsUncompiledWasmFunction(instance.exports.f1));
 assertTrue(%IsUncompiledWasmFunction(instance.exports.f2));
 assertTrue(%IsTurboFanFunction(instance.exports.f3));

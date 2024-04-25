@@ -31,6 +31,7 @@ V8_EXPORT_PRIVATE std::unique_ptr<WasmStreaming> StartStreamingForTesting(
 
 #define WASM_JS_EXTERNAL_REFERENCE_LIST(V) \
   V(WebAssemblyCompile)                    \
+  V(WasmCodeFlush)\
   V(WebAssemblyException)                  \
   V(WebAssemblyExceptionGetArg)            \
   V(WebAssemblyExceptionIs)                \
