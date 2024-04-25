@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42e3de86_579a10d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-25T16:31:35Z",
+      "side": 1,
+      "message": "\u003e I guess ideally we\u0027d always use the in-buffer length when also loading the pointer (because then, presumably, we want to access the buffer, and we\u0027re anyway accessing the table), but otherwise we use the in-sandbox length as that\u0027s faster (e.g. if we fetch the .length property in JavaScript). Does that sound reasonable?\n\nYes this makes sense. I guess any callsite that makes use of LoadExternalStringResourceDataPtr can also load the corresponding length from the table. However, in the compiler we have separate opcodes for reducing the string length value from the object field and resource data from external pointer table. I am not sure how to decide when the length should be read from the table in this case.",
+      "parentUuid": "78973991_5d9f43f2",
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d94198a_b75e031b",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 11
@@ -65,6 +83,24 @@
       "writtenOn": "2024-04-25T16:30:11Z",
       "side": 1,
       "message": "I agree this should be a simple instance check.\nAlso the instance type check can be guarded by `#ifdef V8_ENABLE_SANDBOX` to even avoid that when the sandbox is not enabled.",
+      "parentUuid": "7d94198a_b75e031b",
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "787d5da3_c4ffaa4a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-25T16:31:35Z",
+      "side": 1,
+      "message": "Do you mean using `IsExternalStringInstanceType` and `IsUncachedExternalStringInstanceType` together ? Yeah I missed that, wrote this originally based on how external cached strings are identified in TrySequential csa call.",
       "parentUuid": "7d94198a_b75e031b",
       "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
