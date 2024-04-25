@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d16a954_74910dce",
+        "filename": "test/mjsunit/regress/regress-333926321.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-25T22:21:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "924738d9_db95a1d6",
+      "revId": "c7d585c226be3dbac46c046bf7dd7aeb52303aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9a69d4d_a1f9fb9e",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-24T21:55:18Z",
       "side": 1,
       "message": "Please remove this comment block, as discussed.",
+      "revId": "c7d585c226be3dbac46c046bf7dd7aeb52303aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e550752_d63ef9da",
+        "filename": "test/mjsunit/regress/wasm/regress-336358915.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-25T22:21:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c9a69d4d_a1f9fb9e",
       "revId": "c7d585c226be3dbac46c046bf7dd7aeb52303aff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
