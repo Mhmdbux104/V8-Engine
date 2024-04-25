@@ -16,6 +16,108 @@
       "message": "The CL is ready for review",
       "revId": "1c726475066b141f7fa09297e66363099c550f1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e330637f_98b91748",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-25T18:52:44Z",
+      "side": 1,
+      "message": "Style nit: I *think* you can do `return IteratorRecord{object: object, next: helper.underlyingNext};` without assigning it to a local variable first.",
+      "revId": "1c726475066b141f7fa09297e66363099c550f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1e00924_464fb7d1",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-25T18:52:44Z",
+      "side": 1,
+      "message": "Let\u0027s change `MarkIteratorHelperAsExhausted` to return an `IteratorRecord`, like `MarkIteratorHelperAsExecuting`. Then you can avoid manually creating the `IteratorRecord` here and there\u0027d be symmetry between the two macros.",
+      "revId": "1c726475066b141f7fa09297e66363099c550f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4dec28_ada7d6da",
+        "filename": "src/objects/js-iterator-helpers.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-25T18:52:44Z",
+      "side": 1,
+      "message": "Naming nit: the convention is underscore case for field names, like `underlying_object` and `underlying_next`.\n\nPlease also add a comment saying we can\u0027t reuse `IteratorRecord` because we use `Null` and `Undefined` as sentinel values.",
+      "revId": "1c726475066b141f7fa09297e66363099c550f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e021ab32_78fb9455",
+        "filename": "test/mjsunit/harmony/iterator-helpers.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-25T18:52:44Z",
+      "side": 1,
+      "message": "Since we\u0027re now using the underlying iterator object to hold special sentinel values, please also add tests that all the iterator helper methods throw when passed `null` and `undefined` as the `this` value. That is, if it\u0027s possible any of the helper methods actually creates new iterators with `null` or `undefined` as the underlying, then our using the underlying object field to hold the state sentinel values would be wrong.",
+      "revId": "1c726475066b141f7fa09297e66363099c550f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235a6395_20e5ab44",
+        "filename": "test/mjsunit/harmony/iterator-helpers.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-25T18:52:44Z",
+      "side": 1,
+      "message": "Since we were using `undefined` as a sentinel value we should test both `null` and `undefined`.",
+      "revId": "1c726475066b141f7fa09297e66363099c550f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67744faf_b1a4316f",
+        "filename": "test/mjsunit/harmony/iterator-helpers.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-04-25T18:52:44Z",
+      "side": 1,
+      "message": "```suggestion\n    }, TypeError)];\n```\n\nHere and below, please check the right kind of error is thrown.",
+      "revId": "1c726475066b141f7fa09297e66363099c550f1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
