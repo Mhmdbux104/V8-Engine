@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd5f555_fb82743a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-25T11:27:31Z",
+      "side": 1,
+      "message": "since I ran out of cheap hacks I now tried to fix it properly. wdyt?\n\nthe alternative would be to clear the context slots before *and* after each inlining.",
+      "revId": "40328a70b35428203f0d6d3dc7e9b6ca5acb0b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
