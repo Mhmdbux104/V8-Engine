@@ -202,6 +202,14 @@ function TestHelperPrototypeSurface(helper) {
   });
 })();
 
+(function TestMapOnNullNext() {
+  assertThrows(() => {
+    [...Iterator.prototype.map.call({next: null}, (x, i) => {
+      return x;
+    })];
+  });
+})();
+
 // --- Test filter helper
 
 (function TestFilter() {
@@ -379,6 +387,14 @@ function TestHelperPrototypeSurface(helper) {
     filterIter.next();
   });
   assertEquals({value: undefined, done: true}, filterIter.next());
+})();
+
+(function TestFilterOnNullNext() {
+  assertThrows(() => {
+    [...Iterator.prototype.filter.call({next: null}, (x, i) => {
+      return x == x;
+    })];
+  });
 })();
 
 // --- Test take helper
@@ -642,6 +658,12 @@ function TestHelperPrototypeSurface(helper) {
   assertEquals({value: undefined, done: true}, takeIter.next());
 })();
 
+(function TestTakeOnNullNext() {
+  assertThrows(() => {
+    [...Iterator.prototype.take.call({next: null}, 1)];
+  });
+})();
+
 // --- Test drop helper
 
 (function TestDrop() {
@@ -805,6 +827,12 @@ function TestHelperPrototypeSurface(helper) {
     dropIter.next();
   });
   assertEquals({value: undefined, done: true}, dropIter.next());
+})();
+
+(function TestDropOnNullNext() {
+  assertThrows(() => {
+    [...Iterator.prototype.drop.call({next: null}, 1)];
+  });
 })();
 
 // --- Test flatMap helper
@@ -1182,6 +1210,12 @@ function TestHelperPrototypeSurface(helper) {
     flatMapIter.next();
   });
   assertEquals({value: undefined, done: true}, flatMapIter.next());
+})();
+
+(function TestFlatMapOnNullNext() {
+  assertThrows(() => {
+    [...Iterator.prototype.flatMap.call({next: null}, x => [x])];
+  });
 })();
 
 // --- Test reduce helper

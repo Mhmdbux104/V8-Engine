@@ -4,7 +4,8 @@
 
 @abstract
 extern class JSIteratorHelper extends JSObject {
-  underlying: iterator::IteratorRecord;
+  underlyingObject: JSReceiver|Null|Undefined;
+  underlyingNext: JSAny;
 }
 
 extern class JSIteratorMapHelper extends JSIteratorHelper {
