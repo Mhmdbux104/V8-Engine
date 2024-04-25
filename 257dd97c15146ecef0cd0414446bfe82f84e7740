@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b607e6_f3b657b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-25T08:55:38Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "257dd97c15146ecef0cd0414446bfe82f84e7740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b571cb5c_4c484b8a",
@@ -31,6 +48,24 @@
       "writtenOn": "2024-04-25T08:37:03Z",
       "side": 1,
       "message": "So here is where `V\u003c\u003e` clearly says: What you\u0027re doing is wrong! This isn\u0027t an object, it\u0027s a wordptr constant.\nBut the alternative would only be to add an extra bitcast node here which isn\u0027t needed as we do allow this implicit conversion between wordptr and tagged.\nAny opinions?",
+      "revId": "257dd97c15146ecef0cd0414446bfe82f84e7740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad5430e3_506f4bca",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-25T08:55:38Z",
+      "side": 1,
+      "message": "I don\u0027t have strong feelings, so using the version that requires one less bitcast sgtm :)",
+      "parentUuid": "b571cb5c_4c484b8a",
       "revId": "257dd97c15146ecef0cd0414446bfe82f84e7740",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
