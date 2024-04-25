@@ -802,6 +802,13 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   void InstallConditionalFeatures(Handle<NativeContext> context);
 
 #if V8_ENABLE_WEBASSEMBLY
+  /**
+   * Return true if JSPI has been successfully installed
+   * TODO fgm: Remove initialized flag after JSPI ships
+   */
+  bool IsJSPIInstalled();
+  void MarkJSPIInstalled();
+
   void WasmInitJSPIFeature();
 #endif
 
@@ -2430,6 +2437,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
       debug::CoverageMode::kBestEffort};
 
   std::atomic<bool> battery_saver_mode_enabled_ = false;
+
+#ifdef V8_ENABLE_WEBASSEMBLY
+  // TODO fgm: Remove after JSPI ships
+  bool jspi_installed_ = false;
+#endif
 
   // Helper function for RunHostImportModuleDynamicallyCallback.
   // Unpacks import attributes, if present, from the second argument to dynamic

@@ -5860,6 +5860,16 @@ void Isolate::WasmInitJSPIFeature() {
         .store(*continuation);
   }
 }
+
+/**
+ * Return true if JSPI has been successfully installed
+ * Requires not only JSPI but also js-types to be installed.
+ * TODO fgm: Remove initialized flag after JSPI ships
+ */
+bool Isolate::IsJSPIInstalled() { return jspi_installed_; }
+
+void Isolate::MarkJSPIInstalled() { jspi_installed_ = true; }
+
 #endif
 
 void Isolate::UpdatePromiseHookProtector() {
