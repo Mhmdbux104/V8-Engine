@@ -56,6 +56,30 @@
       },
       "revId": "9e830bad976fa267eda6b07546ae9c7d722b91c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4df976da_8de9ff91",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5266,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-04-25T08:01:37Z",
+      "side": 1,
+      "message": "\u003e This should always be a real Isolate as we pass it over the API?\n\nFrom user code - Yes, but the isolateless version uses private `v8::Object::GetIsolateForSandbox()` and here I wanted to express the fact that the isolate is necessary/available only for configurations with enabled sandbox.\n\nAnother option might be to have two separate implementations for isolateful and isolateless versions of all those functions without code reuse. This might actually have a tiny benefit - calling `GetIsolate()` from the header has to unwrap `this` handle and then we do it again in api.cc.",
+      "parentUuid": "ab0f1a58_31751986",
+      "range": {
+        "startLine": 5266,
+        "startChar": 17,
+        "endLine": 5266,
+        "endChar": 36
+      },
+      "revId": "9e830bad976fa267eda6b07546ae9c7d722b91c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
