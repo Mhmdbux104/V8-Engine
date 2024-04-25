@@ -6,6 +6,7 @@
 
 #include <type_traits>
 
+#include "src/base/logging.h"
 #include "src/base/small-vector.h"
 #include "src/base/vector.h"
 #include "src/codegen/optimized-compilation-info.h"
@@ -529,6 +530,46 @@ class GraphBuilder {
     SetMap(node, __ CallBuiltin_FastNewClosure(
                      isolate_->GetMainThreadIsolateUnsafe(), frame_state,
                      context, shared_function_info, feedback_cell));
+
+    return maglev::ProcessResult::kContinue;
+  }
+
+  maglev::ProcessResult Process(maglev::CallWithArrayLike* node,
+                                const maglev::ProcessingState& state) {
+    ThrowingScope throwing_scope(this, node);
+
+    OpIndex frame_state = BuildFrameState(node->lazy_deopt_info());
+    V<Context> context = Map(node->context());
+    V<Object> function = Map(node->function());
+    V<Object> receiver = Map(node->receiver());
+    V<Object> arguments_list = Map(node->arguments_list());
+
+    SetMap(node, __ CallBuiltin_CallWithArrayLike(
+                     isolate_->GetMainThreadIsolateUnsafe(), graph_zone(),
+                     frame_state, context, receiver, function, arguments_list));
+
+    return maglev::ProcessResult::kContinue;
+  }
+
+  maglev::ProcessResult Process(maglev::CallWithSpread* node,
+                                const maglev::ProcessingState& state) {
+    ThrowingScope throwing_scope(this, node);
+
+    OpIndex frame_state = BuildFrameState(node->lazy_deopt_info());
+    V<Context> context = Map(node->context());
+    V<Object> function = Map(node->function());
+    V<Object> spread = Map(node->spread());
+
+    base::SmallVector<V<Object>, 16> arguments_no_spread;
+    for (auto arg : node->args_no_spread()) {
+      arguments_no_spread.push_back(Map(arg));
+    }
+
+    SetMap(node, __ CallBuiltin_CallWithSpread(
+                     isolate_->GetMainThreadIsolateUnsafe(), graph_zone(),
+                     frame_state, context, function,
+                     node->num_args_no_spread(), spread,
+                     base::VectorOf(arguments_no_spread)));
 
     return maglev::ProcessResult::kContinue;
   }
