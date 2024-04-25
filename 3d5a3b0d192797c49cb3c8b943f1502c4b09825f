@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69920edd_2f6abb8f",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-04-25T13:37:13Z",
+      "side": 1,
+      "message": "sokcevic@ maybe you could help here, or could forward to someone who knows?\n\nStandard `gclient sync` seems to have a problem with changing the location of a deps entry. E.g.:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8749683996027723889/+/u/initialization/bot_update/stdout\n\nbot_update deletes the checkout, then reruns, and first then it passes.\n\nLocally, this doesn\u0027t work for me with pure `gclient sync`:\n$ gclient sync -f\n32\u003eWARNING: subprocess \u0027\"git\" \"-c\" \"core.deltaBaseCacheLimit\u003d2g\" \"fetch\" \"origin\" \"4da68f31de3c95cc15ef5c381d05290eaf5f4585\" \"--no-tags\"\u0027 in /home/machenbach/v8/v8/v8/third_party/protobuf failed; will retry after a short nap...\n32\u003eWARNING: subprocess \u0027\"git\" \"-c\" \"core.deltaBaseCacheLimit\u003d2g\" \"fetch\" \"origin\" \"4da68f31de3c95cc15ef5c381d05290eaf5f4585\" \"--no-tags\"\u0027 in /home/machenbach/v8/v8/v8/third_party/protobuf failed; will retry after a short nap...\nSyncing projects: 100% (38/38) v8/third_party/protobuf\nv8/third_party/protobuf (ERROR)\n\n[0:00:00] Started.\n[0:00:00] Finished running: git rev-list -n 1 HEAD\n[0:00:00] Finished running: git rev-parse --abbrev-ref\u003dstrict HEAD\nerror: RPC failed; HTTP 400 curl 22 The requested URL returned error: 400\n[0:00:02] fatal: expected \u0027acknowledgments\u0027\n[0:00:04] error: RPC failed; HTTP 400 curl 22 The requested URL returned error: 400\n[0:00:04] fatal: expected \u0027acknowledgments\u0027\n\nError: Command \u0027git -c core.deltaBaseCacheLimit\u003d2g fetch origin 4da68f31de3c95cc15ef5c381d05290eaf5f4585 --no-tags\u0027 returned non-zero exit status 128 in /home/machenbach/v8/v8/v8/third_party/protobuf\n\n\n\nIs there a work-around for this? I\u0027d like to avoid changing the DEPS key name, since the location of protobuf is hardwired to the same place where it\u0027s in Chromium.",
+      "range": {
+        "startLine": 325,
+        "startChar": 26,
+        "endLine": 325,
+        "endChar": 66
+      },
+      "revId": "3d5a3b0d192797c49cb3c8b943f1502c4b09825f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
