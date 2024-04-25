@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "9e05f18f0ae181ea10eadc5a7dd825743f55acae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9647af8d_02e33b27",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2174,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-04-25T08:35:39Z",
+      "side": 1,
+      "message": "Please add a comment that explains this calculation. I don\u0027t think it\u0027s obvious.",
+      "revId": "9e05f18f0ae181ea10eadc5a7dd825743f55acae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
