@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11602610_7ecc3626",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-25T11:58:41Z",
+      "side": 1,
+      "message": "LGTM with a question.",
+      "revId": "1c24aa2f15a5d5a251ae63b8d6554eb5a362ba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b67348_ff5de4ed",
+        "filename": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-25T11:58:41Z",
+      "side": 1,
+      "message": "Why do we do unsigned comparison but then signed representation here? When does signedness even matter here if we are storing a tagged value into a tagged object member? (It\u0027s the same in maglev, but that still doesn\u0027t make it clear to me 😊)",
+      "range": {
+        "startLine": 170,
+        "startChar": 37,
+        "endLine": 170,
+        "endChar": 49
+      },
+      "revId": "1c24aa2f15a5d5a251ae63b8d6554eb5a362ba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38ea4bf6_990ce503",
@@ -41,6 +81,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "226691e1_86411c80",
+        "filename": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-25T11:58:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "38ea4bf6_990ce503",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 3
+      },
+      "revId": "1c24aa2f15a5d5a251ae63b8d6554eb5a362ba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8ae84f_4288dee5",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-25T11:58:41Z",
+      "side": 1,
+      "message": "Same as for the other CL, this could be `insert`.",
+      "range": {
+        "startLine": 418,
+        "startChar": 4,
+        "endLine": 420,
+        "endChar": 5
+      },
+      "revId": "1c24aa2f15a5d5a251ae63b8d6554eb5a362ba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7ccc476_75428bba",
@@ -54,6 +141,30 @@
       "writtenOn": "2024-04-25T10:55:55Z",
       "side": 1,
       "message": "Inspired from: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d5206-5244;drc\u003deb56742fb4e821fac399492a4fc6fb26849390db.",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 3
+      },
+      "revId": "1c24aa2f15a5d5a251ae63b8d6554eb5a362ba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "329d8052_778b8d83",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-25T11:58:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c7ccc476_75428bba",
       "range": {
         "startLine": 379,
         "startChar": 0,
