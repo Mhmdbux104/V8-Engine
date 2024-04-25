@@ -1818,8 +1818,8 @@ void JSDisposableStack::JSDisposableStackPrint(std::ostream& os) {
 void JSIteratorHelper::JSIteratorHelperPrintHeader(std::ostream& os,
                                                    const char* helper_name) {
   JSObjectPrintHeader(os, *this, helper_name);
-  os << "\n - underlying.object: " << Brief(underlying_object());
-  os << "\n - underlying.next: " << Brief(underlying_next());
+  os << "\n - underlying.object: " << Brief(underlyingObject());
+  os << "\n - underlying.next: " << Brief(underlyingNext());
 }
 
 void JSIteratorMapHelper::JSIteratorMapHelperPrint(std::ostream& os) {
