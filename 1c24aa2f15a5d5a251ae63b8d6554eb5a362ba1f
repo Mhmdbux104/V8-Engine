@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "701a05ea_d9cf4fba",
+        "filename": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-25T12:35:39Z",
+      "side": 1,
+      "message": "Ack, thanks!",
+      "parentUuid": "9d07a33b_10d93794",
+      "range": {
+        "startLine": 170,
+        "startChar": 37,
+        "endLine": 170,
+        "endChar": 49
+      },
+      "revId": "1c24aa2f15a5d5a251ae63b8d6554eb5a362ba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38ea4bf6_990ce503",
@@ -166,6 +190,30 @@
       "side": 1,
       "message": "This can\u0027t be a simple `insert` because of the `Map`. Do we have some kind of `insert_map` that would take a callback to apply on items before inserting?",
       "parentUuid": "cb8ae84f_4288dee5",
+      "range": {
+        "startLine": 418,
+        "startChar": 4,
+        "endLine": 420,
+        "endChar": 5
+      },
+      "revId": "1c24aa2f15a5d5a251ae63b8d6554eb5a362ba1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6faa01_7eddd559",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-25T12:35:39Z",
+      "side": 1,
+      "message": "Right, my bad. 😊",
+      "parentUuid": "23fd8e30_6f965175",
       "range": {
         "startLine": 418,
         "startChar": 4,
