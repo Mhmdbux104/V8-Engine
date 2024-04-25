@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37afbe4c_b545065e",
+        "filename": "src/objects/js-iterator-helpers.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-25T23:15:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "908b79b9_1bad5181",
+      "revId": "13e4d27807af25c448d46d164d452a447d700404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0e87931_17e8103a",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-04-25T22:39:06Z",
       "side": 1,
       "message": "For the `NullThisValue` and `UndefinedThisValue` tests, we should be testing `Iterator.prototype.map.call(null, foo)` throws, not `[...Iterator.prototype.map.call(null, foo)]`. We want to check that the iterator helper throws before returning a new iterator, and `assertThrows(() \u003d\u003e [...Iterator.prototype.map.call(null, foo)])` can pass even if the helper returned a new iterator but threw during iteration.",
+      "revId": "13e4d27807af25c448d46d164d452a447d700404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "599c486d_51ad7728",
+        "filename": "test/mjsunit/harmony/iterator-helpers.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-04-25T23:15:05Z",
+      "side": 1,
+      "message": "Ah, that\u0027s a good point. Done.",
+      "parentUuid": "c0e87931_17e8103a",
       "revId": "13e4d27807af25c448d46d164d452a447d700404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
