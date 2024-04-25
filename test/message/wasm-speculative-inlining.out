@@ -19,3 +19,11 @@ Test call_ref speculative inlining with 4 different callees during feedback coll
 Test call_ref speculative inlining with 5 different callees during feedback collection.
 [function 0: call #0: megamorphic]
 [function 0: expanding topmost caller... queueing callees]
+Test call_indirect speculative inlining with 0 different callees during feedback collection.
+[function 0: expanding topmost caller... feedback not found]
+Test call_indirect speculative inlining with 1 different callees during feedback collection.
+[function 0: expanding topmost caller... queueing callees]
+Test call_indirect speculative inlining with 4 different callees during feedback collection.
+[function 0: expanding topmost caller... queueing callees]
+Test call_indirect speculative inlining with 5 different callees during feedback collection.
+[function 0: expanding topmost caller... queueing callees]
