@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b315a5_b16927f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-04-25T08:34:24Z",
+      "side": 1,
+      "message": "Hi Toon,\n\nCould you please further review this CL?",
+      "revId": "4cb9ceaeab21d5a2ef3dabbef6418ff016d37520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
