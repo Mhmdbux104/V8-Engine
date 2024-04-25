@@ -60,6 +60,7 @@ int WrappedMain(int argc, const char** argv) {
     }
   }
 
+  TargetArchitecture::Scope target_architecture(options.force_32bit_output);
   TorqueCompilerResult result = CompileTorque(files, options);
 
   // PositionAsString requires the SourceFileMap to be set to
