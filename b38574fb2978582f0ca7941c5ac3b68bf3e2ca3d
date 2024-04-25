@@ -181,6 +181,30 @@
       },
       "revId": "b38574fb2978582f0ca7941c5ac3b68bf3e2ca3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d17c8d_6c3f017a",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-25T08:49:47Z",
+      "side": 1,
+      "message": "It\u0027s not important enough to be worth another patch set, but for future reference, there\u0027s an even clearer modern version: `uint64_t{1}`.",
+      "parentUuid": "40b7d948_ed1fec2b",
+      "range": {
+        "startLine": 141,
+        "startChar": 11,
+        "endLine": 141,
+        "endChar": 15
+      },
+      "revId": "b38574fb2978582f0ca7941c5ac3b68bf3e2ca3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
