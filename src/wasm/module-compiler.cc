@@ -1358,6 +1358,36 @@ class FeedbackMaker {
             trusted_instance_data->module()->num_imported_functions)),
         func_index_(func_index) {
     result_.reserve(num_calls);
+
+    // Create inverse mapping from partial call target to function index.
+    uint32_t num_declared_functions =
+        trusted_instance_data->module()->num_declared_functions;
+    partial_call_target_to_func_index_.reserve(num_declared_functions);
+    std::vector<uint32_t> partial_call_target_collisions;
+    for (uint32_t func_index = num_imported_functions_;
+         func_index < num_imported_functions_ + num_declared_functions;
+         ++func_index) {
+      Address target = instance_data_->GetCallTarget(func_index);
+      uint32_t target_lower_31bits =
+          Tagged<Smi>(IntToSmi(static_cast<int>(target))).value();
+      // std::cout << "FeedbackMaker ctor, target=" << target
+      //           << ", target_lower_31bits=" << target_lower_31bits
+      //           << ", func_index=" << func_index << std::endl;
+      auto [_, success] = partial_call_target_to_func_index_.emplace(
+          target_lower_31bits, func_index);
+      if (!success) {
+        partial_call_target_collisions.push_back(target_lower_31bits);
+        if (v8_flags.trace_wasm_inlining) {
+          PrintF("potential call_indirect feedback collision: %d\n",
+                 target_lower_31bits);
+        }
+      }
+      USE(success);
+    }
+    // Remove colliding call targets.
+    for (uint32_t partial_call_target : partial_call_target_collisions) {
+      partial_call_target_to_func_index_.erase(partial_call_target);
+    }
   }
 
   void AddCallRefCandidate(Tagged<WasmFuncRef> funcref, int count) {
@@ -1368,6 +1398,21 @@ class FeedbackMaker {
     // Discard imports for now.
     if (internal_function->function_index() < num_imported_functions_) return;
     AddCall(internal_function->function_index(), count);
+  }
+
+  void AddCallIndirectCandidate(Tagged<Smi> target_lower_31bits, int count) {
+    // FIXME(dlehmann): This won't work because we can't lookup by partial bits.
+    // NativeModule* native_module =
+    // instance_data_->module_object()->native_module(); int func_index =
+    // native_module->GetFunctionIndexFromJumpTableSlot(target_lower_31bits);
+
+    auto it =
+        partial_call_target_to_func_index_.find(target_lower_31bits.value());
+    if (it == partial_call_target_to_func_index_.end()) return;
+    // std::cout << "AddCallIndirectCandidate, target=" << target_lower_31bits
+    //           << "(resolved=" << it->second << "), count=" << count
+    //           << std::endl;
+    AddCall(it->second, count);
   }
 
   void AddCall(int target, int count) {
@@ -1425,6 +1470,7 @@ class FeedbackMaker {
   int cache_usage_{0};
   int targets_cache_[kMaxPolymorphism];
   int counts_cache_[kMaxPolymorphism];
+  absl::flat_hash_map<uint32_t, int> partial_call_target_to_func_index_;
 };
 
 void TransitiveTypeFeedbackProcessor::ProcessFunction(int func_index) {
@@ -1437,36 +1483,88 @@ void TransitiveTypeFeedbackProcessor::ProcessFunction(int func_index) {
       module_->type_feedback.feedback_for_function[func_index]
           .call_targets.as_vector();
 
-  DCHECK_EQ(feedback->length(), call_targets.size() * 2);
+  // For each entry in {call_targets}, there are two {Object} slots in the
+  // {feedback} vector:
+  // +-------------------------+-----------------------+-------------------+
+  // |        Call Type        |   Feedback: Entry 1   |      Entry 2      |
+  // +-------------------------+-----------------------+-------------------+
+  // | direct                  | Smi(count)            | Smi(0), unused    |
+  // +-------------------------+-----------------------+-------------------+
+  // | ref, uninitialized      | Smi(0), unused        | Smi(0), unused    |
+  // | ref, monomorphic        | WasmFuncRef(target)   | Smi(count>0)      |
+  // | ref, polymorphic        | FixedArray            | Undefined         |
+  // | ref, megamoprhic        | MegamorphicSymbol     | MegamorphicSymbol |
+  // +-------------------------+-----------------------+-------------------+
+  // | indirect, uninitialized | Smi(0), unused        | Smi(0), unused    |
+  // | indirect, monomorphic   | Smi(truncated_target) | Smi(count>0)      |
+  // | indirect, polymorphic   | FixedArray            | Undefined         |
+  // | indirect, megamoprhic   | MegamorphicSymbol     | MegamorphicSymbol |
+  // +-------------------------+-----------------------+-------------------+
+  // The FixedArray entries for the polymorphic cases look like the monomorphic
+  // entries in the feedback vector itself.
+  // See {UpdateCallRefOrIndirectIC} in {wasm.tq} for how this is written.
+  // Since this is combining untrusted data ({feedback} vector on the JS heap)
+  // with trusted data ({call_targets}), make sure to avoid an OOB access.
+  SBXCHECK_EQ(feedback->length(), call_targets.size() * 2);
   FeedbackMaker fm(isolate_, instance_data_, func_index,
                    feedback->length() / 2);
+
+  // std::unique_ptr<std::ostream> output_stream(new StdoutStream());
+  // Print(feedback, *output_stream);
+
   for (int i = 0; i < feedback->length(); i += 2) {
-    Tagged<Object> value = feedback->get(i);
-    if (IsWasmFuncRef(value)) {
-      // Monomorphic.
-      int count = Smi::cast(feedback->get(i + 1)).value();
-      fm.AddCallRefCandidate(WasmFuncRef::cast(value), count);
-    } else if (IsFixedArray(value)) {
-      // Polymorphic.
-      Tagged<FixedArray> polymorphic = FixedArray::cast(value);
-      for (int j = 0; j < polymorphic->length(); j += 2) {
-        Tagged<Object> func_ref = polymorphic->get(j);
-        int count = Smi::cast(polymorphic->get(j + 1)).value();
-        fm.AddCallRefCandidate(WasmFuncRef::cast(func_ref), count);
-      }
-    } else if (IsSmi(value)) {
-      // Uninitialized, or a direct call collecting call count.
-      uint32_t target = call_targets[i / 2];
-      if (target != FunctionTypeFeedback::kNonDirectCall) {
-        int count = Smi::cast(value).value();
-        fm.AddCall(static_cast<int>(target), count);
-      } else if (v8_flags.trace_wasm_inlining) {
+    uint32_t sentinel_or_target = call_targets[i / 2];
+    Tagged<Object> first_slot = feedback->get(i);
+    Tagged<Object> second_slot = feedback->get(i + 1);
+
+    if (sentinel_or_target != FunctionTypeFeedback::kCallRef &&
+        sentinel_or_target != FunctionTypeFeedback::kCallIndirect) {
+      // Direct call counts.
+      int count = Smi::ToInt(first_slot);
+      DCHECK_EQ(Smi::ToInt(second_slot), 0);
+      // TODO(dlehmann): Currently, TurboFan assumes that we add feedback even
+      // if the call count is zero. Once TurboFan is gone, revisit if we can
+      // avoid this (similar to how we do for call_ref/call_indirect today).
+      fm.AddCall(static_cast<int>(sentinel_or_target), count);
+    } else if (IsSmi(first_slot) && Smi::ToInt(second_slot) == 0) {
+      // Uninitialized call_ref or call_indirect.
+      DCHECK_EQ(Smi::ToInt(first_slot), 0);
+      if (v8_flags.trace_wasm_inlining) {
         PrintF("[function %d: call #%d: uninitialized]\n", func_index, i / 2);
       }
-    } else if (v8_flags.trace_wasm_inlining) {
-      if (value == ReadOnlyRoots{isolate_}.megamorphic_symbol()) {
+    } else if (IsWasmFuncRef(first_slot)) {
+      // Monomorphic call_ref.
+      int count = Smi::ToInt(second_slot);
+      fm.AddCallRefCandidate(WasmFuncRef::cast(first_slot), count);
+    } else if (IsSmi(first_slot)) {
+      // Monomorphic call_indirect.
+      int count = Smi::ToInt(second_slot);
+      fm.AddCallIndirectCandidate(Smi::cast(first_slot), count);
+    } else if (IsFixedArray(first_slot)) {
+      // Polymorphic call_ref or call_indirect.
+      Tagged<FixedArray> polymorphic = FixedArray::cast(first_slot);
+      DCHECK(IsUndefined(second_slot));
+      if (sentinel_or_target == FunctionTypeFeedback::kCallRef) {
+        for (int j = 0; j < polymorphic->length(); j += 2) {
+          Tagged<WasmFuncRef> target = WasmFuncRef::cast(polymorphic->get(j));
+          int count = Smi::ToInt(polymorphic->get(j + 1));
+          fm.AddCallRefCandidate(target, count);
+        }
+      } else {
+        DCHECK_EQ(sentinel_or_target, FunctionTypeFeedback::kCallIndirect);
+        for (int j = 0; j < polymorphic->length(); j += 2) {
+          Tagged<Smi> target = Smi::cast(polymorphic->get(j));
+          int count = Smi::ToInt(polymorphic->get(j + 1));
+          fm.AddCallIndirectCandidate(target, count);
+        }
+      }
+    } else if (first_slot == ReadOnlyRoots{isolate_}.megamorphic_symbol()) {
+      DCHECK_EQ(second_slot, ReadOnlyRoots{isolate_}.megamorphic_symbol());
+      if (v8_flags.trace_wasm_inlining) {
         PrintF("[function %d: call #%d: megamorphic]\n", func_index, i / 2);
       }
+    } else {
+      UNREACHABLE();
     }
     fm.FinalizeCall();
   }
