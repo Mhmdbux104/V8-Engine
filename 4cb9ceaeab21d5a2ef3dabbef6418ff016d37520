@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "603357e9_7c35c6e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-25T12:36:41Z",
+      "side": 1,
+      "message": "*It can happen that we compile the same function twice, first specialized to a context and then generically.",
+      "revId": "4cb9ceaeab21d5a2ef3dabbef6418ff016d37520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cae8fa4_3801ead5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-25T12:36:41Z",
+      "side": 1,
+      "message": "*without context specialization",
+      "revId": "4cb9ceaeab21d5a2ef3dabbef6418ff016d37520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648ac78a_f13321ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-04-25T12:36:41Z",
+      "side": 1,
+      "message": "*specialization",
+      "revId": "4cb9ceaeab21d5a2ef3dabbef6418ff016d37520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e8b315a5_b16927f3",
