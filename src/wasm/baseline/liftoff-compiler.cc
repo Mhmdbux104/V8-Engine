@@ -505,7 +505,7 @@ class LiftoffCompiler {
 
   // For debugging, we need to spill registers before a trap or a stack check to
   // be able to inspect them.
-  struct SpilledRegistersForInspection : public ZoneObject {
+  struct SpilledRegistersForOOL : public ZoneObject {
     struct Entry {
       int offset;
       LiftoffRegister reg;
@@ -513,7 +513,7 @@ class LiftoffCompiler {
     };
     ZoneVector<Entry> entries;
 
-    explicit SpilledRegistersForInspection(Zone* zone) : entries(zone) {}
+    explicit SpilledRegistersForOOL(Zone* zone) : entries(zone) {}
   };
 
   struct OutOfLineSafepointInfo {
@@ -528,17 +528,18 @@ class LiftoffCompiler {
     MovableLabel continuation;
     Builtin builtin;
     WasmCodePosition position;
-    LiftoffRegList regs_to_save;
     Register cached_instance_data;
+    int cached_mem_index;
+    Register cached_mem_start;
     OutOfLineSafepointInfo* safepoint_info;
     // These two pointers will only be used for debug code:
-    SpilledRegistersForInspection* spilled_registers;
+    SpilledRegistersForOOL* spilled_registers;
     DebugSideTableBuilder::EntryBuilder* debug_sidetable_entry_builder;
 
     // Named constructors:
     static OutOfLineCode Trap(
         Zone* zone, Builtin builtin, WasmCodePosition pos,
-        SpilledRegistersForInspection* spilled_registers,
+        SpilledRegistersForOOL* spilled_registers,
         OutOfLineSafepointInfo* safepoint_info,
         DebugSideTableBuilder::EntryBuilder* debug_sidetable_entry_builder) {
       DCHECK_LT(0, pos);
@@ -547,17 +548,18 @@ class LiftoffCompiler {
           MovableLabel{zone},            // continuation
           builtin,                       // builtin
           pos,                           // position
-          {},                            // regs_to_save
           no_reg,                        // cached_instance_data
+          0,                             // cached_mem_index
+          no_reg,                        // cached_mem_start
           safepoint_info,                // safepoint_info
           spilled_registers,             // spilled_registers
           debug_sidetable_entry_builder  // debug_side_table_entry_builder
       };
     }
     static OutOfLineCode StackCheck(
-        Zone* zone, WasmCodePosition pos, LiftoffRegList regs_to_save,
-        Register cached_instance_data,
-        SpilledRegistersForInspection* spilled_regs,
+        Zone* zone, WasmCodePosition pos, Register cached_instance_data,
+        int cached_mem_index, Register cached_mem_start,
+        SpilledRegistersForOOL* spilled_regs,
         OutOfLineSafepointInfo* safepoint_info,
         DebugSideTableBuilder::EntryBuilder* debug_sidetable_entry_builder) {
       return {
@@ -565,17 +567,18 @@ class LiftoffCompiler {
           MovableLabel{zone},            // continuation
           Builtin::kWasmStackGuard,      // builtin
           pos,                           // position
-          regs_to_save,                  // regs_to_save
           cached_instance_data,          // cached_instance_data
+          cached_mem_index,              // cached_mem_index
+          cached_mem_start,              // cached_mem_start
           safepoint_info,                // safepoint_info
           spilled_regs,                  // spilled_registers
           debug_sidetable_entry_builder  // debug_side_table_entry_builder
       };
     }
     static OutOfLineCode TierupCheck(
-        Zone* zone, WasmCodePosition pos, LiftoffRegList regs_to_save,
-        Register cached_instance_data,
-        SpilledRegistersForInspection* spilled_regs,
+        Zone* zone, WasmCodePosition pos, Register cached_instance_data,
+        int cached_mem_index, Register cached_mem_start,
+        SpilledRegistersForOOL* spilled_regs,
         OutOfLineSafepointInfo* safepoint_info,
         DebugSideTableBuilder::EntryBuilder* debug_sidetable_entry_builder) {
       return {
@@ -583,8 +586,9 @@ class LiftoffCompiler {
           MovableLabel{zone},            // continuation,
           Builtin::kWasmTriggerTierUp,   // builtin
           pos,                           // position
-          regs_to_save,                  // regs_to_save
           cached_instance_data,          // cached_instance_data
+          cached_mem_index,              // cached_mem_index
+          cached_mem_start,              // cached_mem_start
           safepoint_info,                // safepoint_info
           spilled_regs,                  // spilled_registers
           debug_sidetable_entry_builder  // debug_side_table_entry_builder
@@ -655,8 +659,6 @@ class LiftoffCompiler {
   uint32_t GetTotalFrameSlotCountForGC() const {
     return __ GetTotalFrameSlotCountForGC();
   }
-
-  uint32_t OolSpillCount() const { return __ OolSpillCount(); }
 
   void unsupported(FullDecoder* decoder, LiftoffBailoutReason reason,
                    const char* detail) {
@@ -830,35 +832,14 @@ class LiftoffCompiler {
     CODE_COMMENT("stack check");
     if (!v8_flags.wasm_stack_checks) return;
 
-    LiftoffRegList regs_to_save = __ cache_state()->used_registers;
-    // The cached instance data will be reloaded separately.
-    if (__ cache_state()->cached_instance_data != no_reg) {
-      DCHECK(regs_to_save.has(__ cache_state()->cached_instance_data));
-      regs_to_save.clear(__ cache_state()->cached_instance_data);
-    }
-    SpilledRegistersForInspection* spilled_regs = nullptr;
-
     OutOfLineSafepointInfo* safepoint_info =
         zone_->New<OutOfLineSafepointInfo>(zone_);
-    __ cache_state()->GetTaggedSlotsForOOLCode(
-        &safepoint_info->slots, &safepoint_info->spills,
-        for_debugging_
-            ? LiftoffAssembler::CacheState::SpillLocation::kStackSlots
-            : LiftoffAssembler::CacheState::SpillLocation::kTopOfStack);
-    if (V8_UNLIKELY(for_debugging_)) {
-      // When debugging, we do not just push all registers to the stack, but we
-      // spill them to their proper stack locations such that we can inspect
-      // them.
-      // The only exception is the cached memory start, which we just push
-      // before the stack check and pop afterwards.
-      regs_to_save = {};
-      if (__ cache_state()->cached_mem_start != no_reg) {
-        regs_to_save.set(__ cache_state()->cached_mem_start);
-      }
-      spilled_regs = GetSpilledRegistersForInspection();
-    }
+    __ cache_state() -> GetTaggedSlotsForOOLCode(&safepoint_info->slots,
+                                                 &safepoint_info->spills);
+    SpilledRegistersForOOL* spilled_regs = GetSpilledRegistersForOOL();
     out_of_line_code_.push_back(OutOfLineCode::StackCheck(
-        zone_, position, regs_to_save, __ cache_state()->cached_instance_data,
+        zone_, position, __ cache_state()->cached_instance_data,
+        __ cache_state()->cached_mem_index, __ cache_state()->cached_mem_start,
         spilled_regs, safepoint_info, RegisterOOLDebugSideTableEntry(decoder)));
     OutOfLineCode& ool = out_of_line_code_.back();
     __ StackCheck(ool.label.get());
@@ -878,23 +859,15 @@ class LiftoffCompiler {
     // overflows in the budget calculation.
     DCHECK_LE(1, budget_used);
 
-    SpilledRegistersForInspection* spilled_regs = nullptr;
-
     OutOfLineSafepointInfo* safepoint_info =
         zone_->New<OutOfLineSafepointInfo>(zone_);
-    __ cache_state()->GetTaggedSlotsForOOLCode(
-        &safepoint_info->slots, &safepoint_info->spills,
-        LiftoffAssembler::CacheState::SpillLocation::kTopOfStack);
+    __ cache_state() -> GetTaggedSlotsForOOLCode(&safepoint_info->slots,
+                                                 &safepoint_info->spills);
 
-    LiftoffRegList regs_to_save = __ cache_state()->used_registers;
-    // The cached instance will be reloaded separately.
-    if (__ cache_state()->cached_instance_data != no_reg) {
-      DCHECK(regs_to_save.has(__ cache_state()->cached_instance_data));
-      regs_to_save.clear(__ cache_state()->cached_instance_data);
-    }
-
+    SpilledRegistersForOOL* spilled_regs = GetSpilledRegistersForOOL();
     out_of_line_code_.push_back(OutOfLineCode::TierupCheck(
-        zone_, position, regs_to_save, __ cache_state()->cached_instance_data,
+        zone_, position, __ cache_state()->cached_instance_data,
+        __ cache_state()->cached_mem_index, __ cache_state()->cached_mem_start,
         spilled_regs, safepoint_info, RegisterOOLDebugSideTableEntry(decoder)));
     OutOfLineCode& ool = out_of_line_code_.back();
 
@@ -1098,13 +1071,9 @@ class LiftoffCompiler {
     const bool is_stack_check = ool->builtin == Builtin::kWasmStackGuard;
     const bool is_tierup = ool->builtin == Builtin::kWasmTriggerTierUp;
 
-    if (!ool->regs_to_save.is_empty()) {
-      __ PushRegisters(ool->regs_to_save);
-    }
     if (V8_UNLIKELY(ool->spilled_registers != nullptr)) {
       for (auto& entry : ool->spilled_registers->entries) {
         // We should not push and spill the same register.
-        DCHECK(!ool->regs_to_save.has(entry.reg));
         __ Spill(entry.offset, entry.reg, entry.kind);
       }
     }
@@ -1120,18 +1089,6 @@ class LiftoffCompiler {
       for (auto index : ool->safepoint_info->slots) {
         safepoint.DefineTaggedStackSlot(index);
       }
-
-      int total_frame_size = __ GetTotalFrameSize();
-      // {total_frame_size} is the highest offset from the FP that is used to
-      // store a value. The offset of the first spill slot should therefore be
-      // {(total_frame_size / kSystemPointerSize) + 1}. However, spill slots
-      // don't start at offset '0' but at offset '-1' (or
-      // {-kSystemPointerSize}). Therefore we have to add another '+ 1' to the
-      // index of the first spill slot.
-      int index = (total_frame_size / kSystemPointerSize) + 2;
-
-      __ RecordSpillsInSafepoint(safepoint, ool->regs_to_save,
-                                 ool->safepoint_info->spills, index);
     }
 
     DCHECK_EQ(!debug_sidetable_builder_, !ool->debug_sidetable_entry_builder);
@@ -1142,16 +1099,40 @@ class LiftoffCompiler {
     if (is_stack_check) {
       MaybeOSR();
     }
-    if (!ool->regs_to_save.is_empty()) __ PopRegisters(ool->regs_to_save);
+    LiftoffRegList pinned;
     if (is_stack_check || is_tierup) {
-      if (V8_UNLIKELY(ool->spilled_registers != nullptr)) {
-        DCHECK(for_debugging_);
+      if (ool->spilled_registers != nullptr) {
         for (auto& entry : ool->spilled_registers->entries) {
-          __ Fill(entry.reg, entry.offset, entry.kind);
+          __ Fill(pinned.set(entry.reg), entry.offset, entry.kind);
         }
       }
       if (ool->cached_instance_data != no_reg) {
-        __ LoadInstanceDataFromFrame(ool->cached_instance_data);
+        __ LoadInstanceDataFromFrame(pinned.set(ool->cached_instance_data));
+      }
+      if (ool->cached_mem_start != no_reg) {
+        Register mem_start = ool->cached_mem_start;
+        Register instance_reg = no_reg;
+        if (ool->cached_instance_data != no_reg) {
+          instance_reg = ool->cached_instance_data;
+        } else {
+          instance_reg = ool->cached_mem_start;
+          __ LoadInstanceDataFromFrame(instance_reg);
+        }
+        if (ool->cached_mem_index == 0) {
+          __ LoadFromInstance(
+              mem_start, instance_reg,
+              WASM_TRUSTED_INSTANCE_DATA_FIELD_OFFSET(Memory0Start),
+              WASM_TRUSTED_INSTANCE_DATA_FIELD_SIZE(Memory0Start));
+        } else {
+          __ LoadProtectedPointer(
+              mem_start, LoadInstanceIntoRegister(pinned, instance_reg),
+              WASM_TRUSTED_INSTANCE_DATA_FIELD_OFFSET(
+                  ProtectedMemoryBasesAndSizes));
+          int buffer_offset = wasm::ObjectAccess::ToTagged(
+              TrustedFixedAddressArray::OffsetOfElementAt(
+                  ool->cached_mem_index * 2));
+          __ LoadFullPointer(mem_start, mem_start, buffer_offset);
+        }
       }
       __ emit_jump(ool->continuation.get());
     } else {
@@ -3264,15 +3245,14 @@ class LiftoffCompiler {
     __ cache_state()->Steal(c->else_state->state);
   }
 
-  SpilledRegistersForInspection* GetSpilledRegistersForInspection() {
-    DCHECK(for_debugging_);
+  SpilledRegistersForOOL* GetSpilledRegistersForOOL() {
     // If we are generating debugging code, we really need to spill all
     // registers to make them inspectable when stopping at the trap.
-    auto* spilled = zone_->New<SpilledRegistersForInspection>(zone_);
+    auto* spilled = zone_->New<SpilledRegistersForOOL>(zone_);
     for (uint32_t i = 0, e = __ cache_state()->stack_height(); i < e; ++i) {
       auto& slot = __ cache_state()->stack_state[i];
       if (!slot.is_reg()) continue;
-      spilled->entries.push_back(SpilledRegistersForInspection::Entry{
+      spilled->entries.push_back(SpilledRegistersForOOL::Entry{
           slot.offset(), slot.reg(), slot.kind()});
       __ RecordUsedSpillOffset(slot.offset());
     }
@@ -3288,14 +3268,12 @@ class LiftoffCompiler {
     // so that they can be inspected.
     if (V8_UNLIKELY(for_debugging_)) {
       safepoint_info = zone_->New<OutOfLineSafepointInfo>(zone_);
-      __ cache_state()->GetTaggedSlotsForOOLCode(
-          &safepoint_info->slots, &safepoint_info->spills,
-          LiftoffAssembler::CacheState::SpillLocation::kStackSlots);
+      __ cache_state() -> GetTaggedSlotsForOOLCode(&safepoint_info->slots,
+                                                   &safepoint_info->spills);
     }
     out_of_line_code_.push_back(OutOfLineCode::Trap(
         zone_, builtin, decoder->position(),
-        V8_UNLIKELY(for_debugging_) ? GetSpilledRegistersForInspection()
-                                    : nullptr,
+        V8_UNLIKELY(for_debugging_) ? GetSpilledRegistersForOOL() : nullptr,
         safepoint_info, RegisterOOLDebugSideTableEntry(decoder)));
     return out_of_line_code_.back().label.get();
   }
@@ -8826,7 +8804,6 @@ WasmCompilationResult ExecuteLiftoffCompilation(
   result.source_positions = compiler->GetSourcePositionTable();
   result.protected_instructions_data = compiler->GetProtectedInstructionsData();
   result.frame_slot_count = compiler->GetTotalFrameSlotCountForGC();
-  result.ool_spill_count = compiler->OolSpillCount();
   auto* lowered_call_desc = GetLoweredCallDescriptor(&zone, call_descriptor);
   result.tagged_parameter_slots = lowered_call_desc->GetTaggedParameterSlots();
   result.func_index = compiler_options.func_index;

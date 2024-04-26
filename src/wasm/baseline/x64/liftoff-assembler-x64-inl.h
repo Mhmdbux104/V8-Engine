@@ -4207,65 +4207,6 @@ void LiftoffAssembler::AssertUnreachable(AbortReason reason) {
   MacroAssembler::AssertUnreachable(reason);
 }
 
-void LiftoffAssembler::PushRegisters(LiftoffRegList regs) {
-  LiftoffRegList gp_regs = regs & kGpCacheRegList;
-  while (!gp_regs.is_empty()) {
-    LiftoffRegister reg = gp_regs.GetFirstRegSet();
-    pushq(reg.gp());
-    gp_regs.clear(reg);
-  }
-  LiftoffRegList fp_regs = regs & kFpCacheRegList;
-  unsigned num_fp_regs = fp_regs.GetNumRegsSet();
-  if (num_fp_regs) {
-    AllocateStackSpace(num_fp_regs * kSimd128Size);
-    unsigned offset = 0;
-    while (!fp_regs.is_empty()) {
-      LiftoffRegister reg = fp_regs.GetFirstRegSet();
-      Movdqu(Operand(rsp, offset), reg.fp());
-      fp_regs.clear(reg);
-      offset += kSimd128Size;
-    }
-    DCHECK_EQ(offset, num_fp_regs * kSimd128Size);
-  }
-}
-
-void LiftoffAssembler::PopRegisters(LiftoffRegList regs) {
-  LiftoffRegList fp_regs = regs & kFpCacheRegList;
-  unsigned fp_offset = 0;
-  while (!fp_regs.is_empty()) {
-    LiftoffRegister reg = fp_regs.GetFirstRegSet();
-    Movdqu(reg.fp(), Operand(rsp, fp_offset));
-    fp_regs.clear(reg);
-    fp_offset += kSimd128Size;
-  }
-  if (fp_offset) addq(rsp, Immediate(fp_offset));
-  LiftoffRegList gp_regs = regs & kGpCacheRegList;
-  while (!gp_regs.is_empty()) {
-    LiftoffRegister reg = gp_regs.GetLastRegSet();
-    popq(reg.gp());
-    gp_regs.clear(reg);
-  }
-}
-
-void LiftoffAssembler::RecordSpillsInSafepoint(
-    SafepointTableBuilder::Safepoint& safepoint, LiftoffRegList all_spills,
-    LiftoffRegList ref_spills, int spill_offset) {
-  LiftoffRegList fp_spills = all_spills & kFpCacheRegList;
-  int spill_space_size = fp_spills.GetNumRegsSet() * kSimd128Size;
-  LiftoffRegList gp_spills = all_spills & kGpCacheRegList;
-  while (!gp_spills.is_empty()) {
-    LiftoffRegister reg = gp_spills.GetFirstRegSet();
-    if (ref_spills.has(reg)) {
-      safepoint.DefineTaggedStackSlot(spill_offset);
-    }
-    gp_spills.clear(reg);
-    ++spill_offset;
-    spill_space_size += kSystemPointerSize;
-  }
-  // Record the number of additional spill slots.
-  RecordOolSpillSpaceSize(spill_space_size);
-}
-
 void LiftoffAssembler::DropStackSlotsAndRet(uint32_t num_stack_slots) {
   DCHECK_LT(num_stack_slots,
             (1 << 16) / kSystemPointerSize);  // 16 bit immediate

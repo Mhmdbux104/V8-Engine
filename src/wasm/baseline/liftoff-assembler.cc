@@ -285,20 +285,9 @@ int GetSafepointIndexForStackSlot(const VarState& slot) {
 }  // namespace
 
 void LiftoffAssembler::CacheState::GetTaggedSlotsForOOLCode(
-    ZoneVector<int>* slots, LiftoffRegList* spills,
-    SpillLocation spill_location) {
+    ZoneVector<int>* slots, LiftoffRegList* spills) {
   for (const auto& slot : stack_state) {
     if (!is_reference(slot.kind())) continue;
-
-    if (spill_location == SpillLocation::kTopOfStack && slot.is_reg()) {
-      // Registers get spilled just before the call to the runtime. In {spills}
-      // we store which of the spilled registers contain references, so that we
-      // can add the spill slots to the safepoint.
-      spills->set(slot.reg());
-      continue;
-    }
-    DCHECK_IMPLIES(slot.is_reg(), spill_location == SpillLocation::kStackSlots);
-
     slots->push_back(GetSafepointIndexForStackSlot(slot));
   }
 }
@@ -340,13 +329,8 @@ int LiftoffAssembler::GetTotalFrameSlotCountForGC() const {
   // that the offset of the first spill slot is kSystemPointerSize and not
   // '0'. Therefore we don't have to add '+1' here.
   return (max_used_spill_offset_ +
-          StandardFrameConstants::kFixedFrameSizeAboveFp +
-          ool_spill_space_size_) /
+          StandardFrameConstants::kFixedFrameSizeAboveFp) /
          kSystemPointerSize;
-}
-
-int LiftoffAssembler::OolSpillCount() const {
-  return ool_spill_space_size_ / kSystemPointerSize;
 }
 
 namespace {
