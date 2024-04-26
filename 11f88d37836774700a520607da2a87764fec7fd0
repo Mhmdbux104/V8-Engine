@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f090499f_a95b4fb7",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-26T09:25:19Z",
+      "side": 1,
+      "message": "That\u0027s because we still have implicit Word64 to Word32 truncations. Long-term, this should happen anymore, but with Turbofan as a frontend, this can still happen.",
+      "parentUuid": "87af2fa6_2559d603",
+      "range": {
+        "startLine": 1330,
+        "startChar": 6,
+        "endLine": 1330,
+        "endChar": 67
+      },
+      "revId": "11f88d37836774700a520607da2a87764fec7fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49c32b99_7af080e5",
         "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
         "patchSetId": 1
