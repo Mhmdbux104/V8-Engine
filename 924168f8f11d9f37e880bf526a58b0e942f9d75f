@@ -51,6 +51,24 @@
       "parentUuid": "f5d7d0f8_2fafd01e",
       "revId": "924168f8f11d9f37e880bf526a58b0e942f9d75f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "587b25d6_5ff75028",
+        "filename": "src/sandbox/external-pointer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-26T08:47:05Z",
+      "side": 1,
+      "message": "How about `SetupLazilyInitializedExternalPointerField`? I think that would at least avoid confusing it with `InitExternalPointerField` and make you read the comments, which then explains what it actually does.",
+      "parentUuid": "b1fb8436_0ed46527",
+      "revId": "924168f8f11d9f37e880bf526a58b0e942f9d75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
