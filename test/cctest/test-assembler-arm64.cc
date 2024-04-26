@@ -16046,6 +16046,100 @@ TEST(neon_pmull) {
   }
 }
 
+#define FP16_OP_LIST(V) \
+  V(fadd)               \
+  V(fsub)               \
+  V(fmul)               \
+  V(fdiv)               \
+  V(fmax)               \
+  V(fmin)
+
+namespace {
+_Float16 float16_fadd(_Float16 a, _Float16 b) { return a + b; }
+
+_Float16 float16_fsub(_Float16 a, _Float16 b) { return a - b; }
+
+_Float16 float16_fmul(_Float16 a, _Float16 b) { return a * b; }
+
+_Float16 float16_fdiv(_Float16 a, _Float16 b) { return a / b; }
+
+_Float16 float16_fmax(_Float16 a, _Float16 b) { return a > b ? a : b; }
+
+_Float16 float16_fmin(_Float16 a, _Float16 b) { return a < b ? a : b; }
+}  // namespace
+
+#define TEST_FP16_OP(op)                                                     \
+  TEST(vector_fp16_##op) {                                                   \
+    INIT_V8();                                                               \
+    SETUP();                                                                 \
+    SETUP_FEATURE(FEAT_FP16);                                                \
+    START();                                                                 \
+    _Float16 a = 42.15f16;                                                   \
+    _Float16 b = 13.31;                                                      \
+    __ Fmov(s0, static_cast<float>(a));                                      \
+    __ Fcvt(s0.H(), s0.S());                                                 \
+    __ Dup(v0.V8H(), v0.H(), 0);                                             \
+    __ Fmov(s1, static_cast<float>(b));                                      \
+    __ Fcvt(s1.H(), s1.S());                                                 \
+    __ Dup(v1.V8H(), v1.H(), 0);                                             \
+    __ op(v2.V8H(), v0.V8H(), v1.V8H());                                     \
+    END();                                                                   \
+    if (CAN_RUN()) {                                                         \
+      RUN();                                                                 \
+      _Float16 res = float16_##op(a, b);                                     \
+      uint64_t rbits = base::bit_cast<uint16_t>(res);                        \
+      uint64_t half = rbits | (rbits << 16) | (rbits << 32) | (rbits << 48); \
+      CHECK_EQUAL_128(half, half, v2);                                       \
+    }                                                                        \
+  }
+
+FP16_OP_LIST(TEST_FP16_OP)
+
+#undef TEST_FP16_OP
+#undef FP16_OP_LIST
+
+#define FP16_OP_LIST(V) \
+  V(fabs)               \
+  V(fsqrt)              \
+  V(fneg)               \
+  V(frintp)
+
+namespace {
+_Float16 float16_fabs(_Float16 f) { return std::abs(static_cast<float>(f)); }
+
+_Float16 float16_fneg(_Float16 f) { return -f; }
+
+_Float16 float16_fsqrt(_Float16 f) { return std::sqrt(static_cast<float>(f)); }
+
+_Float16 float16_frintp(_Float16 f) { return ceilf(static_cast<float>(f)); }
+}  // namespace
+
+#define TEST_FP16_OP(op)                                                     \
+  TEST(vector_fp16_##op) {                                                   \
+    INIT_V8();                                                               \
+    SETUP();                                                                 \
+    SETUP_FEATURE(FEAT_FP16);                                                \
+    START();                                                                 \
+    _Float16 f = 42.15f16;                                                   \
+    __ Fmov(s0, static_cast<float>(f));                                      \
+    __ Fcvt(s0.H(), s0.S());                                                 \
+    __ Dup(v0.V8H(), v0.H(), 0);                                             \
+    __ op(v1.V8H(), v0.V8H());                                               \
+    END();                                                                   \
+    if (CAN_RUN()) {                                                         \
+      RUN();                                                                 \
+      _Float16 res = float16_##op(f);                                        \
+      uint64_t rbits = base::bit_cast<uint16_t>(res);                        \
+      uint64_t half = rbits | (rbits << 16) | (rbits << 32) | (rbits << 48); \
+      CHECK_EQUAL_128(half, half, v1);                                       \
+    }                                                                        \
+  }
+
+FP16_OP_LIST(TEST_FP16_OP)
+
+#undef TEST_FP16_OP
+#undef FP16_OP_LIST
+
 }  // namespace internal
 }  // namespace v8
 
