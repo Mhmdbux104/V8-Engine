@@ -1585,11 +1585,17 @@ class SeqOneByteString::BodyDescriptor final : public DataOnlyBodyDescriptor {
   static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> raw_object) {
     return SeqOneByteString::unchecked_cast(raw_object)->AllocatedSize();
   }
+  static inline int SizeOf(Tagged<HeapObject> raw_object) {
+    return SeqOneByteString::unchecked_cast(raw_object)->AllocatedSize();
+  }
 };
 
 class SeqTwoByteString::BodyDescriptor final : public DataOnlyBodyDescriptor {
  public:
   static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> raw_object) {
+    return SeqTwoByteString::unchecked_cast(raw_object)->AllocatedSize();
+  }
+  static inline int SizeOf(Tagged<HeapObject> raw_object) {
     return SeqTwoByteString::unchecked_cast(raw_object)->AllocatedSize();
   }
 };
