@@ -16,6 +16,176 @@
       "message": "Reorganized how initialization is done, using JSPI now guarded by full installation.",
       "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89cd6be9_31298955",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2360,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-26T17:38:42Z",
+      "side": 1,
+      "message": "Please drop this change and the related mjsunit test changes from this CL, since they\u0027re not needed to fix the underlying issue.",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6711da_1e21215e",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2436,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-26T17:38:42Z",
+      "side": 1,
+      "message": "This is unused now.",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c25506_28dbed7c",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-26T17:38:42Z",
+      "side": 1,
+      "message": "I think it would be safer to encapsulate this logic inside Isolate::IsWasmJSPIEnabled(). That would catch the case that\u0027s currently missing in `WasmFeatures::FromContext()`, and would make it impossible to naively call IsWasmJSPIEnabled from new code without remembering to check the bit on the context.\n\nThat will require doing something slightly different inside InstallConditionalFeatures, but I think that\u0027s actually an improvement.",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a07773_036a63ca",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2382,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-26T17:38:42Z",
+      "side": 1,
+      "message": "How can this happen? If we\u0027re in this function then the function must have been installed, right?\n\nIf this really can happen, we should at the least add a test for it. But I\u0027d rather not have this code at all.",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b28ae982_26d0325d",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2418,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-26T17:38:42Z",
+      "side": 1,
+      "message": "Same issue here as directly above: I don\u0027t think this should be able to happen.",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0407078d_fe08fc65",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3469,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-26T17:38:42Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s possible for this to be non-zero at this point. I also don\u0027t like the inconsistency that this bit guards type reflection installation in InstallConditionalFeatures but not here.\n\nCan you instead make it a CHECK inside this if statement?",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529d4873_8d616073",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3506,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-26T17:38:42Z",
+      "side": 1,
+      "message": "If, as suggested, you expand IsWasmJSPIEnabled() to also check that it\u0027s installed, you\u0027ll have to fix up this code. Easiest thing would be to add a new method on Isolate, e.g. `IsWasmJSEnabledByEmbedder()`. The key thing is that the new method should be obviously special-use; I expect the only. caller to be right here.",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a6e102_4bf5a5f1",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3509,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-26T17:38:42Z",
+      "side": 1,
+      "message": "Nit: Please add curly braces (per style guide) around the body of this `if`.",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdbee1bb_7411f73f",
+        "filename": "test/mjsunit/regress/wasm/regress-336358915-a.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-26T17:38:42Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7344bb16_9b6979ab",
+        "filename": "test/mjsunit/regress/wasm/regress-336358915.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-26T17:38:42Z",
+      "side": 1,
+      "message": "Again, remove this block.\n\nIf something is auto-adding it, please look into that, as it keeps showing up with every new patchset.",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
