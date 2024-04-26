@@ -69,6 +69,24 @@
       "parentUuid": "b1fb8436_0ed46527",
       "revId": "924168f8f11d9f37e880bf526a58b0e942f9d75f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e9b60ca_43eef2fd",
+        "filename": "src/sandbox/external-pointer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-26T09:17:43Z",
+      "side": 1,
+      "message": "Ack, sounds good.",
+      "parentUuid": "587b25d6_5ff75028",
+      "revId": "924168f8f11d9f37e880bf526a58b0e942f9d75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
