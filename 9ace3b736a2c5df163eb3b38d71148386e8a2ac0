@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f730d3_3cd1e21d",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-26T09:07:16Z",
+      "side": 1,
+      "message": "I don\u0027t think I want to change the name much as this is the wasm implementation of `DoComputeOUtputFrames`. So it should have a similar name.\nI added a few more comments to it now. 😊",
+      "parentUuid": "d660de61_3cba97d3",
+      "range": {
+        "startLine": 818,
+        "startChar": 18,
+        "endLine": 818,
+        "endChar": 47
+      },
+      "revId": "9ace3b736a2c5df163eb3b38d71148386e8a2ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39fbf6ab_32e17fab",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a900fa_5487a87b",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-26T09:07:16Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ll just add this as a TODO for now to reduce the rebasing impact for my other changes on top of this.",
+      "parentUuid": "39fbf6ab_32e17fab",
+      "range": {
+        "startLine": 862,
+        "startChar": 4,
+        "endLine": 862,
+        "endChar": 28
+      },
+      "revId": "9ace3b736a2c5df163eb3b38d71148386e8a2ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27181c1a_32a8f1ed",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-04-26T08:38:11Z",
       "side": 1,
       "message": "Why in god\u0027s name ...\n\n(we should get rid of this operator new/delete overload clusterfuck in `FrameDescription` in a follow up CL maybe)",
+      "range": {
+        "startLine": 896,
+        "startChar": 37,
+        "endLine": 897,
+        "endChar": 78
+      },
+      "revId": "9ace3b736a2c5df163eb3b38d71148386e8a2ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7db126e9_67fd8071",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-26T09:07:16Z",
+      "side": 1,
+      "message": "This saves one allocation which I guess is the main reason for doing it this way. So this is unrelated to my CL and I\u0027m unsure of the possible impact for JS if changing that.",
+      "parentUuid": "27181c1a_32a8f1ed",
       "range": {
         "startLine": 896,
         "startChar": 37,
