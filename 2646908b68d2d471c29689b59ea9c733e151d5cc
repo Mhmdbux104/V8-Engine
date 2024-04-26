@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3533b6e_7088aa59",
+        "filename": "src/heap/objects-visiting-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-26T15:34:42Z",
+      "side": 1,
+      "message": "Unfortunately `ExternalString` needs the map, so we need to preserve the fallback mechanism even in the case we have static roots available.",
+      "range": {
+        "startLine": 477,
+        "startChar": 33,
+        "endLine": 477,
+        "endChar": 40
+      },
+      "revId": "2646908b68d2d471c29689b59ea9c733e151d5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0482299_c2486edb",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-26T15:34:42Z",
+      "side": 1,
+      "message": "This is far from being complete but I wanted to send this out rather earlier than later.",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 39
+      },
+      "revId": "2646908b68d2d471c29689b59ea9c733e151d5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
