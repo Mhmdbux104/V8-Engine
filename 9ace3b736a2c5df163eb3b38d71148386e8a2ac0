@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8274806_cd23cc57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-26T08:38:11Z",
+      "side": 1,
+      "message": "Couldn\u0027t spot anything that is obviously wrong in this CL, but not very familiar with most of the touched code.\n\nLeft 2 readabiltiy nits. Otherwise LGTM",
+      "revId": "9ace3b736a2c5df163eb3b38d71148386e8a2ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d660de61_3cba97d3",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-26T08:38:11Z",
+      "side": 1,
+      "message": "nit: This function could use some more explanation, comments and a better name.",
+      "range": {
+        "startLine": 818,
+        "startChar": 18,
+        "endLine": 818,
+        "endChar": 47
+      },
+      "revId": "9ace3b736a2c5df163eb3b38d71148386e8a2ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39fbf6ab_32e17fab",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-26T08:38:11Z",
+      "side": 1,
+      "message": "nit: Could make sense to extract the entire compilation part here into a seperate function?",
+      "range": {
+        "startLine": 862,
+        "startChar": 4,
+        "endLine": 862,
+        "endChar": 28
+      },
+      "revId": "9ace3b736a2c5df163eb3b38d71148386e8a2ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27181c1a_32a8f1ed",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-26T08:38:11Z",
+      "side": 1,
+      "message": "Why in god\u0027s name ...\n\n(we should get rid of this operator new/delete overload clusterfuck in `FrameDescription` in a follow up CL maybe)",
+      "range": {
+        "startLine": 896,
+        "startChar": 37,
+        "endLine": 897,
+        "endChar": 78
+      },
+      "revId": "9ace3b736a2c5df163eb3b38d71148386e8a2ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
