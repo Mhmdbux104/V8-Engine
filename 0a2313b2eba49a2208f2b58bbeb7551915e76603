@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d298b9_8adeb04e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-26T12:48:42Z",
+      "side": 1,
+      "message": "LGTM with minor comments. Nice work!",
+      "revId": "0a2313b2eba49a2208f2b58bbeb7551915e76603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7fdbdae_fe2d86c7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8266,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-26T12:48:42Z",
+      "side": 1,
+      "message": "I think that would make sense. I agree that it should be a separate change though.",
+      "range": {
+        "startLine": 8264,
+        "startChar": 8,
+        "endLine": 8266,
+        "endChar": 27
+      },
+      "revId": "0a2313b2eba49a2208f2b58bbeb7551915e76603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df331a32_2e809961",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8785,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-26T12:48:42Z",
+      "side": 1,
+      "message": "Nope, the TTFP only gets involved when we tier up. See `FinishFunction` further up in this file: `encountered_call_instructions_` is put straight into the `WasmModule`.",
+      "range": {
+        "startLine": 8785,
+        "startChar": 32,
+        "endLine": 8785,
+        "endChar": 74
+      },
+      "revId": "0a2313b2eba49a2208f2b58bbeb7551915e76603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2857c4c0_f6e4c199",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-26T12:48:42Z",
+      "side": 1,
+      "message": "nit: I\u0027d just drop this. The Smi is used as the \"uninitialized\" sentinel. (Same in 1485.)",
+      "range": {
+        "startLine": 1480,
+        "startChar": 39,
+        "endLine": 1480,
+        "endChar": 47
+      },
+      "revId": "0a2313b2eba49a2208f2b58bbeb7551915e76603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75d7ef0_171c403d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-26T12:48:42Z",
+      "side": 1,
+      "message": "Come to think of it, we could save an instruction by just leaving the `Undefined` here on P→M transition. Doesn\u0027t really matter though.",
+      "range": {
+        "startLine": 1483,
+        "startChar": 57,
+        "endLine": 1483,
+        "endChar": 74
+      },
+      "revId": "0a2313b2eba49a2208f2b58bbeb7551915e76603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f1ac878_e0ff8993",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-26T12:48:42Z",
+      "side": 1,
+      "message": "Line 1512 makes this misleading too: if it\u0027s checked by production code, it\u0027s not \"unused\".",
+      "range": {
+        "startLine": 1485,
+        "startChar": 63,
+        "endLine": 1485,
+        "endChar": 71
+      },
+      "revId": "0a2313b2eba49a2208f2b58bbeb7551915e76603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a7d717b_ebc6f13d",
+        "filename": "test/message/wasm-speculative-inlining.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-26T12:48:42Z",
+      "side": 1,
+      "message": "nit: shorter: `exportFunc()` (which will reuse the name provided to `addFunction(name, sig)`).",
+      "range": {
+        "startLine": 23,
+        "startChar": 52,
+        "endLine": 23,
+        "endChar": 68
+      },
+      "revId": "0a2313b2eba49a2208f2b58bbeb7551915e76603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08d74b3b_81a4c7c1",
+        "filename": "test/message/wasm-speculative-inlining.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-26T12:48:42Z",
+      "side": 1,
+      "message": "For this short test it doesn\u0027t make much of a difference, but for possible future tests that are more complicated, there are easy ways to share parts of the body.\n\nOne pattern is to build a JS array in several steps:\n```\nlet body \u003d [\n  kExprLocalGet, 0,\n  kExprLocalGet, 1,\n];\nif (...) {\n  // With optional array literal for syntax consistency.\n  body \u003d body.concat([\n    kExprTableGet, kTableZero,\n    kMoreStuff,\n  ]);\n} else {\n  // Without optional array literal for conciseness.\n  body.push(\n    kExprCallIndirect, sig_index, kTableZero,\n  );\n}\nmain.addBody(body);\n```\n\nAnother pattern is to expand inline snippets represented as smaller arrays:\n```\nlet call_sequence;\nif (...) {\n  call_sequence \u003d [\n    kExprTableGet, kTableZero,\n    kMoreStuff,\n  ];\n} else {\n  call_sequence \u003d [\n    kExprCallIndirect, sig_index, kTableZero,\n  ];\n}\nmain.addBody([\n  kExprLocalGet, 0,\n  kExprLocalGet, 1,\n  ...call_sequence,\n]);\n```\n\nThe former keeps reading order and execution order in sync; the latter can be more suitable for helper functions (e.g. `call_sequence` could be a parameter to the function `BuildTest`); so choose as appropriate 😊",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "0a2313b2eba49a2208f2b58bbeb7551915e76603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
