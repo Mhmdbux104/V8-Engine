@@ -157,6 +157,30 @@
       },
       "revId": "9ace3b736a2c5df163eb3b38d71148386e8a2ac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "445160de_f47b8a47",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-04-26T09:19:26Z",
+      "side": 1,
+      "message": "Should still be possible. We should just wrap this into some `FrameDescriptor::AllocateForSize(...)` or something that hides this somewhere internally.",
+      "parentUuid": "7db126e9_67fd8071",
+      "range": {
+        "startLine": 896,
+        "startChar": 37,
+        "endLine": 897,
+        "endChar": 78
+      },
+      "revId": "9ace3b736a2c5df163eb3b38d71148386e8a2ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
