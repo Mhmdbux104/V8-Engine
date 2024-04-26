@@ -16,6 +16,46 @@
       "message": "PTAL! :)",
       "revId": "2bc55d86c4fda7264a1e9ffb92473dfd37b86581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b8ff13c_54c80098",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-26T07:32:40Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2bc55d86c4fda7264a1e9ffb92473dfd37b86581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc4fc1ac_f87ea348",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-26T07:32:40Z",
+      "side": 1,
+      "message": "So, `document.all` is undetectable? I get that we check for a bit field on the map but what does it exactly mean if an object is undetectable? 😊",
+      "range": {
+        "startLine": 1439,
+        "startChar": 39,
+        "endLine": 1439,
+        "endChar": 54
+      },
+      "revId": "2bc55d86c4fda7264a1e9ffb92473dfd37b86581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
