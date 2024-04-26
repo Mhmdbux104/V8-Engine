@@ -78,6 +78,11 @@ class V8_EXPORT_PRIVATE CompactibleExternalEntityTable
   using Base = ExternalEntityTable<Entry, size>;
 
  public:
+  struct CompactionResult {
+    uint32_t start_of_evacuation_area;
+    bool success;
+  };
+
   CompactibleExternalEntityTable() = default;
   CompactibleExternalEntityTable(const CompactibleExternalEntityTable&) =
       delete;
@@ -152,6 +157,8 @@ class V8_EXPORT_PRIVATE CompactibleExternalEntityTable
   // segment to the space and allocate there.  If the space is compacting but
   // the new index is above the evacuation threshold, abort compaction.
   inline uint32_t AllocateEntry(Space* space);
+
+  CompactionResult FinishCompaction(Space* space);
 
   inline void MaybeCreateEvacuationEntry(Space* space, uint32_t index,
                                          Address handle_location);
