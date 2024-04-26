@@ -636,6 +636,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11b5df7_76e52c75",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-26T09:41:22Z",
+      "side": 1,
+      "message": "Going to assume this one is OK as it\u0027s just a question of dchecks :)",
+      "parentUuid": "d8f4954a_30eb9b1a",
+      "range": {
+        "startLine": 319,
+        "startChar": 6,
+        "endLine": 319,
+        "endChar": 12
+      },
+      "revId": "eb2d0338f05b95e52138a336921c9a27d1f002df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2604555b_d95fa43d",

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97167c9_d5897c5c",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-26T09:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88eb5cb2_d483a9f0",
+      "revId": "810d7dd0767221b0ba04cd711f4dad276b7ee6f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b805200f_bdad9c87",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91039f2_927c233d",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-26T09:41:22Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "b805200f_bdad9c87",
+      "revId": "810d7dd0767221b0ba04cd711f4dad276b7ee6f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58c371fd_8c2e5490",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-04-23T11:30:14Z",
       "side": 1,
       "message": "It\u0027s great that you added such a detailed comment above because it feels like there is a lot of subtlety in this assignment here.\n\nShould we check here for \"is incremental marking enabled\" instead? (should be accessible through scavenger_-\u003eis_incremental_marking_ but might need to be exposed). So afaiu here we would check the marking bit even while incremental marking isn\u0027t running. I don\u0027t think it\u0027s wrong but would be nice if we could restrict this to marking.",
+      "revId": "810d7dd0767221b0ba04cd711f4dad276b7ee6f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c30b38e9_cbffcc59",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-26T09:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58c371fd_8c2e5490",
       "revId": "810d7dd0767221b0ba04cd711f4dad276b7ee6f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

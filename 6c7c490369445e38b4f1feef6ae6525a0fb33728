@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8481caf_c327c9f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-26T09:41:22Z",
+      "side": 1,
+      "message": "PTAL especially @dinfuehr@chromium.org.",
+      "revId": "6c7c490369445e38b4f1feef6ae6525a0fb33728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3769c93a_023fbb6c",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-26T09:41:22Z",
+      "side": 1,
+      "message": "I found another way that an EPT entry would have the mark set when evacuating: apart from inif it was set since the last GC.  External pointer tags have the mark bit set, so when you initialize a field, it will be marked.  (I don\u0027t really know why this is, but OK.)  We could be more precise when promoting if we clear the EPT mark if the object is marked; lmk if that would be useful.",
+      "revId": "6c7c490369445e38b4f1feef6ae6525a0fb33728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8963ea45_3d4714b6",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-26T09:41:22Z",
+      "side": 1,
+      "message": "Happy to refactor all this if desired.  I.e. SegmentsIterator would rename to SweepIterator and go into CompactibleExternalEntityTable, perhaps we\u0027d add a .cc file for the AddSegments and Next implementations, we refactor out a SweepImpl that takes a SweepIterator, etc.  Perhaps in a followup though?  Cc @saelo@chromium.org.",
+      "revId": "6c7c490369445e38b4f1feef6ae6525a0fb33728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

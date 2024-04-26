@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b674e6_25cc9076",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-26T09:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f6db3c2_a8ce5a09",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd9e3490_c666b1bf",
@@ -215,6 +233,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf8ab2b_04b1459f",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-26T09:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf0c2871_04a4005a",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d14840fa_da1e8118",
@@ -264,6 +300,24 @@
       "side": 1,
       "message": "Personally I would try to avoid adding more such cases in this CL. The already existing ones I would definitely suggest to fix in a follow-up (and don\u0027t feel obliged to fix those btw).",
       "parentUuid": "82771e29_b6b1ee0b",
+      "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a1093f_5615a693",
+        "filename": "src/sandbox/compactible-external-entity-table.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-26T09:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf3d392b_c6a128d6",
       "revId": "624d811f9658dd26e4bad50cdb15de61fc176302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

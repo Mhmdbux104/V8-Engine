@@ -16,6 +16,24 @@
       "message": "Nit: You may want to link your design doc here?",
       "revId": "0b8f0378803a2bdeba03839fbc0341fa936ad18b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f02d6833_58680ee3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 32
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-26T09:41:22Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "d7d3db04_b2350a6b",
+      "revId": "0b8f0378803a2bdeba03839fbc0341fa936ad18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
