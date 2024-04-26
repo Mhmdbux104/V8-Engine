@@ -70,6 +70,30 @@
       },
       "revId": "5bc9d3f4f957b664a8655c61ec2cb62b8ccbec92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79173d00_327a1d54",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-26T08:19:20Z",
+      "side": 0,
+      "message": "Thanks for clarifying, is this referring to the marking happening via `MarkExternalPointerFromExternalStringTable` ? Would it be good enough to skip the slots that are not initialized with valid handles during marking, skip if `handle \u003d\u003d kNullExternalBufferHandle` ?",
+      "parentUuid": "1ceed148_a01ad7e6",
+      "range": {
+        "startLine": 185,
+        "startChar": 19,
+        "endLine": 185,
+        "endChar": 23
+      },
+      "revId": "5bc9d3f4f957b664a8655c61ec2cb62b8ccbec92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
