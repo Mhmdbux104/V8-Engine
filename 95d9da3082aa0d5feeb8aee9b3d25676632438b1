@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e55a3a1_12db5219",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-26T11:25:40Z",
+      "side": 1,
+      "message": "PTAL, I did some experimentation on the build failures in the linked bugs and this pattern seems to resolve them.",
+      "revId": "95d9da3082aa0d5feeb8aee9b3d25676632438b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
