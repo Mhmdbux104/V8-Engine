@@ -80,6 +80,30 @@
       },
       "revId": "2bc55d86c4fda7264a1e9ffb92473dfd37b86581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d5bc2e_7d2afb24",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-26T07:55:33Z",
+      "side": 1,
+      "message": "Oh, great... Yay to the simplicity of JavaScript!",
+      "parentUuid": "9b90c14f_c0867724",
+      "range": {
+        "startLine": 1439,
+        "startChar": 39,
+        "endLine": 1439,
+        "endChar": 54
+      },
+      "revId": "2bc55d86c4fda7264a1e9ffb92473dfd37b86581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
