@@ -6,9 +6,11 @@
 #define V8_HEAP_OBJECTS_VISITING_H_
 
 #include "src/base/logging.h"
+#include "src/common/globals.h"
 #include "src/objects/bytecode-array.h"
 #include "src/objects/contexts.h"
 #include "src/objects/fixed-array.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/js-weak-refs.h"
 #include "src/objects/map.h"
 #include "src/objects/object-list-macros.h"
@@ -19,6 +21,22 @@
 
 namespace v8 {
 namespace internal {
+
+#define STATIC_READ_ONLY_MAP_TO_TYPE_LIST(V) \
+  V(ConsOneByteStringMap, ConsString)        \
+  V(ConsTwoByteStringMap, ConsString)        \
+  V(HeapNumberMap, HeapNumber)               \
+  V(SeqOneByteStringMap, SeqOneByteString)   \
+  V(SeqTwoByteStringMap, SeqTwoByteString)   \
+  V(ThinOneByteStringMap, ThinString)        \
+  V(ThinTwoByteStringMap, ThinString)
+
+#define STATIC_READ_ONLY_MAPS_TYPE_LIST(V) \
+  V(ConsString)                            \
+  V(HeapNumber)                            \
+  V(SeqOneByteString)                      \
+  V(SeqTwoByteString)                      \
+  V(ThinString)
 
 #define TYPED_VISITOR_ID_LIST(V)       \
   V(AccessorInfo)                      \
@@ -118,6 +136,13 @@ class HeapVisitor : public ObjectVisitorWithCageBases {
   V8_INLINE ResultType Visit(Tagged<HeapObject> object);
   V8_INLINE ResultType Visit(Tagged<Map> map, Tagged<HeapObject> object);
 
+  // The versions taking a map slot have optimized dispatch for objects with
+  // static root maps.
+  V8_INLINE ResultType Visit(ObjectSlot map_slot, Tagged<HeapObject> object,
+                             AcquireLoadTag);
+  V8_INLINE ResultType Visit(ObjectSlot map_slot, Tagged<HeapObject> object,
+                             RelaxedLoadTag);
+
  protected:
   // If this predicate returns false the default implementations of Visit*
   // functions bail out from visiting the map pointer.
@@ -147,6 +172,13 @@ class HeapVisitor : public ObjectVisitorWithCageBases {
   TORQUE_VISITOR_ID_LIST(VISIT)
   TRUSTED_VISITOR_ID_LIST(VISIT)
 #undef VISIT
+
+#define VISIT_WITHOUT_MAP(TypeName) \
+  V8_INLINE ResultType Visit##TypeName(Tagged<TypeName> object);
+
+  STATIC_READ_ONLY_MAPS_TYPE_LIST(VISIT_WITHOUT_MAP)
+#undef VISIT_WITHOUT_MAP
+
   V8_INLINE ResultType VisitShortcutCandidate(Tagged<Map> map,
                                               Tagged<ConsString> object);
   V8_INLINE ResultType VisitDataObject(Tagged<Map> map,
@@ -170,6 +202,8 @@ class HeapVisitor : public ObjectVisitorWithCageBases {
   template <typename TSlot>
   std::optional<Tagged<Object>> GetObjectFilterReadOnlyAndSmiFast(
       TSlot slot) const;
+
+  V8_INLINE ResultType Visit(Tagged_t raw_map, Tagged<HeapObject> object);
 };
 
 // These strings can be sources of safe string transitions. Transitions are safe
@@ -195,6 +229,16 @@ class HeapVisitor : public ObjectVisitorWithCageBases {
   V(ShortcutCandidate, ConsString)          \
   V(ThinString, ThinString)
 
+#define STATIC_READ_ONLY_MAPS_UNSAFE_STRING_TRANSITION_TARGETS(V) \
+  V(ConsOneByteStringMap, ConsString)                             \
+  V(ConsTwoByteStringMap, ConsString)                             \
+  V(ThinOneByteStringMap, ThinString)                             \
+  V(ThinTwoByteStringMap, ThinString)
+
+#define STATIC_READ_ONLY_MAPS_UNSAFE_STRING_TRANSITION_SOURCES(V) \
+  V(ConsString)                                                   \
+  V(SlicedString)
+
 // A HeapVisitor that allows for concurrently tracing through objects. Tracing
 // through objects with unsafe shape changes is guarded by
 // `EnableConcurrentVisitation()` which defaults to off.
@@ -211,6 +255,12 @@ class ConcurrentHeapVisitor : public HeapVisitor<ResultType, ConcreteVisitor> {
                                        Tagged<TypeName> object);
 
   UNSAFE_STRING_TRANSITION_SOURCES(VISIT_AS_LOCKED_STRING)
+#undef VISIT_AS_LOCKED_STRING
+
+#define VISIT_AS_LOCKED_STRING(TypeName) \
+  V8_INLINE ResultType Visit##TypeName(Tagged<TypeName> object);
+
+  STATIC_READ_ONLY_MAPS_UNSAFE_STRING_TRANSITION_SOURCES(VISIT_AS_LOCKED_STRING)
 #undef VISIT_AS_LOCKED_STRING
 
   template <typename T>

@@ -62,6 +62,8 @@ V8_OBJECT class HeapObjectLayout {
   inline void set_map_word_forwarded(Tagged<HeapObject> target_object,
                                      ReleaseStoreTag);
 
+  inline ObjectSlot map_slot() const;
+
   // Returns the tagged pointer to this HeapObject.
   // TODO(leszeks): Consider bottlenecking this through Tagged<>.
   inline Address ptr() const { return address() + kHeapObjectTag; }

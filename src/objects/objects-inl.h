@@ -1292,6 +1292,11 @@ void HeapObjectLayout::set_map_word_forwarded(Tagged<HeapObject> target_object,
   Tagged<HeapObject>(this)->set_map_word_forwarded(target_object, tag);
 }
 
+inline ObjectSlot HeapObjectLayout::map_slot() const {
+  return ObjectSlot(
+      TaggedField<MapWord, HeapObject::kMapOffset>::address(*this));
+}
+
 void HeapObject::set_map_word_forwarded(Tagged<HeapObject> target_object,
                                         ReleaseStoreTag) {
   MapField::Release_Store_Map_Word(

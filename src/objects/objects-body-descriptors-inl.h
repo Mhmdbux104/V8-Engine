@@ -266,6 +266,9 @@ class HeapNumber::BodyDescriptor final : public DataOnlyBodyDescriptor {
   static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> object) {
     return sizeof(HeapNumber);
   }
+  static inline int SizeOf(Tagged<HeapObject> object) {
+    return sizeof(HeapNumber);
+  }
 };
 
 // This is a descriptor for one/two pointer fillers.
