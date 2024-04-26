@@ -33,6 +33,24 @@
       "message": "I\u0027m a bit unhappy with this name as we\u0027re not really initializing the field, but also couldn\u0027t come up with anything better. Let me know if you have ideas.",
       "revId": "924168f8f11d9f37e880bf526a58b0e942f9d75f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1fb8436_0ed46527",
+        "filename": "src/sandbox/external-pointer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-26T08:32:49Z",
+      "side": 1,
+      "message": "`InitLazilyUsed...`?\n\nNot sure that\u0027s really better though.",
+      "parentUuid": "f5d7d0f8_2fafd01e",
+      "revId": "924168f8f11d9f37e880bf526a58b0e942f9d75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
