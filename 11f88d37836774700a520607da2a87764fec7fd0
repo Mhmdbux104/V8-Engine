@@ -16,6 +16,52 @@
       "message": "PTAL! :)",
       "revId": "11f88d37836774700a520607da2a87764fec7fd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87af2fa6_2559d603",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-26T09:06:40Z",
+      "side": 1,
+      "message": "Not following. If the representation is Word32, how come the arguments are Word?",
+      "range": {
+        "startLine": 1330,
+        "startChar": 6,
+        "endLine": 1330,
+        "endChar": 67
+      },
+      "revId": "11f88d37836774700a520607da2a87764fec7fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c32b99_7af080e5",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2005,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-04-26T09:06:40Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 2005,
+        "startChar": 6,
+        "endLine": 2005,
+        "endChar": 68
+      },
+      "revId": "11f88d37836774700a520607da2a87764fec7fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
