@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9de1e5a_37b5c87b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-04-26T08:28:57Z",
+      "side": 1,
+      "message": "PTAL.\nI\u0027m also cc:ing you on the issue.",
+      "revId": "28eb2c9eff9159ec7423ce4ca47531b6aa21c7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
