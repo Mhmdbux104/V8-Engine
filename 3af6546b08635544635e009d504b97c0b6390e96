@@ -39,6 +39,30 @@
       },
       "revId": "3af6546b08635544635e009d504b97c0b6390e96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a97dd4_cb0c626e",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1856,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-04-26T12:46:19Z",
+      "side": 1,
+      "message": "Added (overzealous?) bailouts to both builtins (for objects and for arrays).",
+      "parentUuid": "b4ef914e_133ba5da",
+      "range": {
+        "startLine": 1856,
+        "startChar": 44,
+        "endLine": 1856,
+        "endChar": 65
+      },
+      "revId": "3af6546b08635544635e009d504b97c0b6390e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
