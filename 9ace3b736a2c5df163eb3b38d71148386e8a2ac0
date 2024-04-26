@@ -181,6 +181,30 @@
       },
       "revId": "9ace3b736a2c5df163eb3b38d71148386e8a2ac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3afae60f_a6bea734",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-26T09:39:50Z",
+      "side": 1,
+      "message": "Sure, uploaded as a CL: https://chromium-review.googlesource.com/c/v8/v8/+/5492422",
+      "parentUuid": "445160de_f47b8a47",
+      "range": {
+        "startLine": 896,
+        "startChar": 37,
+        "endLine": 897,
+        "endChar": 78
+      },
+      "revId": "9ace3b736a2c5df163eb3b38d71148386e8a2ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
