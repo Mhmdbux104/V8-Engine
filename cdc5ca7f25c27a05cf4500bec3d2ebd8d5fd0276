@@ -53,6 +53,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3200c433_6c5b5d4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-26T13:29:07Z",
+      "side": 1,
+      "message": "+ @ahaas@chromium.org for the wasm parts of src/compiler",
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d94198a_b75e031b",
@@ -119,6 +136,52 @@
       "writtenOn": "2024-04-25T14:57:41Z",
       "side": 1,
       "message": "I guess this comment is somewhat inaccurate now? (e.g. external pointer table -\u003e external buffer table)",
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fe1f96_20b67302",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-26T13:29:07Z",
+      "side": 1,
+      "message": "This is replacing a single Load by 5 instructions, 4 of which are dependent on each other (Map Load -\u003e Instance load -\u003e bitwise and -\u003e branch). I\u0027d expect this to have a non-zero performance impact :/\n\nMaybe we should use more precise string type feedback and depending on the kind of strings we\u0027ve seen so far, and avoid this expensive StringLength when we know that we can\u0027t have external strings.\n\nThat being said, we could benchmark first: if this CL doesn\u0027t regress anything, then we can later take care of optimizing this StringLength.",
+      "range": {
+        "startLine": 2272,
+        "startChar": 0,
+        "endLine": 2294,
+        "endChar": 5
+      },
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c5ca81b_cf4db9f7",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-26T13:29:07Z",
+      "side": 1,
+      "message": "This looks very similar to `REDUCE(DecodeExternalPointer)`. Could we share part of the implementation instead of duplicating?",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 28
+      },
       "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
