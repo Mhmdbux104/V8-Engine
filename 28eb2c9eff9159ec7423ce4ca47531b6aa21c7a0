@@ -16,6 +16,23 @@
       "message": "PTAL.\nI\u0027m also cc:ing you on the issue.",
       "revId": "28eb2c9eff9159ec7423ce4ca47531b6aa21c7a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dbb9bb7_d9a4bb5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-04-26T08:40:17Z",
+      "side": 1,
+      "message": "lgtm, thanks for fixing",
+      "revId": "28eb2c9eff9159ec7423ce4ca47531b6aa21c7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
