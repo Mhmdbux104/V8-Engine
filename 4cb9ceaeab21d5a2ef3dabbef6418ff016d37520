@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc9c00b3_c724b73c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-04-26T01:51:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "603357e9_7c35c6e6",
+      "revId": "4cb9ceaeab21d5a2ef3dabbef6418ff016d37520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cae8fa4_3801ead5",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c73f00_fb88deb2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-04-26T01:51:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cae8fa4_3801ead5",
+      "revId": "4cb9ceaeab21d5a2ef3dabbef6418ff016d37520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "648ac78a_f13321ff",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-04-25T12:36:41Z",
       "side": 1,
       "message": "*specialization",
+      "revId": "4cb9ceaeab21d5a2ef3dabbef6418ff016d37520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a80e6f3_7eba2be3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-04-26T01:51:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "648ac78a_f13321ff",
       "revId": "4cb9ceaeab21d5a2ef3dabbef6418ff016d37520",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
