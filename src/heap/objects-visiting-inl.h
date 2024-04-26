@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "src/base/logging.h"
+#include "src/common/globals.h"
 #include "src/heap/mark-compact.h"
 #include "src/heap/object-lock-inl.h"
 #include "src/heap/objects-visiting.h"
@@ -27,6 +28,7 @@
 #include "src/objects/synthetic-module-inl.h"
 #include "src/objects/torque-defined-classes.h"
 #include "src/objects/visitors.h"
+#include "src/roots/static-roots.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-objects.h"
@@ -194,6 +196,57 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(
 }
 
 template <typename ResultType, typename ConcreteVisitor>
+ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(
+    ObjectSlot map_slot, Tagged<HeapObject> object, RelaxedLoadTag) {
+  auto raw_map = map_slot.Relaxed_Load_Raw();
+#ifdef V8_STATIC_ROOTS_BOOL
+  return Visit(raw_map, object);
+#else
+  return Visit(Tagged<Map>::cast(ObjectSlot::RawToTagged(
+                   ObjectVisitorWithCageBases::cage_base(), raw_map)),
+               object);
+#endif  // V8_STATIC_ROOTS_BOOl
+}
+
+template <typename ResultType, typename ConcreteVisitor>
+ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(
+    ObjectSlot map_slot, Tagged<HeapObject> object, AcquireLoadTag) {
+  auto raw_map = map_slot.Acquire_Load_Raw();
+#ifdef V8_STATIC_ROOTS_BOOL
+  return Visit(raw_map, object);
+#else
+  return Visit(Tagged<Map>::cast(ObjectSlot::RawToTagged(
+                   ObjectVisitorWithCageBases::cage_base(), raw_map)),
+               object);
+#endif  // V8_STATIC_ROOTS_BOOl
+}
+
+template <typename ResultType, typename ConcreteVisitor>
+ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(
+    Tagged_t raw_map, Tagged<HeapObject> object) {
+  ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
+  switch (raw_map) {
+#ifdef V8_STATIC_ROOTS_BOOL
+
+#define VISIT_WITHOUT_MAP(MapName, TypeName) \
+  case StaticReadOnlyRoot::k##MapName:       \
+    return visitor->Visit##TypeName(         \
+        ConcreteVisitor::template Cast<TypeName>(object));
+
+    STATIC_READ_ONLY_MAP_TO_TYPE_LIST(VISIT_WITHOUT_MAP)
+#undef VISIT_WITHOUT_MAP
+
+#endif  // V8_STATIC_ROOTS_BOOL
+
+    default:
+      return Visit(Tagged<Map>::cast(ObjectSlot::RawToTagged(
+                       ObjectVisitorWithCageBases::cage_base(), raw_map)),
+                   object);
+  }
+  UNREACHABLE();
+}
+
+template <typename ResultType, typename ConcreteVisitor>
 template <VisitorId visitor_id>
 void HeapVisitor<ResultType, ConcreteVisitor>::VisitMapPointerIfNeeded(
     Tagged<HeapObject> host) {
@@ -208,6 +261,20 @@ void HeapVisitor<ResultType, ConcreteVisitor>::VisitMapPointerIfNeeded(
   }
   static_cast<ConcreteVisitor*>(this)->VisitMapPointer(host);
 }
+
+#define VISIT_WITHOUT_MAP(TypeName)                                          \
+  template <typename ResultType, typename ConcreteVisitor>                   \
+  ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit##TypeName(      \
+      Tagged<TypeName> object) {                                             \
+    ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);          \
+    const int size = ObjectTraits<TypeName>::BodyDescriptor::SizeOf(object); \
+    ObjectTraits<TypeName>::BodyDescriptor::IterateBody(object, size,        \
+                                                        visitor);            \
+    return static_cast<ResultType>(size);                                    \
+  }
+
+STATIC_READ_ONLY_MAPS_TYPE_LIST(VISIT_WITHOUT_MAP)
+#undef VISIT_WITHOUT_MAP
 
 #define VISIT(TypeName)                                                      \
   template <typename ResultType, typename ConcreteVisitor>                   \
@@ -365,6 +432,20 @@ Tagged<T> ConcurrentHeapVisitor<ResultType, ConcreteVisitor>::Cast(
 UNSAFE_STRING_TRANSITION_SOURCES(VISIT_AS_LOCKED_STRING)
 #undef VISIT_AS_LOCKED_STRING
 
+#define VISIT_AS_LOCKED_STRING(TypeName)                                      \
+  template <typename ResultType, typename ConcreteVisitor>                    \
+  ResultType                                                                  \
+      ConcurrentHeapVisitor<ResultType, ConcreteVisitor>::Visit##TypeName(    \
+          Tagged<TypeName> object) {                                          \
+    if constexpr (ConcreteVisitor::EnableConcurrentVisitation()) {            \
+      return VisitStringLocked(object);                                       \
+    }                                                                         \
+    return HeapVisitor<ResultType, ConcreteVisitor>::Visit##TypeName(object); \
+  }
+
+STATIC_READ_ONLY_MAPS_UNSAFE_STRING_TRANSITION_SOURCES(VISIT_AS_LOCKED_STRING)
+#undef VISIT_AS_LOCKED_STRING
+
 template <typename ResultType, typename ConcreteVisitor>
 template <typename T>
 ResultType
@@ -375,7 +456,33 @@ ConcurrentHeapVisitor<ResultType, ConcreteVisitor>::VisitStringLocked(
   // The object has been locked. At this point shared read access is
   // guaranteed but we must re-read the map and check whether the string has
   // transitioned.
+
+  // Fast path for static ready only roots. Not all transitions are supported,
+  // so we need to preserve the fallback path.
+#ifdef V8_STATIC_ROOTS_BOOL
+  const auto raw_map = object->map_slot().Relaxed_Load_Raw();
+  switch (raw_map) {
+#define UNSAFE_STRING_TRANSITION_TARGET_CASE(MapName, TypeName)               \
+  case StaticReadOnlyRoot::k##MapName: {                                      \
+    int size = size = ObjectTraits<TypeName>::BodyDescriptor::SizeOf(object); \
+    ObjectTraits<TypeName>::BodyDescriptor::IterateBody(                      \
+        TypeName::unchecked_cast(object), size, visitor);                     \
+    return static_cast<ResultType>(size);                                     \
+  }
+
+    STATIC_READ_ONLY_MAPS_UNSAFE_STRING_TRANSITION_TARGETS(
+        UNSAFE_STRING_TRANSITION_TARGET_CASE)
+#undef UNSAFE_STRING_TRANSITION_TARGET_CASE
+    default:
+      break;  // Fall through to regular path.
+  }
+  Tagged<Map> map = Tagged<Map>::cast(ObjectSlot::RawToTagged(
+      ObjectVisitorWithCageBases::cage_base(), raw_map));
+#else   // !V8_STATIC_ROOTS_BOOL
   Tagged<Map> map = object->map();
+#endif  // !V8_STATIC_ROOTS_BOOL
+
+  // Fallback path for regular visitation.
   int size;
   switch (map->visitor_id()) {
 #define UNSAFE_STRING_TRANSITION_TARGET_CASE(VisitorIdType, TypeName)         \
