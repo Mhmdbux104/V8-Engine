@@ -476,8 +476,13 @@ class WasmLoweringReducer : public Next {
       BIND(external);
       GOTO_IF(__ Word32BitwiseAnd(instance_type, kUncachedExternalStringMask),
               done, string, /*offset*/ 0, kCharWidthBailoutSentinel);
+#ifdef V8_ENABLE_SANDBOX
+      V<WordPtr> resource = BuildLoadExternalBufferFromObject(
+          string, AccessBuilder::ForExternalStringResourceData());
+#else
       V<WordPtr> resource = BuildLoadExternalPointerFromObject(
           string, AccessBuilder::ForExternalStringResourceData());
+#endif  // V8_ENABLE_SANDBOX
       V<Word32> shifted_offset = __ Word32ShiftLeft(offset, charwidth_shift);
       V<WordPtr> final_offset_external =
           __ WordPtrAdd(resource, __ ChangeInt32ToIntPtr(shifted_offset));
@@ -539,6 +544,17 @@ class WasmLoweringReducer : public Next {
                    MemoryRepresentation::UintPtr(), access.offset);
 #endif  // V8_ENABLE_SANDBOX
   }
+
+#ifdef V8_ENABLE_SANDBOX
+  V<WordPtr> BuildLoadExternalBufferFromObject(V<Object> object,
+                                               FieldAccess access) {
+    DCHECK_NE(access.external_buffer_tag, kExternalBufferNullTag);
+    V<Word32> handle = __ Load(object, LoadOp::Kind::TaggedBase(),
+                               MemoryRepresentation::Uint32(), access.offset);
+    return __ DecodeExternalBuffer(handle, access.external_buffer_tag,
+                                   access.is_external_buffer_size);
+  }
+#endif  // V8_ENABLE_SANDBOX
 
   V<Word32> ReduceWasmTypeCheckAbstract(V<Object> object,
                                         WasmTypeCheckConfig config) {

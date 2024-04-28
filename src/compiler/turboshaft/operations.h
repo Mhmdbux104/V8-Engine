@@ -313,13 +313,20 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(StackCheck)                            \
   V(JSLoopStackCheck)
 
+#ifdef V8_ENABLE_SANDBOX
+#define TURBOSHAFT_SANDBOX_OPERATION_LIST(V) V(DecodeExternalBuffer)
+#else
+#define TURBOSHAFT_SANDBOX_OPERATION_LIST(V)
+#endif  // V8_ENABLE_SANDBOX
+
 #define TURBOSHAFT_OPERATION_LIST_NOT_BLOCK_TERMINATOR(V) \
   TURBOSHAFT_WASM_OPERATION_LIST(V)                       \
   TURBOSHAFT_SIMD_OPERATION_LIST(V)                       \
   TURBOSHAFT_MACHINE_OPERATION_LIST(V)                    \
   TURBOSHAFT_SIMPLIFIED_OPERATION_LIST(V)                 \
   TURBOSHAFT_JS_OPERATION_LIST(V)                         \
-  TURBOSHAFT_OTHER_OPERATION_LIST(V)
+  TURBOSHAFT_OTHER_OPERATION_LIST(V)                      \
+  TURBOSHAFT_SANDBOX_OPERATION_LIST(V)
 
 #define TURBOSHAFT_OPERATION_LIST(V)            \
   TURBOSHAFT_OPERATION_LIST_BLOCK_TERMINATOR(V) \
@@ -3308,6 +3315,41 @@ struct DecodeExternalPointerOp
   void PrintOptions(std::ostream& os) const;
   auto options() const { return std::tuple{tag}; }
 };
+
+#ifdef V8_ENABLE_SANDBOX
+struct DecodeExternalBufferOp
+    : FixedArityOperationT<1, DecodeExternalBufferOp> {
+  ExternalBufferTag tag;
+  bool is_external_buffer_size;
+
+  // Accessing external pointers is only safe if the garbage collected pointer
+  // keeping the external pointer alive is retained for the length of the
+  // operation. For this, it is essential that we use a `Retain` operation
+  // placed after the last access to the external data.
+  static constexpr OpEffects effects = OpEffects();
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::WordPtr()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Word32()>();
+  }
+
+  OpIndex handle() const { return input(0); }
+
+  DecodeExternalBufferOp(OpIndex handle, ExternalBufferTag tag,
+                         bool is_external_buffer_size = false)
+      : Base(handle),
+        tag(tag),
+        is_external_buffer_size(is_external_buffer_size) {}
+
+  void Validate(const Graph& graph) const {
+    DCHECK_NE(tag, kExternalBufferNullTag);
+  }
+  auto options() const { return std::tuple{tag, is_external_buffer_size}; }
+};
+#endif
 
 // Wasm stack check or JS function entry stack check. Note that JS loop
 // iteration stack checks should use instead the JSLoopStackCheckOp operation

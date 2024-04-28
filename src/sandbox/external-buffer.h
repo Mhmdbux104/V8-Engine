@@ -17,6 +17,9 @@ class ExternalBufferMember {
  public:
   ExternalBufferMember() = default;
 
+  // Specialized function to initialize the field to an empty handle.
+  void Init();
+
   void Init(Address host_address, IsolateForSandbox isolate,
             std::pair<Address, size_t> value);
 
