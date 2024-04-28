@@ -1785,6 +1785,19 @@ TNode<RawPtrT> CodeStubAssembler::ExternalPointerTableAddress(
   return ExternalConstant(
       ExternalReference::external_pointer_table_address(isolate()));
 }
+
+TNode<RawPtrT> CodeStubAssembler::ExternalBufferTableAddress(
+    ExternalBufferTag tag) {
+  if (IsSharedExternalBufferType(tag)) {
+    TNode<ExternalReference> table_address_address = ExternalConstant(
+        ExternalReference::shared_external_buffer_table_address_address(
+            isolate()));
+    return UncheckedCast<RawPtrT>(
+        Load(MachineType::Pointer(), table_address_address));
+  }
+  return ExternalConstant(
+      ExternalReference::external_buffer_table_address(isolate()));
+}
 #endif  // V8_ENABLE_SANDBOX
 
 TNode<RawPtrT> CodeStubAssembler::LoadExternalPointerFromObject(
@@ -1951,6 +1964,35 @@ TNode<RawPtrT> CodeStubAssembler::LoadCodeEntrypointViaCodePointerField(
     entry = UncheckedCast<UintPtrT>(WordXor(entry, UintPtrConstant(tag)));
   }
   return UncheckedCast<RawPtrT>(UncheckedCast<WordT>(entry));
+}
+
+std::pair<TNode<RawPtrT>, TNode<Uint32T>>
+CodeStubAssembler::LoadExternalBufferFromObject(TNode<HeapObject> object,
+                                                TNode<IntPtrT> offset,
+                                                ExternalBufferTag tag) {
+  DCHECK_NE(tag, kExternalBufferNullTag);
+  TNode<RawPtrT> external_buffer_table_address =
+      ExternalBufferTableAddress(tag);
+  TNode<RawPtrT> table = UncheckedCast<RawPtrT>(
+      Load(MachineType::Pointer(), external_buffer_table_address,
+           UintPtrConstant(Internals::kExternalBufferTableBasePointerOffset)));
+
+  TNode<ExternalBufferHandleT> handle =
+      LoadObjectField<ExternalBufferHandleT>(object, offset);
+
+  TNode<Uint32T> index =
+      Word32Shr(handle, UniqueUint32Constant(kExternalBufferHandleShift));
+  TNode<UintPtrT> entry_offset = ChangeUint32ToWord(Word32Shl(
+      index, UniqueUint32Constant(kExternalBufferTableEntrySizeLog2)));
+
+  TNode<UintPtrT> entry = Load<UintPtrT>(table, entry_offset);
+  entry = UncheckedCast<UintPtrT>(WordAnd(entry, UintPtrConstant(~tag)));
+  TNode<RawPtrT> pointer = UncheckedCast<RawPtrT>(UncheckedCast<WordT>(entry));
+
+  entry_offset = UintPtrAdd(entry_offset,
+                            UintPtrConstant(kExternalBufferTableEntrySize / 2));
+  TNode<Uint32T> size = Load<Uint32T>(table, entry_offset);
+  return {pointer, size};
 }
 #endif  // V8_ENABLE_SANDBOX
 
@@ -2454,7 +2496,29 @@ TNode<IntPtrT> CodeStubAssembler::LoadStringLengthAsWord(TNode<String> string) {
 
 TNode<Uint32T> CodeStubAssembler::LoadStringLengthAsWord32(
     TNode<String> string) {
+#ifdef V8_ENABLE_SANDBOX
+  TVARIABLE(Uint32T, var_result);
+  Label done(this), if_iscachedexternal(this), if_isnotexternaloruncached(this);
+  Branch(IsCachedExternalStringInstanceType(LoadInstanceType(string)),
+         &if_iscachedexternal, &if_isnotexternaloruncached);
+
+  BIND(&if_iscachedexternal);
+  {
+    var_result = LoadExternalStringResourceDataLength(CAST(string));
+    Goto(&done);
+  }
+
+  BIND(&if_isnotexternaloruncached);
+  {
+    var_result = LoadObjectField<Uint32T>(string, offsetof(String, length_));
+    Goto(&done);
+  }
+
+  BIND(&done);
+  return var_result.value();
+#else
   return LoadObjectField<Uint32T>(string, offsetof(String, length_));
+#endif
 }
 
 TNode<Object> CodeStubAssembler::LoadJSPrimitiveWrapperValue(
@@ -7393,6 +7457,13 @@ TNode<BoolT> CodeStubAssembler::IsUncachedExternalStringInstanceType(
   CSA_DCHECK(this, IsStringInstanceType(instance_type));
   static_assert(kUncachedExternalStringTag != 0);
   return IsSetWord32(instance_type, kUncachedExternalStringMask);
+}
+
+TNode<BoolT> CodeStubAssembler::IsCachedExternalStringInstanceType(
+    TNode<Int32T> instance_type) {
+  CSA_DCHECK(this, IsStringInstanceType(instance_type));
+  return Word32And(IsExternalStringInstanceType(instance_type),
+                   IsNotSetWord32(instance_type, kUncachedExternalStringMask));
 }
 
 TNode<BoolT> CodeStubAssembler::IsJSReceiverInstanceType(
