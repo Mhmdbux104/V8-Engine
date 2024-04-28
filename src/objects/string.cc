@@ -182,7 +182,11 @@ void ExternalString::InitExternalPointerFieldsDuringExternalization(
   bool is_uncached = (new_map->instance_type() & kUncachedExternalStringMask) ==
                      kUncachedExternalStringTag;
   if (!is_uncached) {
+#ifdef V8_ENABLE_SANDBOX
+    resource_data_.Init();
+#else
     resource_data_.Init(address(), isolate, kNullAddress);
+#endif
   }
 }
 
