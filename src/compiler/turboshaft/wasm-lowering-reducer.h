@@ -352,10 +352,12 @@ class WasmLoweringReducer : public Next {
 
     Label<WasmFuncRef> done(&Asm());
     IF (UNLIKELY(__ IsSmi(maybe_func_ref))) {
-      V<Word32> function_index_constant = __ Word32Constant(function_index);
+      bool shared = module_->function_is_shared(function_index);
 
       V<WasmFuncRef> from_builtin = __ template WasmCallBuiltinThroughJumptable<
-          BuiltinCallDescriptor::WasmRefFunc>({function_index_constant});
+          BuiltinCallDescriptor::WasmRefFunc>(
+          {__ Word32Constant(function_index),
+           __ Word32Constant(shared ? 1 : 0)});
 
       GOTO(done, from_builtin);
     } ELSE {
