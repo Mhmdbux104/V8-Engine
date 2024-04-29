@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88e8ef79_b9ac6447",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-04-29T15:59:10Z",
+      "side": 1,
+      "message": "After probably takking much longer at this than I should have, I hacked together a reproduction which kind of works, but it\u0027s probably extremely likely to fail with changes to the interpreter etc:\n\n```\n// This is a crash regression test, related to \nUNINITIALIZED_TEST(TestConcurrentSparkPlugOOM) {\n  FLAG_SCOPE(allow_natives_syntax);\n  FLAG_SCOPE(trace_baseline);\n  FLAG_SCOPE(concurrent_sparkplug);\n\n  // Need to disable this in order to ensure BaselineBatchCompiler::concurrent() returns true.\n  // ... I think?\n  FLAG_VALUE_SCOPE(efficiency_mode_for_tiering_heuristics, false);\n\n  v8::Isolate::CreateParams create_params;\n  create_params.array_buffer_allocator \u003d CcTest::array_buffer_allocator();\n  create_params.constraints.set_max_old_generation_size_in_bytes(10 * i::MB);\n  v8::Isolate* isolate \u003d v8::Isolate::New(create_params);\n  i::Isolate* i_isolate \u003d reinterpret_cast\u003ci::Isolate*\u003e(isolate);\n  {\n    Zone zone(i_isolate-\u003eallocator(), ZONE_NAME);\n    HandleScope handle_scope(i_isolate);\n    v8::Isolate::Scope i_scope(isolate);\n    LocalContext context(isolate);\n\n    std::ostringstream script;\n    script \u003c\u003c \"function test() {\\n\"\n              \"  const var0 \u003d 6000;\\n\";\n    // Attempt to create a fucntion with a \u003e\u003d ~1kb bytecode array size.\n    for (int i \u003d 0; i \u003c 1000; ++i) {\n      script \u003c\u003c \"  const var\" \u003c\u003c (i+1) \u003c\u003c \" \u003d \" \u003c\u003c (i+1) \u003c\u003c \" + var0;\\n\";\n    }\n    script \u003c\u003c \"  return(var1000);\\n\"\n              \"}\\n\"\n              \"%PrepareFunctionForOptimization(test);\\n\"\n              \"test();\\n\";\n\n    CompileRun(script.str().c_str());\n\n    // Get function \"test\"\n    auto test \u003d GetGlobal\u003cJSFunction\u003e(i_isolate, \"test\");\n\n    Handle\u003cSharedFunctionInfo\u003e test_sfi(test-\u003eshared(), i_isolate);\n    DCHECK(test_sfi-\u003eHasBytecodeArray());\n    IsCompiledScope compiled_scope_test(*test_sfi, i_isolate);\n    JSFunction::EnsureFeedbackVector(i_isolate, test, \u0026compiled_scope_test);\n\n    i_isolate-\u003ebaseline_batch_compiler()-\u003eEnqueueFunction(test);\n  \n    int length \u003d 9.4 * i::MB / i::kTaggedSize;\n    i_isolate-\u003efactory()-\u003eNewFixedArray(length, i::AllocationType::kOld);\n    i_isolate-\u003ebaseline_batch_compiler()-\u003eInstallBatch();\n\n    ExpectSharedFunctionInfoState(i_isolate, *test_sfi, SfiState::Compiled);\n  }\n  isolate-\u003eDispose();\n}\n```\n\nbasically building a function which should have a particularly large bytecode size, resulting in a particularly large bytecode offset table, and scheduling a concurrent compilation followed by immediately mostly filling up old space.\n\nUnfortunately, because it\u0027s pretty sensitive to different changes, it\u0027s not the most reliable test",
+      "revId": "8f717fb6f365ddf72f171d3a2be1b279f3c366f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
