@@ -166,6 +166,10 @@ v8_source_set("cctest_sources") {
     "trace-extension.h",
   ]
 
+  if (v8_enable_sparkplug) {
+    sources += [ "compiler/test-baseline-batch-compiler.cc" ]
+  }
+
   if (v8_enable_turbofan) {
     sources += [
       "compiler/codegen-tester.cc",
