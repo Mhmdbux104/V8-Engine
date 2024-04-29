@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5f1f21_fc473198",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2502,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-29T11:47:11Z",
+      "side": 1,
+      "message": "Addressed in Patchset 14",
+      "parentUuid": "787d5da3_c4ffaa4a",
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56b9a15d_095be8c6",
@@ -140,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed5c04b_ff956546",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-29T11:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56b9a15d_095be8c6",
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01fe1f96_20b67302",
@@ -153,6 +189,30 @@
       "writtenOn": "2024-04-26T13:29:07Z",
       "side": 1,
       "message": "This is replacing a single Load by 5 instructions, 4 of which are dependent on each other (Map Load -\u003e Instance load -\u003e bitwise and -\u003e branch). I\u0027d expect this to have a non-zero performance impact :/\n\nMaybe we should use more precise string type feedback and depending on the kind of strings we\u0027ve seen so far, and avoid this expensive StringLength when we know that we can\u0027t have external strings.\n\nThat being said, we could benchmark first: if this CL doesn\u0027t regress anything, then we can later take care of optimizing this StringLength.",
+      "range": {
+        "startLine": 2272,
+        "startChar": 0,
+        "endLine": 2294,
+        "endChar": 5
+      },
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "977b2a7c_fcd69d00",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-29T11:47:11Z",
+      "side": 1,
+      "message": "For the benchmarks should I run the compare mode described in https://v8.dev/docs/benchmarks ?",
+      "parentUuid": "01fe1f96_20b67302",
       "range": {
         "startLine": 2272,
         "startChar": 0,
@@ -188,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37c1eee5_f26c7a9d",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-29T11:47:11Z",
+      "side": 1,
+      "message": "Took a stab at this in Patchset 15. Moved obtaining table addresses to separate routines and combined extracting external pointer from pointer table or buffer table based on tags in DecodeExternalPointer. Finally, made DecodeExternalBuffer \u003d\u003e DecodeExternalBufferSize to only with deal with extracting size from buffer table when needed. PTAL, let me know if another approach is preferred.\n\nalso cc @saelo@chromium.org since you had also pointed out this issue.",
+      "parentUuid": "7c5ca81b_cf4db9f7",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 28
+      },
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f93639d6_3b0e869c",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 11
@@ -199,6 +283,24 @@
       "writtenOn": "2024-04-25T14:57:41Z",
       "side": 1,
       "message": "Could we combine this with the `MarkExternalPointerFromExternalStringTable` visitor?",
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a282809_b19347ea",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-29T11:47:11Z",
+      "side": 1,
+      "message": "Addressed in Patchset 13, PTAL.",
+      "parentUuid": "f93639d6_3b0e869c",
       "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
