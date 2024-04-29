@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e3b8c20_19291489",
+        "filename": "src/objects/instruction-stream-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-29T12:17:05Z",
+      "side": 1,
+      "message": "I moved this up because `CONDITIONAL_PROTECTED_POINTER_WRITE_BARRIER` uses `RawProtectedPointerField` which is only available on `TrustedObject`, not `HeapObject` (`self` is only a `HeapObject` here).",
+      "revId": "a718a2f1aad820567a50e0c9900bfa025f1498e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
