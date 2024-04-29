@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c99972a5_b5559690",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-29T14:59:05Z",
+      "side": 1,
+      "message": "A couple more nits, but otherwise looks good!",
+      "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f24c9eb3_6f9fd075",
@@ -66,6 +83,126 @@
       "side": 1,
       "message": "I think `CppHeapPointerTable` is now similarly configured in that it is always used with pointer compression, independent of +/-sandbox.",
       "parentUuid": "f24c9eb3_6f9fd075",
+      "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fab0a6e_27d02575",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-29T14:59:05Z",
+      "side": 1,
+      "message": "Nit: 2x \"case\"",
+      "range": {
+        "startLine": 471,
+        "startChar": 28,
+        "endLine": 471,
+        "endChar": 32
+      },
+      "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03345678_c09d4a5b",
+        "filename": "src/sandbox/compactible-external-entity-table-inl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-29T14:59:05Z",
+      "side": 1,
+      "message": "Nit: this comment is kind of stale now. I guess it can just become `Extract the original start_of_evacuation_area value` or be removed entirely.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 72
+      },
+      "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0967c67a_6ea3d3bf",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-29T14:59:05Z",
+      "side": 1,
+      "message": "WDYT about having `Base::FinishCompaction(space);` return a `TableCompactionOutcome` and adding a value \"kNotAttempted\" or so to the enum? Either way is fine though",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 76
+      },
+      "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a29ea46_465544b2",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-29T14:59:05Z",
+      "side": 1,
+      "message": "Nit: maybe it would be a little easier to understand if this was in a local variable first (here and below). That also emphazises a bit more that this is where (a part of) compaction happens.\n```\nCompactionResult data \u003d FinishCompaction(from_space, counters);\nsegments_iter.AddSegments(from_space_segments, data);\n```",
+      "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aad9e1c_cb1eea1f",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-29T14:59:05Z",
+      "side": 1,
+      "message": "Nit: maybe add a short comment above this `if` that explains what it is accomplishing.",
+      "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262cffc1_f059dda7",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-29T14:59:05Z",
+      "side": 1,
+      "message": "Could this become something like `while (auto current \u003d segments_iter.Next())`?",
       "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
