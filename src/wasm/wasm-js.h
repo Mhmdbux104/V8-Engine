@@ -48,13 +48,14 @@ V8_EXPORT_PRIVATE std::unique_ptr<WasmStreaming> StartStreamingForTesting(
   V(WebAssemblyModuleCustomSections)       \
   V(WebAssemblyModuleExports)              \
   V(WebAssemblyModuleImports)              \
+  V(WebAssemblySuspender)                  \
+  V(WebAssemblySuspending)                 \
   V(WebAssemblyTable)                      \
   V(WebAssemblyTableGet)                   \
   V(WebAssemblyTableGetLength)             \
   V(WebAssemblyTableGrow)                  \
   V(WebAssemblyTableSet)                   \
   V(WebAssemblyTag)                        \
-  V(WebAssemblySuspending)                 \
   V(WebAssemblyValidate)
 
 #define DECL_WASM_JS_EXTERNAL_REFERENCE(Name) \
