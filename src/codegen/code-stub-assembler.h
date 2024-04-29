@@ -1295,6 +1295,15 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<RawPtrT> LoadCodeEntrypointViaCodePointerField(TNode<HeapObject> object,
                                                        TNode<IntPtrT> offset,
                                                        CodeEntrypointTag tag);
+
+  // Helper function to get the starting address of the external buffer table.
+  TNode<RawPtrT> ExternalBufferTableAddress(ExternalBufferTag tag);
+
+  // Loads the external buffer data and size from an object.
+  // Only available when the sandbox is enabled as it requires the external
+  // buffer table.
+  std::pair<TNode<RawPtrT>, TNode<Uint32T>> LoadExternalBufferFromObject(
+      TNode<HeapObject> object, TNode<IntPtrT> offset, ExternalBufferTag tag);
 #endif
 
   TNode<Object> LoadProtectedPointerField(TNode<TrustedObject> object,
@@ -1334,10 +1343,35 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                          Word32And(LoadInstanceType(object),
                                    Int32Constant(kUncachedExternalStringMask)),
                          Int32Constant(kUncachedExternalStringTag)));
-    return LoadExternalPointerFromObject(
+    TNode<RawPtrT> pointer;
+#ifdef V8_ENABLE_SANDBOX
+    std::tie(pointer, std::ignore) = LoadExternalBufferFromObject(
+        object, IntPtrConstant(offsetof(ExternalString, resource_data_)),
+        kExternalStringBufferTag);
+#else
+    pointer = LoadExternalPointerFromObject(
         object, offsetof(ExternalString, resource_data_),
         kExternalStringResourceDataTag);
+#endif
+    return pointer;
   }
+
+#ifdef V8_ENABLE_SANDBOX
+  TNode<Uint32T> LoadExternalStringResourceDataLength(
+      TNode<ExternalString> object) {
+    // This is only valid for ExternalStrings where the resource data
+    // pointer is cached (i.e. no uncached external strings).
+    CSA_DCHECK(this, Word32NotEqual(
+                         Word32And(LoadInstanceType(object),
+                                   Int32Constant(kUncachedExternalStringMask)),
+                         Int32Constant(kUncachedExternalStringTag)));
+    TNode<Uint32T> size;
+    std::tie(std::ignore, size) = LoadExternalBufferFromObject(
+        object, IntPtrConstant(offsetof(ExternalString, resource_data_)),
+        kExternalStringBufferTag);
+    return size;
+  }
+#endif
 
   TNode<RawPtr<Uint64T>> Log10OffsetTable() {
     return ReinterpretCast<RawPtr<Uint64T>>(
@@ -3075,6 +3109,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsSequentialStringInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsUncachedExternalStringInstanceType(
       TNode<Int32T> instance_type);
+  TNode<BoolT> IsCachedExternalStringInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsSpecialReceiverInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsCustomElementsReceiverInstanceType(
       TNode<Int32T> instance_type);

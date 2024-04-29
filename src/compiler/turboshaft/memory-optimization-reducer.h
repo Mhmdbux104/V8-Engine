@@ -381,66 +381,56 @@ class MemoryOptimizationReducer : public Next {
         __ WordPtrAdd(obj_addr, __ IntPtrConstant(kHeapObjectTag)));
   }
 
-  OpIndex REDUCE(DecodeExternalPointer)(OpIndex handle,
-                                        ExternalPointerTag tag) {
+  OpIndex REDUCE(DecodeExternalPointer)(OpIndex handle, ExternalPointerTag tag,
+                                        ExternalBufferTag buffer_tag) {
 #ifdef V8_ENABLE_SANDBOX
-    // Decode loaded external pointer.
+    OpIndex pointer, index;
     V<WordPtr> table;
-    if (isolate_ != nullptr) {
-      // Here we access the external pointer table through an ExternalReference.
-      // Alternatively, we could also hardcode the address of the table since it
-      // is never reallocated. However, in that case we must be able to
-      // guarantee that the generated code is never executed under a different
-      // Isolate, as that would allow access to external objects from different
-      // Isolates. It also would break if the code is serialized/deserialized at
-      // some point.
-      V<WordPtr> table_address =
-          IsSharedExternalPointerType(tag)
-              ? __
-                LoadOffHeap(
-                    __ ExternalConstant(
-                        ExternalReference::
-                            shared_external_pointer_table_address_address(
-                                isolate_)),
-                    MemoryRepresentation::UintPtr())
-              : __ ExternalConstant(
-                    ExternalReference::external_pointer_table_address(
-                        isolate_));
-      table = __ LoadOffHeap(table_address,
-                             Internals::kExternalPointerTableBasePointerOffset,
-                             MemoryRepresentation::UintPtr());
+    if (buffer_tag != kExternalBufferNullTag) {
+      DCHECK_EQ(tag, kExternalPointerNullTag);
+      table = IsSharedExternalBufferType(buffer_tag)
+                  ? GetSharedTableAddress(false)
+                  : GetTableAddress(false);
+      index = __ ShiftRightLogical(handle, kExternalBufferHandleShift,
+                                   WordRepresentation::Word32());
+      V<Word64> table_offset = __ ChangeUint32ToUint64(
+          __ Word32ShiftLeft(index, kExternalBufferTableEntrySizeLog2));
+      pointer = __ Load(table, table_offset, LoadOp::Kind::RawAligned(),
+                        MemoryRepresentation::UintPtr());
+      pointer = __ Word64BitwiseAnd(pointer, __ Word64Constant(~buffer_tag));
     } else {
-#if V8_ENABLE_WEBASSEMBLY
-      V<WordPtr> isolate_root = __ LoadRootRegister();
-      if (IsSharedExternalPointerType(tag)) {
-        V<WordPtr> table_address =
-            __ Load(isolate_root, LoadOp::Kind::RawAligned(),
-                    MemoryRepresentation::UintPtr(),
-                    IsolateData::shared_external_pointer_table_offset());
-        table = __ Load(table_address, LoadOp::Kind::RawAligned(),
-                        MemoryRepresentation::UintPtr(),
-                        Internals::kExternalPointerTableBasePointerOffset);
-      } else {
-        table = __ Load(isolate_root, LoadOp::Kind::RawAligned(),
-                        MemoryRepresentation::UintPtr(),
-                        IsolateData::external_pointer_table_offset() +
-                            Internals::kExternalPointerTableBasePointerOffset);
-      }
-#else
-      UNREACHABLE();
-#endif
+      DCHECK_NE(tag, kExternalPointerNullTag);
+      table = IsSharedExternalPointerType(tag) ? GetSharedTableAddress(true)
+                                               : GetTableAddress(true);
+      index = __ ShiftRightLogical(handle, kExternalPointerIndexShift,
+                                   WordRepresentation::Word32());
+      pointer = __ LoadOffHeap(table, __ ChangeUint32ToUint64(index), 0,
+                               MemoryRepresentation::UintPtr());
+      pointer = __ Word64BitwiseAnd(pointer, __ Word64Constant(~tag));
     }
-
-    OpIndex index = __ ShiftRightLogical(handle, kExternalPointerIndexShift,
-                                         WordRepresentation::Word32());
-    OpIndex pointer = __ LoadOffHeap(table, __ ChangeUint32ToUint64(index), 0,
-                                     MemoryRepresentation::UintPtr());
-    pointer = __ Word64BitwiseAnd(pointer, __ Word64Constant(~tag));
     return pointer;
 #else   // V8_ENABLE_SANDBOX
     UNREACHABLE();
 #endif  // V8_ENABLE_SANDBOX
   }
+
+#ifdef V8_ENABLE_SANDBOX
+  OpIndex REDUCE(DecodeExternalBufferSize)(OpIndex handle,
+                                           ExternalBufferTag tag) {
+    // Decode loaded external buffer.
+    V<WordPtr> table = IsSharedExternalBufferType(tag)
+                           ? GetSharedTableAddress(false)
+                           : GetTableAddress(false);
+    OpIndex index = __ ShiftRightLogical(handle, kExternalBufferHandleShift,
+                                         WordRepresentation::Word32());
+    V<Word64> table_offset = __ ChangeUint32ToUint64(__ Word32Add(
+        __ Word32ShiftLeft(index, kExternalBufferTableEntrySizeLog2),
+        __ Word32Constant(kExternalBufferTableEntrySize / 2)));
+    OpIndex pointer = __ Load(table, table_offset, LoadOp::Kind::RawAligned(),
+                              MemoryRepresentation::UintPtr());
+    return pointer;
+  }
+#endif  // V8_ENABLE_SANDBOX
 
  private:
   base::Optional<MemoryAnalyzer> analyzer_;
@@ -492,6 +482,121 @@ class MemoryOptimizationReducer : public Next {
 #endif  // V8_ENABLE_WEBASSEMBLY
     }
     return limit_address;
+  }
+
+  OpIndex GetSharedTableAddress(bool for_pointer_table) {
+#ifdef V8_ENABLE_SANDBOX
+    OpIndex table;
+    if (isolate_ != nullptr) {
+      // Here we access the external pointer table or external buffer table
+      // through an ExternalReference. Alternatively, we could also hardcode the
+      // address of the table since they are never reallocated. However, in that
+      // case we must be able to guarantee that the generated code is never
+      // executed under a different Isolate, as that would allow access to
+      // external objects from different Isolates. It also would break if the
+      // code is serialized/deserialized at some point.
+      V<WordPtr> table_address =
+          for_pointer_table
+              ? __
+                LoadOffHeap(
+                    __ ExternalConstant(
+                        ExternalReference::
+                            shared_external_pointer_table_address_address(
+                                isolate_)),
+                    MemoryRepresentation::UintPtr())
+              : __ LoadOffHeap(
+                    __ ExternalConstant(
+                        ExternalReference::
+                            shared_external_buffer_table_address_address(
+                                isolate_)),
+                    MemoryRepresentation::UintPtr());
+      if (for_pointer_table) {
+        table = __ LoadOffHeap(
+            table_address, Internals::kExternalPointerTableBasePointerOffset,
+            MemoryRepresentation::UintPtr());
+      } else {
+        table = __ LoadOffHeap(table_address,
+                               Internals::kExternalBufferTableBasePointerOffset,
+                               MemoryRepresentation::UintPtr());
+      }
+    } else {
+#if V8_ENABLE_WEBASSEMBLY
+      V<WordPtr> isolate_root = __ LoadRootRegister();
+      if (for_pointer_table) {
+        V<WordPtr> table_address =
+            __ Load(isolate_root, LoadOp::Kind::RawAligned(),
+                    MemoryRepresentation::UintPtr(),
+                    IsolateData::shared_external_pointer_table_offset());
+        table = __ Load(table_address, LoadOp::Kind::RawAligned(),
+                        MemoryRepresentation::UintPtr(),
+                        Internals::kExternalPointerTableBasePointerOffset);
+      } else {
+        V<WordPtr> table_address =
+            __ Load(isolate_root, LoadOp::Kind::RawAligned(),
+                    MemoryRepresentation::UintPtr(),
+                    IsolateData::shared_external_buffer_table_offset());
+        table = __ Load(table_address, LoadOp::Kind::RawAligned(),
+                        MemoryRepresentation::UintPtr(),
+                        Internals::kExternalBufferTableBasePointerOffset);
+      }
+#else
+      UNREACHABLE();
+#endif
+    }
+    return table;
+#else
+    UNREACHABLE();
+#endif
+  }
+
+  OpIndex GetTableAddress(bool for_pointer_table) {
+#ifdef V8_ENABLE_SANDBOX
+    OpIndex table;
+    if (isolate_ != nullptr) {
+      // Here we access the external pointer table or external buffer table
+      // through an ExternalReference. Alternatively, we could also hardcode the
+      // address of the tables since they are never reallocated. However, in
+      // that case we must be able to guarantee that the generated code is never
+      // executed under a different Isolate, as that would allow access to
+      // external objects from different Isolates. It also would break if the
+      // code is serialized/deserialized at some point.
+      V<WordPtr> table_address =
+          for_pointer_table
+              ? __ ExternalConstant(
+                    ExternalReference::external_pointer_table_address(isolate_))
+              : __ ExternalConstant(
+                    ExternalReference::external_buffer_table_address(isolate_));
+      if (for_pointer_table) {
+        table = __ LoadOffHeap(
+            table_address, Internals::kExternalPointerTableBasePointerOffset,
+            MemoryRepresentation::UintPtr());
+      } else {
+        table = __ LoadOffHeap(table_address,
+                               Internals::kExternalBufferTableBasePointerOffset,
+                               MemoryRepresentation::UintPtr());
+      }
+    } else {
+#if V8_ENABLE_WEBASSEMBLY
+      V<WordPtr> isolate_root = __ LoadRootRegister();
+      if (for_pointer_table) {
+        table = __ Load(isolate_root, LoadOp::Kind::RawAligned(),
+                        MemoryRepresentation::UintPtr(),
+                        IsolateData::external_pointer_table_offset() +
+                            Internals::kExternalPointerTableBasePointerOffset);
+      } else {
+        table = __ Load(isolate_root, LoadOp::Kind::RawAligned(),
+                        MemoryRepresentation::UintPtr(),
+                        IsolateData::external_buffer_table_offset() +
+                            Internals::kExternalBufferTableBasePointerOffset);
+      }
+#else
+      UNREACHABLE();
+#endif
+    }
+    return table;
+#else
+    UNREACHABLE();
+#endif
   }
 };
 

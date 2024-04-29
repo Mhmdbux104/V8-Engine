@@ -17,6 +17,7 @@
 #include "src/objects/smi-inl.h"
 #include "src/objects/string-table-inl.h"
 #include "src/objects/string.h"
+#include "src/sandbox/external-buffer-inl.h"
 #include "src/sandbox/external-pointer-inl.h"
 #include "src/sandbox/external-pointer.h"
 #include "src/strings/string-hasher-inl.h"
@@ -1187,13 +1188,28 @@ bool ExternalString::is_uncached() const {
 void ExternalString::InitExternalPointerFields(Isolate* isolate) {
   resource_.Init(address(), isolate, kNullAddress);
   if (is_uncached()) return;
+#ifdef V8_ENABLE_SANDBOX
+  resource_data_.Init();
+#else
   resource_data_.Init(address(), isolate, kNullAddress);
+#endif
 }
 
 void ExternalString::VisitExternalPointers(ObjectVisitor* visitor) {
   visitor->VisitExternalPointer(this, ExternalPointerSlot(&resource_));
   if (is_uncached()) return;
+#ifndef V8_ENABLE_SANDBOX
   visitor->VisitExternalPointer(this, ExternalPointerSlot(&resource_data_));
+#endif
+}
+
+void ExternalString::VisitExternalBuffers(ObjectVisitor* visitor) {
+  if (is_uncached()) return;
+#ifdef V8_ENABLE_SANDBOX
+  visitor->VisitExternalBuffer(this, ExternalBufferSlot(&resource_data_));
+#else
+  UNREACHABLE();
+#endif
 }
 
 Address ExternalString::resource_as_address() const {
@@ -1216,8 +1232,6 @@ uint32_t ExternalString::GetResourceRefForDeserialization() {
 
 void ExternalString::SetResourceRefForSerialization(uint32_t ref) {
   resource_.store_encoded(static_cast<ExternalPointer_t>(ref));
-  if (is_uncached()) return;
-  resource_data_.store_encoded(kNullExternalPointer);
 }
 
 void ExternalString::DisposeResource(Isolate* isolate) {
@@ -1245,8 +1259,14 @@ void ExternalOneByteString::update_data_cache(Isolate* isolate) {
   if (is_uncached()) {
     if (resource()->IsCacheable()) mutable_resource()->UpdateDataCache();
   } else {
+#ifdef V8_ENABLE_SANDBOX
+    resource_data_.Init(
+        address(), isolate,
+        {reinterpret_cast<Address>(resource()->data()), resource()->length()});
+#else
     resource_data_.store(isolate,
                          reinterpret_cast<Address>(resource()->data()));
+#endif
   }
 }
 
@@ -1308,8 +1328,14 @@ void ExternalTwoByteString::update_data_cache(Isolate* isolate) {
   if (is_uncached()) {
     if (resource()->IsCacheable()) mutable_resource()->UpdateDataCache();
   } else {
+#ifdef V8_ENABLE_SANDBOX
+    resource_data_.Init(
+        address(), isolate,
+        {reinterpret_cast<Address>(resource()->data()), resource()->length()});
+#else
     resource_data_.store(isolate,
                          reinterpret_cast<Address>(resource()->data()));
+#endif
   }
 }
 
