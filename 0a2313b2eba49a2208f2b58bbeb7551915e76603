@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e231b8_f700f963",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8785,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-04-29T08:55:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df331a32_2e809961",
+      "range": {
+        "startLine": 8785,
+        "startChar": 32,
+        "endLine": 8785,
+        "endChar": 74
+      },
+      "revId": "0a2313b2eba49a2208f2b58bbeb7551915e76603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2857c4c0_f6e4c199",
@@ -77,6 +101,30 @@
       "writtenOn": "2024-04-26T12:48:42Z",
       "side": 1,
       "message": "nit: I\u0027d just drop this. The Smi is used as the \"uninitialized\" sentinel. (Same in 1485.)",
+      "range": {
+        "startLine": 1480,
+        "startChar": 39,
+        "endLine": 1480,
+        "endChar": 47
+      },
+      "revId": "0a2313b2eba49a2208f2b58bbeb7551915e76603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0119a4ac_b47a2643",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-04-29T08:55:44Z",
+      "side": 1,
+      "message": "Good point, removed.",
+      "parentUuid": "2857c4c0_f6e4c199",
       "range": {
         "startLine": 1480,
         "startChar": 39,
@@ -110,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ea6f11_5d564796",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-04-29T08:55:44Z",
+      "side": 1,
+      "message": "Right, I changed that in `wasm.tq` (removed the write) and updated the DCHECK and table in the comment.",
+      "parentUuid": "e75d7ef0_171c403d",
+      "range": {
+        "startLine": 1483,
+        "startChar": 57,
+        "endLine": 1483,
+        "endChar": 74
+      },
+      "revId": "0a2313b2eba49a2208f2b58bbeb7551915e76603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f1ac878_e0ff8993",
@@ -133,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "894a8ded_dbda51fc",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-04-29T08:55:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f1ac878_e0ff8993",
+      "range": {
+        "startLine": 1485,
+        "startChar": 63,
+        "endLine": 1485,
+        "endChar": 71
+      },
+      "revId": "0a2313b2eba49a2208f2b58bbeb7551915e76603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a7d717b_ebc6f13d",
@@ -146,6 +242,30 @@
       "writtenOn": "2024-04-26T12:48:42Z",
       "side": 1,
       "message": "nit: shorter: `exportFunc()` (which will reuse the name provided to `addFunction(name, sig)`).",
+      "range": {
+        "startLine": 23,
+        "startChar": 52,
+        "endLine": 23,
+        "endChar": 68
+      },
+      "revId": "0a2313b2eba49a2208f2b58bbeb7551915e76603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6934f40_faf771e9",
+        "filename": "test/message/wasm-speculative-inlining.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-04-29T08:55:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a7d717b_ebc6f13d",
       "range": {
         "startLine": 23,
         "startChar": 52,
