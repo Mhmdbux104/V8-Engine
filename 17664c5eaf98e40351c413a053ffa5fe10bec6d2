@@ -86,6 +86,24 @@
       "parentUuid": "d669f169_64285748",
       "revId": "17664c5eaf98e40351c413a053ffa5fe10bec6d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aea2fb5_f4f1fcdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-04-29T21:22:05Z",
+      "side": 1,
+      "message": "Noted, I will PR (backport?) against the v8/node repo the next time. Thanks for the explanation!",
+      "parentUuid": "820dbd00_b23afce6",
+      "revId": "17664c5eaf98e40351c413a053ffa5fe10bec6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
