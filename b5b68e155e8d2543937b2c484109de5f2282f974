@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1bf2b6c_1c422419",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2360,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-29T22:34:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "89cd6be9_31298955",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd6711da_1e21215e",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-04-26T17:38:42Z",
       "side": 1,
       "message": "This is unused now.",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67714568_96214063",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 2436,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-29T22:34:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fd6711da_1e21215e",
       "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eba8c7f_ed3df9c6",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-29T22:34:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "40c25506_28dbed7c",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46a07773_036a63ca",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-04-26T17:38:42Z",
       "side": 1,
       "message": "How can this happen? If we\u0027re in this function then the function must have been installed, right?\n\nIf this really can happen, we should at the least add a test for it. But I\u0027d rather not have this code at all.",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4c6c04_eb16dc2d",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2382,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-29T22:34:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "46a07773_036a63ca",
       "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f076b2_b88cab62",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2418,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-29T22:34:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b28ae982_26d0325d",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0407078d_fe08fc65",
@@ -116,6 +206,24 @@
       "writtenOn": "2024-04-26T17:38:42Z",
       "side": 1,
       "message": "I don\u0027t think it\u0027s possible for this to be non-zero at this point. I also don\u0027t like the inconsistency that this bit guards type reflection installation in InstallConditionalFeatures but not here.\n\nCan you instead make it a CHECK inside this if statement?",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5525b0_6c9e511d",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3469,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-29T22:34:46Z",
+      "side": 1,
+      "message": "In fact, installConditionalFeatures can be and is called multiple times; especially in various test scenarios.",
+      "parentUuid": "0407078d_fe08fc65",
       "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16291f7_14784f1d",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3506,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-29T22:34:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "529d4873_8d616073",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7a6e102_4bf5a5f1",
@@ -150,6 +276,24 @@
       "writtenOn": "2024-04-26T17:38:42Z",
       "side": 1,
       "message": "Nit: Please add curly braces (per style guide) around the body of this `if`.",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed653f9_4f485120",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3509,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-29T22:34:46Z",
+      "side": 1,
+      "message": "This commit passed the git cl format test ...",
+      "parentUuid": "d7a6e102_4bf5a5f1",
       "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +315,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf4ad8c_d0746170",
+        "filename": "test/mjsunit/regress/wasm/regress-336358915-a.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-29T22:34:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fdbee1bb_7411f73f",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7344bb16_9b6979ab",
@@ -184,6 +346,24 @@
       "writtenOn": "2024-04-26T17:38:42Z",
       "side": 1,
       "message": "Again, remove this block.\n\nIf something is auto-adding it, please look into that, as it keeps showing up with every new patchset.",
+      "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "984c6d37_340e390e",
+        "filename": "test/mjsunit/regress/wasm/regress-336358915.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-29T22:34:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7344bb16_9b6979ab",
       "revId": "b5b68e155e8d2543937b2c484109de5f2282f974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
