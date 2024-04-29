@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "016d02b8_cd19180d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-04-29T16:48:30Z",
+      "side": 1,
+      "message": "hmm, prior to rebasing, having the sparkplug dependency for that source file worked. gn is a bit weird, so going to leave it as-is for now until I can get some suggestions. I\u0027m a bit surprised that test/cctest/BUILD.gn doesn\u0027t have all of the same context from the root BUILD.gn",
+      "revId": "2dc1c0c5cbfd1876624d9e1cf7b5663d47ab70c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
