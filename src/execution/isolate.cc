@@ -3379,6 +3379,15 @@ bool Isolate::IsWasmJSPIEnabled(Handle<NativeContext> context) {
 #endif
 }
 
+bool Isolate::IsWasmJSPIInstalled(Handle<NativeContext> context) {
+#ifdef V8_ENABLE_WEBASSEMBLY
+  return IsWasmJSPIEnabled(context) &&
+         context->is_wasm_jspi_installed() != Smi::zero();
+#else
+  return false;
+#endif
+}
+
 bool Isolate::IsWasmInliningEnabled(Handle<NativeContext> context) {
   // If Wasm GC is explicitly enabled via a callback, also enable inlining.
 #ifdef V8_ENABLE_WEBASSEMBLY

@@ -810,7 +810,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   bool IsWasmStringRefEnabled(Handle<NativeContext> context);
   bool IsWasmInliningEnabled(Handle<NativeContext> context);
   bool IsWasmImportedStringsEnabled(Handle<NativeContext> context);
-  bool IsWasmJSPIEnabled(Handle<NativeContext> context);
+  bool IsWasmJSPIEnabled(
+      Handle<NativeContext> context);  // Has the JSPI flag been turned on
+  bool IsWasmJSPIInstalled(
+      Handle<NativeContext>
+          context);  // Have all the features been properly installed
   bool IsCompileHintsMagicEnabled(Handle<NativeContext> context);
 
   THREAD_LOCAL_TOP_ADDRESS(Tagged<Context>, pending_handler_context)
