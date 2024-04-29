@@ -1890,6 +1890,12 @@ void CallableTask::BriefPrintDetails(std::ostream& os) {
   os << " callable=" << Brief(callable());
 }
 
+namespace {
+
+class BasicObjectVisitor : public HeapVisitor<void, ObjectVisitor> {};
+
+}  // namespace
+
 void HeapObject::Iterate(PtrComprCageBase cage_base, ObjectVisitor* v) {
   IterateFast<ObjectVisitor>(cage_base, v);
 }
