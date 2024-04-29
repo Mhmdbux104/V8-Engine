@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e140c9_50297217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-29T14:32:29Z",
+      "side": 1,
+      "message": "lgtm\n\nPlease wait for saelo@ as well",
+      "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f24c9eb3_6f9fd075",
@@ -31,6 +48,24 @@
       "writtenOn": "2024-04-29T14:28:27Z",
       "side": 1,
       "message": "Realized that this needs to run in the +pointer-compression, -sandbox configuration; see https://issues.chromium.org/issues/337580006 and https://issues.chromium.org/issues/42204569.  Will update.",
+      "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2109eda_b231dc62",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-04-29T14:32:29Z",
+      "side": 1,
+      "message": "I think `CppHeapPointerTable` is now similarly configured in that it is always used with pointer compression, independent of +/-sandbox.",
+      "parentUuid": "f24c9eb3_6f9fd075",
       "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
