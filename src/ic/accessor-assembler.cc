@@ -378,7 +378,7 @@ void AccessorAssembler::HandleLoadICHandlerCase(
               // LoadSuperIC case: the receiver might be anything.
               : ConvertReceiverMode::kAny;
       exit_point->Return(
-          CallFunction(p->context(), getter, mode, p->receiver()));
+          Call(p->context(), TNode<Object>(getter), mode, p->receiver()));
     }
   }
 
@@ -1555,8 +1555,8 @@ void AccessorAssembler::HandleStoreICHandlerCase(
       // As long as this code path is not used for StoreSuperIC the receiver
       // is known to be neither undefined nor null.
       ConvertReceiverMode mode = ConvertReceiverMode::kNotNullOrUndefined;
-      Return(
-          CallFunction(p->context(), setter, mode, p->receiver(), p->value()));
+      Return(Call(p->context(), TNode<Object>(setter), mode, p->receiver(),
+                  p->value()));
     }
     BIND(&store_transition);
     {
@@ -2045,8 +2045,8 @@ void AccessorAssembler::HandleStoreICProtoHandler(
       // As long as this code path is not used for StoreSuperIC the receiver
       // is known to be neither undefined nor null.
       ConvertReceiverMode mode = ConvertReceiverMode::kNotNullOrUndefined;
-      Return(
-          CallFunction(p->context(), setter, mode, p->receiver(), p->value()));
+      Return(Call(p->context(), TNode<Object>(setter), mode, p->receiver(),
+                  p->value()));
     }
 
     BIND(&if_native_data_property);
