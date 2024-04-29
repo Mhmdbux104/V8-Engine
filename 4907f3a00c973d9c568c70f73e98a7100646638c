@@ -16,6 +16,98 @@
       "message": "I did not end up merging the jspi installed flag into the jspi enabled function. Primarily because some tests broke when I tried that.",
       "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a419cc7_64c76d7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-29T23:03:06Z",
+      "side": 1,
+      "message": "Which tests? Why did they fail?\n\nAt the moment this CL is in such a state that `WasmFeatures::FromContext()` effectively gives the wrong answer for JSPI, and that seems like it\u0027d make it very easy to create more bugs down the line if, say, the compiler code starts depending on that bit.",
+      "parentUuid": "16bc44d5_b9480c7f",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8258925d_50f0593a",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-29T23:03:06Z",
+      "side": 1,
+      "message": "Please add comments here to explain what these `IsWasmJSPIEnabled` and `IsWasmJSPIInstalled` methods do/which to use where.",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4806655f_52d9cf26",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-29T23:03:06Z",
+      "side": 1,
+      "message": "I agree that this has to be true here (almost tautologically, since this function itself being called implies that it was attached to the `WebAssembly.Suspending` JS property), but is there a particular reason you\u0027re adding a CHECK here?",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea653a2c_44f5e11b",
+        "filename": "test/mjsunit/regress/wasm/regress-336358915-a.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-29T23:03:06Z",
+      "side": 1,
+      "message": "You can drop this Flags line, `--no-wasm-staging` is the default.",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec9a190_c38371de",
+        "filename": "test/mjsunit/regress/wasm/regress-336358915.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-29T23:03:06Z",
+      "side": 1,
+      "message": "Please drop the `--fuzzing` flag as it\u0027s not needed.\n\nAnd rather than `--wasm-staging`, please pass `--experimental-wasm-type-reflection`, which is the specific feature needed here. This makes it easier to see what this test is actually testing.",
+      "range": {
+        "startLine": 4,
+        "startChar": 10,
+        "endLine": 4,
+        "endChar": 34
+      },
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
