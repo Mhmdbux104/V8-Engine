@@ -68,6 +68,24 @@
       "message": "Hi Patrick, can you update v8/node to include the commit in https://github.com/nodejs/node/pull/52638 for the integration CI in this CL to pass? Thanks",
       "revId": "17664c5eaf98e40351c413a053ffa5fe10bec6d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "820dbd00_b23afce6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-04-29T11:25:24Z",
+      "side": 1,
+      "message": "Hi Joyee!\nUpdated now, since this was a small change. However we just updated node-ci with the latest upstream version 5 days ago.\nIn the future it would be nice if we can avoid pulling in single patches from upstream. If there is something really urgent, you can also create pull requests for https://github.com/v8/node/ (for the correct/latest branch) yourself. Then we would only need to update the DEPS on node-ci.",
+      "parentUuid": "d669f169_64285748",
+      "revId": "17664c5eaf98e40351c413a053ffa5fe10bec6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
