@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c2edfa5_f3ed9ad1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-29T23:25:03Z",
+      "side": 1,
+      "message": "There are unit tests around enabling features; these don\u0027t involve installing and failed with the merging of functions.\n\nI don\u0027t know how to answer the FromContext question.",
+      "parentUuid": "5a419cc7_64c76d7b",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8258925d_50f0593a",
         "filename": "src/execution/isolate.h",
         "patchSetId": 12
@@ -49,6 +67,24 @@
       "writtenOn": "2024-04-29T23:03:06Z",
       "side": 1,
       "message": "Please add comments here to explain what these `IsWasmJSPIEnabled` and `IsWasmJSPIInstalled` methods do/which to use where.",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b122d2d_e15f5c0e",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-29T23:25:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8258925d_50f0593a",
       "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -72,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61fc9ce6_aefb1263",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-29T23:25:03Z",
+      "side": 1,
+      "message": "As opposed to?",
+      "parentUuid": "4806655f_52d9cf26",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea653a2c_44f5e11b",
         "filename": "test/mjsunit/regress/wasm/regress-336358915-a.js",
         "patchSetId": 12
@@ -83,6 +137,24 @@
       "writtenOn": "2024-04-29T23:03:06Z",
       "side": 1,
       "message": "You can drop this Flags line, `--no-wasm-staging` is the default.",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11fef929_1585d8f2",
+        "filename": "test/mjsunit/regress/wasm/regress-336358915-a.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-29T23:25:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ea653a2c_44f5e11b",
       "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +172,30 @@
       "writtenOn": "2024-04-29T23:03:06Z",
       "side": 1,
       "message": "Please drop the `--fuzzing` flag as it\u0027s not needed.\n\nAnd rather than `--wasm-staging`, please pass `--experimental-wasm-type-reflection`, which is the specific feature needed here. This makes it easier to see what this test is actually testing.",
+      "range": {
+        "startLine": 4,
+        "startChar": 10,
+        "endLine": 4,
+        "endChar": 34
+      },
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f804115_d22b25d0",
+        "filename": "test/mjsunit/regress/wasm/regress-336358915.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-29T23:25:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cec9a190_c38371de",
       "range": {
         "startLine": 4,
         "startChar": 10,
