@@ -596,6 +596,11 @@ CompileTimeImports ArgumentToCompileOptions(
 }
 }  // namespace
 
+void WasmCodeFlushImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  std::cout << "WasmCodeFlushImpl ran" << std::endl;
+  internal::wasm::GetWasmEngine()->FlushCode();
+}
+
 // WebAssembly.compile(bytes, options) -> Promise
 void WebAssemblyCompileImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   DCHECK(i::ValidateCallbackInfo(info));
@@ -3242,6 +3247,7 @@ void WasmJs::PrepareForSnapshot(Isolate* isolate) {
     JSObject::AddProperty(isolate, webassembly, f->to_string_tag_symbol(),
                           WebAssembly_string, ro_attributes);
     InstallFunc(isolate, webassembly, "compile", wasm::WebAssemblyCompile, 1);
+    InstallFunc(isolate, webassembly, "flush", wasm::WasmCodeFlush, 1);
     InstallFunc(isolate, webassembly, "validate", wasm::WebAssemblyValidate, 1);
     InstallFunc(isolate, webassembly, "instantiate",
                 wasm::WebAssemblyInstantiate, 1);
