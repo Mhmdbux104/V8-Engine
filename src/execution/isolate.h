@@ -801,7 +801,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   void InstallConditionalFeatures(Handle<NativeContext> context);
 
-#if V8_ENABLE_WEBASSEMBLY
+#ifdef V8_ENABLE_WEBASSEMBLY
   void WasmInitJSPIFeature();
 #endif
 
