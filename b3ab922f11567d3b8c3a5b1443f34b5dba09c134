@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d6f106_29df57e0",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-29T15:00:02Z",
+      "side": 1,
+      "message": "This is reference to the adr instruction.",
+      "parentUuid": "897e0a16_b361c2e5",
+      "range": {
+        "startLine": 521,
+        "startChar": 35,
+        "endLine": 521,
+        "endChar": 38
+      },
+      "revId": "b3ab922f11567d3b8c3a5b1443f34b5dba09c134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac12c5a3_699ee5a6",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa24a01_c2b5f9c7",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4744,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-29T15:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac12c5a3_699ee5a6",
+      "range": {
+        "startLine": 4742,
+        "startChar": 0,
+        "endLine": 4744,
+        "endChar": 6
+      },
+      "revId": "b3ab922f11567d3b8c3a5b1443f34b5dba09c134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b08679c0_0462c91a",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-04-29T14:38:44Z",
       "side": 1,
       "message": "leftover?",
+      "range": {
+        "startLine": 4778,
+        "startChar": 6,
+        "endLine": 4778,
+        "endChar": 66
+      },
+      "revId": "b3ab922f11567d3b8c3a5b1443f34b5dba09c134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44607ced_85a5fba9",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4778,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-04-29T15:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b08679c0_0462c91a",
       "range": {
         "startLine": 4778,
         "startChar": 6,
