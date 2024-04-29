@@ -79,6 +79,10 @@ declare_args() {
     v8_enable_lite_mode = ios_deployment_target != "17.4"
   }
 
+  # Enable Sparkplug
+  # Sets -DV8_ENABLE_SPARKPLUG.
+  v8_enable_sparkplug = ""
+
   # Enable the Turbofan compiler.
   # Sets -dV8_ENABLE_TURBOFAN.
   v8_enable_turbofan = ""

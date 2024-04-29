@@ -406,10 +406,6 @@ declare_args() {
   # optimizations.
   v8_jitless = v8_enable_lite_mode
 
-  # Enable Sparkplug
-  # Sets -DV8_ENABLE_SPARKPLUG.
-  v8_enable_sparkplug = ""
-
   # Enable Maglev's graph printer.
   # Sets -DV8_ENABLE_MAGLEV_GRAPH_PRINTER.
   v8_enable_maglev_graph_printer = !build_with_chromium
