@@ -3306,6 +3306,12 @@ void Isolate::SetAbortOnUncaughtExceptionCallback(
 }
 
 void Isolate::InstallConditionalFeatures(Handle<NativeContext> context) {
+#ifdef V8_ENABLE_WEBASSEMBLY
+  if (IsWasmJSPIEnabled(context)) {
+    WasmInitJSPIFeature();
+  }
+#endif
+
   Handle<JSGlobalObject> global = handle(context->global_object(), this);
   // If some fuzzer decided to make the global object non-extensible, then
   // we can't install any features (and would CHECK-fail if we tried).
