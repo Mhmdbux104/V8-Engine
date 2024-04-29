@@ -801,10 +801,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   void InstallConditionalFeatures(Handle<NativeContext> context);
 
-#if V8_ENABLE_WEBASSEMBLY
-  void WasmInitJSPIFeature();
-#endif
-
   bool IsSharedArrayBufferConstructorEnabled(Handle<NativeContext> context);
 
   bool IsWasmStringRefEnabled(Handle<NativeContext> context);
@@ -2343,6 +2339,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   void AddCrashKeysForIsolateAndHeapPointers();
 
 #if V8_ENABLE_WEBASSEMBLY
+  void WasmInitJSPIFeature();
   bool IsOnCentralStack(Address addr);
 #else
   bool IsOnCentralStack(Address addr) { return true; }

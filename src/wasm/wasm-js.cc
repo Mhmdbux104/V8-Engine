@@ -3111,6 +3111,14 @@ Handle<JSFunction> CreateFunc(
   return function;
 }
 
+Handle<JSFunction> CreateConstructorFunc(Isolate* isolate, Handle<String> name,
+                                         FunctionCallback func) {
+  Handle<JSFunction> function =
+      CreateFunc(isolate, name, func, true, SideEffectType::kHasNoSideEffect);
+  function->shared()->set_length(1);
+  return function;
+}
+
 Handle<JSFunction> InstallFunc(
     Isolate* isolate, Handle<JSObject> object, const char* str,
     FunctionCallback func, int length, bool has_prototype = false,
@@ -3395,6 +3403,25 @@ void WasmJs::PrepareForSnapshot(Isolate* isolate) {
     JSObject::AddProperty(isolate, webassembly, f->RuntimeError_string(),
                           runtime_error, DONT_ENUM);
   }
+
+  // Set up Suspender/Suspending so that they're always available from the
+  // native context, but don't attach them to the WebAssembly object.
+  {
+    Handle<String> suspender_string = v8_str(isolate, "Suspender");
+    Handle<JSFunction> suspender_constructor =
+        CreateConstructorFunc(isolate, suspender_string, WebAssemblySuspender);
+    SetupConstructor(isolate, suspender_constructor, WASM_SUSPENDER_OBJECT_TYPE,
+                     WasmSuspenderObject::kHeaderSize, "WebAssembly.Suspender");
+    native_context->set_wasm_suspender_constructor(*suspender_constructor);
+
+    Handle<String> suspending_string = v8_str(isolate, "Suspending");
+    Handle<JSFunction> suspending_constructor = CreateConstructorFunc(
+        isolate, suspending_string, WebAssemblySuspendingImpl);
+    SetupConstructor(
+        isolate, suspending_constructor, WASM_SUSPENDING_OBJECT_TYPE,
+        WasmSuspendingObject::kHeaderSize, "WebAssembly.Suspending");
+    native_context->set_wasm_suspending_constructor(*suspending_constructor);
+  }
 }
 
 // static
@@ -3450,7 +3477,6 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
 
   // Create the Suspender object.
   if (enabled_features.has_jspi()) {
-    isolate->WasmInitJSPIFeature();
     InstallJSPromiseIntegration(isolate, native_context, webassembly);
   }
 }
@@ -3485,7 +3511,6 @@ void WasmJs::InstallConditionalFeatures(Isolate* isolate,
 
   // Install JSPI-related features.
   if (isolate->IsWasmJSPIEnabled(context)) {
-    isolate->WasmInitJSPIFeature();
     InstallJSPromiseIntegration(isolate, context, webassembly);
     InstallTypeReflection(isolate, context, webassembly);
   }
@@ -3510,17 +3535,12 @@ void WasmJs::InstallJSPromiseIntegration(Isolate* isolate,
            .FromMaybe(true)) {
     return;
   }
-  Handle<JSFunction> suspender_constructor = InstallConstructorFunc(
-      isolate, webassembly, "Suspender", WebAssemblySuspender);
-  context->set_wasm_suspender_constructor(*suspender_constructor);
-  SetupConstructor(isolate, suspender_constructor, WASM_SUSPENDER_OBJECT_TYPE,
-                   WasmSuspenderObject::kHeaderSize, "WebAssembly.Suspender");
-  Handle<JSFunction> suspending_constructor = InstallConstructorFunc(
-      isolate, webassembly, "Suspending", WebAssemblySuspendingImpl);
-  context->set_wasm_suspending_constructor(*suspending_constructor);
-  SetupConstructor(
-      isolate, suspending_constructor, WASM_SUSPENDING_OBJECT_TYPE,
-      WasmSuspendingObject::kHeaderSize, "WebAssembly.Suspending");
+  JSObject::AddProperty(isolate, webassembly, suspender_string,
+                        handle(context->wasm_suspender_constructor(), isolate),
+                        DONT_ENUM);
+  JSObject::AddProperty(isolate, webassembly, suspending_string,
+                        handle(context->wasm_suspending_constructor(), isolate),
+                        DONT_ENUM);
   InstallFunc(isolate, webassembly, "promising", WebAssemblyPromising, 1);
 }
 

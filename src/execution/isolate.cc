@@ -3329,6 +3329,12 @@ void Isolate::InstallConditionalFeatures(Handle<NativeContext> context) {
   if (!allow_compile_hints_magic_) {
     allow_compile_hints_magic_ = IsCompileHintsMagicEnabled(context);
   }
+
+#ifdef V8_ENABLE_WEBASSEMBLY
+  if (IsWasmJSPIEnabled(context)) {
+    WasmInitJSPIFeature();
+  }
+#endif
 }
 
 bool Isolate::IsSharedArrayBufferConstructorEnabled(
