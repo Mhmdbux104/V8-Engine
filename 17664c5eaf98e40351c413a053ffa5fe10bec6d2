@@ -51,6 +51,23 @@
       "message": "Thanks, this lg once the integration build is green.",
       "revId": "17664c5eaf98e40351c413a053ffa5fe10bec6d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d669f169_64285748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-04-29T10:33:42Z",
+      "side": 1,
+      "message": "Hi Patrick, can you update v8/node to include the commit in https://github.com/nodejs/node/pull/52638 for the integration CI in this CL to pass? Thanks",
+      "revId": "17664c5eaf98e40351c413a053ffa5fe10bec6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
