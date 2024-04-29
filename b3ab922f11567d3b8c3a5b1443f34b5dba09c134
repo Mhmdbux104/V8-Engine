@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d0d16f_b38e57dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-29T14:38:44Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "b3ab922f11567d3b8c3a5b1443f34b5dba09c134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "897e0a16_b361c2e5",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-29T14:38:44Z",
+      "side": 1,
+      "message": "?\nIf this is meant to be some abbreviation, please spell it out; but I think it\u0027s probably just stray characters that should be dropped entirely?",
+      "range": {
+        "startLine": 521,
+        "startChar": 35,
+        "endLine": 521,
+        "endChar": 38
+      },
+      "revId": "b3ab922f11567d3b8c3a5b1443f34b5dba09c134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac12c5a3_699ee5a6",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4744,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-29T14:38:44Z",
+      "side": 1,
+      "message": "This looks unused (shadowed by the definition in line 4767).",
+      "range": {
+        "startLine": 4742,
+        "startChar": 0,
+        "endLine": 4744,
+        "endChar": 6
+      },
+      "revId": "b3ab922f11567d3b8c3a5b1443f34b5dba09c134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08679c0_0462c91a",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4778,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-04-29T14:38:44Z",
+      "side": 1,
+      "message": "leftover?",
+      "range": {
+        "startLine": 4778,
+        "startChar": 6,
+        "endLine": 4778,
+        "endChar": 66
+      },
+      "revId": "b3ab922f11567d3b8c3a5b1443f34b5dba09c134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
