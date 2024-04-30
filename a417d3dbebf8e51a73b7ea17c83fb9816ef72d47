@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a5c2fd_47fc8cdb",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4232,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-04-30T07:50:02Z",
+      "side": 1,
+      "message": "Could you maybe quickly explain why you\u0027d want two separate traces here?",
+      "range": {
+        "startLine": 4227,
+        "startChar": 0,
+        "endLine": 4232,
+        "endChar": 77
+      },
+      "revId": "a417d3dbebf8e51a73b7ea17c83fb9816ef72d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa5cdf39_f13ee9d1",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4242,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-04-30T07:50:02Z",
+      "side": 1,
+      "message": "Could you lazily calculate the line-end info offline on the tooling side when accessing the script source?\nI\u0027d prefer keeping the logging overhead as minimal as possible to not alter execution too much.",
+      "range": {
+        "startLine": 4242,
+        "startChar": 0,
+        "endLine": 4242,
+        "endChar": 40
+      },
+      "revId": "a417d3dbebf8e51a73b7ea17c83fb9816ef72d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "060bf8d5_c9d219a4",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4269,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-04-30T07:50:02Z",
+      "side": 1,
+      "message": "Out of curiosity: what\u0027s the script hash used for in this case?",
+      "range": {
+        "startLine": 4265,
+        "startChar": 0,
+        "endLine": 4269,
+        "endChar": 31
+      },
+      "revId": "a417d3dbebf8e51a73b7ea17c83fb9816ef72d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91541348_1e051a95",
+        "filename": "src/tracing/trace-categories.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-04-30T07:50:02Z",
+      "side": 1,
+      "message": "what does \"rundown\" mean here?",
+      "range": {
+        "startLine": 36,
+        "startChar": 69,
+        "endLine": 36,
+        "endChar": 76
+      },
+      "revId": "a417d3dbebf8e51a73b7ea17c83fb9816ef72d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
