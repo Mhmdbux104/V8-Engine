@@ -7,6 +7,7 @@
 
 #include "src/compiler/heap-refs.h"
 #include "src/compiler/types.h"
+#include "src/objects/property-details.h"
 #include "src/zone/zone-containers.h"
 
 namespace v8 {
@@ -219,6 +220,8 @@ class PropertyAccessInfo final {
   OptionalNameRef name_;
 };
 
+enum class PropertyAttributesConstraint : uint8_t { kNone, kOnlyWEC };
+
 // Factory class for {ElementAccessInfo}s and {PropertyAccessInfo}s.
 class AccessInfoFactory final {
  public:
@@ -230,8 +233,9 @@ class AccessInfoFactory final {
       ElementAccessFeedback const& feedback,
       ZoneVector<ElementAccessInfo>* access_infos) const;
 
-  PropertyAccessInfo ComputePropertyAccessInfo(MapRef map, NameRef name,
-                                               AccessMode access_mode) const;
+  PropertyAccessInfo ComputePropertyAccessInfo(
+      MapRef map, NameRef name, AccessMode access_mode,
+      PropertyAttributesConstraint attributes_constraint) const;
 
   PropertyAccessInfo ComputeDictionaryProtoAccessInfo(
       MapRef receiver_map, NameRef name, JSObjectRef holder,

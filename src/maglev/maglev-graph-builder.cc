@@ -26,6 +26,7 @@
 #include "src/compiler/js-heap-broker-inl.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/processed-feedback.h"
+#include "src/compiler/property-access-builder.h"
 #include "src/deoptimizer/deoptimize-reason.h"
 #include "src/flags/flags.h"
 #include "src/handles/maybe-handles-inl.h"
@@ -4155,7 +4156,8 @@ ReduceResult MaglevGraphBuilder::TryBuildNamedAccess(
     ValueNode* receiver, ValueNode* lookup_start_object,
     compiler::NamedAccessFeedback const& feedback,
     compiler::FeedbackSource const& feedback_source,
-    compiler::AccessMode access_mode) {
+    compiler::AccessMode access_mode,
+    compiler::PropertyAttributesConstraint attributes_constraint) {
   // Check for the megamorphic case.
   if (feedback.maps().empty()) {
     // We can't do megamorphic loads for lookups where the lookup start isn't
@@ -4226,7 +4228,8 @@ ReduceResult MaglevGraphBuilder::TryBuildNamedAccess(
       }
 
       compiler::PropertyAccessInfo access_info =
-          broker()->GetPropertyAccessInfo(map, feedback.name(), access_mode);
+          broker()->GetPropertyAccessInfo(map, feedback.name(), access_mode,
+                                          attributes_constraint);
       access_infos_for_feedback.push_back(access_info);
     }
 
@@ -5534,7 +5537,8 @@ void MaglevGraphBuilder::VisitDefineNamedOwnProperty() {
     case compiler::ProcessedFeedback::kNamedAccess:
       RETURN_VOID_IF_DONE(TryBuildNamedAccess(
           object, object, processed_feedback.AsNamedAccess(), feedback_source,
-          compiler::AccessMode::kDefine));
+          compiler::AccessMode::kDefine,
+          compiler::PropertyAttributesConstraint::kOnlyWEC));
       break;
 
     default:
@@ -8959,7 +8963,8 @@ ReduceResult MaglevGraphBuilder::TryBuildFastInstanceOf(
   compiler::MapRef receiver_map = callable.map(broker());
   compiler::NameRef name = broker()->has_instance_symbol();
   compiler::PropertyAccessInfo access_info = broker()->GetPropertyAccessInfo(
-      receiver_map, name, compiler::AccessMode::kLoad);
+      receiver_map, name, compiler::AccessMode::kLoad,
+      compiler::PropertyAttributesConstraint::kNone);
 
   // TODO(v8:11457) Support dictionary mode holders here.
   if (access_info.IsInvalid() || access_info.HasDictionaryHolder()) {
