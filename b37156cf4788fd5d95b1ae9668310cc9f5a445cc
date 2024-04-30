@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec2db9a_21a66d1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-04-30T15:15:27Z",
+      "side": 1,
+      "message": "To bring FP16 support to Wasm I need to bring it to V8 assemblers first.\nPlease, take a look at Arm64 version of it.",
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
