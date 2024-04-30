@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1935a50_7826c66b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-30T00:04:00Z",
+      "side": 1,
+      "message": "Are they these tests? https://crsrc.org/c/v8/test/unittests/api/api-wasm-unittest.cc;drc\u003d6f3f85b321146cfc0f9eb81a74c7c2257821461e;l\u003d243\n\nIf so that\u0027s exactly the code I\u0027m worried about giving the \"wrong\" answer (saying that JSPI is enabled when it\u0027s not properly installed). I think the right fix would be to update the tests to set the \"installed\" bit appropriately.\n\nThat\u0027s also an easy way to thoroughly test the matrix of bools you\u0027ve set up (enabled/installed, enabled/not installed, not enabled/installed, not enabled/not installed).",
+      "parentUuid": "1c2edfa5_f3ed9ad1",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8258925d_50f0593a",
         "filename": "src/execution/isolate.h",
         "patchSetId": 12
@@ -91,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f68ea043_7309cfbe",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-30T00:04:00Z",
+      "side": 1,
+      "message": "I\u0027d like the comments to have usage info, too. In particular IsWasmJSPIEnabled is now almost never the function that should be called: only the code dealing installing JSPI should call it. The usage comment should mention that IsWasmJSPIInstalled should be called instead.",
+      "parentUuid": "2b122d2d_e15f5c0e",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4806655f_52d9cf26",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 12
@@ -120,6 +156,24 @@
       "side": 1,
       "message": "As opposed to?",
       "parentUuid": "4806655f_52d9cf26",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "322a03d3_451088f1",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-30T00:04:00Z",
+      "side": 1,
+      "message": "As opposed to not adding a CHECK. That is, what bad behavior is the CHECK guarding?",
+      "parentUuid": "61fc9ce6_aefb1263",
       "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
