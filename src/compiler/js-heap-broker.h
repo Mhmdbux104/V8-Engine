@@ -244,8 +244,9 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
 
   OptionalNameRef GetNameFeedback(FeedbackNexus const& nexus);
 
-  PropertyAccessInfo GetPropertyAccessInfo(MapRef map, NameRef name,
-                                           AccessMode access_mode);
+  PropertyAccessInfo GetPropertyAccessInfo(
+      MapRef map, NameRef name, AccessMode access_mode,
+      PropertyAttributesConstraint attributes_constraint);
 
   StringRef GetTypedArrayStringTag(ElementsKind kind);
 

@@ -1971,7 +1971,9 @@ class MaglevGraphBuilder {
       ValueNode* receiver, ValueNode* lookup_start_object,
       compiler::NamedAccessFeedback const& feedback,
       compiler::FeedbackSource const& feedback_source,
-      compiler::AccessMode access_mode);
+      compiler::AccessMode access_mode,
+      compiler::PropertyAttributesConstraint attributes_constraint =
+          compiler::PropertyAttributesConstraint::kNone);
 
   ReduceResult BuildLoadTypedArrayLength(ValueNode* object,
                                          ElementsKind elements_kind);

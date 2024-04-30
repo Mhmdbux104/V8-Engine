@@ -18,6 +18,7 @@
 #include "src/objects/field-index-inl.h"
 #include "src/objects/field-type.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/property-details.h"
 #include "src/objects/struct-inl.h"
 #include "src/objects/templates.h"
 
@@ -599,7 +600,8 @@ PropertyAccessInfo AccessorAccessInfoHelper(
           TryMakeRef(broker, cached_property_name.value());
       if (cached_property_name_ref.has_value()) {
         PropertyAccessInfo access_info = ai_factory->ComputePropertyAccessInfo(
-            holder_map, cached_property_name_ref.value(), access_mode);
+            holder_map, cached_property_name_ref.value(), access_mode,
+            PropertyAttributesConstraint::kNone);
         if (!access_info.IsInvalid()) return access_info;
       }
     }
@@ -708,7 +710,8 @@ bool AccessInfoFactory::TryLoadPropertyDetails(
 }
 
 PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
-    MapRef map, NameRef name, AccessMode access_mode) const {
+    MapRef map, NameRef name, AccessMode access_mode,
+    PropertyAttributesConstraint attributes_constraint) const {
   CHECK(name.IsUniqueName());
 
   // Dictionary property const tracking is unsupported with concurrent inlining.
@@ -773,6 +776,13 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
           // if such a transition already exists.
           return LookupTransition(receiver_map, name, holder, NONE);
         }
+      }
+
+      if (attributes_constraint == PropertyAttributesConstraint::kOnlyWEC &&
+          details.attributes() != PropertyAttributes::NONE) {
+        // The property found doesn't have the correct attributes. We bail out
+        // and the runtime will take care of figuring the right thing to do.
+        return Invalid();
       }
 
       if (map.is_dictionary_map()) {

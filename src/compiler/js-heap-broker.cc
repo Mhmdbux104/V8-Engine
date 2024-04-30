@@ -4,6 +4,9 @@
 
 #include "src/compiler/js-heap-broker.h"
 
+#include "src/compiler/heap-refs.h"
+#include "src/objects/field-type.h"
+
 #ifdef ENABLE_SLOW_DCHECKS
 #include <algorithm>
 #endif
@@ -885,17 +888,21 @@ OptionalNameRef JSHeapBroker::GetNameFeedback(FeedbackNexus const& nexus) {
   return MakeRefAssumeMemoryFence(this, raw_name);
 }
 
-PropertyAccessInfo JSHeapBroker::GetPropertyAccessInfo(MapRef map, NameRef name,
-                                                       AccessMode access_mode) {
+PropertyAccessInfo JSHeapBroker::GetPropertyAccessInfo(
+    MapRef map, NameRef name, AccessMode access_mode,
+    PropertyAttributesConstraint attributes_constraint) {
   DCHECK_NOT_NULL(dependencies_);
+  DCHECK_IMPLIES(
+      attributes_constraint == PropertyAttributesConstraint::kOnlyWEC,
+      IsAnyStore(access_mode));
 
   PropertyAccessTarget target({map, name, access_mode});
   auto it = property_access_infos_.find(target);
   if (it != property_access_infos_.end()) return it->second;
 
   AccessInfoFactory factory(this, zone());
-  PropertyAccessInfo access_info =
-      factory.ComputePropertyAccessInfo(map, name, access_mode);
+  PropertyAccessInfo access_info = factory.ComputePropertyAccessInfo(
+      map, name, access_mode, attributes_constraint);
   TRACE(this, "Storing PropertyAccessInfo for "
                   << access_mode << " of property " << name << " on map "
                   << map);
