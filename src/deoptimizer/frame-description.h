@@ -5,6 +5,7 @@
 #ifndef V8_DEOPTIMIZER_FRAME_DESCRIPTION_H_
 #define V8_DEOPTIMIZER_FRAME_DESCRIPTION_H_
 
+#include "src/base/memory.h"
 #include "src/base/platform/memory.h"
 #include "src/codegen/register.h"
 #include "src/execution/frame-constants.h"
@@ -37,8 +38,13 @@ class RegisterValues {
   }
 
   void SetRegister(unsigned n, intptr_t value) {
-    DCHECK(n < arraysize(registers_));
+    DCHECK_LT(n, arraysize(registers_));
     registers_[n] = value;
+  }
+
+  void SetDoubleRegister(unsigned n, Float64 value) {
+    DCHECK_LT(n, arraysize(double_registers_));
+    double_registers_[n] = value;
   }
 
   intptr_t registers_[Register::kNumRegisters];
@@ -144,6 +150,10 @@ class FrameDescription {
 
   void SetRegister(unsigned n, intptr_t value) {
     register_values_.SetRegister(n, value);
+  }
+
+  void SetDoubleRegister(unsigned n, Float64 value) {
+    register_values_.SetDoubleRegister(n, value);
   }
 
   intptr_t GetTop() const { return top_; }
