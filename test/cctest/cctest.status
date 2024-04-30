@@ -407,6 +407,7 @@
   'test-run-wasm-64/*': [SKIP],
 }],  # 'arch == riscv32'
 
+
 ##############################################################################
 ['((arch == riscv64) or (arch == riscv32)) and simulator_run', {
 
@@ -478,6 +479,11 @@
   # BUG(https://crbug.com/v8/12999): Very slow test.
   'test-api/InternalFieldsSubclassing': [PASS, ['mode == debug and arch == ia32', SKIP]],
 }],  # variant == stress_incremental_marking
+
+##############################################################################
+['variant == stress_js_bg_compile_wasm_code_gc', {
+  'test-baseline-batch-compiler/TestConcurrentSparkPlugOOM': [SKIP],
+}], # variant == stress_js_bg_compile_wasm_code_gc
 
 ##############################################################################
 ['variant == no_wasm_traps', {

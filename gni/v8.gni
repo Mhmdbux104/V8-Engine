@@ -79,6 +79,10 @@ declare_args() {
     v8_enable_lite_mode = ios_deployment_target != "17.4"
   }
 
+  # Enable Sparkplug
+  # Sets -DV8_ENABLE_SPARKPLUG.
+  v8_enable_sparkplug = ""
+
   # Enable the Turbofan compiler.
   # Sets -dV8_ENABLE_TURBOFAN.
   v8_enable_turbofan = ""
@@ -170,6 +174,14 @@ declare_args() {
   v8_enable_cet_ibt = false
 }
 
+declare_args() {
+  # Enable jitless mode, including compile-time optimizations. Note that even
+  # when this is set to 'false', one can run V8 in jitless mode at runtime by
+  # passing the `--jitless` flag; but then you miss out on compile-time
+  # optimizations.
+  v8_jitless = v8_enable_lite_mode
+}
+
 if (v8_use_external_startup_data == "") {
   # If not specified as a gn arg, use external startup data by default if
   # we're not on ios.
@@ -204,6 +216,10 @@ if (v8_enable_webassembly == "") {
 }
 assert(!(v8_enable_webassembly && v8_enable_lite_mode),
        "Webassembly is not available in lite mode.")
+
+if (v8_enable_sparkplug == "") {
+  v8_enable_sparkplug = !v8_jitless
+}
 
 # Turbofan is enabled by default, except in lite mode.
 if (v8_enable_turbofan == "") {

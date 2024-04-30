@@ -400,16 +400,6 @@ declare_args() {
   # Make ValueDeserializer crash if the data to deserialize is invalid.
   v8_value_deserializer_hard_fail = false
 
-  # Enable jitless mode, including compile-time optimizations. Note that even
-  # when this is set to 'false', one can run V8 in jitless mode at runtime by
-  # passing the `--jitless` flag; but then you miss out on compile-time
-  # optimizations.
-  v8_jitless = v8_enable_lite_mode
-
-  # Enable Sparkplug
-  # Sets -DV8_ENABLE_SPARKPLUG.
-  v8_enable_sparkplug = ""
-
   # Enable Maglev's graph printer.
   # Sets -DV8_ENABLE_MAGLEV_GRAPH_PRINTER.
   v8_enable_maglev_graph_printer = !build_with_chromium
@@ -510,9 +500,6 @@ if (v8_enable_external_code_space == "") {
       v8_enable_pointer_compression &&
       v8_enable_pointer_compression_shared_cage &&
       (v8_current_cpu == "x64" || v8_current_cpu == "arm64")
-}
-if (v8_enable_sparkplug == "") {
-  v8_enable_sparkplug = !v8_jitless
 }
 if (v8_enable_maglev == "") {
   v8_enable_maglev = v8_enable_turbofan &&
