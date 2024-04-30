@@ -8331,12 +8331,23 @@ class LiftoffCompiler {
         if (!frame_descriptions_) {
           frame_descriptions_ =
               std::make_unique<LiftoffFrameDescriptionsForDeopt>();
+          frame_descriptions_->parameter_slot_count =
+              static_cast<uint32_t>(descriptor_->ParameterSlotCount());
         }
         frame_descriptions_->descriptions.push_back(
             {decoder->pc_offset(), static_cast<uint32_t>(__ pc_offset()),
              std::vector<LiftoffVarState>(__ cache_state()->stack_state.begin(),
                                           __ cache_state()->stack_state.end()),
              __ cache_state()->cached_instance_data});
+        // TODO: Remove this.
+        if (v8_flags.trace_deopt_verbose) {
+          std::cout << "Liftoff: stack state for call_ref @"
+                    << decoder->pc_offset() << ":\n";
+          for (const VarState& state : __ cache_state()->stack_state) {
+            std::cout << state << '\n';
+          }
+        }
+        // __ DebugBreak();
       }
       LiftoffRegList pinned;
       LiftoffRegister func_ref = pinned.set(__ PopToRegister(pinned));
