@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c9ae98_954c84af",
+        "filename": "src/sandbox/compactible-external-entity-table.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-30T11:33:13Z",
+      "side": 1,
+      "message": "Ok yeah that\u0027s fair, happy to keep as is!",
+      "parentUuid": "1c3c1499_0a08589a",
+      "revId": "6c6f395f11dc97bcf38d4a630455e382846fefb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a179b4aa_9308de01",
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Ah.  Yes, better to avoid a chromium change.  In that case I would also avoid adding kNotAttempted to the histogram, as was previously the case.  Will fix.",
       "parentUuid": "a179b4aa_9308de01",
+      "revId": "6c6f395f11dc97bcf38d4a630455e382846fefb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4392156_6e5afc80",
+        "filename": "src/sandbox/compactible-external-entity-table.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-30T11:33:13Z",
+      "side": 1,
+      "message": "SG!",
+      "parentUuid": "9f0d6a3b_4c23f1e5",
       "revId": "6c6f395f11dc97bcf38d4a630455e382846fefb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
