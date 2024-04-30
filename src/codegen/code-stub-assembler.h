@@ -2932,6 +2932,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                        base::Optional<TNode<Object>> arg0 = base::nullopt,
                        base::Optional<TNode<Object>> arg1 = base::nullopt,
                        base::Optional<TNode<Object>> arg2 = base::nullopt);
+  void ThrowReferenceError(TNode<Context> context, MessageTemplate message);
   void ThrowTypeError(TNode<Context> context, MessageTemplate message,
                       char const* arg0 = nullptr, char const* arg1 = nullptr);
   void ThrowTypeError(TNode<Context> context, MessageTemplate message,

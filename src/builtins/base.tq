@@ -489,6 +489,7 @@ extern enum MessageTemplate {
   kStrictReadOnlyProperty,
   kInvalidUsingInForInLoop,
   kIllegalInvocation,
+  kDisposableStackIsDisposed,
   ...
 }
 
@@ -769,6 +770,8 @@ extern macro ThrowRangeError(
 extern macro ThrowRangeError(
     implicit context: Context)(constexpr MessageTemplate, Object,
     Object): never;
+extern macro ThrowReferenceError(
+    implicit context: Context)(constexpr MessageTemplate): never;
 extern macro ThrowTypeError(
     implicit context: Context)(constexpr MessageTemplate): never;
 extern macro ThrowTypeError(
