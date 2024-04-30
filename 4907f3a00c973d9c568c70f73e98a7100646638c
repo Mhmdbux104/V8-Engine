@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f07caf4_3bca5eff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-30T22:27:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b1935a50_7826c66b",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8258925d_50f0593a",
@@ -125,6 +143,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf33e01_307e5d18",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-30T22:27:52Z",
+      "side": 1,
+      "message": "I have renamed the functions to IsWasmJSPIRequested and IsWasmJSPIEnabled respectively.",
+      "parentUuid": "f68ea043_7309cfbe",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4806655f_52d9cf26",
@@ -173,6 +209,24 @@
       "writtenOn": "2024-04-30T00:04:00Z",
       "side": 1,
       "message": "As opposed to not adding a CHECK. That is, what bad behavior is the CHECK guarding?",
+      "parentUuid": "61fc9ce6_aefb1263",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5da1e9e_96a8fae4",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-04-30T22:27:52Z",
+      "side": 1,
+      "message": "Acknowledged",
       "parentUuid": "61fc9ce6_aefb1263",
       "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
