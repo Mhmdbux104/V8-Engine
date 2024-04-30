@@ -16,6 +16,23 @@
       "message": "Who knew that ClusterFuzz liked to play with `--trace-turbo`? I\u0027m not aware of this issue having any impact in production, but let\u0027s fix it anyway. PTAL.",
       "revId": "b33c6126f3252878ada854399c86e8a84df3e839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6526db69_764e9c82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T07:12:16Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "b33c6126f3252878ada854399c86e8a84df3e839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
