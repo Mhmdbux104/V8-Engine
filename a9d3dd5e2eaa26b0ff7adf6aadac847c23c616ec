@@ -16,6 +16,75 @@
       "message": "ptal",
       "revId": "a9d3dd5e2eaa26b0ff7adf6aadac847c23c616ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5ad693_a39ff279",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-30T14:56:38Z",
+      "side": 1,
+      "message": "I think the current context should be registered for the current scope_info, walking outer scope infos only if !HasContext",
+      "range": {
+        "startLine": 227,
+        "startChar": 44,
+        "endLine": 227,
+        "endChar": 58
+      },
+      "revId": "a9d3dd5e2eaa26b0ff7adf6aadac847c23c616ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7911edc4_66ed174a",
+        "filename": "src/maglev/maglev-graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-30T14:56:38Z",
+      "side": 1,
+      "message": "when can this happen?",
+      "range": {
+        "startLine": 135,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 72
+      },
+      "revId": "a9d3dd5e2eaa26b0ff7adf6aadac847c23c616ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ff560d_ba03d5f9",
+        "filename": "src/maglev/maglev-graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-30T14:56:38Z",
+      "side": 1,
+      "message": "I think you need to walk outer scope infos while scope_info.HasContext()",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 150,
+        "endChar": 35
+      },
+      "revId": "a9d3dd5e2eaa26b0ff7adf6aadac847c23c616ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
