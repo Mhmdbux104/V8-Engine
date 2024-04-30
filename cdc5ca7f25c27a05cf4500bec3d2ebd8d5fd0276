@@ -267,6 +267,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1980c00_dad945e0",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-30T07:23:28Z",
+      "side": 1,
+      "message": "\u003e For the benchmarks should I run the compare mode described in https://v8.dev/docs/benchmarks ?\n\nI\u0027ll be honest, I didn\u0027t even know that this page existed. What I usually do is either run Pinpoint like I just did for this CL (but you probably don\u0027t have access :x ), or just run JetStream2 locally a bunch of time with and without my CL, and compare the results (I wrote a bash/perl script to compare said results).\n\nHere however, you\u0027re in luck, because we have the JetStream2 Pinpoint results here. In a nutshell:\n  - base64-SP regressed by 10%\n  - pdfjs regressed by 7%\n  - date-format-xparb-SP regressed by 5.5%\n  - regexp regressed by 3.5%\n  - [ and a bunch more regressed by a few percents as well ]\n  - Total score regressed by 0.6%.\n\n(and barely anything improved)\n\nOverall, this is way too much. I\u0027m quite familiar with base64-SP and pdfjs, and both do a lot of operations on Strings, so I\u0027m guessing that the regressions are due to the extra operations on StringLength.\n\nIf you want to manually investigate a bit more, this can be useful https://v8.github.io/tools/head/profview/index.html. Then, running with --trace-turbo generates the graph in a format readable by https://v8.github.io/tools/head/turbolizer/. Or, --trace-turbo-graph generates human-readable files that you can then diff (I mean, you could diff the traces with and without your change).\n(although I\u0027m not sure it\u0027s worth spending too much time, since I expect that all you\u0027ll find is that StringLength is the culprit)",
+      "parentUuid": "687cadf9_39bdb67a",
+      "range": {
+        "startLine": 2272,
+        "startChar": 0,
+        "endLine": 2294,
+        "endChar": 5
+      },
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c5ca81b_cf4db9f7",
         "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
         "patchSetId": 11

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c090708_71442e5d",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-30T07:23:28Z",
+      "side": 1,
+      "message": "```\n    ExternalReference table_address_ref \u003d\n        for_pointer_table\n            ? ExternalReference::shared_external_pointer_table_address_address(\n                  isolate_)\n            : ExternalReference::shared_external_buffer_table_address_address(\n                  isolate_);\n    int base_ptr_offset \u003d\n        for_pointer_table ? Internals::kExternalPointerTableBasePointerOffset\n                          : Internals::kExternalBufferTableBasePointerOffset;\n    if (isolate_ !\u003d nullptr) {\n      // \u003cthe original comment\u003e\n      V\u003cWordPtr\u003e table_address \u003d\n          __ LoadOffHeap(__ ExternalConstant(table_address_ref),\n                         MemoryRepresentation::UintPtr());\n      table \u003d __ LoadOffHeap(table_address, base_ptr_offset,\n                             MemoryRepresentation::UintPtr());\n    } else {\n      V\u003cWordPtr\u003e isolate_root \u003d __ LoadRootRegister();\n      V\u003cWordPtr\u003e table_address \u003d\n          __ Load(isolate_root, LoadOp::Kind::RawAligned(),\n                  MemoryRepresentation::UintPtr(), table_address_ref);\n      table \u003d __ Load(table_address, LoadOp::Kind::RawAligned(),\n                      MemoryRepresentation::UintPtr(), base_ptr_offset);\n    }\n```\n(Please double check it, I didn\u0027t try to compile it, let alone run it)",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 545,
+        "endChar": 5
+      },
+      "revId": "c102df050f7d34a2712db146368de2e263e720ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
