@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd6f3414_9b3a8fdd",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-30T14:17:47Z",
+      "side": 1,
+      "message": "maybe worth adding a predicate like \"IsDefiningStore\" or similar.",
+      "range": {
+        "startLine": 779,
+        "startChar": 10,
+        "endLine": 780,
+        "endChar": 52
+      },
+      "revId": "bd8c1d61538a271e4dcbf93fd814d8e9d4de399c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993b1396_fd857fdf",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-30T14:17:47Z",
+      "side": 1,
+      "message": "nit: `that\u0027s`",
+      "range": {
+        "startLine": 782,
+        "startChar": 67,
+        "endLine": 782,
+        "endChar": 75
+      },
+      "revId": "bd8c1d61538a271e4dcbf93fd814d8e9d4de399c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
