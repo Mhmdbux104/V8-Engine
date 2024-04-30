@@ -224,6 +224,30 @@
       },
       "revId": "8568b868379744b3bcfa32154cd0e74bc5fef7b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bfe4cc_ba71ada2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8481,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-30T12:44:54Z",
+      "side": 1,
+      "message": "I actually think Patrick is right even under weird inlining:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/interpreter/bytecode-generator.cc;drc\u003d21129ed5e3cd396382b973209e79a098ea9a0ef1;l\u003d7894\n\nUnfortunately, we still need to get the JSFunction, since we need the initial_map and the slack size. I\u0027ll land as it is.",
+      "parentUuid": "242575c5_16ab7a5d",
+      "range": {
+        "startLine": 8475,
+        "startChar": 1,
+        "endLine": 8481,
+        "endChar": 0
+      },
+      "revId": "8568b868379744b3bcfa32154cd0e74bc5fef7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
