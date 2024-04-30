@@ -135,6 +135,30 @@
       },
       "revId": "31fa718b64fe24ec6d71dcbe12ec37fd0bb0d644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4dcf11_0e4b8e9b",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-04-30T14:10:27Z",
+      "side": 1,
+      "message": "Ah! Well, that changes things! Done, then 😊",
+      "parentUuid": "609f2a19_736002c1",
+      "range": {
+        "startLine": 781,
+        "startChar": 11,
+        "endLine": 781,
+        "endChar": 73
+      },
+      "revId": "31fa718b64fe24ec6d71dcbe12ec37fd0bb0d644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
