@@ -34,6 +34,24 @@
       "parentUuid": "790999d8_17ea0eaf",
       "revId": "494b974445f59ec01747db0881315c215f05a73c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0a81ac_6f3dc84d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118499
+      },
+      "writtenOn": "2024-04-30T01:06:39Z",
+      "side": 1,
+      "message": "I asked the author.. he said: \n\n\u003e We added a new data source to log code generation. For stack symbolizaiton we need to know where the various jitted functions were emitted to (mempory ranges) and for ETM trace parsing and instruction stream reconstruction we needed the actual emitted bytecode. \n\nCL: https://chromium-review.googlesource.com/c/v8/v8/+/5233802",
+      "parentUuid": "1fb91dfd_32c2705f",
+      "revId": "494b974445f59ec01747db0881315c215f05a73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
