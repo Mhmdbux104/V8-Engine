@@ -63,6 +63,30 @@
       },
       "revId": "31fa718b64fe24ec6d71dcbe12ec37fd0bb0d644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7df57d2_9df6bbe7",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-30T13:34:39Z",
+      "side": 1,
+      "message": "then `AccessMode::kStoreInLiteral || AccessMode::kDefine` (the two are roughly equivalent, they only differ around private fields afaik) -- the important part is that it\u0027s an redefining store rather than a modifying store",
+      "parentUuid": "37a076f3_4dbf98f9",
+      "range": {
+        "startLine": 781,
+        "startChar": 11,
+        "endLine": 781,
+        "endChar": 73
+      },
+      "revId": "31fa718b64fe24ec6d71dcbe12ec37fd0bb0d644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
