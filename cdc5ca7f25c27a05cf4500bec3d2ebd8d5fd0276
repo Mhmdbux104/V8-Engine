@@ -291,6 +291,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0112f1d_72b633af",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-30T14:20:17Z",
+      "side": 1,
+      "message": "Thanks for clarifying the perf results and debugging pointers. I made an attempt at improving this in Patchset 18,\n\n* introduced a separate opcode and reducer for cached external string length\n* check if the string is a cached external string in the typed optimization phase and swap the node op\n\nI also want to try your suggestion from the previous comment, haven\u0027t figured out the details. Can you share some pointers in which phase and how to get the type feedback ?\n\n\u003e Maybe we should use more precise string type feedback and depending on the kind of strings we\u0027ve seen so far, and avoid this expensive StringLength when we know that we can\u0027t have external strings.",
+      "parentUuid": "e1980c00_dad945e0",
+      "range": {
+        "startLine": 2272,
+        "startChar": 0,
+        "endLine": 2294,
+        "endChar": 5
+      },
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c5ca81b_cf4db9f7",
         "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
         "patchSetId": 11
