@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9a3f13_d336805a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4232,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-04-30T18:30:06Z",
+      "side": 1,
+      "message": "There is a potential privacy problem by including actual source code in the trace, so we want to be able to separate the source code included trace from other script info, and it will be off by default in the enhanced traces feature on the tooling end.\n\nWe also have similar control on the tooling end:\nhttps://chromium-review.googlesource.com/c/devtools/devtools-frontend/+/5463910/comment/2b046f48_97a2195b/",
+      "parentUuid": "e2a5c2fd_47fc8cdb",
+      "range": {
+        "startLine": 4227,
+        "startChar": 0,
+        "endLine": 4232,
+        "endChar": 77
+      },
+      "revId": "a417d3dbebf8e51a73b7ea17c83fb9816ef72d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa5cdf39_f13ee9d1",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-30T07:50:02Z",
       "side": 1,
       "message": "Could you lazily calculate the line-end info offline on the tooling side when accessing the script source?\nI\u0027d prefer keeping the logging overhead as minimal as possible to not alter execution too much.",
+      "range": {
+        "startLine": 4242,
+        "startChar": 0,
+        "endLine": 4242,
+        "endChar": 40
+      },
+      "revId": "a417d3dbebf8e51a73b7ea17c83fb9816ef72d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccaf5015_55a76ef2",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4242,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-04-30T18:30:06Z",
+      "side": 1,
+      "message": "I think we\u0027d prefer this information coming from the v8 end as devtools currently does not have a way to infer back the script end position and we\u0027d like to keep this mechanism in sync with v8. Things may also get complicated when the script is embedded in html.",
+      "parentUuid": "fa5cdf39_f13ee9d1",
       "range": {
         "startLine": 4242,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "955336a0_06775060",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4269,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-04-30T18:30:06Z",
+      "side": 1,
+      "message": "We want to be able to simulate Debugger.ScriptParsed event with all the trace information captured in devtools-frotnend, and script hash is one of the fields included in the event so we also want to capture it from v8.\n\nIt will also be useful for features we\u0027re planning down the road:\nhttps://docs.google.com/document/d/1x9_MTMVr213ApruMK6ryc4JpPHahvOBlExP6sHkMv8Y/edit",
+      "parentUuid": "060bf8d5_c9d219a4",
+      "range": {
+        "startLine": 4265,
+        "startChar": 0,
+        "endLine": 4269,
+        "endChar": 31
+      },
+      "revId": "a417d3dbebf8e51a73b7ea17c83fb9816ef72d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91541348_1e051a95",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-30T07:50:02Z",
       "side": 1,
       "message": "what does \"rundown\" mean here?",
+      "range": {
+        "startLine": 36,
+        "startChar": 69,
+        "endLine": 36,
+        "endChar": 76
+      },
+      "revId": "a417d3dbebf8e51a73b7ea17c83fb9816ef72d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f706ce02_0baa8285",
+        "filename": "src/tracing/trace-categories.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-04-30T18:30:06Z",
+      "side": 1,
+      "message": "Rundown signifies that the trace is trying to capture all the scripts available.",
+      "parentUuid": "91541348_1e051a95",
       "range": {
         "startLine": 36,
         "startChar": 69,
