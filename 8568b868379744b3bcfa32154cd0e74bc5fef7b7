@@ -56,6 +56,30 @@
       },
       "revId": "8568b868379744b3bcfa32154cd0e74bc5fef7b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ed1ed7_d4302899",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8481,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-30T10:32:07Z",
+      "side": 1,
+      "message": "if possible, this would be ideal -- otherwise, get the parameter count from the bytecode array (since we\u0027re trying to get rid of the one on the SFI).",
+      "parentUuid": "6f418ebd_46ac5978",
+      "range": {
+        "startLine": 8475,
+        "startChar": 1,
+        "endLine": 8481,
+        "endChar": 0
+      },
+      "revId": "8568b868379744b3bcfa32154cd0e74bc5fef7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
