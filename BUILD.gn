@@ -2864,6 +2864,7 @@ v8_source_set("v8_initializers") {
     "src/builtins/builtins-conversion-gen.cc",
     "src/builtins/builtins-data-view-gen.h",
     "src/builtins/builtins-date-gen.cc",
+    "src/builtins/builtins-disposable-stack.cc",
     "src/builtins/builtins-generator-gen.cc",
     "src/builtins/builtins-global-gen.cc",
     "src/builtins/builtins-handler-gen.cc",
