@@ -16,6 +16,69 @@
       "message": "Matthias: PTAL.\n\nSamuel: FYI.",
       "revId": "c8d9ec202d66a5cfaa26870017dd095cb9828a4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf50a17c_a0f40277",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T07:36:05Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "c8d9ec202d66a5cfaa26870017dd095cb9828a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5279a930_42b7b4e4",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T07:36:05Z",
+      "side": 1,
+      "message": "So what about stack slots? Can we assume that any load of a 32 bit value uses a 32 bit read from the stack slot? This sounds like maybe we\u0027d need a mode in the long run to \"invalidate\" the upper half by writing a bit pattern to it and assuming that the program still produces the same result (e.g. during fuzzing).",
+      "range": {
+        "startLine": 766,
+        "startChar": 29,
+        "endLine": 766,
+        "endChar": 52
+      },
+      "revId": "c8d9ec202d66a5cfaa26870017dd095cb9828a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "746998df_8221e538",
+        "filename": "test/mjsunit/sandbox/regress/regress-334120897.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T07:36:05Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "c8d9ec202d66a5cfaa26870017dd095cb9828a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
