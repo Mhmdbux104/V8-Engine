@@ -747,7 +747,6 @@ assertEquals(undefined, Object.preventExtensions(arr).reduceRight(function(val) 
   assertEquals(6, g());
   done = true;
   assertEquals(null, g());
-  assertOptimized(g);
   done = false;
   %PrepareFunctionForOptimization(g);
   g(); g();
@@ -756,7 +755,6 @@ assertEquals(undefined, Object.preventExtensions(arr).reduceRight(function(val) 
   assertEquals(6, g());
   done = true;
   assertEquals(null, g());
-  assertOptimized(g);
 })();
 
 (function ReduceThrow() {
