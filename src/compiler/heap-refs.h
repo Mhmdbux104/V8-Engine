@@ -1110,6 +1110,7 @@ class StringRef : public NameRef {
 
   bool IsSeqString() const;
   bool IsExternalString() const;
+  bool IsCachedExternalString() const;
 
   bool IsContentAccessible() const;
   bool IsOneByteRepresentation() const;

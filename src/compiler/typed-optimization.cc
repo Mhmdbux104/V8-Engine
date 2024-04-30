@@ -605,6 +605,17 @@ Reduction TypedOptimization::ReduceStringLength(Node* node) {
     default:
       break;
   }
+
+  HeapObjectMatcher m(input);
+  if (m.HasResolvedValue() && m.Ref(broker()).IsString()) {
+    StringRef input_value = m.Ref(broker()).AsString();
+    if (input_value.IsCachedExternalString()) {
+      NodeProperties::ChangeOp(node,
+                               simplified()->CachedExternalStringLength());
+      return Changed(node);
+    }
+  }
+
   return NoChange();
 }
 

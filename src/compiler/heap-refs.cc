@@ -1808,6 +1808,10 @@ bool StringRef::IsExternalString() const {
   return i::IsExternalString(*object());
 }
 
+bool StringRef::IsCachedExternalString() const {
+  return i::IsCachedExternalString(*object());
+}
+
 ZoneVector<Address> FunctionTemplateInfoRef::c_functions(
     JSHeapBroker* broker) const {
   return GetCFunctions(FixedArray::cast(object()->GetCFunctionOverloads()),

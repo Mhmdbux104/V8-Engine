@@ -187,6 +187,10 @@ class ObjectVisitor {
 
   virtual void VisitExternalPointer(Tagged<HeapObject> host,
                                     ExternalPointerSlot slot) {}
+#ifdef V8_ENABLE_SANDBOX
+  virtual void VisitExternalBuffer(Tagged<HeapObject> host,
+                                   ExternalBufferSlot slot) {}
+#endif
 
   // Same as `VisitExternalPointer` with the difference that the slot's contents
   // are known to be managed by `CppHeap`.

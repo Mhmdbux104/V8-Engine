@@ -1531,7 +1531,13 @@ OpIndex GraphBuilder::Process(
       OpIndex value = __ Load(Map(object), kind, rep, access.offset);
 #ifdef V8_ENABLE_SANDBOX
       if (is_sandboxed_external) {
-        value = __ DecodeExternalPointer(value, access.external_pointer_tag);
+        if (access.is_external_buffer_size) {
+          value =
+              __ DecodeExternalBufferSize(value, access.external_buffer_tag);
+        } else {
+          value = __ DecodeExternalPointer(value, access.external_pointer_tag,
+                                           access.external_buffer_tag);
+        }
       }
       if (access.is_bounded_size_access) {
         DCHECK(!is_sandboxed_external);
@@ -1729,6 +1735,9 @@ OpIndex GraphBuilder::Process(
 
     case IrOpcode::kStringLength:
       return __ StringLength(Map(node->InputAt(0)));
+
+    case IrOpcode::kCachedExternalStringLength:
+      return __ CachedExternalStringLength(Map(node->InputAt(0)));
 
     case IrOpcode::kStringIndexOf:
       return __ StringIndexOf(Map(node->InputAt(0)), Map(node->InputAt(1)),

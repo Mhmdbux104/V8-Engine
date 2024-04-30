@@ -1135,6 +1135,15 @@ void SlicedString::SlicedStringVerify(Isolate* isolate) {
 void ExternalString::ExternalStringVerify(Isolate* isolate) {
   StringVerify(isolate);
   CHECK(IsExternalString(this, isolate));
+#if defined(V8_ENABLE_SANDBOX)
+  InstanceType instance_type = map()->instance_type();
+  if ((instance_type & kUncachedExternalStringMask) !=
+      kUncachedExternalStringTag) {
+    size_t actual_size = 0;
+    std::tie(std::ignore, actual_size) = resource_data_.load(isolate);
+    CHECK_EQ(actual_size, length());
+  }
+#endif
 }
 
 void JSBoundFunction::JSBoundFunctionVerify(Isolate* isolate) {

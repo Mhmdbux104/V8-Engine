@@ -113,6 +113,9 @@ struct kUniqueMapRangeOfStringType {
   static constexpr TaggedAddressRange kExternalString = {
       StaticReadOnlyRoot::kExternalTwoByteStringMap,
       StaticReadOnlyRoot::kUncachedExternalInternalizedOneByteStringMap};
+  static constexpr TaggedAddressRange kCachedExternalString = {
+      StaticReadOnlyRoot::kExternalTwoByteStringMap,
+      StaticReadOnlyRoot::kExternalOneByteStringMap};
   static constexpr TaggedAddressRange kThinString = {
       StaticReadOnlyRoot::kThinTwoByteStringMap,
       StaticReadOnlyRoot::kThinOneByteStringMap};
@@ -323,6 +326,21 @@ V8_INLINE bool IsExternalString(Tagged<Map> map_object) {
                                map_object);
 #else
   return IsExternalString(map_object->instance_type());
+#endif
+}
+
+V8_INLINE constexpr bool IsCachedExternalString(InstanceType instance_type) {
+  return IsExternalString(instance_type) &&
+         ((instance_type & kUncachedExternalStringMask) !=
+          kUncachedExternalStringTag);
+}
+
+V8_INLINE bool IsCachedExternalString(Tagged<Map> map_object) {
+#if V8_STATIC_ROOTS_BOOL
+  return CheckInstanceMapRange(
+      kUniqueMapRangeOfStringType::kCachedExternalString, map_object);
+#else
+  return IsCachedExternalString(map_object->instance_type());
 #endif
 }
 

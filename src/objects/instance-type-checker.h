@@ -31,6 +31,7 @@ class Map;
 #define INSTANCE_TYPE_CHECKERS_CUSTOM(V) \
   V(AbstractCode)                        \
   V(ExternalString)                      \
+  V(CachedExternalString)                \
   V(FreeSpaceOrFiller)                   \
   V(GcSafeCode)                          \
   V(InternalizedString)                  \

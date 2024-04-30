@@ -191,6 +191,21 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitExternalPointer(
 #endif  // V8_COMPRESS_POINTERS
 }
 
+#ifdef V8_ENABLE_SANDBOX
+template <typename ConcreteVisitor>
+void MarkingVisitorBase<ConcreteVisitor>::VisitExternalBuffer(
+    Tagged<HeapObject> host, ExternalBufferSlot slot) {
+  DCHECK_NE(slot.tag(), kExternalBufferNullTag);
+  if (IsSharedExternalBufferType(slot.tag())) {
+    ExternalBufferHandle handle = slot.Relaxed_LoadHandle();
+    if (handle == kNullExternalBufferHandle) return;
+    ExternalBufferTable* table = shared_external_buffer_table_;
+    ExternalBufferTable::Space* space = shared_external_buffer_space_;
+    table->Mark(space, handle, slot.address());
+  }
+}
+#endif  // V8_ENABLE_SANDBOX
+
 template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitCppHeapPointer(
     Tagged<HeapObject> host, CppHeapPointerSlot slot) {

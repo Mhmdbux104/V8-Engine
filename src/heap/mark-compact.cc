@@ -1119,8 +1119,9 @@ class InternalizedStringTableCleaner final : public RootVisitor {
 class MarkExternalPointerFromExternalStringTable : public RootVisitor {
  public:
   explicit MarkExternalPointerFromExternalStringTable(
-      ExternalPointerTable* shared_table, ExternalPointerTable::Space* space)
-      : visitor(shared_table, space) {}
+      ExternalPointerTable* ept, ExternalPointerTable::Space* ept_space,
+      ExternalBufferTable* ebt, ExternalBufferTable::Space* ebt_space)
+      : visitor(ept, ept_space, ebt, ebt_space) {}
 
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) override {
@@ -1132,6 +1133,7 @@ class MarkExternalPointerFromExternalStringTable : public RootVisitor {
         if (IsExternalString(heap_object)) {
           Tagged<ExternalString> string = ExternalString::cast(heap_object);
           string->VisitExternalPointers(&visitor);
+          string->VisitExternalBuffers(&visitor);
         } else {
           // The original external string may have been internalized.
           DCHECK(IsThinString(o));
@@ -1141,17 +1143,27 @@ class MarkExternalPointerFromExternalStringTable : public RootVisitor {
   }
 
  private:
-  class MarkExternalPointerTableVisitor : public ObjectVisitor {
+  class MarkExternalTableVisitor : public ObjectVisitor {
    public:
-    explicit MarkExternalPointerTableVisitor(ExternalPointerTable* table,
-                                             ExternalPointerTable::Space* space)
-        : table_(table), space_(space) {}
+    explicit MarkExternalTableVisitor(ExternalPointerTable* ept,
+                                      ExternalPointerTable::Space* ept_space,
+                                      ExternalBufferTable* ebt,
+                                      ExternalBufferTable::Space* ebt_space)
+        : ept_(ept), ept_space_(ept_space), ebt_(ebt), ebt_space_(ebt_space) {}
     void VisitExternalPointer(Tagged<HeapObject> host,
                               ExternalPointerSlot slot) override {
       DCHECK_NE(slot.tag(), kExternalPointerNullTag);
       DCHECK(IsSharedExternalPointerType(slot.tag()));
       ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
-      table_->Mark(space_, handle, slot.address());
+      ept_->Mark(ept_space_, handle, slot.address());
+    }
+    void VisitExternalBuffer(Tagged<HeapObject> host,
+                             ExternalBufferSlot slot) override {
+      DCHECK_NE(slot.tag(), kExternalBufferNullTag);
+      DCHECK(IsSharedExternalBufferType(slot.tag()));
+      ExternalBufferHandle handle = slot.Relaxed_LoadHandle();
+      if (handle == kNullExternalBufferHandle) return;
+      ebt_->Mark(ebt_space_, handle, slot.address());
     }
     void VisitPointers(Tagged<HeapObject> host, ObjectSlot start,
                        ObjectSlot end) override {
@@ -1175,11 +1187,13 @@ class MarkExternalPointerFromExternalStringTable : public RootVisitor {
     }
 
    private:
-    ExternalPointerTable* table_;
-    ExternalPointerTable::Space* space_;
+    ExternalPointerTable* ept_;
+    ExternalPointerTable::Space* ept_space_;
+    ExternalBufferTable* ebt_;
+    ExternalBufferTable::Space* ebt_space_;
   };
 
-  MarkExternalPointerTableVisitor visitor;
+  MarkExternalTableVisitor visitor;
 };
 #endif
 
@@ -1961,11 +1975,17 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
   DCHECK(IsSharedExternalPointerType(kExternalStringResourceDataTag));
   // All ExternalString resources are stored in the shared external pointer
   // table. Mark entries from client heaps.
-  ExternalPointerTable& shared_table = client->shared_external_pointer_table();
-  ExternalPointerTable::Space* shared_space =
+  ExternalPointerTable& shared_pointer_table =
+      client->shared_external_pointer_table();
+  ExternalPointerTable::Space* shared_pointer_table_space =
       client->shared_external_pointer_space();
+  ExternalBufferTable& shared_buffer_table =
+      client->shared_external_buffer_table();
+  ExternalBufferTable::Space* shared_buffer_table_space =
+      client->shared_external_buffer_space();
   MarkExternalPointerFromExternalStringTable external_string_visitor(
-      &shared_table, shared_space);
+      &shared_pointer_table, shared_pointer_table_space, &shared_buffer_table,
+      shared_buffer_table_space);
   heap->external_string_table_.IterateAll(&external_string_visitor);
 #endif  // V8_ENABLE_SANDBOX
 }
@@ -2920,6 +2940,15 @@ void MarkCompactCollector::ClearNonLiveReferences() {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_SWEEP_CODE_POINTER_TABLE);
     GetProcessWideCodePointerTable()->Sweep(heap_->code_pointer_space(),
                                             isolate->counters());
+  }
+#endif  // V8_ENABLE_SANDBOX
+
+#ifdef V8_ENABLE_SANDBOX
+  {
+    if (isolate->owns_shareable_data()) {
+      isolate->shared_external_buffer_table().SweepAndCompact(
+          isolate->shared_external_buffer_space(), isolate->counters());
+    }
   }
 #endif  // V8_ENABLE_SANDBOX
 

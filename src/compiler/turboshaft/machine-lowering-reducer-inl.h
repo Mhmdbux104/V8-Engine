@@ -2273,6 +2273,17 @@ class MachineLoweringReducer : public Next {
                                          AccessBuilder::ForStringLength());
   }
 
+  V<Word32> REDUCE(CachedExternalStringLength)(V<String> string) {
+#ifdef V8_ENABLE_SANDBOX
+    V<WordPtr> length = __ template LoadField<WordPtr>(
+        string, AccessBuilder::ForExternalStringResourceDataLength());
+    return __ TruncateWordPtrToWord32(length);
+#else
+    return __ template LoadField<Word32>(string,
+                                         AccessBuilder::ForStringLength());
+#endif
+  }
+
   V<Smi> REDUCE(StringIndexOf)(V<String> string, V<String> search,
                                V<Smi> position) {
     return __ CallBuiltin_StringIndexOf(isolate_, string, search, position);
