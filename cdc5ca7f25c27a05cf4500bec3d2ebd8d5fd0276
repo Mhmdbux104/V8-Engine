@@ -243,6 +243,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "687cadf9_39bdb67a",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-04-30T05:11:50Z",
+      "side": 1,
+      "message": "Thanks for triggering the benchmark run. Took a stab at analyzing the report, please correct me if I am misreading the report. Reading up on https://webkit.org/blog/8685/introducing-the-jetstream-2-benchmark-suite/ the benchmark is the geometric mean of startup, worst case and avg case performance, so higher the score is better. Went through the perf dashboard ui docs at https://github.com/catapult-project/catapult/blob/master/docs/metrics-results-ui.md and changed the reference selector to `exp: variant 1`, with default summary of %delta_avg. Majority tests display insignificant regression, and a mixed bunch of significant improvement, also some significant regression in the base column. I don\u0027t think I have access to see the overall trend in the perf bot, so unable to confirm if this run is good or we need to improve the changes in this CL.",
+      "parentUuid": "977b2a7c_fcd69d00",
+      "range": {
+        "startLine": 2272,
+        "startChar": 0,
+        "endLine": 2294,
+        "endChar": 5
+      },
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c5ca81b_cf4db9f7",
         "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
         "patchSetId": 11
