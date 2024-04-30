@@ -134,6 +134,13 @@ class FrameDescription {
     *GetFrameSlotPointer(offset) = value;
   }
 
+  // Same as SetFrameSlot but only writes 32 bits. This is needed as liftoff
+  // has 32 bit frame slots.
+  void SetLiftoffFrameSlot32(unsigned offset, int32_t value) {
+    base::WriteUnalignedValue(
+        reinterpret_cast<char*>(GetFrameSlotPointer(offset)), value);
+  }
+
   void SetCallerPc(unsigned offset, intptr_t value);
 
   void SetCallerFp(unsigned offset, intptr_t value);
