@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f174683_9e3a3f5e",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T16:09:28Z",
+      "side": 0,
+      "message": "Moved outside of `src/compiler`.",
+      "revId": "57d51a61754e458ffd9d8ba23b6c68fbcd71e365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e74cc4a4_73d377f9",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T16:09:28Z",
+      "side": 0,
+      "message": "The stuff below is moved outside of `src/compiler` as the deoptimizer uses it for wasm.",
+      "revId": "57d51a61754e458ffd9d8ba23b6c68fbcd71e365",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

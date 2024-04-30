@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48db44a0_5174df7e",
+        "filename": "src/deoptimizer/translated-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T16:09:28Z",
+      "side": 1,
+      "message": "This capitalization change is for consistency (e.g. with `NewUint64ToBigInt`). It seems we have way more cases of `Uint` than `UInt` in V8.",
+      "range": {
+        "startLine": 124,
+        "startChar": 25,
+        "endLine": 124,
+        "endChar": 34
+      },
+      "revId": "42a9e1757033a05aa5339be7b7da34837c141203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fa2d3c0_53c03293",
+        "filename": "src/objects/deoptimization-data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T16:09:28Z",
+      "side": 1,
+      "message": "Copied.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 11
+      },
+      "revId": "42a9e1757033a05aa5339be7b7da34837c141203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6870cf0e_9c7eaa8f",
+        "filename": "src/objects/deoptimization-data.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T16:09:28Z",
+      "side": 1,
+      "message": "New.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "42a9e1757033a05aa5339be7b7da34837c141203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
