@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b7220b_c4b7da59",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-30T09:17:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f2109eda_b231dc62",
+      "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fab0a6e_27d02575",
@@ -110,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de97c055_f0d527dc",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-30T09:17:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fab0a6e_27d02575",
+      "range": {
+        "startLine": 471,
+        "startChar": 28,
+        "endLine": 471,
+        "endChar": 32
+      },
+      "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03345678_c09d4a5b",
@@ -123,6 +165,30 @@
       "writtenOn": "2024-04-29T14:59:05Z",
       "side": 1,
       "message": "Nit: this comment is kind of stale now. I guess it can just become `Extract the original start_of_evacuation_area value` or be removed entirely.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 72
+      },
+      "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c4b3ea_8ffeaa53",
+        "filename": "src/sandbox/compactible-external-entity-table-inl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-30T09:17:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03345678_c09d4a5b",
       "range": {
         "startLine": 59,
         "startChar": 0,
@@ -158,6 +224,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc43c6dd_1ef51636",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-30T09:17:35Z",
+      "side": 1,
+      "message": "Humm, we only really need the outcome for the histogram, so I moved the counter-tracking to compactible-external-entity-table and kept the result as a boolean.  PTAL.",
+      "parentUuid": "0967c67a_6ea3d3bf",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 76
+      },
+      "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a29ea46_465544b2",
         "filename": "src/sandbox/external-pointer-table.cc",
         "patchSetId": 38
@@ -169,6 +259,24 @@
       "writtenOn": "2024-04-29T14:59:05Z",
       "side": 1,
       "message": "Nit: maybe it would be a little easier to understand if this was in a local variable first (here and below). That also emphazises a bit more that this is where (a part of) compaction happens.\n```\nCompactionResult data \u003d FinishCompaction(from_space, counters);\nsegments_iter.AddSegments(from_space_segments, data);\n```",
+      "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7a4855_b8feb742",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-30T09:17:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a29ea46_465544b2",
       "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef7bfeb_42e9d7c0",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-30T09:17:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aad9e1c_cb1eea1f",
+      "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "262cffc1_f059dda7",
@@ -203,6 +329,24 @@
       "writtenOn": "2024-04-29T14:59:05Z",
       "side": 1,
       "message": "Could this become something like `while (auto current \u003d segments_iter.Next())`?",
+      "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0044dbdf_af696c72",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-04-30T09:17:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "262cffc1_f059dda7",
       "revId": "a4d38b82602e769fe3b9de03dcd63522476242fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
