@@ -954,7 +954,11 @@ class ExternalString::BodyDescriptor final : public BodyDescriptorBase {
     Tagged<ExternalString> string = ExternalString::unchecked_cast(obj);
     v->VisitExternalPointer(obj, ExternalPointerSlot(&string->resource_));
     if (string->is_uncached()) return;
+#ifdef V8_ENABLE_SANDBOX
+    v->VisitExternalBuffer(obj, ExternalBufferSlot(&string->resource_data_));
+#else
     v->VisitExternalPointer(obj, ExternalPointerSlot(&string->resource_data_));
+#endif
   }
 
   static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> object) {
