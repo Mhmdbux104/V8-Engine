@@ -104,6 +104,30 @@
       },
       "revId": "8568b868379744b3bcfa32154cd0e74bc5fef7b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0955cb7_9757797b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8481,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-04-30T10:56:45Z",
+      "side": 1,
+      "message": "it\u0027s not, I guess, but you could check what it is (especially if, without function context specialization, you don\u0027t actually have a constant for the current closure).",
+      "parentUuid": "538947e9_c63b6eac",
+      "range": {
+        "startLine": 8475,
+        "startChar": 1,
+        "endLine": 8481,
+        "endChar": 0
+      },
+      "revId": "8568b868379744b3bcfa32154cd0e74bc5fef7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
