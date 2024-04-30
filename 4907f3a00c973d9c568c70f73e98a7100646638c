@@ -234,6 +234,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f78d7b9c_ac0e5529",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-30T23:05:38Z",
+      "side": 1,
+      "message": "What was your answer to my question above? That is, why is it important that this CHECK is here?\n\nThere are many places we might want to assert this, but this seems an odd one to me since the fact that we\u0027re running this code at all already implies that this API was installed on the WebAssembly object.",
+      "parentUuid": "d5da1e9e_96a8fae4",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea653a2c_44f5e11b",
         "filename": "test/mjsunit/regress/wasm/regress-336358915-a.js",
         "patchSetId": 12
