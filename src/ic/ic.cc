@@ -3262,8 +3262,12 @@ FastCloneObjectMode GetCloneModeForMap(Handle<Map> map, int flags,
                ? FastCloneObjectMode::kEmptyObject
                : FastCloneObjectMode::kNotSupported;
   }
-  if (!IsSmiOrObjectElementsKind(map->elements_kind()) ||
-      !map->OnlyHasSimpleProperties()) {
+  if (!IsSmiOrObjectElementsKind(map->elements_kind()) &&
+      !IsFrozenElementsKind(map->elements_kind()) &&
+      !IsSealedElementsKind(map->elements_kind())) {
+    return FastCloneObjectMode::kNotSupported;
+  }
+  if (!map->OnlyHasSimpleProperties()) {
     return FastCloneObjectMode::kNotSupported;
   }
 
@@ -3273,6 +3277,8 @@ FastCloneObjectMode GetCloneModeForMap(Handle<Map> map, int flags,
   // directly use it as the target map.
   FastCloneObjectMode mode =
       map->instance_type() == JS_OBJECT_TYPE &&
+              !IsFrozenElementsKind(map->elements_kind()) &&
+              !IsSealedElementsKind(map->elements_kind()) &&
               map->GetConstructor() == *isolate->object_function() &&
               map->prototype() == *isolate->object_function_prototype() &&
               !map->is_prototype_map()
