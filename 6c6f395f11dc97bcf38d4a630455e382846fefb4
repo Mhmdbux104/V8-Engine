@@ -16,6 +16,57 @@
       "message": "PTAL @saelo@chromium.org :)",
       "revId": "6c6f395f11dc97bcf38d4a630455e382846fefb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038e2c2a_13c1a275",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-30T11:23:18Z",
+      "side": 1,
+      "message": "Thanks! LGTM with two more comments",
+      "revId": "6c6f395f11dc97bcf38d4a630455e382846fefb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb9155ca_cbe2cc7e",
+        "filename": "src/sandbox/compactible-external-entity-table.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-30T11:23:18Z",
+      "side": 1,
+      "message": "Could this also be an inner class of `CompactibleExternalEntityTable`?",
+      "revId": "6c6f395f11dc97bcf38d4a630455e382846fefb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a179b4aa_9308de01",
+        "filename": "src/sandbox/compactible-external-entity-table.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-04-30T11:23:18Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to add this case here, but if we also add it to the counters (which we do with this PS), then we should also update the histogram description here afterwards: https://source.chromium.org/chromium/chromium/src/+/main:tools/metrics/histograms/metadata/v8/enums.xml;l\u003d177;drc\u003d1832884cab8c7b502b72940a547acbd6662ef886\nMaybe it would be better to use value 3 instead though and leave value 1 unused.",
+      "revId": "6c6f395f11dc97bcf38d4a630455e382846fefb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
