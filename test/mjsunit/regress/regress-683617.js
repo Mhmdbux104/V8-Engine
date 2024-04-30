@@ -7,6 +7,7 @@
 global = 'n';
 function f(deopt) {
   let it = global[Symbol.iterator]();
+  %DebugPrint(it);
   if (deopt) {
     return it.next().value;
   }
