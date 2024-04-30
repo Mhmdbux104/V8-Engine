@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b63cbd3c_69da3387",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-04-30T23:08:00Z",
+      "side": 1,
+      "message": "As discussed offline, having a more detailed comment here would make it clear to people reading the code that IsWasmJSPIRequested() really isn\u0027t what they want to call.",
+      "parentUuid": "0bf33e01_307e5d18",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4806655f_52d9cf26",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 12
