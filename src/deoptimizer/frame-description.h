@@ -134,6 +134,11 @@ class FrameDescription {
     *GetFrameSlotPointer(offset) = value;
   }
 
+  void SetLiftoffFrameSlot32(unsigned offset, int32_t value) {
+    base::WriteUnalignedValue(
+        reinterpret_cast<char*>(GetFrameSlotPointer(offset)), value);
+  }
+
   void SetCallerPc(unsigned offset, intptr_t value);
 
   void SetCallerFp(unsigned offset, intptr_t value);
