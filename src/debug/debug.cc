@@ -1348,7 +1348,8 @@ void Debug::PrepareStepOnThrow() {
           HandlerTable table(code->GetBytecodeArray());
           int code_offset = summary.code_offset();
           HandlerTable::CatchPrediction prediction;
-          int index = table.LookupRange(code_offset, nullptr, &prediction);
+          int index =
+              table.LookupRange(code_offset, false, nullptr, &prediction);
           if (index > 0) found_handler = true;
         } else {
           found_handler = true;

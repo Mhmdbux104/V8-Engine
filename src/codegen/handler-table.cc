@@ -102,6 +102,22 @@ HandlerTable::CatchPrediction HandlerTable::GetRangePrediction(
       Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t)));
 }
 
+bool HandlerTable::HandlerWasUsed(int index) const {
+  DCHECK_EQ(kRangeBasedEncoding, mode_);
+  DCHECK_LT(index, NumberOfRangeEntries());
+  int offset = index * kRangeEntrySize + kRangeHandlerIndex;
+  return HandlerWasUsedField::decode(
+      Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t)));
+}
+
+void HandlerTable::MarkHandlerUsed(int index) {
+  DCHECK_EQ(kRangeBasedEncoding, mode_);
+  DCHECK_LT(index, NumberOfRangeEntries());
+  int offset = index * kRangeEntrySize + kRangeHandlerIndex;
+  auto& mem = Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t));
+  mem = HandlerWasUsedField::update(mem, true);
+}
+
 int HandlerTable::GetReturnOffset(int index) const {
   DCHECK_EQ(kReturnAddressBasedEncoding, mode_);
   DCHECK_LT(index, NumberOfReturnEntries());
@@ -130,6 +146,7 @@ void HandlerTable::SetRangeEnd(int index, int value) {
 void HandlerTable::SetRangeHandler(int index, int handler_offset,
                                    CatchPrediction prediction) {
   int value = HandlerOffsetField::encode(handler_offset) |
+              HandlerWasUsedField::encode(false) |
               HandlerPredictionField::encode(prediction);
   int offset = index * kRangeEntrySize + kRangeHandlerIndex;
   Memory<int32_t>(raw_encoded_data_ + offset * sizeof(int32_t)) = value;
@@ -169,7 +186,7 @@ int HandlerTable::NumberOfReturnEntries() const {
   return number_of_entries_;
 }
 
-int HandlerTable::LookupRange(int pc_offset, int* data_out,
+int HandlerTable::LookupRange(int pc_offset, bool mark_used, int* data_out,
                               CatchPrediction* prediction_out) {
   int innermost_handler = -1;
 #ifdef DEBUG
@@ -178,6 +195,7 @@ int HandlerTable::LookupRange(int pc_offset, int* data_out,
   int innermost_start = std::numeric_limits<int>::min();
   int innermost_end = std::numeric_limits<int>::max();
 #endif
+  int result = -1;
   for (int i = 0; i < NumberOfRangeEntries(); ++i) {
     int start_offset = GetRangeStart(i);
     int end_offset = GetRangeEnd(i);
@@ -188,6 +206,7 @@ int HandlerTable::LookupRange(int pc_offset, int* data_out,
       DCHECK_GE(start_offset, innermost_start);
       DCHECK_LT(end_offset, innermost_end);
       innermost_handler = handler_offset;
+      result = i;
 #ifdef DEBUG
       innermost_start = start_offset;
       innermost_end = end_offset;
@@ -196,6 +215,7 @@ int HandlerTable::LookupRange(int pc_offset, int* data_out,
       if (prediction_out) *prediction_out = prediction;
     }
   }
+  if (mark_used && result != -1) MarkHandlerUsed(result);
   return innermost_handler;
 }
 
@@ -232,8 +252,10 @@ int HandlerTable::LookupReturn(int pc_offset) {
   Iterator begin{this, 0}, end{this, NumberOfReturnEntries()};
   SLOW_DCHECK(std::is_sorted(begin, end));  // Must be sorted.
   Iterator result = std::lower_bound(begin, end, pc_offset);
-  bool exact_match = result != end && *result == pc_offset;
-  return exact_match ? GetReturnHandler(result.index) : -1;
+  if (result != end && *result == pc_offset) {
+    return GetReturnHandler(result.index);
+  }
+  return -1;
 }
 
 #ifdef ENABLE_DISASSEMBLER

@@ -2918,7 +2918,8 @@ int UnoptimizedFrame::position() const {
 int UnoptimizedFrame::LookupExceptionHandlerInTable(
     int* context_register, HandlerTable::CatchPrediction* prediction) {
   HandlerTable table(GetBytecodeArray());
-  return table.LookupRange(GetBytecodeOffset(), context_register, prediction);
+  return table.LookupRange(GetBytecodeOffset(), true, context_register,
+                           prediction);
 }
 
 Tagged<BytecodeArray> UnoptimizedFrame::GetBytecodeArray() const {

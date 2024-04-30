@@ -343,8 +343,8 @@ void UpdateOutLiveness(BytecodeLiveness& liveness,
     int handler_context;
     // TODO(leszeks): We should look up this range only once per entry.
     HandlerTable table(*bytecode_array);
-    int handler_offset =
-        table.LookupRange(iterator.current_offset(), &handler_context, nullptr);
+    int handler_offset = table.LookupRange(iterator.current_offset(), false,
+                                           &handler_context, nullptr);
 
     if (handler_offset != -1) {
       EnsureOutLivenessIsNotAlias<IsFirstUpdate>(

@@ -2455,7 +2455,7 @@ HandlerTable::CatchPrediction PredictExceptionFromBytecode(
     Tagged<BytecodeArray> bytecode, int code_offset) {
   HandlerTable table(bytecode);
   HandlerTable::CatchPrediction prediction;
-  int index = table.LookupRange(code_offset, nullptr, &prediction);
+  int index = table.LookupRange(code_offset, true, nullptr, &prediction);
   if (index <= 0) return HandlerTable::UNCAUGHT;
   return prediction;
 }

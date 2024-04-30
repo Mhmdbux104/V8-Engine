@@ -696,7 +696,7 @@ int LookupCatchHandler(Isolate* isolate, TranslatedFrame* translated_frame,
       int bytecode_offset = translated_frame->bytecode_offset().ToInt();
       HandlerTable table(
           translated_frame->raw_shared_info()->GetBytecodeArray(isolate));
-      return table.LookupRange(bytecode_offset, data_out, nullptr);
+      return table.LookupRange(bytecode_offset, true, data_out, nullptr);
     }
     case TranslatedFrame::kJavaScriptBuiltinContinuationWithCatch: {
       return 0;

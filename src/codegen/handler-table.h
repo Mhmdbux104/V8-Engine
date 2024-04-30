@@ -87,7 +87,8 @@ class V8_EXPORT_PRIVATE HandlerTable {
   // Lookup handler in a table based on ranges. The {pc_offset} is an offset to
   // the start of the potentially throwing instruction (using return addresses
   // for this value would be invalid).
-  int LookupRange(int pc_offset, int* data, CatchPrediction* prediction);
+  int LookupRange(int pc_offset, bool mark_used, int* data,
+                  CatchPrediction* prediction);
 
   // Lookup handler in a table based on return addresses.
   int LookupReturn(int pc_offset);
@@ -101,9 +102,13 @@ class V8_EXPORT_PRIVATE HandlerTable {
   void HandlerTableReturnPrint(std::ostream& os);
 #endif
 
+  bool HandlerWasUsed(int index) const;
+
  private:
   // Getters for handler table based on ranges.
   CatchPrediction GetRangePrediction(int index) const;
+
+  void MarkHandlerUsed(int index);
 
   // Gets entry size based on mode.
   static int EntrySizeFromMode(EncodingMode mode);
@@ -142,7 +147,8 @@ class V8_EXPORT_PRIVATE HandlerTable {
 
   // Encoding of the {handler} field.
   using HandlerPredictionField = base::BitField<CatchPrediction, 0, 3>;
-  using HandlerOffsetField = base::BitField<int, 3, 29>;
+  using HandlerWasUsedField = HandlerPredictionField::Next<bool, 1>;
+  using HandlerOffsetField = HandlerWasUsedField::Next<int, 28>;
 };
 
 }  // namespace internal
