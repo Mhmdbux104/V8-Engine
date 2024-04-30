@@ -80,6 +80,30 @@
       },
       "revId": "8568b868379744b3bcfa32154cd0e74bc5fef7b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "538947e9_c63b6eac",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8481,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-04-30T10:55:26Z",
+      "side": 1,
+      "message": "I\u0027ve copied TF here. Is the {function} guaranteed to be the function we are compiling? I wasn\u0027t sure...",
+      "parentUuid": "81ed1ed7_d4302899",
+      "range": {
+        "startLine": 8475,
+        "startChar": 1,
+        "endLine": 8481,
+        "endChar": 0
+      },
+      "revId": "8568b868379744b3bcfa32154cd0e74bc5fef7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
