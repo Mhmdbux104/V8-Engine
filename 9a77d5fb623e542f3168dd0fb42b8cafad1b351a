@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb1a007_bf527e2e",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T08:37:13Z",
+      "side": 1,
+      "message": "It might be beneficial to make this a macro and reuse it. I\u0027m only unsure about the name, maybe `LoadInstanceDataMaybeShared(extractSharedData)`?\nI\u0027m not sure if macros support overload resolution (for `Smi` vs. `bool`).",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 5
+      },
+      "revId": "9a77d5fb623e542f3168dd0fb42b8cafad1b351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51be386_8ae66c00",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T08:37:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the logic be `__ Word32Constant(shared \u0026\u0026 unshared_context)`? If the current function is shared as well, we shouldn\u0027t extract the shared part.",
+      "range": {
+        "startLine": 360,
+        "startChar": 11,
+        "endLine": 360,
+        "endChar": 46
+      },
+      "revId": "9a77d5fb623e542f3168dd0fb42b8cafad1b351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a4ed6c5_df546019",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6548,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T08:37:13Z",
+      "side": 1,
+      "message": "This is a bit surprising given the other cases where the shared part is not implemented in liftoff yet.\nAlso note that I think we also need to check for the sharedness of the current function to set the argument to the right value.",
+      "range": {
+        "startLine": 6548,
+        "startChar": 12,
+        "endLine": 6548,
+        "endChar": 62
+      },
+      "revId": "9a77d5fb623e542f3168dd0fb42b8cafad1b351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7377f37_d180fed4",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2428,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T08:37:13Z",
+      "side": 1,
+      "message": "`resp`",
+      "range": {
+        "startLine": 2428,
+        "startChar": 14,
+        "endLine": 2428,
+        "endChar": 18
+      },
+      "revId": "9a77d5fb623e542f3168dd0fb42b8cafad1b351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c90fd02e_78803156",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3587,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T08:37:13Z",
+      "side": 1,
+      "message": "Don\u0027t we also need to check for the current sharedness?",
+      "range": {
+        "startLine": 3587,
+        "startChar": 39,
+        "endLine": 3587,
+        "endChar": 45
+      },
+      "revId": "9a77d5fb623e542f3168dd0fb42b8cafad1b351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b74110_e197fb7e",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3602,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T08:37:13Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 3602,
+        "startChar": 36,
+        "endLine": 3602,
+        "endChar": 42
+      },
+      "revId": "9a77d5fb623e542f3168dd0fb42b8cafad1b351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e8ba387_2d7c0561",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3869,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T08:37:13Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 3869,
+        "startChar": 41,
+        "endLine": 3869,
+        "endChar": 47
+      },
+      "revId": "9a77d5fb623e542f3168dd0fb42b8cafad1b351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b95d874_a8daea1b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3887,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-04-30T08:37:13Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 3887,
+        "startChar": 46,
+        "endLine": 3887,
+        "endChar": 52
+      },
+      "revId": "9a77d5fb623e542f3168dd0fb42b8cafad1b351a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
