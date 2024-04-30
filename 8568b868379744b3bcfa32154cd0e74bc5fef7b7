@@ -200,6 +200,30 @@
       },
       "revId": "8568b868379744b3bcfa32154cd0e74bc5fef7b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "242575c5_16ab7a5d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8481,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-04-30T12:39:35Z",
+      "side": 1,
+      "message": "Ack, thanks. I actually think it shouldn\u0027t be the case (modulo bugs of not updating compilation info or similar). But my reasoning for \"shouldn\u0027t be\" is just due to not being able to come up with a case where the current function is different.",
+      "parentUuid": "23ef77d8_b8416aec",
+      "range": {
+        "startLine": 8475,
+        "startChar": 1,
+        "endLine": 8481,
+        "endChar": 0
+      },
+      "revId": "8568b868379744b3bcfa32154cd0e74bc5fef7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
