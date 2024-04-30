@@ -7046,6 +7046,13 @@ void CodeStubAssembler::ThrowRangeError(TNode<Context> context,
   Unreachable();
 }
 
+void CodeStubAssembler::ThrowReferenceError(TNode<Context> context,
+                                            MessageTemplate message) {
+  TNode<Smi> template_index = SmiConstant(static_cast<int>(message));
+  CallRuntime(Runtime::kThrowReferenceError, context, template_index);
+  Unreachable();
+}
+
 void CodeStubAssembler::ThrowTypeError(TNode<Context> context,
                                        MessageTemplate message,
                                        char const* arg0, char const* arg1) {

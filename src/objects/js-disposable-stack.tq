@@ -2,6 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+namespace runtime {
+extern runtime InitializeDisposableStack(
+    implicit context: Context)(): JSObject;
+
+extern runtime AddDisposableValue(
+    implicit context: Context)(JSDisposableStack, JSAny): JSAny;
+
+// extern runtime DisposeDisposableStack(
+//  implicit context: Context)(): void;
+}
+
 extern enum DisposableStackState extends uint31 { kDisposed, kPending }
 
 bitfield struct DisposableStackStatus extends uint31 {
@@ -14,4 +25,46 @@ extern class JSDisposableStack extends JSObject {
   // is dispose method.
   stack: FixedArray;
   status: SmiTagged<DisposableStackStatus>;
+}
+
+// https://arai-a.github.io/ecma262-compare/?pr=3000&id=sec-disposablestack
+transitioning javascript builtin DisposableStackConstructor(
+    js-implicit context: NativeContext, receiver: JSAny, newTarget: JSAny,
+    target: JSFunction)(): JSObject {
+  const methodName: constexpr string = 'DisposableStack';
+
+  // 1. If NewTarget is undefined, throw a TypeError exception.
+  if (newTarget == Undefined) {
+    ThrowTypeError(MessageTemplate::kConstructorNotFunction, methodName);
+  }
+
+  // 2. Let disposableStack be ? OrdinaryCreateFromConstructor(NewTarget,
+  // "%DisposableStack.prototype%", « [[DisposableState]], [[DisposeCapability]]
+  // »).
+  // 3. Set disposableStack.[[DisposableState]] to pending.
+  // 4. Set disposableStack.[[DisposeCapability]] to NewDisposeCapability().
+  // 5. Return disposableStack.
+  return runtime::InitializeDisposableStack();
+}
+
+transitioning javascript builtin DisposableStackUse(
+    js-implicit context: NativeContext, receiver: JSAny)(value: JSAny): JSAny {
+  const methodName: constexpr string = 'DisposableStack.prototype.use';
+  // 1. Let disposableStack be the this value.
+  // 2. Perform ? RequireInternalSlot(disposableStack, [[DisposableState]]).
+  const disposableStack =
+      Cast<JSDisposableStack>(receiver) otherwise ThrowTypeError(
+          MessageTemplate::kIncompatibleMethodReceiver, methodName, receiver);
+
+  // 3. If disposableStack.[[DisposableState]] is disposed, throw a
+  // ReferenceError exception.
+  if (SmiTag<DisposableStackState>(disposableStack.status.state) ==
+      SmiTag<DisposableStackState>(DisposableStackState::kDisposed)) {
+    ThrowReferenceError(MessageTemplate::kDisposableStackIsDisposed);
+  }
+
+  // 4. Perform ? AddDisposableResource(disposableStack.[[DisposeCapability]],
+  // value, sync-dispose).
+  // 5. Return value.
+  return runtime::AddDisposableValue(disposableStack, value);
 }
