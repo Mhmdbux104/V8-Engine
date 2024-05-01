@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f98cc42_8d450eb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-05-01T09:25:09Z",
+      "side": 1,
+      "message": "The final FinishCompaction refactor introduced a bug :/  Apologies!",
+      "revId": "389fd322a20ea902b4825524b0b4b82b4779b0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
