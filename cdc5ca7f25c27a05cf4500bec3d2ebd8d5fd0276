@@ -339,6 +339,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "052620f9_261ae38b",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-01T23:50:31Z",
+      "side": 1,
+      "message": "\u003e introduced a separate opcode and reducer for cached external string length\n\nThis cannot work because except for hard-coded constant strings, there is no way to know statically if a string is external or not. Consider for instance,\n```\nfunction f(str) {\n  return str.charAt(0);\n}\n```\nYou cannot know for a fact whether `str` is external or not.\n\n---\n\nRegarding feedback: in general in the compiler, we don\u0027t look at specific string maps, but just see that something has String maps in the feedback and insert CheckStrings. Instead, we could be more precise and insert specific operators for specific String kinds. This is what I did in this (abandoned, old) CL for charCodeAt: https://chromium-review.googlesource.com/c/v8/v8/+/3688514.\nIt\u0027s probably not very easy to do, as quite a few places would have to be updated, and we\u0027d have to be careful not to insert deopt loops.",
+      "parentUuid": "07d6557a_bb92fab3",
+      "range": {
+        "startLine": 2272,
+        "startChar": 0,
+        "endLine": 2294,
+        "endChar": 5
+      },
+      "revId": "cdc5ca7f25c27a05cf4500bec3d2ebd8d5fd0276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c5ca81b_cf4db9f7",
         "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
         "patchSetId": 11
