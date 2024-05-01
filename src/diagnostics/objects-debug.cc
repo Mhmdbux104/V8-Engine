@@ -2656,7 +2656,7 @@ bool TransitionsAccessor::IsSortedNoDuplicates() {
 static bool CheckOneBackPointer(ReadOnlyRoots roots, Tagged<Map> current_map,
                                 Tagged<Map> target, Tagged<Name> name) {
   return target->GetBackPointer() == current_map ||
-         TransitionsAccessor::IsSpecialAdditionalDependency(roots, name);
+         TransitionsAccessor::IsSpecialSidestepTransition(roots, name);
 }
 
 bool TransitionsAccessor::IsConsistentWithBackPointers() {

@@ -3322,17 +3322,18 @@ bool CanFastCloneObjectWithDifferentMaps(Handle<Map> source_map,
       !target_map->has_fast_elements()) {
     return false;
   }
-  DCHECK(IsSmiOrObjectElementsKind(source_map->elements_kind()) ||
-         IsFrozenElementsKind(source_map->elements_kind()) ||
-         IsSealedElementsKind(source_map->elements_kind()));
-  if (source_map->elements_kind() != target_map->elements_kind()) {
-    if (!IsSmiOrObjectElementsKind(target_map->elements_kind())) {
+  ElementsKind source_elements_kind = source_map->elements_kind();
+  ElementsKind target_elements_kind = target_map->elements_kind();
+  DCHECK(IsSmiOrObjectElementsKind(source_elements_kind) ||
+         IsFrozenElementsKind(source_elements_kind) ||
+         IsSealedElementsKind(source_elements_kind));
+  if (source_elements_kind != target_elements_kind) {
+    if (!IsSmiOrObjectElementsKind(target_elements_kind)) {
       return false;
     }
-    DCHECK_EQ(
-        IsHoleyElementsKind(source_map->elements_kind()) ||
-            IsAnyHoleyNonextensibleElementsKind(source_map->elements_kind()),
-        IsHoleyElementsKind(target_map->elements_kind()));
+    DCHECK_EQ(IsHoleyElementsKind(source_elements_kind) ||
+                  IsAnyHoleyNonextensibleElementsKind(source_elements_kind),
+              IsHoleyElementsKind(target_elements_kind));
   }
   // Check that the source inobject properties are big enough to initialize all
   // target slots, but not too big to fit.
@@ -3475,6 +3476,7 @@ void SetCloneTargetMap(Isolate* isolate, Handle<Map> source_map,
   // Adding this transition also ensures that when the source map field
   // generalizes, we also generalize the target map.
   DCHECK(GetCloneTargetMap(isolate, source_map).is_null());
+  DCHECK(IsSmiOrObjectElementsKind(new_target_map->elements_kind()));
   TransitionsAccessor::Insert(
       isolate, source_map,
       ReadOnlyRoots(isolate).object_clone_transition_symbol_handle(),
@@ -3592,6 +3594,71 @@ RUNTIME_FUNCTION(Runtime_StoreCallbackProperty) {
   arguments.CallAccessorSetter(info, name, value);
   RETURN_FAILURE_IF_EXCEPTION(isolate);
   return *value;
+}
+
+RUNTIME_FUNCTION(Runtime_ObjectAssignMap) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  auto source = Handle<HeapObject>::cast(args.at(0));
+  auto target = Handle<JSReceiver>::cast(args.at(1));
+  DCHECK(IsJSObject(*source));
+  DCHECK(IsJSObject(*target));
+  Handle<Map> source_map = handle(source->map(), isolate);
+  Handle<Map> target_map = handle(target->map(), isolate);
+
+  DCHECK_EQ(target_map->NumberOfOwnDescriptors(), 0);
+  DCHECK(!source_map->is_dictionary_map());
+  DCHECK(!target_map->is_dictionary_map());
+  DCHECK_EQ(source_map->instance_size(), target_map->instance_size());
+  DCHECK_EQ(source_map->GetInObjectPropertiesStartInWords(),
+            target_map->GetInObjectPropertiesStartInWords());
+
+  ReadOnlyRoots roots(isolate);
+  if (MigrateDeprecated(isolate, source) ||
+      MigrateDeprecated(isolate, target)) {
+    return roots.undefined_value();
+  }
+
+  CHECK(target_map->is_extensible());
+
+  Tagged<Map> maybe_clone_target = GetCloneTargetMap(isolate, source_map);
+  if (!maybe_clone_target.is_null()) {
+    return maybe_clone_target;
+  }
+
+  FastCloneObjectMode clone_mode =
+      GetCloneModeForMap(source_map, ObjectLiteral::kNoFlags, isolate);
+  switch (clone_mode) {
+    case FastCloneObjectMode::kIdenticalMap:
+      SetCloneTargetMap(isolate, source_map, source_map);
+      return *source_map;
+    case FastCloneObjectMode::kDifferentMap: {
+      if (IsUndefined(*source, isolate) || IsNull(*source, isolate)) {
+        return ReadOnlyRoots(isolate).undefined_value();
+      }
+      USE(JSReceiver::SetOrCopyDataProperties(
+          isolate, target, source,
+          PropertiesEnumerationMode::kEnumerationOrder));
+      Handle<Map> clone_target_map = handle(target->map(), isolate);
+      if (CanFastCloneObjectWithDifferentMaps(source_map, clone_target_map,
+                                              false, isolate)) {
+        SetCloneTargetMap(isolate, source_map, clone_target_map);
+        // Returning true causes the CSA builtin to skip assigning this source.
+        return roots.true_value();
+      }
+      // TODO(olivf): Need a negative marker that we can store on the transition
+      // to avoid re-checking every time.
+      return roots.undefined_value();
+    }
+    case FastCloneObjectMode::kEmptyObject:
+      // TODO(olivf): Need a positive marker that we can store on the transition
+      // to avoid re-checking every time.
+      return roots.true_value();
+    case FastCloneObjectMode::kNotSupported:
+      // TODO(olivf): Need a negative marker that we can store on the transition
+      // to avoid re-checking every time.
+      return roots.undefined_value();
+  }
 }
 
 /**

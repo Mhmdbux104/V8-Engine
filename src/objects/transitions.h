@@ -72,8 +72,8 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
   // or frozen/sealed transitions.
   static bool IsSpecialTransition(ReadOnlyRoots roots, Tagged<Name> name);
   // Additional dependencies crossing between branches of the transition tree.
-  static bool IsSpecialAdditionalDependency(ReadOnlyRoots roots,
-                                            Tagged<Name> name);
+  static bool IsSpecialSidestepTransition(ReadOnlyRoots roots,
+                                          Tagged<Name> name);
 
   MaybeHandle<Map> FindTransitionToField(Handle<String> name);
 

@@ -4,6 +4,7 @@
 
 #include "src/builtins/builtins-object-gen.h"
 
+#include "src/builtins/builtins-constructor-gen.h"
 #include "src/builtins/builtins-inl.h"
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/common/globals.h"
@@ -397,24 +398,167 @@ TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
   auto context = Parameter<Context>(Descriptor::kContext);
   TNode<Object> target = args.GetOptionalArgumentValue(0);
 
+  TVARIABLE(IntPtrT, slow_path_index, IntPtrConstant(1));
+
   // 1. Let to be ? ToObject(target).
   TNode<JSReceiver> to = ToObject_Inline(context, target);
 
-  Label done(this);
+  Label done(this), try_fast_path(this), done_fast_path(this), slow_path(this);
   // 2. If only one argument was passed, return to.
-  GotoIf(UintPtrLessThanOrEqual(args.GetLengthWithoutReceiver(),
-                                IntPtrConstant(1)),
-         &done);
+  TNode<IntPtrT> args_length = args.GetLengthWithoutReceiver();
+  GotoIf(UintPtrLessThanOrEqual(args_length, IntPtrConstant(1)), &done);
+
+  Goto(&try_fast_path);
+
+  BIND(&try_fast_path);
+  {
+    Label fall_through_slow_path(this);
+
+    TNode<Object> source = args.GetOptionalArgumentValue(1);
+    GotoIf(IsNullOrUndefined(source), &slow_path);
+    TNode<JSReceiver> so = ToObject_Inline(context, source);
+
+    // Check for fast path
+    TVARIABLE(IntPtrT, var_result_index, IntPtrConstant(0));
+    TVARIABLE(IntPtrT, var_descriptor_number, IntPtrConstant(0));
+    TNode<Map> so_map = LoadMap(so);
+    TNode<Map> to_map = LoadMap(to);
+
+    // If the source or target is not JSObjects map, go slow path.
+    GotoIfNot(IsJSObjectMap(so_map), &slow_path);
+    GotoIfNot(IsJSObjectMap(to_map), &slow_path);
+
+    // If the source or target is dictionary or prototype map, go slow path.
+    TNode<Uint32T> source_field3 = LoadMapBitField3(so_map);
+    TNode<Uint32T> target_field3 = LoadMapBitField3(to_map);
+    TNode<Uint32T> field3 = Word32Or(source_field3, target_field3);
+    TNode<Uint32T> field3_exclusion_mask =
+        Uint32Constant(Map::Bits3::IsDictionaryMapBit::kMask |
+                       Map::Bits3::IsDeprecatedBit::kMask |
+                       Map::Bits3::IsPrototypeMapBit::kMask);
+    GotoIfNot(Word32Equal(Uint32Constant(0),
+                          Word32And(field3, field3_exclusion_mask)),
+              &slow_path);
+    GotoIfNot(IsSetWord32<Map::Bits3::IsExtensibleBit>(target_field3),
+              &slow_path);
+    CSA_DCHECK(this, Word32BinaryNot(IsElementsKindInRange(
+                         LoadElementsKind(to_map),
+                         FIRST_ANY_NONEXTENSIBLE_ELEMENTS_KIND,
+                         LAST_ANY_NONEXTENSIBLE_ELEMENTS_KIND)));
+
+    // TODO(olivf): We could support the case when the `to` has elements, but
+    // the source doesn't. But there is a danger of then caching an invalid
+    // transition when the converse happens later.
+    GotoIfNot(TaggedEqual(LoadElements(CAST(to)), EmptyFixedArrayConstant()),
+              &slow_path);
+
+    // If the properties count not suitable, go slow path.
+    TNode<UintPtrT> target_desc_number =
+        DecodeWordFromWord32<Map::Bits3::NumberOfOwnDescriptorsBits>(
+            target_field3);
+
+    GotoIf(WordNotEqual(target_desc_number, UintPtrConstant(0)), &slow_path);
+
+    // If the in-object properties offset did not match, go slow path.
+    TNode<IntPtrT> so_properties_index =
+        LoadMapInobjectPropertiesStartInWords(so_map);
+    TNode<IntPtrT> to_properties_index =
+        LoadMapInobjectPropertiesStartInWords(to_map);
+    GotoIfNot(IntPtrEqual(so_properties_index, to_properties_index),
+              &slow_path);
+
+    // If the instance size did not match, go slow path.
+    TNode<IntPtrT> so_inssize = LoadMapInstanceSizeInWords(so_map);
+    TNode<IntPtrT> to_inssize = LoadMapInstanceSizeInWords(to_map);
+    GotoIfNot(IntPtrEqual(so_inssize, to_inssize), &slow_path);
+
+    Label continue_fast_path(this);
+    Label done_copy_properties(this);
+    Label done_copy_elements(this);
+
+    TNode<HeapObject> clone_map =
+        CAST(CallRuntime(Runtime::kObjectAssignMap, context, so, to));
+    GotoIf(TaggedEqual(clone_map, UndefinedConstant()), &slow_path);
+    GotoIf(IsMap(clone_map), &continue_fast_path);
+    Goto(&done_fast_path);
+    BIND(&continue_fast_path);
+
+    // Go fast path
+    // Copy the PropertyArray backing store. The source PropertyArray
+    // must be either an Smi, or a PropertyArray.
+    TNode<Object> source_properties =
+        LoadObjectField(so, JSObject::kPropertiesOrHashOffset);
+    {
+      GotoIf(TaggedIsSmi(source_properties), &done_copy_properties);
+      GotoIf(IsEmptyFixedArray(source_properties), &done_copy_properties);
+
+      // This IC requires that the source object has fast properties.
+      TNode<PropertyArray> source_property_array = CAST(source_properties);
+
+      TNode<IntPtrT> length = LoadPropertyArrayLength(source_property_array);
+      GotoIf(IntPtrEqual(length, IntPtrConstant(0)), &done_copy_properties);
+
+      TNode<PropertyArray> property_array = AllocatePropertyArray(length);
+      FillPropertyArrayWithUndefined(property_array, IntPtrConstant(0), length);
+      CopyPropertyArrayValues(source_property_array, property_array, length,
+                              SKIP_WRITE_BARRIER, DestroySource::kNo);
+      StoreJSReceiverPropertiesOrHash(to, property_array);
+    }
+
+    Goto(&done_copy_properties);
+    BIND(&done_copy_properties);
+
+    TNode<FixedArrayBase> source_elements = LoadElements(CAST(so));
+    GotoIf(TaggedEqual(source_elements, EmptyFixedArrayConstant()),
+           &done_copy_elements);
+    auto flag = ExtractFixedArrayFlag::kAllFixedArraysDontCopyCOW;
+    TNode<FixedArrayBase> new_elements = CloneFixedArray(source_elements, flag);
+    StoreJSObjectElements(CAST(to), new_elements);
+    Goto(&done_copy_elements);
+    BIND(&done_copy_elements);
+
+    StoreMap(to, CAST(clone_map));
+
+    // Just copy the fields as raw data (pretending that there are no
+    // mutable HeapNumbers). This doesn't need write barriers.
+    BuildFastLoop<IntPtrT>(
+        to_properties_index, to_inssize,
+        [=](TNode<IntPtrT> field_index) {
+          TNode<IntPtrT> field_offset = TimesTaggedSize(field_index);
+          TNode<TaggedT> field = LoadObjectField<TaggedT>(so, field_offset);
+          StoreObjectFieldNoWriteBarrier(to, field_offset, field);
+        },
+        1, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+
+    // We need to go through the {object} again here and properly clone
+    // them. We use a second loop here to ensure that the GC (and heap
+    // verifier) always sees properly initialized objects, i.e. never
+    // hits undefined values in double fields.
+    TNode<IntPtrT> start_offset = TimesTaggedSize(to_properties_index);
+    TNode<IntPtrT> end_offset = TimesTaggedSize(to_inssize);
+    ConstructorBuiltinsAssembler(state()).CopyMutableHeapNumbersInObject(
+        to, start_offset, end_offset);
+
+    Goto(&done_fast_path);
+    BIND(&done_fast_path);
+
+    slow_path_index = IntPtrConstant(2);
+    Branch(IntPtrGreaterThan(args_length, IntPtrConstant(2)), &slow_path,
+           &done);
+  }
 
   // 3. Let sources be the List of argument values starting with the
   //    second argument.
   // 4. For each element nextSource of sources, in ascending index order,
-  args.ForEach(
-      [=](TNode<Object> next_source) {
-        CallBuiltin(Builtin::kSetDataProperties, context, to, next_source);
-      },
-      IntPtrConstant(1));
-  Goto(&done);
+  BIND(&slow_path);
+  {
+    args.ForEach(
+        [=](TNode<Object> next_source) {
+          CallBuiltin(Builtin::kSetDataProperties, context, to, next_source);
+        },
+        slow_path_index.value());
+    Goto(&done);
+  }
 
   // 5. Return to.
   BIND(&done);
