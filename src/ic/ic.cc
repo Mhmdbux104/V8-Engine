@@ -3249,10 +3249,9 @@ enum class FastCloneObjectMode {
   kNotSupported,
 };
 
-FastCloneObjectMode GetCloneModeForMap(Handle<Map> map, int flags,
+FastCloneObjectMode GetCloneModeForMap(Handle<Map> map, bool null_proto_literal,
                                        Isolate* isolate) {
   DisallowGarbageCollection no_gc;
-  bool null_proto_literal = flags & ObjectLiteral::kHasNullPrototype;
   if (!IsJSObjectMap(*map)) {
     // Everything that produces the empty object literal can be supported since
     // we have a special case for that.
@@ -3310,6 +3309,7 @@ FastCloneObjectMode GetCloneModeForMap(Handle<Map> map, int flags,
 
 bool CanFastCloneObjectWithDifferentMaps(Handle<Map> source_map,
                                          Handle<Map> target_map,
+                                         bool null_proto_literal,
                                          Isolate* isolate) {
   DisallowGarbageCollection no_gc;
   DCHECK(source_map->OnlyHasSimpleProperties());
@@ -3380,8 +3380,17 @@ bool CanFastCloneObjectWithDifferentMaps(Handle<Map> source_map,
     PropertyDetails target_details = target_descriptors->GetDetails(i);
     DCHECK_EQ(details.kind(), PropertyKind::kData);
     DCHECK_EQ(target_details.kind(), PropertyKind::kData);
-    if (!details.representation().MostGenericInPlaceChange().Equals(
+    // In the case the clone also involves a proto transition, we do not cache
+    // the target and thus cannot keep track of representation dependencies. We
+    // can only allow the most generic target representation.
+    if (null_proto_literal &&
+        !details.representation().MostGenericInPlaceChange().Equals(
             target_details.representation())) {
+      return false;
+    }
+    if (!details.representation().IsCompatibleForLoad(
+            target_details.representation()) ||
+        !details.representation().fits_into(target_details.representation())) {
       return false;
     }
   }
@@ -3449,14 +3458,54 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
       nexus.emplace(Handle<FeedbackVector>::cast(maybe_vector), slot);
     }
     if (!IsSmi(*source) && (!nexus || !nexus->IsMegamorphic())) {
+      bool null_proto_literal = flags & ObjectLiteral::kHasNullPrototype;
       Handle<Map> source_map(Handle<HeapObject>::cast(source)->map(), isolate);
+      if (!null_proto_literal) {
+        Tagged<Map> maybe_target =
+            TransitionsAccessor(isolate, *source_map)
+                .SearchSpecial(
+                    ReadOnlyRoots(isolate).object_clone_transition_symbol());
+        if (!maybe_target.is_null()) {
+#ifdef DEBUG
+          FastCloneObjectMode clone_mode =
+              GetCloneModeForMap(source_map, null_proto_literal, isolate);
+          switch (clone_mode) {
+            case FastCloneObjectMode::kIdenticalMap:
+              DCHECK_EQ(*source_map, *maybe_target);
+              break;
+            case FastCloneObjectMode::kDifferentMap:
+              DCHECK(CanFastCloneObjectWithDifferentMaps(
+                  source_map, handle(maybe_target, isolate), null_proto_literal,
+                  isolate));
+              break;
+            default:
+              UNREACHABLE();
+          }
+#endif  // DEBUG
+          return maybe_target;
+        }
+      }
+
+      auto AddTransition = [&](Handle<Map> new_target_map) {
+        // Adding this transition also ensures that when the source map field
+        // generalizes, we also generalize the target map.
+        DCHECK(!null_proto_literal);
+        TransitionsAccessor::Insert(
+            isolate, source_map,
+            ReadOnlyRoots(isolate).object_clone_transition_symbol_handle(),
+            new_target_map, TransitionKindFlag::SPECIAL_TRANSITION);
+      };
+
       FastCloneObjectMode clone_mode =
-          GetCloneModeForMap(source_map, flags, isolate);
+          GetCloneModeForMap(source_map, null_proto_literal, isolate);
       switch (clone_mode) {
         case FastCloneObjectMode::kIdenticalMap: {
           if (nexus) {
             nexus->ConfigureCloneObject(source_map,
                                         MaybeObjectHandle(source_map));
+          }
+          if (!null_proto_literal) {
+            AddTransition(source_map);
           }
           // When returning a map the IC miss handler re-starts from the top.
           return *source_map;
@@ -3474,14 +3523,17 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
           ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
               isolate, res, CloneObjectSlowPath(isolate, source, flags));
           Handle<Map> result_map(Handle<HeapObject>::cast(res)->map(), isolate);
-          if (CanFastCloneObjectWithDifferentMaps(source_map, result_map,
-                                                  isolate)) {
+          if (CanFastCloneObjectWithDifferentMaps(
+                  source_map, result_map, null_proto_literal, isolate)) {
             DCHECK(result_map->OnlyHasSimpleProperties());
             DCHECK_LE(source_map->GetInObjectProperties() -
                           source_map->UnusedInObjectProperties(),
                       result_map->GetInObjectProperties());
             DCHECK_GE(source_map->GetInObjectProperties(),
                       result_map->GetInObjectProperties());
+            if (!null_proto_literal) {
+              AddTransition(result_map);
+            }
             if (nexus) {
               nexus->ConfigureCloneObject(source_map,
                                           MaybeObjectHandle(result_map));

@@ -44,7 +44,12 @@ void TransitionsAccessor::Insert(Isolate* isolate, Handle<Map> map,
                                  TransitionKindFlag flag) {
   Encoding encoding = GetEncoding(isolate, map);
   DCHECK_NE(kPrototypeInfo, encoding);
-  target->SetBackPointer(*map);
+  DCHECK_IMPLIES(IsSpecialAdditionalDependency(ReadOnlyRoots(isolate), *name),
+                 flag == SPECIAL_TRANSITION);
+  if (flag != SPECIAL_TRANSITION ||
+      !IsSpecialAdditionalDependency(ReadOnlyRoots(isolate), *name)) {
+    target->SetBackPointer(*map);
+  }
 
   // If the map doesn't have any transitions at all yet, install the new one.
   if (encoding == kUninitialized || encoding == kMigrationTarget) {
@@ -260,7 +265,15 @@ bool TransitionsAccessor::IsSpecialTransition(ReadOnlyRoots roots,
   return name == roots.nonextensible_symbol() ||
          name == roots.sealed_symbol() || name == roots.frozen_symbol() ||
          name == roots.elements_transition_symbol() ||
-         name == roots.strict_function_transition_symbol();
+         name == roots.strict_function_transition_symbol() ||
+         IsSpecialAdditionalDependency(roots, name);
+}
+
+// static
+bool TransitionsAccessor::IsSpecialAdditionalDependency(ReadOnlyRoots roots,
+                                                        Tagged<Name> name) {
+  if (!IsSymbol(name)) return false;
+  return name == roots.object_clone_transition_symbol();
 }
 
 MaybeHandle<Map> TransitionsAccessor::FindTransitionToField(

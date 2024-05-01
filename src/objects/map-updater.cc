@@ -1168,7 +1168,9 @@ void MapUpdater::UpdateFieldType(Isolate* isolate, Handle<Map> map,
     int num_transitions = transitions.NumberOfTransitions();
     for (int i = 0; i < num_transitions; ++i) {
       Tagged<Map> target = transitions.GetTarget(i);
-      backlog.push(target);
+      if (target != current) {
+        backlog.push(target);
+      }
     }
     Tagged<DescriptorArray> descriptors =
         current->instance_descriptors(isolate);
