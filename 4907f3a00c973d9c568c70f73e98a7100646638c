@@ -179,6 +179,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36cacb06_7905b60b",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-05-01T17:03:04Z",
+      "side": 1,
+      "message": "I did leave a comment:\n\n  // Has the JSPI flag been requested?\n  // Used only during initialization of contexts.\n  bool IsWasmJSPIRequested(Handle\u003cNativeContext\u003e context);",
+      "parentUuid": "b63cbd3c_69da3387",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4806655f_52d9cf26",
@@ -264,6 +282,24 @@
       "side": 1,
       "message": "What was your answer to my question above? That is, why is it important that this CHECK is here?\n\nThere are many places we might want to assert this, but this seems an odd one to me since the fact that we\u0027re running this code at all already implies that this API was installed on the WebAssembly object.",
       "parentUuid": "d5da1e9e_96a8fae4",
+      "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afac109e_237be987",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-05-01T17:03:04Z",
+      "side": 1,
+      "message": "Probably not important.\nI will remove.",
+      "parentUuid": "f78d7b9c_ac0e5529",
       "revId": "4907f3a00c973d9c568c70f73e98a7100646638c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

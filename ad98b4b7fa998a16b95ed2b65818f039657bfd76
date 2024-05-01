@@ -16,6 +16,24 @@
       "message": "Please add expectations in this test for WasmFeatures::FromIsolate(...).has_jspi() and has_type_reflection() (as in the test for imported strings above), showing that they\u0027re false with a fresh context, false even when the callback has been set to return true, and only true after calling InstallConditionalFeatures.\n\nAs discussed offline I think it\u0027s especially important to have tests exercising the behavior of WasmFeatures::FromIsolate() because there\u0027s no current production code that explicitly checks for that, so there\u0027s no other test that covers this behavior.",
       "revId": "ad98b4b7fa998a16b95ed2b65818f039657bfd76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9f6043_2167ef72",
+        "filename": "test/unittests/api/api-wasm-unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-05-01T17:03:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7f4af312_efad1231",
+      "revId": "ad98b4b7fa998a16b95ed2b65818f039657bfd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
