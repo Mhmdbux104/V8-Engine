@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b1c8c4_b28131dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-05-01T17:11:30Z",
+      "side": 1,
+      "message": "lgtm once the below final addition to the unittest is handled!",
+      "revId": "869dac43d85e141ecef07729c72cd08bf600caef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a933ff5_288e1a12",
+        "filename": "test/unittests/api/api-wasm-unittest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-05-01T17:11:30Z",
+      "side": 1,
+      "message": "One more bit of test to add here, showing the status when the callback is enabled but the installed bit is not yet present (in this case it\u0027s because you haven\u0027t yet called InstallConditionalFeatures, but it also covers the case where installation bailed out). Suggested edit:\n\n```suggestion\n  isolate()-\u003eSetWasmJSPIEnabledCallback([](auto) { return true; });\n  \n  EXPECT_TRUE(i_isolate()-\u003eIsWasmJSPIEnabled(context));\n  features \u003d i::wasm::WasmFeatures::FromIsolate(i_isolate());\n  EXPECT_FALSE(features.has_jspi());\n  EXPECT_FALSE(features.has_type_reflection());\n```",
+      "revId": "869dac43d85e141ecef07729c72cd08bf600caef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
