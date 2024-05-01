@@ -3327,10 +3327,9 @@ void DocumentAllCallback(const FunctionCallbackInfo<Value>& info) {
   }
 }
 
-// Creates undetectable callable object template for testing purposes.
+// Creates callable object template for testing purposes.
 Local<ObjectTemplate> CreateDocumentAllTemplate(Isolate* isolate) {
   Local<ObjectTemplate> all_template = ObjectTemplate::New(isolate);
-  all_template->MarkAsUndetectable();
   all_template->SetCallAsFunctionHandler(DocumentAllCallback);
   return all_template;
 }
