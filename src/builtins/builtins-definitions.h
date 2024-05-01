@@ -591,6 +591,11 @@ namespace internal {
   CPP(DatePrototypeToJson)                                                     \
   CPP(DateUTC)                                                                 \
                                                                                \
+  /* DisposabeStack*/                                                          \
+  CPP(DisposableStackConstructor)                                              \
+  CPP(DisposableStackUse)                                                      \
+  CPP(DisposableStackDispose)                                                  \
+                                                                               \
   /* Error */                                                                  \
   CPP(ErrorConstructor)                                                        \
   CPP(ErrorCaptureStackTrace)                                                  \

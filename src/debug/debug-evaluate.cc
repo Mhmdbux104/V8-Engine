@@ -692,6 +692,10 @@ DebugInfo::SideEffectState BuiltinGetSideEffectState(Builtin id) {
     case Builtin::kDatePrototypeToJson:
     case Builtin::kDatePrototypeToPrimitive:
     case Builtin::kDatePrototypeValueOf:
+    // DisposableStack builtins.
+    case Builtin::kDisposableStackConstructor:
+    case Builtin::kDisposableStackUse:
+    case Builtin::kDisposableStackDispose:
     // Map builtins.
     case Builtin::kMapConstructor:
     case Builtin::kMapGroupBy:
