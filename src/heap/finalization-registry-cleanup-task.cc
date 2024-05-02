@@ -85,8 +85,12 @@ void FinalizationRegistryCleanupTask::RunInternal() {
   // and should be requeued.
   //
   // TODO(syg): Implement better scheduling for finalizers.
-  InvokeFinalizationRegistryCleanupFromTask(native_context,
-                                            finalization_registry, callback);
+  {
+    SuddenShutdownCancelableGuard guard(isolate, this);
+    InvokeFinalizationRegistryCleanupFromTask(native_context,
+                                              finalization_registry, callback);
+  }
+
   if (finalization_registry->NeedsCleanup() &&
       !finalization_registry->scheduled_for_cleanup()) {
     auto nop = [](Tagged<HeapObject>, ObjectSlot, Tagged<Object>) {};
