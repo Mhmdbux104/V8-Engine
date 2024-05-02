@@ -16,6 +16,23 @@
       "message": "The final FinishCompaction refactor introduced a bug :/  Apologies!",
       "revId": "389fd322a20ea902b4825524b0b4b82b4779b0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ded0307_d60e9e0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-02T07:03:54Z",
+      "side": 1,
+      "message": "Sorry, was OOO yesterday.",
+      "revId": "389fd322a20ea902b4825524b0b4b82b4779b0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
