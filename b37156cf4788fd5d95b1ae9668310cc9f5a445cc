@@ -106,6 +106,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9df1cbdf_633ff6c6",
+        "filename": "src/codegen/arm64/instructions-arm64.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-02T11:21:30Z",
+      "side": 1,
+      "message": "Nit here and below: `4H`?",
+      "range": {
+        "startLine": 701,
+        "startChar": 32,
+        "endLine": 701,
+        "endChar": 34
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ea1547b_45d6433a",
         "filename": "src/codegen/arm64/instructions-arm64.h",
         "patchSetId": 15
@@ -237,6 +260,29 @@
         "startChar": 2,
         "endLine": 23,
         "endChar": 54
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "800cd850_9f56ff70",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-02T11:21:30Z",
+      "side": 1,
+      "message": "Nit: having a `half` class is slightly confusing. Given that we have these template specializations anyway, wouldn\u0027t it be more uniform to use `float16` instead?",
+      "range": {
+        "startLine": 30,
+        "startChar": 29,
+        "endLine": 30,
+        "endChar": 33
       },
       "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
