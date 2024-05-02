@@ -2917,6 +2917,56 @@ class V8_NODISCARD SharedMutexGuardIfOffThread<Isolate, kIsShared> final {
       delete;
 };
 
+// An RAII stack scope guard to make sure cancelable tasks do not deadlock when
+// an isolate is being disposed inside them before a sudden shutdown. This scope
+// must be created inside the |RunInternal| method of a |CancelableTask| or
+// |CancelableIdleTask| running in the isolate's thread.
+class SuddenShutdownCancelableGuard {
+ public:
+  SuddenShutdownCancelableGuard(Isolate* isolate, Cancelable* cancelable)
+      : inner_guard_(isolate, cancelable) {}
+
+  ~SuddenShutdownCancelableGuard() {
+    // If the SuddenShutdownCancelableGuard instance is being destroyed, this
+    // means we're exiting the scope without having been shutdown. We then
+    // disable the inner guard.
+    inner_guard_.cancelable_ = nullptr;
+  }
+
+  // This class only supports being allocated on the stack.
+  void* operator new(size_t) = delete;
+  void* operator new(size_t, void*) = delete;
+
+  // Copying is not allowed.
+  SuddenShutdownCancelableGuard(const SuddenShutdownCancelableGuard& other) =
+      delete;
+  SuddenShutdownCancelableGuard& operator=(
+      const SuddenShutdownCancelableGuard& other) = delete;
+
+ private:
+  class InnerGuard : public Isolate::ToDestroyBeforeSuddenShutdown {
+   public:
+    InnerGuard(Isolate* isolate, Cancelable* cancelable)
+        : Isolate::ToDestroyBeforeSuddenShutdown(isolate),
+          cancelable_(cancelable) {}
+
+    ~InnerGuard() {
+      // If this destructor runs and |cancelable_| is not null, it means we're
+      // in a sudden shutdown (because otherwise the
+      // |SuddenShutdownCancelableGuard| destructor would have nulled it).
+      // We can therefore call the cancelable's destructor to mark it as run,
+      // so it will not deadlock.
+      if (cancelable_) {
+        cancelable_->~Cancelable();
+      }
+    }
+
+    Cancelable* cancelable_;
+  };
+
+  InnerGuard inner_guard_;
+};
+
 }  // namespace internal
 }  // namespace v8
 
