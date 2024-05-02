@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba964700_90c6a0c1",
+        "filename": "test/cctest/compiler/test-baseline-batch-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-02T07:05:24Z",
+      "side": 1,
+      "message": "Leszek, is this test feasible?",
+      "range": {
+        "startLine": 94,
+        "startChar": 19,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "d88eabf7ab9d602d039a9579e3e7bdfde60cd9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
