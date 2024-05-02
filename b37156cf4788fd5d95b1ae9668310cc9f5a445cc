@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf203488_fa280c79",
+        "filename": "src/base/cpu.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-02T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "518f7e87_e95b57ad",
+      "range": {
+        "startLine": 131,
+        "startChar": 7,
+        "endLine": 131,
+        "endChar": 20
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6516c900_4cab3fa1",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-05-02T11:07:12Z",
       "side": 1,
       "message": "Please keep this consistent with how the rest of the function is written:\n```\n    // Four lane floating point vector formats.\n    if (vd.LaneCount() \u003d\u003d 4) {\n      DCHECK(vd.Is64Bits() || vd.Is128Bits());\n      return vd.Is128Bits() ? NEON_FP_4S : NEON_FP_4H;\n    }\n    \n    // Eight lane floating point vector format.\n    DCHECK((vd.LaneCount() \u003d\u003d 8) \u0026\u0026 vd.Is128Bits());\n    return NEON_FP_8H;\n```",
+      "range": {
+        "startLine": 2873,
+        "startChar": 4,
+        "endLine": 2884,
+        "endChar": 22
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71de198b_20680557",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2884,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-02T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6516c900_4cab3fa1",
       "range": {
         "startLine": 2873,
         "startChar": 4,
@@ -127,6 +175,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71ca9d0_f61f256f",
+        "filename": "src/codegen/arm64/instructions-arm64.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-02T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67146943_c49e2a86",
+      "range": {
+        "startLine": 701,
+        "startChar": 29,
+        "endLine": 701,
+        "endChar": 34
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d91cbac_a593e914",
+        "filename": "src/codegen/arm64/instructions-arm64.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-02T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9df1cbdf_633ff6c6",
+      "range": {
+        "startLine": 701,
+        "startChar": 32,
+        "endLine": 701,
+        "endChar": 34
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ea1547b_45d6433a",
@@ -140,6 +236,30 @@
       "writtenOn": "2024-05-02T11:07:12Z",
       "side": 1,
       "message": "This comment seems to be a duplicate of lines 700/701, why do we need both?\n\n(I see the same pattern in 693 vs. 690.)",
+      "range": {
+        "startLine": 703,
+        "startChar": 4,
+        "endLine": 704,
+        "endChar": 44
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba538dd_66cab10a",
+        "filename": "src/codegen/arm64/instructions-arm64.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-02T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ea1547b_45d6433a",
       "range": {
         "startLine": 703,
         "startChar": 4,
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff7b5ea_8455c73a",
+        "filename": "src/codegen/cpu-features.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-02T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e01cd1b_69b619a4",
+      "range": {
+        "startLine": 53,
+        "startChar": 35,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8f755e3_d6727c00",
@@ -186,6 +330,30 @@
       "writtenOn": "2024-05-02T11:07:12Z",
       "side": 1,
       "message": "nit: just `FP16`",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "422190f6_2bf745ec",
+        "filename": "src/codegen/cpu-features.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-02T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8f755e3_d6727c00",
       "range": {
         "startLine": 54,
         "startChar": 2,
@@ -219,6 +387,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b27d0584_aecbe8c2",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-02T17:04:04Z",
+      "side": 1,
+      "message": "Answering `explicit` part please check reply at https://chromium-review.googlesource.com/c/v8/v8/+/5467537/comment/800cd850_9f56ff70/\nSo, I intentionally keep `float` constructors implicit to not change call-sites in templated code and converse `half` to `float` whenever it is needed. But keep `double` explicit to resolve conversion ambiguity.",
+      "parentUuid": "5510acba_3143d9e4",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "268b1507_01bf9a5b",
@@ -232,6 +424,30 @@
       "writtenOn": "2024-05-02T11:07:12Z",
       "side": 1,
       "message": "Somewhat non-intuitively, this is not accurate in all cases due to intermediate rounding. See https://chromium-review.googlesource.com/c/v8/v8/+/5367248. Use `DoubleToFloat16` from `conversions-inl.h`.",
+      "range": {
+        "startLine": 20,
+        "startChar": 41,
+        "endLine": 20,
+        "endChar": 69
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fad6c7e_2f1f3ce6",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-02T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "268b1507_01bf9a5b",
       "range": {
         "startLine": 20,
         "startChar": 41,
@@ -265,6 +481,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a7f82eb_1bd71e2e",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-02T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "132305d2_f59af383",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 54
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "800cd850_9f56ff70",
@@ -278,6 +518,30 @@
       "writtenOn": "2024-05-02T11:21:30Z",
       "side": 1,
       "message": "Nit: having a `half` class is slightly confusing. Given that we have these template specializations anyway, wouldn\u0027t it be more uniform to use `float16` instead?",
+      "range": {
+        "startLine": 30,
+        "startChar": 29,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "808c9262_ccb8d086",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-02T17:04:04Z",
+      "side": 1,
+      "message": "The reason I had to introduce `half` wrapper is to keep a lot of template code for double/float to continue working with `float16` without any change. If `float16`(alias for `uint16_t`) is used due to implicit conversions it casts to float or double as int-\u003efloat operation and we have weird behavior in places like `T input \u003d param; if (input \u003e 1.0) ...`. So, I introduced the wrapper converting `float16` to `float` using `fp16_ieee_from_fp32_value` call whenever it is needed.",
+      "parentUuid": "800cd850_9f56ff70",
       "range": {
         "startLine": 30,
         "startChar": 29,
@@ -311,6 +575,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "833681e3_77aa312f",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-02T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eabeb178_89e6210e",
+      "range": {
+        "startLine": 35,
+        "startChar": 18,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1f90f3e_1a99d499",
@@ -324,6 +612,30 @@
       "writtenOn": "2024-05-02T11:07:12Z",
       "side": 1,
       "message": "Any particular reason this doesn\u0027t return an `int16_t` as the name would suggest?\n\n(Same question for `FPToUInt16` below.)",
+      "range": {
+        "startLine": 3284,
+        "startChar": 0,
+        "endLine": 3284,
+        "endChar": 7
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5622efd9_d5d794c5",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-02T17:04:04Z",
+      "side": 1,
+      "message": "Side effects of a cross-platform technology \"copy-paste\".",
+      "parentUuid": "c1f90f3e_1a99d499",
       "range": {
         "startLine": 3284,
         "startChar": 0,
@@ -357,6 +669,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2199cd21_39977960",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3531,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-02T17:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "395911ca_01c3c584",
+      "range": {
+        "startLine": 3531,
+        "startChar": 35,
+        "endLine": 3531,
+        "endChar": 67
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a29f9ff_876ecba0",
@@ -370,6 +706,30 @@
       "writtenOn": "2024-05-02T11:07:12Z",
       "side": 1,
       "message": "Does this call have test coverage, considering the DCHECK in line 4316? If yes, how does it work?",
+      "range": {
+        "startLine": 4331,
+        "startChar": 4,
+        "endLine": 4331,
+        "endChar": 34
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61578a25_b7084e32",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4331,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-02T17:04:04Z",
+      "side": 1,
+      "message": "Nice catch!\nInitially I added that DCHECK to figure out that instruction later and forgot about it.\nAfter some research I found `frecpx` exists only in scalar version so it is out of scope of this CL and was changed by mistake. Removed.\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm64/assembler-arm64.cc;l\u003d3186\n[2] https://developer.arm.com/documentation/ddi0602/2024-03/SIMD-FP-Instructions/FRECPX--Floating-point-Reciprocal-exponent--scalar--",
+      "parentUuid": "8a29f9ff_876ecba0",
       "range": {
         "startLine": 4331,
         "startChar": 4,
