@@ -1159,7 +1159,9 @@ void MapUpdater::UpdateFieldType(Isolate* isolate, Handle<Map> map,
 
   std::queue<Tagged<Map>> backlog;
   backlog.push(*map);
+  std::unordered_set<Address> sidestep_transition;
 
+  ReadOnlyRoots roots(isolate);
   while (!backlog.empty()) {
     Tagged<Map> current = backlog.front();
     backlog.pop();
@@ -1168,6 +1170,14 @@ void MapUpdater::UpdateFieldType(Isolate* isolate, Handle<Map> map,
     int num_transitions = transitions.NumberOfTransitions();
     for (int i = 0; i < num_transitions; ++i) {
       Tagged<Map> target = transitions.GetTarget(i);
+      Tagged<Name> key = transitions.GetKey(i);
+      if (TransitionsAccessor::IsSpecialSidestepTransition(roots, key)) {
+        if (!sidestep_transition.count(target.ptr()) ||
+            TransitionsAccessor::IsSpecialSidestepMarkerTarget(roots, target)) {
+          continue;
+        }
+        sidestep_transition.insert(target.ptr());
+      }
       backlog.push(target);
     }
     Tagged<DescriptorArray> descriptors =
