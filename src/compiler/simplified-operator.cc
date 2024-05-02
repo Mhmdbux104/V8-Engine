@@ -308,6 +308,45 @@ ZoneRefSet<Map> const& MapGuardMapsOf(Operator const* op) {
   return OpParameter<ZoneRefSet<Map>>(op);
 }
 
+bool operator==(CheckStringParameters const& lhs,
+                CheckStringParameters const& rhs) {
+  return lhs.feedback() == rhs.feedback() && lhs.maps() == rhs.maps();
+}
+
+size_t hash_value(CheckStringParameters const& p) {
+  FeedbackSource::Hash feedback_hash;
+  return base::hash_combine(p.maps(), feedback_hash(p.feedback()));
+}
+
+std::ostream& operator<<(std::ostream& os, CheckStringParameters const& p) {
+  return os << p.feedback() << "[" << p.maps() << "]";
+}
+
+CheckStringParameters const& CheckStringParametersOf(Operator const* op) {
+  DCHECK_EQ(op->opcode(), IrOpcode::kCheckString);
+  return OpParameter<CheckStringParameters>(op);
+}
+
+bool operator==(StringLengthWithFeedbackParameters const& lhs,
+                StringLengthWithFeedbackParameters const& rhs) {
+  return lhs.maps() == rhs.maps();
+}
+
+size_t hash_value(StringLengthWithFeedbackParameters const& p) {
+  return base::hash_combine(p.maps());
+}
+
+std::ostream& operator<<(std::ostream& os,
+                         StringLengthWithFeedbackParameters const& p) {
+  return os << p.maps();
+}
+
+StringLengthWithFeedbackParameters const& StringLengthWithFeedbackParametersOf(
+    Operator const* op) {
+  DCHECK_EQ(op->opcode(), IrOpcode::kStringLengthFromExternalTable);
+  return OpParameter<StringLengthWithFeedbackParameters>(op);
+}
+
 size_t hash_value(CheckTaggedInputMode mode) {
   return static_cast<size_t>(mode);
 }
@@ -933,7 +972,6 @@ bool operator==(AssertNotNullParameters const& lhs,
 #define CHECKED_WITH_FEEDBACK_OP_LIST(V) \
   V(CheckNumber, 1, 1)                   \
   V(CheckSmi, 1, 1)                      \
-  V(CheckString, 1, 1)                   \
   V(CheckStringOrStringWrapper, 1, 1)    \
   V(CheckBigInt, 1, 1)                   \
   V(CheckedBigIntToBigInt64, 1, 1)       \
@@ -1422,10 +1460,34 @@ const Operator* SimplifiedOperatorBuilder::CheckBounds(
       feedback, flags);
 }
 
+const Operator* SimplifiedOperatorBuilder::CheckString(
+    const FeedbackSource& feedback, ZoneHandleSet<Map> maps) {
+  CheckStringParameters const parameters(feedback, maps);
+  return zone()->New<Operator1<CheckStringParameters>>(  // --
+      IrOpcode::kCheckString,                            // opcode
+      Operator::kFoldable | Operator::kNoThrow,          // flags
+      "CheckString",                                     // name
+      1, 1, 1, 1, 1, 0,                                  // counts
+      parameters);                                       // parameter
+}
+
+const Operator* SimplifiedOperatorBuilder::StringLengthFromExternalTable(
+    ZoneHandleSet<Map> maps) {
+  StringLengthWithFeedbackParameters const parameters(maps);
+  return zone()->New<Operator1<StringLengthWithFeedbackParameters>>(  // --
+      IrOpcode::kStringLengthFromExternalTable,                       // opcode
+      Operator::kNoProperties,                                        // flags
+      "StringLengthFromExternalTable",                                // name
+      1, 0, 0, 1, 0, 0,                                               // counts
+      parameters);  // parameter
+}
+
 bool IsCheckedWithFeedback(const Operator* op) {
 #define CASE(Name, ...) case IrOpcode::k##Name:
   switch (op->opcode()) {
     CHECKED_WITH_FEEDBACK_OP_LIST(CASE) return true;
+    case IrOpcode::kCheckString:
+      return true;
     default:
       return false;
   }

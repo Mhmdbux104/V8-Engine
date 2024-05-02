@@ -243,6 +243,7 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(StringFromCodePointAt)                      \
   V(StringIndexOf)                              \
   V(StringLength)                               \
+  V(StringLengthFromExternalTable)              \
   V(StringSubstring)                            \
   V(NewConsString)                              \
   V(TransitionAndStoreArrayElement)             \
@@ -5294,6 +5295,31 @@ struct StringLengthOp : FixedArityOperationT<1, StringLengthOp> {
   V<String> string() const { return Base::input<String>(0); }
 
   explicit StringLengthOp(V<String> string) : Base(string) {}
+
+  void Validate(const Graph& graph) const {}
+
+  auto options() const { return std::tuple{}; }
+};
+
+struct StringLengthFromExternalTableOp
+    : FixedArityOperationT<1, StringLengthFromExternalTableOp> {
+  static constexpr OpEffects effects =
+      // String content is immutable, so this operation is pure.
+      OpEffects()
+          // We rely on the input being a string.
+          .CanDependOnChecks();
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Word32()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Tagged()>();
+  }
+
+  V<String> string() const { return Base::input<String>(0); }
+
+  explicit StringLengthFromExternalTableOp(V<String> string) : Base(string) {}
 
   void Validate(const Graph& graph) const {
   }

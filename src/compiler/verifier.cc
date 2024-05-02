@@ -1215,6 +1215,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CheckValueInputIs(node, 2, Type::SignedSmall());
       CheckTypeIs(node, Type::SignedSmall());
       break;
+    case IrOpcode::kStringLengthFromExternalTable:
     case IrOpcode::kStringLength:
       CheckValueInputIs(node, 0, Type::String());
       CheckTypeIs(node, TypeCache::Get()->kStringLengthType);

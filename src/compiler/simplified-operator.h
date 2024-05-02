@@ -497,6 +497,50 @@ ZoneRefSet<Map> const& MapGuardMapsOf(Operator const*) V8_WARN_UNUSED_RESULT;
 ZoneRefSet<Map> const& CompareMapsParametersOf(Operator const*)
     V8_WARN_UNUSED_RESULT;
 
+class CheckStringParameters final {
+ public:
+  CheckStringParameters(const FeedbackSource& feedback, ZoneHandleSet<Map> maps)
+      : feedback_(feedback), maps_(maps) {}
+
+  FeedbackSource const& feedback() const { return feedback_; }
+  ZoneHandleSet<Map> maps() const { return maps_; }
+
+ private:
+  FeedbackSource feedback_;
+  ZoneHandleSet<Map> maps_;
+};
+
+bool operator==(CheckStringParameters const&, CheckStringParameters const&);
+
+size_t hash_value(CheckStringParameters const&);
+
+std::ostream& operator<<(std::ostream&, CheckStringParameters const&);
+
+CheckStringParameters const& CheckStringParametersOf(Operator const*)
+    V8_WARN_UNUSED_RESULT;
+
+class StringLengthWithFeedbackParameters final {
+ public:
+  explicit StringLengthWithFeedbackParameters(ZoneHandleSet<Map> maps)
+      : maps_(maps) {}
+
+  ZoneHandleSet<Map> maps() const { return maps_; }
+
+ private:
+  ZoneHandleSet<Map> maps_;
+};
+
+bool operator==(StringLengthWithFeedbackParameters const&,
+                StringLengthWithFeedbackParameters const&);
+
+size_t hash_value(StringLengthWithFeedbackParameters const&);
+
+std::ostream& operator<<(std::ostream&,
+                         StringLengthWithFeedbackParameters const&);
+
+StringLengthWithFeedbackParameters const& StringLengthWithFeedbackParametersOf(
+    Operator const*) V8_WARN_UNUSED_RESULT;
+
 // A descriptor for growing elements backing stores.
 enum class GrowFastElementsMode : uint8_t {
   kDoubleElements,
@@ -955,6 +999,7 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* StringFromCodePointAt();
   const Operator* StringIndexOf();
   const Operator* StringLength();
+  const Operator* StringLengthFromExternalTable(ZoneHandleSet<Map> maps);
   const Operator* StringToLowerCaseIntl();
   const Operator* StringToUpperCaseIntl();
   const Operator* StringSubstring();
@@ -1023,7 +1068,8 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* CheckReceiver();
   const Operator* CheckReceiverOrNullOrUndefined();
   const Operator* CheckSmi(const FeedbackSource& feedback);
-  const Operator* CheckString(const FeedbackSource& feedback);
+  const Operator* CheckString(const FeedbackSource& feedback,
+                              ZoneHandleSet<Map> maps = ZoneHandleSet<Map>());
   const Operator* CheckStringOrStringWrapper(const FeedbackSource& feedback);
   const Operator* CheckSymbol();
 

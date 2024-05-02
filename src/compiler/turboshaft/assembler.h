@@ -3712,6 +3712,10 @@ class TurboshaftAssemblerOpInterface
     return ReduceIfReachableStringLength(string);
   }
 
+  V<Word32> StringLengthFromExternalTable(V<String> string) {
+    return ReduceIfReachableStringLengthFromExternalTable(string);
+  }
+
   V<Smi> StringIndexOf(V<String> string, V<String> search, V<Smi> position) {
     return ReduceIfReachableStringIndexOf(string, search, position);
   }

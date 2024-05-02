@@ -4190,6 +4190,28 @@ Node* JSCallReducer::ConvertHoleToUndefined(Node* value, ElementsKind kind) {
   return graph()->NewNode(simplified()->ConvertTaggedHoleToUndefined(), value);
 }
 
+Node* JSCallReducer::CreateStringLengthNode(Node* receiver) {
+  if (receiver->opcode() != IrOpcode::kCheckString) {
+    return graph()->NewNode(simplified()->StringLength(), receiver);
+  }
+
+  Node* receiver_effect = NodeProperties::GetEffectInput(receiver);
+  while (receiver_effect->opcode() != IrOpcode::kCheckString &&
+         receiver_effect->op()->EffectInputCount() == 1) {
+    receiver_effect = NodeProperties::GetEffectInput(receiver_effect);
+  }
+
+  const CheckStringParameters& params =
+      CheckStringParametersOf(receiver_effect->op());
+
+  if (!params.maps().is_empty()) {
+    return graph()->NewNode(
+        simplified()->StringLengthFromExternalTable(params.maps()), receiver);
+  }
+
+  return graph()->NewNode(simplified()->StringLength(), receiver);
+}
+
 void JSCallReducer::CheckIfConstructor(Node* construct) {
   JSConstructNode n(construct);
   Node* new_target = n.new_target();
@@ -5574,8 +5596,7 @@ Reduction JSCallReducer::ReduceStringPrototypeIndexOfIncludes(
       new_position = effect = graph()->NewNode(
           simplified()->CheckSmi(p.feedback()), position, effect, control);
 
-      Node* receiver_length =
-          graph()->NewNode(simplified()->StringLength(), new_receiver);
+      Node* receiver_length = CreateStringLengthNode(new_receiver);
       new_position = graph()->NewNode(
           simplified()->NumberMin(),
           graph()->NewNode(simplified()->NumberMax(), new_position,
@@ -5654,7 +5675,7 @@ Reduction JSCallReducer::ReduceStringPrototypeSubstr(Node* node) {
   start = effect = graph()->NewNode(simplified()->CheckSmi(p.feedback()), start,
                                     effect, control);
 
-  Node* length = graph()->NewNode(simplified()->StringLength(), receiver);
+  Node* length = CreateStringLengthNode(receiver);
 
   // Replace {end} argument with {length} if it is undefined.
   {
@@ -6764,8 +6785,7 @@ Reduction JSCallReducer::ReduceStringPrototypeStringAt(
                                        receiver, effect, control);
 
   // Determine the {receiver} length.
-  Node* receiver_length =
-      graph()->NewNode(simplified()->StringLength(), receiver);
+  Node* receiver_length = CreateStringLengthNode(receiver);
 
   // Check that the {index} is within range.
   index = effect = graph()->NewNode(simplified()->CheckBounds(p.feedback()),
@@ -7095,7 +7115,7 @@ Reduction JSCallReducer::ReduceStringIteratorPrototypeNext(Node* node) {
   Node* index = effect = graph()->NewNode(
       simplified()->LoadField(AccessBuilder::ForJSStringIteratorIndex()),
       receiver, effect, control);
-  Node* length = graph()->NewNode(simplified()->StringLength(), string);
+  Node* length = CreateStringLengthNode(string);
 
   // branch0: if (index < length)
   Node* check0 =
@@ -7113,7 +7133,7 @@ Reduction JSCallReducer::ReduceStringIteratorPrototypeNext(Node* node) {
                                        string, index, etrue0, if_true0);
 
     // Update iterator.[[NextIndex]]
-    Node* char_length = graph()->NewNode(simplified()->StringLength(), vtrue0);
+    Node* char_length = CreateStringLengthNode(vtrue0);
     index = graph()->NewNode(simplified()->NumberAdd(), index, char_length);
     etrue0 = graph()->NewNode(
         simplified()->StoreField(AccessBuilder::ForJSStringIteratorIndex()),
@@ -7166,10 +7186,8 @@ Reduction JSCallReducer::ReduceStringPrototypeConcat(Node* node) {
 
   Node* argument = effect = graph()->NewNode(
       simplified()->CheckString(p.feedback()), n.Argument(0), effect, control);
-  Node* receiver_length =
-      graph()->NewNode(simplified()->StringLength(), receiver);
-  Node* argument_length =
-      graph()->NewNode(simplified()->StringLength(), argument);
+  Node* receiver_length = CreateStringLengthNode(receiver);
+  Node* argument_length = CreateStringLengthNode(argument);
   Node* length = graph()->NewNode(simplified()->NumberAdd(), receiver_length,
                                   argument_length);
   length = effect = graph()->NewNode(

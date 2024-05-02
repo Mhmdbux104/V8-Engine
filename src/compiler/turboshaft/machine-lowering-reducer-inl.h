@@ -2269,32 +2269,14 @@ class MachineLoweringReducer : public Next {
   }
 
   V<Word32> REDUCE(StringLength)(V<String> string) {
-#ifdef V8_ENABLE_SANDBOX
-    Label<Word32> done(this);
-    V<Map> map = __ LoadMapField(string);
-    V<Word32> instance_type = __ LoadInstanceTypeField(map);
-    V<Word32> representation =
-        __ Word32BitwiseAnd(instance_type, kStringRepresentationMask);
-    IF (__ Word32Equal(representation, kExternalStringTag)) {
-      IF (UNLIKELY(__ Word32Equal(
-              __ Word32BitwiseAnd(instance_type, kUncachedExternalStringMask),
-              kUncachedExternalStringTag))) {
-        V<WordPtr> length = __ template LoadField<WordPtr>(
-            string, AccessBuilder::ForExternalStringResourceDataLength());
-        GOTO(done, __ TruncateWordPtrToWord32(length));
-      }
-    }
-
-    V<Word32> length =
-        __ template LoadField<Word32>(string, AccessBuilder::ForStringLength());
-    GOTO(done, length);
-
-    BIND(done, result);
-    return result;
-#else
     return __ template LoadField<Word32>(string,
                                          AccessBuilder::ForStringLength());
-#endif
+  }
+
+  V<Word32> REDUCE(StringLengthFromExternalTable)(V<String> string) {
+    V<WordPtr> length = __ template LoadField<WordPtr>(
+        string, AccessBuilder::ForExternalStringResourceDataLength());
+    return __ TruncateWordPtrToWord32(length);
   }
 
   V<Smi> REDUCE(StringIndexOf)(V<String> string, V<String> search,

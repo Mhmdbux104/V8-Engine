@@ -2882,7 +2882,20 @@ JSNativeContextSpecialization::BuildPropertyLoad(
                          cell, effect, control);
   } else if (access_info.IsStringLength()) {
     DCHECK_EQ(receiver, lookup_start_object);
-    value = graph()->NewNode(simplified()->StringLength(), receiver);
+    if (receiver->opcode() != IrOpcode::kCheckString) {
+      value = graph()->NewNode(simplified()->StringLength(), receiver);
+    } else {
+      const CheckStringParameters& params =
+          CheckStringParametersOf(receiver->op());
+
+      if (!params.maps().is_empty()) {
+        value = graph()->NewNode(
+            simplified()->StringLengthFromExternalTable(params.maps()),
+            receiver);
+      } else {
+        value = graph()->NewNode(simplified()->StringLength(), receiver);
+      }
+    }
   } else {
     DCHECK(access_info.IsDataField() || access_info.IsFastDataConstant() ||
            access_info.IsDictionaryProtoDataConstant());
