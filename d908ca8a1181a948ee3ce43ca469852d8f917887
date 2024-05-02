@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad258ee_ca265c40",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1863,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-05-02T13:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cb3c5f6_2592d470",
+      "range": {
+        "startLine": 1863,
+        "startChar": 25,
+        "endLine": 1863,
+        "endChar": 62
+      },
+      "revId": "d908ca8a1181a948ee3ce43ca469852d8f917887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "975cb20c_3a93c82e",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-30T14:51:41Z",
       "side": 1,
       "message": "I\u0027m not too familiar with this, why is it like this?",
+      "range": {
+        "startLine": 1952,
+        "startChar": 25,
+        "endLine": 1954,
+        "endChar": 34
+      },
+      "revId": "d908ca8a1181a948ee3ce43ca469852d8f917887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c93260_06c43586",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-05-02T13:56:14Z",
+      "side": 1,
+      "message": "(discussed offline)\n\nAugmented the comment below to refer to AllocationSiteUsageContext.",
+      "parentUuid": "975cb20c_3a93c82e",
       "range": {
         "startLine": 1952,
         "startChar": 25,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e328702a_ca5ed8c5",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-05-02T13:56:14Z",
+      "side": 1,
+      "message": "Done (but not here anymore, since I deleted this function)",
+      "parentUuid": "1e00ab9d_7ffb0c47",
+      "range": {
+        "startLine": 2025,
+        "startChar": 4,
+        "endLine": 2025,
+        "endChar": 10
+      },
+      "revId": "d908ca8a1181a948ee3ce43ca469852d8f917887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cedf7999_24a7a6e1",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64604079_d57d246c",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-05-02T13:56:14Z",
+      "side": 1,
+      "message": "Ah, true, thanks for pointing that out; instead I\u0027ll now jump to \"done\" if it\u0027s a COW array. I\u0027ll still need to check the elements kinds too, since we don\u0027t have double COW arrays.",
+      "parentUuid": "cedf7999_24a7a6e1",
+      "range": {
+        "startLine": 2150,
+        "startChar": 0,
+        "endLine": 2150,
+        "endChar": 72
+      },
+      "revId": "d908ca8a1181a948ee3ce43ca469852d8f917887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79cf632a_d9159c5c",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-04-30T14:51:41Z",
       "side": 1,
       "message": "could this instead be a builtin with two return values? I think we do have support for that",
+      "range": {
+        "startLine": 2199,
+        "startChar": 4,
+        "endLine": 2199,
+        "endChar": 26
+      },
+      "revId": "d908ca8a1181a948ee3ce43ca469852d8f917887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3217bef_d2808e48",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2199,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-05-02T13:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79cf632a_d9159c5c",
       "range": {
         "startLine": 2199,
         "startChar": 4,
