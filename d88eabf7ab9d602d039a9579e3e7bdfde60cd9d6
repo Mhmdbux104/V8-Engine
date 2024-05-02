@@ -46,6 +46,30 @@
       },
       "revId": "d88eabf7ab9d602d039a9579e3e7bdfde60cd9d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d2d355_4050c5f6",
+        "filename": "test/cctest/compiler/test-baseline-batch-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-02T08:34:59Z",
+      "side": 1,
+      "message": "`ManualGCScope` already prevents anything from being scheduled automatically.\n\nWe also have `force_oom()` to avoid refilling LABs (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/main-allocator.cc;drc\u003d6f3f85b321146cfc0f9eb81a74c7c2257821461e;bpv\u003d1;bpt\u003d1;l\u003d713). Maybe this needs to be adjusted.\n\nAlso, maybe we can just somehow expose `AllocateRaw()` so that we don\u0027t need to compile code?",
+      "parentUuid": "45cddf2f_61873aa8",
+      "range": {
+        "startLine": 94,
+        "startChar": 19,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "d88eabf7ab9d602d039a9579e3e7bdfde60cd9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
