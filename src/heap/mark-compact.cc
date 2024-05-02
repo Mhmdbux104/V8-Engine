@@ -3228,13 +3228,20 @@ void MarkCompactCollector::ProcessFlushedBaselineCandidates() {
 void MarkCompactCollector::ClearFullMapTransitions() {
   Tagged<TransitionArray> array;
   Isolate* const isolate = heap_->isolate();
+  ReadOnlyRoots roots(isolate);
   while (local_weak_objects()->transition_arrays_local.Pop(&array)) {
     int num_transitions = array->number_of_entries();
-    if (num_transitions > 0) {
+    int first = 0;
+    while (first < num_transitions &&
+           TransitionsAccessor::IsSpecialSidestepTransition(
+               roots, array->GetKey(first))) {
+      first++;
+    }
+    if (first < num_transitions) {
       Tagged<Map> map;
       // The array might contain "undefined" elements because it's not yet
       // filled. Allow it.
-      if (array->GetTargetIfExists(0, isolate, &map)) {
+      if (array->GetTargetIfExists(first, isolate, &map)) {
         DCHECK(!map.is_null());  // Weak pointers aren't cleared yet.
         Tagged<Object> constructor_or_back_pointer =
             map->constructor_or_back_pointer();
@@ -3300,13 +3307,15 @@ bool MarkCompactCollector::CompactTransitionArray(
   if (!TransitionArrayNeedsCompaction(transitions, num_transitions)) {
     return false;
   }
+  ReadOnlyRoots roots(heap_->isolate());
   bool descriptors_owner_died = false;
   int transition_index = 0;
   // Compact all live transitions to the left.
   for (int i = 0; i < num_transitions; ++i) {
     Tagged<Map> target = transitions->GetTarget(i);
-    DCHECK_EQ(target->constructor_or_back_pointer(), map);
-    if (non_atomic_marking_state_->IsUnmarked(target)) {
+    if (!InReadOnlySpace(*target) &&
+        non_atomic_marking_state_->IsUnmarked(target)) {
+      DCHECK_EQ(target->constructor_or_back_pointer(), map);
       if (!descriptors.is_null() &&
           target->instance_descriptors(heap_->isolate()) == descriptors) {
         DCHECK(!target->is_prototype_map());
