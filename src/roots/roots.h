@@ -199,6 +199,9 @@ class RootVisitor;
   V(Map, js_shared_array_map, JSSharedArrayMap)                                \
   V(Map, js_atomics_mutex_map, JSAtomicsMutexMap)                              \
   V(Map, js_atomics_condition_map, JSAtomicsConditionMap)                      \
+  /* Marker maps */                                                            \
+  V(Map, clone_object_tansition_unsupported_marker_map,                        \
+    CloneObjectTransitionUnsupportedMarkerMap)                                 \
   /* Canonical empty values */                                                 \
   V(EnumCache, empty_enum_cache, EmptyEnumCache)                               \
   V(PropertyArray, empty_property_array, EmptyPropertyArray)                   \

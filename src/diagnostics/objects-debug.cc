@@ -2653,18 +2653,21 @@ bool TransitionsAccessor::IsSortedNoDuplicates() {
   return transitions()->IsSortedNoDuplicates();
 }
 
-static bool CheckOneBackPointer(Tagged<Map> current_map, Tagged<Map> target) {
-  return target->GetBackPointer() == current_map;
+static bool CheckOneBackPointer(ReadOnlyRoots roots, Tagged<Map> current_map,
+                                Tagged<Map> target, Tagged<Name> name) {
+  return target->GetBackPointer() == current_map ||
+         TransitionsAccessor::IsSpecialSidestepTransition(roots, name);
 }
 
 bool TransitionsAccessor::IsConsistentWithBackPointers() {
+  ReadOnlyRoots roots(isolate_);
   int num_transitions = NumberOfTransitions();
   for (int i = 0; i < num_transitions; i++) {
     Tagged<Map> target = GetTarget(i);
     // Ensure maps belong to the same NativeContext (i.e. have the same
     // meta map).
     DCHECK_EQ(map_->map(), target->map());
-    if (!CheckOneBackPointer(map_, target)) return false;
+    if (!CheckOneBackPointer(roots, map_, target, GetKey(i))) return false;
   }
   return true;
 }
