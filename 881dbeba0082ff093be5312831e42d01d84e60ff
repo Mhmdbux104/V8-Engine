@@ -39,6 +39,46 @@
       "message": "ptal",
       "revId": "881dbeba0082ff093be5312831e42d01d84e60ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62fac67e_2869588d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T11:57:32Z",
+      "side": 1,
+      "message": "LGTM with a typo nit.",
+      "revId": "881dbeba0082ff093be5312831e42d01d84e60ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e431937_4eca87fe",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T11:57:32Z",
+      "side": 1,
+      "message": "nit: s/Fox/For/ 😊",
+      "range": {
+        "startLine": 1280,
+        "startChar": 45,
+        "endLine": 1280,
+        "endChar": 48
+      },
+      "revId": "881dbeba0082ff093be5312831e42d01d84e60ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
