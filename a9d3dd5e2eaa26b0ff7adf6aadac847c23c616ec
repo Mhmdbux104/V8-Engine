@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "415d6ca1_a194d58e",
+        "filename": "src/maglev/maglev-graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-05-02T10:43:56Z",
+      "side": 1,
+      "message": "Hm, if it\u0027s coming from OSR we should be able to statically know (via a bytecode walk) which scope info it is. Similarly for Phis, it should be enough to walk a single Phi input since they should all be the same scope info -- scope infos are (thankfully) scoped after all.\n\nIt\u0027d be ok for this to be a in a followup though.",
+      "parentUuid": "0f7251cd_2acae075",
+      "range": {
+        "startLine": 135,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 72
+      },
+      "revId": "a9d3dd5e2eaa26b0ff7adf6aadac847c23c616ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4ff560d_ba03d5f9",
         "filename": "src/maglev/maglev-graph.h",
         "patchSetId": 2
