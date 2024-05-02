@@ -70,6 +70,30 @@
       },
       "revId": "d88eabf7ab9d602d039a9579e3e7bdfde60cd9d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc77ff3_498c8132",
+        "filename": "test/cctest/compiler/test-baseline-batch-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-05-02T09:22:27Z",
+      "side": 1,
+      "message": "Depends how end-to-end we want this -- we could certainly drop the compilation part of this test, call `BytecodeOffsetTableBuilder::ToBytecodeOffsetTable` directly, and use force_oom  to make sure that allocation fails (gracefully). Then we could assume that the baseline compiler will also failing gracefully by assuming that it uses the `MaybeHandle` function signature correctly (i.e. rely on `ToHandleChecked` being a code smell).",
+      "parentUuid": "71d2d355_4050c5f6",
+      "range": {
+        "startLine": 94,
+        "startChar": 19,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "d88eabf7ab9d602d039a9579e3e7bdfde60cd9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
