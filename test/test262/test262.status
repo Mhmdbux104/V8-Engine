@@ -2094,6 +2094,13 @@
   'intl402/Locale/prototype/firstDayOfWeek/valid-options': [FAIL],
   'intl402/Locale/prototype/getWeekInfo/firstDay-by-option': [FAIL],
 
+  # Import assertions is removed in favor of import attributes. Tests will be
+  # removed upstream once deemed web compatible.
+  #
+  # b/40643756
+  'language/expressions/dynamic-import/import-assertions/*': [SKIP],
+  'language/import/import-assertions/*': [SKIP],
+  'language/module-code/import-assertions/*': [SKIP],
 
   ######################## NEEDS INVESTIGATION ###########################
 

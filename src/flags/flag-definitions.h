@@ -258,8 +258,7 @@ DEFINE_BOOL(js_shipping, true, "enable all shipped JavaScript features")
   V(harmony_remove_intl_locale_info_getters,                            \
     "Remove Obsoleted Intl Locale Info getters")                        \
   V(harmony_intl_locale_info_func, "Intl Locale Info API as functions") \
-  V(harmony_intl_duration_format, "Intl DurationFormat API")            \
-  V(harmony_import_assertions, "harmony import assertions (deprecated)")
+  V(harmony_intl_duration_format, "Intl DurationFormat API")
 
 #define JAVASCRIPT_INPROGRESS_FEATURES(V) JAVASCRIPT_INPROGRESS_FEATURES_BASE(V)
 #else
