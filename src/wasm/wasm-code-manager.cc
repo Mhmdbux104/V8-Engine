@@ -2404,13 +2404,32 @@ bool ShouldRemoveCode(WasmCode* code, NativeModule::RemoveFilter filter) {
 }  // namespace
 
 void NativeModule::RemoveCompiledCode(RemoveFilter filter) {
+  std::cout << "START RemoveCompiledCode" << std::endl;
+  std::cout << "num_declared_functions: " << module_->num_declared_functions
+            << std::endl;
   const uint32_t num_imports = module_->num_imported_functions;
   const uint32_t num_functions = module_->num_declared_functions;
   WasmCodeRefScope ref_scope;
   base::RecursiveMutexGuard guard(&allocation_mutex_);
+  uint32_t num_liftoff_func = 0;
+  size_t codesize_liftoff = 0;
+  uint32_t num_turbofan_func = 0;
+  size_t codesize_turbofan = 0;
+  uint32_t num_removed_funcs = 0;
   for (uint32_t i = 0; i < num_functions; i++) {
     WasmCode* code = code_table_[i];
+    if (code && code->is_liftoff()) {
+      codesize_liftoff +=
+          code->instructions_size() + code->EstimateCurrentMemoryConsumption();
+      num_liftoff_func++;
+    }
+    if (code && code->is_turbofan()) {
+      codesize_turbofan +=
+          code->instructions_size() + code->EstimateCurrentMemoryConsumption();
+      num_turbofan_func++;
+    }
     if (code && ShouldRemoveCode(code, filter)) {
+      num_removed_funcs++;
       code_table_[i] = nullptr;
       // Add the code to the {WasmCodeRefScope}, so the ref count cannot drop to
       // zero here. It might in the {WasmCodeRefScope} destructor, though.
@@ -2427,6 +2446,12 @@ void NativeModule::RemoveCompiledCode(RemoveFilter filter) {
       filter == RemoveFilter::kRemoveTurbofanCode) {
     compilation_state_->AllowAnotherTopTierJobForAllFunctions();
   }
+  std::cout << "num_liftoff_func: " << num_liftoff_func << std::endl;
+  std::cout << "liftoff codesize: " << codesize_liftoff << std::endl;
+  std::cout << "num_turbofan_func: " << num_turbofan_func << std::endl;
+  std::cout << "turbofan codesize: " << codesize_turbofan << std::endl;
+  std::cout << "num_removed_funcs: " << num_removed_funcs << std::endl;
+  std::cout << "END RemoveCompiledCode" << std::endl;
 }
 
 void NativeModule::FreeCode(base::Vector<WasmCode* const> codes) {

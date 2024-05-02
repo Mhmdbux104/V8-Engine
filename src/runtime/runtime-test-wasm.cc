@@ -661,6 +661,7 @@ RUNTIME_FUNCTION(Runtime_SetWasmImportedStringsEnabled) {
 }
 
 RUNTIME_FUNCTION(Runtime_FlushWasmCode) {
+  printf("Runtime_FlushWasmCode was called, yay!!!!\n");
   wasm::GetWasmEngine()->FlushCode();
   return ReadOnlyRoots(isolate).undefined_value();
 }
