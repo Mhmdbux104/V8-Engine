@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a25601e_0d02e9dc",
+        "filename": "test/mjsunit/harmony/modules-import-attributes-3.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1584597
+      },
+      "writtenOn": "2024-05-02T09:15:44Z",
+      "side": 1,
+      "message": "This test already has the `--harmony-import-assertions` version at `test/mjsunit/harmony/modules-import-assertions-3.mjs` -- this test was meant to test the same case but using the `with` keyword.\n\nInstead of changing the flag, could you create a copy of `modules-skip-imports-json-1.mjs` that uses `with` instead of `assert`?\n\nAlso for the other updated test file.",
+      "revId": "e4adcff1bdb5130ae80e99c27508bcca96f11250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
