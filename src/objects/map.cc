@@ -666,44 +666,6 @@ Tagged<Map> Map::FindFieldOwner(PtrComprCageBase cage_base,
   return result;
 }
 
-namespace {
-
-Tagged<Map> SearchMigrationTarget(Isolate* isolate, Tagged<Map> old_map) {
-  DisallowGarbageCollection no_gc;
-
-  Tagged<Map> target = old_map;
-  do {
-    target = TransitionsAccessor(isolate, target).GetMigrationTarget();
-  } while (!target.is_null() && target->is_deprecated());
-  if (target.is_null()) return Map();
-
-  // TODO(ishell): if this validation ever become a bottleneck consider adding a
-  // bit to the Map telling whether it contains fields whose field types may be
-  // cleared.
-  // TODO(ishell): revisit handling of cleared field types in
-  // TryReplayPropertyTransitions() and consider checking the target map's field
-  // types instead of old_map's types.
-  // Go to slow map updating if the old_map has fast properties with cleared
-  // field types.
-  Tagged<DescriptorArray> old_descriptors =
-      old_map->instance_descriptors(isolate);
-  for (InternalIndex i : old_map->IterateOwnDescriptors()) {
-    PropertyDetails old_details = old_descriptors->GetDetails(i);
-    if (old_details.location() == PropertyLocation::kField &&
-        old_details.kind() == PropertyKind::kData) {
-      Tagged<FieldType> old_type = old_descriptors->GetFieldType(i);
-      if (Map::FieldTypeIsCleared(old_details.representation(), old_type)) {
-        return Map();
-      }
-    }
-  }
-
-  SLOW_DCHECK(MapUpdater::TryUpdateNoLock(
-                  isolate, old_map, ConcurrencyMode::kSynchronous) == target);
-  return target;
-}
-}  // namespace
-
 // static
 MaybeHandle<Map> Map::TryUpdate(Isolate* isolate, Handle<Map> old_map) {
   DisallowGarbageCollection no_gc;
@@ -711,19 +673,21 @@ MaybeHandle<Map> Map::TryUpdate(Isolate* isolate, Handle<Map> old_map) {
 
   if (!old_map->is_deprecated()) return old_map;
 
-  if (v8_flags.fast_map_update) {
-    Tagged<Map> target_map = SearchMigrationTarget(isolate, *old_map);
-    if (!target_map.is_null()) {
-      return handle(target_map, isolate);
-    }
-  }
+  // if (v8_flags.fast_map_update) {
+  //   Tagged<Map> target_map =
+  //       MapUpdater::SearchMigrationTargetNoLock(isolate, *old_map);
+  //   if (!target_map.is_null()) {
+  //     return handle(target_map, isolate);
+  //   }
+  // }
 
   base::Optional<Tagged<Map>> new_map = MapUpdater::TryUpdateNoLock(
       isolate, *old_map, ConcurrencyMode::kSynchronous);
   if (!new_map.has_value()) return MaybeHandle<Map>();
-  if (v8_flags.fast_map_update) {
-    TransitionsAccessor::SetMigrationTarget(isolate, old_map, new_map.value());
-  }
+  // if (v8_flags.fast_map_update) {
+  //   TransitionsAccessor::SetMigrationTarget(isolate, old_map,
+  //   new_map.value());
+  // }
   return handle(new_map.value(), isolate);
 }
 
@@ -801,14 +765,7 @@ Tagged<Map> Map::TryReplayPropertyTransitions(Isolate* isolate,
 // static
 Handle<Map> Map::Update(Isolate* isolate, Handle<Map> map) {
   if (!map->is_deprecated()) return map;
-  if (v8_flags.fast_map_update) {
-    Tagged<Map> target_map = SearchMigrationTarget(isolate, *map);
-    if (!target_map.is_null()) {
-      return handle(target_map, isolate);
-    }
-  }
-  MapUpdater mu(isolate, map);
-  return mu.Update();
+  return MapUpdater::Update(isolate, map);
 }
 
 void Map::EnsureDescriptorSlack(Isolate* isolate, Handle<Map> map, int slack) {

@@ -503,8 +503,9 @@ int TransitionsAccessor::NumberOfTransitions() {
 }
 
 // static
-void TransitionsAccessor::SetMigrationTarget(Isolate* isolate, Handle<Map> map,
+void TransitionsAccessor::SetMigrationTarget(Isolate* isolate, Tagged<Map> map,
                                              Tagged<Map> migration_target) {
+  DisallowGarbageCollection no_gc;
   // We only cache the migration target for maps with empty transitions for GC's
   // sake.
   if (GetEncoding(isolate, map) != kUninitialized) return;

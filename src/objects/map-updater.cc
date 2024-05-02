@@ -253,20 +253,34 @@ Handle<Map> MapUpdater::ReconfigureElementsKind(ElementsKind elements_kind) {
   return result_map_;
 }
 
-// static
-Handle<Map> MapUpdater::UpdateMapNoLock(Isolate* isolate, Handle<Map> map) {
-  if (!map->is_deprecated()) return map;
-  // TODO(ishell): support fast map updating if we enable it.
-  CHECK(!v8_flags.fast_map_update);
-  MapUpdater mu(isolate, map);
-  // Update map without locking the Isolate::map_updater_access mutex.
-  return mu.UpdateImpl();
-}
+// // static
+// Handle<Map> MapUpdater::UpdateMapNoLock(Isolate* isolate, Handle<Map> map) {
+//   if (!map->is_deprecated()) return map;
+//   if (v8_flags.fast_map_update) {
+//     base::Optional<Tagged<Map>> target_map =
+//     SearchMigrationTargetNoLock(isolate, *map); if (!target_map.has_value())
+//     {
+//       return handle(target_map.value(), isolate);
+//     }
+//   }
+//   MapUpdater mu(isolate, map);
+//   // Update map without locking the Isolate::map_updater_access mutex.
+//   return mu.UpdateImpl();
+// }
 
-Handle<Map> MapUpdater::Update() {
+// static
+Handle<Map> MapUpdater::Update(Isolate* isolate, Handle<Map> old_map) {
   base::SharedMutexGuard<base::kExclusive> mutex_guard(
-      isolate_->map_updater_access());
-  return UpdateImpl();
+      isolate->map_updater_access());
+  if (v8_flags.fast_map_update) {
+    base::Optional<Tagged<Map>> target_map =
+        MapUpdater::SearchMigrationTargetNoLock(isolate, *old_map);
+    if (target_map.has_value()) {
+      return handle(target_map.value(), isolate);
+    }
+  }
+  MapUpdater mu(isolate, old_map);
+  return mu.UpdateImpl();
 }
 
 Handle<Map> MapUpdater::UpdateImpl() {
@@ -280,7 +294,7 @@ Handle<Map> MapUpdater::UpdateImpl() {
   }
   DCHECK_EQ(kEnd, state_);
   if (v8_flags.fast_map_update) {
-    TransitionsAccessor::SetMigrationTarget(isolate_, old_map_, *result_map_);
+    TransitionsAccessor::SetMigrationTarget(isolate_, *old_map_, *result_map_);
   }
   return result_map_;
 }
@@ -342,9 +356,65 @@ IntegrityLevelTransitionInfo DetectIntegrityLevelTransitions(
 }  // namespace
 
 // static
+base::Optional<Tagged<Map>> MapUpdater::SearchMigrationTargetNoLock(
+    Isolate* isolate, Tagged<Map> old_map) {
+  DisallowGarbageCollection no_gc;
+
+  Tagged<Map> target = old_map;
+  do {
+    target = TransitionsAccessor(isolate, target).GetMigrationTarget();
+  } while (!target.is_null() && target->is_deprecated());
+  if (target.is_null()) return {};
+
+  // TODO(ishell): if this validation ever become a bottleneck consider adding a
+  // bit to the Map telling whether it contains fields whose field types may be
+  // cleared.
+  // TODO(ishell): revisit handling of cleared field types in
+  // TryReplayPropertyTransitions() and consider checking the target map's field
+  // types instead of old_map's types.
+  // Go to slow map updating if the old_map has fast properties with cleared
+  // field types.
+  Tagged<DescriptorArray> old_descriptors =
+      old_map->instance_descriptors(isolate);
+  for (InternalIndex i : old_map->IterateOwnDescriptors()) {
+    PropertyDetails old_details = old_descriptors->GetDetails(i);
+    if (old_details.location() == PropertyLocation::kField &&
+        old_details.kind() == PropertyKind::kData) {
+      Tagged<FieldType> old_type = old_descriptors->GetFieldType(i);
+      if (Map::FieldTypeIsCleared(old_details.representation(), old_type)) {
+        return {};
+      }
+    }
+  }
+
+  SLOW_DCHECK(MapUpdater::TryUpdateNoLockSlow(
+                  isolate, old_map, ConcurrencyMode::kSynchronous) == target);
+  return target;
+}
+
+// static
 base::Optional<Tagged<Map>> MapUpdater::TryUpdateNoLock(Isolate* isolate,
                                                         Tagged<Map> old_map,
                                                         ConcurrencyMode cmode) {
+  if (v8_flags.fast_map_update && cmode == ConcurrencyMode::kSynchronous) {
+    base::Optional<Tagged<Map>> new_map =
+        SearchMigrationTargetNoLock(isolate, *old_map);
+    if (new_map.has_value()) {
+      return new_map;
+    }
+    new_map = TryUpdateNoLockSlow(isolate, old_map, cmode);
+    if (new_map.has_value()) {
+      TransitionsAccessor::SetMigrationTarget(isolate, old_map,
+                                              new_map.value());
+    }
+    return new_map;
+  }
+  return MapUpdater::TryUpdateNoLockSlow(isolate, *old_map, cmode);
+}
+
+// static
+base::Optional<Tagged<Map>> MapUpdater::TryUpdateNoLockSlow(
+    Isolate* isolate, Tagged<Map> old_map, ConcurrencyMode cmode) {
   DisallowGarbageCollection no_gc;
 
   // Check the state of the root map.

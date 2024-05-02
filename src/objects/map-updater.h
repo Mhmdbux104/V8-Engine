@@ -65,7 +65,7 @@ class V8_EXPORT_PRIVATE MapUpdater {
 
   // Prepares for updating deprecated map to most up-to-date non-deprecated
   // version and performs the steps 1-6.
-  Handle<Map> Update();
+  static Handle<Map> Update(Isolate* isolate, Handle<Map> old_map);
 
   // As above but does not mutate maps; instead, we attempt to replay existing
   // transitions to find an updated map. No lock is taken.
@@ -100,9 +100,16 @@ class V8_EXPORT_PRIVATE MapUpdater {
     kEnd
   };
 
-  // Updates map to the most up-to-date non-deprecated version.
-  static inline Handle<Map> UpdateMapNoLock(Isolate* isolate,
-                                            Handle<Map> old_map);
+  static base::Optional<Tagged<Map>> SearchMigrationTargetNoLock(
+      Isolate* isolate, Tagged<Map> old_map);
+
+  static base::Optional<Tagged<Map>> TryUpdateNoLockSlow(
+      Isolate* isolate, Tagged<Map> old_map,
+      ConcurrencyMode cmode) V8_WARN_UNUSED_RESULT;
+
+  // // Updates map to the most up-to-date non-deprecated version.
+  // static inline Handle<Map> UpdateMapNoLock(Isolate* isolate,
+  //                                           Handle<Map> old_map);
 
   // Prepares for updating deprecated map to most up-to-date non-deprecated
   // version and performs the steps 1-6.

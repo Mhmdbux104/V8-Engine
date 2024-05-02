@@ -2316,8 +2316,9 @@ DEFINE_IMPLICATION(log_ic, log_code)
 DEFINE_GENERIC_IMPLICATION(
     log_ic, TracingFlags::ic_stats.store(
                 v8::tracing::TracingCategoryObserver::ENABLED_BY_NATIVE))
-DEFINE_BOOL_READONLY(fast_map_update, false,
-                     "enable fast map update by caching the migration target")
+// DEFINE_EXPERIMENTAL_FEATURE(
+DEFINE_BOOL(fast_map_update, true,
+            "enable fast map update by caching the migration target")
 DEFINE_INT(max_valid_polymorphic_map_count, 4,
            "maximum number of valid maps to track in POLYMORPHIC state")
 

@@ -137,7 +137,7 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
   // deprecated from the map transition tree. The next time old map is updated,
   // we will check this cache slot as a shortcut to get the migration target
   // map.
-  static void SetMigrationTarget(Isolate* isolate, Handle<Map> map,
+  static void SetMigrationTarget(Isolate* isolate, Tagged<Map> map,
                                  Tagged<Map> migration_target);
   Tagged<Map> GetMigrationTarget();
 
