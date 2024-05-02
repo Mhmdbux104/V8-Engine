@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0782529_99267ee0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-05-02T13:07:07Z",
+      "side": 1,
+      "message": "worth also adding to turbofan?",
+      "revId": "9b30452f477533a264ce1688506aa606e3677658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946656e4_db5544fa",
+        "filename": "src/codegen/handler-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-05-02T13:07:07Z",
+      "side": 1,
+      "message": "maybe wrap this up in a `GetRangeHandlerBitfield` or similar?",
+      "range": {
+        "startLine": 85,
+        "startChar": 36,
+        "endLine": 86,
+        "endChar": 69
+      },
+      "revId": "9b30452f477533a264ce1688506aa606e3677658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67479694_b0ca75c4",
+        "filename": "src/codegen/handler-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-05-02T13:07:07Z",
+      "side": 1,
+      "message": "this also needs to be a relaxed store.",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 8
+      },
+      "revId": "9b30452f477533a264ce1688506aa606e3677658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d71b93b_6406f049",
+        "filename": "src/codegen/handler-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-05-02T13:07:07Z",
+      "side": 1,
+      "message": "unrelated -- should we exit early if we go outside of end_offset?",
+      "range": {
+        "startLine": 200,
+        "startChar": 49,
+        "endLine": 200,
+        "endChar": 59
+      },
+      "revId": "9b30452f477533a264ce1688506aa606e3677658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fadfce37_289efaa7",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2922,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-05-02T13:07:07Z",
+      "side": 1,
+      "message": "some places you check `!\u003d -1`, and some `\u003e\u003d 0`. Maybe worth adding a `kNoHandlerFound` constant and comparing to that?",
+      "range": {
+        "startLine": 2922,
+        "startChar": 20,
+        "endLine": 2922,
+        "endChar": 24
+      },
+      "revId": "9b30452f477533a264ce1688506aa606e3677658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73d9001a_f37b3ef7",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-05-02T13:07:07Z",
+      "side": 1,
+      "message": "I wonder if it\u0027s worth DCHECKing that `!merge_state-\u003eexception_handler_was_used()` -- could catch some deopt loops maybe",
+      "range": {
+        "startLine": 674,
+        "startChar": 0,
+        "endLine": 675,
+        "endChar": 16
+      },
+      "revId": "9b30452f477533a264ce1688506aa606e3677658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
