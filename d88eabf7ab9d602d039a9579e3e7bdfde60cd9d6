@@ -22,6 +22,30 @@
       },
       "revId": "d88eabf7ab9d602d039a9579e3e7bdfde60cd9d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45cddf2f_61873aa8",
+        "filename": "test/cctest/compiler/test-baseline-batch-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-05-02T08:28:32Z",
+      "side": 1,
+      "message": "Interesting, looks like a big flake risk. Are there GC-level controls that we could add to have more precise control here, something like using ManualGCScope and adding a test API to fail for a particular allocation (after X allocations or something like that)?",
+      "parentUuid": "ba964700_90c6a0c1",
+      "range": {
+        "startLine": 94,
+        "startChar": 19,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "d88eabf7ab9d602d039a9579e3e7bdfde60cd9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
