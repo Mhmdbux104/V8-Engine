@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa31f839_754fb6d4",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 2227,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-05-02T14:07:22Z",
+      "side": 1,
+      "message": "double checking this bailout path -- if this happens somewhere in the middle, we\u0027ll discard all allocations up until now? Maybe it\u0027s worth, at least for the \"size\" constraint, having an extra bit in the flags which can determine early whether we\u0027re going to bail out of the entire object tree allocation. Maybe even a flag on the allocation site feedback (e.g. that some deeply nested boilerplate has non-fast elements). Happy for this to be a followup.",
+      "range": {
+        "startLine": 2227,
+        "startChar": 8,
+        "endLine": 2227,
+        "endChar": 15
+      },
+      "revId": "4f41c10277960f522a9de8e81dc672ef36ad7a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
