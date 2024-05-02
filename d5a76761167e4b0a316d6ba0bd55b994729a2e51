@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b2495f_030e2e7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-05-02T14:38:27Z",
+      "side": 1,
+      "message": "Obsoleted by new CL https://chromium-review.googlesource.com/c/v8/v8/+/5509903.",
+      "revId": "d5a76761167e4b0a316d6ba0bd55b994729a2e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
