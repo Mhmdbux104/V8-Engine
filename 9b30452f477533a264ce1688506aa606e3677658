@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1706c0_e00dd88c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-02T15:20:13Z",
+      "side": 1,
+      "message": "Yeah definitely. I\u0027ll first look into directly deopting before jumping to the catch block, and then look into how to do that in Turbofan.",
+      "parentUuid": "c0782529_99267ee0",
+      "revId": "9b30452f477533a264ce1688506aa606e3677658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "946656e4_db5544fa",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-05-02T13:07:07Z",
       "side": 1,
       "message": "maybe wrap this up in a `GetRangeHandlerBitfield` or similar?",
+      "range": {
+        "startLine": 85,
+        "startChar": 36,
+        "endLine": 86,
+        "endChar": 69
+      },
+      "revId": "9b30452f477533a264ce1688506aa606e3677658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a855dcf_b21f4d88",
+        "filename": "src/codegen/handler-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-02T15:20:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "946656e4_db5544fa",
       "range": {
         "startLine": 85,
         "startChar": 36,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52870bd4_a26307a7",
+        "filename": "src/codegen/handler-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-02T15:20:13Z",
+      "side": 1,
+      "message": "I don\u0027t think it does since it didn\u0027t before either. This is just part of object initialization and we release everything related to bytecode at once.",
+      "parentUuid": "67479694_b0ca75c4",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 8
+      },
+      "revId": "9b30452f477533a264ce1688506aa606e3677658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d71b93b_6406f049",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-05-02T13:07:07Z",
       "side": 1,
       "message": "unrelated -- should we exit early if we go outside of end_offset?",
+      "range": {
+        "startLine": 200,
+        "startChar": 49,
+        "endLine": 200,
+        "endChar": 59
+      },
+      "revId": "9b30452f477533a264ce1688506aa606e3677658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e2b0b2_6ee1d14e",
+        "filename": "src/codegen/handler-table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-02T15:20:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d71b93b_6406f049",
       "range": {
         "startLine": 200,
         "startChar": 49,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52e70ec8_36f76533",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2922,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-02T15:20:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fadfce37_289efaa7",
+      "range": {
+        "startLine": 2922,
+        "startChar": 20,
+        "endLine": 2922,
+        "endChar": 24
+      },
+      "revId": "9b30452f477533a264ce1688506aa606e3677658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73d9001a_f37b3ef7",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-05-02T13:07:07Z",
       "side": 1,
       "message": "I wonder if it\u0027s worth DCHECKing that `!merge_state-\u003eexception_handler_was_used()` -- could catch some deopt loops maybe",
+      "range": {
+        "startLine": 674,
+        "startChar": 0,
+        "endLine": 675,
+        "endChar": 16
+      },
+      "revId": "9b30452f477533a264ce1688506aa606e3677658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c5c9cf1_061ef73a",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-02T15:20:13Z",
+      "side": 1,
+      "message": "I don\u0027t think that that works due to inlining + cross-context feedback",
+      "parentUuid": "73d9001a_f37b3ef7",
       "range": {
         "startLine": 674,
         "startChar": 0,
