@@ -253,6 +253,12 @@ RUNTIME_FUNCTION(Runtime_AddDisposableValue) {
   Handle<JSDisposableStack> stack = args.at<JSDisposableStack>(0);
   Handle<Object> value = args.at<Object>(1);
 
+  // a. If V is either null or undefined and hint is sync-dispose, return
+  // unused.
+  if (IsNullOrUndefined(*value)) {
+    return *value;
+  }
+
   Handle<Object> dispose_method;
 
   // i. If V is not an Object, throw a TypeError exception.
