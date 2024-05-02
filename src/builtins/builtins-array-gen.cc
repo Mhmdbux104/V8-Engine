@@ -4,6 +4,8 @@
 
 #include "src/builtins/builtins-array-gen.h"
 
+#include "src/builtins/builtins-constructor-gen.h"
+#include "src/builtins/builtins-constructor.h"
 #include "src/builtins/builtins-iterator-gen.h"
 #include "src/builtins/builtins-string-gen.h"
 #include "src/builtins/builtins-typed-array-gen.h"
@@ -1924,6 +1926,377 @@ GENERATE_ARRAY_CTOR(SingleArgument, HoleyDouble, HOLEY_DOUBLE_ELEMENTS,
                     DisableAllocationSites, DISABLE_ALLOCATION_SITES)
 
 #undef GENERATE_ARRAY_CTOR
+
+class NonShallowCloneAssembler : public CodeStubAssembler {
+ public:
+  explicit NonShallowCloneAssembler(compiler::CodeAssemblerState* state)
+      : CodeStubAssembler(state) {}
+
+  // If `item` is an object or an array, deep-clone it and jump to `cloned`.
+  void CloneIfObjectOrArray(TNode<Object> item, TVariable<Object>& clone,
+                            TVariable<Object>& current_allocation_site,
+                            TNode<Context> context, Label* cloned,
+                            Label* not_cloned, Label* bailout) {
+    Label is_object(this, &current_allocation_site),
+        is_array(this, &current_allocation_site);
+
+    GotoIf(TaggedIsSmi(item), not_cloned);
+    GotoIf(IsJSArray(CAST(item)), &is_array);
+    GotoIf(IsJSObject(CAST(item)), &is_object);
+    Goto(not_cloned);
+
+    BIND(&is_array);
+    {
+      // Consume the next AllocationSite. All objects inside this array, as well
+      // as all sibling objects (until a new array is encountered) will use this
+      // AllocationSite. E.g., in [1, 2, {a: 3}, [4, 5], {b: 6}], the object {a:
+      // 3} uses the topmost AllocationSite, and the object {b: 6} uses the
+      // AllocationSite of [4, 5].
+      current_allocation_site =
+          LoadNestedAllocationSite(CAST(current_allocation_site.value()));
+
+      // Ensure we're consuming the AllocationSites in the correct order.
+      CSA_DCHECK(
+          this,
+          TaggedEqual(LoadBoilerplate(CAST(current_allocation_site.value())),
+                      item));
+
+      TNode<FixedArray> clone_and_next_allocation_site =
+          CAST(CallBuiltin(Builtin::kCreateArrayFromNonShallowBoilerplateHelper,
+                           context, current_allocation_site.value(), item));
+      clone = LoadFixedArrayElement(clone_and_next_allocation_site, 0);
+      GotoIf(IsUndefined(clone.value()), bailout);
+      current_allocation_site =
+          LoadFixedArrayElement(clone_and_next_allocation_site, 1);
+      Goto(cloned);
+    }
+
+    BIND(&is_object);
+    {
+      TNode<FixedArray> clone_and_next_allocation_site = CAST(
+          CallBuiltin(Builtin::kCreateObjectFromNonShallowBoilerplateHelper,
+                      context, current_allocation_site.value(), item));
+      clone = LoadFixedArrayElement(clone_and_next_allocation_site, 0);
+      GotoIf(IsUndefined(clone.value()), bailout);
+      current_allocation_site =
+          LoadFixedArrayElement(clone_and_next_allocation_site, 1);
+      Goto(cloned);
+    }
+  }
+
+  void CloneElementsOfFixedArray(TNode<FixedArrayBase> elements,
+                                 TNode<Smi> length, TNode<Int32T> elements_kind,
+                                 TVariable<Object>& current_allocation_site,
+                                 TNode<Context> context, Label* done,
+                                 Label* bailout) {
+    CSA_DCHECK(this, SmiNotEqual(length, SmiConstant(0)));
+
+    auto loop_body = [&](TNode<IntPtrT> index) {
+      TVARIABLE(Object, clone);
+      Label cloned(this, &clone),
+          done_with_element(this, &current_allocation_site);
+
+      TNode<Object> element = LoadFixedArrayElement(CAST(elements), index);
+      CloneIfObjectOrArray(element, clone, current_allocation_site, context,
+                           &cloned, &done_with_element, bailout);
+
+      BIND(&cloned);
+      {
+        StoreFixedArrayElement(CAST(elements), index, clone.value());
+        Goto(&done_with_element);
+      }
+
+      BIND(&done_with_element);
+    };
+    VariableList loop_vars({&current_allocation_site}, zone());
+    BuildFastLoop<IntPtrT>(loop_vars, IntPtrConstant(0),
+                           PositiveSmiUntag(length), loop_body, 1,
+                           LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+    Goto(done);
+  }
+
+  void CheckIfOnlyLiterals(TNode<FixedArrayBase> elements,
+                           TNode<Int32T> elements_kind, Label* only_literals,
+                           Label* not_only_literals) {
+    GotoIf(IsEmptyFixedArray(elements), only_literals);
+
+    // Smi arrays or double arrays don't contain references to further arrays or
+    // objects.
+    GotoIf(Int32LessThan(elements_kind, Int32Constant(PACKED_ELEMENTS)),
+           only_literals);
+    GotoIf(Int32GreaterThan(elements_kind, Int32Constant(HOLEY_ELEMENTS)),
+           only_literals);
+
+    TNode<Smi> length = LoadFixedArrayBaseLength(elements);
+
+    auto loop_body = [&](TNode<IntPtrT> index) {
+      TNode<Object> element = LoadFixedArrayElement(CAST(elements), index);
+
+      Label done_with_element(this);
+
+      GotoIf(TaggedIsSmi(element), &done_with_element);
+      GotoIf(IsJSObject(CAST(element)), not_only_literals);
+      CSA_DCHECK(this, Word32BinaryNot(IsJSArray(CAST(element))));
+      Goto(&done_with_element);
+
+      BIND(&done_with_element);
+    };
+    BuildFastLoop<IntPtrT>(IntPtrConstant(0), PositiveSmiUntag(length),
+                           loop_body, 1, LoopUnrollingMode::kYes,
+                           IndexAdvanceMode::kPost);
+    Goto(only_literals);
+  }
+};
+
+TF_BUILTIN(CreateArrayFromNonShallowBoilerplate, NonShallowCloneAssembler) {
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto feedback_vector = Parameter<FeedbackVector>(Descriptor::kFeedbackVector);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+
+  Label call_runtime(this);
+
+  TNode<Object> maybe_allocation_site =
+      CAST(LoadFeedbackVectorSlot(feedback_vector, slot));
+  GotoIfNot(HasBoilerplate(maybe_allocation_site), &call_runtime);
+
+  TNode<AllocationSite> allocation_site = CAST(maybe_allocation_site);
+  TNode<JSArray> boilerplate = CAST(LoadBoilerplate(allocation_site));
+
+  {
+    TNode<FixedArray> clone_and_next_allocation_site =
+        CAST(CallBuiltin(Builtin::kCreateArrayFromNonShallowBoilerplateHelper,
+                         context, allocation_site, boilerplate));
+    TNode<Object> result =
+        LoadFixedArrayElement(clone_and_next_allocation_site, 0);
+
+    GotoIf(IsUndefined(result), &call_runtime);
+    Return(result);
+  }
+
+  BIND(&call_runtime);
+  {
+    auto boilerplate_descriptor = Parameter<ArrayBoilerplateDescription>(
+        Descriptor::kBoilerplateDescriptor);
+    auto flags = Parameter<Smi>(Descriptor::kFlags);
+    TNode<Object> result =
+        CallRuntime(Runtime::kCreateArrayLiteral, context, feedback_vector,
+                    slot, boilerplate_descriptor, flags);
+    Return(result);
+  }
+}
+
+TF_BUILTIN(CreateObjectFromNonShallowBoilerplate, NonShallowCloneAssembler) {
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto feedback_vector = Parameter<FeedbackVector>(Descriptor::kFeedbackVector);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+
+  Label call_runtime(this);
+
+  TNode<Object> maybe_allocation_site =
+      CAST(LoadFeedbackVectorSlot(feedback_vector, slot));
+  GotoIfNot(HasBoilerplate(maybe_allocation_site), &call_runtime);
+
+  TNode<AllocationSite> allocation_site = CAST(maybe_allocation_site);
+  TNode<JSObject> boilerplate = LoadBoilerplate(allocation_site);
+
+  {
+    TNode<FixedArray> clone_and_next_allocation_site =
+        CAST(CallBuiltin(Builtin::kCreateObjectFromNonShallowBoilerplateHelper,
+                         context, allocation_site, boilerplate));
+    TNode<Object> result =
+        LoadFixedArrayElement(clone_and_next_allocation_site, 0);
+
+    GotoIf(IsUndefined(result), &call_runtime);
+    Return(result);
+  }
+
+  BIND(&call_runtime);
+  {
+    auto boilerplate_descriptor = Parameter<ObjectBoilerplateDescription>(
+        Descriptor::kBoilerplateDescriptor);
+    auto flags = Parameter<Smi>(Descriptor::kFlags);
+    TNode<Object> result =
+        CallRuntime(Runtime::kCreateObjectLiteral, context, feedback_vector,
+                    slot, boilerplate_descriptor, flags);
+    Return(result);
+  }
+}
+
+TF_BUILTIN(CreateArrayFromNonShallowBoilerplateHelper,
+           NonShallowCloneAssembler) {
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto allocation_site = Parameter<AllocationSite>(Descriptor::kAllocationSite);
+  auto boilerplate = Parameter<JSArray>(Descriptor::kBoilerplate);
+
+  PerformStackCheck(context);
+
+  TNode<FixedArrayBase> elements = LoadElements(boilerplate);
+  TNode<Smi> length = LoadFixedArrayBaseLength(elements);
+
+  TNode<FixedArray> result = AllocateZeroedFixedArray(IntPtrConstant(2));
+
+  Label bailout(this, Label::kDeferred);
+  // Keep in sync with ArrayLiteralBoilerplateBuilder::IsFastCloningSupported.
+  GotoIf(
+      SmiAboveOrEqual(
+          length,
+          SmiConstant(ConstructorBuiltins::kMaximumClonedShallowArrayElements)),
+      &bailout);
+
+  // Check if we can use COW elements: if the array contains only literals (no
+  // nested arrays or objects), we can use COW.
+  Label use_cow(this), dont_use_cow(this);
+  TNode<Int32T> elements_kind = LoadElementsKind(boilerplate);
+  CheckIfOnlyLiterals(elements, elements_kind, &use_cow, &dont_use_cow);
+
+  BIND(&use_cow);
+  {
+    // The array contains only literals; we can just clone it (with COW) and
+    // return.
+    constexpr bool kUseCowTrue = true;
+    auto array =
+        CloneFastJSArray(context, boilerplate, allocation_site,
+                         HoleConversionMode::kDontConvert, kUseCowTrue);
+    StoreFixedArrayElement(result, 0, array);
+    StoreFixedArrayElement(result, 1, allocation_site);
+    Return(result);
+  }
+
+  BIND(&dont_use_cow);
+  {
+    // First clone the array as if was a simple, shallow array:
+    constexpr bool kUseCowFalse = false;
+    auto array =
+        CloneFastJSArray(context, boilerplate, allocation_site,
+                         HoleConversionMode::kDontConvert, kUseCowFalse);
+
+    // Then fix up each element by cloning it (if it's an object or an array).
+    TNode<FixedArrayBase> elements = LoadElements(array);
+    CSA_DCHECK(this,
+               TaggedNotEqual(LoadMap(elements), FixedCOWArrayMapConstant()));
+
+    // If the array contains other arrays (either directly or inside objects),
+    // the AllocationSite tree is stored as a list (AllocationSite::nested_site)
+    // in pre-order.
+    TVARIABLE(Object, current_allocation_site);
+    current_allocation_site = allocation_site;
+
+    Label done(this);
+
+    CloneElementsOfFixedArray(elements, length, elements_kind,
+                              current_allocation_site, context, &done,
+                              &bailout);
+    BIND(&done);
+    {
+      StoreFixedArrayElement(result, 0, array);
+      StoreFixedArrayElement(result, 1, current_allocation_site.value());
+      Return(result);
+    }
+  }
+
+  BIND(&bailout);
+  {
+    StoreFixedArrayElement(result, 0, UndefinedConstant());
+    Return(result);
+  }
+}
+
+TF_BUILTIN(CreateObjectFromNonShallowBoilerplateHelper,
+           NonShallowCloneAssembler) {
+  auto context = Parameter<Context>(Descriptor::kContext);
+  auto allocation_site = Parameter<AllocationSite>(Descriptor::kAllocationSite);
+  auto boilerplate = Parameter<JSObject>(Descriptor::kBoilerplate);
+
+  PerformStackCheck(context);
+
+  TNode<FixedArray> result = AllocateZeroedFixedArray(IntPtrConstant(2));
+
+  TVARIABLE(Object, current_allocation_site);
+  current_allocation_site = allocation_site;
+
+  Label bailout(this, &current_allocation_site);
+
+  // Keep in sync with ObjectLiteralBoilerplateBuilder::IsFastCloningSupported.
+  // The property count needs to be below
+  // ConstructorBuiltins::kMaximumClonedShallowObjectProperties.
+  // CreateShallowObjectLiteral already bails out if all properties don't fit
+  // in-object, so we don't need to check the property count here.
+  TNode<Int32T> elements_kind = LoadElementsKind(boilerplate);
+  GotoIf(
+      Int32GreaterThan(elements_kind, Int32Constant(LAST_FAST_ELEMENTS_KIND)),
+      &bailout);
+
+  constexpr bool kBailoutIfDictionaryPropertiesTrue = true;
+  ConstructorBuiltinsAssembler constructor_assembler(state());
+  TNode<JSObject> object =
+      CAST(constructor_assembler.CreateShallowObjectLiteral(
+          allocation_site, boilerplate, &bailout,
+          kBailoutIfDictionaryPropertiesTrue));
+
+  // Fix up the object properties and elements and consume the correct amount of
+  // AllocationSites. To iterate the AllocationSites in the correct order, we
+  // need to first iterate the in-object properties and then the elements.
+
+  // Assert that there aren't any out of object properties (if there are, we
+  // must have bailed out already):
+  CSA_DCHECK(this, IsEmptyFixedArray(LoadFastProperties(boilerplate)));
+
+  // In-object properties:
+  {
+    auto loop_body = [&](TNode<IntPtrT> offset) {
+      TVARIABLE(Object, clone);
+      Label cloned(this, &clone),
+          done_with_field(this, &current_allocation_site);
+
+      TNode<Object> field = LoadObjectField(object, offset);
+      CloneIfObjectOrArray(field, clone, current_allocation_site, context,
+                           &cloned, &done_with_field, &bailout);
+
+      BIND(&cloned);
+      {
+        StoreObjectField(object, offset, clone.value());
+        Goto(&done_with_field);
+      }
+
+      BIND(&done_with_field);
+    };
+
+    TNode<Map> boilerplate_map = LoadMap(boilerplate);
+    TNode<IntPtrT> instance_size =
+        TimesTaggedSize(LoadMapInstanceSizeInWords(boilerplate_map));
+    VariableList loop_vars({&current_allocation_site}, zone());
+    BuildFastLoop<IntPtrT>(loop_vars, IntPtrConstant(JSObject::kHeaderSize),
+                           instance_size, loop_body, kTaggedSize,
+                           LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
+  }
+
+  // Elements:
+  {
+    Label done_with_elements(this);
+    TNode<FixedArrayBase> elements = LoadElements(object);
+    GotoIf(IsEmptyFixedArray(elements), &done_with_elements);
+
+    TNode<Int32T> elements_kind = LoadElementsKind(object);
+    // Object elements are never COW and never SMI_ELEMENTS etc.
+    CloneElementsOfFixedArray(elements, LoadFixedArrayBaseLength(elements),
+                              elements_kind, current_allocation_site, context,
+                              &done_with_elements, &bailout);
+    BIND(&done_with_elements);
+  }
+
+  StoreFixedArrayElement(result, 0, object);
+  StoreFixedArrayElement(result, 1, current_allocation_site.value());
+  Return(result);
+
+  BIND(&bailout);
+  {
+    // We can't solve this case by calling into Runtime_CreateObjectLiteral,
+    // since it's currently not suitable for creating a nested objects (e.g.,
+    // doesn't return the next AllocationSite).
+    StoreFixedArrayElement(result, 0, UndefinedConstant());
+    Return(result);
+  }
+}
 
 }  // namespace internal
 }  // namespace v8
