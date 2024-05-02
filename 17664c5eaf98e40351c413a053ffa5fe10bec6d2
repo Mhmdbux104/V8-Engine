@@ -104,6 +104,23 @@
       "parentUuid": "820dbd00_b23afce6",
       "revId": "17664c5eaf98e40351c413a053ffa5fe10bec6d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce8973b0_3fbe6aea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-05-02T13:15:26Z",
+      "side": 1,
+      "message": "Hi @mlippautz, the integration CI passes now. Can you take a look again?",
+      "revId": "17664c5eaf98e40351c413a053ffa5fe10bec6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
