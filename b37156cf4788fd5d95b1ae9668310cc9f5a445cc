@@ -16,6 +16,322 @@
       "message": "To bring FP16 support to Wasm I need to bring it to V8 assemblers first.\nPlease, take a look at Arm64 version of it.",
       "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c962fb0c_22e8cc4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T11:07:12Z",
+      "side": 1,
+      "message": "LGTM with mostly minor comments.",
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518f7e87_e95b57ad",
+        "filename": "src/base/cpu.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T11:07:12Z",
+      "side": 1,
+      "message": "naming nit: all the other attributes are just `has_foo`, not `has_feat_foo`, so for consistency (and conciseness) I think we should prefer `has_fp16` here.",
+      "range": {
+        "startLine": 131,
+        "startChar": 7,
+        "endLine": 131,
+        "endChar": 20
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6516c900_4cab3fa1",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2884,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T11:07:12Z",
+      "side": 1,
+      "message": "Please keep this consistent with how the rest of the function is written:\n```\n    // Four lane floating point vector formats.\n    if (vd.LaneCount() \u003d\u003d 4) {\n      DCHECK(vd.Is64Bits() || vd.Is128Bits());\n      return vd.Is128Bits() ? NEON_FP_4S : NEON_FP_4H;\n    }\n    \n    // Eight lane floating point vector format.\n    DCHECK((vd.LaneCount() \u003d\u003d 8) \u0026\u0026 vd.Is128Bits());\n    return NEON_FP_8H;\n```",
+      "range": {
+        "startLine": 2873,
+        "startChar": 4,
+        "endLine": 2884,
+        "endChar": 22
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67146943_c49e2a86",
+        "filename": "src/codegen/arm64/instructions-arm64.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T11:07:12Z",
+      "side": 1,
+      "message": "Why is the \"h\" lower-case here?",
+      "range": {
+        "startLine": 701,
+        "startChar": 29,
+        "endLine": 701,
+        "endChar": 34
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea1547b_45d6433a",
+        "filename": "src/codegen/arm64/instructions-arm64.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T11:07:12Z",
+      "side": 1,
+      "message": "This comment seems to be a duplicate of lines 700/701, why do we need both?\n\n(I see the same pattern in 693 vs. 690.)",
+      "range": {
+        "startLine": 703,
+        "startChar": 4,
+        "endLine": 704,
+        "endChar": 44
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e01cd1b_69b619a4",
+        "filename": "src/codegen/cpu-features.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T11:07:12Z",
+      "side": 1,
+      "message": "nit: End comments with punctuation please, in this case a full stop.",
+      "range": {
+        "startLine": 53,
+        "startChar": 35,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8f755e3_d6727c00",
+        "filename": "src/codegen/cpu-features.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T11:07:12Z",
+      "side": 1,
+      "message": "nit: just `FP16`",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5510acba_3143d9e4",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T11:07:12Z",
+      "side": 1,
+      "message": "Do we actually get any benefit from pass-by-reference here? I\u0027d expect pass-by-value, i.e. specifying this signature as `half(float f)`, to be no slower and perhaps even cheaper for primitives, and it\u0027s simpler.\n\n(Same twice more below.)\n\nAlso, this constructor should probably be `explicit` just like the next two?",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "268b1507_01bf9a5b",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T11:07:12Z",
+      "side": 1,
+      "message": "Somewhat non-intuitively, this is not accurate in all cases due to intermediate rounding. See https://chromium-review.googlesource.com/c/v8/v8/+/5367248. Use `DoubleToFloat16` from `conversions-inl.h`.",
+      "range": {
+        "startLine": 20,
+        "startChar": 41,
+        "endLine": 20,
+        "endChar": 69
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "132305d2_f59af383",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T11:07:12Z",
+      "side": 1,
+      "message": "I think this is confusing [1], please rather have:\n```\n  uint16_t bits() const { return bits_; }\n```\n\n[1] Because \"static_cast\" implies value preservation rather than bitwise cast; in other words I\u0027d expect these three cases to have the same behavior:\n```\ndouble d{3.0};\nuint16_t i0 \u003d static_cast\u003cuint16_t\u003e(d);\nfloat f{3.0};\nuint16_t i1 \u003d static_cast\u003cuint16_t\u003e(f);\nhalf h{3.0};\nuint16_t i2 \u003d static_cast\u003cuint16_t\u003e(h);\nDCHECK_EQ(3, i0);\nDCHECK_EQ(3, i1);\nDCHECK_EQ(3, i2);\n```",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 54
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabeb178_89e6210e",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T11:07:12Z",
+      "side": 1,
+      "message": "`num.bits()`. Could even fold the whole thing:\n```\n  return half(num.bits() | kHQuietNanMask);\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 18,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f90f3e_1a99d499",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T11:07:12Z",
+      "side": 1,
+      "message": "Any particular reason this doesn\u0027t return an `int16_t` as the name would suggest?\n\n(Same question for `FPToUInt16` below.)",
+      "range": {
+        "startLine": 3284,
+        "startChar": 0,
+        "endLine": 3284,
+        "endChar": 7
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "395911ca_01c3c584",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3531,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T11:07:12Z",
+      "side": 1,
+      "message": "TIL that `0.0f16` even compiles 😊\n\nThat said, I think for simplicity it would be fine to hard-code the knowledge that floating-point zeros are encoded as all bits being zero, and replace the bit_cast here with just `uint16_t{0}` (and similar below for 32 and 64 bits). Up to you.",
+      "range": {
+        "startLine": 3531,
+        "startChar": 35,
+        "endLine": 3531,
+        "endChar": 67
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a29f9ff_876ecba0",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4331,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T11:07:12Z",
+      "side": 1,
+      "message": "Does this call have test coverage, considering the DCHECK in line 4316? If yes, how does it work?",
+      "range": {
+        "startLine": 4331,
+        "startChar": 4,
+        "endLine": 4331,
+        "endChar": 34
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
