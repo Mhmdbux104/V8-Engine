@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "418c9e85_e751583b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T15:19:22Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "c43cfb3d1068fac44d0160ff457bf788bb476e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93de2712_37c3609b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4922,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T15:19:22Z",
+      "side": 1,
+      "message": "This tends to get called for each Phi, so it shouldn\u0027t do O(phi_count_) work. Moved the check to the caller, so we don\u0027t lose coverage.",
+      "range": {
+        "startLine": 4922,
+        "startChar": 32,
+        "endLine": 4922,
+        "endChar": 42
+      },
+      "revId": "c43cfb3d1068fac44d0160ff457bf788bb476e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff4f8eab_debd9b10",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5011,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T15:19:22Z",
+      "side": 1,
+      "message": "This code path wasn\u0027t hit by the repro on the bug, but could potentially lead to the same quadratic behavior. Checking consistency once before the loop should be enough.",
+      "range": {
+        "startLine": 5011,
+        "startChar": 6,
+        "endLine": 5011,
+        "endChar": 40
+      },
+      "revId": "c43cfb3d1068fac44d0160ff457bf788bb476e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52757df2_9524a02e",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T15:19:22Z",
+      "side": 1,
+      "message": "Guess what: we\u0027ve fixed this before. In the other disassembler. https://chromium-review.googlesource.com/c/v8/v8/+/3919231",
+      "range": {
+        "startLine": 722,
+        "startChar": 4,
+        "endLine": 722,
+        "endChar": 52
+      },
+      "revId": "c43cfb3d1068fac44d0160ff457bf788bb476e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
