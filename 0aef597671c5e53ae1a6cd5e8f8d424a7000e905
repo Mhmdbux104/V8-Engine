@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69fd3caf_605ca6d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T13:55:45Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "0aef597671c5e53ae1a6cd5e8f8d424a7000e905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c711a8_aa0031a5",
+        "filename": "src/wasm/baseline/parallel-move.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T13:55:45Z",
+      "side": 1,
+      "message": "I do wonder whether this might need an S128 extension, but I have no idea how to trigger that situation :-/",
+      "range": {
+        "startLine": 176,
+        "startChar": 6,
+        "endLine": 176,
+        "endChar": 56
+      },
+      "revId": "0aef597671c5e53ae1a6cd5e8f8d424a7000e905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
