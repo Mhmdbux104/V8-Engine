@@ -3338,6 +3338,10 @@ bool CanFastCloneObjectWithDifferentMaps(Handle<Map> source_map,
     DCHECK_EQ(IsHoleyElementsKind(source_elements_kind) ||
                   IsAnyHoleyNonextensibleElementsKind(source_elements_kind),
               IsHoleyElementsKind(target_elements_kind));
+    if (!IsMoreGeneralElementsKindTransition(source_map->elements_kind(),
+                                             target_map->elements_kind())) {
+      return false;
+    }
   }
   // Check that the source inobject properties are big enough to initialize all
   // target slots, but not too big to fit.
@@ -3623,6 +3627,75 @@ RUNTIME_FUNCTION(Runtime_StoreCallbackProperty) {
   arguments.CallAccessorSetter(info, name, value);
   RETURN_FAILURE_IF_EXCEPTION(isolate);
   return *value;
+}
+
+RUNTIME_FUNCTION(Runtime_ObjectAssignMap) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  auto source = Handle<HeapObject>::cast(args.at(0));
+  auto target = Handle<JSReceiver>::cast(args.at(1));
+  DCHECK(IsJSObject(*source));
+  DCHECK(IsJSObject(*target));
+  Handle<Map> source_map = handle(source->map(), isolate);
+  Handle<Map> target_map = handle(target->map(), isolate);
+
+  DCHECK_EQ(target_map->NumberOfOwnDescriptors(), 0);
+  DCHECK(!source_map->is_dictionary_map());
+  DCHECK(!target_map->is_dictionary_map());
+  DCHECK_EQ(source_map->instance_size(), target_map->instance_size());
+  DCHECK_EQ(source_map->GetInObjectPropertiesStartInWords(),
+            target_map->GetInObjectPropertiesStartInWords());
+
+  ReadOnlyRoots roots(isolate);
+  if (MigrateDeprecated(isolate, source) ||
+      MigrateDeprecated(isolate, target)) {
+    return roots.undefined_value();
+  }
+
+  CHECK(target_map->is_extensible());
+
+  Tagged<Map> maybe_clone_target = GetCloneTargetMap(isolate, source_map);
+  if (!maybe_clone_target.is_null()) {
+    if (*maybe_clone_target ==
+        roots.clone_object_tansition_unsupported_marker_map()) {
+      return roots.undefined_value();
+    }
+    return maybe_clone_target;
+  }
+
+  FastCloneObjectMode clone_mode =
+      GetCloneModeForMap(source_map, ObjectLiteral::kNoFlags, isolate);
+  switch (clone_mode) {
+    case FastCloneObjectMode::kIdenticalMap:
+      SetCloneTargetMap(isolate, source_map, source_map);
+      return *source_map;
+    case FastCloneObjectMode::kDifferentMap: {
+      if (IsUndefined(*source, isolate) || IsNull(*source, isolate)) {
+        return ReadOnlyRoots(isolate).undefined_value();
+      }
+      USE(JSReceiver::SetOrCopyDataProperties(
+          isolate, target, source,
+          PropertiesEnumerationMode::kEnumerationOrder));
+      Handle<Map> clone_target_map = handle(target->map(), isolate);
+      if (CanFastCloneObjectWithDifferentMaps(source_map, clone_target_map,
+                                              false, isolate)) {
+        SetCloneTargetMap(isolate, source_map, clone_target_map);
+        // Returning true causes the CSA builtin to skip assigning this source.
+        return roots.true_value();
+      }
+      SetCloneTargetMap(
+          isolate, source_map,
+          roots.clone_object_tansition_unsupported_marker_map_handle());
+      return roots.undefined_value();
+    }
+    case FastCloneObjectMode::kEmptyObject:
+      return roots.true_value();
+    case FastCloneObjectMode::kNotSupported:
+      SetCloneTargetMap(
+          isolate, source_map,
+          roots.clone_object_tansition_unsupported_marker_map_handle());
+      return roots.undefined_value();
+  }
 }
 
 /**
