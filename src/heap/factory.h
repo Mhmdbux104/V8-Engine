@@ -865,7 +865,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   // Interface for creating error objects.
   Handle<JSObject> NewError(Handle<JSFunction> constructor,
-                            Handle<String> message,
+                            DirectHandle<String> message,
                             Handle<Object> options = {});
 
   Handle<Object> NewInvalidStringLengthError();
@@ -874,30 +874,30 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   Handle<JSObject> NewError(Handle<JSFunction> constructor,
                             MessageTemplate template_index,
-                            base::Vector<const Handle<Object>> args);
+                            base::Vector<const DirectHandle<Object>> args);
 
   Handle<JSObject> NewSuppressedErrorAtDisposal(
       Isolate* isolate, Handle<Object> error, Handle<Object> suppressed_error);
 
   template <typename... Args,
             typename = std::enable_if_t<std::conjunction_v<
-                std::is_convertible<Args, Handle<Object>>...>>>
+                std::is_convertible<Args, DirectHandle<Object>>...>>>
   Handle<JSObject> NewError(Handle<JSFunction> constructor,
                             MessageTemplate template_index, Args... args) {
     return NewError(constructor, template_index,
-                    base::VectorOf<Handle<Object>>({args...}));
+                    base::VectorOf<DirectHandle<Object>>({args...}));
   }
 
 #define DECLARE_ERROR(NAME)                                                  \
   Handle<JSObject> New##NAME(MessageTemplate template_index,                 \
-                             base::Vector<const Handle<Object>> args);       \
+                             base::Vector<const DirectHandle<Object>> args); \
                                                                              \
   template <typename... Args,                                                \
             typename = std::enable_if_t<std::conjunction_v<                  \
-                std::is_convertible<Args, Handle<Object>>...>>>              \
+                std::is_convertible<Args, DirectHandle<Object>>...>>>        \
   Handle<JSObject> New##NAME(MessageTemplate template_index, Args... args) { \
     return New##NAME(template_index,                                         \
-                     base::VectorOf<Handle<Object>>({args...}));             \
+                     base::VectorOf<DirectHandle<Object>>({args...}));       \
   }
   DECLARE_ERROR(Error)
   DECLARE_ERROR(EvalError)
