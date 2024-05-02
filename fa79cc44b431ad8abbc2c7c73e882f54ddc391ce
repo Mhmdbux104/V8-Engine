@@ -16,6 +16,246 @@
       "message": "Shu, this CL is ready for review. Thanks!",
       "revId": "fa79cc44b431ad8abbc2c7c73e882f54ddc391ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e30d12_4ca467d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-02T23:14:18Z",
+      "side": 1,
+      "message": "+szuend@ for the debug side effect question.",
+      "revId": "fa79cc44b431ad8abbc2c7c73e882f54ddc391ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c9f803_94239d35",
+        "filename": "src/builtins/builtins-disposable-stack.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-02T23:14:18Z",
+      "side": 1,
+      "message": "```suggestion\n  // 2. Let disposableStack be ? OrdinaryCreateFromConstructor(NewTarget,\n  //    \"%DisposableStack.prototype%\", « [[DisposableState]],\n  //    [[DisposeCapability]] »).\n```\n\nFormatting nit: here and elsewhere, please indent the steps to read nicer.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "fa79cc44b431ad8abbc2c7c73e882f54ddc391ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3facaadb_2f45cb03",
+        "filename": "src/builtins/builtins-disposable-stack.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-02T23:14:18Z",
+      "side": 1,
+      "message": "Please add a comment that AddDisposableResource(stack, value, sync-dispose) does nothing when value is null or undefined, so return early.",
+      "revId": "fa79cc44b431ad8abbc2c7c73e882f54ddc391ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7413344_44cc149c",
+        "filename": "src/builtins/builtins-disposable-stack.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-02T23:14:18Z",
+      "side": 1,
+      "message": "Please also copy/paste the relevant inlined steps from CreateDisposableResource, specifically the one for getting the `Symbol.dispose` method.",
+      "revId": "fa79cc44b431ad8abbc2c7c73e882f54ddc391ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c28631b_acab25f0",
+        "filename": "src/builtins/builtins-disposable-stack.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-02T23:14:18Z",
+      "side": 1,
+      "message": "By my reading CreateDisposableResource [1] throws a TypeError in the following situations:\n\n- if `value` is not `undefined`, `null`, or an Object (step 1.b.i of CreateDisposableResource)\n- if `value[Symbol.dispose]` is `null` or `undefined` (step 1.b.iii of CreateDisposableResource)\n- if `value[Symbol.dispose]` is not callable (step 3 of GetMethod)\n\nThis is missing those checks. It looks like those checks are currently part of `Runtime_AddDisposableValue`, but now should be refactored.\n\nPlease also add tests for these error cases.\n\n[1] https://ci.tc39.es/preview/tc39/ecma262/sha/a7101f8834b66cb39d6afb30f4bb7e84d29e4f3e/#sec-createdisposableresource",
+      "revId": "fa79cc44b431ad8abbc2c7c73e882f54ddc391ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423607e8_14471db3",
+        "filename": "src/builtins/builtins-disposable-stack.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-02T23:14:18Z",
+      "side": 1,
+      "message": "Please add a `DCHECK_NE(disposableStack-\u003estate(), kDisposed)` at the top of `JSDisposableStack::DisposeResources`.",
+      "revId": "fa79cc44b431ad8abbc2c7c73e882f54ddc391ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f209c2b5_7d1caa0a",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-02T23:14:18Z",
+      "side": 1,
+      "message": "```suggestion\n  T(DisposableStackIsDisposed,                                                 \\\n    \"Cannot add resources to an already-disposed DisposableStack\")             \\\n```\n\nWeird formatting.",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 30
+      },
+      "revId": "fa79cc44b431ad8abbc2c7c73e882f54ddc391ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba83329_56b04220",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-02T23:14:18Z",
+      "side": 1,
+      "message": "I don\u0027t feel like `dispose` should be considered side-effect free because it explicitly calls user-defined methods that were saved earlier via e.g. `use`.\n\nszuend@, how should we be thinking about whether a builtin is side-effectful from the debugger\u0027s perspective? I\u0027m still unclear after all these years.",
+      "revId": "fa79cc44b431ad8abbc2c7c73e882f54ddc391ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a45e34b6_5af87d8b",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5804,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-02T23:14:18Z",
+      "side": 1,
+      "message": "This should be `true` since `use` doesn\u0027t have any optional arguments.",
+      "range": {
+        "startLine": 5804,
+        "startChar": 57,
+        "endLine": 5804,
+        "endChar": 62
+      },
+      "revId": "fa79cc44b431ad8abbc2c7c73e882f54ddc391ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c41f56d_b5d7d8dc",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5806,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-02T23:14:18Z",
+      "side": 1,
+      "message": "Ditto here for `true`.",
+      "range": {
+        "startLine": 5806,
+        "startChar": 61,
+        "endLine": 5806,
+        "endChar": 66
+      },
+      "revId": "fa79cc44b431ad8abbc2c7c73e882f54ddc391ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df10e1f6_072d69f5",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/disposable-stack-use-and-dispose.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-02T23:14:18Z",
+      "side": 1,
+      "message": "Typo: disposed",
+      "range": {
+        "startLine": 65,
+        "startChar": 19,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "fa79cc44b431ad8abbc2c7c73e882f54ddc391ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a35f5e_b4218ed6",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/using-with-null-or-undefined.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-02T23:14:18Z",
+      "side": 1,
+      "message": "`undefined`",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "fa79cc44b431ad8abbc2c7c73e882f54ddc391ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
