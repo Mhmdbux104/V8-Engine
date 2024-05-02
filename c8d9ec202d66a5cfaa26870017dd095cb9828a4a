@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5bbb98d_1087b36e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T12:39:45Z",
+      "side": 1,
+      "message": "Stack slots are not affected by this issue: `liftoff::LoadFromStack` uses a 32-bit move instruction for `i32` values.\nI don\u0027t mind zapping upper halves, but I don\u0027t think it\u0027s urgent.",
+      "parentUuid": "5279a930_42b7b4e4",
+      "range": {
+        "startLine": 766,
+        "startChar": 29,
+        "endLine": 766,
+        "endChar": 52
+      },
+      "revId": "c8d9ec202d66a5cfaa26870017dd095cb9828a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "746998df_8221e538",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-04-30T07:36:05Z",
       "side": 1,
       "message": "Unused?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "c8d9ec202d66a5cfaa26870017dd095cb9828a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a879d59a_dd1a8f1b",
+        "filename": "test/mjsunit/sandbox/regress/regress-334120897.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-02T12:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "746998df_8221e538",
       "range": {
         "startLine": 9,
         "startChar": 0,
