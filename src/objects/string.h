@@ -18,6 +18,7 @@
 #include "src/objects/name.h"
 #include "src/objects/smi.h"
 #include "src/objects/tagged.h"
+#include "src/sandbox/external-buffer.h"
 #include "src/sandbox/external-pointer.h"
 #include "src/strings/unicode-decoder.h"
 
@@ -1095,6 +1096,7 @@ V8_OBJECT class ExternalString : public UncachedExternalString {
 
   inline void InitExternalPointerFields(Isolate* isolate);
   inline void VisitExternalPointers(ObjectVisitor* visitor);
+  inline void VisitExternalBuffers(ObjectVisitor* visitor);
 
   // Return whether the external string data pointer is not cached.
   inline bool is_uncached() const;
@@ -1121,7 +1123,11 @@ V8_OBJECT class ExternalString : public UncachedExternalString {
   friend class TorqueGeneratedExternalStringAsserts;
 
  protected:
+#ifdef V8_ENABLE_SANDBOX
+  ExternalBufferMember<kExternalStringBufferTag> resource_data_;
+#else
   ExternalPointerMember<kExternalStringResourceDataTag> resource_data_;
+#endif
 } V8_OBJECT_END;
 
 template <>
