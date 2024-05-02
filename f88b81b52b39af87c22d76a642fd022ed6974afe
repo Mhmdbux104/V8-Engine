@@ -16,6 +16,23 @@
       "message": "PTAL.  A late refactor broke compaction for an evacuating EPT newspace; original is patchset1, fix is applied in patchset 2.",
       "revId": "f88b81b52b39af87c22d76a642fd022ed6974afe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e7711e_5b5f99c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-02T07:17:55Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f88b81b52b39af87c22d76a642fd022ed6974afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
