@@ -39,6 +39,30 @@
       },
       "revId": "7f8a9978cbc5b694ae319c7a89921460b1a07d29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3dd2697_fe858f54",
+        "filename": "test/mjsunit/harmony/modules-import-attributes-dynamic-5.mjs",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-02T15:37:03Z",
+      "side": 1,
+      "message": "Oh good catch. I think this test was testing the wrong thing before, because its name is `modules-import-attributes` but it\u0027s importing `modules-skip-imports-json-1.mjs`, which has the `import assert` syntax. By moving `--harmony-import-assertions` to be off by default, the `import()` statement below started throwing a syntax error, so I had to change the flag to turn it back on.\n\nBut really, this test should be testing `import with` syntax by importing the `import with` version of the test. I\u0027ll change it.",
+      "parentUuid": "93812eeb_2ef1cdee",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 60
+      },
+      "revId": "7f8a9978cbc5b694ae319c7a89921460b1a07d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
