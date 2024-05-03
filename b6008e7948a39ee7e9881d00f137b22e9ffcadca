@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05650d86_a3c44c9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-03T18:57:19Z",
+      "side": 1,
+      "message": "I\u0027m not comfortable with this approach, because AFAICT the only reason we\u0027re still calling `isolate-\u003eDispose()` at all on process exit (which shouldn\u0027t do any disposal at all) is the comment in https://chromium-review.googlesource.com/c/v8/v8/+/4106751. We tried to stop calling Dispose, but the Unity benchmark broke, and it seems like we stopped there.\n\nI\u0027d prefer we don\u0027t add any code to support this use case at all and get to the bottom of why benchmarks fail if we don\u0027t dispose the isolate on process exit.\n\nmlippautz@ do you have any more context here on Dominik\u0027s investigation?",
+      "revId": "b6008e7948a39ee7e9881d00f137b22e9ffcadca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
