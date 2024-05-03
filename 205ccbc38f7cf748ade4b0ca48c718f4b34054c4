@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f1d489_9eee09c5",
+        "filename": "DEPS",
+        "patchSetId": 10
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-03T08:45:24Z",
+      "side": 1,
+      "message": "This just contains a single python script. Compiling with perfetto complains about requiring it.",
+      "range": {
+        "startLine": 361,
+        "startChar": 27,
+        "endLine": 361,
+        "endChar": 65
+      },
+      "revId": "205ccbc38f7cf748ade4b0ca48c718f4b34054c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
