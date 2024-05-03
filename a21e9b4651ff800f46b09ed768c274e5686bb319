@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb96029_9bb51c4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2024-05-03T16:00:04Z",
+      "side": 1,
+      "message": "Every v8 committer is allowed to run it, and it results with a Gerrit CL. That needs to be reviewed and submitted.",
+      "parentUuid": "649203f3_79c971f5",
+      "revId": "a21e9b4651ff800f46b09ed768c274e5686bb319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c017c09_a1e03a6f",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-05-03T05:36:36Z",
       "side": 1,
       "message": "Can you add a more detailed explanation about what should be done here?\n\n```\nIn a checkout of chromium, open the file src/DEPS, and change the git hash\nof the entry XXX to the git hash ...\n```\nWould it be possible for the script to already extract the new git hash, so that whoever executes this script does not have to find it by themselves?",
+      "revId": "a21e9b4651ff800f46b09ed768c274e5686bb319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b5acfb_87813b9b",
+        "filename": "tools/wasm/update-wasm-fuzzers.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2024-05-03T16:00:04Z",
+      "side": 1,
+      "message": "It\u0027s not possible to get the new git hash during cl upload time, since a new hash is generated on submit (we use rebase-always strategy).\n\nAs I said in the design doc, we can setup autoroller (v8/fuzzer_wasm_corpus to chromium/src). That\u0027s fairly simple with Skia autoroller (a simple config). Should we just do that?",
+      "parentUuid": "2c017c09_a1e03a6f",
       "revId": "a21e9b4651ff800f46b09ed768c274e5686bb319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
