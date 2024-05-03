@@ -16,6 +16,46 @@
       "message": "PTAL! :)",
       "revId": "e50432118831e03efc241f2416ef626898283191",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac8ced8a_9d0f3472",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-03T13:37:10Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "e50432118831e03efc241f2416ef626898283191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7338f57a_2e1380cb",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-03T13:37:10Z",
+      "side": 1,
+      "message": "I read `ResetLength` on the first read... 😄",
+      "range": {
+        "startLine": 1046,
+        "startChar": 40,
+        "endLine": 1046,
+        "endChar": 50
+      },
+      "revId": "e50432118831e03efc241f2416ef626898283191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
