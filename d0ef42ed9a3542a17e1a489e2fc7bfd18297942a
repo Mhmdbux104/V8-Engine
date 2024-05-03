@@ -16,6 +16,115 @@
       "message": "@jkummerow@chromium.org: Thanks for taking it over, PTAL.\n@nicohartmann@chromium.org: Please component-review, thanks!",
       "revId": "d0ef42ed9a3542a17e1a489e2fc7bfd18297942a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84cedbb8_304b1b49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-03T10:57:04Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d0ef42ed9a3542a17e1a489e2fc7bfd18297942a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb5634f_ad033c4c",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-03T10:57:04Z",
+      "side": 1,
+      "message": "Perhaps it would make a little more sense if it was written as follows?\n```\ndouble_value \u003d Float64::FromBits(value.float_value().get_bits());\n```",
+      "range": {
+        "startLine": 949,
+        "startChar": 19,
+        "endLine": 949,
+        "endChar": 51
+      },
+      "revId": "d0ef42ed9a3542a17e1a489e2fc7bfd18297942a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab378de5_05307c47",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-03T10:57:04Z",
+      "side": 1,
+      "message": "Looking forward to seeing a better solution here 😊\n\nWould be nice to use the DCHECK\u0027ed `int32_value()` etc accessors, but I see that with `SetLiftoffFrameSlot32` being type-agnostic it\u0027s a bit non-obvious where to draw the line between type-specific and size-specific code. (Follow-up CL is fine.)",
+      "range": {
+        "startLine": 971,
+        "startChar": 46,
+        "endLine": 971,
+        "endChar": 48
+      },
+      "revId": "d0ef42ed9a3542a17e1a489e2fc7bfd18297942a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ffbba3d_6c7c5a06",
+        "filename": "src/deoptimizer/frame-description.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-03T10:57:04Z",
+      "side": 1,
+      "message": "Why not `V8_ASSUME` like above?\n(Same below.)",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "d0ef42ed9a3542a17e1a489e2fc7bfd18297942a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4529555_c9d7cdcd",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-03T10:57:04Z",
+      "side": 1,
+      "message": "Good point. Should probably use `Float32` instead of `float` as the type of `DeoptimizationLiteral::float_` (and similar for `number_`). (Follow-up is fine.)",
+      "range": {
+        "startLine": 953,
+        "startChar": 25,
+        "endLine": 954,
+        "endChar": 16
+      },
+      "revId": "d0ef42ed9a3542a17e1a489e2fc7bfd18297942a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
