@@ -554,6 +554,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "400d49d2_2f39bc95",
+        "filename": "src/execution/arm64/simulator-logic-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-03T08:39:12Z",
+      "side": 1,
+      "message": "Ah, I missed the fact that it\u0027s our alias for `uint16_t`. We could have defined `float16` as class instead of having a `half` class.",
+      "parentUuid": "808c9262_ccb8d086",
+      "range": {
+        "startLine": 30,
+        "startChar": 29,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "b37156cf4788fd5d95b1ae9668310cc9f5a445cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eabeb178_89e6210e",
         "filename": "src/execution/arm64/simulator-logic-arm64.cc",
         "patchSetId": 15
