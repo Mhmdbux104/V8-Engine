@@ -86,6 +86,24 @@
       "parentUuid": "2c017c09_a1e03a6f",
       "revId": "a21e9b4651ff800f46b09ed768c274e5686bb319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2de79a3_781e4e1e",
+        "filename": "tools/wasm/update-wasm-fuzzers.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-03T17:12:51Z",
+      "side": 1,
+      "message": "Do you mean as soon as a new commit land in the new repository, the autoroller updates src/DEPS in the chromium repo? Yes, that would be great.",
+      "parentUuid": "07b5acfb_87813b9b",
+      "revId": "a21e9b4651ff800f46b09ed768c274e5686bb319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
