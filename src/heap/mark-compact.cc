@@ -3232,13 +3232,31 @@ void MarkCompactCollector::ProcessFlushedBaselineCandidates() {
 void MarkCompactCollector::ClearFullMapTransitions() {
   Tagged<TransitionArray> array;
   Isolate* const isolate = heap_->isolate();
+  ReadOnlyRoots roots(isolate);
   while (local_weak_objects()->transition_arrays_local.Pop(&array)) {
     int num_transitions = array->number_of_entries();
-    if (num_transitions > 0) {
+    int first = 0;
+    bool sidestep_target_died = false;
+    while (first < num_transitions &&
+           TransitionsAccessor::IsSpecialSidestepTransition(
+               roots, array->GetKey(first))) {
+      Tagged<Map> map;
+      if (!sidestep_target_died &&
+          array->GetTargetIfExists(first, isolate, &map)) {
+        Tagged<Object> constructor_or_back_pointer =
+            map->constructor_or_back_pointer();
+        if (!IsSmi(constructor_or_back_pointer)) {
+          sidestep_target_died = !InReadOnlySpace(*map) &&
+                                 !non_atomic_marking_state_->IsMarked(map);
+        }
+      }
+      first++;
+    }
+    if (first < num_transitions) {
       Tagged<Map> map;
       // The array might contain "undefined" elements because it's not yet
       // filled. Allow it.
-      if (array->GetTargetIfExists(0, isolate, &map)) {
+      if (array->GetTargetIfExists(first, isolate, &map)) {
         DCHECK(!map.is_null());  // Weak pointers aren't cleared yet.
         Tagged<Object> constructor_or_back_pointer =
             map->constructor_or_back_pointer();
@@ -3259,6 +3277,8 @@ void MarkCompactCollector::ClearFullMapTransitions() {
           TrimDescriptorArray(parent, descriptors);
         }
       }
+    } else if (sidestep_target_died) {
+      CompactTransitionArray(Tagged<Map>(), array, Tagged<DescriptorArray>());
     }
   }
 }
@@ -3299,22 +3319,26 @@ bool MarkCompactCollector::TransitionArrayNeedsCompaction(
 bool MarkCompactCollector::CompactTransitionArray(
     Tagged<Map> map, Tagged<TransitionArray> transitions,
     Tagged<DescriptorArray> descriptors) {
-  DCHECK(!map->is_prototype_map());
+  DCHECK_IMPLIES(!map.is_null(), !map->is_prototype_map());
   int num_transitions = transitions->number_of_entries();
   if (!TransitionArrayNeedsCompaction(transitions, num_transitions)) {
     return false;
   }
+  ReadOnlyRoots roots(heap_->isolate());
   bool descriptors_owner_died = false;
   int transition_index = 0;
   // Compact all live transitions to the left.
   for (int i = 0; i < num_transitions; ++i) {
     Tagged<Map> target = transitions->GetTarget(i);
-    DCHECK_EQ(target->constructor_or_back_pointer(), map);
-    if (non_atomic_marking_state_->IsUnmarked(target)) {
-      if (!descriptors.is_null() &&
-          target->instance_descriptors(heap_->isolate()) == descriptors) {
-        DCHECK(!target->is_prototype_map());
-        descriptors_owner_died = true;
+    if (!InReadOnlySpace(*target) &&
+        non_atomic_marking_state_->IsUnmarked(target)) {
+      // Check if this is a side-step transition.
+      if (!map.is_null() && target->constructor_or_back_pointer() == map) {
+        if (!descriptors.is_null() &&
+            target->instance_descriptors(heap_->isolate()) == descriptors) {
+          DCHECK(!target->is_prototype_map());
+          descriptors_owner_died = true;
+        }
       }
     } else {
       if (i != transition_index) {
@@ -3336,6 +3360,7 @@ bool MarkCompactCollector::CompactTransitionArray(
     DCHECK(!descriptors_owner_died);
     return false;
   }
+  DCHECK_IMPLIES(descriptors_owner_died, !map.is_null());
   // Note that we never eliminate a transition array, though we might right-trim
   // such that number_of_transitions() == 0. If this assumption changes,
   // TransitionArray::Insert() will need to deal with the case that a transition
