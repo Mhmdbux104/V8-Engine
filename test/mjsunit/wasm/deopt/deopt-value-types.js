@@ -24,6 +24,7 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
     .addLocals(kWasmF32, 1)
     .addLocals(kWasmF64, 1)
     .addLocals(kWasmI31Ref, 2)
+    .addLocals(kWasmS128, 1)
     .addBody([
       // Initialize the locals with non-default literal values.
       ...wasmI32Const(32),
@@ -39,6 +40,8 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
       kExprLocalSet, 5,
       kExprRefNull, kI31RefCode,
       kExprLocalSet, 6,
+      ...wasmS128Const(127, 129),
+      kExprLocalSet, 7,
 
       // Perform the call_ref.
       kExprLocalGet, 0,
@@ -58,6 +61,12 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
       kExprLocalGet, 6,
       kExprRefIsNull,
       kExprF64SConvertI32,
+      kExprLocalGet, 7,
+      kSimdPrefix, kExprF64x2ExtractLane, 0,
+      kExprLocalGet, 7,
+      kSimdPrefix, kExprF64x2ExtractLane, 1,
+      kExprF64Add,
+      kExprF64Add,
       kExprF64Add,
       kExprF64Add,
       kExprF64Add,
@@ -66,7 +75,7 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
   ]).exportFunc();
 
   let wasm = builder.instantiate().exports;
-  let expected = 32 + 64 + 3.2 + 6.4 + 31 + 1;
+  let expected = 32 + 64 + 3.2 + 6.4 + 31 + 1 + 127 + 129;
   let delta = 1e-4;
   assertEqualsDelta(expected, wasm.literals(wasm.nop1), delta);
   %WasmTierUpFunction(wasm.literals);

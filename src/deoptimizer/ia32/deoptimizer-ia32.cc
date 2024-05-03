@@ -13,8 +13,15 @@ const int Deoptimizer::kEagerDeoptExitSize = 5;
 const int Deoptimizer::kLazyDeoptExitSize = 5;
 
 Float32 RegisterValues::GetFloatRegister(unsigned n) const {
-  return Float32::FromBits(
-      static_cast<uint32_t>(double_registers_[n].get_bits()));
+  uint32_t bits;
+  memcpy(&bits, double_registers_ + n, sizeof bits);
+  return Float32::FromBits(static_cast<uint32_t>(bits));
+}
+
+Float64 RegisterValues::GetDoubleRegister(unsigned n) const {
+  V8_ASSUME(n < arraysize(double_registers_));
+  return base::ReadUnalignedValue<Float64>(
+      reinterpret_cast<Address>(double_registers_ + n));
 }
 
 void FrameDescription::SetCallerPc(unsigned offset, intptr_t value) {
