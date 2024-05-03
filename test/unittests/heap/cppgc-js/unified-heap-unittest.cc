@@ -183,9 +183,11 @@ TEST_F(UnifiedHeapTest, TracedReferenceRetainsFromStack) {
 }
 
 TEST_F(UnifiedHeapDetachedTest, AllocationBeforeConfigureHeap) {
+  START_ALLOW_USE_DEPRECATED()
   auto heap = v8::CppHeap::Create(
       V8::GetCurrentPlatform(),
       CppHeapCreateParams{{}, WrapperHelper::DefaultWrapperDescriptor()});
+  END_ALLOW_USE_DEPRECATED()
   auto* object =
       cppgc::MakeGarbageCollected<Wrappable>(heap->GetAllocationHandle());
   cppgc::WeakPersistent<Wrappable> weak_holder{object};
@@ -213,9 +215,11 @@ TEST_F(UnifiedHeapDetachedTest, StandAloneCppGC) {
   // Test ensures that stand-alone C++ GC are possible when using CppHeap. This
   // works even in the presence of wrappables using TracedReference as long
   // as the reference is empty.
+  START_ALLOW_USE_DEPRECATED()
   auto heap = v8::CppHeap::Create(
       V8::GetCurrentPlatform(),
       CppHeapCreateParams{{}, WrapperHelper::DefaultWrapperDescriptor()});
+  END_ALLOW_USE_DEPRECATED()
   auto* object =
       cppgc::MakeGarbageCollected<Wrappable>(heap->GetAllocationHandle());
   cppgc::WeakPersistent<Wrappable> weak_holder{object};
@@ -235,9 +239,11 @@ TEST_F(UnifiedHeapDetachedTest, StandAloneCppGC) {
 
 TEST_F(UnifiedHeapDetachedTest, StandaloneTestingHeap) {
   // Perform garbage collection through the StandaloneTestingHeap API.
+  START_ALLOW_USE_DEPRECATED()
   auto cpp_heap = v8::CppHeap::Create(
       V8::GetCurrentPlatform(),
       CppHeapCreateParams{{}, WrapperHelper::DefaultWrapperDescriptor()});
+  END_ALLOW_USE_DEPRECATED()
   cpp_heap->EnableDetachedGarbageCollectionsForTesting();
   cppgc::testing::StandaloneTestingHeap heap(cpp_heap->GetHeapHandle());
   heap.StartGarbageCollection();
