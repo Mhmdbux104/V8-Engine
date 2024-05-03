@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "649203f3_79c971f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-03T05:38:03Z",
+      "side": 1,
+      "message": "Sorry, I forgot again. Is every V8 committer now allowed to run this script? Or who is allowed to execute it?",
+      "revId": "a21e9b4651ff800f46b09ed768c274e5686bb319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c017c09_a1e03a6f",
