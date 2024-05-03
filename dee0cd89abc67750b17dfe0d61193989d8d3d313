@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006a5170_e741f004",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-03T17:31:23Z",
+      "side": 1,
+      "message": "Ideally update also the commit message and remove what\u0027s not rolled or what\u0027s rolled differently.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 125
+      },
+      "revId": "dee0cd89abc67750b17dfe0d61193989d8d3d313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7186a9f0_96f1cbe1",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-03T17:31:23Z",
+      "side": 1,
+      "message": "Some fragment?",
+      "range": {
+        "startLine": 24,
+        "startChar": 78,
+        "endLine": 24,
+        "endChar": 81
+      },
+      "revId": "dee0cd89abc67750b17dfe0d61193989d8d3d313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
