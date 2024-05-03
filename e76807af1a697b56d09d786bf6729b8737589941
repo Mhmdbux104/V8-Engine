@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5c3deb_b5c785de",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3267,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-03T11:52:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98bc5dfa_1fb3c906",
+      "revId": "e76807af1a697b56d09d786bf6729b8737589941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73eca595_15bc2fbd",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-05-03T09:02:08Z",
       "side": 1,
       "message": "I guess we can still take the fast paths as long as \n1) both elements backings stores are fast (`IsSmiOrObjectElementsKind(..) || IsAnyNonextensibleElementsKind(..)`),\n2) source elements kind fits into target elements kind modulo holey-ness (`!IsHoleyElementsKindForRead(source_ek) || IsHoleyElementsKind(target_ek)`).",
+      "revId": "e76807af1a697b56d09d786bf6729b8737589941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75195a3a_6e715f78",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3330,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-03T11:52:39Z",
+      "side": 1,
+      "message": "Actually cloning always creates mutable objects. So this should actually be a check.",
+      "parentUuid": "73eca595_15bc2fbd",
       "revId": "e76807af1a697b56d09d786bf6729b8737589941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
