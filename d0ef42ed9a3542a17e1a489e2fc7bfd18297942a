@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ca04b29b_3e344eb1",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-03T12:24:36Z",
+      "side": 1,
+      "message": "Yeah, that actually does look nicer. I\u0027ll update the comment to better reflect what we are doing here and why as well as adding a `TODO` as the different implementation for `GetFloatRegister` in arm32 indicates that we\u0027ll need to do things slightly different there thanks to the `s0` and `s1` share the bits of `d0`.",
+      "parentUuid": "ebb5634f_ad033c4c",
+      "range": {
+        "startLine": 949,
+        "startChar": 19,
+        "endLine": 949,
+        "endChar": 51
+      },
+      "revId": "d0ef42ed9a3542a17e1a489e2fc7bfd18297942a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ab378de5_05307c47",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 6
@@ -71,6 +95,30 @@
       "writtenOn": "2024-05-03T10:57:04Z",
       "side": 1,
       "message": "Looking forward to seeing a better solution here 😊\n\nWould be nice to use the DCHECK\u0027ed `int32_value()` etc accessors, but I see that with `SetLiftoffFrameSlot32` being type-agnostic it\u0027s a bit non-obvious where to draw the line between type-specific and size-specific code. (Follow-up CL is fine.)",
+      "range": {
+        "startLine": 971,
+        "startChar": 46,
+        "endLine": 971,
+        "endChar": 48
+      },
+      "revId": "d0ef42ed9a3542a17e1a489e2fc7bfd18297942a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "533184e2_2080850e",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-03T12:24:36Z",
+      "side": 1,
+      "message": "Yeah, keeping it as a `TODO` for now. I think, we\u0027ll probably end up with a type specific source (i.e. the `TranslatedValue`, probably using a switch case) and a type agnostic target (the liftoff stack slot).",
+      "parentUuid": "ab378de5_05307c47",
       "range": {
         "startLine": 971,
         "startChar": 46,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd157c5_55f55c32",
+        "filename": "src/deoptimizer/frame-description.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-03T12:24:36Z",
+      "side": 1,
+      "message": "Done. I didn\u0027t care about changing the semantics but wanted to switch from the less expressive `DCHECK` to `DCHECK_LT` when copying it into `SetDoubleRegisters`.",
+      "parentUuid": "0ffbba3d_6c7c5a06",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "d0ef42ed9a3542a17e1a489e2fc7bfd18297942a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4529555_c9d7cdcd",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-05-03T10:57:04Z",
       "side": 1,
       "message": "Good point. Should probably use `Float32` instead of `float` as the type of `DeoptimizationLiteral::float_` (and similar for `number_`). (Follow-up is fine.)",
+      "range": {
+        "startLine": 953,
+        "startChar": 25,
+        "endLine": 954,
+        "endChar": 16
+      },
+      "revId": "d0ef42ed9a3542a17e1a489e2fc7bfd18297942a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6595b5_9347dade",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-03T12:24:36Z",
+      "side": 1,
+      "message": "Yes but that seems somewhat pointless right now if the turboshaft `ConstantOp` already uses `float` and `double`. So, iiuc it only makes sense if we never go to `float` or `double`, which is why this is out of scope for now. (Probably less of a quick follow-up and more of a \"we\u0027ll come back to this before shipping follow-up\". 😊)",
+      "parentUuid": "f4529555_c9d7cdcd",
       "range": {
         "startLine": 953,
         "startChar": 25,
