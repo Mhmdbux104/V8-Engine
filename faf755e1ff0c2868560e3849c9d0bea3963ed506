@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "446f2978_e98448f0",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3269,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-03T12:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9818acaf_0a9a7d18",
+      "range": {
+        "startLine": 3267,
+        "startChar": 0,
+        "endLine": 3269,
+        "endChar": 0
+      },
+      "revId": "faf755e1ff0c2868560e3849c9d0bea3963ed506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b7f96b8_3dcf4d12",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65fd25b_5e9b138d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-03T12:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b7f96b8_3dcf4d12",
+      "range": {
+        "startLine": 3282,
+        "startChar": 0,
+        "endLine": 3284,
+        "endChar": 0
+      },
+      "revId": "faf755e1ff0c2868560e3849c9d0bea3963ed506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "094c7be3_b71a22fa",
@@ -101,6 +149,30 @@
       "writtenOn": "2024-05-03T12:04:55Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 3329,
+        "startChar": 0,
+        "endLine": 3331,
+        "endChar": 0
+      },
+      "revId": "faf755e1ff0c2868560e3849c9d0bea3963ed506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b159d273_37ab6388",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3331,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-03T12:32:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "094c7be3_b71a22fa",
       "range": {
         "startLine": 3329,
         "startChar": 0,
