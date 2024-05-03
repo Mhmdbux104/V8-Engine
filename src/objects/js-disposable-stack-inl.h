@@ -43,6 +43,43 @@ inline void JSDisposableStack::Add(Isolate* isolate,
   disposable_stack->set_stack(*array);
 }
 
+// part of
+// https://arai-a.github.io/ecma262-compare/?pr=3000&id=sec-createdisposableresource
+inline MaybeHandle<Object> JSDisposableStack::CheckValueAndMethod(
+    Isolate* isolate, Handle<Object> value) {
+  Handle<Object> method;
+  // i. If V is not an Object, throw a TypeError exception.
+  if (!IsJSReceiver(*value)) {
+    THROW_NEW_ERROR(isolate,
+                    NewTypeError(MessageTemplate::kExpectAnObjectWithUsing),
+                    Object);
+  }
+
+  // ii. Set method to ? GetDisposeMethod(V, hint).
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, method,
+      Object::GetProperty(isolate, value, isolate->factory()->dispose_symbol()),
+      Object);
+
+  // iii. If method is undefined, throw a TypeError exception.
+  if (IsUndefined(*method)) {
+    THROW_NEW_ERROR(isolate,
+                    NewTypeError(MessageTemplate::kCalledOnNullOrUndefined,
+                                 isolate->factory()->dispose_symbol()),
+                    Object);
+  }
+
+  // a. If IsCallable(method) is false, throw a TypeError exception.
+  if (!IsJSFunction(*method)) {
+    THROW_NEW_ERROR(isolate,
+                    NewTypeError(MessageTemplate::kNotCallable,
+                                 isolate->factory()->dispose_symbol()),
+                    Object);
+  }
+
+  return method;
+}
+
 }  // namespace internal
 }  // namespace v8
 
