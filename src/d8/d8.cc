@@ -3842,7 +3842,7 @@ void Shell::OnExit(v8::Isolate* isolate, bool dispose) {
     reinterpret_cast<i::Isolate*>(isolate)->PrepareForSuddenShutdown();
   }
 
-  isolate->Dispose();
+  if (dispose) isolate->Dispose();
 
   // Simulate errors before disposing V8, as that resets flags (via
   // FlagList::ResetAllFlags()), but error simulation reads the random seed.
