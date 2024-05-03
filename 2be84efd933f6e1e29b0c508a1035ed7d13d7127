@@ -16,6 +16,24 @@
       "message": "Hello,\n\nThese 4 test cases fail when sandbox is disabled with `v8_enable_sandbox \u003d false`, tested on x64, ppc64 and s390x:\n```\ncondition-async-wait-timeout.js\nmutex-async-lock-workers-timeout.js\ncondition-async-wait-realm-disposed.js\nmutex-async-lock-realm-disposed.js\n```\n\nShould they be skipped?",
       "revId": "2be84efd933f6e1e29b0c508a1035ed7d13d7127",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f044f18_1bc1a9a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-05-03T15:51:54Z",
+      "side": 1,
+      "message": "Forgot to mention, they fail by causing a segfault and crashing.",
+      "parentUuid": "de8677e6_3a747826",
+      "revId": "2be84efd933f6e1e29b0c508a1035ed7d13d7127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
