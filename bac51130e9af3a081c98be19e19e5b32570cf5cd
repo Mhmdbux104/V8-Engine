@@ -33,6 +33,24 @@
       "message": "You forgot to add `testNonExtend` here.",
       "revId": "bac51130e9af3a081c98be19e19e5b32570cf5cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff198efa_87099954",
+        "filename": "test/mjsunit/clone-ic-regressions.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-03T13:03:46Z",
+      "side": 1,
+      "message": "thanks again...",
+      "parentUuid": "137cc91e_10918173",
+      "revId": "bac51130e9af3a081c98be19e19e5b32570cf5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
