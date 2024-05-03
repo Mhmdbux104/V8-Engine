@@ -104,6 +104,24 @@
       "parentUuid": "07b5acfb_87813b9b",
       "revId": "a21e9b4651ff800f46b09ed768c274e5686bb319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da89a514_311734af",
+        "filename": "tools/wasm/update-wasm-fuzzers.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1560543
+      },
+      "writtenOn": "2024-05-03T18:08:36Z",
+      "side": 1,
+      "message": "Yup, let\u0027s do that then. Skia autoroller bug requires some information (e.g. contact person), could you file a bug to test it up?\n\nhttps://issues.skia.org/issues/new?component\u003d1389291\u0026template\u003d1850622\n\nHere\u0027s information I have:\n```\nRepo URLs for the parent and child repos:\nhttps://chromium.googlesource.com/v8/fuzzer_wasm_corpus/\nhttps://chromium.googlesource.com/chromium/src/\n\nPath to the child repo within the parent (as specified in DEPS): src/testing/libfuzzer/fuzzers/wasm_corpus ([gitiles](https://chromium.googlesource.com/chromium/src/+/500e29e7e3aac7a3a681f7ea95f38aeee1ddcad4/DEPS#1027)\n```\n\nI also updated .sh and mention autoroller",
+      "parentUuid": "f2de79a3_781e4e1e",
+      "revId": "a21e9b4651ff800f46b09ed768c274e5686bb319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
