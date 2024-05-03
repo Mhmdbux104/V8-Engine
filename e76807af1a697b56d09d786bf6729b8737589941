@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98bc5dfa_1fb3c906",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3267,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-03T09:02:08Z",
+      "side": 1,
+      "message": "It looks like you can apply the same approach for `XX_NON_EXTENSIBLE_ELEMENTS_KIND` and use `IsAnyNonextensibleElementsKind(..)` here and below.",
+      "revId": "e76807af1a697b56d09d786bf6729b8737589941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73eca595_15bc2fbd",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3330,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-03T09:02:08Z",
+      "side": 1,
+      "message": "I guess we can still take the fast paths as long as \n1) both elements backings stores are fast (`IsSmiOrObjectElementsKind(..) || IsAnyNonextensibleElementsKind(..)`),\n2) source elements kind fits into target elements kind modulo holey-ness (`!IsHoleyElementsKindForRead(source_ek) || IsHoleyElementsKind(target_ek)`).",
+      "revId": "e76807af1a697b56d09d786bf6729b8737589941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
