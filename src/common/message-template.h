@@ -104,6 +104,7 @@ namespace internal {
   T(DefineDisallowedFixedLayout,                                               \
     "Cannot define property %, object has fixed layout")                       \
   T(DetachedOperation, "Cannot perform % on a detached ArrayBuffer")           \
+  T(DisposeMethodNotCallable, "onDispose method is not callable")              \
   T(DoNotUse, "Do not use %; %")                                               \
   T(DuplicateTemplateProperty, "Object template has duplicate property '%'")   \
   T(ExtendsValueNotConstructor,                                                \

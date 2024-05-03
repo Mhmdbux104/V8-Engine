@@ -93,5 +93,42 @@ BUILTIN(DisposableStackDispose) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+// https://arai-a.github.io/ecma262-compare/?pr=3000&id=sec-disposablestack.prototype.adopt
+BUILTIN(DisposableStackAdopt) {
+  const char* const kMethodName = "DisposableStack.prototype.adopt";
+  HandleScope scope(isolate);
+  Handle<Object> value = args.at(1);
+  Handle<Object> onDispose = args.at(2);
+
+  // 1. Let disposableStack be the this value.
+  // 2. Perform ? RequireInternalSlot(disposableStack, [[DisposableState]]).
+  CHECK_RECEIVER(JSDisposableStack, disposableStack, kMethodName);
+
+  // 3. If disposableStack.[[DisposableState]] is disposed, throw a
+  // ReferenceError exception.
+  if (disposableStack->state() == DisposableStackState::kDisposed) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate,
+        NewReferenceError(MessageTemplate::kDisposableStackIsDisposed));
+  }
+
+  // 4. If IsCallable(onDispose) is false, throw a TypeError exception.
+  if (!IsCallable(*onDispose)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kDisposeMethodNotCallable));
+  }
+
+  // 5. Let closure be a new Abstract Closure with no parameters that captures
+  // value and onDispose and performs the following steps when called:
+  //    a. Return ? Call(onDispose, undefined, « value »).
+  // 6. Let F be CreateBuiltinFunction(closure, 0, "", « »).
+  // 7. Perform ? AddDisposableResource(disposableStack.[[DisposeCapability]],
+  // undefined, sync-dispose, F).
+  JSDisposableStack::Add(isolate, disposableStack, value, onDispose);
+
+  // 8. Return value.
+  return *value;
+}
+
 }  // namespace internal
 }  // namespace v8

@@ -595,6 +595,7 @@ namespace internal {
   CPP(DisposableStackConstructor)                                              \
   CPP(DisposableStackUse)                                                      \
   CPP(DisposableStackDispose)                                                  \
+  CPP(DisposableStackAdopt)                                                    \
                                                                                \
   /* Error */                                                                  \
   CPP(ErrorConstructor)                                                        \

@@ -5804,6 +5804,9 @@ void Genesis::InitializeGlobal_js_explicit_resource_management() {
                         Builtin::kDisposableStackUse, 1, false);
   SimpleInstallFunction(isolate(), disposable_stack_prototype, "dispose",
                         Builtin::kDisposableStackDispose, 0, false);
+  SimpleInstallFunction(isolate(), disposable_stack_prototype, "adopt",
+                        Builtin::kDisposableStackAdopt, 2, false);
+  InstallToStringTag(isolate(), disposable_stack_prototype, "DisposableStack");
 }
 
 void Genesis::InitializeGlobal_js_float16array() {

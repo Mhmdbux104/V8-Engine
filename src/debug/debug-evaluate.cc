@@ -696,6 +696,7 @@ DebugInfo::SideEffectState BuiltinGetSideEffectState(Builtin id) {
     case Builtin::kDisposableStackConstructor:
     case Builtin::kDisposableStackUse:
     case Builtin::kDisposableStackDispose:
+    case Builtin::kDisposableStackAdopt:
     // Map builtins.
     case Builtin::kMapConstructor:
     case Builtin::kMapGroupBy:
