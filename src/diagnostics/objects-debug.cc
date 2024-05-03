@@ -2658,9 +2658,16 @@ static bool CheckOneBackPointer(Tagged<Map> current_map, Tagged<Map> target) {
 }
 
 bool TransitionsAccessor::IsConsistentWithBackPointers() {
+  ReadOnlyRoots roots(isolate_);
   int num_transitions = NumberOfTransitions();
   for (int i = 0; i < num_transitions; i++) {
     Tagged<Map> target = GetTarget(i);
+    DCHECK_IMPLIES(
+        TransitionsAccessor::IsSpecialSidestepMarkerTarget(roots, target),
+        TransitionsAccessor::IsSpecialSidestepTransition(roots, GetKey(i)));
+    if (TransitionsAccessor::IsSpecialSidestepTransition(roots, GetKey(i))) {
+      continue;
+    }
     // Ensure maps belong to the same NativeContext (i.e. have the same
     // meta map).
     DCHECK_EQ(map_->map(), target->map());

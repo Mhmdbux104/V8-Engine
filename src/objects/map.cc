@@ -584,9 +584,15 @@ Map::FieldCounts Map::GetFieldCounts() const {
 
 void Map::DeprecateTransitionTree(Isolate* isolate) {
   if (is_deprecated()) return;
+  ReadOnlyRoots roots(isolate);
+  if (TransitionsAccessor::IsSpecialSidestepMarkerTarget(roots, *this)) return;
   TransitionsAccessor transitions(isolate, *this);
   int num_transitions = transitions.NumberOfTransitions();
   for (int i = 0; i < num_transitions; ++i) {
+    if (TransitionsAccessor::IsSpecialSidestepTransition(
+            roots, transitions.GetKey(i))) {
+      continue;
+    }
     transitions.GetTarget(i)->DeprecateTransitionTree(isolate);
   }
   DCHECK(!IsFunctionTemplateInfo(constructor_or_back_pointer()));

@@ -71,6 +71,11 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
   // Returns true for non-property transitions like elements kind, or
   // or frozen/sealed transitions.
   static bool IsSpecialTransition(ReadOnlyRoots roots, Tagged<Name> name);
+  // Additional dependencies crossing between branches of the transition tree.
+  static bool IsSpecialSidestepTransition(ReadOnlyRoots roots,
+                                          Tagged<Name> name);
+  static bool IsSpecialSidestepMarkerTarget(ReadOnlyRoots roots,
+                                            Tagged<Map> map);
 
   MaybeHandle<Map> FindTransitionToField(Handle<String> name);
 
