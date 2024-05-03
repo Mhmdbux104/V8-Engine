@@ -3614,6 +3614,8 @@ void TransitionsAccessor::PrintOneTransition(std::ostream& os, Tagged<Name> key,
   } else if (key == roots.elements_transition_symbol()) {
     os << "(transition to " << ElementsKindToString(target->elements_kind())
        << ")";
+  } else if (key == roots.object_clone_transition_symbol()) {
+    os << "(clone ic dependency transition)";
   } else if (key == roots.strict_function_transition_symbol()) {
     os << " (transition to strict function)";
   } else {
@@ -3687,6 +3689,8 @@ void TransitionsAccessor::PrintTransitionTree(
       os << "to frozen";
     } else if (key == roots.elements_transition_symbol()) {
       os << "to " << ElementsKindToString(target->elements_kind());
+    } else if (key == roots.object_clone_transition_symbol()) {
+      os << "clone ic dependency";
     } else if (key == roots.strict_function_transition_symbol()) {
       os << "to strict function";
     } else {
