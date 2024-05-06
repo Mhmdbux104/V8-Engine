@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "cfbe9faf2d30a55e87ec7423d4544d511aa9f247",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c75019_403b444a",
+        "filename": "BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 2677,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-06T06:13:11Z",
+      "side": 1,
+      "message": "Are you sure this is correct? I do remember we changed that explicitly to not include on Android. Maybe this has changed...",
+      "range": {
+        "startLine": 2677,
+        "startChar": 6,
+        "endLine": 2677,
+        "endChar": 39
+      },
+      "revId": "cfbe9faf2d30a55e87ec7423d4544d511aa9f247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
