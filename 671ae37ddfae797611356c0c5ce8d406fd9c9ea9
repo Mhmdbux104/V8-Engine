@@ -16,6 +16,23 @@
       "message": "@evih@chromium.org: PTAL 😊",
       "revId": "671ae37ddfae797611356c0c5ce8d406fd9c9ea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de1785d_1a3c9b7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-06T13:46:52Z",
+      "side": 1,
+      "message": "Just to doublecheck if I understand correctly: we would expect the closure and the context on the stack, but we only use them for JS and not Wasm. Therefore, we can just replace them with a dummy value. Putting the address of the context/closure would require some unnecessary memory reads. Is this correct?\n\nIf yes, then lgtm (though maybe I would make the comments more consistent and say for the closure \"Add closure for JS. ...\")",
+      "revId": "671ae37ddfae797611356c0c5ce8d406fd9c9ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
