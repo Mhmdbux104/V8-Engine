@@ -56,6 +56,30 @@
       },
       "revId": "58f0324c898cd3229f44bbc5547c3dbb68f34cb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc0057c_ef8a2ea1",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2813,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-06T12:45:20Z",
+      "side": 1,
+      "message": "The idea is to add the same optimization to TF so adding a DCHECK is probably not helpful :)\n\nAdded a comment.",
+      "parentUuid": "18c25d0c_350cd45e",
+      "range": {
+        "startLine": 2809,
+        "startChar": 0,
+        "endLine": 2813,
+        "endChar": 56
+      },
+      "revId": "58f0324c898cd3229f44bbc5547c3dbb68f34cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
