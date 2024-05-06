@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecbe4442_957e56c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-06T15:42:32Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "fec7f59121f315bd9d1afb1bc2da36385e4a5883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce602833_01c056bd",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-06T15:42:32Z",
+      "side": 1,
+      "message": "The flag name remains `--wasm-lazy-validation`, this just sets the default value to `false` and adds an implication to `--experimental`.",
+      "range": {
+        "startLine": 1652,
+        "startChar": 0,
+        "endLine": 1652,
+        "endChar": 27
+      },
+      "revId": "fec7f59121f315bd9d1afb1bc2da36385e4a5883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "381e2009_6230a72b",
+        "filename": "src/wasm/constant-expression-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-06T15:42:32Z",
+      "side": 1,
+      "message": "Tiny drive-by cleanup: `end_offset \u003d\u003d offset + length`",
+      "range": {
+        "startLine": 183,
+        "startChar": 46,
+        "endLine": 183,
+        "endChar": 56
+      },
+      "revId": "fec7f59121f315bd9d1afb1bc2da36385e4a5883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
