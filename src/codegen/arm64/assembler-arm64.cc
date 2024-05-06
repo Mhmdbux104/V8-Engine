@@ -3162,7 +3162,7 @@ void Assembler::NEONFP2RegMisc(const VRegister& vd, const VRegister& vn,
   } else if (vd.Is4H() || vd.Is8H()) {
     op |= NEON_sz | NEON2RegMiscHPFixed;
   } else {
-    DCHECK(vd.Is2S() || vd.Is2D() || vd.Is4S());
+    DCHECK(vd.Is2S() || vd.Is2D() || vd.Is4S() || vd.Is4H() || vd.Is8H());
   }
 
   Emit(FPFormat(vd) | op | Rn(vn) | Rd(vd));

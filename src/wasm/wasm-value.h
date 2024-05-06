@@ -18,12 +18,13 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
-#define FOREACH_SIMD_TYPE(V)  \
-  V(double, float2, f64x2, 2) \
-  V(float, float4, f32x4, 4)  \
-  V(int64_t, int2, i64x2, 2)  \
-  V(int32_t, int4, i32x4, 4)  \
-  V(int16_t, int8, i16x8, 8)  \
+#define FOREACH_SIMD_TYPE(V)    \
+  V(double, float2, f64x2, 2)   \
+  V(float, float4, f32x4, 4)    \
+  V(_Float16, float8, f16x8, 4) \
+  V(int64_t, int2, i64x2, 2)    \
+  V(int32_t, int4, i32x4, 4)    \
+  V(int16_t, int8, i16x8, 8)    \
   V(int8_t, int16, i8x16, 16)
 
 #define DEFINE_SIMD_TYPE(cType, sType, name, kSize) \
@@ -85,6 +86,7 @@ FOREACH_SIMD_TYPE(DECLARE_CAST)
   V(u32, kWasmI32, uint32_t)              \
   V(i64, kWasmI64, int64_t)               \
   V(u64, kWasmI64, uint64_t)              \
+  V(f16, kWasmF16, _Float16)              \
   V(f32, kWasmF32, float)                 \
   V(f32_boxed, kWasmF32, Float32)         \
   V(f64, kWasmF64, double)                \
@@ -190,6 +192,8 @@ class WasmValue {
         return std::to_string(to_i32());
       case kI64:
         return std::to_string(to_i64());
+      case kF16:
+        return std::to_string(static_cast<float>(to_f16()));
       case kF32:
         return std::to_string(to_f32());
       case kF64:

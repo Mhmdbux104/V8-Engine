@@ -119,6 +119,10 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {
   if (cpu.has_intel_jcc_erratum() && v8_flags.intel_jcc_erratum_mitigation)
     SetSupported(INTEL_JCC_ERRATUM_MITIGATION);
 
+  if (cpu.has_f16c()) {
+    SetSupported(F16C);
+  }
+
   // Ensure that supported cpu features make sense. E.g. it is wrong to support
   // AVX but not SSE4_2, if we have --enable-avx and --no-enable-sse4-2, the
   // code above would set AVX to supported, and SSE4_2 to unsupported, then the
@@ -3939,6 +3943,9 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void Assembler::vinstr(
     LeadingOpcode m, VexW w, CpuFeature feature);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void Assembler::vinstr(
     uint8_t op, YMMRegister dst, XMMRegister src1, YMMRegister src2,
+    SIMDPrefix pp, LeadingOpcode m, VexW w, CpuFeature feature);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void Assembler::vinstr(
+    uint8_t op, XMMRegister dst, YMMRegister src1, YMMRegister src2,
     SIMDPrefix pp, LeadingOpcode m, VexW w, CpuFeature feature);
 
 void Assembler::vps(uint8_t op, XMMRegister dst, XMMRegister src1,
