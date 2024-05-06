@@ -94,6 +94,30 @@
       },
       "revId": "d88eabf7ab9d602d039a9579e3e7bdfde60cd9d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a62ffe8_84a028e0",
+        "filename": "test/cctest/compiler/test-baseline-batch-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-05-06T15:01:27Z",
+      "side": 1,
+      "message": "I think the only meaningful test would be E2E _enough_ that it would actually trigger the OOM during background compilation. It seems like if the signature of ToBytecodeOffsetTable produces a MaybeHandle, that means as much as a test that checks it produces an empty MaybeHandle on OOM. Shouldn\u0027t it be assumed that it produces a nil optional in the event of OOM?\n\nBut I can add it either way if it matters.",
+      "parentUuid": "1dc77ff3_498c8132",
+      "range": {
+        "startLine": 94,
+        "startChar": 19,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "d88eabf7ab9d602d039a9579e3e7bdfde60cd9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
