@@ -186,6 +186,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eab09d41_676c4989",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2024-05-06T08:00:17Z",
+      "side": 1,
+      "message": "The constructor is indeed very likely side-effect free.\n\nWe classify bytecode and builtins into three categories: side-effect-ful, side-effect-free, and requires-runtime-check. For the last category, we keep track of objects allocated within the side-effect-free scope. These objects are considered temporary and can be modified with no side effect, as they are not reachable after leaving the side-effect-free scope. When a builtin belongs to the requires-runtime-check category, we check whether the receiver is such a temporary object.\n\nOn the case of `use`/`dispose`, it seems that they operate on `DisposableStack` rather than the receiver. If `DisposableStack` has the same lifetime as the receiver, we would be fine with just checking the receiver. Otherwise, we could either add a special case for `DisposableStack` in the runtime check [0] or we simply be conservative and consider the two to be side-effect-ful.\n\nIn any case though, calling out to user code should be fine, since we check that user code prior to the call, if you are using one of the regular call builtins to call into JS.\n\nIn any case however, I would appreciate adding test cases. See [1].\n\n[0] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/debug/debug.cc;l\u003d3202;drc\u003d6d5b8a58bbad4174871fb25c4f0fab5fb44771e1\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/test/debugger/debug/side-effect/debug-evaluate-no-side-effect-builtins.js",
+      "parentUuid": "85a387de_1b803f57",
+      "revId": "fa79cc44b431ad8abbc2c7c73e882f54ddc391ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a45e34b6_5af87d8b",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 9
