@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e74d7f9_8f9b70ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-06T16:40:33Z",
+      "side": 1,
+      "message": "Dominik tried this last time in https://chromium-review.googlesource.com/c/v8/v8/+/4106751 but was reverted because it broke Unity benchmark. I ran this CL locally against v8-perf and couldn\u0027t see what\u0027s wrong, WDYT about landing again and see if it breaks anything?\n\nSee bug for more info. I don\u0027t want to add more complexity to unbreak tests because of shutdown asserts that shouldn\u0027t be running anyway.",
+      "revId": "18586b70cc0c2e15f7253ac588a2989f251f2501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
