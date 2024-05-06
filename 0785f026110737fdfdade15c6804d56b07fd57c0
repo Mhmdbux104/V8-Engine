@@ -16,6 +16,23 @@
       "message": "+syg for a quick local review",
       "revId": "0785f026110737fdfdade15c6804d56b07fd57c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b834f86c_0444feca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-06T17:59:10Z",
+      "side": 1,
+      "message": "yes",
+      "revId": "0785f026110737fdfdade15c6804d56b07fd57c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
