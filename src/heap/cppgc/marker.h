@@ -72,6 +72,12 @@ class V8_EXPORT_PRIVATE MarkerBase {
   // - Updates the MarkingConfig if the stack state has changed;
   void EnterAtomicPause(StackState);
 
+  // This method is used to re-enable concurrent marking when the isolate is
+  // moved into the foreground. This method expects that concurrent marking was
+  // not started initially because the isolate was in the background but is
+  // still generally supported.
+  void ReEnableConcurrentMarking();
+
   // Makes marking progress.  A `marked_bytes_limit` of 0 means that the limit
   // is determined by the internal marking scheduler.
   //

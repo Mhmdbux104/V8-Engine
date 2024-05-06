@@ -149,6 +149,7 @@ class V8_EXPORT_PRIVATE CppHeap final
   void FinishMarkingAndStartSweeping();
   void EnterFinalPause(cppgc::EmbedderStackState stack_state);
   bool FinishConcurrentMarkingIfNeeded();
+  void ReEnableConcurrentMarking();
   void WriteBarrier(Tagged<JSObject>);
   void WriteBarrier(void*);
 
