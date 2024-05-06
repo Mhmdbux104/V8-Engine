@@ -39,6 +39,30 @@
       },
       "revId": "cfbe9faf2d30a55e87ec7423d4544d511aa9f247",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d488be19_1d32c260",
+        "filename": "BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 2677,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-06T07:48:58Z",
+      "side": 1,
+      "message": "This rule is only about adding the files to the build, not about using the code. I mean, on Android, these files must be ignored anyways with `#ifdef`s, otherwise Android would not compile.",
+      "parentUuid": "a3c75019_403b444a",
+      "range": {
+        "startLine": 2677,
+        "startChar": 6,
+        "endLine": 2677,
+        "endChar": 39
+      },
+      "revId": "cfbe9faf2d30a55e87ec7423d4544d511aa9f247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
