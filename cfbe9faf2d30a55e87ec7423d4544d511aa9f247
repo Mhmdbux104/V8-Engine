@@ -63,6 +63,30 @@
       },
       "revId": "cfbe9faf2d30a55e87ec7423d4544d511aa9f247",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e101e1aa_788a0849",
+        "filename": "BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 2677,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-06T08:49:58Z",
+      "side": 1,
+      "message": "Fair enough.",
+      "parentUuid": "d488be19_1d32c260",
+      "range": {
+        "startLine": 2677,
+        "startChar": 6,
+        "endLine": 2677,
+        "endChar": 39
+      },
+      "revId": "cfbe9faf2d30a55e87ec7423d4544d511aa9f247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
