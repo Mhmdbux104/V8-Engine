@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b8f9c7c_b3af6843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-06T08:22:20Z",
+      "side": 1,
+      "message": "`src/deoptimizer/` LGTM",
+      "revId": "1114231c1aaf0bc033e1f6f5f910d62be670ae30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
