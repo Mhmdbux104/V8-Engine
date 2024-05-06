@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f40c78a6_51d97725",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-06T13:32:15Z",
+      "side": 1,
+      "message": "PTAL, not sure whether I found the right spots in cppgc.",
+      "revId": "707b4b1148a74d1140ecead92360dff198207d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "968a3ed9_a724cc0f",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-06T13:32:15Z",
+      "side": 1,
+      "message": "We can turn the CHECKs here to DCHECKs if you want.",
+      "revId": "707b4b1148a74d1140ecead92360dff198207d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
