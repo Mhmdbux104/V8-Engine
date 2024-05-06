@@ -122,6 +122,24 @@
       "parentUuid": "f2de79a3_781e4e1e",
       "revId": "a21e9b4651ff800f46b09ed768c274e5686bb319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09c1771_aa070c51",
+        "filename": "tools/wasm/update-wasm-fuzzers.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-06T09:47:56Z",
+      "side": 1,
+      "message": "Done, see https://g-issues.skia.org/issues/338922108.",
+      "parentUuid": "da89a514_311734af",
+      "revId": "a21e9b4651ff800f46b09ed768c274e5686bb319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
