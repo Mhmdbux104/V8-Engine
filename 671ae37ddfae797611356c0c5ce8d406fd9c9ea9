@@ -33,6 +33,24 @@
       "message": "Just to doublecheck if I understand correctly: we would expect the closure and the context on the stack, but we only use them for JS and not Wasm. Therefore, we can just replace them with a dummy value. Putting the address of the context/closure would require some unnecessary memory reads. Is this correct?\n\nIf yes, then lgtm (though maybe I would make the comments more consistent and say for the closure \"Add closure for JS. ...\")",
       "revId": "671ae37ddfae797611356c0c5ce8d406fd9c9ea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e361dc29_c641a904",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-06T13:53:24Z",
+      "side": 1,
+      "message": "Not exactly. This `builder` object builds a `FrameState` object. This is a compiler-internal object that is used by the code generator to emit deopt data.\nThis `FrameState` object has these weird expectations that the first input is the JS closure and the first input after the parameters is the context.\n\nThese things don\u0027t exist in a wasm function, so we don\u0027t have a valid input here.\nHowever, the instruction selector (I\u0027ll update the comment) will anyways iterate over the `FrameState` inputs and then skip those parameters without even looking at the value: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/instruction-selector.cc;l\u003d1128\n\nIdeally this would be changed, Darius ran into similar issues when building the TS graph builder from Maglev... (see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/maglev-graph-building-phase.cc;l\u003d2224)",
+      "parentUuid": "0de1785d_1a3c9b7c",
+      "revId": "671ae37ddfae797611356c0c5ce8d406fd9c9ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
