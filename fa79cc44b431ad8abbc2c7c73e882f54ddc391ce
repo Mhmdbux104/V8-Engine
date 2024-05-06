@@ -168,6 +168,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85a387de_1b803f57",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-05-06T06:25:14Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure either so I\u0027m gonna add @yangguo@chromium.org to confirm.\n\nThe constructor is most-likely side-effect free. `use`/`dispose` however are not, since they modify the underlying `DisposableStack` instance. Now, that instance might be temporary and not be available outside a single debug-evaluate. So I\u0027d say `use` and `dispose` should be marked as `RequiresRuntimeCheck` (similar to Array.push/pop).\n\nThe fact that `dispose` calls out eventually to user JS has no bearing. We\u0027d check that code itself for side-effects.\n\nBut again, Yang can confirm 😊",
+      "parentUuid": "5ba83329_56b04220",
+      "revId": "fa79cc44b431ad8abbc2c7c73e882f54ddc391ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a45e34b6_5af87d8b",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 9
