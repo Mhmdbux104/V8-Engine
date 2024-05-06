@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5217e4b5_4993de03",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-06T07:42:50Z",
+      "side": 1,
+      "message": "There is some inconsistency in those offset constants. Some  are already negative (like `kFrameTypeOffset`), so we add them to the base offset. Some others are the amount of bytes but they are positive, so we have to subtract them (like the `kInstanceDataOffset`. I don\u0027t think it\u0027s a huge issue as these static stack slots are quite important (so messing it up will very quickly lead to failures) but it\u0027s certainly confusing.",
+      "range": {
+        "startLine": 1007,
+        "startChar": 20,
+        "endLine": 1007,
+        "endChar": 21
+      },
+      "revId": "cb978c6e221e2587d5a6790d152f87cf78681729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
