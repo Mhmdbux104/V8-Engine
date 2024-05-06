@@ -22,6 +22,30 @@
       },
       "revId": "cb978c6e221e2587d5a6790d152f87cf78681729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92310a07_3807c751",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-06T14:24:01Z",
+      "side": 1,
+      "message": "Ack. Would be nice to unify that, but it\u0027s not clear how, and it\u0027s a large and grungy project for little tangible benefit.\n\nSpecifically: the current way of adding `int`s to `Address`es is a significant source of mixed-signedness arithmetic, which would be nice to avoid, so that\u0027d be a reason to make all offsets positive values stored in unsigned C++ types. OTOH, for addressing both caller and callee slots relative to a frame pointer, it\u0027s convenient to have a signed offsets.",
+      "parentUuid": "5217e4b5_4993de03",
+      "range": {
+        "startLine": 1007,
+        "startChar": 20,
+        "endLine": 1007,
+        "endChar": 21
+      },
+      "revId": "cb978c6e221e2587d5a6790d152f87cf78681729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
