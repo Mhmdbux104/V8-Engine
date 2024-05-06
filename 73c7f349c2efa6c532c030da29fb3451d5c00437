@@ -16,6 +16,23 @@
       "message": "argh, code owners...",
       "revId": "73c7f349c2efa6c532c030da29fb3451d5c00437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c8e2ad_6e3f8fd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-06T09:20:49Z",
+      "side": 1,
+      "message": "Reverted as a separate CL (didn\u0027t see the owners override somehow on this CL, but I think I just wasn\u0027t signed in gerrit somehow). Sorry for the noise",
+      "revId": "73c7f349c2efa6c532c030da29fb3451d5c00437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
