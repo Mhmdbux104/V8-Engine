@@ -33,6 +33,23 @@
       "message": "lgtm",
       "revId": "59a7330665f0adb1d5876dbe8abf614fcc1fc40a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be17a80_22c7848e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2024-05-06T08:52:22Z",
+      "side": 1,
+      "message": "Thanks Igor for looking at this change!",
+      "revId": "59a7330665f0adb1d5876dbe8abf614fcc1fc40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
