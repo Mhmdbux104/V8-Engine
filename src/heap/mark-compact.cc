@@ -354,7 +354,7 @@ bool MarkCompactCollector::StartCompaction(StartCompactionMode mode) {
 void MarkCompactCollector::StartMarking() {
   // The state for background thread is saved here and maintained for the whole
   // GC cycle. Both CppHeap and regular V8 heap will refer to this flag.
-  use_background_threads_in_cycle_ = heap_->ShouldUseBackgroundThreads();
+  use_background_threads_in_cycle_ = false;
 
   if (v8_flags.sticky_mark_bits) {
     heap()->Unmark();
@@ -418,6 +418,10 @@ void MarkCompactCollector::MaybeEnableBackgroundThreadsInCycle() {
     if (use_background_threads_in_cycle_) {
       heap_->concurrent_marking()->RescheduleJobIfNeeded(
           GarbageCollector::MARK_COMPACTOR);
+
+      if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap_)) {
+        cpp_heap->ReEnableConcurrentMarking();
+      }
     }
   }
 }
