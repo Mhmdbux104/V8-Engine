@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c16a558_57183997",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-06T15:43:39Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ll postpone it, as mentioned offline, it fails. I got it working locally but would like to extend the test case for more types which will take a bit more time. Maybe I\u0027ll put it past my Simd128 change to also include that type in the test case.",
+      "parentUuid": "158c8b7a_3024d192",
+      "revId": "337ac6c4b9ab58df68f942a1d2fb83fb25f7b200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0181c1a7_1a96fe0a",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-05-06T14:24:01Z",
       "side": 1,
       "message": "For consistency with related computations below: `kSystemPointerSize`.\n\n(Side note, at first glance this looks like a place where you\u0027ll have fun with S128, but on second thought it probably isn\u0027t, because for parameter passing purposes we\u0027d convert those to multiples of `kSystemPointerSize`d frame slots anyway, right?)",
+      "range": {
+        "startLine": 596,
+        "startChar": 50,
+        "endLine": 596,
+        "endChar": 66
+      },
+      "revId": "337ac6c4b9ab58df68f942a1d2fb83fb25f7b200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b016970_e48408e6",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-06T15:43:39Z",
+      "side": 1,
+      "message": "Yes, `S128` will be multiple slots. I\u0027ll rename the variable to `parameter_slots` to prevent confusions there.",
+      "parentUuid": "0181c1a7_1a96fe0a",
       "range": {
         "startLine": 596,
         "startChar": 50,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d28fb7a1_73a647a9",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-06T15:43:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "071ba594_64cdd6e1",
+      "range": {
+        "startLine": 928,
+        "startChar": 22,
+        "endLine": 928,
+        "endChar": 28
+      },
+      "revId": "337ac6c4b9ab58df68f942a1d2fb83fb25f7b200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47fdeb7b_1e30469f",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad0b5650_647fdc9f",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-06T15:43:39Z",
+      "side": 1,
+      "message": "No, after this CL I don\u0027t think so any more, the frame pointer for the \"output\" frame is the same as the frame pointer of the \"input\" frame. Removed the `TODO`. 😊",
+      "parentUuid": "47fdeb7b_1e30469f",
+      "range": {
+        "startLine": 1046,
+        "startChar": 4,
+        "endLine": 1047,
+        "endChar": 13
+      },
+      "revId": "337ac6c4b9ab58df68f942a1d2fb83fb25f7b200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e9b701a_1409d256",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-05-06T14:24:01Z",
       "side": 1,
       "message": "nit: please be consistent with line 56, i.e. either use `push(kExprLocalGet, i, binop)` here, or `push(...[kExprLocalGet, i])` there. (Both options work just fine, without `...[ ]` it\u0027s ever so slightly more efficient, even more efficient (I think) would be `result \u003d result.concat([ … ])`, but that probably only matters when pushing much more than three values.)",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 48
+      },
+      "revId": "337ac6c4b9ab58df68f942a1d2fb83fb25f7b200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeedc028_e618e4c0",
+        "filename": "test/mjsunit/wasm/deopt/deopt-many-params.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-06T15:43:39Z",
+      "side": 1,
+      "message": "Yeah, not sure why I did this extra packing + unpacking. Probably a refactoring left-over.",
+      "parentUuid": "3e9b701a_1409d256",
       "range": {
         "startLine": 48,
         "startChar": 6,
