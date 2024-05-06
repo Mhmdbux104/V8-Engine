@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "58f0324c898cd3229f44bbc5547c3dbb68f34cb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f354c1_3fc70985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-06T11:08:03Z",
+      "side": 1,
+      "message": "Nice! LGTM % nits",
+      "revId": "58f0324c898cd3229f44bbc5547c3dbb68f34cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c25d0c_350cd45e",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2813,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-06T11:08:03Z",
+      "side": 1,
+      "message": "Nit: I think we should add a comment here, something along the lines: deoptimize maglev function if the exception handler does not exist due to been a first throw in a lazy deopt point... or something.\nNit: We can also add a DCHECK that the function is maglevved (or frame is a MaglevFrame) before the DeoptimizeFunction call.",
+      "range": {
+        "startLine": 2809,
+        "startChar": 0,
+        "endLine": 2813,
+        "endChar": 56
+      },
+      "revId": "58f0324c898cd3229f44bbc5547c3dbb68f34cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
