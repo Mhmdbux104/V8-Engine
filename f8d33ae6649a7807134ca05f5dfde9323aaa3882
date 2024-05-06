@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f2628f_a40a49df",
+        "filename": "src/compiler/pipeline-data-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-06T13:46:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f4d859b6_fe64d44c",
+      "range": {
+        "startLine": 263,
+        "startChar": 6,
+        "endLine": 268,
+        "endChar": 0
+      },
+      "revId": "f8d33ae6649a7807134ca05f5dfde9323aaa3882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a4dbad6_db8df496",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "Maybe we don\u0027t. I tried to be close to the original implementation where this is reset by the scope, but I\u0027ll check if we can just skip this.",
       "parentUuid": "8a4dbad6_db8df496",
+      "revId": "f8d33ae6649a7807134ca05f5dfde9323aaa3882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd8ea6b_6a8ed189",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-06T13:46:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "29bc4a63_f684e4ff",
       "revId": "f8d33ae6649a7807134ca05f5dfde9323aaa3882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +162,30 @@
       "side": 1,
       "message": "Good point. This is missing in the following branch. Fixed.",
       "parentUuid": "a7e646b4_7fe59251",
+      "range": {
+        "startLine": 2841,
+        "startChar": 2,
+        "endLine": 2841,
+        "endChar": 5
+      },
+      "revId": "f8d33ae6649a7807134ca05f5dfde9323aaa3882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ecdd679_1ad8ea14",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2841,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-06T13:46:32Z",
+      "side": 1,
+      "message": "I think this should also make the `USE` line superfluous.",
+      "parentUuid": "e5d23789_dcc067e5",
       "range": {
         "startLine": 2841,
         "startChar": 2,
