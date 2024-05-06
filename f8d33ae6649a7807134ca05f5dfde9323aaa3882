@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4d859b6_fe64d44c",
+        "filename": "src/compiler/pipeline-data-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-06T12:13:41Z",
+      "side": 1,
+      "message": "Yes it is. This is the first CL in a longer sequence of pipeline refactorings. Turboshaft\u0027s pipeline data will eventually be completely independent of the old obsolete stuff and one of the next CLs will change this, but for now I need to keep this to compile.",
+      "parentUuid": "f14088c7_f4a31608",
+      "range": {
+        "startLine": 263,
+        "startChar": 6,
+        "endLine": 268,
+        "endChar": 0
+      },
+      "revId": "f8d33ae6649a7807134ca05f5dfde9323aaa3882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a4dbad6_db8df496",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 3
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29bc4a63_f684e4ff",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-06T12:13:41Z",
+      "side": 1,
+      "message": "Maybe we don\u0027t. I tried to be close to the original implementation where this is reset by the scope, but I\u0027ll check if we can just skip this.",
+      "parentUuid": "8a4dbad6_db8df496",
+      "revId": "f8d33ae6649a7807134ca05f5dfde9323aaa3882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7e646b4_7fe59251",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 3
@@ -54,6 +96,30 @@
       "writtenOn": "2024-05-06T10:21:12Z",
       "side": 1,
       "message": "Who sets this though it though, so how can thise be non-null in 2857?",
+      "range": {
+        "startLine": 2841,
+        "startChar": 2,
+        "endLine": 2841,
+        "endChar": 5
+      },
+      "revId": "f8d33ae6649a7807134ca05f5dfde9323aaa3882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d23789_dcc067e5",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2841,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-06T12:13:41Z",
+      "side": 1,
+      "message": "Good point. This is missing in the following branch. Fixed.",
+      "parentUuid": "a7e646b4_7fe59251",
       "range": {
         "startLine": 2841,
         "startChar": 2,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c57b5b7_3c1d51a1",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3089,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-06T12:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8cfe73a_0df77b0b",
+      "range": {
+        "startLine": 3089,
+        "startChar": 0,
+        "endLine": 3089,
+        "endChar": 39
+      },
+      "revId": "f8d33ae6649a7807134ca05f5dfde9323aaa3882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70935353_689e08a4",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-05-06T10:21:12Z",
       "side": 1,
       "message": "This is a C++20 feature, so I don\u0027t think you can use it until node.js migrates to C++20...",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 7
+      },
+      "revId": "f8d33ae6649a7807134ca05f5dfde9323aaa3882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "418d9e7b_515927e8",
+        "filename": "src/compiler/turboshaft/phase.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-06T12:13:41Z",
+      "side": 1,
+      "message": "Yes. I am disabling this for non-C++20 targets, I just wanted to see how many bots actually fail on this.",
+      "parentUuid": "70935353_689e08a4",
       "range": {
         "startLine": 49,
         "startChar": 0,
