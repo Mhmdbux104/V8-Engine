@@ -805,6 +805,33 @@ void WasmRevecAnalyzer::ProcessBlock(const Block& block) {
         }
       }
     }
+
+    // reducer
+    std::unordered_set<Simd128BinopOp::Kind> supported_reduce_seed_kind(
+        {Simd128BinopOp::Kind::kI64x2Add, Simd128BinopOp::Kind::kI32x4Add,
+         Simd128BinopOp::Kind::kI8x16Add, Simd128BinopOp::Kind::kI16x8AddSatS,
+         Simd128BinopOp::Kind::kI16x8AddSatU,
+         Simd128BinopOp::Kind::kI8x16AddSatS,
+         Simd128BinopOp::Kind::kI8x16AddSatU,
+         Simd128BinopOp::Kind::kI16x8SConvertI32x4,
+         Simd128BinopOp::Kind::kI16x8UConvertI32x4,
+         Simd128BinopOp::Kind::kI8x16SConvertI16x8,
+         Simd128BinopOp::Kind::kI8x16UConvertI16x8});
+
+    if (op.Is<Simd128BinopOp>() &&
+        supported_reduce_seed_kind.find(op.TryCast<Simd128BinopOp>()->kind) !=
+            supported_reduce_seed_kind.end()) {
+      OpIndex input0_index = op.input(0);
+      OpIndex input1_index = op.input(1);
+      const Operation& input0_op = graph_.Get(input0_index);
+      const Operation& input1_op = graph_.Get(input1_index);
+
+      if (input0_index != input1_index &&
+          input0_op.opcode == input1_op.opcode &&
+          IsSameOpAndKind(input0_op, input1_op)) {
+        reduce_seeds_.push_back({input0_index, input1_index});
+      }
+    }
   }
 
   if (simd128_stores.size() >= 2) {
@@ -837,7 +864,7 @@ void WasmRevecAnalyzer::Run() {
     ProcessBlock(block);
   }
 
-  if (store_seeds_.empty()) {
+  if (store_seeds_.empty() && reduce_seeds_.empty()) {
     TRACE("Empty seed\n");
     return;
   }
@@ -850,6 +877,14 @@ void WasmRevecAnalyzer::Run() {
       Print(*pair.first);
       PrintF("#%u ", graph_.Index(*pair.second).id());
       Print(*pair.second);
+      PrintF("}\n");
+    }
+
+    PrintF("reduce seeds:\n");
+    for (auto pair : reduce_seeds_) {
+      PrintF("{ ");
+      PrintF("#%u, ", pair.first.id());
+      PrintF("#%u ", pair.second.id());
       PrintF("}\n");
     }
   }
@@ -866,6 +901,23 @@ void WasmRevecAnalyzer::Run() {
     }
 
     slp_tree_->Print("After build tree");
+
+    if (CanMergeSLPTrees()) {
+      revectorizable_node_.merge(slp_tree_->GetNodeMapping());
+    }
+  }
+
+  TRACE("reduce\n");
+  for (auto pair : reduce_seeds_) {
+    NodeGroup roots(pair.first, pair.second);
+    slp_tree_->DeleteTree();
+    PackNode* root = slp_tree_->BuildTree(roots);
+    if (!root) {
+      TRACE("Build tree failed!\n\n");
+      continue;
+    }
+
+    slp_tree_->Print("After build tree from reduce seeds");
 
     if (CanMergeSLPTrees()) {
       revectorizable_node_.merge(slp_tree_->GetNodeMapping());
