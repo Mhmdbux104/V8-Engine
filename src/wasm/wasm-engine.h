@@ -69,6 +69,18 @@ class V8_EXPORT_PRIVATE InstantiationResultResolver {
 class NativeModuleCache {
  public:
   struct Key {
+    Key(size_t prefix_hash, const CompileTimeImports& compile_imports,
+        const base::Vector<const uint8_t>& bytes)
+        : prefix_hash(prefix_hash),
+          // TODO(jkummerow): Creating this copy even for lookups is
+          // inefficient. We could rely on the fact that keys used for
+          // creating map entries can always deduplicate their imports
+          // module name against an occurrence in the wire bytes; however
+          // that would make comparisons against keys used for lookups more
+          // complicated.
+          compile_imports(compile_imports),
+          bytes(bytes) {}
+
     // Store the prefix hash as part of the key for faster lookup, and to
     // quickly check existing prefixes for streaming compilation.
     size_t prefix_hash;
@@ -76,8 +88,8 @@ class NativeModuleCache {
     base::Vector<const uint8_t> bytes;
 
     bool operator==(const Key& other) const {
-      bool eq =
-          bytes == other.bytes && compile_imports == other.compile_imports;
+      bool eq = bytes == other.bytes &&
+                compile_imports.compare(other.compile_imports) == 0;
       DCHECK_IMPLIES(eq, prefix_hash == other.prefix_hash);
       return eq;
     }
@@ -88,12 +100,11 @@ class NativeModuleCache {
                        bytes != other.bytes);
         return prefix_hash < other.prefix_hash;
       }
-      if (compile_imports != other.compile_imports) {
-        return compile_imports.ToIntegral() <
-               other.compile_imports.ToIntegral();
-      }
       if (bytes.size() != other.bytes.size()) {
         return bytes.size() < other.bytes.size();
+      }
+      if (int cmp = compile_imports.compare(other.compile_imports)) {
+        return cmp < 0;
       }
       // Fast path when the base pointers are the same.
       // Also handles the {nullptr} case which would be UB for memcmp.
@@ -109,11 +120,11 @@ class NativeModuleCache {
 
   std::shared_ptr<NativeModule> MaybeGetNativeModule(
       ModuleOrigin origin, base::Vector<const uint8_t> wire_bytes,
-      CompileTimeImports compile_imports);
-  bool GetStreamingCompilationOwnership(size_t prefix_hash,
-                                        CompileTimeImports compile_imports);
+      const CompileTimeImports& compile_imports);
+  bool GetStreamingCompilationOwnership(
+      size_t prefix_hash, const CompileTimeImports& compile_imports);
   void StreamingCompilationFailed(size_t prefix_hash,
-                                  CompileTimeImports compile_imports);
+                                  const CompileTimeImports& compile_imports);
   std::shared_ptr<NativeModule> Update(
       std::shared_ptr<NativeModule> native_module, bool error);
   void Erase(NativeModule* native_module);
@@ -160,7 +171,8 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // Synchronously validates the given bytes. Returns whether the bytes
   // represent a valid encoded Wasm module.
   bool SyncValidate(Isolate* isolate, WasmFeatures enabled,
-                    CompileTimeImports compile_imports, ModuleWireBytes bytes);
+                    CompileTimeImports&& compile_imports,
+                    ModuleWireBytes bytes);
 
   // Synchronously compiles the given bytes that represent a translated
   // asm.js module.
@@ -175,11 +187,10 @@ class V8_EXPORT_PRIVATE WasmEngine {
 
   // Synchronously compiles the given bytes that represent an encoded Wasm
   // module.
-  MaybeHandle<WasmModuleObject> SyncCompile(Isolate* isolate,
-                                            WasmFeatures enabled,
-                                            CompileTimeImports compile_imports,
-                                            ErrorThrower* thrower,
-                                            ModuleWireBytes bytes);
+  MaybeHandle<WasmModuleObject> SyncCompile(
+      Isolate* isolate, WasmFeatures enabled,
+      CompileTimeImports&& compile_imports, ErrorThrower* thrower,
+      ModuleWireBytes bytes);
 
   // Synchronously instantiate the given Wasm module with the given imports.
   // If the module represents an asm.js module, then the supplied {memory}
@@ -194,7 +205,7 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // The {is_shared} flag indicates if the bytes backing the module could
   // be shared across threads, i.e. could be concurrently modified.
   void AsyncCompile(Isolate* isolate, WasmFeatures enabled,
-                    CompileTimeImports compile_imports,
+                    CompileTimeImports&& compile_imports,
                     std::shared_ptr<CompilationResultResolver> resolver,
                     ModuleWireBytes bytes, bool is_shared,
                     const char* api_method_name_for_errors);
@@ -207,7 +218,7 @@ class V8_EXPORT_PRIVATE WasmEngine {
 
   std::shared_ptr<StreamingDecoder> StartStreamingCompilation(
       Isolate* isolate, WasmFeatures enabled,
-      CompileTimeImports compile_imports, Handle<Context> context,
+      CompileTimeImports&& compile_imports, Handle<Context> context,
       const char* api_method_name,
       std::shared_ptr<CompilationResultResolver> resolver);
 
@@ -298,7 +309,7 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // TODO(wasm): isolate is only required here for CompilationState.
   std::shared_ptr<NativeModule> NewNativeModule(
       Isolate* isolate, WasmFeatures enabled_features,
-      CompileTimeImports compile_imports,
+      CompileTimeImports&& compile_imports,
       std::shared_ptr<const WasmModule> module, size_t code_size_estimate);
 
   // Try getting a cached {NativeModule}, or get ownership for its creation.
@@ -314,7 +325,7 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // NativeModule later.
   std::shared_ptr<NativeModule> MaybeGetNativeModule(
       ModuleOrigin origin, base::Vector<const uint8_t> wire_bytes,
-      CompileTimeImports compile_imports, Isolate* isolate);
+      const CompileTimeImports& compile_imports, Isolate* isolate);
 
   // Replace the temporary {nullopt} with the new native module, or
   // erase it if any error occurred. Wake up blocked threads waiting for this
@@ -337,13 +348,13 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // prepared a module with the same prefix hash. The caller should wait until
   // the stream is finished and call {MaybeGetNativeModule} to either get the
   // module from the cache or get ownership for the compilation of these bytes.
-  bool GetStreamingCompilationOwnership(size_t prefix_hash,
-                                        CompileTimeImports compile_imports);
+  bool GetStreamingCompilationOwnership(
+      size_t prefix_hash, const CompileTimeImports& compile_imports);
 
   // Remove the prefix hash from the cache when compilation failed. If
   // compilation succeeded, {UpdateNativeModuleCache} should be called instead.
   void StreamingCompilationFailed(size_t prefix_hash,
-                                  CompileTimeImports compile_imports);
+                                  const CompileTimeImports& compile_imports);
 
   void FreeNativeModule(NativeModule*);
   void ClearWeakScriptHandle(Isolate* isolate,
@@ -405,7 +416,7 @@ class V8_EXPORT_PRIVATE WasmEngine {
 
   AsyncCompileJob* CreateAsyncCompileJob(
       Isolate* isolate, WasmFeatures enabled,
-      CompileTimeImports compile_imports,
+      CompileTimeImports&& compile_imports,
       base::OwnedVector<const uint8_t> bytes, Handle<Context> context,
       const char* api_method_name,
       std::shared_ptr<CompilationResultResolver> resolver, int compilation_id);

@@ -705,7 +705,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
   }
 
   WasmFeatures enabled_features() const { return enabled_features_; }
-  CompileTimeImports compile_imports() const { return compile_imports_; }
+  const CompileTimeImports& compile_imports() const { return compile_imports_; }
 
   // Returns the builtin that corresponds to the given address (which
   // must be a far jump table slot). Returns {kNoBuiltinId} on failure.
@@ -819,7 +819,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
 
   // Private constructor, called via {WasmCodeManager::NewNativeModule()}.
   NativeModule(WasmFeatures enabled_features,
-               CompileTimeImports compile_imports,
+               CompileTimeImports&& compile_imports,
                DynamicTiering dynamic_tiering, VirtualMemory code_space,
                std::shared_ptr<const WasmModule> module,
                std::shared_ptr<Counters> async_counters,
@@ -1066,7 +1066,7 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
 
   std::shared_ptr<NativeModule> NewNativeModule(
       Isolate* isolate, WasmFeatures enabled_features,
-      CompileTimeImports compile_imports, size_t code_size_estimate,
+      CompileTimeImports&& compile_imports, size_t code_size_estimate,
       std::shared_ptr<const WasmModule> module);
 
   V8_WARN_UNUSED_RESULT VirtualMemory TryAllocate(size_t size);

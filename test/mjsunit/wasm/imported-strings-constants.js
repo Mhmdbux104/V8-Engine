@@ -13,7 +13,7 @@ const kRefExtern = wasmRefType(kWasmExternRef);
   invalid_builder.addImport("'", "foo", kSig_v_v);
   assertThrows(
       () => invalid_builder.instantiate(
-          {"'": {foo: () => {}}}, {importedStringConstants: true}),
+          {"'": {foo: () => {}}}, {importedStringConstants: "'"}),
       WebAssembly.LinkError,
       'WebAssembly.Module(): String constant import #0 "foo" must be ' +
           'an immutable global of type (ref extern) @+17');
@@ -22,7 +22,7 @@ const kRefExtern = wasmRefType(kWasmExternRef);
   invalid_builder2.addImportedGlobal("'", "bar", kWasmI32);
   assertThrows(
       () => invalid_builder2.instantiate(
-          {"'": {bar: 42}}, {importedStringConstants: true}),
+          {"'": {bar: 42}}, {importedStringConstants: "'"}),
       WebAssembly.LinkError,
       'WebAssembly.Module(): String constant import #0 "bar" must be ' +
           'an immutable global of type (ref extern) @+11');
@@ -49,7 +49,7 @@ var callback_value = "the test has not yet run";
 function log(x) {
   callback_value = x;
 }
-let kBuiltins = {importedStringConstants: true};
+let kBuiltins = {importedStringConstants: "'"};
 let kImports = {
   m: {log},
   "'": {
@@ -67,6 +67,6 @@ let runtime_imports = WebAssembly.Module.imports(builder.toModule(kBuiltins));
 assertArrayEquals(
     [{module: 'm', name: 'log', kind: 'function'}], runtime_imports);
 // If we don't set the flag, we do get the plain old imports.
-let instance2 = builder.instantiate(kImports, {importedStringConstants: false});
+let instance2 = builder.instantiate(kImports);
 instance2.exports.main();
 assertEquals("This isn't the right string", callback_value);

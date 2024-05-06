@@ -1508,9 +1508,8 @@ RUNTIME_FUNCTION(Runtime_WasmStringConst) {
       trusted_instance_data->module()->stringref_literals[index];
   const base::Vector<const uint8_t> module_bytes =
       trusted_instance_data->module_object()->native_module()->wire_bytes();
-  const base::Vector<const uint8_t> string_bytes =
-      module_bytes.SubVector(literal.source.offset(),
-                             literal.source.offset() + literal.source.length());
+  const base::Vector<const uint8_t> string_bytes = module_bytes.SubVector(
+      literal.source.offset(), literal.source.end_offset());
   // TODO(12868): No need to re-validate WTF-8.  Also, result should be cached.
   return *isolate->factory()
               ->NewStringFromUtf8(string_bytes, unibrow::Utf8Variant::kWtf8)
@@ -1653,6 +1652,26 @@ Tagged<Object> EncodeWtf8(Isolate* isolate, unibrow::Utf8Variant variant,
   return *isolate->factory()->NewNumberFromInt(written);
 }
 }  // namespace
+
+// Used for storing the name of a string-constants imports module off the heap.
+// Defined here to be able to make use of the helper functions above.
+void ToUtf8Lossy(Isolate* isolate, Handle<String> string,
+                 wasm::MagicModuleNameStorage& out) {
+  int utf8_length = MeasureWtf8(isolate, string);
+  DisallowGarbageCollection no_gc;
+  out.resize_no_init(utf8_length);
+  String::FlatContent content = string->GetFlatContent(no_gc);
+  DCHECK(content.IsFlat());
+  static constexpr unibrow::Utf8Variant variant =
+      unibrow::Utf8Variant::kLossyUtf8;
+  MessageTemplate* error_cant_happen = nullptr;
+  MessageTemplate oob_cant_happen = MessageTemplate::kInvalid;
+  content.IsOneByte()
+      ? EncodeWtf8({out.data(), out.size()}, 0, content.ToOneByteVector(),
+                   variant, error_cant_happen, oob_cant_happen)
+      : EncodeWtf8({out.data(), out.size()}, 0, content.ToUC16Vector(), variant,
+                   error_cant_happen, oob_cant_happen);
+}
 
 RUNTIME_FUNCTION(Runtime_WasmStringMeasureUtf8) {
   ClearThreadInWasmScope flag_scope(isolate);
