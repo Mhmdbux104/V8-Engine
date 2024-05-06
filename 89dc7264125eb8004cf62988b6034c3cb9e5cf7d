@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c81162f6_ccddae32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-06T08:19:23Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "89dc7264125eb8004cf62988b6034c3cb9e5cf7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "858b5539_c5761678",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-06T08:19:23Z",
+      "side": 1,
+      "message": "nit: Maybe better `!` here?",
+      "range": {
+        "startLine": 940,
+        "startChar": 4,
+        "endLine": 940,
+        "endChar": 7
+      },
+      "revId": "89dc7264125eb8004cf62988b6034c3cb9e5cf7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
