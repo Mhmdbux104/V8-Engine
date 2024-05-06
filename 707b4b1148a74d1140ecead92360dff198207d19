@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e05f633d_136ee433",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-06T14:00:49Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "707b4b1148a74d1140ecead92360dff198207d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e87545e_528ebb4b",
+        "filename": "src/heap/cppgc-js/cpp-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-06T14:00:49Z",
+      "side": 1,
+      "message": "`cppgc-js` knows about an Isolate. I think the comment below should go here.",
+      "range": {
+        "startLine": 152,
+        "startChar": 7,
+        "endLine": 152,
+        "endChar": 32
+      },
+      "revId": "707b4b1148a74d1140ecead92360dff198207d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "968a3ed9_a724cc0f",
@@ -31,6 +71,70 @@
       "writtenOn": "2024-05-06T13:32:15Z",
       "side": 1,
       "message": "We can turn the CHECKs here to DCHECKs if you want.",
+      "revId": "707b4b1148a74d1140ecead92360dff198207d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "176372ca_4cb12484",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-06T14:00:49Z",
+      "side": 1,
+      "message": "I think these make sense since they this is a slow call and we better not screw up any configuration.",
+      "parentUuid": "968a3ed9_a724cc0f",
+      "revId": "707b4b1148a74d1140ecead92360dff198207d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92c77a7d_dea9c4de",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-06T14:00:49Z",
+      "side": 1,
+      "message": "`CHECK_EQ`",
+      "range": {
+        "startLine": 312,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 7
+      },
+      "revId": "707b4b1148a74d1140ecead92360dff198207d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db0e95f8_278b2b9a",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-06T14:00:49Z",
+      "side": 1,
+      "message": "There\u0027s no \"isolate\" in `heap/cppgc`. \n\nWe can keep this abstract here and say that we re-enable concurrent marking if it was not enabled yet.",
+      "range": {
+        "startLine": 75,
+        "startChar": 66,
+        "endLine": 75,
+        "endChar": 73
+      },
       "revId": "707b4b1148a74d1140ecead92360dff198207d19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
