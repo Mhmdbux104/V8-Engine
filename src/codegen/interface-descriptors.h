@@ -819,6 +819,7 @@ class CCallDescriptor : public StaticCallInterfaceDescriptor<CCallDescriptor> {
 class CEntryDummyDescriptor
     : public StaticCallInterfaceDescriptor<CEntryDummyDescriptor> {
  public:
+  // TODO internal descriptor?
   SANDBOX_EXPOSED_DESCRIPTOR(kDefaultCodeEntrypointTag)
   DEFINE_PARAMETERS()
   DEFINE_PARAMETER_TYPES()

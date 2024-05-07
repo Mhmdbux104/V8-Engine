@@ -1088,7 +1088,6 @@ static bool TransitivelyCalledBuiltinHasNoSideEffect(Builtin caller,
       // Transitively called Builtins:
     case Builtin::kAbort:
     case Builtin::kAbortCSADcheck:
-    case Builtin::kAdaptorWithBuiltinExitFrame:
     case Builtin::kArrayConstructorImpl:
     case Builtin::kArrayEveryLoopContinuation:
     case Builtin::kArrayFilterLoopContinuation:
@@ -1148,6 +1147,7 @@ static bool TransitivelyCalledBuiltinHasNoSideEffect(Builtin caller,
     case Builtin::kOrderedHashTableHealIndex:
     case Builtin::kOrdinaryToPrimitive_Number:
     case Builtin::kOrdinaryToPrimitive_String:
+    case Builtin::kOutOfLineAdaptArguments:
     case Builtin::kParseInt:
     case Builtin::kProxyHasProperty:
     case Builtin::kProxyIsExtensible:

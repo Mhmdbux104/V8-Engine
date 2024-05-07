@@ -39,19 +39,19 @@ namespace internal {
 // Note, this mechanism works only if the set of T0 builtins is kept as small
 // as possible. Please, resist the temptation to add your builtin here unless
 // there's a very good reason.
-#define BUILTIN_LIST_BASE_TIER0(CPP, TFJ, TFC, TFS, TFH, ASM) \
-  /* Deoptimization entries. */                               \
-  ASM(DeoptimizationEntry_Eager, DeoptimizationEntry)         \
-  ASM(DeoptimizationEntry_Lazy, DeoptimizationEntry)          \
-                                                              \
-  /* GC write barrier. */                                     \
-  TFC(RecordWriteSaveFP, WriteBarrier)                        \
-  TFC(RecordWriteIgnoreFP, WriteBarrier)                      \
-  TFC(EphemeronKeyBarrierSaveFP, WriteBarrier)                \
-  TFC(EphemeronKeyBarrierIgnoreFP, WriteBarrier)              \
-                                                              \
-  /* Adaptor for CPP builtins. */                             \
-  TFC(AdaptorWithBuiltinExitFrame, CppBuiltinAdaptor)
+#define BUILTIN_LIST_BASE_TIER0(CPP, TFJ, TFC, TFS, TFH, ASM)       \
+  /* Deoptimization entries. */                                     \
+  ASM(DeoptimizationEntry_Eager, DeoptimizationEntry)               \
+  ASM(DeoptimizationEntry_Lazy, DeoptimizationEntry)                \
+                                                                    \
+  /* GC write barrier. */                                           \
+  TFC(RecordWriteSaveFP, WriteBarrier)                              \
+  TFC(RecordWriteIgnoreFP, WriteBarrier)                            \
+  TFC(EphemeronKeyBarrierSaveFP, WriteBarrier)                      \
+  TFC(EphemeronKeyBarrierIgnoreFP, WriteBarrier)                    \
+                                                                    \
+  /* TODO(saelo) rename this and descriptor, possibly move down. */ \
+  ASM(OutOfLineAdaptArguments, CppBuiltinAdaptor)
 
 #define BUILTIN_LIST_BASE_TIER1(CPP, TFJ, TFC, TFS, TFH, ASM)                  \
   /* GC write barriers */                                                      \
