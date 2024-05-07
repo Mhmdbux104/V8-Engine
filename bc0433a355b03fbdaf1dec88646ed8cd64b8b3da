@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "bc0433a355b03fbdaf1dec88646ed8cd64b8b3da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec64cb0_cff52cc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-07T07:13:45Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "revId": "bc0433a355b03fbdaf1dec88646ed8cd64b8b3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd54a8e4_a5bc30dd",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-07T07:13:45Z",
+      "side": 1,
+      "message": "We\u0027ve now moved these into `test/mjsunit/sandbox/regress`, so a single path should be enough here: `test/mjsunit/sandbox/.+` I guess",
+      "revId": "bc0433a355b03fbdaf1dec88646ed8cd64b8b3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
