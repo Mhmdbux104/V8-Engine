@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f954d490_03332733",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-07T20:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a12375f_868a59d0",
+      "range": {
+        "startLine": 596,
+        "startChar": 6,
+        "endLine": 596,
+        "endChar": 24
+      },
+      "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54bca30d_729eb576",
@@ -94,6 +118,30 @@
       "writtenOn": "2024-05-07T00:00:04Z",
       "side": 1,
       "message": "```suggestion\n  CPP(DisposableStackPrototypeDispose)                                                  \\\n```",
+      "range": {
+        "startLine": 597,
+        "startChar": 6,
+        "endLine": 597,
+        "endChar": 28
+      },
+      "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4266d6f3_a55d2994",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-07T20:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54bca30d_729eb576",
       "range": {
         "startLine": 597,
         "startChar": 6,
