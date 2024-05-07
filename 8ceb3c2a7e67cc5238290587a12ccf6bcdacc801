@@ -33,6 +33,29 @@
       "message": "lgtm \u0026 thanks",
       "revId": "8ceb3c2a7e67cc5238290587a12ccf6bcdacc801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0297cde_de32ec3e",
+        "filename": "test/test262/local-tests/test/staging/set-is-subset-table-transition.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-07T17:49:09Z",
+      "side": 1,
+      "message": "Is this test meant to stay?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 66
+      },
+      "revId": "8ceb3c2a7e67cc5238290587a12ccf6bcdacc801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

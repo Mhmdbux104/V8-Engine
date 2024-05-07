@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b267ed_d256badd",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-07T17:49:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0228af44_ed4a56c8",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 79
+      },
+      "revId": "4f3dde2cf610ef01ec92b6f0b859690261b9a0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88de25e5_20854e7a",
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "We need to cover the case where a local test gets added to V8 for the first time ever; it does not exist yet in Test262. When we find the same name (path_js really) we are sure the test is present in both places and we can ignore it this time.",
       "parentUuid": "88de25e5_20854e7a",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 58
+      },
+      "revId": "4f3dde2cf610ef01ec92b6f0b859690261b9a0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de71ab99_f16fe443",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-07T17:49:09Z",
+      "side": 1,
+      "message": "If it works, fine. But for my understanding: How is it ensured which one we see first? Is the order fixed? Or is it a coincidence, e.g. by alphabet?",
+      "parentUuid": "1cbd034f_9ceeddaf",
       "range": {
         "startLine": 133,
         "startChar": 6,
