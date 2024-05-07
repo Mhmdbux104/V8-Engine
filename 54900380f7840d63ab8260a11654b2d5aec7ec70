@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a12140c_9292c3f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-07T00:00:04Z",
+      "side": 1,
+      "message": "Nit: Please spell out `DisposableStack`.",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9551ea6f_599af266",
@@ -14,6 +37,126 @@
       "writtenOn": "2024-05-06T20:53:14Z",
       "side": 1,
       "message": "Thanks Simon and Yang! I\u0027ll change `debug-evaluate.cc` and add tests in the next Patchset. In this patchset, I applied Shu\u0027s comments.",
+      "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6887dcae_00b4b612",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-07T00:00:04Z",
+      "side": 1,
+      "message": "lgtm % comments and fixing the debug-evaluate side-effect thing.",
+      "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a12375f_868a59d0",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-07T00:00:04Z",
+      "side": 1,
+      "message": "```suggestion\n  CPP(DisposableStackPrototypeUse)                                                      \\\n```\n\nThe convention is prototype methods get `Prototype`; otherwise it\u0027s assumed to be a static method on the constructor.",
+      "range": {
+        "startLine": 596,
+        "startChar": 6,
+        "endLine": 596,
+        "endChar": 24
+      },
+      "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54bca30d_729eb576",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-07T00:00:04Z",
+      "side": 1,
+      "message": "```suggestion\n  CPP(DisposableStackPrototypeDispose)                                                  \\\n```",
+      "range": {
+        "startLine": 597,
+        "startChar": 6,
+        "endLine": 597,
+        "endChar": 28
+      },
+      "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ee7162_eb5b2cdf",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-07T00:00:04Z",
+      "side": 1,
+      "message": "A more descriptive name would be good. `CheckValueAndGetDisposeMethod`?",
+      "range": {
+        "startLine": 48,
+        "startChar": 46,
+        "endLine": 48,
+        "endChar": 65
+      },
+      "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc5eda9_4fd8a835",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-07T00:00:04Z",
+      "side": 1,
+      "message": "Sounds like a precondition. :) In which case please add `DCHECK`s that the value is neither null nor undefined.",
+      "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f91bdf3_546fcca4",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-07T00:00:04Z",
+      "side": 1,
+      "message": "This check is redundant.\n\nSo it looks like you inlined step 3 of IsCallable here. Note that the GetMethod AO itself does an early `return undefined` if the method is `null` or `undefined`, and then `GetDisposeMethod` throws an error if `GetMethod` returns undefined. When you combine the two, that means this `IsNullOrUndefined(*method)` always returns false and is unnecessary.",
       "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
