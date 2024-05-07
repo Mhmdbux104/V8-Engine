@@ -11,6 +11,7 @@
 #include "src/heap/cppgc/marking-state.h"
 #include "src/heap/cppgc/marking-worklists.h"
 #include "src/objects/embedder-data-slot.h"
+#include "v8-cppgc.h"
 
 namespace v8 {
 namespace internal {
@@ -51,8 +52,13 @@ class CppMarkingState final {
                           const EmbedderDataSlot instance_slot);
   inline void MarkAndPush(void* instance);
 
-  bool IsLocalEmpty() {
+  bool IsLocalEmpty() const {
     return marking_state_.marking_worklist().IsLocalEmpty();
+  }
+
+  bool SupportsWrappableExtraction() const {
+    return wrapper_descriptor_.embedder_id_for_garbage_collected !=
+           WrapperDescriptor::kUnknownEmbedderId;
   }
 
  private:
