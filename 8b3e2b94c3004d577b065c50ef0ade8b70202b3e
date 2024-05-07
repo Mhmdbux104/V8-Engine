@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1ad6ed_c9cc5f19",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-07T16:53:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "00aa245b_abb43e66",
+      "range": {
+        "startLine": 2097,
+        "startChar": 2,
+        "endLine": 2107,
+        "endChar": 3
+      },
+      "revId": "8b3e2b94c3004d577b065c50ef0ade8b70202b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ec26c28_935e5991",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-07T13:57:23Z",
       "side": 1,
       "message": "Inspired by https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/simplified-lowering.cc;l\u003d5537-5552;drc\u003d64d81c6bd0aa2132c451b8a0e861e56d1ce3a221 and https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/x64/maglev-assembler-x64-inl.h;l\u003d663-679;drc\u003d64d81c6bd0aa2132c451b8a0e861e56d1ce3a221.",
+      "range": {
+        "startLine": 2108,
+        "startChar": 0,
+        "endLine": 2121,
+        "endChar": 3
+      },
+      "revId": "8b3e2b94c3004d577b065c50ef0ade8b70202b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5172149f_a412966f",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-07T16:53:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7ec26c28_935e5991",
       "range": {
         "startLine": 2108,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abaa1ea3_d37cf1e0",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2139,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-07T16:53:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "701bcb9b_638fbae8",
+      "range": {
+        "startLine": 2128,
+        "startChar": 2,
+        "endLine": 2139,
+        "endChar": 3
+      },
+      "revId": "8b3e2b94c3004d577b065c50ef0ade8b70202b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acc49c7f_97924909",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "933331b5_9bc0e283",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2144,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-07T16:53:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "acc49c7f_97924909",
+      "range": {
+        "startLine": 2140,
+        "startChar": 2,
+        "endLine": 2144,
+        "endChar": 3
+      },
+      "revId": "8b3e2b94c3004d577b065c50ef0ade8b70202b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa231b9a_de8c5500",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-05-07T13:57:23Z",
       "side": 1,
       "message": "FYI, in Maglev, this is https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d5271-5301;drc\u003d261e6044f54e1a75aae51fdf85432cd2245f3b9c. I simplified a bit by removing some duplicating by calling to Int32ToUint8Clamped and Float64ToUint8Clamped.",
+      "range": {
+        "startLine": 2145,
+        "startChar": 0,
+        "endLine": 2163,
+        "endChar": 3
+      },
+      "revId": "8b3e2b94c3004d577b065c50ef0ade8b70202b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c30da4_6cbccb39",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2163,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-07T16:53:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa231b9a_de8c5500",
       "range": {
         "startLine": 2145,
         "startChar": 0,
