@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "312e03b5_307531c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-07T08:15:16Z",
+      "side": 1,
+      "message": "PTAL\n\nPS#1 is the the last version, PS#2 contains parts of another CL.",
+      "revId": "b425798e8ccb2f9af599ec17e530eb3d925828ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
