@@ -1278,8 +1278,8 @@ JsonStringifier::Result JsonStringifier::SerializeJSObject(
         *map == object->map(cage_base)) {
       DCHECK_EQ(PropertyKind::kData, details.kind());
       FieldIndex field_index = FieldIndex::ForDetails(*map, details);
-      property = JSObject::FastPropertyAt(
-          isolate_, object, details.representation(), field_index);
+      // Read the raw property to avoid reboxing doubles in mutable boxes.
+      property = handle(object->RawFastPropertyAt(field_index), isolate_);
     } else {
       if (!need_stack_) {
         need_stack_ = true;
