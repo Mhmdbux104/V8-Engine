@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f3e244_9e63666f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-07T11:11:51Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "56e429a3b2136458e7b3c13096aa9372da503b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ba04947_94b85a62",
@@ -48,6 +65,24 @@
       "writtenOn": "2024-05-07T06:24:44Z",
       "side": 1,
       "message": "is all of this really needed? shouldn\u0027t the repro be just `f.apply()`",
+      "revId": "56e429a3b2136458e7b3c13096aa9372da503b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b43e82_77183b57",
+        "filename": "test/mjsunit/maglev/regress-338457105.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-07T11:11:51Z",
+      "side": 1,
+      "message": "The bug happens for CallForwaringVarArgs.\n\nFor f.apply(), we reduce to f() with undefined receiver. No forwarding varargs.\n\nTo reduce forwarding args, we need the second argument to be `arguments`, the first argument (the receiver) does not matter.\n\nWe need a try-catch, since we throw an exception in Ignition when adding the feedback to the apply call. I guess we could also put it on the call site.",
+      "parentUuid": "7ba04947_94b85a62",
       "revId": "56e429a3b2136458e7b3c13096aa9372da503b4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
