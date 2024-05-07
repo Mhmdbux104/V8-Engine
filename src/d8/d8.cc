@@ -6,6 +6,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <asm/prctl.h>        /* Definition of ARCH_* constants */
+#include <sys/syscall.h>      /* Definition of SYS_* constants */
+#include <unistd.h>
 
 #include <algorithm>
 #include <fstream>
@@ -120,6 +123,10 @@
 #ifndef CHECK
 #define CHECK(condition) assert(condition)
 #endif
+
+#define ARCH_CET_ENABLE 0x4001
+#define ARCH_CET_DISABLE 0x4002
+#define CET_IBT 0x4
 
 namespace v8 {
 
@@ -6014,6 +6021,8 @@ int Shell::Main(int argc, char* argv[]) {
                                      CpuProfilingOptions{});
       }
 
+      CHECK_EQ(syscall(SYS_arch_prctl, ARCH_CET_ENABLE, CET_IBT), 0);
+
       if (i::v8_flags.stress_runs > 0) {
         options.stress_runs = i::v8_flags.stress_runs;
         for (int i = 0; i < options.stress_runs && result == 0; i++) {
@@ -6140,6 +6149,7 @@ int Shell::Main(int argc, char* argv[]) {
     CollectGarbage(isolate);
   }
   OnExit(isolate, true);
+  _exit(0);
 
   // Delete the platform explicitly here to write the tracing output to the
   // tracing file.

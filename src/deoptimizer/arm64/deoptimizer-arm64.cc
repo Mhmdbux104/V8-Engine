@@ -13,7 +13,7 @@ const int Deoptimizer::kEagerDeoptExitSize = kInstrSize;
 #ifdef V8_ENABLE_CONTROL_FLOW_INTEGRITY
 const int Deoptimizer::kLazyDeoptExitSize = 2 * kInstrSize;
 #else
-const int Deoptimizer::kLazyDeoptExitSize = 1 * kInstrSize;
+const int Deoptimizer::kLazyDeoptExitSize = 1 * kInstrSize + 1;
 #endif
 
 Float32 RegisterValues::GetFloatRegister(unsigned n) const {

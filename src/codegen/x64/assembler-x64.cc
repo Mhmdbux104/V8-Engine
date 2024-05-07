@@ -1117,6 +1117,7 @@ void Assembler::call(Label* L) {
 void Assembler::call(Handle<Code> target, RelocInfo::Mode rmode) {
   DCHECK(RelocInfo::IsCodeTarget(rmode));
   EnsureSpace ensure_space(this);
+  emit(0x3e);
   // 1110 1000 #32-bit disp.
   emit(0xE8);
   RecordRelocInfo(rmode);
@@ -1152,16 +1153,22 @@ void Assembler::near_j(Condition cc, intptr_t disp, RelocInfo::Mode rmode) {
   emitl(static_cast<int32_t>(disp));
 }
 
-void Assembler::call(Register adr) {
+void Assembler::call(Register adr, bool notrack) {
   EnsureSpace ensure_space(this);
+  if (notrack) {
+    emit(0x3E);
+  }
   // Opcode: FF /2 r64.
   emit_optional_rex_32(adr);
   emit(0xFF);
   emit_modrm(0x2, adr);
 }
 
-void Assembler::call(Operand op) {
+void Assembler::call(Operand op, bool notrack) {
   EnsureSpace ensure_space(this);
+  if (notrack) {
+    emit(0x3E);
+  }
   // Opcode: FF /2 m64.
   emit_optional_rex_32(op);
   emit(0xFF);
@@ -1657,16 +1664,22 @@ void Assembler::jmp(Operand src, bool notrack) {
 
 #else  // V8_ENABLE_CET_IBT
 
-void Assembler::jmp(Register target) {
+void Assembler::jmp(Register target, bool notrack) {
   EnsureSpace ensure_space(this);
+  if (notrack) {
+    emit(0x3e);
+  }
   // Opcode FF/4 r64.
   emit_optional_rex_32(target);
   emit(0xFF);
   emit_modrm(0x4, target);
 }
 
-void Assembler::jmp(Operand src) {
+void Assembler::jmp(Operand src, bool notrack) {
   EnsureSpace ensure_space(this);
+  if (notrack) {
+    emit(0x3e);
+  }
   // Opcode FF/4 m64.
   emit_optional_rex_32(src);
   emit(0xFF);

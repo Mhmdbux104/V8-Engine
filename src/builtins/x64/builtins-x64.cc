@@ -1223,7 +1223,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(
   __ movq(kJavaScriptCallCodeStartRegister,
           Operand(kInterpreterDispatchTableRegister, kScratchRegister,
                   times_system_pointer_size, 0));
-  __ call(kJavaScriptCallCodeStartRegister);
+  __ call(kJavaScriptCallCodeStartRegister, /*notrack=*/true);
 
   __ RecordComment("--- InterpreterEntryReturnPC point ---");
   if (mode == InterpreterEntryTrampolineMode::kDefault) {
@@ -1785,7 +1785,7 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
   __ movq(kJavaScriptCallCodeStartRegister,
           Operand(kInterpreterDispatchTableRegister, kScratchRegister,
                   times_system_pointer_size, 0));
-  __ jmp(kJavaScriptCallCodeStartRegister);
+  __ jmp(kJavaScriptCallCodeStartRegister, /*notrack=*/true);
 }
 
 void Builtins::Generate_InterpreterEnterAtNextBytecode(MacroAssembler* masm) {
@@ -3169,7 +3169,7 @@ void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
   }
 
   // Finally, jump to the jump table slot for the function.
-  __ jmp(r15);
+  __ jmp(r15, /*notrack=*/true);
 }
 
 void Builtins::Generate_WasmDebugBreak(MacroAssembler* masm) {
@@ -3245,7 +3245,8 @@ void LoadJumpBuffer(MacroAssembler* masm, Register jmpbuf, bool load_pc) {
   SwitchStackState(masm, jmpbuf, wasm::JumpBuffer::Inactive,
                    wasm::JumpBuffer::Active);
   if (load_pc) {
-    __ jmp(MemOperand(jmpbuf, wasm::kJmpBufPcOffset));
+    // TODO(sroettger): how to check this?
+    __ jmp(MemOperand(jmpbuf, wasm::kJmpBufPcOffset), /*notrack=*/true);
   }
   // The stack limit is set separately under the ExecutionAccess lock.
 }
@@ -3614,7 +3615,8 @@ void JSToWasmWrapperHelper(MacroAssembler* masm, bool stack_switch) {
       MemOperand(kRootRegister, Isolate::thread_in_wasm_flag_address_offset()));
   __ movl(MemOperand(thread_in_wasm_flag_addr, 0), Immediate(1));
 
-  __ call(call_target);
+  // TODO(sroettger): how to check this?
+  __ call(call_target, /*notrack=*/true);
 
   __ movq(
       thread_in_wasm_flag_addr,
@@ -3973,7 +3975,8 @@ void Builtins::Generate_WasmOnStackReplace(MacroAssembler* masm) {
   MemOperand OSRTargetSlot(rbp, -wasm::kOSRTargetOffset);
   __ movq(kScratchRegister, OSRTargetSlot);
   __ Move(OSRTargetSlot, 0);
-  __ jmp(kScratchRegister);
+  // TODO(sroettger): how to protect this
+  __ jmp(kScratchRegister, /*notrack=*/true);
 }
 
 namespace {
@@ -4086,7 +4089,7 @@ void Builtins::Generate_WasmToOnHeapWasmToJsTrampoline(MacroAssembler* masm) {
       call_target,
       FieldOperand(api_function_ref, WasmApiFunctionRef::kCodeOffset),
       kWasmEntrypointTag);
-  __ jmp(call_target);
+  __ jmp(call_target, /*notrack=*/true);
 #else
   Register code = r11;  // Anything not in kGpParamRegisters.
   __ LoadTaggedField(
@@ -4185,7 +4188,9 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
     UNREACHABLE();
 #endif  // V8_TARGET_OS_WIN
   }
-  __ call(rbx);
+
+  // TODO(sroettger): how to check this?
+  __ call(rbx, /*notrack=*/true);
 
 #ifdef V8_TARGET_OS_WIN
   if (result_size > kMaxRegisterResultSize) {
@@ -4257,6 +4262,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
     __ Move(kCArgRegs[1], 0);  // argv.
     __ Move(kCArgRegs[2], ER::isolate_address(masm->isolate()));
     __ PrepareCallCFunction(3);
+    // TODO(sroettger): other calls to C code
     __ CallCFunction(find_handler, 3, SetIsolateDataSlots::kNo);
   }
 
@@ -4293,7 +4299,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   // Compute the handler entry address and jump to it.
   __ movq(rdi,
           masm->ExternalReferenceAsOperand(pending_handler_entrypoint_address));
-  __ jmp(rdi);
+  __ jmp(rdi, /*notrack=*/true);
 }
 
 void Builtins::Generate_DoubleToI(MacroAssembler* masm) {
@@ -5086,7 +5092,7 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
   if (is_osr) {
     Generate_OSREntry(masm, code_obj);
   } else {
-    __ jmp(code_obj);
+    __ jmp(code_obj, /*notrack=*/true);
   }
   __ Trap();  // Unreachable.
 

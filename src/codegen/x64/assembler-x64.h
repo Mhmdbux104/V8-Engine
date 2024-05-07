@@ -1091,7 +1091,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
             RelocInfo::Mode rmode = RelocInfo::CODE_TARGET);
 
   // Call near absolute indirect, address in register
-  void call(Register adr);
+  void call(Register adr, bool notrack = false);
 
   // Jumps
   // Jump short or near relative.
@@ -1112,8 +1112,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void jmp(Register adr, bool notrack = false);
   void jmp(Operand src, bool notrack = false);
 #else
-  void jmp(Register adr);
-  void jmp(Operand src);
+  void jmp(Register adr, bool notrack = false);
+  void jmp(Operand src, bool notrack = false);
 #endif
 
   // Unconditional jump relative to the current address. Low-level routine,
@@ -2464,7 +2464,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
  protected:
   // Call near indirect
-  void call(Operand operand);
+  void call(Operand operand, bool notrack = false);
 
  private:
   Address addr_at(int pos) {

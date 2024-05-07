@@ -474,7 +474,7 @@ class V8_EXPORT_PRIVATE MacroAssembler
                                      Register scratch = kScratchRegister);
 
   void Call(Register reg) { call(reg); }
-  void Call(Operand op);
+  void Call(Operand op, bool notrack);
   void Call(Handle<Code> code_object, RelocInfo::Mode rmode);
   void Call(Address destination, RelocInfo::Mode rmode);
   void Call(ExternalReference ext);
@@ -502,8 +502,8 @@ class V8_EXPORT_PRIVATE MacroAssembler
   void Jump(Address destination, RelocInfo::Mode rmode);
   void Jump(Address destination, RelocInfo::Mode rmode, Condition cc);
   void Jump(const ExternalReference& reference);
-  void Jump(Operand op);
-  void Jump(Operand op, Condition cc);
+  void Jump(Operand op, bool notrack = false);
+  void Jump(Operand op, Condition cc, bool notrack = false);
   void Jump(Handle<Code> code_object, RelocInfo::Mode rmode);
   void Jump(Handle<Code> code_object, RelocInfo::Mode rmode, Condition cc);
 

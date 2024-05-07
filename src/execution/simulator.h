@@ -175,7 +175,8 @@ class GeneratedCode {
     Signature* fn = reinterpret_cast<Signature*>(function_desc);
     return fn(args...);
 #else
-    return fn_ptr_(args...);
+    __attribute__((nocf_check)) Signature* nocheck_fp = (__attribute__((nocf_check)) Signature*)fn_ptr_;
+    return nocheck_fp(args...);
 #endif  // ABI_USES_FUNCTION_DESCRIPTORS
   }
 #endif  // USE_SIMULATOR

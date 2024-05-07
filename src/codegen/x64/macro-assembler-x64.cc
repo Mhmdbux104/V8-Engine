@@ -992,7 +992,7 @@ void MacroAssembler::Abort(AbortReason reason) {
       // ensure that the interpreter_entry_return_pc_offset is the same for
       // InterpreterEntryTrampoline and InterpreterEntryTrampolineForProfiling
       // when v8_flags.debug_code is enabled.
-      Call(EntryFromBuiltinAsOperand(Builtin::kAbort));
+      Call(EntryFromBuiltinAsOperand(Builtin::kAbort), /*notrack=*/true);
     } else {
       CallBuiltin(Builtin::kAbort);
     }
@@ -2356,7 +2356,7 @@ void MacroAssembler::Switch(Register scratch, Register reg, int case_value_base,
   // Add the notrack prefix to disable landing pad enforcement.
   jmp(MemOperand(table, reg, times_8, 0), /*notrack=*/true);
 #else
-  jmp(MemOperand(table, reg, times_8, 0));
+  jmp(MemOperand(table, reg, times_8, 0), /*notrack=*/true);
 #endif
   // Emit the jump table inline, under the assumption that it's not too big.
   Align(kSystemPointerSize);
@@ -2750,18 +2750,18 @@ void MacroAssembler::Jump(const ExternalReference& reference) {
                                  isolate(), reference)));
 }
 
-void MacroAssembler::Jump(Operand op) { jmp(op); }
+void MacroAssembler::Jump(Operand op, bool notrack) { jmp(op, notrack); }
 
-void MacroAssembler::Jump(Operand op, Condition cc) {
+void MacroAssembler::Jump(Operand op, Condition cc, bool notrack) {
   Label skip;
   j(NegateCondition(cc), &skip, Label::kNear);
-  Jump(op);
+  Jump(op, notrack);
   bind(&skip);
 }
 
 void MacroAssembler::Jump(Address destination, RelocInfo::Mode rmode) {
   Move(kScratchRegister, destination, rmode);
-  jmp(kScratchRegister);
+  jmp(kScratchRegister, /*notrack=*/true);
 }
 
 void MacroAssembler::Jump(Address destination, RelocInfo::Mode rmode,
@@ -2802,18 +2802,18 @@ void MacroAssembler::Call(ExternalReference ext) {
   call(kScratchRegister);
 }
 
-void MacroAssembler::Call(Operand op) {
+void MacroAssembler::Call(Operand op, bool notrack) {
   if (!CpuFeatures::IsSupported(INTEL_ATOM)) {
-    call(op);
+    call(op, notrack);
   } else {
     movq(kScratchRegister, op);
-    call(kScratchRegister);
+    call(kScratchRegister, notrack);
   }
 }
 
 void MacroAssembler::Call(Address destination, RelocInfo::Mode rmode) {
   Move(kScratchRegister, destination, rmode);
-  call(kScratchRegister);
+  call(kScratchRegister, /*notrack=*/true);
 }
 
 void MacroAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
@@ -2852,7 +2852,7 @@ Operand MacroAssembler::EntryFromBuiltinIndexAsOperand(Register builtin_index) {
 }
 
 void MacroAssembler::CallBuiltinByIndex(Register builtin_index) {
-  Call(EntryFromBuiltinIndexAsOperand(builtin_index));
+  Call(EntryFromBuiltinIndexAsOperand(builtin_index), /*notrack=*/true);
 }
 
 void MacroAssembler::CallBuiltin(Builtin builtin) {
@@ -2865,7 +2865,7 @@ void MacroAssembler::CallBuiltin(Builtin builtin) {
       near_call(static_cast<intptr_t>(builtin), RelocInfo::NEAR_BUILTIN_ENTRY);
       break;
     case BuiltinCallJumpMode::kIndirect:
-      Call(EntryFromBuiltinAsOperand(builtin));
+      Call(EntryFromBuiltinAsOperand(builtin), /*notrack=*/true);
       break;
     case BuiltinCallJumpMode::kForMksnapshot: {
       Handle<Code> code = isolate()->builtins()->code_handle(builtin);
@@ -2886,7 +2886,7 @@ void MacroAssembler::TailCallBuiltin(Builtin builtin) {
       near_jmp(static_cast<intptr_t>(builtin), RelocInfo::NEAR_BUILTIN_ENTRY);
       break;
     case BuiltinCallJumpMode::kIndirect:
-      Jump(EntryFromBuiltinAsOperand(builtin));
+      Jump(EntryFromBuiltinAsOperand(builtin), /*notrack=*/true);
       break;
     case BuiltinCallJumpMode::kForMksnapshot: {
       Handle<Code> code = isolate()->builtins()->code_handle(builtin);
@@ -2941,7 +2941,7 @@ void MacroAssembler::JumpCodeObject(Register code_object, CodeEntrypointTag tag,
   LoadCodeInstructionStart(code_object, code_object, tag);
   switch (jump_mode) {
     case JumpMode::kJump:
-      jmp(code_object);
+      jmp(code_object, /*notrack=*/true);
       return;
     case JumpMode::kPushAndReturn:
       pushq(code_object);
@@ -2959,7 +2959,7 @@ void MacroAssembler::CallJSFunction(Register function_object) {
   LoadCodeEntrypointViaCodePointer(
       rcx, FieldOperand(function_object, JSFunction::kCodeOffset),
       kJSEntrypointTag);
-  call(rcx);
+  call(rcx, /*notrack=*/true);
 #else
   LoadTaggedField(rcx, FieldOperand(function_object, JSFunction::kCodeOffset));
   CallCodeObject(rcx, kJSEntrypointTag);
@@ -2977,7 +2977,7 @@ void MacroAssembler::JumpJSFunction(Register function_object,
       rcx, FieldOperand(function_object, JSFunction::kCodeOffset),
       kJSEntrypointTag);
   DCHECK_EQ(jump_mode, JumpMode::kJump);
-  jmp(rcx);
+  jmp(rcx, /*notrack=*/true);
 #else
   LoadTaggedField(rcx, FieldOperand(function_object, JSFunction::kCodeOffset));
   JumpCodeObject(rcx, kJSEntrypointTag, jump_mode);
@@ -4112,7 +4112,8 @@ int MacroAssembler::CallCFunction(Register function, int num_arguments,
     }
   }
 
-  call(function);
+  // TODO(sroettger): need to check call to c function
+  call(function, /*notrack=*/true);
   int call_pc_offset = pc_offset();
   bind(&get_pc);
   if (return_location) bind(return_location);
@@ -4244,7 +4245,7 @@ void MacroAssembler::CallForDeoptimization(Builtin target, int, Label* exit,
   // Note: Assembler::call is used here on purpose to guarantee fixed-size
   // exits even on Atom CPUs; see MacroAssembler::Call for Atom-specific
   // performance tuning which emits a different instruction sequence.
-  call(EntryFromBuiltinAsOperand(target));
+  call(EntryFromBuiltinAsOperand(target), /*notrack=*/true);
   DCHECK_EQ(SizeOfCodeGeneratedSince(exit),
             (kind == DeoptimizeKind::kLazy) ? Deoptimizer::kLazyDeoptExitSize
                                             : Deoptimizer::kEagerDeoptExitSize);

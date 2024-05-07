@@ -2218,7 +2218,7 @@ void LiftoffAssembler::emit_i64_signextend_i32(LiftoffRegister dst,
 
 void LiftoffAssembler::emit_jump(Label* label) { jmp(label); }
 
-void LiftoffAssembler::emit_jump(Register target) { jmp(target); }
+// void LiftoffAssembler::emit_jump(Register target) { jmp(target); }
 
 void LiftoffAssembler::emit_cond_jump(Condition cond, Label* label,
                                       ValueKind kind, Register lhs,
@@ -4366,7 +4366,7 @@ void LiftoffAssembler::CallIndirect(const ValueKindSig* sig,
     popq(kScratchRegister);
     target = kScratchRegister;
   }
-  call(target);
+  call(target, /*notrack=*/true);
 }
 
 void LiftoffAssembler::TailCallIndirect(Register target) {
@@ -4374,7 +4374,7 @@ void LiftoffAssembler::TailCallIndirect(Register target) {
     popq(kScratchRegister);
     target = kScratchRegister;
   }
-  jmp(target);
+  jmp(target, /*notrack=*/true);
 }
 
 void LiftoffAssembler::CallBuiltin(Builtin builtin) {

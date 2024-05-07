@@ -1437,7 +1437,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
             instr->HasCallDescriptorFlag(CallDescriptor::kFixedTargetRegister),
             reg == kJavaScriptCallCodeStartRegister);
         __ LoadCodeInstructionStart(reg, reg, tag);
-        __ call(reg);
+        __ call(reg, /*notrack=*/true);
       }
       RecordCallPosition(instr);
       frame_access_state()->ClearSPDelta();
@@ -1462,7 +1462,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
           __ Call(wasm_code, constant.rmode());
         }
       } else {
-        __ call(i.InputRegister(0));
+        // TODO(sroettger): how to check this?
+        __ call(i.InputRegister(0), /*notrack=*/true);
       }
       RecordCallPosition(instr);
       frame_access_state()->ClearSPDelta();
@@ -1476,10 +1477,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
           __ near_jmp(wasm_code, constant.rmode());
         } else {
           __ Move(kScratchRegister, wasm_code, constant.rmode());
-          __ jmp(kScratchRegister);
+          __ jmp(kScratchRegister, /*notrack=*/true);
         }
       } else {
-        __ jmp(i.InputRegister(0));
+        // TODO(sroettger): how to check this?
+        __ jmp(i.InputRegister(0), /*notrack=*/true);
       }
       unwinding_info_writer_.MarkBlockWillExit();
       frame_access_state()->ClearSPDelta();
@@ -1499,7 +1501,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
             instr->HasCallDescriptorFlag(CallDescriptor::kFixedTargetRegister),
             reg == kJavaScriptCallCodeStartRegister);
         __ LoadCodeInstructionStart(reg, reg, tag);
-        __ jmp(reg);
+        __ jmp(reg, /*notrack=*/true);
       }
       unwinding_info_writer_.MarkBlockWillExit();
       frame_access_state()->ClearSPDelta();
@@ -1512,7 +1514,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       DCHECK_IMPLIES(
           instr->HasCallDescriptorFlag(CallDescriptor::kFixedTargetRegister),
           reg == kJavaScriptCallCodeStartRegister);
-      __ jmp(reg);
+      // TODO(sroettger): how to check this?
+      __ jmp(reg, /*notrack=*/true);
       unwinding_info_writer_.MarkBlockWillExit();
       frame_access_state()->ClearSPDelta();
       frame_access_state()->SetFrameAccessToDefault();
@@ -7103,7 +7106,7 @@ void CodeGenerator::AssembleArchTableSwitch(Instruction* instr) {
     // Add the notrack prefix to disable landing pad enforcement.
     __ jmp(input, /*notrack=*/true);
 #else
-    __ jmp(input);
+    __ jmp(input, /*notrack=*/true);
 #endif
   } else {
     // For non builtins, the value in the table is 'target_address' (8 bytes)
@@ -7111,7 +7114,7 @@ void CodeGenerator::AssembleArchTableSwitch(Instruction* instr) {
 #ifdef V8_ENABLE_CET_IBT
     __ jmp(Operand(kScratchRegister, input, times_8, 0), /*notrack=*/true);
 #else
-    __ jmp(Operand(kScratchRegister, input, times_8, 0));
+    __ jmp(Operand(kScratchRegister, input, times_8, 0), /*notrack=*/true);
 #endif
   }
 }

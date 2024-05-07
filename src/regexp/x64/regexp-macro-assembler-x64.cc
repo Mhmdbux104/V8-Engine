@@ -176,7 +176,7 @@ void RegExpMacroAssemblerX64::Backtrack() {
   // performance sensitive. Needs more thought how to do this in a fast way.
   __ jmp(rbx, /*notrack=*/true);
 #else
-  __ jmp(rbx);
+  __ jmp(rbx, /*notrack=*/true);
 #endif
 }
 
