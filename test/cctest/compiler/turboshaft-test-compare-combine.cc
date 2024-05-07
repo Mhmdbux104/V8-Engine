@@ -839,6 +839,35 @@ TEST(CombineCompareTwoLogicInputs) {
   }
 }
 
+// This is just a poc for reg alloc issue.
+TEST(RegAllocWithParameters) {
+  RawMachineAssemblerTester<uint32_t> m(
+      MachineType::Uint32(), MachineType::Uint32(), MachineType::Uint32(),
+      MachineType::Uint32());
+
+  // To allocate more registers.
+  // parameter0 and parameter1 are both zero, so tmpx should be all zero too.
+  OpIndex tmp1 = m.Word32BitwiseAnd(m.Parameter(0), m.Parameter(1));
+  OpIndex tmp2 = m.Word32BitwiseAnd(m.Parameter(1), tmp1);
+  OpIndex tmp3 = m.Word32BitwiseAnd(tmp1, tmp2);
+  OpIndex tmp4 = m.Word32BitwiseAnd(tmp3, m.Parameter(0));
+  OpIndex tmp5 = m.Word32BitwiseAnd(tmp4, tmp2);
+  OpIndex tmp6 = m.Word32BitwiseAnd(tmp5, tmp3);
+
+  // tmp6 is zero, so logic2 = parameter2 | parameter3
+  OpIndex logic1 = m.Word32BitwiseOr(m.Parameter(2), m.Parameter(3));
+  OpIndex logic2 = m.Word32BitwiseOr(tmp6, logic1);
+
+  m.Return(logic2);
+
+  uint32_t a, b, c, d;
+  a = b = 0;
+  c = 0x1;
+  d = 0x10;
+  uint32_t result = m.Call(a, b, c, d);
+  CHECK_EQ(result, c | d);
+}
+
 }  // end namespace
 
 }  // namespace v8::internal::compiler::turboshaft
