@@ -70,6 +70,24 @@
       "parentUuid": "e37a154e_7631fbed",
       "revId": "18586b70cc0c2e15f7253ac588a2989f251f2501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a798df2_0fb6963d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-07T18:10:47Z",
+      "side": 1,
+      "message": "It seems Seth introduced this because of https://g-issues.chromium.org/issues/40070790. Seems like a Clusterfuzz issue that we likely did not commit. Can you check whether this still works (or fails without)? Would definitely be nice if we could get rid of this code.\n\nI believe I unfortunately never followed up on this issue...",
+      "parentUuid": "e37a154e_7631fbed",
+      "revId": "18586b70cc0c2e15f7253ac588a2989f251f2501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
