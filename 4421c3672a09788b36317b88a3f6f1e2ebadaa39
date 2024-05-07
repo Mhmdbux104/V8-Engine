@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb81e280_14da2dcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2024-05-07T05:14:50Z",
+      "side": 1,
+      "message": "Thanks. I opened https://chromium-review.googlesource.com/c/v8/v8/+/5518753 with this change.",
+      "parentUuid": "d37dff7c_fdebdf37",
+      "revId": "4421c3672a09788b36317b88a3f6f1e2ebadaa39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfc10f5c_cfdee4a6",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-05-06T12:43:27Z",
       "side": 1,
       "message": "This breaks compilation with the Clang version shipped in latest Xcode: https://github.com/nodejs/node-v8/issues/281\n\nIs there a way to adapt for it?",
+      "revId": "4421c3672a09788b36317b88a3f6f1e2ebadaa39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d3bf0e_2c318cad",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2056,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2024-05-07T05:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfc10f5c_cfdee4a6",
       "revId": "4421c3672a09788b36317b88a3f6f1e2ebadaa39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
