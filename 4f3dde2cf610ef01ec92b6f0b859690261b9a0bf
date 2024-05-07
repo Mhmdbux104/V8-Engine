@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f98964b_c81bd632",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-07T14:49:41Z",
+      "side": 1,
+      "message": "nit: drop one",
+      "range": {
+        "startLine": 9,
+        "startChar": 269,
+        "endLine": 9,
+        "endChar": 276
+      },
+      "revId": "4f3dde2cf610ef01ec92b6f0b859690261b9a0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f9e439_707d2c0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-07T14:49:41Z",
+      "side": 1,
+      "message": "nit: implements",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "4f3dde2cf610ef01ec92b6f0b859690261b9a0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ccc39d4_5c5ed6d2",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-07T14:49:41Z",
+      "side": 1,
+      "message": "nit: To avoid constructor boilerplate your could implement this as:\n\n@cached_property\ndef local_staging_implementations(self):\n  return set()\n```suggestion\n\n  @cached_property\n  def local_staging_implementations(self):\n    return set()\n```",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 46
+      },
+      "revId": "4f3dde2cf610ef01ec92b6f0b859690261b9a0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d769f601_25c2f365",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-07T14:49:41Z",
+      "side": 1,
+      "message": "We are usually not that verbose in the test runner. Maybe this could be hidden behind the -v option of the test framework?",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 79
+      },
+      "revId": "4f3dde2cf610ef01ec92b6f0b859690261b9a0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88de25e5_20854e7a",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-07T14:49:41Z",
+      "side": 1,
+      "message": "Not understanding this yet. The first time the method is called, we don\u0027t skip? Then from the second time on we skip? Why that?",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 58
+      },
+      "revId": "4f3dde2cf610ef01ec92b6f0b859690261b9a0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e41a419f_8b8a8953",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-07T14:49:41Z",
+      "side": 1,
+      "message": "nit: Make this a @cached_property? It might be called more than once...\n```suggestion\n  @cached_property\n  def has_local_staging_implementation(self):\n```",
+      "range": {
+        "startLine": 261,
+        "startChar": 6,
+        "endLine": 261,
+        "endChar": 38
+      },
+      "revId": "4f3dde2cf610ef01ec92b6f0b859690261b9a0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
