@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "845072e3_9ad91da4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-07T18:17:02Z",
+      "side": 1,
+      "message": "+1 on the build configs and deps change. Can\u0027t say anything about the overall plan of these macros in V8. Leaving this to owners.",
+      "revId": "fc4682c08f3ad24d2b26f69af95fa531114295b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
