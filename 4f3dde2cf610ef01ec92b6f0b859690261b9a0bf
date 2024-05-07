@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f471b7e7_95a6053d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-05-07T15:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f98964b_c81bd632",
+      "range": {
+        "startLine": 9,
+        "startChar": 269,
+        "endLine": 9,
+        "endChar": 276
+      },
+      "revId": "4f3dde2cf610ef01ec92b6f0b859690261b9a0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02f9e439_707d2c0f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-07T14:49:41Z",
       "side": 1,
       "message": "nit: implements",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "4f3dde2cf610ef01ec92b6f0b859690261b9a0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "531aa9f1_82f20604",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-05-07T15:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02f9e439_707d2c0f",
       "range": {
         "startLine": 13,
         "startChar": 9,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4eedd09_7db7b5d1",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-05-07T15:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ccc39d4_5c5ed6d2",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 46
+      },
+      "revId": "4f3dde2cf610ef01ec92b6f0b859690261b9a0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d769f601_25c2f365",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-05-07T14:49:41Z",
       "side": 1,
       "message": "We are usually not that verbose in the test runner. Maybe this could be hidden behind the -v option of the test framework?",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 79
+      },
+      "revId": "4f3dde2cf610ef01ec92b6f0b859690261b9a0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0228af44_ed4a56c8",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-05-07T15:08:32Z",
+      "side": 1,
+      "message": "As V8\u0027s staging gets emptied by imports that come with staging tests that got into Test262 via exports, we have rare occasions to print anything here. Even more rare will be the case when somebody needs to shadow a test. I think this is an important signal; as it is the one on line #167.",
+      "parentUuid": "d769f601_25c2f365",
       "range": {
         "startLine": 134,
         "startChar": 8,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbd034f_9ceeddaf",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-05-07T15:08:32Z",
+      "side": 1,
+      "message": "We need to cover the case where a local test gets added to V8 for the first time ever; it does not exist yet in Test262. When we find the same name (path_js really) we are sure the test is present in both places and we can ignore it this time.",
+      "parentUuid": "88de25e5_20854e7a",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 58
+      },
+      "revId": "4f3dde2cf610ef01ec92b6f0b859690261b9a0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e41a419f_8b8a8953",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-05-07T14:49:41Z",
       "side": 1,
       "message": "nit: Make this a @cached_property? It might be called more than once...\n```suggestion\n  @cached_property\n  def has_local_staging_implementation(self):\n```",
+      "range": {
+        "startLine": 261,
+        "startChar": 6,
+        "endLine": 261,
+        "endChar": 38
+      },
+      "revId": "4f3dde2cf610ef01ec92b6f0b859690261b9a0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a27035a_b016cb39",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-05-07T15:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e41a419f_8b8a8953",
       "range": {
         "startLine": 261,
         "startChar": 6,
