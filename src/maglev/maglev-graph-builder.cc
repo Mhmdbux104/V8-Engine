@@ -2760,6 +2760,13 @@ void MaglevGraphBuilder::VisitTestReferenceEqual() {
     SetAccumulator(GetRootConstant(RootIndex::kTrueValue));
     return;
   }
+  if (SmiConstant* left_smi = lhs->TryCast<SmiConstant>()) {
+    if (SmiConstant* right_smi = rhs->TryCast<SmiConstant>()) {
+      SetAccumulator(
+          GetBooleanConstant(left_smi->value() == right_smi->value()));
+      return;
+    }
+  }
   SetAccumulator(AddNewNode<TaggedEqual>({lhs, rhs}));
 }
 
