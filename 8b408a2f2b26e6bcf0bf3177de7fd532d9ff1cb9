@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e214438_e2350a3d",
+        "filename": "src/common/simd128.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-07T12:00:59Z",
+      "side": 1,
+      "message": "Note: The whole file was moved from wasm-value.h. The only change:\nI marked the `Simd128` as `aslignas(double)`. This should not be necessary as we use `base::ReadUnalignedValue` or `memcpy` anyways to access the values.\nStill, it might be beneficial for performance to guarantee the alignment.",
+      "revId": "8b408a2f2b26e6bcf0bf3177de7fd532d9ff1cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c502e9cd_57eaaf22",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-07T12:00:59Z",
+      "side": 1,
+      "message": "We could also add a method to `FrameDescription` for storing 128 bit values into it but it would just move this splitting of the value by one level and I\u0027m not sure if that has any benefit.",
+      "range": {
+        "startLine": 1029,
+        "startChar": 14,
+        "endLine": 1031,
+        "endChar": 65
+      },
+      "revId": "8b408a2f2b26e6bcf0bf3177de7fd532d9ff1cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb4c895_0762cc0e",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-07T12:00:59Z",
+      "side": 1,
+      "message": "I really don\u0027t know a good way to print an S128 value. First I split it into 2 i64s which I printed as two different hex values but then I realized that this will produce weird results on little-endian architectures. So instead we print it byte-wise.\nAn example:\n```\n     56: 0x 0c 00 00 00 0c 00 00 00 0c 00 00 00 0c 00 00 00 ; xmm3 (Simd128)\n     57: 0x 0d 00 00 00 0d 00 00 00 0d 00 00 00 0d 00 00 00 ; xmm1 (Simd128)\n     58: 0x 0e 00 00 00 0e 00 00 00 0e 00 00 00 0e 00 00 00 ; (Simd128) [fp - 464]\n     59: 0x 0f 00 00 00 0f 00 00 00 0f 00 00 00 0f 00 00 00 ; (Simd128) [fp - 448]\n```\nShould we remove the `0x` prefix or remove the space after it? It looks a bit weird all in all.",
+      "range": {
+        "startLine": 1564,
+        "startChar": 16,
+        "endLine": 1565,
+        "endChar": 50
+      },
+      "revId": "8b408a2f2b26e6bcf0bf3177de7fd532d9ff1cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3b0a3e_ca734c6f",
+        "filename": "test/message/wasm-trace-deopt.out",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-07T12:00:59Z",
+      "side": 1,
+      "message": "Here we can see the impact of endianness on the printing (which is somewhat unavoidable as we do not know if this contains 16 int8s, 32 int16s, ...)",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "8b408a2f2b26e6bcf0bf3177de7fd532d9ff1cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

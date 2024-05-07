@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc3155e_baebe486",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-07T12:00:59Z",
+      "side": 0,
+      "message": "All of this moved to `simd128.h`.",
+      "revId": "1114231c1aaf0bc033e1f6f5f910d62be670ae30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
