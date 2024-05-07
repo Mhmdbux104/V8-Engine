@@ -109,6 +109,10 @@ class VariantsGenerator(testsuite.VariantsGenerator):
 
 
 class TestLoader(testsuite.JSTestLoader):
+  def __init__(self, ctx, suite, test_class, test_config, test_root):
+    super().__init__(ctx, suite, test_class, test_config, test_root)
+    self.local_staging_implementations = set()
+
   @property
   def test_dirs(self):
     return [
@@ -125,6 +129,11 @@ class TestLoader(testsuite.JSTestLoader):
     return {"intl402", "Intl402"} if self.test_config.noi18n else set()
 
   def _should_filter_by_test(self, test):
+    if test.has_local_staging_implementation():
+      if test.path_js in self.local_staging_implementations:
+        print(f"Skipping test {test.path_js} as it has a local implementation")
+        return True
+      self.local_staging_implementations.add(test.path_js)
     features = test.test_record.get("features", [])
     return SKIPPED_FEATURES.intersection(features)
 
@@ -248,6 +257,11 @@ class TestCase(testcase.D8TestCase):
     if path.exists():
       return path
     return self.suite.test_root / self.path_js
+
+  def has_local_staging_implementation(self):
+    return  (str(self.path_js).startswith("staging")
+        and (self.suite.local_test_root / self.path_js).exists()
+    )
 
   @property
   def output_proc(self):
