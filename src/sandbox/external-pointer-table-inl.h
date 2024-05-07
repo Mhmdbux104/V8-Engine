@@ -47,7 +47,8 @@ void ExternalPointerTableEntry::SetExternalPointer(Address value,
 bool ExternalPointerTableEntry::HasExternalPointer(
     ExternalPointerTag tag) const {
   auto payload = payload_.load(std::memory_order_relaxed);
-  return tag == kAnyExternalPointerTag || payload.IsTaggedWith(tag);
+  return tag == kAnyExternalPointerTag ||
+         payload.IsTaggedWith(tag, kExternalPointerTagMaskWithoutMarkBit);
 }
 
 Address ExternalPointerTableEntry::ExchangeExternalPointer(
@@ -66,12 +67,12 @@ Address ExternalPointerTableEntry::ExchangeExternalPointer(
 ExternalPointerTag ExternalPointerTableEntry::GetExternalPointerTag() const {
   auto payload = payload_.load(std::memory_order_relaxed);
   DCHECK(payload.ContainsExternalPointer());
-  return payload.ExtractTag();
+  return payload.ExtractTag(kExternalPointerTagMask);
 }
 
 Address ExternalPointerTableEntry::ExtractManagedResourceOrNull() const {
   auto payload = payload_.load(std::memory_order_relaxed);
-  ExternalPointerTag tag = payload.ExtractTag();
+  ExternalPointerTag tag = payload.ExtractTag(kExternalPointerTagMask);
   if (IsManagedExternalPointerType(tag)) {
     return payload.Untag(tag);
   }

@@ -101,7 +101,7 @@ uint32_t ExternalBufferTable::SweepAndCompact(Space* space,
         // since it is guaranteed to be dead.
         bool entry_was_resolved = false;
         Address handle_location =
-            payload.ExtractEvacuationEntryHandleLocation();
+            payload.Untag(kExternalBufferEvacuationEntryTag);
         if (!space->FieldWasInvalidated(handle_location)) {
           entry_was_resolved = TryResolveEvacuationEntryDuringSweeping(
               i, reinterpret_cast<ExternalBufferHandle*>(handle_location),
