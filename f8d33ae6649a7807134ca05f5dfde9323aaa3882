@@ -196,6 +196,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a94d634_ae86d2d5",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2841,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-07T07:01:15Z",
+      "side": 1,
+      "message": "It was complaining because the value is assigned but never used.",
+      "parentUuid": "9ecdd679_1ad8ea14",
+      "range": {
+        "startLine": 2841,
+        "startChar": 2,
+        "endLine": 2841,
+        "endChar": 5
+      },
+      "revId": "f8d33ae6649a7807134ca05f5dfde9323aaa3882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8cfe73a_0df77b0b",
