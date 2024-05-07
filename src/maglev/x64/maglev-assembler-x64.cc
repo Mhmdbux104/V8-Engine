@@ -463,6 +463,8 @@ void MaglevAssembler::Prologue(Graph* graph) {
                                                             CodeKind::MAGLEV));
   }
 
+  CalleePrologue(graph->parameters().size());
+
   EnterFrame(StackFrame::MAGLEV);
   // Save arguments in frame.
   // TODO(leszeks): Consider eliding this frame if we don't make any calls

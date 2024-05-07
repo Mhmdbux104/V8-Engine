@@ -1936,21 +1936,27 @@ Reduction JSTypedLowering::ReduceJSCall(Node* node) {
     int formal_count =
         shared->internal_formal_parameter_count_without_receiver();
     if (formal_count > arity) {
+      // TODO we could drop this case entirely (and rely on the last 'else'
+      // branch instead) if we can also do argument adaption in the CEntry
+      // builtin in this case.
       node->RemoveInput(n.FeedbackVectorIndex());
       // Underapplication. Massage the arguments to match the expected number of
       // arguments.
+      /*
+      // TODO drop this.
       for (int i = arity; i < formal_count; i++) {
         node->InsertInput(graph()->zone(), arity + 2,
                           jsgraph()->UndefinedConstant());
       }
+      */
 
       // Patch {node} to a direct call.
-      node->InsertInput(graph()->zone(), formal_count + 2, new_target);
-      node->InsertInput(graph()->zone(), formal_count + 3,
+      node->InsertInput(graph()->zone(), arity + 2, new_target);
+      node->InsertInput(graph()->zone(), arity + 3,
                         jsgraph()->ConstantNoHole(JSParameterCount(arity)));
       NodeProperties::ChangeOp(node,
                                common()->Call(Linkage::GetJSCallDescriptor(
-                                   graph()->zone(), false, 1 + formal_count,
+                                   graph()->zone(), false, 1 + arity,
                                    flags | CallDescriptor::kCanUseRoots)));
     } else if (shared->HasBuiltinId() &&
                Builtins::IsCpp(shared->builtin_id())) {
