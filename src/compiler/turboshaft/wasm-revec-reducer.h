@@ -387,6 +387,7 @@ class WasmRevecAnalyzer {
       : graph_(graph),
         phase_zone_(zone),
         store_seeds_(zone),
+        reduce_seeds_(zone),
         slp_tree_(nullptr),
         revectorizable_node_(zone),
         should_reduce_(false),
@@ -433,7 +434,8 @@ class WasmRevecAnalyzer {
 
   Graph& graph_;
   Zone* phase_zone_;
-  ZoneVector<std::pair<const StoreOp*, const StoreOp*>> store_seeds_;
+  ZoneVector<std::pair<OpIndex, OpIndex>> store_seeds_;
+  ZoneVector<std::pair<OpIndex, OpIndex>> reduce_seeds_;
   const wasm::WasmModule* module_ = PipelineData::Get().wasm_module();
   const wasm::FunctionSig* signature_ = PipelineData::Get().wasm_sig();
   SLPTree* slp_tree_;
