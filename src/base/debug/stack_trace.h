@@ -90,6 +90,8 @@ class V8_BASE_EXPORT StackTrace {
   size_t count_;
 };
 
+V8_BASE_EXPORT void SetGwpAsanTrace(void (*gwp_asan_trace)(void*));
+
 }  // namespace debug
 }  // namespace base
 }  // namespace v8

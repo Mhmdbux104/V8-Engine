@@ -175,6 +175,10 @@ PRIMITIVE_ACCESSORS(WasmTrustedInstanceData, memory0_start, uint8_t*,
                     kMemory0StartOffset)
 PRIMITIVE_ACCESSORS(WasmTrustedInstanceData, memory0_size, size_t,
                     kMemory0SizeOffset)
+PRIMITIVE_ACCESSORS(WasmTrustedInstanceData, disable_gwp_asan_flag_address,
+                    uint8_t*, kDisableGwpAsanFlagAddressOffset)
+PRIMITIVE_ACCESSORS(WasmTrustedInstanceData, gwp_asan_count_address, size_t*,
+                    kGwpAsanCountAddressOffset)
 PRIMITIVE_ACCESSORS(WasmTrustedInstanceData, new_allocation_limit_address,
                     Address*, kNewAllocationLimitAddressOffset)
 PRIMITIVE_ACCESSORS(WasmTrustedInstanceData, new_allocation_top_address,

@@ -6,6 +6,7 @@
 
 #include "src/common/code-memory-access-inl.h"
 #include "src/heap/base-space.h"
+#include "src/heap/guarded-spaces.h"
 #include "src/heap/large-page.h"
 #include "src/heap/page.h"
 #include "src/heap/read-only-spaces.h"

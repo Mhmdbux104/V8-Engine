@@ -159,6 +159,49 @@ Node* MemoryLowering::AlignToAllocationAlignment(Node* value) {
   return already_aligned.PhiAt(0);
 }
 
+// TODO: Add testcases. and check code size increase.
+Node* MemoryLowering::InstallGwpAsanAllocationHook(
+    Node* size, Node* disable_gwp_asan_flag_address,
+    GraphAssemblerLabel<1>* object_allocated_label) {
+  Node* allocate_gwp_asan_builtin;
+  if (!is_wasm_) {
+    allocate_gwp_asan_builtin = __ AllocateInGuardedSpaceStubConstant();
+  } else {
+    if (isolate_ == nullptr) {
+      Builtin builtin = Builtin::kWasmAllocateInGuardedSpace;
+      static_assert(std::is_same<Smi, BuiltinPtr>(), "BuiltinPtr must be Smi");
+      allocate_gwp_asan_builtin =
+          graph()->NewNode(common()->NumberConstant(static_cast<int>(builtin)));
+    } else {
+      allocate_gwp_asan_builtin = __ WasmAllocateInGuardedSpaceStubConstant();
+    }
+  }
+
+  auto continue_plain_allocation = __ MakeLabel(MachineRepresentation::kWord64);
+  auto call_runtime = __ MakeDeferredLabel();
+
+  // Check if GWP-ASan is enabled.
+  Node* disable_gwp_asan_flag =
+      __ Load(MachineType::Uint8(), disable_gwp_asan_flag_address,
+              __ IntPtrConstant(0));
+  __ GotoIfNot(disable_gwp_asan_flag, &call_runtime);
+  __ Goto(&continue_plain_allocation, size);
+
+  // Check if it's a turn to intercept allocation.
+  __ Bind(&call_runtime);
+  {
+    EnsureAllocateOperator();
+    Node* vfalse =
+        __ Call(allocate_operator_.get(), allocate_gwp_asan_builtin, size);
+    __ GotoIf(__ TaggedEqual(vfalse, __ IntPtrConstant(0)),
+              &continue_plain_allocation, size);
+    __ Goto(object_allocated_label, vfalse);
+  }
+
+  __ Bind(&continue_plain_allocation);
+  return continue_plain_allocation.PhiAt(0);
+}
+
 Reduction MemoryLowering::ReduceAllocateRaw(Node* node,
                                             AllocationType allocation_type,
                                             AllocationState const** state_ptr) {
@@ -217,6 +260,7 @@ Reduction MemoryLowering::ReduceAllocateRaw(Node* node,
   // Determine the top/limit addresses.
   Node* top_address;
   Node* limit_address;
+  Node* disable_gwp_asan_flag_address;
   if (isolate_ != nullptr) {
     top_address = __ ExternalConstant(
         allocation_type == AllocationType::kYoung
@@ -226,6 +270,8 @@ Reduction MemoryLowering::ReduceAllocateRaw(Node* node,
         allocation_type == AllocationType::kYoung
             ? ExternalReference::new_space_allocation_limit_address(isolate())
             : ExternalReference::old_space_allocation_limit_address(isolate()));
+    disable_gwp_asan_flag_address = __ ExternalConstant(
+        ExternalReference::disable_gwp_asan_flag_address(isolate()));
   } else {
     // Wasm mode: producing isolate-independent code, loading the isolate
     // address at runtime.
@@ -245,9 +291,20 @@ Reduction MemoryLowering::ReduceAllocateRaw(Node* node,
     limit_address =
         __ Load(MachineType::Pointer(), instance_node,
                 __ IntPtrConstant(limit_address_offset - kHeapObjectTag));
+    disable_gwp_asan_flag_address =
+        __ Load(MachineType::Pointer(), instance_node,
+                __ IntPtrConstant(
+                    WasmTrustedInstanceData::kDisableGwpAsanFlagAddressOffset -
+                    kHeapObjectTag));
 #else
     UNREACHABLE();
 #endif  // V8_ENABLE_WEBASSEMBLY
+  }
+
+  auto object_allocated = __ MakeLabel(MachineRepresentation::kTaggedPointer);
+  if (v8_flags.gwp_asan_for_builtins) {
+    size = InstallGwpAsanAllocationHook(size, disable_gwp_asan_flag_address,
+                                        &object_allocated);
   }
 
   // Check if we can fold this allocation into a previous allocation represented
@@ -284,21 +341,30 @@ Reduction MemoryLowering::ReduceAllocateRaw(Node* node,
       // TODO(bmeurer): Defer writing back top as much as possible.
       DCHECK_IMPLIES(V8_COMPRESS_POINTERS_8GB_BOOL,
                      IsAligned(object_size, kObjectAlignment8GbHeap));
-      Node* top = __ IntAdd(state->top(), __ IntPtrConstant(object_size));
+      Node* top = state->top();
+      if (v8_flags.gwp_asan_for_builtins) {
+        top =
+            __ Load(MachineType::Pointer(), top_address, __ IntPtrConstant(0));
+      }
+      Node* new_top = __ IntAdd(top, __ IntPtrConstant(object_size));
       __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                    kNoWriteBarrier),
-               top_address, __ IntPtrConstant(0), top);
+               top_address, __ IntPtrConstant(0), new_top);
 
       // Compute the effective inner allocated address.
       value = __ BitcastWordToTagged(
-          __ IntAdd(state->top(), __ IntPtrConstant(kHeapObjectTag)));
+          __ IntAdd(top, __ IntPtrConstant(kHeapObjectTag)));
+      __ Goto(&object_allocated, value);
+
+      __ Bind(&object_allocated);
+      value = object_allocated.PhiAt(0);
       effect = gasm()->effect();
       control = gasm()->control();
 
       // Extend the allocation {group}.
       group->Add(value);
       *state_ptr =
-          AllocationState::Open(group, state_size, top, effect, zone());
+          AllocationState::Open(group, state_size, new_top, effect, zone());
     } else {
       auto call_runtime = __ MakeDeferredLabel();
       auto done = __ MakeLabel(MachineType::PointerRepresentation());
@@ -322,9 +388,20 @@ Reduction MemoryLowering::ReduceAllocateRaw(Node* node,
 
       __ Bind(&call_runtime);
       {
+        Node* disable_gwp_asan_flag_value =
+            __ Load(MachineType::Uint8(), disable_gwp_asan_flag_address,
+                    __ IntPtrConstant(0));
+        __ Store(
+            StoreRepresentation(MachineRepresentation::kWord8, kNoWriteBarrier),
+            disable_gwp_asan_flag_address, __ IntPtrConstant(0),
+            __ Int32Constant(1));
         EnsureAllocateOperator();
         Node* vfalse = __ BitcastTaggedToWord(__ Call(
             allocate_operator_.get(), allocate_builtin, reservation_size));
+        __ Store(
+            StoreRepresentation(MachineRepresentation::kWord8, kNoWriteBarrier),
+            disable_gwp_asan_flag_address, __ IntPtrConstant(0),
+            disable_gwp_asan_flag_value);
         vfalse = __ IntSub(vfalse, __ IntPtrConstant(kHeapObjectTag));
         __ Goto(&done, vfalse);
       }
@@ -340,6 +417,10 @@ Reduction MemoryLowering::ReduceAllocateRaw(Node* node,
       // Compute the initial object address.
       value = __ BitcastWordToTagged(
           __ IntAdd(done.PhiAt(0), __ IntPtrConstant(kHeapObjectTag)));
+      __ Goto(&object_allocated, value);
+
+      __ Bind(&object_allocated);
+      value = object_allocated.PhiAt(0);
       effect = gasm()->effect();
       control = gasm()->control();
 
@@ -351,7 +432,6 @@ Reduction MemoryLowering::ReduceAllocateRaw(Node* node,
     }
   } else {
     auto call_runtime = __ MakeDeferredLabel();
-    auto done = __ MakeLabel(MachineRepresentation::kTaggedPointer);
 
     // Load allocation top and limit.
     Node* top =
@@ -371,15 +451,16 @@ Reduction MemoryLowering::ReduceAllocateRaw(Node* node,
     __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                  kNoWriteBarrier),
              top_address, __ IntPtrConstant(0), new_top);
-    __ Goto(&done, __ BitcastWordToTagged(
-                       __ IntAdd(top, __ IntPtrConstant(kHeapObjectTag))));
+    __ Goto(&object_allocated, __ BitcastWordToTagged(__ IntAdd(
+                                   top, __ IntPtrConstant(kHeapObjectTag))));
 
     __ Bind(&call_runtime);
     EnsureAllocateOperator();
-    __ Goto(&done, __ Call(allocate_operator_.get(), allocate_builtin, size));
+    __ Goto(&object_allocated,
+            __ Call(allocate_operator_.get(), allocate_builtin, size));
 
-    __ Bind(&done);
-    value = done.PhiAt(0);
+    __ Bind(&object_allocated);
+    value = object_allocated.PhiAt(0);
     effect = gasm()->effect();
     control = gasm()->control();
 
@@ -707,7 +788,8 @@ WriteBarrierKind MemoryLowering::ComputeWriteBarrierKind(
   if (v8_flags.disable_write_barriers) {
     write_barrier_kind = kNoWriteBarrier;
   }
-  if (write_barrier_kind == WriteBarrierKind::kAssertNoWriteBarrier) {
+  if (write_barrier_kind == WriteBarrierKind::kAssertNoWriteBarrier &&
+      !v8_flags.gwp_asan_for_builtins) {
     write_barrier_assert_failed_(node, object, function_debug_name_, zone());
   }
   return write_barrier_kind;

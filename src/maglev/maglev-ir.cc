@@ -3649,8 +3649,24 @@ void AllocationBlock::SetValueLocationConstraints() { DefineAsRegister(this); }
 
 void AllocationBlock::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
+  if (v8_flags.gwp_asan) {
+    MaglevAssembler::ScratchRegisterScope temps(masm);
+    Register scratch = temps.GetDefaultScratchRegister();
+    MemOperand disable_gwp_asan_flag_address = __ ExternalReferenceAsOperand(
+        ExternalReference::disable_gwp_asan_flag_address(masm->isolate()),
+        scratch);
+    __ StoreByte(disable_gwp_asan_flag_address, 1);
+  }
   __ Allocate(register_snapshot(), ToRegister(result()), size(),
               allocation_type());
+  if (v8_flags.gwp_asan) {
+    MaglevAssembler::ScratchRegisterScope temps(masm);
+    Register scratch = temps.GetDefaultScratchRegister();
+    MemOperand disable_gwp_asan_flag_address = __ ExternalReferenceAsOperand(
+        ExternalReference::disable_gwp_asan_flag_address(masm->isolate()),
+        scratch);
+    __ StoreByte(disable_gwp_asan_flag_address, 0);
+  }
 }
 
 int CreateClosure::MaxCallStackArgs() const {

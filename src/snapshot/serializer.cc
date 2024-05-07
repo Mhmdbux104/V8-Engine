@@ -896,6 +896,8 @@ SnapshotSpace GetSnapshotSpace(Tagged<HeapObject> object) {
       // basically duplicates shared heap objects for each isolate again.
       case SHARED_SPACE:
       case SHARED_LO_SPACE:
+      // Guarded objects are currently encoded as 'old' snapshot objects.
+      case GUARDED_SPACE:
         return SnapshotSpace::kOld;
       case CODE_SPACE:
         return SnapshotSpace::kCode;

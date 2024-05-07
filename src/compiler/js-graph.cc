@@ -176,6 +176,10 @@ DEFINE_GETTER(AllocateInOldGenerationStubConstant, Code,
               HeapConstantNoHole(BUILTIN_CODE(isolate(),
                                               AllocateInOldGeneration)))
 
+DEFINE_GETTER(AllocateInGuardedSpaceStubConstant, Code,
+              HeapConstantNoHole(BUILTIN_CODE(isolate(),
+                                              AllocateInGuardedSpace)))
+
 #if V8_ENABLE_WEBASSEMBLY
 DEFINE_GETTER(WasmAllocateInYoungGenerationStubConstant, Code,
               HeapConstantNoHole(BUILTIN_CODE(isolate(),
@@ -184,6 +188,10 @@ DEFINE_GETTER(WasmAllocateInYoungGenerationStubConstant, Code,
 DEFINE_GETTER(WasmAllocateInOldGenerationStubConstant, Code,
               HeapConstantNoHole(BUILTIN_CODE(isolate(),
                                               WasmAllocateInOldGeneration)))
+
+DEFINE_GETTER(WasmAllocateInGuardedSpaceStubConstant, Code,
+              HeapConstantNoHole(BUILTIN_CODE(isolate(),
+                                              WasmAllocateInGuardedSpace)))
 #endif
 
 DEFINE_GETTER(ArrayConstructorStubConstant, Code,

@@ -7,6 +7,7 @@
 
 #include "src/base/logging.h"
 #include "src/common/globals.h"
+#include "src/heap/guarded-spaces.h"
 #include "src/heap/heap-allocator.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/local-heap.h"
@@ -60,6 +61,10 @@ OldLargeObjectSpace* HeapAllocator::trusted_lo_space() const {
   return static_cast<OldLargeObjectSpace*>(spaces_[TRUSTED_LO_SPACE]);
 }
 
+GuardedSpace* HeapAllocator::guarded_space() const {
+  return static_cast<GuardedSpace*>(spaces_[GUARDED_SPACE]);
+}
+
 bool HeapAllocator::CanAllocateInReadOnlySpace() const {
   return read_only_space()->writable();
 }
@@ -93,6 +98,22 @@ V8_WARN_UNUSED_RESULT V8_INLINE AllocationResult HeapAllocator::AllocateRaw(
 
   if (heap_->CanSafepoint()) {
     local_heap_->Safepoint();
+  }
+
+  if (V8_UNLIKELY(guarded_space()) &&
+      (type == AllocationType::kYoung || type == AllocationType::kOld)) {
+    if (V8_UNLIKELY(guarded_space()->Sample())) {
+      AllocationResult allocation = guarded_space()->AllocateRaw(size_in_bytes);
+      Tagged<HeapObject> object;
+      if (allocation.To(&object)) {
+        if (local_heap_->is_main_thread()) {
+          for (auto& tracker : heap_->allocation_trackers_) {
+            tracker->AllocationEvent(object.address(), size_in_bytes);
+          }
+        }
+        return allocation;
+      }
+    }
   }
 
   const size_t large_object_threshold = heap_->MaxRegularHeapObjectSize(type);

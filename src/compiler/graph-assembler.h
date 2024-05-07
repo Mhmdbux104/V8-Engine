@@ -132,8 +132,10 @@ class Reducer;
 #define JSGRAPH_SINGLETON_CONSTANT_LIST(V)                         \
   V(AllocateInOldGenerationStub, InstructionStream)                \
   V(AllocateInYoungGenerationStub, InstructionStream)              \
+  V(AllocateInGuardedSpaceStub, InstructionStream)                 \
   IF_WASM(V, WasmAllocateInYoungGenerationStub, InstructionStream) \
   IF_WASM(V, WasmAllocateInOldGenerationStub, InstructionStream)   \
+  IF_WASM(V, WasmAllocateInGuardedSpaceStub, InstructionStream)    \
   V(BigIntMap, Map)                                                \
   V(BooleanMap, Map)                                               \
   V(EmptyString, String)                                           \

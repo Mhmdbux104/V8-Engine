@@ -7901,7 +7901,7 @@ static void IndependentWeakHandle(bool global_gc, bool interlinked) {
       a->Set(context, v8_str("x"), b).FromJust();
       b->Set(context, v8_str("x"), a).FromJust();
     }
-    if (i::v8_flags.single_generation || global_gc) {
+    if (i::v8_flags.single_generation || global_gc || i::v8_flags.gwp_asan) {
       i::heap::InvokeMajorGC(CcTest::heap());
     } else {
       i::heap::InvokeMinorGC(CcTest::heap());
@@ -7928,7 +7928,7 @@ static void IndependentWeakHandle(bool global_gc, bool interlinked) {
     i::DisableConservativeStackScanningScopeForTesting no_stack_scanning(
         CcTest::heap());
 
-    if (i::v8_flags.single_generation || global_gc) {
+    if (i::v8_flags.single_generation || global_gc || i::v8_flags.gwp_asan) {
       i::heap::InvokeMajorGC(CcTest::heap());
     } else {
       i::heap::InvokeMinorGC(CcTest::heap());

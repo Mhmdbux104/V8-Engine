@@ -1457,6 +1457,7 @@ TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
   TNode<IntPtrT> new_top =
       IntPtrAdd(UncheckedCast<IntPtrT>(top), adjusted_size.value());
 
+  GotoIf(GwpAsanEnabled(), &runtime_call);
   Branch(UintPtrGreaterThanOrEqual(new_top, limit), &runtime_call,
          &no_runtime_call);
 
@@ -1619,6 +1620,12 @@ TNode<HeapObject> CodeStubAssembler::AllocateInNewSpace(int size_in_bytes,
 TNode<HeapObject> CodeStubAssembler::Allocate(int size_in_bytes,
                                               AllocationFlags flags) {
   return CodeStubAssembler::Allocate(IntPtrConstant(size_in_bytes), flags);
+}
+
+TNode<BoolT> CodeStubAssembler::GwpAsanEnabled() {
+  TNode<Uint8T> disable_gwp_asan_flag = Load<Uint8T>(ExternalConstant(
+      ExternalReference::disable_gwp_asan_flag_address(isolate())));
+  return Word32Equal(disable_gwp_asan_flag, Int32Constant(0));
 }
 
 TNode<BoolT> CodeStubAssembler::IsRegularHeapObjectSize(TNode<IntPtrT> size) {
@@ -4776,6 +4783,13 @@ CodeStubAssembler::AllocateUninitializedJSArrayWithElements(
 
     BIND(&next);
 
+    TNode<ExternalReference> disable_gwp_asan_flag_address = ExternalConstant(
+        ExternalReference::disable_gwp_asan_flag_address(isolate()));
+    TNode<Uint8T> disable_gwp_asan_flag_value =
+        Load<Uint8T>(disable_gwp_asan_flag_address);
+    StoreNoWriteBarrier(MachineRepresentation::kWord8,
+                        disable_gwp_asan_flag_address, Int32Constant(1));
+
     // Fold all objects into a single new space allocation.
     array =
         AllocateUninitializedJSArray(array_map, length, allocation_site, size);
@@ -4783,6 +4797,9 @@ CodeStubAssembler::AllocateUninitializedJSArrayWithElements(
 
     StoreObjectFieldNoWriteBarrier(array.value(), JSObject::kElementsOffset,
                                    elements.value());
+    StoreNoWriteBarrier(MachineRepresentation::kWord8,
+                        disable_gwp_asan_flag_address,
+                        disable_gwp_asan_flag_value);
 
     // Setup elements object.
     static_assert(FixedArrayBase::kHeaderSize == 2 * kTaggedSize);
@@ -5088,7 +5105,8 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
         to_kind, capacity, allocation_flags, var_target_map.value());
     var_result = to_elements;
 
-#if !defined(V8_ENABLE_SINGLE_GENERATION) && !V8_ENABLE_STICKY_MARK_BITS_BOOL
+#if !defined(V8_ENABLE_SINGLE_GENERATION) && \
+    !V8_ENABLE_STICKY_MARK_BITS_BOOL && !defined(V8_ENABLE_GWP_ASAN)
 #ifdef DEBUG
     TNode<IntPtrT> object_word = BitcastTaggedToWord(to_elements);
     TNode<IntPtrT> object_page_header = MemoryChunkFromAddress(object_word);

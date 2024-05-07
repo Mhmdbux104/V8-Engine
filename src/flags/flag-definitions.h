@@ -3045,6 +3045,24 @@ DEFINE_NEG_IMPLICATION(single_threaded_gc, cppheap_concurrent_marking)
 DEFINE_BOOL(single_threaded_gc_in_background, false,
             "disable the use of background gc tasks when in background")
 
+// GWP-Asan related flags.
+DEFINE_BOOL(gwp_asan, false, "enables GWP-Asan")
+DEFINE_BOOL(
+    gwp_asan_for_builtins, false,
+    "Hook allocations in builtins for GWP-Asan when generating a snapshot")
+DEFINE_INT(gwp_asan_max_pages, 2048, "max number of GWP-Asan pages")
+DEFINE_INT(gwp_asan_max_allocations, 70, "max number of GWP-Asan allocations")
+DEFINE_INT(gwp_asan_max_metadata, 255, "max number of GWP-Asan metadata")
+DEFINE_INT(gwp_asan_sampling_multiplier, 1000,
+           "GWP-Asan sampling frequency multiplier")
+DEFINE_INT(gwp_asan_sampling_range, 16, "GWP-Asan sampling frequency range")
+
+#ifdef V8_ENABLE_GWP_ASAN
+#define V8_GWP_ASAN_BOOL true
+#else
+#define V8_GWP_ASAN_BOOL false
+#endif
+
 #if defined(V8_USE_LIBM_TRIG_FUNCTIONS)
 DEFINE_BOOL(use_libm_trig_functions, true, "use libm trig functions")
 #endif

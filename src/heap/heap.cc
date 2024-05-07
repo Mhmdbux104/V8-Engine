@@ -442,9 +442,11 @@ size_t Heap::CommittedMemory() {
 
   size_t new_space_committed = new_space_ ? new_space_->CommittedMemory() : 0;
   size_t new_lo_space_committed = new_lo_space_ ? new_lo_space_->Size() : 0;
+  size_t guarded_space_committed =
+      guarded_space_ ? guarded_space_->CommittedMemory() : 0;
 
   return new_space_committed + new_lo_space_committed +
-         CommittedOldGenerationMemory();
+         guarded_space_committed + CommittedOldGenerationMemory();
 }
 
 size_t Heap::CommittedPhysicalMemory() {
@@ -4572,6 +4574,10 @@ bool Heap::Contains(Tagged<HeapObject> value) const {
   if (ReadOnlyHeap::Contains(value)) {
     return false;
   }
+  // TODO: Update highest/lowest allocation limit?
+  if (guarded_space_ && guarded_space_->Contains(value)) {
+    return true;
+  }
   if (memory_allocator()->IsOutsideAllocatedSpace(value.address())) {
     return false;
   }
@@ -4652,6 +4658,8 @@ bool Heap::InSpace(Tagged<HeapObject> value, AllocationSpace space) const {
       return trusted_lo_space_->Contains(value);
     case RO_SPACE:
       return ReadOnlyHeap::Contains(value);
+    case GUARDED_SPACE:
+      return guarded_space_->Contains(value);
   }
   UNREACHABLE();
 }
@@ -4686,6 +4694,8 @@ bool Heap::InSpaceSlow(Address addr, AllocationSpace space) const {
       return trusted_lo_space_->ContainsSlow(addr);
     case RO_SPACE:
       return read_only_space_->ContainsSlow(addr);
+    case GUARDED_SPACE:
+      return guarded_space_->ContainsSlow(addr);
   }
   UNREACHABLE();
 }
@@ -4703,6 +4713,7 @@ bool Heap::IsValidAllocationSpace(AllocationSpace space) {
     case TRUSTED_SPACE:
     case TRUSTED_LO_SPACE:
     case RO_SPACE:
+    case GUARDED_SPACE:
       return true;
     default:
       return false;
@@ -5983,6 +5994,12 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
   trusted_lo_space_ =
       static_cast<TrustedLargeObjectSpace*>(space_[TRUSTED_LO_SPACE].get());
 
+  if (v8_flags.gwp_asan || v8_flags.gwp_asan_for_builtins) {
+    space_[GUARDED_SPACE] = std::make_unique<GuardedSpace>(this);
+    guarded_space_ = static_cast<GuardedSpace*>(space_[GUARDED_SPACE].get());
+  }
+  SetDisableGwpAsanFlag(!v8_flags.gwp_asan);
+
   main_thread_local_heap()->SetUpMainThread(new_allocation_info,
                                             old_allocation_info);
 
@@ -6052,6 +6069,9 @@ void Heap::InitializeOncePerProcess() {
   MemoryAllocator::InitializeOncePerProcess();
   if (v8_flags.predictable) {
     ::heap::base::WorklistBase::EnforcePredictableOrder();
+  }
+  if (v8_flags.gwp_asan || v8_flags.gwp_asan_for_builtins) {
+    GuardedSpaceManager::InitializeOncePerProcess();
   }
 }
 
@@ -6448,7 +6468,8 @@ void Heap::CompactWeakArrayLists() {
 
   // Find known WeakArrayLists and compact them.
   Handle<WeakArrayList> scripts(script_list(), isolate());
-  DCHECK_IMPLIES(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL, InOldSpace(*scripts));
+  DCHECK_IMPLIES(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL && !v8_flags.gwp_asan,
+                 InOldSpace(*scripts));
   scripts = CompactWeakArrayList(this, scripts, AllocationType::kOld);
   set_script_list(*scripts);
 }
@@ -6617,7 +6638,8 @@ void Heap::ClearRecordedSlotRange(Address start, Address end) {
     // This method will be invoked on objects in shared space for
     // internalization and string forwarding during GC.
     DCHECK(page->owner_identity() == OLD_SPACE ||
-           page->owner_identity() == SHARED_SPACE);
+           page->owner_identity() == SHARED_SPACE ||
+           page->owner_identity() == GUARDED_SPACE);
 
     if (!page->SweepingDone()) {
       RememberedSet<OLD_TO_NEW>::RemoveRange(page, start, end,
@@ -7203,6 +7225,7 @@ bool Heap::AllowedToBeMigrated(Tagged<Map> map, Tagged<HeapObject> obj,
     case SHARED_LO_SPACE:
     case TRUSTED_LO_SPACE:
     case RO_SPACE:
+    case GUARDED_SPACE:
       return false;
   }
   UNREACHABLE();

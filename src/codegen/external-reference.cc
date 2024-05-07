@@ -630,6 +630,15 @@ ExternalReference ExternalReference::uses_shared_heap_flag_address(
       isolate->isolate_data()->uses_shared_heap_flag_address());
 }
 
+ExternalReference ExternalReference::disable_gwp_asan_flag_address(
+    Isolate* isolate) {
+  return ExternalReference(isolate->heap()->DisableGwpAsanFlagAddress());
+}
+
+ExternalReference ExternalReference::gwp_asan_count_address(Isolate* isolate) {
+  return ExternalReference(isolate->heap()->GwpAsanCountAddress());
+}
+
 ExternalReference ExternalReference::new_space_allocation_top_address(
     Isolate* isolate) {
   return ExternalReference(isolate->heap()->NewSpaceAllocationTopAddress());

@@ -35,9 +35,26 @@ namespace {
 // exception. Only used in unit tests.
 LPTOP_LEVEL_EXCEPTION_FILTER g_previous_filter = nullptr;
 
+void (*g_gwp_asan_trace)(void*) = nullptr;
+// A handle to our registered exception handler, so that we can remove it
+// again later.
+void* g_registered_gwp_asan_handler = nullptr;
+
 bool g_dump_stack_in_signal_handler = true;
 bool g_initialized_symbols = false;
 DWORD g_init_error = ERROR_SUCCESS;
+
+// Prints GWP-Asan trace.
+long WINAPI GwpAsanExceptionFilter(EXCEPTION_POINTERS* info) {  // NOLINT
+  auto* record = info->ExceptionRecord;
+  if (g_gwp_asan_trace && record->ExceptionCode == EXCEPTION_ACCESS_VIOLATION &&
+      record->NumberParameters >= 2) {
+    debug::StackTrace(info).Print();
+    void* pc = reinterpret_cast<void*>(record->ExceptionInformation[1]);
+    g_gwp_asan_trace(pc);
+  }
+  return EXCEPTION_CONTINUE_SEARCH;
+}
 
 // Prints the exception call stack.
 // This is the unit tests exception filter.
@@ -158,6 +175,9 @@ bool EnableInProcessStackDumping() {
   g_previous_filter = SetUnhandledExceptionFilter(&StackDumpExceptionFilter);
   g_dump_stack_in_signal_handler = true;
 
+  g_registered_gwp_asan_handler =
+      AddVectoredExceptionHandler(0, GwpAsanExceptionFilter);
+
   // Need to initialize symbols early in the process or else this fails on
   // swarming (since symbols are in different directory than in the exes) and
   // also release x64.
@@ -166,6 +186,10 @@ bool EnableInProcessStackDumping() {
 
 void DisableSignalStackDump() {
   g_dump_stack_in_signal_handler = false;
+}
+
+void SetGwpAsanTrace(void (*gwp_asan_trace)(void*)) {
+  g_gwp_asan_trace = gwp_asan_trace;
 }
 
 StackTrace::StackTrace() {

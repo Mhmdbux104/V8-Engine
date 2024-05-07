@@ -1204,6 +1204,10 @@ Handle<WasmTrustedInstanceData> WasmTrustedInstanceData::New(
     trusted_data->set_data_segment_starts(*data_segment_starts);
     trusted_data->set_data_segment_sizes(*data_segment_sizes);
     trusted_data->set_element_segments(empty_fixed_array);
+    trusted_data->set_disable_gwp_asan_flag_address(
+        isolate->heap()->DisableGwpAsanFlagAddress());
+    trusted_data->set_gwp_asan_count_address(
+        isolate->heap()->GwpAsanCountAddress());
     trusted_data->set_new_allocation_limit_address(
         isolate->heap()->NewSpaceAllocationLimitAddress());
     trusted_data->set_new_allocation_top_address(

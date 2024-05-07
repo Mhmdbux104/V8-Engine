@@ -844,6 +844,10 @@ inline void MaglevAssembler::LoadByte(Register dst, MemOperand src) {
   Ldrb(dst, src);
 }
 
+inline void MaglevAssembler::StoreByte(MemOperand dst, int32_t i) {
+  Strb(dst, i);
+}
+
 inline Condition MaglevAssembler::IsCallableAndNotUndetectable(
     Register map, Register scratch) {
   Ldr(scratch.W(), FieldMemOperand(map, Map::kBitFieldOffset));

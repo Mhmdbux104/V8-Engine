@@ -328,10 +328,15 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
           new_large_object = heap_->new_lo_space()->pending_object();
         }
 
+        Address new_guarded_object = kNullAddress;
+        if (heap_->guarded_space()) {
+          new_guarded_object = heap_->guarded_space()->pending_object();
+        }
+
         Address addr = object.address();
 
         if ((new_space_top <= addr && addr < new_space_limit) ||
-            addr == new_large_object) {
+            addr == new_large_object || addr == new_guarded_object) {
           local_marking_worklists.PushOnHold(object);
         } else {
           Tagged<Map> map = object->map(cage_base, kAcquireLoad);

@@ -324,6 +324,8 @@ intptr_t ShortLivingIsolate() {
 UNINITIALIZED_TEST(RegressJoinThreadsOnIsolateDeinit) {
   // Memory is measured, do not allocate in background thread.
   v8_flags.stress_concurrent_allocation = false;
+  v8_flags.gwp_asan_max_pages = 10;
+  v8_flags.gwp_asan_max_allocations = 10;
   intptr_t size_limit = ShortLivingIsolate() * 2;
   for (int i = 0; i < 10; i++) {
     CHECK_GT(size_limit, ShortLivingIsolate());

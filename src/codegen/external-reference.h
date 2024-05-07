@@ -47,6 +47,8 @@ class StatsCounter;
   V(is_shared_space_isolate_flag_address,                                      \
     "is_shared_space_isolate_flag_address")                                    \
   V(uses_shared_heap_flag_address, "uses_shared_heap_flag_address")            \
+  V(disable_gwp_asan_flag_address, "Heap::DisableGwpAsanFlagAddress()")        \
+  V(gwp_asan_count_address, "Heap::GwpAsanCountAddress()")                     \
   V(new_space_allocation_top_address, "Heap::NewSpaceAllocationTopAddress()")  \
   V(new_space_allocation_limit_address,                                        \
     "Heap::NewSpaceAllocationLimitAddress()")                                  \

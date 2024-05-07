@@ -44,10 +44,11 @@ class Isolate;
   V(kIsMinorMarkingFlag, kUInt8Size, is_minor_marking_flag)                    \
   V(kIsSharedSpaceIsolateFlag, kUInt8Size, is_shared_space_isolate_flag)       \
   V(kUsesSharedHeapFlag, kUInt8Size, uses_shared_heap_flag)                    \
+  V(kDisableGwpAsanFlag, kUInt8Size, disable_gwp_asan_flag)                   \
   V(kExecutionModeOffset, kUInt8Size, execution_mode)                          \
   V(kStackIsIterableOffset, kUInt8Size, stack_is_iterable)                     \
   V(kErrorMessageParam, kUInt8Size, error_message_param)                       \
-  V(kTablesAlignmentPaddingOffset, 1, tables_alignment_padding)                \
+  V(kTablesAlignmentPaddingOffset, 0, tables_alignment_padding)                \
   /* Tier 0 tables (small but fast access). */                                 \
   V(kBuiltinTier0EntryTableOffset,                                             \
     Builtins::kBuiltinTier0Count* kSystemPointerSize,                          \
@@ -268,6 +269,9 @@ class IsolateData final {
   uint8_t is_shared_space_isolate_flag_ = false;
   uint8_t uses_shared_heap_flag_ = false;
 
+  // Whether to disable GWP-ASan. Only valid values are 0 or 1.
+  uint8_t disable_gwp_asan_flag_ = true;
+
   // Storage for is_profiling and should_check_side_effects booleans.
   // This value is checked on every API callback/getter call.
   base::Flags<IsolateExecutionModeFlag, uint8_t, std::atomic<uint8_t>>
@@ -289,7 +293,6 @@ class IsolateData final {
   uint8_t error_message_param_;
 
   // Ensure the following tables are kSystemPointerSize-byte aligned.
-  static_assert(FIELD_SIZE(kTablesAlignmentPaddingOffset) > 0);
   uint8_t tables_alignment_padding_[FIELD_SIZE(kTablesAlignmentPaddingOffset)];
 
   // Tier 0 tables. See also builtin_entry_table_ and builtin_table_.

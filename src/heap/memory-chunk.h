@@ -18,6 +18,7 @@
 namespace v8 {
 namespace internal {
 
+class GuardedPageMetadata;
 class Heap;
 class MemoryChunkMetadata;
 class ReadOnlyPageMetadata;
@@ -112,6 +113,9 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     // Used in young generation checks. When sticky mark-bits are enabled and
     // major GC in progress, treat all objects as old.
     IS_MAJOR_GC_IN_PROGRESS = 1u << 20,
+
+    // The memory chunk blongs to the guarded space when GWP-Asan is enabled.
+    IS_GUARDED = 1u << 21,
   };
 
   using MainThreadFlags = base::Flags<Flag, uintptr_t>;
@@ -288,6 +292,7 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   bool IsReadOnlyOrMajorMarkingOn() const {
     return InReadOnlySpace() || IsFlagSet(IS_MAJOR_GC_IN_PROGRESS);
   }
+  bool IsGuarded() const { return IsFlagSet(IS_GUARDED); }
 
   V8_INLINE static constexpr bool IsAligned(Address address) {
     return (address & kAlignmentMask) == 0;

@@ -914,6 +914,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<HeapObject> Allocate(int size,
                              AllocationFlags flags = AllocationFlag::kNone);
 
+  TNode<BoolT> GwpAsanEnabled();
   TNode<BoolT> IsRegularHeapObjectSize(TNode<IntPtrT> size);
 
   using BranchGenerator = std::function<void(Label*, Label*)>;

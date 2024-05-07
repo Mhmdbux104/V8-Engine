@@ -66,6 +66,7 @@ class MarkingVerifierBase : public ObjectVisitorWithCageBases,
   void VerifyMarking(NewSpace* new_space);
   void VerifyMarking(PagedSpaceBase* paged_space);
   void VerifyMarking(LargeObjectSpace* lo_space);
+  void VerifyMarking(GuardedSpace* guarded_space);
 
   Heap* heap_;
 };

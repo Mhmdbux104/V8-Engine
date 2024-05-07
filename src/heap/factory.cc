@@ -1365,7 +1365,7 @@ Handle<Context> Factory::NewFunctionContext(
   return handle(context, isolate());
 }
 
-#if V8_SINGLE_GENERATION_BOOL
+#if V8_SINGLE_GENERATION_BOOL || V8_GWP_ASAN_BOOL
 #define DCHECK_NEWLY_ALLOCATED_OBJECT_IS_YOUNG(isolate, object)
 #elif V8_ENABLE_STICKY_MARK_BITS_BOOL
 #define DCHECK_NEWLY_ALLOCATED_OBJECT_IS_YOUNG(isolate, object)             \

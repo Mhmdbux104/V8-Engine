@@ -16,6 +16,7 @@ namespace internal {
 
 class AllocationObserver;
 class CodeLargeObjectSpace;
+class GuardedSpace;
 class Heap;
 class LocalHeap;
 class LinearAllocationArea;
@@ -130,6 +131,7 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
  private:
   V8_INLINE PagedSpace* code_space() const;
   V8_INLINE CodeLargeObjectSpace* code_lo_space() const;
+  V8_INLINE GuardedSpace* guarded_space() const;
   V8_INLINE NewSpace* new_space() const;
   V8_INLINE NewLargeObjectSpace* new_lo_space() const;
   V8_INLINE OldLargeObjectSpace* lo_space() const;

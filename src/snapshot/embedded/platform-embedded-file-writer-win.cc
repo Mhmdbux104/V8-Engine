@@ -170,6 +170,11 @@ void EmitUnwindData(PlatformEmbeddedFileWriterWin* w,
       prev_builtin_end_offset = builtin_start_offset + builtin_size;
       w->Newline();
     }
+
+    const int kPushAllRegisterAndIterateStackSize = 188;
+    WriteUnwindInfoEntry(w, unwind_info_symbol, "PushAllRegistersAndIterateStack",
+                         0, kPushAllRegisterAndIterateStackSize);
+    w->Newline();
   }
   w->EndPdataSection();
   w->Newline();

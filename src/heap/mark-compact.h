@@ -123,6 +123,7 @@ class MarkCompactCollector final {
   void VerifyMarkbitsAreClean(PagedSpaceBase* space);
   void VerifyMarkbitsAreClean(NewSpace* space);
   void VerifyMarkbitsAreClean(LargeObjectSpace* space);
+  void VerifyMarkbitsAreClean(GuardedSpace* space);
 #endif
 
   unsigned epoch() const { return epoch_; }
@@ -329,6 +330,7 @@ class MarkCompactCollector final {
 
   void StartSweepNewSpace();
   void SweepLargeSpace(LargeObjectSpace* space);
+  void SweepGuardedSpace(GuardedSpace* space);
 
   Heap* const heap_;
 

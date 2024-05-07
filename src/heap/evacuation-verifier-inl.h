@@ -18,7 +18,9 @@ void EvacuationVerifier::VerifyHeapObjectImpl(Tagged<HeapObject> heap_object) {
   if (!ShouldVerifyObject(heap_object)) return;
   CHECK_IMPLIES(Heap::InYoungGeneration(heap_object),
                 Heap::InToPage(heap_object));
-  CHECK(!MarkCompactCollector::IsOnEvacuationCandidate(heap_object));
+  MemoryChunk* chunk = MemoryChunk::FromAddress(heap_object.ptr());
+  CHECK(!MarkCompactCollector::IsOnEvacuationCandidate(heap_object) ||
+        chunk->IsFlagSet(MemoryChunk::IS_GUARDED));
 }
 
 bool EvacuationVerifier::ShouldVerifyObject(Tagged<HeapObject> heap_object) {

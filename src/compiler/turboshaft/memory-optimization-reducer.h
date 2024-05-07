@@ -225,11 +225,14 @@ class MemoryOptimizationReducer : public Next {
     }
 
     OpIndex top_address;
+    OpIndex disable_gwp_asan_flag_address;
     if (isolate_ != nullptr) {
       top_address = __ ExternalConstant(
           type == AllocationType::kYoung
               ? ExternalReference::new_space_allocation_top_address(isolate_)
               : ExternalReference::old_space_allocation_top_address(isolate_));
+      disable_gwp_asan_flag_address = __ ExternalConstant(
+          ExternalReference::disable_gwp_asan_flag_address(isolate_));
     } else {
       // Wasm mode: producing isolate-independent code, loading the isolate
       // address at runtime.
@@ -242,6 +245,10 @@ class MemoryOptimizationReducer : public Next {
       top_address =
           __ Load(instance_node, LoadOp::Kind::TaggedBase().Immutable(),
                   MemoryRepresentation::UintPtr(), top_address_offset);
+      disable_gwp_asan_flag_address =
+          __ Load(instance_node, LoadOp::Kind::TaggedBase().Immutable(),
+                  MemoryRepresentation::UintPtr(),
+                  WasmTrustedInstanceData::kDisableGwpAsanFlagAddressOffset);
 #else
       UNREACHABLE();
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -363,8 +370,16 @@ class MemoryOptimizationReducer : public Next {
 
     // Call the runtime if bump pointer area exhausted.
     if (__ Bind(call_runtime)) {
+      if (v8_flags.gwp_asan) {
+        __ StoreOffHeap(disable_gwp_asan_flag_address, __ Word32Constant(1),
+                        MemoryRepresentation::Uint8());
+      }
       OpIndex allocated = __ Call(allocate_builtin, {reservation_size},
                                   AllocateBuiltinDescriptor());
+      if (v8_flags.gwp_asan) {
+        __ StoreOffHeap(disable_gwp_asan_flag_address, __ Word32Constant(0),
+                        MemoryRepresentation::Uint8());
+      }
       __ SetVariable(top(type),
                      __ WordPtrSub(__ BitcastHeapObjectToWordPtr(allocated),
                                    __ IntPtrConstant(kHeapObjectTag)));

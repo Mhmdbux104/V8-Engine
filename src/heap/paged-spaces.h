@@ -571,12 +571,13 @@ class OldGenerationMemoryChunkIterator {
     kCodeLargeObjectSpace,
     kTrustedSpace,
     kTrustedLargeObjectSpace,
+    kGuardedSpace,
     kFinished
   };
   Heap* const heap_;
   State state_;
   // The current type of {iterator_} depends on {state_}.
-  std::variant<PageIterator, LargePageIterator> iterator_;
+  std::variant<PageIterator, LargePageIterator, GuardedPageIterator> iterator_;
 };
 
 }  // namespace internal

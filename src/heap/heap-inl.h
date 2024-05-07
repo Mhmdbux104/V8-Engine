@@ -18,6 +18,7 @@
 #include "src/common/code-memory-access-inl.h"
 #include "src/execution/isolate-data.h"
 #include "src/execution/isolate.h"
+#include "src/heap/guarded-spaces.h"
 #include "src/heap/heap-allocator-inl.h"
 #include "src/heap/heap-write-barrier.h"
 #include "src/heap/heap.h"
@@ -188,6 +189,18 @@ PagedSpace* Heap::paged_space(int idx) const {
 }
 
 Space* Heap::space(int idx) const { return space_[idx].get(); }
+
+size_t* Heap::GwpAsanCountAddress() {
+  return guarded_space_ ? &guarded_space_->samples_left_ : nullptr;
+}
+
+uint8_t* Heap::DisableGwpAsanFlagAddress() {
+  return &isolate()->isolate_data()->disable_gwp_asan_flag_;
+}
+
+void Heap::SetDisableGwpAsanFlag(bool value) {
+  isolate()->isolate_data()->disable_gwp_asan_flag_ = value;
+}
 
 Address* Heap::NewSpaceAllocationTopAddress() {
   return new_space_ || v8_flags.sticky_mark_bits
@@ -425,6 +438,13 @@ bool Heap::IsPendingAllocationInternal(Tagged<HeapObject> object) {
 
     case RO_SPACE:
       UNREACHABLE();
+
+    case GUARDED_SPACE: {
+      GuardedSpace* guarded_space = static_cast<GuardedSpace*>(base_space);
+      base::SharedMutexGuard<base::kShared> guard(
+          guarded_space->pending_allocation_mutex());
+      return addr == guarded_space->pending_object();
+    }
   }
 
   UNREACHABLE();

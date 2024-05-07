@@ -182,7 +182,8 @@ void SetGenerationPageFlags(Space* space, MarkingMode marking_mode) {
   if constexpr (std::is_same_v<Space, OldSpace> ||
                 std::is_same_v<Space, SharedSpace> ||
                 std::is_same_v<Space, TrustedSpace> ||
-                std::is_same_v<Space, CodeSpace>) {
+                std::is_same_v<Space, CodeSpace> ||
+                std::is_same_v<Space, GuardedSpace>) {
     for (auto* p : *space) {
       p->SetOldGenerationPageFlags(marking_mode);
     }
@@ -239,6 +240,8 @@ void ActivateSpaces(Heap* heap, MarkingMode marking_mode) {
 
   ActivateSpace(heap->trusted_space(), marking_mode);
   ActivateSpace(heap->trusted_lo_space(), marking_mode);
+
+  if (heap->guarded_space()) ActivateSpace(heap->guarded_space(), marking_mode);
 }
 
 void DeactivateSpaces(Heap* heap, MarkingMode marking_mode) {
@@ -263,6 +266,8 @@ void DeactivateSpaces(Heap* heap, MarkingMode marking_mode) {
 
   DeactivateSpace(heap->trusted_space());
   DeactivateSpace(heap->trusted_lo_space());
+
+  if (heap->guarded_space()) DeactivateSpace(heap->guarded_space());
 }
 }  // namespace
 

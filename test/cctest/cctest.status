@@ -1157,6 +1157,28 @@
   'test-serialize/StaticRootsPredictableSnapshot': [SKIP],
 }],  # conservative_stack_scanning
 
+['variant == gwp_asan', {
+  'test-ptr-compr-cage/SharedPtrComprCageRace': [SKIP],
+  # Allocation Folding
+  'test-code-stub-assembler/AllocationFoldingCSA': [SKIP],
+  # Pending objects in the edge guarded space are not marked.
+  'test-concurrent-allocation/ConcurrentBlackAllocation': [SKIP],
+  # It assumes that it always uses the old space.
+  'test-compaction/CompactionPartiallyAbortedPageWithRememberedSetEntries': [SKIP],
+  'test-spaces/ShrinkPageToHighWaterMarkNoFiller': [SKIP],
+  'test-spaces/ShrinkPageToHighWaterMarkOneWordFiller': [SKIP],
+  'test-spaces/ShrinkPageToHighWaterMarkTwoWordFiller': [SKIP],
+  'test-heap/NewSpaceAllocationCounter': [SKIP],
+  'test-heap/OptimizedPretenuringAllocationFolding': [SKIP],
+  'test-heap/OptimizedPretenuringNestedDoubleLiterals': [SKIP],
+  'test-heap/OptimizedPretenuringNestedMixedArrayLiterals': [SKIP],
+  'test-heap/OptimizedPretenuringNestedObjectLiterals': [SKIP],
+  'test-heap/OptimizedPretenuringDoubleArrayProperties': [SKIP],
+  'test-heap/OptimizedPretenuringDoubleArrayLiterals': [SKIP],
+  'test-heap/OldSpaceAllocationCounter': [SKIP],
+  'test-heap/ReleaseOverReservedPages': [SKIP],
+}],  # variant == gwp_asan
+
 ['clang_coverage and mode == debug', {
   # Too slow tests.
   'test-concurrent-allocation/ConcurrentAllocationInLargeSpace': [SKIP],

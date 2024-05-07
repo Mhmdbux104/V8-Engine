@@ -382,6 +382,7 @@ void ForceEvacuationCandidate(PageMetadata* page) {
 }
 
 bool InCorrectGeneration(Tagged<HeapObject> object) {
+  if (v8_flags.gwp_asan) return true;
   return v8_flags.single_generation ? !i::Heap::InYoungGeneration(object)
                                     : i::Heap::InYoungGeneration(object);
 }

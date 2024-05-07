@@ -92,6 +92,7 @@ class EphemeronRememberedSet;
 class GCIdleTimeHandler;
 class GCIdleTimeHeapState;
 class GCTracer;
+class GuardedSpace;
 class IncrementalMarking;
 class IsolateSafepoint;
 class HeapObjectAllocationTracker;
@@ -423,6 +424,10 @@ class Heap final {
   void NotifyOldGenerationExpansion(LocalHeap* local_heap,
                                     AllocationSpace space,
                                     MutablePageMetadata* chunk);
+
+  inline Address* GwpAsanCountAddress();
+  inline uint8_t* DisableGwpAsanFlagAddress();
+  inline void SetDisableGwpAsanFlag(bool value);
 
   inline Address* NewSpaceAllocationTopAddress();
   inline Address* NewSpaceAllocationLimitAddress();
@@ -775,6 +780,7 @@ class Heap final {
   TrustedLargeObjectSpace* trusted_lo_space() const {
     return trusted_lo_space_;
   }
+  GuardedSpace* guarded_space() const { return guarded_space_; }
 
   PagedSpace* shared_allocation_space() const {
     return shared_allocation_space_;
@@ -2148,6 +2154,7 @@ class Heap final {
   ReadOnlySpace* read_only_space_ = nullptr;
   TrustedSpace* trusted_space_ = nullptr;
   TrustedLargeObjectSpace* trusted_lo_space_ = nullptr;
+  GuardedSpace* guarded_space_ = nullptr;
 
   // Either pointer to owned shared spaces or pointer to unowned shared spaces
   // in another isolate.
@@ -2417,6 +2424,7 @@ class Heap final {
   friend class EvacuateVisitorBase;
   friend class GCCallbacksScope;
   friend class GCTracer;
+  friend class GuardedSpace;
   friend class HeapAllocator;
   friend class HeapObjectIterator;
   friend class HeapVerifier;

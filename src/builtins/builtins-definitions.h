@@ -260,8 +260,10 @@ namespace internal {
   /* Adapters for Turbofan into runtime */                                     \
   TFC(AllocateInYoungGeneration, Allocate)                                     \
   TFC(AllocateInOldGeneration, Allocate)                                       \
+  TFC(AllocateInGuardedSpace, Allocate)                                        \
   IF_WASM(TFC, WasmAllocateInYoungGeneration, Allocate)                        \
   IF_WASM(TFC, WasmAllocateInOldGeneration, Allocate)                          \
+  IF_WASM(TFC, WasmAllocateInGuardedSpace, Allocate)                           \
                                                                                \
   TFC(NewHeapNumber, NewHeapNumber)                                            \
                                                                                \

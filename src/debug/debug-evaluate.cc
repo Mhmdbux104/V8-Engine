@@ -352,6 +352,7 @@ bool DebugEvaluate::IsSideEffectFreeIntrinsic(Runtime::FunctionId id) {
   /* Called from builtins */             \
   V(AllocateInYoungGeneration)           \
   V(AllocateInOldGeneration)             \
+  V(AllocateInGuardedSpace)              \
   V(AllocateSeqOneByteString)            \
   V(AllocateSeqTwoByteString)            \
   V(ArrayIncludes_Slow)                  \
@@ -861,6 +862,7 @@ DebugInfo::SideEffectState BuiltinGetSideEffectState(Builtin id) {
     case Builtin::kStrictPoisonPillThrower:
     case Builtin::kAllocateInYoungGeneration:
     case Builtin::kAllocateInOldGeneration:
+    case Builtin::kAllocateInGuardedSpace:
     case Builtin::kConstructVarargs:
     case Builtin::kConstructWithArrayLike:
     case Builtin::kGetOwnPropertyDescriptor:

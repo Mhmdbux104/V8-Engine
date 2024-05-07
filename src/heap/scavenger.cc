@@ -134,7 +134,8 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
         RememberedSet<OLD_TO_NEW>::Insert<AccessMode::ATOMIC>(
             page, chunk->Offset(slot.address()));
       }
-      DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(target));
+      DCHECK_IMPLIES(!v8_flags.gwp_asan,
+                     !MarkCompactCollector::IsOnEvacuationCandidate(target));
     } else if (record_slots_ &&
                MarkCompactCollector::IsOnEvacuationCandidate(target)) {
       // We should never try to record off-heap slots.
@@ -336,6 +337,10 @@ class V8_NODISCARD ScopedFullHeapCrashKey {
 
 void ScavengerCollector::CollectGarbage() {
   ScopedFullHeapCrashKey collect_full_heap_dump_if_crash(isolate_);
+
+  if (V8_UNLIKELY(heap_->guarded_space())) {
+    heap_->guarded_space()->RecordOldToNewSlots();
+  }
 
   DCHECK(!heap_->allocator()->new_space_allocator()->IsLabValid());
 

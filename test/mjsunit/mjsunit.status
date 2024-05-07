@@ -2111,6 +2111,13 @@
   'compiler/bigint-multiply-truncate': [FAIL],
 }], # (variant in (stress_maglev, stress_maglev_future, stress_maglev_no_turbofan, maglev_no_turbofan))' and (arch != arm)
 
+['variant == gwp_asan', {
+  # It assumes the object is allocated in the young generation.
+  'compiler/deopt-pretenure': [SKIP],
+  'shared-memory/shared-string-promotion-minor': [SKIP],
+  'shared-memory/shared-string-promotion-major': [SKIP],
+}],  # variant == gwp_asan
+
 ##############################################################################
 ['clang_coverage and mode == debug', {
   # Too slow tests.

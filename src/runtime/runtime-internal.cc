@@ -525,6 +525,24 @@ RUNTIME_FUNCTION(Runtime_AllocateInOldGeneration) {
       size, alignment, AllocationType::kOld, AllocationOrigin::kGeneratedCode);
 }
 
+RUNTIME_FUNCTION(Runtime_AllocateInGuardedSpace) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  int size = ALIGN_TO_ALLOCATION_ALIGNMENT(args.smi_value_at(0));
+  CHECK_GT(size, 0);
+
+#if V8_ENABLE_WEBASSEMBLY
+  // When this is called from WasmGC code, clear the "thread in wasm" flag,
+  // which is important in case any GC needs to happen.
+  // TODO(chromium:1236668): Find a better fix, likely by replacing the global
+  // flag.
+  SaveAndClearThreadInWasmFlag clear_wasm_flag;
+#endif  // V8_ENABLE_WEBASSEMBLY
+
+  CHECK(isolate->heap()->guarded_space());
+  return isolate->heap()->guarded_space()->AllocateFillerObject(size);
+}
+
 RUNTIME_FUNCTION(Runtime_AllocateByteArray) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());

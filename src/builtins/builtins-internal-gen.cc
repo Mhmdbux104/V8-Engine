@@ -1308,6 +1308,14 @@ TF_BUILTIN(AllocateInOldGeneration, CodeStubAssembler) {
                   SmiFromIntPtr(requested_size), runtime_flags);
 }
 
+TF_BUILTIN(AllocateInGuardedSpace, CodeStubAssembler) {
+  auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
+  CSA_CHECK(this, IsValidPositiveSmi(requested_size));
+
+  TailCallRuntime(Runtime::kAllocateInGuardedSpace, NoContextConstant(),
+                  SmiFromIntPtr(requested_size));
+}
+
 #if V8_ENABLE_WEBASSEMBLY
 TF_BUILTIN(WasmAllocateInYoungGeneration, CodeStubAssembler) {
   auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
@@ -1327,6 +1335,27 @@ TF_BUILTIN(WasmAllocateInOldGeneration, CodeStubAssembler) {
       SmiConstant(Smi::FromInt(AllocateDoubleAlignFlag::encode(false)));
   TailCallRuntime(Runtime::kAllocateInOldGeneration, NoContextConstant(),
                   SmiFromIntPtr(requested_size), runtime_flags);
+}
+
+TF_BUILTIN(WasmAllocateInGuardedSpace, CodeStubAssembler) {
+  auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
+  CSA_CHECK(this, IsValidPositiveSmi(requested_size));
+
+  TNode<ExternalReference> gwp_asan_count_address =
+      ExternalConstant(ExternalReference::gwp_asan_count_address(isolate()));
+
+  Label call_runtime(this);
+  TNode<IntPtrT> gwp_asan_count = Load<IntPtrT>(gwp_asan_count_address);
+  GotoIf(IntPtrEqual(gwp_asan_count, IntPtrConstant(1)), &call_runtime);
+
+  TNode<IntPtrT> new_count = IntPtrSub(gwp_asan_count, IntPtrConstant(1));
+  StoreNoWriteBarrier(MachineType::PointerRepresentation(),
+                      gwp_asan_count_address, new_count);
+  Return(SmiConstant(0));
+
+  Bind(&call_runtime);
+  TailCallRuntime(Runtime::kAllocateInGuardedSpace, NoContextConstant(),
+                  SmiFromIntPtr(requested_size));
 }
 #endif
 

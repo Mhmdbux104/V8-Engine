@@ -696,6 +696,10 @@ inline void MaglevAssembler::LoadByte(Register dst, MemOperand src) {
   movzxbl(dst, src);
 }
 
+inline void MaglevAssembler::StoreByte(MemOperand dst, int32_t i) {
+  movb(dst, Immediate(i));
+}
+
 inline Condition MaglevAssembler::IsCallableAndNotUndetectable(
     Register map, Register scratch) {
   movl(scratch, FieldOperand(map, Map::kBitFieldOffset));

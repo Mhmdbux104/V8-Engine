@@ -1153,11 +1153,12 @@ enum AllocationSpace {
   CODE_LO_SPACE,  // Old generation large code object space.
   SHARED_LO_SPACE,   // Space shared between multiple isolates. Optional.
   TRUSTED_LO_SPACE,  // Like TRUSTED_SPACE but for large objects.
+  GUARDED_SPACE,     // Guarded space used for GWP-Asan.
 
   FIRST_SPACE = RO_SPACE,
-  LAST_SPACE = TRUSTED_LO_SPACE,
+  LAST_SPACE = GUARDED_SPACE,
   FIRST_MUTABLE_SPACE = NEW_SPACE,
-  LAST_MUTABLE_SPACE = TRUSTED_LO_SPACE,
+  LAST_MUTABLE_SPACE = GUARDED_SPACE,
   FIRST_GROWABLE_PAGED_SPACE = OLD_SPACE,
   LAST_GROWABLE_PAGED_SPACE = TRUSTED_SPACE,
   FIRST_SWEEPABLE_SPACE = NEW_SPACE,
@@ -1197,6 +1198,8 @@ constexpr const char* ToString(AllocationSpace space) {
       return "shared_large_object_space";
     case AllocationSpace::TRUSTED_LO_SPACE:
       return "trusted_large_object_space";
+    case AllocationSpace::GUARDED_SPACE:
+      return "guarded_space";
   }
 }
 

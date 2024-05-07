@@ -87,6 +87,16 @@ void MarkingVerifierBase::VerifyMarking(LargeObjectSpace* lo_space) {
     }
   }
 }
+
+void MarkingVerifierBase::VerifyMarking(GuardedSpace* guarded_space) {
+  if (!guarded_space) return;
+  GuardedSpaceObjectIterator it(guarded_space);
+  for (Tagged<HeapObject> obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+    if (IsMarked(obj)) {
+      obj->Iterate(cage_base(), this);
+    }
+  }
+}
 #endif  // VERIFY_HEAP
 
 template <ExternalStringTableCleaningMode mode>

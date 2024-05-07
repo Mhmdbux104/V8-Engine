@@ -7,6 +7,7 @@
 
 #include "src/base/atomic-utils.h"
 #include "src/common/globals.h"
+#include "src/heap/guarded-spaces.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/large-page.h"
@@ -105,6 +106,17 @@ MutablePageMetadata* OldGenerationMemoryChunkIterator::next() {
     case kTrustedLargeObjectSpace: {
       LargePageIterator& iterator = std::get<LargePageIterator>(iterator_);
       if (iterator != heap_->trusted_lo_space()->end()) return *(iterator++);
+      if (!heap_->guarded_space()) {
+        state_ = kFinished;
+        return nullptr;
+      }
+      state_ = kGuardedSpace;
+      iterator_ = heap_->guarded_space()->begin();
+      [[fallthrough]];
+    }
+    case kGuardedSpace: {
+      GuardedPageIterator& iterator = std::get<GuardedPageIterator>(iterator_);
+      if (iterator != heap_->guarded_space()->end()) return *(iterator++);
       state_ = kFinished;
       [[fallthrough]];
     }

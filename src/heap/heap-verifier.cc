@@ -12,6 +12,7 @@
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/combined-heap.h"
 #include "src/heap/ephemeron-remembered-set.h"
+#include "src/heap/guarded-spaces.h"
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/heap.h"
 #include "src/heap/large-spaces.h"
@@ -284,6 +285,7 @@ class HeapVerification final : public SpaceVerificationVisitor {
   TrustedLargeObjectSpace* trusted_lo_space() const {
     return heap_->trusted_lo_space();
   }
+  GuardedSpace* guarded_space() const { return heap_->guarded_space(); }
 
   Isolate* isolate() const { return isolate_; }
   Heap* heap() const { return heap_; }
@@ -350,6 +352,8 @@ void HeapVerification::Verify() {
 
   VerifySpace(trusted_space());
   VerifySpace(trusted_lo_space());
+
+  VerifySpace(guarded_space());
 
   isolate()->string_table()->VerifyIfOwnedBy(isolate());
 
@@ -433,7 +437,8 @@ void HeapVerification::VerifyObjectMap(Tagged<HeapObject> object) {
   Tagged<Map> map = object->map(cage_base_);
   CHECK(IsMap(map, cage_base_));
   CHECK(ReadOnlyHeap::Contains(map) || old_space()->Contains(map) ||
-        (shared_space() && shared_space()->Contains(map)));
+        (shared_space() && shared_space()->Contains(map)) ||
+        (guarded_space() && guarded_space()->Contains(map)));
 
   if (Heap::InYoungGeneration(object)) {
     // The object should not be code or a map.
@@ -715,6 +720,10 @@ void HeapVerification::VerifyRememberedSetFor(Tagged<HeapObject> object) {
 
 // static
 void HeapVerifier::VerifyHeap(Heap* heap) {
+  if (V8_UNLIKELY(heap->guarded_space())) {
+    heap->guarded_space()->RecordOldToNewSlots();
+  }
+
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"), "V8.HeapVerification");
   HeapVerification verifier(heap);
   verifier.Verify();

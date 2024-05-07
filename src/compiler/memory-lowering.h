@@ -119,6 +119,11 @@ class MemoryLowering final : public Reducer {
   // defined.
   Node* AlignToAllocationAlignment(Node* address);
 
+  // Install Allocation hook for GWP-Asan.
+  Node* InstallGwpAsanAllocationHook(
+      Node* size, Node* disable_gwp_asan_flag_address,
+      GraphAssemblerLabel<1>* object_allocated_label);
+
   Graph* graph() const { return graph_; }
   Isolate* isolate() const { return isolate_; }
   Zone* zone() const { return zone_; }

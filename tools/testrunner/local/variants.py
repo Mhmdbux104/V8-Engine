@@ -47,6 +47,14 @@ ALL_VARIANT_FLAGS = {
     "always_sparkplug": [["--always-sparkplug", "--sparkplug"]],
     "minor_ms": [["--minor-ms"]],
     "no_lfa": [["--no-lazy-feedback-allocation"]],
+    "gwp_asan": [[
+        "--gwp-asan",
+        "--gwp-asan-max-pages=4096",
+        "--gwp-asan-max-allocations=300",
+        "--gwp-asan-sampling-multiplier=100",
+        "--gwp-asan-sampling-range=10",
+        "--random-gc-interval=2000",
+    ]],
     # No optimization means disable all optimizations. OptimizeFunctionOnNextCall
     # would not force optimization too. It turns into a Nop. Please see
     # https://chromium-review.googlesource.com/c/452620/ for more discussion.

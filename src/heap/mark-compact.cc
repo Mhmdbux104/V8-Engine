@@ -115,6 +115,7 @@ class FullMarkingVerifier : public MarkingVerifierBase {
     if (heap_->shared_lo_space()) VerifyMarking(heap_->shared_lo_space());
     VerifyMarking(heap_->trusted_space());
     VerifyMarking(heap_->trusted_lo_space());
+    VerifyMarking(heap_->guarded_space());
   }
 
  protected:
@@ -347,7 +348,7 @@ bool MarkCompactCollector::StartCompaction(StartCompactionMode mode) {
     TraceFragmentation(heap_->code_space());
   }
 
-  compacting_ = !evacuation_candidates_.empty();
+  compacting_ = !evacuation_candidates_.empty() || v8_flags.gwp_asan;
   return compacting_;
 }
 
@@ -454,6 +455,15 @@ void MarkCompactCollector::VerifyMarkbitsAreClean(LargeObjectSpace* space) {
   }
 }
 
+void MarkCompactCollector::VerifyMarkbitsAreClean(GuardedSpace* space) {
+  if (!space) return;
+  GuardedSpaceObjectIterator it(space);
+  for (Tagged<HeapObject> obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+    CHECK(non_atomic_marking_state_->IsUnmarked(obj));
+    CHECK_EQ(0, MutablePageMetadata::FromHeapObject(obj)->live_bytes());
+  }
+}
+
 void MarkCompactCollector::VerifyMarkbitsAreClean() {
   VerifyMarkbitsAreClean(heap_->old_space());
   VerifyMarkbitsAreClean(heap_->code_space());
@@ -463,6 +473,7 @@ void MarkCompactCollector::VerifyMarkbitsAreClean() {
   VerifyMarkbitsAreClean(heap_->new_lo_space());
   VerifyMarkbitsAreClean(heap_->trusted_space());
   VerifyMarkbitsAreClean(heap_->trusted_lo_space());
+  VerifyMarkbitsAreClean(heap_->guarded_space());
 }
 
 #endif  // VERIFY_HEAP
@@ -813,6 +824,10 @@ void MarkCompactCollector::Finish() {
   if (heap_->new_space()) {
     DCHECK(!heap_->allocator()->new_space_allocator()->IsLabValid());
     heap_->new_space()->GarbageCollectionEpilogue();
+  }
+
+  if (heap_->guarded_space()) {
+    heap_->guarded_space()->FreeRemovedSlots();
   }
 
   auto* isolate = heap_->isolate();
@@ -3771,7 +3786,9 @@ static inline void UpdateSlot(PtrComprCageBase cage_base, TSlot slot,
   // on another page.
   slot.Relaxed_Store(target);
   DCHECK(!Heap::InFromPage(target));
-  DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(target));
+  DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(target) ||
+         MemoryChunk::FromAddress(target.ptr())
+             ->IsFlagSet(MemoryChunk::IS_GUARDED));
 }
 
 template <typename TSlot>
@@ -3992,6 +4009,10 @@ void MarkCompactCollector::EvacuatePrologue() {
   if (heap_->new_lo_space()) {
     heap_->new_lo_space()->Flip();
     heap_->new_lo_space()->ResetPendingObject();
+  }
+
+  if (heap_->guarded_space()) {
+    heap_->guarded_space()->ResetPendingObject();
   }
 
   // Old space.
@@ -4549,6 +4570,16 @@ void MarkCompactCollector::Evacuate() {
     EvacuatePrologue();
   }
 
+  if (V8_UNLIKELY(heap_->guarded_space())) {
+    RecordMigratedSlotVisitor visitor(heap_);
+    // If incremental marking is active, OLD_TO_OLD slot is not fully recorded.
+    if (compacting_) {
+      heap_->guarded_space()->Flip(&visitor);
+    } else {
+      heap_->guarded_space()->RecordSlots(&visitor);
+    }
+  }
+
   {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_EVACUATE_COPY);
     EvacuatePagesInParallel();
@@ -5016,7 +5047,9 @@ void CollectRememberedSetUpdatingItems(
   for (MutablePageMetadata* page : *space) {
     // No need to update pointers on evacuation candidates. Evacuated pages will
     // be released after this phase.
-    if (page->Chunk()->IsEvacuationCandidate()) continue;
+    if (!page->Chunk()->IsFlagSet(MemoryChunk::IS_GUARDED) &&
+        page->Chunk()->IsEvacuationCandidate())
+      continue;
     if (page->ContainsAnySlots()) {
       items->emplace_back(
           std::make_unique<RememberedSetUpdatingItem>(space->heap(), page));
@@ -5108,6 +5141,11 @@ void MarkCompactCollector::UpdatePointersAfterEvacuation() {
     CollectRememberedSetUpdatingItems(&updating_items, heap_->trusted_space());
     CollectRememberedSetUpdatingItems(&updating_items,
                                       heap_->trusted_lo_space());
+
+    if (heap_->guarded_space()) {
+      CollectRememberedSetUpdatingItems(&updating_items,
+                                        heap_->guarded_space());
+    }
 
     // Iterating to space may require a valid body descriptor for e.g.
     // WasmStruct which races with updating a slot in Map. Since to space is
@@ -5453,6 +5491,29 @@ bool ShouldPostponeFreeingEmptyPages(LargeObjectSpace* space) {
 }
 }  // namespace
 
+void MarkCompactCollector::SweepGuardedSpace(GuardedSpace* space) {
+  PtrComprCageBase cage_base(heap_->isolate());
+  size_t surviving_object_size = 0;
+
+  GuardedSpaceObjectIterator it(space);
+  for (Tagged<HeapObject> obj = it.Next(); !obj.is_null(); obj = it.Next()) {
+    if (!marking_state_->IsMarked(obj)) {
+      // The object can be accessed during the evacuation phase. So, mark it
+      // as removed here, and free the page in the finish phase.
+      space->MarkRemoved(obj);
+      continue;
+    }
+    MarkBit::From(obj).Clear();
+    surviving_object_size += static_cast<size_t>(obj->Size(cage_base));
+  }
+  space->set_objects_size(surviving_object_size);
+
+  for (GuardedPageMetadata* p : *space) {
+    p->ProgressBar().ResetIfEnabled();
+    p->SetLiveBytes(0);
+  }
+}
+
 void MarkCompactCollector::SweepLargeSpace(LargeObjectSpace* space) {
   PtrComprCageBase cage_base(heap_->isolate());
   size_t surviving_object_size = 0;
@@ -5536,6 +5597,10 @@ void MarkCompactCollector::Sweep() {
     GCTracer::Scope sweep_scope(heap_->tracer(), GCTracer::Scope::MC_SWEEP_NEW,
                                 ThreadKind::kMain);
     StartSweepNewSpace();
+  }
+  if (heap_->guarded_space()) {
+    // TODO tracer scope
+    SweepGuardedSpace(heap_->guarded_space());
   }
 
   sweeper_->StartMajorSweeping();

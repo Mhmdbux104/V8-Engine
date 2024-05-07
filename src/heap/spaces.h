@@ -182,6 +182,8 @@ using PageIterator = PageIteratorImpl<PageMetadata>;
 using ConstPageIterator = PageIteratorImpl<const PageMetadata>;
 using LargePageIterator = PageIteratorImpl<LargePageMetadata>;
 using ConstLargePageIterator = PageIteratorImpl<const LargePageMetadata>;
+using GuardedPageIterator = PageIteratorImpl<GuardedPageMetadata>;
+using ConstGuardedPageIterator = PageIteratorImpl<const GuardedPageMetadata>;
 
 class PageRange {
  public:

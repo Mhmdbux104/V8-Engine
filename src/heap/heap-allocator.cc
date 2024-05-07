@@ -235,6 +235,7 @@ void HeapAllocator::PublishPendingAllocations() {
   if (new_lo_space()) new_lo_space()->ResetPendingObject();
   code_lo_space()->ResetPendingObject();
   trusted_lo_space()->ResetPendingObject();
+  if (guarded_space()) guarded_space()->ResetPendingObject();
 }
 
 void HeapAllocator::AddAllocationObserver(

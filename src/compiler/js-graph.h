@@ -102,8 +102,10 @@ class V8_EXPORT_PRIVATE JSGraph : public MachineGraph {
 #define CACHED_GLOBAL_LIST(V)                                 \
   V(AllocateInYoungGenerationStubConstant, Code)              \
   V(AllocateInOldGenerationStubConstant, Code)                \
+  V(AllocateInGuardedSpaceStubConstant, Code)                 \
   IF_WASM(V, WasmAllocateInYoungGenerationStubConstant, Code) \
   IF_WASM(V, WasmAllocateInOldGenerationStubConstant, Code)   \
+  IF_WASM(V, WasmAllocateInGuardedSpaceStubConstant, Code)    \
   V(ArrayConstructorStubConstant, Code)                       \
   V(BigIntMapConstant, Map)                                   \
   V(BooleanMapConstant, Map)                                  \

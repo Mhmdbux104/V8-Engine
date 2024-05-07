@@ -63,6 +63,8 @@ namespace {
 volatile sig_atomic_t in_signal_handler = 0;
 bool dump_stack_in_signal_handler = true;
 
+void (*g_gwp_asan_trace)(void*) = nullptr;
+
 // The prefix used for mangled symbols, per the Itanium C++ ABI:
 // http://www.codesourcery.com/cxx-abi/abi.html#mangling
 const char kMangledSymbolPrefix[] = "_Z";
@@ -259,6 +261,11 @@ void StackDumpSignalHandler(int signal, siginfo_t* info, void* void_context) {
   if (dump_stack_in_signal_handler) {
     debug::StackTrace().Print();
     PrintToStderr("[end of stack trace]\n");
+
+    if (g_gwp_asan_trace && (signal == SIGBUS || signal == SIGFPE ||
+                             signal == SIGILL || signal == SIGSEGV)) {
+      g_gwp_asan_trace(info->si_addr);
+    }
   }
 
   if (::signal(signal, SIG_DFL) == SIG_ERR) _exit(1);
@@ -363,6 +370,10 @@ bool EnableInProcessStackDumping() {
 
 void DisableSignalStackDump() {
   dump_stack_in_signal_handler = false;
+}
+
+void SetGwpAsanTrace(void (*gwp_asan_trace)(void*)) {
+  g_gwp_asan_trace = gwp_asan_trace;
 }
 
 StackTrace::StackTrace() {
