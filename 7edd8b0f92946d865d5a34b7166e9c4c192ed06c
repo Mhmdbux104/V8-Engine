@@ -16,6 +16,24 @@
       "message": "Hi! first draft to get some feedback on the approach, basically to ensure I am on the right path. I have been using the following test code and comparing the generated turbo graph\n\n```\n// Flags: --expose-externalize-string --allow-natives-syntax\n\n// Externalizing strings.\nvar a \u003d createExternalizableString(\u0027123456789\u0027 + \u0027qwertyuiopasdfghjklzxcvbnqwertyuiopasdfghjklzxcvbnqwertyuiopasdfghjklzxcvbnqwertyuiopasdfghjklzxcvbn\u0027);\nvar b \u003d \u002723456789qwertyuiopasdfghjklzxcvbn\u0027;\nexternalizeString(a);\n\nfunction test_external(str) {\n  let y \u003d 1;\n  let s \u003d \u0027\u0027;\n  for (let i \u003d 0; i \u003c 4; i++) {\n    y +\u003d str.length;\n    s +\u003d str.substr(2);\n  }\n}\n%PrepareFunctionForOptimization(test_external);\ntest_external(b);\n//test_external(a);\ntest_external(b);\n%OptimizeFunctionOnNextCall(test_external);\n//test_external(a);\ntest_external(b);\n```\n\nWith this CL I was able to confirm that the length operations use the DecodeExternalBufferSize instruction only when string is of external kind. There is also a deoptimization path when the map from the checkstring does not match the receiver map at StringLengthFromExternalTable op. Also, only converted the StringLength nodes from js-call-reducer and the property load, will follow-up with the rest after the review.\n\nYou had also mentioned about not inserting deopt loops, can you share some pointers on how I go about checking that in the graph or other tools ? Also, any additional next steps I am missing ? Thanks for taking the time to review!",
       "revId": "7edd8b0f92946d865d5a34b7166e9c4c192ed06c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d337f5_74f0b3ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-07T14:08:02Z",
+      "side": 1,
+      "message": "Friendly ping @dmercadier@chromium.org incase this was missed :)",
+      "parentUuid": "cc89b411_04b19b9a",
+      "revId": "7edd8b0f92946d865d5a34b7166e9c4c192ed06c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
