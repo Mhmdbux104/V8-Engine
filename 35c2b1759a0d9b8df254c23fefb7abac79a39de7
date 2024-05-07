@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "35c2b1759a0d9b8df254c23fefb7abac79a39de7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82afa631_b2f26271",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2763,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-05-07T13:39:51Z",
+      "side": 1,
+      "message": "don\u0027t we canonicalise Smi constants (as well as all other constants)? https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.h;l\u003d278;drc\u003d40a900106cc8a285deb73834095efd401fc4491e",
+      "range": {
+        "startLine": 2763,
+        "startChar": 0,
+        "endLine": 2763,
+        "endChar": 2
+      },
+      "revId": "35c2b1759a0d9b8df254c23fefb7abac79a39de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
