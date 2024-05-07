@@ -35,7 +35,7 @@ std::pair<Address, size_t> ExternalBufferTableEntry::GetExternalBuffer(
 
 bool ExternalBufferTableEntry::HasExternalBuffer(ExternalBufferTag tag) const {
   auto payload = payload_.load(std::memory_order_relaxed);
-  return payload.IsTaggedWith(tag);
+  return payload.IsTaggedWith(tag, kExternalBufferTagMaskWithoutMarkBit);
 }
 
 void ExternalBufferTableEntry::MakeFreelistEntry(uint32_t next_entry_index) {

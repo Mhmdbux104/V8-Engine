@@ -13,6 +13,7 @@
 #include "src/base/platform/mutex.h"
 #include "src/common/globals.h"
 #include "src/sandbox/compactible-external-entity-table.h"
+#include "src/sandbox/tagged-payload.h"
 #include "src/utils/allocation.h"
 
 #ifdef V8_COMPRESS_POINTERS
@@ -107,67 +108,28 @@ struct ExternalPointerTableEntry {
   // ExternalPointerTable entries consist of a single pointer-sized word
   // containing a tag and marking bit together with the actual content (e.g. an
   // external pointer).
-  struct Payload {
+  struct Payload
+      : public TaggedPayload<ExternalPointerTag, kExternalPointerMarkBit> {
     Payload(Address pointer, ExternalPointerTag tag)
-        : encoded_word_(Tag(pointer, tag)) {}
-
-    Address Untag(ExternalPointerTag tag) const { return encoded_word_ & ~tag; }
-
-    static Address Tag(Address pointer, ExternalPointerTag tag) {
-      return pointer | tag;
-    }
-
-    bool IsTaggedWith(ExternalPointerTag tag) const {
-      // We have to explicitly ignore the marking bit (which is part of the
-      // tag) since an unmarked entry with tag kXyzTag is still considered to
-      // be tagged with kXyzTag.
-      uint64_t expected = tag & ~kExternalPointerMarkBit;
-      uint64_t actual = encoded_word_ & kExternalPointerTagMaskWithoutMarkBit;
-      return expected == actual;
-    }
-
-    void SetMarkBit() { encoded_word_ |= kExternalPointerMarkBit; }
-
-    void ClearMarkBit() { encoded_word_ &= ~kExternalPointerMarkBit; }
-
-    bool HasMarkBitSet() const {
-      return (encoded_word_ & kExternalPointerMarkBit) != 0;
-    }
-
-    ExternalPointerTag ExtractTag() const {
-      return static_cast<ExternalPointerTag>(
-          (encoded_word_ & kExternalPointerTagMask) | kExternalPointerMarkBit);
-    }
+        : TaggedPayload(pointer, tag) {}
 
     bool ContainsFreelistLink() const {
-      return IsTaggedWith(kExternalPointerFreeEntryTag);
-    }
-
-    uint32_t ExtractFreelistLink() const {
-      return static_cast<uint32_t>(encoded_word_);
+      return IsTaggedWith(kExternalPointerFreeEntryTag,
+                          kExternalPointerTagMaskWithoutMarkBit);
     }
 
     bool ContainsEvacuationEntry() const {
-      return IsTaggedWith(kExternalPointerEvacuationEntryTag);
-    }
-
-    Address ExtractEvacuationEntryHandleLocation() const {
-      return Untag(kExternalPointerEvacuationEntryTag);
+      return IsTaggedWith(kExternalPointerEvacuationEntryTag,
+                          kExternalPointerTagMaskWithoutMarkBit);
     }
 
     bool ContainsExternalPointer() const {
       return !ContainsFreelistLink() && !ContainsEvacuationEntry();
     }
 
-    bool operator==(Payload other) const {
-      return encoded_word_ == other.encoded_word_;
+    Address ExtractEvacuationEntryHandleLocation() const {
+      return Untag(kExternalPointerEvacuationEntryTag);
     }
-    bool operator!=(Payload other) const {
-      return encoded_word_ != other.encoded_word_;
-    }
-
-   private:
-    Address encoded_word_;
   };
 
   inline Payload GetRawPayload() {
