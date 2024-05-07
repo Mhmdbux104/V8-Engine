@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c39fba_c5de4393",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-07T17:21:11Z",
+      "side": 1,
+      "message": "Ack. It might have (minor) benefit for big endian platforms... but they can also put their `#ifdef` here, as long as there\u0027s only one place where we need this.",
+      "parentUuid": "c502e9cd_57eaaf22",
+      "range": {
+        "startLine": 1029,
+        "startChar": 14,
+        "endLine": 1031,
+        "endChar": 65
+      },
+      "revId": "8b408a2f2b26e6bcf0bf3177de7fd532d9ff1cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccb4c895_0762cc0e",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c423911_3732f10a",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-07T17:21:11Z",
+      "side": 1,
+      "message": "Ack, I think it\u0027s fine. Dropping the `0x ` prefix is fine too; I think it\u0027s quite obvious either way that it\u0027s a bytewise hex dump.",
+      "parentUuid": "ccb4c895_0762cc0e",
+      "range": {
+        "startLine": 1564,
+        "startChar": 16,
+        "endLine": 1565,
+        "endChar": 50
+      },
+      "revId": "8b408a2f2b26e6bcf0bf3177de7fd532d9ff1cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff3b0a3e_ca734c6f",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-05-07T12:00:59Z",
       "side": 1,
       "message": "Here we can see the impact of endianness on the printing (which is somewhat unavoidable as we do not know if this contains 16 int8s, 32 int16s, ...)",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "8b408a2f2b26e6bcf0bf3177de7fd532d9ff1cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be75071_7106a4ac",
+        "filename": "test/message/wasm-trace-deopt.out",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-07T17:21:11Z",
+      "side": 1,
+      "message": "Ack. Disassemblers have the same difficulty when dealing with `s128.const`.",
+      "parentUuid": "ff3b0a3e_ca734c6f",
       "range": {
         "startLine": 10,
         "startChar": 12,
