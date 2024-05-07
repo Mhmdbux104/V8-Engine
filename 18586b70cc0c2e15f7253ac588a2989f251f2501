@@ -16,6 +16,24 @@
       "message": "Dominik tried this last time in https://chromium-review.googlesource.com/c/v8/v8/+/4106751 but was reverted because it broke Unity benchmark. I ran this CL locally against v8-perf and couldn\u0027t see what\u0027s wrong, WDYT about landing again and see if it breaks anything?\n\nSee bug for more info. I don\u0027t want to add more complexity to unbreak tests because of shutdown asserts that shouldn\u0027t be running anyway.",
       "revId": "18586b70cc0c2e15f7253ac588a2989f251f2501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9b34af4_8323fa45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-07T06:05:42Z",
+      "side": 1,
+      "message": "\u003e Dominik tried this last time in https://chromium-review.googlesource.com/c/v8/v8/+/4106751 but was reverted because it broke Unity benchmark. I ran this CL locally against v8-perf and couldn\u0027t see what\u0027s wrong, WDYT about landing again and see if it breaks anything?\n\u003e \n\u003e See bug for more info. I don\u0027t want to add more complexity to unbreak tests because of shutdown asserts that shouldn\u0027t be running anyway.\n\nI think we should not add even more complexity to deal with `quit()` which is a non-standard path anyways.\n\nHowever, this here should fail (somewhere) because of a DCHECK that GC callback were not cleaned up properly.",
+      "parentUuid": "3e74d7f9_8f9b70ee",
+      "revId": "18586b70cc0c2e15f7253ac588a2989f251f2501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
