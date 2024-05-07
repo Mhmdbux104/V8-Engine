@@ -34,6 +34,24 @@
       "parentUuid": "05650d86_a3c44c9c",
       "revId": "b6008e7948a39ee7e9881d00f137b22e9ffcadca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2496a8c1_5752422c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-07T06:47:25Z",
+      "side": 1,
+      "message": "+1 on trying to solve this in a different way. \n\nThe fundamental issue is that `quit()` tears down an Isolate while JS is still on the stack which causes some verification (read: DCHECK) issues. If we would either\na) just kill the process, or\nb) properly tear down with closing Context/Isolate scopes,\nnone of this would be a problem.",
+      "parentUuid": "8a35fd98_f771b707",
+      "revId": "b6008e7948a39ee7e9881d00f137b22e9ffcadca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
