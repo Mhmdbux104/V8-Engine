@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c2a6dbf9_b2a9c7c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-07T22:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a12140c_9292c3f8",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9551ea6f_599af266",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 11
@@ -105,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c22388_3d02f96f",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-07T22:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a12375f_868a59d0",
+      "range": {
+        "startLine": 596,
+        "startChar": 6,
+        "endLine": 596,
+        "endChar": 24
+      },
+      "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54bca30d_729eb576",
@@ -152,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e205fd42_fe483988",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-07T22:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54bca30d_729eb576",
+      "range": {
+        "startLine": 597,
+        "startChar": 6,
+        "endLine": 597,
+        "endChar": 28
+      },
+      "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09ee7162_eb5b2cdf",
@@ -165,6 +237,30 @@
       "writtenOn": "2024-05-07T00:00:04Z",
       "side": 1,
       "message": "A more descriptive name would be good. `CheckValueAndGetDisposeMethod`?",
+      "range": {
+        "startLine": 48,
+        "startChar": 46,
+        "endLine": 48,
+        "endChar": 65
+      },
+      "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb78267_138078ef",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-07T22:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09ee7162_eb5b2cdf",
       "range": {
         "startLine": 48,
         "startChar": 46,
@@ -192,6 +288,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a884a97f_72fb76f0",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-07T22:39:45Z",
+      "side": 1,
+      "message": "That\u0027s right. It should be checked in a DCHECK. Done",
+      "parentUuid": "7dc5eda9_4fd8a835",
+      "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f91bdf3_546fcca4",
@@ -205,6 +319,24 @@
       "writtenOn": "2024-05-07T00:00:04Z",
       "side": 1,
       "message": "This check is redundant.\n\nSo it looks like you inlined step 3 of IsCallable here. Note that the GetMethod AO itself does an early `return undefined` if the method is `null` or `undefined`, and then `GetDisposeMethod` throws an error if `GetMethod` returns undefined. When you combine the two, that means this `IsNullOrUndefined(*method)` always returns false and is unnecessary.",
+      "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f28caa_6b391769",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-07T22:39:45Z",
+      "side": 1,
+      "message": "Good catch. Thanks. Done.",
+      "parentUuid": "0f91bdf3_546fcca4",
       "revId": "54900380f7840d63ab8260a11654b2d5aec7ec70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

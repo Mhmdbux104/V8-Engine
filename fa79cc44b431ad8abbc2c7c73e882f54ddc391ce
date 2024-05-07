@@ -376,6 +376,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b576a0c0_994995e0",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-07T22:39:45Z",
+      "side": 1,
+      "message": "Yang and Simon, I moved `use` and `dispose` to `RequireRuntimeCheck` list and added tests cases for all builtins. Please take a look. Thanks",
+      "parentUuid": "aba70ab9_31d6391f",
+      "revId": "fa79cc44b431ad8abbc2c7c73e882f54ddc391ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a45e34b6_5af87d8b",
