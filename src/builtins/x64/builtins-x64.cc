@@ -45,11 +45,70 @@ namespace internal {
 #define __ ACCESS_MASM(masm)
 
 void Builtins::Generate_Adaptor(MacroAssembler* masm, Address address) {
+  // ----------- S t a t e -------------
+  //  -- rax: number of arguments (untagged)
+  //  -- rdi: function
+  //  -- rdx: new target
+  //  -- rsi: context
+  //  -- sp[...]: arguments
+  // -----------------------------------
   __ CodeEntry();
+
+  //__ LoadAddress(kJavaScriptCallExtraArg1Register,
+  //               ExternalReference::Create(address));
+  //__ TailCallBuiltin(Builtin::kAdaptorWithBuiltinExitFrame);
+
+  // Perform argument adaption if necessary.
+  __ LoadTaggedField(r15, FieldOperand(kJavaScriptCallTargetRegister,
+                                       JSFunction::kSharedFunctionInfoOffset));
+  __ movzxwq(
+      r15, FieldOperand(r15, SharedFunctionInfo::kFormalParameterCountOffset));
+  // TODO(saelo) don't fetch the parameter count from the SFI. Instead, pass it
+  // in as parameter to Generate_Adaptor, along with the target address.
+  const bool update_actual_argument_count = true;
+  __ CalleePrologue(r15, update_actual_argument_count);
+
+  auto actual_argc = rax;
+
+  // Update arguments count for CEntry to contain the number of arguments
+  // including the receiver and the extra arguments.
+  __ addl(actual_argc,
+          Immediate(BuiltinExitFrameConstants::kNumExtraArgsWithoutReceiver));
+
+  // Make sure we operate in the context of the called function (for example
+  // ConstructStubs implemented in C++ will be run in the context of the caller
+  // instead of the callee, due to the way that [[Construct]] is defined for
+  // ordinary functions).
+  __ LoadTaggedField(
+      kContextRegister,
+      FieldOperand(kJavaScriptCallTargetRegister, JSFunction::kContextOffset));
+
+  // Push additional arguments.
+  __ PopReturnAddressTo(r15);
+  __ PushRoot(RootIndex::kTheHoleValue);  // Padding
+  __ SmiTag(rcx, rax);
+  __ Push(rcx);  // Smi argument count
+  __ Push(kJavaScriptCallTargetRegister);
+  __ Push(kJavaScriptCallNewTargetRegister);
+  __ PushReturnAddressFrom(r15);
 
   __ LoadAddress(kJavaScriptCallExtraArg1Register,
                  ExternalReference::Create(address));
-  __ TailCallBuiltin(Builtin::kAdaptorWithBuiltinExitFrame);
+
+  const bool builtin_exit_frame = true;
+  const bool switch_to_central_stack = false;
+  Builtin centry = Builtins::CEntry(1, ArgvMode::kStack, builtin_exit_frame,
+                                    switch_to_central_stack);
+  __ TailCallBuiltin(centry);
+}
+
+void Builtins::Generate_OutOfLineAdaptArguments(MacroAssembler* masm) {
+  // Register scratch = rbx;
+  //__ PopReturnAddressTo(scratch);
+  __ subl(r15, rax);
+  __ AdaptArguments(r15, false, false, false);
+  //__ PushReturnAddressFrom(scratch);
+  __ ret(0);
 }
 
 namespace {
@@ -1101,11 +1160,19 @@ void Builtins::Generate_InterpreterEntryTrampoline(
 
   // Get the bytecode array from the function object and load it into
   // kInterpreterBytecodeArrayRegister.
-  const Register shared_function_info(r11);
+  const Register shared_function_info(r12);
   __ LoadTaggedField(
       shared_function_info,
       FieldOperand(closure, JSFunction::kSharedFunctionInfoOffset));
   ResetSharedFunctionInfoAge(masm, shared_function_info);
+
+  // TODO(saelo) use parameter_count from bytecode here.
+  //__ movl(r15, FieldOperand(bytecode_array,
+  // BytecodeArray::kParameterSizeOffset));
+  //__ shrl(r15, Immediate(kSystemPointerSizeLog2));
+  //__ movzxwq(r15, FieldOperand(shared_function_info,
+  // SharedFunctionInfo::kFormalParameterCountOffset));
+  //__ CalleePrologue(r15);
 
   // The bytecode array could have been flushed from the shared function info,
   // if so, call into CompileLazy.
@@ -1113,6 +1180,11 @@ void Builtins::Generate_InterpreterEntryTrampoline(
   GetSharedFunctionInfoBytecodeOrBaseline(
       masm, shared_function_info, kInterpreterBytecodeArrayRegister,
       kScratchRegister, &is_baseline, &compile_lazy);
+
+  __ movl(r15, FieldOperand(kInterpreterBytecodeArrayRegister,
+                            BytecodeArray::kParameterSizeOffset));
+  __ shrl(r15, Immediate(kSystemPointerSizeLog2));
+  __ CalleePrologue(r15);
 
   Label push_stack_frame;
   Register feedback_vector = rbx;
@@ -1233,9 +1305,11 @@ void Builtins::Generate_InterpreterEntryTrampoline(
     DCHECK_EQ(mode, InterpreterEntryTrampolineMode::kForProfiling);
     // Both versions must be the same up to this point otherwise the builtins
     // will not be interchangable.
+    /*
     CHECK_EQ(
         masm->isolate()->heap()->interpreter_entry_return_pc_offset().value(),
         masm->pc_offset());
+    */
   }
 
   // Any returns to the entry trampoline are either due to the return bytecode
@@ -1841,8 +1915,8 @@ void Builtins::Generate_InterpreterEnterAtBytecode(MacroAssembler* masm) {
 // static
 void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
   Register feedback_cell = r8;
-  Register feedback_vector = r11;
-  Register return_address = r15;
+  Register feedback_vector = r9;
+  Register return_address = r11;
 
 #ifdef DEBUG
   for (auto reg : BaselineOutOfLinePrologueDescriptor::registers()) {
@@ -1872,36 +1946,44 @@ void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
   __ incl(
       FieldOperand(feedback_vector, FeedbackVector::kInvocationCountOffset));
 
-    // Save the return address, so that we can push it to the end of the newly
-    // set-up frame once we're done setting it up.
-    __ PopReturnAddressTo(return_address);
-    FrameScope frame_scope(masm, StackFrame::MANUAL);
-    {
-      ASM_CODE_COMMENT_STRING(masm, "Frame Setup");
-      __ EnterFrame(StackFrame::BASELINE);
+  // We'll use the bytecode for code age/OSR resetting, to determine the
+  // expected parameter count, and for pushing it onto the frame, so load it
+  // into a register. Note: we could also let the caller (the baseline function)
+  // pass in the expected parameter count directly.
+  Register bytecode_array = descriptor.GetRegisterParameter(
+      BaselineOutOfLinePrologueDescriptor::kInterpreterBytecodeArray);
 
-      __ Push(descriptor.GetRegisterParameter(
-          BaselineOutOfLinePrologueDescriptor::kCalleeContext));  // Callee's
-                                                                  // context.
-      Register callee_js_function = descriptor.GetRegisterParameter(
-          BaselineOutOfLinePrologueDescriptor::kClosure);
-      DCHECK_EQ(callee_js_function, kJavaScriptCallTargetRegister);
-      DCHECK_EQ(callee_js_function, kJSFunctionRegister);
-      ResetJSFunctionAge(masm, callee_js_function);
-      __ Push(callee_js_function);  // Callee's JS function.
-      __ Push(descriptor.GetRegisterParameter(
-          BaselineOutOfLinePrologueDescriptor::
-              kJavaScriptCallArgCount));  // Actual argument
-                                          // count.
+  // Save the return address, so that we can push it to the end of the newly
+  // set-up frame once we're done setting it up.
+  __ PopReturnAddressTo(return_address);
+  FrameScope frame_scope(masm, StackFrame::MANUAL);
+  {
+    ASM_CODE_COMMENT_STRING(masm, "Frame Setup");
+    __ movl(r15,
+            FieldOperand(bytecode_array, BytecodeArray::kParameterSizeOffset));
+    __ shrl(r15, Immediate(kSystemPointerSizeLog2));
+    bool dont_update_argc = false;
+    bool save_scratch_regs = true;
+    __ CalleePrologue(r15, dont_update_argc, save_scratch_regs);
 
-      // We'll use the bytecode for both code age/OSR resetting, and pushing
-      // onto the frame, so load it into a register.
-      Register bytecode_array = descriptor.GetRegisterParameter(
-          BaselineOutOfLinePrologueDescriptor::kInterpreterBytecodeArray);
-      __ Push(bytecode_array);
-      __ Push(feedback_cell);
-      __ Push(feedback_vector);
-    }
+    __ EnterFrame(StackFrame::BASELINE);
+
+    Register callee_context = descriptor.GetRegisterParameter(
+        BaselineOutOfLinePrologueDescriptor::kCalleeContext);
+    __ Push(callee_context);
+    Register callee_js_function = descriptor.GetRegisterParameter(
+        BaselineOutOfLinePrologueDescriptor::kClosure);
+    DCHECK_EQ(callee_js_function, kJavaScriptCallTargetRegister);
+    DCHECK_EQ(callee_js_function, kJSFunctionRegister);
+    ResetJSFunctionAge(masm, callee_js_function);
+    __ Push(callee_js_function);
+    Register actual_argument_count = descriptor.GetRegisterParameter(
+        BaselineOutOfLinePrologueDescriptor::kJavaScriptCallArgCount);
+    __ Push(actual_argument_count);
+    __ Push(bytecode_array);
+    __ Push(feedback_cell);
+    __ Push(feedback_vector);
+  }
 
   Register new_target = descriptor.GetRegisterParameter(
       BaselineOutOfLinePrologueDescriptor::kJavaScriptCallNewTarget);
@@ -1972,6 +2054,7 @@ void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
 void Builtins::Generate_BaselineOutOfLinePrologueDeopt(MacroAssembler* masm) {
   // We're here because we got deopted during BaselineOutOfLinePrologue's stack
   // check. Undo all its frame creation and call into the interpreter instead.
+  __ int3();
 
   // Drop feedback vector.
   __ Pop(kScratchRegister);
@@ -4097,12 +4180,82 @@ void Builtins::Generate_WasmToOnHeapWasmToJsTrampoline(MacroAssembler* masm) {
 
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+/*
+void Builtins::Generate_AdaptorWithBuiltinExitFrame(MacroAssembler* masm) {
+
+  auto target = Parameter<JSFunction>(Descriptor::kTarget);
+  auto new_target = Parameter<Object>(Descriptor::kNewTarget);
+  auto c_function = UncheckedParameter<WordT>(Descriptor::kCFunction);
+
+  // The logic contained here is mirrored for TurboFan inlining in
+  // JSTypedLowering::ReduceJSCall{Function,Construct}. Keep these in sync.
+
+  // Make sure we operate in the context of the called function (for example
+  // ConstructStubs implemented in C++ will be run in the context of the caller
+  // instead of the callee, due to the way that [[Construct]] is defined for
+  // ordinary functions).
+  TNode<Context> context = LoadJSFunctionContext(target);
+
+  auto actual_argc =
+      UncheckedParameter<Int32T>(Descriptor::kActualArgumentsCount);
+  CodeStubArguments args(this, actual_argc);
+
+  TVARIABLE(Int32T, pushed_argc,
+            TruncateIntPtrToInt32(args.GetLengthWithReceiver()));
+
+  //TNode<SharedFunctionInfo> shared = LoadJSFunctionSharedFunctionInfo(target);
+
+  //TNode<Int32T> formal_count = UncheckedCast<Int32T>(
+  //    LoadSharedFunctionInfoFormalParameterCountWithReceiver(shared));
+
+  // The number of arguments pushed is the maximum of actual arguments count
+  // and formal parameters count. Except when the formal parameters count is
+  // the sentinel.
+  Label check_argc(this), update_argc(this), done_argc(this);
+
+
+  //Branch(IsSharedFunctionInfoDontAdaptArguments(shared), &done_argc,
+  //       &check_argc);
+  //BIND(&check_argc);
+  //Branch(Int32GreaterThan(formal_count, pushed_argc.value()), &update_argc,
+  //       &done_argc);
+  //BIND(&update_argc);
+  //pushed_argc = formal_count;
+  //Goto(&done_argc);
+  //BIND(&done_argc);
+
+  // Update arguments count for CEntry to contain the number of arguments
+  // including the receiver and the extra arguments.
+  TNode<Int32T> argc = Int32Add(
+      pushed_argc.value(),
+      Int32Constant(BuiltinExitFrameConstants::kNumExtraArgsWithoutReceiver));
+
+  const bool builtin_exit_frame = true;
+  const bool switch_to_central_stack = false;
+  Builtin centry = Builtins::CEntry(1, ArgvMode::kStack, builtin_exit_frame,
+                                    switch_to_central_stack);
+
+  // Unconditionally push argc, target and new target as extra stack arguments.
+  // They will be used by stack frame iterators when constructing stack trace.
+  TailCallBuiltin(centry, context,     // standard arguments for TailCallBuiltin
+                  argc, c_function,    // register arguments
+                  TheHoleConstant(),   // additional stack argument 1 (padding)
+                  SmiFromInt32(argc),  // additional stack argument 2
+                  target,              // additional stack argument 3
+                  new_target);         // additional stack argument 4
+}
+*/
+
 void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
                                ArgvMode argv_mode, bool builtin_exit_frame,
                                bool switch_to_central_stack) {
   CHECK(result_size == 1 || result_size == 2);
 
   using ER = ExternalReference;
+
+  if (builtin_exit_frame) {
+    //__ int3();
+  }
 
   // rax: number of arguments including receiver
   // rbx: pointer to C function  (C callee-saved)
@@ -4970,7 +5123,7 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
   Register closure = rdi;
   __ movq(closure, MemOperand(rbp, StandardFrameConstants::kFunctionOffset));
 
-  // Get the InstructionStream object from the shared function info.
+  // Get the Code object from the shared function info.
   Register code_obj = rbx;
   Register shared_function_info(code_obj);
   __ LoadTaggedField(
