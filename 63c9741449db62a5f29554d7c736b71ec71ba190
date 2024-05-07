@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff45de6_cfbc971e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-07T10:40:57Z",
+      "side": 1,
+      "message": "ptal, this is needed so that Blink can disable tracing :)",
+      "revId": "63c9741449db62a5f29554d7c736b71ec71ba190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
