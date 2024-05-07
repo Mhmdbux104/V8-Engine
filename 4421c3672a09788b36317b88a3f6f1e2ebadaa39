@@ -69,6 +69,23 @@
       "parentUuid": "dfc10f5c_cfdee4a6",
       "revId": "4421c3672a09788b36317b88a3f6f1e2ebadaa39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2616ee62_88c24dd6",
+        "filename": "test/cctest/compiler/turboshaft-test-compare-combine.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-05-07T06:22:44Z",
+      "side": 1,
+      "message": "Hi,\n\nmips64 and loong64 port failed here because parameter registers a2 and a3 are allocated as temporary register before the parameter values are used, see https://issues.chromium.org/issues/339074793.\n\nI think it may be an arch-independent issue, but I\u0027m not familiar with the overall register allocation process. Does anyone have any clues?\n\nThanks!",
+      "revId": "4421c3672a09788b36317b88a3f6f1e2ebadaa39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
