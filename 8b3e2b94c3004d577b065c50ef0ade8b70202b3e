@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00aa245b_abb43e66",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-07T13:57:23Z",
+      "side": 1,
+      "message": "Inspired by https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d5135-5148;drc\u003d261e6044f54e1a75aae51fdf85432cd2245f3b9c.",
+      "range": {
+        "startLine": 2097,
+        "startChar": 2,
+        "endLine": 2107,
+        "endChar": 3
+      },
+      "revId": "8b3e2b94c3004d577b065c50ef0ade8b70202b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec26c28_935e5991",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-07T13:57:23Z",
+      "side": 1,
+      "message": "Inspired by https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/simplified-lowering.cc;l\u003d5537-5552;drc\u003d64d81c6bd0aa2132c451b8a0e861e56d1ce3a221 and https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/x64/maglev-assembler-x64-inl.h;l\u003d663-679;drc\u003d64d81c6bd0aa2132c451b8a0e861e56d1ce3a221.",
+      "range": {
+        "startLine": 2108,
+        "startChar": 0,
+        "endLine": 2121,
+        "endChar": 3
+      },
+      "revId": "8b3e2b94c3004d577b065c50ef0ade8b70202b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701bcb9b_638fbae8",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2139,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-07T13:57:23Z",
+      "side": 1,
+      "message": "Inspired by https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d5154-5163;drc\u003d261e6044f54e1a75aae51fdf85432cd2245f3b9c.",
+      "range": {
+        "startLine": 2128,
+        "startChar": 2,
+        "endLine": 2139,
+        "endChar": 3
+      },
+      "revId": "8b3e2b94c3004d577b065c50ef0ade8b70202b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc49c7f_97924909",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2144,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-07T13:57:23Z",
+      "side": 1,
+      "message": "FYI, in Maglev, this is https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d5169-5181;drc\u003d261e6044f54e1a75aae51fdf85432cd2245f3b9c.",
+      "range": {
+        "startLine": 2140,
+        "startChar": 2,
+        "endLine": 2144,
+        "endChar": 3
+      },
+      "revId": "8b3e2b94c3004d577b065c50ef0ade8b70202b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa231b9a_de8c5500",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2163,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-07T13:57:23Z",
+      "side": 1,
+      "message": "FYI, in Maglev, this is https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d5271-5301;drc\u003d261e6044f54e1a75aae51fdf85432cd2245f3b9c. I simplified a bit by removing some duplicating by calling to Int32ToUint8Clamped and Float64ToUint8Clamped.",
+      "range": {
+        "startLine": 2145,
+        "startChar": 0,
+        "endLine": 2163,
+        "endChar": 3
+      },
+      "revId": "8b3e2b94c3004d577b065c50ef0ade8b70202b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
