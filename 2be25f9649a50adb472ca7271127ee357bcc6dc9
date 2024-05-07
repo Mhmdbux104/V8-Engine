@@ -56,6 +56,23 @@
       "message": "Could you also add an owner of the Chromium-side file to this change?",
       "revId": "2be25f9649a50adb472ca7271127ee357bcc6dc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85099fed_f7ab75d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-05-07T18:07:15Z",
+      "side": 1,
+      "message": "@Mikhail, could you have a look from the `base/trace_event` module point of view?",
+      "revId": "2be25f9649a50adb472ca7271127ee357bcc6dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
