@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a66d1441_c3c84678",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-07T12:00:01Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "f240b692a36076e8a8f839eafd83633837a7af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "339994e1_35346b04",
@@ -48,6 +65,30 @@
       "writtenOn": "2024-05-07T11:56:55Z",
       "side": 1,
       "message": "Unrelated to this CL, but I don\u0027t think this scope has a reason to exist? Could use the opportunity that this CL doesn\u0027t make any tricky changes and adjust indentation; or avoid rebasing trouble by postponing that.",
+      "range": {
+        "startLine": 839,
+        "startChar": 2,
+        "endLine": 839,
+        "endChar": 3
+      },
+      "revId": "f240b692a36076e8a8f839eafd83633837a7af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f09127b_54c535bc",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-07T12:00:01Z",
+      "side": 1,
+      "message": "Yes, that\u0027s exactly the reason for the scope to exist: I had a bunch of CLs on top of each other and I was asked to move this whole stuff into a separate function. So I did that but I needed to keep the indentation to not wasting time on rebases.\nI\u0027ll add a todo in my current branch and will come back to that later.",
+      "parentUuid": "339994e1_35346b04",
       "range": {
         "startLine": 839,
         "startChar": 2,
