@@ -39,6 +39,30 @@
       },
       "revId": "35c2b1759a0d9b8df254c23fefb7abac79a39de7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb059c90_3eeea368",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2763,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-07T13:50:36Z",
+      "side": 1,
+      "message": "We do, but the code above just handles the true-path, not the false path. Also `Smi(0) \u003d\u003d\u003d Double(0)` I guess? I\u0027m not sure to what extent we can rely on not mixing smi and double here.",
+      "parentUuid": "82afa631_b2f26271",
+      "range": {
+        "startLine": 2763,
+        "startChar": 0,
+        "endLine": 2763,
+        "endChar": 2
+      },
+      "revId": "35c2b1759a0d9b8df254c23fefb7abac79a39de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
