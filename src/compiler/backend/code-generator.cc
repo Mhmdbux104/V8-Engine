@@ -205,7 +205,8 @@ void CodeGenerator::AssembleCode() {
 
   // Open a frame scope to indicate that there is a frame on the stack.  The
   // MANUAL indicates that the scope shouldn't actually generate code to set up
-  // the frame (that is done in AssemblePrologue).
+  // the frame (that is done in AssemblePrologue TODO(saelo) seems to no longer
+  // exist?).
   FrameScope frame_scope(masm(), StackFrame::MANUAL);
 
   if (info->source_positions()) {
@@ -228,6 +229,23 @@ void CodeGenerator::AssembleCode() {
     DCHECK(linkage()->GetIncomingDescriptor()->IsJSFunctionCall());
     masm()->RecordComment("-- Prologue: check for deoptimization --");
     BailoutIfDeoptimized();
+  }
+
+  // Perform argument adaption if necessary
+  if (linkage()->GetIncomingDescriptor()->IsJSFunctionCall()) {
+    uint16_t expected_parameter_count = kDontAdaptArgumentsSentinel;
+    if (Builtins::IsBuiltinId(info->builtin())) {
+      expected_parameter_count =
+          Builtins::GetStackParameterCount(info->builtin());
+    } else if (info->has_bytecode_array()) {
+      expected_parameter_count = info->bytecode_array()->parameter_count();
+    } else {
+      // TODO(saelo) do we need to do something here?
+      // maybe put UNREACHABLE() here and see...
+      // UNREACHABLE();
+      // puts("Warning: unknown parameter count!");
+    }
+    masm()->CalleePrologue(expected_parameter_count);
   }
 
   // Define deoptimization literals for all inlined functions.
