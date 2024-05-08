@@ -1,0 +1,11 @@
+Tests heap profiler extension.
+
+Running test: testHeapProfilerExtension
+Evaluating 'getHeapSnapshotID(class1Instance)'
+Result is correct.
+Evaluating 'getHeapSnapshotID([])'
+{
+    description : 0
+    type : number
+    value : 0
+}
