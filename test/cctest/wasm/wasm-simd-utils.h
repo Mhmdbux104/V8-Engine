@@ -12,11 +12,88 @@
 #include "src/wasm/wasm-opcodes.h"
 #include "test/cctest/wasm/wasm-run-utils.h"
 #include "test/common/wasm/wasm-macro-gen.h"
+#ifdef V8_ENABLE_WASM_SIMD256_REVEC
+#include "src/compiler/turboshaft/wasm-revec-phase.h"
+#endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
 namespace v8 {
 namespace internal {
 
 #ifdef V8_ENABLE_WASM_SIMD256_REVEC
+#define SKIP_TEST_IF_NO_TURBOSHAFT                                  \
+  do {                                                              \
+    if (!v8_flags.turboshaft_wasm ||                                \
+        !v8_flags.turboshaft_wasm_instruction_selection_staged) {   \
+      /* This pattern is only implemented for turboshaft_wasm and*/ \
+      /* turboshaft_wasm_instruction_selection*/                    \
+      return;                                                       \
+    }                                                               \
+  } while (0);
+
+class TSSimd256VerifyScope {
+ public:
+  static void VerifyHaveAnySimd256Op(const compiler::turboshaft::Graph& graph,
+                                     bool& check_pass) {
+    for (const compiler::turboshaft::Operation& op : graph.AllOperations()) {
+      for (auto rep : op.outputs_rep()) {
+        if (rep == compiler::turboshaft::RegisterRepresentation::Simd256()) {
+          check_pass = true;
+          return;
+        }
+      }
+    }
+  }
+
+  static void VerifyHaveOpcode(const compiler::turboshaft::Graph& graph,
+                               compiler::turboshaft::Opcode opcode,
+                               bool& check_pass) {
+    for (const compiler::turboshaft::Operation& op : graph.AllOperations()) {
+      if (op.opcode == opcode) {
+        check_pass = true;
+        return;
+      }
+    }
+  }
+
+  template <typename TOp>
+  static void VerifyHaveOpWithKind(const compiler::turboshaft::Graph& graph,
+                                   TOp::Kind op_kind, bool& check_pass) {
+    for (const compiler::turboshaft::Operation& op : graph.AllOperations()) {
+      if (const TOp* t_op = op.TryCast<TOp>()) {
+        if (t_op->kind == op_kind) {
+          check_pass = true;
+          return;
+        }
+      }
+    }
+  }
+
+  explicit TSSimd256VerifyScope(
+      Zone* zone,
+      std::function<void(const compiler::turboshaft::Graph&)> handler =
+          nullptr) {
+    SKIP_TEST_IF_NO_TURBOSHAFT;
+    if (!handler) {
+      handler = [&](const compiler::turboshaft::Graph& graph) {
+        VerifyHaveAnySimd256Op(graph, check_pass_);
+      };
+    }
+
+    auto* verifier =
+        zone->New<compiler::turboshaft::WasmRevecVerifier>(handler);
+
+    Isolate* isolate = CcTest::InitIsolateOnce();
+
+    isolate->set_wasm_revec_verifier_for_test(verifier);
+  }
+
+  ~TSSimd256VerifyScope() {
+    SKIP_TEST_IF_NO_TURBOSHAFT;
+    CHECK(check_pass_);
+  }
+
+  bool check_pass_ = false;
+};
 
 class SIMD256NodeObserver : public compiler::NodeObserver {
  public:
