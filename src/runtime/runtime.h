@@ -242,6 +242,10 @@ namespace internal {
   F(NewTypeError, -1 /* [1, 4] */, 1)                      \
   F(OrdinaryHasInstance, 2, 1)                             \
   F(PropagateException, 0, 1)                              \
+  F(PropagateExceptionFromApiCallbackGeneric, 0, 1)        \
+  F(PropagateExceptionFromApiCallbackOptimized, 0, 1)      \
+  F(PropagateExceptionFromFastApiCallback, 0, 1)           \
+  F(PropagateExceptionFromApiGetter, 0, 1)                 \
   F(ReportMessageFromMicrotask, 1, 1)                      \
   F(ReThrow, 1, 1)                                         \
   F(ReThrowWithMessage, 2, 1)                              \

@@ -2258,6 +2258,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   std::list<std::unique_ptr<detail::WaiterQueueNode>>&
   async_waiter_queue_nodes();
 
+  void ReportExceptionFunctionCallback(Handle<FunctionTemplateInfo> function);
+  void ReportExceptionPropertyCallback(Handle<JSReceiver> holder,
+                                       Handle<Name> name);
+
  private:
   explicit Isolate(IsolateGroup* isolate_group);
   ~Isolate();
