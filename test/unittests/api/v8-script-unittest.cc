@@ -138,7 +138,8 @@ class CompileHintsTest : public ScriptTest {
       v8::MaybeLocal<v8::Value> result = script->Run(v8_context());
       EXPECT_FALSE(result.IsEmpty());
     }
-    return top_level_script->GetProducedCompileHints();
+    return top_level_script->GetCompileHintsCollector()->GetCompileHints(
+        v8_isolate());
   }
 
   bool FunctionIsCompiled(const char* name) {
