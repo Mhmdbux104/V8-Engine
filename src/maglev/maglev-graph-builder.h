@@ -2193,6 +2193,10 @@ class MaglevGraphBuilder {
   enum JumpType { kJumpIfTrue, kJumpIfFalse };
   enum class BranchSpecializationMode { kDefault, kAlwaysBoolean };
   JumpType NegateJumpType(JumpType jump_type);
+  void MarkBranchDeadAndJumpIfNeeded(bool is_jump_taken);
+  template <typename CompareNode>
+  bool TryChooseBranchIfBothSidesAreRootConstants(CompareNode* node,
+                                                  JumpType jump_type);
   void BuildBranchIfRootConstant(
       ValueNode* node, JumpType jump_type, RootIndex root_index,
       BranchSpecializationMode mode = BranchSpecializationMode::kDefault);

@@ -10589,6 +10589,32 @@ BasicBlock* MaglevGraphBuilder::BuildBranchIfReferenceEqual(
                                              false_target);
 }
 
+void MaglevGraphBuilder::MarkBranchDeadAndJumpIfNeeded(bool is_jump_taken) {
+  int jump_offset = iterator_.GetJumpTargetOffset();
+  if (is_jump_taken) {
+    BasicBlock* block = FinishBlock<Jump>({}, &jump_targets_[jump_offset]);
+    MergeDeadIntoFrameState(next_offset());
+    MergeIntoFrameState(block, jump_offset);
+  } else {
+    MergeDeadIntoFrameState(jump_offset);
+  }
+}
+
+template <typename CompareNode>
+bool MaglevGraphBuilder::TryChooseBranchIfBothSidesAreRootConstants(
+    CompareNode* node, JumpType jump_type) {
+  if (RootConstant* lhs =
+          node->lhs().node()->template TryCast<RootConstant>()) {
+    if (RootConstant* rhs =
+            node->rhs().node()->template TryCast<RootConstant>()) {
+      bool is_equal = lhs->index() == rhs->index();
+      MarkBranchDeadAndJumpIfNeeded(is_equal == (jump_type == kJumpIfTrue));
+      return true;
+    }
+  }
+  return false;
+}
+
 void MaglevGraphBuilder::BuildBranchIfRootConstant(
     ValueNode* node, JumpType jump_type, RootIndex root_index,
     BranchSpecializationMode mode) {
@@ -10607,20 +10633,6 @@ void MaglevGraphBuilder::BuildBranchIfRootConstant(
     false_target = &jump_targets_[jump_offset];
   }
 
-  if (root_index != RootIndex::kTrueValue &&
-      root_index != RootIndex::kFalseValue &&
-      CheckType(node, NodeType::kBoolean)) {
-    bool is_jump_taken = jump_type == kJumpIfFalse;
-    if (is_jump_taken) {
-      BasicBlock* block = FinishBlock<Jump>({}, &jump_targets_[jump_offset]);
-      MergeDeadIntoFrameState(fallthrough_offset);
-      MergeIntoFrameState(block, jump_offset);
-    } else {
-      MergeDeadIntoFrameState(jump_offset);
-    }
-    return;
-  }
-
   while (LogicalNot* logical_not = node->TryCast<LogicalNot>()) {
     // Bypassing logical not(s) on the input and swapping true/false
     // destinations.
@@ -10629,16 +10641,17 @@ void MaglevGraphBuilder::BuildBranchIfRootConstant(
     jump_type = NegateJumpType(jump_type);
   }
 
+  if (root_index != RootIndex::kTrueValue &&
+      root_index != RootIndex::kFalseValue &&
+      CheckType(node, NodeType::kBoolean)) {
+    MarkBranchDeadAndJumpIfNeeded(jump_type == kJumpIfFalse);
+    return;
+  }
+
   if (RootConstant* c = node->TryCast<RootConstant>()) {
     bool constant_is_match = c->index() == root_index;
-    bool is_jump_taken = constant_is_match == (jump_type == kJumpIfTrue);
-    if (is_jump_taken) {
-      BasicBlock* block = FinishBlock<Jump>({}, &jump_targets_[jump_offset]);
-      MergeDeadIntoFrameState(fallthrough_offset);
-      MergeIntoFrameState(block, jump_offset);
-    } else {
-      MergeDeadIntoFrameState(jump_offset);
-    }
+    MarkBranchDeadAndJumpIfNeeded(constant_is_match ==
+                                  (jump_type == kJumpIfTrue));
     return;
   }
 
@@ -10647,15 +10660,24 @@ void MaglevGraphBuilder::BuildBranchIfRootConstant(
       root_index == RootIndex::kFalseValue) {
     if (root_index == RootIndex::kFalseValue) {
       std::swap(true_target, false_target);
+      jump_type = NegateJumpType(jump_type);
     }
     switch (node->opcode()) {
       case Opcode::kTaggedEqual: {
+        if (TryChooseBranchIfBothSidesAreRootConstants(
+                node->Cast<TaggedEqual>(), jump_type)) {
+          return;
+        }
         block = BuildBranchIfReferenceEqual(
             node->Cast<TaggedEqual>()->lhs().node(),
             node->Cast<TaggedEqual>()->rhs().node(), true_target, false_target);
         break;
       }
       case Opcode::kTaggedNotEqual:
+        if (TryChooseBranchIfBothSidesAreRootConstants(
+                node->Cast<TaggedNotEqual>(), NegateJumpType(jump_type))) {
+          return;
+        }
         block = BuildBranchIfReferenceEqual(
             node->Cast<TaggedNotEqual>()->lhs().node(),
             node->Cast<TaggedNotEqual>()->rhs().node(),
