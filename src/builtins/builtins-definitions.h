@@ -50,13 +50,15 @@ namespace internal {
   TFC(EphemeronKeyBarrierSaveFP, WriteBarrier)                \
   TFC(EphemeronKeyBarrierIgnoreFP, WriteBarrier)              \
                                                               \
-  /* Adaptor for CPP builtins. */                             \
-  TFC(AdaptorWithBuiltinExitFrame, CppBuiltinAdaptor)
+  ASM(AdaptorWithBuiltinExitFrame, CppBuiltinAdaptor)
 
 #define BUILTIN_LIST_BASE_TIER1(CPP, TFJ, TFC, TFS, TFH, ASM)                  \
   /* GC write barriers */                                                      \
   TFC(IndirectPointerBarrierSaveFP, IndirectPointerWriteBarrier)               \
   TFC(IndirectPointerBarrierIgnoreFP, IndirectPointerWriteBarrier)             \
+                                                                               \
+  /* Call prologue */                                                          \
+  ASM(OutOfLineAdaptArguments, CppBuiltinAdaptor)                              \
                                                                                \
   /* TSAN support for stores in generated code. */                             \
   IF_TSAN(TFC, TSANRelaxedStore8IgnoreFP, TSANStore)                           \
