@@ -56,6 +56,30 @@
       },
       "revId": "8ceb3c2a7e67cc5238290587a12ccf6bcdacc801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a4c6f88_16d3d94d",
+        "filename": "test/test262/local-tests/test/staging/set-is-subset-table-transition.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-05-08T08:12:58Z",
+      "side": 1,
+      "message": "Unfortunately this test shows that we do not shadow test262. It test262 that seem to shadow V8 right now. Investigating.",
+      "parentUuid": "b0297cde_de32ec3e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 66
+      },
+      "revId": "8ceb3c2a7e67cc5238290587a12ccf6bcdacc801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
