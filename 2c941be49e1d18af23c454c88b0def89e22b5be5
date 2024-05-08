@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb6bfaaa_f330a629",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4801,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-08T10:08:01Z",
+      "side": 1,
+      "message": "I have replaced all push / pop pairs for moving s128 values onto the stack or from it.\n\nNote that:\n```\n\u003cBuiltins_DeoptimizationEntry_Eager+1241\u003e  rex.WR movdqu xmm15,XMMWORD PTR [rbx+0x170]\n\u003cBuiltins_DeoptimizationEntry_Eager+1250\u003e  rex.WR movdqu XMMWORD PTR [rsp-0xf0],xmm15\n\u003cBuiltins_DeoptimizationEntry_Eager+1260\u003e  [...]\n```\nis 19 Bytes but\n```\n\u003cBuiltins_DeoptimizationEntry_Eager+1167\u003e  push   QWORD PTR [rbx+0x178]\n\u003cBuiltins_DeoptimizationEntry_Eager+1173\u003e  push   QWORD PTR [rbx+0x170]\n\u003cBuiltins_DeoptimizationEntry_Eager+1179\u003e  [...]\n```\nis only 12 Bytes, so at least the deocding work for the pushes is significantly less?\nSo in cases where we don\u0027t need the scratch register, it\u0027s pretty clear that `movdqu` is the better option but are you sure that in the other cases it\u0027s still the right choice?",
+      "parentUuid": "bcb8c551_1d8f9dd2",
+      "range": {
+        "startLine": 4801,
+        "startChar": 4,
+        "endLine": 4801,
+        "endChar": 47
+      },
+      "revId": "2c941be49e1d18af23c454c88b0def89e22b5be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "433b7a9d_47e3427a",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 8
@@ -71,6 +95,30 @@
       "writtenOn": "2024-05-07T17:21:11Z",
       "side": 1,
       "message": "nit: please be consistent about using `movdqu` or `Movdqu` (they do the same thing, one wraps the other).",
+      "range": {
+        "startLine": 4927,
+        "startChar": 7,
+        "endLine": 4927,
+        "endChar": 13
+      },
+      "revId": "2c941be49e1d18af23c454c88b0def89e22b5be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99235ed0_08c1fa9f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4927,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-08T10:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "433b7a9d_47e3427a",
       "range": {
         "startLine": 4927,
         "startChar": 7,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cdb32c2_3b65a9b9",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4928,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-08T10:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dee45f11_9e2387a1",
+      "range": {
+        "startLine": 4928,
+        "startChar": 4,
+        "endLine": 4928,
+        "endChar": 42
+      },
+      "revId": "2c941be49e1d18af23c454c88b0def89e22b5be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55e450c5_c659b404",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a084df1e_8e6ded83",
+        "filename": "src/deoptimizer/arm64/deoptimizer-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-08T10:08:01Z",
+      "side": 1,
+      "message": "Done. Replacing with `ReadUnalignedValue` for consistency with the other implementations.",
+      "parentUuid": "55e450c5_c659b404",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "2c941be49e1d18af23c454c88b0def89e22b5be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e97bb8ff_87443486",
@@ -140,6 +236,30 @@
       "writtenOn": "2024-05-07T17:21:11Z",
       "side": 1,
       "message": "Whoa. I know you didn\u0027t introduce it, but I\u0027d call that a _very_ questionable naming choice. And since you\u0027re moving it to `v8::internal::` in this CL, you own it now, so please rename it (in a followup) to something less surprising (perhaps `int64x2`?) 😊",
+      "range": {
+        "startLine": 1024,
+        "startChar": 14,
+        "endLine": 1024,
+        "endChar": 18
+      },
+      "revId": "2c941be49e1d18af23c454c88b0def89e22b5be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0221f80e_686a6771",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-08T10:08:01Z",
+      "side": 1,
+      "message": "Yes, sounds like a good name suggestion. 😊",
+      "parentUuid": "e97bb8ff_87443486",
       "range": {
         "startLine": 1024,
         "startChar": 14,
@@ -196,6 +316,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b9fa5f_0e4ab7c2",
+        "filename": "test/mjsunit/wasm/deopt/deopt-many-params-many-locals-s128.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-08T10:08:01Z",
+      "side": 1,
+      "message": "Ah, I fixed it in the original test case I copied it from later but forgot to update it here. That\u0027s also the main reason for all the `var` / `let` / `const` inconsistencies... Too much copying... 😊",
+      "parentUuid": "52c5b827_754654cd",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "2c941be49e1d18af23c454c88b0def89e22b5be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c948e6a4_510ee91e",
@@ -209,6 +353,30 @@
       "writtenOn": "2024-05-07T17:21:11Z",
       "side": 1,
       "message": "Technically for the second call, right? And for the first call afterwards (comment in line 30).",
+      "range": {
+        "startLine": 28,
+        "startChar": 36,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "2c941be49e1d18af23c454c88b0def89e22b5be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d86fbb_bc4920d9",
+        "filename": "test/mjsunit/wasm/deopt/deopt-many-params-many-locals-s128.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-08T10:08:01Z",
+      "side": 1,
+      "message": "Yes, done.",
+      "parentUuid": "c948e6a4_510ee91e",
       "range": {
         "startLine": 28,
         "startChar": 36,
