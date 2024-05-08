@@ -459,7 +459,15 @@ bool SemiSpaceNewSpaceAllocatorPolicy::EnsureAllocation(
 
   base::Optional<std::pair<Address, Address>> allocation_result =
       space_->Allocate(size_in_bytes, alignment);
-  if (!allocation_result) return false;
+  if (!allocation_result) {
+    if (!v8_flags.separate_gc_phases) return false;
+    if (!space_->heap()->ShouldExpandYoungGenerationOnSlowAllocation()) {
+      return false;
+    }
+    allocation_result =
+        space_->AllocateOnNewPageBeyondCapacity(size_in_bytes, alignment);
+    if (!allocation_result) return false;
+  }
 
   Address start = allocation_result->first;
   Address end = allocation_result->second;

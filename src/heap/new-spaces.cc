@@ -69,7 +69,8 @@ bool SemiSpace::EnsureCurrentCapacity() {
       // never free the `current_page_`. Furthermore, live objects generally
       // reside before the current allocation area, so `current_page_` also
       // serves as a guard against freeing pages with live objects on them.
-      DCHECK_NE(current_page, current_page_);
+      DCHECK_IMPLIES(id() == SemiSpaceId::kToSpace,
+                     current_page != current_page_);
       AccountUncommitted(PageMetadata::kPageSize);
       DecrementCommittedPhysicalMemory(current_page->CommittedPhysicalMemory());
       memory_chunk_list_.Remove(current_page);
@@ -100,6 +101,7 @@ bool SemiSpace::EnsureCurrentCapacity() {
     }
     DCHECK_EQ(expected_pages, actual_pages);
   }
+  allow_to_grow_beyond_capacity_ = false;
   return true;
 }
 
@@ -190,23 +192,38 @@ bool SemiSpace::GrowTo(size_t new_capacity) {
   const int delta_pages = static_cast<int>(delta / PageMetadata::kPageSize);
   DCHECK(last_page());
   for (int pages_added = 0; pages_added < delta_pages; pages_added++) {
-    PageMetadata* new_page = heap()->memory_allocator()->AllocatePage(
-        MemoryAllocator::AllocationMode::kUsePool, this, NOT_EXECUTABLE);
-    if (new_page == nullptr) {
+    if (!AllocateFreshPageImpl()) {
       if (pages_added) RewindPages(pages_added);
       return false;
     }
-    memory_chunk_list_.PushBack(new_page);
-    new_page->ClearLiveness();
-    IncrementCommittedPhysicalMemory(new_page->CommittedPhysicalMemory());
-    // Duplicate the flags that was set on the old page.
-    new_page->Chunk()->SetFlagsNonExecutable(last_page()->Chunk()->GetFlags(),
-                                             MemoryChunk::kCopyOnFlipFlagsMask);
-    heap()->CreateFillerObjectAt(new_page->area_start(),
-                                 static_cast<int>(new_page->area_size()));
   }
   AccountCommitted(delta);
   target_capacity_ = new_capacity;
+  return true;
+}
+
+bool SemiSpace::AllocateFreshPageImpl() {
+  DCHECK(IsCommitted());
+  DCHECK(last_page());
+  PageMetadata* new_page = heap()->memory_allocator()->AllocatePage(
+      MemoryAllocator::AllocationMode::kUsePool, this, NOT_EXECUTABLE);
+  if (new_page == nullptr) {
+    return false;
+  }
+  memory_chunk_list_.PushBack(new_page);
+  new_page->ClearLiveness();
+  IncrementCommittedPhysicalMemory(new_page->CommittedPhysicalMemory());
+  // Duplicate the flags that were set on the old page.
+  new_page->Chunk()->SetFlagsNonExecutable(last_page()->Chunk()->GetFlags(),
+                                           MemoryChunk::kCopyOnFlipFlagsMask);
+  heap()->CreateFillerObjectAt(new_page->area_start(),
+                               static_cast<int>(new_page->area_size()));
+  return true;
+}
+
+bool SemiSpace::AllocateFreshPage() {
+  if (!AllocateFreshPageImpl()) return false;
+  AccountCommitted(PageMetadata::kPageSize);
   return true;
 }
 
@@ -324,6 +341,12 @@ void SemiSpace::Swap(SemiSpace* from, SemiSpace* to) {
             tmp, std::memory_order_relaxed);
       });
   std::swap(from->committed_physical_memory_, to->committed_physical_memory_);
+  {
+    // Swap committed atomic counters.
+    size_t to_commited = to->committed_.load();
+    to->committed_.store(from->committed_.load());
+    from->committed_.store(to_commited);
+  }
 
   to->FixPagesFlags(saved_to_space_flags, MemoryChunk::kCopyOnFlipFlagsMask);
   from->FixPagesFlags(MemoryChunk::NO_FLAGS, MemoryChunk::NO_FLAGS);
@@ -561,6 +584,16 @@ bool SemiSpaceNewSpace::AddFreshPage() {
     return true;
   }
   return false;
+}
+base::Optional<std::pair<Address, Address>>
+SemiSpaceNewSpace::AllocateOnNewPageBeyondCapacity(
+    int size_in_bytes, AllocationAlignment alignment) {
+  DCHECK_LT(Available(), size_in_bytes);
+  DCHECK(!AddFreshPage());
+  DCHECK(heap_->ShouldExpandYoungGenerationOnSlowAllocation());
+  to_space_.allow_to_grow_beyond_capacity_ = true;
+  if (!to_space_.AllocateFreshPage()) return base::nullopt;
+  return Allocate(size_in_bytes, alignment);
 }
 
 bool SemiSpaceNewSpace::AddParkedAllocationBuffer(
