@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a1ed87_1d93d92c",
+        "filename": "src/common/simd128.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-08T10:31:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3e214438_e2350a3d",
+      "revId": "8b408a2f2b26e6bcf0bf3177de7fd532d9ff1cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c502e9cd_57eaaf22",

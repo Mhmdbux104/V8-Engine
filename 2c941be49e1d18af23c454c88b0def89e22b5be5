@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b3d740_89d2b8f8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4801,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-08T10:31:20Z",
+      "side": 1,
+      "message": "No, I\u0027m not _sure_ (and admittedly hadn\u0027t even considered code size), and it\u0027s probably hard to benchmark. For readability, I still prefer the `movdqu` version.",
+      "parentUuid": "fb6bfaaa_f330a629",
+      "range": {
+        "startLine": 4801,
+        "startChar": 4,
+        "endLine": 4801,
+        "endChar": 47
+      },
+      "revId": "2c941be49e1d18af23c454c88b0def89e22b5be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "433b7a9d_47e3427a",
