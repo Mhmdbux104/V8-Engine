@@ -33,6 +33,74 @@
       "message": "Simon, can you please lgtm `debug-value` for this CL as well? Thanks.",
       "revId": "3001fda5b913dadfec08e62db3e4d452e389cd16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90630ec_fabed7c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-08T23:36:10Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "3001fda5b913dadfec08e62db3e4d452e389cd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72934907_0d694e46",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-08T23:36:10Z",
+      "side": 1,
+      "message": "Don\u0027t think you need a new message-template. `kNotCallable` should suffice.",
+      "revId": "3001fda5b913dadfec08e62db3e4d452e389cd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5413074_bdba22e6",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-08T23:36:10Z",
+      "side": 1,
+      "message": "I think I\u0027d prefer to not have a default argument here so the callsites are explicit in how the dispose methods are called.\n\n(But note for next time: please put the default value in the `.h` file instead of `-inl.h` file.)",
+      "revId": "3001fda5b913dadfec08e62db3e4d452e389cd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4df06822_532f2de3",
+        "filename": "src/objects/js-disposable-stack.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-08T23:36:10Z",
+      "side": 1,
+      "message": "These enum names can be more descriptive. How about `kValueIsReceiver` and `kValueIsArgument`?",
+      "revId": "3001fda5b913dadfec08e62db3e4d452e389cd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
