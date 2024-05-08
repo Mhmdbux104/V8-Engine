@@ -270,7 +270,7 @@ void EnableExperimentalWasmFeatures(v8::Isolate* isolate) {
 #undef ENABLE_STAGED_FEATURES
 
       // Enable non-staged experimental features that we also want to fuzz.
-      // <currently none>
+      v8_flags.wasm_memory64_trap_handling = true;
       // Note: If you add something here, you will also have to add the
       // respective flag(s) to the mjsunit/wasm/generate-random-module test.
 
