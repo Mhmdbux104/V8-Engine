@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5d2c37_4e192a9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-08T22:23:46Z",
+      "side": 1,
+      "message": "This was supposed to be `V8_DEPRECATED` from the beginning but I think I messed up the CL somehow. By contrast `v8::BackingStore::Reallocate` is already `V8_DEPRECATED`.",
+      "revId": "e707dfb58dcdf1e19615f41b71919de19b756681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
