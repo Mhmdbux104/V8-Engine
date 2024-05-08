@@ -16,6 +16,23 @@
       "message": "This CL is ready for review.",
       "revId": "3001fda5b913dadfec08e62db3e4d452e389cd16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c44900_a4ed754f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-08T23:02:37Z",
+      "side": 1,
+      "message": "Simon, can you please lgtm `debug-value` for this CL as well? Thanks.",
+      "revId": "3001fda5b913dadfec08e62db3e4d452e389cd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
