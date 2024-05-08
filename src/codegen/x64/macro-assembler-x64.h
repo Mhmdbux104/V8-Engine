@@ -874,9 +874,20 @@ class V8_EXPORT_PRIVATE MacroAssembler
   // ---------------------------------------------------------------------------
   // JavaScript invokes
 
+  void AdaptArguments(Register num_additional_arguments,
+                      bool update_actual_argument_count = false,
+                      bool save_regs = false, bool extra_ret_addr = false);
+  // Consider renaming to JSPrologue or JSEntryPrologue or ArgumentAdaption or
+  // so
+  // Should generally be called before any stack modifications (e.g. EnterFrame)
+  // but after any deopt, tier-up checks.
+  void CalleePrologue(Register expected_parameter_count,
+                      bool update_actual_argument_count = false,
+                      bool save_regs = false);
+  void CalleePrologue(uint16_t expected_parameter_count);
+
   // Invoke the JavaScript function code by either calling or jumping.
   void InvokeFunctionCode(Register function, Register new_target,
-                          Register expected_parameter_count,
                           Register actual_parameter_count, InvokeType type);
 
   // On function call, call into the debugger.
@@ -887,10 +898,6 @@ class V8_EXPORT_PRIVATE MacroAssembler
   // Invoke the JavaScript function in the given register. Changes the
   // current context to the context in the function before invoking.
   void InvokeFunction(Register function, Register new_target,
-                      Register actual_parameter_count, InvokeType type);
-
-  void InvokeFunction(Register function, Register new_target,
-                      Register expected_parameter_count,
                       Register actual_parameter_count, InvokeType type);
 
   // ---------------------------------------------------------------------------
@@ -1108,10 +1115,6 @@ class V8_EXPORT_PRIVATE MacroAssembler
                      ArgumentsCountMode mode = kCountExcludesReceiver);
 
  private:
-  // Helper functions for generating invokes.
-  void InvokePrologue(Register expected_parameter_count,
-                      Register actual_parameter_count, InvokeType type);
-
   DISALLOW_IMPLICIT_CONSTRUCTORS(MacroAssembler);
 };
 
