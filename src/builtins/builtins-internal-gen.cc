@@ -1221,68 +1221,6 @@ TF_BUILTIN(SameValueNumbersOnly, CodeStubAssembler) {
   Return(FalseConstant());
 }
 
-TF_BUILTIN(AdaptorWithBuiltinExitFrame, CodeStubAssembler) {
-  auto target = Parameter<JSFunction>(Descriptor::kTarget);
-  auto new_target = Parameter<Object>(Descriptor::kNewTarget);
-  auto c_function = UncheckedParameter<WordT>(Descriptor::kCFunction);
-
-  // The logic contained here is mirrored for TurboFan inlining in
-  // JSTypedLowering::ReduceJSCall{Function,Construct}. Keep these in sync.
-
-  // Make sure we operate in the context of the called function (for example
-  // ConstructStubs implemented in C++ will be run in the context of the caller
-  // instead of the callee, due to the way that [[Construct]] is defined for
-  // ordinary functions).
-  TNode<Context> context = LoadJSFunctionContext(target);
-
-  auto actual_argc =
-      UncheckedParameter<Int32T>(Descriptor::kActualArgumentsCount);
-  CodeStubArguments args(this, actual_argc);
-
-  TVARIABLE(Int32T, pushed_argc,
-            TruncateIntPtrToInt32(args.GetLengthWithReceiver()));
-
-  TNode<SharedFunctionInfo> shared = LoadJSFunctionSharedFunctionInfo(target);
-
-  TNode<Int32T> formal_count = UncheckedCast<Int32T>(
-      LoadSharedFunctionInfoFormalParameterCountWithReceiver(shared));
-
-  // The number of arguments pushed is the maximum of actual arguments count
-  // and formal parameters count. Except when the formal parameters count is
-  // the sentinel.
-  Label check_argc(this), update_argc(this), done_argc(this);
-
-  Branch(IsSharedFunctionInfoDontAdaptArguments(shared), &done_argc,
-         &check_argc);
-  BIND(&check_argc);
-  Branch(Int32GreaterThan(formal_count, pushed_argc.value()), &update_argc,
-         &done_argc);
-  BIND(&update_argc);
-  pushed_argc = formal_count;
-  Goto(&done_argc);
-  BIND(&done_argc);
-
-  // Update arguments count for CEntry to contain the number of arguments
-  // including the receiver and the extra arguments.
-  TNode<Int32T> argc = Int32Add(
-      pushed_argc.value(),
-      Int32Constant(BuiltinExitFrameConstants::kNumExtraArgsWithoutReceiver));
-
-  const bool builtin_exit_frame = true;
-  const bool switch_to_central_stack = false;
-  Builtin centry = Builtins::CEntry(1, ArgvMode::kStack, builtin_exit_frame,
-                                    switch_to_central_stack);
-
-  // Unconditionally push argc, target and new target as extra stack arguments.
-  // They will be used by stack frame iterators when constructing stack trace.
-  TailCallBuiltin(centry, context,     // standard arguments for TailCallBuiltin
-                  argc, c_function,    // register arguments
-                  TheHoleConstant(),   // additional stack argument 1 (padding)
-                  SmiFromInt32(argc),  // additional stack argument 2
-                  target,              // additional stack argument 3
-                  new_target);         // additional stack argument 4
-}
-
 TF_BUILTIN(NewHeapNumber, CodeStubAssembler) {
   auto val = UncheckedParameter<Float64T>(Descriptor::kValue);
   Return(ChangeFloat64ToTagged(val));
@@ -1610,19 +1548,6 @@ TF_BUILTIN(InstantiateAsmJs, CodeStubAssembler) {
       Runtime::kInstantiateAsmJs, context, function, stdlib, foreign, heap);
   GotoIf(TaggedIsSmi(maybe_result_or_smi_zero), &tailcall_to_function);
 
-  TNode<SharedFunctionInfo> shared = LoadJSFunctionSharedFunctionInfo(function);
-  TNode<Int32T> parameter_count = UncheckedCast<Int32T>(
-      LoadSharedFunctionInfoFormalParameterCountWithReceiver(shared));
-  // This builtin intercepts a call to {function}, where the number of arguments
-  // pushed is the maximum of actual arguments count and formal parameters
-  // count.
-  Label argc_lt_param_count(this), argc_ge_param_count(this);
-  Branch(IntPtrLessThan(args.GetLengthWithReceiver(),
-                        ChangeInt32ToIntPtr(parameter_count)),
-         &argc_lt_param_count, &argc_ge_param_count);
-  BIND(&argc_lt_param_count);
-  PopAndReturn(parameter_count, maybe_result_or_smi_zero);
-  BIND(&argc_ge_param_count);
   args.PopAndReturn(maybe_result_or_smi_zero);
 
   BIND(&tailcall_to_function);

@@ -23,8 +23,11 @@ constexpr BuiltinCallJumpMode kFallbackBuiltinCallJumpModeForBaseline =
 void BaselineCompiler::Prologue() {
   ASM_CODE_COMMENT(&masm_);
   DCHECK_EQ(kJSFunctionRegister, kJavaScriptCallTargetRegister);
+
   int max_frame_size =
       bytecode_->frame_size() + max_call_args_ * kSystemPointerSize;
+  // TODO(saelo) pass this in r15?
+  // uint16_t parameter_count = bytecode_->parameter_count();
   CallBuiltin<Builtin::kBaselineOutOfLinePrologue>(
       kContextRegister, kJSFunctionRegister, kJavaScriptCallArgCountRegister,
       max_frame_size, kJavaScriptCallNewTargetRegister, bytecode_);
