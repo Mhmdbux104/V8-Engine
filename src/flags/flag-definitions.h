@@ -798,7 +798,7 @@ DEFINE_INT(minor_ms_page_promotion_threshold, 50,
 DEFINE_INT(minor_ms_page_promotion_max_lab_threshold, 30,
            "max percentage of labs out of a page to still be considered for "
            "page promotion")
-DEFINE_UINT(minor_ms_max_page_age, 4,
+DEFINE_UINT(minor_ms_max_page_age, 3,
             "max age for a page after which it is force promoted to old space")
 DEFINE_UINT(minor_ms_max_new_space_capacity_mb, 72,
             "max new space capacity in MBs when using MinorMS. When pointer "
