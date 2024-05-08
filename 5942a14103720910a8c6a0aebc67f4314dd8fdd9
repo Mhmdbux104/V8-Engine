@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c05981a_cce76eae",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-05-08T08:44:50Z",
+      "side": 1,
+      "message": "Hi Jakob,\n\nClear the high word here caused a test failed on loong64 port, and riscv64 port I suppose, because i32 values are expected to be sign-extended in 64-bit registers on LoongArch64 and riscv64.\n\nI think maybe loong64 port could sign-extend i32 value here? But when I want to verify it, I find that the new added test always pass on loong64 and arm64 port, even I comment out this line, while x64 would indeed fail without this line. Is the added test just for x64?\n\nThanks!",
+      "revId": "5942a14103720910a8c6a0aebc67f4314dd8fdd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
