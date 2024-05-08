@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19dec49d_d059d502",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5818,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-08T14:16:03Z",
+      "side": 1,
+      "message": "haha, I was just looking at the same thing 😊 Can\u0027t you also add cases for JSReceiver -\u003e object_string and JSCallable -\u003e function_string?",
+      "revId": "3e3f64bb64dd54cd4cfea9c7ca09e9396f6c5136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
