@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15a53280_39857d20",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-08T08:19:27Z",
+      "side": 1,
+      "message": "I was wondering why we return nullptr here when sticky markbits are enabled.\nThere is no new space, but if we consider this as `YoungGenAllocationTopAddress` instead of `NewSpaceAllocationTopAddress` (until sticky markbits these were equivalent) then it makes sense to return the top of the young gen allocator.\nMy goal was to try and reduce the number of changes to users of the heap, such that we can encapsulate the sticky markbits implementation within heap and everything else remains as much as possible as is (this is also related to my high-level proposal to have a new space wrapper)",
+      "parentUuid": "06010561_9ea10454",
+      "range": {
+        "startLine": 193,
+        "startChar": 32,
+        "endLine": 193,
+        "endChar": 48
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0003de70_c3f1b661",
         "filename": "src/heap/heap-inl.h",
         "patchSetId": 13
@@ -336,6 +360,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6269b559_04975869",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5857,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-08T08:19:27Z",
+      "side": 1,
+      "message": "We can still avoid the duplication for new_lo_space. I\u0027ll send you a patch to show you what I had in mind.",
+      "parentUuid": "25b2d9e0_6b37264b",
+      "range": {
+        "startLine": 5857,
+        "startChar": 47,
+        "endLine": 5857,
+        "endChar": 63
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e36059e_0ebd5e73",
@@ -432,6 +480,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8007e752_dc8219f8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2934,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-08T08:19:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand why that DCHECK failed. It was checking that objects are not in young gen. While major GC is in progress it would always return false, so I would assume that the DCHECK still holds.",
+      "parentUuid": "a2142ff1_85b4159e",
+      "range": {
+        "startLine": 2934,
+        "startChar": 12,
+        "endLine": 2934,
+        "endChar": 33
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a475a517_aba8b03f",
         "filename": "src/heap/memory-chunk.h",
         "patchSetId": 13
@@ -467,6 +539,30 @@
       "side": 1,
       "message": "The intent is that it\u0027s always used as a bottleneck in the `IsYoungGeneration()` checks. The generated code also checks for the `kIsInReadOnlyHeapOrMajorGCInProgressMask` flag. I guess for the C++ part the compiler will anyway be able to avoid extra reads, but the generated code it\u0027s better to check both flags at the same time. I would personally prefer keeping the C++ and the generated code similar.",
       "parentUuid": "a475a517_aba8b03f",
+      "range": {
+        "startLine": 288,
+        "startChar": 7,
+        "endLine": 288,
+        "endChar": 33
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4332848_9a7659b3",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-08T08:19:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6e1463f2_aef12b6f",
       "range": {
         "startLine": 288,
         "startChar": 7,
@@ -750,6 +846,30 @@
       "side": 1,
       "message": "The current counters are wrong, i.e. there is no target_capacity for young objects in the StickySpace nor max_capacity. This needs to be fixed in future CLs (and TODOs are there for them).\n\nI think currently minor GC runs through the allocation observer when `sticky_space-\u003eyoung_objects_size()` reaches `(sticky_space-\u003eCapacity() - sticky_space-\u003eold_objects_size()) * 0.8`.",
       "parentUuid": "0eaa01a4_5e006271",
+      "range": {
+        "startLine": 184,
+        "startChar": 59,
+        "endLine": 184,
+        "endChar": 67
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d623e713_abe568ea",
+        "filename": "src/heap/pretenuring-handler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-08T08:19:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a5b0c7eb_12df9716",
       "range": {
         "startLine": 184,
         "startChar": 59,
