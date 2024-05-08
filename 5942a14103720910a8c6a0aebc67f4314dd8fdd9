@@ -16,6 +16,24 @@
       "message": "Hi Jakob,\n\nClear the high word here caused a test failed on loong64 port, and riscv64 port I suppose, because i32 values are expected to be sign-extended in 64-bit registers on LoongArch64 and riscv64.\n\nI think maybe loong64 port could sign-extend i32 value here? But when I want to verify it, I find that the new added test always pass on loong64 and arm64 port, even I comment out this line, while x64 would indeed fail without this line. Is the added test just for x64?\n\nThanks!",
       "revId": "5942a14103720910a8c6a0aebc67f4314dd8fdd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "972fd956_77d09194",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-08T09:00:48Z",
+      "side": 1,
+      "message": "I don\u0027t know anything about loong64 and riscv, I just blindly applied the same change to all platforms here.\nIf you say that i32 values are expected to be sign-extended on those platforms, I\u0027ll take your word for it. Sounds like those platforms should use a sign-extending version then. Which means we should rename the function; perhaps `clear_i32_upper_half` would be a good name. Can you upload a CL?\n\nThat said, sign extension does sound surprising to me. Wasm interprets i32 values as unsigned (`uint32_t` in C++ terms) in some cases, e.g. when they\u0027re used as addresses into Wasm memory: for example, `0x80000000` needs to read from `[memory_start + 2GiB]`, whereas (on x64 at least) if you sign-extended that value and added it to the register holding the `memory_start`, you\u0027d get an access to an address 2GiB *before* the memory start. How does loong64/riscv accomplish that?",
+      "parentUuid": "0c05981a_cce76eae",
+      "revId": "5942a14103720910a8c6a0aebc67f4314dd8fdd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
