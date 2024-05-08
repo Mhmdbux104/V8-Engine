@@ -22,6 +22,9 @@ namespace internal {
 // https://arai-a.github.io/ecma262-compare/?pr=3000&id=sec-disposablestack-objects
 enum class DisposableStackState { kDisposed, kPending };
 
+// KArgument: Pass value as the argument of dispose method, KArgument: otherwise
+enum class DisposeMethodCallType { kNoArgument = 0, kArgument = 1 };
+
 class JSDisposableStack
     : public TorqueGeneratedJSDisposableStack<JSDisposableStack, JSObject> {
  public:
@@ -35,7 +38,8 @@ class JSDisposableStack
 
   static void Initialize(Isolate* isolate, Handle<JSDisposableStack> stack);
   static void Add(Isolate* isolate, Handle<JSDisposableStack> disposable_stack,
-                  Handle<Object> value, Handle<Object> method);
+                  Handle<Object> value, Handle<Object> method,
+                  DisposeMethodCallType type);
   static MaybeHandle<Object> CheckValueAndGetDisposeMethod(
       Isolate* isolate, Handle<Object> value);
   static Maybe<bool> DisposeResources(
