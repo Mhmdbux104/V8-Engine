@@ -5414,7 +5414,8 @@ void CallForwardVarargs::GenerateCode(MaglevAssembler* masm,
 
 int CallSelf::MaxCallStackArgs() const {
   int actual_parameter_count = num_args() + 1;
-  return std::max(expected_parameter_count_, actual_parameter_count);
+  // return std::max(expected_parameter_count_, actual_parameter_count);
+  return actual_parameter_count;
 }
 void CallSelf::SetValueLocationConstraints() {
   UseAny(receiver());
@@ -5430,9 +5431,9 @@ void CallSelf::SetValueLocationConstraints() {
 
 void CallSelf::GenerateCode(MaglevAssembler* masm,
                             const ProcessingState& state) {
+  /*
   MaglevAssembler::ScratchRegisterScope temps(masm);
   Register scratch = temps.Acquire();
-  int actual_parameter_count = num_args() + 1;
   if (actual_parameter_count < expected_parameter_count_) {
     int number_of_undefineds =
         expected_parameter_count_ - actual_parameter_count;
@@ -5442,6 +5443,9 @@ void CallSelf::GenerateCode(MaglevAssembler* masm,
   } else {
     __ PushReverse(receiver(), args());
   }
+  */
+  int actual_parameter_count = num_args() + 1;
+  __ PushReverse(receiver(), args());
   DCHECK_EQ(kContextRegister, ToRegister(context()));
   DCHECK_EQ(kJavaScriptCallTargetRegister, ToRegister(closure()));
   __ Move(kJavaScriptCallArgCountRegister, actual_parameter_count);
@@ -5452,7 +5456,8 @@ void CallSelf::GenerateCode(MaglevAssembler* masm,
 
 int CallKnownJSFunction::MaxCallStackArgs() const {
   int actual_parameter_count = num_args() + 1;
-  return std::max(expected_parameter_count_, actual_parameter_count);
+  // return std::max(expected_parameter_count_, actual_parameter_count);
+  return actual_parameter_count;
 }
 void CallKnownJSFunction::SetValueLocationConstraints() {
   UseAny(receiver());
@@ -5468,9 +5473,8 @@ void CallKnownJSFunction::SetValueLocationConstraints() {
 
 void CallKnownJSFunction::GenerateCode(MaglevAssembler* masm,
                                        const ProcessingState& state) {
-  MaglevAssembler::ScratchRegisterScope temps(masm);
+  /*
   Register scratch = temps.Acquire();
-  int actual_parameter_count = num_args() + 1;
   if (actual_parameter_count < expected_parameter_count_) {
     int number_of_undefineds =
         expected_parameter_count_ - actual_parameter_count;
@@ -5480,6 +5484,10 @@ void CallKnownJSFunction::GenerateCode(MaglevAssembler* masm,
   } else {
     __ PushReverse(receiver(), args());
   }
+  */
+  int actual_parameter_count = num_args() + 1;
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  __ PushReverse(receiver(), args());
   // From here on, we're going to do a call, so all registers are valid temps,
   // except for the ones we're going to write. This is needed in case one of the
   // helper methods below wants to use a temp and one of these is in the temp
