@@ -141,6 +141,41 @@
       "message": "Cool, LGTM",
       "revId": "18586b70cc0c2e15f7253ac588a2989f251f2501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6db17f6_43014c6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-08T11:08:09Z",
+      "side": 1,
+      "message": "Thanks for clarifying!",
+      "parentUuid": "20b39c31_0764d296",
+      "revId": "18586b70cc0c2e15f7253ac588a2989f251f2501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d85e6bc0_f266a79f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-08T11:08:09Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "18586b70cc0c2e15f7253ac588a2989f251f2501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
