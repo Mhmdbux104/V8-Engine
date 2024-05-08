@@ -19,6 +19,7 @@
 #include "src/extensions/cputracemark-extension.h"
 #include "src/extensions/externalize-string-extension.h"
 #include "src/extensions/gc-extension.h"
+#include "src/extensions/heap-profiler-extension.h"
 #include "src/extensions/ignition-statistics-extension.h"
 #include "src/extensions/statistics-extension.h"
 #include "src/extensions/trigger-failure-extension.h"
@@ -172,6 +173,7 @@ void Bootstrapper::InitializeOncePerProcess() {
   v8::RegisterExtension(
       std::make_unique<VTuneDomainSupportExtension>("vtunedomainmark"));
 #endif  // ENABLE_VTUNE_TRACEMARK
+  v8::RegisterExtension(std::make_unique<HeapProfilerExtension>());
 }
 
 void Bootstrapper::TearDown() {
@@ -6570,6 +6572,8 @@ bool Genesis::InstallExtensions(Isolate* isolate,
          (!v8_flags.enable_vtune_domain_support ||
           InstallExtension(isolate, "v8/vtunedomain", &extension_states)) &&
 #endif  // ENABLE_VTUNE_TRACEMARK
+         (!v8_flags.expose_heap_profiler ||
+          InstallExtension(isolate, "v8/heap-profiler", &extension_states)) &&
          InstallRequestedExtensions(isolate, extensions, &extension_states);
 }
 
