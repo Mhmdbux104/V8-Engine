@@ -52,6 +52,24 @@
       "parentUuid": "972fd956_77d09194",
       "revId": "5942a14103720910a8c6a0aebc67f4314dd8fdd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11a3f4b_b07f07a5",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-08T09:31:48Z",
+      "side": 1,
+      "message": "I see. That explains why the testcase in this CL doesn\u0027t reproduce a problem on loong64/riscv64. You could then also consider making the implementation empty on those platforms (like on 32-bit platforms), with an explanatory comment that we don\u0027t need to clear the upper halves of i32 values for sandbox reasons because we\u0027ll explicitly zero-extend their lower halves before using them for memory accesses anyway.",
+      "parentUuid": "d359ff1a_2e5b0ed3",
+      "revId": "5942a14103720910a8c6a0aebc67f4314dd8fdd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
