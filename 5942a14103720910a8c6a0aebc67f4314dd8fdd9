@@ -70,6 +70,24 @@
       "parentUuid": "d359ff1a_2e5b0ed3",
       "revId": "5942a14103720910a8c6a0aebc67f4314dd8fdd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2763e199_74b57e01",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-05-08T10:22:46Z",
+      "side": 1,
+      "message": "Okay, thank you very much! I uploaded a CL: https://chromium-review.googlesource.com/c/v8/v8/+/5524820.",
+      "parentUuid": "d11a3f4b_b07f07a5",
+      "revId": "5942a14103720910a8c6a0aebc67f4314dd8fdd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
