@@ -2186,6 +2186,10 @@ class MaglevGraphBuilder {
   bool HasValidInitialMap(compiler::JSFunctionRef new_target,
                           compiler::JSFunctionRef constructor);
 
+  template <bool flip = false>
+  ValueNode* BuildTaggedEqual(ValueNode* lhs, ValueNode* rhs);
+  ValueNode* BuildTaggedEqual(ValueNode* lhs, RootIndex rhs_index);
+
   BasicBlock* BuildBranchIfReferenceEqual(ValueNode* lhs, ValueNode* rhs,
                                           BasicBlockRef* true_target,
                                           BasicBlockRef* false_target);
@@ -2193,6 +2197,7 @@ class MaglevGraphBuilder {
   enum JumpType { kJumpIfTrue, kJumpIfFalse };
   enum class BranchSpecializationMode { kDefault, kAlwaysBoolean };
   JumpType NegateJumpType(JumpType jump_type);
+  void MarkBranchDeadAndJumpIfNeeded(bool is_jump_taken);
   void BuildBranchIfRootConstant(
       ValueNode* node, JumpType jump_type, RootIndex root_index,
       BranchSpecializationMode mode = BranchSpecializationMode::kDefault);
