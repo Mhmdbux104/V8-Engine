@@ -1537,6 +1537,8 @@ filegroup(
         "src/extensions/externalize-string-extension.h",
         "src/extensions/gc-extension.cc",
         "src/extensions/gc-extension.h",
+        "src/extensions/heap-profiler-extension.cc",
+        "src/extensions/heap-profiler-extension.h",
         "src/extensions/ignition-statistics-extension.cc",
         "src/extensions/ignition-statistics-extension.h",
         "src/extensions/statistics-extension.cc",
