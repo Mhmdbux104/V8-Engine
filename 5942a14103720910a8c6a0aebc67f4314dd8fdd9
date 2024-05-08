@@ -34,6 +34,24 @@
       "parentUuid": "0c05981a_cce76eae",
       "revId": "5942a14103720910a8c6a0aebc67f4314dd8fdd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d359ff1a_2e5b0ed3",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-05-08T09:18:05Z",
+      "side": 1,
+      "message": "Thanks for your reply!\n\nI think when i32 values are used as address offset, it will be explicitly zero-extended, like https://chromium.googlesource.com/v8/v8.git/+/a1438631a0fdf4f5a3f3f986a5c03ee4a8de74d1/src/wasm/baseline/loong64/liftoff-assembler-loong64-inl.h#58.\n\nI will upload a CL to fix it, but like I said above, I\u0027m kind of not sure if it works, since the test always passes on loong64.",
+      "parentUuid": "972fd956_77d09194",
+      "revId": "5942a14103720910a8c6a0aebc67f4314dd8fdd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
