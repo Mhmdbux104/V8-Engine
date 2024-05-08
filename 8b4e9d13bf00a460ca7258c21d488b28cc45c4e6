@@ -124,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8574d7e1_acc3a90a",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-08T08:42:12Z",
+      "side": 1,
+      "message": "Sorry, I misread the code.",
+      "parentUuid": "15a53280_39857d20",
+      "range": {
+        "startLine": 193,
+        "startChar": 32,
+        "endLine": 193,
+        "endChar": 48
+      },
+      "revId": "8b4e9d13bf00a460ca7258c21d488b28cc45c4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0003de70_c3f1b661",
