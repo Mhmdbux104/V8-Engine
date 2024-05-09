@@ -864,6 +864,8 @@ void JSReceiver::initialize_properties(Isolate* isolate) {
 DEF_GETTER(JSReceiver, HasFastProperties, bool) {
   Tagged<Object> raw_properties_or_hash_obj =
       raw_properties_or_hash(cage_base, kRelaxedLoad);
+  // Wasm structs and arrays are currently opaque and do not have properties.
+  DCHECK(!IsWasmObject(*this));
   DCHECK(IsSmi(raw_properties_or_hash_obj) ||
          ((IsGlobalDictionary(raw_properties_or_hash_obj, cage_base) ||
            IsPropertyDictionary(raw_properties_or_hash_obj, cage_base)) ==

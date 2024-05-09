@@ -433,7 +433,8 @@ Maybe<bool> JSReceiver::SetOrCopyDataProperties(
                               ALL_PROPERTIES, GetKeysConversion::kKeepNumbers),
       Nothing<bool>());
 
-  if (!from->HasFastProperties() && target->HasFastProperties() &&
+  if (!IsWasmObject(*from) && !from->HasFastProperties() &&
+      !IsWasmObject(*target) && target->HasFastProperties() &&
       !IsJSGlobalProxy(*target)) {
     // JSProxy is always in slow-mode.
     DCHECK(!IsJSProxy(*target));
