@@ -4481,6 +4481,55 @@ bool Isolate::PropagateExceptionToExternalTryCatch(
   return true;
 }
 
+void Isolate::ReportExceptionFunctionCallback(
+    Handle<FunctionTemplateInfo> function, ExceptionContext exception_context) {
+  if (exception_propagation_callback_ == nullptr) return;
+
+  Local<Value> exception =
+      v8::Utils::ToLocal(Handle<Object>(this->exception(), this));
+  if (!exception->IsObject()) return;
+
+  Handle<String> property_name =
+      IsUndefined(function->class_name(), this)
+          ? factory()->empty_string()
+          : Handle<String>(String::cast(function->class_name()), this);
+  Handle<String> interface_name =
+      IsUndefined(function->interface_name(), this)
+          ? factory()->empty_string()
+          : Handle<String>(String::cast(function->interface_name()), this);
+
+  exception_propagation_callback_(v8::ExceptionPropagationMessage(
+      reinterpret_cast<v8::Isolate*>(this),
+      v8::Local<v8::Object>::Cast(exception),
+      v8::Utils::ToLocal(interface_name), v8::Utils::ToLocal(property_name),
+      exception_context));
+}
+
+void Isolate::ReportExceptionPropertyCallback(
+    Handle<JSReceiver> holder, Handle<Name> name,
+    ExceptionContext exception_context) {
+  if (exception_propagation_callback_ == nullptr) return;
+
+  Local<Value> exception =
+      v8::Utils::ToLocal(Handle<Object>(this->exception(), this));
+  if (!exception->IsObject()) return;
+
+  Handle<String> property_name;
+  std::ignore = Name::ToFunctionName(this, name).ToHandle(&property_name);
+  Handle<String> interface_name = JSReceiver::GetConstructorName(this, holder);
+
+  exception_propagation_callback_(v8::ExceptionPropagationMessage(
+      reinterpret_cast<v8::Isolate*>(this),
+      v8::Local<v8::Object>::Cast(exception),
+      v8::Utils::ToLocal(interface_name), v8::Utils::ToLocal(property_name),
+      exception_context));
+}
+
+void Isolate::SetExceptionPropagationCallback(
+    ExceptionPropagationCallback callback) {
+  exception_propagation_callback_ = callback;
+}
+
 bool Isolate::InitializeCounters() {
   if (async_counters_) return false;
   async_counters_ = std::make_shared<Counters>(this);
