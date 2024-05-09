@@ -375,9 +375,12 @@ OptimizationDecision TieringManager::ShouldOptimize(
   if (TiersUpToMaglev(current_code_kind) &&
       shared->PassesFilter(v8_flags.maglev_filter) &&
       !shared->maglev_compilation_failed()) {
-    if (v8_flags.profile_guided_optimization &&
-        shared->cached_tiering_decision() ==
-            CachedTieringDecision::kEarlyTurbofan) {
+    if ((v8_flags.profile_guided_optimization &&
+         shared->cached_tiering_decision() ==
+             CachedTieringDecision::kEarlyTurbofan) ||
+        (feedback_vector->has_function_context_specializing_turbofan_code() &&
+         feedback_vector->parent_feedback_cell()->map() ==
+             ReadOnlyRoots(isolate_).many_closures_cell_map())) {
       return OptimizationDecision::TurbofanHotAndStable();
     }
     return OptimizationDecision::Maglev();

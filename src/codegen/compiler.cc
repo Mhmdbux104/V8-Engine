@@ -1053,6 +1053,10 @@ class OptimizedCodeCache : public AllStatic {
           feedback_vector->optimized_code(isolate)->kind() == code->kind()) {
         feedback_vector->ClearOptimizedCode();
       }
+      if (code->is_turbofanned()) {
+        feedback_vector->set_has_function_context_specializing_turbofan_code(
+            true);
+      }
       return;
     }
 
