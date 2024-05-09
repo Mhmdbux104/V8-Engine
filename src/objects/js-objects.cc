@@ -451,7 +451,7 @@ Maybe<bool> JSReceiver::SetOrCopyDataProperties(
       source_length =
           from->property_dictionary()->NumberOfEnumerableProperties();
     }
-    if (source_length > kMaxNumberOfDescriptors) {
+    if (IsJSObject(*target) && source_length > kMaxNumberOfDescriptors) {
       JSObject::NormalizeProperties(isolate, Handle<JSObject>::cast(target),
                                     CLEAR_INOBJECT_PROPERTIES, source_length,
                                     "Copying data properties");
