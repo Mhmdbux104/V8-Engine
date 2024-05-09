@@ -24,7 +24,7 @@ namespace {
 // TODO(v8:12547): Move this logic into a static method JSPromise::PerformThen
 // so that other callsites like this one can use it.
 // Set fulfill/reject handlers for a JSPromise object.
-Handle<JSPromise> PerformPromiseThen(
+MaybeHandle<Object> PerformPromiseThen(
     Isolate* isolate, Handle<JSPromise> promise,
     Handle<JSFunction> fulfill_handler,
     MaybeHandle<JSFunction> reject_handler = MaybeHandle<JSFunction>()) {
@@ -37,10 +37,10 @@ Handle<JSPromise> PerformPromiseThen(
   MaybeHandle<Object> then_result = Execution::CallBuiltin(
       isolate, isolate->promise_then(), promise, arraysize(argv), argv);
 
-  return Handle<JSPromise>::cast(then_result.ToHandleChecked());
+  return then_result;
 }
 
-void SetAsyncUnlockHandlers(Isolate* isolate, Handle<JSAtomicsMutex> mutex,
+bool SetAsyncUnlockHandlers(Isolate* isolate, Handle<JSAtomicsMutex> mutex,
                             Handle<JSPromise> waiting_for_callback_promise,
                             Handle<JSPromise> unlocked_promise,
                             detail::WaiterQueueNode* async_locked_waiter) {
@@ -77,8 +77,10 @@ void SetAsyncUnlockHandlers(Isolate* isolate, Handle<JSAtomicsMutex> mutex,
           .set_allocation_type(AllocationType::kYoung)
           .Build();
 
-  PerformPromiseThen(isolate, waiting_for_callback_promise, resolver_callback,
-                     reject_callback);
+  MaybeHandle<Object> then_result =
+      PerformPromiseThen(isolate, waiting_for_callback_promise,
+                         resolver_callback, reject_callback);
+  return !then_result.is_null();
 }
 
 void AddPromiseToNativeContext(Isolate* isolate, Handle<JSPromise> promise) {
@@ -813,13 +815,18 @@ void JSAtomicsMutex::UnlockSlowPath(Isolate* requester,
 // 3. `unlocked_promise`, a promise that settles when the mutex is unlocked,
 //    either explicitly or by timeout. Returned by lockAsync.
 // static
-Handle<JSPromise> JSAtomicsMutex::LockOrEnqueuePromise(
+MaybeHandle<JSPromise> JSAtomicsMutex::LockOrEnqueuePromise(
     Isolate* requester, Handle<JSAtomicsMutex> mutex, Handle<Object> callback,
     base::Optional<base::TimeDelta> timeout) {
   Handle<JSPromise> internal_locked_promise =
       requester->factory()->NewJSPromise();
-  Handle<JSPromise> waiting_for_callback_promise = PerformPromiseThen(
+  MaybeHandle<Object> maybe_waiting_for_callback_promise = PerformPromiseThen(
       requester, internal_locked_promise, Handle<JSFunction>::cast(callback));
+  if (maybe_waiting_for_callback_promise.is_null()) {
+    return MaybeHandle<JSPromise>();
+  }
+  Handle<JSPromise> waiting_for_callback_promise = Handle<JSPromise>::cast(
+      maybe_waiting_for_callback_promise.ToHandleChecked());
   Handle<JSPromise> unlocked_promise = requester->factory()->NewJSPromise();
   LockAsyncWaiterQueueNode* waiter_node = nullptr;
   bool locked = LockAsync(requester, mutex, internal_locked_promise,
@@ -833,9 +840,20 @@ Handle<JSPromise> JSAtomicsMutex::LockOrEnqueuePromise(
   }
   // Set `waiting_for_callback_promise` resolve and reject handlers. Resposible
   // for unlocking the mutex and resolving or rejecting the `unlocked_promise`.
-  SetAsyncUnlockHandlers(requester, mutex, waiting_for_callback_promise,
-                         unlocked_promise, waiter_node);
-  return unlocked_promise;
+  // The operation can fail if the inner call to `promise_then` is not
+  // successful. In that case, the asyncLock builtin call will fail, so cleanup
+  // before returning.
+  if (!SetAsyncUnlockHandlers(requester, mutex, waiting_for_callback_promise,
+                              unlocked_promise, waiter_node)) {
+    if (locked) {
+      mutex->Unlock(requester);
+    } else {
+      RemovePromiseFromNativeContext(requester, internal_locked_promise);
+    }
+    LockAsyncWaiterQueueNode::RemoveFromAsyncWaiterQueueList(waiter_node);
+    return MaybeHandle<JSPromise>();
+  }
+  return Handle<JSPromise>::cast(unlocked_promise);
 }
 
 // static
@@ -1240,7 +1258,7 @@ uint32_t JSAtomicsCondition::Notify(Isolate* requester,
 // 2. `lock_promise`, which will be resolved when the lock is acquired after
 //    waiting.
 // static
-Handle<JSPromise> JSAtomicsCondition::WaitAsync(
+MaybeHandle<JSPromise> JSAtomicsCondition::WaitAsync(
     Isolate* requester, Handle<JSAtomicsCondition> cv,
     Handle<JSAtomicsMutex> mutex, base::Optional<base::TimeDelta> timeout) {
   Handle<JSPromise> internal_waiting_promise =
@@ -1257,8 +1275,14 @@ Handle<JSPromise> JSAtomicsCondition::WaitAsync(
           .set_map(requester->strict_function_without_prototype_map())
           .Build();
 
-  Handle<JSPromise> lock_promise =
+  MaybeHandle<Object> maybe_lock_promise =
       PerformPromiseThen(requester, internal_waiting_promise, lock_function);
+  if (maybe_lock_promise.is_null()) {
+    return MaybeHandle<JSPromise>();
+  }
+
+  Handle<JSPromise> lock_promise =
+      Handle<JSPromise>::cast(maybe_lock_promise.ToHandleChecked());
 
   // Create a new async waiter node in the C++ heap. Its lifetime is managed by
   // the requester's `async_waiter_queue_nodes` list.
