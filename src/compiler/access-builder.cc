@@ -920,8 +920,35 @@ FieldAccess AccessBuilder::ForExternalStringResourceData() {
       "ExternalStringResourceData",
       ConstFieldInfo::None(),
       false,
-      kExternalStringResourceDataTag,
   };
+#ifdef V8_ENABLE_SANDBOX
+  access.external_buffer_tag = kExternalStringBufferTag;
+#else
+  access.external_pointer_tag = kExternalStringResourceDataTag;
+#endif
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForExternalStringResourceDataLength() {
+  FieldAccess access = {
+      kTaggedBase,
+      offsetof(ExternalString, resource_data_),
+      Handle<Name>(),
+      OptionalMapRef(),
+      Type::ExternalPointer(),
+      MachineType::UintPtr(),
+      kNoWriteBarrier,
+      "ExternalStringResourceData",
+      ConstFieldInfo::None(),
+      false,
+  };
+#ifdef V8_ENABLE_SANDBOX
+  access.external_buffer_tag = kExternalStringBufferTag;
+  access.is_external_buffer_size = true;
+#else
+  access.external_pointer_tag = kExternalStringResourceDataTag;
+#endif
   return access;
 }
 

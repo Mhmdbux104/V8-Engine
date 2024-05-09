@@ -175,6 +175,12 @@ class WasmGraphAssembler : public GraphAssembler {
                                            Node* index, ExternalPointerTag tag,
                                            Node* isolate_root);
 
+#ifdef V8_ENABLE_SANDBOX
+  Node* BuildLoadExternalBufferFromObject(Node* object, int offset,
+                                          ExternalBufferTag tag,
+                                          Node* isolate_root);
+#endif  // V8_ENABLE_SANDBOX
+
   Node* LoadImmutableTrustedPointerFromObject(Node* object, int offset,
                                               IndirectPointerTag tag);
   Node* LoadTrustedPointerFromObject(Node* object, int offset,

@@ -265,6 +265,18 @@ ExternalReference::shared_external_pointer_table_address_address(
       isolate->shared_external_pointer_table_address_address());
 }
 
+ExternalReference ExternalReference::external_buffer_table_address(
+    Isolate* isolate) {
+  return ExternalReference(isolate->external_buffer_table_address());
+}
+
+ExternalReference
+ExternalReference::shared_external_buffer_table_address_address(
+    Isolate* isolate) {
+  return ExternalReference(
+      isolate->shared_external_buffer_table_address_address());
+}
+
 ExternalReference ExternalReference::trusted_pointer_table_base_address(
     Isolate* isolate) {
   // TODO(saelo): maybe the external pointer table external references should

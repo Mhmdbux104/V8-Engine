@@ -17,6 +17,13 @@ namespace v8 {
 namespace internal {
 
 template <ExternalBufferTag tag>
+inline void ExternalBufferMember<tag>::Init() {
+  auto field_address = reinterpret_cast<Address>(storage_);
+  auto location = reinterpret_cast<ExternalBufferHandle*>(field_address);
+  base::AsAtomic32::Relaxed_Store(location, kNullExternalBufferHandle);
+}
+
+template <ExternalBufferTag tag>
 inline void ExternalBufferMember<tag>::Init(Address host_address,
                                             IsolateForSandbox isolate,
                                             std::pair<Address, size_t> value) {

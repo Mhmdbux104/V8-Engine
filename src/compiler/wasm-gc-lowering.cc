@@ -1011,9 +1011,15 @@ Reduction WasmGCLowering::ReduceStringPrepareForGetCodeunit(Node* node) {
                         gasm_.Int32Constant(kUncachedExternalStringMask)),
         &done, string, gasm_.IntPtrConstant(0),
         gasm_.Int32Constant(kCharWidthBailoutSentinel));
+#ifdef V8_ENABLE_SANDBOX
+    Node* resource = gasm_.BuildLoadExternalBufferFromObject(
+        string, AccessBuilder::ForExternalStringResourceData().offset,
+        kExternalStringBufferTag, gasm_.LoadRootRegister());
+#else
     Node* resource = gasm_.BuildLoadExternalPointerFromObject(
         string, AccessBuilder::ForExternalStringResourceData().offset,
         kExternalStringResourceDataTag, gasm_.LoadRootRegister());
+#endif
     Node* shifted_offset = gasm_.Word32Shl(offset, charwidth_shift);
     final_offset = gasm_.IntPtrAdd(
         resource, gasm_.BuildChangeInt32ToIntPtr(shifted_offset));

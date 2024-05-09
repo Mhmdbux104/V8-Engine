@@ -282,6 +282,7 @@ class V8_EXPORT_PRIVATE AccessBuilder final
 
   // Provides access to ExternalString::resource_data() field.
   static FieldAccess ForExternalStringResourceData();
+  static FieldAccess ForExternalStringResourceDataLength();
 
   // Provides access to SeqOneByteString characters.
   static ElementAccess ForSeqOneByteStringCharacter();

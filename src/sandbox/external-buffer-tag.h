@@ -40,9 +40,10 @@ constexpr uint64_t kExternalBufferTagShift = 48;
 // shared external buffer table associated with that Isolate, where they can
 // be accessed from multiple threads at the same time. The objects referenced
 // in this way must therefore always be thread-safe.
-#define SHARED_EXTERNAL_BUFFER_TAGS(V) \
-  V(kFirstSharedBufferTag, TAG(0))     \
-  V(kLastSharedBufferTag, TAG(0))
+#define SHARED_EXTERNAL_BUFFER_TAGS(V)                \
+  V(kFirstSharedBufferTag,                    TAG(0)) \
+  V(kExternalStringBufferTag,                 TAG(0)) \
+  V(kLastSharedBufferTag,                     TAG(0))
 
 // External buffers using these tags are kept in a per-Isolate external
 // buffer table and can only be accessed when this Isolate is active.

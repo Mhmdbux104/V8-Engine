@@ -259,6 +259,32 @@ Node* WasmGraphAssembler::BuildLoadExternalPointerFromObject(
 #endif  // V8_ENABLE_SANDBOX
 }
 
+#ifdef V8_ENABLE_SANDBOX
+Node* WasmGraphAssembler::BuildLoadExternalBufferFromObject(
+    Node* object, int field_offset, ExternalBufferTag tag, Node* isolate_root) {
+  DCHECK_NE(tag, kExternalBufferNullTag);
+  Node* handle = LoadFromObject(MachineType::Uint32(), object,
+                                wasm::ObjectAccess::ToTagged(field_offset));
+  Node* index = Word32Shr(handle, Int32Constant(kExternalBufferHandleShift));
+  Node* offset = ChangeUint32ToUint64(
+      Word32Shl(index, Int32Constant(kExternalBufferTableEntrySizeLog2)));
+  Node* table;
+  if (IsSharedExternalBufferType(tag)) {
+    Node* table_address =
+        Load(MachineType::Pointer(), isolate_root,
+             IsolateData::shared_external_buffer_table_offset());
+    table = Load(MachineType::Pointer(), table_address,
+                 Internals::kExternalBufferTableBasePointerOffset);
+  } else {
+    table = Load(MachineType::Pointer(), isolate_root,
+                 IsolateData::external_buffer_table_offset() +
+                     Internals::kExternalBufferTableBasePointerOffset);
+  }
+  Node* decoded_ptr = Load(MachineType::Pointer(), table, offset);
+  return WordAnd(decoded_ptr, IntPtrConstant(~tag));
+}
+#endif  // V8_ENABLE_SANDBOX
+
 Node* WasmGraphAssembler::IsSmi(Node* object) {
   if (COMPRESS_POINTERS_BOOL) {
     return Word32Equal(Word32And(object, Int32Constant(kSmiTagMask)),
