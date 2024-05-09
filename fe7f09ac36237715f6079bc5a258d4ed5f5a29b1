@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1df7f0_5c1f41b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-09T22:21:59Z",
+      "side": 1,
+      "message": "No `v8` or any other prefix is needed anymore with issue numbers since migration to the new issue tracker.",
+      "revId": "fe7f09ac36237715f6079bc5a258d4ed5f5a29b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "21ddcf7f_ff0ef700",
@@ -14,6 +31,74 @@
       "writtenOn": "2024-05-09T21:22:17Z",
       "side": 1,
       "message": "@syg@chromium.org PTAL. Thanks!",
+      "revId": "fe7f09ac36237715f6079bc5a258d4ed5f5a29b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed2b83b_98e080e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-09T22:21:59Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "fe7f09ac36237715f6079bc5a258d4ed5f5a29b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75228338_889c66a2",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-09T22:21:59Z",
+      "side": 1,
+      "message": "The convention used in V8 is to return a `Maybe\u003cbool\u003e`, where `Nothing\u003cbool\u003e()` signals failure, and `Just(true)` signals success. That way callers can use the `MAYBE_` macros.",
+      "revId": "fe7f09ac36237715f6079bc5a258d4ed5f5a29b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609f104c_ce5225e4",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-09T22:21:59Z",
+      "side": 1,
+      "message": "I think you can use\n\n```\nASSIGN_RETURN_ON_EXCEPTION_VALUE(\n  isolate, waiting_for_callback_promise,\n  PerformPromiseThen(...), MaybeHandle\u003cJSPromise\u003e());\n```",
+      "revId": "fe7f09ac36237715f6079bc5a258d4ed5f5a29b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d01789e_62533cee",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-09T22:21:59Z",
+      "side": 1,
+      "message": "Ditto on `ASSIGN_RETURN_ON_EXCEPTION_VALUE`",
       "revId": "fe7f09ac36237715f6079bc5a258d4ed5f5a29b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
