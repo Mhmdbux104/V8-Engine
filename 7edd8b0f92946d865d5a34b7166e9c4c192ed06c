@@ -34,6 +34,24 @@
       "parentUuid": "cc89b411_04b19b9a",
       "revId": "7edd8b0f92946d865d5a34b7166e9c4c192ed06c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d52f25c_ea4b87ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-09T16:03:13Z",
+      "side": 1,
+      "message": "Updated the patchset to try an alternative approach, we now have an expensive `stringLengthFromExternalTable` and non-expensive `stringLength` ops. When the feedback vector has external cached string kind we use the expensive op, in all other cases we use the non-expensive op. Removed the eager deopt since we wouldn\u0027t have a non-string map after checkstring. I believe this is what you had suggested originally, PTAL.",
+      "parentUuid": "c6d337f5_74f0b3ff",
+      "revId": "7edd8b0f92946d865d5a34b7166e9c4c192ed06c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
