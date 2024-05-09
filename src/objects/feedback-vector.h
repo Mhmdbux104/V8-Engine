@@ -291,8 +291,9 @@ class FeedbackVector
   inline void set_maybe_has_turbofan_code(bool value);
 
   void SetOptimizedCode(IsolateForSandbox isolate, Tagged<Code> code);
-  void EvictOptimizedCodeMarkedForDeoptimization(
-      Isolate* isolate, Tagged<SharedFunctionInfo> shared, const char* reason);
+  void EvictOptimizedCodeMarkedForDeoptimization(Isolate* isolate,
+                                                 Tagged<JSFunction> function,
+                                                 const char* reason);
   void ClearOptimizedCode();
 
   // Optimized OSR'd code is cached in JumpLoop feedback vector slots. The

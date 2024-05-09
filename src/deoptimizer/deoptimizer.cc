@@ -450,7 +450,7 @@ void Deoptimizer::DeoptimizeFunction(Tagged<JSFunction> function,
     // The code in the function's optimized code feedback vector slot might
     // be different from the code on the function - evict it if necessary.
     function->feedback_vector()->EvictOptimizedCodeMarkedForDeoptimization(
-        isolate, function->shared(), "unlinking code marked for deopt");
+        isolate, function, "unlinking code marked for deopt");
 
     DeoptimizeMarkedCode(isolate);
   }
