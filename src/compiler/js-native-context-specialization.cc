@@ -2107,7 +2107,14 @@ Reduction JSNativeContextSpecialization::ReduceElementAccessOnString(
       simplified()->CheckString(FeedbackSource()), receiver, effect, control);
 
   // Determine the {receiver} length.
-  Node* length = graph()->NewNode(simplified()->StringLength(), receiver);
+  const CheckStringParameters& params = CheckStringParametersOf(receiver->op());
+  Node* length;
+  if (!params.maps().is_empty()) {
+    length = graph()->NewNode(
+        simplified()->StringLengthFromExternalTable(params.maps()), receiver);
+  } else {
+    length = graph()->NewNode(simplified()->StringLength(), receiver);
+  }
 
   // Load the single character string from {receiver} or yield undefined
   // if the {index} is out of bounds (depending on the {load_mode}).
@@ -2880,7 +2887,20 @@ JSNativeContextSpecialization::BuildPropertyLoad(
                          cell, effect, control);
   } else if (access_info.IsStringLength()) {
     DCHECK_EQ(receiver, lookup_start_object);
-    value = graph()->NewNode(simplified()->StringLength(), receiver);
+    if (receiver->opcode() != IrOpcode::kCheckString) {
+      value = graph()->NewNode(simplified()->StringLength(), receiver);
+    } else {
+      const CheckStringParameters& params =
+          CheckStringParametersOf(receiver->op());
+
+      if (!params.maps().is_empty()) {
+        value = graph()->NewNode(
+            simplified()->StringLengthFromExternalTable(params.maps()),
+            receiver);
+      } else {
+        value = graph()->NewNode(simplified()->StringLength(), receiver);
+      }
+    }
   } else {
     DCHECK(access_info.IsDataField() || access_info.IsFastDataConstant() ||
            access_info.IsDictionaryProtoDataConstant());

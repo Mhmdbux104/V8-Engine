@@ -1323,7 +1323,15 @@ Reduction JSTypedLowering::ReduceJSLoadNamed(Node* node) {
   NameRef length_str = broker()->length_string();
   // Optimize "length" property of strings.
   if (name.equals(length_str) && receiver_type.Is(Type::String())) {
-    Node* value = graph()->NewNode(simplified()->StringLength(), receiver);
+    const CheckStringParameters& params =
+        CheckStringParametersOf(receiver->op());
+    Node* value;
+    if (!params.maps().is_empty()) {
+      value = graph()->NewNode(
+          simplified()->StringLengthFromExternalTable(params.maps()), receiver);
+    } else {
+      value = graph()->NewNode(simplified()->StringLength(), receiver);
+    }
     ReplaceWithValue(node, value);
     return Replace(value);
   }

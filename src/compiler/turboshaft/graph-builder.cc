@@ -820,7 +820,7 @@ OpIndex GraphBuilder::Process(
                            ReceiverOrNullOrUndefined, HeapObject,
                            NotAJavaScriptObjectOrNullOrUndefined, {})
       CHECK_OBJECT_IS_CASE(CheckString, String, HeapObject, NotAString,
-                           CheckParametersOf(op).feedback())
+                           CheckStringParametersOf(op).feedback())
       CHECK_OBJECT_IS_CASE(CheckStringOrStringWrapper, StringOrStringWrapper,
                            HeapObject, NotAStringOrStringWrapper,
                            CheckParametersOf(op).feedback())
@@ -1746,6 +1746,21 @@ OpIndex GraphBuilder::Process(
 
     case IrOpcode::kStringLength:
       return __ StringLength(Map(node->InputAt(0)));
+
+    case IrOpcode::kStringLengthFromExternalTable: {
+      Node* receiver = node->InputAt(0);
+      const StringLengthWithFeedbackParameters& params =
+          StringLengthWithFeedbackParametersOf(node->op());
+      for (Handle<v8::internal::Map> map : params.maps()) {
+        StringShape shape(*map);
+        if (shape.IsExternal() && !shape.IsInternalized()) {
+          if (shape.IsExternalOneByte() || shape.IsExternalTwoByte()) {
+            return __ StringLengthFromExternalTable(Map(receiver));
+          }
+        }
+      }
+      return __ StringLength(Map(node->InputAt(0)));
+    }
 
     case IrOpcode::kStringIndexOf:
       return __ StringIndexOf(Map(node->InputAt(0)), Map(node->InputAt(1)),
