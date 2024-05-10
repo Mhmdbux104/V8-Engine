@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79fc0ef2_35c9327d",
+        "filename": "src/builtins/builtins-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-10T09:21:29Z",
+      "side": 1,
+      "message": "See my comment in `PropagateExceptionFromApiCallbackGeneric`.",
+      "range": {
+        "startLine": 116,
+        "startChar": 35,
+        "endLine": 116,
+        "endChar": 63
+      },
+      "revId": "e1604a49db1803225ea5a1f918c9e11a58dac298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61a42c8d_f9c6d844",
+        "filename": "src/builtins/builtins-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-10T09:21:29Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 264,
+        "startChar": 40,
+        "endLine": 264,
+        "endChar": 68
+      },
+      "revId": "e1604a49db1803225ea5a1f918c9e11a58dac298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e2f8cf_8e23af4c",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-10T09:21:29Z",
+      "side": 1,
+      "message": "See my comment in `PropagateExceptionFromApiGetter`.",
+      "range": {
+        "startLine": 1498,
+        "startChar": 47,
+        "endLine": 1498,
+        "endChar": 78
+      },
+      "revId": "e1604a49db1803225ea5a1f918c9e11a58dac298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2e0476_67677159",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-10T09:21:29Z",
+      "side": 1,
+      "message": "See my comment in `PropagateExceptionFromApiGetter`.",
+      "range": {
+        "startLine": 1585,
+        "startChar": 47,
+        "endLine": 1585,
+        "endChar": 78
+      },
+      "revId": "e1604a49db1803225ea5a1f918c9e11a58dac298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e10918_bd980f59",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-10T09:21:29Z",
+      "side": 1,
+      "message": "Note, this might be a constructor call and even when it\u0027s not a constructor call it might be an kAttributeGet/kAttributeSet (see [IDLMemberInstaller::AttributeConfig](https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/bindings/idl_member_installer.h;l\u003d66;bpv\u003d1;bpt\u003d1?q\u003dInstallAttributes\u0026ss\u003dchromium)).\n\nI think here we should just figure out whether it\u0027s a constructor call or not and the rest we should figure out somehow via the `function_template_info` object.",
+      "range": {
+        "startLine": 275,
+        "startChar": 43,
+        "endLine": 275,
+        "endChar": 71
+      },
+      "revId": "e1604a49db1803225ea5a1f918c9e11a58dac298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1040820d_3b00df86",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-10T09:21:29Z",
+      "side": 1,
+      "message": "We get here for data properties created via `SetNativeDataProperty` (https://source.chromium.org/search?q\u003dfile:(renderer%7Cgin)%20%22SetNativeDataProperty(%22%20case:yes\u0026ss\u003dchromium%2Fchromium%2Fsrc), however for IDL attribute accessors we use `SetAccessorProperty` (see the comment above).\n\nSo, we might need more context values for distinguishing these cases. It might also be that we don\u0027t use `ExceptionState` in such callbacks in Blink, so another option might be to keep it simple and just not support this extended exception reporting mechanism for `SetNativeDataProperty `-created callbacks.",
+      "range": {
+        "startLine": 384,
+        "startChar": 46,
+        "endLine": 384,
+        "endChar": 77
+      },
+      "revId": "e1604a49db1803225ea5a1f918c9e11a58dac298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
