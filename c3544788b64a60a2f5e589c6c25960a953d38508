@@ -33,6 +33,23 @@
       "message": "This seems to solve one of the two issues mentioned on the revert. Will it also solve the other?",
       "revId": "c3544788b64a60a2f5e589c6c25960a953d38508",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ff1201_8b996234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-10T12:21:43Z",
+      "side": 1,
+      "message": "All in all lgtm. We can revert again if there\u0027s an incremental issue with the isolate upload left.",
+      "revId": "c3544788b64a60a2f5e589c6c25960a953d38508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
