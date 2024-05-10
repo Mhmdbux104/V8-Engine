@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9fd5a6c_66cbf1ce",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-10T16:18:24Z",
+      "side": 1,
+      "message": "Oh, means that my current test case is also incorrect. I have been testing string.length which I thought would be get the map from CheckString via TryBuildStringCheck from ReduceNamedAccess and string.prototype.substr which I mistook to have a map but this case was always generating StringLength node. Tests didn\u0027t crash since the length is currently available on the heap and the table. IIUC I would need to make the following changes as next step,\n\n1) Provide maps where possible to CheckString node, majority missing cases seem to be in js-call-reducer, would I use MapInference of the receiver and pass in this case ?\n\n2) Update StringLength node creation callsites to check for the presence of external string map,\n   * If present or empty - may contain external, lower to the expensive string length op ?\n   * If not present - lower to the string length op that loads from heap\n\n3) Update CheckString lowering to deopt if the receiver_map is not present in the map it received through feedback",
+      "parentUuid": "a3f1019a_d39a34ba",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 2
+      },
+      "revId": "ac4d40358051e33048f68bf61a65ef2801f18fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a554d246_bb57ff87",
         "filename": "src/compiler/simplified-operator.h",
         "patchSetId": 2
