@@ -29,7 +29,7 @@
 #include "include/v8-util.h"
 #include "include/v8-wasm.h"
 #include "src/api/api-inl.h"
-#include "src/api/api-natives.h"
+#include "src/api/api-natives-inl.h"
 #include "src/base/functional.h"
 #include "src/base/logging.h"
 #include "src/base/platform/memory.h"
@@ -7300,9 +7300,19 @@ i::Address* Context::GetDataFromSnapshotOnce(size_t index) {
 }
 
 MaybeLocal<v8::Object> ObjectTemplate::NewInstance(Local<Context> context) {
-  PREPARE_FOR_EXECUTION(context, ObjectTemplate, NewInstance);
   auto self = Utils::OpenHandle(this);
   Local<Object> result;
+  {
+    auto i_isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
+    ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+    if (ToLocal<Object>(i::ApiNatives::TryInstantiateObjectFromCache(
+                            i_isolate, Utils::OpenDirectHandle(*context), self),
+                        &result)) {
+      return result;
+    }
+  }
+
+  PREPARE_FOR_EXECUTION(context, ObjectTemplate, NewInstance);
   has_exception = !ToLocal<Object>(
       i::ApiNatives::InstantiateObject(i_isolate, self), &result);
   RETURN_ON_FAILED_EXECUTION(Object);
