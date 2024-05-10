@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de49935c_ff7c7e1f",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-10T17:18:45Z",
+      "side": 1,
+      "message": "Yes, that\u0027s what I mean. It is unnecessary in this end-to-end case, but I feel like the point is to lower cognitive burden. If the convention is `Nothing\u003cbool\u003e` means failure, but in this one helper function `false` means failure, I\u0027d have to understand that. And it is also normal to do some additional handling (like unlocking) on the error path.",
+      "parentUuid": "4566dffe_b76ae7d5",
+      "revId": "fe7f09ac36237715f6079bc5a258d4ed5f5a29b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "609f104c_ce5225e4",
         "filename": "src/objects/js-atomics-synchronization.cc",
         "patchSetId": 1
