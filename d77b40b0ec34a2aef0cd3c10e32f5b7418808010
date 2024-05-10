@@ -56,6 +56,30 @@
       },
       "revId": "d77b40b0ec34a2aef0cd3c10e32f5b7418808010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d001d2e4_26c4885e",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-10T06:09:36Z",
+      "side": 1,
+      "message": "It depends on `rep` and should be `V\u003crep\u003e` (but it can\u0027t be because `rep` is not static), which is either `V\u003cWord32\u003e`, or `V\u003cWord64\u003e` (and that\u0027s exactly what `V\u003cWord\u003e` means :) )",
+      "parentUuid": "21d2501a_51844c68",
+      "range": {
+        "startLine": 2062,
+        "startChar": 2,
+        "endLine": 2062,
+        "endChar": 9
+      },
+      "revId": "d77b40b0ec34a2aef0cd3c10e32f5b7418808010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
