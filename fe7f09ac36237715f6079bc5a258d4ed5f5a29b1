@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "013d9965_e7ac963a",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-05-10T17:41:12Z",
+      "side": 1,
+      "message": "Updated it, thanks for the explanation!",
+      "parentUuid": "de49935c_ff7c7e1f",
+      "revId": "fe7f09ac36237715f6079bc5a258d4ed5f5a29b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "609f104c_ce5225e4",
