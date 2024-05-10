@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d995352e_5920b464",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-10T07:36:32Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "bdf87e4db6765575ec9876c46257c1d38a3afb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc79b2e3_d2c35f10",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2586,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-10T07:36:32Z",
+      "side": 1,
+      "message": "I guess we can remove this comment?\n\nMaybe update the comment above explaining why it is safe to re-use the register. It is not super clear to me.\n\nIt looks like try_body_func could execute the ControlScopeForTryFinally which will run RecordCommand and clobber the context. This was not possible before.",
+      "range": {
+        "startLine": 2586,
+        "startChar": 0,
+        "endLine": 2586,
+        "endChar": 58
+      },
+      "revId": "bdf87e4db6765575ec9876c46257c1d38a3afb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
