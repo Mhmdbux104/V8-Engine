@@ -42,6 +42,10 @@ class ApiNatives {
       Isolate* isolate, Handle<ObjectTemplateInfo> data,
       Handle<JSReceiver> new_target = Handle<JSReceiver>());
 
+  V8_WARN_UNUSED_RESULT V8_INLINE static MaybeHandle<JSObject>
+  TryInstantiateObjectFromCache(Isolate* isolate,
+                                Handle<ObjectTemplateInfo> info);
+
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> InstantiateRemoteObject(
       Handle<ObjectTemplateInfo> data);
 
