@@ -68,6 +68,24 @@
       "parentUuid": "f2bff387_ff2506fe",
       "revId": "c3544788b64a60a2f5e589c6c25960a953d38508",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee8a7471_c2848cf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-10T14:41:27Z",
+      "side": 1,
+      "message": "I dropped some more info in team chat.",
+      "parentUuid": "0d676e07_c4042325",
+      "revId": "c3544788b64a60a2f5e589c6c25960a953d38508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
