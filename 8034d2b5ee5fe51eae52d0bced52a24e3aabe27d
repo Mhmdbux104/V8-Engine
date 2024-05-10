@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b36c9201_356d879c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-10T09:30:34Z",
+      "side": 1,
+      "message": "LGTM with a clarification question.",
+      "revId": "8034d2b5ee5fe51eae52d0bced52a24e3aabe27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "894a7af3_2034e4ec",
         "filename": "src/execution/frames.cc",
         "patchSetId": 1
@@ -36,6 +53,29 @@
         "startChar": 57,
         "endLine": 2539,
         "endChar": 66
+      },
+      "revId": "8034d2b5ee5fe51eae52d0bced52a24e3aabe27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8fcc553_4e8d80db",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-10T09:30:34Z",
+      "side": 1,
+      "message": "So just to clarify: The `WasmModuleObject` has a pointer to the `ManagedWasmNativeModule` which is just an external pointer? I guess, this is another todo for the sandbox?\n\nIt doesn\u0027t seem that the shortcut pointer in line 1203 exists if the pointer is read from the heap?",
+      "range": {
+        "startLine": 1142,
+        "startChar": 29,
+        "endLine": 1142,
+        "endChar": 53
       },
       "revId": "8034d2b5ee5fe51eae52d0bced52a24e3aabe27d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
