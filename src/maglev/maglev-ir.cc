@@ -21,9 +21,11 @@
 #include "src/execution/isolate-inl.h"
 #include "src/heap/local-heap.h"
 #include "src/heap/parked-scope.h"
-#include "src/interpreter/bytecode-flags.h"
+#include "src/interpreter/bytecode-flags-and-tokens.h"
 #include "src/objects/fixed-array.h"
+#include "src/objects/instance-type.h"
 #include "src/objects/js-array.h"
+#include "src/objects/js-generator.h"
 #ifdef V8_ENABLE_MAGLEV
 #include "src/maglev/maglev-assembler-inl.h"
 #include "src/maglev/maglev-assembler.h"
@@ -441,6 +443,7 @@ CapturedObject CapturedObject::CreateJSObject(Zone* zone,
   DCHECK(!map.is_dictionary_map());
   DCHECK(!map.IsInobjectSlackTrackingInProgress());
   int slot_count = map.instance_size() / kTaggedSize;
+  SBXCHECK_GE(slot_count, 3);
   CapturedObject object(zone, slot_count);
   object.set(JSObject::kMapOffset, map);
   object.set(JSObject::kPropertiesOrHashOffset, RootIndex::kEmptyFixedArray);
@@ -526,16 +529,14 @@ CapturedObject CapturedObject::CreateArgumentsObject(
   DCHECK_EQ(JSSloppyArgumentsObject::kLengthOffset, JSArray::kLengthOffset);
   DCHECK_EQ(JSStrictArgumentsObject::kLengthOffset, JSArray::kLengthOffset);
   int slot_count = map.instance_size() / kTaggedSize;
+  SBXCHECK_EQ(slot_count, callee.has_value() ? 5 : 4);
   CapturedObject arguments(zone, slot_count, argument_type);
   arguments.set(JSArray::kMapOffset, map);
   arguments.set(JSArray::kPropertiesOrHashOffset, RootIndex::kEmptyFixedArray);
   arguments.set(JSArray::kElementsOffset, elements);
   arguments.set(JSArray::kLengthOffset, length);
   if (callee.has_value()) {
-    SBXCHECK_EQ(slot_count, 5);
     arguments.set(JSSloppyArgumentsObject::kCalleeOffset, callee.value());
-  } else {
-    SBXCHECK_EQ(slot_count, 4);
   }
   DCHECK(arguments.IsArgumentsObject());
   return arguments;
@@ -569,6 +570,72 @@ CapturedObject CapturedObject::CreateRegExpLiteral(
   regexp.set(JSRegExp::kFlagsOffset, literal.flags());
   regexp.set(JSRegExp::kLastIndexOffset, JSRegExp::kInitialLastIndexValue);
   return regexp;
+}
+
+// static
+CapturedObject CapturedObject::CreateJSGeneratorObject(
+    Zone* zone, compiler::MapRef map, int instance_size, ValueNode* context,
+    ValueNode* closure, ValueNode* receiver, CapturedObject register_file) {
+  int slot_count = instance_size / kTaggedSize;
+  InstanceType instance_type = map.instance_type();
+  DCHECK(instance_type == JS_GENERATOR_OBJECT_TYPE ||
+         instance_type == JS_ASYNC_GENERATOR_OBJECT_TYPE);
+  SBXCHECK_GE(slot_count, instance_type == JS_GENERATOR_OBJECT_TYPE ? 10 : 12);
+  CapturedObject object(zone, slot_count);
+  object.set(JSGeneratorObject::kMapOffset, map);
+  object.set(JSGeneratorObject::kPropertiesOrHashOffset,
+             RootIndex::kEmptyFixedArray);
+  object.set(JSGeneratorObject::kElementsOffset, RootIndex::kEmptyFixedArray);
+  object.set(JSGeneratorObject::kContextOffset, context);
+  object.set(JSGeneratorObject::kFunctionOffset, closure);
+  object.set(JSGeneratorObject::kReceiverOffset, receiver);
+  object.set(JSGeneratorObject::kInputOrDebugPosOffset,
+             RootIndex::kUndefinedValue);
+  object.set(JSGeneratorObject::kResumeModeOffset, JSGeneratorObject::kNext);
+  object.set(JSGeneratorObject::kContinuationOffset,
+             JSGeneratorObject::kGeneratorExecuting);
+  object.set(JSGeneratorObject::kParametersAndRegistersOffset, register_file);
+  if (instance_type == JS_ASYNC_GENERATOR_OBJECT_TYPE) {
+    object.set(JSAsyncGeneratorObject::kQueueOffset,
+               RootIndex::kUndefinedValue);
+    object.set(JSAsyncGeneratorObject::kIsAwaitingOffset, 0);
+  }
+  return object;
+}
+
+// static
+CapturedObject CapturedObject::CreateJSIteratorResult(Zone* zone,
+                                                      compiler::MapRef map,
+                                                      ValueNode* value,
+                                                      ValueNode* done) {
+  static_assert(JSIteratorResult::kSize == 5 * kTaggedSize);
+  int slot_count = JSIteratorResult::kSize / kTaggedSize;
+  CapturedObject iter_result(zone, slot_count);
+  iter_result.set(JSIteratorResult::kMapOffset, map);
+  iter_result.set(JSIteratorResult::kPropertiesOrHashOffset,
+                  RootIndex::kEmptyFixedArray);
+  iter_result.set(JSIteratorResult::kElementsOffset,
+                  RootIndex::kEmptyFixedArray);
+  iter_result.set(JSIteratorResult::kValueOffset, value);
+  iter_result.set(JSIteratorResult::kDoneOffset, done);
+  return iter_result;
+}
+
+// static
+CapturedObject CapturedObject::CreateJSStringIterator(Zone* zone,
+                                                      compiler::MapRef map,
+                                                      ValueNode* string) {
+  static_assert(JSStringIterator::kHeaderSize == 5 * kTaggedSize);
+  int slot_count = JSStringIterator::kHeaderSize / kTaggedSize;
+  CapturedObject string_iter(zone, slot_count);
+  string_iter.set(JSStringIterator::kMapOffset, map);
+  string_iter.set(JSStringIterator::kPropertiesOrHashOffset,
+                  RootIndex::kEmptyFixedArray);
+  string_iter.set(JSStringIterator::kElementsOffset,
+                  RootIndex::kEmptyFixedArray);
+  string_iter.set(JSStringIterator::kStringOffset, string);
+  string_iter.set(JSStringIterator::kIndexOffset, 0);
+  return string_iter;
 }
 
 CapturedFixedDoubleArray::CapturedFixedDoubleArray(
@@ -3582,10 +3649,13 @@ void CreateObjectLiteral::SetValueLocationConstraints() {
 }
 void CreateObjectLiteral::GenerateCode(MaglevAssembler* masm,
                                        const ProcessingState& state) {
-  __ Move(kContextRegister, masm->native_context().object());
-  __ Push(feedback().vector, TaggedIndex::FromIntptr(feedback().index()),
-          boilerplate_descriptor().object(), Smi::FromInt(flags()));
-  __ CallRuntime(Runtime::kCreateObjectLiteral, 4);
+  __ CallBuiltin<Builtin::kCreateObjectFromSlowBoilerplate>(
+      masm->native_context().object(),              // context
+      feedback().vector,                            // feedback vector
+      TaggedIndex::FromIntptr(feedback().index()),  // feedback slot
+      boilerplate_descriptor().object(),            // boilerplate descriptor
+      Smi::FromInt(flags())                         // flags
+  );
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
@@ -3618,10 +3688,13 @@ void CreateArrayLiteral::SetValueLocationConstraints() {
 }
 void CreateArrayLiteral::GenerateCode(MaglevAssembler* masm,
                                       const ProcessingState& state) {
-  __ Move(kContextRegister, masm->native_context().object());
-  __ Push(feedback().vector, TaggedIndex::FromIntptr(feedback().index()),
-          constant_elements().object(), Smi::FromInt(flags()));
-  __ CallRuntime(Runtime::kCreateArrayLiteral, 4);
+  __ CallBuiltin<Builtin::kCreateArrayFromSlowBoilerplate>(
+      masm->native_context().object(),              // context
+      feedback().vector,                            // feedback vector
+      TaggedIndex::FromIntptr(feedback().index()),  // feedback slot
+      constant_elements().object(),                 // boilerplate descriptor
+      Smi::FromInt(flags())                         // flags
+  );
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 

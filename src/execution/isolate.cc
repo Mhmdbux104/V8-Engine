@@ -86,6 +86,7 @@
 #include "src/objects/instance-type-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
+#include "src/objects/js-atomics-synchronization-inl.h"
 #include "src/objects/js-generator-inl.h"
 #include "src/objects/js-struct-inl.h"
 #include "src/objects/js-weak-refs-inl.h"
@@ -99,6 +100,7 @@
 #include "src/objects/source-text-module-inl.h"
 #include "src/objects/string-set-inl.h"
 #include "src/objects/visitors.h"
+#include "src/objects/waiter-queue-node.h"
 #include "src/profiler/heap-profiler.h"
 #include "src/profiler/tracing-cpu-profiler.h"
 #include "src/regexp/regexp-stack.h"
@@ -2454,10 +2456,9 @@ HandlerTable::CatchPrediction CatchPredictionFor(Builtin builtin_id) {
 HandlerTable::CatchPrediction PredictExceptionFromBytecode(
     Tagged<BytecodeArray> bytecode, int code_offset) {
   HandlerTable table(bytecode);
-  HandlerTable::CatchPrediction prediction;
-  int index = table.LookupRange(code_offset, nullptr, &prediction);
-  if (index <= 0) return HandlerTable::UNCAUGHT;
-  return prediction;
+  int handler_index = table.LookupHandlerIndexForRange(code_offset);
+  if (handler_index < 0) return HandlerTable::UNCAUGHT;
+  return table.GetRangePrediction(handler_index);
 }
 
 HandlerTable::CatchPrediction PredictException(const FrameSummary& summary,
@@ -3371,7 +3372,7 @@ bool Isolate::IsWasmStringRefEnabled(Handle<NativeContext> context) {
 #endif
 }
 
-bool Isolate::IsWasmJSPIEnabled(Handle<NativeContext> context) {
+bool Isolate::IsWasmJSPIRequested(Handle<NativeContext> context) {
 #ifdef V8_ENABLE_WEBASSEMBLY
   v8::WasmJSPIEnabledCallback jspi_callback = wasm_jspi_enabled_callback();
   if (jspi_callback) {
@@ -3381,6 +3382,15 @@ bool Isolate::IsWasmJSPIEnabled(Handle<NativeContext> context) {
 
   // Otherwise use the runtime flag.
   return v8_flags.experimental_wasm_jspi;
+#else
+  return false;
+#endif
+}
+
+bool Isolate::IsWasmJSPIEnabled(Handle<NativeContext> context) {
+#ifdef V8_ENABLE_WEBASSEMBLY
+  return IsWasmJSPIRequested(context) &&
+         context->is_wasm_jspi_installed() != Smi::zero();
 #else
   return false;
 #endif
@@ -3569,14 +3579,9 @@ void Isolate::UpdateCentralStackInfo() {
           WasmContinuationObject::cast(current)->stack())
           ->get()
           .get();
-  // On platforms where we switch to the central stack for foreign calls
-  // (runtime/JS), we don't need to scan secondary stacks conservatively. They
-  // only contain frames that use precise scanning.
-  // Otherwise register the active secondary stack start and the bounds of the
-  // inactive stacks in the Stack object.
   current = WasmContinuationObject::cast(current)->parent();
   thread_local_top()->is_on_central_stack_flag_ =
-      IsOnCentralStack(wasm_stack->base());
+      IsOnCentralStack(wasm_stack->jmpbuf()->sp);
   // Update the central stack info on switch. Only consider the innermost stack
   bool updated_central_stack = false;
   // We don't need to add all inactive stacks. Only the ones in the active chain
@@ -4110,6 +4115,11 @@ void Isolate::Deinit() {
   recorder_context_id_map_.clear();
 
   FutexEmulation::IsolateDeinit(this);
+  if (v8_flags.harmony_struct) {
+    JSSynchronizationPrimitive::IsolateDeinit(this);
+  } else {
+    DCHECK(async_waiter_queue_nodes_.empty());
+  }
 
   debug()->Unload();
 
@@ -4259,7 +4269,9 @@ void Isolate::Deinit() {
   }
 
 #ifdef V8_COMPRESS_POINTERS
-  external_pointer_table().TearDownSpace(heap()->external_pointer_space());
+  external_pointer_table().TearDownSpace(
+      heap()->young_external_pointer_space());
+  external_pointer_table().TearDownSpace(heap()->old_external_pointer_space());
   external_pointer_table().DetachSpaceFromReadOnlySegment(
       heap()->read_only_external_pointer_space());
   external_pointer_table().TearDownSpace(
@@ -4332,12 +4344,11 @@ void Isolate::SetIsolateThreadLocals(Isolate* isolate,
 
 Isolate::~Isolate() {
   TRACE_ISOLATE(destructor);
+  DCHECK_NULL(current_deoptimizer_);
 
   // The entry stack must be empty when we get here.
   DCHECK(entry_stack_ == nullptr ||
          entry_stack_.load()->previous_item == nullptr);
-
-  DCHECK(to_destroy_before_sudden_shutdown_.empty());
 
   delete entry_stack_;
   entry_stack_ = nullptr;
@@ -4847,26 +4858,6 @@ void Isolate::VerifyStaticRoots() {
 #endif  // V8_STATIC_ROOTS_BOOL
 }
 
-Isolate::ToDestroyBeforeSuddenShutdown::ToDestroyBeforeSuddenShutdown(
-    Isolate* isolate)
-    : isolate_(isolate) {
-  isolate->to_destroy_before_sudden_shutdown_.push_back(this);
-}
-
-Isolate::ToDestroyBeforeSuddenShutdown::~ToDestroyBeforeSuddenShutdown() {
-  // Since this class is only stack-allocated, the last instance created should
-  // be the first instance destroyed.
-  CHECK(!isolate_->to_destroy_before_sudden_shutdown_.empty() &&
-        isolate_->to_destroy_before_sudden_shutdown_.back() == this);
-  isolate_->to_destroy_before_sudden_shutdown_.pop_back();
-}
-
-void Isolate::PrepareForSuddenShutdown() {
-  while (!to_destroy_before_sudden_shutdown_.empty()) {
-    to_destroy_before_sudden_shutdown_.back()->~ToDestroyBeforeSuddenShutdown();
-  }
-}
-
 bool Isolate::Init(SnapshotData* startup_snapshot_data,
                    SnapshotData* read_only_snapshot_data,
                    SnapshotData* shared_heap_snapshot_data, bool can_rehash) {
@@ -5027,7 +5018,10 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
         heap()->read_only_external_pointer_space());
     external_pointer_table().AttachSpaceToReadOnlySegment(
         heap()->read_only_external_pointer_space());
-    external_pointer_table().InitializeSpace(heap()->external_pointer_space());
+    external_pointer_table().InitializeSpace(
+        heap()->young_external_pointer_space());
+    external_pointer_table().InitializeSpace(
+        heap()->old_external_pointer_space());
     cpp_heap_pointer_table().Initialize();
     cpp_heap_pointer_table().InitializeSpace(heap()->cpp_heap_pointer_space());
 #endif  // V8_COMPRESS_POINTERS
@@ -6977,6 +6971,11 @@ Tagged<Object> Isolate::LocalsBlockListCacheGet(Handle<ScopeInfo> scope_info) {
 
   CHECK(IsStringSet(maybe_value) || IsTheHole(maybe_value));
   return maybe_value;
+}
+
+std::list<std::unique_ptr<detail::WaiterQueueNode>>&
+Isolate::async_waiter_queue_nodes() {
+  return async_waiter_queue_nodes_;
 }
 
 void DefaultWasmAsyncResolvePromiseCallback(

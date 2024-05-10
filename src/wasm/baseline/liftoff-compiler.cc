@@ -756,6 +756,17 @@ class LiftoffCompiler {
       input_idx_ = kFirstInputIdx;
       while (NextParam()) {
         LiftoffRegister reg = LoadToReg(param_regs_);
+#if V8_ENABLE_SANDBOX
+        // In-sandbox corruption can replace one function's code with another's.
+        // That's mostly safe, but certain signature mismatches can violate
+        // security-relevant invariants later. To maintain such invariants,
+        // explicitly clear the high word of any i32 parameters in 64-bit
+        // registers.
+        static_assert(kSystemPointerSize == 8);
+        if (kind_ == kI32 && location_.IsRegister()) {
+          compiler_->asm_.emit_u32_to_uintptr_unconditional(reg.gp());
+        }
+#endif
         if (needs_gp_pair_) {
           NextLocation();
           LiftoffRegister reg2 = LoadToReg(param_regs_ | LiftoffRegList{reg});
@@ -2701,8 +2712,10 @@ class LiftoffCompiler {
   }
 
   void RefFunc(FullDecoder* decoder, uint32_t function_index, Value* result) {
-    CallBuiltin(Builtin::kWasmRefFunc, MakeSig::Returns(kRef).Params(kI32),
-                {VarState{kI32, static_cast<int>(function_index), 0}},
+    CallBuiltin(Builtin::kWasmRefFunc,
+                MakeSig::Returns(kRef).Params(kI32, kI32),
+                {VarState{kI32, static_cast<int>(function_index), 0},
+                 VarState{kI32, 0, 0}},
                 decoder->position());
     __ PushRegister(kRef, LiftoffRegister(kReturnRegister0));
   }
@@ -3022,14 +3035,16 @@ class LiftoffCompiler {
 
     VarState value = __ PopVarState();
     VarState index = __ PopVarState();
+    VarState extract_shared_part{kI32, 0, 0};
 
     ValueType type = env_->module->tables[imm.index].type;
     bool is_funcref = IsSubtypeOf(type, kWasmFuncRef, env_->module);
     auto stub =
         is_funcref ? Builtin::kWasmTableSetFuncRef : Builtin::kWasmTableSet;
 
-    CallBuiltin(stub, MakeSig::Params(kI32, kI32, kRefNull),
-                {table_index, index, value}, decoder->position());
+    CallBuiltin(stub, MakeSig::Params(kI32, kI32, kI32, kRefNull),
+                {table_index, extract_shared_part, index, value},
+                decoder->position());
 
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
   }
@@ -5992,9 +6007,9 @@ class LiftoffCompiler {
                  const Value* /* args */) {
     FUZZER_HEAVY_INSTRUCTION;
     LiftoffRegList pinned;
+
     LiftoffRegister table_index_reg =
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
-
     LoadSmi(table_index_reg, imm.table.index);
     VarState table_index{kSmiKind, table_index_reg, 0};
 
@@ -6003,14 +6018,20 @@ class LiftoffCompiler {
     LoadSmi(segment_index_reg, imm.element_segment.index);
     VarState segment_index{kSmiKind, segment_index_reg, 0};
 
+    LiftoffRegister extract_shared_data_reg =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    LoadSmi(extract_shared_data_reg, 0);
+    VarState extract_shared_data{kSmiKind, extract_shared_data_reg, 0};
+
     VarState size = __ PopVarState();
     VarState src = __ PopVarState();
     VarState dst = __ PopVarState();
 
-    CallBuiltin(Builtin::kWasmTableInit,
-                MakeSig::Params(kI32, kI32, kI32, kSmiKind, kSmiKind),
-                {dst, src, size, table_index, segment_index},
-                decoder->position());
+    CallBuiltin(
+        Builtin::kWasmTableInit,
+        MakeSig::Params(kI32, kI32, kI32, kSmiKind, kSmiKind, kSmiKind),
+        {dst, src, size, table_index, segment_index, extract_shared_data},
+        decoder->position());
 
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
   }
@@ -6054,14 +6075,20 @@ class LiftoffCompiler {
     LoadSmi(table_src_index_reg, imm.table_src.index);
     VarState table_src_index{kSmiKind, table_src_index_reg, 0};
 
+    LiftoffRegister extract_shared_data_reg =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    LoadSmi(extract_shared_data_reg, 0);
+    VarState extract_shared_data{kSmiKind, extract_shared_data_reg, 0};
+
     VarState size = __ PopVarState();
     VarState src = __ PopVarState();
     VarState dst = __ PopVarState();
 
-    CallBuiltin(Builtin::kWasmTableCopy,
-                MakeSig::Params(kI32, kI32, kI32, kSmiKind, kSmiKind),
-                {dst, src, size, table_dst_index, table_src_index},
-                decoder->position());
+    CallBuiltin(
+        Builtin::kWasmTableCopy,
+        MakeSig::Params(kI32, kI32, kI32, kSmiKind, kSmiKind, kSmiKind),
+        {dst, src, size, table_dst_index, table_src_index, extract_shared_data},
+        decoder->position());
 
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
   }
@@ -6078,10 +6105,12 @@ class LiftoffCompiler {
 
     VarState delta = __ PopVarState();
     VarState value = __ PopVarState();
+    VarState extract_shared_data(kI32, 0, 0);
 
-    CallBuiltin(Builtin::kWasmTableGrow,
-                MakeSig::Returns(kSmiKind).Params(kSmiKind, kI32, kRefNull),
-                {table_index, delta, value}, decoder->position());
+    CallBuiltin(
+        Builtin::kWasmTableGrow,
+        MakeSig::Returns(kSmiKind).Params(kSmiKind, kI32, kI32, kRefNull),
+        {table_index, delta, extract_shared_data, value}, decoder->position());
 
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
     __ SmiToInt32(kReturnRegister0);
@@ -6122,14 +6151,16 @@ class LiftoffCompiler {
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(table_index_reg, imm.index);
     VarState table_index(kSmiKind, table_index_reg, 0);
+    VarState extract_shared_data(kI32, 0, 0);
 
     VarState count = __ PopVarState();
     VarState value = __ PopVarState();
     VarState start = __ PopVarState();
 
     CallBuiltin(Builtin::kWasmTableFill,
-                MakeSig::Params(kSmiKind, kI32, kI32, kRefNull),
-                {table_index, start, count, value}, decoder->position());
+                MakeSig::Params(kI32, kI32, kI32, kSmiKind, kRefNull),
+                {start, count, extract_shared_data, table_index, value},
+                decoder->position());
 
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
   }
@@ -6468,21 +6499,30 @@ class LiftoffCompiler {
                        const Value& /* offset */, const Value& /* length */,
                        Value* /* result */) {
     FUZZER_HEAVY_INSTRUCTION;
-    LiftoffRegister rtt = RttCanon(array_imm.index, {});
+    LiftoffRegList pinned;
+
+    LiftoffRegister rtt = pinned.set(RttCanon(array_imm.index, pinned));
+
     LiftoffRegister is_element_reg =
-        __ GetUnusedRegister(kGpReg, LiftoffRegList{rtt});
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(is_element_reg,
             array_imm.array_type->element_type().is_reference());
 
+    LiftoffRegister extract_shared_data_reg =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    LoadSmi(extract_shared_data_reg, 0);
+
     CallBuiltin(
         Builtin::kWasmArrayNewSegment,
-        MakeSig::Returns(kRef).Params(kI32, kI32, kI32, kSmiKind, kRtt),
+        MakeSig::Returns(kRef).Params(kI32, kI32, kI32, kSmiKind, kSmiKind,
+                                      kRtt),
         {
             VarState{kI32, static_cast<int>(segment_imm.index), 0},  // segment
             __ cache_state()->stack_state.end()[-2],                 // offset
             __ cache_state()->stack_state.end()[-1],                 // length
-            VarState{kSmiKind, is_element_reg, 0},  // is_element
-            VarState{kRtt, rtt, 0}                  // rtt
+            VarState{kSmiKind, is_element_reg, 0},           // is_element
+            VarState{kSmiKind, extract_shared_data_reg, 0},  // shared
+            VarState{kRtt, rtt, 0}                           // rtt
         },
         decoder->position());
 
@@ -6502,22 +6542,32 @@ class LiftoffCompiler {
                         const Value& /* segment_offset*/,
                         const Value& /* length */) {
     FUZZER_HEAVY_INSTRUCTION;
-    LiftoffRegister segment_index_reg = __ GetUnusedRegister(kGpReg, {});
+    LiftoffRegList pinned;
+
+    LiftoffRegister segment_index_reg =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(segment_index_reg, static_cast<int32_t>(segment_imm.index));
+
     LiftoffRegister is_element_reg =
-        __ GetUnusedRegister(kGpReg, LiftoffRegList{segment_index_reg});
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     LoadSmi(is_element_reg,
             array_imm.array_type->element_type().is_reference());
+
+    LiftoffRegister extract_shared_data_reg =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    LoadSmi(extract_shared_data_reg, 0);
 
     // Builtin parameter order: array_index, segment_offset, length,
     //                          segment_index, array.
     CallBuiltin(Builtin::kWasmArrayInitSegment,
-                MakeSig::Params(kI32, kI32, kI32, kSmiKind, kSmiKind, kRefNull),
+                MakeSig::Params(kI32, kI32, kI32, kSmiKind, kSmiKind, kSmiKind,
+                                kRefNull),
                 {__ cache_state()->stack_state.end()[-3],
                  __ cache_state()->stack_state.end()[-2],
                  __ cache_state()->stack_state.end()[-1],
                  VarState{kSmiKind, segment_index_reg, 0},
                  VarState{kSmiKind, is_element_reg, 0},
+                 VarState{kSmiKind, extract_shared_data_reg, 0},
                  __ cache_state()->stack_state.end()[-4]},
                 decoder->position());
     __ DropValues(4);
@@ -8237,6 +8287,56 @@ class LiftoffCompiler {
                 LoadType::ForValueKind(kIntPtrKind));
       }
 
+      if (v8_flags.experimental_wasm_inlining_call_indirect) {
+        SCOPED_CODE_COMMENT("Feedback collection for speculative inlining");
+
+        ScopedTempRegister vector{std::move(dispatch_table_base)};
+        __ Fill(vector.reg(), WasmLiftoffFrameConstants::kFeedbackVectorOffset,
+                kRef);
+        VarState vector_var{kRef, vector.reg(), 0};
+
+        // A constant `uint32_t` is sufficient for the vector slot index.
+        // The number of call instructions (and hence feedback vector slots) is
+        // capped by the number of instructions, which is capped by the maximum
+        // function body size.
+        static_assert(kV8MaxWasmFunctionSize <
+                      std::numeric_limits<uint32_t>::max() / 2);
+        uint32_t vector_slot =
+            static_cast<uint32_t>(encountered_call_instructions_.size()) * 2;
+        encountered_call_instructions_.push_back(
+            FunctionTypeFeedback::kCallIndirect);
+        VarState index_var(kI32, vector_slot, 0);
+
+        // Thread the target and ref through the builtin call (i.e., pass them
+        // as parameters and return them unchanged) as `CallBuiltin` otherwise
+        // clobbers them. (The spilling code in `SpillAllRegisters` is only
+        // aware of registers used on Liftoff's abstract value stack, not the
+        // ones manually allocated above.)
+        // TODO(335082212): We could avoid this and reduce the code size for
+        // each call_indirect by moving the target and ref lookup into the
+        // builtin as well.
+        // However, then we would either (a) need to replicate the optimizations
+        // above for static indices etc., which increases code duplication and
+        // maintenance cost, or (b) regress performance even more than the
+        // builtin call itself already does.
+        // All in all, let's keep it simple at first, i.e., share the maximum
+        // amount of code when inlining is enabled vs. not.
+        VarState target_var(kIntPtrKind, LiftoffRegister(target), 0);
+        VarState first_param_var(kRef, LiftoffRegister(first_param), 0);
+
+        // CallIndirectIC(vector: FixedArray, vectorIndex: int32,
+        //                target: RawPtr,
+        //                ref: WasmTrustedInstanceData|WasmApiFunctionRef)
+        //               -> <target, ref>
+        CallBuiltin(Builtin::kCallIndirectIC,
+                    MakeSig::Returns(kIntPtrKind, kIntPtrKind)
+                        .Params(kRef, kI32, kIntPtrKind, kRef),
+                    {vector_var, index_var, target_var, first_param_var},
+                    decoder->position());
+        target = kReturnRegister0;
+        first_param = kReturnRegister1;
+      }
+
       auto call_descriptor = compiler::GetWasmCallDescriptor(zone_, imm.sig);
       call_descriptor = GetLoweredCallDescriptor(zone_, call_descriptor);
 
@@ -8304,11 +8404,10 @@ class LiftoffCompiler {
                     std::numeric_limits<uint32_t>::max() / 2);
       uint32_t vector_slot =
           static_cast<uint32_t>(encountered_call_instructions_.size()) * 2;
-      encountered_call_instructions_.push_back(
-          FunctionTypeFeedback::kNonDirectCall);
+      encountered_call_instructions_.push_back(FunctionTypeFeedback::kCallRef);
       VarState index_var(kI32, vector_slot, 0);
 
-      // CallRefIC(vector: FixedArray, index: int32,
+      // CallRefIC(vector: FixedArray, vectorIndex: int32,
       //           funcref: WasmFuncRef) -> <target, ref>
       CallBuiltin(
           Builtin::kCallRefIC,
@@ -8729,9 +8828,10 @@ class LiftoffCompiler {
   // defined yet.
   int last_safepoint_offset_ = -1;
 
-  // Updated during compilation on every "call" or "call_ref" instruction.
-  // Holds the call target, or {FunctionTypeFeedback::kNonDirectCall} for
-  // "call_ref".
+  // Updated during compilation on every "call", "call_indirect", and "call_ref"
+  // instruction.
+  // Holds the call target, or for "call_indirect" and "call_ref" the sentinels
+  // {FunctionTypeFeedback::kCallIndirect} / {FunctionTypeFeedback::kCallRef}.
   // After compilation, this is transferred into {WasmModule::type_feedback}.
   std::vector<uint32_t> encountered_call_instructions_;
 

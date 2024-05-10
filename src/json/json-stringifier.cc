@@ -272,22 +272,21 @@ class JsonStringifier {
   // type. This cache is cleared on GC, since the GC could move those strings.
   // Using Handles for the cache has been tried, but is too expensive to set up
   // when JSON.stringify is called for tiny inputs.
-  class SimplePropertyKeyCache : public Isolate::ToDestroyBeforeSuddenShutdown {
+  class SimplePropertyKeyCache {
    public:
-    explicit SimplePropertyKeyCache(Isolate* isolate)
-        : Isolate::ToDestroyBeforeSuddenShutdown(isolate) {
+    explicit SimplePropertyKeyCache(Isolate* isolate) : isolate_(isolate) {
       Clear();
       isolate->main_thread_local_heap()->AddGCEpilogueCallback(
           UpdatePointersCallback, this);
     }
 
     ~SimplePropertyKeyCache() {
-      isolate()->main_thread_local_heap()->RemoveGCEpilogueCallback(
+      isolate_->main_thread_local_heap()->RemoveGCEpilogueCallback(
           UpdatePointersCallback, this);
     }
 
     void TryInsert(Tagged<String> string) {
-      ReadOnlyRoots roots(isolate());
+      ReadOnlyRoots roots(isolate_);
       if (string->map() == roots.internalized_one_byte_string_map()) {
         keys_[GetIndex(string)] = MaybeCompress(string);
       }
@@ -320,6 +319,7 @@ class JsonStringifier {
     static constexpr size_t kSize = 1 << kSizeBits;
     static constexpr size_t kIndexMask = kSize - 1;
 
+    Isolate* isolate_;
     Tagged_t keys_[kSize];
   };
 
@@ -1278,8 +1278,16 @@ JsonStringifier::Result JsonStringifier::SerializeJSObject(
         *map == object->map(cage_base)) {
       DCHECK_EQ(PropertyKind::kData, details.kind());
       FieldIndex field_index = FieldIndex::ForDetails(*map, details);
-      property = JSObject::FastPropertyAt(
-          isolate_, object, details.representation(), field_index);
+      if (replacer_function_.is_null()) {
+        // If there's no replacer function, read the raw property to avoid
+        // reboxing doubles in mutable boxes.
+        property = handle(object->RawFastPropertyAt(field_index), isolate_);
+      } else {
+        // Rebox the value if there is a replacer function since it could change
+        // the value in the box.
+        property = JSObject::FastPropertyAt(
+            isolate_, object, details.representation(), field_index);
+      }
     } else {
       if (!need_stack_) {
         need_stack_ = true;

@@ -40,6 +40,7 @@
 #include "src/objects/elements-kind.h"
 #include "src/objects/heap-object.h"
 #include "src/objects/js-array-buffer.h"
+#include "src/objects/objects.h"
 
 namespace v8::internal::compiler::turboshaft {
 
@@ -93,10 +94,11 @@ class GraphBuilder {
                   VariableReducer, RequiredOptimizationReducer,
                   ValueNumberingReducer>;
 
-  GraphBuilder(Graph& graph, Zone* temp_zone,
+  GraphBuilder(PipelineData* data, Graph& graph, Zone* temp_zone,
                maglev::MaglevCompilationUnit* maglev_compilation_unit)
-      : temp_zone_(temp_zone),
-        assembler_(graph, graph, temp_zone),
+      : data_(data),
+        temp_zone_(temp_zone),
+        assembler_(data, graph, graph, temp_zone),
         maglev_compilation_unit_(maglev_compilation_unit),
         node_mapping_(temp_zone),
         block_mapping_(temp_zone),
@@ -757,6 +759,20 @@ class GraphBuilder {
     return maglev::ProcessResult::kContinue;
   }
 
+  maglev::ProcessResult Process(maglev::StoreGlobal* node,
+                                const maglev::ProcessingState& state) {
+    V<FrameState> frame_state = BuildFrameState(node->lazy_deopt_info());
+
+    OpIndex arguments[] = {
+        __ HeapConstant(node->name().object()), Map(node->value()),
+        __ TaggedIndexConstant(node->feedback().index()),
+        __ HeapConstant(node->feedback().vector), Map(node->context())};
+
+    SetMap(node, GenerateBuiltinCall(node, Builtin::kStoreGlobalIC, frame_state,
+                                     base::VectorOf(arguments)));
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::CheckSmi* node,
                                 const maglev::ProcessingState& state) {
     __ DeoptimizeIfNot(__ ObjectIsSmi(Map(node->receiver_input())),
@@ -980,6 +996,14 @@ class GraphBuilder {
                      node->eager_deopt_info()->feedback_to_update()));
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::CheckValueEqualsString* node,
+                                const maglev::ProcessingState& state) {
+    V<FrameState> frame_state = BuildFrameState(node->eager_deopt_info());
+    __ CheckValueEqualsString(Map(node->target_input()), node->value(),
+                              frame_state,
+                              node->eager_deopt_info()->feedback_to_update());
+    return maglev::ProcessResult::kContinue;
+  }
   maglev::ProcessResult Process(maglev::BuiltinStringFromCharCode* node,
                                 const maglev::ProcessingState& state) {
     SetMap(node, __ ConvertCharCodeToString(Map(node->code_input())));
@@ -1018,6 +1042,11 @@ class GraphBuilder {
     SetMap(node, __ NewArgumentsElements(Map(node->arguments_count_input()),
                                          node->type(),
                                          node->formal_parameter_count()));
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::RestLength* node,
+                                const maglev::ProcessingState& state) {
+    SetMap(node, __ RestLength(node->formal_parameter_count()));
     return maglev::ProcessResult::kContinue;
   }
 
@@ -1385,6 +1414,83 @@ class GraphBuilder {
                      __ TaggedEqual(Map(node->lhs()), Map(node->rhs()))));
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::TestUndetectable* node,
+                                const maglev::ProcessingState& state) {
+    ObjectIsOp::InputAssumptions assumption;
+    switch (node->check_type()) {
+      case maglev::CheckType::kCheckHeapObject:
+        assumption = ObjectIsOp::InputAssumptions::kNone;
+        break;
+      case maglev::CheckType::kOmitHeapObjectCheck:
+        assumption = ObjectIsOp::InputAssumptions::kHeapObject;
+        break;
+    }
+    SetMap(node, ConvertWord32ToJSBool(
+                     __ ObjectIs(Map(node->value()),
+                                 ObjectIsOp::Kind::kUndetectable, assumption)));
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::TestTypeOf* node,
+                                const maglev::ProcessingState& state) {
+    V<Object> input = Map(node->value());
+    V<Boolean> result;
+    switch (node->literal()) {
+      case interpreter::TestTypeOfFlags::LiteralFlag::kNumber:
+        result = ConvertWord32ToJSBool(
+            __ ObjectIs(input, ObjectIsOp::Kind::kNumber,
+                        ObjectIsOp::InputAssumptions::kNone));
+        break;
+      case interpreter::TestTypeOfFlags::LiteralFlag::kString:
+        result = ConvertWord32ToJSBool(
+            __ ObjectIs(input, ObjectIsOp::Kind::kString,
+                        ObjectIsOp::InputAssumptions::kNone));
+        break;
+      case interpreter::TestTypeOfFlags::LiteralFlag::kSymbol:
+        result = ConvertWord32ToJSBool(
+            __ ObjectIs(input, ObjectIsOp::Kind::kSymbol,
+                        ObjectIsOp::InputAssumptions::kNone));
+        break;
+      case interpreter::TestTypeOfFlags::LiteralFlag::kBigInt:
+        result = ConvertWord32ToJSBool(
+            __ ObjectIs(input, ObjectIsOp::Kind::kBigInt,
+                        ObjectIsOp::InputAssumptions::kNone));
+        break;
+      case interpreter::TestTypeOfFlags::LiteralFlag::kFunction:
+        result = ConvertWord32ToJSBool(
+            __ ObjectIs(input, ObjectIsOp::Kind::kDetectableCallable,
+                        ObjectIsOp::InputAssumptions::kNone));
+        break;
+      case interpreter::TestTypeOfFlags::LiteralFlag::kBoolean:
+        result = __ Select(__ RootEqual(input, RootIndex::kTrueValue, isolate_),
+                           __ HeapConstant(factory_->true_value()),
+                           __ HeapConstant(factory_->false_value()),
+                           RegisterRepresentation::Tagged(), BranchHint::kNone,
+                           SelectOp::Implementation::kBranch);
+        break;
+      case interpreter::TestTypeOfFlags::LiteralFlag::kUndefined:
+        result = __ Select(__ RootEqual(input, RootIndex::kNullValue, isolate_),
+                           __ HeapConstant(factory_->false_value()),
+                           ConvertWord32ToJSBool(__ ObjectIs(
+                               input, ObjectIsOp::Kind::kUndetectable,
+                               ObjectIsOp::InputAssumptions::kNone)),
+                           RegisterRepresentation::Tagged(), BranchHint::kNone,
+                           SelectOp::Implementation::kBranch);
+        break;
+      case interpreter::TestTypeOfFlags::LiteralFlag::kObject:
+        result = __ Select(__ ObjectIs(input, ObjectIsOp::Kind::kNonCallable,
+                                       ObjectIsOp::InputAssumptions::kNone),
+                           __ HeapConstant(factory_->true_value()),
+                           __ RootEqual(input, RootIndex::kNullValue, isolate_),
+                           RegisterRepresentation::Tagged(), BranchHint::kNone,
+                           SelectOp::Implementation::kBranch);
+        break;
+      case interpreter::TestTypeOfFlags::LiteralFlag::kOther:
+        UNREACHABLE();  // Should never be emitted.
+    }
+
+    SetMap(node, result);
+    return maglev::ProcessResult::kContinue;
+  }
 
   maglev::ProcessResult Process(maglev::BranchIfToBooleanTrue* node,
                                 const maglev::ProcessingState& state) {
@@ -1458,6 +1564,56 @@ class GraphBuilder {
               Map(node->if_true()), Map(node->if_false()));
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::BranchIfUndetectable* node,
+                                const maglev::ProcessingState& state) {
+    ObjectIsOp::InputAssumptions assumption;
+    switch (node->check_type()) {
+      case maglev::CheckType::kCheckHeapObject:
+        assumption = ObjectIsOp::InputAssumptions::kNone;
+        break;
+      case maglev::CheckType::kOmitHeapObjectCheck:
+        assumption = ObjectIsOp::InputAssumptions::kHeapObject;
+        break;
+    }
+    __ Branch(__ ObjectIs(Map(node->condition_input()),
+                          ObjectIsOp::Kind::kUndetectable, assumption),
+              Map(node->if_true()), Map(node->if_false()));
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::BranchIfSmi* node,
+                                const maglev::ProcessingState& state) {
+    __ Branch(__ IsSmi(Map(node->condition_input())), Map(node->if_true()),
+              Map(node->if_false()));
+    return maglev::ProcessResult::kContinue;
+  }
+
+  maglev::ProcessResult Process(maglev::Switch* node,
+                                const maglev::ProcessingState& state) {
+    compiler::turboshaft::SwitchOp::Case* cases =
+        __ output_graph().graph_zone()
+            -> AllocateArray<compiler::turboshaft::SwitchOp::Case>(
+                             node->size());
+    int case_value_base = node->value_base();
+    for (int i = 0; i < node->size(); i++) {
+      cases[i] = {i + case_value_base, Map(node->targets()[i].block_ptr()),
+                  BranchHint::kNone};
+    }
+    Block* default_block;
+    bool emit_default_block = false;
+    if (node->has_fallthrough()) {
+      default_block = Map(state.next_block());
+    } else {
+      default_block = __ NewBlock();
+      emit_default_block = true;
+    }
+    __ Switch(Map(node->value()), base::VectorOf(cases, node->size()),
+              default_block);
+    if (emit_default_block) {
+      __ Bind(default_block);
+      __ Unreachable();
+    }
+    return maglev::ProcessResult::kContinue;
+  }
 
   maglev::ProcessResult Process(maglev::CheckedSmiUntag* node,
                                 const maglev::ProcessingState& state) {
@@ -1524,6 +1680,16 @@ class GraphBuilder {
     // addition instead.
     SetMap(node, __ Word32SignedSubDeoptOnOverflow(
                      Map(node->value_input()), 1,
+                     BuildFrameState(node->eager_deopt_info()),
+                     node->eager_deopt_info()->feedback_to_update()));
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::Int32NegateWithOverflow* node,
+                                const maglev::ProcessingState& state) {
+    // Turboshaft doesn't have a Int32NegateWithOverflow operation, but Turbofan
+    // emits mutliplications by -1 for this, so using this as well here.
+    SetMap(node, __ Word32SignedMulDeoptOnOverflow(
+                     Map(node->value_input()), -1,
                      BuildFrameState(node->eager_deopt_info()),
                      node->eager_deopt_info()->feedback_to_update()));
     return maglev::ProcessResult::kContinue;
@@ -1923,6 +2089,76 @@ class GraphBuilder {
                            Map<Object>(node->object_input()),
                            RegisterRepresentation::Tagged(), BranchHint::kNone,
                            SelectOp::Implementation::kBranch));
+    return maglev::ProcessResult::kContinue;
+  }
+
+  static constexpr int kMinClampedUint8 = 0;
+  static constexpr int kMaxClampedUint8 = 255;
+  V<Word32> Int32ToUint8Clamped(V<Word32> value) {
+    ScopedVariable<Word32, AssemblerT> result(this);
+    IF (__ Int32LessThan(value, kMinClampedUint8)) {
+      result = __ Word32Constant(kMinClampedUint8);
+    } ELSE IF (__ Int32LessThan(value, kMaxClampedUint8)) {
+      result = value;
+    } ELSE {
+      result = __ Word32Constant(kMaxClampedUint8);
+    }
+    return result;
+  }
+  V<Word32> Float64ToUint8Clamped(V<Float64> value) {
+    ScopedVariable<Word32, AssemblerT> result(this);
+    IF (__ Float64LessThan(value, kMinClampedUint8)) {
+      result = __ Word32Constant(kMinClampedUint8);
+    } ELSE IF (__ Float64LessThan(kMaxClampedUint8, value)) {
+      result = __ Word32Constant(kMaxClampedUint8);
+    } ELSE {
+      // Note that this case handles values that are in range of Clamped Uint8
+      // and NaN. The order of the IF/ELSE-IF/ELSE in this function is so that
+      // we do indeed end up here for NaN.
+      result = __ JSTruncateFloat64ToWord32(__ Float64RoundTiesEven(value));
+    }
+    return result;
+  }
+
+  maglev::ProcessResult Process(maglev::Int32ToUint8Clamped* node,
+                                const maglev::ProcessingState& state) {
+    SetMap(node, Int32ToUint8Clamped(Map(node->input())));
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::Uint32ToUint8Clamped* node,
+                                const maglev::ProcessingState& state) {
+    ScopedVariable<Word32, AssemblerT> result(this);
+    V<Word32> value = Map(node->input());
+    IF (__ Uint32LessThan(value, kMaxClampedUint8)) {
+      result = value;
+    } ELSE {
+      result = __ Word32Constant(kMaxClampedUint8);
+    }
+    SetMap(node, result);
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::Float64ToUint8Clamped* node,
+                                const maglev::ProcessingState& state) {
+    SetMap(node, Float64ToUint8Clamped(Map(node->input())));
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::CheckedNumberToUint8Clamped* node,
+                                const maglev::ProcessingState& state) {
+    ScopedVariable<Word32, AssemblerT> result(this);
+    V<Object> value = Map(node->input());
+    IF (__ IsSmi(value)) {
+      result = Int32ToUint8Clamped(__ UntagSmi(V<Smi>::Cast(value)));
+    } ELSE {
+      V<i::Map> map = __ LoadMapField(value);
+      __ DeoptimizeIfNot(
+          __ TaggedEqual(map, __ HeapConstant(factory_->heap_number_map())),
+          BuildFrameState(node->eager_deopt_info()),
+          DeoptimizeReason::kNotAHeapNumber,
+          node->eager_deopt_info()->feedback_to_update());
+      result = Float64ToUint8Clamped(
+          __ LoadField<Float64>(value, AccessBuilder::ForHeapNumberValue()));
+    }
+    SetMap(node, result);
     return maglev::ProcessResult::kContinue;
   }
 
@@ -2344,6 +2580,7 @@ class GraphBuilder {
 
   void FixLoopPhis(maglev::BasicBlock* loop) {
     DCHECK(loop->is_loop());
+    if (!loop->has_phi()) return;
     for (maglev::Phi* maglev_phi : *loop->phis()) {
       OpIndex phi_index = Map(maglev_phi);
       PendingLoopPhiOp& pending_phi =
@@ -2380,7 +2617,7 @@ class GraphBuilder {
   // Branch leads to smaller graphs, which is generally beneficial. Still, once
   // the graph builder is finished, we should evaluate whether Select or Branch
   // is the best choice here.
-  V<Object> ConvertWord32ToJSBool(V<Word32> b, bool flip = false) {
+  V<Boolean> ConvertWord32ToJSBool(V<Word32> b, bool flip = false) {
     V<Boolean> true_idx = __ HeapConstant(factory_->true_value());
     V<Boolean> false_idx = __ HeapConstant(factory_->false_value());
     if (flip) std::swap(true_idx, false_idx);
@@ -2410,7 +2647,7 @@ class GraphBuilder {
       DCHECK(throwing_node->properties().can_throw());
       const maglev::ExceptionHandlerInfo* info =
           throwing_node->exception_handler_info();
-      if (!info->HasExceptionHandler()) return;
+      if (!info->HasExceptionHandler() || info->ShouldLazyDeopt()) return;
 
       maglev::BasicBlock* block = info->catch_block.block_ptr();
       auto* liveness = block->state()->frame_state().liveness();
@@ -2488,9 +2725,10 @@ class GraphBuilder {
     return native_context_;
   }
 
+  PipelineData* data_;
   Zone* temp_zone_;
-  LocalIsolate* isolate_ = PipelineData::Get().isolate()->AsLocalIsolate();
-  JSHeapBroker* broker_ = PipelineData::Get().broker();
+  LocalIsolate* isolate_ = data_->isolate()->AsLocalIsolate();
+  JSHeapBroker* broker_ = data_->broker();
   LocalFactory* factory_ = isolate_->factory();
   AssemblerT assembler_;
   maglev::MaglevCompilationUnit* maglev_compilation_unit_;
@@ -2557,25 +2795,24 @@ void PrintMaglevGraph(PipelineData& data,
 }
 }  // namespace
 
-void MaglevGraphBuildingPhase::Run(Zone* temp_zone) {
-  PipelineData& data = PipelineData::Get();
-  JSHeapBroker* broker = data.broker();
+void MaglevGraphBuildingPhase::Run(PipelineData* data, Zone* temp_zone) {
+  JSHeapBroker* broker = data->broker();
   UnparkedScopeIfNeeded unparked_scope(broker);
 
   auto compilation_info = maglev::MaglevCompilationInfo::New(
-      data.isolate(), broker, data.info()->closure(),
-      data.info()->osr_offset());
+      data->isolate(), broker, data->info()->closure(),
+      data->info()->osr_offset());
 
-  if (V8_UNLIKELY(data.info()->trace_turbo_graph())) {
-    PrintBytecode(data, compilation_info.get());
+  if (V8_UNLIKELY(data->info()->trace_turbo_graph())) {
+    PrintBytecode(*data, compilation_info.get());
   }
 
   LocalIsolate* local_isolate = broker->local_isolate()
                                     ? broker->local_isolate()
                                     : broker->isolate()->AsLocalIsolate();
   maglev::Graph* maglev_graph =
-      maglev::Graph::New(temp_zone, data.info()->is_osr());
-  if (V8_UNLIKELY(data.info()->trace_turbo_graph())) {
+      maglev::Graph::New(temp_zone, data->info()->is_osr());
+  if (V8_UNLIKELY(data->info()->trace_turbo_graph())) {
     compilation_info->set_graph_labeller(new maglev::MaglevGraphLabeller());
   }
   maglev::MaglevGraphBuilder maglev_graph_builder(
@@ -2589,12 +2826,13 @@ void MaglevGraphBuildingPhase::Run(Zone* temp_zone) {
       representation_selector(&maglev_graph_builder);
   representation_selector.ProcessGraph(maglev_graph);
 
-  if (V8_UNLIKELY(data.info()->trace_turbo_graph())) {
-    PrintMaglevGraph(data, compilation_info.get(), maglev_graph);
+  if (V8_UNLIKELY(data->info()->trace_turbo_graph())) {
+    PrintMaglevGraph(*data, compilation_info.get(), maglev_graph);
   }
 
   maglev::GraphProcessor<GraphBuilder, true> builder(
-      data.graph(), temp_zone, compilation_info->toplevel_compilation_unit());
+      data, data->graph(), temp_zone,
+      compilation_info->toplevel_compilation_unit());
   builder.ProcessGraph(maglev_graph);
 }
 

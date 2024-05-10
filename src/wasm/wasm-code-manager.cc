@@ -1344,8 +1344,9 @@ bool NativeModule::should_update_code_table(WasmCode* new_code,
   // In kNoDebugging:
   // Install if the tier is higher than before or we replace debugging code with
   // non-debugging code.
+  // Also allow installing a lower tier if deopt support is enabled
   if (prior_code && !prior_code->for_debugging() &&
-      prior_code->tier() > new_code->tier()) {
+      prior_code->tier() > new_code->tier() && !v8_flags.wasm_deopt) {
     return false;
   }
   return true;
@@ -2221,6 +2222,7 @@ std::shared_ptr<NativeModule> WasmCodeManager::NewNativeModule(
     size_t code_size_estimate, std::shared_ptr<const WasmModule> module) {
   if (total_committed_code_space_.load() >
       critical_committed_code_space_.load()) {
+    GetWasmEngine()->FlushCode();
     (reinterpret_cast<v8::Isolate*>(isolate))
         ->MemoryPressureNotification(MemoryPressureLevel::kCritical);
     size_t committed = total_committed_code_space_.load();
@@ -2443,6 +2445,19 @@ void NativeModule::RemoveCompiledCode(RemoveFilter filter) {
       filter == RemoveFilter::kRemoveTurbofanCode) {
     compilation_state_->AllowAnotherTopTierJobForAllFunctions();
   }
+}
+
+size_t NativeModule::SumLiftoffCodeSize() {
+  const uint32_t num_functions = module_->num_declared_functions;
+  size_t codesize_liftoff = 0;
+  for (uint32_t i = 0; i < num_functions; i++) {
+    WasmCode* code = code_table_[i];
+    if (code && code->is_liftoff()) {
+      codesize_liftoff +=
+          code->instructions_size() + code->EstimateCurrentMemoryConsumption();
+    }
+  }
+  return codesize_liftoff;
 }
 
 void NativeModule::FreeCode(base::Vector<WasmCode* const> codes) {

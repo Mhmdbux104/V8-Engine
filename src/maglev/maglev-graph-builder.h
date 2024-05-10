@@ -220,6 +220,21 @@ class MaglevGraphBuilder {
     EndPrologue();
     in_prologue_ = false;
 
+    compiler::ScopeInfoRef scope_info =
+        compilation_unit_->shared_function_info().scope_info(broker());
+    if (scope_info.HasOuterScopeInfo()) {
+      scope_info = scope_info.OuterScopeInfo(broker());
+      while (!scope_info.HasContext() && scope_info.HasOuterScopeInfo()) {
+        scope_info = scope_info.OuterScopeInfo(broker());
+      }
+      if (scope_info.HasContext()) {
+        graph()->record_scope_info(GetContext(), scope_info);
+      }
+    }
+    if (compilation_unit_->is_osr()) {
+      OsrAnalyzePrequel();
+    }
+
     BuildBody();
   }
 
@@ -247,10 +262,6 @@ class MaglevGraphBuilder {
       UpdateSourceAndBytecodePosition(source_position_iterator_.code_offset());
     }
 
-    if (compilation_unit_->is_osr()) {
-      OsrAnalyzePrequel();
-    }
-
     for (iterator_.SetOffset(entrypoint_); !iterator_.done();
          iterator_.Advance()) {
       local_isolate_->heap()->Safepoint();
@@ -262,7 +273,7 @@ class MaglevGraphBuilder {
     }
   }
 
-  SmiConstant* GetSmiConstant(int constant) {
+  SmiConstant* GetSmiConstant(int constant) const {
     DCHECK(Smi::IsValid(constant));
     auto it = graph_->smi().find(constant);
     if (it == graph_->smi().end()) {
@@ -421,6 +432,11 @@ class MaglevGraphBuilder {
   bool CheckStaticType(ValueNode* node, NodeType type, NodeType* old = nullptr);
   bool CheckType(ValueNode* node, NodeType type, NodeType* old = nullptr);
   bool EnsureType(ValueNode* node, NodeType type, NodeType* old = nullptr);
+  NodeType GetType(ValueNode* node);
+
+  // Returns true if we statically know that {lhs} and {rhs} have different
+  // types.
+  bool HaveDifferentTypes(ValueNode* lhs, ValueNode* rhs);
 
   template <typename Function>
   bool EnsureType(ValueNode* node, NodeType type, Function ensure_new_type);
@@ -669,11 +685,12 @@ class MaglevGraphBuilder {
                   << "==" << std::endl;
       }
 
-      if (merge_state->is_exception_handler()) {
+      if (V8_UNLIKELY(merge_state->is_exception_handler())) {
         DCHECK_EQ(predecessors_[offset], 0);
         // If we have no reference to this block, then the exception handler is
         // dead.
-        if (!jump_targets_[offset].has_ref()) {
+        if (!jump_targets_[offset].has_ref() ||
+            !merge_state->exception_handler_was_used()) {
           MarkBytecodeDead();
           return;
         }
@@ -902,7 +919,7 @@ class MaglevGraphBuilder {
   }
 
   template <typename NodeT, typename... Args>
-  NodeT* CreateNewConstantNode(Args&&... args) {
+  NodeT* CreateNewConstantNode(Args&&... args) const {
     static_assert(IsConstantNode(Node::opcode_of<NodeT>));
     NodeT* node = NodeBase::New<NodeT>(zone(), std::forward<Args>(args)...);
     static_assert(!NodeT::kProperties.can_eager_deopt());
@@ -970,18 +987,38 @@ class MaglevGraphBuilder {
     if constexpr (NodeT::kProperties.can_throw()) {
       CatchBlockDetails catch_block = GetCurrentTryCatchBlock();
       if (catch_block.ref) {
+        if (!catch_block.state->exception_handler_was_used()) {
+          // Attach an empty live exception handler to mark that there's a
+          // matching catch but we'll lazy deopt if we ever throw.
+          new (node->exception_handler_info()) ExceptionHandlerInfo(
+              catch_block.ref, ExceptionHandlerInfo::kLazyDeopt);
+          DCHECK(node->exception_handler_info()->HasExceptionHandler());
+          DCHECK(node->exception_handler_info()->ShouldLazyDeopt());
+          return;
+        }
+        const MaglevGraphBuilder* builder = this;
+        int depth = 0;
+        if (catch_block_stack_.size() == 0) {
+          for (; depth < parent_catch_deopt_frame_distance_; depth++) {
+            builder = builder->parent();
+          }
+        }
         new (node->exception_handler_info())
-            ExceptionHandlerInfo(catch_block.ref);
+            ExceptionHandlerInfo(catch_block.ref, depth);
+        DCHECK(node->exception_handler_info()->HasExceptionHandler());
+        DCHECK(!node->exception_handler_info()->ShouldLazyDeopt());
 
         // Merge the current state into the handler state.
         DCHECK_NOT_NULL(catch_block.state);
-        catch_block.state->MergeThrow(this, catch_block.unit,
-                                      current_interpreter_frame_);
+        catch_block.state->MergeThrow(
+            builder, catch_block.unit,
+            *current_interpreter_frame_.known_node_aspects());
       } else {
         // Patch no exception handler marker.
         // TODO(victorgomes): Avoid allocating exception handler data in this
         // case.
         new (node->exception_handler_info()) ExceptionHandlerInfo();
+        DCHECK(!node->exception_handler_info()->HasExceptionHandler());
       }
     }
   }
@@ -1002,6 +1039,8 @@ class MaglevGraphBuilder {
     return parent_catch_;
   }
 
+  bool ContextMayAlias(ValueNode* context,
+                       compiler::OptionalScopeInfoRef scope_info);
   enum ContextSlotMutability { kImmutable, kMutable };
   bool TrySpecializeLoadContextSlotToFunctionContext(
       ValueNode** context, size_t* depth, int slot_index,
@@ -1574,6 +1613,8 @@ class MaglevGraphBuilder {
       // clear those.
       known_node_aspects().loaded_properties.clear();
       known_node_aspects().loaded_context_slots.clear();
+      known_node_aspects().may_have_aliasing_contexts =
+          KnownNodeAspects::ContextSlotLoadsAlias::None;
     }
 
     // All user-observable side effects need to clear state that is cached on
@@ -1731,6 +1772,7 @@ class MaglevGraphBuilder {
   V(StringFromCharCode)            \
   V(StringPrototypeCharCodeAt)     \
   V(StringPrototypeCodePointAt)    \
+  V(StringPrototypeIterator)       \
   V(StringPrototypeLocaleCompare)  \
   IEEE_754_UNARY_LIST(V)
 
@@ -1832,6 +1874,9 @@ class MaglevGraphBuilder {
       compiler::MapRef map, ValueNode* length, CapturedValue elements,
       const compiler::SlackTrackingPrediction& slack_tracking_prediction,
       AllocationType allocation_type);
+
+  ReduceResult TryBuildAndAllocateJSGeneratorObject(ValueNode* closure,
+                                                    ValueNode* receiver);
 
   ValueNode* BuildGenericConstruct(
       ValueNode* target, ValueNode* new_target, ValueNode* context,
@@ -2146,6 +2191,9 @@ class MaglevGraphBuilder {
   bool HasValidInitialMap(compiler::JSFunctionRef new_target,
                           compiler::JSFunctionRef constructor);
 
+  ValueNode* BuildTaggedEqual(ValueNode* lhs, ValueNode* rhs);
+  ValueNode* BuildTaggedEqual(ValueNode* lhs, RootIndex rhs_index);
+
   BasicBlock* BuildBranchIfReferenceEqual(ValueNode* lhs, ValueNode* rhs,
                                           BasicBlockRef* true_target,
                                           BasicBlockRef* false_target);
@@ -2153,6 +2201,7 @@ class MaglevGraphBuilder {
   enum JumpType { kJumpIfTrue, kJumpIfFalse };
   enum class BranchSpecializationMode { kDefault, kAlwaysBoolean };
   JumpType NegateJumpType(JumpType jump_type);
+  void MarkBranchDeadAndJumpIfNeeded(bool is_jump_taken);
   void BuildBranchIfRootConstant(
       ValueNode* node, JumpType jump_type, RootIndex root_index,
       BranchSpecializationMode mode = BranchSpecializationMode::kDefault);
@@ -2318,6 +2367,7 @@ class MaglevGraphBuilder {
   MaglevGraphBuilder* const parent_;
   DeoptFrame* parent_deopt_frame_ = nullptr;
   CatchBlockDetails parent_catch_;
+  int parent_catch_deopt_frame_distance_ = 0;
   // Cache the heap broker since we access it a bunch.
   compiler::JSHeapBroker* broker_ = compilation_unit_->broker();
 

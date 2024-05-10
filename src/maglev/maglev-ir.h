@@ -33,7 +33,7 @@
 #include "src/compiler/turboshaft/snapshot-table.h"
 #include "src/compiler/turboshaft/utils.h"
 #include "src/deoptimizer/deoptimize-reason.h"
-#include "src/interpreter/bytecode-flags.h"
+#include "src/interpreter/bytecode-flags-and-tokens.h"
 #include "src/interpreter/bytecode-register.h"
 #include "src/maglev/maglev-compilation-unit.h"
 #include "src/objects/arguments.h"
@@ -902,6 +902,14 @@ class CapturedObject {
   static CapturedObject CreateRegExpLiteral(
       Zone* zone, compiler::JSHeapBroker* broker, compiler::MapRef map,
       compiler::RegExpBoilerplateDescriptionRef literal);
+  static CapturedObject CreateJSGeneratorObject(
+      Zone* zone, compiler::MapRef map, int instance_size, ValueNode* context,
+      ValueNode* closure, ValueNode* receiver, CapturedObject register_file);
+  static CapturedObject CreateJSIteratorResult(Zone* zone, compiler::MapRef map,
+                                               ValueNode* value,
+                                               ValueNode* done);
+  static CapturedObject CreateJSStringIterator(Zone* zone, compiler::MapRef map,
+                                               ValueNode* string);
 
   bool IsArgumentsObject() const {
     return base::IsInRange(tag_, kStrictArgumentsObject, kRestParameter);
@@ -1766,20 +1774,24 @@ class LazyDeoptInfo : public DeoptInfo {
 
 class ExceptionHandlerInfo {
  public:
-  const int kNoExceptionHandlerPCOffsetMarker = 0xdeadbeef;
+  static const int kNoExceptionHandlerPCOffsetMarker = 0xdeadbeef;
+  static const int kLazyDeopt = -1;
 
   ExceptionHandlerInfo()
-      : catch_block(), pc_offset(kNoExceptionHandlerPCOffsetMarker) {}
+      : catch_block(), depth(0), pc_offset(kNoExceptionHandlerPCOffsetMarker) {}
 
-  explicit ExceptionHandlerInfo(BasicBlockRef* catch_block_ref)
-      : catch_block(catch_block_ref), pc_offset(-1) {}
+  ExceptionHandlerInfo(BasicBlockRef* catch_block_ref, int depth)
+      : catch_block(catch_block_ref), depth(depth), pc_offset(-1) {}
 
   bool HasExceptionHandler() const {
     return pc_offset != kNoExceptionHandlerPCOffsetMarker;
   }
 
+  bool ShouldLazyDeopt() const { return depth == kLazyDeopt; }
+
   BasicBlockRef catch_block;
   Label trampoline_entry;
+  int depth;
   int pc_offset;
 };
 
@@ -4357,6 +4369,8 @@ class TestTypeOf : public FixedInputValueNodeT<1, TestTypeOf> {
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
   auto options() const { return std::tuple{literal_}; }
+
+  interpreter::TestTypeOfFlags::LiteralFlag literal() const { return literal_; }
 
  private:
   interpreter::TestTypeOfFlags::LiteralFlag literal_;
@@ -8636,7 +8650,8 @@ class ConvertReceiver : public FixedInputValueNodeT<1, ConvertReceiver> {
   Input& receiver_input() { return input(0); }
 
   // The implementation currently calls runtime.
-  static constexpr OpProperties kProperties = OpProperties::Call();
+  static constexpr OpProperties kProperties =
+      OpProperties::Call() | OpProperties::NotIdempotent();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 

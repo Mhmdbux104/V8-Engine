@@ -1048,13 +1048,14 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     if (ReverseBytesSupported(value_size_in_bytes)) {
       switch (value_size_in_bytes) {
         case 4:
-          result = __ Word32ReverseBytes(value);
+          result = __ Word32ReverseBytes(V<Word32>::Cast(value));
           break;
         case 8:
-          result = __ Word64ReverseBytes(value);
+          result = __ Word64ReverseBytes(V<Word64>::Cast(value));
           break;
         case 16:
-          result = __ Simd128ReverseBytes(value);
+          result = __ Simd128ReverseBytes(
+              V<compiler::turboshaft::Simd128>::Cast(value));
           break;
         default:
           UNREACHABLE();
@@ -1332,7 +1333,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       }
     }
 
-    OpIndex load = __ Simd128LoadTransform(
+    V<compiler::turboshaft::Simd128> load = __ Simd128LoadTransform(
         __ WordPtrAdd(MemStart(imm.mem_index), imm.offset), final_index,
         load_kind, transform_kind, 0);
 
@@ -1935,9 +1936,24 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         env_->fast_api_targets[func_index].load(std::memory_order_relaxed),
         ExternalReference::FAST_C_CALL));
 
+    V<Context> native_context = instance_cache_.native_context();
+
+    __ Store(__ LoadRootRegister(),
+             __ BitcastHeapObjectToWordPtr(native_context),
+             StoreOp::Kind::RawAligned(), MemoryRepresentation::UintPtr(),
+             compiler::kNoWriteBarrier, Isolate::context_offset());
     BuildModifyThreadInWasmFlag(__ graph_zone(), false);
     OpIndex ret_val = __ Call(target_address, OpIndex::Invalid(),
                               base::VectorOf(inputs), ts_call_descriptor);
+
+#if DEBUG
+    // Reset the context again after the call, to make sure nobody is using the
+    // leftover context in the isolate.
+    __ Store(__ LoadRootRegister(),
+             __ WordPtrConstant(Context::kInvalidContext),
+             StoreOp::Kind::RawAligned(), MemoryRepresentation::UintPtr(),
+             compiler::kNoWriteBarrier, Isolate::context_offset());
+#endif
 
     V<Object> exception = __ Load(
         __ LoadRootRegister(), LoadOp::Kind::RawAligned(),
@@ -2418,6 +2434,11 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   void CallIndirect(FullDecoder* decoder, const Value& index,
                     const CallIndirectImmediate& imm, const Value args[],
                     Value returns[]) {
+    if (v8_flags.experimental_wasm_inlining_call_indirect) {
+      feedback_slot_++;
+      // TODO(dlehmann): Actually inline the callee(s). See `CallRef`.
+    }
+
     auto [target, ref] = BuildIndirectCallTargetAndRef(decoder, index.op, imm);
     BuildWasmCall(decoder, imm.sig, target, ref, args, returns);
   }
@@ -2425,6 +2446,12 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   void ReturnCallIndirect(FullDecoder* decoder, const Value& index,
                           const CallIndirectImmediate& imm,
                           const Value args[]) {
+    if (v8_flags.experimental_wasm_inlining_call_indirect) {
+      feedback_slot_++;
+      // TODO(dlehmann): Actually inline the callee(s). See `ReturnCallRef`.
+      // Do that after `CallIndirect` works.
+    }
+
     auto [target, ref] = BuildIndirectCallTargetAndRef(decoder, index.op, imm);
     BuildWasmMaybeReturnCall(decoder, imm.sig, target, ref, args);
   }
@@ -2449,8 +2476,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           inlining_decisions_->function_calls()[feedback_slot_];
       std::vector<base::SmallVector<OpIndex, 2>> case_returns(return_count);
       base::SmallVector<TSBlock*, 5> case_blocks;
-      const bool use_deopt = v8_flags.wasm_deopt;
-      size_t case_count = feedback_cases.size() + (use_deopt ? 0 : 1);
+      bool use_deopt_slowpath = v8_flags.wasm_deopt;
+      size_t case_count = feedback_cases.size() + 1;
       for (size_t i = 0; i < case_count; i++) {
         case_blocks.push_back(__ NewBlock());
       }
@@ -2468,6 +2495,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         __ Bind(case_blocks[i]);
         InliningTree* tree = feedback_cases[i];
         if (!tree || !tree->is_inlined()) {
+          use_deopt_slowpath = false;
           __ Goto(case_blocks[i + 1]);
           continue;
         }
@@ -2477,11 +2505,18 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         bool shared = decoder->module_->types[sig_index].is_shared;
         V<Object> inlined_func_ref = __ LoadFixedArrayElement(
             shared ? shared_func_refs : maybe_shared_func_refs, inlined_index);
-        bool is_last_case = (i == case_count - 1);
-        if (use_deopt && is_last_case) {
+        bool is_last_call_target_block = i == case_count - 2;
+        if (use_deopt_slowpath && is_last_call_target_block) {
+          // Do not use the deopt slowpath if we decided to not inline (at
+          // least) one call target. Otherwise, this could lead to a deopt loop.
+          // TODO(42204618): In case of only one known target it might make
+          // sense to still emit a `DeoptIfNot` and have a direct call for the
+          // non-inlined known call target. Evaluate the performance
+          // characteristics of this.
           DeoptIfNot(decoder, __ TaggedEqual(func_ref.op, inlined_func_ref),
                      sig, func_ref, args);
         } else {
+          bool is_last_case = (i == case_count - 1);
           TSBlock* inline_block = __ NewBlock();
           BranchHint hint =
               is_last_case ? BranchHint::kTrue : BranchHint::kNone;
@@ -2516,7 +2551,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         }
       }
 
-      if (!use_deopt) {
+      if (!use_deopt_slowpath) {
         TSBlock* no_inline_block = case_blocks[case_count - 1];
         __ Bind(no_inline_block);
         instance_cache_.RestoreFromSnapshot(saved_cache);
@@ -2634,7 +2669,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 #define HANDLE_BINARY_OPCODE(kind)                                            \
   case kExpr##kind:                                                           \
     result->op =                                                              \
-        __ Simd128Binop(args[0].op, args[1].op,                               \
+        __ Simd128Binop(V<compiler::turboshaft::Simd128>::Cast(args[0].op),   \
+                        V<compiler::turboshaft::Simd128>::Cast(args[1].op),   \
                         compiler::turboshaft::Simd128BinopOp::Kind::k##kind); \
     break;
       FOREACH_SIMD_128_BINARY_OPCODE(HANDLE_BINARY_OPCODE)
@@ -2643,7 +2679,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 #define HANDLE_INVERSE_COMPARISON(wasm_kind, ts_kind)            \
   case kExpr##wasm_kind:                                         \
     result->op = __ Simd128Binop(                                \
-        args[1].op, args[0].op,                                  \
+        V<compiler::turboshaft::Simd128>::Cast(args[1].op),      \
+        V<compiler::turboshaft::Simd128>::Cast(args[0].op),      \
         compiler::turboshaft::Simd128BinopOp::Kind::k##ts_kind); \
     break;
 
@@ -2672,25 +2709,27 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
 #undef HANDLE_INVERSE_COMPARISON
 
-#define HANDLE_UNARY_NON_OPTIONAL_OPCODE(kind)                            \
-  case kExpr##kind:                                                       \
-    result->op = __ Simd128Unary(                                         \
-        args[0].op, compiler::turboshaft::Simd128UnaryOp::Kind::k##kind); \
+#define HANDLE_UNARY_NON_OPTIONAL_OPCODE(kind)                                \
+  case kExpr##kind:                                                           \
+    result->op =                                                              \
+        __ Simd128Unary(V<compiler::turboshaft::Simd128>::Cast(args[0].op),   \
+                        compiler::turboshaft::Simd128UnaryOp::Kind::k##kind); \
     break;
       FOREACH_SIMD_128_UNARY_NON_OPTIONAL_OPCODE(
           HANDLE_UNARY_NON_OPTIONAL_OPCODE)
 #undef HANDLE_UNARY_NON_OPTIONAL_OPCODE
 
-#define HANDLE_UNARY_OPTIONAL_OPCODE(kind, feature, external_ref)           \
-  case kExpr##kind:                                                         \
-    if (SupportedOperations::feature()) {                                   \
-      result->op = __ Simd128Unary(                                         \
-          args[0].op, compiler::turboshaft::Simd128UnaryOp::Kind::k##kind); \
-    } else {                                                                \
-      result->op = CallCStackSlotToStackSlot(                               \
-          args[0].op, ExternalReference::external_ref(),                    \
-          MemoryRepresentation::Simd128());                                 \
-    }                                                                       \
+#define HANDLE_UNARY_OPTIONAL_OPCODE(kind, feature, external_ref) \
+  case kExpr##kind:                                               \
+    if (SupportedOperations::feature()) {                         \
+      result->op = __ Simd128Unary(                               \
+          V<compiler::turboshaft::Simd128>::Cast(args[0].op),     \
+          compiler::turboshaft::Simd128UnaryOp::Kind::k##kind);   \
+    } else {                                                      \
+      result->op = CallCStackSlotToStackSlot(                     \
+          args[0].op, ExternalReference::external_ref(),          \
+          MemoryRepresentation::Simd128());                       \
+    }                                                             \
     break;
       HANDLE_UNARY_OPTIONAL_OPCODE(F32x4Ceil, float32_round_up, wasm_f32x4_ceil)
       HANDLE_UNARY_OPTIONAL_OPCODE(F32x4Floor, float32_round_down,
@@ -2711,24 +2750,27 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 #define HANDLE_SHIFT_OPCODE(kind)                                             \
   case kExpr##kind:                                                           \
     result->op =                                                              \
-        __ Simd128Shift(args[0].op, args[1].op,                               \
+        __ Simd128Shift(V<compiler::turboshaft::Simd128>::Cast(args[0].op),   \
+                        V<Word32>::Cast(args[1].op),                          \
                         compiler::turboshaft::Simd128ShiftOp::Kind::k##kind); \
     break;
       FOREACH_SIMD_128_SHIFT_OPCODE(HANDLE_SHIFT_OPCODE)
 #undef HANDLE_SHIFT_OPCODE
 
-#define HANDLE_TEST_OPCODE(kind)                                         \
-  case kExpr##kind:                                                      \
-    result->op = __ Simd128Test(                                         \
-        args[0].op, compiler::turboshaft::Simd128TestOp::Kind::k##kind); \
+#define HANDLE_TEST_OPCODE(kind)                                            \
+  case kExpr##kind:                                                         \
+    result->op =                                                            \
+        __ Simd128Test(V<compiler::turboshaft::Simd128>::Cast(args[0].op),  \
+                       compiler::turboshaft::Simd128TestOp::Kind::k##kind); \
     break;
       FOREACH_SIMD_128_TEST_OPCODE(HANDLE_TEST_OPCODE)
 #undef HANDLE_TEST_OPCODE
 
-#define HANDLE_SPLAT_OPCODE(kind)                                         \
-  case kExpr##kind##Splat:                                                \
-    result->op = __ Simd128Splat(                                         \
-        args[0].op, compiler::turboshaft::Simd128SplatOp::Kind::k##kind); \
+#define HANDLE_SPLAT_OPCODE(kind)                                             \
+  case kExpr##kind##Splat:                                                    \
+    result->op =                                                              \
+        __ Simd128Splat(V<Any>::Cast(args[0].op),                             \
+                        compiler::turboshaft::Simd128SplatOp::Kind::k##kind); \
     break;
       FOREACH_SIMD_128_SPLAT_OPCODE(HANDLE_SPLAT_OPCODE)
 #undef HANDLE_SPLAT_OPCODE
@@ -2737,7 +2779,9 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 #define HANDLE_TERNARY_MASK_OPCODE(kind)                        \
   case kExpr##kind:                                             \
     result->op = __ Simd128Ternary(                             \
-        args[2].op, args[0].op, args[1].op,                     \
+        V<compiler::turboshaft::Simd128>::Cast(args[2].op),     \
+        V<compiler::turboshaft::Simd128>::Cast(args[0].op),     \
+        V<compiler::turboshaft::Simd128>::Cast(args[1].op),     \
         compiler::turboshaft::Simd128TernaryOp::Kind::k##kind); \
     break;
       FOREACH_SIMD_128_TERNARY_MASK_OPCODE(HANDLE_TERNARY_MASK_OPCODE)
@@ -2746,7 +2790,9 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 #define HANDLE_TERNARY_OTHER_OPCODE(kind)                       \
   case kExpr##kind:                                             \
     result->op = __ Simd128Ternary(                             \
-        args[0].op, args[1].op, args[2].op,                     \
+        V<compiler::turboshaft::Simd128>::Cast(args[0].op),     \
+        V<compiler::turboshaft::Simd128>::Cast(args[1].op),     \
+        V<compiler::turboshaft::Simd128>::Cast(args[2].op),     \
         compiler::turboshaft::Simd128TernaryOp::Kind::k##kind); \
     break;
       FOREACH_SIMD_128_TERNARY_OTHER_OPCODE(HANDLE_TERNARY_OTHER_OPCODE)
@@ -2762,67 +2808,69 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                   base::Vector<const Value> inputs, Value* result) {
     using compiler::turboshaft::Simd128ExtractLaneOp;
     using compiler::turboshaft::Simd128ReplaceLaneOp;
+    using Simd128 = compiler::turboshaft::Simd128;
+    V<Simd128> input_val = V<Simd128>::Cast(inputs[0].op);
     switch (opcode) {
       case kExprI8x16ExtractLaneS:
         result->op = __ Simd128ExtractLane(
-            inputs[0].op, Simd128ExtractLaneOp::Kind::kI8x16S, imm.lane);
+            input_val, Simd128ExtractLaneOp::Kind::kI8x16S, imm.lane);
         break;
       case kExprI8x16ExtractLaneU:
         result->op = __ Simd128ExtractLane(
-            inputs[0].op, Simd128ExtractLaneOp::Kind::kI8x16U, imm.lane);
+            input_val, Simd128ExtractLaneOp::Kind::kI8x16U, imm.lane);
         break;
       case kExprI16x8ExtractLaneS:
         result->op = __ Simd128ExtractLane(
-            inputs[0].op, Simd128ExtractLaneOp::Kind::kI16x8S, imm.lane);
+            input_val, Simd128ExtractLaneOp::Kind::kI16x8S, imm.lane);
         break;
       case kExprI16x8ExtractLaneU:
         result->op = __ Simd128ExtractLane(
-            inputs[0].op, Simd128ExtractLaneOp::Kind::kI16x8U, imm.lane);
+            input_val, Simd128ExtractLaneOp::Kind::kI16x8U, imm.lane);
         break;
       case kExprI32x4ExtractLane:
         result->op = __ Simd128ExtractLane(
-            inputs[0].op, Simd128ExtractLaneOp::Kind::kI32x4, imm.lane);
+            input_val, Simd128ExtractLaneOp::Kind::kI32x4, imm.lane);
         break;
       case kExprI64x2ExtractLane:
         result->op = __ Simd128ExtractLane(
-            inputs[0].op, Simd128ExtractLaneOp::Kind::kI64x2, imm.lane);
+            input_val, Simd128ExtractLaneOp::Kind::kI64x2, imm.lane);
         break;
       case kExprF32x4ExtractLane:
         result->op = __ Simd128ExtractLane(
-            inputs[0].op, Simd128ExtractLaneOp::Kind::kF32x4, imm.lane);
+            input_val, Simd128ExtractLaneOp::Kind::kF32x4, imm.lane);
         break;
       case kExprF64x2ExtractLane:
         result->op = __ Simd128ExtractLane(
-            inputs[0].op, Simd128ExtractLaneOp::Kind::kF64x2, imm.lane);
+            input_val, Simd128ExtractLaneOp::Kind::kF64x2, imm.lane);
         break;
       case kExprI8x16ReplaceLane:
         result->op =
-            __ Simd128ReplaceLane(inputs[0].op, inputs[1].op,
+            __ Simd128ReplaceLane(input_val, V<Any>::Cast(inputs[1].op),
                                   Simd128ReplaceLaneOp::Kind::kI8x16, imm.lane);
         break;
       case kExprI16x8ReplaceLane:
         result->op =
-            __ Simd128ReplaceLane(inputs[0].op, inputs[1].op,
+            __ Simd128ReplaceLane(input_val, V<Simd128>::Cast(inputs[1].op),
                                   Simd128ReplaceLaneOp::Kind::kI16x8, imm.lane);
         break;
       case kExprI32x4ReplaceLane:
         result->op =
-            __ Simd128ReplaceLane(inputs[0].op, inputs[1].op,
+            __ Simd128ReplaceLane(input_val, V<Any>::Cast(inputs[1].op),
                                   Simd128ReplaceLaneOp::Kind::kI32x4, imm.lane);
         break;
       case kExprI64x2ReplaceLane:
         result->op =
-            __ Simd128ReplaceLane(inputs[0].op, inputs[1].op,
+            __ Simd128ReplaceLane(input_val, V<Any>::Cast(inputs[1].op),
                                   Simd128ReplaceLaneOp::Kind::kI64x2, imm.lane);
         break;
       case kExprF32x4ReplaceLane:
         result->op =
-            __ Simd128ReplaceLane(inputs[0].op, inputs[1].op,
+            __ Simd128ReplaceLane(input_val, V<Any>::Cast(inputs[1].op),
                                   Simd128ReplaceLaneOp::Kind::kF32x4, imm.lane);
         break;
       case kExprF64x2ReplaceLane:
         result->op =
-            __ Simd128ReplaceLane(inputs[0].op, inputs[1].op,
+            __ Simd128ReplaceLane(input_val, V<Any>::Cast(inputs[1].op),
                                   Simd128ReplaceLaneOp::Kind::kF64x2, imm.lane);
         break;
       default:
@@ -2833,7 +2881,9 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   void Simd8x16ShuffleOp(FullDecoder* decoder, const Simd128Immediate& imm,
                          const Value& input0, const Value& input1,
                          Value* result) {
-    result->op = __ Simd128Shuffle(input0.op, input1.op, imm.value);
+    result->op = __ Simd128Shuffle(
+        V<compiler::turboshaft::Simd128>::Cast(input0.op),
+        V<compiler::turboshaft::Simd128>::Cast(input1.op), imm.value);
   }
 
   void Try(FullDecoder* decoder, Control* block) {
@@ -2890,22 +2940,24 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           index++;
           break;
         case kS128: {
+          using Simd128 = compiler::turboshaft::Simd128;
+          V<Simd128> value_s128 = V<Simd128>::Cast(value);
           using Kind = compiler::turboshaft::Simd128ExtractLaneOp::Kind;
-          BuildEncodeException32BitValue(
-              values_array, index,
-              __ Simd128ExtractLane(value, Kind::kI32x4, 0));
+          BuildEncodeException32BitValue(values_array, index,
+                                         V<Word32>::Cast(__ Simd128ExtractLane(
+                                             value_s128, Kind::kI32x4, 0)));
           index += 2;
-          BuildEncodeException32BitValue(
-              values_array, index,
-              __ Simd128ExtractLane(value, Kind::kI32x4, 1));
+          BuildEncodeException32BitValue(values_array, index,
+                                         V<Word32>::Cast(__ Simd128ExtractLane(
+                                             value_s128, Kind::kI32x4, 1)));
           index += 2;
-          BuildEncodeException32BitValue(
-              values_array, index,
-              __ Simd128ExtractLane(value, Kind::kI32x4, 2));
+          BuildEncodeException32BitValue(values_array, index,
+                                         V<Word32>::Cast(__ Simd128ExtractLane(
+                                             value_s128, Kind::kI32x4, 2)));
           index += 2;
-          BuildEncodeException32BitValue(
-              values_array, index,
-              __ Simd128ExtractLane(value, Kind::kI32x4, 3));
+          BuildEncodeException32BitValue(values_array, index,
+                                         V<Word32>::Cast(__ Simd128ExtractLane(
+                                             value_s128, Kind::kI32x4, 3)));
           index += 2;
           break;
         }
@@ -3521,9 +3573,13 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       GOTO(resolved, entry);
 
       BIND(call_runtime);
-      GOTO(resolved, CallBuiltinThroughJumptable<
-                         BuiltinCallDescriptor::WasmFunctionTableGet>(
-                         decoder, {__ IntPtrConstant(imm.index), index.op}));
+      bool extract_shared_data =
+          !shared_ && decoder->module_->tables[imm.index].shared;
+      GOTO(resolved,
+           CallBuiltinThroughJumptable<
+               BuiltinCallDescriptor::WasmFunctionTableGet>(
+               decoder, {__ IntPtrConstant(imm.index), index.op,
+                         __ Word32Constant(extract_shared_data ? 1 : 0)}));
 
       BIND(resolved, resolved_entry);
       result->op = resolved_entry;
@@ -3536,21 +3592,20 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   void TableSet(FullDecoder* decoder, const Value& index, const Value& value,
                 const IndexImmediate& imm) {
     const WasmTable* table = &decoder->module_->tables[imm.index];
+    bool extract_shared_data = !shared_ && table->shared;
 
     if (IsSubtypeOf(table->type, kWasmFuncRef, decoder->module_) ||
         IsSubtypeOf(table->type, ValueType::RefNull(HeapType::kFuncShared),
                     decoder->module_)) {
-      if (!shared_ && table->shared) {
-        CallBuiltinThroughJumptable<
-            BuiltinCallDescriptor::WasmSharedTableSetFuncRefFromUnshared>(
-            decoder, {__ IntPtrConstant(imm.index), index.op, value.op});
-      } else {
-        CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmTableSetFuncRef>(
-            decoder, {__ IntPtrConstant(imm.index), index.op, value.op});
-      }
+      CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmTableSetFuncRef>(
+          decoder,
+          {__ IntPtrConstant(imm.index),
+           __ Word32Constant(extract_shared_data ? 1 : 0), index.op, value.op});
     } else {
       CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmTableSet>(
-          decoder, {__ IntPtrConstant(imm.index), index.op, value.op});
+          decoder,
+          {__ IntPtrConstant(imm.index),
+           __ Word32Constant(extract_shared_data ? 1 : 0), index.op, value.op});
     }
   }
 
@@ -3559,9 +3614,19 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     V<Word32> dst = args[0].op;
     V<Word32> src = args[1].op;
     V<Word32> size = args[2].op;
+    bool table_is_shared = decoder->module_->tables[imm.table.index].shared;
+    DCHECK_EQ(
+        table_is_shared,
+        decoder->module_->elem_segments[imm.element_segment.index].shared);
     CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmTableInit>(
-        decoder, {dst, src, size, __ NumberConstant(imm.table.index),
-                  __ NumberConstant(imm.element_segment.index)});
+        decoder, {
+                     dst,
+                     src,
+                     size,
+                     __ NumberConstant(imm.table.index),
+                     __ NumberConstant(imm.element_segment.index),
+                     __ NumberConstant((!shared_ && table_is_shared) ? 1 : 0),
+                 });
   }
 
   void TableCopy(FullDecoder* decoder, const TableCopyImmediate& imm,
@@ -3569,23 +3634,34 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     V<Word32> dst = args[0].op;
     V<Word32> src = args[1].op;
     V<Word32> size = args[2].op;
+    bool table_is_shared = decoder->module_->tables[imm.table_dst.index].shared;
+    // TODO(14616): Is this too restrictive?
+    DCHECK_EQ(table_is_shared,
+              decoder->module_->tables[imm.table_src.index].shared);
     CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmTableCopy>(
         decoder, {dst, src, size, __ NumberConstant(imm.table_dst.index),
-                  __ NumberConstant(imm.table_src.index)});
+                  __ NumberConstant(imm.table_src.index),
+                  __ NumberConstant((!shared_ && table_is_shared) ? 1 : 0)});
   }
 
   void TableGrow(FullDecoder* decoder, const IndexImmediate& imm,
                  const Value& value, const Value& delta, Value* result) {
+    bool extract_shared_data =
+        !shared_ && decoder->module_->tables[imm.index].shared;
     V<Smi> result_smi =
         CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmTableGrow>(
-            decoder, {__ NumberConstant(imm.index), delta.op, value.op});
+            decoder, {__ NumberConstant(imm.index), delta.op,
+                      __ Word32Constant(extract_shared_data), value.op});
     result->op = __ UntagSmi(result_smi);
   }
 
   void TableFill(FullDecoder* decoder, const IndexImmediate& imm,
                  const Value& start, const Value& value, const Value& count) {
+    bool extract_shared_data =
+        !shared_ && decoder->module_->tables[imm.index].shared;
     CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmTableFill>(
-        decoder, {__ NumberConstant(imm.index), start.op, count.op, value.op});
+        decoder, {start.op, count.op, __ Word32Constant(extract_shared_data),
+                  __ NumberConstant(imm.index), value.op});
   }
 
   V<WasmTableObject> LoadTable(FullDecoder* decoder, uint32_t table_index) {
@@ -3825,13 +3901,18 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                        const IndexImmediate& segment_imm, const Value& offset,
                        const Value& length, Value* result) {
     bool is_element = array_imm.array_type->element_type().is_reference();
-    bool shared = decoder->module_->types[array_imm.index].is_shared;
+    bool segment_is_shared =
+        is_element ? decoder->module_->elem_segments[segment_imm.index].shared
+                   : decoder->module_->data_segments[segment_imm.index].shared;
+    // TODO(14616): Add DCHECK that array sharedness is equal to `shared`?
     V<WasmArray> result_value =
         CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmArrayNewSegment>(
             decoder,
             {__ Word32Constant(segment_imm.index), offset.op, length.op,
              __ SmiConstant(Smi::FromInt(is_element ? 1 : 0)),
-             __ RttCanon(managed_object_maps(shared), array_imm.index)});
+             __ SmiConstant(Smi::FromInt(!shared_ && segment_is_shared)),
+             __ RttCanon(managed_object_maps(segment_is_shared),
+                         array_imm.index)});
     result->op = __ AnnotateWasmType(result_value, result->type);
   }
 
@@ -3841,10 +3922,19 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                         const Value& array_index, const Value& segment_offset,
                         const Value& length) {
     bool is_element = array_imm.array_type->element_type().is_reference();
+    bool segment_is_shared =
+        is_element ? decoder->module_->elem_segments[segment_imm.index].shared
+                   : decoder->module_->data_segments[segment_imm.index].shared;
+    // TODO(14616): Is this too restrictive?
+    DCHECK_EQ(segment_is_shared,
+              decoder->module_->types[array_imm.index].is_shared);
     CallBuiltinThroughJumptable<BuiltinCallDescriptor::WasmArrayInitSegment>(
-        decoder, {array_index.op, segment_offset.op, length.op,
-                  __ SmiConstant(Smi::FromInt(segment_imm.index)),
-                  __ SmiConstant(Smi::FromInt(is_element ? 1 : 0)), array.op});
+        decoder,
+        {array_index.op, segment_offset.op, length.op,
+         __ SmiConstant(Smi::FromInt(segment_imm.index)),
+         __ SmiConstant(Smi::FromInt(is_element ? 1 : 0)),
+         __ SmiConstant(Smi::FromInt((!shared_ && segment_is_shared) ? 1 : 0)),
+         array.op});
   }
 
   void RefI31(FullDecoder* decoder, const Value& input, Value* result) {
@@ -4837,10 +4927,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     uint32_t phi_count() const { return phi_count_; }
 
     ValueType phi_type(size_t phi_i) const { return phi_types_[phi_i]; }
+
     base::Vector<const OpIndex> phi_inputs(size_t phi_i) const {
-#ifdef DEBUG
-      EnsureAllPhisHaveSameInputCount();
-#endif
       size_t phi_inputs_start = phi_i * input_capacity_per_phi_;
       return base::VectorOf(&phi_inputs_[phi_inputs_start], inputs_per_phi_);
     }
@@ -4852,6 +4940,10 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     base::Vector<const OpIndex> incoming_exceptions() const {
       return base::VectorOf(incoming_exceptions_);
     }
+
+#if DEBUG
+    void DcheckConsistency() { EnsureAllPhisHaveSameInputCount(); }
+#endif
 
    private:
     // Invariants:
@@ -4909,7 +5001,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
     V8_NOINLINE V8_PRESERVE_MOST void GrowInputsVector() {
       // We should have always initialized some storage, see
-      // `kInititalInputCapacityPerPhi`.
+      // `kInitialInputCapacityPerPhi`.
       DCHECK_NOT_NULL(phi_inputs_);
       DCHECK_NE(phi_inputs_capacity_total_, 0);
 
@@ -4924,10 +5016,10 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       // This is essentially a strided copy, where we expand the storage by
       // "inserting" unitialized elements in between contiguous stretches of
       // inputs belonging to the same phi.
-      for (size_t phi_i = 0; phi_i < phi_count(); ++phi_i) {
 #ifdef DEBUG
-        EnsureAllPhisHaveSameInputCount();
+      EnsureAllPhisHaveSameInputCount();
 #endif
+      for (size_t phi_i = 0; phi_i < phi_count(); ++phi_i) {
         const OpIndex* old_begin =
             &old_phi_inputs[phi_i * old_input_capacity_per_phi];
         const OpIndex* old_end = old_begin + inputs_per_phi_;
@@ -5027,6 +5119,12 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     DCHECK_EQ(decoder->num_locals() + merge_arity + cached_fields,
               block_phis.phi_count());
 
+#ifdef DEBUG
+    // Check consistency of Phi storage. We do this here rather than inside
+    // {block_phis.phi_inputs()} to avoid overall O(n²) complexity.
+    block_phis.DcheckConsistency();
+#endif
+
     for (uint32_t i = 0; i < decoder->num_locals(); i++) {
       ssa_env_[i] = MaybePhi(block_phis.phi_inputs(i), block_phis.phi_type(i));
     }
@@ -5081,11 +5179,9 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                   const Value args[]) {
     CHECK(v8_flags.wasm_deopt);
     compiler::turboshaft::FrameStateData::Builder builder;
-    // The first input is the closure for JS; Wasm adds the
-    // WasmTrustedInstanceData as a dummy value instead. (The code generator
-    // will just skip this input as the liftoff frame doesn't have a closure.)
-    // TODO(14616): Fix sharedness.
-    builder.AddInput(MachineType::AnyTagged(), trusted_instance_data(false));
+    // The first input is the closure for JS. (The instruction selector will
+    // just skip this input as the liftoff frame doesn't have a closure.)
+    builder.AddInput(MachineType::AnyTagged(), __ SmiConstant(0));
     // Add the parameters.
     size_t param_count = decoder->sig_->parameter_count();
     for (size_t i = 0; i < param_count; ++i) {
@@ -5093,8 +5189,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     }
     // Add the context. Wasm doesn't have a JS context, so this is another
     // value skipped by the instruction selector.
-    // TODO(14616): Fix sharedness.
-    builder.AddInput(MachineType::AnyTagged(), trusted_instance_data(false));
+    builder.AddInput(MachineType::AnyTagged(), __ SmiConstant(0));
 
     // Add the wasm locals.
     for (size_t i = param_count; i < ssa_env_.size(); ++i) {
@@ -5128,7 +5223,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                          decoder->stack_size() + wasm_local_count -
                          callee_sig->return_count();
     Handle<SharedFunctionInfo> shared_info;
-    Zone* zone = compiler::turboshaft::PipelineData::Get().shared_zone();
+    Zone* zone = Asm().data()->shared_zone();
     auto* function_info = zone->New<compiler::FrameStateFunctionInfo>(
         compiler::FrameStateType::kLiftoffFunction,
         static_cast<int>(param_count), static_cast<int>(local_count),
@@ -6231,6 +6326,10 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     // TODO(jkummerow): This should reuse MemoryIndexToUintPtrOrOOBTrap.
     V<WordPtr> converted_index = index;
     if (!memory->is_memory64) {
+      // Note: this doesn't just satisfy the compiler's internal consistency
+      // checks, it's also load-bearing to prevent escaping from a compromised
+      // sandbox (where in-sandbox corruption can cause the high word of
+      // what's supposed to be an i32 to be non-zero).
       converted_index = __ ChangeUint32ToUintPtr(index);
     } else if (kSystemPointerSize == kInt32Size) {
       // Truncate index to 32-bit.
@@ -6872,6 +6971,10 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   }
 
   V<WordPtr> MemoryIndexToUintPtrOrOOBTrap(bool memory_is_64, OpIndex index) {
+    // Note: this {ChangeUint32ToUintPtr} doesn't just satisfy the compiler's
+    // consistency checks, it's also load-bearing to prevent escaping from a
+    // compromised sandbox (where in-sandbox corruption can cause the high
+    // word of what's supposed to be an i32 to be non-zero).
     if (!memory_is_64) return __ ChangeUint32ToUintPtr(index);
     if (kSystemPointerSize == kInt64Size) return index;
     __ TrapIf(__ TruncateWord64ToWord32(__ Word64ShiftRightLogical(index, 32)),
@@ -6979,23 +7082,24 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           index += 4;
           break;
         case kS128: {
-          value.op = __ Simd128Splat(
+          V<compiler::turboshaft::Simd128> value_s128;
+          value_s128 = __ Simd128Splat(
               BuildDecodeException32BitValue(exception_values_array, index),
               compiler::turboshaft::Simd128SplatOp::Kind::kI32x4);
           index += 2;
           using Kind = compiler::turboshaft::Simd128ReplaceLaneOp::Kind;
-          value.op = __ Simd128ReplaceLane(
-              value.op,
+          value_s128 = __ Simd128ReplaceLane(
+              value_s128,
               BuildDecodeException32BitValue(exception_values_array, index),
               Kind::kI32x4, 1);
           index += 2;
-          value.op = __ Simd128ReplaceLane(
-              value.op,
+          value_s128 = __ Simd128ReplaceLane(
+              value_s128,
               BuildDecodeException32BitValue(exception_values_array, index),
               Kind::kI32x4, 2);
           index += 2;
           value.op = __ Simd128ReplaceLane(
-              value.op,
+              value_s128,
               BuildDecodeException32BitValue(exception_values_array, index),
               Kind::kI32x4, 3);
           index += 2;
@@ -7636,12 +7740,13 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 };
 
 V8_EXPORT_PRIVATE bool BuildTSGraph(
-    AccountingAllocator* allocator, CompilationEnv* env, WasmFeatures* detected,
-    Graph& graph, const FunctionBody& func_body,
-    const WireBytesStorage* wire_bytes, AssumptionsJournal* assumptions,
+    compiler::turboshaft::PipelineData* data, AccountingAllocator* allocator,
+    CompilationEnv* env, WasmFeatures* detected, Graph& graph,
+    const FunctionBody& func_body, const WireBytesStorage* wire_bytes,
+    AssumptionsJournal* assumptions,
     ZoneVector<WasmInliningPosition>* inlining_positions, int func_index) {
   Zone zone(allocator, ZONE_NAME);
-  WasmGraphBuilderBase::Assembler assembler(graph, graph, &zone);
+  WasmGraphBuilderBase::Assembler assembler(data, graph, graph, &zone);
   WasmFullDecoder<Decoder::FullValidationTag, TurboshaftGraphBuildingInterface>
       decoder(&zone, env->module, env->enabled_features, detected, func_body,
               &zone, env, assembler, assumptions, inlining_positions,

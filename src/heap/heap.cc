@@ -126,6 +126,10 @@
 #include "src/heap/conservative-stack-visitor.h"
 #endif  // V8_ENABLE_CONSERVATIVE_STACK_SCANNING
 
+#if V8_ENABLE_WEBASSEMBLY
+#include "src/wasm/wasm-engine.h"
+#endif  // V8_ENABLE_WEBASSEMBLY
+
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
@@ -533,7 +537,8 @@ GarbageCollector Heap::SelectGarbageCollector(AllocationSpace space,
                                               GarbageCollectionReason gc_reason,
                                               const char** reason) const {
   if (gc_reason == GarbageCollectionReason::kFinalizeConcurrentMinorMS) {
-    DCHECK(new_space());
+    DCHECK_NE(static_cast<bool>(new_space()),
+              v8_flags.sticky_mark_bits.value());
     DCHECK(!ShouldReduceMemory());
     *reason = "Concurrent MinorMS needs finalization";
     return GarbageCollector::MINOR_MARK_SWEEPER;
@@ -546,7 +551,7 @@ GarbageCollector Heap::SelectGarbageCollector(AllocationSpace space,
     return GarbageCollector::MARK_COMPACTOR;
   }
 
-  if (v8_flags.gc_global || ShouldStressCompaction() || !new_space()) {
+  if (v8_flags.gc_global || ShouldStressCompaction() || !use_new_space()) {
     *reason = "GC in old space forced by flags";
     return GarbageCollector::MARK_COMPACTOR;
   }
@@ -1194,7 +1199,7 @@ void Heap::GarbageCollectionPrologue(
   // evacuation of a non-full new space (or if we are on the last page) there
   // may be uninitialized memory behind top. We fill the remainder of the page
   // with a filler.
-  if (new_space()) {
+  if (use_new_space()) {
     DCHECK_NOT_NULL(minor_gc_job());
     minor_gc_job()->CancelTaskIfScheduled();
   }
@@ -1651,7 +1656,7 @@ void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
     }
   }
 
-  EagerlyFreeExternalMemory();
+  EagerlyFreeExternalMemoryAndWasmCode();
 
   if (v8_flags.trace_duplicate_threshold_kb) {
     std::map<int, std::vector<Tagged<HeapObject>>> objects_by_size;
@@ -2426,13 +2431,20 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
                                     GarbageCollectionReason gc_reason,
                                     const char* collector_reason) {
   if (IsYoungGenerationCollector(collector)) {
-    CompleteSweepingYoung();
-    if (v8_flags.verify_heap) {
-      // If heap verification is enabled, we want to ensure that sweeping is
-      // completed here, as it will be triggered from Heap::Verify anyway.
-      // In this way, sweeping finalization is accounted to the corresponding
-      // full GC cycle.
+    if (v8_flags.sticky_mark_bits) {
+      DCHECK_EQ(GarbageCollector::MINOR_MARK_SWEEPER, collector);
+      // TODO(333906585): It's not necessary to complete full sweeping here.
+      // Make sure that only the OLD_SPACE is swept.
       CompleteSweepingFull();
+    } else {
+      CompleteSweepingYoung();
+      if (v8_flags.verify_heap) {
+        // If heap verification is enabled, we want to ensure that sweeping is
+        // completed here, as it will be triggered from Heap::Verify anyway.
+        // In this way, sweeping finalization is accounted to the corresponding
+        // full GC cycle.
+        CompleteSweepingFull();
+      }
     }
   } else {
     DCHECK_EQ(GarbageCollector::MARK_COMPACTOR, collector);
@@ -2826,7 +2838,7 @@ void Heap::MarkCompact() {
 void Heap::MinorMarkSweep() {
   DCHECK(v8_flags.minor_ms);
   CHECK_EQ(NOT_IN_GC, gc_state());
-  DCHECK(new_space());
+  DCHECK(use_new_space());
   DCHECK(!incremental_marking()->IsMajorMarking());
 
   TRACE_GC(tracer(), GCTracer::Scope::MINOR_MS);
@@ -4125,7 +4137,7 @@ class ExternalPointerSlotInvalidator : public ObjectVisitor {
     ExternalPointerTable::Space* space =
         IsolateForSandbox(isolate_).GetExternalPointerTableSpaceFor(
             slot.tag(), host.address());
-    space->NotifyExternalPointerFieldInvalidated(slot.address());
+    space->NotifyExternalPointerFieldInvalidated(slot.address(), slot.tag());
     num_invalidated_slots++;
   }
 
@@ -4205,6 +4217,13 @@ void Heap::NotifyObjectLayoutChange(
       USE(num_invalidated_slots);
       DCHECK_GT(num_invalidated_slots, 0);
     }
+
+    // During concurrent marking for a minor GC, the heap also builds up a
+    // RememberedSet of external pointer field locations, and uses that set to
+    // evacuate external pointer table entries when promoting objects.  Here we
+    // would need to invalidate that set too; until we do, assert that
+    // NotifyObjectLayoutChange is never called on young objects.
+    CHECK(!InYoungGeneration(object));
 #endif
   }
 
@@ -4399,7 +4418,7 @@ void Heap::CollectGarbageOnMemoryPressure() {
   CollectAllGarbage(GCFlag::kReduceMemoryFootprint,
                     GarbageCollectionReason::kMemoryPressure,
                     kGCCallbackFlagCollectAllAvailableGarbage);
-  EagerlyFreeExternalMemory();
+  EagerlyFreeExternalMemoryAndWasmCode();
   double end = MonotonicallyIncreasingTimeInMs();
 
   // Estimate how much memory we can free.
@@ -4446,7 +4465,17 @@ void Heap::MemoryPressureNotification(MemoryPressureLevel level,
   }
 }
 
-void Heap::EagerlyFreeExternalMemory() {
+void Heap::EagerlyFreeExternalMemoryAndWasmCode() {
+  // Flush all Liftoff code.
+#if V8_ENABLE_WEBASSEMBLY
+  if (v8_flags.flush_liftoff_code) {
+    wasm::GetWasmEngine()->FlushCode();
+    int liftoff_codesize =
+        static_cast<int>(wasm::GetWasmEngine()->GetLiftoffCodeSize());
+    isolate_->counters()->wasm_flushed_liftoff_code_size_bytes()->AddSample(
+        liftoff_codesize);
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
   CompleteArrayBufferSweeping(this);
 }
 
@@ -4605,6 +4634,8 @@ bool Heap::SharedHeapContains(Tagged<HeapObject> value) const {
   if (shared_allocation_space_) {
     if (shared_allocation_space_->Contains(value)) return true;
     if (shared_lo_allocation_space_->Contains(value)) return true;
+    if (shared_trusted_allocation_space_->Contains(value)) return true;
+    if (shared_trusted_lo_allocation_space_->Contains(value)) return true;
   }
 
   return false;
@@ -4640,6 +4671,8 @@ bool Heap::InSpace(Tagged<HeapObject> value, AllocationSpace space) const {
       return shared_space_->Contains(value);
     case TRUSTED_SPACE:
       return trusted_space_->Contains(value);
+    case SHARED_TRUSTED_SPACE:
+      return shared_trusted_space_->Contains(value);
     case LO_SPACE:
       return lo_space_->Contains(value);
     case CODE_LO_SPACE:
@@ -4648,6 +4681,8 @@ bool Heap::InSpace(Tagged<HeapObject> value, AllocationSpace space) const {
       return new_lo_space_->Contains(value);
     case SHARED_LO_SPACE:
       return shared_lo_space_->Contains(value);
+    case SHARED_TRUSTED_LO_SPACE:
+      return shared_trusted_lo_space_->Contains(value);
     case TRUSTED_LO_SPACE:
       return trusted_lo_space_->Contains(value);
     case RO_SPACE:
@@ -4674,6 +4709,8 @@ bool Heap::InSpaceSlow(Address addr, AllocationSpace space) const {
       return shared_space_->ContainsSlow(addr);
     case TRUSTED_SPACE:
       return trusted_space_->ContainsSlow(addr);
+    case SHARED_TRUSTED_SPACE:
+      return shared_trusted_space_->ContainsSlow(addr);
     case LO_SPACE:
       return lo_space_->ContainsSlow(addr);
     case CODE_LO_SPACE:
@@ -4682,6 +4719,8 @@ bool Heap::InSpaceSlow(Address addr, AllocationSpace space) const {
       return new_lo_space_->ContainsSlow(addr);
     case SHARED_LO_SPACE:
       return shared_lo_space_->ContainsSlow(addr);
+    case SHARED_TRUSTED_LO_SPACE:
+      return shared_trusted_lo_space_->ContainsSlow(addr);
     case TRUSTED_LO_SPACE:
       return trusted_lo_space_->ContainsSlow(addr);
     case RO_SPACE:
@@ -4701,7 +4740,9 @@ bool Heap::IsValidAllocationSpace(AllocationSpace space) {
     case CODE_LO_SPACE:
     case SHARED_LO_SPACE:
     case TRUSTED_SPACE:
+    case SHARED_TRUSTED_SPACE:
     case TRUSTED_LO_SPACE:
+    case SHARED_TRUSTED_LO_SPACE:
     case RO_SPACE:
       return true;
     default:
@@ -5555,22 +5596,32 @@ base::Optional<size_t> Heap::GlobalMemoryAvailable() {
   }
 }
 
-double Heap::PercentToOldGenerationLimit() {
-  double size_at_gc = old_generation_size_at_last_gc_;
-  double size_now =
-      OldGenerationSizeOfObjects() + AllocatedExternalMemorySinceMarkCompact();
-  double current_bytes = size_now - size_at_gc;
-  double total_bytes = old_generation_allocation_limit() - size_at_gc;
-  return total_bytes > 0 ? (current_bytes / total_bytes) * 100.0 : 0;
+namespace {
+
+double PercentToLimit(size_t size_at_gc, size_t size_now, size_t limit) {
+  if (size_now < size_at_gc) {
+    return 0.0;
+  }
+  if (size_now > limit) {
+    return 100.0;
+  }
+  const size_t current_bytes = size_now - size_at_gc;
+  const size_t total_bytes = limit - size_at_gc;
+  DCHECK_LE(current_bytes, total_bytes);
+  return static_cast<double>(current_bytes) * 100 / total_bytes;
 }
 
-double Heap::PercentToGlobalMemoryLimit() {
-  double size_at_gc = global_memory_at_last_gc_;
-  double size_now =
-      GlobalSizeOfObjects() + AllocatedExternalMemorySinceMarkCompact();
-  double current_bytes = size_now - size_at_gc;
-  double total_bytes = global_allocation_limit() - size_at_gc;
-  return total_bytes > 0 ? (current_bytes / total_bytes) * 100.0 : 0;
+}  // namespace
+
+double Heap::PercentToOldGenerationLimit() const {
+  return PercentToLimit(old_generation_size_at_last_gc_,
+                        OldGenerationSizeOfObjects(),
+                        old_generation_allocation_limit());
+}
+
+double Heap::PercentToGlobalMemoryLimit() const {
+  return PercentToLimit(global_memory_at_last_gc_, GlobalSizeOfObjects(),
+                        global_allocation_limit());
 }
 
 // - kNoLimit means that either incremental marking is disabled or it is too
@@ -5919,34 +5970,31 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
                        LinearAllocationArea& old_allocation_info) {
   // Ensure SetUpFromReadOnlySpace has been ran.
   DCHECK_NOT_NULL(read_only_space_);
-  if (!v8_flags.single_generation && !v8_flags.sticky_mark_bits) {
-    if (v8_flags.minor_ms) {
-      space_[NEW_SPACE] = std::make_unique<PagedNewSpace>(
-          this, initial_semispace_size_, max_semi_space_size_);
-    } else {
-      space_[NEW_SPACE] = std::make_unique<SemiSpaceNewSpace>(
-          this, initial_semispace_size_, max_semi_space_size_);
-    }
-    new_space_ = static_cast<NewSpace*>(space_[NEW_SPACE].get());
-
-    space_[NEW_LO_SPACE] =
-        std::make_unique<NewLargeObjectSpace>(this, NewSpaceCapacity());
-    new_lo_space_ =
-        static_cast<NewLargeObjectSpace*>(space_[NEW_LO_SPACE].get());
-  }
 
   if (v8_flags.sticky_mark_bits) {
-    // Initialize first the sticky space and then the new large space.
     space_[OLD_SPACE] = std::make_unique<StickySpace>(this);
     old_space_ = static_cast<OldSpace*>(space_[OLD_SPACE].get());
-
-    space_[NEW_LO_SPACE] =
-        std::make_unique<NewLargeObjectSpace>(this, NewSpaceCapacity());
-    new_lo_space_ =
-        static_cast<NewLargeObjectSpace*>(space_[NEW_LO_SPACE].get());
   } else {
     space_[OLD_SPACE] = std::make_unique<OldSpace>(this);
     old_space_ = static_cast<OldSpace*>(space_[OLD_SPACE].get());
+  }
+
+  if (!v8_flags.single_generation) {
+    if (!v8_flags.sticky_mark_bits) {
+      if (v8_flags.minor_ms) {
+        space_[NEW_SPACE] = std::make_unique<PagedNewSpace>(
+            this, initial_semispace_size_, max_semi_space_size_);
+      } else {
+        space_[NEW_SPACE] = std::make_unique<SemiSpaceNewSpace>(
+            this, initial_semispace_size_, max_semi_space_size_);
+      }
+      new_space_ = static_cast<NewSpace*>(space_[NEW_SPACE].get());
+    }
+
+    space_[NEW_LO_SPACE] =
+        std::make_unique<NewLargeObjectSpace>(this, NewSpaceCapacity());
+    new_lo_space_ =
+        static_cast<NewLargeObjectSpace*>(space_[NEW_LO_SPACE].get());
   }
 
   space_[CODE_SPACE] = std::make_unique<CodeSpace>(this);
@@ -5964,24 +6012,37 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
   code_lo_space_ =
       static_cast<CodeLargeObjectSpace*>(space_[CODE_LO_SPACE].get());
 
-  if (isolate()->is_shared_space_isolate()) {
-    space_[SHARED_LO_SPACE] = std::make_unique<SharedLargeObjectSpace>(this);
-    shared_lo_space_ =
-        static_cast<SharedLargeObjectSpace*>(space_[SHARED_LO_SPACE].get());
-  }
-
-  if (isolate()->has_shared_space()) {
-    Heap* heap = isolate()->shared_space_isolate()->heap();
-    shared_allocation_space_ = heap->shared_space_;
-    shared_lo_allocation_space_ = heap->shared_lo_space_;
-  }
-
   space_[TRUSTED_SPACE] = std::make_unique<TrustedSpace>(this);
   trusted_space_ = static_cast<TrustedSpace*>(space_[TRUSTED_SPACE].get());
 
   space_[TRUSTED_LO_SPACE] = std::make_unique<TrustedLargeObjectSpace>(this);
   trusted_lo_space_ =
       static_cast<TrustedLargeObjectSpace*>(space_[TRUSTED_LO_SPACE].get());
+
+  if (isolate()->is_shared_space_isolate()) {
+    DCHECK(!v8_flags.sticky_mark_bits);
+    space_[SHARED_LO_SPACE] = std::make_unique<SharedLargeObjectSpace>(this);
+    shared_lo_space_ =
+        static_cast<SharedLargeObjectSpace*>(space_[SHARED_LO_SPACE].get());
+
+    space_[SHARED_TRUSTED_SPACE] = std::make_unique<SharedTrustedSpace>(this);
+    shared_trusted_space_ =
+        static_cast<SharedTrustedSpace*>(space_[SHARED_TRUSTED_SPACE].get());
+
+    space_[SHARED_TRUSTED_LO_SPACE] =
+        std::make_unique<SharedTrustedLargeObjectSpace>(this);
+    shared_trusted_lo_space_ = static_cast<SharedTrustedLargeObjectSpace*>(
+        space_[SHARED_TRUSTED_LO_SPACE].get());
+  }
+
+  if (isolate()->has_shared_space()) {
+    Heap* heap = isolate()->shared_space_isolate()->heap();
+    shared_allocation_space_ = heap->shared_space_;
+    shared_lo_allocation_space_ = heap->shared_lo_space_;
+
+    shared_trusted_allocation_space_ = heap->shared_trusted_space_;
+    shared_trusted_lo_allocation_space_ = heap->shared_trusted_lo_space_;
+  }
 
   main_thread_local_heap()->SetUpMainThread(new_allocation_info,
                                             old_allocation_info);
@@ -7197,11 +7258,14 @@ bool Heap::AllowedToBeMigrated(Tagged<Map> map, Tagged<HeapObject> obj,
       return dst == SHARED_SPACE;
     case TRUSTED_SPACE:
       return dst == TRUSTED_SPACE;
+    case SHARED_TRUSTED_SPACE:
+      return dst == SHARED_TRUSTED_SPACE;
     case LO_SPACE:
     case CODE_LO_SPACE:
     case NEW_LO_SPACE:
     case SHARED_LO_SPACE:
     case TRUSTED_LO_SPACE:
+    case SHARED_TRUSTED_LO_SPACE:
     case RO_SPACE:
       return false;
   }
@@ -7595,8 +7659,8 @@ uint8_t* Heap::IsMinorMarkingFlagAddress() {
   return &isolate()->isolate_data()->is_minor_marking_flag_;
 }
 
-StrongRootAllocatorBase::StrongRootAllocatorBase(v8::Isolate* isolate)
-    : StrongRootAllocatorBase(reinterpret_cast<Isolate*>(isolate)->heap()) {}
+StrongRootAllocatorBase::StrongRootAllocatorBase(Isolate* isolate)
+    : StrongRootAllocatorBase(isolate->heap()) {}
 
 // StrongRootBlocks are allocated as a block of addresses, prefixed with a
 // StrongRootsEntry pointer:
@@ -7685,14 +7749,17 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
       trusted_space()->RefillFreeList();
     }
 
-    if (v8_flags.minor_ms && new_space() && was_minor_sweeping_in_progress) {
+    if (v8_flags.minor_ms && use_new_space() &&
+        was_minor_sweeping_in_progress) {
       TRACE_GC_EPOCH_WITH_FLOW(
           tracer(), GCTracer::Scope::MINOR_MS_COMPLETE_SWEEPING,
           ThreadKind::kMain,
           sweeper_->GetTraceIdForFlowEvent(
               GCTracer::Scope::MINOR_MS_COMPLETE_SWEEPING),
           TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
-      paged_new_space()->paged_space()->RefillFreeList();
+      if (!v8_flags.sticky_mark_bits) {
+        paged_new_space()->paged_space()->RefillFreeList();
+      }
       // Refill OLD_SPACE's freelist again for swept promoted pages.
       old_space()->RefillFreeList();
     }
@@ -7729,7 +7796,9 @@ void Heap::EnsureYoungSweepingCompleted() {
       TRACE_EVENT_FLAG_FLOW_IN);
 
   sweeper()->EnsureMinorCompleted();
-  paged_new_space()->paged_space()->RefillFreeList();
+  if (!v8_flags.sticky_mark_bits) {
+    paged_new_space()->paged_space()->RefillFreeList();
+  }
   old_space()->RefillFreeList();
 
   tracer()->NotifyYoungSweepingCompleted();
