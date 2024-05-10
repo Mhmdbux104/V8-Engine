@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "c3544788b64a60a2f5e589c6c25960a953d38508",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2bff387_ff2506fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-10T12:07:37Z",
+      "side": 1,
+      "message": "This seems to solve one of the two issues mentioned on the revert. Will it also solve the other?",
+      "revId": "c3544788b64a60a2f5e589c6c25960a953d38508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
