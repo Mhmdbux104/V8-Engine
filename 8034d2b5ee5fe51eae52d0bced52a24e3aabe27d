@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acbd322e_512084d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-10T09:06:55Z",
+      "side": 1,
+      "message": "Matthias: PTAL. I recommend starting with wasm-objects{,-inl}.h to get the gist of the change. The rest of it just updates call sites accordingly, which pleasingly reduces verbosity quite a bit -- which implies that this change should even save a few CPU cycles, but I don\u0027t expect the impact to be measurable.\nA good number of the updated call sites are probably hard or impossible to abuse for a sandbox escape, but I think it\u0027s desirable to have the entire codebase be as consistent as possible, if only to ease future copy-paste style development.\nThere\u0027s some rather obvious follow-up required, see e.g. the TODO added in graph-visualizer.cc.\n\nToon: can I have an OWNERS stamp for src/debug please?",
+      "revId": "8034d2b5ee5fe51eae52d0bced52a24e3aabe27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894a7af3_2034e4ec",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2539,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-10T09:06:55Z",
+      "side": 1,
+      "message": "Drive-by cleanup: we have an `isolate()`, might as well use it.",
+      "range": {
+        "startLine": 2539,
+        "startChar": 57,
+        "endLine": 2539,
+        "endChar": 66
+      },
+      "revId": "8034d2b5ee5fe51eae52d0bced52a24e3aabe27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

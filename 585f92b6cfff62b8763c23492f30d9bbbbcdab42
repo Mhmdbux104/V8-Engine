@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18dca4e3_a067f13c",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-10T09:06:55Z",
+      "side": 0,
+      "message": "This condition is guaranteed to be true per the DCHECK in line 432.",
+      "range": {
+        "startLine": 443,
+        "startChar": 19,
+        "endLine": 445,
+        "endChar": 23
+      },
+      "revId": "585f92b6cfff62b8763c23492f30d9bbbbcdab42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d28f31a_89cc9bed",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-10T09:06:55Z",
+      "side": 0,
+      "message": "This was redundant, see line 398 above.",
+      "range": {
+        "startLine": 513,
+        "startChar": 2,
+        "endLine": 513,
+        "endChar": 35
+      },
+      "revId": "585f92b6cfff62b8763c23492f30d9bbbbcdab42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
