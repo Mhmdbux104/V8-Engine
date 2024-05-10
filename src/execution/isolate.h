@@ -8,6 +8,7 @@
 #include <atomic>
 #include <cstddef>
 #include <functional>
+#include <list>
 #include <memory>
 #include <queue>
 #include <unordered_map>
@@ -186,6 +187,10 @@ namespace wasm {
 class WasmCodeLookupCache;
 class WasmOrphanedGlobalHandle;
 }
+
+namespace detail {
+class WaiterQueueNode;
+}  // namespace detail
 
 #define RETURN_FAILURE_IF_EXCEPTION(isolate)         \
   do {                                               \
@@ -810,6 +815,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   bool IsWasmStringRefEnabled(Handle<NativeContext> context);
   bool IsWasmInliningEnabled(Handle<NativeContext> context);
   bool IsWasmImportedStringsEnabled(Handle<NativeContext> context);
+  // Has the JSPI flag been requested?
+  // Used only during initialization of contexts.
+  bool IsWasmJSPIRequested(Handle<NativeContext> context);
+  // Has JSPI been enabled successfully?
   bool IsWasmJSPIEnabled(Handle<NativeContext> context);
   bool IsCompileHintsMagicEnabled(Handle<NativeContext> context);
 
@@ -1208,7 +1217,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // data (for example, roots, external references, builtins, etc.).
   // The kRootRegister is set to this value.
   Address isolate_root() const { return isolate_data()->isolate_root(); }
-  static size_t isolate_root_bias() {
+  constexpr static size_t isolate_root_bias() {
     return OFFSET_OF(Isolate, isolate_data_) + IsolateData::kIsolateRootBias;
   }
   static Isolate* FromRootAddress(Address isolate_root) {
@@ -1292,6 +1301,14 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
         OFFSET_OF(Isolate, isolate_data_) +
         OFFSET_OF(IsolateData, thread_local_top_) +
         OFFSET_OF(ThreadLocalTop, thread_in_wasm_flag_address_) -
+        isolate_root_bias());
+  }
+
+  constexpr static uint32_t context_offset() {
+    return static_cast<uint32_t>(
+        OFFSET_OF(Isolate, isolate_data_) +
+        OFFSET_OF(IsolateData, thread_local_top_) +
+        OFFSET_OF(ThreadLocalTop, context_) -
         isolate_root_bias());
   }
 
@@ -2205,38 +2222,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return enable_ro_allocation_for_snapshot_;
   }
 
-  // If script calls quit(), then it is possible that the Isolate is disposed
-  // without giving on-stack objects any chance to clean up after themselves. By
-  // inheriting from this class, a class ensures that its destructor will be
-  // called before Isolate::Dispose.
-  class ToDestroyBeforeSuddenShutdown {
-   public:
-    explicit ToDestroyBeforeSuddenShutdown(Isolate* isolate);
-    virtual ~ToDestroyBeforeSuddenShutdown();
-
-    // This class only supports being allocated on the stack.
-    void* operator new(size_t) = delete;
-    void* operator new(size_t, void*) = delete;
-
-    // Copying is not allowed.
-    ToDestroyBeforeSuddenShutdown(const ToDestroyBeforeSuddenShutdown& other) =
-        delete;
-    ToDestroyBeforeSuddenShutdown& operator=(
-        const ToDestroyBeforeSuddenShutdown& other) = delete;
-
-    Isolate* isolate() const { return isolate_; }
-
-   private:
-    Isolate* isolate_;
-  };
-
-  // Called by d8 right before Dispose, if the shell is quitting with a dirty
-  // stack.
-  void PrepareForSuddenShutdown();
-
   void set_battery_saver_mode_enabled(bool battery_saver_mode_enabled) {
     battery_saver_mode_enabled_ = battery_saver_mode_enabled;
   }
+
+  std::list<std::unique_ptr<detail::WaiterQueueNode>>&
+  async_waiter_queue_nodes();
 
  private:
   explicit Isolate(IsolateGroup* isolate_group);
@@ -2690,6 +2681,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   ExternalBufferTable::Space* shared_external_buffer_space_ = nullptr;
 #endif  // V8_ENABLE_SANDBOX
 
+  // List to manage the lifetime of the WaiterQueueNodes used to track async
+  // waiters for JSSynchronizationPrimitives.
+  std::list<std::unique_ptr<detail::WaiterQueueNode>> async_waiter_queue_nodes_;
+
   // Used to track and safepoint all client isolates attached to this shared
   // isolate.
   std::unique_ptr<GlobalSafepoint> global_safepoint_;
@@ -2715,9 +2710,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // predefined set of data as crash keys to be used in postmortem debugging
   // in case of a crash.
   AddCrashKeyCallback add_crash_key_callback_ = nullptr;
-
-  std::vector<ToDestroyBeforeSuddenShutdown*>
-      to_destroy_before_sudden_shutdown_;
 
   // Delete new/delete operators to ensure that Isolate::New() and
   // Isolate::Delete() are used for Isolate creation and deletion.

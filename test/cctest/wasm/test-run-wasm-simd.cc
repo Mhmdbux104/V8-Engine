@@ -5547,6 +5547,171 @@ TEST(RunWasmTurbofan_Phi) {
   }
 }
 
+TEST(RunWasmTurbofan_GatherIdenticalLoad) {
+  EXPERIMENTAL_FLAG_SCOPE(revectorize);
+  if (!v8_flags.turboshaft_wasm ||
+      !v8_flags.turboshaft_wasm_instruction_selection_staged) {
+    // This pattern is only implemented for turboshaft_wasm and
+    // turboshaft_wasm_instruction_selection
+    return;
+  }
+  if (!CpuFeatures::IsSupported(AVX2)) return;
+  WasmRunner<int32_t> r(TestExecutionTier::kTurbofan);
+  int32_t* memory = r.builder().AddMemoryElems<int32_t>(16);
+  uint8_t temp1 = r.AllocateLocal(kWasmS128);
+  uint8_t temp2 = r.AllocateLocal(kWasmS128);
+  uint8_t temp3 = r.AllocateLocal(kWasmS128);
+
+  // Load from [0:15], the two loads are indentical.
+  r.Build({WASM_LOCAL_SET(temp3, WASM_SIMD_LOAD_MEM(WASM_ZERO)),
+           WASM_LOCAL_SET(
+               temp1, WASM_SIMD_UNOP(
+                          kExprI32x4Abs,
+                          WASM_SIMD_UNOP(kExprS128Not, WASM_LOCAL_GET(temp3)))),
+           WASM_LOCAL_SET(
+               temp2, WASM_SIMD_UNOP(
+                          kExprI32x4Abs,
+                          WASM_SIMD_UNOP(kExprS128Not, WASM_LOCAL_GET(temp3)))),
+
+           WASM_SIMD_STORE_MEM_OFFSET(16, WASM_ZERO, WASM_LOCAL_GET(temp1)),
+           WASM_SIMD_STORE_MEM_OFFSET(32, WASM_ZERO, WASM_LOCAL_GET(temp2)),
+
+           WASM_ONE});
+
+  FOR_INT32_INPUTS(x) {
+    r.builder().WriteMemory(&memory[1], x);
+    r.builder().WriteMemory(&memory[13], x);
+    r.Call();
+    int32_t expected = std::abs(~x);
+    CHECK_EQ(expected, memory[5]);
+    CHECK_EQ(expected, memory[9]);
+  }
+}
+
+TEST(RunWasmTurbofan_GatherLoadsAtSameAddr) {
+  EXPERIMENTAL_FLAG_SCOPE(revectorize);
+  if (!v8_flags.turboshaft_wasm ||
+      !v8_flags.turboshaft_wasm_instruction_selection_staged) {
+    // This pattern is only implemented for turboshaft_wasm and
+    // turboshaft_wasm_instruction_selection
+    return;
+  }
+  if (!CpuFeatures::IsSupported(AVX2)) return;
+  WasmRunner<int32_t> r(TestExecutionTier::kTurbofan);
+  int32_t* memory = r.builder().AddMemoryElems<int32_t>(16);
+  uint8_t temp1 = r.AllocateLocal(kWasmS128);
+  uint8_t temp2 = r.AllocateLocal(kWasmS128);
+
+  // Load from [0:15], the two loads are indentical.
+  r.Build({WASM_LOCAL_SET(
+               temp1,
+               WASM_SIMD_UNOP(kExprI32x4Abs,
+                              WASM_SIMD_UNOP(kExprS128Not,
+                                             WASM_SIMD_LOAD_MEM(WASM_ZERO)))),
+           WASM_LOCAL_SET(
+               temp2,
+               WASM_SIMD_UNOP(kExprI32x4Abs,
+                              WASM_SIMD_UNOP(kExprS128Not,
+                                             WASM_SIMD_LOAD_MEM(WASM_ZERO)))),
+
+           WASM_SIMD_STORE_MEM_OFFSET(16, WASM_ZERO, WASM_LOCAL_GET(temp1)),
+           WASM_SIMD_STORE_MEM_OFFSET(32, WASM_ZERO, WASM_LOCAL_GET(temp2)),
+
+           WASM_ONE});
+
+  FOR_INT32_INPUTS(x) {
+    r.builder().WriteMemory(&memory[1], x);
+    r.builder().WriteMemory(&memory[13], x);
+    r.Call();
+    int32_t expected = std::abs(~x);
+    CHECK_EQ(expected, memory[5]);
+    CHECK_EQ(expected, memory[9]);
+  }
+}
+
+TEST(RunWasmTurbofan_GatherInContinuousLoad) {
+  EXPERIMENTAL_FLAG_SCOPE(revectorize);
+  if (!v8_flags.turboshaft_wasm ||
+      !v8_flags.turboshaft_wasm_instruction_selection_staged) {
+    // This pattern is only implemented for turboshaft_wasm and
+    // turboshaft_wasm_instruction_selection
+    return;
+  }
+  if (!CpuFeatures::IsSupported(AVX2)) return;
+  WasmRunner<int32_t> r(TestExecutionTier::kTurbofan);
+  int32_t* memory = r.builder().AddMemoryElems<int32_t>(16);
+  uint8_t temp1 = r.AllocateLocal(kWasmS128);
+  uint8_t temp2 = r.AllocateLocal(kWasmS128);
+
+  // Load from [0:15] and [48:63], they are not continuous.
+  r.Build({WASM_LOCAL_SET(
+               temp1,
+               WASM_SIMD_UNOP(kExprI32x4Abs,
+                              WASM_SIMD_UNOP(kExprS128Not,
+                                             WASM_SIMD_LOAD_MEM(WASM_ZERO)))),
+           WASM_LOCAL_SET(
+               temp2, WASM_SIMD_UNOP(kExprI32x4Abs,
+                                     WASM_SIMD_UNOP(kExprS128Not,
+                                                    WASM_SIMD_LOAD_MEM_OFFSET(
+                                                        48, WASM_ZERO)))),
+
+           WASM_SIMD_STORE_MEM_OFFSET(16, WASM_ZERO, WASM_LOCAL_GET(temp1)),
+           WASM_SIMD_STORE_MEM_OFFSET(32, WASM_ZERO, WASM_LOCAL_GET(temp2)),
+
+           WASM_ONE});
+
+  FOR_INT32_INPUTS(x) {
+    r.builder().WriteMemory(&memory[1], x);
+    r.builder().WriteMemory(&memory[13], x);
+    r.Call();
+    int32_t expected = std::abs(~x);
+    CHECK_EQ(expected, memory[5]);
+    CHECK_EQ(expected, memory[9]);
+  }
+}
+
+TEST(RunWasmTurbofan_RevecReduce) {
+  EXPERIMENTAL_FLAG_SCOPE(revectorize);
+  if (!CpuFeatures::IsSupported(AVX) || !CpuFeatures::IsSupported(AVX2)) return;
+  WasmRunner<int64_t, int32_t> r(TestExecutionTier::kTurbofan);
+  uint32_t count = 8;
+  int64_t* memory = r.builder().AddMemoryElems<int64_t>(count);
+  // Build fn perform sum up 128 bit vectors a, return the result:
+  // int64_t sum(simd128* a) {
+  //   simd128 sum128 = a[0] + a[1] + a[2] + a[3];
+  //   return LANE(sum128, 0) + LANE(sum128, 1);
+  // }
+  uint8_t param1 = 0;
+  uint8_t sum1 = r.AllocateLocal(kWasmS128);
+  uint8_t sum2 = r.AllocateLocal(kWasmS128);
+  uint8_t sum = r.AllocateLocal(kWasmS128);
+  constexpr uint8_t offset = 16;
+
+  r.Build(
+      {WASM_LOCAL_SET(
+           sum1,
+           WASM_SIMD_BINOP(
+               kExprI64x2Add, WASM_SIMD_LOAD_MEM(WASM_LOCAL_GET(param1)),
+               WASM_SIMD_LOAD_MEM_OFFSET(offset * 2, WASM_LOCAL_GET(param1)))),
+       WASM_LOCAL_SET(
+           sum2,
+           WASM_SIMD_BINOP(
+               kExprI64x2Add,
+               WASM_SIMD_LOAD_MEM_OFFSET(offset, WASM_LOCAL_GET(param1)),
+               WASM_SIMD_LOAD_MEM_OFFSET(offset * 3, WASM_LOCAL_GET(param1)))),
+       WASM_LOCAL_SET(sum, WASM_SIMD_BINOP(kExprI64x2Add, WASM_LOCAL_GET(sum1),
+                                           WASM_LOCAL_GET(sum2))),
+       WASM_I64_ADD(WASM_SIMD_I64x2_EXTRACT_LANE(0, WASM_LOCAL_GET(sum)),
+                    WASM_SIMD_I64x2_EXTRACT_LANE(1, WASM_LOCAL_GET(sum)))});
+
+  for (int64_t x : compiler::ValueHelper::GetVector<int64_t>()) {
+    for (uint32_t i = 0; i < count; i++) {
+      r.builder().WriteMemory(&memory[i], x);
+    }
+    int64_t expected = count * x;
+    CHECK_EQ(r.Call(0), expected);
+  }
+}
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
 #undef WASM_SIMD_CHECK_LANE_S

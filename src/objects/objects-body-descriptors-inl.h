@@ -944,6 +944,19 @@ class WasmStruct::BodyDescriptor final : public BodyDescriptorBase {
     return WasmStruct::GcSafeSize(map);
   }
 };
+
+class WasmNull::BodyDescriptor : public DataOnlyBodyDescriptor {
+ public:
+  static_assert(WasmNull::kStartOfStrongFieldsOffset ==
+                WasmNull::kEndOfStrongFieldsOffset);
+
+  static constexpr int kSize = WasmNull::kSize;
+
+  static constexpr int SizeOf(Tagged<Map> map, Tagged<HeapObject> object) {
+    return kSize;
+  }
+};
+
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 class ExternalString::BodyDescriptor final : public BodyDescriptorBase {
@@ -996,9 +1009,7 @@ class InstructionStream::BodyDescriptor final : public BodyDescriptorBase {
   static inline void IterateBody(Tagged<Map> map, Tagged<HeapObject> obj,
                                  ObjectVisitor* v) {
     IterateProtectedPointer(obj, kCodeOffset, v);
-    // GC does not visit data/code in the header and in the body directly.
-    IteratePointers(obj, kStartOfStrongFieldsOffset, kEndOfStrongFieldsOffset,
-                    v);
+    IterateProtectedPointer(obj, kRelocationInfoOffset, v);
 
     Tagged<InstructionStream> istream = InstructionStream::unchecked_cast(obj);
     if (istream->IsFullyInitialized()) {
@@ -1218,16 +1229,10 @@ auto BodyDescriptorApply(InstanceType type, Args&&... args) {
 #if V8_ENABLE_WEBASSEMBLY
     case WASM_ARRAY_TYPE:
       return CALL_APPLY(WasmArray);
-    case WASM_CAPI_FUNCTION_DATA_TYPE:
-      return CALL_APPLY(WasmCapiFunctionData);
     case WASM_EXCEPTION_PACKAGE_TYPE:
       return CALL_APPLY(WasmExceptionPackage);
-    case WASM_EXPORTED_FUNCTION_DATA_TYPE:
-      return CALL_APPLY(WasmExportedFunctionData);
     case WASM_FUNC_REF_TYPE:
       return CALL_APPLY(WasmFuncRef);
-    case WASM_JS_FUNCTION_DATA_TYPE:
-      return CALL_APPLY(WasmJSFunctionData);
     case WASM_RESUME_DATA_TYPE:
       return CALL_APPLY(WasmResumeData);
     case WASM_CONTINUATION_OBJECT_TYPE:

@@ -4,14 +4,14 @@
 
 // Flags: --wasm-deopt --allow-natives-syntax --turboshaft-wasm
 // Flags: --experimental-wasm-inlining --liftoff
-// Flags: --turboshaft-wasm-instruction-selection-staged
+// Flags: --trace-deopt --trace-deopt-verbose
 
+d8.file.execute("test/mjsunit/mjsunit.js");
 d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
 
-(function TestDeoptCallRef() {
+(function TestDeoptTracing() {
   var builder = new WasmModuleBuilder();
   let funcRefT = builder.addType(kSig_i_ii);
-  let structT = builder.addStruct([makeField(kWasmI32, true)], kNoSuperType);
 
   builder.addFunction("add", funcRefT)
     .addBody([kExprLocalGet, 0, kExprLocalGet, 1, kExprI32Add])
@@ -20,22 +20,29 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
     .addBody([kExprLocalGet, 0, kExprLocalGet, 1, kExprI32Mul])
     .exportFunc();
 
-  let mainSig = makeSig([kWasmI32, kWasmI32, wasmRefType(funcRefT)], [kWasmI32]);
+  let mainSig = makeSig(
+    [kWasmI32, kWasmI32, wasmRefType(funcRefT)], [kWasmI32]);
+
   builder.addFunction("main", mainSig)
-    .addLocals(kWasmI32, 1)
     .addBody([
+      ...wasmI32Const(32),
+      ...wasmI64Const(64),
+      ...wasmF32Const(3.2),
+      ...wasmF64Const(6.4),
+      kExprRefNull, kAnyRefCode,
       kExprLocalGet, 0,
       kExprLocalGet, 1,
       kExprLocalGet, 2,
       kExprCallRef, funcRefT,
+      kExprReturn,
   ]).exportFunc();
 
   let wasm = builder.instantiate().exports;
-  assertEquals(42, wasm.main(12, 30, wasm.add));
+  assertEquals(2 + 3, wasm.main(2, 3, wasm.add));
   %WasmTierUpFunction(wasm.main);
+  assertEquals(2 + 3, wasm.main(2, 3, wasm.add));
   assertTrue(%IsTurboFanFunction(wasm.main));
-  // TODO(mliedtke): We cannot change the call target as deopts are not
-  // implemented yet!
-  assertEquals(42, wasm.main(12, 30, wasm.add));
-  assertTrue(%IsTurboFanFunction(wasm.main));
+  // New target on 2nd call_ref.
+  assertEquals(2 * 3, wasm.main(2, 3, wasm.mul));
+  assertFalse(%IsTurboFanFunction(wasm.main));
 })();

@@ -378,12 +378,10 @@
 
   # Slow tests.
   'array-constructor': [PASS, SLOW],
+  'array-splice': [PASS, SLOW],
   'json': [PASS, SLOW],
   'regress/asm/regress-775710': [PASS, SLOW],
   'regress/regress-crbug-820312': [PASS, SLOW],
-
-  # BUG(v8:4779): Crashes flakily with stress mode on arm64.
-  'array-splice': [PASS, SLOW, ['arch == arm64', NO_VARIANTS]],
 
   # BUG(v8:7880): Slow tests.
   'regress/regress-707066': [SKIP],
@@ -460,6 +458,8 @@
 
   'asm/*': [SKIP],
   'wasm/*': [SKIP],
+
+  'sandbox/regress/regress-334120897': [SKIP],
 
   # Tests tracing when generating wasm in TurboFan.
   'tools/compiler-trace-flags-wasm': [SKIP],
@@ -548,6 +548,7 @@
   'regress/regress-crbug-1052647': [PASS,FAIL],
   'regress/regress-1409058': [SKIP],
   'regress/regress-1447383': [SKIP],
+  'regress/regress-crbug-335592010': [SKIP],
 
   # Temporal intl tests won't work without i18n
   'temporal/function-exist': [FAIL],
@@ -1079,6 +1080,10 @@
   # at a time.
   'wasm/log-code-after-post-message': [SKIP],
 
+  # The tests assert that something is not optimized after deopting. As wasm
+  # code objects are shared, multiple isolates interfere with these test cases.
+  'wasm/deopt/*': [SKIP],
+
   # The test explicitly deserializes a wasm module and expects the resulting
   # wasm module to match the serialized one. With multiple isolate the resulting
   # wasm module can however, come from the native module cache, and therefore
@@ -1302,6 +1307,17 @@
   # https://crbug.com/v8/14421
   'wasm/multiple-code-spaces': [SKIP],
 }],  # 'verify_predictable'
+
+##############################################################################
+['arch in [ppc64, s390x] and pointer_compression', {
+
+  # Needs sandbox enabled.
+  'shared-memory/condition-async-wait-timeout' :[SKIP],
+  'shared-memory/condition-async-wait-realm-disposed' :[SKIP],
+  'shared-memory/mutex-async-lock-workers-timeout' :[SKIP],
+  'shared-memory/mutex-async-lock-realm-disposed' :[SKIP],
+
+}],  # arch in [ppc64, s390x] and pointer_compression'
 
 ##############################################################################
 ['simulator_run and (arch in [ppc64, s390x])', {
@@ -1722,6 +1738,7 @@
   'regress/wasm/regress-326156493': [SKIP],
   'regress/wasm/regress-326894018': [SKIP],
   'regress/wasm/regress-329032153': [SKIP],
+  'regress/wasm/regress-337870524': [SKIP],
   'regress/wasm/regress-crbug-1338980': [SKIP],
   'regress/wasm/regress-crbug-1355070': [SKIP],
   'regress/wasm/regress-crbug-1356718': [SKIP],
@@ -1970,6 +1987,14 @@
 ['(arch != x64 and arch != arm64) or (arch == arm64 and not pointer_compression)', {
   # --wasm-memory64-trap-handling only supported on x64 and arm64.
   'regress/wasm/regress-332939161': [SKIP],
+}],
+
+##############################################################################
+# TODO(mliedtke): Support deopts on all platforms.
+['(arch != x64)', {
+  # --wasm-deopt implementation experimental and not ported to most
+  # architectures, yet.
+  'wasm/deopt/*': [SKIP],
 }],
 
 ##############################################################################

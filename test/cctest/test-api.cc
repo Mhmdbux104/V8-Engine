@@ -3169,6 +3169,8 @@ static void CheckAlignedPointerInInternalField(Local<v8::Object> obj,
   obj->SetAlignedPointerInInternalField(0, value);
   i::heap::InvokeMajorGC(CcTest::heap());
   CHECK_EQ(value, obj->GetAlignedPointerFromInternalField(0));
+  CHECK_EQ(value,
+           obj->GetAlignedPointerFromInternalField(CcTest::isolate(), 0));
 }
 
 THREADED_TEST(InternalFieldsAlignedPointers) {
@@ -3229,6 +3231,11 @@ THREADED_TEST(SetAlignedPointerInInternalFields) {
     v8::SealHandleScope no_handle_leak(isolate);
     CHECK_EQ(heap_allocated_1, obj->GetAlignedPointerFromInternalField(0));
     CHECK_EQ(heap_allocated_2, obj->GetAlignedPointerFromInternalField(1));
+
+    CHECK_EQ(heap_allocated_1,
+             obj->GetAlignedPointerFromInternalField(isolate, 0));
+    CHECK_EQ(heap_allocated_2,
+             obj->GetAlignedPointerFromInternalField(isolate, 1));
   }
 
   indices[0] = 1;
@@ -3237,6 +3244,11 @@ THREADED_TEST(SetAlignedPointerInInternalFields) {
   i::heap::InvokeMajorGC(CcTest::heap());
   CHECK_EQ(heap_allocated_2, obj->GetAlignedPointerFromInternalField(0));
   CHECK_EQ(heap_allocated_1, obj->GetAlignedPointerFromInternalField(1));
+
+  CHECK_EQ(heap_allocated_2,
+           obj->GetAlignedPointerFromInternalField(isolate, 0));
+  CHECK_EQ(heap_allocated_1,
+           obj->GetAlignedPointerFromInternalField(isolate, 1));
 
   delete[] heap_allocated_1;
   delete[] heap_allocated_2;
@@ -3251,6 +3263,8 @@ static void CheckAlignedPointerInEmbedderData(LocalContext* env,
   CHECK_EQ(value, (*env)->GetAlignedPointerFromEmbedderData(index));
   CHECK_EQ(value,
            some_obj->GetAlignedPointerFromEmbedderDataInCreationContext(index));
+  CHECK_EQ(value, some_obj->GetAlignedPointerFromEmbedderDataInCreationContext(
+                      CcTest::isolate(), index));
 }
 
 static void* AlignedTestPointer(int i) {
@@ -19105,21 +19119,33 @@ THREADED_TEST(CreationContext) {
     Context::Scope scope(other_context);
     CHECK(object1->GetCreationContext().ToLocalChecked() == context1);
     CHECK(object1->GetCreationContextChecked() == context1);
+    CHECK(object1->GetCreationContext(isolate).ToLocalChecked() == context1);
+    CHECK(object1->GetCreationContextChecked(isolate) == context1);
     CheckContextId(object1, 1);
     CHECK(func1->GetCreationContext().ToLocalChecked() == context1);
     CHECK(func1->GetCreationContextChecked() == context1);
+    CHECK(func1->GetCreationContext(isolate).ToLocalChecked() == context1);
+    CHECK(func1->GetCreationContextChecked(isolate) == context1);
     CheckContextId(func1, 1);
     CHECK(instance1->GetCreationContext().ToLocalChecked() == context1);
     CHECK(instance1->GetCreationContextChecked() == context1);
+    CHECK(instance1->GetCreationContext(isolate).ToLocalChecked() == context1);
+    CHECK(instance1->GetCreationContextChecked(isolate) == context1);
     CheckContextId(instance1, 1);
     CHECK(object2->GetCreationContext().ToLocalChecked() == context2);
     CHECK(object2->GetCreationContextChecked() == context2);
+    CHECK(object2->GetCreationContext(isolate).ToLocalChecked() == context2);
+    CHECK(object2->GetCreationContextChecked(isolate) == context2);
     CheckContextId(object2, 2);
     CHECK(func2->GetCreationContext().ToLocalChecked() == context2);
     CHECK(func2->GetCreationContextChecked() == context2);
+    CHECK(func2->GetCreationContext(isolate).ToLocalChecked() == context2);
+    CHECK(func2->GetCreationContextChecked(isolate) == context2);
     CheckContextId(func2, 2);
     CHECK(instance2->GetCreationContext().ToLocalChecked() == context2);
     CHECK(instance2->GetCreationContextChecked() == context2);
+    CHECK(instance2->GetCreationContext(isolate).ToLocalChecked() == context2);
+    CHECK(instance2->GetCreationContextChecked(isolate) == context2);
     CheckContextId(instance2, 2);
   }
 
@@ -26832,6 +26858,21 @@ TEST(AtomicsWaitCallback) {
 
 #if V8_ENABLE_WEBASSEMBLY
 namespace v8::internal::wasm {
+
+TEST(WasmCodeFlushingOnMemoryPressure) {
+  i::v8_flags.flush_liftoff_code = true;
+  WasmRunner<int32_t> r(TestExecutionTier::kLiftoff);
+  r.Build({WASM_I32_ADD(WASM_I32V_1(11), WASM_I32V_1(44))});
+  CHECK_EQ(55, r.Call());
+
+  // We should have some Liftoff code compiled.
+  CHECK_NE(GetWasmEngine()->GetLiftoffCodeSize(), 0);
+
+  v8::Isolate* isolate = CcTest::isolate();
+  isolate->MemoryPressureNotification(v8::MemoryPressureLevel::kCritical);
+  // When there is memory pressure, flush all Liftoff code.
+  CHECK_EQ(GetWasmEngine()->GetLiftoffCodeSize(), 0);
+}
 
 TEST(WasmI32AtomicWaitCallback) {
   WasmRunner<int32_t, int32_t, int32_t, double> r(TestExecutionTier::kTurbofan);

@@ -49,25 +49,26 @@ namespace internal {
   F(TransitionElementsKind, 2, 1)      \
   F(TransitionElementsKindWithKind, 2, 1)
 
-#define FOR_EACH_INTRINSIC_ATOMICS(F, I)               \
-  F(AtomicsLoad64, 2, 1)                               \
-  F(AtomicsStore64, 3, 1)                              \
-  F(AtomicsAdd, 3, 1)                                  \
-  F(AtomicsAnd, 3, 1)                                  \
-  F(AtomicsCompareExchange, 4, 1)                      \
-  F(AtomicsExchange, 3, 1)                             \
-  F(AtomicsNumWaitersForTesting, 2, 1)                 \
-  F(AtomicsNumAsyncWaitersForTesting, 0, 1)            \
-  F(AtomicsNumUnresolvedAsyncPromisesForTesting, 2, 1) \
-  F(AtomicsOr, 3, 1)                                   \
-  F(AtomicsSub, 3, 1)                                  \
-  F(AtomicsXor, 3, 1)                                  \
-  F(SetAllowAtomicsWait, 1, 1)                         \
-  F(AtomicsLoadSharedStructOrArray, 2, 1)              \
-  F(AtomicsStoreSharedStructOrArray, 3, 1)             \
-  F(AtomicsExchangeSharedStructOrArray, 3, 1)          \
-  F(AtomicsCompareExchangeSharedStructOrArray, 4, 1)   \
-  F(AtomicsSynchronizationPrimitiveNumWaitersForTesting, 1, 1)
+#define FOR_EACH_INTRINSIC_ATOMICS(F, I)                       \
+  F(AtomicsLoad64, 2, 1)                                       \
+  F(AtomicsStore64, 3, 1)                                      \
+  F(AtomicsAdd, 3, 1)                                          \
+  F(AtomicsAnd, 3, 1)                                          \
+  F(AtomicsCompareExchange, 4, 1)                              \
+  F(AtomicsExchange, 3, 1)                                     \
+  F(AtomicsNumWaitersForTesting, 2, 1)                         \
+  F(AtomicsNumAsyncWaitersForTesting, 0, 1)                    \
+  F(AtomicsNumUnresolvedAsyncPromisesForTesting, 2, 1)         \
+  F(AtomicsOr, 3, 1)                                           \
+  F(AtomicsSub, 3, 1)                                          \
+  F(AtomicsXor, 3, 1)                                          \
+  F(SetAllowAtomicsWait, 1, 1)                                 \
+  F(AtomicsLoadSharedStructOrArray, 2, 1)                      \
+  F(AtomicsStoreSharedStructOrArray, 3, 1)                     \
+  F(AtomicsExchangeSharedStructOrArray, 3, 1)                  \
+  F(AtomicsCompareExchangeSharedStructOrArray, 4, 1)           \
+  F(AtomicsSynchronizationPrimitiveNumWaitersForTesting, 1, 1) \
+  F(AtomicsSychronizationNumAsyncWaitersInIsolateForTesting, 0, 1)
 
 #define FOR_EACH_INTRINSIC_BIGINT(F, I) \
   F(BigIntBinaryOp, 3, 1)               \
@@ -314,7 +315,7 @@ namespace internal {
   F(DefineGetterPropertyUnchecked, 4, 1)                               \
   F(DefineSetterPropertyUnchecked, 4, 1)                               \
   F(DeleteProperty, 3, 1)                                              \
-  F(DisposeDisposableStack, 1, 1)                                      \
+  F(DisposeDisposableStack, 3, 1)                                      \
   F(GetDerivedMap, 2, 1)                                               \
   F(GetFunctionName, 1, 1)                                             \
   F(GetOwnPropertyDescriptor, 2, 1)                                    \
@@ -527,13 +528,14 @@ namespace internal {
   F(EnsureFeedbackVectorForFunction, 1, 1)    \
   F(FinalizeOptimization, 0, 1)               \
   F(ForceFlush, 1, 1)                         \
-  F(GetCallable, 0, 1)                        \
+  F(GetCallable, 1, 1)                        \
   F(GetFunctionForCurrentFrame, 0, 1)         \
   F(GetInitializerFunction, 1, 1)             \
   F(GetOptimizationStatus, 1, 1)              \
   F(GetUndetectable, 0, 1)                    \
   F(GetWeakCollectionSize, 1, 1)              \
   F(GlobalPrint, -1, 1)                       \
+  F(HasCowElements, 1, 1)                     \
   F(HasDictionaryElements, 1, 1)              \
   F(HasDoubleElements, 1, 1)                  \
   F(HasElementsInALargeObjectSpace, 1, 1)     \

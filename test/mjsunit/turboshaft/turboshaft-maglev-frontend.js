@@ -12,7 +12,7 @@
 %NeverOptimizeFunction(assertOptimized);
 %NeverOptimizeFunction(assertUnoptimized);
 
-function math_smi(x, y) {
+function math_smi(x, y, z) {
   let a = x * y;
   a = a + 152;
   a = a / x;
@@ -20,13 +20,14 @@ function math_smi(x, y) {
   a = a - y;
   a = a % 5;
   a--;
+  a = -z + a;
   return a;
 }
 %PrepareFunctionForOptimization(math_smi);
-assertEquals(3, math_smi(4, 3));
-assertEquals(3, math_smi(4, 3));
+assertEquals(8, math_smi(4, 3, -5));
+assertEquals(8, math_smi(4, 3, -5));
 %OptimizeFunctionOnNextCall(math_smi);
-assertEquals(3, math_smi(4, 3));
+assertEquals(8, math_smi(4, 3, -5));
 assertOptimized(math_smi);
 assertEquals(NaN, math_smi("a", "b"));
 assertUnoptimized(math_smi);
@@ -947,6 +948,67 @@ assertOptimized(simple_loop);
   assertOptimized(typed_arr);
 }
 
+// Testing clamped Uint8 typed array.
+{
+  let uint32_arr = new Uint32Array(5);
+  uint32_arr[1] = 168;
+  uint32_arr[2] = 5896;
+  let uint8_clamped_arr = new Uint8ClampedArray(10);
+
+  function store_clamped_array(x, small_num, large_num, nan) {
+    // Storing Float64 (< 255)
+    let f64_small = x + 3.45;
+    uint8_clamped_arr[0] = f64_small;
+    // Storing Float64 (> 255);
+    let f64_large = x + 18956.586;
+    uint8_clamped_arr[1] = f64_large;
+
+    // Storing Int32 (< 255)
+    let i32_small = x + 17;
+    uint8_clamped_arr[2] = i32_small;
+    // Storing Int32 (> 255)
+    let i32_large = x + 25896;
+    uint8_clamped_arr[3] = i32_large;
+
+    // Storing uint32 (< 255)
+    let uint32_small = uint32_arr[1];
+    uint8_clamped_arr[4] = uint32_small;
+    let uint32_large = uint32_arr[2];
+    uint8_clamped_arr[5] = uint32_large;
+
+    // Storing number (small)
+    uint8_clamped_arr[6] = small_num;
+    // Storing number (large)
+    uint8_clamped_arr[7] = large_num;
+    // Storing number (NaN)
+    uint8_clamped_arr[8] = nan;
+  }
+
+  let expected = new Uint8ClampedArray([7,255,21,255,168,255,6,255,0,0]);
+
+  %PrepareFunctionForOptimization(store_clamped_array);
+  store_clamped_array(4, 6, 1896.365, NaN);
+  assertEquals(expected, uint8_clamped_arr);
+
+  // Reseting the array
+  uint8_clamped_arr = new Uint8ClampedArray(10);
+
+  %OptimizeFunctionOnNextCall(store_clamped_array);
+  store_clamped_array(4, 6, 1896.365, NaN);
+  assertEquals(expected, uint8_clamped_arr);
+  assertOptimized(store_clamped_array);
+
+  // Triggering deopt when trying to store a non-number
+  store_clamped_array(4, "abc", 1896.365);
+  expected[6] = 0;
+  assertEquals(expected, uint8_clamped_arr);
+  // Note: we don't assertUnoptimized here because in some configurations where
+  // some clamped Uint8 operations are not supported, the stores of
+  // `store_clamped_array` are compiled to SetKeyedGeneric by Maglev, and thus
+  // do not deopt for non-numbers. If the result is correct, then deopt or not,
+  // the correct thing probably happened.
+}
+
 // Testing dataview creation, loads and stores.
 {
   function dataview() {
@@ -1422,4 +1484,142 @@ let glob_b = 3.35;
   assertEquals(15, call_arg(add3, 3, 5, 7));
   assertEquals(8, call_arg(add2, 3, 5, 7));
   assertOptimized(call_arg);
+}
+
+// Testing Undetectable detection.
+{
+  function check_undetectable(x) {
+    let r = x == null;
+    if (x == null) return 17;
+    return r;
+  };
+
+  %PrepareFunctionForOptimization(check_undetectable);
+  assertEquals(false, check_undetectable(42));
+  %OptimizeFunctionOnNextCall(check_undetectable);
+  assertEquals(false, check_undetectable(42));
+  assertOptimized(check_undetectable);
+  assertEquals(17, check_undetectable(%GetUndetectable()));
+  // Should deoptimize because of invalidated NoUndetectableObjects protector.
+  assertUnoptimized(check_undetectable);
+  %OptimizeFunctionOnNextCall(check_undetectable);
+  assertEquals(17, check_undetectable(%GetUndetectable()));
+  assertOptimized(check_undetectable);
+}
+
+// Testing switches.
+{
+  function f_switch(x) {
+    switch(x) {
+      // Need at least v8_flags.switch_table_min_cases (= 6) cases so that the
+      // bytecode optimizes this switch with a jumptable rather than generating
+      // cascading ifs/elses.
+      case 3: return 3;
+      case 4: return 5;
+      case 5: return 7;
+      case 6: return 11;
+      // hole between 6 and 9
+      case 9: return 13;
+      // hole between 9 and 13
+      case 13: return 17;
+      default: return 19;
+    }
+  }
+
+  %PrepareFunctionForOptimization(f_switch);
+  assertEquals(3, f_switch(3));
+  assertEquals(5, f_switch(4));
+  assertEquals(7, f_switch(5));
+  assertEquals(11, f_switch(6));
+  assertEquals(13, f_switch(9));
+  assertEquals(17, f_switch(13));
+  // Testing holes/default case
+  assertEquals(19, f_switch(0));
+  assertEquals(19, f_switch(2));
+  assertEquals(19, f_switch(7));
+  assertEquals(19, f_switch(8));
+  assertEquals(19, f_switch(10));
+  assertEquals(19, f_switch(12));
+  assertEquals(19, f_switch(42));
+
+  %OptimizeFunctionOnNextCall(f_switch);
+  assertEquals(3, f_switch(3));
+  assertOptimized(f_switch);
+  assertEquals(5, f_switch(4));
+  assertEquals(7, f_switch(5));
+  assertEquals(11, f_switch(6));
+  assertEquals(13, f_switch(9));
+  assertEquals(17, f_switch(13));
+  assertOptimized(f_switch);
+  // Testing holes/default case
+  assertEquals(19, f_switch(0));
+  assertEquals(19, f_switch(2));
+  assertEquals(19, f_switch(7));
+  assertEquals(19, f_switch(8));
+  assertEquals(19, f_switch(10));
+  assertEquals(19, f_switch(12));
+  assertEquals(19, f_switch(42));
+  assertOptimized(f_switch);
+}
+
+// Testing load named on numbers.
+{
+  function array_length(arr) {
+    return arr.length;
+  }
+
+  %PrepareFunctionForOptimization(array_length);
+  assertEquals(3, array_length([1, 2, 3]));
+  assertEquals(undefined, array_length(3.45));
+  %OptimizeFunctionOnNextCall(array_length);
+  assertEquals(3, array_length([1, 2, 3]));
+  assertEquals(undefined, array_length(3.45));
+  assertEquals(undefined, array_length(1));
+  assertOptimized(array_length);
+}
+
+// Testing load with constant string key.
+{
+  let o = { "a" : 42, "b": 17 };
+
+  function load_const_key(k) {
+    return o[k];
+  }
+
+  %PrepareFunctionForOptimization(load_const_key);
+  assertEquals(42, load_const_key("a"));
+  %OptimizeFunctionOnNextCall(load_const_key);
+  assertEquals(42, load_const_key("a"));
+  assertOptimized(load_const_key);
+  assertEquals(17, load_const_key("b"));
+  assertUnoptimized(load_const_key);
+}
+
+// Testing StoreGlobal.
+{
+  function store_glob() {
+    glob_a = 42;
+  }
+
+  %PrepareFunctionForOptimization(store_glob);
+  store_glob();
+  assertEquals(glob_a, 42);
+  glob_a = 25;
+  %OptimizeFunctionOnNextCall(store_glob);
+  store_glob();
+  assertEquals(glob_a, 42);
+  assertOptimized(store_glob);
+}
+
+// Testing RestLength.
+{
+  function rest_len(a, ...rest) {
+    return rest.length;
+  }
+
+  %PrepareFunctionForOptimization(rest_len);
+  assertEquals(4, rest_len("a", 1, {}, 15.25, []));
+  %OptimizeFunctionOnNextCall(rest_len);
+  assertEquals(4, rest_len("a", 1, {}, 15.25, []));
+  assertOptimized(rest_len);
 }
