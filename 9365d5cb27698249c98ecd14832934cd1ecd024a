@@ -16,6 +16,24 @@
       "message": "LGTM, but I\u0027m not an OWNER.",
       "revId": "9365d5cb27698249c98ecd14832934cd1ecd024a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678a7cd0_4906d570",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-10T10:50:04Z",
+      "side": 1,
+      "message": "I am an owner of `src/deoptimizer` now. 😊",
+      "parentUuid": "8a88d433_ff6e17d8",
+      "revId": "9365d5cb27698249c98ecd14832934cd1ecd024a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
