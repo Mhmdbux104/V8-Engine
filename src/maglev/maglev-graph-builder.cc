@@ -10623,7 +10623,6 @@ void MaglevGraphBuilder::BuildBranchIfRootConstant(
     BranchSpecializationMode mode) {
   ValueNode* original_node = node;
   JumpType original_jump_type = jump_type;
-
   int fallthrough_offset = next_offset();
   int jump_offset = iterator_.GetJumpTargetOffset();
 
@@ -10636,19 +10635,19 @@ void MaglevGraphBuilder::BuildBranchIfRootConstant(
     false_target = &jump_targets_[jump_offset];
   }
 
+  if (root_index != RootIndex::kTrueValue &&
+      root_index != RootIndex::kFalseValue &&
+      CheckType(node, NodeType::kBoolean)) {
+    MarkBranchDeadAndJumpIfNeeded(jump_type == kJumpIfFalse);
+    return;
+  }
+
   while (LogicalNot* logical_not = node->TryCast<LogicalNot>()) {
     // Bypassing logical not(s) on the input and swapping true/false
     // destinations.
     node = logical_not->value().node();
     std::swap(true_target, false_target);
     jump_type = NegateJumpType(jump_type);
-  }
-
-  if (root_index != RootIndex::kTrueValue &&
-      root_index != RootIndex::kFalseValue &&
-      CheckType(node, NodeType::kBoolean)) {
-    MarkBranchDeadAndJumpIfNeeded(jump_type == kJumpIfFalse);
-    return;
   }
 
   if (RootConstant* c = node->TryCast<RootConstant>()) {
