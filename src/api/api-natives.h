@@ -8,6 +8,7 @@
 #include "include/v8-template.h"
 #include "src/handles/handles.h"
 #include "src/handles/maybe-handles.h"
+#include "src/objects/contexts.h"
 #include "src/objects/objects.h"
 #include "src/objects/property-details.h"
 
@@ -41,6 +42,11 @@ class ApiNatives {
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> InstantiateObject(
       Isolate* isolate, Handle<ObjectTemplateInfo> data,
       Handle<JSReceiver> new_target = Handle<JSReceiver>());
+
+  V8_WARN_UNUSED_RESULT V8_INLINE static MaybeHandle<JSObject>
+  TryInstantiateObjectFromCache(Isolate* isolate,
+                                Handle<NativeContext> native_context,
+                                Handle<ObjectTemplateInfo> info);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> InstantiateRemoteObject(
       Handle<ObjectTemplateInfo> data);
