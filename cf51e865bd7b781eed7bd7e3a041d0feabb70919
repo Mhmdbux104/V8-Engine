@@ -33,6 +33,24 @@
       "message": "I might be lacking context; can this be achieved by crunching the snapshot data to figure out which object is \"window.foo.bar\", based on property names? Or is that approach not possible because of some reason?",
       "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed23b5b_65bf890a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3436631
+      },
+      "writtenOn": "2024-05-10T18:15:17Z",
+      "side": 1,
+      "message": "I made the request when I met with Seth. Basically we have internal JS utilities we can inject into a running instance of our app to help us track objects/DOM elements through speific workflows. It basically uses WeakRefs to track things ... what we want to be able to do is correlate those objects to entries in the heap snapshots we take when we detect something has not Garbage Collected as expected.\n\nPerhaps an alternate approach would be to augment the heap-snapshot tool to include a column that displays the value of a property on an object. It could be some special property name you guys dictate, or maybe even the user could specify so we can tag things on our end?\n\nThe main reason for this ask is that heap snapshots can be quite noisy so locating a specific instance of an object or a DOM element amongst hundreds if not thousands of entries is quite tedious.",
+      "parentUuid": "d693ef3b_41d254c5",
+      "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
