@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aba53068_9ab54f7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-10T14:34:32Z",
+      "side": 1,
+      "message": "Thanks for the reviews! Question addressed; landing.",
+      "revId": "8034d2b5ee5fe51eae52d0bced52a24e3aabe27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "894a7af3_2034e4ec",
         "filename": "src/execution/frames.cc",
         "patchSetId": 1
@@ -71,6 +88,30 @@
       "writtenOn": "2024-05-10T09:30:34Z",
       "side": 1,
       "message": "So just to clarify: The `WasmModuleObject` has a pointer to the `ManagedWasmNativeModule` which is just an external pointer? I guess, this is another todo for the sandbox?\n\nIt doesn\u0027t seem that the shortcut pointer in line 1203 exists if the pointer is read from the heap?",
+      "range": {
+        "startLine": 1142,
+        "startChar": 29,
+        "endLine": 1142,
+        "endChar": 53
+      },
+      "revId": "8034d2b5ee5fe51eae52d0bced52a24e3aabe27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "def535c6_3c17d54a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-10T14:34:32Z",
+      "side": 1,
+      "message": "Summarizing offline discussion:\n\n(1) Yes, the `WasmModuleObject` has a \"managed\" external pointer to a `NativeModule`. That\u0027s WAI and will remain that way. It\u0027s not a raw pointer; it goes through the ExternalPointerTable.\n\n(2) This function here (including line 1203) is the one place where we create a `WasmTrustedInstanceData` from a `WasmModuleObject`. We only care about being self-consistent: everything is being read off that WasmModuleObject; only *afterwards* the trusted instance data is read-only and trusted. If an attacker corrupted the WasmModuleObject (swapping out its external pointer), that would be no worse than simply supplying a different WasmModuleObject for the Wasm instance creation.",
+      "parentUuid": "d8fcc553_4e8d80db",
       "range": {
         "startLine": 1142,
         "startChar": 29,
