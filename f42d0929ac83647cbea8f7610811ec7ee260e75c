@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1916c486_e2decc82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-10T09:15:18Z",
+      "side": 1,
+      "message": "Hey, can you take a look please? (It\u0027s the automatic fuzzer thingy)",
+      "revId": "f42d0929ac83647cbea8f7610811ec7ee260e75c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
