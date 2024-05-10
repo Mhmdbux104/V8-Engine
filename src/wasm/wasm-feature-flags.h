@@ -53,7 +53,12 @@
   /* Shared-Everything Threads proposal. */                                    \
   /* https://github.com/WebAssembly/shared-everything-threads */               \
   /* V8 side owner: manoskouk */                                               \
-  V(shared, "shared-everything threads", false)
+  V(shared, "shared-everything threads", false)                                \
+                                                                               \
+  /* Memory control proposal. */                                               \
+  /* https://github.com/WebAssembly/memory-control */                          \
+  /* V8 side owner: ahaas */                                                   \
+  V(memory_control, "memory control", false)
 
 // #############################################################################
 // Staged features (disabled by default, but enabled via --wasm-staging (also
