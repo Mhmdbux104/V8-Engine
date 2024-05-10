@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b3bfa9b_c81c5528",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2110,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-10T14:11:30Z",
+      "side": 1,
+      "message": "The CheckString is created 2 lines above, without any maps, so `params.maps()` will always be empty.",
+      "range": {
+        "startLine": 2110,
+        "startChar": 40,
+        "endLine": 2110,
+        "endChar": 79
+      },
+      "revId": "ac4d40358051e33048f68bf61a65ef2801f18fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517b0572_1e3ccc8a",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-10T14:11:30Z",
+      "side": 1,
+      "message": "I don\u0027t think that this is correct: if you don\u0027t have any particular map string in the feedback, you should assume that it could be any string. I think that the logic should be something like\n```\nif (!params.maps().contains(external string map)) {\n  StringLengthNoExternal\n} else {\n  StringLengthMaybeExternal\n}\n```",
+      "range": {
+        "startLine": 2112,
+        "startChar": 2,
+        "endLine": 2115,
+        "endChar": 3
+      },
+      "revId": "ac4d40358051e33048f68bf61a65ef2801f18fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f1019a_d39a34ba",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-10T14:11:30Z",
+      "side": 1,
+      "message": "Why not, but you didn\u0027t change the lowering of CheckString, which means that it still doesn\u0027t look at the exact type of the string maps. (the Turboshaft graph builder converts CheckString to ObjectIs, which is then lowered here https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/machine-lowering-reducer-inl.h;l\u003d359-375;drc\u003d5abcfaa83a88a3f520cdd2f115c3adc77097956a (or a bit further down depending on V8_STATIC_ROOTS_BOOL)\nThis means that if a function is \"prepared\" with non-external string and then optimized, you\u0027ll generate StringLength nodes. And then if you call it with an external string, the CheckStrings will pass, and the StringLength will load the wrong length.",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 2
+      },
+      "revId": "ac4d40358051e33048f68bf61a65ef2801f18fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a554d246_bb57ff87",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-10T14:11:30Z",
+      "side": 1,
+      "message": "It looks like most places that call CheckString currently don\u0027t pass anything for this parameter, which is then always empty (and when it\u0027s empty, you have to be conservative and assume that we could have an external string, cf my other comments).",
+      "range": {
+        "startLine": 1072,
+        "startChar": 30,
+        "endLine": 1072,
+        "endChar": 76
+      },
+      "revId": "ac4d40358051e33048f68bf61a65ef2801f18fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
