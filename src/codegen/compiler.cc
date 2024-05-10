@@ -1006,7 +1006,7 @@ class OptimizedCodeCache : public AllStatic {
       if (maybe_code.has_value()) code = maybe_code.value();
     } else {
       feedback_vector->EvictOptimizedCodeMarkedForDeoptimization(
-          isolate, shared, "OptimizedCodeCache::Get");
+          isolate, *function, "OptimizedCodeCache::Get");
       code = feedback_vector->optimized_code(isolate);
     }
 
@@ -1226,6 +1226,7 @@ MaybeHandle<Code> CompileTurbofan(Isolate* isolate, Handle<JSFunction> function,
     }
   }
 
+  function->SetInterruptBudget(isolate, CodeKind::BASELINE);
   if (isolate->has_exception()) isolate->clear_exception();
   return {};
 }
@@ -4176,6 +4177,8 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
     CompilerTracer::TraceFinishMaglevCompile(
         isolate, function, job->is_osr(), job->prepare_in_ms(),
         job->execute_in_ms(), job->finalize_in_ms());
+  } else {
+    function->SetInterruptBudget(isolate, CodeKind::BASELINE);
   }
 #endif
 }
@@ -4199,7 +4202,7 @@ void Compiler::PostInstantiation(Handle<JSFunction> function,
       // deoptimized the code on the feedback vector. So check for any
       // deoptimized code just before installing it on the funciton.
       function->feedback_vector()->EvictOptimizedCodeMarkedForDeoptimization(
-          isolate, *shared, "new function from shared function info");
+          isolate, *function, "new function from shared function info");
       Tagged<Code> code = function->feedback_vector()->optimized_code(isolate);
       if (!code.is_null()) {
         // Caching of optimized code enabled and optimized code found.
