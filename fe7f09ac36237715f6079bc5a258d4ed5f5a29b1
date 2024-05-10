@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "98fa18b9_8d25a326",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-05-10T02:31:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e1df7f0_5c1f41b7",
+      "revId": "fe7f09ac36237715f6079bc5a258d4ed5f5a29b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "21ddcf7f_ff0ef700",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4566dffe_b76ae7d5",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-05-10T02:31:36Z",
+      "side": 1,
+      "message": "Do you mean that I should change the return type to `Maybe\u003cbool\u003e` and change the return to `return then_result.is_null() ? Nothing\u003cbool\u003e : Just(true)`? Seems like unnecessary complexity since the caller is using this value to decide if execute the cleanup logic or not, and not to immediately return if this call fails.",
+      "parentUuid": "75228338_889c66a2",
+      "revId": "fe7f09ac36237715f6079bc5a258d4ed5f5a29b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "609f104c_ce5225e4",
         "filename": "src/objects/js-atomics-synchronization.cc",
         "patchSetId": 1
@@ -82,6 +118,24 @@
       "writtenOn": "2024-05-09T22:21:59Z",
       "side": 1,
       "message": "I think you can use\n\n```\nASSIGN_RETURN_ON_EXCEPTION_VALUE(\n  isolate, waiting_for_callback_promise,\n  PerformPromiseThen(...), MaybeHandle\u003cJSPromise\u003e());\n```",
+      "revId": "fe7f09ac36237715f6079bc5a258d4ed5f5a29b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5878891c_f1aa37a0",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-05-10T02:31:36Z",
+      "side": 1,
+      "message": "Thanks. I went with `ASSIGN_RETURN_ON_EXCEPTION` because the function\u0027s return type is a `MaybeHandle`.",
+      "parentUuid": "609f104c_ce5225e4",
       "revId": "fe7f09ac36237715f6079bc5a258d4ed5f5a29b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +153,24 @@
       "writtenOn": "2024-05-09T22:21:59Z",
       "side": 1,
       "message": "Ditto on `ASSIGN_RETURN_ON_EXCEPTION_VALUE`",
+      "revId": "fe7f09ac36237715f6079bc5a258d4ed5f5a29b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c82af5d_8a64927c",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-05-10T02:31:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d01789e_62533cee",
       "revId": "fe7f09ac36237715f6079bc5a258d4ed5f5a29b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
