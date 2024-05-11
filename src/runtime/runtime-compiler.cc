@@ -163,7 +163,7 @@ RUNTIME_FUNCTION(Runtime_HealOptimizedCodeSlot) {
   DCHECK(function->shared()->is_compiled());
 
   function->feedback_vector()->EvictOptimizedCodeMarkedForDeoptimization(
-      isolate, function->shared(), "Runtime_HealOptimizedCodeSlot");
+      isolate, *function, "Runtime_HealOptimizedCodeSlot");
   return function->code(isolate);
 }
 

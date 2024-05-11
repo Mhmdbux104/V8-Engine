@@ -1006,7 +1006,7 @@ class OptimizedCodeCache : public AllStatic {
       if (maybe_code.has_value()) code = maybe_code.value();
     } else {
       feedback_vector->EvictOptimizedCodeMarkedForDeoptimization(
-          isolate, shared, "OptimizedCodeCache::Get");
+          isolate, *function, "OptimizedCodeCache::Get");
       code = feedback_vector->optimized_code(isolate);
     }
 
@@ -1051,6 +1051,9 @@ class OptimizedCodeCache : public AllStatic {
       if (feedback_vector->has_optimized_code() &&
           feedback_vector->optimized_code(isolate)->kind() == code->kind()) {
         feedback_vector->ClearOptimizedCode();
+      }
+      if (code->is_turbofanned()) {
+        function->SetInterruptBudget(isolate, CodeKind::BASELINE);
       }
       return;
     }
@@ -1226,6 +1229,7 @@ MaybeHandle<Code> CompileTurbofan(Isolate* isolate, Handle<JSFunction> function,
     }
   }
 
+  function->SetInterruptBudget(isolate, CodeKind::BASELINE);
   if (isolate->has_exception()) isolate->clear_exception();
   return {};
 }
@@ -4126,6 +4130,7 @@ void Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
       function->set_code(shared->GetCode(isolate));
     }
   }
+  function->SetInterruptBudget(isolate, CodeKind::BASELINE);
 }
 
 // static
@@ -4199,7 +4204,7 @@ void Compiler::PostInstantiation(Handle<JSFunction> function,
       // deoptimized the code on the feedback vector. So check for any
       // deoptimized code just before installing it on the funciton.
       function->feedback_vector()->EvictOptimizedCodeMarkedForDeoptimization(
-          isolate, *shared, "new function from shared function info");
+          isolate, *function, "new function from shared function info");
       Tagged<Code> code = function->feedback_vector()->optimized_code(isolate);
       if (!code.is_null()) {
         // Caching of optimized code enabled and optimized code found.
