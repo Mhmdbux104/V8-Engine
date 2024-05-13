@@ -34,6 +34,24 @@
       "parentUuid": "09c5359a_95d992a8",
       "revId": "ca83503c7aa4d3e974a63ac921c9d705b9cbb066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d98b1983_2064e0f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-13T12:04:37Z",
+      "side": 1,
+      "message": "Oh actually my assumption was wrong maybe? I think the revert didn\u0027t make it into the branch. It\u0027s first in https://chromium-review.googlesource.com/c/chromium/src/+/5533669 which has not landed... So I guess it\u0027s in. But for consistency, it should also reland asap to main...",
+      "parentUuid": "7784055a_be8b126e",
+      "revId": "ca83503c7aa4d3e974a63ac921c9d705b9cbb066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
