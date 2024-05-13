@@ -178,6 +178,8 @@ const char* FeedbackMetadata::Kind2String(FeedbackSlotKind kind) {
       return "CloneObject";
     case FeedbackSlotKind::kJumpLoop:
       return "JumpLoop";
+    case FeedbackSlotKind::kBranch:
+      return "Branch";
   }
 }
 
@@ -265,10 +267,10 @@ Handle<FeedbackVector> FeedbackVector::New(
       case FeedbackSlotKind::kForIn:
       case FeedbackSlotKind::kCompareOp:
       case FeedbackSlotKind::kBinaryOp:
-        vector->Set(slot, Smi::zero(), SKIP_WRITE_BARRIER);
-        break;
       case FeedbackSlotKind::kLiteral:
+      case FeedbackSlotKind::kBranch:
         vector->Set(slot, Smi::zero(), SKIP_WRITE_BARRIER);
+        extra_value = Smi::zero();
         break;
       case FeedbackSlotKind::kCall:
         vector->Set(slot, *uninitialized_sentinel, SKIP_WRITE_BARRIER);
@@ -632,6 +634,7 @@ bool FeedbackNexus::Clear(ClearBehavior behavior) {
       break;
 
     case FeedbackSlotKind::kLiteral:
+    case FeedbackSlotKind::kBranch:
       if (!IsCleared()) {
         SetFeedback(Smi::zero(), SKIP_WRITE_BARRIER);
         feedback_updated = true;
@@ -873,6 +876,7 @@ InlineCacheState FeedbackNexus::ic_state() const {
     }
 
     case FeedbackSlotKind::kInvalid:
+    case FeedbackSlotKind::kBranch:
       UNREACHABLE();
   }
   return InlineCacheState::UNINITIALIZED;

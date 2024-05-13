@@ -388,9 +388,14 @@ namespace interpreter {
     OperandType::kUImm)                                                        \
   V(JumpIfToBooleanFalse, ImplicitRegisterUse::kReadAccumulator,               \
     OperandType::kUImm)                                                        \
+  V(JumpIfToBooleanFalseAndUpdateFeedback,                                     \
+    ImplicitRegisterUse::kReadAccumulator, OperandType::kUImm,                 \
+    OperandType::kIdx)                                                         \
   /* - [End ToBoolean jumps] */                                                \
   V(JumpIfTrue, ImplicitRegisterUse::kReadAccumulator, OperandType::kUImm)     \
   V(JumpIfFalse, ImplicitRegisterUse::kReadAccumulator, OperandType::kUImm)    \
+  V(JumpIfFalseAndUpdateFeedback, ImplicitRegisterUse::kReadAccumulator,       \
+    OperandType::kUImm, OperandType::kIdx)                                     \
   V(JumpIfNull, ImplicitRegisterUse::kReadAccumulator, OperandType::kUImm)     \
   V(JumpIfNotNull, ImplicitRegisterUse::kReadAccumulator, OperandType::kUImm)  \
   V(JumpIfUndefined, ImplicitRegisterUse::kReadAccumulator,                    \
@@ -490,7 +495,8 @@ namespace interpreter {
 
 #define JUMP_TOBOOLEAN_CONDITIONAL_IMMEDIATE_BYTECODE_LIST(V) \
   V(JumpIfToBooleanTrue)                                      \
-  V(JumpIfToBooleanFalse)
+  V(JumpIfToBooleanFalse)                                     \
+  V(JumpIfToBooleanFalseAndUpdateFeedback)
 
 #define JUMP_TOBOOLEAN_CONDITIONAL_CONSTANT_BYTECODE_LIST(V) \
   V(JumpIfToBooleanTrueConstant)                             \
@@ -500,6 +506,7 @@ namespace interpreter {
   JUMP_TOBOOLEAN_CONDITIONAL_IMMEDIATE_BYTECODE_LIST(V) \
   V(JumpIfTrue)                                         \
   V(JumpIfFalse)                                        \
+  V(JumpIfFalseAndUpdateFeedback)                       \
   V(JumpIfNull)                                         \
   V(JumpIfNotNull)                                      \
   V(JumpIfUndefined)                                    \
