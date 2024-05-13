@@ -56,6 +56,30 @@
       },
       "revId": "f511a4b7444cef5727d06eec8404221b7ca0c057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e075152c_0dfc06d6",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-13T13:20:35Z",
+      "side": 1,
+      "message": "I think it\u0027s not a huge problem in this bottleneck anymore. Changed to the cage check where we can to still keep this as fast as possible.",
+      "parentUuid": "f78ff661_08a94bbc",
+      "range": {
+        "startLine": 126,
+        "startChar": 39,
+        "endLine": 126,
+        "endChar": 48
+      },
+      "revId": "f511a4b7444cef5727d06eec8404221b7ca0c057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
