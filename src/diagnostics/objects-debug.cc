@@ -2665,12 +2665,15 @@ static bool CheckOneBackPointer(Tagged<Map> current_map, Tagged<Map> target) {
 bool TransitionsAccessor::IsConsistentWithBackPointers() {
   DisallowGarbageCollection no_gc;
   bool success = true;
-  ForEachTransition(
-      &no_gc,
+  ReadOnlyRoots roots(isolate_);
+  auto IsSpecialSidestepTransition = [&](Tagged<Name> key, Tagged<Map> target) {
+    DCHECK_IMPLIES(
+        TransitionsAccessor::IsSpecialSidestepMarkerTarget(roots, target),
+        TransitionsAccessor::IsSpecialSidestepTransition(roots, key));
+    return TransitionsAccessor::IsSpecialSidestepTransition(roots, key);
+  };
+  auto CheckTarget =
       [&](Tagged<Map> target) {
-        // Ensure maps belong to the same NativeContext (i.e. have
-        // the same meta map).
-        DCHECK_EQ(map_->map(), target->map());
 #ifdef DEBUG
         if (!map_->is_deprecated() && !target->is_deprecated()) {
           DCHECK_EQ(map_->IsInobjectSlackTrackingInProgress(),
@@ -2683,13 +2686,19 @@ bool TransitionsAccessor::IsConsistentWithBackPointers() {
         if (!CheckOneBackPointer(map_, target)) {
           success = false;
         }
-      }
-#ifndef V8_MOVE_PROTOYPE_TRANSITIONS_FIRST
-      ,
-      nullptr
+      };
+  ForEachTransitionWithKey(
+      &no_gc,
+      [&](Tagged<Name> key, Tagged<Map> target) {
+        if (IsSpecialSidestepTransition(key, target)) return;
+        CheckTarget(target);
+      },
+      [&](Tagged<Map> target) {
+#ifdef V8_MOVE_PROTOYPE_TRANSITIONS_FIRST
+        CheckTarget(target);
 #endif  // V8_MOVE_PROTOYPE_TRANSITIONS_FIRST
-  );
-  return true;
+      });
+  return success;
 }
 
 #undef USE_TORQUE_VERIFIER

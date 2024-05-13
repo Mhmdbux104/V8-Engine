@@ -71,6 +71,11 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
   // Returns true for non-property transitions like elements kind, or
   // or frozen/sealed transitions.
   static bool IsSpecialTransition(ReadOnlyRoots roots, Tagged<Name> name);
+  // Additional dependencies crossing between branches of the transition tree.
+  static bool IsSpecialSidestepTransition(ReadOnlyRoots roots,
+                                          Tagged<Name> name);
+  static bool IsSpecialSidestepMarkerTarget(ReadOnlyRoots roots,
+                                            Tagged<Map> map);
 
   MaybeHandle<Map> FindTransitionToField(Handle<String> name);
 
@@ -88,12 +93,19 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
 
   template <typename Callback, typename ProtoCallback>
   void ForEachTransition(DisallowGarbageCollection* no_gc, Callback callback,
-                         ProtoCallback proto_transition_callback);
+                         ProtoCallback proto_transition_callback) {
+    ForEachTransitionWithKey<Callback, ProtoCallback, false>(
+        no_gc, callback, proto_transition_callback);
+  }
 
   template <typename Callback>
   void ForEachTransition(DisallowGarbageCollection* no_gc, Callback callback) {
     ForEachTransition(no_gc, callback, callback);
   }
+  template <typename Callback, typename ProtoCallback, bool with_key = true>
+  void ForEachTransitionWithKey(DisallowGarbageCollection* no_gc,
+                                Callback callback,
+                                ProtoCallback proto_transition_callback);
 
   int NumberOfTransitions();
   // The size of transition arrays are limited so they do not end up in large
