@@ -55,6 +55,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19ef03d5_7a99c87c",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4227,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-05-13T10:18:38Z",
+      "side": 1,
+      "message": "Could you explain what \"rundown\" means here? I find this term rather confusing, but  I see this has been used in other places.",
+      "range": {
+        "startLine": 4227,
+        "startChar": 63,
+        "endLine": 4227,
+        "endChar": 70
+      },
+      "revId": "a417d3dbebf8e51a73b7ea17c83fb9816ef72d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2a5c2fd_47fc8cdb",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 11
@@ -137,6 +160,30 @@
       "side": 1,
       "message": "I think we\u0027d prefer this information coming from the v8 end as devtools currently does not have a way to infer back the script end position and we\u0027d like to keep this mechanism in sync with v8. Things may also get complicated when the script is embedded in html.",
       "parentUuid": "fa5cdf39_f13ee9d1",
+      "range": {
+        "startLine": 4242,
+        "startChar": 0,
+        "endLine": 4242,
+        "endChar": 40
+      },
+      "revId": "a417d3dbebf8e51a73b7ea17c83fb9816ef72d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30c810c_de2ce55e",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4242,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-05-13T10:18:38Z",
+      "side": 1,
+      "message": "ACK, just FYI that this could be done much cheaper by just logging the start position (I think there is currently no accessor) and computing the rest offline.",
+      "parentUuid": "ccaf5015_55a76ef2",
       "range": {
         "startLine": 4242,
         "startChar": 0,
