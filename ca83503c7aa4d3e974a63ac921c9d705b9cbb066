@@ -52,6 +52,24 @@
       "parentUuid": "7784055a_be8b126e",
       "revId": "ca83503c7aa4d3e974a63ac921c9d705b9cbb066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5394726_e4d835ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-13T12:06:50Z",
+      "side": 1,
+      "message": "Ah nice! Cool! The reland landed 15min ago, so all good :)",
+      "parentUuid": "d98b1983_2064e0f8",
+      "revId": "ca83503c7aa4d3e974a63ac921c9d705b9cbb066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
