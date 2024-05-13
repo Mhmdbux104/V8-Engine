@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56989f10_957231b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-13T09:51:41Z",
+      "side": 1,
+      "message": "Very nice, thanks! A couple of suggestions/ideas",
+      "revId": "6f5e5ea938bf047cd2e3457c698ffd741c525043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063d7bee_485096be",
+        "filename": "src/sandbox/external-buffer-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-13T09:51:41Z",
+      "side": 1,
+      "message": "I guess this could also move into the base class if the `kExternalBufferFreeEntryTag` is part of the tagging scheme struct (see other comment)?",
+      "revId": "6f5e5ea938bf047cd2e3457c698ffd741c525043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a8f1e0e_b283b08a",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-13T09:51:41Z",
+      "side": 1,
+      "message": "I wonder if, instead of supplying these independently, we could templatize this class with a sort of `PayloadTaggingScheme` such as\n```\nstruct ExternalPointerTaggingScheme {\n    using TagType \u003d ExternalPointerTag;\n    constexpr kMarkingBit \u003d ...;\n    ...;\n};\n```\nI think that could be pretty nice, WDYT?",
+      "revId": "6f5e5ea938bf047cd2e3457c698ffd741c525043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2754f402_a8e38cf2",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-13T09:51:41Z",
+      "side": 1,
+      "message": "Nit I think these should be `typename TagType, uint64_t kMarkBit\u003e`",
+      "revId": "6f5e5ea938bf047cd2e3457c698ffd741c525043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b12bc0_0ea3dc7c",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-13T09:51:41Z",
+      "side": 1,
+      "message": "I think this is always a constant for every concrete `TaggedPayload`, so we can probably have it as class template parameter or maybe even infer it somehow?",
+      "revId": "6f5e5ea938bf047cd2e3457c698ffd741c525043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
