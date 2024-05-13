@@ -69,6 +69,24 @@
       "parentUuid": "2ed23b5b_65bf890a",
       "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bbe7b1e_500296f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-05-13T14:48:10Z",
+      "side": 1,
+      "message": "Thanks to both of you for the great discussion! I also misunderstood the scenario; I didn\u0027t realize you had the opportunity to modify the heap state before the snapshot. If you can run code before taking the snapshot, here\u0027s a strategy I like: I create an object with a custom class name, because filtering by class name is one of the easiest actions in DevTools. Something like this:\n\n  // Easily searchable class name\n  class InterestingObjects {}\n  // This property name doesn\u0027t matter, just keep the object alive\n  window.interesting \u003d new InterestingObjects();\n  // Add any interesting stuff to that object\n  interesting.thing1 \u003d someObject;\n  interesting.thing2 \u003d anArrayOfWeakRefsMaybe;\n\nThen in the heap snapshot viewer, you can type interestingobjects in the class filter box at the top and expand the properties of that object to find the things that you marked as interesting.\n\nWould that work for your situation?",
+      "parentUuid": "02b0120f_1c7c32e0",
+      "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
