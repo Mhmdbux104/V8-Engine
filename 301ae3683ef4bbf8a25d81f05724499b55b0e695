@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "806ee2fb_010d3d8e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2587,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-13T15:44:19Z",
+      "side": 1,
+      "message": "Not reusing the message register for the context register is the only change between this CL and the previous CL.",
+      "revId": "301ae3683ef4bbf8a25d81f05724499b55b0e695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
