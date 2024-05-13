@@ -1216,19 +1216,32 @@ void MapUpdater::UpdateFieldType(Isolate* isolate, Handle<Map> map,
 
   std::queue<Tagged<Map>> backlog;
   backlog.push(*map);
+  std::unordered_set<Address> sidestep_transition;
 
+  ReadOnlyRoots roots(isolate);
   while (!backlog.empty()) {
     Tagged<Map> current = backlog.front();
     backlog.pop();
 
     TransitionsAccessor transitions(isolate, current);
-    transitions.ForEachTransition(
-        &no_gc, [&backlog](Tagged<Map> target) { backlog.push(target); }
-#ifndef V8_MOVE_PROTOYPE_TRANSITIONS_FIRST
-        ,
-        nullptr
+    transitions.ForEachTransitionWithKey(
+        &no_gc,
+        [&](Tagged<Name> key, Tagged<Map> target) {
+          if (TransitionsAccessor::IsSpecialSidestepTransition(roots, key)) {
+            if (!sidestep_transition.count(target.ptr()) ||
+                TransitionsAccessor::IsSpecialSidestepMarkerTarget(roots,
+                                                                   target)) {
+              return;
+            }
+            sidestep_transition.insert(target.ptr());
+          }
+          backlog.push(target);
+        },
+        [&](Tagged<Map> target) {
+#ifdef V8_MOVE_PROTOYPE_TRANSITIONS_FIRST
+          backlog.push(target);
 #endif
-    );
+        });
     Tagged<DescriptorArray> descriptors =
         current->instance_descriptors(isolate);
     details = descriptors->GetDetails(descriptor);
