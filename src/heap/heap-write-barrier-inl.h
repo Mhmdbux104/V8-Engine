@@ -381,10 +381,13 @@ void WriteBarrier::CombinedBarrierFromInternalFields(Tagged<JSObject> host,
 }
 
 // static
-void WriteBarrier::MarkingFromCppHeapWrappable(Tagged<JSObject> host,
-                                               void* value) {
+void WriteBarrier::CombinedBarrierForCppHeapWrappable(Tagged<JSObject> host,
+                                                      void* value) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return;
   if (V8_LIKELY(!IsMarking(host))) {
+#if defined(CPPGC_YOUNG_GENERATION)
+    GenerationalBarrierFromInternalFields(host, 1, &value);
+#endif
     return;
   }
   MarkingBarrier* marking_barrier = CurrentMarkingBarrier(host);
