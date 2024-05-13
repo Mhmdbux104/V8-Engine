@@ -53,6 +53,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d9d17b_8d1461d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-05-13T10:23:08Z",
+      "side": 1,
+      "message": "LGTM with naming nit (but that could be changed later as well)",
+      "revId": "a417d3dbebf8e51a73b7ea17c83fb9816ef72d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19ef03d5_7a99c87c",
@@ -184,6 +201,30 @@
       "side": 1,
       "message": "ACK, just FYI that this could be done much cheaper by just logging the start position (I think there is currently no accessor) and computing the rest offline.",
       "parentUuid": "ccaf5015_55a76ef2",
+      "range": {
+        "startLine": 4242,
+        "startChar": 0,
+        "endLine": 4242,
+        "endChar": 40
+      },
+      "revId": "a417d3dbebf8e51a73b7ea17c83fb9816ef72d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c930b660_1779ff1f",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4242,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-05-13T10:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e30c810c_de2ce55e",
       "range": {
         "startLine": 4242,
         "startChar": 0,
