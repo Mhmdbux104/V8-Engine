@@ -7,7 +7,6 @@
 #include "src/objects/heap-object.h"
 #include "src/objects/js-disposable-stack-inl.h"
 #include "src/objects/js-disposable-stack.h"
-#include "src/runtime/runtime.h"
 
 namespace v8 {
 namespace internal {
@@ -55,7 +54,9 @@ BUILTIN(DisposableStackPrototypeUse) {
   if (disposableStack->state() == DisposableStackState::kDisposed) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate,
-        NewReferenceError(MessageTemplate::kDisposableStackIsDisposed));
+        NewReferenceError(
+            MessageTemplate::kDisposableStackIsDisposed,
+            isolate->factory()->NewStringFromAsciiChecked(kMethodName)));
   }
 
   Handle<Object> method;
@@ -112,7 +113,9 @@ BUILTIN(DisposableStackPrototypeAdopt) {
   if (disposableStack->state() == DisposableStackState::kDisposed) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate,
-        NewReferenceError(MessageTemplate::kDisposableStackIsDisposed));
+        NewReferenceError(
+            MessageTemplate::kDisposableStackIsDisposed,
+            isolate->factory()->NewStringFromAsciiChecked(kMethodName)));
   }
 
   // 4. If IsCallable(onDispose) is false, throw a TypeError exception.
@@ -152,7 +155,9 @@ BUILTIN(DisposableStackPrototypeDefer) {
   if (disposableStack->state() == DisposableStackState::kDisposed) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate,
-        NewReferenceError(MessageTemplate::kDisposableStackIsDisposed));
+        NewReferenceError(
+            MessageTemplate::kDisposableStackIsDisposed,
+            isolate->factory()->NewStringFromAsciiChecked(kMethodName)));
   }
 
   // 4. If IsCallable(onDispose) is false, throw a TypeError exception.
@@ -169,6 +174,50 @@ BUILTIN(DisposableStackPrototypeDefer) {
 
   // 6. Return undefined.
   return ReadOnlyRoots(isolate).undefined_value();
+}
+
+BUILTIN(DisposableStackPrototypeMove) {
+  const char* const kMethodName = "DisposableStack.prototype.move";
+  HandleScope scope(isolate);
+
+  // 1. Let disposableStack be the this value.
+  // 2. Perform ? RequireInternalSlot(disposableStack, [[DisposableState]]).
+  CHECK_RECEIVER(JSDisposableStack, disposableStack, kMethodName);
+
+  // 3. If disposableStack.[[DisposableState]] is disposed, throw a
+  //    ReferenceError exception.
+  if (disposableStack->state() == DisposableStackState::kDisposed) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate,
+        NewReferenceError(
+            MessageTemplate::kDisposableStackIsDisposed,
+            isolate->factory()->NewStringFromAsciiChecked(kMethodName)));
+  }
+
+  // 4. Let newDisposableStack be ?
+  //    OrdinaryCreateFromConstructor(%DisposableStack%,
+  //    "%DisposableStack.prototype%", « [[DisposableState]],
+  //     [[DisposeCapability]] »).
+  // 5. Set newDisposableStack.[[DisposableState]] to pending.
+  Handle<JSDisposableStack> newDisposableStack =
+      isolate->factory()->NewJSDisposableStack(disposableStack->length());
+
+  // 6. Set newDisposableStack.[[DisposeCapability]] to
+  //    disposableStack.[[DisposeCapability]].
+  FixedArray::CopyElements(
+      isolate, newDisposableStack->stack(), 0, disposableStack->stack(), 0,
+      disposableStack->length(), WriteBarrierMode::UPDATE_WRITE_BARRIER);
+  // newDisposableStack->set_length(disposableStack->length());
+
+  // 7. Set disposableStack.[[DisposeCapability]] to NewDisposeCapability().
+  disposableStack->set_stack(ReadOnlyRoots(isolate).empty_fixed_array());
+  disposableStack->set_length(0);
+
+  // 8. Set disposableStack.[[DisposableState]] to disposed.
+  disposableStack->set_state(DisposableStackState::kDisposed);
+
+  // 9. Return newDisposableStack.
+  return *newDisposableStack;
 }
 
 }  // namespace internal
