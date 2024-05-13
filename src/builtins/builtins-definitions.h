@@ -603,6 +603,7 @@ namespace internal {
   CPP(DisposableStackPrototypeDispose)                                         \
   CPP(DisposableStackPrototypeAdopt)                                           \
   CPP(DisposableStackPrototypeDefer)                                           \
+  CPP(DisposableStackPrototypeMove)                                            \
                                                                                \
   /* Error */                                                                  \
   CPP(ErrorConstructor)                                                        \
