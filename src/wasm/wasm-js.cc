@@ -2128,6 +2128,56 @@ bool IsPromisingSignature(const i::wasm::FunctionSig* inner_sig,
 
 }  // namespace
 
+<<<<<<< HEAD   (6a1ef2 Version 12.5.227.9)
+=======
+i::Handle<i::JSFunction> NewPromisingWasmExportedFunction(
+    i::Isolate* i_isolate, i::Handle<i::WasmExportedFunctionData> data,
+    ErrorThrower& thrower, bool with_suspender_param) {
+  i::Handle<i::WasmTrustedInstanceData> trusted_instance_data(
+      i::WasmTrustedInstanceData::cast(
+          data->instance()->trusted_data(i_isolate)),
+      i_isolate);
+  int func_index = data->function_index();
+  i::Handle<i::Code> wrapper =
+      with_suspender_param ? BUILTIN_CODE(i_isolate, WasmPromisingWithSuspender)
+                           : BUILTIN_CODE(i_isolate, WasmPromising);
+
+  int sig_index =
+      trusted_instance_data->module()->functions[func_index].sig_index;
+  // TODO(14034): Create funcref RTTs lazily?
+  i::Handle<i::Map> rtt =
+      handle(i::Map::cast(
+                 trusted_instance_data->managed_object_maps()->get(sig_index)),
+             i_isolate);
+
+  int num_imported_functions =
+      trusted_instance_data->module()->num_imported_functions;
+  i::Handle<i::ExposedTrustedObject> ref =
+      func_index >= num_imported_functions
+          ? trusted_instance_data
+          : i::Handle<i::ExposedTrustedObject>::cast(
+                i_isolate->factory()->NewWasmApiFunctionRef(handle(
+                    i::WasmApiFunctionRef::cast(
+                        trusted_instance_data->dispatch_table_for_imports()
+                            ->ref(func_index)),
+                    i_isolate)));
+
+  i::Handle<i::WasmInternalFunction> internal =
+      i_isolate->factory()->NewWasmInternalFunction(ref, func_index);
+  i::Handle<i::WasmFuncRef> func_ref =
+      i_isolate->factory()->NewWasmFuncRef(internal, rtt);
+  internal->set_call_target(trusted_instance_data->GetCallTarget(func_index));
+  if (func_index < num_imported_functions) {
+    i::Handle<i::WasmApiFunctionRef>::cast(ref)->set_call_origin(*func_ref);
+  }
+
+  i::Handle<i::JSFunction> result = i::WasmExportedFunction::New(
+      i_isolate, trusted_instance_data, func_ref, internal,
+      static_cast<int>(data->sig()->parameter_count()), wrapper);
+  return result;
+}
+
+>>>>>>> CHANGE (52d9e6 [wasm][jspi] Fix WA.promising of a re-exported JS import)
 // WebAssembly.Function
 void WebAssemblyFunction(const v8::FunctionCallbackInfo<v8::Value>& info) {
   DCHECK(i::ValidateCallbackInfo(info));
