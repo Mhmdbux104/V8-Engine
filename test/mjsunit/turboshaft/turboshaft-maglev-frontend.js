@@ -1698,3 +1698,20 @@ let glob_b = 3.35;
   assertEquals("abc", (migrate_and_load({a: 42, x : "abc"})));
   assertUnoptimized(migrate_and_load);
 }
+
+// Testing GetIterator.
+{
+  function get_iterator () {
+    try {
+      [] = true;
+    } catch (e) {
+      return e;
+    }
+  }
+
+  %PrepareFunctionForOptimization(get_iterator);
+  const error1 = get_iterator();
+  %OptimizeFunctionOnNextCall(get_iterator);
+  assertEquals(error1.message, get_iterator().message);
+  assertOptimized(get_iterator);
+}
