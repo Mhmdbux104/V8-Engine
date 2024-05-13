@@ -264,6 +264,8 @@ extern operator '.length_intptr' macro LoadAndUntagWeakFixedArrayLength(
 
 type InstanceType extends uint16 constexpr 'InstanceType';
 
+type ExceptionContext extends uint32 constexpr 'ExceptionContext';
+
 type NoSharedNameSentinel extends Smi;
 
 // Specialized types. The following three type definitions don't correspond to

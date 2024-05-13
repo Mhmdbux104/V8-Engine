@@ -1198,6 +1198,14 @@ MaybeHandle<Object> GetPropertyWithInterceptorInternal(
     result = args.CallNamedGetter(interceptor, it->name());
   }
 
+  if (v8_flags.experimental_report_exceptions_from_callbacks &&
+      isolate->has_exception()) {
+    ExceptionContext exception_context = it->IsElement(*holder)
+                                             ? ExceptionContext::kIndexedGetter
+                                             : ExceptionContext::kNamedGetter;
+    isolate->ReportExceptionPropertyCallback(holder, it->GetName(),
+                                             exception_context);
+  }
   RETURN_VALUE_IF_EXCEPTION_DETECTOR(isolate, args, MaybeHandle<Object>());
   if (result.is_null()) return isolate->factory()->undefined_value();
   *done = true;
@@ -1294,6 +1302,14 @@ Maybe<bool> SetPropertyWithInterceptorInternal(
     result = !args.CallNamedSetter(interceptor, it->name(), value).is_null();
   }
 
+  if (v8_flags.experimental_report_exceptions_from_callbacks &&
+      isolate->has_exception()) {
+    ExceptionContext exception_context = it->IsElement(*holder)
+                                             ? ExceptionContext::kIndexedSetter
+                                             : ExceptionContext::kNamedSetter;
+    isolate->ReportExceptionPropertyCallback(holder, it->GetName(),
+                                             exception_context);
+  }
   RETURN_VALUE_IF_EXCEPTION_DETECTOR(it->isolate(), args, Nothing<bool>());
   if (result) args.AcceptSideEffects();
   return Just(result);
