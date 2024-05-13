@@ -96,7 +96,9 @@ AllocationTracker::FunctionInfo::FunctionInfo()
       function_id(0),
       script_name(""),
       script_id(0),
-      start_position(-1) {}
+      start_position(-1),
+      line(-1),
+      column(-1) {}
 
 void AddressToTraceMap::AddRange(Address start, int size,
                                  unsigned trace_node_id) {
@@ -199,7 +201,7 @@ void AllocationTracker::AllocationEvent(Address addr, int size) {
     SnapshotObjectId id =
         ids_->FindOrAddEntry(shared.address(), shared->Size(),
                              HeapObjectsMap::MarkEntryAccessed::kNo);
-    allocation_trace_buffer_[length++] = AddFunctionInfo(shared, id);
+    allocation_trace_buffer_[length++] = AddFunctionInfo(shared, id, isolate);
     it.Advance();
   }
   if (length == 0) {
@@ -220,8 +222,34 @@ static uint32_t SnapshotObjectIdHash(SnapshotObjectId id) {
   return ComputeUnseededHash(static_cast<uint32_t>(id));
 }
 
+String::LineEndsVector& AllocationTracker::GetOrCreateLineEnds(
+    Tagged<Script> script, Isolate* isolate) {
+  auto it = scripts_line_ends_map_.find(script->id());
+  if (it == scripts_line_ends_map_.end()) {
+    auto inserted = scripts_line_ends_map_.emplace(
+        script->id(), Script::GetLineEnds(isolate, handle(script, isolate)));
+    CHECK(inserted.second);
+    return inserted.first->second;
+  } else {
+    return it->second;
+  }
+}
+
+Script::PositionInfo AllocationTracker::GetScriptPositionInfo(
+    Tagged<Script> script, int start, Isolate* isolate) {
+  Script::PositionInfo position_info;
+  if (script->has_line_ends()) {
+    script->GetPositionInfo(start, &position_info);
+  } else {
+    script->GetPositionInfoWithLineEnds(start, &position_info,
+                                        GetOrCreateLineEnds(script, isolate));
+  }
+  return position_info;
+}
+
 unsigned AllocationTracker::AddFunctionInfo(Tagged<SharedFunctionInfo> shared,
-                                            SnapshotObjectId id) {
+                                            SnapshotObjectId id,
+                                            Isolate* isolate) {
   base::HashMap::Entry* entry = id_to_function_info_index_.LookupOrInsert(
       reinterpret_cast<void*>(id), SnapshotObjectIdHash(id));
   if (entry->value == nullptr) {
@@ -236,6 +264,10 @@ unsigned AllocationTracker::AddFunctionInfo(Tagged<SharedFunctionInfo> shared,
       }
       info->script_id = script->id();
       info->start_position = shared->StartPosition();
+      Script::PositionInfo position_info =
+          GetScriptPositionInfo(script, info->start_position, isolate);
+      info->line = position_info.line;
+      info->column = position_info.column;
     }
     entry->value = reinterpret_cast<void*>(function_info_list_.size());
     function_info_list_.push_back(info);
