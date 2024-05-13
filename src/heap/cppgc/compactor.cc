@@ -24,10 +24,6 @@ namespace cppgc {
 namespace internal {
 
 namespace {
-// Freelist size threshold that must be exceeded before compaction
-// should be considered.
-static constexpr size_t kFreeListSizeThreshold = 512 * kKB;
-
 // The real worker behind heap compaction, recording references to movable
 // objects ("slots".) When the objects end up being compacted and moved,
 // relocate() will adjust the slots to point to the new location of the
@@ -443,15 +439,6 @@ void CompactSpace(NormalPageSpace* space, MovableReferences& movable_references,
   // Sweeping will verify object start bitmap of compacted space.
 }
 
-size_t UpdateHeapResidency(const std::vector<NormalPageSpace*>& spaces) {
-  return std::accumulate(spaces.cbegin(), spaces.cend(), 0u,
-                         [](size_t acc, const NormalPageSpace* space) {
-                           DCHECK(space->is_compactable());
-                           if (!space->size()) return acc;
-                           return acc + space->free_list().Size();
-                         });
-}
-
 }  // namespace
 
 Compactor::Compactor(RawHeap& heap) : heap_(heap) {
@@ -473,13 +460,7 @@ bool Compactor::ShouldCompact(GCConfig::MarkingType marking_type,
     return false;
   }
 
-  if (enable_for_next_gc_for_testing_) {
-    return true;
-  }
-
-  size_t free_list_size = UpdateHeapResidency(compactable_spaces_);
-
-  return free_list_size > kFreeListSizeThreshold;
+  return true;
 }
 
 void Compactor::InitializeIfShouldCompact(GCConfig::MarkingType marking_type,
