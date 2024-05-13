@@ -51,6 +51,24 @@
       "parentUuid": "d693ef3b_41d254c5",
       "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b0120f_1c7c32e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-05-13T06:50:51Z",
+      "side": 1,
+      "message": "Afaik, the heap snapshot already includes property names in the \"edge\" data, and with the edges and the nodes, you can reconstruct the full object graph. Would using edge names already achieve what you mean by \"a column that displays the value of a property on an object\"?\n\nOn the user code side, you could tag objects with interestingObject.propertyNameTag \u003d {}; (the value probably needs to be an object so that this edge will be included in the heap snapshot!) and then crunch the heap snapshot data to see which objects have outgoing edges called \"propertyNameTag\".\n\nWould that solution work for you?",
+      "parentUuid": "2ed23b5b_65bf890a",
+      "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
