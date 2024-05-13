@@ -45,7 +45,18 @@ void TransitionsAccessor::Insert(Isolate* isolate, Handle<Map> map,
   DCHECK_NE(flag, PROTOTYPE_TRANSITION);
   Encoding encoding = GetEncoding(isolate, map);
   DCHECK_NE(kPrototypeInfo, encoding);
-  target->SetBackPointer(*map);
+  ReadOnlyRoots roots(isolate);
+  DCHECK_IMPLIES(IsSpecialSidestepTransition(roots, *name) ||
+                     IsSpecialSidestepMarkerTarget(roots, *target),
+                 v8_flags.clone_object_sidestep_transitions);
+  DCHECK_IMPLIES(IsSpecialSidestepMarkerTarget(roots, *target),
+                 IsSpecialSidestepTransition(roots, *name));
+  DCHECK_IMPLIES(IsSpecialSidestepTransition(roots, *name),
+                 flag == SPECIAL_TRANSITION);
+  if (flag != SPECIAL_TRANSITION ||
+      !IsSpecialSidestepTransition(roots, *name)) {
+    target->SetBackPointer(*map);
+  }
 
   // If the map doesn't have any transitions at all yet, install the new one.
   if (encoding == kUninitialized || encoding == kMigrationTarget) {
@@ -133,8 +144,7 @@ void TransitionsAccessor::Insert(Isolate* isolate, Handle<Map> map,
   int new_nof = 0;
   int insertion_index = kNotFound;
   const bool is_special_transition = flag == SPECIAL_TRANSITION;
-  DCHECK_EQ(is_special_transition,
-            IsSpecialTransition(ReadOnlyRoots(isolate), *name));
+  DCHECK_EQ(is_special_transition, IsSpecialTransition(roots, *name));
   PropertyDetails details = is_special_transition
                                 ? PropertyDetails::Empty()
                                 : GetTargetDetails(*name, *target);
@@ -261,7 +271,21 @@ bool TransitionsAccessor::IsSpecialTransition(ReadOnlyRoots roots,
   return name == roots.nonextensible_symbol() ||
          name == roots.sealed_symbol() || name == roots.frozen_symbol() ||
          name == roots.elements_transition_symbol() ||
-         name == roots.strict_function_transition_symbol();
+         name == roots.strict_function_transition_symbol() ||
+         IsSpecialSidestepTransition(roots, name);
+}
+
+// static
+bool TransitionsAccessor::IsSpecialSidestepTransition(ReadOnlyRoots roots,
+                                                      Tagged<Name> name) {
+  if (!IsSymbol(name)) return false;
+  return name == roots.object_clone_transition_symbol();
+}
+
+// static
+bool TransitionsAccessor::IsSpecialSidestepMarkerTarget(ReadOnlyRoots roots,
+                                                        Tagged<Map> target) {
+  return target == roots.clone_object_tansition_unsupported_marker_map();
 }
 
 MaybeHandle<Map> TransitionsAccessor::FindTransitionToField(
