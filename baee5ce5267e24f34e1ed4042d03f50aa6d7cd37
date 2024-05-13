@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37f0202_6165f314",
+        "filename": "test/test262/local-tests/test/staging/set-is-subset-table-transition.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-05-13T21:05:38Z",
+      "side": 1,
+      "message": "This was in just for testing purposes.",
+      "parentUuid": "c17b3213_94796a17",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "baee5ce5267e24f34e1ed4042d03f50aa6d7cd37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5b6b605_592dc902",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-07T17:42:33Z",
       "side": 1,
       "message": "nit: Maybe `subset`, and `supersetLike`? I needed a moment to load the context.",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 14
+      },
+      "revId": "baee5ce5267e24f34e1ed4042d03f50aa6d7cd37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4f41f2_9730f9d5",
+        "filename": "test/test262/local-tests/test/staging/set-is-subset-table-transition.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-05-13T21:05:38Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "d5b6b605_592dc902",
       "range": {
         "startLine": 8,
         "startChar": 6,

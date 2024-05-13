@@ -104,6 +104,30 @@
       },
       "revId": "8ceb3c2a7e67cc5238290587a12ccf6bcdacc801",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "358009ca_3c96a5e5",
+        "filename": "test/test262/local-tests/test/staging/set-is-subset-table-transition.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-05-13T21:05:38Z",
+      "side": 1,
+      "message": "Effective shadowing proved with patch 13 cq.",
+      "parentUuid": "18cd27ef_74a2f6ee",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 66
+      },
+      "revId": "8ceb3c2a7e67cc5238290587a12ccf6bcdacc801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
