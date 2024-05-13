@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a71312_63d7169d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-13T22:16:10Z",
+      "side": 1,
+      "message": "Please, check another batch of F16 macro assembler instructions for coming fp16 proposal.",
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
