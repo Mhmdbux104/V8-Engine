@@ -1033,7 +1033,7 @@ inline void CapturedObject::set(int offset, T value) {
 }
 
 inline void CapturedObject::set(int offset, CapturedValue&& value) {
-  DCHECK_LT(offset / kTaggedSize, slot_count_);
+  SBXCHECK_LT(offset / kTaggedSize, slot_count_);
   slots_[offset / kTaggedSize] = value;
 }
 
