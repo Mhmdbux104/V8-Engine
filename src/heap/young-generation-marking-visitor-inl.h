@@ -52,6 +52,18 @@ YoungGenerationMarkingVisitor<marking_mode>::~YoungGenerationMarkingVisitor() {
 }
 
 template <YoungGenerationMarkingVisitationMode marking_mode>
+void YoungGenerationMarkingVisitor<marking_mode>::VisitCppHeapPointer(
+    Tagged<HeapObject> host, CppHeapPointerSlot slot) {
+  // The table is not reclaimed in the young generation.
+  if (!marking_worklists_local_.cpp_marking_state()) return;
+
+  if (auto cpp_heap_pointer = slot.try_load(isolate_)) {
+    marking_worklists_local_.cpp_marking_state()->MarkAndPush(
+        reinterpret_cast<void*>(cpp_heap_pointer));
+  }
+}
+
+template <YoungGenerationMarkingVisitationMode marking_mode>
 template <typename T, typename TBodyDescriptor>
 int YoungGenerationMarkingVisitor<marking_mode>::
     VisitEmbedderTracingSubClassWithEmbedderTracing(Tagged<Map> map,
