@@ -67,6 +67,24 @@
       "message": "We\u0027ve recently had a bunch of security bugs where we over time, `if else` statements no longer exhaustively handled all the possibilities of an `enum`. Let\u0027s change this `if` to:\n\n```\nauto call_type \u003d static_cast\u003cDisposeMethodCallType\u003e(Smi::cast(call_type).value());\nswitch (call_type) {\n  case kValueIsReceiver:\n    ...\n  case kValueIsArgument:\n    ..\n}\n```\n\nThis way, we get the benefit of `switch` exhaustiveness checking.",
       "revId": "634d3522df7067194a7208d49a1db7f9b1b4d0ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbad68c_e76dbb0b",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-13T22:35:40Z",
+      "side": 1,
+      "message": "Makes sense. Done.",
+      "parentUuid": "f290e71d_e614d18e",
+      "revId": "634d3522df7067194a7208d49a1db7f9b1b4d0ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
