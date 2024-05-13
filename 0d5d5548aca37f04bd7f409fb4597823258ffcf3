@@ -33,6 +33,24 @@
       "message": "don\u0027t you also need to check the size?",
       "revId": "0d5d5548aca37f04bd7f409fb4597823258ffcf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf59c766_c29fd2ab",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8643,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-13T13:32:32Z",
+      "side": 1,
+      "message": "As discussed offline, we will add a check in CapturedObject::set. Since it is the safest option.",
+      "parentUuid": "249bef63_e4e3f938",
+      "revId": "0d5d5548aca37f04bd7f409fb4597823258ffcf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
