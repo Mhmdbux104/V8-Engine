@@ -16,6 +16,23 @@
       "message": "PTAL again!",
       "revId": "8568dd851874db4ba5e71fd51053566425613461",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b682a085_c963c6aa",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-13T13:35:33Z",
+      "side": 1,
+      "message": "I think you also need to exclude negative numbers (or make the offset unsigned)",
+      "revId": "8568dd851874db4ba5e71fd51053566425613461",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
