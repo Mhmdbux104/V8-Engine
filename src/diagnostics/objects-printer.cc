@@ -1578,6 +1578,7 @@ void FeedbackNexus::Print(std::ostream& os) {
       os << "JumpLoop";
       break;
     case FeedbackSlotKind::kInvalid:
+    case FeedbackSlotKind::kBranch:  // FIXME
       UNREACHABLE();
   }
 }

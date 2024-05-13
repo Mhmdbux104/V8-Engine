@@ -73,8 +73,10 @@ enum class FeedbackSlotKind : uint8_t {
   kInstanceOf,
   kCloneObject,
   kJumpLoop,
+  kBranch,
 
-  kLast = kJumpLoop  // Always update this if the list above changes.
+  kLast =
+      /*kJumpLoop*/ kBranch  // Always update this if the list above changes.
 };
 
 static constexpr int kFeedbackSlotKindCount =
@@ -480,6 +482,8 @@ class V8_EXPORT_PRIVATE FeedbackVectorSpec {
   FeedbackSlot AddKeyedHasICSlot() {
     return AddSlot(FeedbackSlotKind::kHasKeyed);
   }
+
+  FeedbackSlot AddBranchSlot() { return AddSlot(FeedbackSlotKind::kBranch); }
 
   FeedbackSlotKind GetStoreICSlot(LanguageMode language_mode) {
     static_assert(LanguageModeSize == 2);

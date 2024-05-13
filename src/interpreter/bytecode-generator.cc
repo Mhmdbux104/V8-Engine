@@ -2060,8 +2060,15 @@ void BytecodeGenerator::VisitIfStatement(IfStatement* stmt) {
     // TODO(oth): If then statement is BreakStatement or
     // ContinueStatement we can reduce number of generated
     // jump/jump_ifs here. See BasicLoops test.
+    FeedbackSlot then_slot = FeedbackSlot::Invalid();
+    FeedbackSlot else_slot = FeedbackSlot::Invalid();
+    if (v8_flags.maglev_reorder_branches) {
+      then_slot = feedback_spec()->AddLoadICSlot();
+      else_slot = feedback_spec()->AddLoadICSlot();
+    }
     VisitForTest(stmt->condition(), conditional_builder.then_labels(),
-                 conditional_builder.else_labels(), TestFallthrough::kThen);
+                 conditional_builder.else_labels(), TestFallthrough::kThen,
+                 then_slot, else_slot);
 
     HoleCheckElisionMergeScope merge_elider(this);
     {
@@ -7496,6 +7503,7 @@ void BytecodeGenerator::VisitNaryLogicalTest(
 bool BytecodeGenerator::VisitLogicalOrSubExpression(Expression* expr,
                                                     BytecodeLabels* end_labels,
                                                     int coverage_slot) {
+  // FIXME
   if (expr->ToBooleanIsTrue()) {
     VisitForAccumulatorValue(expr);
     end_labels->Bind(builder());
@@ -7514,6 +7522,7 @@ bool BytecodeGenerator::VisitLogicalOrSubExpression(Expression* expr,
 bool BytecodeGenerator::VisitLogicalAndSubExpression(Expression* expr,
                                                      BytecodeLabels* end_labels,
                                                      int coverage_slot) {
+  // FIXME
   if (expr->ToBooleanIsFalse()) {
     VisitForAccumulatorValue(expr);
     end_labels->Bind(builder());
@@ -8027,16 +8036,19 @@ void BytecodeGenerator::VisitAndPushIntoRegisterList(Expression* expr,
 void BytecodeGenerator::BuildTest(ToBooleanMode mode,
                                   BytecodeLabels* then_labels,
                                   BytecodeLabels* else_labels,
-                                  TestFallthrough fallthrough) {
+                                  TestFallthrough fallthrough,
+                                  FeedbackSlot then_slot,
+                                  FeedbackSlot else_slot) {
+  // FIXME?
   switch (fallthrough) {
     case TestFallthrough::kThen:
-      builder()->JumpIfFalse(mode, else_labels->New());
+      builder()->JumpIfFalse(mode, else_labels->New(), then_slot, else_slot);
       break;
     case TestFallthrough::kElse:
-      builder()->JumpIfTrue(mode, then_labels->New());
+      builder()->JumpIfTrue(mode, then_labels->New());  // FIXME
       break;
     case TestFallthrough::kNone:
-      builder()->JumpIfTrue(mode, then_labels->New());
+      builder()->JumpIfTrue(mode, then_labels->New());  // FIXME
       builder()->Jump(else_labels->New());
       break;
   }
@@ -8047,7 +8059,10 @@ void BytecodeGenerator::BuildTest(ToBooleanMode mode,
 void BytecodeGenerator::VisitForTest(Expression* expr,
                                      BytecodeLabels* then_labels,
                                      BytecodeLabels* else_labels,
-                                     TestFallthrough fallthrough) {
+                                     TestFallthrough fallthrough,
+                                     FeedbackSlot then_slot,
+                                     FeedbackSlot else_slot) {
+  printf("VisitForTest\n");
   bool result_consumed;
   TypeHint type_hint;
   {
@@ -8056,7 +8071,8 @@ void BytecodeGenerator::VisitForTest(Expression* expr,
     // Dead registers might be materialized otherwise.
     TestResultScope test_result(this, then_labels, else_labels, fallthrough);
     Visit(expr);
-    result_consumed = test_result.result_consumed_by_test();
+    result_consumed =
+        test_result.result_consumed_by_test();  // FIXME: when is this true?
     type_hint = test_result.type_hint();
     // Labels and fallthrough might have been mutated, so update based on
     // TestResultScope.
@@ -8065,8 +8081,12 @@ void BytecodeGenerator::VisitForTest(Expression* expr,
     fallthrough = test_result.fallthrough();
   }
   if (!result_consumed) {
+    printf("result not consumed, calling BuildTest\n");
     BuildTest(ToBooleanModeFromTypeHint(type_hint), then_labels, else_labels,
-              fallthrough);
+              fallthrough, then_slot, else_slot);
+  } else {
+    DCHECK(then_slot.IsInvalid());
+    DCHECK(else_slot.IsInvalid());
   }
 }
 

@@ -93,6 +93,7 @@ int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
       return 2;
 
     case FeedbackSlotKind::kInvalid:
+    case FeedbackSlotKind::kBranch:
       UNREACHABLE();
   }
   UNREACHABLE();

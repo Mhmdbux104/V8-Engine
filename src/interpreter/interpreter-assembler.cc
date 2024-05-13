@@ -1134,6 +1134,7 @@ void InterpreterAssembler::JumpBackward(TNode<IntPtrT> jump_offset) {
 
 void InterpreterAssembler::JumpConditional(TNode<BoolT> condition,
                                            TNode<IntPtrT> jump_offset) {
+  // FIXME: update here
   Label match(this), no_match(this);
 
   Branch(condition, &match, &no_match);
@@ -1177,6 +1178,15 @@ void InterpreterAssembler::JumpIfTaggedEqual(TNode<Object> lhs,
 void InterpreterAssembler::JumpIfTaggedEqual(TNode<Object> lhs,
                                              TNode<Object> rhs,
                                              int operand_index) {
+  JumpConditionalByImmediateOperand(TaggedEqual(lhs, rhs), operand_index);
+}
+
+void InterpreterAssembler::JumpIfTaggedEqual(TNode<Object> lhs,
+                                             TNode<Object> rhs,
+                                             int operand_index,
+                                             TNode<IntPtrT> jump_slot,
+                                             TNode<IntPtrT> no_jump_slot) {
+  // FIXME
   JumpConditionalByImmediateOperand(TaggedEqual(lhs, rhs), operand_index);
 }
 
