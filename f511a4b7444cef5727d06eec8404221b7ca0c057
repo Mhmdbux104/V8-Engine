@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "f511a4b7444cef5727d06eec8404221b7ca0c057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77cdfa1a_68876734",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-13T13:11:53Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f511a4b7444cef5727d06eec8404221b7ca0c057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f78ff661_08a94bbc",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-13T13:11:53Z",
+      "side": 1,
+      "message": "Since the CL description mentions performance as a concern, wouldn\u0027t a cage check (e.g. https://source.chromium.org/chromium/chromium/src/+/main:v8/include/cppgc/internal/caged-heap.h;drc\u003d41d53a863ef269e6d53fea38cc1d3feda6c3df78;bpv\u003d1;bpt\u003d1;l\u003d27?gsn\u003dIsWithinCage\u0026gs\u003dKYTHE%3A%2F%2FKs4CCqQBa3l0aGU6Ly9jaHJvbWl1bS5nb29nbGVzb3VyY2UuY29tL2NvZGVzZWFyY2gvY2hyb21pdW0vc3JjLy9tYWluP2xhbmc9YyUyQiUyQj9wYXRoPXY4L2luY2x1ZGUvY3BwZ2MvaW50ZXJuYWwvY2FnZWQtaGVhcC5oI0YwbUF5eGtjYnBrY0FJYm1Gem0zdzUzdmZ1QTNOZERaQ1VsakpGdmNweFEKpAFreXRoZTovL2Nocm9taXVtLmdvb2dsZXNvdXJjZS5jb20vY29kZXNlYXJjaC9jaHJvbWl1bS9zcmMvL21haW4_bGFuZz1jJTJCJTJCP3BhdGg9djgvaW5jbHVkZS9jcHBnYy9pbnRlcm5hbC9jYWdlZC1oZWFwLmgjdXZxZ21mWEhQMFNCYkFuLTBNbTRDYU94aXZBZFcwMEFLay1odlVRUkJZYw%3D%3D) be faster?",
+      "range": {
+        "startLine": 126,
+        "startChar": 39,
+        "endLine": 126,
+        "endChar": 48
+      },
+      "revId": "f511a4b7444cef5727d06eec8404221b7ca0c057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
