@@ -16,6 +16,24 @@
       "message": "I think this can reland, since it turned out not to be the culprit. It has missed the branch cut though...",
       "revId": "ca83503c7aa4d3e974a63ac921c9d705b9cbb066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7784055a_be8b126e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-13T11:52:58Z",
+      "side": 1,
+      "message": "Thanks for the ping :) I\u0027ll open an issue to ask for this to be backmerged; hopefully we are soon enough after the branch cut that it will be approved.",
+      "parentUuid": "09c5359a_95d992a8",
+      "revId": "ca83503c7aa4d3e974a63ac921c9d705b9cbb066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
