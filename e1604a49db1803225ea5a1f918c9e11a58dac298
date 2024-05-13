@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad54e74b_62a77c04",
+        "filename": "src/builtins/builtins-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115930
+      },
+      "writtenOn": "2024-05-13T23:34:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "79fc0ef2_35c9327d",
+      "range": {
+        "startLine": 116,
+        "startChar": 35,
+        "endLine": 116,
+        "endChar": 63
+      },
+      "revId": "e1604a49db1803225ea5a1f918c9e11a58dac298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61a42c8d_f9c6d844",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-10T09:21:29Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 264,
+        "startChar": 40,
+        "endLine": 264,
+        "endChar": 68
+      },
+      "revId": "e1604a49db1803225ea5a1f918c9e11a58dac298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb903bc_8327d3e6",
+        "filename": "src/builtins/builtins-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1115930
+      },
+      "writtenOn": "2024-05-13T23:34:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "61a42c8d_f9c6d844",
       "range": {
         "startLine": 264,
         "startChar": 40,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f643a0e_fe9d4d2b",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1115930
+      },
+      "writtenOn": "2024-05-13T23:34:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d5e2f8cf_8e23af4c",
+      "range": {
+        "startLine": 1498,
+        "startChar": 47,
+        "endLine": 1498,
+        "endChar": 78
+      },
+      "revId": "e1604a49db1803225ea5a1f918c9e11a58dac298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a2e0476_67677159",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-05-10T09:21:29Z",
       "side": 1,
       "message": "See my comment in `PropagateExceptionFromApiGetter`.",
+      "range": {
+        "startLine": 1585,
+        "startChar": 47,
+        "endLine": 1585,
+        "endChar": 78
+      },
+      "revId": "e1604a49db1803225ea5a1f918c9e11a58dac298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc38fa34_b5718712",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1115930
+      },
+      "writtenOn": "2024-05-13T23:34:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8a2e0476_67677159",
       "range": {
         "startLine": 1585,
         "startChar": 47,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "565c97e3_315f61ea",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1115930
+      },
+      "writtenOn": "2024-05-13T23:34:59Z",
+      "side": 1,
+      "message": "Ok, I added the v8::ExceptionContext to FunctionTempalteInfo. I don\u0027t know if that\u0027s the right solution, but it at least avoids hard-coded values at these callsites.",
+      "parentUuid": "d1e10918_bd980f59",
+      "range": {
+        "startLine": 275,
+        "startChar": 43,
+        "endLine": 275,
+        "endChar": 71
+      },
+      "revId": "e1604a49db1803225ea5a1f918c9e11a58dac298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1040820d_3b00df86",
         "filename": "src/runtime/runtime-internal.cc",
         "patchSetId": 1
@@ -129,6 +249,30 @@
       "writtenOn": "2024-05-10T09:21:29Z",
       "side": 1,
       "message": "We get here for data properties created via `SetNativeDataProperty` (https://source.chromium.org/search?q\u003dfile:(renderer%7Cgin)%20%22SetNativeDataProperty(%22%20case:yes\u0026ss\u003dchromium%2Fchromium%2Fsrc), however for IDL attribute accessors we use `SetAccessorProperty` (see the comment above).\n\nSo, we might need more context values for distinguishing these cases. It might also be that we don\u0027t use `ExceptionState` in such callbacks in Blink, so another option might be to keep it simple and just not support this extended exception reporting mechanism for `SetNativeDataProperty `-created callbacks.",
+      "range": {
+        "startLine": 384,
+        "startChar": 46,
+        "endLine": 384,
+        "endChar": 77
+      },
+      "revId": "e1604a49db1803225ea5a1f918c9e11a58dac298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7035c091_f4540062",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1115930
+      },
+      "writtenOn": "2024-05-13T23:34:59Z",
+      "side": 1,
+      "message": "I believe `ExceptionState` and `SetNativeDataProperty` are mutually exclusive in chromium, so at least for now I don\u0027t think we need to support it.",
+      "parentUuid": "1040820d_3b00df86",
       "range": {
         "startLine": 384,
         "startChar": 46,
