@@ -10487,6 +10487,12 @@ void MaglevGraphBuilder::VisitJumpIfUndefinedOrNullConstant() {
 }
 void MaglevGraphBuilder::VisitJumpIfTrueConstant() { VisitJumpIfTrue(); }
 void MaglevGraphBuilder::VisitJumpIfFalseConstant() { VisitJumpIfFalse(); }
+
+// FIXME: use feedback in VisitJumpIfFalse & co.
+void MaglevGraphBuilder::VisitJumpIfFalseAndUpdateFeedback() {
+  VisitJumpIfFalse();
+}
+
 void MaglevGraphBuilder::VisitJumpIfJSReceiverConstant() {
   VisitJumpIfJSReceiver();
 }
@@ -10910,6 +10916,11 @@ void MaglevGraphBuilder::VisitJumpIfToBooleanTrue() {
 void MaglevGraphBuilder::VisitJumpIfToBooleanFalse() {
   BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfFalse);
 }
+
+void MaglevGraphBuilder::VisitJumpIfToBooleanFalseAndUpdateFeedback() {
+  BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfFalse);
+}
+
 void MaglevGraphBuilder::VisitJumpIfTrue() {
   BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfTrue);
 }

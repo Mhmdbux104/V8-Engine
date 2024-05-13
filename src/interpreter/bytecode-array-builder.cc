@@ -1225,14 +1225,24 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfTrue(ToBooleanMode mode,
   return *this;
 }
 
-BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfFalse(ToBooleanMode mode,
-                                                        BytecodeLabel* label) {
+BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfFalse(
+    ToBooleanMode mode, BytecodeLabel* label, FeedbackSlot branch_slot) {
   DCHECK(!label->is_bound());
-  if (mode == ToBooleanMode::kAlreadyBoolean) {
-    OutputJumpIfFalse(label, 0);
+  if (!branch_slot.IsInvalid()) {
+    if (mode == ToBooleanMode::kAlreadyBoolean) {
+      OutputJumpIfFalseAndUpdateFeedback(label, 0, branch_slot.ToInt());
+    } else {
+      DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
+      OutputJumpIfToBooleanFalseAndUpdateFeedback(label, 0,
+                                                  branch_slot.ToInt());
+    }
   } else {
-    DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
-    OutputJumpIfToBooleanFalse(label, 0);
+    if (mode == ToBooleanMode::kAlreadyBoolean) {
+      OutputJumpIfFalse(label, 0);
+    } else {
+      DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
+      OutputJumpIfToBooleanFalse(label, 0);
+    }
   }
   return *this;
 }

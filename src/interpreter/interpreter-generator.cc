@@ -2029,6 +2029,18 @@ IGNITION_HANDLER(JumpIfFalse, InterpreterAssembler) {
   JumpIfTaggedEqual(accumulator, FalseConstant(), 0);
 }
 
+// JumpIfFalseAndUpdateFeedback <imm> <jump_slot>
+//
+// Jump by the number of bytes represented by an immediate operand if the
+// accumulator contains false. This only works for boolean inputs, and
+// will misbehave if passed arbitrary input values.
+IGNITION_HANDLER(JumpIfFalseAndUpdateFeedback, InterpreterAssembler) {
+  TNode<Object> accumulator = GetAccumulator();
+  CSA_DCHECK(this, IsBoolean(CAST(accumulator)));
+  TNode<IntPtrT> jump_slot = Signed(BytecodeOperandIdx(1));
+  JumpIfTaggedEqual(accumulator, FalseConstant(), 0, jump_slot);
+}
+
 // JumpIfFalseConstant <idx>
 //
 // Jump by the number of bytes in the Smi in the |idx| entry in the constant
@@ -2083,6 +2095,24 @@ IGNITION_HANDLER(JumpIfToBooleanFalse, InterpreterAssembler) {
   Dispatch();
   BIND(&if_false);
   TNode<IntPtrT> relative_jump = Signed(BytecodeOperandUImmWord(0));
+  Jump(relative_jump);
+}
+
+// JumpIfToBooleanFalseAndUpdateFeedback <imm> <jump_slot>
+//
+// Jump by the number of bytes represented by an immediate operand if the object
+// referenced by the accumulator is false when the object is cast to boolean.
+IGNITION_HANDLER(JumpIfToBooleanFalseAndUpdateFeedback, InterpreterAssembler) {
+  // FIXME: implement
+  TNode<Object> value = GetAccumulator();
+  Label if_true(this), if_false(this);
+  BranchIfToBooleanIsTrue(value, &if_true, &if_false);
+  BIND(&if_true);
+  // FIXME: update feedback
+  Dispatch();
+  BIND(&if_false);
+  TNode<IntPtrT> relative_jump = Signed(BytecodeOperandUImmWord(0));
+  // FIXME: update feedback
   Jump(relative_jump);
 }
 
