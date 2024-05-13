@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa2621bb_baf8658e",
+        "filename": "src/heap/cppgc-js/wrappable-info-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-13T16:59:26Z",
+      "side": 0,
+      "message": "I remember \"fixing\" this and getting it wrong. The method is only used for C++ heap snapshots with the old layout and cppc young generation (which this CL fixes).",
+      "range": {
+        "startLine": 21,
+        "startChar": 60,
+        "endLine": 21,
+        "endChar": 64
+      },
+      "revId": "22eb5e602da79728fe4085a1e707b6c6a4bebfd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

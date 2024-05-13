@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b50c85_de87f9c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-13T16:59:26Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "dd6bdfd7098efccc80fabd158c091a01aa4ec3f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec3f04ed_3ec1551f",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-13T16:59:26Z",
+      "side": 1,
+      "message": "We can adjust this later on but for now I am reusing the existing barrier.",
+      "range": {
+        "startLine": 389,
+        "startChar": 4,
+        "endLine": 389,
+        "endChar": 41
+      },
+      "revId": "dd6bdfd7098efccc80fabd158c091a01aa4ec3f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
