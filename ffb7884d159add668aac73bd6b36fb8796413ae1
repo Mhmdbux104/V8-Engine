@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "ffb7884d159add668aac73bd6b36fb8796413ae1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1219a230_f0cdbb9e",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-14T17:55:58Z",
+      "side": 1,
+      "message": "Web worker? I have a hard time following why this use is unsafe.",
+      "range": {
+        "startLine": 141,
+        "startChar": 70,
+        "endLine": 141,
+        "endChar": 76
+      },
+      "revId": "ffb7884d159add668aac73bd6b36fb8796413ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
