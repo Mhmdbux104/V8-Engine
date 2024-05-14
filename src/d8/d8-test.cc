@@ -957,17 +957,10 @@ class FastCApiObject {
   }
 
   static bool IsFastCApiObjectFastCallback(v8::Local<v8::Object> receiver,
-                                           bool should_fallback,
-                                           v8::Local<v8::Value> arg,
-                                           FastApiCallbackOptions& options) {
+                                           v8::Local<v8::Value> arg) {
     FastCApiObject* self = UnwrapObject(receiver);
-    CHECK_SELF_OR_FALLBACK(false);
-    self->fast_call_count_++;
 
-    if (should_fallback) {
-      options.fallback = true;
-      return false;
-    }
+    self->fast_call_count_++;
 
     if (!arg->IsObject()) {
       return false;
