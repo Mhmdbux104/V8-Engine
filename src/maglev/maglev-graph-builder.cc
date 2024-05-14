@@ -5811,7 +5811,24 @@ void MaglevGraphBuilder::VisitTypeOf() {
   } else if (IsUndefinedValue(value)) {
     SetAccumulator(GetRootConstant(RootIndex::kundefined_string));
   } else {
-    SetAccumulator(BuildCallBuiltin<Builtin::kTypeof>({value}));
+    FeedbackNexus nexus = FeedbackNexusForOperand(0);
+    switch (nexus.GetTypeOfFeedback()) {
+      case 0:
+        USE(EmitUnconditionalDeopt(
+            DeoptimizeReason::kInsufficientTypeFeedbackForTypeOf));
+        break;
+      case static_cast<uint32_t>(TypeOfFeedback::kNumber):
+        BuildCheckNumber(value);
+        SetAccumulator(GetRootConstant(RootIndex::knumber_string));
+        break;
+      case static_cast<uint32_t>(TypeOfFeedback::kString):
+        BuildCheckString(value);
+        SetAccumulator(GetRootConstant(RootIndex::kstring_string));
+        break;
+      default:
+        SetAccumulator(BuildCallBuiltin<Builtin::kTypeof>({value}));
+        break;
+    }
   }
 }
 
