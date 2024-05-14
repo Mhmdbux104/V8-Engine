@@ -118,7 +118,9 @@ bool IncrementalMarking::CanBeStarted() const {
   //   3) when we are currently not serializing or deserializing the heap, and
   //   4) not a shared heap.
   return v8_flags.incremental_marking && heap_->gc_state() == Heap::NOT_IN_GC &&
-         heap_->deserialization_complete() && !isolate()->serializer_enabled();
+         heap_->deserialization_complete() &&
+         !isolate()->serializer_enabled() &&
+         heap_->ShouldUseIncrementalMarking();
 }
 
 bool IncrementalMarking::IsBelowActivationThresholds() const {

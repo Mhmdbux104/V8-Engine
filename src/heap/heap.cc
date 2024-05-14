@@ -528,6 +528,16 @@ bool Heap::ShouldUseBackgroundThreads() const {
          !isolate()->EfficiencyModeEnabled();
 }
 
+bool Heap::ShouldUseIncrementalMarking() const {
+  // Always use incremental marking if efficiency mode is not enabled at the
+  // moment.
+  if (!v8_flags.single_threaded_gc_in_background ||
+      !isolate()->EfficiencyModeEnabled()) {
+    return true;
+  }
+  return v8_flags.incremental_marking_for_gc_in_background;
+}
+
 bool Heap::ShouldOptimizeForBattery() const {
   return v8_flags.optimize_gc_for_battery ||
          isolate()->BatterySaverModeEnabled();
