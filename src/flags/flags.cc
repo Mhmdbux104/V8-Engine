@@ -799,6 +799,7 @@ int FlagList::SetFlagsFromString(const char* str, size_t len) {
 
 // static
 void FlagList::FreezeFlags() {
+  EnforceFlagImplications();
   // Disallow changes via the API by setting {flags_frozen}.
   flags_frozen.store(true, std::memory_order_relaxed);
   // Also memory-protect the memory that holds the flag values. This makes it
