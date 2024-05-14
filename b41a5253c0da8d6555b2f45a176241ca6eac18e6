@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7eba7cf_a0539011",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-14T13:34:19Z",
+      "side": 1,
+      "message": "Actually, this didn\u0027t change with the reland.",
+      "parentUuid": "61899aec_e6f84442",
+      "range": {
+        "startLine": 1723,
+        "startChar": 0,
+        "endLine": 1729,
+        "endChar": 3
+      },
+      "revId": "b41a5253c0da8d6555b2f45a176241ca6eac18e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba8cafd3_2445403e",
         "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
         "patchSetId": 1
@@ -106,6 +130,30 @@
       "writtenOn": "2024-05-14T11:46:02Z",
       "side": 1,
       "message": "I hadn\u0027t realized that SetPendingMessage actually returns the old message in Maglev (cf https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d6022-6043;drc\u003d18572f3fb0166b11adaaaa1399bec30618ca8639).",
+      "range": {
+        "startLine": 2348,
+        "startChar": 0,
+        "endLine": 2356,
+        "endChar": 3
+      },
+      "revId": "b41a5253c0da8d6555b2f45a176241ca6eac18e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3366097_6374deee",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2356,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-14T13:34:19Z",
+      "side": 1,
+      "message": "Actually, this didn\u0027t change with the reland either.",
+      "parentUuid": "3eb9ca52_d5dd823d",
       "range": {
         "startLine": 2348,
         "startChar": 0,
