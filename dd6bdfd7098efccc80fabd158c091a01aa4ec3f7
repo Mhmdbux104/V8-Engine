@@ -39,6 +39,30 @@
       },
       "revId": "dd6bdfd7098efccc80fabd158c091a01aa4ec3f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a64e0a_b535f864",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-14T07:40:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ec3f04ed_3ec1551f",
+      "range": {
+        "startLine": 389,
+        "startChar": 4,
+        "endLine": 389,
+        "endChar": 41
+      },
+      "revId": "dd6bdfd7098efccc80fabd158c091a01aa4ec3f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
