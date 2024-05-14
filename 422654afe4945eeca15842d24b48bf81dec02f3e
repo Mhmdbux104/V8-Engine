@@ -149,6 +149,53 @@
       },
       "revId": "422654afe4945eeca15842d24b48bf81dec02f3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8fdd0fb_be6fd77f",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2360,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-14T19:03:33Z",
+      "side": 1,
+      "message": "If fp16 max, please rename `fp16_max`.",
+      "parentUuid": "260f195c_4e66637b",
+      "range": {
+        "startLine": 2360,
+        "startChar": 20,
+        "endLine": 2360,
+        "endChar": 25
+      },
+      "revId": "422654afe4945eeca15842d24b48bf81dec02f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1cf3f3b_3a86e9ac",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-14T19:03:33Z",
+      "side": 1,
+      "message": "I don\u0027t know C++ well enough -- does C++ normalize the literal `-0`? That is, should we be providing the bits directly here.",
+      "range": {
+        "startLine": 2367,
+        "startChar": 18,
+        "endLine": 2367,
+        "endChar": 20
+      },
+      "revId": "422654afe4945eeca15842d24b48bf81dec02f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
