@@ -27,6 +27,9 @@ UnifiedHeapTest::UnifiedHeapTest(
           V8::GetCurrentPlatform(),
           CppHeapCreateParams{
               std::move(custom_spaces),
+              // TODO(338411141): Switch to the non-deprecated setup when
+              // removing DeprecatedWrapperHelper and all the tests prefixed
+              // with "Deprectated_".
               DeprecatedWrapperHelper::DefaultWrapperDescriptor()})) {
   // --stress-incremental-marking may have started an incremental GC at this
   // point already.
