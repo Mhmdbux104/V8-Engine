@@ -2933,6 +2933,25 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromEval(
     DCHECK(!flags.is_module());
     flags.set_parse_restriction(restriction);
 
+    if (parsing_while_debugging == ParsingWhileDebugging::kYes) {
+      // We're parsing a contextual debugger expression. Check here to
+      // determine if we're evaluating within a module context, in order to
+      // make module syntax available to the debugger.
+      Tagged<Context> current = *context;
+      while (!current->IsModuleContext()) {
+        auto prev = current->unchecked_previous();
+        if (!IsContext(prev)) {
+          break;
+        }
+        current = Context::cast(prev);
+      }
+      // DebugEvaluate within a module context should allow module syntax such
+      // as import.meta.
+      if (current->IsModuleContext()) {
+        flags.set_is_module(true);
+      }
+    }
+
     UnoptimizedCompileState compile_state;
     ReusableUnoptimizedCompileState reusable_state(isolate);
     ParseInfo parse_info(isolate, flags, &compile_state, &reusable_state);
