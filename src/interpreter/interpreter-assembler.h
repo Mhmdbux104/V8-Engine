@@ -234,7 +234,8 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // Jump forward relative to the current bytecode by offest specified in
   // operand |operand_index| if the word values |lhs| and |rhs| are equal.
   void JumpIfTaggedEqual(TNode<Object> lhs, TNode<Object> rhs,
-                         int operand_index);
+                         int operand_index,
+                         TNode<UintPtrT>* jump_slot = nullptr);
 
   // Jump forward relative to the current bytecode by offest specified from the
   // constant pool if the word values |lhs| and |rhs| are equal.
@@ -417,7 +418,8 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // operand |operand_index| if the |condition| is true. Helper function for
   // JumpIfTaggedEqual and JumpIfTaggedNotEqual.
   void JumpConditionalByImmediateOperand(TNode<BoolT> condition,
-                                         int operand_index);
+                                         int operand_index,
+                                         TNode<UintPtrT>* jump_slot = nullptr);
 
   // Jump forward relative to the current bytecode by offest specified from the
   // constant pool if the |condition| is true. The constant's index is specified
