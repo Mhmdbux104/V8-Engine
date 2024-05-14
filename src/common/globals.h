@@ -2092,6 +2092,17 @@ class CompareOperationFeedback {
   };
 };
 
+enum class TypeOfFeedback {
+  kNumber = 1,
+  kOddball = 1 << 1,
+  kFunction = 1 << 2,
+  kUndefined = 1 << 3,
+  kObject = 1 << 4,
+  kString = 1 << 5,
+  kBigInt = 1 << 6,
+  kSymbol = 1 << 7,
+};
+
 // Type feedback is encoded in such a way that, we can combine the feedback
 // at different points by performing an 'OR' operation. Type feedback moves
 // to a more generic type when we combine feedback.

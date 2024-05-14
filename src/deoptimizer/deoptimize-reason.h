@@ -44,6 +44,8 @@ namespace internal {
     "Insufficient type feedback for object literal")                           \
   V(InsufficientTypeFeedbackForInstanceOf,                                     \
     "Insufficient type feedback for instanceof")                               \
+  V(InsufficientTypeFeedbackForTypeOf,                                         \
+    "Insufficient type feedback for typeof")                                   \
   V(LostPrecision, "lost precision")                                           \
   V(LostPrecisionOrNaN, "lost precision or NaN")                               \
   V(MinusZero, "minus zero")                                                   \
