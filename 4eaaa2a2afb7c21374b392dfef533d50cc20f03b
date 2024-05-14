@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da16cbaf_f8065722",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5830,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-14T10:24:04Z",
+      "side": 1,
+      "message": "actually undetectable objects return \"undefined\" and not callable.",
+      "revId": "4eaaa2a2afb7c21374b392dfef533d50cc20f03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
