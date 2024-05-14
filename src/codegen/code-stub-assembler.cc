@@ -18303,6 +18303,19 @@ void CodeStubAssembler::SwitchFromTheCentralStackForJS(TNode<RawPtrT> old_sp,
   SetStackPointer(old_sp, wasm::kLeaveFPRelativeOnlyScope);
 }
 
+TNode<RawPtrT> CodeStubAssembler::SwitchToTheCentralStackIfNeeded(TNode<Object> receiver) {
+  TVARIABLE(RawPtrT, old_sp, PointerConstant(nullptr));
+  Label no_switch(this);
+  Label end(this);  // -> return value of the call (kTaggedPointer)
+  TNode<Uint8T> is_on_central_stack_flag = LoadUint8FromRootRegister(
+      IntPtrConstant(IsolateData::is_on_central_stack_flag_offset()));
+  GotoIf(is_on_central_stack_flag, &no_switch);
+  old_sp = SwitchToTheCentralStackForJS(receiver);
+  Goto(&no_switch);
+  Bind(&no_switch);
+  return old_sp.value();
+}
+
 TNode<Object> CodeStubAssembler::CallOnCentralStack(TNode<Context> context,
                                                     TNode<Object> target,
                                                     TNode<Int32T> num_args,
