@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2fa35e9_92cf080b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-14T10:40:41Z",
+      "side": 1,
+      "message": "PTAL. Happy to iterate on this if you have suggestions 😊",
+      "revId": "9af6642de442052143e25a734b5ff0ddfe8e9280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "577c6b93_c2a324af",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-14T10:40:41Z",
+      "side": 1,
+      "message": "Keeping existing behavior here for now. This needs deeper investigation to decide whether we need to change it: indirect pointers are 32-bit integers before resolving the indirection, and uncompressed tagged pointers afterwards.",
+      "range": {
+        "startLine": 304,
+        "startChar": 8,
+        "endLine": 305,
+        "endChar": 49
+      },
+      "revId": "9af6642de442052143e25a734b5ff0ddfe8e9280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06bb4bf4_c9e6e5bd",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-14T10:40:41Z",
+      "side": 1,
+      "message": "Observe how MemoryRepresentation→RegisterRepresentation already maps IndirectPointer to Tagged here. Presumably MachineRepresentation→RegisterRepresentation (comment above, line 304) should do the same. Or at least, they should probably be in sync one way or the other.",
+      "range": {
+        "startLine": 662,
+        "startChar": 6,
+        "endLine": 662,
+        "endChar": 29
+      },
+      "revId": "9af6642de442052143e25a734b5ff0ddfe8e9280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
