@@ -16,6 +16,52 @@
       "message": "lgtm \u0026 thanks",
       "revId": "f1dd3ae081963db1052ac47cea8fc20478ab3c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7939bae3_868b88be",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-14T12:09:52Z",
+      "side": 1,
+      "message": "It seems a bit brittle/hacky to change some state in a seemingly random property getter. It requires an assumption about how this property is used atm. It might change. E.g. someone might read the test_dirs property for whatever other purpose in the future and then change this logic by mistake.\n\nI strongly suggest an integration test for this in a follow up, to safeguard against this scenario.",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 48
+      },
+      "revId": "f1dd3ae081963db1052ac47cea8fc20478ab3c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c0e926e_1513a439",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-14T12:09:52Z",
+      "side": 1,
+      "message": "nit: The comment doesn\u0027t make this much more clear IMO. Consider just inlining this line and drop the comment and method.",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 46
+      },
+      "revId": "f1dd3ae081963db1052ac47cea8fc20478ab3c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
