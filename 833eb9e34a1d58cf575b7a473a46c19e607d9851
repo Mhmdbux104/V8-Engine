@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "adaec0d4_90000c3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-14T11:43:51Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "833eb9e34a1d58cf575b7a473a46c19e607d9851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8785845b_453ec416",
         "filename": "src/codegen/machine-type.h",
         "patchSetId": 1
@@ -54,6 +71,30 @@
       "writtenOn": "2024-05-14T10:29:39Z",
       "side": 1,
       "message": "I\u0027d like to put the `WasmTrustedInstanceData` into the `Tuple`, but `Tuple`s can\u0027t reference trusted objects directly. We could consider introducing our own specialized replacement, i.e. a struct holding a `WasmTrustedInstanceData` and an `int32` (or Smi), if we think it\u0027s worth it (I\u0027m not sure yet).",
+      "range": {
+        "startLine": 618,
+        "startChar": 15,
+        "endLine": 618,
+        "endChar": 56
+      },
+      "revId": "833eb9e34a1d58cf575b7a473a46c19e607d9851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3b2e14_2d9f5cff",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-14T11:43:51Z",
+      "side": 1,
+      "message": "The main advantage would be that we skip the pointer indirection, right?",
+      "parentUuid": "fe5f4099_b33f039b",
       "range": {
         "startLine": 618,
         "startChar": 15,
