@@ -323,7 +323,9 @@ void ParseInfo::CheckFlagsForFunctionFromScript(Tagged<Script> script) {
   // This is a bit hacky, but ok since we can't be both eval and wrapped.
   DCHECK_EQ(flags().is_eval() && !script->is_wrapped(),
             script->compilation_type() == Script::CompilationType::kEval);
-  DCHECK_EQ(flags().is_module(), script->origin_options().IsModule());
+  DCHECK_IMPLIES(flags().is_module(), script->origin_options().IsModule() ||
+                                          flags().parsing_while_debugging() ==
+                                              ParsingWhileDebugging::kYes);
   DCHECK_IMPLIES(flags().block_coverage_enabled() && script->IsUserJavaScript(),
                  source_range_map() != nullptr);
 }

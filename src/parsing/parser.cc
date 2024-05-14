@@ -635,7 +635,7 @@ FunctionLiteral* Parser::DoParseProgram(Isolate* isolate, ParseInfo* info) {
     FunctionState function_state(&function_state_, &scope_, scope);
     ScopedPtrList<Statement> body(pointer_buffer());
     int beg_pos = scanner()->location().beg_pos;
-    if (flags().is_module()) {
+    if (flags().is_module() && !IsParsingWhileDebugging()) {
       DCHECK(flags().is_module());
 
       PrepareGeneratorVariables();
