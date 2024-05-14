@@ -87,6 +87,24 @@
       "parentUuid": "02b0120f_1c7c32e0",
       "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc841f73_d8f54314",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3436631
+      },
+      "writtenOn": "2024-05-14T22:13:46Z",
+      "side": 1,
+      "message": "So I did an experiment with a leaking detached custom element ... first taking a js heap snapshot, finding the object and looking at its retainers. And then doing the above suggestion of adding that object to an instance of an InterstingObjects class and then doing another js heap snapshot.\n\nIt was very clear what the retainer was in the 1st heap snapshot. The 2nd heap snapshot was a challenge ... even though I could find the instance of the custom element I was interested in, clicking on it gave me a set of retainer chains that mostly ran through the instance of the InterestingObject ... it basically buried the real retainer chains ... which were there but were a lot harder to find because they were in collapsed subtrees within one of the retainer chains.",
+      "parentUuid": "5bbe7b1e_500296f7",
+      "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
