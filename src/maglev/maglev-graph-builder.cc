@@ -7200,17 +7200,92 @@ ReduceResult MaglevGraphBuilder::TryReduceFunctionPrototypeHasInstance(
 
 ReduceResult MaglevGraphBuilder::TryReduceObjectPrototypeHasOwnProperty(
     compiler::JSFunctionRef target, CallArguments& args) {
-  // TODO(jialu): optimize for heap const receiver.
   if (args.receiver_mode() == ConvertReceiverMode::kNullOrUndefined) {
     return ReduceResult::Fail();
   }
-  if (args.receiver() != current_for_in_state.receiver) {
+
+  // We can constant-fold the {receiver.hasOwnProperty(name)} builtin call to
+  // the {True} node in this case:
+
+  //   for (name in receiver) {
+  //     if (receiver.hasOwnProperty(name)) {
+  //        ...
+  //     }
+  //   }
+
+  if (args.count() == 1 && args[0] == current_for_in_state.key) {
+    ValueNode* receiver = args.receiver();
+    if (receiver == current_for_in_state.receiver) {
+      return GetRootConstant(RootIndex::kTrueValue);
+    } else {
+      // We can also optimize for this case below:
+
+      // receiver(is a heap constant with fast map)
+      //  ^
+      //  |    object(all keys are enumerable)
+      //  |      ^
+      //  |      |
+      //  |   JSForInNext
+      //  |      ^
+      //  +----+ |
+      //       | |
+      //  JSCall[hasOwnProperty]
+
+      // We can replace the {JSCall} with several internalized string
+      // comparisons.
+
+      compiler::OptionalHeapObjectRef receiver_ref = TryGetConstant(receiver);
+      if (receiver_ref) {
+        compiler::HeapObjectRef receiver_object = receiver_ref.value();
+        compiler::MapRef receiver_map = receiver_object.map(broker());
+        RETURN_IF_DONE(TryReduceObjectPrototypeHasOwnPropertyHepler(
+            receiver, receiver_map, args[0]));
+      } else {
+        NodeInfo* known_info =
+            known_node_aspects().GetOrCreateInfoFor(receiver);
+        if (known_info->possible_maps_are_known()) {
+          compiler::ZoneRefSet<Map> possible_maps = known_info->possible_maps();
+          if (possible_maps.size() == 1) {
+            compiler::MapRef receiver_map = *(possible_maps.begin());
+            RETURN_IF_DONE(TryReduceObjectPrototypeHasOwnPropertyHepler(
+                receiver, receiver_map, args[0]));
+          }
+        }
+      }
+    }
+  }
+  return ReduceResult::Fail();
+}
+
+ReduceResult MaglevGraphBuilder::TryReduceObjectPrototypeHasOwnPropertyHepler(
+    ValueNode* receiver, compiler::MapRef& receiver_map, ValueNode* rhs) {
+  InstanceType instance_type = receiver_map.instance_type();
+  int const nof = receiver_map.NumberOfOwnDescriptors();
+  // We set a heuristic value to limit the compare instructions number.
+  if (nof > 4 || instance_type <= LAST_SPECIAL_RECEIVER_TYPE ||
+      receiver_map.is_dictionary_map()) {
     return ReduceResult::Fail();
   }
-  if (args.count() != 1 || args[0] != current_for_in_state.key) {
-    return ReduceResult::Fail();
+  RETURN_IF_ABORT(BuildCheckMaps(receiver, base::VectorOf({receiver_map})));
+  //  Replace builtin call with several internalized string comparisons.
+  MaglevSubGraphBuilder sub_graph(this, 1);
+  MaglevSubGraphBuilder::Variable var_result(0);
+  MaglevSubGraphBuilder::Label done(
+      &sub_graph, nof + 1,
+      std::initializer_list<MaglevSubGraphBuilder::Variable*>{&var_result});
+  const compiler::DescriptorArrayRef descriptor_array =
+      receiver_map.instance_descriptors(broker());
+  for (InternalIndex key_index : InternalIndex::Range(nof)) {
+    compiler::NameRef receiver_key =
+        descriptor_array.GetPropertyKey(broker(), key_index);
+    ValueNode* lhs = GetConstant(receiver_key);
+    sub_graph.set(var_result, GetRootConstant(RootIndex::kTrueValue));
+    sub_graph.GotoIfTrue<BranchIfReferenceEqual>(&done, {lhs, rhs});
   }
-  return GetRootConstant(RootIndex::kTrueValue);
+  sub_graph.set(var_result, GetRootConstant(RootIndex::kFalseValue));
+  sub_graph.Goto(&done);
+  sub_graph.Bind(&done);
+  return sub_graph.get(var_result);
 }
 
 ReduceResult MaglevGraphBuilder::TryReduceGetProto(ValueNode* object) {

@@ -1740,6 +1740,9 @@ class MaglevGraphBuilder {
   MAGLEV_REDUCED_BUILTIN(DEFINE_BUILTIN_REDUCER)
 #undef DEFINE_BUILTIN_REDUCER
 
+  ReduceResult TryReduceObjectPrototypeHasOwnPropertyHepler(
+      ValueNode* receiver, compiler::MapRef& receiver_map, ValueNode* rhs);
+
   ReduceResult TryReduceGetProto(ValueNode* node);
 
   template <typename MapKindsT, typename IndexToElementsKindFunc,
