@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3e97962_a122507f",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2662,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-14T09:48:40Z",
+      "side": 0,
+      "message": "This was only needed to counteract the --separate-gc-phases implication above. It should no longer be needed.",
+      "range": {
+        "startLine": 2662,
+        "startChar": 0,
+        "endLine": 2662,
+        "endChar": 31
+      },
+      "revId": "87c6dba4d32d9a376657d4c9a633895dc48eadc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
