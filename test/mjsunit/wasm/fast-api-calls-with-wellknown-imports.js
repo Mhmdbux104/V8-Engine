@@ -38,6 +38,7 @@ d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
   const fallback = true;
   fast_c_api.reset_counts();
   instance.exports.main(fast_c_api, !fallback, 1, 2, 3n, 4n, 5, 6);
+  assertEquals(1, fast_c_api.fast_call_count());
   instance.exports.main(fast_c_api, fallback, 1, 2, 3n, 4n, 5, 6);
   assertEquals(2, fast_c_api.fast_call_count());
   assertThrows(
