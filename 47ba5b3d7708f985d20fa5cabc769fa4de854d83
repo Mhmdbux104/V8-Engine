@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45a3c4c_b4c348df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-14T10:10:40Z",
+      "side": 1,
+      "message": "ptal, this is the last CL before the actual deprecation",
+      "revId": "47ba5b3d7708f985d20fa5cabc769fa4de854d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
