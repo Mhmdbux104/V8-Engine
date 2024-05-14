@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b376f274_67578530",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-14T10:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d092814_87a8e34d",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "01a2066c1a973032518f7ab47b6258545b7399c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ba31ed18_a839af95",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -71,6 +95,30 @@
       "writtenOn": "2024-05-14T08:05:41Z",
       "side": 1,
       "message": "Let\u0027s remove this sentence. We don\u0027t really care about dynamic tiering in this fuzzer, in most if not all cases we shouldn\u0027t tier up anyways as the function runs only once and can\u0027t have any user-defined loops or other advanced control flow.",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 219,
+        "endChar": 22
+      },
+      "revId": "01a2066c1a973032518f7ab47b6258545b7399c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db694fa5_f1f676f4",
+        "filename": "test/fuzzer/wasm-init-expr.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-14T10:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9255ef0_dbc16392",
       "range": {
         "startLine": 217,
         "startChar": 2,
