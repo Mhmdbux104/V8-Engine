@@ -5541,7 +5541,8 @@ bool Heap::ShouldExpandYoungGenerationOnSlowAllocation() {
 
   if (gc_state() == TEAR_DOWN) return true;
 
-  if (!CanPromoteYoungAndExpandOldGeneration(PageMetadata::kPageSize)) {
+  if (v8_flags.minor_ms &&
+      !CanPromoteYoungAndExpandOldGeneration(PageMetadata::kPageSize)) {
     // Assuming all of new space is alive, doing a full GC and promoting all
     // objects should still succeed. Don't let new space grow if it means it
     // will exceed the available size of old space.
