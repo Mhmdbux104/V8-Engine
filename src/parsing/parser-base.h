@@ -270,6 +270,11 @@ class ParserBase {
 
   const UnoptimizedCompileFlags& flags() const { return flags_; }
 
+  // DebugEvaluate code
+  bool IsParsingWhileDebugging() const {
+    return flags().parsing_while_debugging() == ParsingWhileDebugging::kYes;
+  }
+
   bool allow_eval_cache() const { return allow_eval_cache_; }
   void set_allow_eval_cache(bool allow) { allow_eval_cache_ = allow; }
 
