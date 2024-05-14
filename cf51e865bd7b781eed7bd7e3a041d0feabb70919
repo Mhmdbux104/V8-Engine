@@ -141,6 +141,24 @@
       "parentUuid": "74de19a1_250641f1",
       "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767e7e1b_9e2e3a0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-05-14T22:37:02Z",
+      "side": 1,
+      "message": "Good point, I didn\u0027t think about how my suggestion would mess up the retainer paths. I think that what you just described would work well: after adding a property to each object that you\u0027d like to find, then you can use the Retainers pane to find those objects. Here are a couple of other options, in case you\u0027re dealing with frozen objects so you can\u0027t add a property:\n\n1. In version 125, I added the ability to right-click anything in the Retainers pane and ignore it. If you do this once for the InterestingObjects instance, then it will never show up again unless you click the button at the top to \"restore ignored retainers\". I\u0027m not sure exactly when version 125 is shipping to stable, but I think it\u0027s soon.\n2. Instead of `interesting.thing1 \u003d someObject`, you could do `interesting.thing1 \u003d new WeakRef(someObject)`. Since WeakRefs don\u0027t retain anything, they shouldn\u0027t ever show up as retainers.",
+      "parentUuid": "74de19a1_250641f1",
+      "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
