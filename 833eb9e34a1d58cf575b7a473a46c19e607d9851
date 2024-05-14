@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aa1985d6_e4c29581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-14T13:09:36Z",
+      "side": 1,
+      "message": "Thanks for the reviews! Landing.",
+      "revId": "833eb9e34a1d58cf575b7a473a46c19e607d9851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8785845b_453ec416",
         "filename": "src/codegen/machine-type.h",
         "patchSetId": 1
@@ -95,6 +112,30 @@
       "side": 1,
       "message": "The main advantage would be that we skip the pointer indirection, right?",
       "parentUuid": "fe5f4099_b33f039b",
+      "range": {
+        "startLine": 618,
+        "startChar": 15,
+        "endLine": 618,
+        "endChar": 56
+      },
+      "revId": "833eb9e34a1d58cf575b7a473a46c19e607d9851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "707e9e59_e8bea8ae",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-14T13:09:36Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "0d3b2e14_2d9f5cff",
       "range": {
         "startLine": 618,
         "startChar": 15,
