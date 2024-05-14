@@ -39,6 +39,30 @@
       },
       "revId": "58e6922975aba3afc6f108c73cd4a4c2acce8843",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d928058_aa2a3871",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9712,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-14T10:15:33Z",
+      "side": 1,
+      "message": "I moved it next to the call to `FlagList::FreezeFlags`.\nDepending on build flags, it `FreezeFlags` may not be called and we need the implications to always be applied.",
+      "parentUuid": "5a623eab_7a0fe9d6",
+      "range": {
+        "startLine": 9712,
+        "startChar": 15,
+        "endLine": 9712,
+        "endChar": 38
+      },
+      "revId": "58e6922975aba3afc6f108c73cd4a4c2acce8843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
