@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9688cf50_a40029a8",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2033,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-14T16:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1884b19_ac186102",
+      "range": {
+        "startLine": 2033,
+        "startChar": 2,
+        "endLine": 2033,
+        "endChar": 39
+      },
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2004a48_7fdac49e",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-05-14T14:55:54Z",
       "side": 1,
       "message": "The binary number in the comment is `0x4E`.\n\nIt took me a while to understand the algorithm here (and why the 0x2E/0x4E mixup doesn\u0027t make tests fail). Please add more comments. Perhaps something like:\n```\n  vcvttps2dq(dst, dst);\n  // We now have 8 i32 values. Using one character per 16 bits:\n  // dst: [AABBCCDDEEFFGGHH]\n  // Create a copy of the upper four values in the lower half of {tmp}\n  // (so the upper half of the immediate doesn\u0027t matter):\n  vpermq(tmp, dst, 0x4E);  // 0b01001110\n  // tmp: [EEFFGGHHAABBCCDD]\n  // Now pack them together as i16s. Note that {vpackssdw} interleaves\n  // 128-bit chunks from each input, and takes care of saturating each\n  // value to kMinInt16 and kMaxInt16. We will then ignore the upper half\n  // of {dst}.\n  vpackssdw(dst, dst, tmp);\n  // dst: [EFGHABCDABCDEFGH]\n  //       \u003c--\u003e\u003c--\u003e\u003c--\u003e\u003c--\u003e\n  //         ↑   ↑   ↑   └── from lower half of {dst}\n  //         │   │   └────── from lower half of {tmp}\n  //         │   └────────── from upper half of {dst} (ignored)\n  //         └────────────── from upper half of {tmp} (ignored)\n```",
+      "range": {
+        "startLine": 2034,
+        "startChar": 19,
+        "endLine": 2034,
+        "endChar": 23
+      },
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f90939_30362f79",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-14T16:42:21Z",
+      "side": 1,
+      "message": "Thanks for a detailed write up. Added.",
+      "parentUuid": "d2004a48_7fdac49e",
       "range": {
         "startLine": 2034,
         "startChar": 19,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "210fc342_662a9804",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-14T16:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1d9c2a0_24083591",
+      "range": {
+        "startLine": 2052,
+        "startChar": 34,
+        "endLine": 2052,
+        "endChar": 46
+      },
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df0d9ad3_75058f64",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-05-14T14:55:54Z",
       "side": 1,
       "message": "nit: end comments with punctuation please.",
+      "range": {
+        "startLine": 2056,
+        "startChar": 64,
+        "endLine": 2056,
+        "endChar": 67
+      },
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d187229_0057e8d4",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2056,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-14T16:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df0d9ad3_75058f64",
       "range": {
         "startLine": 2056,
         "startChar": 64,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96092425_f4fec008",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2061,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-14T16:42:21Z",
+      "side": 1,
+      "message": "That part is not necessary at all anymore. It left from an initial implementation and was used for saturation of result. But now `vpackusdw` takes care about saturatiion, so I removed that part completely. Nice catch!",
+      "parentUuid": "196bce60_b4a335d2",
+      "range": {
+        "startLine": 2061,
+        "startChar": 2,
+        "endLine": 2061,
+        "endChar": 7
+      },
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7188b865_8428bf56",
@@ -163,6 +283,30 @@
       "writtenOn": "2024-05-14T14:55:54Z",
       "side": 1,
       "message": "`0x4E`, or fix the comment. \n\n(You could also add something like \"see detailed comment in {I16x8SConvertF16x8} for how this works.\")",
+      "range": {
+        "startLine": 2063,
+        "startChar": 19,
+        "endLine": 2063,
+        "endChar": 23
+      },
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e5f374_5f588c17",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-14T16:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7188b865_8428bf56",
       "range": {
         "startLine": 2063,
         "startChar": 19,
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "420c0cae_a9b567cd",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-14T16:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9bfbab1_1b6c6f39",
+      "range": {
+        "startLine": 968,
+        "startChar": 14,
+        "endLine": 968,
+        "endChar": 20
+      },
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50fae20f_b720fd7b",
@@ -209,6 +377,30 @@
       "writtenOn": "2024-05-14T14:55:54Z",
       "side": 1,
       "message": "`kShortSize` has nothing to do with this, even though it happens to have the right value. Please define `kFp16Size` (or `kHalfSize` if you prefer, though that\u0027s a bit less clear without context: half of what?), locally in this file if you don\u0027t need it anywhere else.",
+      "range": {
+        "startLine": 970,
+        "startChar": 28,
+        "endLine": 970,
+        "endChar": 38
+      },
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48185afe_6bd2e6e8",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-14T16:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50fae20f_b720fd7b",
       "range": {
         "startLine": 970,
         "startChar": 28,
@@ -242,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b93e67_933b1080",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-14T16:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f3c1bdc_729c01f1",
+      "range": {
+        "startLine": 2250,
+        "startChar": 4,
+        "endLine": 2250,
+        "endChar": 11
+      },
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92feb099_90b527ff",
@@ -255,6 +471,30 @@
       "writtenOn": "2024-05-14T14:55:54Z",
       "side": 1,
       "message": "I don\u0027t think this comment and the next two are providing much information, so I\u0027d just drop them. If you do want to keep them, they should end with punctuation.",
+      "range": {
+        "startLine": 2270,
+        "startChar": 2,
+        "endLine": 2270,
+        "endChar": 15
+      },
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b78e6e_42eaaf09",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2270,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-14T16:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92feb099_90b527ff",
       "range": {
         "startLine": 2270,
         "startChar": 2,
@@ -288,6 +528,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d48f73a_50c83957",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2284,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-14T16:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e288aed2_10d2706d",
+      "range": {
+        "startLine": 2284,
+        "startChar": 2,
+        "endLine": 2284,
+        "endChar": 32
+      },
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68568257_32958d89",
@@ -301,6 +565,30 @@
       "writtenOn": "2024-05-14T14:55:54Z",
       "side": 1,
       "message": "Since you\u0027re calling this with float inputs, please use `float` here.",
+      "range": {
+        "startLine": 2287,
+        "startChar": 28,
+        "endLine": 2287,
+        "endChar": 34
+      },
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15071333_ba142b6a",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2287,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-14T16:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68568257_32958d89",
       "range": {
         "startLine": 2287,
         "startChar": 28,
@@ -334,6 +622,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f893ec1_25639178",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-14T16:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4499692c_7c012c18",
+      "range": {
+        "startLine": 2291,
+        "startChar": 23,
+        "endLine": 2291,
+        "endChar": 26
+      },
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "859161bb_e9291517",
@@ -347,6 +659,30 @@
       "writtenOn": "2024-05-14T14:55:54Z",
       "side": 1,
       "message": "`{}`",
+      "range": {
+        "startLine": 2321,
+        "startChar": 4,
+        "endLine": 2321,
+        "endChar": 10
+      },
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c56d74_2eb19cd6",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2321,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-14T16:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "859161bb_e9291517",
       "range": {
         "startLine": 2321,
         "startChar": 4,
@@ -380,6 +716,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e06f8746_bcda1074",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2354,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-14T16:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2d3fc1e_17863b81",
+      "range": {
+        "startLine": 2354,
+        "startChar": 2,
+        "endLine": 2354,
+        "endChar": 32
+      },
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2416c02_370d6074",
@@ -393,6 +753,30 @@
       "writtenOn": "2024-05-14T14:55:54Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 2357,
+        "startChar": 29,
+        "endLine": 2357,
+        "endChar": 35
+      },
+      "revId": "9d3aa6f1a4b25c7e86ce7638bc30ee8e4945b366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae04d17_fabed460",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-05-14T16:42:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2416c02_370d6074",
       "range": {
         "startLine": 2357,
         "startChar": 29,
