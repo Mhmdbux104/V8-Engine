@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <limits>
 
+#include "v8-internal.h"      // NOLINT(build/include_directory)
 #include "v8-local-handle.h"  // NOLINT(build/include_directory)
 #include "v8-primitive.h"     // NOLINT(build/include_directory)
 #include "v8config.h"         // NOLINT(build/include_directory)
@@ -425,7 +426,9 @@ void ReturnValue<T>::Set(int64_t i) {
   static_assert(std::is_base_of<T, Integer>::value, "type check");
   using I = internal::Internals;
   if (V8_LIKELY(I::IsValidSmi(i))) {
-    SetInternal(I::IntToSmi(i));
+    static_assert(internal::kSmiMaxValue <= std::numeric_limits<int>::max());
+    static_assert(internal::kSmiMinValue >= std::numeric_limits<int>::min());
+    SetInternal(I::IntToSmi(static_cast<int>(i)));
     return;
   }
   SetNonEmpty(Number::New(GetIsolate(), static_cast<double>(i)));
@@ -456,7 +459,8 @@ void ReturnValue<T>::Set(uint64_t i) {
   static_assert(std::is_base_of<T, Integer>::value, "type check");
   static_assert(internal::kSmiMaxValue <= std::numeric_limits<uint64_t>::max());
   if (V8_LIKELY(i <= static_cast<uint64_t>(internal::kSmiMaxValue))) {
-    SetInternal(internal::IntToSmi(i));
+    static_assert(internal::kSmiMaxValue <= std::numeric_limits<int>::max());
+    SetInternal(internal::IntToSmi(static_cast<int>(i)));
     return;
   }
   SetNonEmpty(Number::New(GetIsolate(), static_cast<double>(i)));
