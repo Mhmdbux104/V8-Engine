@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bad6952_d66c5478",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-14T14:56:30Z",
+      "side": 1,
+      "message": "They don\u0027t really belong together, but Set has to happen before Bind for sure. There could be other Binds later (as part of lowerings typically), but the Set that we just did will be valid for them as well.\n\nI moved the SetMaglevInputBlock to the beginning of this function and added some comments and a DCHECK.",
+      "parentUuid": "3bf46df6_517c6b82",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 37
+      },
+      "revId": "bd7349bbb730f7471e00ba7fb20363df5bfb58c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0416afa_1843eacb",
         "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2024-05-14T14:25:38Z",
       "side": 1,
       "message": "We skip this because the phis in an exception block are implicit in Maglev, right?\nCan we add a short comment here as well?",
+      "range": {
+        "startLine": 233,
+        "startChar": 9,
+        "endLine": 233,
+        "endChar": 49
+      },
+      "revId": "bd7349bbb730f7471e00ba7fb20363df5bfb58c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de7785d3_bf4b06c5",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-14T14:56:30Z",
+      "side": 1,
+      "message": "More or less yea. I added a comment.",
+      "parentUuid": "e0416afa_1843eacb",
       "range": {
         "startLine": 233,
         "startChar": 9,
@@ -94,6 +142,30 @@
       "writtenOn": "2024-05-14T14:25:38Z",
       "side": 1,
       "message": "What\u0027s the reason that the order of the predecessors could be different in turboshaft vs. maglev? Some in-place-optimizations? Just trying to clarify why we need the find here.",
+      "range": {
+        "startLine": 247,
+        "startChar": 8,
+        "endLine": 249,
+        "endChar": 54
+      },
+      "revId": "bd7349bbb730f7471e00ba7fb20363df5bfb58c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b61a2c2_bac0d04e",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-14T14:56:30Z",
+      "side": 1,
+      "message": "This is covered in the comment above: it\u0027s because of edge splitting and it\u0027s related to the order in which we iterate the graph ;)",
+      "parentUuid": "624aae6b_2d092825",
       "range": {
         "startLine": 247,
         "startChar": 8,
@@ -174,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c46af7_14326de5",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-14T14:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "561caa6b_63a7f168",
+      "range": {
+        "startLine": 1726,
+        "startChar": 2,
+        "endLine": 1726,
+        "endChar": 32
+      },
+      "revId": "bd7349bbb730f7471e00ba7fb20363df5bfb58c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28b28df0_8a310fbc",
@@ -187,6 +283,30 @@
       "writtenOn": "2024-05-14T14:25:38Z",
       "side": 1,
       "message": "Nit: Missing period. 😊",
+      "range": {
+        "startLine": 1733,
+        "startChar": 48,
+        "endLine": 1733,
+        "endChar": 53
+      },
+      "revId": "bd7349bbb730f7471e00ba7fb20363df5bfb58c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "660f8090_2b31b8ff",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-14T14:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28b28df0_8a310fbc",
       "range": {
         "startLine": 1733,
         "startChar": 48,
