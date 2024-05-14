@@ -62,6 +62,30 @@
       },
       "revId": "f1dd3ae081963db1052ac47cea8fc20478ab3c86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd41f4ef_83b2a954",
+        "filename": "test/test262/testcfg.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-05-14T12:22:15Z",
+      "side": 1,
+      "message": "Dropping the comment. I\u0027ll keep the method to highlight that a reset is needed every time the source dir list is re-fetched.",
+      "parentUuid": "0c0e926e_1513a439",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 46
+      },
+      "revId": "f1dd3ae081963db1052ac47cea8fc20478ab3c86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
