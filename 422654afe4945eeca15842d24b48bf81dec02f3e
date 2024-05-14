@@ -16,6 +16,115 @@
       "message": "Thanks for the review! PTAL, because after the update +1 was reset.",
       "revId": "422654afe4945eeca15842d24b48bf81dec02f3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d11213_dc4fad25",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-14T18:59:30Z",
+      "side": 1,
+      "message": "I\u0027d prefer `fp16` over `half` for these constants given that \"half\" is not that commonly understood compared to \"float\" and \"double\", and the competing half precision floating formats.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "422654afe4945eeca15842d24b48bf81dec02f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a246b83b_4cb9b79a",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-14T18:59:30Z",
+      "side": 1,
+      "message": "What is the semantics of this truncation supposed to be? Looks like it clamps negatives to 0, which isn\u0027t the obvious truncation semantics to me.",
+      "revId": "422654afe4945eeca15842d24b48bf81dec02f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df67988b_674f68d6",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-14T18:59:30Z",
+      "side": 1,
+      "message": "Style nit: `offset *`",
+      "range": {
+        "startLine": 970,
+        "startChar": 23,
+        "endLine": 970,
+        "endChar": 30
+      },
+      "revId": "422654afe4945eeca15842d24b48bf81dec02f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94dba5a0_f9ab44da",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-14T18:59:30Z",
+      "side": 1,
+      "message": "`offset *`",
+      "range": {
+        "startLine": 976,
+        "startChar": 41,
+        "endLine": 976,
+        "endChar": 48
+      },
+      "revId": "422654afe4945eeca15842d24b48bf81dec02f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf05db4_312f8508",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2360,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-14T18:59:30Z",
+      "side": 1,
+      "message": "Can you also use `std::numeric_limits\u003cfloat\u003e` for min and max?",
+      "range": {
+        "startLine": 2360,
+        "startChar": 20,
+        "endLine": 2360,
+        "endChar": 25
+      },
+      "revId": "422654afe4945eeca15842d24b48bf81dec02f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
