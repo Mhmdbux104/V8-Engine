@@ -39,7 +39,8 @@ class JSDisposableStack
   DECL_PRIMITIVE_ACCESSORS(state, DisposableStackState)
   DECL_INT_ACCESSORS(length)
 
-  static void Initialize(Isolate* isolate, Handle<JSDisposableStack> stack);
+  static void Initialize(Isolate* isolate, Handle<JSDisposableStack> stack,
+                         int length);
   static void Add(Isolate* isolate, Handle<JSDisposableStack> disposable_stack,
                   Handle<Object> value, Handle<Object> method,
                   DisposeMethodCallType type);
