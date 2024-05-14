@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff210331_99866c33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-14T16:35:42Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "e03532eba2367a441a5cce76ef6331129e087018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06f24ceb_c8f8fbc8",
+        "filename": "include/v8-function-callback.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-14T16:35:42Z",
+      "side": 1,
+      "message": "Do we have these asserts somewhere else?",
+      "range": {
+        "startLine": 462,
+        "startChar": 4,
+        "endLine": 462,
+        "endChar": 17
+      },
+      "revId": "e03532eba2367a441a5cce76ef6331129e087018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
