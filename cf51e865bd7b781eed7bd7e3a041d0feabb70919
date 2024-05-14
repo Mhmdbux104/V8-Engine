@@ -105,6 +105,24 @@
       "parentUuid": "5bbe7b1e_500296f7",
       "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74de19a1_250641f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3436631
+      },
+      "writtenOn": "2024-05-14T22:22:31Z",
+      "side": 1,
+      "message": "So in reading Marja\u0027s suggestion above ... I interpreted that to be something similar what Seth suggested, but instead of hanging the InterestingObject off window, the idea would be to hang it off of the object I\u0027m interested in finding ... making it so that I could easily locate the InterestingObject class in the Constructor view of the memory panel, click on it, and then find the address of custom element as part of its retainer chain?",
+      "parentUuid": "cc841f73_d8f54314",
+      "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
