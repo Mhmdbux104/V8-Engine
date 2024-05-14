@@ -2115,9 +2115,22 @@ void BaselineCompiler::VisitJumpIfToBooleanFalse() {
   __ Bind(&dont_jump);
 }
 
+void BaselineCompiler::VisitJumpIfToBooleanFalseAndUpdateFeedback() {
+  // FIXME: does baseline update feedback?
+  Label dont_jump;
+  JumpIfToBoolean(true, &dont_jump, Label::kNear);
+  __ Jump(BuildForwardJumpLabel());
+  __ Bind(&dont_jump);
+}
+
 void BaselineCompiler::VisitJumpIfTrue() { JumpIfRoot(RootIndex::kTrueValue); }
 
 void BaselineCompiler::VisitJumpIfFalse() {
+  JumpIfRoot(RootIndex::kFalseValue);
+}
+
+void BaselineCompiler::VisitJumpIfFalseAndUpdateFeedback() {
+  // FIXME
   JumpIfRoot(RootIndex::kFalseValue);
 }
 
