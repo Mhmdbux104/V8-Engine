@@ -58,6 +58,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a6cf14_d61a64ff",
+        "filename": "src/builtins/builtins-disposable-stack.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-14T21:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13e4c353_9c176b7f",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 63
+      },
+      "revId": "2b15e03a8ae64500a2e19bf09cfbd64496679fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58faa1bd_29e39aa6",
+        "filename": "src/builtins/builtins-disposable-stack.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-14T21:06:22Z",
+      "side": 1,
+      "message": "That\u0027s right. I didn\u0027t think of using `set_stack` directly.",
+      "parentUuid": "b2ce0420_ee563bd6",
+      "revId": "2b15e03a8ae64500a2e19bf09cfbd64496679fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2175174e_cd09a48c",
@@ -71,6 +113,24 @@
       "writtenOn": "2024-05-14T00:03:26Z",
       "side": 1,
       "message": "Please also add a test that the return value of `move` is a new `DisposableStack` that is `!\u003d\u003d` to the original.",
+      "revId": "2b15e03a8ae64500a2e19bf09cfbd64496679fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d56022_1db7d4fe",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/disposable-stack-move.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-14T21:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2175174e_cd09a48c",
       "revId": "2b15e03a8ae64500a2e19bf09cfbd64496679fd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
