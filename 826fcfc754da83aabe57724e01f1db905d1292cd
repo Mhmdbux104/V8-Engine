@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c74f73_0b14b7ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2024-05-14T08:39:40Z",
+      "side": 1,
+      "message": "Hi @Toon, @Leszek, I have port the optimization(CL: https://chromium-review.googlesource.com/c/v8/v8/+/5360237) from turbofan into maglev. This CL can bring 50% improvement on micro case, and 0.5%-1% \nimprovement on Speedometer3 react subcases. Please take a look!\nBy the way, do you know how to add a relation chain to the previous landed CL. Thanks!",
+      "revId": "826fcfc754da83aabe57724e01f1db905d1292cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
