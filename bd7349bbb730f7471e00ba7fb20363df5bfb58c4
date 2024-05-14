@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2a124c_ca87b2f5",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-14T14:58:35Z",
+      "side": 1,
+      "message": "Ah, got it, the mapping isn\u0027t for a single bind but for every bind until we update the origin.",
+      "parentUuid": "8bad6952_d66c5478",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 37
+      },
+      "revId": "bd7349bbb730f7471e00ba7fb20363df5bfb58c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0416afa_1843eacb",
