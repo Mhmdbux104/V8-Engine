@@ -16,6 +16,63 @@
       "message": "Adam, can you please stamp `debug-evaluate.cc` as the owner? Thanks!",
       "revId": "2b15e03a8ae64500a2e19bf09cfbd64496679fd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e4c353_9c176b7f",
+        "filename": "src/builtins/builtins-disposable-stack.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-14T00:03:26Z",
+      "side": 1,
+      "message": "Left-over commented out line?",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 63
+      },
+      "revId": "2b15e03a8ae64500a2e19bf09cfbd64496679fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ce0420_ee563bd6",
+        "filename": "src/builtins/builtins-disposable-stack.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-14T00:03:26Z",
+      "side": 1,
+      "message": "Since this is a move operation, you don\u0027t need to copy (in fact, the usual point of a move operation is to avoid a copy). In other words, you should assign the `disposableStack-\u003estack()` directly to `newDisposableStack-\u003estack()` before clearing it out on `disposableStack`.",
+      "revId": "2b15e03a8ae64500a2e19bf09cfbd64496679fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2175174e_cd09a48c",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/disposable-stack-move.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-14T00:03:26Z",
+      "side": 1,
+      "message": "Please also add a test that the return value of `move` is a new `DisposableStack` that is `!\u003d\u003d` to the original.",
+      "revId": "2b15e03a8ae64500a2e19bf09cfbd64496679fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
