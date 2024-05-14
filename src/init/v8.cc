@@ -19,6 +19,7 @@
 #include "src/execution/frames.h"
 #include "src/execution/isolate.h"
 #include "src/execution/simulator.h"
+#include "src/flags/flags.h"
 #include "src/init/bootstrapper.h"
 #include "src/libsampler/sampler.h"
 #include "src/objects/elements.h"
@@ -254,6 +255,8 @@ void V8::Initialize() {
   }
 
   if (v8_flags.print_flag_values) FlagList::PrintValues();
+
+  FlagList::EnforceFlagImplications();
 
   // Initialize the default FlagList::Hash.
   FlagList::Hash();
