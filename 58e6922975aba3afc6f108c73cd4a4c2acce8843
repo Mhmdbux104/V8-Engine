@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "58e6922975aba3afc6f108c73cd4a4c2acce8843",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a623eab_7a0fe9d6",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9712,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-14T09:57:05Z",
+      "side": 1,
+      "message": "This looks like it\u0027s not gated? We should not execute this on every Isolate execution but only on the first one. Maybe we can put it where the flags are frozen?",
+      "range": {
+        "startLine": 9712,
+        "startChar": 15,
+        "endLine": 9712,
+        "endChar": 38
+      },
+      "revId": "58e6922975aba3afc6f108c73cd4a4c2acce8843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
