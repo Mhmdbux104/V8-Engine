@@ -33,6 +33,24 @@
       "message": "Do you think there might be other widely used ASM functions without CFI directives that break stack walking on Windows?",
       "revId": "38d1ca60c0085f168d342b6f89e887fa3b3aabe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c5edf4c_7a999770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-05-14T10:48:24Z",
+      "side": 1,
+      "message": "Thanks for taking a look, Paolo! This is a single trampoline used in Oilpan/V8. I don\u0027t think we have too many in Chromium, tbh, so we should probably be safe.",
+      "parentUuid": "b17a33bb_94fa3b52",
+      "revId": "38d1ca60c0085f168d342b6f89e887fa3b3aabe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
