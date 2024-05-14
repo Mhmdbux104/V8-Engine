@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b4bbd1_5db7c228",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-14T14:25:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "26071170_89464434",
+      "range": {
+        "startLine": 835,
+        "startChar": 0,
+        "endLine": 847,
+        "endChar": 3
+      },
+      "revId": "b41a5253c0da8d6555b2f45a176241ca6eac18e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "085067ad_94d395a0",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-14T11:46:02Z",
       "side": 1,
       "message": "In Maglev, this is: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d4719-4729;drc\u003d18572f3fb0166b11adaaaa1399bec30618ca8639\n\nNote that I\u0027m using the variant that doesn\u0027t collect feedback, similar to what is done in Turbofan by https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-generic-lowering.cc;l\u003d204;drc\u003da6be69c05e61bee07a65b9d5fbb6949239180d6c.",
+      "range": {
+        "startLine": 849,
+        "startChar": 0,
+        "endLine": 859,
+        "endChar": 3
+      },
+      "revId": "b41a5253c0da8d6555b2f45a176241ca6eac18e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62385de0_f4d1ce87",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-14T14:25:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "085067ad_94d395a0",
       "range": {
         "startLine": 849,
         "startChar": 0,
@@ -94,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2545c60c_e193353e",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-14T14:25:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b7eba7cf_a0539011",
+      "range": {
+        "startLine": 1723,
+        "startChar": 0,
+        "endLine": 1729,
+        "endChar": 3
+      },
+      "revId": "b41a5253c0da8d6555b2f45a176241ca6eac18e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba8cafd3_2445403e",
@@ -107,6 +179,30 @@
       "writtenOn": "2024-05-14T11:46:02Z",
       "side": 1,
       "message": "In Maglev: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d4757-4772;drc\u003d18572f3fb0166b11adaaaa1399bec30618ca8639.\n\nNote that MaglevAssembler::ToBoolean (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-assembler.cc;l\u003d146-253;drc\u003d5bf1a4a403490afa7294232e383a1750aefcc881) is exactly as TruncateJSPrimitiveToUntagged (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/machine-lowering-reducer-inl.h;l\u003d1371-1474;drc\u003d2f3ac92829c4eda57c2c96ebdb933f57bf45ba17), unlike ToBoolean in Turboshaft, which does a runtime call.",
+      "range": {
+        "startLine": 2026,
+        "startChar": 0,
+        "endLine": 2045,
+        "endChar": 3
+      },
+      "revId": "b41a5253c0da8d6555b2f45a176241ca6eac18e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3be7533_f360a2dc",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2045,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-14T14:25:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ba8cafd3_2445403e",
       "range": {
         "startLine": 2026,
         "startChar": 0,
@@ -154,6 +250,30 @@
       "side": 1,
       "message": "Actually, this didn\u0027t change with the reland either.",
       "parentUuid": "3eb9ca52_d5dd823d",
+      "range": {
+        "startLine": 2348,
+        "startChar": 0,
+        "endLine": 2356,
+        "endChar": 3
+      },
+      "revId": "b41a5253c0da8d6555b2f45a176241ca6eac18e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "686f7a56_5fa90a05",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2356,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-14T14:25:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f3366097_6374deee",
       "range": {
         "startLine": 2348,
         "startChar": 0,

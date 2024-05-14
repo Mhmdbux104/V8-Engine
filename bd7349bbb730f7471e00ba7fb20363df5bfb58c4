@@ -18,6 +18,92 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc3d716e_8a674750",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-14T14:25:38Z",
+      "side": 1,
+      "message": "LGTM with a few comments.",
+      "revId": "bd7349bbb730f7471e00ba7fb20363df5bfb58c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf46df6_517c6b82",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-14T14:25:38Z",
+      "side": 1,
+      "message": "It\u0027s very much non-obvious that the `Set` and the `Bind` belong together.\nDo we need this for every `Bind` or only specific ones?\nMight it make sense to have a `BindWithOrigin(turboshaft_block, maglev_block)` helper or some other construct to make this slightly less magical? 😊",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 37
+      },
+      "revId": "bd7349bbb730f7471e00ba7fb20363df5bfb58c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0416afa_1843eacb",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-14T14:25:38Z",
+      "side": 1,
+      "message": "We skip this because the phis in an exception block are implicit in Maglev, right?\nCan we add a short comment here as well?",
+      "range": {
+        "startLine": 233,
+        "startChar": 9,
+        "endLine": 233,
+        "endChar": 49
+      },
+      "revId": "bd7349bbb730f7471e00ba7fb20363df5bfb58c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "624aae6b_2d092825",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-14T14:25:38Z",
+      "side": 1,
+      "message": "What\u0027s the reason that the order of the predecessors could be different in turboshaft vs. maglev? Some in-place-optimizations? Just trying to clarify why we need the find here.",
+      "range": {
+        "startLine": 247,
+        "startChar": 8,
+        "endLine": 249,
+        "endChar": 54
+      },
+      "revId": "bd7349bbb730f7471e00ba7fb20363df5bfb58c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1b21a03_033e9753",
@@ -36,6 +122,76 @@
         "startChar": 0,
         "endLine": 1715,
         "endChar": 1
+      },
+      "revId": "bd7349bbb730f7471e00ba7fb20363df5bfb58c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c51c4236_497759b7",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-14T14:25:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c1b21a03_033e9753",
+      "range": {
+        "startLine": 1703,
+        "startChar": 0,
+        "endLine": 1715,
+        "endChar": 1
+      },
+      "revId": "bd7349bbb730f7471e00ba7fb20363df5bfb58c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "561caa6b_63a7f168",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-14T14:25:38Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of executing something without checking the result. Can we add an `assertFalse` here and in the lines below (or true if I misunderstand what this does)?",
+      "range": {
+        "startLine": 1726,
+        "startChar": 2,
+        "endLine": 1726,
+        "endChar": 32
+      },
+      "revId": "bd7349bbb730f7471e00ba7fb20363df5bfb58c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b28df0_8a310fbc",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-14T14:25:38Z",
+      "side": 1,
+      "message": "Nit: Missing period. 😊",
+      "range": {
+        "startLine": 1733,
+        "startChar": 48,
+        "endLine": 1733,
+        "endChar": 53
       },
       "revId": "bd7349bbb730f7471e00ba7fb20363df5bfb58c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
