@@ -35,12 +35,6 @@
 
 namespace v8::internal::compiler {
 
-static constexpr char kCodegenZoneName[] = "codegen-zone";
-static constexpr char kGraphZoneName[] = "graph-zone";
-static constexpr char kInstructionZoneName[] = "instruction-zone";
-static constexpr char kRegisterAllocationZoneName[] =
-    "register-allocation-zone";
-
 inline Maybe<OuterContext> GetModuleContext(OptimizedCompilationInfo* info) {
   Tagged<Context> current = info->closure()->context();
   size_t distance = 0;
@@ -101,7 +95,7 @@ class PipelineData {
             ? graph_zone_->New<ObserveNodeManager>(graph_zone_)
             : nullptr;
     dependencies_ =
-        info_->zone()->New<CompilationDependencies>(broker_, info_->zone());
+        info_->zone()->New<CompilationDependencies>(broker_.get(), info_->zone());
   }
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -256,6 +250,7 @@ class PipelineData {
   Zone* graph_zone() const { return graph_zone_; }
   Graph* graph() const { return graph_; }
   void set_graph(Graph* graph) { graph_ = graph; }
+#if 0
   turboshaft::PipelineData& GetTurboshaftPipelineData(
       turboshaft::TurboshaftPipelineKind kind,
       turboshaft::Graph* graph = nullptr) {
@@ -271,6 +266,7 @@ class PipelineData {
   turboshaft::PipelineData* turboshaft_data() {
     return ts_data_ ? ts_data_.get() : nullptr;
   }
+#endif
   SourcePositionTable* source_positions() const { return source_positions_; }
   NodeOriginTable* node_origins() const { return node_origins_; }
   void set_node_origins(NodeOriginTable* node_origins) {
@@ -289,12 +285,15 @@ class PipelineData {
     return handle(info()->global_object(), isolate());
   }
 
-  JSHeapBroker* broker() const { return broker_; }
+  JSHeapBroker* broker() const { return broker_.get(); }
+  std::shared_ptr<JSHeapBroker> broker_ptr() { return broker_; }
+#if 0
   std::unique_ptr<JSHeapBroker> ReleaseBroker() {
     std::unique_ptr<JSHeapBroker> broker(broker_);
     broker_ = nullptr;
     return broker;
   }
+#endif
 
   Schedule* schedule() const { return schedule_; }
   void set_schedule(Schedule* schedule) {
@@ -412,7 +411,7 @@ class PipelineData {
     codegen_zone_scope_.Destroy();
     codegen_zone_ = nullptr;
     dependencies_ = nullptr;
-    delete broker_;
+    broker_.reset();
     broker_ = nullptr;
     frame_ = nullptr;
   }
@@ -467,6 +466,8 @@ class PipelineData {
     DCHECK_EQ(start_source_position_, kNoSourcePosition);
     start_source_position_ = position;
   }
+
+  int start_source_position() const { return start_source_position_; }
 
   void InitializeCodeGenerator(Linkage* linkage) {
     DCHECK_NULL(code_generator_);
@@ -580,7 +581,7 @@ class PipelineData {
   ZoneStats::Scope codegen_zone_scope_;
   Zone* codegen_zone_;
   CompilationDependencies* dependencies_ = nullptr;
-  JSHeapBroker* broker_ = nullptr;
+  std::shared_ptr<JSHeapBroker> broker_;
   Frame* frame_ = nullptr;
 
   // All objects in the following group of fields are allocated in

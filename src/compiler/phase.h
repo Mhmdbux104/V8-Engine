@@ -28,13 +28,31 @@
   DECL_PIPELINE_PHASE_CONSTANTS_HELPER(Name, PhaseKind::kTurbofan, \
                                        RuntimeCallStats::kExact)
 
-namespace v8::internal::compiler {
+namespace v8::internal {
 
+class OptimizedCompilationInfo;
+
+namespace compiler {
+
+static constexpr char kCodegenZoneName[] = "codegen-zone";
+static constexpr char kGraphZoneName[] = "graph-zone";
+static constexpr char kInstructionZoneName[] = "instruction-zone";
+static constexpr char kRegisterAllocationZoneName[] =
+    "register-allocation-zone";
+
+class PipelineData;
+class Schedule;
+void PrintCode(Isolate* isolate, Handle<Code> code,
+               OptimizedCompilationInfo* info);
+void TraceSchedule(OptimizedCompilationInfo* info, PipelineData* data,
+                   Schedule* schedule, const char* phase_name);
+ 
 enum class PhaseKind {
   kTurbofan,
   kTurboshaft,
 };
 
-}  // namespace v8::internal::compiler
+}  // namespace compiler
+}  // namespace v8::internal
 
 #endif  // V8_COMPILER_PHASE_H_

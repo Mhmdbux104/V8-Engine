@@ -802,6 +802,7 @@ filegroup(
         "src/base/template-meta-programming/algorithm.h",
         "src/base/template-meta-programming/functional.h",
         "src/base/template-meta-programming/list.h",
+        "src/base/template-meta-programming/string-literal.h",
         "src/base/template-utils.h",
         "src/base/threaded-list.h",
         "src/base/timezone-cache.h",
@@ -1211,6 +1212,15 @@ filegroup(
         "src/torque/types.h",
         "src/torque/utils.cc",
         "src/torque/utils.h",
+    ],
+)
+
+# Default setting for v8_enable_pointer_compression when target is x64.
+selects.config_setting_group(
+    name = "is_v8_enable_webassembly_on_non_android_posix_x64",
+    match_all = [
+        ":is_v8_enable_webassembly",
+        "@v8//bazel/config:is_non_android_posix_x64",
     ],
 )
 
@@ -2677,7 +2687,12 @@ filegroup(
             "src/wasm/baseline/ppc/liftoff-assembler-ppc-inl.h",
         ],
     }) + select({
-        "@v8//bazel/config:is_posix": [
+        # Only for x64 builds and for arm64 with x64 host simulator.
+        ":is_v8_enable_webassembly_on_non_android_posix_x64": [
+            "src/trap-handler/handler-inside-posix.cc",
+            "src/trap-handler/handler-outside-posix.cc",
+        ],
+        "@v8//bazel/config:is_macos_arm64": [
             "src/trap-handler/handler-inside-posix.cc",
             "src/trap-handler/handler-outside-posix.cc",
         ],
@@ -3204,6 +3219,8 @@ filegroup(
         "src/compiler/turboshaft/dataview-lowering-reducer.h",
         "src/compiler/turboshaft/code-elimination-and-simplification-phase.cc",
         "src/compiler/turboshaft/code-elimination-and-simplification-phase.h",
+        "src/compiler/turboshaft/copying-phase.cc",
+        "src/compiler/turboshaft/copying-phase.h",
         "src/compiler/turboshaft/dead-code-elimination-reducer.h",
         "src/compiler/turboshaft/debug-feature-lowering-phase.cc",
         "src/compiler/turboshaft/debug-feature-lowering-phase.h",
@@ -3256,12 +3273,12 @@ filegroup(
         "src/compiler/turboshaft/operations.cc",
         "src/compiler/turboshaft/operations.h",
         "src/compiler/turboshaft/opmasks.h",
-        "src/compiler/turboshaft/copying-phase.cc",
-        "src/compiler/turboshaft/copying-phase.h",
         "src/compiler/turboshaft/optimize-phase.cc",
         "src/compiler/turboshaft/optimize-phase.h",
         "src/compiler/turboshaft/phase.cc",
         "src/compiler/turboshaft/phase.h",
+        "src/compiler/turboshaft/pipelines.cc",
+        "src/compiler/turboshaft/pipelines.h",
         "src/compiler/turboshaft/pretenuring-propagation-reducer.cc",
         "src/compiler/turboshaft/pretenuring-propagation-reducer.h",
         "src/compiler/turboshaft/recreate-schedule.cc",
@@ -3269,6 +3286,8 @@ filegroup(
         "src/compiler/turboshaft/recreate-schedule-phase.cc",
         "src/compiler/turboshaft/recreate-schedule-phase.h",
         "src/compiler/turboshaft/reducer-traits.h",
+        "src/compiler/turboshaft/register-allocation-phase.cc",
+        "src/compiler/turboshaft/register-allocation-phase.h",
         "src/compiler/turboshaft/representations.cc",
         "src/compiler/turboshaft/representations.h",
         "src/compiler/turboshaft/required-optimization-reducer.h",
@@ -3311,6 +3330,7 @@ filegroup(
         "src/compiler/turboshaft/value-numbering-reducer.h",
         "src/compiler/turboshaft/variable-reducer.h",
         "src/compiler/turboshaft/wasm-js-lowering-reducer.h",
+        "src/compiler/turboshaft/zone-with-name.h",
         "src/compiler/type-cache.cc",
         "src/compiler/type-cache.h",
         "src/compiler/type-narrowing-reducer.cc",

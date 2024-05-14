@@ -313,7 +313,7 @@ base::Optional<BailoutReason> InstructionSelectionPhase::Run(
                                    "before instruction selection");
 
   // Initialize an instruction sequence.
-  data->InitializeInstructionSequence(call_descriptor);
+  data->InitializeInstructionComponent(call_descriptor);
 
   // Run the actual instruction selection.
   InstructionSelector selector = InstructionSelector::ForTurboshaft(
