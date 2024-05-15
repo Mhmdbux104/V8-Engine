@@ -252,8 +252,8 @@ TEST(PageBackendPoolTest, AddTake) {
   backend.FreeNormalPageMemory(writable_base1,
                                FreeMemoryHandling::kDoNotDiscard);
   EXPECT_FALSE(raw_pool.empty());
-  EXPECT_TRUE(raw_pool[0]);
-  EXPECT_EQ(raw_pool[0]->GetPageMemory().writeable_region().base(),
+  EXPECT_TRUE(raw_pool[0].region);
+  EXPECT_EQ(raw_pool[0].region->GetPageMemory().writeable_region().base(),
             writable_base1);
 
   auto* writable_base2 = backend.TryAllocateNormalPageMemory();
