@@ -35,6 +35,110 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2305a03_3c3d6832",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-15T12:02:51Z",
+      "side": 1,
+      "message": "LGTM % some nits",
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aeb0d88_49b042ff",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 15506,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-15T12:02:51Z",
+      "side": 1,
+      "message": "Nit: You could wrap this into a function:\n```\nvoid CodeStubAssembler::MaybeUpdateFeedback(TNode\u003cSmi\u003e feedback,\n                            std::optional\u003cTNode\u003cHeapObject\u003e\u003e maybe_vector\u003e,\n                            std::optional\u003cTNode\u003cUintPtrT\u003e\u003e slot_id) {\n    if (maybe_vector.has_value()) {\n      DCHECK(slot_id.has_value());\n      MaybeUpdateFeedback(SmiConstant(TypeOfFeedback::kNumber),\n                          *maybe_feedback_vector, *slot_id);\n    }\n}\n```",
+      "range": {
+        "startLine": 15503,
+        "startChar": 4,
+        "endLine": 15506,
+        "endChar": 5
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0546540_343a2089",
+        "filename": "src/common/globals.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2110,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-15T12:02:51Z",
+      "side": 1,
+      "message": "Why not add all possibilities?\nIe: Number | Oddball | Function | Undefined | Object | String | Symbol?",
+      "range": {
+        "startLine": 2106,
+        "startChar": 0,
+        "endLine": 2110,
+        "endChar": 26
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f147817_54be7fc6",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-15T12:02:51Z",
+      "side": 1,
+      "message": "You can use DeoptimizeIf ObjectIsUndetectable",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "30421651_729258a4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/compiler/js-type-hint-lowering.cc",
+              "range": {
+                "startLine": 426,
+                "startChar": 0,
+                "endLine": 427,
+                "endChar": 0
+              },
+              "replacement": "          // TODO(olivf): Support more cases. Needs a DeoptimizeIf\n          // ObjectIsUndetectable.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db419c7b_deeb4edf",
@@ -54,6 +158,162 @@
         "endLine": 238,
         "endChar": 29
       },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d581f79_b2116801",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5843,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-15T12:02:51Z",
+      "side": 1,
+      "message": "Rebase! This should be different now.",
+      "range": {
+        "startLine": 5842,
+        "startChar": 0,
+        "endLine": 5843,
+        "endChar": 65
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed06170_71c4c5c3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5847,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-15T12:02:51Z",
+      "side": 1,
+      "message": "I forgot null here. Can you add it?\nIsNullValue constant",
+      "range": {
+        "startLine": 5847,
+        "startChar": 10,
+        "endLine": 5847,
+        "endChar": 39
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6769eff6_f3d4a853",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5865,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-15T12:02:51Z",
+      "side": 1,
+      "message": "Get the NodeType and call GetCheckType here.",
+      "range": {
+        "startLine": 5865,
+        "startChar": 47,
+        "endLine": 5865,
+        "endChar": 74
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62401989_4080d084",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5870,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-15T12:02:51Z",
+      "side": 1,
+      "message": "No need to check heap object, we already know it is a JSReceiver.",
+      "range": {
+        "startLine": 5870,
+        "startChar": 50,
+        "endLine": 5870,
+        "endChar": 77
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f995c749_ae6fcb13",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 5847,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-15T12:02:51Z",
+      "side": 1,
+      "message": "I wonder if would be easier to pass a boolean here instead of creating CheckNotUndetectable! Up to you.",
+      "range": {
+        "startLine": 5847,
+        "startChar": 6,
+        "endLine": 5847,
+        "endChar": 23
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d200662_9063fee2",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-15T12:02:51Z",
+      "side": 1,
+      "message": "It would make sense to have some polymorphic case as well.. Since you are already encoding the possibilities with a bit set.",
+      "range": {
+        "startLine": 850,
+        "startChar": 0,
+        "endLine": 854,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a0881086_c2b51b82",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/objects/feedback-vector.cc",
+              "range": {
+                "startLine": 850,
+                "startChar": 0,
+                "endLine": 852,
+                "endChar": 0
+              },
+              "replacement": "      } else if (feedback.IsSmi()) {\n"
+            }
+          ]
+        }
+      ],
       "revId": "ab29b50028367aebc0b307346262015b76d8f918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
