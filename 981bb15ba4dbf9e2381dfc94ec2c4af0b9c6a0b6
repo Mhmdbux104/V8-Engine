@@ -70,6 +70,30 @@
       },
       "revId": "981bb15ba4dbf9e2381dfc94ec2c4af0b9c6a0b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b202ef_bf3553d5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-15T08:42:29Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "f75fff99_75a0d860",
+      "range": {
+        "startLine": 622,
+        "startChar": 15,
+        "endLine": 622,
+        "endChar": 38
+      },
+      "revId": "981bb15ba4dbf9e2381dfc94ec2c4af0b9c6a0b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
