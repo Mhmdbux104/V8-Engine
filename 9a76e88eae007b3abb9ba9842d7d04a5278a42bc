@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60e4a8b_d03378ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-15T13:07:27Z",
+      "side": 1,
+      "message": "fwiw, the V8/JS pool still uses `Discard` for most parts (no?). \n\nShouldn\u0027t they go hand in hand?\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/bounded-page-allocator.cc;drc\u003d7e088bf159ef779ea494dd55bb48916be569b06a;bpv\u003d1;bpt\u003d1;l\u003d131",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "9a76e88eae007b3abb9ba9842d7d04a5278a42bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58faee63_49aabada",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-15T13:07:27Z",
+      "side": 1,
+      "message": "Can you add a tracking bug?",
+      "revId": "9a76e88eae007b3abb9ba9842d7d04a5278a42bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b533fb20_129d2558",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-15T13:07:27Z",
+      "side": 1,
+      "message": "I think the change looks good to experiment \n\nI do not understand why we wouldn\u0027t treat V8/JS the same though.",
+      "revId": "9a76e88eae007b3abb9ba9842d7d04a5278a42bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1ba764_561cc8c6",
+        "filename": "src/heap/cppgc/DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-15T13:07:27Z",
+      "side": 1,
+      "message": "We don\u0027t want a dependency of `src/heap/cppgc/` (Oilpan core) on the rest of V8. Exceptions are \"base\" and \"tracing\".\n\nFlags are not an excepton. We pass them into `CppHeap` somewhere in `src/heap/cppgc-js/cpp-heap.cc`.",
+      "range": {
+        "startLine": 6,
+        "startChar": 4,
+        "endLine": 6,
+        "endChar": 7
+      },
+      "revId": "9a76e88eae007b3abb9ba9842d7d04a5278a42bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21fab50d_470b04d8",
+        "filename": "src/heap/cppgc/page-memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-15T13:07:27Z",
+      "side": 1,
+      "message": "nit: wrong path (thanks to clangd I guess..)",
+      "range": {
+        "startLine": 15,
+        "startChar": 10,
+        "endLine": 15,
+        "endChar": 12
+      },
+      "revId": "9a76e88eae007b3abb9ba9842d7d04a5278a42bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
