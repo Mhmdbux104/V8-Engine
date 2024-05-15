@@ -902,6 +902,7 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
         rax, FieldOperand(rdi, JSFunction::kSharedFunctionInfoOffset));
     __ movzxwq(rax, FieldOperand(
                         rax, SharedFunctionInfo::kFormalParameterCountOffset));
+    __ Move(kJavaScriptCallSignatureRegister, rax);
     // We abuse new.target both to indicate that this is a resume call and to
     // pass in the generator object.  In ordinary calls, new.target is always
     // undefined because generator functions are non-constructable.
@@ -1113,6 +1114,11 @@ void Builtins::Generate_InterpreterEntryTrampoline(
   GetSharedFunctionInfoBytecodeOrBaseline(
       masm, shared_function_info, kInterpreterBytecodeArrayRegister,
       kScratchRegister, &is_baseline, &compile_lazy);
+
+  __ movl(r15, FieldOperand(kInterpreterBytecodeArrayRegister,
+                            BytecodeArray::kParameterSizeOffset));
+  __ shrl(r15, Immediate(kSystemPointerSizeLog2));
+  __ SignatureCheck(r15);
 
   Label push_stack_frame;
   Register feedback_vector = rbx;
@@ -5145,6 +5151,8 @@ void Builtins::Generate_RestartFrameTrampoline(MacroAssembler* masm) {
   // The arguments are already in the stack (including any necessary padding),
   // we should not try to massage the arguments again.
   __ movq(rbx, Immediate(kDontAdaptArgumentsSentinel));
+  // mov formal parameter count into r9
+  // then use some sort of kSkipInvokePrologue constant here
   __ InvokeFunction(rdi, no_reg, rbx, rax, InvokeType::kJump);
 }
 

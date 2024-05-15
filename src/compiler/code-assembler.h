@@ -1336,6 +1336,12 @@ class V8_EXPORT_PRIVATE CodeAssembler {
                       TNode<JSFunction> function, TNode<Object> new_target,
                       TNode<Int32T> arg_count);
 
+  void TailCallJSCodeWithSignature(TNode<Code> code, TNode<Context> context,
+                                   TNode<JSFunction> function,
+                                   TNode<Object> new_target,
+                                   TNode<Int32T> arg_count,
+                                   TNode<Int32T> signature);
+
   template <class... TArgs>
   TNode<Object> CallJS(Builtin builtin, TNode<Context> context,
                        TNode<Object> function,

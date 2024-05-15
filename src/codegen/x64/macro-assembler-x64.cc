@@ -1120,12 +1120,15 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
   //  -- rax : actual argument count
   //  -- rdx : new target (preserved for callee)
   //  -- rdi : target function (preserved for callee)
+  //  -- r9 : signature
   // -----------------------------------
   ASM_CODE_COMMENT(this);
   {
     FrameScope scope(this, StackFrame::INTERNAL);
     // Push a copy of the target function, the new target and the actual
     // argument count.
+    SmiTag(kJavaScriptCallSignatureRegister);
+    Push(kJavaScriptCallSignatureRegister);
     Push(kJavaScriptCallTargetRegister);
     Push(kJavaScriptCallNewTargetRegister);
     SmiTag(kJavaScriptCallArgCountRegister);
@@ -1141,6 +1144,8 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
     SmiUntagUnsigned(kJavaScriptCallArgCountRegister);
     Pop(kJavaScriptCallNewTargetRegister);
     Pop(kJavaScriptCallTargetRegister);
+    Pop(kJavaScriptCallSignatureRegister);
+    SmiUntagUnsigned(kJavaScriptCallSignatureRegister);
   }
   static_assert(kJavaScriptCallCodeStartRegister == rcx, "ABI mismatch");
   JumpCodeObject(rcx, kJSEntrypointTag, jump_mode);
@@ -3725,10 +3730,29 @@ void MacroAssembler::StackOverflowCheck(
   j(less_equal, stack_overflow, stack_overflow_distance);
 }
 
+void MacroAssembler::SignatureCheck(uint16_t expected_parameter_count) {
+  Label ok;
+  cmpl(kJavaScriptCallSignatureRegister, Immediate(expected_parameter_count));
+  j(equal, &ok);
+  int3();
+  bind(&ok);
+}
+
+void MacroAssembler::SignatureCheck(Register expected_parameter_count) {
+  Label ok;
+  cmpl(kJavaScriptCallSignatureRegister, expected_parameter_count);
+  j(equal, &ok);
+  int3();
+  bind(&ok);
+}
+
 void MacroAssembler::InvokePrologue(Register expected_parameter_count,
                                     Register actual_parameter_count,
                                     InvokeType type) {
     ASM_CODE_COMMENT(this);
+
+    movq(kJavaScriptCallSignatureRegister, expected_parameter_count);
+
     if (expected_parameter_count == actual_parameter_count) {
       Move(rax, actual_parameter_count);
       return;
@@ -3747,7 +3771,7 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
     // receiver and the return address.
     {
       Label copy, check;
-      Register src = r8, dest = rsp, num = r9, current = r11;
+      Register src = r8, dest = rsp, num = r11, current = r12;
       movq(src, rsp);
       leaq(kScratchRegister,
            Operand(expected_parameter_count, times_system_pointer_size, 0));
