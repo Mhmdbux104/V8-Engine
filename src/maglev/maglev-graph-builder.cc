@@ -5847,7 +5847,33 @@ void MaglevGraphBuilder::VisitTypeOf() {
   } else if (IsUndefinedValue(value)) {
     SetAccumulator(GetRootConstant(RootIndex::kundefined_string));
   } else {
-    SetAccumulator(BuildCallBuiltin<Builtin::kTypeof>({value}));
+    FeedbackNexus nexus = FeedbackNexusForOperand(0);
+    TypeOfFeedback::Result feedback = nexus.GetTypeOfFeedback();
+    switch (feedback) {
+      case TypeOfFeedback::kNone:
+        RETURN_VOID_ON_ABORT(EmitUnconditionalDeopt(
+            DeoptimizeReason::kInsufficientTypeFeedbackForTypeOf));
+      case TypeOfFeedback::kNumber:
+        BuildCheckNumber(value);
+        SetAccumulator(GetRootConstant(RootIndex::knumber_string));
+        break;
+      case TypeOfFeedback::kString:
+        BuildCheckString(value);
+        SetAccumulator(GetRootConstant(RootIndex::kstring_string));
+        break;
+      case TypeOfFeedback::kUndefined:
+        AddNewNode<CheckUndetectable>({value}, CheckType::kCheckHeapObject);
+        SetAccumulator(GetRootConstant(RootIndex::kundefined_string));
+        break;
+      case TypeOfFeedback::kFunction:
+        BuildCheckJSReceiver(value);
+        AddNewNode<CheckNotUndetectable>({value}, CheckType::kCheckHeapObject);
+        SetAccumulator(GetRootConstant(RootIndex::kfunction_string));
+        break;
+      default:
+        SetAccumulator(BuildCallBuiltin<Builtin::kTypeof>({value}));
+        break;
+    }
   }
 }
 
