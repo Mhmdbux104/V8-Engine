@@ -177,6 +177,24 @@
       "parentUuid": "767e7e1b_9e2e3a0d",
       "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c90eb5e_5ffb9574",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3436631
+      },
+      "writtenOn": "2024-05-15T00:47:28Z",
+      "side": 1,
+      "message": "So it looks like I can just add a custom property to any retained object I\u0027m interested in and give it a unique string value that I can use the memory panel \"find\" feature to search for, and that pretty much gets me to the detached element address and retainer chain.",
+      "parentUuid": "f4e1eafe_8b21bed8",
+      "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
