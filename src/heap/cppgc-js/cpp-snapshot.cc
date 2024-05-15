@@ -38,15 +38,13 @@ using cppgc::internal::HeapObjectHeader;
 // Node representing a C++ object on the heap.
 class EmbedderNode : public v8::EmbedderGraph::Node {
  public:
-  EmbedderNode(const HeapObjectHeader* header_address,
-               cppgc::internal::HeapObjectName name, size_t size)
-      : header_address_(header_address), name_(name), size_(size) {
-    USE(size_);
-  }
+  EmbedderNode(const HeapObjectHeader* header_address, const char* name,
+               size_t size)
+      : header_address_(header_address), name_(name), size_(size) {}
   ~EmbedderNode() override = default;
 
-  const char* Name() final { return name_.value; }
-  size_t SizeInBytes() final { return name_.name_was_hidden ? 0 : size_; }
+  const char* Name() final { return name_; }
+  size_t SizeInBytes() final { return size_; }
 
   void SetWrapperNode(v8::EmbedderGraph::Node* wrapper_node) {
     // An embedder node may only be merged with a single wrapper node, as
@@ -81,7 +79,7 @@ class EmbedderNode : public v8::EmbedderGraph::Node {
 
  private:
   const void* header_address_;
-  cppgc::internal::HeapObjectName name_;
+  const char* name_;
   size_t size_;
   Node* wrapper_node_ = nullptr;
   Detachedness detachedness_ = Detachedness::kUnknown;
@@ -94,7 +92,7 @@ constexpr HeapObjectHeader* kNoNativeAddress = nullptr;
 class EmbedderRootNode final : public EmbedderNode {
  public:
   explicit EmbedderRootNode(const char* name)
-      : EmbedderNode(kNoNativeAddress, {name, false}, 0) {}
+      : EmbedderNode(kNoNativeAddress, name, 0) {}
   ~EmbedderRootNode() final = default;
 
   bool IsRootNode() final { return true; }
@@ -476,9 +474,11 @@ class CppGraphBuilderImpl final {
   }
 
   EmbedderNode* AddNode(const HeapObjectHeader& header) {
+    cppgc::internal::HeapObjectName name = header.GetName();
     return static_cast<EmbedderNode*>(graph_.AddNode(
         std::unique_ptr<v8::EmbedderGraph::Node>{new EmbedderNode(
-            &header, header.GetName(), header.AllocatedSize())}));
+            &header, name.value,
+            MustIncludeNode(name) ? header.AllocatedSize() : 0)}));
   }
 
   void AddEdge(State& parent, const HeapObjectHeader& header,
@@ -573,6 +573,8 @@ class CppGraphBuilderImpl final {
   }
 
  private:
+  bool MustIncludeNode(cppgc::internal::HeapObjectName name) const;
+
   class WorkstackItemBase;
   class VisitationItem;
   class VisitationDoneItem;
@@ -863,7 +865,7 @@ void CppGraphBuilderImpl::VisitForVisibility(State* parent,
   }
 
   current.MarkVisited();
-  if (header.GetName().name_was_hidden) {
+  if (!MustIncludeNode(header.GetName())) {
     current.MarkPending();
     workstack_.push_back(std::unique_ptr<WorkstackItemBase>{
         new VisitationItem(parent, current)});
@@ -879,6 +881,14 @@ void CppGraphBuilderImpl::VisitForVisibility(State* parent,
       parent->MarkVisible();
     }
   }
+}
+
+bool CppGraphBuilderImpl::MustIncludeNode(
+    cppgc::internal::HeapObjectName name) const {
+  bool internal_details_requested =
+      cpp_heap_.name_of_unnamed_object() ==
+      cppgc::internal::HeapObjectNameForUnnamedObject::kUseClassNameIfSupported;
+  return internal_details_requested || !name.name_was_hidden;
 }
 
 void CppGraphBuilderImpl::
