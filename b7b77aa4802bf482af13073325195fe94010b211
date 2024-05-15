@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5209949e_b9f006bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-05-15T09:29:02Z",
+      "side": 1,
+      "message": "Please describe what has changed since the revert.",
+      "revId": "b7b77aa4802bf482af13073325195fe94010b211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f4f8710b_fcf83675",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-05-15T09:23:00Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "b7b77aa4802bf482af13073325195fe94010b211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6225d4e_425e5c45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-05-15T09:29:02Z",
+      "side": 1,
+      "message": "LGTM % comment",
       "revId": "b7b77aa4802bf482af13073325195fe94010b211",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
