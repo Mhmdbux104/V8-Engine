@@ -94,9 +94,12 @@ void MaglevAssembler::LoadSingleCharacterString(Register result,
 void MaglevAssembler::StringFromCharCode(RegisterSnapshot register_snapshot,
                                          Label* char_code_fits_one_byte,
                                          Register result, Register char_code,
-                                         Register scratch) {
+                                         Register scratch, MustMask must_mask) {
   DCHECK_NE(char_code, scratch);
   ZoneLabelRef done(this);
+  if (must_mask == kMustApplyMask) {
+    andl(char_code, Immediate(0xFFFF));
+  }
   cmpl(char_code, Immediate(String::kMaxOneByteCharCode));
   JumpToDeferredIf(
       above,
@@ -115,7 +118,6 @@ void MaglevAssembler::StringFromCharCode(RegisterSnapshot register_snapshot,
         DCHECK(!register_snapshot.live_tagged_registers.has(char_code));
         register_snapshot.live_registers.set(char_code);
         __ AllocateTwoByteString(register_snapshot, result, 1);
-        __ andl(char_code, Immediate(0xFFFF));
         __ movw(FieldOperand(result, OFFSET_OF_DATA_START(SeqTwoByteString)),
                 char_code);
         __ jmp(*done);
