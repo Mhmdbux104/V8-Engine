@@ -10487,6 +10487,15 @@ void MaglevGraphBuilder::VisitJumpIfUndefinedOrNullConstant() {
 }
 void MaglevGraphBuilder::VisitJumpIfTrueConstant() { VisitJumpIfTrue(); }
 void MaglevGraphBuilder::VisitJumpIfFalseConstant() { VisitJumpIfFalse(); }
+
+// FIXME: use feedback in VisitJumpIfFalse & co.
+void MaglevGraphBuilder::VisitJumpIfFalseAndUpdateFeedback() {
+  FeedbackSlot branch_slot = GetSlotOperand(1);
+  compiler::FeedbackSource feedback_source{feedback(), branch_slot};
+  int hint = broker()->GetFeedbackForBranch(feedback_source);
+  BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfFalse, branch_slot);
+}
+
 void MaglevGraphBuilder::VisitJumpIfJSReceiverConstant() {
   VisitJumpIfJSReceiver();
 }
@@ -10624,7 +10633,7 @@ void MaglevGraphBuilder::MarkBranchDeadAndJumpIfNeeded(bool is_jump_taken) {
 
 void MaglevGraphBuilder::BuildBranchIfRootConstant(
     ValueNode* node, JumpType jump_type, RootIndex root_index,
-    BranchSpecializationMode mode) {
+    BranchSpecializationMode mode, FeedbackSlot branch_slot) {
   ValueNode* original_node = node;
   JumpType original_jump_type = jump_type;
 
@@ -10767,9 +10776,9 @@ void MaglevGraphBuilder::BuildBranchIfRootConstant(
   StartFallthroughBlock(fallthrough_offset, block);
 }
 void MaglevGraphBuilder::BuildBranchIfTrue(ValueNode* node,
-                                           JumpType jump_type) {
+                                           JumpType jump_type, FeedbackSlot branch_slot = FeedbackSlot::Invalid()) {
   BuildBranchIfRootConstant(node, jump_type, RootIndex::kTrueValue,
-                            BranchSpecializationMode::kAlwaysBoolean);
+                            BranchSpecializationMode::kAlwaysBoolean, branch_slot);
 }
 void MaglevGraphBuilder::BuildBranchIfNull(ValueNode* node,
                                            JumpType jump_type) {
@@ -10910,6 +10919,11 @@ void MaglevGraphBuilder::VisitJumpIfToBooleanTrue() {
 void MaglevGraphBuilder::VisitJumpIfToBooleanFalse() {
   BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfFalse);
 }
+
+void MaglevGraphBuilder::VisitJumpIfToBooleanFalseAndUpdateFeedback() {
+  BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfFalse);
+}
+
 void MaglevGraphBuilder::VisitJumpIfTrue() {
   BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfTrue);
 }

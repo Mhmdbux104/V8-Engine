@@ -2029,6 +2029,18 @@ IGNITION_HANDLER(JumpIfFalse, InterpreterAssembler) {
   JumpIfTaggedEqual(accumulator, FalseConstant(), 0);
 }
 
+// JumpIfFalseAndUpdateFeedback <imm> <branch_slot>
+//
+// Jump by the number of bytes represented by an immediate operand if the
+// accumulator contains false. This only works for boolean inputs, and
+// will misbehave if passed arbitrary input values.
+IGNITION_HANDLER(JumpIfFalseAndUpdateFeedback, InterpreterAssembler) {
+  TNode<Object> accumulator = GetAccumulator();
+  CSA_DCHECK(this, IsBoolean(CAST(accumulator)));
+  TNode<UintPtrT> branch_slot = BytecodeOperandIdx(1);
+  JumpIfTaggedEqual(accumulator, FalseConstant(), 0, &branch_slot);
+}
+
 // JumpIfFalseConstant <idx>
 //
 // Jump by the number of bytes in the Smi in the |idx| entry in the constant
@@ -2084,6 +2096,48 @@ IGNITION_HANDLER(JumpIfToBooleanFalse, InterpreterAssembler) {
   BIND(&if_false);
   TNode<IntPtrT> relative_jump = Signed(BytecodeOperandUImmWord(0));
   Jump(relative_jump);
+}
+
+// JumpIfToBooleanFalseAndUpdateFeedback <imm> <branch_slot>
+//
+// Jump by the number of bytes represented by an immediate operand if the object
+// referenced by the accumulator is false when the object is cast to boolean.
+IGNITION_HANDLER(JumpIfToBooleanFalseAndUpdateFeedback, InterpreterAssembler) {
+  TNode<Object> value = GetAccumulator();
+
+  TNode<HeapObject> maybe_feedback_vector = LoadFeedbackVector();
+
+  Label no_feedback(this);
+
+  GotoIfNot(IsFeedbackVector(maybe_feedback_vector), &no_feedback);
+  {
+    Label if_true(this), if_false(this);
+    TNode<UintPtrT> branch_slot = BytecodeOperandIdx(1);
+    BranchIfToBooleanIsTrue(value, &if_true, &if_false);
+
+    BIND(&if_true);
+    // Update the feedback (case: "no jump").
+    IncrementBranchCount(CAST(maybe_feedback_vector), branch_slot, false);
+    Dispatch();
+
+    BIND(&if_false);
+    TNode<IntPtrT> relative_jump = Signed(BytecodeOperandUImmWord(0));
+    // Update the feedback (case: "jump").
+    IncrementBranchCount(CAST(maybe_feedback_vector), branch_slot, true);
+    Jump(relative_jump);
+  }
+  BIND(&no_feedback);
+  {
+    Label if_true(this), if_false(this);
+    BranchIfToBooleanIsTrue(value, &if_true, &if_false);
+
+    BIND(&if_true);
+    Dispatch();
+
+    BIND(&if_false);
+    TNode<IntPtrT> relative_jump = Signed(BytecodeOperandUImmWord(0));
+    Jump(relative_jump);
+  }
 }
 
 // JumpIfToBooleanFalseConstant <idx>

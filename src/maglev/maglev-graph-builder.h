@@ -2204,8 +2204,8 @@ class MaglevGraphBuilder {
   void MarkBranchDeadAndJumpIfNeeded(bool is_jump_taken);
   void BuildBranchIfRootConstant(
       ValueNode* node, JumpType jump_type, RootIndex root_index,
-      BranchSpecializationMode mode = BranchSpecializationMode::kDefault);
-  void BuildBranchIfTrue(ValueNode* node, JumpType jump_type);
+      BranchSpecializationMode mode = BranchSpecializationMode::kDefault, FeedbackSlot branch_slot = FeedbackSlot::Invalid());
+  void BuildBranchIfTrue(ValueNode* node, JumpType jump_type, FeedbackSlot branch_slot = FeedbackSlot::Invalid());
   void BuildBranchIfNull(ValueNode* node, JumpType jump_type);
   void BuildBranchIfUndefined(ValueNode* node, JumpType jump_type);
   void BuildBranchIfToBooleanTrue(ValueNode* node, JumpType jump_type);

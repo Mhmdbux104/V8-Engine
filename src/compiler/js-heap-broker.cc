@@ -617,6 +617,15 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForForIn(
   return *zone()->New<ForInFeedback>(hint, nexus.kind());
 }
 
+ProcessedFeedback const& JSHeapBroker::ReadFeedbackForBranch(
+    FeedbackSource const& source) const {
+  FeedbackNexus nexus(source.vector, source.slot, feedback_nexus_config());
+  if (nexus.IsUninitialized()) return NewInsufficientFeedback(nexus.kind());
+  BranchHint hint = nexus.GetBranchFeedback();
+  DCHECK_NE(hint, BranchHint::kNone);  // Not uninitialized.
+  return *zone()->New<BranchFeedback>(hint, nexus.kind());
+}
+
 ProcessedFeedback const& JSHeapBroker::ReadFeedbackForInstanceOf(
     FeedbackSource const& source) {
   FeedbackNexus nexus(source.vector, source.slot, feedback_nexus_config());
@@ -719,6 +728,12 @@ ForInHint JSHeapBroker::GetFeedbackForForIn(FeedbackSource const& source) {
                                    : feedback.AsForIn().value();
 }
 
+BranchHint JSHeapBroker::GetFeedbackForBranch(FeedbackSource const& source) {
+  ProcessedFeedback const& feedback = ProcessFeedbackForBranch(source);
+  return feedback.IsInsufficient() ? BranchHint::kNone
+                                   : feedback.AsBranch().value();
+}
+
 ProcessedFeedback const& JSHeapBroker::GetFeedbackForArrayOrObjectLiteral(
     FeedbackSource const& source) {
   if (HasFeedback(source)) return GetFeedback(source);
@@ -764,6 +779,14 @@ ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForForIn(
     FeedbackSource const& source) {
   if (HasFeedback(source)) return GetFeedback(source);
   ProcessedFeedback const& feedback = ReadFeedbackForForIn(source);
+  SetFeedback(source, &feedback);
+  return feedback;
+}
+
+ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForBranch(
+    FeedbackSource const& source) {
+  if (HasFeedback(source)) return GetFeedback(source);
+  ProcessedFeedback const& feedback = ReadFeedbackForBranch(source);
   SetFeedback(source, &feedback);
   return feedback;
 }

@@ -63,6 +63,14 @@ enum class ForInHint : uint8_t {
   kAny
 };
 
+enum class BranchHint : uint8_t {
+  kNone,
+  kAlwaysTaken,
+  kNeverTaken,
+  kMostlyTaken,
+  kMostlyNotTaken
+};
+
 std::ostream& operator<<(std::ostream&, ForInHint);
 
 // TODO(ishell): make it an enum class.
