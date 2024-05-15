@@ -1519,7 +1519,7 @@ class V8_EXPORT Isolate {
    * strings should be allowed.
    */
   void SetModifyCodeGenerationFromStringsCallback(
-      ModifyCodeGenerationFromStringsCallback2 callback);
+      ModifyCodeGenerationFromStringsCallback callback);
 
   /**
    * Set the callback to invoke to check if wasm code generation should
