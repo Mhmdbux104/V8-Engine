@@ -4221,6 +4221,20 @@ void ParserBase<Impl>::ParseVariableDeclarations(
              PeekAhead() != Token::kLeftBrace);
       parsing_result->descriptor.mode = VariableMode::kUsing;
       break;
+    case Token::kAwait:
+      // CoverAwaitExpressionAndAwaitUsingDeclarationHead[?Yield] [no
+      // LineTerminator here] BindingList[?In, ?Yield, +Await, ~Pattern];
+      Consume(Token::kAwait);
+      DCHECK(v8_flags.js_explicit_resource_management);
+      DCHECK_NE(var_context, kStatement);
+      DCHECK(is_using_allowed());
+      DCHECK(peek() == Token::kUsing);
+      Consume(Token::kUsing);
+      DCHECK(!scanner()->HasLineTerminatorBeforeNext());
+      DCHECK(PeekAhead() != Token::kLeftBracket &&
+             PeekAhead() != Token::kLeftBrace);
+      parsing_result->descriptor.mode = VariableMode::kAwaitUsing;
+      break;
     default:
       UNREACHABLE();  // by current callers
       break;
@@ -4264,7 +4278,8 @@ void ParserBase<Impl>::ParseVariableDeclarations(
         impl()->DeclareIdentifier(name, decl_pos);
         pattern = impl()->NullExpression();
       }
-    } else if (parsing_result->descriptor.mode != VariableMode::kUsing) {
+    } else if (parsing_result->descriptor.mode != VariableMode::kUsing &&
+               parsing_result->descriptor.mode != VariableMode::kAwaitUsing) {
       name = impl()->NullIdentifier();
       pattern = ParseBindingPattern();
       DCHECK(!impl()->IsIdentifier(pattern));
@@ -5453,6 +5468,7 @@ ParserBase<Impl>::ParseStatementListItem() {
   // LexicalDeclaration[In, Yield, Await] :
   //   LetOrConst BindingList[?In, ?Yield, ?Await, +Pattern] ;
   //   UsingDeclaration[?In, ?Yield, ?Await, ~Pattern];
+  //   [+Await] AwaitUsingDeclaration[?In, ?Yield];
 
   switch (peek()) {
     case Token::kFunction:
@@ -5474,6 +5490,14 @@ ParserBase<Impl>::ParseStatementListItem() {
       if (!(scanner()->HasLineTerminatorAfterNext()) &&
           PeekAhead() != Token::kAwait && PeekAhead() != Token::kLeftBracket &&
           PeekAhead() != Token::kLeftBrace) {
+        return ParseVariableStatement(kStatementListItem, nullptr);
+      }
+      break;
+    case Token::kAwait:
+      if (!v8_flags.js_explicit_resource_management) break;
+      if (!is_using_allowed()) break;
+      if (!(scanner()->HasLineTerminatorAfterNext()) &&
+          PeekAhead() == Token::kUsing) {
         return ParseVariableStatement(kStatementListItem, nullptr);
       }
       break;
@@ -6291,7 +6315,9 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForStatement(
   // `{` or `[`: using [no LineTerminator here] [lookahead ≠ await]
   // ForBinding[?Yield, ?Await, ~Pattern]
   bool starts_with_using_keyword =
-      (peek() == Token::kUsing) && IfNextUsingKeyword();
+      ((peek() == Token::kUsing) ||
+       (peek() == Token::kAwait && PeekAhead() == Token::kUsing)) &&
+      IfNextUsingKeyword();
   if (peek() == Token::kConst || (starts_with_let && IsNextLetKeyword()) ||
       starts_with_using_keyword) {
     // The initializer contains lexical declarations,
@@ -6658,8 +6684,24 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseForAwaitStatement(
   Scope* inner_block_scope = NewScope(BLOCK_SCOPE);
 
   bool starts_with_let = peek() == Token::kLet;
+
+  // If the token after `using` is `of` or `in`, `using` is an identifier
+  // and not a declaration token.
+  // `of`: for ( [lookahead ≠ using of] ForDeclaration[?Yield, ?Await, +Using]
+  //       of AssignmentExpression[+In, ?Yield, ?Await] )
+  // `in`: for ( ForDeclaration[?Yield, ?Await, ~Using] in
+  //       Expression[+In, ?Yield, ?Await] )
+  // If the token after `using` is `{` or `[`, it
+  // shows a pattern after `using` which is not applicable.
+  // `{` or `[`: using [no LineTerminator here] [lookahead ≠ await]
+  // ForBinding[?Yield, ?Await, ~Pattern]
+  bool starts_with_using_keyword =
+      ((peek() == Token::kUsing) ||
+       (peek() == Token::kAwait && PeekAhead() == Token::kUsing)) &&
+      IfNextUsingKeyword();
+
   if (peek() == Token::kVar || peek() == Token::kConst ||
-      (starts_with_let && IsNextLetKeyword())) {
+      (starts_with_let && IsNextLetKeyword()) || starts_with_using_keyword) {
     // The initializer contains declarations
     // 'for' 'await' '(' ForDeclaration 'of' AssignmentExpression ')'
     //     Statement
