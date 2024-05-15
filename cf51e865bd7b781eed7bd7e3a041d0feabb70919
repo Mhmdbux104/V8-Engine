@@ -195,6 +195,24 @@
       "parentUuid": "f4e1eafe_8b21bed8",
       "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4981db_2a8db7d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-05-15T06:41:38Z",
+      "side": 1,
+      "message": "To be honest, I wasn\u0027t thinking about how you\u0027d find these objects in the UI, I was assuming you\u0027d use a custom tool for reading the heap snapshot and finding the objects from there. (See https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/heap-snapshot-processor.py if you ever decide to go that route.) But sounds like it works via the UI too, at least well enough for your use case?\n\nLet me know if something obvious is missing from the heap snapshot UI and I can route you to people who own it.",
+      "parentUuid": "4c90eb5e_5ffb9574",
+      "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
