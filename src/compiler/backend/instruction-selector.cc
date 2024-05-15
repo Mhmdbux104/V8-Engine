@@ -3869,6 +3869,62 @@ void InstructionSelectorT<TurbofanAdapter>::VisitNode(Node* node) {
       return MarkAsSimd128(node), VisitF32x4NearestInt(node);
     case IrOpcode::kF32x4DemoteF64x2Zero:
       return MarkAsSimd128(node), VisitF32x4DemoteF64x2Zero(node);
+    case IrOpcode::kF32x4PromoteLowF16x8:
+      return MarkAsSimd128(node), VisitF32x4PromoteLowF16x8(node);
+    case IrOpcode::kF16x8Splat:
+      return MarkAsSimd128(node), VisitF16x8Splat(node);
+    case IrOpcode::kF16x8ExtractLane:
+      return MarkAsFloat32(node), VisitF16x8ExtractLane(node);
+    case IrOpcode::kF16x8ReplaceLane:
+      return MarkAsSimd128(node), VisitF16x8ReplaceLane(node);
+    case IrOpcode::kF16x8SConvertI16x8:
+      return MarkAsSimd128(node), VisitF16x8SConvertI16x8(node);
+    case IrOpcode::kF16x8UConvertI16x8:
+      return MarkAsSimd128(node), VisitF16x8UConvertI16x8(node);
+    case IrOpcode::kF16x8Abs:
+      return MarkAsSimd128(node), VisitF16x8Abs(node);
+    case IrOpcode::kF16x8Neg:
+      return MarkAsSimd128(node), VisitF16x8Neg(node);
+    case IrOpcode::kF16x8Sqrt:
+      return MarkAsSimd128(node), VisitF16x8Sqrt(node);
+    case IrOpcode::kF16x8Add:
+      return MarkAsSimd128(node), VisitF16x8Add(node);
+    case IrOpcode::kF16x8Sub:
+      return MarkAsSimd128(node), VisitF16x8Sub(node);
+    case IrOpcode::kF16x8Mul:
+      return MarkAsSimd128(node), VisitF16x8Mul(node);
+    case IrOpcode::kF16x8Div:
+      return MarkAsSimd128(node), VisitF16x8Div(node);
+    case IrOpcode::kF16x8Min:
+      return MarkAsSimd128(node), VisitF16x8Min(node);
+    case IrOpcode::kF16x8Max:
+      return MarkAsSimd128(node), VisitF16x8Max(node);
+    case IrOpcode::kF16x8Eq:
+      return MarkAsSimd128(node), VisitF16x8Eq(node);
+    case IrOpcode::kF16x8Ne:
+      return MarkAsSimd128(node), VisitF16x8Ne(node);
+    case IrOpcode::kF16x8Lt:
+      return MarkAsSimd128(node), VisitF16x8Lt(node);
+    case IrOpcode::kF16x8Le:
+      return MarkAsSimd128(node), VisitF16x8Le(node);
+    case IrOpcode::kF16x8Qfma:
+      return MarkAsSimd128(node), VisitF16x8Qfma(node);
+    case IrOpcode::kF16x8Qfms:
+      return MarkAsSimd128(node), VisitF16x8Qfms(node);
+    case IrOpcode::kF16x8Pmin:
+      return MarkAsSimd128(node), VisitF16x8Pmin(node);
+    case IrOpcode::kF16x8Pmax:
+      return MarkAsSimd128(node), VisitF16x8Pmax(node);
+    case IrOpcode::kF16x8Ceil:
+      return MarkAsSimd128(node), VisitF16x8Ceil(node);
+    case IrOpcode::kF16x8Floor:
+      return MarkAsSimd128(node), VisitF16x8Floor(node);
+    case IrOpcode::kF16x8Trunc:
+      return MarkAsSimd128(node), VisitF16x8Trunc(node);
+    case IrOpcode::kF16x8NearestInt:
+      return MarkAsSimd128(node), VisitF16x8NearestInt(node);
+    case IrOpcode::kF16x8DemoteF32x4Zero:
+      return MarkAsSimd128(node), VisitF16x8DemoteF32x4Zero(node);
     case IrOpcode::kI64x2Splat:
       return MarkAsSimd128(node), VisitI64x2Splat(node);
     case IrOpcode::kI64x2SplatI32Pair:
@@ -4003,6 +4059,8 @@ void InstructionSelectorT<TurbofanAdapter>::VisitNode(Node* node) {
       return MarkAsWord32(node), VisitI16x8ExtractLaneS(node);
     case IrOpcode::kI16x8ReplaceLane:
       return MarkAsSimd128(node), VisitI16x8ReplaceLane(node);
+    case IrOpcode::kI16x8SConvertF16x8:
+      return MarkAsSimd128(node), VisitI16x8SConvertF16x8(node);
     case IrOpcode::kI16x8SConvertI8x16Low:
       return MarkAsSimd128(node), VisitI16x8SConvertI8x16Low(node);
     case IrOpcode::kI16x8SConvertI8x16High:
@@ -4037,6 +4095,8 @@ void InstructionSelectorT<TurbofanAdapter>::VisitNode(Node* node) {
       return MarkAsSimd128(node), VisitI16x8GtS(node);
     case IrOpcode::kI16x8GeS:
       return MarkAsSimd128(node), VisitI16x8GeS(node);
+    case IrOpcode::kI16x8UConvertF16x8:
+      return MarkAsSimd128(node), VisitI16x8UConvertF16x8(node);
     case IrOpcode::kI16x8UConvertI8x16Low:
       return MarkAsSimd128(node), VisitI16x8UConvertI8x16Low(node);
     case IrOpcode::kI16x8UConvertI8x16High:
@@ -5432,6 +5492,8 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
           return VisitI32x4ReplaceLane(node);
         case Simd128ReplaceLaneOp::Kind::kI64x2:
           return VisitI64x2ReplaceLane(node);
+        case Simd128ReplaceLaneOp::Kind::kF16x8:
+          return VisitF16x8ReplaceLane(node);
         case Simd128ReplaceLaneOp::Kind::kF32x4:
           return VisitF32x4ReplaceLane(node);
         case Simd128ReplaceLaneOp::Kind::kF64x2:
@@ -5459,6 +5521,9 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
         case Simd128ExtractLaneOp::Kind::kI64x2:
           MarkAsWord64(node);
           return VisitI64x2ExtractLane(node);
+        case Simd128ExtractLaneOp::Kind::kF16x8:
+          MarkAsFloat32(node);
+          return VisitF16x8ExtractLane(node);
         case Simd128ExtractLaneOp::Kind::kF32x4:
           MarkAsFloat32(node);
           return VisitF32x4ExtractLane(node);

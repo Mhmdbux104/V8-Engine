@@ -92,6 +92,7 @@ struct ManuallyImportedJSFunction {
 };
 
 // Helper Functions.
+bool IsSameNan(float16 expected, float16 actual);
 bool IsSameNan(float expected, float actual);
 bool IsSameNan(double expected, double actual);
 
