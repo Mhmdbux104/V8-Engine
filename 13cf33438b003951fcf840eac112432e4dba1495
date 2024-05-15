@@ -39,6 +39,30 @@
       },
       "revId": "13cf33438b003951fcf840eac112432e4dba1495",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec87bf0_e3155e87",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-15T08:58:18Z",
+      "side": 1,
+      "message": "`ConcurrentAllocationMutex` bails out for new space, but we need this specifically for new space as well.",
+      "parentUuid": "93194213_41159ae2",
+      "range": {
+        "startLine": 781,
+        "startChar": 8,
+        "endLine": 781,
+        "endChar": 18
+      },
+      "revId": "13cf33438b003951fcf840eac112432e4dba1495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
