@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6000227_8f9692fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-15T14:48:38Z",
+      "side": 1,
+      "message": "LGTM with a clarification question",
+      "revId": "8717ab030498e4d062f082fd901498e1cbf0c95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cfd32d2_e0f97a76",
@@ -36,6 +53,53 @@
         "startChar": 0,
         "endLine": 1244,
         "endChar": 3
+      },
+      "revId": "8717ab030498e4d062f082fd901498e1cbf0c95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce5fbc24_70494777",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-15T14:48:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6cfd32d2_e0f97a76",
+      "range": {
+        "startLine": 1216,
+        "startChar": 0,
+        "endLine": 1244,
+        "endChar": 3
+      },
+      "revId": "8717ab030498e4d062f082fd901498e1cbf0c95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "912d6bd8_7e8bff2f",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2964,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-15T14:48:38Z",
+      "side": 1,
+      "message": "So, is the `true` returned by the `local_factory` different to the `true` defined by the factory?",
+      "range": {
+        "startLine": 2964,
+        "startChar": 43,
+        "endLine": 2964,
+        "endChar": 57
       },
       "revId": "8717ab030498e4d062f082fd901498e1cbf0c95d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
