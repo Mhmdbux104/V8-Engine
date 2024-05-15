@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a087cb73_fce9bd0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-05-15T21:46:37Z",
+      "side": 1,
+      "message": "Here\u0027s an alternate approach that sidesteps the deprecation/rename question entirely for now, leaving the API untouched. WDYT?",
+      "revId": "33797ac3a85c2ff843247644dd4c8d8d232b7d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
