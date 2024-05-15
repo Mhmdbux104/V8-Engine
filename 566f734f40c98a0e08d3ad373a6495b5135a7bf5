@@ -34,6 +34,24 @@
       "parentUuid": "40b44145_c50b2ea7",
       "revId": "566f734f40c98a0e08d3ad373a6495b5135a7bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db53d17_d33c8025",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-05-15T18:47:50Z",
+      "side": 1,
+      "message": "Thank you for the detailed information.\n\nI\u0027ve ported it using the second approach for now (similar to arm/arm64).\nWe essentially read/write a flot64 values per simd128 index.\nhttps://crrev.com/c/5538457\n\nIs this a feature that can sit behind a flag (disabled per platform) until it\u0027s ported or we have to make a port when the time comes?",
+      "parentUuid": "438b6064_4bd5c98f",
+      "revId": "566f734f40c98a0e08d3ad373a6495b5135a7bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
