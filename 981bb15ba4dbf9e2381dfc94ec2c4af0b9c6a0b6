@@ -46,6 +46,30 @@
       },
       "revId": "981bb15ba4dbf9e2381dfc94ec2c4af0b9c6a0b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75fff99_75a0d860",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-15T08:20:08Z",
+      "side": 0,
+      "message": "Everything seems to work as expected afaict.",
+      "parentUuid": "26f19036_a043868c",
+      "range": {
+        "startLine": 622,
+        "startChar": 15,
+        "endLine": 622,
+        "endChar": 38
+      },
+      "revId": "981bb15ba4dbf9e2381dfc94ec2c4af0b9c6a0b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

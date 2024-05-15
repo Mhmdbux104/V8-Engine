@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "981be870_4a095106",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-15T08:20:08Z",
+      "side": 1,
+      "message": "Initially I thought this one was harmless so I left it as is, but on second thought it\u0027s not and we need to remove this one as well.\nSpecifically, looping back to the example in the CL description, if X is enabled by default then we will end up in the same situation again.",
+      "parentUuid": "c3cfbd0a_e9461746",
+      "range": {
+        "startLine": 178,
+        "startChar": 12,
+        "endLine": 178,
+        "endChar": 35
+      },
+      "revId": "747296ea906116f73df9ff4edee14463d4a07e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9969397_24fda257",
