@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b44145_c50b2ea7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-05-15T12:58:07Z",
+      "side": 1,
+      "message": "Hi Matthias, I have two questions on this;\n\n- How do you suggest we handle this for platforms were FP32/64 and Simd registers are separate, like on poweprc?\n\n- On big endian platforms wasm data is manually kept in little endian format during load/stores. Simd registers are currently only used for wasm and we have hard coded \"little endian\" processing when dealing with Simd registers on our big endian platforms, this doesn\u0027t apply to Js data, is this going to cause an issue down the road?",
+      "revId": "566f734f40c98a0e08d3ad373a6495b5135a7bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
