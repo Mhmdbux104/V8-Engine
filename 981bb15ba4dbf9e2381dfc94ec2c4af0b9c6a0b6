@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f19036_a043868c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-15T08:08:18Z",
+      "side": 0,
+      "message": "Camillo: Can we do this?",
+      "range": {
+        "startLine": 622,
+        "startChar": 15,
+        "endLine": 622,
+        "endChar": 38
+      },
+      "revId": "981bb15ba4dbf9e2381dfc94ec2c4af0b9c6a0b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
