@@ -331,7 +331,7 @@ size_t PagedSpaceBase::Available() const {
 }
 
 size_t PagedSpaceBase::Waste() const {
-  ConcurrentAllocationMutex guard(this);
+  base::MutexGuard guard(&space_mutex_);
   return free_list_->wasted_bytes();
 }
 

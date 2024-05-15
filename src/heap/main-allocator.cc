@@ -778,7 +778,7 @@ void PagedSpaceAllocatorPolicy::SetLinearAllocationArea(Address top,
 
 bool PagedSpaceAllocatorPolicy::TryAllocationFromFreeList(
     size_t size_in_bytes, AllocationOrigin origin) {
-  PagedSpace::ConcurrentAllocationMutex guard(space_);
+  base::MutexGuard guard(space_->mutex());
   DCHECK(IsAligned(size_in_bytes, kTaggedSize));
   DCHECK_LE(allocator_->top(), allocator_->limit());
 #ifdef DEBUG
