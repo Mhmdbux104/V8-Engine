@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e8bef6d_3fe6963c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-15T11:07:27Z",
+      "side": 1,
+      "message": "ptal,\ndarius for compiler/*\nvictor overall",
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
