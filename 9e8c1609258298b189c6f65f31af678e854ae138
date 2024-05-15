@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b00ab5_eaac1700",
+        "filename": "src/builtins/builtins-disposable-stack.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-15T00:21:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c844c5b_db3f2c89",
+      "revId": "9e8c1609258298b189c6f65f31af678e854ae138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddb00f7d_0041a377",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-05-14T22:43:16Z",
       "side": 1,
       "message": "`kDisposableStackPrototypeGetDisposed` should be added to the no-side-effect section.",
+      "revId": "9e8c1609258298b189c6f65f31af678e854ae138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54ed37c_231a0069",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-15T00:21:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddb00f7d_0041a377",
       "revId": "9e8c1609258298b189c6f65f31af678e854ae138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2821ff4_df3b3bae",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5820,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-15T00:21:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9b3c802_990d55b0",
+      "revId": "9e8c1609258298b189c6f65f31af678e854ae138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2870ef2d_44e1471e",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-05-14T22:43:16Z",
       "side": 1,
       "message": "This `length` argument is no longer needed with the `move` implementation of moving the source `DisposableStack`\u0027s `FixedArray`. Additionally, this is allocating a `FixedArray` which will be thrown away.\n\nI suggest either:\n\n1. Adding a `JSDisposableStack::Move(isolate, to, from)` that avoids the extra allocation, and I guess also a new `Factory::NewMovedJSDisposableStack` to encapsulate this logic.\n\n2. Make `Factory::NewJSDisposableStack` always return an uninitialized `DisposableStack`, and have the callsites other than `move` call `Initialize`, and set the stack and length manually in `move`.",
+      "revId": "9e8c1609258298b189c6f65f31af678e854ae138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "617d5139_32088609",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6228,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-15T00:21:42Z",
+      "side": 1,
+      "message": "Good point. I moved forward with your second suggestion. Thanks",
+      "parentUuid": "2870ef2d_44e1471e",
       "revId": "9e8c1609258298b189c6f65f31af678e854ae138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
