@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60e68bca_949935c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-15T08:20:02Z",
+      "side": 1,
+      "message": "PTAL! :)",
+      "revId": "32b1e797dd670cb2764090471e77e072db4df27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e476dda_b1afbe45",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-15T08:20:02Z",
+      "side": 1,
+      "message": "In Maglev: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d5190-5214;drc\u003da6f783e5d8e4c6c0b30fc20404837bbf57ce514a.",
+      "range": {
+        "startLine": 910,
+        "startChar": 0,
+        "endLine": 924,
+        "endChar": 3
+      },
+      "revId": "32b1e797dd670cb2764090471e77e072db4df27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
