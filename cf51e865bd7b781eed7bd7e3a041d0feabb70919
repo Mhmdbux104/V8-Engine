@@ -213,6 +213,24 @@
       "parentUuid": "4c90eb5e_5ffb9574",
       "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "664f66ee_21431cc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3436631
+      },
+      "writtenOn": "2024-05-15T15:35:07Z",
+      "side": 1,
+      "message": "Our utilities run in-browser ... my request for access to the @\u003cid\u003e used in the Memory Panel was really a dumbed down request that would allow the user to manually correlate a leaking object we show the user to what would be used in a heap snapshot ... that is they would have to manually scroll through an existing snapshot or generate a new one and look through it manually for the thing with that id.\n\nWhat would really be nice is if we could somehow allow for generating and directly navigating to a heap snapshot like MS Edge\u0027s detached Elements panel allows for. If we could somehow just call an API and give it a reference to a live node we would be happy and no access to the internal heap snapshot ids would be necessary.",
+      "parentUuid": "bf4981db_2a8db7d5",
+      "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
