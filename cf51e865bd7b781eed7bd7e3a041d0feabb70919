@@ -231,6 +231,24 @@
       "parentUuid": "bf4981db_2a8db7d5",
       "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e257c2ea_e6e151a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3436631
+      },
+      "writtenOn": "2024-05-15T15:39:23Z",
+      "side": 1,
+      "message": "The need for this was born out of the fact that sometimes random things like and object, #text and/or #comment nodes are retained, but looking at heap snapshot there sometimes thousands if not 10s of thousands of instances so finding the exact item you want to look at is almost impossible.",
+      "parentUuid": "664f66ee_21431cc4",
+      "revId": "cf51e865bd7b781eed7bd7e3a041d0feabb70919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
