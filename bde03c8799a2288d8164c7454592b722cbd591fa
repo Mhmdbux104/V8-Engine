@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53499d8_38db2a5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117259
+      },
+      "writtenOn": "2024-05-15T00:23:15Z",
+      "side": 1,
+      "message": "Hi,\n\nI mentioned this briefly during the last igalia-v8 call. I think it was suggested that we special case import.meta, but this doesn\u0027t seem too invasive.\n\nThere is room for some cleanup/improvement, like as far as I can tell, dynamic imports are permitted -- but of course I haven\u0027t added any tests for that, or even tried them in the inspector. So a second patchset which adds tests for that, or otherwise invalidates dynamic imports via DebugEvaluate, might make sense here.\n\nThere are some nonsense comments in the test and parser.cc that will be removed or changed in a cleanup later.\n\nThanks for taking the time to take a look.",
+      "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
