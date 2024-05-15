@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42aa6373_a2069506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2024-05-15T18:10:28Z",
+      "side": 1,
+      "message": "Hello, it seems that I do not have the rights to start a dry run myself. Would it be possible for me to obtain them?",
+      "revId": "569615119f5cf86347818134eda23c190c8ef545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
