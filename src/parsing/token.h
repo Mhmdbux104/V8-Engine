@@ -186,6 +186,7 @@ namespace internal {
   K(kYield, "yield", 0)                                                       \
   K(kLet, "let", 0)                                                           \
   K(kStatic, "static", 0)                                                     \
+  K(kAccessor, "accessor", 0)                                                 \
   /* Future reserved words (ECMA-262, section 7.6.1.2). */                    \
   T(kFutureStrictReservedWord, nullptr, 0)                                    \
   T(kEscapedStrictReservedWord, nullptr, 0)                                   \
