@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfaf00f1_e59c99ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-15T08:42:35Z",
+      "side": 1,
+      "message": "ltgm, only comment I have is I would like to see the invariant \"only callables can be undetectable\" somehow at least dchecked.",
+      "revId": "7d502d31d57a8c1162bd02f350e1e9c941ab762b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
