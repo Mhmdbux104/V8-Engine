@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c43dff9_90edd868",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-15T08:14:52Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "6c473acec0d060a439c21ee746611f0f576b8a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "070ebdb9_5ec6c554",
+        "filename": "builders/clusterfuzz.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-15T08:14:52Z",
+      "side": 1,
+      "message": "The recipe differentiates automatically between release and debug and qualifies the names further.",
+      "range": {
+        "startLine": 154,
+        "startChar": 75,
+        "endLine": 154,
+        "endChar": 90
+      },
+      "revId": "6c473acec0d060a439c21ee746611f0f576b8a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
