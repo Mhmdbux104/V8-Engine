@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ebe137_c68ee5bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-15T18:47:50Z",
+      "side": 1,
+      "message": "Nit: line too long in commit message",
+      "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d53499d8_38db2a5b",
@@ -83,6 +100,41 @@
       "writtenOn": "2024-05-15T13:19:41Z",
       "side": 1,
       "message": "This loop is probably sketchy, there\u0027s almost certainly a better way.",
+      "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b83c6e_02bfd567",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2947,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-15T18:47:50Z",
+      "side": 1,
+      "message": "If you follow the callers of `GetFunctionFromEval` in `debug-evaluate.cc`, there\u0027s eventually a `ContextBuilder` that has a `scope_iterator_` that can be used to figure out what scope the pause is in. Perhaps you can use that and augment `ParsingWhileDebugging` to have 3 values: `kYesInModule`, `kYesInScript`, and `kNo`.",
+      "parentUuid": "f911b7aa_359174ae",
+      "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd7e259a_e6123709",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-15T18:47:50Z",
+      "side": 1,
+      "message": "I\u0027m worried about the footgun-ness of having to opt module features *out* of being usable while paused in the debugger. Can we either switch this to an opt-in instead or somehow make it easier to remember to have to check the `IsParsingWhileDebugging()` case?\n\nOpt-out means that if someone forgets to check, evaluating a module thing might crash. Opt-in means that if someone forgets, evaluating a module thing wouldn\u0027t parse. Being forced to check would solve both issues but I don\u0027t see a good way to do this.\n\nLeszek, Marja, and Toon, WDYT?",
       "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
