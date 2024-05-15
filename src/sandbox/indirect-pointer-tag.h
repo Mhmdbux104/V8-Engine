@@ -35,8 +35,8 @@ namespace internal {
 
 constexpr int kIndirectPointerTagShift = 48;
 constexpr uint64_t kIndirectPointerTagMask = 0x3fff000000000000;
+constexpr uint64_t kIndirectPointerTagMaskWithoutMarkBit = 0x3fff000000000000;
 constexpr uint64_t kTrustedPointerTableMarkBit = 0x8000000000000000;
-constexpr uint64_t kTrustedPointerTableFreeEntryBit = 0x4000000000000000;
 
 #define INDIRECT_POINTER_TAG_LIST(V)                           \
   V(kCodeIndirectPointerTag, CODE_TYPE)                        \
@@ -92,7 +92,7 @@ enum IndirectPointerTag : uint64_t {
   kUnknownIndirectPointerTag = kIndirectPointerTagMask,
 
   // Tag used internally by the trusted pointer table to mark free entries.
-  kFreeTrustedPointerTableEntryTag = kTrustedPointerTableFreeEntryBit,
+  kFreeTrustedPointerTableEntryTag = MAKE_TAG(0b11111111),
 
 // "Regular" tags. One per supported instance type.
 #define INDIRECT_POINTER_TAG_ENUM_DECL(name, instance_type) \
