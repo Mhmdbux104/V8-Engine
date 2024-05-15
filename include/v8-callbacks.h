@@ -294,11 +294,11 @@ using FailedAccessCheckCallback = void (*)(Local<Object> target,
  */
 using ModifyCodeGenerationFromStringsCallback =
     ModifyCodeGenerationFromStringsResult (*)(Local<Context> context,
-                                              Local<Value> source);
-using ModifyCodeGenerationFromStringsCallback2 =
-    ModifyCodeGenerationFromStringsResult (*)(Local<Context> context,
                                               Local<Value> source,
                                               bool is_code_like);
+using ModifyCodeGenerationFromStringsCallback2 V8_DEPRECATED(
+    "Use ModifyCodeGenerationFromStringsCallback") =
+    ModifyCodeGenerationFromStringsCallback;
 
 // --- WebAssembly compilation callbacks ---
 using ExtensionCallback = bool (*)(const FunctionCallbackInfo<Value>&);
