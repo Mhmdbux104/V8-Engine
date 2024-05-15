@@ -16,6 +16,69 @@
       "message": "Hi,\n\nI mentioned this briefly during the last igalia-v8 call. I think it was suggested that we special case import.meta, but this doesn\u0027t seem too invasive.\n\nThere is room for some cleanup/improvement, like as far as I can tell, dynamic imports are permitted -- but of course I haven\u0027t added any tests for that, or even tried them in the inspector. So a second patchset which adds tests for that, or otherwise invalidates dynamic imports via DebugEvaluate, might make sense here.\n\nThere are some nonsense comments in the test and parser.cc that will be removed or changed in a cleanup later.\n\nThanks for taking the time to take a look.",
       "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1faf794e_a6cb2ce3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-05-15T07:37:06Z",
+      "side": 1,
+      "message": "generally looks good (although I don\u0027t have this context paged in super well)",
+      "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37612ee_1e585884",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4843,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-05-15T07:37:06Z",
+      "side": 1,
+      "message": "This should be TODO(some_relevant_bug_number_or_person).",
+      "range": {
+        "startLine": 4843,
+        "startChar": 8,
+        "endLine": 4843,
+        "endChar": 14
+      },
+      "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1e2c6bb_45d9960e",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4907,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-05-15T07:37:06Z",
+      "side": 1,
+      "message": "Is this unintentionally commented out?",
+      "range": {
+        "startLine": 4906,
+        "startChar": 0,
+        "endLine": 4907,
+        "endChar": 60
+      },
+      "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
