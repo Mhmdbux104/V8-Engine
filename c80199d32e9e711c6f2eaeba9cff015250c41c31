@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c4e5ab_0ecdda95",
+        "filename": "src/sandbox/external-buffer-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-15T12:57:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30dcf0e3_ee3f6619",
+      "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efe2530c_2bb7407e",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-05-15T06:59:04Z",
       "side": 1,
       "message": "Ditto",
+      "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "860f4fbc_732eb1a3",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-15T12:57:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efe2530c_2bb7407e",
       "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47042c76_b0f157de",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-15T12:57:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6750a47_860d22ae",
+      "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6963b230_39eebe93",
@@ -122,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27727ae1_35cee51f",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-15T12:57:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "089e79b6_ab28b342",
+      "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73161f2c_d606457d",
@@ -153,6 +225,24 @@
       "side": 1,
       "message": "Hmm, I will try option 1) maybe moving `ContainsExternalPointer` and `ContainsTrustedPointer` to child classes is better. `ContainsPointer` has a different meaning depending on the scheme and conditioning them would just make the base class harder to read.",
       "parentUuid": "73161f2c_d606457d",
+      "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bac0718_d169b3f9",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-15T12:57:22Z",
+      "side": 1,
+      "message": "Actually attempted 2) to see how that looks, let me know if it is not desired. I can move them into child classes.",
+      "parentUuid": "d8c4c030_0594db99",
       "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
