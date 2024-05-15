@@ -35,6 +35,58 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efde5935_63174417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-05-15T13:19:41Z",
+      "side": 1,
+      "message": "And there I go using my personal email account by accident again",
+      "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae592c28_df1efd7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-05-15T13:19:41Z",
+      "side": 1,
+      "message": "Thanks for the look!\n\nI guess I should add some tests for dynamic imports in debug-eval as well, to at least show that those are supported as well (and that statement list imports are not). Or not, I don\u0027t know! But it seems like that would be an indicator of what is expected to work or not work, I guess.",
+      "parentUuid": "1faf794e_a6cb2ce3",
+      "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f911b7aa_359174ae",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2947,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-05-15T13:19:41Z",
+      "side": 1,
+      "message": "This loop is probably sketchy, there\u0027s almost certainly a better way.",
+      "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a37612ee_1e585884",
@@ -58,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c24dc43b_006bd3b5",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4843,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-05-15T13:19:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a37612ee_1e585884",
+      "range": {
+        "startLine": 4843,
+        "startChar": 8,
+        "endLine": 4843,
+        "endChar": 14
+      },
+      "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1e2c6bb_45d9960e",
@@ -71,6 +147,30 @@
       "writtenOn": "2024-05-15T07:37:06Z",
       "side": 1,
       "message": "Is this unintentionally commented out?",
+      "range": {
+        "startLine": 4906,
+        "startChar": 0,
+        "endLine": 4907,
+        "endChar": 60
+      },
+      "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54ae282e_3231d2fc",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4907,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-05-15T13:19:41Z",
+      "side": 1,
+      "message": "Acknowledged -- The next patch set has better comments (and this copy/paste error removed)",
+      "parentUuid": "b1e2c6bb_45d9960e",
       "range": {
         "startLine": 4906,
         "startChar": 0,
