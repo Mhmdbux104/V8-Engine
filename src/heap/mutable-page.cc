@@ -13,6 +13,7 @@
 #include "src/heap/memory-allocator.h"
 #include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk-metadata.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-inl.h"
 #include "src/heap/spaces.h"
 #include "src/objects/heap-object.h"
@@ -63,12 +64,17 @@ MemoryChunk::MainThreadFlags MutablePageMetadata::InitialFlags(
     Executability executable) const {
   MemoryChunk::MainThreadFlags flags = MemoryChunk::NO_FLAGS;
 
+  const MarkingMode marking_mode =
+      heap()->incremental_marking()->marking_mode();
+
   if (owner()->identity() == NEW_SPACE || owner()->identity() == NEW_LO_SPACE) {
-    flags |= MemoryChunk::YoungGenerationPageFlags(
-        heap()->incremental_marking()->marking_mode());
+    flags |= MemoryChunk::YoungGenerationPageFlags(marking_mode);
   } else {
-    flags |= MemoryChunk::OldGenerationPageFlags(
-        heap()->incremental_marking()->marking_mode(), InSharedSpace());
+    flags |= MemoryChunk::OldGenerationPageFlags(marking_mode, InSharedSpace());
+  }
+
+  if (marking_mode == MarkingMode::kMajorMarking) {
+    flags |= MemoryChunk::IS_MAJOR_GC_IN_PROGRESS;
   }
 
   if (executable == EXECUTABLE) {
