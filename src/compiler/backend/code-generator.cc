@@ -17,6 +17,7 @@
 #include "src/execution/frames.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
+#include "src/objects/code-kind.h"
 #include "src/objects/smi.h"
 #include "src/utils/address-map.h"
 #include "src/utils/utils.h"
@@ -219,6 +220,19 @@ void CodeGenerator::AssembleCode() {
   if (v8_flags.debug_code && info->called_with_code_start_register()) {
     masm()->RecordComment("-- Prologue: check code start register --");
     AssembleCodeStartRegisterCheck();
+  }
+
+  if (info->code_kind() == CodeKind::WASM_TO_JS_FUNCTION ||
+      info->builtin() == Builtin::kWasmToJsWrapperCSA) {
+    // By default the code generator may convert slot IDs to SP-relative memory
+    // operand. However, the wasm-to-JS wrapper may switch the SP to the central
+    // stack if the caller is on a secondary stack, and switch back at the end.
+    // During this time, only FP-relative addressing is valid, which we enforce
+    // with the two flags below.
+    // Allow FP-relative addressing.
+    frame_access_state()->SetFrameAccessToFP();
+    // Disallow SP-relative addressing.
+    frame_access_state()->SetFPRelativeOnly(true);
   }
 
   offsets_info_.deopt_check = masm()->pc_offset();
