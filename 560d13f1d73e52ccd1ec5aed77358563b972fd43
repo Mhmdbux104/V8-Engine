@@ -16,6 +16,24 @@
       "message": "I think the right deprecation, to be extra conservative, is to keep these typedefs the same, but deprecate `ModifyCodeGenerationFromStringsCallback`. Here you\u0027re changing `ModifyCodeGenerationFromStringsCallback` without a deprecation. Even though nothing in V8 uses that typedef, if for whatever reason an embedder does, this silently changes the behavior.\n\nOutside of the API though you can still drop the \"2\" suffix in the `.cc` files AFAICT.",
       "revId": "560d13f1d73e52ccd1ec5aed77358563b972fd43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ed3820_5bf1052e",
+        "filename": "include/v8-callbacks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-05-15T21:33:24Z",
+      "side": 1,
+      "message": "So we\u0027d live with the name \"...Callback2\" forever? I guess there\u0027s not much harm (and this type isn\u0027t even referenced in Chromium).",
+      "parentUuid": "9e9150c5_3c6f4d37",
+      "revId": "560d13f1d73e52ccd1ec5aed77358563b972fd43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
