@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40fdc393_b549cecd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-15T08:56:43Z",
+      "side": 1,
+      "message": "Let me swap myself with Dominik here.",
+      "revId": "13cf33438b003951fcf840eac112432e4dba1495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93194213_41159ae2",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-15T08:56:43Z",
+      "side": 1,
+      "message": "This does not seem intuitive because we already have a `ConcurrentAllocationMutex`.",
+      "range": {
+        "startLine": 781,
+        "startChar": 8,
+        "endLine": 781,
+        "endChar": 18
+      },
+      "revId": "13cf33438b003951fcf840eac112432e4dba1495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
