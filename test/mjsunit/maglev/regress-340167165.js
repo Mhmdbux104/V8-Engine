@@ -4,12 +4,20 @@
 //
 // Flags: --allow-natives-syntax
 
-let undetectable = %GetUndetectable();
 function foo(a) {
-  return !!a.x;
+  for (var [] of a.entries()) {
+  }
 }
-var o = { x : undetectable };
 %PrepareFunctionForOptimization(foo);
-assertFalse(foo(o));
+foo([1]);
 %OptimizeFunctionOnNextCall(foo);
-assertFalse(foo(o));
+foo([1]);
+
+function bar() {
+  new Map(['bar'].entries());
+}
+
+%PrepareFunctionForOptimization(bar);
+bar();
+%OptimizeFunctionOnNextCall(bar);
+bar();
