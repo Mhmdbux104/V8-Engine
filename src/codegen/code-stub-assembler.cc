@@ -18276,7 +18276,7 @@ TNode<RawPtrT> CodeStubAssembler::SwitchToTheCentralStackForJS(
                     std::make_pair(MachineType::Pointer(), stack_limit_slot)));
 
   TNode<RawPtrT> old_sp = LoadStackPointer();
-  SetStackPointer(central_stack_sp, wasm::kEnterFPRelativeOnlyScope);
+  SetStackPointer(central_stack_sp);
   StoreNoWriteBarrier(
       MachineType::PointerRepresentation(), LoadFramePointer(),
       IntPtrConstant(WasmToJSWrapperConstants::kCentralStackSPOffset),
@@ -18300,7 +18300,21 @@ void CodeStubAssembler::SwitchFromTheCentralStackForJS(TNode<RawPtrT> old_sp,
       MachineType::PointerRepresentation(), LoadFramePointer(),
       IntPtrConstant(WasmToJSWrapperConstants::kCentralStackSPOffset),
       IntPtrConstant(0));
-  SetStackPointer(old_sp, wasm::kLeaveFPRelativeOnlyScope);
+  SetStackPointer(old_sp);
+}
+
+TNode<RawPtrT> CodeStubAssembler::SwitchToTheCentralStackIfNeeded(
+    TNode<Object> receiver) {
+  TVARIABLE(RawPtrT, old_sp, PointerConstant(nullptr));
+  Label no_switch(this);
+  Label end(this);  // -> return value of the call (kTaggedPointer)
+  TNode<Uint8T> is_on_central_stack_flag = LoadUint8FromRootRegister(
+      IntPtrConstant(IsolateData::is_on_central_stack_flag_offset()));
+  GotoIf(is_on_central_stack_flag, &no_switch);
+  old_sp = SwitchToTheCentralStackForJS(receiver);
+  Goto(&no_switch);
+  Bind(&no_switch);
+  return old_sp.value();
 }
 
 TNode<Object> CodeStubAssembler::CallOnCentralStack(TNode<Context> context,
