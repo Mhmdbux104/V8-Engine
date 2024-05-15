@@ -105,6 +105,9 @@ class JSTypeHintLowering {
                                       Node* effect, Node* control,
                                       FeedbackSlot slot) const;
 
+  LoweringResult ReduceTypeOfOperation(Node* operand, Node* effect,
+                                       Node* control, FeedbackSlot slot) const;
+
   // Potential reduction of binary (arithmetic, logical, shift and relational
   // comparison) operations.
   LoweringResult ReduceBinaryOperation(const Operator* op, Node* left,
