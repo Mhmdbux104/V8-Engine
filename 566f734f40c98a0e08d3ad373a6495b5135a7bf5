@@ -16,6 +16,24 @@
       "message": "Hi Matthias, I have two questions on this;\n\n- How do you suggest we handle this for platforms were FP32/64 and Simd registers are separate, like on poweprc?\n\n- On big endian platforms wasm data is manually kept in little endian format during load/stores. Simd registers are currently only used for wasm and we have hard coded \"little endian\" processing when dealing with Simd registers on our big endian platforms, this doesn\u0027t apply to Js data, is this going to cause an issue down the road?",
       "revId": "566f734f40c98a0e08d3ad373a6495b5135a7bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "438b6064_4bd5c98f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-15T14:31:50Z",
+      "side": 1,
+      "message": "Hi Milad:\n1) That\u0027s a great question, I didn\u0027t consider this at all as all the platforms I looked at use overlapping SIMD / floating point registers. If these registers are fully separate, the proper solution would probably be to have both register kinds separate in the `RegisterValues` in the `FrameDescription`:\n```\n#ifdef POWERPC or \u003cany other architecture with separate fp registers\nFloat64 double_registers_[DoubleRegister::kNumRegisters];\n#endif\nSimd128 simd128_registers_[SimdRegister::kNumRegisters];\n```\nand add `using SimdRegister \u003d DoubleRegister` for non-powerpc and have those separate `kNumRegisters` on powerpc.\n\nThen you\u0027ll also need to double the amount of \"register saving and restoring\" in the `Generate_DeoptimizationEntry` copying the double registers to `FrameDescription::double_registers_offset()` and the SIMD registers to `FrameDescription::simd_registers_offset()`.\n\nYou\u0027ll also need to adapt `RegisterValues::SetDoubleRegister` and `GetDoubleRegister` to write from the new / re-added `double_registers_` member instead on powerpc.\nThat would at least be my initial assessment of how this could be done, happy to hear other thoughts or discuss this in more detail.\n\nAlso note, that my proposal above tries to solve supporting SIMD but the whole wasm-deopt story isn\u0027t far enough that I\u0027d expect it would work without issues if you tried to port it. So it could be another strategy to \"ignore SIMD\" for now and only change the code in the `Generate_DeoptimizationEntry` and `SetDoubleRegister` + `GetDoubleRegister` to write into this array that has elements that are 2x the size of the value that it should store. Once, wasm deopts are far enough that it makes sense to start implementing them on all platforms (i.e. once most cases are working without major bugs), this can then be extended to the proposal described above.\n\n\n2) There are no plans to have SIMD support for JS. Even if there was, that would probably not include having SIMD values / registers flowing into deopts. So for the foreseeable future it\u0027s just fine to assume that SIMD is wasm only and implements wasm semantics.",
+      "parentUuid": "40b44145_c50b2ea7",
+      "revId": "566f734f40c98a0e08d3ad373a6495b5135a7bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
