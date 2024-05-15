@@ -195,8 +195,14 @@ MemoryChunk::MainThreadFlags MemoryChunk::OldGenerationPageFlags(
   if (marking_mode == MarkingMode::kMajorMarking) {
     flags_to_set |= MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING |
                     MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING |
+<<<<<<< PATCH SET (2c05f0 [heap] Fix initial flags for sticky markbits)
+                    MemoryChunk::INCREMENTAL_MARKING |
+                    MemoryChunk::IS_MAJOR_GC_IN_PROGRESS;
+  } else if (in_shared_space) {
+=======
                     MemoryChunk::INCREMENTAL_MARKING;
   } else if (IsAnySharedSpace(space)) {
+>>>>>>> BASE      (11ebca [heap] Introduce CONTAINS_ONLY_OLD page flag)
     // We need to track pointers into the SHARED_SPACE for OLD_TO_SHARED.
     flags_to_set |= MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING;
   } else {
@@ -216,6 +222,9 @@ MemoryChunk::MainThreadFlags MemoryChunk::YoungGenerationPageFlags(
   if (marking_mode != MarkingMode::kNoMarking) {
     flags |= MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING;
     flags |= MemoryChunk::INCREMENTAL_MARKING;
+    if (marking_mode == MarkingMode::kMajorMarking) {
+      flags |= MemoryChunk::IS_MAJOR_GC_IN_PROGRESS;
+    }
   }
   return flags;
 }
