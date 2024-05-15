@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "702353e7_1e922d8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-15T08:41:10Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "369d5d137588c87e27712df97c325169ccdce15c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d225ae8_3bc05278",
+        "filename": "include/v8-function-callback.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-15T08:41:10Z",
+      "side": 1,
+      "message": "BTW, it would be nice to be uniform use `I::IntToSmi(..)` as everywhere else.",
+      "range": {
+        "startLine": 463,
+        "startChar": 16,
+        "endLine": 463,
+        "endChar": 26
+      },
+      "revId": "369d5d137588c87e27712df97c325169ccdce15c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

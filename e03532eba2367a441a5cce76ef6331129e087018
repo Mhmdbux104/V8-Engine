@@ -39,6 +39,30 @@
       },
       "revId": "e03532eba2367a441a5cce76ef6331129e087018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d8fc4f_2264e46b",
+        "filename": "include/v8-function-callback.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-15T08:41:10Z",
+      "side": 1,
+      "message": "I don\u0027t think so. We kind of implicitly rely on this internally, given that `internal::kSmi(Max/Min)Value` is defined as `int`.\n\nI think it would be cleaner if we had \"official\" overloads of `IsValidSmi()/IntToSmi()` in `PlatformSmiTagging` and friends for these signed/unsigned int types and then these static asserts would just go there.",
+      "parentUuid": "06f24ceb_c8f8fbc8",
+      "range": {
+        "startLine": 462,
+        "startChar": 4,
+        "endLine": 462,
+        "endChar": 17
+      },
+      "revId": "e03532eba2367a441a5cce76ef6331129e087018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
