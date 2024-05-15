@@ -16,6 +16,24 @@
       "message": "ltgm, only comment I have is I would like to see the invariant \"only callables can be undetectable\" somehow at least dchecked.",
       "revId": "7d502d31d57a8c1162bd02f350e1e9c941ab762b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b5a3f0_3cf0e9c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-15T09:33:57Z",
+      "side": 1,
+      "message": "Since TF already assumes that: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/typed-optimization.cc;l\u003d710?q\u003dReduceTypeOf\u0026ss\u003dchromium\nI just added a comment.",
+      "parentUuid": "cfaf00f1_e59c99ff",
+      "revId": "7d502d31d57a8c1162bd02f350e1e9c941ab762b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
