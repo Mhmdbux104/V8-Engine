@@ -3205,7 +3205,6 @@ Handle<JSDisposableStack> Factory::NewJSDisposableStack() {
   Handle<JSDisposableStack> disposable_stack(
       Handle<JSDisposableStack>::cast(NewJSObjectFromMap(map)));
 
-  JSDisposableStack::Initialize(isolate(), disposable_stack);
   return disposable_stack;
 }
 
