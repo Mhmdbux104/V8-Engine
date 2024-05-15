@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13c7695_19202c4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-15T06:59:04Z",
+      "side": 1,
+      "message": "Nice, I like it! Few more comments/ideas",
+      "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30dcf0e3_ee3f6619",
+        "filename": "src/sandbox/external-buffer-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-15T06:59:04Z",
+      "side": 1,
+      "message": "I guess this can now just be `using Payload \u003d TaggedPayload\u003cExternalBufferTaggingScheme\u003e`?",
+      "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efe2530c_2bb7407e",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-15T06:59:04Z",
+      "side": 1,
+      "message": "Ditto",
+      "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e5885e3_a39a02f3",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-15T06:59:04Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is really helpful, I guess you\u0027d notice soon enough if you supplied an incompatible type here, and it needs maintenance + is a bit bulky",
+      "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6963b230_39eebe93",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-15T06:59:04Z",
+      "side": 1,
+      "message": "Not every scheme supports evacuation. Maybe we could have a `constexpr bool kSupportsEvacuation` or so in the schema which we `static_assert` here? Or maybe we could make this only available if the schema supports it (may be possible with something like std::enable_if, but not entirely sure)?",
+      "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73161f2c_d606457d",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-15T06:59:04Z",
+      "side": 1,
+      "message": "Same for this one and the next two, it\u0027s probably a bit confusing to have them in the base class as they contain knowledge of child classes. I think we could either:\n\n* Move these back into the child classes for now (in which case, ignore my comments about using `using Payload \u003d TaggedPayload\u003cExternalBufferTaggingScheme\u003e` :) )\n* Give them a more generic name, e.g. simply `ContainsPointer()` and leave them here",
+      "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
