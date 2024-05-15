@@ -1962,6 +1962,8 @@ class MaglevGraphBuilder {
   void BuildCheckConstTrackingLetCell(ValueNode* context, ValueNode* value,
                                       int index);
 
+  ValueNode* BuildTestUndetectable(ValueNode* node);
+
   bool CanElideWriteBarrier(ValueNode* object, ValueNode* value);
   void BuildInitializeStoreTaggedField(InlinedAllocation* alloc,
                                        ValueNode* value, int offset);
