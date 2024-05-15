@@ -56,6 +56,81 @@
       },
       "revId": "747296ea906116f73df9ff4edee14463d4a07e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c916f506_d0a640b3",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1133625
+      },
+      "writtenOn": "2024-05-15T08:17:54Z",
+      "side": 1,
+      "message": "I don\u0027t see any way the flags would change from the outside between this call and the one you\u0027ve added, so I think keeping this one here as well fine, no?",
+      "parentUuid": "c3cfbd0a_e9461746",
+      "range": {
+        "startLine": 178,
+        "startChar": 12,
+        "endLine": 178,
+        "endChar": 35
+      },
+      "revId": "747296ea906116f73df9ff4edee14463d4a07e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9969397_24fda257",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1133625
+      },
+      "writtenOn": "2024-05-15T08:17:54Z",
+      "side": 1,
+      "message": "probably this should be above the PrintValues call.",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "67881c9e_2457fec0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/init/v8.cc",
+              "range": {
+                "startLine": 257,
+                "startChar": 0,
+                "endLine": 258,
+                "endChar": 0
+              },
+              "replacement": "  FlagList::EnforceFlagImplications();\n"
+            },
+            {
+              "path": "src/init/v8.cc",
+              "range": {
+                "startLine": 259,
+                "startChar": 0,
+                "endLine": 260,
+                "endChar": 0
+              },
+              "replacement": "  if (v8_flags.print_flag_values) {\n    FlagList::PrintValues();\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "747296ea906116f73df9ff4edee14463d4a07e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

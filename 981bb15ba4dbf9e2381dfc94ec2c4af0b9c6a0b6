@@ -22,6 +22,30 @@
       },
       "revId": "981bb15ba4dbf9e2381dfc94ec2c4af0b9c6a0b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f55863_5e3c1623",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1133625
+      },
+      "writtenOn": "2024-05-15T08:17:54Z",
+      "side": 0,
+      "message": "I think so 🙏. Nobody currently can read intermediate flags, so beyond early errors (and the obvious slight implication changes) this should be fine.\n\nNode wanted to read out flags at some point, but that\u0027s going to be after platform initalization.",
+      "parentUuid": "26f19036_a043868c",
+      "range": {
+        "startLine": 622,
+        "startChar": 15,
+        "endLine": 622,
+        "endChar": 38
+      },
+      "revId": "981bb15ba4dbf9e2381dfc94ec2c4af0b9c6a0b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
