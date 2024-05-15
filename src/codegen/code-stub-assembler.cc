@@ -15454,7 +15454,9 @@ void CodeStubAssembler::ForInPrepare(TNode<HeapObject> enumerator,
   *cache_length_out = cache_length.value();
 }
 
-TNode<String> CodeStubAssembler::Typeof(TNode<Object> value) {
+TNode<String> CodeStubAssembler::Typeof(
+    TNode<Object> value, std::optional<TNode<UintPtrT>> slot_id,
+    std::optional<TNode<HeapObject>> maybe_feedback_vector) {
   TVARIABLE(String, result_var);
 
   Label return_number(this, Label::kDeferred), if_oddball(this),
@@ -15498,6 +15500,12 @@ TNode<String> CodeStubAssembler::Typeof(TNode<Object> value) {
   BIND(&return_number);
   {
     result_var = HeapConstantNoHole(isolate()->factory()->number_string());
+    if (maybe_feedback_vector.has_value()) {
+      MaybeUpdateFeedback(
+          SmiConstant(
+              TypeOfFeedback({TypeOfFeedbackCase::kNumber}).ToIntegral()),
+          *maybe_feedback_vector, *slot_id);
+    }
     Goto(&return_result);
   }
 
@@ -15506,42 +15514,84 @@ TNode<String> CodeStubAssembler::Typeof(TNode<Object> value) {
     TNode<String> type =
         CAST(LoadObjectField(value_heap_object, offsetof(Oddball, type_of_)));
     result_var = type;
+    if (maybe_feedback_vector.has_value()) {
+      MaybeUpdateFeedback(
+          SmiConstant(
+              TypeOfFeedback({TypeOfFeedbackCase::kOddball}).ToIntegral()),
+          *maybe_feedback_vector, *slot_id);
+    }
     Goto(&return_result);
   }
 
   BIND(&return_function);
   {
     result_var = HeapConstantNoHole(isolate()->factory()->function_string());
+    if (maybe_feedback_vector.has_value()) {
+      MaybeUpdateFeedback(
+          SmiConstant(
+              TypeOfFeedback({TypeOfFeedbackCase::kFunction}).ToIntegral()),
+          *maybe_feedback_vector, *slot_id);
+    }
     Goto(&return_result);
   }
 
   BIND(&return_undefined);
   {
     result_var = HeapConstantNoHole(isolate()->factory()->undefined_string());
+    if (maybe_feedback_vector.has_value()) {
+      MaybeUpdateFeedback(
+          SmiConstant(
+              TypeOfFeedback({TypeOfFeedbackCase::kUndefined}).ToIntegral()),
+          *maybe_feedback_vector, *slot_id);
+    }
     Goto(&return_result);
   }
 
   BIND(&return_object);
   {
     result_var = HeapConstantNoHole(isolate()->factory()->object_string());
+    if (maybe_feedback_vector.has_value()) {
+      MaybeUpdateFeedback(
+          SmiConstant(
+              TypeOfFeedback({TypeOfFeedbackCase::kObject}).ToIntegral()),
+          *maybe_feedback_vector, *slot_id);
+    }
     Goto(&return_result);
   }
 
   BIND(&return_string);
   {
     result_var = HeapConstantNoHole(isolate()->factory()->string_string());
+    if (maybe_feedback_vector.has_value()) {
+      MaybeUpdateFeedback(
+          SmiConstant(
+              TypeOfFeedback({TypeOfFeedbackCase::kString}).ToIntegral()),
+          *maybe_feedback_vector, *slot_id);
+    }
     Goto(&return_result);
   }
 
   BIND(&return_bigint);
   {
     result_var = HeapConstantNoHole(isolate()->factory()->bigint_string());
+    if (maybe_feedback_vector.has_value()) {
+      MaybeUpdateFeedback(
+          SmiConstant(
+              TypeOfFeedback({TypeOfFeedbackCase::kBigInt}).ToIntegral()),
+          *maybe_feedback_vector, *slot_id);
+    }
     Goto(&return_result);
   }
 
   BIND(&return_symbol);
   {
     result_var = HeapConstantNoHole(isolate()->factory()->symbol_string());
+    if (maybe_feedback_vector.has_value()) {
+      MaybeUpdateFeedback(
+          SmiConstant(
+              TypeOfFeedback({TypeOfFeedbackCase::kSymbol}).ToIntegral()),
+          *maybe_feedback_vector, *slot_id);
+    }
     Goto(&return_result);
   }
 

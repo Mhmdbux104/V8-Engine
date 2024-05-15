@@ -2093,6 +2093,18 @@ class CompareOperationFeedback {
   };
 };
 
+enum class TypeOfFeedbackCase : uint32_t {
+  kNumber,
+  kOddball,
+  kFunction,
+  kUndefined,
+  kObject,
+  kString,
+  kBigInt,
+  kSymbol,
+};
+using TypeOfFeedback = base::EnumSet<TypeOfFeedbackCase, uint32_t>;
+
 // Type feedback is encoded in such a way that, we can combine the feedback
 // at different points by performing an 'OR' operation. Type feedback moves
 // to a more generic type when we combine feedback.

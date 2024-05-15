@@ -5847,7 +5847,28 @@ void MaglevGraphBuilder::VisitTypeOf() {
   } else if (IsUndefinedValue(value)) {
     SetAccumulator(GetRootConstant(RootIndex::kundefined_string));
   } else {
-    SetAccumulator(BuildCallBuiltin<Builtin::kTypeof>({value}));
+    FeedbackNexus nexus = FeedbackNexusForOperand(0);
+    TypeOfFeedback feedback = nexus.GetTypeOfFeedback();
+    if (feedback.empty()) {
+      RETURN_VOID_ON_ABORT(EmitUnconditionalDeopt(
+          DeoptimizeReason::kInsufficientTypeFeedbackForTypeOf));
+    }
+    if (feedback.contains_only(TypeOfFeedbackCase::kNumber)) {
+      BuildCheckNumber(value);
+      SetAccumulator(GetRootConstant(RootIndex::knumber_string));
+    } else if (feedback.contains_only(TypeOfFeedbackCase::kString)) {
+      BuildCheckString(value);
+      SetAccumulator(GetRootConstant(RootIndex::kstring_string));
+    } else if (feedback.contains_only(TypeOfFeedbackCase::kUndefined)) {
+      AddNewNode<CheckUndetectable>({value}, CheckType::kCheckHeapObject);
+      SetAccumulator(GetRootConstant(RootIndex::kundefined_string));
+    } else if (feedback.contains_only(TypeOfFeedbackCase::kFunction)) {
+      BuildCheckJSReceiver(value);
+      AddNewNode<CheckNotUndetectable>({value}, CheckType::kCheckHeapObject);
+      SetAccumulator(GetRootConstant(RootIndex::kfunction_string));
+    } else {
+      SetAccumulator(BuildCallBuiltin<Builtin::kTypeof>({value}));
+    }
   }
 }
 

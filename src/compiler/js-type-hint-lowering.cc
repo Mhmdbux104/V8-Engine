@@ -360,6 +360,7 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceUnaryOperation(
   FeedbackSource feedback(feedback_vector(), slot);
 
   Node* node;
+  Node* check = nullptr;
   switch (op->opcode()) {
     case IrOpcode::kJSBitwiseNot: {
       // Lower to a speculative xor with -1 if we have some kind of Number
@@ -406,12 +407,31 @@ JSTypeHintLowering::LoweringResult JSTypeHintLowering::ReduceUnaryOperation(
       }
       break;
     }
+    case IrOpcode::kTypeOf: {
+      TypeOfFeedback hint = broker()->GetFeedbackForTypeOf(feedback);
+      if (hint.contains_only(TypeOfFeedbackCase::kNumber)) {
+        check = jsgraph()->graph()->NewNode(
+            jsgraph()->simplified()->CheckNumber(feedback), operand, effect,
+            control);
+        node = jsgraph()->ConstantNoHole(broker()->number_string(), broker());
+
+      } else if (hint.contains_only(TypeOfFeedbackCase::kString)) {
+        check = jsgraph()->graph()->NewNode(
+            jsgraph()->simplified()->CheckString(feedback), operand, effect,
+            control);
+        node = jsgraph()->ConstantNoHole(broker()->string_string(), broker());
+      } else {
+        // TODO(olivf): Support more cases. Needs a Check(Not)Undetectable.
+        node = nullptr;
+      }
+      break;
+    }
     default:
       UNREACHABLE();
   }
 
   if (node != nullptr) {
-    return LoweringResult::SideEffectFree(node, node, control);
+    return LoweringResult::SideEffectFree(node, check ? check : node, control);
   } else {
     return LoweringResult::NoChange();
   }
