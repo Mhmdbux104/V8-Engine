@@ -672,7 +672,7 @@ void Heap::PrintShortHeapStatistics() {
                ", available: %6zu KB%s"
                ", committed: %6zu KB\n",
                old_space_->SizeOfObjects() / KB, old_space_->Available() / KB,
-               sweeping_in_progress() ? "*" : "",
+               major_sweeping_in_progress() ? "*" : "",
                old_space_->CommittedMemory() / KB);
   PrintIsolate(isolate_,
                "Code space,             used: %6zu KB"
@@ -700,7 +700,7 @@ void Heap::PrintShortHeapStatistics() {
                ", committed: %6zu KB\n",
                trusted_space_->SizeOfObjects() / KB,
                trusted_space_->Available() / KB,
-               sweeping_in_progress() ? "*" : "",
+               major_sweeping_in_progress() ? "*" : "",
                trusted_space_->CommittedMemory() / KB);
   PrintIsolate(isolate_,
                "Trusted large object space,     used: %6zu KB"
@@ -1983,7 +1983,8 @@ void Heap::CollectGarbage(AllocationSpace space,
     // minor GCs to avoid a loop where mark-compact causes another mark-compact.
     StartIncrementalMarkingIfAllocationLimitIsReached(
         main_thread_local_heap(), GCFlagsForIncrementalMarking(),
-        kGCCallbackScheduleIdleGarbageCollection);
+        kGCCallbackScheduleIdleGarbageCollection,
+        AllocationHardLimitHandlingMode::kImmediate);
   }
 
   if (!CanExpandOldGeneration(0)) {
@@ -2208,26 +2209,31 @@ void Heap::StartIncrementalMarkingOnInterrupt() {
 
 void Heap::StartIncrementalMarkingIfAllocationLimitIsReached(
     LocalHeap* local_heap, GCFlags gc_flags,
-    const GCCallbackFlags gc_callback_flags) {
+    const GCCallbackFlags gc_callback_flags,
+    AllocationHardLimitHandlingMode hard_limit_handling_mode) {
   if (incremental_marking()->IsStopped() &&
       incremental_marking()->CanBeStarted()) {
     switch (IncrementalMarkingLimitReached()) {
       case IncrementalMarkingLimit::kHardLimit:
-        if (local_heap->is_main_thread_for(this)) {
-          StartIncrementalMarking(
-              gc_flags,
-              OldGenerationSpaceAvailable() <= NewSpaceTargetCapacity()
-                  ? GarbageCollectionReason::kAllocationLimit
-                  : GarbageCollectionReason::kGlobalAllocationLimit,
-              gc_callback_flags);
-        } else {
-          ExecutionAccess access(isolate());
-          isolate()->stack_guard()->RequestStartIncrementalMarking();
-          if (auto* job = incremental_marking()->incremental_marking_job()) {
-            job->ScheduleTask();
+        if (hard_limit_handling_mode !=
+            AllocationHardLimitHandlingMode::kAsSoftLimit) {
+          if (local_heap->is_main_thread_for(this)) {
+            StartIncrementalMarking(
+                gc_flags,
+                OldGenerationSpaceAvailable() <= NewSpaceTargetCapacity()
+                    ? GarbageCollectionReason::kAllocationLimit
+                    : GarbageCollectionReason::kGlobalAllocationLimit,
+                gc_callback_flags);
+          } else {
+            ExecutionAccess access(isolate());
+            isolate()->stack_guard()->RequestStartIncrementalMarking();
+            if (auto* job = incremental_marking()->incremental_marking_job()) {
+              job->ScheduleTask();
+            }
           }
+          break;
         }
-        break;
+        [[fallthrough]];
       case IncrementalMarkingLimit::kSoftLimit:
         if (auto* job = incremental_marking()->incremental_marking_job()) {
           job->ScheduleTask();
@@ -2657,6 +2663,7 @@ bool Heap::CollectGarbageFromAnyThread(LocalHeap* local_heap,
 }
 
 void Heap::CompleteSweepingYoung() {
+  DCHECK(!v8_flags.sticky_mark_bits);
   CompleteArrayBufferSweeping(this);
 
   // If sweeping is in progress and there are no sweeper tasks running, finish
@@ -7778,7 +7785,7 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
       trusted_space()->RefillFreeList();
     }
 
-    if (v8_flags.minor_ms && use_new_space() &&
+    if (!v8_flags.sticky_mark_bits && v8_flags.minor_ms && use_new_space() &&
         was_minor_sweeping_in_progress) {
       TRACE_GC_EPOCH_WITH_FLOW(
           tracer(), GCTracer::Scope::MINOR_MS_COMPLETE_SWEEPING,
@@ -7786,11 +7793,7 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
           sweeper_->GetTraceIdForFlowEvent(
               GCTracer::Scope::MINOR_MS_COMPLETE_SWEEPING),
           TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
-      if (!v8_flags.sticky_mark_bits) {
-        paged_new_space()->paged_space()->RefillFreeList();
-      }
-      // Refill OLD_SPACE's freelist again for swept promoted pages.
-      old_space()->RefillFreeList();
+      paged_new_space()->paged_space()->RefillFreeList();
     }
 
     tracer()->NotifyFullSweepingCompleted();
@@ -7817,6 +7820,7 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
 
 void Heap::EnsureYoungSweepingCompleted() {
   if (!sweeper()->minor_sweeping_in_progress()) return;
+  DCHECK(!v8_flags.sticky_mark_bits);
 
   TRACE_GC_EPOCH_WITH_FLOW(
       tracer(), GCTracer::Scope::MINOR_MS_COMPLETE_SWEEPING, ThreadKind::kMain,
@@ -7825,10 +7829,7 @@ void Heap::EnsureYoungSweepingCompleted() {
       TRACE_EVENT_FLAG_FLOW_IN);
 
   sweeper()->EnsureMinorCompleted();
-  if (!v8_flags.sticky_mark_bits) {
-    paged_new_space()->paged_space()->RefillFreeList();
-  }
-  old_space()->RefillFreeList();
+  paged_new_space()->paged_space()->RefillFreeList();
 
   tracer()->NotifyYoungSweepingCompleted();
 }

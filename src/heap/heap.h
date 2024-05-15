@@ -1060,9 +1060,12 @@ class Heap final {
 
   V8_EXPORT_PRIVATE void StartIncrementalMarkingOnInterrupt();
 
+  enum class AllocationHardLimitHandlingMode { kImmediate, kAsSoftLimit };
   V8_EXPORT_PRIVATE void StartIncrementalMarkingIfAllocationLimitIsReached(
       LocalHeap* local_heap, GCFlags gc_flags,
-      GCCallbackFlags gc_callback_flags = GCCallbackFlags::kNoGCCallbackFlags);
+      GCCallbackFlags gc_callback_flags = GCCallbackFlags::kNoGCCallbackFlags,
+      AllocationHardLimitHandlingMode hard_limit_handling_mode =
+          AllocationHardLimitHandlingMode::kImmediate);
 
   // Synchronously finalizes incremental marking.
   V8_EXPORT_PRIVATE void FinalizeIncrementalMarkingAtomically(
