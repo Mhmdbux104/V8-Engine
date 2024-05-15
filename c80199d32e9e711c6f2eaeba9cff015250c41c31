@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6750a47_860d22ae",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-15T08:53:24Z",
+      "side": 1,
+      "message": "Makes sense, will remove it.",
+      "parentUuid": "5e5885e3_a39a02f3",
+      "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6963b230_39eebe93",
         "filename": "src/sandbox/tagged-payload.h",
         "patchSetId": 3
@@ -88,6 +106,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "089e79b6_ab28b342",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-15T08:53:24Z",
+      "side": 1,
+      "message": "Yup sounds better to condition this method, I think `std::enable_if` would work. I will give it a try.",
+      "parentUuid": "6963b230_39eebe93",
+      "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73161f2c_d606457d",
         "filename": "src/sandbox/tagged-payload.h",
         "patchSetId": 3
@@ -99,6 +135,24 @@
       "writtenOn": "2024-05-15T06:59:04Z",
       "side": 1,
       "message": "Same for this one and the next two, it\u0027s probably a bit confusing to have them in the base class as they contain knowledge of child classes. I think we could either:\n\n* Move these back into the child classes for now (in which case, ignore my comments about using `using Payload \u003d TaggedPayload\u003cExternalBufferTaggingScheme\u003e` :) )\n* Give them a more generic name, e.g. simply `ContainsPointer()` and leave them here",
+      "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8c4c030_0594db99",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-15T08:53:24Z",
+      "side": 1,
+      "message": "Hmm, I will try option 1) maybe moving `ContainsExternalPointer` and `ContainsTrustedPointer` to child classes is better. `ContainsPointer` has a different meaning depending on the scheme and conditioning them would just make the base class harder to read.",
+      "parentUuid": "73161f2c_d606457d",
       "revId": "c80199d32e9e711c6f2eaeba9cff015250c41c31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
