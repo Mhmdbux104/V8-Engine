@@ -122,6 +122,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7c4b78f3_593a7718",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-15T12:14:19Z",
+      "side": 1,
+      "message": "The actual fix is in crrev.com/c/5538020.",
+      "parentUuid": "bba09e9a_53b74499",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "07a9c42b4414e0dee3b0b82972dbdc5c4f4536da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d4e2cea2_4e09a192",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
