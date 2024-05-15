@@ -7,6 +7,7 @@
 
 #include "src/common/globals.h"
 #include "src/heap/ephemeron-remembered-set.h"
+#include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/marking-state-inl.h"
 #include "src/heap/marking-visitor.h"
 #include "src/heap/marking-worklist-inl.h"
@@ -42,7 +43,11 @@ void MarkingVisitorBase<ConcreteVisitor>::MarkObject(
   SynchronizePageAccess(object);
   concrete_visitor()->AddStrongReferenceForReferenceSummarizer(host, object);
   if (concrete_visitor()->TryMark(object)) {
-    local_marking_worklists_->Push(object);
+    if (ObjectInYoungGeneration(object)) {
+      local_marking_worklists_->PushOnHold(object);
+    } else {
+      local_marking_worklists_->Push(object);
+    }
     if (V8_UNLIKELY(concrete_visitor()->retaining_path_mode() ==
                     TraceRetainingPathMode::kEnabled)) {
       heap_->AddRetainer(host, object);

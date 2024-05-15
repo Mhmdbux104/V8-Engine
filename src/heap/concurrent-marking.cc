@@ -286,10 +286,6 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
                                 task_id);
   }
   bool another_ephemeron_iteration = false;
-  MainAllocator* const new_space_allocator =
-      heap_->use_new_space() ? heap_->allocator()->new_space_allocator()
-                             : nullptr;
-
   {
     TimedScope scope(&time_ms);
 
@@ -318,36 +314,15 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
         DCHECK_EQ(GetIsolateFromWritableObject(object), isolate);
         objects_processed++;
 
-        Address new_space_top = kNullAddress;
-        Address new_space_limit = kNullAddress;
-        Address new_large_object = kNullAddress;
-
-        if (new_space_allocator) {
-          // The order of the two loads is important.
-          new_space_top = new_space_allocator->original_top_acquire();
-          new_space_limit = new_space_allocator->original_limit_relaxed();
-        }
-
-        if (heap_->new_lo_space()) {
-          new_large_object = heap_->new_lo_space()->pending_object();
-        }
-
-        Address addr = object.address();
-
-        if ((new_space_top <= addr && addr < new_space_limit) ||
-            addr == new_large_object) {
-          local_marking_worklists.PushOnHold(object);
-        } else {
-          Tagged<Map> map = object->map(cage_base, kAcquireLoad);
-          // The marking worklist should never contain filler objects.
-          CHECK(!IsFreeSpaceOrFillerMap(map));
-          if (is_per_context_mode) {
-            Address context;
-            if (native_context_inferrer.Infer(cage_base, map, object,
-                                              &context)) {
-              local_marking_worklists.SwitchToContext(context);
-            }
+        Tagged<Map> map = object->map(cage_base, kAcquireLoad);
+        // The marking worklist should never contain filler objects.
+        CHECK(!IsFreeSpaceOrFillerMap(map));
+        if (is_per_context_mode) {
+          Address context;
+          if (native_context_inferrer.Infer(cage_base, map, object, &context)) {
+            local_marking_worklists.SwitchToContext(context);
           }
+        }
           const auto visited_size = visitor.Visit(map, object);
           visitor.IncrementLiveBytesCached(
               MutablePageMetadata::cast(
@@ -358,7 +333,6 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
                 local_marking_worklists.Context(), map, object, visited_size);
           }
           current_marked_bytes += visited_size;
-        }
       }
       if (objects_processed > 0) another_ephemeron_iteration = true;
       marked_bytes += current_marked_bytes;
