@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "586686d2_1ae4497b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5902,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-16T10:54:42Z",
+      "side": 1,
+      "message": "No need to search for this again. If you pass a NodeType to the first `CheckType(value, NodeType::kBoolean, \u0026node_type)`, you will get the node_type already.",
+      "range": {
+        "startLine": 5900,
+        "startChar": 5,
+        "endLine": 5902,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "08ee8bf8_0524f905",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-graph-builder.cc",
+              "range": {
+                "startLine": 5900,
+                "startChar": 0,
+                "endLine": 5904,
+                "endChar": 0
+              },
+              "replacement": "        CheckType check_type \u003d\n            (CheckType(value, NodeType::kBoolean))\n"
+            },
+            {
+              "path": "src/maglev/maglev-graph-builder.cc",
+              "range": {
+                "startLine": 5905,
+                "startChar": 0,
+                "endLine": 5906,
+                "endChar": 0
+              },
+              "replacement": "                : CheckType::kCheckHeapObject;\n        AddNewNode\u003cCheckUndetectable\u003e({value}, check_type);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "27e3890364eb81b5ea0710d9d0655f606759ca6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f4802d_ada327fc",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5905,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-16T10:54:42Z",
+      "side": 1,
+      "message": "Why not use the helper function GetCheckType?\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;drc\u003de755032f5f492ac10b98287dceefe5e681466aec;l\u003d1374",
+      "range": {
+        "startLine": 5903,
+        "startChar": 12,
+        "endLine": 5905,
+        "endChar": 47
+      },
+      "revId": "27e3890364eb81b5ea0710d9d0655f606759ca6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
