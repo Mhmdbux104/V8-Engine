@@ -16,6 +16,29 @@
       "message": "Lost the LGTM due to adding DCHECKs in map-inl.h, PTAL.",
       "revId": "7eb275fae02db5fd1b35462d9aa044d7e8c1d9b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb708411_0facf558",
+        "filename": "test/mjsunit/regress/wasm/regress-339984212.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-16T14:23:10Z",
+      "side": 1,
+      "message": "If you need to fix the non-wasm bots, let\u0027s maybe also change this with\n\n\n```suggestion\n    assertMatches(/obj is not iterable/, e);\n```",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "7eb275fae02db5fd1b35462d9aa044d7e8c1d9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
