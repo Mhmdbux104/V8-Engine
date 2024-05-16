@@ -45,8 +45,20 @@ NodeOriginTable::NodeOriginTable(Graph* graph)
       current_origin_(NodeOrigin::Unknown()),
       current_bytecode_position_(0),
       current_phase_name_("unknown"),
-      table_(graph->zone()) {}
+      table_(graph->zone()) {
+  USE(graph_);
+  USE(decorator_);
+}
 
+NodeOriginTable::NodeOriginTable(Zone* zone)
+    : graph_(nullptr),
+      decorator_(nullptr),
+      current_origin_(NodeOrigin::Unknown()),
+      current_bytecode_position_(0),
+      current_phase_name_("unknown"),
+      table_(zone) {}
+
+#if 0
 void NodeOriginTable::AddDecorator() {
   DCHECK_NULL(decorator_);
   decorator_ = graph_->zone()->New<Decorator>(this);
@@ -58,6 +70,7 @@ void NodeOriginTable::RemoveDecorator() {
   graph_->RemoveDecorator(decorator_);
   decorator_ = nullptr;
 }
+#endif
 
 NodeOrigin NodeOriginTable::GetNodeOrigin(Node* node) const {
   return table_.Get(node);
