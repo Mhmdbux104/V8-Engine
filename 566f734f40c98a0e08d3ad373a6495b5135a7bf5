@@ -52,6 +52,24 @@
       "parentUuid": "438b6064_4bd5c98f",
       "revId": "566f734f40c98a0e08d3ad373a6495b5135a7bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d08db026_9b1138bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-16T08:19:35Z",
+      "side": 1,
+      "message": "This feature will take a decent amount of work to be feature-complete and to evaluate the performance.\nRight now, we only plan to use it for speculative inlining for which there is an easy alternative to deopts, so keeping the alternative alive for platforms that don\u0027t support wasm deopts yet wouldn\u0027t be a big issue.\n\nSo, at least for this year I don\u0027t see us removing the flag / requiring deopt support on any platform. Independently, once the feature is in a state that it can make sense to start porting it, I\u0027ll make sure to send a mail to v8-ports@ with further guidance.",
+      "parentUuid": "8db53d17_d33c8025",
+      "revId": "566f734f40c98a0e08d3ad373a6495b5135a7bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
