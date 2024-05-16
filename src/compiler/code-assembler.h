@@ -1336,6 +1336,12 @@ class V8_EXPORT_PRIVATE CodeAssembler {
                       TNode<JSFunction> function, TNode<Object> new_target,
                       TNode<Int32T> arg_count);
 
+  void TailCallJSCodeWithSignature(TNode<Code> code, TNode<Context> context,
+                                   TNode<JSFunction> function,
+                                   TNode<Object> new_target,
+                                   TNode<Int32T> arg_count,
+                                   TNode<Int32T> signature);
+
   template <class... TArgs>
   TNode<Object> CallJS(Builtin builtin, TNode<Context> context,
                        TNode<Object> function,
@@ -1347,9 +1353,10 @@ class V8_EXPORT_PRIVATE CodeAssembler {
                    !new_target.has_value());
     int argc = JSParameterCount(static_cast<int>(sizeof...(args)));
     TNode<Int32T> arity = Int32Constant(argc);
+    TNode<Int32T> signature = Int32Constant(argc);    // ??
     TNode<Code> target = HeapConstantNoHole(callable.code());
     return CAST(CallJSStubImpl(callable.descriptor(), target, context, function,
-                               new_target, arity, {receiver, args...}));
+                               new_target, arity, signature, {receiver, args...}));
   }
 
   template <class... TArgs>

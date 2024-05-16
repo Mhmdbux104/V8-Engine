@@ -1343,6 +1343,22 @@ void CodeAssembler::TailCallJSCode(TNode<Code> code, TNode<Context> context,
   raw_assembler()->TailCallN(call_descriptor, arraysize(nodes), nodes);
 }
 
+void CodeAssembler::TailCallJSCodeWithSignature(TNode<Code> code,
+                                                TNode<Context> context,
+                                                TNode<JSFunction> function,
+                                                TNode<Object> new_target,
+                                                TNode<Int32T> arg_count,
+                                                TNode<Int32T> signature) {
+  JSTrampolineWithSignatureDescriptor descriptor;
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      zone(), descriptor, descriptor.GetStackParameterCount(),
+      CallDescriptor::kFixedTargetRegister, Operator::kNoProperties);
+
+  Node* nodes[] = {code, function, new_target, arg_count, signature, context};
+  CHECK_EQ(descriptor.GetParameterCount() + 2, arraysize(nodes));
+  raw_assembler()->TailCallN(call_descriptor, arraysize(nodes), nodes);
+}
+
 Node* CodeAssembler::CallCFunctionN(Signature<MachineType>* signature,
                                     int input_count, Node* const* inputs) {
   auto call_descriptor = Linkage::GetSimplifiedCDescriptor(zone(), signature);
