@@ -33,6 +33,23 @@
       "message": "src/compiler still LGTM",
       "revId": "200ed1b370c4429d9542c6bc73dd031c667fb645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df0875bd_ed4a26d0",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5902,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-16T14:28:32Z",
+      "side": 1,
+      "message": "This check seems too sloppy. We need to have a kind of BuildCheckCallableDetectable or whatever, like turbofan.",
+      "revId": "200ed1b370c4429d9542c6bc73dd031c667fb645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
