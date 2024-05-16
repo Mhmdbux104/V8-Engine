@@ -70,6 +70,24 @@
       "parentUuid": "cb0bba42_5dcdbcf1",
       "revId": "eef0a73135929600314956c9dab521d95c626f84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5b5b58_e16ae017",
+        "filename": "test/mjsunit/wasm/fast-api-calls-with-wellknown-imports.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-16T19:35:09Z",
+      "side": 1,
+      "message": "No, this is just an optimization, and if the FP support does not exist, then, the optimization is just disabled for ppc and s390. The test calls special runtime functions to check if the optimization actually happened, but same as for arm32 and ia32, if the optimization does not happen, execution is still correct, just potentially slower.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/fast-api-calls.cc;l\u003d122;drc\u003dc0265133106c7647e90f9aaa4377d28190b1a6a9",
+      "parentUuid": "06b1c997_9e15c6d6",
+      "revId": "eef0a73135929600314956c9dab521d95c626f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
