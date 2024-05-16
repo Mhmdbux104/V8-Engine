@@ -768,6 +768,12 @@ class MaglevGraphBuilder {
           EmitUnconditionalDeopt(DeoptimizeReason::kOSREarlyExit));
     }
 
+    if (should_insert_deopt_) {
+      should_insert_deopt_ = false;
+      RETURN_VOID_ON_ABORT(
+          EmitUnconditionalDeopt(DeoptimizeReason::kUnexpectedBranch));
+    }
+
     switch (iterator_.current_bytecode()) {
 #define BYTECODE_CASE(name, ...)       \
   case interpreter::Bytecode::k##name: \
@@ -2204,8 +2210,10 @@ class MaglevGraphBuilder {
   void MarkBranchDeadAndJumpIfNeeded(bool is_jump_taken);
   void BuildBranchIfRootConstant(
       ValueNode* node, JumpType jump_type, RootIndex root_index,
-      BranchSpecializationMode mode = BranchSpecializationMode::kDefault);
-  void BuildBranchIfTrue(ValueNode* node, JumpType jump_type);
+      BranchSpecializationMode mode = BranchSpecializationMode::kDefault,
+      FeedbackSlot branch_slot = FeedbackSlot::Invalid());
+  void BuildBranchIfTrue(ValueNode* node, JumpType jump_type,
+                         FeedbackSlot branch_slot = FeedbackSlot::Invalid());
   void BuildBranchIfNull(ValueNode* node, JumpType jump_type);
   void BuildBranchIfUndefined(ValueNode* node, JumpType jump_type);
   void BuildBranchIfToBooleanTrue(ValueNode* node, JumpType jump_type);
@@ -2497,6 +2505,8 @@ class MaglevGraphBuilder {
     }
     return hash;
   }
+
+  bool should_insert_deopt_ = false;
 };
 
 }  // namespace maglev

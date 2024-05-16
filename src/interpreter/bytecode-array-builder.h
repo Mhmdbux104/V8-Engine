@@ -439,7 +439,9 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
                                  int feedback_slot);
 
   BytecodeArrayBuilder& JumpIfTrue(ToBooleanMode mode, BytecodeLabel* label);
-  BytecodeArrayBuilder& JumpIfFalse(ToBooleanMode mode, BytecodeLabel* label);
+  BytecodeArrayBuilder& JumpIfFalse(
+      ToBooleanMode mode, BytecodeLabel* label,
+      FeedbackSlot branch_slot = FeedbackSlot::Invalid());
   BytecodeArrayBuilder& JumpIfJSReceiver(BytecodeLabel* label);
   BytecodeArrayBuilder& JumpIfNull(BytecodeLabel* label);
   BytecodeArrayBuilder& JumpIfNotNull(BytecodeLabel* label);
