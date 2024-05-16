@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6e86b2_0b8d42e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-16T16:40:05Z",
+      "side": 1,
+      "message": "both",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "19ebcc97a299a3df06651be3274c987a183e2f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04072d11_a7966c69",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 5223,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-16T16:40:05Z",
+      "side": 1,
+      "message": "FYI: if you add this new symbol to the `HEAP_IMMUTABLE_IMMOVABLE_OBJECT_LIST` then you\u0027ll be able to use\n```\n  CSA_DCHECK(this, IsNotBlah(result_map.value()));\n```",
+      "range": {
+        "startLine": 5223,
+        "startChar": 21,
+        "endLine": 5223,
+        "endChar": 73
+      },
+      "revId": "19ebcc97a299a3df06651be3274c987a183e2f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d439ff94_033e8e67",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3275,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-16T16:40:05Z",
+      "side": 1,
+      "message": "This check will not be necessary in the next patch set.",
+      "revId": "19ebcc97a299a3df06651be3274c987a183e2f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f3425d6_d328656a",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3529,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-16T16:40:05Z",
+      "side": 1,
+      "message": "I think this whole CL will become much simpler if you just clear the target map to invalidate the CloneIC link instead of using this new sentinel (in particular, GC modifications will not be necessary).",
+      "range": {
+        "startLine": 3529,
+        "startChar": 20,
+        "endLine": 3529,
+        "endChar": 65
+      },
+      "revId": "19ebcc97a299a3df06651be3274c987a183e2f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ff5ea9_333b4909",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-16T16:40:05Z",
+      "side": 1,
+      "message": "`Tagged\u003cMap\u003e` would be nicer here (see `backlog`).",
+      "range": {
+        "startLine": 1219,
+        "startChar": 21,
+        "endLine": 1219,
+        "endChar": 28
+      },
+      "revId": "19ebcc97a299a3df06651be3274c987a183e2f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
