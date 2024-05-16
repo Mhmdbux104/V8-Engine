@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab92703_51d0dc21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-16T13:52:03Z",
+      "side": 1,
+      "message": "Lost the LGTM due to adding DCHECKs in map-inl.h, PTAL.",
+      "revId": "7eb275fae02db5fd1b35462d9aa044d7e8c1d9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

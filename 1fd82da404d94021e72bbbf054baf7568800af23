@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "155b0819_37a6d745",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-16T13:52:03Z",
+      "side": 0,
+      "message": "Can\u0027t do this any more when `UnusedPropertyFields()` contains a stricter DCHECK. We do use `SetInObjectUnusedPropertyFields` to initialize all kinds of maps, including for Wasm objects, via the generic `Factory::InitializeMap`.",
+      "range": {
+        "startLine": 436,
+        "startChar": 4,
+        "endLine": 436,
+        "endChar": 41
+      },
+      "revId": "1fd82da404d94021e72bbbf054baf7568800af23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
