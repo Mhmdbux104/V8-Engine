@@ -4686,7 +4686,13 @@ class CreateRegExpLiteral
   int flags() const { return flags_; }
 
   // The implementation currently calls runtime.
+<<<<<<< HEAD   (f6b618 Version 12.0.267.30)
   static constexpr OpProperties kProperties = OpProperties::Call();
+=======
+  static constexpr OpProperties kProperties = OpProperties::Call() |
+                                              OpProperties::NotIdempotent() |
+                                              OpProperties::CanThrow();
+>>>>>>> CHANGE (f2c545 [maglev] CreateRegExpLiteral can throw...)
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
