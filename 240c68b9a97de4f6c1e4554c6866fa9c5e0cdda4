@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13990ed6_c5384b32",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-16T13:44:50Z",
+      "side": 1,
+      "message": "In Maglev: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d5039-5059;drc\u003d1e23407edb55e72dc7c45019dd58194c2878804f",
+      "range": {
+        "startLine": 651,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 3
+      },
+      "revId": "240c68b9a97de4f6c1e4554c6866fa9c5e0cdda4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0df8f13_7273c6d5",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-16T13:44:50Z",
+      "side": 1,
+      "message": "In Maglev: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d4990-5001;drc\u003d1e23407edb55e72dc7c45019dd58194c2878804f",
+      "range": {
+        "startLine": 672,
+        "startChar": 0,
+        "endLine": 685,
+        "endChar": 3
+      },
+      "revId": "240c68b9a97de4f6c1e4554c6866fa9c5e0cdda4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7136b50a_22924bd1",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-16T13:44:50Z",
+      "side": 1,
+      "message": "In Maglev: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d4973-4984;drc\u003d1e23407edb55e72dc7c45019dd58194c2878804f",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 700,
+        "endChar": 3
+      },
+      "revId": "240c68b9a97de4f6c1e4554c6866fa9c5e0cdda4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
