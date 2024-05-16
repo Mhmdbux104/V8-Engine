@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "073b372e_ce0c65fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2024-05-16T16:21:37Z",
+      "side": 1,
+      "message": "I am not sure I follow. From what I see in field metrics, memory footprint regressed significantly on Windows with the introduction of the oilpan pool in range. There is not such regression with the V8 side.\n\nThis CL is here to confirm whether the discard / decommit change was the reason for the regression.",
+      "parentUuid": "b28c3a2f_85c3f92c",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "9a76e88eae007b3abb9ba9842d7d04a5278a42bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58faee63_49aabada",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
