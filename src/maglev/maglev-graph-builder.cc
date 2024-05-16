@@ -5879,10 +5879,43 @@ void MaglevGraphBuilder::VisitTypeOf() {
   } else if (CheckType(value, NodeType::kJSArray)) {
     // TODO(victorgomes): Track JSReceiver, non-callable types in Maglev.
     SetAccumulator(GetRootConstant(RootIndex::kobject_string));
-  } else if (IsUndefinedValue(value)) {
+  } else if (IsNullValue(value) || IsUndefinedValue(value)) {
     SetAccumulator(GetRootConstant(RootIndex::kundefined_string));
   } else {
-    SetAccumulator(BuildCallBuiltin<Builtin::kTypeof>({value}));
+    FeedbackNexus nexus = FeedbackNexusForOperand(0);
+    TypeOfFeedback::Result feedback = nexus.GetTypeOfFeedback();
+    switch (feedback) {
+      case TypeOfFeedback::kNone:
+        RETURN_VOID_ON_ABORT(EmitUnconditionalDeopt(
+            DeoptimizeReason::kInsufficientTypeFeedbackForTypeOf));
+      case TypeOfFeedback::kNumber:
+        BuildCheckNumber(value);
+        SetAccumulator(GetRootConstant(RootIndex::knumber_string));
+        break;
+      case TypeOfFeedback::kString:
+        BuildCheckString(value);
+        SetAccumulator(GetRootConstant(RootIndex::kstring_string));
+        break;
+      case TypeOfFeedback::kUndefined: {
+        NodeInfo* info = known_node_aspects().TryGetInfoFor(value);
+        AddNewNode<CheckUndetectable>(
+            {value},
+            (info && NodeTypeIs(info->type(), NodeType::kAnyHeapObject))
+                ? CheckType::kOmitHeapObjectCheck
+                : CheckType::kCheckHeapObject);
+        SetAccumulator(GetRootConstant(RootIndex::kundefined_string));
+        break;
+      }
+      case TypeOfFeedback::kFunction:
+        BuildCheckJSReceiver(value);
+        AddNewNode<CheckNotUndetectable>({value},
+                                         CheckType::kOmitHeapObjectCheck);
+        SetAccumulator(GetRootConstant(RootIndex::kfunction_string));
+        break;
+      default:
+        SetAccumulator(BuildCallBuiltin<Builtin::kTypeof>({value}));
+        break;
+    }
   }
 }
 
