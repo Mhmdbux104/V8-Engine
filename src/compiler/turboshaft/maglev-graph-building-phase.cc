@@ -2498,6 +2498,12 @@ class GraphBuilder {
                         BuildFrameState(node->lazy_deopt_info()));
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::HandleNoHeapWritesInterrupt* node,
+                                const maglev::ProcessingState&) {
+    __ JSLoopStackCheck(native_context(),
+                        BuildFrameState(node->lazy_deopt_info()));
+    return maglev::ProcessResult::kContinue;
+  }
 
   template <typename NodeT>
   maglev::ProcessResult Process(NodeT* node,
