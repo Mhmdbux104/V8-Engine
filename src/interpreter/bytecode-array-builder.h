@@ -409,8 +409,8 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeArrayBuilder& CompareUndefined();
   BytecodeArrayBuilder& CompareNull();
   BytecodeArrayBuilder& CompareNil(Token::Value op, NilValue nil);
-  BytecodeArrayBuilder& CompareTypeOf(
-      TestTypeOfFlags::LiteralFlag literal_flag);
+  BytecodeArrayBuilder& CompareTypeOf(TestTypeOfFlags::LiteralFlag literal_flag,
+                                      int feedback_slot);
 
   // Converts accumulator and stores result in register |out|.
   BytecodeArrayBuilder& ToObject(Register out);

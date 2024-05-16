@@ -1869,6 +1869,8 @@ IGNITION_HANDLER(TestUndefined, InterpreterAssembler) {
 IGNITION_HANDLER(TestTypeOf, InterpreterAssembler) {
   TNode<Object> object = GetAccumulator();
   TNode<Uint32T> literal_flag = BytecodeOperandFlag8(0);
+  TNode<UintPtrT> slot_id = BytecodeOperandIdx(1);
+  TNode<HeapObject> maybe_feedback_vector = LoadFeedbackVector();
 
 #define MAKE_LABEL(name, lower_case) Label if_##lower_case(this);
   TYPEOF_LITERAL_LIST(MAKE_LABEL)
@@ -1970,11 +1972,15 @@ IGNITION_HANDLER(TestTypeOf, InterpreterAssembler) {
   BIND(&if_false);
   {
     SetAccumulator(FalseConstant());
+    MaybeUpdateFeedback(SmiConstant(TypeOfFeedback::kNotEqualToLiteral),
+                        maybe_feedback_vector, slot_id);
     Goto(&end);
   }
   BIND(&if_true);
   {
     SetAccumulator(TrueConstant());
+    MaybeUpdateFeedback(SmiConstant(TypeOfFeedback::kEqualToLiteral),
+                        maybe_feedback_vector, slot_id);
     Goto(&end);
   }
   BIND(&end);

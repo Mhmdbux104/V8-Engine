@@ -2862,6 +2862,37 @@ void MaglevGraphBuilder::VisitTestTypeOf() {
     return;
   }
   ValueNode* value = GetAccumulatorTagged();
+
+  FeedbackNexus nexus = FeedbackNexusForOperand(1);
+  TypeOfFeedback::Result feedback = nexus.GetTypeOfFeedback();
+  switch (feedback) {
+    case TypeOfFeedback::kNone:
+      RETURN_VOID_ON_ABORT(EmitUnconditionalDeopt(
+          DeoptimizeReason::kInsufficientTypeFeedbackForTypeOf));
+    case TypeOfFeedback::kEqualToLiteral:
+      switch (literal) {
+        case LiteralFlag::kNumber:
+          SetAccumulator(GetRootConstant(RootIndex::kTrueValue));
+          BuildCheckNumber(value);
+          return;
+        case LiteralFlag::kString:
+          SetAccumulator(GetRootConstant(RootIndex::kTrueValue));
+          BuildCheckString(value);
+          return;
+        case LiteralFlag::kFunction:
+          SetAccumulator(GetRootConstant(RootIndex::kTrueValue));
+          AddNewNode<CheckDetectableCallable>({value},
+                                              CheckType::kOmitHeapObjectCheck);
+          return;
+        default:
+          break;
+      }
+      break;
+    default:
+      DCHECK(feedback == TypeOfFeedback::kNotEqualToLiteral ||
+             feedback == TypeOfFeedback::kAny);
+      break;
+  }
   SetAccumulator(AddNewNode<TestTypeOf>({value}, literal));
 }
 

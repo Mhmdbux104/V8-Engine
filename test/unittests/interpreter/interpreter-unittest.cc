@@ -2122,7 +2122,7 @@ TEST_F(InterpreterTest, InterpreterCompareTypeOf) {
 
     BytecodeArrayBuilder builder(zone(), 2, 0);
     builder.LoadAccumulatorWithRegister(builder.Parameter(0))
-        .CompareTypeOf(kLiterals[l])
+        .CompareTypeOf(kLiterals[l], 0)
         .Return();
     Handle<BytecodeArray> bytecode_array = builder.ToBytecodeArray(i_isolate());
     InterpreterTester tester(i_isolate(), bytecode_array);

@@ -2098,6 +2098,8 @@ class TypeOfFeedback {
     kNumberFlag = 1,
     kFunctionFlag = 1 << 1,
     kStringFlag = 1 << 2,
+    kEqualToLiteralFlag = 1 << 3,
+    kNotEqualToLiteralFlag = 1 << 4,
   };
 
  public:
@@ -2106,7 +2108,10 @@ class TypeOfFeedback {
     kNumber = kNumberFlag,
     kFunction = kFunctionFlag,
     kString = kStringFlag,
-    kAny = kNumberFlag | kFunctionFlag | kStringFlag,
+    kEqualToLiteral = kEqualToLiteralFlag,
+    kNotEqualToLiteral = kNotEqualToLiteralFlag,
+    // Needed in the implementation of TestTypeOf
+    kAny = kEqualToLiteral | kNotEqualToLiteral,
   };
 };
 

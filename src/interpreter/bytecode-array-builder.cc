@@ -614,9 +614,9 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::CompareNil(Token::Value op,
 }
 
 BytecodeArrayBuilder& BytecodeArrayBuilder::CompareTypeOf(
-    TestTypeOfFlags::LiteralFlag literal_flag) {
+    TestTypeOfFlags::LiteralFlag literal_flag, int feedback_slot) {
   DCHECK_NE(literal_flag, TestTypeOfFlags::LiteralFlag::kOther);
-  OutputTestTypeOf(TestTypeOfFlags::Encode(literal_flag));
+  OutputTestTypeOf(TestTypeOfFlags::Encode(literal_flag), feedback_slot);
   return *this;
 }
 

@@ -98,7 +98,7 @@ namespace interpreter {
   V(TestNull, ImplicitRegisterUse::kReadWriteAccumulator)                      \
   V(TestUndefined, ImplicitRegisterUse::kReadWriteAccumulator)                 \
   V(TestTypeOf, ImplicitRegisterUse::kReadWriteAccumulator,                    \
-    OperandType::kFlag8)                                                       \
+    OperandType::kFlag8, OperandType::kIdx)                                    \
                                                                                \
   /* Globals */                                                                \
   V(LdaGlobal, ImplicitRegisterUse::kWriteAccumulator, OperandType::kIdx,      \

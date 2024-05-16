@@ -2364,7 +2364,8 @@ void BytecodeGenerator::VisitSwitchStatement(SwitchStatement* stmt) {
     Register r1 = register_allocator()->NewRegister();
     builder()->StoreAccumulatorInRegister(r1);
 
-    builder()->CompareTypeOf(TestTypeOfFlags::LiteralFlag::kNumber);
+    builder()->CompareTypeOf(TestTypeOfFlags::LiteralFlag::kNumber,
+                             feedback_index(feedback_spec()->AddTypeOfSlot()));
     switch_builder.JumpToFallThroughIfFalse();
     builder()->LoadAccumulatorWithRegister(r1);
 
@@ -7073,7 +7074,8 @@ void BytecodeGenerator::VisitCompareOperation(CompareOperation* expr) {
     if (flag == TestTypeOfFlags::LiteralFlag::kOther) {
       builder()->LoadFalse();
     } else {
-      builder()->CompareTypeOf(flag);
+      builder()->CompareTypeOf(
+          flag, feedback_index(feedback_spec()->AddTypeOfSlot()));
     }
   } else if (expr->IsLiteralStrictCompareBoolean(&sub_expr, &literal)) {
     DCHECK(expr->op() == Token::kEqStrict);
