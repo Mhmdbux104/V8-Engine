@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d5253d8_93e08b65",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-16T14:01:53Z",
+      "side": 1,
+      "message": "In Maglev: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d3758-3764;drc\u003d1e23407edb55e72dc7c45019dd58194c2878804f",
+      "range": {
+        "startLine": 739,
+        "startChar": 0,
+        "endLine": 761,
+        "endChar": 3
+      },
+      "revId": "017eb329c76f037de1e1e813705160d3d66aa7dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
