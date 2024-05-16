@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93b71c6c_6853c836",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2024-05-16T12:15:33Z",
+      "side": 1,
+      "message": "Discussed it offline. V8 (for the most part) changes the permissions, which... decommits memory. This matches the observation in field data.\n\nLeaving things as is for V8 for now, will investigate more later.",
+      "parentUuid": "a60e4a8b_d03378ae",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "9a76e88eae007b3abb9ba9842d7d04a5278a42bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58faee63_49aabada",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2024-05-15T13:07:27Z",
       "side": 1,
       "message": "Can you add a tracking bug?",
+      "revId": "9a76e88eae007b3abb9ba9842d7d04a5278a42bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd91262_65700713",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2024-05-16T12:15:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58faee63_49aabada",
       "revId": "9a76e88eae007b3abb9ba9842d7d04a5278a42bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +96,24 @@
       "writtenOn": "2024-05-15T13:07:27Z",
       "side": 1,
       "message": "I think the change looks good to experiment \n\nI do not understand why we wouldn\u0027t treat V8/JS the same though.",
+      "revId": "9a76e88eae007b3abb9ba9842d7d04a5278a42bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c27d6f9_387e96d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2024-05-16T12:15:33Z",
+      "side": 1,
+      "message": "See comment below.",
+      "parentUuid": "b533fb20_129d2558",
       "revId": "9a76e88eae007b3abb9ba9842d7d04a5278a42bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab2d4f7_74374b9d",
+        "filename": "src/heap/cppgc/DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2024-05-16T12:15:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff1ba764_561cc8c6",
+      "range": {
+        "startLine": 6,
+        "startChar": 4,
+        "endLine": 6,
+        "endChar": 7
+      },
+      "revId": "9a76e88eae007b3abb9ba9842d7d04a5278a42bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21fab50d_470b04d8",
@@ -94,6 +178,30 @@
       "writtenOn": "2024-05-15T13:07:27Z",
       "side": 1,
       "message": "nit: wrong path (thanks to clangd I guess..)",
+      "range": {
+        "startLine": 15,
+        "startChar": 10,
+        "endLine": 15,
+        "endChar": 12
+      },
+      "revId": "9a76e88eae007b3abb9ba9842d7d04a5278a42bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0f3a68_abb35031",
+        "filename": "src/heap/cppgc/page-memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2024-05-16T12:15:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21fab50d_470b04d8",
       "range": {
         "startLine": 15,
         "startChar": 10,
