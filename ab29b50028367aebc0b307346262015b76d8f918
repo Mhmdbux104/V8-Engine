@@ -442,6 +442,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19fa07f6_684d9514",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5865,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-16T09:55:29Z",
+      "side": 1,
+      "message": "I don\u0027t understand your comment. The GetCheckType will just check if we already know if {value} is a heap object or not. We would then avoid the heap object check inside the CheckUndefined.",
+      "parentUuid": "ee1361f3_b72b5da4",
+      "range": {
+        "startLine": 5865,
+        "startChar": 47,
+        "endLine": 5865,
+        "endChar": 74
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62401989_4080d084",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 7
