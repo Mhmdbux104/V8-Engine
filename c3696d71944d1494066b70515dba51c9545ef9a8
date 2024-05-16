@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8813628_9dcbfc98",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-16T15:04:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "538f0012_27d78399",
+      "revId": "c3696d71944d1494066b70515dba51c9545ef9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7d579bc_ffd22f84",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-05-16T14:29:26Z",
       "side": 1,
       "message": "Nit: instead of the `if` here, I guess we could let `ContainsEvacuationEntry()` always return false if the scheme doesn\u0027t support evacuation? Fine either way though",
+      "revId": "c3696d71944d1494066b70515dba51c9545ef9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b7fe98_b3147ab0",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-16T15:04:45Z",
+      "side": 1,
+      "message": "Tried to keep them as compile time errors for both `ContainsEvacuationEntry` and `ExtractEvacuationEntryHandleLocation`. Don\u0027t have a preference either, I guess making them runtime can make the code simpler by getting rid of the `std::enable_if`.",
+      "parentUuid": "a7d579bc_ffd22f84",
       "revId": "c3696d71944d1494066b70515dba51c9545ef9a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
