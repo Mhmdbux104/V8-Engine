@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc657bea_cef53844",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5902,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-16T14:09:54Z",
+      "side": 1,
+      "message": "yeah, it was actually wrong anyway. Gonna remove that case for now. The problem is that null is marked undetectable (for internal reasons) but returns \"object\".",
+      "parentUuid": "586686d2_1ae4497b",
+      "range": {
+        "startLine": 5900,
+        "startChar": 5,
+        "endLine": 5902,
+        "endChar": 20
+      },
+      "revId": "27e3890364eb81b5ea0710d9d0655f606759ca6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43f4802d_ada327fc",
@@ -65,6 +89,30 @@
       "writtenOn": "2024-05-16T10:54:42Z",
       "side": 1,
       "message": "Why not use the helper function GetCheckType?\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;drc\u003de755032f5f492ac10b98287dceefe5e681466aec;l\u003d1374",
+      "range": {
+        "startLine": 5903,
+        "startChar": 12,
+        "endLine": 5905,
+        "endChar": 47
+      },
+      "revId": "27e3890364eb81b5ea0710d9d0655f606759ca6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce45c78_66a152d3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5905,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-16T14:09:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "43f4802d_ada327fc",
       "range": {
         "startLine": 5903,
         "startChar": 12,
