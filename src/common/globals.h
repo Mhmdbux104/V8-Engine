@@ -122,7 +122,8 @@ namespace internal {
 #if defined(V8_SHARED_RO_HEAP) &&                     \
     (!defined(V8_COMPRESS_POINTERS) ||                \
      defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE)) && \
-    !defined(V8_DISABLE_WRITE_BARRIERS)
+    !defined(V8_DISABLE_WRITE_BARRIERS) &&            \
+    !defined(V8_ENABLE_STICKY_MARK_BITS)
 #define V8_CAN_CREATE_SHARED_HEAP_BOOL true
 #else
 #define V8_CAN_CREATE_SHARED_HEAP_BOOL false
