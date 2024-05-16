@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "506e265f_99bbb16d",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3879,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2024-05-16T08:19:14Z",
+      "side": 1,
+      "message": "Thanks your advice, I delete these code.",
+      "parentUuid": "b76483b0_e735c257",
+      "revId": "4df6922a6e4d89d57c71be06f0ec12a5ca25a4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b770f5c_5390b42e",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-05-16T08:13:05Z",
       "side": 1,
       "message": "This should probably be removed?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "4df6922a6e4d89d57c71be06f0ec12a5ca25a4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "094da7bf_df4e0a4e",
+        "filename": "src/deoptimizer/riscv/deoptimizer-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2024-05-16T08:19:14Z",
+      "side": 1,
+      "message": "Yes, Some errors occurs during rebasing.",
+      "parentUuid": "4b770f5c_5390b42e",
       "range": {
         "startLine": 20,
         "startChar": 0,
