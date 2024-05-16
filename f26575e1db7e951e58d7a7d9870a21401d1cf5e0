@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "721527e9_3a0612b2",
+        "filename": "src/sandbox/indirect-pointer-tag.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-16T11:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3f629bd_323b16d1",
+      "revId": "f26575e1db7e951e58d7a7d9870a21401d1cf5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4afe6314_0ae11e42",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Yeah this wouldn\u0027t work if there was a instance_type that is super set of the free entry. My intention here was to reuse `IsTaggedWith` for `TrustedPointerTable::ContainsFreeListLink`. I see, I was just in luck with the current test suite not exercising a type that collided with this new free entry tag.\n\nI will revert this to specialize `TaggedPayload::ContainsFreelistLink` as follows:\n\n```\n bool ContainsFreelistLink() const {\n    if constexpr (PayloadTaggingScheme::kSupportsEvacuation) {\n      return IsTaggedWith(PayloadTaggingScheme::kFreeEntryTag);\n    } else {\n      return encoded_word_ \u0026 PayloadTaggingScheme::kFreeEntryTag \u003d\u003d PayloadTaggingScheme::kFreeEntryTag;\n    }\n }\n```\n\nThoughts ?",
       "parentUuid": "4afe6314_0ae11e42",
+      "revId": "f26575e1db7e951e58d7a7d9870a21401d1cf5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06e12d4_61e0e94e",
+        "filename": "src/sandbox/indirect-pointer-tag.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-16T11:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c2a7b56_7783d519",
       "revId": "f26575e1db7e951e58d7a7d9870a21401d1cf5e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
