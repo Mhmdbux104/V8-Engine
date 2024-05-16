@@ -88,6 +88,24 @@
       "parentUuid": "06b1c997_9e15c6d6",
       "revId": "eef0a73135929600314956c9dab521d95c626f84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "329e84fd_68824093",
+        "filename": "test/mjsunit/wasm/fast-api-calls-with-wellknown-imports.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-05-16T20:03:19Z",
+      "side": 1,
+      "message": "Thanks again for the information, i\u0027ve skipped it for now on our platforms: https://crrev.com/c/5545658",
+      "parentUuid": "ec5b5b58_e16ae017",
+      "revId": "eef0a73135929600314956c9dab521d95c626f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
