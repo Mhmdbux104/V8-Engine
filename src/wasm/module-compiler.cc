@@ -1328,6 +1328,7 @@ class TransitiveTypeFeedbackProcessor {
         auto existing = feedback_for_function_.find(func);
         if (existing != feedback_for_function_.end() &&
             !existing->second.feedback_vector.empty()) {
+          // TODO: This results in deopt-loops.
           continue;
         }
         queue_.insert(func);

@@ -93,12 +93,14 @@ class FrameStateFunctionInfo {
   FrameStateFunctionInfo(FrameStateType type, int parameter_count,
                          int local_count,
                          Handle<SharedFunctionInfo> shared_info,
-                         uint32_t wasm_liftoff_frame_size = 0)
+                         uint32_t wasm_liftoff_frame_size = 0,
+                         uint32_t wasm_function_index = -1)
       : type_(type),
         parameter_count_(parameter_count),
         local_count_(local_count),
 #if V8_ENABLE_WEBASSEMBLY
         wasm_liftoff_frame_size_(wasm_liftoff_frame_size),
+        wasm_function_index_(wasm_function_index),
 #endif
         shared_info_(shared_info) {
   }
@@ -109,9 +111,9 @@ class FrameStateFunctionInfo {
   FrameStateType type() const { return type_; }
 #if V8_ENABLE_WEBASSEMBLY
   uint32_t wasm_liftoff_frame_size() const {
-    DCHECK_EQ(type_, FrameStateType::kLiftoffFunction);
     return wasm_liftoff_frame_size_;
   }
+  uint32_t wasm_function_index() const { return wasm_function_index_; }
 #endif
 
   static bool IsJSFunctionType(FrameStateType type) {
@@ -128,6 +130,7 @@ class FrameStateFunctionInfo {
   const int local_count_;
 #if V8_ENABLE_WEBASSEMBLY
   const uint32_t wasm_liftoff_frame_size_ = 0;
+  const uint32_t wasm_function_index_ = -1;
 #endif
   const Handle<SharedFunctionInfo> shared_info_;
 };
