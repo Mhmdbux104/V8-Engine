@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4629da7_51af4439",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4753,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-16T15:22:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98be2dfd_ee69ecc0",
+      "range": {
+        "startLine": 4753,
+        "startChar": 10,
+        "endLine": 4753,
+        "endChar": 11
+      },
+      "revId": "7b6680b1daaa23793c4f2950900024836d7f06e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abf19709_f605785c",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-05-16T13:45:22Z",
       "side": 1,
       "message": "nit: `explicit` is unnecessary for zero-argument constructors.",
+      "range": {
+        "startLine": 2705,
+        "startChar": 4,
+        "endLine": 2705,
+        "endChar": 12
+      },
+      "revId": "7b6680b1daaa23793c4f2950900024836d7f06e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b7b8bc_3785ed5c",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2705,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-16T15:22:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abf19709_f605785c",
       "range": {
         "startLine": 2705,
         "startChar": 4,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0634dc50_0a455b99",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-16T15:22:08Z",
+      "side": 1,
+      "message": "Very good point. After verification, loading a TaggedPointer assumes a compressed pointer, so I believe that would break on big-endian for the same reasons described in Matthias\u0027s fix.\nI don\u0027t see any load type that loads an uncompressed tagged pointer, so I reverted the change and added a bitcast to cast the full pointer to tagged.",
+      "parentUuid": "5f949ea3_fe583cd6",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "7b6680b1daaa23793c4f2950900024836d7f06e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c47f7adb_8c8b2d01",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-05-16T13:45:22Z",
       "side": 1,
       "message": "This looks a bit superfluous (like writing `if (!(foo \u003d\u003d 0))` instead of `if (foo)`), but I think `GotoIf` probably expects word32 input, so we couldn\u0027t use the intptr-sized value directly. Is that right?\n\n(Same in 8038.)",
+      "range": {
+        "startLine": 7786,
+        "startChar": 33,
+        "endLine": 7786,
+        "endChar": 44
+      },
+      "revId": "7b6680b1daaa23793c4f2950900024836d7f06e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccfa0b0c_48a8784a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7786,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-16T15:22:08Z",
+      "side": 1,
+      "message": "Writing out the comparison explicitly just seemed a bit clearer to me, we often do it in the source code in similar cases. TBH I did not think about the 32-bit compare, but that also looks right, so we could not use `old_sp` directly even if we wanted to.",
+      "parentUuid": "c47f7adb_8c8b2d01",
       "range": {
         "startLine": 7786,
         "startChar": 33,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca873ea8_528f1815",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 8012,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-16T15:22:08Z",
+      "side": 1,
+      "message": "Indeed, this was the plan and then I forgot to use it after I fixed the pointer type of `LOAD_MUTABLE_ROOT`.",
+      "parentUuid": "9dbd52e9_14542a37",
+      "range": {
+        "startLine": 8010,
+        "startChar": 31,
+        "endLine": 8012,
+        "endChar": 70
+      },
+      "revId": "7b6680b1daaa23793c4f2950900024836d7f06e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "155ee117_e4a82584",
@@ -163,6 +283,30 @@
       "writtenOn": "2024-05-16T13:45:22Z",
       "side": 1,
       "message": "nit: this (and its copy in 689) can be moved out of the if/else now.",
+      "range": {
+        "startLine": 680,
+        "startChar": 6,
+        "endLine": 680,
+        "endChar": 57
+      },
+      "revId": "7b6680b1daaa23793c4f2950900024836d7f06e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3770baaa_f4301b75",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-16T15:22:08Z",
+      "side": 1,
+      "message": "Done, also in the TurboFan version.",
+      "parentUuid": "155ee117_e4a82584",
       "range": {
         "startLine": 680,
         "startChar": 6,
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68086069_4803229e",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-16T15:22:08Z",
+      "side": 1,
+      "message": "Ah, this is much nicer! I changed it here and will update the other ones separately.",
+      "parentUuid": "d812f1ac_b6540953",
+      "range": {
+        "startLine": 1208,
+        "startChar": 4,
+        "endLine": 1208,
+        "endChar": 40
+      },
+      "revId": "7b6680b1daaa23793c4f2950900024836d7f06e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "329e3db0_f3dba65b",
@@ -209,6 +377,30 @@
       "writtenOn": "2024-05-16T13:45:22Z",
       "side": 1,
       "message": "Unnecessary (along with line 25).",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "7b6680b1daaa23793c4f2950900024836d7f06e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89851751_ee8a25b7",
+        "filename": "test/mjsunit/regress/wasm/regress-336852356.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-16T15:22:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "329e3db0_f3dba65b",
       "range": {
         "startLine": 9,
         "startChar": 0,
