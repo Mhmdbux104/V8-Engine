@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c574bc5d_073a5228",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-16T12:05:24Z",
+      "side": 1,
+      "message": "PTAL, Andreas as main reviewer and Jakob for src/codegen.",
+      "revId": "7b6680b1daaa23793c4f2950900024836d7f06e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

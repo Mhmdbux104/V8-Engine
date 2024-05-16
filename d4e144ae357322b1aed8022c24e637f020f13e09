@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45cf4cc0_c2df4728",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-16T12:05:24Z",
+      "side": 1,
+      "message": "Note: I tried using 0 here but I\u0027m getting a type error, thus the NullRawPtr macro.\nI\u0027m not very familiar with the torque type system so please let me know if you know of a simpler way to do this.",
+      "range": {
+        "startLine": 329,
+        "startChar": 15,
+        "endLine": 329,
+        "endChar": 25
+      },
+      "revId": "d4e144ae357322b1aed8022c24e637f020f13e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

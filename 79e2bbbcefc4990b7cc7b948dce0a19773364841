@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9cccd68_bbcb1c29",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-16T12:05:24Z",
+      "side": 1,
+      "message": "Note: the `ActiveSuspender` root would get spilled and not get visited by the GC because this was not marked as Tagged. The only other use of `LOAD_MUTABLE_ROOT` is for `WasmCanonicalRtts` which is also a heap object, so this should already have been Tagged before AFAICT.",
+      "range": {
+        "startLine": 131,
+        "startChar": 34,
+        "endLine": 131,
+        "endChar": 47
+      },
+      "revId": "79e2bbbcefc4990b7cc7b948dce0a19773364841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

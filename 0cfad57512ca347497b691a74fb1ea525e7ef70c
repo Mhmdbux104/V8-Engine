@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "624d7485_fdce5d0c",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-16T12:05:24Z",
+      "side": 0,
+      "message": "Note: the \"FPRelativeScope\" mechanism does not work anymore because the scope where we switch to the central stack spans multiple blocks now, and the blocks could be emitted in any order. Since the scope would cover all the blocks now, it is anyway simpler to enable it for the whole wrapper (see code-generator.cc).",
+      "range": {
+        "startLine": 1022,
+        "startChar": 40,
+        "endLine": 1022,
+        "endChar": 55
+      },
+      "revId": "0cfad57512ca347497b691a74fb1ea525e7ef70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
