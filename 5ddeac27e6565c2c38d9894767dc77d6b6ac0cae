@@ -16,6 +16,23 @@
       "message": "Marja, can you please do an OWNER review for d8-test.cc",
       "revId": "5ddeac27e6565c2c38d9894767dc77d6b6ac0cae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f44e48_926320d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-05-16T09:16:55Z",
+      "side": 1,
+      "message": "lgtm / d8",
+      "revId": "5ddeac27e6565c2c38d9894767dc77d6b6ac0cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
