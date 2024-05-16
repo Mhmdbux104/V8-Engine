@@ -16,6 +16,24 @@
       "message": "Hi Andreas,\n\nThis assertion fails on ppc and s390 as it\u0027s `0`. We don\u0027t even hit `WellKnown_FastApi` defined here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/turboshaft-graph-interface.cc;l\u003d1839\n\nIs there a flag/feature that we need to enable for this that you know of?",
       "revId": "eef0a73135929600314956c9dab521d95c626f84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c35c66c7_4a46fc93",
+        "filename": "test/mjsunit/wasm/fast-api-calls-with-wellknown-imports.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-05-16T17:57:12Z",
+      "side": 1,
+      "message": "Seems like it\u0027s due to our platforms not being part of `V8_ENABLE_FP_PARAMS_IN_C_LINKAGE`",
+      "parentUuid": "471d15fe_55de40f6",
+      "revId": "eef0a73135929600314956c9dab521d95c626f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
