@@ -16,6 +16,46 @@
       "message": "Thanks!",
       "revId": "790dcb47d5809bec9c731bb09ea8cc929ce7be05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4303753_2c897b98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-16T19:09:16Z",
+      "side": 1,
+      "message": "This looks good % flag being static.\n\nPlease wait for Anton as well.",
+      "revId": "790dcb47d5809bec9c731bb09ea8cc929ce7be05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d382cef8_f34f431e",
+        "filename": "src/heap/cppgc/page-memory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-16T19:09:16Z",
+      "side": 1,
+      "message": "There\u0027s currently a `NormalPageMemoryPool` per heap (this is an open TODO as it should be per process), so this cannot be a static. We would race with initializing multiple isolates.",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 8
+      },
+      "revId": "790dcb47d5809bec9c731bb09ea8cc929ce7be05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

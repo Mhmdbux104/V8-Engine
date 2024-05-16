@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "644cfbef_a736bedc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-16T19:09:16Z",
+      "side": 1,
+      "message": "Thanks for explaining offline.",
+      "parentUuid": "073b372e_ce0c65fe",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "9a76e88eae007b3abb9ba9842d7d04a5278a42bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58faee63_49aabada",
@@ -162,6 +186,24 @@
       "side": 1,
       "message": "See comment below.",
       "parentUuid": "b533fb20_129d2558",
+      "revId": "9a76e88eae007b3abb9ba9842d7d04a5278a42bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "addb6aa8_ccdfa44c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-16T19:09:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2c27d6f9_387e96d0",
       "revId": "9a76e88eae007b3abb9ba9842d7d04a5278a42bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
