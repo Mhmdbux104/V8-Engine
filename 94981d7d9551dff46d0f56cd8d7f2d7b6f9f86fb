@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8a9df4_dacbe12f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3371466
+      },
+      "writtenOn": "2024-05-16T13:37:58Z",
+      "side": 1,
+      "message": "I\u0027m currently working on the NodeJS project. We have discovered a bug in one of the dependencies of V8 which is FP16. It has a bug which is fixed by a NodeJS community member here: https://github.com/Maratyszcza/FP16/pull/26. We want to port this change to V8 first and then to NodeJS. Can you please review this CL?",
+      "revId": "94981d7d9551dff46d0f56cd8d7f2d7b6f9f86fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
