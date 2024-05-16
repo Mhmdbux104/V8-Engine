@@ -52,6 +52,24 @@
       "parentUuid": "c35c66c7_4a46fc93",
       "revId": "eef0a73135929600314956c9dab521d95c626f84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b1c997_9e15c6d6",
+        "filename": "test/mjsunit/wasm/fast-api-calls-with-wellknown-imports.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-05-16T19:30:02Z",
+      "side": 1,
+      "message": "Thanks for confirming, would it be enough to skip this one test until we add FP support to ppc/390? \nWould this cause any other problems that you know of?",
+      "parentUuid": "cb0bba42_5dcdbcf1",
+      "revId": "eef0a73135929600314956c9dab521d95c626f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
