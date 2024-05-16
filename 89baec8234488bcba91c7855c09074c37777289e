@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0c5a6c_31c958a1",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-16T14:17:17Z",
+      "side": 1,
+      "message": "The wasm function index is required to know which function to recompile with liftoff.",
+      "revId": "89baec8234488bcba91c7855c09074c37777289e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90832538_503992a0",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-16T14:17:17Z",
+      "side": 1,
+      "message": "Most of this already existed before but had to be moved to a separate function as we have to repeat this for every single inlined frame.",
+      "revId": "89baec8234488bcba91c7855c09074c37777289e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c879bc0_864d2e50",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-16T14:17:17Z",
+      "side": 1,
+      "message": "I newly added this tracing.",
+      "revId": "89baec8234488bcba91c7855c09074c37777289e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e245f549_9e433cea",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-16T14:17:17Z",
+      "side": 1,
+      "message": "This used to just loop until `parameter_stack_slots + 2` to also handle return address and caller\u0027s stack slots which needed to be adapted as it got more complicated (see line 902 and following).",
+      "range": {
+        "startLine": 895,
+        "startChar": 28,
+        "endLine": 895,
+        "endChar": 49
+      },
+      "revId": "89baec8234488bcba91c7855c09074c37777289e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b67a01_0d94cb55",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-16T14:17:17Z",
+      "side": 1,
+      "message": "This was changed while moving to always read the trusted instance from the stack slot.",
+      "range": {
+        "startLine": 920,
+        "startChar": 2,
+        "endLine": 925,
+        "endChar": 65
+      },
+      "revId": "89baec8234488bcba91c7855c09074c37777289e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de422cb_bfff13bb",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-16T14:17:17Z",
+      "side": 1,
+      "message": "This whole loop was not touched while moving it.",
+      "range": {
+        "startLine": 931,
+        "startChar": 0,
+        "endLine": 931,
+        "endChar": 46
+      },
+      "revId": "89baec8234488bcba91c7855c09074c37777289e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "349e4893_4e9a8257",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-16T14:17:17Z",
+      "side": 1,
+      "message": "End of untouched loop.",
+      "range": {
+        "startLine": 1026,
+        "startChar": 0,
+        "endLine": 1026,
+        "endChar": 3
+      },
+      "revId": "89baec8234488bcba91c7855c09074c37777289e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890d19d1_d1c85f79",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-16T14:17:17Z",
+      "side": 1,
+      "message": "This was changed to perform proper smi conversion.",
+      "range": {
+        "startLine": 1032,
+        "startChar": 29,
+        "endLine": 1032,
+        "endChar": 65
+      },
+      "revId": "89baec8234488bcba91c7855c09074c37777289e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b8ff023_34997f4e",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-16T14:17:17Z",
+      "side": 1,
+      "message": "top and fp calculation changed to handle multiple output frames but it is very likely that this is still not fully correct. I just don\u0027t want this CL to get even bigger.",
+      "range": {
+        "startLine": 1051,
+        "startChar": 2,
+        "endLine": 1056,
+        "endChar": 32
+      },
+      "revId": "89baec8234488bcba91c7855c09074c37777289e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe60e76_ca500ad9",
+        "filename": "src/deoptimizer/translation-opcode.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-16T14:17:17Z",
+      "side": 1,
+      "message": "I added the function index.",
+      "revId": "89baec8234488bcba91c7855c09074c37777289e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
