@@ -27,6 +27,13 @@ class V8_EXPORT_PRIVATE ZoneStats final {
     ~Scope() { Destroy(); }
 
     Scope(const Scope&) = delete;
+    Scope(Scope&& other) noexcept
+        : zone_name_(other.zone_name_),
+          zone_stats_(other.zone_stats_),
+          zone_(nullptr),
+          support_zone_compression_(other.support_zone_compression_) {
+      std::swap(zone_, other.zone_);
+    }
     Scope& operator=(const Scope&) = delete;
 
     Zone* zone() {
