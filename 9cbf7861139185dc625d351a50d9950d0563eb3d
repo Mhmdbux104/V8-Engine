@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d66c59_e52da5ae",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3372,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-16T13:03:24Z",
+      "side": 1,
+      "message": "Ah indeed, hasty copy-paste!",
+      "parentUuid": "9e7406ba_9366ba41",
+      "range": {
+        "startLine": 3372,
+        "startChar": 53,
+        "endLine": 3372,
+        "endChar": 60
+      },
+      "revId": "9cbf7861139185dc625d351a50d9950d0563eb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14471c37_43b5f494",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-05-16T12:59:35Z",
       "side": 1,
       "message": "```suggestion\n  V\u003cNativeContext\u003e native_context_ \u003d V\u003cNativeContext\u003e::Invalid();\n```",
+      "range": {
+        "startLine": 3176,
+        "startChar": 37,
+        "endLine": 3176,
+        "endChar": 44
+      },
+      "revId": "9cbf7861139185dc625d351a50d9950d0563eb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7fe47f1_65f9366c",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3176,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-16T13:03:24Z",
+      "side": 1,
+      "message": "Nico will be proud of you, and disappointed by me...",
+      "parentUuid": "14471c37_43b5f494",
       "range": {
         "startLine": 3176,
         "startChar": 37,
