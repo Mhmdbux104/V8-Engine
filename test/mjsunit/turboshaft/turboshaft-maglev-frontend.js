@@ -1966,22 +1966,24 @@ let glob_b = 3.35;
   assertOptimized(delete_prop_sloppy);
 }
 
-// Testing Uint32->Int32 conversion.
+// Testing Uint32->Int32/Float64 conversion.
 {
   const arr = new Uint32Array(2);
-  function uint_to_int() {
-    return arr[0] - 2;
+  function uint_to_i32_f64() {
+    let v1 = arr[0] + 7; // requires Uint32->Int32 conversion
+    let v2 = arr[1] + 3.47; // requires Uint32->Float64 conversion
+    return v1 + v2;
   }
 
-  %PrepareFunctionForOptimization(uint_to_int);
-  assertEquals(-2, uint_to_int());
-  %OptimizeFunctionOnNextCall(uint_to_int),
-  assertEquals(-2, uint_to_int());
-  assertOptimized(uint_to_int);
+  %PrepareFunctionForOptimization(uint_to_i32_f64);
+  assertEquals(10.47, uint_to_i32_f64());
+  %OptimizeFunctionOnNextCall(uint_to_i32_f64),
+  assertEquals(10.47, uint_to_i32_f64());
+  assertOptimized(uint_to_i32_f64);
 
   arr[0] = 0xffffff35; // Does not fit in a signed Int32
-  assertEquals(0xffffff33, uint_to_int());
-  assertUnoptimized(uint_to_int);
+  assertEquals(0xffffff35+7+3.47, uint_to_i32_f64());
+  assertUnoptimized(uint_to_i32_f64);
 }
 
 // Testing loops in inner functions.
@@ -2171,4 +2173,23 @@ let glob_b = 3.35;
   %OptimizeFunctionOnNextCall(create_shallow_obj);
   assertEquals(42, create_shallow_obj(42));
   assertEquals(3.56, create_shallow_obj(3.56));
+}
+
+// Testing CheckedSmiTagFloat64.
+{
+  function store_f64_to_smi_field(v) {
+    return {x: Math.floor((v + 0xffffffff) - 0xfffffffe)}.x;
+  }
+
+  %PrepareFunctionForOptimization(store_f64_to_smi_field);
+  assertEquals(1, store_f64_to_smi_field(0));
+  assertEquals(2, store_f64_to_smi_field(1));
+  %OptimizeFunctionOnNextCall(store_f64_to_smi_field);
+  assertEquals(2, store_f64_to_smi_field(1));
+  assertOptimized(store_f64_to_smi_field);
+
+  // Won't fit in Smi anymore, which should trigger a deopt
+  assertEquals(0xffffffff+0xffffffff-0xfffffffe,
+               store_f64_to_smi_field(0xffffffff));
+  assertUnoptimized(store_f64_to_smi_field);
 }
