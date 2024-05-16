@@ -214,8 +214,11 @@ inline void IndirectPointerWriteBarrier(Tagged<HeapObject> host,
   // Objects referenced via indirect pointers are currently never allocated in
   // the young generation or the shared heap. If they ever are, then some of
   // these write barriers need to be adjusted.
-  DCHECK(!MemoryChunk::FromHeapObject(value)->IsYoungOrSharedChunk());
+  MemoryChunk* value_chunk = MemoryChunk::FromHeapObject(value);
+  DCHECK(!value_chunk->InYoungGeneration());
 
+  // No shared barrier needed for shared pointers because the entry will be part
+  // of the root set.
   WriteBarrier::Marking(host, slot);
 }
 
