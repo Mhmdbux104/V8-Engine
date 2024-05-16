@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6780b1d6_804cfa92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-05-16T17:54:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aec63687_3bfd3926",
+      "revId": "a417d3dbebf8e51a73b7ea17c83fb9816ef72d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19ef03d5_7a99c87c",
@@ -83,6 +101,30 @@
       "writtenOn": "2024-05-13T10:18:38Z",
       "side": 1,
       "message": "Could you explain what \"rundown\" means here? I find this term rather confusing, but  I see this has been used in other places.",
+      "range": {
+        "startLine": 4227,
+        "startChar": 63,
+        "endLine": 4227,
+        "endChar": 70
+      },
+      "revId": "a417d3dbebf8e51a73b7ea17c83fb9816ef72d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a2cfce_d1340a67",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4227,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-05-16T17:54:02Z",
+      "side": 1,
+      "message": "Rundown means we want to capture all the script source available.",
+      "parentUuid": "19ef03d5_7a99c87c",
       "range": {
         "startLine": 4227,
         "startChar": 63,
