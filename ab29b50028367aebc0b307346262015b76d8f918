@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9465a0_4c6757fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-16T09:44:16Z",
+      "side": 1,
+      "message": "thanks for the comments",
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7aeb0d88_49b042ff",
@@ -75,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82be41c_6150f230",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 15506,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-16T09:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aeb0d88_49b042ff",
+      "range": {
+        "startLine": 15503,
+        "startChar": 4,
+        "endLine": 15506,
+        "endChar": 5
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0546540_343a2089",
@@ -88,6 +129,30 @@
       "writtenOn": "2024-05-15T12:02:51Z",
       "side": 1,
       "message": "Why not add all possibilities?\nIe: Number | Oddball | Function | Undefined | Object | String | Symbol?",
+      "range": {
+        "startLine": 2106,
+        "startChar": 0,
+        "endLine": 2110,
+        "endChar": 26
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d9ac77_c97bbc81",
+        "filename": "src/common/globals.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2110,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-16T09:44:16Z",
+      "side": 1,
+      "message": "We could, but then we will just do updates to the feedback vector without any benefit. So I decided to only record what is actually used for optimizations.",
+      "parentUuid": "e0546540_343a2089",
       "range": {
         "startLine": 2106,
         "startChar": 0,
@@ -139,6 +204,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9617a696_c1b06f0b",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-16T09:44:16Z",
+      "side": 1,
+      "message": "yay. thanks.",
+      "parentUuid": "5f147817_54be7fc6",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 427,
+        "endChar": 25
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db419c7b_deeb4edf",
@@ -152,6 +241,30 @@
       "writtenOn": "2024-05-15T11:29:43Z",
       "side": 1,
       "message": "nit: for consistency, just `TypeOpFeedback`",
+      "range": {
+        "startLine": 238,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 29
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef2fd4fb_73c1c5c7",
+        "filename": "src/compiler/processed-feedback.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-16T09:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db419c7b_deeb4edf",
       "range": {
         "startLine": 238,
         "startChar": 6,
@@ -185,6 +298,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aead0e6_9e94c729",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5843,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-16T09:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d581f79_b2116801",
+      "range": {
+        "startLine": 5842,
+        "startChar": 0,
+        "endLine": 5843,
+        "endChar": 65
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ed06170_71c4c5c3",
@@ -198,6 +335,30 @@
       "writtenOn": "2024-05-15T12:02:51Z",
       "side": 1,
       "message": "I forgot null here. Can you add it?\nIsNullValue constant",
+      "range": {
+        "startLine": 5847,
+        "startChar": 10,
+        "endLine": 5847,
+        "endChar": 39
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8425491e_87b42b84",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5847,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-16T09:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ed06170_71c4c5c3",
       "range": {
         "startLine": 5847,
         "startChar": 10,
@@ -233,6 +394,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c1e443e_cc7c21ab",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5865,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-16T09:44:16Z",
+      "side": 1,
+      "message": "so the feedback \"undefined\" means that typeof returned the undefined_string. In other words any undetectable object must be allowed to pass here or we could get deopt loops.",
+      "parentUuid": "6769eff6_f3d4a853",
+      "range": {
+        "startLine": 5865,
+        "startChar": 47,
+        "endLine": 5865,
+        "endChar": 74
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62401989_4080d084",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 7
@@ -244,6 +429,30 @@
       "writtenOn": "2024-05-15T12:02:51Z",
       "side": 1,
       "message": "No need to check heap object, we already know it is a JSReceiver.",
+      "range": {
+        "startLine": 5870,
+        "startChar": 50,
+        "endLine": 5870,
+        "endChar": 77
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa21b68d_85fed182",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5870,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-16T09:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62401989_4080d084",
       "range": {
         "startLine": 5870,
         "startChar": 50,
@@ -267,6 +476,30 @@
       "writtenOn": "2024-05-15T12:02:51Z",
       "side": 1,
       "message": "I wonder if would be easier to pass a boolean here instead of creating CheckNotUndetectable! Up to you.",
+      "range": {
+        "startLine": 5847,
+        "startChar": 6,
+        "endLine": 5847,
+        "endChar": 23
+      },
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9369ecb7_f8a538ea",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 5847,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-16T09:44:16Z",
+      "side": 1,
+      "message": "I did at first and it didn\u0027t seam much cleaner...",
+      "parentUuid": "f995c749_ae6fcb13",
       "range": {
         "startLine": 5847,
         "startChar": 6,
@@ -314,6 +547,30 @@
           ]
         }
       ],
+      "revId": "ab29b50028367aebc0b307346262015b76d8f918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c88c9101_b6921d91",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-16T09:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d200662_9063fee2",
+      "range": {
+        "startLine": 850,
+        "startChar": 0,
+        "endLine": 854,
+        "endChar": 43
+      },
       "revId": "ab29b50028367aebc0b307346262015b76d8f918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
