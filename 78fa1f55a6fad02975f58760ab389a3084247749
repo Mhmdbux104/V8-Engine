@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c338a19f_68ff1277",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3935,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-16T14:19:46Z",
+      "side": 0,
+      "message": "I did a mistake here. I ran into the check below and thought \"Yeah, this check doesn\u0027t make sense for wasm with deopts\" but it actually makes sense as the frame marker is just \"wasm\" (differently to JS that uses different frame markers for unoptimized and optimized frames).\nSo the check actually hinted that I didn\u0027t properly smi-shift the value...\nThe proper smi tagging is fixed in https://chromium-review.googlesource.com/c/v8/v8/+/5538057",
+      "revId": "78fa1f55a6fad02975f58760ab389a3084247749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
