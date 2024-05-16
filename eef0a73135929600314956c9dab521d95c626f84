@@ -34,6 +34,24 @@
       "parentUuid": "471d15fe_55de40f6",
       "revId": "eef0a73135929600314956c9dab521d95c626f84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb0bba42_5dcdbcf1",
+        "filename": "test/mjsunit/wasm/fast-api-calls-with-wellknown-imports.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-16T19:26:43Z",
+      "side": 1,
+      "message": "Yes, arm32 and ia32 are also not part of `V8_ENABLE_FP_PARAMS_IN_C_LINKAGE`, that\u0027s why I disabled the test for these platforms.",
+      "parentUuid": "c35c66c7_4a46fc93",
+      "revId": "eef0a73135929600314956c9dab521d95c626f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
