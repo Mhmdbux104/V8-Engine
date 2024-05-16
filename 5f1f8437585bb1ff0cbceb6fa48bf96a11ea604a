@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "5f1f8437585bb1ff0cbceb6fa48bf96a11ea604a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa653781_601f4088",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-16T14:40:20Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "5f1f8437585bb1ff0cbceb6fa48bf96a11ea604a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "310352dd_0e4da98e",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-16T14:40:20Z",
+      "side": 1,
+      "message": "Please use a non-shadowing variable name here.",
+      "range": {
+        "startLine": 311,
+        "startChar": 22,
+        "endLine": 311,
+        "endChar": 23
+      },
+      "revId": "5f1f8437585bb1ff0cbceb6fa48bf96a11ea604a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d44143_fe0dfcca",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-16T14:40:20Z",
+      "side": 1,
+      "message": "This `i` isn\u0027t the other `i`! (Same in line 324.)",
+      "range": {
+        "startLine": 319,
+        "startChar": 39,
+        "endLine": 319,
+        "endChar": 40
+      },
+      "revId": "5f1f8437585bb1ff0cbceb6fa48bf96a11ea604a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad55f0c8_841f678b",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-16T14:40:20Z",
+      "side": 1,
+      "message": "Please add a brief comment here explaining why we only allow index 0.",
+      "range": {
+        "startLine": 369,
+        "startChar": 28,
+        "endLine": 369,
+        "endChar": 32
+      },
+      "revId": "5f1f8437585bb1ff0cbceb6fa48bf96a11ea604a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
