@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ba484c_1b7e7dfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-16T16:31:59Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "850b8f52bf21b84749ddbf9931c82033bbb1b0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdc98198_1424b537",
@@ -31,6 +48,24 @@
       "writtenOn": "2024-05-16T15:07:01Z",
       "side": 1,
       "message": "I mean that HasFlagThatRequiresSharedHeap() \u003d\u003d true because the test set harmony_struct\u003dtrue and shared_string_table\u003dtrue but V8_CAN_CREATE_SHARED_HEAP_BOOL \u003d\u003d false because it is multi-cage mode.",
+      "revId": "850b8f52bf21b84749ddbf9931c82033bbb1b0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "226d8a5d_7359d6c5",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 1329,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-16T16:31:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fdc98198_1424b537",
       "revId": "850b8f52bf21b84749ddbf9931c82033bbb1b0f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
