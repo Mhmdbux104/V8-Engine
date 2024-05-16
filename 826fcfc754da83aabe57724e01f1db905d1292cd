@@ -16,6 +16,138 @@
       "message": "Hi @Toon, @Leszek, I have port the optimization(CL: https://chromium-review.googlesource.com/c/v8/v8/+/5360237) from turbofan into maglev. This CL can bring 50% improvement on micro case, and 0.5%-1% \nimprovement on Speedometer3 react subcases. Please take a look!\nBy the way, do you know how to add a relation chain to the previous landed CL. Thanks!",
       "revId": "826fcfc754da83aabe57724e01f1db905d1292cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86e9fc7b_42a1a45b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-16T08:56:50Z",
+      "side": 1,
+      "message": "Nice! Thanks. LGTM % few nits.",
+      "revId": "826fcfc754da83aabe57724e01f1db905d1292cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40544073_f82c742c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7216,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-16T08:56:50Z",
+      "side": 1,
+      "message": "Avoid indentation by \"failing fast\":\n```\nif (args.count() !\u003d 1 || args[0] !\u003d current_for_in_state.key) {\n  return ReduceResult::Fail();\n}\n```",
+      "range": {
+        "startLine": 7216,
+        "startChar": 2,
+        "endLine": 7216,
+        "endChar": 65
+      },
+      "revId": "826fcfc754da83aabe57724e01f1db905d1292cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27dbeb21_622b9fe6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7219,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-16T08:56:50Z",
+      "side": 1,
+      "message": "You might need a map check here:\n```\n    if (current_for_in_state.receiver_needs_map_check) {\n      auto* receiver_map \u003d\n          AddNewNode\u003cLoadTaggedField\u003e({receiver}, HeapObject::kMapOffset);\n      AddNewNode\u003cCheckDynamicValue\u003e(\n          {receiver_map, current_for_in_state.cache_type});\n      current_for_in_state.receiver_needs_map_check \u003d false;\n    }\n```",
+      "range": {
+        "startLine": 7219,
+        "startChar": 6,
+        "endLine": 7219,
+        "endChar": 52
+      },
+      "revId": "826fcfc754da83aabe57724e01f1db905d1292cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1625d98_83956b1e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7220,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-16T08:56:50Z",
+      "side": 1,
+      "message": "Nit: not needed.",
+      "range": {
+        "startLine": 7220,
+        "startChar": 4,
+        "endLine": 7220,
+        "endChar": 12
+      },
+      "revId": "826fcfc754da83aabe57724e01f1db905d1292cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "344a4a2c_0611c712",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7253,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-16T08:56:50Z",
+      "side": 1,
+      "message": "What do you think of adding a `compiler::OptionalMapRef maybe_receiver_map`? Try to get it, either via getting a constant or the NodeInfo.\nIf `!has_value()`, we fail.\nOtherwise we continue and we inline TryReduceObjectPrototypeHasOwnPropertyHepler here.",
+      "range": {
+        "startLine": 7237,
+        "startChar": 0,
+        "endLine": 7253,
+        "endChar": 9
+      },
+      "revId": "826fcfc754da83aabe57724e01f1db905d1292cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7305e2a3_69676178",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7260,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-16T08:56:50Z",
+      "side": 1,
+      "message": "This helper is not needed, it could be called once in a small function. Just inline it at the call site.",
+      "range": {
+        "startLine": 7260,
+        "startChar": 33,
+        "endLine": 7260,
+        "endChar": 77
+      },
+      "revId": "826fcfc754da83aabe57724e01f1db905d1292cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
