@@ -1365,6 +1365,11 @@ void Builtins::Generate_InterpreterEntryTrampoline(
                                           kInterpreterBytecodeArrayRegister,
                                           x11, &is_baseline, &compile_lazy);
 
+  __ Ldr(x2.W(), FieldMemOperand(kInterpreterBytecodeArrayRegister,
+                                 BytecodeArray::kParameterSizeOffset));
+  __ Mov(x2, Operand(x2, LSR, kSystemPointerSizeLog2));
+  __ SignatureCheck(x2);
+
   Label push_stack_frame;
   Register feedback_vector = x2;
   __ LoadFeedbackVector(feedback_vector, closure, x7, &push_stack_frame);
