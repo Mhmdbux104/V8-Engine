@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0da552_50484f72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-16T15:14:35Z",
+      "side": 1,
+      "message": "I\u0027m not sure how much we care about builds with `v8_enable_pointer_compression_shared_cage \u003d false`...\n\nRedirecting to Igor.",
+      "revId": "850b8f52bf21b84749ddbf9931c82033bbb1b0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdc98198_1424b537",
