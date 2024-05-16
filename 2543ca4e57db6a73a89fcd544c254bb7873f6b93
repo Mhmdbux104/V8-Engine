@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21799bd7_259183d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-16T14:56:03Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "2543ca4e57db6a73a89fcd544c254bb7873f6b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3bc9b36_a0f4961e",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-16T14:56:03Z",
+      "side": 1,
+      "message": "I think you don\u0027t need this, as it\u0027s implied by the next line (904), and `Tagged\u003c\u003e` equality checks are robust to Smi values. But it also doesn\u0027t hurt to keep the line.",
+      "range": {
+        "startLine": 903,
+        "startChar": 9,
+        "endLine": 903,
+        "endChar": 49
+      },
+      "revId": "2543ca4e57db6a73a89fcd544c254bb7873f6b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b974995a_63976832",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2538,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-16T14:56:03Z",
+      "side": 1,
+      "message": "nit: slightly more concise:\n```\n        Handle\u003cSharedFunctionInfo\u003e shared{\n            summary.AsJavaScript().function()-\u003eshared(), isolate_};\n```\n(If performance was a concern, you could also un-handlify `IsMutedAtAnyBreakLocation` and skip handle creation entirely. There\u0027s probably no reason to go to the trouble though.)",
+      "range": {
+        "startLine": 2537,
+        "startChar": 8,
+        "endLine": 2538,
+        "endChar": 74
+      },
+      "revId": "2543ca4e57db6a73a89fcd544c254bb7873f6b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218bbab8_10ca2fb4",
+        "filename": "test/debugger/debug/wasm/exception-muting.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-16T14:56:03Z",
+      "side": 1,
+      "message": "Would it make sense to move this between lines 54 and 55?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 63
+      },
+      "revId": "2543ca4e57db6a73a89fcd544c254bb7873f6b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
