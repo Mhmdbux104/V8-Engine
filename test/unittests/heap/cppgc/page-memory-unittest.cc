@@ -252,13 +252,53 @@ TEST(PageBackendPoolTest, AddTake) {
   backend.FreeNormalPageMemory(writable_base1,
                                FreeMemoryHandling::kDoNotDiscard);
   EXPECT_FALSE(raw_pool.empty());
-  EXPECT_TRUE(raw_pool[0]);
-  EXPECT_EQ(raw_pool[0]->GetPageMemory().writeable_region().base(),
+  EXPECT_TRUE(raw_pool[0].region);
+  EXPECT_EQ(raw_pool[0].region->GetPageMemory().writeable_region().base(),
             writable_base1);
 
   auto* writable_base2 = backend.TryAllocateNormalPageMemory();
   EXPECT_TRUE(raw_pool.empty());
   EXPECT_EQ(writable_base1, writable_base2);
+}
+
+namespace {
+void AddTakeWithDiscardInBetween() {
+  v8::base::PageAllocator allocator;
+  PageBackend backend(allocator, allocator);
+  auto& pool = backend.get_page_pool_for_testing();
+  auto& raw_pool = pool.get_raw_pool_for_testing();
+
+  EXPECT_TRUE(raw_pool.empty());
+  auto* writable_base1 = backend.TryAllocateNormalPageMemory();
+  EXPECT_TRUE(raw_pool.empty());
+
+  backend.FreeNormalPageMemory(writable_base1,
+                               FreeMemoryHandling::kDoNotDiscard);
+  EXPECT_FALSE(raw_pool.empty());
+  EXPECT_TRUE(raw_pool[0].region);
+  EXPECT_EQ(raw_pool[0].region->GetPageMemory().writeable_region().base(),
+            writable_base1);
+  size_t size = raw_pool[0].region->GetPageMemory().writeable_region().size();
+
+  backend.DiscardPooledPages();
+
+  auto* writable_base2 = backend.TryAllocateNormalPageMemory();
+  EXPECT_TRUE(raw_pool.empty());
+  EXPECT_EQ(writable_base1, writable_base2);
+  // Should not die: memory is writable.
+  memset(writable_base2, 12, size);
+}
+}  // namespace
+
+TEST(PageBackendPoolTest, AddTakeWithDiscardInBetween) {
+  AddTakeWithDiscardInBetween();
+}
+
+TEST(PageBackendPoolTest, AddTakeWithDiscardInBetweenWithDecommit) {
+  NormalPageMemoryPool::SetDecommitPooledPages(true);
+  AddTakeWithDiscardInBetween();
+  NormalPageMemoryPool::SetDecommitPooledPages(
+      NormalPageMemoryPool::kDefaultDecommitPooledPage);
 }
 
 TEST(PageBackendTest, AllocateNormalUsesPool) {

@@ -84,6 +84,8 @@ class V8_EXPORT_PRIVATE PageMemoryRegion final {
                                               : nullptr;
   }
 
+  PageAllocator& allocator() const { return allocator_; }
+
   // Disallow copy/move.
   PageMemoryRegion(const PageMemoryRegion&) = delete;
   PageMemoryRegion& operator=(const PageMemoryRegion&) = delete;
@@ -130,10 +132,22 @@ class V8_EXPORT_PRIVATE NormalPageMemoryPool final {
 
   auto& get_raw_pool_for_testing() { return pool_; }
 
+  static void SetDecommitPooledPages(bool value) {
+    decommit_pooled_pages_ = value;
+  }
+  static constexpr bool kDefaultDecommitPooledPage = false;
+
  private:
   // The pool of pages that are not returned to the OS. Bounded by
   // `primary_pool_capacity_`.
-  std::vector<PageMemoryRegion*> pool_;
+  struct PooledPageMemoryRegion {
+    PooledPageMemoryRegion(PageMemoryRegion* region, bool is_decommitted)
+        : region(region), is_decommitted(is_decommitted) {}
+    PageMemoryRegion* region;
+    bool is_decommitted;
+  };
+  std::vector<PooledPageMemoryRegion> pool_;
+  static bool decommit_pooled_pages_;
 };
 
 // A backend that is used for allocating and freeing normal and large pages.
