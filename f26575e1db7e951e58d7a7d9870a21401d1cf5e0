@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3f629bd_323b16d1",
+        "filename": "src/sandbox/indirect-pointer-tag.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-16T09:27:28Z",
+      "side": 1,
+      "message": "Sorry, yes a leftover. Replaced with `tagmask \u0026 ~markbit` usage.",
+      "parentUuid": "1aa24351_ee4b72d6",
+      "revId": "f26575e1db7e951e58d7a7d9870a21401d1cf5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4afe6314_0ae11e42",
         "filename": "src/sandbox/indirect-pointer-tag.h",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2024-05-16T07:14:15Z",
       "side": 1,
       "message": "Why this change? I can\u0027t quite remember why we used a dedicated bit for free entries, but I think the reason was that we currently cannot guarantee that we won\u0027t have a certain tag, because the tags are simply `(instance_type \u003c\u003c 48)`. That said, this way of constructing tags is anyway unsafe (at least when used for AND-based type checks, as is currently the case), and we need to switch to manually assigned tags, so maybe that\u0027s fine then.",
+      "revId": "f26575e1db7e951e58d7a7d9870a21401d1cf5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2a7b56_7783d519",
+        "filename": "src/sandbox/indirect-pointer-tag.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-16T09:27:28Z",
+      "side": 1,
+      "message": "Yeah this wouldn\u0027t work if there was a instance_type that is super set of the free entry. My intention here was to reuse `IsTaggedWith` for `TrustedPointerTable::ContainsFreeListLink`. I see, I was just in luck with the current test suite not exercising a type that collided with this new free entry tag.\n\nI will revert this to specialize `TaggedPayload::ContainsFreelistLink` as follows:\n\n```\n bool ContainsFreelistLink() const {\n    if constexpr (PayloadTaggingScheme::kSupportsEvacuation) {\n      return IsTaggedWith(PayloadTaggingScheme::kFreeEntryTag);\n    } else {\n      return encoded_word_ \u0026 PayloadTaggingScheme::kFreeEntryTag \u003d\u003d PayloadTaggingScheme::kFreeEntryTag;\n    }\n }\n```\n\nThoughts ?",
+      "parentUuid": "4afe6314_0ae11e42",
       "revId": "f26575e1db7e951e58d7a7d9870a21401d1cf5e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
