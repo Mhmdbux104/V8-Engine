@@ -2042,3 +2042,17 @@ let glob_b = 3.35;
   assertEquals(84, check_int32_is_smi(1));
   assertOptimized(check_int32_is_smi);
 }
+
+// Testing creation of derived objects.
+{
+  class C extends Array { };
+
+  function new_derived_obj() {
+    new C();
+  }
+
+  %PrepareFunctionForOptimization(new_derived_obj);
+  new_derived_obj();
+  %OptimizeFunctionOnNextCall(new_derived_obj);
+  new_derived_obj();
+}

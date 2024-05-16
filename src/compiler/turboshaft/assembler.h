@@ -3368,6 +3368,13 @@ class TurboshaftAssemblerOpInterface
         typename RuntimeCallDescriptor::ThrowAccessedUninitializedVariable>(
         isolate, frame_state, context, {object});
   }
+  void CallRuntime_ThrowConstructorReturnedNonObject(Isolate* isolate,
+                                                     OpIndex frame_state,
+                                                     V<Context> context) {
+    CallRuntime<
+        typename RuntimeCallDescriptor::ThrowConstructorReturnedNonObject>(
+        isolate, frame_state, context, {});
+  }
 
   void TailCall(OpIndex callee, base::Vector<const OpIndex> arguments,
                 const TSCallDescriptor* descriptor) {

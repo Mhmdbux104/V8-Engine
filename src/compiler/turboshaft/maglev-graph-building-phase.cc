@@ -796,6 +796,24 @@ class GraphBuilder {
                                          Map(node->implicit_receiver_input())));
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::CheckDerivedConstructResult* node,
+                                const maglev::ProcessingState& state) {
+    // If the result is an object (in the ECMA sense), we should get rid
+    // of the receiver and use the result; see ECMA-262 version 5.1
+    // section 13.2.2-7 on page 74.
+    V<Object> construct_result = Map(node->construct_result_input());
+    IF_NOT (__ IsSmi(construct_result)) {
+      IF_NOT (__ JSAnyIsNotPrimitive(construct_result)) {
+        ThrowingScope throwing_scope(this, node);
+        V<FrameState> frame_state = BuildFrameState(node->lazy_deopt_info());
+        __ CallRuntime_ThrowConstructorReturnedNonObject(isolate_, frame_state,
+                                                         native_context());
+        // ThrowConstructorReturnedNonObject should not return.
+        __ Unreachable();
+      }
+    }
+    return maglev::ProcessResult::kContinue;
+  }
 
   maglev::ProcessResult Process(maglev::SetKeyedGeneric* node,
                                 const maglev::ProcessingState& state) {
