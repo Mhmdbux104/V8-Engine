@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f9bf40_4f390bb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-16T14:29:26Z",
+      "side": 1,
+      "message": "Nice, thanks! LGTM with two more suggestions",
+      "revId": "c3696d71944d1494066b70515dba51c9545ef9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "538f0012_27d78399",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-16T14:29:26Z",
+      "side": 1,
+      "message": "Nit: `TODO(saelo)`",
+      "revId": "c3696d71944d1494066b70515dba51c9545ef9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d579bc_ffd22f84",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-16T14:29:26Z",
+      "side": 1,
+      "message": "Nit: instead of the `if` here, I guess we could let `ContainsEvacuationEntry()` always return false if the scheme doesn\u0027t support evacuation? Fine either way though",
+      "revId": "c3696d71944d1494066b70515dba51c9545ef9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
