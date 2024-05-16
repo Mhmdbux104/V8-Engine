@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b76483b0_e735c257",
+        "filename": "src/builtins/riscv/builtins-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3879,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-16T08:13:05Z",
+      "side": 1,
+      "message": "As discussed in https://chromium-review.googlesource.com/c/v8/v8/+/5513446/comments/40b44145_c50b2ea7 note that the wasm deopt support so far is a work-in-progress implementation for x64 only, so for riscv there aren\u0027t any tests run that ensure the implementation is correct.\n\nYou can either keep this code in for now or wrap it in `#if 0` adding a comment that this is not yet supported. Trying to port the other parts of the wasm deopt project at this point in time unfortunately doesn\u0027t make sense yet as a lot of things on the non-platform-specific part isn\u0027t feature-complete enough to assume that the current test cases would pass on other platforms after adjusting their platform-specific code, so it will probably take a few more weeks to get coverage for wasm deopts.\n\nAs Simd128 is only relevant for wasm, it might be beneficial to then only save and restore the simd128 registers if it is a wasm deopt.\n\nOnce I\u0027m far enough with the wasm deopt implementation, I\u0027ll make sure to send around a mail to v8-ports@.",
+      "revId": "4df6922a6e4d89d57c71be06f0ec12a5ca25a4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b770f5c_5390b42e",
+        "filename": "src/deoptimizer/riscv/deoptimizer-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-16T08:13:05Z",
+      "side": 1,
+      "message": "This should probably be removed?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "4df6922a6e4d89d57c71be06f0ec12a5ca25a4ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
