@@ -234,7 +234,7 @@ class IncrementalMarking::IncrementalMarkingRootMarkingVisitor final
     : public RootVisitor {
  public:
   explicit IncrementalMarkingRootMarkingVisitor(Heap* heap)
-      : heap_(heap), incremental_marking_(heap->incremental_marking()) {}
+      : incremental_marking_(heap->incremental_marking()) {}
 
   void VisitRootPointer(Root root, const char* description,
                         FullObjectSlot p) final {
@@ -264,16 +264,12 @@ class IncrementalMarking::IncrementalMarkingRootMarkingVisitor final
 
     if (incremental_marking_->IsMajorMarking()) {
       if (incremental_marking_->WhiteToGreyAndPush(heap_object)) {
-        if (V8_UNLIKELY(v8_flags.track_retaining_path)) {
-          heap_->AddRetainingRoot(root, heap_object);
-        }
       }
     } else if (Heap::InYoungGeneration(heap_object)) {
       incremental_marking_->WhiteToGreyAndPush(heap_object);
     }
   }
 
-  Heap* const heap_;
   IncrementalMarking* const incremental_marking_;
 };
 

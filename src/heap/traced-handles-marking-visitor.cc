@@ -50,9 +50,6 @@ void ConservativeTracedHandlesMarkingVisitor::VisitPointer(
     if (marking_state_.TryMark(heap_object)) {
       local_marking_worklist_.Push(heap_object);
     }
-    if (V8_UNLIKELY(v8_flags.track_retaining_path)) {
-      heap_.AddRetainingRoot(Root::kTracedHandles, heap_object);
-    }
   }
 }
 
