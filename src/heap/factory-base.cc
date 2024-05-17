@@ -333,7 +333,8 @@ template <typename Impl>
 Handle<BytecodeArray> FactoryBase<Impl>::NewBytecodeArray(
     int length, const uint8_t* raw_bytecodes, int frame_size,
     uint16_t parameter_count, DirectHandle<TrustedFixedArray> constant_pool,
-    DirectHandle<TrustedByteArray> handler_table) {
+    DirectHandle<TrustedByteArray> handler_table,
+    AllocationType allocation_type) {
   if (length < 0 || length > BytecodeArray::kMaxLength) {
     FATAL("Fatal JavaScript invalid size error %d", length);
     UNREACHABLE();
@@ -341,7 +342,7 @@ Handle<BytecodeArray> FactoryBase<Impl>::NewBytecodeArray(
   Handle<BytecodeWrapper> wrapper = NewBytecodeWrapper();
   int size = BytecodeArray::SizeFor(length);
   Tagged<HeapObject> result = AllocateRawWithImmortalMap(
-      size, AllocationType::kTrusted, read_only_roots().bytecode_array_map());
+      size, allocation_type, read_only_roots().bytecode_array_map());
   DisallowGarbageCollection no_gc;
   Tagged<BytecodeArray> instance = BytecodeArray::cast(result);
   instance->init_self_indirect_pointer(isolate());
