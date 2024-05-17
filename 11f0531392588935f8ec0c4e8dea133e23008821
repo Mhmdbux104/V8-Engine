@@ -33,6 +33,23 @@
       "message": "LGTM!",
       "revId": "11f0531392588935f8ec0c4e8dea133e23008821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14bd5a6b_2605c247",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7271,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-17T09:15:35Z",
+      "side": 1,
+      "message": "- Use `IsSpecialReceiverInstanceType(instance_type)`.\n- Why are you bailing out for 4 properties just to be able to unroll the loop? Isn\u0027t it still faster to just loop over the descriptor array up to `nof` if the map matches? It\u0027s a bit cliffy to stop at 4.",
+      "revId": "11f0531392588935f8ec0c4e8dea133e23008821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
