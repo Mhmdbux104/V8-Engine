@@ -50,6 +50,24 @@
       "message": "- Use `IsSpecialReceiverInstanceType(instance_type)`.\n- Why are you bailing out for 4 properties just to be able to unroll the loop? Isn\u0027t it still faster to just loop over the descriptor array up to `nof` if the map matches? It\u0027s a bit cliffy to stop at 4.",
       "revId": "11f0531392588935f8ec0c4e8dea133e23008821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2941b9f8_33cbcddd",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7271,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-17T09:24:26Z",
+      "side": 1,
+      "message": "I believe they are following TF: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-call-reducer.cc;drc\u003d9ebca66a57409dd9441868a9ce429c0c3f61409d;l\u003d3214",
+      "parentUuid": "14bd5a6b_2605c247",
+      "revId": "11f0531392588935f8ec0c4e8dea133e23008821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
