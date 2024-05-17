@@ -33,6 +33,24 @@
       "message": "I guess we should make this uniform at some point.",
       "revId": "cf8f35bd27f7b28615c00991564e770ca4185253",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "117d7a71_ef315a3d",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-17T15:13:12Z",
+      "side": 1,
+      "message": "I thought about that and I don\u0027t want to that now because I would need to check first where and how it\u0027s used to make sure relaxed atomics make sense there.",
+      "parentUuid": "4b889b77_aecbdbc5",
+      "revId": "cf8f35bd27f7b28615c00991564e770ca4185253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
