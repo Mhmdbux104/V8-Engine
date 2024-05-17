@@ -16,6 +16,63 @@
       "message": "Thanks for the thorough review, Jakob! Comments addressed.",
       "revId": "0c7dcb3417e0dcdc7ac1f6632620e1d02ca06d32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b94bf6_882209e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-17T12:33:21Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "0c7dcb3417e0dcdc7ac1f6632620e1d02ca06d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed26efb_92e77314",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-17T12:33:21Z",
+      "side": 1,
+      "message": "The signature gets written to the stack here, so that the garbage collector knows how to scan incoming parameters in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/frames.cc;l\u003d1592;drc\u003da25e4c501c02c5636f646850ee1712a6e5ead160. Now you switch the stack and thereby the frame pointer before writing the signature to the stack. Is it then on the correct stack where the GC can find it?",
+      "revId": "0c7dcb3417e0dcdc7ac1f6632620e1d02ca06d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ac6d37_74fcad9f",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-17T12:33:21Z",
+      "side": 1,
+      "message": "I think you could do `if (Convert\u003cuintptr\u003e(oldSP) !\u003d 0)` here, then you would not have to introduce `NullRawPtr()`.",
+      "range": {
+        "startLine": 329,
+        "startChar": 6,
+        "endLine": 329,
+        "endChar": 11
+      },
+      "revId": "0c7dcb3417e0dcdc7ac1f6632620e1d02ca06d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
