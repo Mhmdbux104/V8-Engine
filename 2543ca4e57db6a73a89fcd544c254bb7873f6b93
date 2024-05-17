@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6ea2d2a3_43f1d879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-05-17T05:55:52Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "2543ca4e57db6a73a89fcd544c254bb7873f6b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f3bc9b36_a0f4961e",
         "filename": "src/debug/debug.cc",
         "patchSetId": 2
