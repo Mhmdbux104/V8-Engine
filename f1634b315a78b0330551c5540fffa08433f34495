@@ -16,6 +16,23 @@
       "message": "One minor optimization. PTAL, thanks!",
       "revId": "f1634b315a78b0330551c5540fffa08433f34495",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50a939a5_71e3b0db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-17T09:03:25Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "f1634b315a78b0330551c5540fffa08433f34495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
