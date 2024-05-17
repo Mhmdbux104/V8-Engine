@@ -56,6 +56,10 @@ void ConservativeTracedHandlesMarkingVisitor::VisitPointer(
 bool ConservativeTracedHandlesMarkingVisitor::ShouldMarkObject(
     Tagged<HeapObject> object) const {
   // Keep up-to-date with `MarkCompactCollector::ShouldMarkObject()`.
+  CHECK_EQ(MemoryChunk::FromHeapObject(object)->IsFlagSet(
+               MemoryChunk::ISOLATE_GROUP_HAS_SHARED_SPACE),
+           has_shared_space_);
+
   if (InReadOnlySpace(object)) return false;
   if (V8_LIKELY(!has_shared_space_)) return true;
   if (is_shared_space_isolate_) return true;

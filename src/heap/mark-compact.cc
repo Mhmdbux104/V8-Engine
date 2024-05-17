@@ -889,6 +889,9 @@ void MarkCompactCollector::MarkRootObject(Root root, Tagged<HeapObject> obj) {
 }
 
 bool MarkCompactCollector::ShouldMarkObject(Tagged<HeapObject> object) const {
+  CHECK_EQ(MemoryChunk::FromHeapObject(object)->IsFlagSet(
+               MemoryChunk::ISOLATE_GROUP_HAS_SHARED_SPACE),
+           uses_shared_heap_);
   if (InReadOnlySpace(object)) return false;
   if (V8_LIKELY(!uses_shared_heap_)) return true;
   if (is_shared_space_isolate_) return true;

@@ -69,6 +69,8 @@ class ReadOnlyPageMetadata : public MemoryChunkMetadata {
   }
 
  private:
+  const bool isolate_group_has_shared_space_ : 1 = false;
+
   friend class ReadOnlySpace;
 };
 

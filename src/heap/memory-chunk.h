@@ -116,6 +116,10 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     // enabled, the trusted space is located outside of the sandbox and so its
     // content cannot be corrupted by an attacker.
     IS_TRUSTED = 1u << 21,
+
+    // Set when this page is part of an Isolate group (main + clients) that
+    // support allocation in a shared space.
+    ISOLATE_GROUP_HAS_SHARED_SPACE = 1u << 22,
   };
 
   using MainThreadFlags = base::Flags<Flag, uintptr_t>;

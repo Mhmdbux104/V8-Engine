@@ -164,6 +164,10 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
   }
 
   bool ShouldMarkObject(Tagged<HeapObject> object) const {
+    CHECK_EQ(MemoryChunk::FromHeapObject(object)->IsFlagSet(
+                 MemoryChunk::ISOLATE_GROUP_HAS_SHARED_SPACE),
+             should_mark_shared_heap_);
+
     if (InReadOnlySpace(object)) return false;
     if (should_mark_shared_heap_) return true;
     return !InAnySharedSpace(object);

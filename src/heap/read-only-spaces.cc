@@ -18,6 +18,7 @@
 #include "src/heap/marking-state-inl.h"
 #include "src/heap/memory-allocator.h"
 #include "src/heap/memory-chunk-metadata.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/read-only-heap.h"
 #include "src/objects/objects-inl.h"
 #include "src/snapshot/snapshot-data.h"
@@ -321,13 +322,19 @@ ReadOnlyPageMetadata::ReadOnlyPageMetadata(Heap* heap, BaseSpace* space,
                                            Address area_start, Address area_end,
                                            VirtualMemory reservation)
     : MemoryChunkMetadata(heap, space, chunk_size, area_start, area_end,
-                          std::move(reservation)) {
+                          std::move(reservation)),
+      isolate_group_has_shared_space_(heap->isolate()->has_shared_space()) {
   allocated_bytes_ = 0;
 }
 
 MemoryChunk::MainThreadFlags ReadOnlyPageMetadata::InitialFlags() const {
-  return MemoryChunk::NEVER_EVACUATE | MemoryChunk::READ_ONLY_HEAP |
-         MemoryChunk::CONTAINS_ONLY_OLD;
+  MemoryChunk::MainThreadFlags flags = MemoryChunk::NEVER_EVACUATE |
+                                       MemoryChunk::READ_ONLY_HEAP |
+                                       MemoryChunk::CONTAINS_ONLY_OLD;
+  if (isolate_group_has_shared_space_) {
+    flags |= MemoryChunk::ISOLATE_GROUP_HAS_SHARED_SPACE;
+  }
+  return flags;
 }
 
 void ReadOnlyPageMetadata::MakeHeaderRelocatable() {

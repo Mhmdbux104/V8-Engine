@@ -97,6 +97,10 @@ MemoryChunk::MainThreadFlags MutablePageMetadata::InitialFlags(
     flags |= MemoryChunk::IS_TRUSTED;
   }
 
+  if (heap_->isolate()->has_shared_space()) {
+    flags |= MemoryChunk::ISOLATE_GROUP_HAS_SHARED_SPACE;
+  }
+
   // "Trusted" chunks should never be located inside the sandbox as they
   // couldn't be trusted in that case.
   DCHECK_IMPLIES(flags & MemoryChunk::IS_TRUSTED,
