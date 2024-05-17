@@ -2056,9 +2056,8 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
       // next_ephemerons.
       local_weak_objects()->next_ephemerons_local.Publish();
       weak_objects_.next_ephemerons.Iterate([&](Ephemeron ephemeron) {
-        if (non_atomic_marking_state_->IsMarked(ephemeron.key) &&
-            non_atomic_marking_state_->TryMark(ephemeron.value)) {
-          local_marking_worklists_->Push(ephemeron.value);
+        if (non_atomic_marking_state_->IsMarked(ephemeron.key)) {
+          MarkObject(ephemeron.key, ephemeron.value);
         }
       });
 
@@ -2187,11 +2186,9 @@ bool MarkCompactCollector::ProcessEphemeron(Tagged<HeapObject> key,
   // ShouldMarkObject call catches those cases.
   if (!ShouldMarkObject(value)) return false;
   if (marking_state_->IsMarked(key)) {
-    if (marking_state_->TryMark(value)) {
-      local_marking_worklists_->Push(value);
+    if (MarkObject(key, value)) {
       return true;
     }
-
   } else if (marking_state_->IsUnmarked(value)) {
     local_weak_objects()->next_ephemerons_local.Push(Ephemeron{key, value});
   }
@@ -2314,9 +2311,7 @@ void MarkCompactCollector::RetainMaps() {
       Tagged<Map> map = Map::cast(map_heap_object);
       if (should_retain_maps && marking_state_->IsUnmarked(map)) {
         if (ShouldRetainMap(marking_state_, map, age)) {
-          if (marking_state_->TryMark(map)) {
-            local_marking_worklists_->Push(map);
-          }
+          MarkObject(retained_maps, map);
         }
         Tagged<Object> prototype = map->prototype();
         if (age > 0 && IsHeapObject(prototype) &&

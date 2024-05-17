@@ -20,12 +20,23 @@
 namespace v8 {
 namespace internal {
 
-void MarkCompactCollector::MarkObject(Tagged<HeapObject> host,
+bool MarkCompactCollector::MarkObject(Tagged<HeapObject> host,
                                       Tagged<HeapObject> obj) {
   DCHECK(ReadOnlyHeap::Contains(obj) || heap_->Contains(obj));
   if (marking_state_->TryMark(obj)) {
     local_marking_worklists_->Push(obj);
+    return true;
   }
+  return false;
+}
+
+bool MarkCompactCollector::MarkRootObject(Root root, Tagged<HeapObject> obj) {
+  DCHECK(ReadOnlyHeap::Contains(obj) || heap_->Contains(obj));
+  if (marking_state_->TryMark(obj)) {
+    local_marking_worklists_->Push(obj);
+    return true;
+  }
+  return false;
 }
 
 // static
@@ -93,13 +104,6 @@ bool MarkCompactCollector::ShouldMarkObject(Tagged<HeapObject> object) const {
   if (V8_LIKELY(!uses_shared_heap_)) return true;
   if (is_shared_space_isolate_) return true;
   return !InAnySharedSpace(object);
-}
-
-void MarkCompactCollector::MarkRootObject(Root root, Tagged<HeapObject> obj) {
-  DCHECK(ReadOnlyHeap::Contains(obj) || heap_->Contains(obj));
-  if (marking_state_->TryMark(obj)) {
-    local_marking_worklists_->Push(obj);
-  }
 }
 
 void RootMarkingVisitor::MarkObjectByPointer(Root root, FullObjectSlot p) {

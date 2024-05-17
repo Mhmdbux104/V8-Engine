@@ -214,13 +214,11 @@ class MarkCompactCollector final {
 
   void MarkLiveObjects();
 
-  // Marks the object grey and adds it to the marking work list.
-  // This is for non-incremental marking only.
-  V8_INLINE void MarkObject(Tagged<HeapObject> host, Tagged<HeapObject> obj);
+  // Marks the object  and pushes it on the marking work list.
+  V8_INLINE bool MarkObject(Tagged<HeapObject> host, Tagged<HeapObject> obj);
 
-  // Marks the object grey and adds it to the marking work list.
-  // This is for non-incremental marking only.
-  V8_INLINE void MarkRootObject(Root root, Tagged<HeapObject> obj);
+  // Marks the object  and pushes it on the marking work list.
+  V8_INLINE bool MarkRootObject(Root root, Tagged<HeapObject> obj);
 
   // Mark the heap roots and all objects reachable from them.
   void MarkRoots(RootVisitor* root_visitor);
