@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb365a96_27ab50e7",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-17T13:07:53Z",
+      "side": 1,
+      "message": "Only the stack pointer switches to the central stack, the frame pointer stays in the old stack. This is a bit unconventional but it is very convenient: the FP is used to address all the frame locals in the old stack (and in particular the stack parameters and the stack returns), and the outgoing parameters will be pushed on the target stack, where the callee expects them.\nThis setup should also handle this special slot correctly since it is addressed relative to the FP, both here and in the frame iterator.",
+      "parentUuid": "9ed26efb_92e77314",
+      "revId": "0c7dcb3417e0dcdc7ac1f6632620e1d02ca06d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0ac6d37_74fcad9f",
         "filename": "src/builtins/wasm-to-js.tq",
         "patchSetId": 9
@@ -70,6 +88,53 @@
         "startChar": 6,
         "endLine": 329,
         "endChar": 11
+      },
+      "revId": "0c7dcb3417e0dcdc7ac1f6632620e1d02ca06d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c69436d_d5844352",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-17T13:07:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0ac6d37_74fcad9f",
+      "range": {
+        "startLine": 329,
+        "startChar": 6,
+        "endLine": 329,
+        "endChar": 11
+      },
+      "revId": "0c7dcb3417e0dcdc7ac1f6632620e1d02ca06d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9492432_67fb3e23",
+        "filename": "src/compiler/backend/frame-elider.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-17T13:07:53Z",
+      "side": 1,
+      "message": "Another quick side-note: I did not observe any frame elision in the wasm-to-js wrapper in practice, but based on my reading of the code, this could just be a coincedence. So I added this to be on the safe side.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
       },
       "revId": "0c7dcb3417e0dcdc7ac1f6632620e1d02ca06d32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
