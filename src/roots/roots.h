@@ -351,6 +351,8 @@ class RootVisitor;
     ArrayFromAsyncIterableOnFulfilledSharedFun)                                \
   V(SharedFunctionInfo, array_from_async_iterable_on_rejected_shared_fun,      \
     ArrayFromAsyncIterableOnRejectedSharedFun)                                 \
+  V(SharedFunctionInfo, auto_accessor_getter_sfi, AutoAccessorGetterSFI)       \
+  V(SharedFunctionInfo, auto_accessor_setter_sfi, AutoAccessorSetterSFI)       \
   V(SharedFunctionInfo, array_from_async_array_like_on_fulfilled_shared_fun,   \
     ArrayFromAsyncArrayLikeOnFulfilledSharedFun)                               \
   V(SharedFunctionInfo, array_from_async_array_like_on_rejected_shared_fun,    \

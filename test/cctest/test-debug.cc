@@ -5100,6 +5100,7 @@ std::string FromString(v8::Isolate* isolate, v8::Local<v8::String> str) {
 }  // namespace
 
 TEST(GetPrivateFields) {
+  i::v8_flags.js_decorators = true;
   LocalContext env;
   v8::Isolate* v8_isolate = CcTest::isolate();
   v8::HandleScope scope(v8_isolate);
@@ -5108,6 +5109,7 @@ TEST(GetPrivateFields) {
       "var X = class {\n"
       "  #field_number = 1;\n"
       "  #field_function = function() {};\n"
+      "  accessor #autoAccessor;"
       "}\n"
       "var x = new X()");
   CompileRun(source);
@@ -5120,17 +5122,19 @@ TEST(GetPrivateFields) {
   int filter = static_cast<int>(v8::debug::PrivateMemberFilter::kPrivateFields);
   CHECK(v8::debug::GetPrivateMembers(context, object, filter, &names, &values));
 
-  CHECK_EQ(names.size(), 2);
-  for (int i = 0; i < 2; i++) {
+  CHECK_EQ(names.size(), 3);
+  for (int i = 0; i < 3; i++) {
     v8::Local<v8::Value> name = names[i];
     v8::Local<v8::Value> value = values[i];
     CHECK(name->IsString());
     std::string name_str = FromString(v8_isolate, name.As<v8::String>());
     if (name_str == "#field_number") {
       CHECK(value->Equals(context, v8_num(1)).FromJust());
-    } else {
-      CHECK_EQ(name_str, "#field_function");
+    } else if (name_str == "#field_function") {
       CHECK(value->IsFunction());
+    } else {
+      CHECK_EQ(name_str, "#autoAccessoraccessor storage");
+      CHECK(value->IsUndefined());
     }
   }
 
@@ -5203,6 +5207,7 @@ TEST(GetPrivateFields) {
 }
 
 TEST(GetPrivateMethodsAndAccessors) {
+  i::v8_flags.js_decorators = true;
   LocalContext env;
   v8::Isolate* v8_isolate = CcTest::isolate();
   v8::HandleScope scope(v8_isolate);
@@ -5215,6 +5220,7 @@ TEST(GetPrivateMethodsAndAccessors) {
       "  set #accessor(val) { }\n"
       "  get #readOnly() { }\n"
       "  set #writeOnly(val) { }\n"
+      "  accessor #autoAccessor\n"
       "}\n"
       "var x = new X()");
   CompileRun(source);
@@ -5245,8 +5251,8 @@ TEST(GetPrivateMethodsAndAccessors) {
   values.clear();
   CHECK(v8::debug::GetPrivateMembers(context, object, accessor_filter, &names,
                                      &values));
-  CHECK_EQ(names.size(), 3);
-  for (int i = 0; i < 3; i++) {
+  CHECK_EQ(names.size(), 4);
+  for (int i = 0; i < 4; i++) {
     v8::Local<v8::Value> name = names[i];
     v8::Local<v8::Value> value = values[i];
     CHECK(name->IsString());
@@ -5260,9 +5266,12 @@ TEST(GetPrivateMethodsAndAccessors) {
     } else if (name_str == "#readOnly") {
       CHECK(accessors->getter()->IsFunction());
       CHECK(accessors->setter()->IsNull());
-    } else {
-      CHECK_EQ(name_str, "#writeOnly");
+    } else if (name_str == "#writeOnly") {
       CHECK(accessors->getter()->IsNull());
+      CHECK(accessors->setter()->IsFunction());
+    } else {
+      CHECK_EQ(name_str, "#autoAccessor");
+      CHECK(accessors->getter()->IsFunction());
       CHECK(accessors->setter()->IsFunction());
     }
   }
@@ -5272,6 +5281,7 @@ TEST(GetPrivateMethodsAndAccessors) {
       "  #method() {}\n"
       "  get #accessor() {}\n"
       "  set #accessor(val) {};\n"
+      "  accessor #autoAccessor\n;"
       "}\n"
       "var X = class extends Y{\n"
       "  get #readOnly() {}\n"
@@ -5301,8 +5311,8 @@ TEST(GetPrivateMethodsAndAccessors) {
   values.clear();
   CHECK(v8::debug::GetPrivateMembers(context, object, accessor_filter, &names,
                                      &values));
-  CHECK_EQ(names.size(), 3);
-  for (int i = 0; i < 3; i++) {
+  CHECK_EQ(names.size(), 4);
+  for (int i = 0; i < 4; i++) {
     v8::Local<v8::Value> name = names[i];
     v8::Local<v8::Value> value = values[i];
     CHECK(name->IsString());
@@ -5316,9 +5326,12 @@ TEST(GetPrivateMethodsAndAccessors) {
     } else if (name_str == "#readOnly") {
       CHECK(accessors->getter()->IsFunction());
       CHECK(accessors->setter()->IsNull());
-    } else {
-      CHECK_EQ(name_str, "#writeOnly");
+    } else if (name_str == "#writeOnly") {
       CHECK(accessors->getter()->IsNull());
+      CHECK(accessors->setter()->IsFunction());
+    } else {
+      CHECK_EQ(name_str, "#autoAccessor");
+      CHECK(accessors->getter()->IsFunction());
       CHECK(accessors->setter()->IsFunction());
     }
   }
@@ -5333,6 +5346,7 @@ TEST(GetPrivateMethodsAndAccessors) {
       "  #method() {}\n"
       "  get #accessor() {}\n"
       "  set #accessor(val) {};\n"
+      "  accessor #autoAccessor\n"
       "}\n"
       "var x = new X()");
   CompileRun(source);
@@ -5358,22 +5372,27 @@ TEST(GetPrivateMethodsAndAccessors) {
   values.clear();
   CHECK(v8::debug::GetPrivateMembers(context, object, accessor_filter, &names,
                                      &values));
-  CHECK_EQ(names.size(), 1);
+  CHECK_EQ(names.size(), 2);
   {
-    v8::Local<v8::Value> name = names[0];
-    v8::Local<v8::Value> value = values[0];
-    CHECK(name->IsString());
-    CHECK(
-        v8_str("#accessor")->Equals(context, name.As<v8::String>()).FromJust());
-    CHECK(v8::debug::AccessorPair::IsAccessorPair(value));
-    v8::Local<v8::debug::AccessorPair> accessors =
-        value.As<v8::debug::AccessorPair>();
-    CHECK(accessors->getter()->IsFunction());
-    CHECK(accessors->setter()->IsFunction());
+    const char* accessor_names[2] = {"#accessor", "#autoAccessor"};
+    for (int i = 0; i < 2; i++) {
+      v8::Local<v8::Value> name = names[i];
+      v8::Local<v8::Value> value = values[i];
+      CHECK(name->IsString());
+      CHECK(v8_str(accessor_names[i])
+                ->Equals(context, name.As<v8::String>())
+                .FromJust());
+      CHECK(v8::debug::AccessorPair::IsAccessorPair(value));
+      v8::Local<v8::debug::AccessorPair> accessors =
+          value.As<v8::debug::AccessorPair>();
+      CHECK(accessors->getter()->IsFunction());
+      CHECK(accessors->setter()->IsFunction());
+    }
   }
 }
 
 TEST(GetPrivateStaticMethodsAndAccessors) {
+  i::v8_flags.js_decorators = true;
   LocalContext env;
   v8::Isolate* v8_isolate = CcTest::isolate();
   v8::HandleScope scope(v8_isolate);
@@ -5386,6 +5405,7 @@ TEST(GetPrivateStaticMethodsAndAccessors) {
       "  static set #staticAccessor(val) { }\n"
       "  static get #staticReadOnly() { }\n"
       "  static set #staticWriteOnly(val) { }\n"
+      "  static accessor #staticAutoAccessor;\n"
       "}\n");
   CompileRun(source);
   v8::Local<v8::Object> object = v8::Local<v8::Object>::Cast(
@@ -5417,8 +5437,8 @@ TEST(GetPrivateStaticMethodsAndAccessors) {
   values.clear();
   CHECK(v8::debug::GetPrivateMembers(context, object, accessor_filter, &names,
                                      &values));
-  CHECK_EQ(names.size(), 3);
-  for (int i = 0; i < 3; i++) {
+  CHECK_EQ(names.size(), 4);
+  for (int i = 0; i < 4; i++) {
     v8::Local<v8::Value> name = names[i];
     v8::Local<v8::Value> value = values[i];
     CHECK(name->IsString());
@@ -5432,15 +5452,19 @@ TEST(GetPrivateStaticMethodsAndAccessors) {
     } else if (name_str == "#staticReadOnly") {
       CHECK(accessors->getter()->IsFunction());
       CHECK(accessors->setter()->IsNull());
-    } else {
-      CHECK_EQ(name_str, "#staticWriteOnly");
+    } else if (name_str == "#staticWriteOnly") {
       CHECK(accessors->getter()->IsNull());
+      CHECK(accessors->setter()->IsFunction());
+    } else {
+      CHECK_EQ(name_str, "#staticAutoAccessor");
+      CHECK(accessors->getter()->IsFunction());
       CHECK(accessors->setter()->IsFunction());
     }
   }
 }
 
 TEST(GetPrivateStaticAndInstanceMethodsAndAccessors) {
+  i::v8_flags.js_decorators = true;
   LocalContext env;
   v8::Isolate* v8_isolate = CcTest::isolate();
   v8::HandleScope scope(v8_isolate);
@@ -5453,11 +5477,13 @@ TEST(GetPrivateStaticAndInstanceMethodsAndAccessors) {
       "  static set #staticAccessor(val) { }\n"
       "  static get #staticReadOnly() { }\n"
       "  static set #staticWriteOnly(val) { }\n"
+      "  static accessor #staticAutoAccessor\n"
       "  #method() { }\n"
       "  get #accessor() { }\n"
       "  set #accessor(val) { }\n"
       "  get #readOnly() { }\n"
       "  set #writeOnly(val) { }\n"
+      "  accessor #autoAccessor\n"
       "}\n"
       "var x = new X()\n");
   CompileRun(source);
@@ -5489,7 +5515,7 @@ TEST(GetPrivateStaticAndInstanceMethodsAndAccessors) {
   values.clear();
   CHECK(v8::debug::GetPrivateMembers(context, object, accessor_filter, &names,
                                      &values));
-  CHECK_EQ(names.size(), 3);
+  CHECK_EQ(names.size(), 4);
   for (int i = 0; i < 3; i++) {
     v8::Local<v8::Value> name = names[i];
     v8::Local<v8::Value> value = values[i];
@@ -5504,9 +5530,12 @@ TEST(GetPrivateStaticAndInstanceMethodsAndAccessors) {
     } else if (name_str == "#staticReadOnly") {
       CHECK(accessors->getter()->IsFunction());
       CHECK(accessors->setter()->IsNull());
-    } else {
-      CHECK_EQ(name_str, "#staticWriteOnly");
+    } else if (name_str == "#staticWriteOnly") {
       CHECK(accessors->getter()->IsNull());
+      CHECK(accessors->setter()->IsFunction());
+    } else {
+      CHECK_EQ(name_str, "#staticAutoAccessor");
+      CHECK(accessors->getter()->IsFunction());
       CHECK(accessors->setter()->IsFunction());
     }
   }
@@ -5532,8 +5561,8 @@ TEST(GetPrivateStaticAndInstanceMethodsAndAccessors) {
   values.clear();
   CHECK(v8::debug::GetPrivateMembers(context, object, accessor_filter, &names,
                                      &values));
-  CHECK_EQ(names.size(), 3);
-  for (int i = 0; i < 3; i++) {
+  CHECK_EQ(names.size(), 4);
+  for (int i = 0; i < 4; i++) {
     v8::Local<v8::Value> name = names[i];
     v8::Local<v8::Value> value = values[i];
     CHECK(name->IsString());
@@ -5547,9 +5576,12 @@ TEST(GetPrivateStaticAndInstanceMethodsAndAccessors) {
     } else if (name_str == "#readOnly") {
       CHECK(accessors->getter()->IsFunction());
       CHECK(accessors->setter()->IsNull());
-    } else {
-      CHECK_EQ(name_str, "#writeOnly");
+    } else if (name_str == "#writeOnly") {
       CHECK(accessors->getter()->IsNull());
+      CHECK(accessors->setter()->IsFunction());
+    } else {
+      CHECK_EQ(name_str, "#autoAccessor");
+      CHECK(accessors->getter()->IsFunction());
       CHECK(accessors->setter()->IsFunction());
     }
   }

@@ -3078,6 +3078,22 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
         private_accessors.LookupOrInsert(key)->setter = property;
         break;
       }
+      case ClassLiteral::Property::ACCESSOR: {
+        Literal* key = property->key()->AsLiteral();
+        RegisterAllocationScope private_name_register_scope(this);
+        Register private_name = register_allocator()->NewRegister();
+        VisitForRegisterValue(property->key(), private_name);
+        builder()
+            ->LoadLiteral(property->key()->AsLiteral()->AsRawPropertyName())
+            .StoreAccumulatorInRegister(private_name)
+            .CallRuntime(Runtime::kCreateAutoAccessorPrivateNameSymbol,
+                         private_name);
+        BuildVariableAssignment(property->auto_accessor_backing_storage_var(),
+                                Token::kInit, HoleCheckMode::kElided);
+        private_accessors.LookupOrInsert(key)->getter = property;
+        private_accessors.LookupOrInsert(key)->setter = property;
+        break;
+      }
       default:
         UNREACHABLE();
     }
@@ -3126,6 +3142,10 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
               .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &done)
               .CallRuntime(Runtime::kThrowStaticPrototypeError)
               .Bind(&done);
+        }
+
+        if (property->kind() == ClassLiteral::Property::ACCESSOR) {
+          UNIMPLEMENTED();
         }
 
         if (property->kind() == ClassLiteral::Property::FIELD) {
@@ -3188,13 +3208,24 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
     RegisterList accessors_reg = register_allocator()->NewRegisterList(2);
     ClassLiteral::Property* getter = accessors.second->getter;
     ClassLiteral::Property* setter = accessors.second->setter;
-    VisitLiteralAccessor(getter, accessors_reg[0]);
-    VisitLiteralAccessor(setter, accessors_reg[1]);
-    builder()->CallRuntime(Runtime::kCreatePrivateAccessors, accessors_reg);
-    Variable* var = getter != nullptr ? getter->private_name_var()
-                                      : setter->private_name_var();
-    DCHECK_NOT_NULL(var);
-    BuildVariableAssignment(var, Token::kInit, HoleCheckMode::kElided);
+    if (getter && getter->kind() == ClassLiteral::Property::ACCESSOR) {
+      DCHECK_EQ(setter, getter);
+      Register private_name = register_allocator()->NewRegister();
+      BuildVariableLoad(getter->auto_accessor_backing_storage_var(),
+                        HoleCheckMode::kElided);
+      builder()->StoreAccumulatorInRegister(private_name);
+      builder()->CallRuntime(Runtime::kMakeAutoAccessors, private_name);
+      Variable* var = getter->private_name_var();
+      BuildVariableAssignment(var, Token::kInit, HoleCheckMode::kElided);
+    } else {
+      VisitLiteralAccessor(getter, accessors_reg[0]);
+      VisitLiteralAccessor(setter, accessors_reg[1]);
+      builder()->CallRuntime(Runtime::kCreatePrivateAccessors, accessors_reg);
+      Variable* var = getter != nullptr ? getter->private_name_var()
+                                        : setter->private_name_var();
+      DCHECK_NOT_NULL(var);
+      BuildVariableAssignment(var, Token::kInit, HoleCheckMode::kElided);
+    }
   }
 
   if (expr->instance_members_initializer_function() != nullptr) {
@@ -3270,16 +3301,23 @@ void BytecodeGenerator::BuildClassProperty(ClassLiteral::Property* property) {
 
   // Private methods are not initialized in BuildClassProperty.
   DCHECK_IMPLIES(property->is_private(),
-                 property->kind() == ClassLiteral::Property::FIELD);
+                 property->kind() == ClassLiteral::Property::FIELD ||
+                     property->kind() == ClassLiteral::Property::ACCESSOR);
   builder()->SetExpressionPosition(property->key());
 
-  bool is_literal_store = property->key()->IsPropertyName() &&
-                          !property->is_computed_name() &&
-                          !property->is_private();
+  bool is_literal_store =
+      property->key()->IsPropertyName() && !property->is_computed_name() &&
+      !property->is_private() &&
+      (property->kind() != ClassLiteral::Property::ACCESSOR);
 
   if (!is_literal_store) {
     key = register_allocator()->NewRegister();
-    if (property->is_computed_name()) {
+    if (property->kind() == ClassLiteral::Property::ACCESSOR) {
+      Variable* var = property->auto_accessor_backing_storage_var();
+      DCHECK_NOT_NULL(var);
+      BuildVariableLoad(var, HoleCheckMode::kElided);
+      builder()->StoreAccumulatorInRegister(key);
+    } else if (property->is_computed_name()) {
       DCHECK_EQ(property->kind(), ClassLiteral::Property::FIELD);
       DCHECK(!property->is_private());
       Variable* var = property->computed_name_var();

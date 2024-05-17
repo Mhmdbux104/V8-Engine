@@ -616,6 +616,7 @@ class ParserBase {
     DeclarationScope* static_elements_scope = nullptr;
     DeclarationScope* instance_members_scope = nullptr;
     int computed_field_count = 0;
+    int autoaccessor_count = 0;
     Variable* home_object_variable = nullptr;
     Variable* static_home_object_variable = nullptr;
   };
@@ -633,7 +634,8 @@ class ParserBase {
           is_computed_name(false),
           is_private(false),
           is_static(false),
-          is_rest(false) {}
+          is_rest(false),
+          has_auto_accessors(false) {}
 
     bool ParsePropertyKindFromToken(Token::Value token) {
       // This returns true, setting the property kind, iff the given token is
@@ -675,6 +677,7 @@ class ParserBase {
     bool is_private;
     bool is_static;
     bool is_rest;
+    bool has_auto_accessors;
   };
 
   void DeclareLabel(ZonePtrList<const AstRawString>** labels,
@@ -746,12 +749,20 @@ class ParserBase {
         return VariableMode::kPrivateGetterOnly;
       case ClassLiteralProperty::Kind::SETTER:
         return VariableMode::kPrivateSetterOnly;
+      case ClassLiteralProperty::Kind::ACCESSOR:
+        return VariableMode::kPrivateGetterAndSetter;
     }
   }
 
   const AstRawString* ClassFieldVariableName(AstValueFactory* ast_value_factory,
                                              int index) {
     std::string name = ".class-field-" + std::to_string(index);
+    return ast_value_factory->GetOneByteString(name.c_str());
+  }
+
+  const AstRawString* AutoAccessorVariableName(
+      AstValueFactory* ast_value_factory, int index) {
+    std::string name = ".auto-accessor-" + std::to_string(index);
     return ast_value_factory->GetOneByteString(name.c_str());
   }
 
@@ -1235,6 +1246,13 @@ class ParserBase {
 
   ExpressionT ParseProperty(ParsePropertyInfo* prop_info);
   ExpressionT ParseObjectLiteral();
+  bool ThrowIfCannotHaveAutoAccessor(ParsePropertyKind kind,
+                                     ExpressionT name_expression,
+                                     int name_token_position);
+  bool ParseTokenAsClassFieldorMethod(ParsePropertyInfo* prop_info,
+                                      ExpressionT* name_expression);
+  bool ParseAccessorTokenAsClassFieldOrMethod(ParsePropertyInfo* prop_info,
+                                              ExpressionT* name_expression);
   ClassLiteralPropertyT ParseClassPropertyDefinition(
       ClassInfo* class_info, ParsePropertyInfo* prop_info, bool has_extends);
   void CheckClassFieldName(IdentifierT name, bool is_static);
@@ -2453,6 +2471,54 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseProperty(
 }
 
 template <typename Impl>
+bool ParserBase<Impl>::ThrowIfCannotHaveAutoAccessor(
+    ParsePropertyKind kind, ExpressionT name_expression,
+    int name_token_position) {
+  if (kind != ParsePropertyKind::kMethod &&
+      kind != ParsePropertyKind::kAccessorGetter &&
+      kind != ParsePropertyKind::kAccessorSetter) {
+    return false;
+  }
+  impl()->ReportUnexpectedTokenAt(
+      Scanner::Location(name_token_position, name_expression->position()),
+      Token::kAccessor);
+  return true;
+}
+
+template <typename Impl>
+bool ParserBase<Impl>::ParseTokenAsClassFieldorMethod(
+    ParsePropertyInfo* prop_info, ExpressionT* name_expression) {
+  if (peek() == Token::kLeftParen) {
+    prop_info->kind = ParsePropertyKind::kMethod;
+    prop_info->name = impl()->GetIdentifier();
+    *name_expression = factory()->NewStringLiteral(prop_info->name, position());
+    return true;
+  }
+  if (peek() == Token::kAssign || peek() == Token::kSemicolon ||
+      peek() == Token::kRightBrace) {
+    prop_info->name = impl()->GetIdentifier();
+    *name_expression = factory()->NewStringLiteral(prop_info->name, position());
+    return true;
+  }
+  return false;
+}
+
+template <typename Impl>
+bool ParserBase<Impl>::ParseAccessorTokenAsClassFieldOrMethod(
+    ParsePropertyInfo* prop_info, ExpressionT* name_expression) {
+  if (ParseTokenAsClassFieldorMethod(prop_info, name_expression)) {
+    return true;
+  }
+  if (scanner()->HasLineTerminatorBeforeNext()) {
+    prop_info->kind = ParsePropertyKind::kClassField;
+    prop_info->name = impl()->GetIdentifier();
+    *name_expression = factory()->NewStringLiteral(prop_info->name, position());
+    return true;
+  }
+  return false;
+}
+
+template <typename Impl>
 typename ParserBase<Impl>::ClassLiteralPropertyT
 ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
                                                ParsePropertyInfo* prop_info,
@@ -2467,21 +2533,34 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
   if (name_token == Token::kStatic) {
     Consume(Token::kStatic);
     name_token_position = scanner()->peek_location().beg_pos;
-    if (peek() == Token::kLeftParen) {
-      prop_info->kind = ParsePropertyKind::kMethod;
-      // TODO(bakkot) specialize on 'static'
-      prop_info->name = impl()->GetIdentifier();
-      name_expression =
-          factory()->NewStringLiteral(prop_info->name, position());
-    } else if (peek() == Token::kAssign || peek() == Token::kSemicolon ||
-               peek() == Token::kRightBrace) {
-      // TODO(bakkot) specialize on 'static'
-      prop_info->name = impl()->GetIdentifier();
-      name_expression =
-          factory()->NewStringLiteral(prop_info->name, position());
-    } else {
+    if (!ParseTokenAsClassFieldorMethod(prop_info, &name_expression)) {
       prop_info->is_static = true;
+      if (v8_flags.js_decorators && peek() == Token::kAccessor) {
+        Consume(Token::kAccessor);
+        name_token_position = scanner()->peek_location().beg_pos;
+        if (!ParseAccessorTokenAsClassFieldOrMethod(prop_info,
+                                                    &name_expression)) {
+          prop_info->has_auto_accessors = true;
+          name_expression = ParseProperty(prop_info);
+          if (ThrowIfCannotHaveAutoAccessor(prop_info->kind, name_expression,
+                                            name_token_position)) {
+            return impl()->NullLiteralProperty();
+          }
+        }
+      } else {
+        name_expression = ParseProperty(prop_info);
+      }
+    }
+  } else if (v8_flags.js_decorators && name_token == Token::kAccessor) {
+    Consume(Token::kAccessor);
+    name_token_position = scanner()->peek_location().beg_pos;
+    if (!ParseAccessorTokenAsClassFieldOrMethod(prop_info, &name_expression)) {
+      prop_info->has_auto_accessors = true;
       name_expression = ParseProperty(prop_info);
+      if (ThrowIfCannotHaveAutoAccessor(prop_info->kind, name_expression,
+                                        name_token_position)) {
+        return impl()->NullLiteralProperty();
+      }
     }
   } else {
     name_expression = ParseProperty(prop_info);
@@ -2510,9 +2589,12 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
       ExpressionT initializer = ParseMemberInitializer(
           class_info, property_beg_pos, prop_info->is_static);
       ExpectSemicolon();
+      ClassLiteralProperty::Kind class_property_kind =
+          prop_info->has_auto_accessors ? ClassLiteralProperty::ACCESSOR
+                                        : ClassLiteralProperty::FIELD;
 
       ClassLiteralPropertyT result = factory()->NewClassLiteralProperty(
-          name_expression, initializer, ClassLiteralProperty::FIELD,
+          name_expression, initializer, class_property_kind,
           prop_info->is_static, prop_info->is_computed_name,
           prop_info->is_private);
       impl()->SetFunctionNameFromPropertyName(result, prop_info->name);
@@ -5009,8 +5091,18 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteralBody(
 
     if (has_error()) return impl()->FailureExpression();
 
-    ClassLiteralProperty::Kind property_kind =
-        ClassPropertyKindFor(prop_info.kind);
+    ClassLiteralProperty::Kind property_kind;
+    if (prop_info.has_auto_accessors) {
+      if (!prop_info.is_private) {
+        UNIMPLEMENTED();
+      }
+      property_kind = ClassLiteralProperty::ACCESSOR;
+      impl()->DeclareAccessorBackingStorageVariable(
+          class_scope, property, prop_info.is_static, prop_info.is_private,
+          &class_info, prop_info.name);
+    } else {
+      property_kind = ClassPropertyKindFor(prop_info.kind);
+    }
     if (!class_info.has_static_computed_names && prop_info.is_static &&
         prop_info.is_computed_name) {
       class_info.has_static_computed_names = true;

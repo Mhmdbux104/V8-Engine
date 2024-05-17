@@ -35,7 +35,10 @@ Tagged<Object> AccessorPair::get(AccessorComponent component) {
 void AccessorPair::set(AccessorComponent component, Tagged<Object> value) {
   if (component == ACCESSOR_GETTER) {
     set_getter(value);
+  } else if (component == ACCESSOR_SETTER) {
+    set_setter(value);
   } else {
+    set_getter(value);
     set_setter(value);
   }
 }
