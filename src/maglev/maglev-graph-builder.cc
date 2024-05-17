@@ -10487,6 +10487,14 @@ void MaglevGraphBuilder::VisitJumpIfUndefinedOrNullConstant() {
 }
 void MaglevGraphBuilder::VisitJumpIfTrueConstant() { VisitJumpIfTrue(); }
 void MaglevGraphBuilder::VisitJumpIfFalseConstant() { VisitJumpIfFalse(); }
+
+// FIXME: use feedback in VisitJumpIfFalse & co.
+void MaglevGraphBuilder::VisitJumpIfFalseAndUpdateFeedback() {
+  FeedbackSlot branch_slot = GetSlotOperand(1);
+  compiler::FeedbackSource feedback_source{feedback(), branch_slot};
+  BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfFalse, branch_slot);
+}
+
 void MaglevGraphBuilder::VisitJumpIfJSReceiverConstant() {
   VisitJumpIfJSReceiver();
 }
@@ -10624,7 +10632,7 @@ void MaglevGraphBuilder::MarkBranchDeadAndJumpIfNeeded(bool is_jump_taken) {
 
 void MaglevGraphBuilder::BuildBranchIfRootConstant(
     ValueNode* node, JumpType jump_type, RootIndex root_index,
-    BranchSpecializationMode mode) {
+    BranchSpecializationMode mode, FeedbackSlot branch_slot) {
   ValueNode* original_node = node;
   JumpType original_jump_type = jump_type;
 
@@ -10647,6 +10655,13 @@ void MaglevGraphBuilder::BuildBranchIfRootConstant(
     return;
   }
 
+  BranchHint branch_hint = BranchHint::kNone;
+  if (!branch_slot.IsInvalid()) {
+    compiler::FeedbackSource feedback_source{feedback(), branch_slot};
+    branch_hint = broker()->GetFeedbackForBranch(feedback_source);
+  }
+
+  // FIXME: make sure we get the branch right if there's a not.
   while (LogicalNot* logical_not = node->TryCast<LogicalNot>()) {
     // Bypassing logical not(s) on the input and swapping true/false
     // destinations.
@@ -10663,7 +10678,19 @@ void MaglevGraphBuilder::BuildBranchIfRootConstant(
   }
 
   BasicBlock* block;
-  if (root_index == RootIndex::kTrueValue ||
+  if (branch_hint == BranchHint::kTrue) {
+    // FIXME: don't materialize the branch condition
+    // The jump was always taken. Generate a check the condition is
+    // true this time too, and an unconditional jump. The fallthrough
+    // block will be dead.
+    if (jump_type == kJumpIfTrue) {
+      RETURN_VOID_IF_ABORT(BuildCheckValue(node, broker()->true_value()));
+      block = FinishBlock<Jump>({}, true_target);
+    } else {
+      RETURN_VOID_IF_ABORT(BuildCheckValue(node, broker()->false_value()));
+      block = FinishBlock<Jump>({}, false_target);
+    }
+  } else if (root_index == RootIndex::kTrueValue ||
       root_index == RootIndex::kFalseValue) {
     if (root_index == RootIndex::kFalseValue) {
       std::swap(true_target, false_target);
@@ -10766,10 +10793,11 @@ void MaglevGraphBuilder::BuildBranchIfRootConstant(
 
   StartFallthroughBlock(fallthrough_offset, block);
 }
-void MaglevGraphBuilder::BuildBranchIfTrue(ValueNode* node,
-                                           JumpType jump_type) {
+void MaglevGraphBuilder::BuildBranchIfTrue(ValueNode* node, JumpType jump_type,
+                                           FeedbackSlot branch_slot) {
   BuildBranchIfRootConstant(node, jump_type, RootIndex::kTrueValue,
-                            BranchSpecializationMode::kAlwaysBoolean);
+                            BranchSpecializationMode::kAlwaysBoolean,
+                            branch_slot);
 }
 void MaglevGraphBuilder::BuildBranchIfNull(ValueNode* node,
                                            JumpType jump_type) {
@@ -10910,6 +10938,11 @@ void MaglevGraphBuilder::VisitJumpIfToBooleanTrue() {
 void MaglevGraphBuilder::VisitJumpIfToBooleanFalse() {
   BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfFalse);
 }
+
+void MaglevGraphBuilder::VisitJumpIfToBooleanFalseAndUpdateFeedback() {
+  BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfFalse);
+}
+
 void MaglevGraphBuilder::VisitJumpIfTrue() {
   BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfTrue);
 }
