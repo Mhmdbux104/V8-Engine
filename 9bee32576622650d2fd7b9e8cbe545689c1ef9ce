@@ -16,6 +16,24 @@
       "message": "lgtm. So it looks like the tests don\u0027t distinguish async waiters but tests for the number of total waiters.",
       "revId": "9bee32576622650d2fd7b9e8cbe545689c1ef9ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58d62d44_7070e310",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-05-17T22:18:42Z",
+      "side": 1,
+      "message": "There\u0027s also Runtime_AtomicsSychronizationNumAsyncWaitersInIsolateForTesting, which is using",
+      "parentUuid": "621c1eb1_9e9139db",
+      "revId": "9bee32576622650d2fd7b9e8cbe545689c1ef9ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
