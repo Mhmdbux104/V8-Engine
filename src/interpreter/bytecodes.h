@@ -388,9 +388,19 @@ namespace interpreter {
     OperandType::kUImm)                                                        \
   V(JumpIfToBooleanFalse, ImplicitRegisterUse::kReadAccumulator,               \
     OperandType::kUImm)                                                        \
+  V(JumpIfToBooleanTrueAndUpdateFeedback,                                      \
+    ImplicitRegisterUse::kReadAccumulator, OperandType::kUImm,                 \
+    OperandType::kIdx)                                                         \
+  V(JumpIfToBooleanFalseAndUpdateFeedback,                                     \
+    ImplicitRegisterUse::kReadAccumulator, OperandType::kUImm,                 \
+    OperandType::kIdx)                                                         \
   /* - [End ToBoolean jumps] */                                                \
   V(JumpIfTrue, ImplicitRegisterUse::kReadAccumulator, OperandType::kUImm)     \
   V(JumpIfFalse, ImplicitRegisterUse::kReadAccumulator, OperandType::kUImm)    \
+  V(JumpIfTrueAndUpdateFeedback, ImplicitRegisterUse::kReadAccumulator,        \
+    OperandType::kUImm, OperandType::kIdx)                                     \
+  V(JumpIfFalseAndUpdateFeedback, ImplicitRegisterUse::kReadAccumulator,       \
+    OperandType::kUImm, OperandType::kIdx)                                     \
   V(JumpIfNull, ImplicitRegisterUse::kReadAccumulator, OperandType::kUImm)     \
   V(JumpIfNotNull, ImplicitRegisterUse::kReadAccumulator, OperandType::kUImm)  \
   V(JumpIfUndefined, ImplicitRegisterUse::kReadAccumulator,                    \
@@ -490,7 +500,9 @@ namespace interpreter {
 
 #define JUMP_TOBOOLEAN_CONDITIONAL_IMMEDIATE_BYTECODE_LIST(V) \
   V(JumpIfToBooleanTrue)                                      \
-  V(JumpIfToBooleanFalse)
+  V(JumpIfToBooleanFalse)                                     \
+  V(JumpIfToBooleanTrueAndUpdateFeedback)                     \
+  V(JumpIfToBooleanFalseAndUpdateFeedback)
 
 #define JUMP_TOBOOLEAN_CONDITIONAL_CONSTANT_BYTECODE_LIST(V) \
   V(JumpIfToBooleanTrueConstant)                             \
@@ -500,6 +512,8 @@ namespace interpreter {
   JUMP_TOBOOLEAN_CONDITIONAL_IMMEDIATE_BYTECODE_LIST(V) \
   V(JumpIfTrue)                                         \
   V(JumpIfFalse)                                        \
+  V(JumpIfTrueAndUpdateFeedback)                        \
+  V(JumpIfFalseAndUpdateFeedback)                       \
   V(JumpIfNull)                                         \
   V(JumpIfNotNull)                                      \
   V(JumpIfUndefined)                                    \
@@ -767,7 +781,7 @@ class V8_EXPORT_PRIVATE Bytecodes final : public AllStatic {
   // accumulator to a boolean.
   static constexpr bool IsJumpIfToBoolean(Bytecode bytecode) {
     return bytecode >= Bytecode::kJumpIfToBooleanTrueConstant &&
-           bytecode <= Bytecode::kJumpIfToBooleanFalse;
+           bytecode <= Bytecode::kJumpIfToBooleanFalseAndUpdateFeedback;
   }
 
   // Returns true if the bytecode is a jump or conditional jump taking
