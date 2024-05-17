@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a0942e_c3a4f27b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-17T15:49:22Z",
+      "side": 1,
+      "message": "Deopts: How hard can it be? How many more issues will I introduce / reintroduce / find / ...?\nThis is probably going to be a very long journey...",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "cbb670b2eab8187b8d6d25cf6fa164fe7255367c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "888c5f32_126a2690",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-17T15:49:22Z",
+      "side": 1,
+      "message": "PTAL 😊",
+      "revId": "cbb670b2eab8187b8d6d25cf6fa164fe7255367c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
