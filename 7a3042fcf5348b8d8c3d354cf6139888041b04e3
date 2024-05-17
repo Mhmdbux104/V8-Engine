@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "520b0339_169236df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-17T09:03:04Z",
+      "side": 1,
+      "message": "LGTM modulo the CQ failures 😊",
+      "revId": "7a3042fcf5348b8d8c3d354cf6139888041b04e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c97f55c_be07df03",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 2194,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-17T09:03:04Z",
+      "side": 1,
+      "message": "Looking at the bot it seems like it doesn\u0027t deopt?",
+      "range": {
+        "startLine": 2194,
+        "startChar": 2,
+        "endLine": 2194,
+        "endChar": 19
+      },
+      "revId": "7a3042fcf5348b8d8c3d354cf6139888041b04e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
