@@ -1,0 +1,33 @@
+// Copyright 2024 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Flags: --maglev-reorder-branches --allow-natives-syntax
+
+function block2() {}
+
+function foo(a) {
+  let b = 1;
+  if (a == 1000) { // Never taken.
+    // Maglev can generate code for this branch even if it was never taken.
+    b = 2;
+  }
+  block2();
+  return b;
+}
+%PrepareFunctionForOptimization(foo);
+
+for (let i = 0; i < 100; ++i) {
+  foo(i);
+}
+
+%OptimizeMaglevOnNextCall(foo);
+assertEquals(1, foo(1));
+
+assertTrue(isMaglevved(foo));
+
+assertEquals(1, foo(2));
+assertTrue(isMaglevved(foo));
+
+assertEquals(2, foo(1000));
+assertFalse(isMaglevved(foo));

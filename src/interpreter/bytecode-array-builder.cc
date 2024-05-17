@@ -1213,26 +1213,47 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::Jump(BytecodeLabel* label) {
   return *this;
 }
 
-BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfTrue(ToBooleanMode mode,
-                                                       BytecodeLabel* label) {
+BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfTrue(
+    ToBooleanMode mode, BytecodeLabel* label, FeedbackSlot branch_slot) {
   DCHECK(!label->is_bound());
-  if (mode == ToBooleanMode::kAlreadyBoolean) {
-    OutputJumpIfTrue(label, 0);
+  if (!branch_slot.IsInvalid()) {
+    if (mode == ToBooleanMode::kAlreadyBoolean) {
+      OutputJumpIfTrueAndUpdateFeedback(label, 0, branch_slot.ToInt());
+    } else {
+      DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
+      // FIXME: add test
+      OutputJumpIfToBooleanTrueAndUpdateFeedback(label, 0, branch_slot.ToInt());
+    }
   } else {
-    DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
-    OutputJumpIfToBooleanTrue(label, 0);
+    if (mode == ToBooleanMode::kAlreadyBoolean) {
+      OutputJumpIfTrue(label, 0);
+    } else {
+      DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
+      OutputJumpIfToBooleanTrue(label, 0);
+    }
   }
   return *this;
 }
 
-BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfFalse(ToBooleanMode mode,
-                                                        BytecodeLabel* label) {
+BytecodeArrayBuilder& BytecodeArrayBuilder::JumpIfFalse(
+    ToBooleanMode mode, BytecodeLabel* label, FeedbackSlot branch_slot) {
   DCHECK(!label->is_bound());
-  if (mode == ToBooleanMode::kAlreadyBoolean) {
-    OutputJumpIfFalse(label, 0);
+  if (!branch_slot.IsInvalid()) {
+    if (mode == ToBooleanMode::kAlreadyBoolean) {
+      OutputJumpIfFalseAndUpdateFeedback(label, 0, branch_slot.ToInt());
+    } else {
+      DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
+      // FIXME: add test
+      OutputJumpIfToBooleanFalseAndUpdateFeedback(label, 0,
+                                                  branch_slot.ToInt());
+    }
   } else {
-    DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
-    OutputJumpIfToBooleanFalse(label, 0);
+    if (mode == ToBooleanMode::kAlreadyBoolean) {
+      OutputJumpIfFalse(label, 0);
+    } else {
+      DCHECK_EQ(mode, ToBooleanMode::kConvertToBoolean);
+      OutputJumpIfToBooleanFalse(label, 0);
+    }
   }
   return *this;
 }

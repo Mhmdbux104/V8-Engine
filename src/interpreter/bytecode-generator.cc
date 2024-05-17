@@ -722,12 +722,14 @@ class V8_NODISCARD BytecodeGenerator::TestResultScope final
     : public ExpressionResultScope {
  public:
   TestResultScope(BytecodeGenerator* generator, BytecodeLabels* then_labels,
-                  BytecodeLabels* else_labels, TestFallthrough fallthrough)
+                  BytecodeLabels* else_labels, TestFallthrough fallthrough,
+                  FeedbackSlot branch_slot = FeedbackSlot::Invalid())
       : ExpressionResultScope(generator, Expression::kTest),
         result_consumed_by_test_(false),
         fallthrough_(fallthrough),
         then_labels_(then_labels),
-        else_labels_(else_labels) {}
+        else_labels_(else_labels),
+        branch_slot_(branch_slot) {}
 
   TestResultScope(const TestResultScope&) = delete;
   TestResultScope& operator=(const TestResultScope&) = delete;
@@ -772,11 +774,14 @@ class V8_NODISCARD BytecodeGenerator::TestResultScope final
     fallthrough_ = fallthrough;
   }
 
+  FeedbackSlot branch_slot() const { return branch_slot_; }
+
  private:
   bool result_consumed_by_test_;
   TestFallthrough fallthrough_;
   BytecodeLabels* then_labels_;
   BytecodeLabels* else_labels_;
+  FeedbackSlot branch_slot_;
 };
 
 // Used to build a list of toplevel declaration data.
@@ -2060,8 +2065,13 @@ void BytecodeGenerator::VisitIfStatement(IfStatement* stmt) {
     // TODO(oth): If then statement is BreakStatement or
     // ContinueStatement we can reduce number of generated
     // jump/jump_ifs here. See BasicLoops test.
+    FeedbackSlot branch_slot = FeedbackSlot::Invalid();
+    if (v8_flags.maglev_reorder_branches) {
+      branch_slot = feedback_spec()->AddBranchSlot();
+    }
     VisitForTest(stmt->condition(), conditional_builder.then_labels(),
-                 conditional_builder.else_labels(), TestFallthrough::kThen);
+                 conditional_builder.else_labels(), TestFallthrough::kThen,
+                 branch_slot);
 
     HoleCheckElisionMergeScope merge_elider(this);
     {
@@ -7496,6 +7506,7 @@ void BytecodeGenerator::VisitNaryLogicalTest(
 bool BytecodeGenerator::VisitLogicalOrSubExpression(Expression* expr,
                                                     BytecodeLabels* end_labels,
                                                     int coverage_slot) {
+  // FIXME
   if (expr->ToBooleanIsTrue()) {
     VisitForAccumulatorValue(expr);
     end_labels->Bind(builder());
@@ -7514,6 +7525,7 @@ bool BytecodeGenerator::VisitLogicalOrSubExpression(Expression* expr,
 bool BytecodeGenerator::VisitLogicalAndSubExpression(Expression* expr,
                                                      BytecodeLabels* end_labels,
                                                      int coverage_slot) {
+  // FIXME
   if (expr->ToBooleanIsFalse()) {
     VisitForAccumulatorValue(expr);
     end_labels->Bind(builder());
@@ -8027,16 +8039,17 @@ void BytecodeGenerator::VisitAndPushIntoRegisterList(Expression* expr,
 void BytecodeGenerator::BuildTest(ToBooleanMode mode,
                                   BytecodeLabels* then_labels,
                                   BytecodeLabels* else_labels,
-                                  TestFallthrough fallthrough) {
+                                  TestFallthrough fallthrough,
+                                  FeedbackSlot branch_slot) {
   switch (fallthrough) {
     case TestFallthrough::kThen:
-      builder()->JumpIfFalse(mode, else_labels->New());
+      builder()->JumpIfFalse(mode, else_labels->New(), branch_slot);
       break;
     case TestFallthrough::kElse:
-      builder()->JumpIfTrue(mode, then_labels->New());
+      builder()->JumpIfTrue(mode, then_labels->New(), branch_slot);
       break;
     case TestFallthrough::kNone:
-      builder()->JumpIfTrue(mode, then_labels->New());
+      builder()->JumpIfTrue(mode, then_labels->New(), branch_slot);
       builder()->Jump(else_labels->New());
       break;
   }
@@ -8047,14 +8060,16 @@ void BytecodeGenerator::BuildTest(ToBooleanMode mode,
 void BytecodeGenerator::VisitForTest(Expression* expr,
                                      BytecodeLabels* then_labels,
                                      BytecodeLabels* else_labels,
-                                     TestFallthrough fallthrough) {
+                                     TestFallthrough fallthrough,
+                                     FeedbackSlot branch_slot) {
   bool result_consumed;
   TypeHint type_hint;
   {
     // To make sure that all temporary registers are returned before generating
     // jumps below, we ensure that the result scope is deleted before doing so.
     // Dead registers might be materialized otherwise.
-    TestResultScope test_result(this, then_labels, else_labels, fallthrough);
+    TestResultScope test_result(this, then_labels, else_labels, fallthrough,
+                                branch_slot);
     Visit(expr);
     result_consumed = test_result.result_consumed_by_test();
     type_hint = test_result.type_hint();
@@ -8066,7 +8081,7 @@ void BytecodeGenerator::VisitForTest(Expression* expr,
   }
   if (!result_consumed) {
     BuildTest(ToBooleanModeFromTypeHint(type_hint), then_labels, else_labels,
-              fallthrough);
+              fallthrough, branch_slot);
   }
 }
 
@@ -8099,7 +8114,7 @@ void BytecodeGenerator::VisitInSameTestExecutionScope(Expression* expr) {
     TestResultScope* result_scope = execution_result()->AsTest();
     BuildTest(ToBooleanModeFromTypeHint(result_scope->type_hint()),
               result_scope->then_labels(), result_scope->else_labels(),
-              result_scope->fallthrough());
+              result_scope->fallthrough(), result_scope->branch_slot());
     result_scope->SetResultConsumedByTest();
   }
 }
