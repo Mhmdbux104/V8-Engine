@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50cc1663_a2010b40",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-17T17:08:31Z",
+      "side": 1,
+      "message": "Could you move this to the block that starts l.1988? This is where we skip other stack-switching tests for platforms that don\u0027t implement it yet.",
+      "revId": "d90e7a2a47a3baa588974932c426e7c3be8e001b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
