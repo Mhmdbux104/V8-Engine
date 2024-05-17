@@ -152,6 +152,8 @@ class ElementAccessFeedback : public ProcessedFeedback {
   //
   ElementAccessFeedback const& Refine(
       JSHeapBroker* broker, ZoneVector<MapRef> const& inferred_maps) const;
+  ElementAccessFeedback const& Refine(
+      JSHeapBroker* broker, ZoneRefSet<Map> const& inferred_maps) const;
 
  private:
   KeyedAccessMode const keyed_mode_;
