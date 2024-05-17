@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1505a9_3a3059e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-17T08:54:09Z",
+      "side": 1,
+      "message": "LGTM with clarification question.",
+      "revId": "afaac5e6fe1ee666b936e27f59617de0df602cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6773516_66c91f5b",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-17T08:54:09Z",
+      "side": 1,
+      "message": "Why can it not throw? Doesn\u0027t `NewClosure` indicate that it tries to allocate and can\u0027t that always fail? Or is an allocation failure always fatal?",
+      "range": {
+        "startLine": 741,
+        "startChar": 31,
+        "endLine": 741,
+        "endChar": 40
+      },
+      "revId": "afaac5e6fe1ee666b936e27f59617de0df602cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
