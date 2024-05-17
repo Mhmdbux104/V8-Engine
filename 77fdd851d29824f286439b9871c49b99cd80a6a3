@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a2a8ec_c8a0d401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-17T08:48:39Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "77fdd851d29824f286439b9871c49b99cd80a6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6222dfa_8425fe3a",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-17T08:48:39Z",
+      "side": 1,
+      "message": "What\u0027s the semantic difference to `__ Unreachable()`?",
+      "range": {
+        "startLine": 646,
+        "startChar": 6,
+        "endLine": 646,
+        "endChar": 63
+      },
+      "revId": "77fdd851d29824f286439b9871c49b99cd80a6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "912f1429_20bc8f55",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-17T08:48:39Z",
+      "side": 1,
+      "message": "So do I assume it correctly?\nThis value tracks the state:\nIt is initially the hole. When you call `super()`, it gets set to a non-holy value and then if we call `super()` again we see this here and throw \"super() already called\". Similarly, when accessing `this` we perform `ThrowSuperNotCalledIfHole` which does the same but the other way around.",
+      "range": {
+        "startLine": 676,
+        "startChar": 36,
+        "endLine": 676,
+        "endChar": 49
+      },
+      "revId": "77fdd851d29824f286439b9871c49b99cd80a6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7df63915_a97e98df",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-17T08:48:39Z",
+      "side": 1,
+      "message": "\u003e The ReferenceError object represents an error when a variable that doesn\u0027t exist (or hasn\u0027t yet been initialized) in the current scope is referenced\n\nI\u0027m not even going to ask why it\u0027s a reference error... 😕",
+      "range": {
+        "startLine": 2117,
+        "startChar": 31,
+        "endLine": 2117,
+        "endChar": 45
+      },
+      "revId": "77fdd851d29824f286439b9871c49b99cd80a6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57921fde_63f61df2",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-17T08:48:39Z",
+      "side": 1,
+      "message": "Nit: 80 cols, I\u0027ve heard JS allows string concatenation to solve this issue. 😎",
+      "range": {
+        "startLine": 2134,
+        "startChar": 15,
+        "endLine": 2134,
+        "endChar": 125
+      },
+      "revId": "77fdd851d29824f286439b9871c49b99cd80a6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
