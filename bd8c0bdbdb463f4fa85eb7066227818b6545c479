@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2afc5314_85984524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-17T15:35:39Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "bd8c0bdbdb463f4fa85eb7066227818b6545c479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27835e53_ade5a425",
@@ -36,6 +53,76 @@
         "startChar": 28,
         "endLine": 269,
         "endChar": 46
+      },
+      "revId": "bd8c0bdbdb463f4fa85eb7066227818b6545c479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e94181_e3dfcc97",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-17T15:35:39Z",
+      "side": 1,
+      "message": "I believe `WhiteToGreyAndPush` doesn\u0027t need to return `bool` anymore.",
+      "range": {
+        "startLine": 269,
+        "startChar": 28,
+        "endLine": 269,
+        "endChar": 46
+      },
+      "revId": "bd8c0bdbdb463f4fa85eb7066227818b6545c479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a664b5_d9a73590",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-17T15:35:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "27835e53_ade5a425",
+      "range": {
+        "startLine": 269,
+        "startChar": 28,
+        "endLine": 269,
+        "endChar": 46
+      },
+      "revId": "bd8c0bdbdb463f4fa85eb7066227818b6545c479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d31b0c_2f8847e8",
+        "filename": "src/heap/marking-barrier-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-17T15:35:39Z",
+      "side": 1,
+      "message": "`if (!is_minor() || Heap::InYoungGeneration(value))` and merge the calls to `WhiteToGreyAndPush`?",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 19
       },
       "revId": "bd8c0bdbdb463f4fa85eb7066227818b6545c479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
