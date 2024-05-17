@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "442003b2_445fcfc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-05-17T16:17:19Z",
+      "side": 1,
+      "message": "Hi Thibaud,\n\nppc and s390 have wasm-to-js wrapper available but don\u0027 have jspi/central stack implemented yet and it\u0027s causing the newly added test to fail. Is it enough to skip `regress-336852356.js` or will there be more problems that you know of?",
+      "revId": "9cb3b0d044a3ec7e59df21a9f9c2376753365abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
