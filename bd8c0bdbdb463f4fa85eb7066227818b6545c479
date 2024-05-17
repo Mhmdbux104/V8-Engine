@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edbe2ba7_d1456708",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-17T09:53:45Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "bd8c0bdbdb463f4fa85eb7066227818b6545c479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27835e53_ade5a425",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-17T09:53:45Z",
+      "side": 1,
+      "message": "We should probably delegate to something like `MarkCompactCollector::MarkObject()` and `MinorMarkCompactCollector::MarkObject()` here and avoid _any_ code that deals with markbits at all here.\n\nThis would avoid yet another separate call area of `TryMark()`/`Push()`.",
+      "range": {
+        "startLine": 269,
+        "startChar": 28,
+        "endLine": 269,
+        "endChar": 46
+      },
+      "revId": "bd8c0bdbdb463f4fa85eb7066227818b6545c479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
