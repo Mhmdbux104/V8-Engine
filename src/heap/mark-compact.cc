@@ -72,6 +72,7 @@
 #include "src/objects/foreign.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/heap-object-inl.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-objects-inl.h"
@@ -1995,6 +1996,16 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
   MarkExternalPointerFromExternalStringTable external_string_visitor(
       &shared_table, shared_space);
   heap->external_string_table_.IterateAll(&external_string_visitor);
+
+  TrustedPointerTable* const tpt = &heap_->isolate()->trusted_pointer_table();
+  tpt->IterateActiveEntriesIn(
+      heap_->trusted_pointer_space(),
+      [collector = this](TrustedPointerHandle handle, Address content) {
+        Tagged<HeapObject> heap_obj = HeapObject::cast(Tagged<Object>(content));
+        DCHECK(IsExposedTrustedObject(heap_obj));
+        if (!InWritableSharedSpace(heap_obj)) return;
+        collector->MarkRootObject(Root::kClientHeap, heap_obj);
+      });
 #endif  // V8_ENABLE_SANDBOX
 }
 
@@ -5244,6 +5255,24 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
     if (typed_slot_count == 0 || chunk->InYoungGeneration())
       page->ReleaseTypedSlotSet(OLD_TO_SHARED);
   }
+
+#ifdef V8_ENABLE_SANDBOX
+  TrustedPointerTable* const tpt = &heap_->isolate()->trusted_pointer_table();
+  tpt->IterateActiveEntriesIn(
+      heap_->trusted_pointer_space(),
+      [tpt](TrustedPointerHandle handle, Address content) {
+        Tagged<HeapObject> heap_obj = HeapObject::cast(Tagged<Object>(content));
+        DCHECK(IsExposedTrustedObject(heap_obj));
+        if (!InWritableSharedSpace(heap_obj)) return;
+        MapWord map_word = heap_obj->map_word(kRelaxedLoad);
+        if (!map_word.IsForwardingAddress()) return;
+        Tagged<HeapObject> relocated_object =
+            map_word.ToForwardingAddress(heap_obj);
+        auto instance_type = relocated_object->map()->instance_type();
+        auto tag = IndirectPointerTagFromInstanceType(instance_type);
+        tpt->Set(handle, relocated_object.ptr(), tag);
+      });
+#endif  // V8_ENABLE_SANDBOX
 }
 
 void MarkCompactCollector::UpdatePointersInPointerTables() {
