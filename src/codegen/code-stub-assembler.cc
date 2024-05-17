@@ -2480,7 +2480,11 @@ void CodeStubAssembler::DispatchMaybeObject(TNode<MaybeObject> maybe_object,
 
   GotoIf(IsCleared(maybe_object), if_cleared);
 
-  GotoIf(IsStrong(maybe_object), &inner_if_strong);
+  Comment("dispatch maybe object");
+
+  TNode<HeapObjectReference> maybe_object_ref = CAST(maybe_object);
+
+  GotoIf(IsStrong(maybe_object_ref), &inner_if_strong);
 
   *extracted = GetHeapObjectAssumeWeak(maybe_object);
   Goto(if_weak);
@@ -2523,7 +2527,7 @@ TNode<HeapObject> CodeStubAssembler::GetHeapObjectIfStrong(
 TNode<HeapObject> CodeStubAssembler::GetHeapObjectIfStrong(
     TNode<HeapObjectReference> value, Label* if_not_strong) {
   GotoIfNot(IsStrong(value), if_not_strong);
-  return ReinterpretCast<HeapObject>(value);
+  return CAST(value);
 }
 
 TNode<BoolT> CodeStubAssembler::IsWeakOrCleared(TNode<MaybeObject> value) {
