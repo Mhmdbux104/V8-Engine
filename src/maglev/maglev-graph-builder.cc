@@ -2985,6 +2985,65 @@ void MaglevGraphBuilder::VisitTestUndefined() {
   SetAccumulator(BuildTaggedEqual(value, RootIndex::kUndefinedValue));
 }
 
+template <typename GetResultT>
+bool MaglevGraphBuilder::TryVisitTypeOf(ValueNode* value,
+                                        const GetResultT& GetResult) {
+  // Similar to TF, we assume that all undetectable receiver objects are also
+  // callables. In practice, there is only one: document.all.
+  using LiteralFlag = interpreter::TestTypeOfFlags::LiteralFlag;
+  auto SetResult = [&](LiteralFlag literal, RootIndex idx) {
+    SetAccumulator(GetResult(literal, idx));
+  };
+  switch (CheckTypes(value,
+                     {NodeType::kBoolean, NodeType::kNumber, NodeType::kString,
+                      NodeType::kSymbol, NodeType::kCallable, NodeType::kString,
+                      NodeType::kJSArray})) {
+    case NodeType::kBoolean:
+      SetResult(LiteralFlag::kBoolean, RootIndex::kboolean_string);
+      return true;
+    case NodeType::kNumber:
+      SetResult(LiteralFlag::kNumber, RootIndex::knumber_string);
+      return true;
+    case NodeType::kString:
+      SetResult(LiteralFlag::kString, RootIndex::kstring_string);
+      return true;
+    case NodeType::kSymbol:
+      SetResult(LiteralFlag::kSymbol, RootIndex::ksymbol_string);
+      return true;
+    case NodeType::kCallable:
+      SetAccumulator(Select(
+          [&](auto& builder) {
+            return BuildBranchIfUndetectable(builder, value);
+          },
+          [&] {
+            return GetResult(LiteralFlag::kUndefined,
+                             RootIndex::kundefined_string);
+          },
+          [&] {
+            return GetResult(LiteralFlag::kFunction,
+                             RootIndex::kfunction_string);
+          }));
+      return true;
+    case NodeType::kJSArray:
+      // TODO(victorgomes): Track JSReceiver, non-callable types in Maglev.
+      SetResult(LiteralFlag::kObject, RootIndex::kobject_string);
+      return true;
+    default:
+      break;
+  }
+
+  if (IsNullValue(value)) {
+    SetResult(LiteralFlag::kObject, RootIndex::kobject_string);
+    return true;
+  }
+  if (IsUndefinedValue(value)) {
+    SetResult(LiteralFlag::kUndefined, RootIndex::kundefined_string);
+    return true;
+  }
+
+  return false;
+}
+
 void MaglevGraphBuilder::VisitTestTypeOf() {
   using LiteralFlag = interpreter::TestTypeOfFlags::LiteralFlag;
   // TODO(v8:7700): Add a branch version of TestTypeOf that does not need to
@@ -2996,6 +3055,14 @@ void MaglevGraphBuilder::VisitTestTypeOf() {
     return;
   }
   ValueNode* value = GetAccumulatorTagged();
+  auto GetResult = [&](LiteralFlag expected, RootIndex _) {
+    return GetRootConstant(literal == expected ? RootIndex::kTrueValue
+                                               : RootIndex::kFalseValue);
+  };
+  if (TryVisitTypeOf(value, GetResult)) {
+    return;
+  }
+
   SetAccumulator(AddNewNode<TestTypeOf>({value}, literal));
 }
 
@@ -3468,6 +3535,19 @@ void MaglevGraphBuilder::SetKnownValue(ValueNode* node, compiler::ObjectRef ref,
   DCHECK(NodeTypeIs(StaticTypeForConstant(broker(), ref), new_node_type));
   known_info->CombineType(new_node_type);
   known_info->alternative().set_constant(GetConstant(ref));
+}
+
+NodeType MaglevGraphBuilder::CheckTypes(ValueNode* node,
+                                        std::initializer_list<NodeType> types) {
+  auto it = known_node_aspects().FindInfo(node);
+  bool has_kna = known_node_aspects().IsValid(it);
+  for (NodeType type : types) {
+    if (CheckStaticType(node, type)) return type;
+    if (has_kna) {
+      if (NodeTypeIs(it->second.type(), type)) return type;
+    }
+  }
+  return NodeType::kUnknown;
 }
 
 bool MaglevGraphBuilder::CheckType(ValueNode* node, NodeType type,
@@ -6002,30 +6082,15 @@ void MaglevGraphBuilder::VisitLogicalNot() {
 }
 
 void MaglevGraphBuilder::VisitTypeOf() {
-  // Similar to TF, we assume that all undetectable receiver objects are also
-  // callables. In practice, there is only one: document.all.
   ValueNode* value = GetAccumulatorTagged();
-  if (CheckType(value, NodeType::kBoolean)) {
-    SetAccumulator(GetRootConstant(RootIndex::kboolean_string));
-  } else if (CheckType(value, NodeType::kNumber)) {
-    SetAccumulator(GetRootConstant(RootIndex::knumber_string));
-  } else if (CheckType(value, NodeType::kString)) {
-    SetAccumulator(GetRootConstant(RootIndex::kstring_string));
-  } else if (CheckType(value, NodeType::kSymbol)) {
-    SetAccumulator(GetRootConstant(RootIndex::ksymbol_string));
-  } else if (CheckType(value, NodeType::kCallable)) {
-    SetAccumulator(Select(
-        [&](auto& builder) {
-          return BuildBranchIfUndetectable(builder, value);
-        },
-        [&] { return GetRootConstant(RootIndex::kundefined_string); },
-        [&] { return GetRootConstant(RootIndex::kfunction_string); }));
-  } else if (IsNullValue(value) || CheckType(value, NodeType::kJSArray)) {
-    // TODO(victorgomes): Track JSReceiver, non-callable types in Maglev.
-    SetAccumulator(GetRootConstant(RootIndex::kobject_string));
-  } else if (IsUndefinedValue(value)) {
-    SetAccumulator(GetRootConstant(RootIndex::kundefined_string));
-  } else {
+  using LiteralFlag = interpreter::TestTypeOfFlags::LiteralFlag;
+  auto GetResult = [&](LiteralFlag _, RootIndex idx) {
+    return GetRootConstant(idx);
+  };
+  if (TryVisitTypeOf(value, GetResult)) {
+    return;
+  }
+
     FeedbackNexus nexus = FeedbackNexusForOperand(0);
     TypeOfFeedback::Result feedback = nexus.GetTypeOfFeedback();
     switch (feedback) {
@@ -6035,22 +6100,22 @@ void MaglevGraphBuilder::VisitTypeOf() {
       case TypeOfFeedback::kNumber:
         BuildCheckNumber(value);
         SetAccumulator(GetRootConstant(RootIndex::knumber_string));
-        break;
+        return;
       case TypeOfFeedback::kString:
         BuildCheckString(value);
         SetAccumulator(GetRootConstant(RootIndex::kstring_string));
-        break;
+        return;
       case TypeOfFeedback::kFunction:
         AddNewNode<CheckDetectableCallable>({value},
                                             CheckType::kOmitHeapObjectCheck);
         EnsureType(value, NodeType::kCallable);
         SetAccumulator(GetRootConstant(RootIndex::kfunction_string));
-        break;
+        return;
       default:
-        SetAccumulator(BuildCallBuiltin<Builtin::kTypeof>({value}));
         break;
     }
-  }
+
+    SetAccumulator(BuildCallBuiltin<Builtin::kTypeof>({value}));
 }
 
 void MaglevGraphBuilder::VisitDeletePropertyStrict() {
