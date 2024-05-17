@@ -34,6 +34,24 @@
       "parentUuid": "50cc1663_a2010b40",
       "revId": "d90e7a2a47a3baa588974932c426e7c3be8e001b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12532d6d_4a9c1d76",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-17T17:27:53Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "2e458d34_37189f01",
+      "revId": "d90e7a2a47a3baa588974932c426e7c3be8e001b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
