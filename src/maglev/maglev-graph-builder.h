@@ -30,6 +30,7 @@
 #include "src/interpreter/bytecode-register.h"
 #include "src/interpreter/bytecodes.h"
 #include "src/interpreter/interpreter-intrinsics.h"
+#include "src/maglev/maglev-basic-block.h"
 #include "src/maglev/maglev-graph-labeller.h"
 #include "src/maglev/maglev-graph-printer.h"
 #include "src/maglev/maglev-graph.h"
@@ -38,6 +39,7 @@
 #include "src/objects/arguments.h"
 #include "src/objects/bytecode-array.h"
 #include "src/objects/elements-kind.h"
+#include "src/objects/oddball.h"
 #include "src/objects/string.h"
 #include "src/utils/memcopy.h"
 
@@ -378,7 +380,6 @@ class MaglevGraphBuilder {
     }
   }
 
- private:
   // Helper class for building a subgraph with its own control flow, that is not
   // attached to any bytecode.
   //
@@ -392,6 +393,8 @@ class MaglevGraphBuilder {
 
     MaglevSubGraphBuilder(MaglevGraphBuilder* builder, int variable_count);
     LoopLabel BeginLoop(std::initializer_list<Variable*> loop_vars);
+    // TODO(victorgomes): Change GotoIFXXX to get a lambda returning a
+    // BranchResult.
     template <typename ControlNodeT, typename... Args>
     void GotoIfTrue(Label* true_target,
                     std::initializer_list<ValueNode*> control_inputs,
@@ -409,17 +412,19 @@ class MaglevGraphBuilder {
     void set(Variable& var, ValueNode* value);
     ValueNode* get(const Variable& var) const;
 
+    void MergeIntoLabel(Label* label, BasicBlock* predecessor);
+
    private:
     class BorrowParentKnownNodeAspects;
     void TakeKnownNodeAspectsFromParent();
     void MoveKnownNodeAspectsToParent();
-    void MergeIntoLabel(Label* label, BasicBlock* predecessor);
 
     MaglevGraphBuilder* builder_;
     MaglevCompilationUnit* compilation_unit_;
     InterpreterFrameState pseudo_frame_;
   };
 
+ private:
   // TODO(olivf): Currently identifying dead code relies on the fact that loops
   // must be entered through the loop header by at least one of the
   // predecessors. We might want to re-evaluate this in case we want to be able
@@ -1971,9 +1976,6 @@ class MaglevGraphBuilder {
   void BuildCheckConstTrackingLetCell(ValueNode* context, ValueNode* value,
                                       int index);
 
-  ValueNode* BuildLogicalNot(ValueNode* node);
-  ValueNode* BuildTestUndetectable(ValueNode* node);
-
   bool CanElideWriteBarrier(ValueNode* object, ValueNode* value);
   void BuildInitializeStoreTaggedField(InlinedAllocation* alloc,
                                        ValueNode* value, int offset);
@@ -2228,40 +2230,202 @@ class MaglevGraphBuilder {
   ValueNode* BuildTaggedEqual(ValueNode* lhs, ValueNode* rhs);
   ValueNode* BuildTaggedEqual(ValueNode* lhs, RootIndex rhs_index);
 
+  void BuildToNumberOrToNumeric(Object::Conversion mode);
+
+  class BranchBuilder;
+
+  // These results can only be build by BranchBuilder.
+  class BranchResult {
+   public:
+    enum Kind {
+      kValueNode = 0,  // No need to mask while returning the pointer.
+      kBlock,
+      kAlwaysTrue,
+      kAlwaysFalse,
+      kNone,
+    };
+
+    bool IsValueNode() const { return HasValue(); }
+    bool IsBlock() const { return kind() == kBlock; }
+    bool IsAlwaysTrue() const { return kind() == kAlwaysTrue; }
+    bool IsAlwaysFalse() const { return kind() == kAlwaysFalse; }
+
+    ValueNode* value() const {
+      DCHECK(HasValue());
+      return payload_.GetPointerWithKnownPayload(kValueNode);
+    }
+    bool HasValue() const { return kind() == kValueNode; }
+
+   private:
+    explicit BranchResult(Kind kind) : payload_(kind) {}
+    base::PointerWithPayload<ValueNode, Kind, 3> payload_;
+
+    BranchResult() : payload_(kNone) {}
+    explicit BranchResult(ValueNode* value) : payload_(value) {
+      DCHECK_NOT_NULL(value);
+    }
+    explicit BranchResult(bool value)
+        : BranchResult(value ? kAlwaysTrue : kAlwaysFalse) {}
+    static BranchResult Block() { return BranchResult(kBlock); }
+    static BranchResult AlwaysTrue() { return BranchResult(kAlwaysTrue); }
+    static BranchResult AlwaysFalse() { return BranchResult(kAlwaysFalse); }
+
+    BranchResult(const BranchResult&) V8_NOEXCEPT = default;
+    BranchResult& operator=(const BranchResult&) V8_NOEXCEPT = default;
+
+    Kind kind() const { return payload_.GetPayload(); }
+
+    friend class BranchBuilder;
+  };
+
+  enum class BranchSpecializationMode { kDefault, kAlwaysBoolean };
+  enum JumpType { kJumpIfTrue, kJumpIfFalse };
+
+  static inline JumpType NegateJumpType(JumpType jump_type) {
+    switch (jump_type) {
+      case JumpType::kJumpIfTrue:
+        return JumpType::kJumpIfFalse;
+      case JumpType::kJumpIfFalse:
+        return JumpType::kJumpIfTrue;
+    }
+  }
+
+  // This class encapsulates the logic of branch nodes (using the graph builder
+  // or the sub graph builder).
+  class BranchBuilder {
+   public:
+    enum Mode {
+      kBytecodeJumpTarget,
+      kLabelJumpTarget,
+    };
+
+    struct PatchAccumulatorInBranchCache {
+      ValueNode* node;
+      RootIndex root_index;
+      JumpType jump_type;
+    };
+
+    // Creates a branch builder.
+    BranchBuilder(MaglevGraphBuilder* builder, JumpType jump_type)
+        : builder_(builder),
+          sub_builder_(nullptr),
+          jump_type_(jump_type),
+          jump_target_offset_(builder->iterator_.GetJumpTargetOffset()),
+          fallthrough_offset_(builder->iterator_.next_offset()),
+          patch_accumulator_cache(nullptr) {}
+
+    // Creates a branch builder for a sub graph.
+    BranchBuilder(MaglevGraphBuilder* builder,
+                  MaglevSubGraphBuilder* sub_builder, JumpType jump_type,
+                  MaglevSubGraphBuilder::Label* jump_label)
+        : builder_(builder),
+          sub_builder_(sub_builder),
+          jump_type_(jump_type),
+          jump_label_(jump_label),
+          fallthrough_() {}
+
+    Mode mode() const {
+      return sub_builder_ == nullptr ? kBytecodeJumpTarget : kLabelJumpTarget;
+    }
+
+    JumpType GetCurrentJumpType() const { return jump_type_; }
+
+    void SetBranchSpecializationMode(BranchSpecializationMode mode) {
+      branch_specialization_mode_ = mode;
+    }
+    void SetPatchAccumulatorInBranchCache(
+        struct PatchAccumulatorInBranchCache* cache) {
+      patch_accumulator_cache = cache;
+    }
+    void SwapTargets() { jump_type_ = NegateJumpType(jump_type_); }
+
+    BasicBlockRef* jump_target();
+    BasicBlockRef* fallthrough();
+    BasicBlockRef* true_target();
+    BasicBlockRef* false_target();
+
+    BranchResult FromBool(bool value) const;
+    BranchResult AlwaysTrue() const { return FromBool(true); }
+    BranchResult AlwaysFalse() const { return FromBool(false); }
+
+    template <typename NodeT, typename... Args>
+    BranchResult Build(std::initializer_list<ValueNode*> inputs,
+                       Args&&... args);
+
+   private:
+    MaglevGraphBuilder* builder_;
+    MaglevGraphBuilder::MaglevSubGraphBuilder* sub_builder_;
+    JumpType jump_type_;
+    BranchSpecializationMode branch_specialization_mode_ =
+        BranchSpecializationMode::kDefault;
+    union {
+      struct {
+        int jump_target_offset_;
+        int fallthrough_offset_;
+        struct PatchAccumulatorInBranchCache* patch_accumulator_cache;
+      };
+      struct {
+        MaglevSubGraphBuilder::Label* jump_label_;
+        BasicBlockRef fallthrough_;
+      };
+    };
+
+    void StartFallthroughBlock(BasicBlock* predecessor);
+    void SetAccumulatorInBranch(JumpType jump_type) const;
+  };
+
+  BranchBuilder CreateBranchBuilder(
+      JumpType jump_type = JumpType::kJumpIfTrue) {
+    return BranchBuilder(this, jump_type);
+  }
+  BranchBuilder CreateBranchBuilder(
+      MaglevSubGraphBuilder* subgraph, MaglevSubGraphBuilder::Label* jump_label,
+      JumpType jump_type = JumpType::kJumpIfTrue) {
+    return BranchBuilder(this, subgraph, jump_type, jump_label);
+  }
+
+  BranchResult BuildBranchIfRootConstant(BranchBuilder& builder,
+                                         ValueNode* node, RootIndex root_index);
+  BranchResult BuildBranchIfToBooleanTrue(BranchBuilder& builder,
+                                          ValueNode* node);
+  BranchResult BuildBranchIfInt32ToBooleanTrue(BranchBuilder& builder,
+                                               ValueNode* node);
+  BranchResult BuildBranchIfFloat64ToBooleanTrue(BranchBuilder& builder,
+                                                 ValueNode* node);
+  BranchResult BuildBranchIfFloat64IsHole(BranchBuilder& builder,
+                                          ValueNode* node);
+  BranchResult BuildBranchIfReferenceEqual(BranchBuilder& builder,
+                                           ValueNode* lhs, ValueNode* rhs);
+  BranchResult BuildBranchIfInt32Compare(BranchBuilder& builder, Operation op,
+                                         ValueNode* lhs, ValueNode* rhs);
+  BranchResult BuildBranchIfUint32Compare(BranchBuilder& builder, Operation op,
+                                          ValueNode* lhs, ValueNode* rhs);
+  BranchResult BuildBranchIfUndefinedOrNull(BranchBuilder& builder,
+                                            ValueNode* node);
+  BranchResult BuildBranchIfUndetectable(BranchBuilder& builder,
+                                         ValueNode* value);
+  BranchResult BuildBranchIfJSReceiver(BranchBuilder& builder,
+                                       ValueNode* value);
+
+  BranchResult BuildBranchIfTrue(BranchBuilder& builder, ValueNode* node);
+  BranchResult BuildBranchIfNull(BranchBuilder& builder, ValueNode* node);
+  BranchResult BuildBranchIfUndefined(BranchBuilder& builder, ValueNode* node);
   BasicBlock* BuildBranchIfReferenceEqual(ValueNode* lhs, ValueNode* rhs,
                                           BasicBlockRef* true_target,
                                           BasicBlockRef* false_target);
 
-  enum JumpType { kJumpIfTrue, kJumpIfFalse };
-  enum class BranchSpecializationMode { kDefault, kAlwaysBoolean };
-  JumpType NegateJumpType(JumpType jump_type);
+  template <typename FCond, typename FTrue, typename FFalse>
+  ValueNode* Select(FCond cond, FTrue if_true, FFalse if_false);
+
+  template <typename FCond, typename FTrue, typename FFalse>
+  ReduceResult SelectReduction(FCond cond, FTrue if_true, FFalse if_false);
+
   void MarkBranchDeadAndJumpIfNeeded(bool is_jump_taken);
-  void BuildBranchIfRootConstant(
-      ValueNode* node, JumpType jump_type, RootIndex root_index,
-      BranchSpecializationMode mode = BranchSpecializationMode::kDefault);
-  void BuildBranchIfTrue(ValueNode* node, JumpType jump_type);
-  void BuildBranchIfNull(ValueNode* node, JumpType jump_type);
-  void BuildBranchIfUndefined(ValueNode* node, JumpType jump_type);
-  void BuildBranchIfToBooleanTrue(ValueNode* node, JumpType jump_type);
+
+  ValueNode* BuildTestUndetectable(ValueNode* value);
   template <bool flip = false>
   ValueNode* BuildToBoolean(ValueNode* node);
-  BasicBlock* BuildSpecializedBranchIfCompareNode(ValueNode* node,
-                                                  BasicBlockRef* true_target,
-                                                  BasicBlockRef* false_target);
-
-  void BuildToNumberOrToNumeric(Object::Conversion mode);
-
-  template <typename ControlNodeT, typename FTrue, typename FFalse,
-            typename... Args>
-  ValueNode* Select(FTrue if_true, FFalse if_false,
-                    std::initializer_list<ValueNode*> control_inputs,
-                    Args&&... args);
-
-  template <typename ControlNodeT, typename FTrue, typename FFalse,
-            typename... Args>
-  ReduceResult SelectReduction(FTrue if_true, FFalse if_false,
-                               std::initializer_list<ValueNode*> control_inputs,
-                               Args&&... args);
+  ValueNode* BuildLogicalNot(ValueNode* value);
 
   void CalculatePredecessorCounts() {
     // Add 1 after the end of the bytecode so we can always write to the offset
