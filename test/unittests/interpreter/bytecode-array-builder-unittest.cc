@@ -519,6 +519,14 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   scorecard[Bytecodes::ToByte(
       Bytecode::kFindNonDefaultConstructorOrConstruct)] = 1;
 
+  // These bytecodes are only generated behind a flag.
+  scorecard[Bytecodes::ToByte(Bytecode::kJumpIfTrueAndUpdateFeedback)] = 1;
+  scorecard[Bytecodes::ToByte(Bytecode::kJumpIfFalseAndUpdateFeedback)] = 1;
+  scorecard[Bytecodes::ToByte(
+      Bytecode::kJumpIfToBooleanTrueAndUpdateFeedback)] = 1;
+  scorecard[Bytecodes::ToByte(
+      Bytecode::kJumpIfToBooleanFalseAndUpdateFeedback)] = 1;
+
   // Check return occurs at the end and only once in the BytecodeArray.
   CHECK_EQ(final_bytecode, Bytecode::kReturn);
   CHECK_EQ(scorecard[Bytecodes::ToByte(final_bytecode)], 1);

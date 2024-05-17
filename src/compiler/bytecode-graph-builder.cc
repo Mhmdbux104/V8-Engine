@@ -3575,6 +3575,14 @@ void BytecodeGraphBuilder::VisitJumpIfFalse() { BuildJumpIfFalse(); }
 
 void BytecodeGraphBuilder::VisitJumpIfFalseConstant() { BuildJumpIfFalse(); }
 
+void BytecodeGraphBuilder::VisitJumpIfTrueAndUpdateFeedback() {
+  BuildJumpIfTrue();
+}
+
+void BytecodeGraphBuilder::VisitJumpIfFalseAndUpdateFeedback() {
+  BuildJumpIfFalse();
+}
+
 void BytecodeGraphBuilder::VisitJumpIfToBooleanTrue() {
   BuildJumpIfToBooleanTrue();
 }
@@ -3584,6 +3592,14 @@ void BytecodeGraphBuilder::VisitJumpIfToBooleanTrueConstant() {
 }
 
 void BytecodeGraphBuilder::VisitJumpIfToBooleanFalse() {
+  BuildJumpIfToBooleanFalse();
+}
+
+void BytecodeGraphBuilder::VisitJumpIfToBooleanTrueAndUpdateFeedback() {
+  BuildJumpIfToBooleanTrue();
+}
+
+void BytecodeGraphBuilder::VisitJumpIfToBooleanFalseAndUpdateFeedback() {
   BuildJumpIfToBooleanFalse();
 }
 
