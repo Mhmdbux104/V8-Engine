@@ -164,9 +164,14 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
   }
 
   bool ShouldMarkObject(Tagged<HeapObject> object) const {
-    if (InReadOnlySpace(object)) return false;
-    if (should_mark_shared_heap_) return true;
-    return !InAnySharedSpace(object);
+    const auto internal = [this, object]() {
+      if (InReadOnlySpace(object)) return false;
+      if (should_mark_shared_heap_) return true;
+      return !InAnySharedSpace(object);
+    };
+    const bool should_mark = internal();
+    CHECK_E(should_mark, MarkingHelper::ShouldMarkObject(heap_, object));
+    return should_mark;
   }
 
   // Marks the object  and pushes it on the marking work list. The `retainer` is

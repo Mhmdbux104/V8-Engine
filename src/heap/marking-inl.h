@@ -357,6 +357,19 @@ LiveObjectRange::iterator LiveObjectRange::begin() { return iterator(page_); }
 
 LiveObjectRange::iterator LiveObjectRange::end() { return iterator(); }
 
+bool MarkingHelper::ShouldMarkObject(Heap* heap, Tagged<HeapObject> object) {
+  const auto* chunk = MemoryChunk::FromHeapObject(object);
+  const auto flags = chunk->GetFlags();
+  if (flags & MemoryChunk::READ_ONLY_HEAP) {
+    return false;
+  }
+  if (!(flags & MemoryChunk::IN_WRITABLE_SHARED_SPACE)) {
+    return true;
+  }
+  // Object in shared writable space.
+  return heap->isolate()->shared_space_isolate() == heap->isolate();
+}
+
 }  // namespace v8::internal
 
 #endif  // V8_HEAP_MARKING_INL_H_
