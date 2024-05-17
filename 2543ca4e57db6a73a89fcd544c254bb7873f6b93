@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "555b3f53_73bc6413",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2538,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-05-17T09:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b974995a_63976832",
+      "range": {
+        "startLine": 2537,
+        "startChar": 8,
+        "endLine": 2538,
+        "endChar": 74
+      },
+      "revId": "2543ca4e57db6a73a89fcd544c254bb7873f6b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "218bbab8_10ca2fb4",
@@ -94,6 +118,30 @@
       "writtenOn": "2024-05-16T14:56:03Z",
       "side": 1,
       "message": "Would it make sense to move this between lines 54 and 55?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 63
+      },
+      "revId": "2543ca4e57db6a73a89fcd544c254bb7873f6b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43ff66ab_bd962bf0",
+        "filename": "test/debugger/debug/wasm/exception-muting.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-05-17T09:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "218bbab8_10ca2fb4",
       "range": {
         "startLine": 58,
         "startChar": 0,
