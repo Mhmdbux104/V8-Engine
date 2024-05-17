@@ -1486,6 +1486,7 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
   //  -- x0 : actual argument count
   //  -- x1 : target function (preserved for callee)
   //  -- x3 : new target (preserved for callee)
+  //  --x19 : signature register
   // -----------------------------------
   {
     FrameScope scope(this, StackFrame::INTERNAL);
@@ -1493,7 +1494,7 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
     // argument count.
     SmiTag(kJavaScriptCallArgCountRegister);
     Push(kJavaScriptCallTargetRegister, kJavaScriptCallNewTargetRegister,
-         kJavaScriptCallArgCountRegister, padreg);
+         kJavaScriptCallArgCountRegister, kJavaScriptCallSignatureRegister);
     // Push another copy as a parameter to the runtime call.
     PushArgument(kJavaScriptCallTargetRegister);
 
@@ -1501,7 +1502,7 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
     Mov(x2, x0);
 
     // Restore target function, new target and actual argument count.
-    Pop(padreg, kJavaScriptCallArgCountRegister,
+    Pop(kJavaScriptCallSignatureRegister, kJavaScriptCallArgCountRegister,
         kJavaScriptCallNewTargetRegister, kJavaScriptCallTargetRegister);
     SmiUntag(kJavaScriptCallArgCountRegister);
   }
@@ -2654,6 +2655,22 @@ void MacroAssembler::StackOverflowCheck(Register num_args,
   B(le, stack_overflow);
 }
 
+void MacroAssembler::SignatureCheck(uint16_t expected_parameter_count) {
+  Label ok;
+  Cmp(kJavaScriptCallSignatureRegister, expected_parameter_count);
+  B(eq, &ok);
+  Trap();
+  Bind(&ok);
+}
+
+void MacroAssembler::SignatureCheck(Register expected_parameter_count) {
+  Label ok;
+  Cmp(kJavaScriptCallSignatureRegister, expected_parameter_count);
+  B(eq, &ok);
+  Trap();
+  Bind(&ok);
+}
+
 void MacroAssembler::InvokePrologue(Register formal_parameter_count,
                                     Register actual_argument_count, Label* done,
                                     InvokeType type) {
@@ -2665,6 +2682,8 @@ void MacroAssembler::InvokePrologue(Register formal_parameter_count,
   Label regular_invoke;
   DCHECK_EQ(actual_argument_count, x0);
   DCHECK_EQ(formal_parameter_count, x2);
+
+  Mov(kJavaScriptCallSignatureRegister, formal_parameter_count);
 
   // If overapplication or if the actual argument count is equal to the
   // formal parameter count, no need to push extra undefined values.
