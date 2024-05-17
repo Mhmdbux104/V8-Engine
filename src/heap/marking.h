@@ -11,6 +11,7 @@
 #include "src/common/globals.h"
 #include "src/objects/heap-object.h"
 #include "src/objects/map.h"
+#include "src/objects/tagged.h"
 #include "src/utils/utils.h"
 
 namespace v8::internal {
@@ -274,6 +275,12 @@ class LiveObjectRange final {
 
  private:
   const PageMetadata* const page_;
+};
+
+// Marking helper can be used for old generation and sticky markbit young
+// generation.
+struct MarkingHelper {
+  V8_INLINE bool ShouldMarkObject(Heap* heap, Tagged<HeapObject> object);
 };
 
 }  // namespace v8::internal
