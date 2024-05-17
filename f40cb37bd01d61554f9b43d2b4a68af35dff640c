@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "077f5d94_5b8f97aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-17T11:35:59Z",
+      "side": 1,
+      "message": "Should be good to go, thanks for the reviews!",
+      "revId": "f40cb37bd01d61554f9b43d2b4a68af35dff640c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
