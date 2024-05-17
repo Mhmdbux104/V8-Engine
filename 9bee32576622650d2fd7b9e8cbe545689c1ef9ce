@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "621c1eb1_9e9139db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-17T22:16:55Z",
+      "side": 1,
+      "message": "lgtm. So it looks like the tests don\u0027t distinguish async waiters but tests for the number of total waiters.",
+      "revId": "9bee32576622650d2fd7b9e8cbe545689c1ef9ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
