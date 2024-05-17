@@ -3401,6 +3401,109 @@ void MaglevGraphBuilder::BuildCheckJSReceiver(ValueNode* object) {
                                 FIRST_JS_RECEIVER_TYPE, LAST_JS_RECEIVER_TYPE);
 }
 
+void MaglevGraphBuilder::BuildCheckCondition(ValueNode* node, bool check_true) {
+  if (node->opcode() == Opcode::kInt32Compare) {
+    auto compare_node = node->Cast<Int32Compare>();
+    auto op = compare_node->operation();
+
+    if (op == Operation::kEqual && check_true) {
+      AddNewNode<CheckInt32Condition>({compare_node->left_input().node(),
+                                       compare_node->right_input().node()},
+                                      AssertCondition::kEqual,
+                                      DeoptimizeReason::kWrongValue);
+      return;
+    }
+    if (op == Operation::kEqual && !check_true) {
+      AddNewNode<CheckInt32Condition>({compare_node->left_input().node(),
+                                       compare_node->right_input().node()},
+                                      AssertCondition::kNotEqual,
+                                      DeoptimizeReason::kWrongValue);
+      return;
+    }
+  }
+  // FIXME: implement more cases
+  if (check_true) {
+    RETURN_VOID_IF_ABORT(BuildCheckValue(node, broker()->true_value()));
+  } else {
+    RETURN_VOID_IF_ABORT(BuildCheckValue(node, broker()->false_value()));
+  }
+
+  /*if ((node->opcode() == OpCode::kTaggedEqual && check_true)
+
+      switch (node->opcode()) {
+      case Opcode::kTaggedEqual: {
+        AddNode<CheckValue>(node->Cast<TaggedEqual>()->lhs().node(),
+            node->Cast<TaggedEqual>()->rhs().node());
+        break;
+      }
+      case Opcode::kTaggedNotEqual:
+        block = BuildBranchIfReferenceEqual(
+            node->Cast<TaggedNotEqual>()->lhs().node(),
+            node->Cast<TaggedNotEqual>()->rhs().node(),
+            // Swapped true and false targets.
+            false_target, true_target);
+        break;
+      case Opcode::kInt32Compare:
+        block = FinishBlock<BranchIfInt32Compare>(
+            {node->Cast<Int32Compare>()->left_input().node(),
+             node->Cast<Int32Compare>()->right_input().node()},
+            node->Cast<Int32Compare>()->operation(), true_target, false_target);
+        break;
+      case Opcode::kFloat64Compare:
+        block = FinishBlock<BranchIfFloat64Compare>(
+            {node->Cast<Float64Compare>()->left_input().node(),
+             node->Cast<Float64Compare>()->right_input().node()},
+            node->Cast<Float64Compare>()->operation(), true_target,
+            false_target);
+        break;
+      case Opcode::kInt32ToBoolean:
+        if (node->Cast<Int32ToBoolean>()->flip()) {
+          std::swap(true_target, false_target);
+        }
+        block = FinishBlock<BranchIfInt32ToBooleanTrue>(
+            {node->Cast<Int32ToBoolean>()->value().node()}, true_target,
+            false_target);
+        break;
+      case Opcode::kFloat64ToBoolean:
+        if (node->Cast<Float64ToBoolean>()->flip()) {
+          std::swap(true_target, false_target);
+        }
+        block = FinishBlock<BranchIfFloat64ToBooleanTrue>(
+            {node->Cast<Float64ToBoolean>()->value().node()}, true_target,
+            false_target);
+        break;
+      case Opcode::kTestUndetectable:
+        block = FinishBlock<BranchIfUndetectable>(
+            {node->Cast<TestUndetectable>()->value().node()},
+            // TODO(leszeks): Could we use the current known_node_info of the
+            // value node instead of the check_type of TestUndetectable?
+            node->Cast<TestUndetectable>()->check_type(), true_target,
+            false_target);
+        break;
+      case Opcode::kHoleyFloat64IsHole:
+        block = FinishBlock<BranchIfFloat64IsHole>(
+            {node->Cast<HoleyFloat64IsHole>()->input().node()}, true_target,
+            false_target);
+        break;
+
+      default:
+        block = FinishBlock<BranchIfRootConstant>({node}, RootIndex::kTrueValue,
+                                                  true_target, false_target);
+        break;
+    }
+
+
+  if (check_true) {}
+
+
+
+        //RETURN_VOID_IF_ABORT(BuildCheckValue(node, broker()->true_value()));
+      block = FinishBlock<Jump>({}, true_target);
+    } else {
+      //RETURN_VOID_IF_ABORT(BuildCheckValue(node, broker()->false_value()));
+*/
+}
+
 namespace {
 
 class KnownMapsMerger {
@@ -10487,6 +10590,19 @@ void MaglevGraphBuilder::VisitJumpIfUndefinedOrNullConstant() {
 }
 void MaglevGraphBuilder::VisitJumpIfTrueConstant() { VisitJumpIfTrue(); }
 void MaglevGraphBuilder::VisitJumpIfFalseConstant() { VisitJumpIfFalse(); }
+
+void MaglevGraphBuilder::VisitJumpIfTrueAndUpdateFeedback() {
+  FeedbackSlot branch_slot = GetSlotOperand(1);
+  compiler::FeedbackSource feedback_source{feedback(), branch_slot};
+  BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfTrue, branch_slot);
+}
+
+void MaglevGraphBuilder::VisitJumpIfFalseAndUpdateFeedback() {
+  FeedbackSlot branch_slot = GetSlotOperand(1);
+  compiler::FeedbackSource feedback_source{feedback(), branch_slot};
+  BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfFalse, branch_slot);
+}
+
 void MaglevGraphBuilder::VisitJumpIfJSReceiverConstant() {
   VisitJumpIfJSReceiver();
 }
@@ -10624,7 +10740,7 @@ void MaglevGraphBuilder::MarkBranchDeadAndJumpIfNeeded(bool is_jump_taken) {
 
 void MaglevGraphBuilder::BuildBranchIfRootConstant(
     ValueNode* node, JumpType jump_type, RootIndex root_index,
-    BranchSpecializationMode mode) {
+    BranchSpecializationMode mode, FeedbackSlot branch_slot) {
   ValueNode* original_node = node;
   JumpType original_jump_type = jump_type;
 
@@ -10647,6 +10763,13 @@ void MaglevGraphBuilder::BuildBranchIfRootConstant(
     return;
   }
 
+  BranchHint branch_hint = BranchHint::kNone;
+  if (!branch_slot.IsInvalid()) {
+    compiler::FeedbackSource feedback_source{feedback(), branch_slot};
+    branch_hint = broker()->GetFeedbackForBranch(feedback_source);
+  }
+
+  // FIXME: make sure we get the branch right if there's a not.
   while (LogicalNot* logical_not = node->TryCast<LogicalNot>()) {
     // Bypassing logical not(s) on the input and swapping true/false
     // destinations.
@@ -10663,8 +10786,20 @@ void MaglevGraphBuilder::BuildBranchIfRootConstant(
   }
 
   BasicBlock* block;
-  if (root_index == RootIndex::kTrueValue ||
-      root_index == RootIndex::kFalseValue) {
+  if (branch_hint == BranchHint::kTrue) {
+    printf("---------branch always taken\n");
+    // The jump was always taken. Generate a check the condition is
+    // true this time too, and an unconditional jump. The fallthrough
+    // block will be dead.
+    if (jump_type == kJumpIfTrue) {
+      BuildCheckCondition(node, true);
+      block = FinishBlock<Jump>({}, true_target);
+    } else {
+      BuildCheckCondition(node, false);
+      block = FinishBlock<Jump>({}, false_target);
+    }
+  } else if (root_index == RootIndex::kTrueValue ||
+             root_index == RootIndex::kFalseValue) {
     if (root_index == RootIndex::kFalseValue) {
       std::swap(true_target, false_target);
     }
@@ -10766,10 +10901,11 @@ void MaglevGraphBuilder::BuildBranchIfRootConstant(
 
   StartFallthroughBlock(fallthrough_offset, block);
 }
-void MaglevGraphBuilder::BuildBranchIfTrue(ValueNode* node,
-                                           JumpType jump_type) {
+void MaglevGraphBuilder::BuildBranchIfTrue(ValueNode* node, JumpType jump_type,
+                                           FeedbackSlot branch_slot) {
   BuildBranchIfRootConstant(node, jump_type, RootIndex::kTrueValue,
-                            BranchSpecializationMode::kAlwaysBoolean);
+                            BranchSpecializationMode::kAlwaysBoolean,
+                            branch_slot);
 }
 void MaglevGraphBuilder::BuildBranchIfNull(ValueNode* node,
                                            JumpType jump_type) {
@@ -10910,6 +11046,17 @@ void MaglevGraphBuilder::VisitJumpIfToBooleanTrue() {
 void MaglevGraphBuilder::VisitJumpIfToBooleanFalse() {
   BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfFalse);
 }
+
+void MaglevGraphBuilder::VisitJumpIfToBooleanTrueAndUpdateFeedback() {
+  // FIXME
+  BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfTrue);
+}
+
+void MaglevGraphBuilder::VisitJumpIfToBooleanFalseAndUpdateFeedback() {
+  // FIXME
+  BuildBranchIfToBooleanTrue(GetRawAccumulator(), kJumpIfFalse);
+}
+
 void MaglevGraphBuilder::VisitJumpIfTrue() {
   BuildBranchIfTrue(GetAccumulatorTagged(), kJumpIfTrue);
 }
