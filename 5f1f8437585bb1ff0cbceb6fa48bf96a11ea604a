@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "381a3b87_9220bef3",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-17T15:58:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "310352dd_0e4da98e",
+      "range": {
+        "startLine": 311,
+        "startChar": 22,
+        "endLine": 311,
+        "endChar": 23
+      },
+      "revId": "5f1f8437585bb1ff0cbceb6fa48bf96a11ea604a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91d44143_fe0dfcca",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f665eb37_fabfc6b5",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-17T15:58:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91d44143_fe0dfcca",
+      "range": {
+        "startLine": 319,
+        "startChar": 39,
+        "endLine": 319,
+        "endChar": 40
+      },
+      "revId": "5f1f8437585bb1ff0cbceb6fa48bf96a11ea604a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad55f0c8_841f678b",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-05-16T14:40:20Z",
       "side": 1,
       "message": "Please add a brief comment here explaining why we only allow index 0.",
+      "range": {
+        "startLine": 369,
+        "startChar": 28,
+        "endLine": 369,
+        "endChar": 32
+      },
+      "revId": "5f1f8437585bb1ff0cbceb6fa48bf96a11ea604a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7755137c_e8cf8e78",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-17T15:58:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad55f0c8_841f678b",
       "range": {
         "startLine": 369,
         "startChar": 28,
