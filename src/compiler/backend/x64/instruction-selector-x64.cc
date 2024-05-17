@@ -1007,6 +1007,10 @@ namespace {
 ArchOpcode GetLoadOpcode(LoadRepresentation load_rep) {
   ArchOpcode opcode;
   switch (load_rep.representation()) {
+    case MachineRepresentation::kFloat16:
+      // TODO(FP16): load properly
+      opcode = kX64Movss;
+      break;
     case MachineRepresentation::kFloat32:
       opcode = kX64Movss;
       break;
@@ -1070,6 +1074,9 @@ ArchOpcode GetLoadOpcode(LoadRepresentation load_rep) {
 
 ArchOpcode GetStoreOpcode(StoreRepresentation store_rep) {
   switch (store_rep.representation()) {
+    // TODO(FP16): store properly
+    case MachineRepresentation::kFloat16:
+      return kX64Movss;
     case MachineRepresentation::kFloat32:
       return kX64Movss;
     case MachineRepresentation::kFloat64:
@@ -3554,6 +3561,47 @@ RO_OP_T_LIST(RO_VISITOR)
 RR_OP_T_LIST(RR_VISITOR)
 #undef RR_VISITOR
 #undef RR_OP_T_LIST
+
+#define F16_OP_LIST(V)    \
+  V(F16x8Splat)           \
+  V(F16x8ExtractLane)     \
+  V(F16x8ReplaceLane)     \
+  V(F16x8Abs)             \
+  V(F16x8Neg)             \
+  V(F16x8Sqrt)            \
+  V(F16x8Add)             \
+  V(F16x8Sub)             \
+  V(F16x8Mul)             \
+  V(F16x8Div)             \
+  V(F16x8Min)             \
+  V(F16x8Max)             \
+  V(F16x8Pmin)            \
+  V(F16x8Pmax)            \
+  V(F16x8Ceil)            \
+  V(F16x8Floor)           \
+  V(F16x8Trunc)           \
+  V(F16x8NearestInt)      \
+  V(F16x8Eq)              \
+  V(F16x8Ne)              \
+  V(F16x8Lt)              \
+  V(F16x8Gt)              \
+  V(F16x8Le)              \
+  V(F16x8Ge)              \
+  V(F16x8Qfma)            \
+  V(F16x8Qfms)            \
+  V(I16x8SConvertF16x8)   \
+  V(I16x8UConvertF16x8)   \
+  V(F16x8SConvertI16x8)   \
+  V(F16x8UConvertI16x8)   \
+  V(F16x8DemoteF32x4Zero) \
+  V(F32x4PromoteLowF16x8)
+
+#define F16_VISITOR(Name)     \
+  template <typename Adapter> \
+  void InstructionSelectorT<Adapter>::Visit##Name(node_t node) {}
+F16_OP_LIST(F16_VISITOR)
+#undef F16_VISITOR
+#undef F16_OP_LIST
 
 template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitTruncateFloat64ToWord32(node_t node) {
