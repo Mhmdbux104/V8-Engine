@@ -2862,7 +2862,47 @@ void MaglevGraphBuilder::VisitTestTypeOf() {
     return;
   }
   ValueNode* value = GetAccumulatorTagged();
-  SetAccumulator(AddNewNode<TestTypeOf>({value}, literal));
+  if (CheckType(value, NodeType::kBoolean)) {
+    SetAccumulator(GetRootConstant(literal == LiteralFlag::kBoolean
+                                       ? RootIndex::kTrueValue
+                                       : RootIndex::kFalseValue));
+  } else if (CheckType(value, NodeType::kNumber)) {
+    SetAccumulator(GetRootConstant(literal == LiteralFlag::kNumber
+                                       ? RootIndex::kTrueValue
+                                       : RootIndex::kFalseValue));
+  } else if (CheckType(value, NodeType::kString)) {
+    SetAccumulator(GetRootConstant(literal == LiteralFlag::kString
+                                       ? RootIndex::kTrueValue
+                                       : RootIndex::kFalseValue));
+  } else if (CheckType(value, NodeType::kSymbol)) {
+    SetAccumulator(GetRootConstant(literal == LiteralFlag::kSymbol
+                                       ? RootIndex::kTrueValue
+                                       : RootIndex::kFalseValue));
+  } else if (CheckType(value, NodeType::kCallable)) {
+    SetAccumulator(Select<BranchIfUndetectable>(
+        [&] {
+          return GetRootConstant(literal == LiteralFlag::kUndefined
+                                     ? RootIndex::kTrueValue
+                                     : RootIndex::kFalseValue);
+        },
+        [&] {
+          return GetRootConstant(literal == LiteralFlag::kFunction
+                                     ? RootIndex::kTrueValue
+                                     : RootIndex::kFalseValue);
+        },
+        {value}, CheckType::kOmitHeapObjectCheck));
+  } else if (IsNullValue(value) || CheckType(value, NodeType::kJSArray)) {
+    // TODO(victorgomes): Track JSReceiver, non-callable types in Maglev.
+    SetAccumulator(GetRootConstant(literal == LiteralFlag::kObject
+                                       ? RootIndex::kTrueValue
+                                       : RootIndex::kFalseValue));
+  } else if (IsUndefinedValue(value)) {
+    SetAccumulator(GetRootConstant(literal == LiteralFlag::kUndefined
+                                       ? RootIndex::kTrueValue
+                                       : RootIndex::kFalseValue));
+  } else {
+    SetAccumulator(AddNewNode<TestTypeOf>({value}, literal));
+  }
 }
 
 ReduceResult MaglevGraphBuilder::TryBuildScriptContextStore(
