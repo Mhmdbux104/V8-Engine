@@ -88,7 +88,8 @@ namespace internal {
   V(ArrayLengthChanged, "the array length changed")                            \
   V(GreaterThanMaxFastElementArray,                                            \
     "length is greater than the maximum for fast elements array")              \
-  V(Float16NotYetSupported, "float16 is not supported as machine operation")
+  V(Float16NotYetSupported, "float16 is not supported as machine operation")   \
+  V(UnexpectedBranch, "took a branch which we expected to be dead")
 
 enum class DeoptimizeReason : uint8_t {
 #define DEOPTIMIZE_REASON(Name, message) k##Name,
