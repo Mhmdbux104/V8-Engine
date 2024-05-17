@@ -9,12 +9,17 @@
 #include "src/compiler/linkage.h"
 #include "src/compiler/turboshaft/phase.h"
 
+namespace v8::internal::compiler {
+class PipelineData;
+}  // namespace v8::internal::compiler
+
 namespace v8::internal::compiler::turboshaft {
 
 struct BuildGraphPhase {
   DECL_TURBOSHAFT_PHASE_CONSTANTS(BuildGraph)
 
   base::Optional<BailoutReason> Run(PipelineData* data, Zone* temp_zone,
+                                    compiler::PipelineData* turbofan_data,
                                     Linkage* linkage);
 };
 
