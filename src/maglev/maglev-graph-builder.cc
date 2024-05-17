@@ -6041,8 +6041,10 @@ void MaglevGraphBuilder::VisitTypeOf() {
         SetAccumulator(GetRootConstant(RootIndex::kstring_string));
         break;
       case TypeOfFeedback::kFunction:
-        AddNewNode<CheckDetectableCallable>({value},
-                                            CheckType::kOmitHeapObjectCheck);
+        AddNewNode<CheckDetectableCallable>(
+            {value}, CheckType(value, NodeType::kAnyHeapObject)
+                         ? CheckType::kOmitHeapObjectCheck
+                         : CheckType::kCheckHeapObject);
         EnsureType(value, NodeType::kCallable);
         SetAccumulator(GetRootConstant(RootIndex::kfunction_string));
         break;
