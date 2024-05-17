@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c9564e_703f8017",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-17T20:09:12Z",
+      "side": 1,
+      "message": "ptal, somehow I lost this check in a later refactoring...",
+      "revId": "f4f548198fb5c85f5ed6a6d4f590c45f5bd5dc6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
