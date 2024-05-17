@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e0a9277_c9865f06",
+        "filename": "src/common/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-17T22:13:19Z",
+      "side": 1,
+      "message": "Nit: `AWAIT_USING` to be consistent with other strings here.",
+      "revId": "932bd450010ceb67dacb9e18f6546d84dc112506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2af4855_025a4c37",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-17T22:13:19Z",
+      "side": 1,
+      "message": "```suggestion\n  bool IfStartsWithUsingKeyword() {\n```",
+      "range": {
+        "startLine": 1113,
+        "startChar": 7,
+        "endLine": 1113,
+        "endChar": 24
+      },
+      "revId": "932bd450010ceb67dacb9e18f6546d84dc112506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3dee988_f44da979",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5513,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-17T22:13:19Z",
+      "side": 1,
+      "message": "This also needs a `is_await_allowed()`.",
+      "revId": "932bd450010ceb67dacb9e18f6546d84dc112506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b80fc9_7221ba2a",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5515,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-17T22:13:19Z",
+      "side": 1,
+      "message": "After discussions with Ron: this needs two token lookahead: [NLT] using [NLT] identifier, because of the cursed Automatic Semicolon Insertion (ASI).\n\nThe example from Ron is the following:\n\n```\nawait using\nx \u003d y\n```\n\nIs this an _AwaitExpression_ _AssignmentExpression_? Or is this _AwaitUsingDeclaration_? Because there\u0027s a newline, [NLT] disambiguates and means it\u0027s an _AwaitExpression_ _AssignmentExpression_. But we can\u0027t tell from _just_ looking at `using`, we also need to look at the token after `using`.",
+      "revId": "932bd450010ceb67dacb9e18f6546d84dc112506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
