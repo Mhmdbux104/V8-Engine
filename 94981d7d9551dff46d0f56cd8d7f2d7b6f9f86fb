@@ -16,6 +16,23 @@
       "message": "I\u0027m currently working on the NodeJS project. We have discovered a bug in one of the dependencies of V8 which is FP16. It has a bug which is fixed by a NodeJS community member here: https://github.com/Maratyszcza/FP16/pull/26. We want to port this change to V8 first and then to NodeJS. Can you please review this CL?",
       "revId": "94981d7d9551dff46d0f56cd8d7f2d7b6f9f86fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141c5c3b_00180c08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-17T12:52:35Z",
+      "side": 1,
+      "message": "You have to update the version in Chrome, in https://source.chromium.org/chromium/chromium/src/+/main:DEPS;l\u003d1513;drc\u003d5cd0270f1b3c6c064522c4a0ac769d7c50ec9415. V8 just mirrors whatever is used in Chrome.",
+      "revId": "94981d7d9551dff46d0f56cd8d7f2d7b6f9f86fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
