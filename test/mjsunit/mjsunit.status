@@ -1318,6 +1318,9 @@
   # Float parameters are not supported in the fast api
   'wasm/fast-api-calls-with-wellknown-imports': [SKIP],
 
+  # Needs JSPI supported
+  'regress/wasm/regress-336852356': [SKIP],
+
 }],  # arch in [ppc64, s390x]'
 
 ##############################################################################
