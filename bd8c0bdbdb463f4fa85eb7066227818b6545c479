@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "981d288a_b3d38acb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-17T18:38:05Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "bd8c0bdbdb463f4fa85eb7066227818b6545c479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27835e53_ade5a425",
@@ -105,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3a8a5f_f444b16d",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-17T18:38:05Z",
+      "side": 1,
+      "message": "I am removing the method in the next CL. I can send this to you as well.\n\nIn general, I think it\u0027s useful to have these methods return a bool as they will always be inlined and unused return values are optimized away.",
+      "parentUuid": "58e94181_e3dfcc97",
+      "range": {
+        "startLine": 269,
+        "startChar": 28,
+        "endLine": 269,
+        "endChar": 46
+      },
+      "revId": "bd8c0bdbdb463f4fa85eb7066227818b6545c479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15d31b0c_2f8847e8",
@@ -118,6 +159,30 @@
       "writtenOn": "2024-05-17T15:35:39Z",
       "side": 1,
       "message": "`if (!is_minor() || Heap::InYoungGeneration(value))` and merge the calls to `WhiteToGreyAndPush`?",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 19
+      },
+      "revId": "bd8c0bdbdb463f4fa85eb7066227818b6545c479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16cf985_d2ba62c8",
+        "filename": "src/heap/marking-barrier-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-17T18:38:05Z",
+      "side": 1,
+      "message": "Indeed. Let me keep them separate for this CL and merge in a follow up if they indeed can be merged still.\n\nI was thinking about delegating the the collectors for handling the marking but it\u0027s unclear whether this will work out best.",
+      "parentUuid": "15d31b0c_2f8847e8",
       "range": {
         "startLine": 80,
         "startChar": 2,
