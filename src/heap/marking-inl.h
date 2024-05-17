@@ -8,6 +8,7 @@
 #include "src/base/build_config.h"
 #include "src/base/macros.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/marking-inl.h"
 #include "src/heap/marking.h"
 #include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk-metadata.h"
@@ -356,6 +357,19 @@ bool LiveObjectRange::iterator::AdvanceToNextMarkedObject() {
 LiveObjectRange::iterator LiveObjectRange::begin() { return iterator(page_); }
 
 LiveObjectRange::iterator LiveObjectRange::end() { return iterator(); }
+
+bool MarkingHelper::ShouldMarkObject(Heap* heap, Tagged<HeapObject> object) {
+  const auto* chunk = MemoryChunk::FromHeapObject(object);
+  const auto flags = chunk->GetFlags();
+  if (flags & MemoryChunk::READ_ONLY_HEAP) {
+    return false;
+  }
+  if (V8_LIKELY(!(flags & MemoryChunk::IN_WRITABLE_SHARED_SPACE))) {
+    return true;
+  }
+  // Object in shared writable space.
+  return heap->isolate()->is_shared_space_isolate();
+}
 
 }  // namespace v8::internal
 
