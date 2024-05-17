@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "055e2946_12b52c36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-17T15:06:41Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "cf8f35bd27f7b28615c00991564e770ca4185253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b889b77_aecbdbc5",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-17T15:06:41Z",
+      "side": 1,
+      "message": "I guess we should make this uniform at some point.",
+      "revId": "cf8f35bd27f7b28615c00991564e770ca4185253",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
