@@ -1078,4 +1078,22 @@ TEST_F(DeclsTest, TestUsing) {
   }
 }
 
+TEST_F(DeclsTest, TestAwaitUsing) {
+  i::v8_flags.js_explicit_resource_management = true;
+  HandleScope scope(isolate());
+
+  {
+    SimpleContext context;
+    context.Check("await using x = 42;", EXPECT_ERROR);
+    context.Check("{ await using await x = 1;}", EXPECT_ERROR);
+    context.Check("{ await using \n x = 1;}", EXPECT_EXCEPTION);
+    context.Check("{await using {x} = {x:5};}", EXPECT_ERROR);
+    context.Check("{for(await using x in [1, 2, 3]){\n console.log(x);}}",
+                  EXPECT_ERROR);
+    context.Check(
+        "{for(await using {x} = {x:5}; x < 10 ; i++) {\n console.log(x);}}",
+        EXPECT_ERROR);
+  }
+}
+
 }  // namespace v8
