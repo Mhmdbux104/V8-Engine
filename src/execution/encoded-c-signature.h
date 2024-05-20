@@ -33,6 +33,9 @@ struct EncodedCSignature {
     return (bitfield_ & (static_cast<uint32_t>(1) << index)) != 0;
   }
   bool IsReturnFloat() const { return IsFloat(kReturnIndex); }
+  bool IsReturnFloat64() const {
+    return IsFloat(kReturnIndex) && return_type_is_float64_;
+  }
   void SetFloat(int index) { bitfield_ |= (static_cast<uint32_t>(1) << index); }
 
   bool IsValid() const { return parameter_count_ < kInvalidParamCount; }
@@ -47,9 +50,9 @@ struct EncodedCSignature {
 
   static const int kReturnIndex = 31;
   static const int kInvalidParamCount = kReturnIndex + 1;
-
  private:
   uint32_t bitfield_ = 0;  // Bit i is set if floating point, unset if not.
+  bool return_type_is_float64_ = false;
 
   int parameter_count_ = kInvalidParamCount;
 };

@@ -34,6 +34,11 @@ EncodedCSignature::EncodedCSignature(const CFunctionInfo* signature) {
           CTypeInfo::SequenceType::kScalar &&
       CTypeInfo::IsFloatingPointType(signature->ReturnInfo().GetType())) {
     SetFloat(EncodedCSignature::kReturnIndex);
+    if (signature->ReturnInfo().GetType() == CTypeInfo::Type::kFloat64) {
+      return_type_is_float64_ = true;
+    } else {
+      return_type_is_float64_ = false;
+    }
   }
 }
 
