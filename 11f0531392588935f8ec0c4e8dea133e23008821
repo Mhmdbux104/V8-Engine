@@ -68,6 +68,24 @@
       "parentUuid": "14bd5a6b_2605c247",
       "revId": "11f0531392588935f8ec0c4e8dea133e23008821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48230992_f76a44b6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7271,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2024-05-20T15:00:24Z",
+      "side": 1,
+      "message": "@Toon, thanks for point out the `nof \u003e 4` heuristic issue. The number `4` is an empirical value. I will try replace the `compare and jump` instructions with the `loop` instructions. But I don\u0027t know if it is feasible to access the descriptor array in JIT code directly. Do you want me to implement the loop in JIT or in a builtin function?",
+      "parentUuid": "2941b9f8_33cbcddd",
+      "revId": "11f0531392588935f8ec0c4e8dea133e23008821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
