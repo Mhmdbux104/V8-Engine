@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da1d4dc6_b784ffcd",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-21T09:19:23Z",
+      "side": 1,
+      "message": "`RuntimeAbort` calls the runtime to cleanly exit, which makes debugging easier. That being said, I just realized that it isn\u0027t a block terminator (which means that control flow will later be merged back, and because RuntimeAbort calls the runtime, it has CanCallAnything side effects, which will wipe the state of most analysis), so `__ Unreachable` would definitely be better. \n\nI\u0027ve switched back to Unreachable, and added a TODO to cleanup RuntimeAbort (including making it a block terminator, and making it trap when v8_flags.trap_on_abort is true).",
+      "parentUuid": "a6222dfa_8425fe3a",
+      "range": {
+        "startLine": 646,
+        "startChar": 6,
+        "endLine": 646,
+        "endChar": 63
+      },
+      "revId": "77fdd851d29824f286439b9871c49b99cd80a6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "912f1429_20bc8f55",
         "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2024-05-17T08:48:39Z",
       "side": 1,
       "message": "So do I assume it correctly?\nThis value tracks the state:\nIt is initially the hole. When you call `super()`, it gets set to a non-holy value and then if we call `super()` again we see this here and throw \"super() already called\". Similarly, when accessing `this` we perform `ThrowSuperNotCalledIfHole` which does the same but the other way around.",
+      "range": {
+        "startLine": 676,
+        "startChar": 36,
+        "endLine": 676,
+        "endChar": 49
+      },
+      "revId": "77fdd851d29824f286439b9871c49b99cd80a6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bf58fb1_c258479c",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-21T09:19:23Z",
+      "side": 1,
+      "message": "Exactly 😊 (well, as far as I understand; I discovered the existence of these a few hours before you 😄)",
+      "parentUuid": "912f1429_20bc8f55",
       "range": {
         "startLine": 676,
         "startChar": 36,
