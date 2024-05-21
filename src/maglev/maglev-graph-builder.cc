@@ -10897,6 +10897,15 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfRootConstant(
   // swapped the accumulator isn't the original node anymore.
   BranchBuilder::PatchAccumulatorInBranchScope scope(builder, node, root_index);
 
+  if (!node->is_tagged()) {
+    if (node->properties().value_representation() ==
+            ValueRepresentation::kHoleyFloat64 &&
+        root_index == RootIndex::kUndefinedValue) {
+      return builder.Build<BranchIfFloat64IsHole>({node});
+    }
+    return builder.AlwaysFalse();
+  }
+
   if (root_index != RootIndex::kTrueValue &&
       root_index != RootIndex::kFalseValue &&
       CheckType(node, NodeType::kBoolean)) {
@@ -11641,6 +11650,9 @@ ReduceResult MaglevGraphBuilder::TryReduceGetIterator(ValueNode* receiver,
   auto throw_iterator_error = [&] {
     return BuildCallRuntime(Runtime::kThrowIteratorError, {receiver});
   };
+  if (!iterator_method->is_tagged()) {
+    return throw_iterator_error();
+  }
   auto throw_symbol_iterator_invalid = [&] {
     return BuildCallRuntime(Runtime::kThrowSymbolIteratorInvalid, {});
   };
