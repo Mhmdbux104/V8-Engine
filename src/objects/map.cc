@@ -585,15 +585,21 @@ Map::FieldCounts Map::GetFieldCounts() const {
 void Map::DeprecateTransitionTree(Isolate* isolate) {
   if (is_deprecated()) return;
   DisallowGarbageCollection no_gc;
+  ReadOnlyRoots roots(isolate);
   TransitionsAccessor transitions(isolate, *this);
-  transitions.ForEachTransition(
+  transitions.ForEachTransitionWithKey(
       &no_gc,
-      [isolate](Tagged<Map> map) { map->DeprecateTransitionTree(isolate); }
-#ifndef V8_MOVE_PROTOYPE_TRANSITIONS_FIRST
-      ,
-      nullptr
+      [&](Tagged<Name> key, Tagged<Map> map) {
+        if (TransitionsAccessor::IsSpecialSidestepTransition(roots, key)) {
+          return;
+        }
+        map->DeprecateTransitionTree(isolate);
+      },
+      [&](Tagged<Map> map) {
+#ifdef V8_MOVE_PROTOYPE_TRANSITIONS_FIRST
+        map->DeprecateTransitionTree(isolate);
 #endif
-  );
+      });
   DCHECK(!IsFunctionTemplateInfo(constructor_or_back_pointer()));
   DCHECK(CanBeDeprecated());
   set_is_deprecated(true);
