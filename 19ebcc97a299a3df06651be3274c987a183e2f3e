@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8547e0b_efd4c783",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-21T16:39:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b6e86b2_0b8d42e3",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "19ebcc97a299a3df06651be3274c987a183e2f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04072d11_a7966c69",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c3bc9d4_f6ece135",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 5223,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-21T16:39:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04072d11_a7966c69",
+      "range": {
+        "startLine": 5223,
+        "startChar": 21,
+        "endLine": 5223,
+        "endChar": 73
+      },
+      "revId": "19ebcc97a299a3df06651be3274c987a183e2f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d439ff94_033e8e67",
@@ -60,6 +108,24 @@
       "writtenOn": "2024-05-16T16:40:05Z",
       "side": 1,
       "message": "This check will not be necessary in the next patch set.",
+      "revId": "19ebcc97a299a3df06651be3274c987a183e2f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "082d3110_f19c572b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3275,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-21T16:39:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d439ff94_033e8e67",
       "revId": "19ebcc97a299a3df06651be3274c987a183e2f3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2563b44b_6e775c2f",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3529,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-21T16:39:25Z",
+      "side": 1,
+      "message": "Unfortunately we still need most of the changes in the GC. The problem there was not with the sentinel value but rather with the side-step transition pointing back to a different map (that is not the owner of the descriptor array).\n\nI still think it is a simplification overall.",
+      "parentUuid": "0f3425d6_d328656a",
+      "range": {
+        "startLine": 3529,
+        "startChar": 20,
+        "endLine": 3529,
+        "endChar": 65
+      },
+      "revId": "19ebcc97a299a3df06651be3274c987a183e2f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66ff5ea9_333b4909",
         "filename": "src/objects/map-updater.cc",
         "patchSetId": 17
@@ -100,6 +190,30 @@
       "writtenOn": "2024-05-16T16:40:05Z",
       "side": 1,
       "message": "`Tagged\u003cMap\u003e` would be nicer here (see `backlog`).",
+      "range": {
+        "startLine": 1219,
+        "startChar": 21,
+        "endLine": 1219,
+        "endChar": 28
+      },
+      "revId": "19ebcc97a299a3df06651be3274c987a183e2f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c381399_214e9504",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-21T16:39:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66ff5ea9_333b4909",
       "range": {
         "startLine": 1219,
         "startChar": 21,
