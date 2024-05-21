@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "298c7087_001513f6",
+        "filename": "src/heap/factory-base.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-21T09:46:42Z",
+      "side": 1,
+      "message": "Hmm, good point. I am not actually sure, I will check with Manos. If not, I guess we shouldn\u0027t add it even for this test.",
+      "parentUuid": "ab1933df_771c2fc1",
+      "revId": "7b4c78081bd7ad90f95cae82c4b1928e5154c69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "347b9a53_d8087acd",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 17
@@ -65,6 +83,24 @@
       "writtenOn": "2024-05-21T09:41:44Z",
       "side": 1,
       "message": "Why is this guaranteed at this point? Because we otherwise wouldn\u0027t see a forwarding address?",
+      "revId": "7b4c78081bd7ad90f95cae82c4b1928e5154c69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b088d59_3ca8e511",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 5257,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-21T09:46:42Z",
+      "side": 1,
+      "message": "Exactly. This is part of `UpdatePointersInClientHeap` in a shared GC. And a shared GC will only evacuate objects in shared space/main isolate but not in client isolates.",
+      "parentUuid": "347b9a53_d8087acd",
       "revId": "7b4c78081bd7ad90f95cae82c4b1928e5154c69d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
