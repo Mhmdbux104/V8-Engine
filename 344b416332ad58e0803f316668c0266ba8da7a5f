@@ -16,6 +16,23 @@
       "message": "ok, let\u0027s give this another try... ptal",
       "revId": "344b416332ad58e0803f316668c0266ba8da7a5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b4781a_203c4153",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-21T09:34:10Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "344b416332ad58e0803f316668c0266ba8da7a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
