@@ -1535,7 +1535,7 @@ void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
   DCHECK_EQ(actual_parameter_count, eax);
 
   // On function call, call into the debugger if necessary.
-  Label debug_hook, continue_after_hook;
+  Label debug_hook, continue_after_hook, done;
   {
     ExternalReference debug_hook_active =
         ExternalReference::debug_hook_on_function_call_address(isolate());
@@ -1551,8 +1551,11 @@ void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
     Move(edx, isolate()->factory()->undefined_value());
   }
 
-  Label done;
-  InvokePrologue(expected_parameter_count, actual_parameter_count, &done, type);
+  if (type != InvokeType::kJumpSkipPrologue) {
+    InvokePrologue(expected_parameter_count, actual_parameter_count, &done,
+                   type);
+  }
+
   // We call indirectly through the code field in the function to
   // allow recompilation to take effect without changing any of the
   // call sites.
@@ -1561,6 +1564,7 @@ void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
       CallJSFunction(function);
       break;
     case InvokeType::kJump:
+    case InvokeType::kJumpSkipPrologue:
       JumpJSFunction(function);
       break;
   }

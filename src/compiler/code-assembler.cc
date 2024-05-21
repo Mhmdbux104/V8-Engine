@@ -1191,12 +1191,14 @@ void CodeAssembler::TailCallRuntimeImpl(
 
 Node* CodeAssembler::CallStubN(StubCallMode call_mode,
                                const CallInterfaceDescriptor& descriptor,
-                               int input_count, Node* const* inputs) {
+                               int input_count, Node* const* inputs,
+                               bool with_signature) {
   DCHECK(call_mode == StubCallMode::kCallCodeObject ||
          call_mode == StubCallMode::kCallBuiltinPointer);
 
   // implicit nodes are target and optionally context.
   int implicit_nodes = descriptor.HasContextParameter() ? 2 : 1;
+  if (with_signature) implicit_nodes += 1;
   DCHECK_LE(implicit_nodes, input_count);
   int argc = input_count - implicit_nodes;
 #ifdef DEBUG
@@ -1212,7 +1214,7 @@ Node* CodeAssembler::CallStubN(StubCallMode call_mode,
 
   auto call_descriptor = Linkage::GetStubCallDescriptor(
       zone(), descriptor, stack_parameter_count, CallDescriptor::kNoFlags,
-      Operator::kNoProperties, call_mode);
+      Operator::kNoProperties, call_mode, with_signature);
 
   CallPrologue();
   Node* return_value =
@@ -1259,7 +1261,7 @@ Node* CodeAssembler::CallStubRImpl(StubCallMode call_mode,
     inputs.Add(context);
   }
 
-  return CallStubN(call_mode, descriptor, inputs.size(), inputs.data());
+  return CallStubN(call_mode, descriptor, inputs.size(), inputs.data(), false);
 }
 
 Node* CodeAssembler::CallJSStubImpl(const CallInterfaceDescriptor& descriptor,
@@ -1267,6 +1269,7 @@ Node* CodeAssembler::CallJSStubImpl(const CallInterfaceDescriptor& descriptor,
                                     TNode<Object> function,
                                     base::Optional<TNode<Object>> new_target,
                                     TNode<Int32T> arity,
+                                    TNode<Int32T> formal_parameter_count,
                                     std::initializer_list<Node*> args) {
   constexpr size_t kMaxNumArgs = 10;
   DCHECK_GE(kMaxNumArgs, args.size());
@@ -1281,8 +1284,14 @@ Node* CodeAssembler::CallJSStubImpl(const CallInterfaceDescriptor& descriptor,
   if (descriptor.HasContextParameter()) {
     inputs.Add(context);
   }
+#ifdef V8_ENABLE_SANDBOX_CFI
+  inputs.Add(formal_parameter_count);
+  constexpr bool kWithSignature = true;
+#else
+  constexpr bool kWithSignature = false;
+#endif
   return CallStubN(StubCallMode::kCallCodeObject, descriptor, inputs.size(),
-                   inputs.data());
+                   inputs.data(), kWithSignature);
 }
 
 void CodeAssembler::TailCallStubThenBytecodeDispatchImpl(
@@ -1331,14 +1340,22 @@ template V8_EXPORT_PRIVATE void CodeAssembler::TailCallBytecodeDispatch(
 void CodeAssembler::TailCallJSCode(TNode<Code> code, TNode<Context> context,
                                    TNode<JSFunction> function,
                                    TNode<Object> new_target,
-                                   TNode<Int32T> arg_count) {
+                                   TNode<Int32T> arg_count,
+                                   TNode<Int32T> formal_parameter_count) {
+#ifdef V8_ENABLE_SANDBOX_CFI
+  JSTrampolineWithSignatureDescriptor descriptor;
+  Node* nodes[] = {
+      code, function, new_target, arg_count, formal_parameter_count, context};
+#else
   JSTrampolineDescriptor descriptor;
+  Node* nodes[] = {code, function, new_target, arg_count, context};
+#endif  // V8_ENABLE_SANDBOX_CFI
+  CHECK_EQ(descriptor.GetParameterCount() + 2, arraysize(nodes));
+
   auto call_descriptor = Linkage::GetStubCallDescriptor(
       zone(), descriptor, descriptor.GetStackParameterCount(),
       CallDescriptor::kFixedTargetRegister, Operator::kNoProperties);
 
-  Node* nodes[] = {code, function, new_target, arg_count, context};
-  CHECK_EQ(descriptor.GetParameterCount() + 2, arraysize(nodes));
   raw_assembler()->TailCallN(call_descriptor, arraysize(nodes), nodes);
 }
 

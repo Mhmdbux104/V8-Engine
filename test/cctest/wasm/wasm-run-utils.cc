@@ -90,11 +90,14 @@ TestingModuleBuilder::TestingModuleBuilder(
     WasmImportWrapperCache::CacheKey key(
         kind, canonical_type_index, static_cast<int>(sig->parameter_count()),
         kNoSuspend);
+    int js_parameter_count =
+        maybe_import->js_function->shared()
+            ->internal_formal_parameter_count_without_receiver();
     auto import_wrapper = cache_scope[key];
     if (import_wrapper == nullptr) {
       import_wrapper = CompileImportWrapper(
           native_module_, isolate_->counters(), kind, sig, canonical_type_index,
-          static_cast<int>(sig->parameter_count()), kNoSuspend, &cache_scope);
+          js_parameter_count, kNoSuspend, &cache_scope);
     }
 
     ImportedFunctionEntry(trusted_instance_data_, maybe_import_index)
