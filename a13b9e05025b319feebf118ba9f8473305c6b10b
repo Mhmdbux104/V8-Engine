@@ -22,6 +22,30 @@
       },
       "revId": "a13b9e05025b319feebf118ba9f8473305c6b10b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba157b4_1a763354",
+        "filename": "src/profiler/allocation-tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2024-05-21T15:13:23Z",
+      "side": 1,
+      "message": "Yes, and it could be easy to fix, as we only use it when registering new function info. So we can just remove the line ends information when the script is freed.\n\nI will work on it.",
+      "parentUuid": "a82d80f8_f6445d29",
+      "range": {
+        "startLine": 230,
+        "startChar": 8,
+        "endLine": 230,
+        "endChar": 77
+      },
+      "revId": "a13b9e05025b319feebf118ba9f8473305c6b10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
