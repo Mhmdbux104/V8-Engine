@@ -33,6 +33,24 @@
       "message": "We have many roots containing heap numbers or SMIs. Do we really never use them in BuildBranch? If so add a CHECK. If not we need to handle them here.",
       "revId": "21bbfed8ad0dea55ca310bbd61a95463201c90c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4ba45f_a4a89af1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10906,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-21T10:24:00Z",
+      "side": 1,
+      "message": "Thanks! I didn\u0027t know. I guess Maglev will never emit a comparison to these roots. So I added a DCHECK.",
+      "parentUuid": "89e1f1fc_b14607c9",
+      "revId": "21bbfed8ad0dea55ca310bbd61a95463201c90c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
