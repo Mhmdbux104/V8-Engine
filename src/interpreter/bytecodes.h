@@ -391,6 +391,10 @@ namespace interpreter {
   /* - [End ToBoolean jumps] */                                                \
   V(JumpIfTrue, ImplicitRegisterUse::kReadAccumulator, OperandType::kUImm)     \
   V(JumpIfFalse, ImplicitRegisterUse::kReadAccumulator, OperandType::kUImm)    \
+  V(JumpIfTrueAndUpdateFeedback, ImplicitRegisterUse::kReadAccumulator,        \
+    OperandType::kUImm, OperandType::kIdx)                                     \
+  V(JumpIfFalseAndUpdateFeedback, ImplicitRegisterUse::kReadAccumulator,       \
+    OperandType::kUImm, OperandType::kIdx)                                     \
   V(JumpIfNull, ImplicitRegisterUse::kReadAccumulator, OperandType::kUImm)     \
   V(JumpIfNotNull, ImplicitRegisterUse::kReadAccumulator, OperandType::kUImm)  \
   V(JumpIfUndefined, ImplicitRegisterUse::kReadAccumulator,                    \
@@ -500,6 +504,8 @@ namespace interpreter {
   JUMP_TOBOOLEAN_CONDITIONAL_IMMEDIATE_BYTECODE_LIST(V) \
   V(JumpIfTrue)                                         \
   V(JumpIfFalse)                                        \
+  V(JumpIfTrueAndUpdateFeedback)                        \
+  V(JumpIfFalseAndUpdateFeedback)                       \
   V(JumpIfNull)                                         \
   V(JumpIfNotNull)                                      \
   V(JumpIfUndefined)                                    \

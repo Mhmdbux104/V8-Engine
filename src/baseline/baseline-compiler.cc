@@ -2122,6 +2122,18 @@ void BaselineCompiler::VisitJumpIfFalse() {
   JumpIfRoot(RootIndex::kFalseValue);
 }
 
+void BaselineCompiler::VisitJumpIfTrueAndUpdateFeedback() {
+  // TODO(340100647): We could continue collecting branch feedback in baseline,
+  // too.
+  JumpIfRoot(RootIndex::kTrueValue);
+}
+
+void BaselineCompiler::VisitJumpIfFalseAndUpdateFeedback() {
+  // TODO(340100647): We could continue collecting branch feedback in baseline,
+  // too.
+  JumpIfRoot(RootIndex::kFalseValue);
+}
+
 void BaselineCompiler::VisitJumpIfNull() { JumpIfRoot(RootIndex::kNullValue); }
 
 void BaselineCompiler::VisitJumpIfNotNull() {
