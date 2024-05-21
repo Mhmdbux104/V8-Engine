@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1738630a_ae566f32",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-21T10:25:11Z",
+      "side": 1,
+      "message": "One thing we have to be careful about, is that so far subsequent CheckStrings on the same string could be omitted in the 1st place (when using InferMaps in JSNativeContextSpecialization, although I\u0027m not 100% how this interacts with strings) or removed later (in RedundancyElimination). This won\u0027t be true anymore with your previous CL, because the following can happen:\n```\ns // some non-external string\nf(); // externalizes s\n// s is now external\n```\nIn this example, having a single CheckString before `f()` is not enough anymore: we\u0027d need one before and one after (assuming that we use `s` before and after). You don\u0027t have to worry about creating additional CheckString, since the bytecode-graph-builder, JSNativeContextSpecialization and JSCallReducer will take care of introducing CheckStrings everywhere. However, you have to make sure that CheckStrings are not eliminated where they shouldn\u0027t be, as I\u0027ve mentioned above. \n\nThis will have a cost as well :/\n\nThe steps you mention sound reasonable. Some comments:\n\n1) PropertyAccessBuilder::TryBuildStringCheck already sets the maps in quite a bunch of cases (in your CL). MapInference will not help you as it\u0027s currently written, because it doesn\u0027t look at CheckStrings (which is where the string maps are stored). If you can update it to also look at CheckStrings, then good.\n\n2) sounds good.\n\n3) sounds good.\n\n---\n\nI\u0027ll confess that I\u0027m not very confident that this will not impact performance negatively.\nI\u0027ve talked with some colleagues, and removing External string is on our radar, but it probably won\u0027t happen before a year or two. Since having the length of external string inside the sandbox can \"only\" lead to reads out of the sandbox and not writes, it might be easier to just wait until we\u0027ve removed external strings so that it\u0027s not an issue anymore.",
+      "parentUuid": "a9fd5a6c_66cbf1ce",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 2
+      },
+      "revId": "ac4d40358051e33048f68bf61a65ef2801f18fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a554d246_bb57ff87",
         "filename": "src/compiler/simplified-operator.h",
         "patchSetId": 2
