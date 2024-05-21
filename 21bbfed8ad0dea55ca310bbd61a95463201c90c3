@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "21bbfed8ad0dea55ca310bbd61a95463201c90c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e1f1fc_b14607c9",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10906,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-21T09:44:47Z",
+      "side": 1,
+      "message": "We have many roots containing heap numbers or SMIs. Do we really never use them in BuildBranch? If so add a CHECK. If not we need to handle them here.",
+      "revId": "21bbfed8ad0dea55ca310bbd61a95463201c90c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
