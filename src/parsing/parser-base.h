@@ -1138,6 +1138,7 @@ class ParserBase {
                     impl()->PreParserIdentifierToAstRawString(arg0));
   }
 
+  // do not propagate this use outside of class scope in arrow head
   V8_NOINLINE void ReportUnexpectedToken(Token::Value token);
 
   void ValidateFormalParameters(LanguageMode language_mode,
@@ -1155,10 +1156,16 @@ class ParserBase {
     DeclarationScope* receiver_scope = closure_scope->GetReceiverScope();
     Variable* var = receiver_scope->receiver();
     var->set_is_used();
-    if (closure_scope == receiver_scope) {
+    if (closure_scope == receiver_scope &&
+        !IsClassMembersInitializerFunction(receiver_scope->function_kind())) {
       // It's possible that we're parsing the head of an arrow function, in
       // which case we haven't realized yet that closure_scope !=
       // receiver_scope. Mark through the ExpressionScope for now.
+      //
+      // The exception to this is class initializers, which are parsed as
+      // function scopes but get called with the class constructor as the
+      // explicit receiver, even when the class expression is in the head of an
+      // arrow function.
       expression_scope()->RecordThisUse();
     } else {
       closure_scope->set_has_this_reference();
