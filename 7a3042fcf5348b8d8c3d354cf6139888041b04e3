@@ -39,6 +39,30 @@
       },
       "revId": "7a3042fcf5348b8d8c3d354cf6139888041b04e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c20cd3_2de4f31d",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 2194,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-21T09:40:42Z",
+      "side": 1,
+      "message": "I messed up a rebase; this is now in the next CL (https://crrev.com/c/5538024).\n\nThat being said, the reason for the failing test is interesting: I used to do `return {x: \u003csome Smi\u003e}.x;`, which created an object with a Smi field. In isolation, that worked without issue. However, in turboshaft-maglev-frontend.js, we have already created objects with the same map but an Object field for `x` rather that a Smi field. So, this test wasn\u0027t doing what I wanted and wasn\u0027t trying to store a Smi but rather any Object (and thus didn\u0027t deopt). I now fixed this by renaming the field.",
+      "parentUuid": "4c97f55c_be07df03",
+      "range": {
+        "startLine": 2194,
+        "startChar": 2,
+        "endLine": 2194,
+        "endChar": 19
+      },
+      "revId": "7a3042fcf5348b8d8c3d354cf6139888041b04e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
