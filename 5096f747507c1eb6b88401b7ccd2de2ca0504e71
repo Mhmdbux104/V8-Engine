@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "5096f747507c1eb6b88401b7ccd2de2ca0504e71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf7ca8fd_540fd2b7",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 5
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-21T12:02:04Z",
+      "side": 1,
+      "message": "FYI, this was a drive-by to ensure every shard configs on trybots are at least as fast as on CI.",
+      "range": {
+        "startLine": 950,
+        "startChar": 38,
+        "endLine": 950,
+        "endChar": 39
+      },
+      "revId": "5096f747507c1eb6b88401b7ccd2de2ca0504e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
