@@ -163,17 +163,15 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
 #endif
   }
 
-  bool ShouldMarkObject(Tagged<HeapObject> object) const {
-    if (InReadOnlySpace(object)) return false;
-    if (should_mark_shared_heap_) return true;
-    return !InAnySharedSpace(object);
-  }
+  V8_INLINE bool ShouldMarkObject(Tagged<HeapObject> object) const;
 
   // Marks the object  and pushes it on the marking work list. The `retainer` is
   // used for the reference summarizer to valide that the heap snapshot is in
   // sync with the marker.
   V8_INLINE bool MarkObject(Tagged<HeapObject> retainer,
                             Tagged<HeapObject> obj);
+  V8_INLINE bool MarkObject(Tagged<HeapObject> retainer, Tagged<HeapObject> obj,
+                            MarkingHelper::WorklistTarget target_worklist);
 
   V8_INLINE static constexpr bool ShouldVisitReadOnlyMapPointer() {
     return false;
@@ -279,6 +277,8 @@ class FullMarkingVisitorBase : public MarkingVisitorBase<ConcreteVisitor> {
   bool IsMarked(Tagged<HeapObject> obj) const {
     return MarkBit::From(obj).Get<AccessMode::ATOMIC>();
   }
+
+  MarkingState* marking_state() const { return this->heap_->marking_state(); }
 
   void MarkPointerTableEntry(Tagged<HeapObject> obj, IndirectPointerSlot slot);
 };

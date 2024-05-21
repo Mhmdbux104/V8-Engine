@@ -7,9 +7,11 @@
 
 #include "src/common/globals.h"
 #include "src/heap/ephemeron-remembered-set.h"
+#include "src/heap/marking-inl.h"
 #include "src/heap/marking-state-inl.h"
 #include "src/heap/marking-visitor.h"
 #include "src/heap/marking-worklist-inl.h"
+#include "src/heap/marking.h"
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/objects-visiting.h"
 #include "src/heap/pretenuring-handler-inl.h"
@@ -49,6 +51,35 @@ bool MarkingVisitorBase<ConcreteVisitor>::MarkObject(
   return false;
 }
 
+template <typename ConcreteVisitor>
+bool MarkingVisitorBase<ConcreteVisitor>::MarkObject(
+    Tagged<HeapObject> retainer, Tagged<HeapObject> object,
+    MarkingHelper::WorklistTarget target_worklist) {
+  DCHECK(ReadOnlyHeap::Contains(object) || heap_->Contains(object));
+  SynchronizePageAccess(object);
+  concrete_visitor()->AddStrongReferenceForReferenceSummarizer(retainer,
+                                                               object);
+  return MarkingHelper::TryMarkAndPush(
+      heap_, local_marking_worklists_,
+      static_cast<ConcreteVisitor*>(this)->marking_state(), target_worklist,
+      object);
+}
+
+template <typename ConcreteVisitor>
+bool MarkingVisitorBase<ConcreteVisitor>::ShouldMarkObject(
+    Tagged<HeapObject> object) const {
+  const auto internal = [this, object]() {
+    if (InReadOnlySpace(object)) return false;
+    if (should_mark_shared_heap_) return true;
+    return !InAnySharedSpace(object);
+  };
+  const bool should_mark = internal();
+  const bool should_mark_new =
+      MarkingHelper::ShouldMarkObject(heap_, object).has_value();
+  CHECK_EQ(should_mark, should_mark_new);
+  return should_mark;
+}
+
 // class template arguments
 template <typename ConcreteVisitor>
 // method template arguments
@@ -57,7 +88,11 @@ void MarkingVisitorBase<ConcreteVisitor>::ProcessStrongHeapObject(
     Tagged<HeapObject> host, THeapObjectSlot slot,
     Tagged<HeapObject> heap_object) {
   SynchronizePageAccess(heap_object);
-  if (!ShouldMarkObject(heap_object)) return;
+  const auto target_worklist =
+      MarkingHelper::ShouldMarkObject(heap_, heap_object);
+  if (!target_worklist) {
+    return;
+  }
   // TODO(chromium:1495151): Remove after diagnosing.
   if (V8_UNLIKELY(!MemoryChunk::FromHeapObject(heap_object)->IsMarking() &&
                   IsFreeSpaceOrFiller(
@@ -70,7 +105,7 @@ void MarkingVisitorBase<ConcreteVisitor>::ProcessStrongHeapObject(
                                     ->owner()
                                     ->identity()));
   }
-  MarkObject(host, heap_object);
+  MarkObject(host, heap_object, target_worklist.value());
   concrete_visitor()->RecordSlot(host, slot, heap_object);
 }
 
@@ -82,6 +117,8 @@ void MarkingVisitorBase<ConcreteVisitor>::ProcessWeakHeapObject(
     Tagged<HeapObject> host, THeapObjectSlot slot,
     Tagged<HeapObject> heap_object) {
   SynchronizePageAccess(heap_object);
+  // TODO(340989496): This needs to be reworked to be safe for pages that are
+  // always considered live.
   if (!ShouldMarkObject(heap_object)) return;
   if (concrete_visitor()->IsMarked(heap_object)) {
     // Weak references with live values are directly processed here to
@@ -145,7 +182,10 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitEmbeddedPointer(
   DCHECK(RelocInfo::IsEmbeddedObjectMode(rinfo->rmode()));
   Tagged<HeapObject> object =
       rinfo->target_object(ObjectVisitorWithCageBases::cage_base());
-  if (!ShouldMarkObject(object)) return;
+  const auto target_worklist = MarkingHelper::ShouldMarkObject(heap_, object);
+  if (!target_worklist) {
+    return;
+  }
 
   if (!concrete_visitor()->IsMarked(object)) {
     Tagged<Code> code = Code::unchecked_cast(host->raw_code(kAcquireLoad));
@@ -154,7 +194,7 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitEmbeddedPointer(
           std::make_pair(object, code));
       concrete_visitor()->AddWeakReferenceForReferenceSummarizer(host, object);
     } else {
-      MarkObject(host, object);
+      MarkObject(host, object, target_worklist.value());
     }
   }
   concrete_visitor()->RecordRelocSlot(host, rinfo, object);
@@ -167,8 +207,11 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitCodeTarget(
   Tagged<InstructionStream> target =
       InstructionStream::FromTargetAddress(rinfo->target_address());
 
-  if (!ShouldMarkObject(target)) return;
-  MarkObject(host, target);
+  const auto target_worklist = MarkingHelper::ShouldMarkObject(heap_, target);
+  if (!target_worklist) {
+    return;
+  }
+  MarkObject(host, target, target_worklist.value());
   concrete_visitor()->RecordRelocSlot(host, rinfo, target);
 }
 
@@ -241,9 +284,11 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitIndirectPointer(
     if (IsHeapObject(value)) {
       Tagged<HeapObject> obj = HeapObject::cast(value);
       SynchronizePageAccess(obj);
-      if (ShouldMarkObject(obj)) {
-        MarkObject(host, obj);
+      const auto target_worklist = MarkingHelper::ShouldMarkObject(heap_, obj);
+      if (!target_worklist) {
+        return;
       }
+      MarkObject(host, obj, target_worklist.value());
     }
   }
 #else
@@ -477,7 +522,7 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitFixedArrayWithProgressBar(
     if (end < size) {
       // The object can be pushed back onto the marking worklist only after
       // progress bar was updated.
-      DCHECK(ShouldMarkObject(object));
+      DCHECK(MarkingHelper::ShouldMarkObject(heap_, object).has_value());
       local_marking_worklists_->Push(object);
     }
   }
@@ -616,7 +661,11 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
         concrete_visitor()->AddWeakReferenceForReferenceSummarizer(table,
                                                                    value);
 
-        if (!ShouldMarkObject(value)) continue;
+        const auto target_worklist =
+            MarkingHelper::ShouldMarkObject(heap_, value);
+        if (!target_worklist) {
+          continue;
+        }
 
         // Revisit ephemerons with both key and value unreachable at end
         // of concurrent marking cycle.

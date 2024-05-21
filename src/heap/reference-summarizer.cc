@@ -122,6 +122,8 @@ class ReferenceSummarizerMarkingVisitor
   bool TryMark(Tagged<HeapObject> obj) { return true; }
   bool IsMarked(Tagged<HeapObject> obj) const { return false; }
 
+  ReferenceSummarizerMarkingState* marking_state() { return marking_state_; }
+
   void MarkPointerTableEntry(Tagged<HeapObject> host,
                              IndirectPointerSlot slot) {}
 

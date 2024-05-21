@@ -6,6 +6,7 @@
 
 #include "src/heap/marking-state-inl.h"
 #include "src/heap/marking-worklist-inl.h"
+#include "src/heap/marking.h"
 
 namespace v8 {
 namespace internal {

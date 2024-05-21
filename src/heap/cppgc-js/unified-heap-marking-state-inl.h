@@ -15,6 +15,7 @@
 #include "src/heap/mark-compact.h"
 #include "src/heap/marking-state-inl.h"
 #include "src/heap/marking-worklist-inl.h"
+#include "src/heap/marking.h"
 #include "src/objects/objects-inl.h"
 
 namespace v8 {
@@ -48,19 +49,13 @@ void UnifiedHeapMarkingState::MarkAndPush(
     return;
   }
   Tagged<HeapObject> heap_object = HeapObject::cast(object);
-  if (!ShouldMarkObject(heap_object)) return;
-  if (marking_state_->TryMark(heap_object)) {
-    local_marking_worklist_->Push(heap_object);
+  const auto worklist_target =
+      MarkingHelper::ShouldMarkObject(heap_, heap_object);
+  if (worklist_target) {
+    MarkingHelper::TryMarkAndPush(heap_, local_marking_worklist_,
+                                  marking_state_, worklist_target.value(),
+                                  heap_object);
   }
-}
-
-bool UnifiedHeapMarkingState::ShouldMarkObject(
-    Tagged<HeapObject> object) const {
-  // Keep up-to-date with `MarkCompactCollector::ShouldMarkObject()`.
-  if (InReadOnlySpace(object)) return false;
-  if (V8_LIKELY(!has_shared_space_)) return true;
-  if (is_shared_space_isolate_) return true;
-  return !InAnySharedSpace(object);
 }
 
 }  // namespace internal

@@ -9,9 +9,10 @@
 
 #include "src/base/atomic-utils.h"
 #include "src/common/globals.h"
+#include "src/heap/marking-worklist.h"
 #include "src/objects/heap-object.h"
 #include "src/objects/map.h"
-#include "src/utils/utils.h"
+#include "src/objects/tagged.h"
 
 namespace v8::internal {
 
@@ -274,6 +275,30 @@ class LiveObjectRange final {
 
  private:
   const PageMetadata* const page_;
+};
+
+struct MarkingHelper {
+  enum class WorklistTarget : uint8_t {
+    kRegular,
+    kOnHold,
+  };
+
+  // Returns whether an object is save to be marked. Returns an optional to
+  // indicate whether an object should be marked. The value of the optional
+  // indicates which worklist must be used.
+  //
+  // Works with full GC and young generation GC that uses sticky markbits.
+  static V8_INLINE std::optional<WorklistTarget> ShouldMarkObject(
+      Heap* heap, Tagged<HeapObject> object);
+
+  // Convenience helper around marking and pushing an object.
+  //
+  // Works with full GC and young generation GC that uses sticky markbits.
+  template <typename MarkingState>
+  static V8_INLINE bool TryMarkAndPush(
+      Heap* heap, MarkingWorklists::Local* marking_worklist,
+      MarkingState* marking_state, WorklistTarget target_worklis,
+      Tagged<HeapObject> object);
 };
 
 }  // namespace v8::internal
