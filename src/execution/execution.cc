@@ -415,9 +415,16 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
       Address recv = (*params.receiver).ptr();
       Address** argv = reinterpret_cast<Address**>(params.argv);
       RCS_SCOPE(isolate, RuntimeCallCounterId::kJS_Execution);
+#if V8_OS_ZOS
+      void* new_sp[1];
+      LESavStackAsync::getInstance().save(new_sp);  // from zoslib
+#endif
       value = Tagged<Object>(
           stub_entry.Call(isolate->isolate_data()->isolate_root(), orig_func,
                           func, recv, JSParameterCount(params.argc), argv));
+#if V8_OS_ZOS
+      LESavStackAsync::getInstance().restore();
+#endif
     } else {
       DCHECK_EQ(Execution::Target::kRunMicrotasks, params.execution_target);
 

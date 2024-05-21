@@ -165,6 +165,23 @@ class GeneratedCode {
     FATAL("Generated code execution not possible during cross-compilation.");
 #endif  // defined(V8_TARGET_OS_WIN) && !defined(V8_OS_WIN)
 #if ABI_USES_FUNCTION_DESCRIPTORS
+#if V8_OS_ZOS
+    // z/OS ABI requires function descriptors (FD). Artificially create a pseudo
+    // FD to ensure correct dispatch to generated code.  The 'volatile'
+    // declaration is required to avoid the compiler from not observing the
+    // alias of the pseudo FD to the function pointer, and hence, optimizing the
+    // pseudo FD declaration/initialization away.
+    volatile void* function_desc[2];
+    // TODO(alexy): zos - the order of the following 2 line is important as it
+    // is a workaround to a compiler bug that when compile with qNOEH option, it
+    // will execute the following line after calling the function if the inline
+    // asm run before assigning fn_ptr_, revisit when clang compiler is
+    // available on z/OS.
+    function_desc[1] = reinterpret_cast<void*>(fn_ptr_);
+    asm volatile(" stg 5,%0 " : "=m"(function_desc[0]) : : "r5");
+    Signature* fn = reinterpret_cast<Signature*>(function_desc);
+    return fn(args...);
+#else
     // AIX ABI requires function descriptors (FD).  Artificially create a pseudo
     // FD to ensure correct dispatch to generated code.  The 'volatile'
     // declaration is required to avoid the compiler from not observing the
@@ -174,6 +191,7 @@ class GeneratedCode {
                                         0};
     Signature* fn = reinterpret_cast<Signature*>(function_desc);
     return fn(args...);
+#endif  // V8_OS_ZOS
 #else
     return fn_ptr_(args...);
 #endif  // ABI_USES_FUNCTION_DESCRIPTORS

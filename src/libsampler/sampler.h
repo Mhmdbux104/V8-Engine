@@ -151,7 +151,11 @@ class V8_EXPORT_PRIVATE SamplerManager {
   // global lazy instance.
   friend class base::LeakyObject<SamplerManager>;
 
+#if V8_OS_ZOS
+  std::unordered_map<int, SamplerList> sampler_map_;
+#else
   std::unordered_map<pthread_t, SamplerList> sampler_map_;
+#endif
   AtomicMutex samplers_access_counter_{false};
 };
 

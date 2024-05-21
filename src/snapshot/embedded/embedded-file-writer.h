@@ -23,6 +23,12 @@
 
 namespace v8 {
 namespace internal {
+
+#ifdef __MVS__
+void DeclareLabelProlog(FILE* fp, const char* name);
+void DeclareLabelEpilogue(FILE* fp);
+#endif
+
 // Generates the embedded.S file which is later compiled into the final v8
 // binary. Its contents are exported through two symbols:
 //
@@ -89,7 +95,12 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
   }
 
   static FILE* GetFileDescriptorOrDie(const char* filename) {
+#ifdef __MVS__
+    // The binary mode results in an unreadable mixed mode embedded.S.
+    FILE* fp = v8::base::OS::FOpen(filename, "w");
+#else
     FILE* fp = v8::base::OS::FOpen(filename, "wb");
+#endif
     if (fp == nullptr) {
       i::PrintF("Unable to open file \"%s\" for writing.\n", filename);
       exit(1);
@@ -147,9 +158,16 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
     w->SectionRoData();
     w->AlignToDataAlignment();
     w->DeclareSymbolGlobal(EmbeddedBlobDataSymbol().c_str());
+#if V8_OS_ZOS
+    DeclareLabelProlog(w->fp(), EmbeddedBlobDataSymbol().c_str());
+#endif
     w->DeclareLabel(EmbeddedBlobDataSymbol().c_str());
 
     WriteBinaryContentsAsInlineAssembly(w, blob->data(), blob->data_size());
+#if V8_OS_ZOS
+    DeclareLabelEpilogue(w->fp());
+    w->Newline();
+#endif
   }
 
   void WriteBuiltin(PlatformEmbeddedFileWriterBase* w,
