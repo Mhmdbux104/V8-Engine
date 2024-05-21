@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "9af89702dbedc9be9fc5a818ea196b03f1a2c336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdae53ff_d1e6ea32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-21T07:33:36Z",
+      "side": 1,
+      "message": "GC side lgtm\n\nSamuel, not sure how you were involved (if at all). Can you double check whether that\u0027s okay?",
+      "revId": "9af89702dbedc9be9fc5a818ea196b03f1a2c336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0f9be4_7039e0f6",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-21T07:33:36Z",
+      "side": 1,
+      "message": "nit: `DCHECK` for shared trusted or trusted.",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 338,
+        "endChar": 5
+      },
+      "revId": "9af89702dbedc9be9fc5a818ea196b03f1a2c336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
