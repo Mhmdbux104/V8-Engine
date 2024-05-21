@@ -768,6 +768,8 @@ bool Heap::CreateLateReadOnlyNonJSReceiverMaps() {
 
     ALLOCATE_MAP(DICTIONARY_TEMPLATE_INFO_TYPE, DictionaryTemplateInfo::kSize,
                  dictionary_template_info)
+
+    ALLOCATE_MAP(MAP_TYPE, 0, clone_object_tansition_unsupported_marker)
   }
 
   return true;
