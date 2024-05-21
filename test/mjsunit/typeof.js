@@ -43,6 +43,8 @@ assertEquals('function', typeof new Proxy(_ => 42, {}));
 assertEquals('function', typeof class {});
 assertEquals('function', typeof Object);
 
+// Optimizing TypeOf
+
 function test2(v, t) {
   assertEquals(typeof v, t);
 }
@@ -55,6 +57,30 @@ function test(v1, t1, v2, t2) {
   %OptimizeFunctionOnNextCall(test2);
   test2(v1, t1);
   test2(v2, t2);
+}
+test(function(){}, 'function', {}, 'object');
+test(1, 'number', {}, 'object');
+test(1.2, 'number', {}, 'object');
+test("asdF", 'string', {}, 'object');
+test(undefined, 'undefined', {}, 'object');
+test(undefined, 'undefined', null, 'object');
+test(null, 'object', undefined, 'undefined');
+test(true, 'boolean', null, 'object');
+
+// Optimizing TestTypeOf
+
+function test2(v, t) {
+  return typeof v == t;
+}
+%PrepareFunctionForOptimization(test2);
+function test(v1, t1, v2, t2) {
+  %ClearFunctionFeedback(test2);
+  assertTrue(test2(v1, t1));
+  assertTrue(test2(v1, t1));
+  assertTrue(test2(v1, t1));
+  %OptimizeFunctionOnNextCall(test2);
+  assertTrue(test2(v1, t1));
+  assertTrue(test2(v2, t2));
 }
 test(function(){}, 'function', {}, 'object');
 test(1, 'number', {}, 'object');
