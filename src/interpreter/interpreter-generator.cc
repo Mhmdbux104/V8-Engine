@@ -2031,6 +2031,26 @@ IGNITION_HANDLER(JumpIfFalse, InterpreterAssembler) {
   JumpIfTaggedEqual(accumulator, FalseConstant(), 0);
 }
 
+// JumpIfTrueAndUpdateFeedback <imm> <branch_slot>
+//
+// Like JumpIfTrue, but also collects feedback in <branch_slot>.
+IGNITION_HANDLER(JumpIfTrueAndUpdateFeedback, InterpreterAssembler) {
+  TNode<Object> accumulator = GetAccumulator();
+  CSA_DCHECK(this, IsBoolean(CAST(accumulator)));
+  TNode<UintPtrT> branch_slot = BytecodeOperandIdx(1);
+  JumpIfTaggedEqual(accumulator, TrueConstant(), 0, &branch_slot);
+}
+
+// JumpIfFalseAndUpdateFeedback <imm> <branch_slot>
+//
+// Like JumpIfFalse, but also collects feedback in <branch_slot>.
+IGNITION_HANDLER(JumpIfFalseAndUpdateFeedback, InterpreterAssembler) {
+  TNode<Object> accumulator = GetAccumulator();
+  CSA_DCHECK(this, IsBoolean(CAST(accumulator)));
+  TNode<UintPtrT> branch_slot = BytecodeOperandIdx(1);
+  JumpIfTaggedEqual(accumulator, FalseConstant(), 0, &branch_slot);
+}
+
 // JumpIfFalseConstant <idx>
 //
 // Jump by the number of bytes in the Smi in the |idx| entry in the constant
