@@ -201,7 +201,8 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
   Handle<BytecodeArray> NewBytecodeArray(
       int length, const uint8_t* raw_bytecodes, int frame_size,
       uint16_t parameter_count, DirectHandle<TrustedFixedArray> constant_pool,
-      DirectHandle<TrustedByteArray> handler_table);
+      DirectHandle<TrustedByteArray> handler_table,
+      AllocationType allocation_type = AllocationType::kTrusted);
 
   Handle<BytecodeWrapper> NewBytecodeWrapper();
 
