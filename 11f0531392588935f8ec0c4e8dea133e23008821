@@ -86,6 +86,24 @@
       "parentUuid": "2941b9f8_33cbcddd",
       "revId": "11f0531392588935f8ec0c4e8dea133e23008821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d772baa6_9247cffb",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7271,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-21T11:25:27Z",
+      "side": 1,
+      "message": "As long as the map matches you should be able to access the descriptor array. You\u0027ll probably want to reload it from the map before accessing it though since it might be replaced on the map.",
+      "parentUuid": "48230992_f76a44b6",
+      "revId": "11f0531392588935f8ec0c4e8dea133e23008821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
