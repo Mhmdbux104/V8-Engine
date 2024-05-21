@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9bf885a_42ba8567",
+        "filename": "test/mjsunit/wasm/deopt/deopt-inlined.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-21T15:05:49Z",
+      "side": 1,
+      "message": "More to be added later on. Just trying to keep the changes as small as possible.",
+      "revId": "b0a97259dccb164cd93d2496ae6f053e68a51c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
