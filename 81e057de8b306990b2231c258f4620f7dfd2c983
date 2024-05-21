@@ -16,6 +16,24 @@
       "message": "outdated as it has been moved into the previous CL?",
       "revId": "81e057de8b306990b2231c258f4620f7dfd2c983",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58fd2047_009c5626",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-21T09:37:40Z",
+      "side": 1,
+      "message": "Argh, I messed up a rebase. Now it\u0027s fine :)",
+      "parentUuid": "846a0ee2_c3871b13",
+      "revId": "81e057de8b306990b2231c258f4620f7dfd2c983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
