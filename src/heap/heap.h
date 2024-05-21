@@ -767,6 +767,12 @@ class Heap final {
   TrustedLargeObjectSpace* trusted_lo_space() const {
     return trusted_lo_space_;
   }
+  SharedTrustedSpace* shared_trusted_space() const {
+    return shared_trusted_space_;
+  }
+  SharedTrustedLargeObjectSpace* shared_trusted_lo_space() const {
+    return shared_trusted_lo_space_;
+  }
 
   PagedSpace* shared_allocation_space() const {
     return shared_allocation_space_;
