@@ -16,6 +16,46 @@
       "message": "ptal, somehow I lost this check in a later refactoring...",
       "revId": "f4f548198fb5c85f5ed6a6d4f590c45f5bd5dc6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47392dcf_341e433f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-21T07:38:56Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "f4f548198fb5c85f5ed6a6d4f590c45f5bd5dc6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a363865_1b64e4f4",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6047,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-21T07:38:56Z",
+      "side": 1,
+      "message": "Why not GetCheckType?\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;drc\u003d25500788569fba101598cad43c17d6bebbe60f15;l\u003d1483",
+      "range": {
+        "startLine": 6045,
+        "startChar": 21,
+        "endLine": 6047,
+        "endChar": 54
+      },
+      "revId": "f4f548198fb5c85f5ed6a6d4f590c45f5bd5dc6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
