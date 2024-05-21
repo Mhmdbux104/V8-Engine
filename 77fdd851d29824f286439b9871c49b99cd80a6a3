@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "471f2e3e_bde7356f",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-21T09:39:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "da1d4dc6_b784ffcd",
+      "range": {
+        "startLine": 646,
+        "startChar": 6,
+        "endLine": 646,
+        "endChar": 63
+      },
+      "revId": "77fdd851d29824f286439b9871c49b99cd80a6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "912f1429_20bc8f55",
@@ -148,6 +172,30 @@
       "writtenOn": "2024-05-17T08:48:39Z",
       "side": 1,
       "message": "Nit: 80 cols, I\u0027ve heard JS allows string concatenation to solve this issue. 😎",
+      "range": {
+        "startLine": 2134,
+        "startChar": 15,
+        "endLine": 2134,
+        "endChar": 125
+      },
+      "revId": "77fdd851d29824f286439b9871c49b99cd80a6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22d2122_3b75940e",
+        "filename": "test/mjsunit/turboshaft/turboshaft-maglev-frontend.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-21T09:39:00Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "57921fde_63f61df2",
       "range": {
         "startLine": 2134,
         "startChar": 15,
