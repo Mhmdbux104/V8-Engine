@@ -21,6 +21,8 @@
 #include "src/compiler/linkage.h"
 #include "src/compiler/machine-operator.h"
 #include "src/compiler/node-origin-table.h"
+#include "src/compiler/phase.h"
+#include "src/compiler/pipeline-data-inl.h"
 #include "src/compiler/schedule.h"
 #include "src/compiler/scheduler.h"
 #include "src/compiler/simplified-operator.h"
@@ -42,12 +44,22 @@ struct ScheduleBuilder {
   PipelineData* data;
   CallDescriptor* call_descriptor;
   Zone* phase_zone;
+  compiler::PipelineData* turbofan_data;
 
   const Graph& input_graph = data->graph();
   JSHeapBroker* broker = data->broker();
-  Zone* graph_zone = data->graph_zone();
-  SourcePositionTable* source_positions = data->source_positions();
-  NodeOriginTable* origins = data->node_origins();
+  Zone* graph_zone = turbofan_data->graph_zone();
+  SourcePositionTable* source_positions = turbofan_data->source_positions();
+  NodeOriginTable* origins = turbofan_data->node_origins();
+
+  Schedule* const schedule = turbofan_data->schedule();
+  compiler::Graph* const tf_graph = turbofan_data->graph();
+  compiler::MachineOperatorBuilder& machine = *turbofan_data->machine();
+  compiler::CommonOperatorBuilder& common = *turbofan_data->common();
+  compiler::SimplifiedOperatorBuilder& simplified =
+      *turbofan_data->simplified();
+
+#if 0
   const size_t node_count_estimate =
       static_cast<size_t>(1.1 * input_graph.op_id_count());
   Schedule* const schedule =
@@ -60,6 +72,8 @@ struct ScheduleBuilder {
       InstructionSelector::AlignmentRequirements()};
   compiler::CommonOperatorBuilder common{graph_zone};
   compiler::SimplifiedOperatorBuilder simplified{graph_zone};
+#endif
+
   compiler::BasicBlock* current_block = schedule->start();
   const Block* current_input_block = nullptr;
   ZoneAbslFlatHashMap<int, Node*> parameters{phase_zone};
@@ -1934,9 +1948,10 @@ Node* ScheduleBuilder::ProcessOperation(const SetStackPointerOp& op) {
 }  // namespace
 
 RecreateScheduleResult RecreateSchedule(PipelineData* data,
+                                        compiler::PipelineData* turbofan_data,
                                         CallDescriptor* call_descriptor,
                                         Zone* phase_zone) {
-  ScheduleBuilder builder{data, call_descriptor, phase_zone};
+  ScheduleBuilder builder{data, call_descriptor, phase_zone, turbofan_data};
   return builder.Run();
 }
 
