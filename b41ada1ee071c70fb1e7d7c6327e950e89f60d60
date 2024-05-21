@@ -16,6 +16,40 @@
       "message": "Andreas, could you please have a look as fast-api-call owner?",
       "revId": "b41ada1ee071c70fb1e7d7c6327e950e89f60d60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96be06f1_6a6fff9a",
+        "filename": "src/execution/encoded-c-signature.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-21T12:08:44Z",
+      "side": 1,
+      "message": "Maybe it would be nicer to introduce symmetric `SetReturnFloat32()` and `SetReturnFloat64()`, instead of the implicit parameter.",
+      "revId": "b41ada1ee071c70fb1e7d7c6327e950e89f60d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9b5854_ec92d0a8",
+        "filename": "src/execution/encoded-c-signature.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-21T12:08:44Z",
+      "side": 1,
+      "message": "Please add a comment explaining this field, and please move the comment of `bitfield_` into a separate line.",
+      "revId": "b41ada1ee071c70fb1e7d7c6327e950e89f60d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
