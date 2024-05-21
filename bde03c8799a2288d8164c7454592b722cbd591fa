@@ -141,6 +141,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bae79e4_4829664b",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-05-21T14:59:06Z",
+      "side": 1,
+      "message": "As an alternative, we could separate the \"module goal symbol\"-ness from the \"support module syntax\"-ness, if that\u0027s preferred -- The module statement list could be parsed only for the module goal symbol, but the is_module() flag could be opted into by the script goal to support specific module syntaxes.\n\nAnother alternative, as Benedikt mentioned on the bug, it might be nice to just always support import.meta in the debugger, regardless of the script type, and presumably dynamic imports as well -- which would simplify things a bit, since we could always just opt in via IsREPLModeOrDebugEvaluate() or something when parsing a given feature.",
+      "parentUuid": "cd7e259a_e6123709",
+      "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a37612ee_1e585884",
         "filename": "test/cctest/test-debug.cc",
         "patchSetId": 3
