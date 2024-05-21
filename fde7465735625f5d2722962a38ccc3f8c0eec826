@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98fdeaa5_f347116a",
+        "filename": "test/cctest/wasm/wasm-simd-utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-21T10:12:54Z",
+      "side": 1,
+      "message": "I think that checking the opcode would be more precise that checking the output representation. (also, `rep` should be a ` base::Vector\u003cconst RegisterRepresentation\u003e`, so I\u0027m not even sure how this compiles)\n\nSomething like:\n```\nswitch (op.opcode) {\n#define CASE_SIMD_256(name) case Opcode::k##name: check_pass \u003d true; return\nTURBOSHAFT_SIMD256_OPERATION_LIST(CASE_SIMD_256)\n#undef(CASE_SIMD_256)\ndefault: break;\n}\n```",
+      "revId": "fde7465735625f5d2722962a38ccc3f8c0eec826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55dcba2a_9f6fce9c",
+        "filename": "test/cctest/wasm/wasm-simd-utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-21T10:12:54Z",
+      "side": 1,
+      "message": "I think that it would be nicer not to pass `check_pass` to the handlers, and make them return a boolean instead. In the constructor of TSSimd256VerifyScope (here), you could wrap the handlers in another handler that sets check_pass_ if the original handler returns true.\n\nSomething like:\n```\n explicit TSSimd256VerifyScope(\n      Zone* zone,\n      std::function\u003cbool(const compiler::turboshaft::Graph\u0026)\u003e raw_handler \u003d\n          nullptr) {\n    std::function\u003cvoid(const compiler::turboshaft::Graph\u0026)\u003e handler;\n    if (raw_handler) {\n      handler \u003d [\u0026](const compiler::turboshaft::Graph\u0026 graph) {\n        if (raw_handler(graph)) {\n          check_pass_ \u003d true;\n        }\n        // or, if handlers are called only once,\n        // check_pass_ \u003d raw_handler(graph) \n      }\n    } else {\n      handler \u003d [\u0026](const compiler::turboshaft::Graph\u0026 graph) {\n        if (VerifyHaveAnySimd256Op(graph)) {\n          check_pass_ \u003d true;\n        }\n      }\n    } \n    ...    \n }\n```",
+      "range": {
+        "startLine": 78,
+        "startChar": 38,
+        "endLine": 78,
+        "endChar": 49
+      },
+      "revId": "fde7465735625f5d2722962a38ccc3f8c0eec826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
