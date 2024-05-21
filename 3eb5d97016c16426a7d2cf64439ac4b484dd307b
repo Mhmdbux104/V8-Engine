@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "477a9f66_cb12fc91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-21T10:22:31Z",
+      "side": 1,
+      "message": "LGTM with a comment.\n\nDo you have a testcase that would have triggered the newly introduced DCHECK? If so, it would be good to check that in, to improve test coverage for this instruction.",
+      "revId": "3eb5d97016c16426a7d2cf64439ac4b484dd307b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0caafba0_53474470",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4824,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-21T10:22:31Z",
+      "side": 1,
+      "message": "Please drop the `#ifdef`, and just use the new version (`__ GetUnusedRegister(res_rc, {acc}, LiftoffRegList{lhs, rhs});`) unconditionally. That simplifies the code here, and it generally seems like a safer assumption that `dst` won\u0027t alias `lhs` or `rhs`.",
+      "range": {
+        "startLine": 4824,
+        "startChar": 0,
+        "endLine": 4824,
+        "endChar": 31
+      },
+      "revId": "3eb5d97016c16426a7d2cf64439ac4b484dd307b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
