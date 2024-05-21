@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e20358f_4457dfe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-21T09:13:59Z",
+      "side": 1,
+      "message": "Thanks. I changed it to return ReduceResult now. It is much cleaner.",
+      "revId": "7d79c18beeafbe3580c35bdb4f8262ecd4ceb74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
