@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e46a79f4_f6302ae3",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-05-21T15:14:45Z",
+      "side": 1,
+      "message": "Thanks for clarifying! I am also at a point were I find knowledge gaps to pursue this CL confidently. Given the security trade-off is not much given the performance concerns, waiting for removal of external strings sounds good to me.\n\nI would still like to understand the src/compiler component better, let me know if there are some good-first-bug in this area I can take a look at. Happy to contribute :)",
+      "parentUuid": "1738630a_ae566f32",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 511,
+        "endChar": 2
+      },
+      "revId": "ac4d40358051e33048f68bf61a65ef2801f18fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a554d246_bb57ff87",
         "filename": "src/compiler/simplified-operator.h",
         "patchSetId": 2
