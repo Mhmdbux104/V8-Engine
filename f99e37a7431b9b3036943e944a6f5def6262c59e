@@ -16,6 +16,24 @@
       "message": "PTALA, I\u0027ve removed the test because it was actually broken. There also seems no easy candidate for testing this write barrier for now. So I would like to land this without a test for now. Wdyt?",
       "revId": "f99e37a7431b9b3036943e944a6f5def6262c59e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e63319_fc08966b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-21T14:00:51Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "7ac33cab_df740eec",
+      "revId": "f99e37a7431b9b3036943e944a6f5def6262c59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
