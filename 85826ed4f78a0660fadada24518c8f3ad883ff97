@@ -49,6 +49,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0889aac0_dbd4f72d",
+        "filename": "src/heap/marking-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-21T14:07:41Z",
+      "side": 1,
+      "message": "Yeah, because the page flags are not implemented yet. The structure will stay like this though.",
+      "parentUuid": "b7f77c16_9a95e529",
+      "range": {
+        "startLine": 361,
+        "startChar": 60,
+        "endLine": 361,
+        "endChar": 76
+      },
+      "revId": "85826ed4f78a0660fadada24518c8f3ad883ff97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec072e1_4a57150f",
+        "filename": "src/heap/marking-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-21T14:07:41Z",
+      "side": 1,
+      "message": "Why? `ShouldMarkObject()` just determines where and how to mark. The mark bit check is generally after checking whether we should mark an object.",
+      "parentUuid": "8a7f2b27_830df2a2",
+      "range": {
+        "startLine": 361,
+        "startChar": 60,
+        "endLine": 361,
+        "endChar": 76
+      },
+      "revId": "85826ed4f78a0660fadada24518c8f3ad883ff97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26c6741e_1bb89900",
         "filename": "src/heap/marking-inl.h",
         "patchSetId": 1
@@ -83,6 +131,30 @@
       "writtenOn": "2024-05-21T14:00:56Z",
       "side": 1,
       "message": "Afiact we should not be getting here for objects in the read only heap (read only would return `{}` for the `WorklistTarget`).",
+      "range": {
+        "startLine": 388,
+        "startChar": 9,
+        "endLine": 388,
+        "endChar": 39
+      },
+      "revId": "85826ed4f78a0660fadada24518c8f3ad883ff97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda3828d_c366ec73",
+        "filename": "src/heap/marking-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-21T14:07:41Z",
+      "side": 1,
+      "message": "I thnk that used to mean a read-only space managed as external heap at some point. I merely copied the `DCHECK()` from all the other sites. It may be that this cannot happen anymore. Will check...",
+      "parentUuid": "c407f849_28abd58d",
       "range": {
         "startLine": 388,
         "startChar": 9,
