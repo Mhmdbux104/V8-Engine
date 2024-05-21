@@ -33,6 +33,23 @@
       "message": "LGTM. I\u0027ll take your word for it that all the magic constants are correct 😊\n\nRe dry-run access, I\u0027ve forwarded the question. Manually kicking off try jobs for now...",
       "revId": "569615119f5cf86347818134eda23c190c8ef545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8941439_963118cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-21T10:19:53Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "569615119f5cf86347818134eda23c190c8ef545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
