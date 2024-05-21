@@ -16,6 +16,86 @@
       "message": "ptal",
       "revId": "ff173b0fcdc60f73da6e5dc53fc5a9b47eceddd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e620ac_55e779bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-21T07:37:04Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "ff173b0fcdc60f73da6e5dc53fc5a9b47eceddd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40648734_3cf836f4",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2989,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-21T07:37:04Z",
+      "side": 1,
+      "message": "Nit: I would return a std::optional\u003cValueNode\u003e or a ReduceResult and set the accumulator at the call site. This would allow in the future to call TryTypeOf from anywhere.\nBut it\u0027s up to you.",
+      "range": {
+        "startLine": 2989,
+        "startChar": 0,
+        "endLine": 2989,
+        "endChar": 4
+      },
+      "revId": "ff173b0fcdc60f73da6e5dc53fc5a9b47eceddd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38cc64f7_48861193",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2999,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-21T07:37:04Z",
+      "side": 1,
+      "message": "Redudant",
+      "range": {
+        "startLine": 2999,
+        "startChar": 62,
+        "endLine": 2999,
+        "endChar": 79
+      },
+      "revId": "ff173b0fcdc60f73da6e5dc53fc5a9b47eceddd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15066f63_7a512022",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3540,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-21T07:37:04Z",
+      "side": 1,
+      "message": "Nice! It avoids the many calls to CheckType! +1.",
+      "revId": "ff173b0fcdc60f73da6e5dc53fc5a9b47eceddd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
