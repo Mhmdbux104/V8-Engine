@@ -39,6 +39,30 @@
       },
       "revId": "afaac5e6fe1ee666b936e27f59617de0df602cad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c1c11c2_e7f1133f",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-21T09:28:02Z",
+      "side": 1,
+      "message": "My understanding is that allocation failures are indeed always fatal.",
+      "parentUuid": "b6773516_66c91f5b",
+      "range": {
+        "startLine": 741,
+        "startChar": 31,
+        "endLine": 741,
+        "endChar": 40
+      },
+      "revId": "afaac5e6fe1ee666b936e27f59617de0df602cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
