@@ -140,6 +140,18 @@ namespace internal {
 #define V8_ENABLE_SANDBOX_BOOL false
 #endif
 
+// Sandbox CFI (used to ensure that caller and callee are compatible during
+// e.g. JavaScript function calls) is currently behind a separate compile-time
+// flag. This enables precise performance measurements, but also makes it easy
+// to identify the relevant places in the source code if the implementation
+// changes in the future.
+#ifdef V8_ENABLE_SANDBOX
+#define V8_ENABLE_SANDBOX_CFI true
+#define V8_ENABLE_SANDBOX_CFI_BOOL true
+#else
+#define V8_ENABLE_SANDBOX_CFI_BOOL false
+#endif
+
 #ifdef V8_ENABLE_CONTROL_FLOW_INTEGRITY
 #define ENABLE_CONTROL_FLOW_INTEGRITY_BOOL true
 #else

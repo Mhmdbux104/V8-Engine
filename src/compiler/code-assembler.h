@@ -1334,7 +1334,8 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   // only be used after arguments adaptation has been performed already.
   void TailCallJSCode(TNode<Code> code, TNode<Context> context,
                       TNode<JSFunction> function, TNode<Object> new_target,
-                      TNode<Int32T> arg_count);
+                      TNode<Int32T> arg_count,
+                      TNode<Int32T> formal_parameter_count);
 
   template <class... TArgs>
   TNode<Object> CallJS(Builtin builtin, TNode<Context> context,
@@ -1347,9 +1348,12 @@ class V8_EXPORT_PRIVATE CodeAssembler {
                    !new_target.has_value());
     int argc = JSParameterCount(static_cast<int>(sizeof...(args)));
     TNode<Int32T> arity = Int32Constant(argc);
+    // The arity must match the formal parameter count of the target here.
+    TNode<Int32T> formal_parameter_count = Int32Constant(argc);
     TNode<Code> target = HeapConstantNoHole(callable.code());
     return CAST(CallJSStubImpl(callable.descriptor(), target, context, function,
-                               new_target, arity, {receiver, args...}));
+                               new_target, arity, formal_parameter_count,
+                               {receiver, args...}));
   }
 
   template <class... TArgs>
@@ -1361,10 +1365,13 @@ class V8_EXPORT_PRIVATE CodeAssembler {
     DCHECK_EQ(callable.descriptor(), JSTrampolineDescriptor{});
     int argc = JSParameterCount(static_cast<int>(sizeof...(args)));
     TNode<Int32T> arity = Int32Constant(argc);
+    // The arity must match the formal parameter count of the target here.
+    TNode<Int32T> formal_parameter_count = Int32Constant(argc);
     TNode<Object> receiver = LoadRoot(RootIndex::kUndefinedValue);
     TNode<Code> target = HeapConstantNoHole(callable.code());
     return CAST(CallJSStubImpl(callable.descriptor(), target, context, function,
-                               new_target, arity, {receiver, args...}));
+                               new_target, arity, formal_parameter_count,
+                               {receiver, args...}));
   }
 
   template <class... TArgs>
@@ -1484,11 +1491,13 @@ class V8_EXPORT_PRIVATE CodeAssembler {
                        TNode<Object> target, TNode<Object> context,
                        TNode<Object> function,
                        base::Optional<TNode<Object>> new_target,
-                       TNode<Int32T> arity, std::initializer_list<Node*> args);
+                       TNode<Int32T> arity,
+                       TNode<Int32T> formal_parameter_count,
+                       std::initializer_list<Node*> args);
 
   Node* CallStubN(StubCallMode call_mode,
                   const CallInterfaceDescriptor& descriptor, int input_count,
-                  Node* const* inputs);
+                  Node* const* inputs, bool with_signature);
 
   Node* AtomicLoad(MachineType type, AtomicMemoryOrder order,
                    TNode<RawPtrT> base, TNode<WordT> offset);

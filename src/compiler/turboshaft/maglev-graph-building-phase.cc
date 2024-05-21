@@ -443,14 +443,25 @@ class GraphBuilder {
     arguments.push_back(Map(node->new_target()));
     arguments.push_back(__ Word32Constant(JSParameterCount(node->num_args())));
 
+#ifdef V8_ENABLE_SANDBOX_CFI
+    arguments.push_back(__ Word32Constant(node->expected_parameter_count()));
+#endif
+
     // Load the context from {callee}.
     OpIndex context =
         __ LoadField(callee, AccessBuilder::ForJSFunctionContext());
     arguments.push_back(context);
 
+#ifdef V8_ENABLE_SANDBOX_CFI
+    const CallDescriptor* descriptor =
+        Linkage::GetJSCallDescriptorWithSignature(
+            graph_zone(), false, 1 + node->num_args(),
+            CallDescriptor::kNeedsFrameState | CallDescriptor::kCanUseRoots);
+#else
     const CallDescriptor* descriptor = Linkage::GetJSCallDescriptor(
         graph_zone(), false, 1 + node->num_args(),
         CallDescriptor::kNeedsFrameState | CallDescriptor::kCanUseRoots);
+#endif
     SetMap(node, __ Call(V<CallTarget>::Cast(callee), frame_state,
                          base::VectorOf(arguments),
                          TSCallDescriptor::Create(descriptor, CanThrow::kYes,
