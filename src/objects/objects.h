@@ -826,7 +826,7 @@ enum EnsureElementsMode {
 };
 
 // Indicator for one component of an AccessorPair.
-enum AccessorComponent { ACCESSOR_GETTER, ACCESSOR_SETTER };
+enum AccessorComponent { ACCESSOR_GETTER, ACCESSOR_SETTER, AUTO_ACCESSOR };
 
 // Utility superclass for stack-allocated objects that must be updated
 // on gc.  It provides two ways for the gc to update instances, either

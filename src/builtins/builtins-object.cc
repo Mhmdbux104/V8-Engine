@@ -369,5 +369,55 @@ BUILTIN(ObjectSeal) {
   return *object;
 }
 
+namespace {
+MaybeHandle<String> GetAutoAccessorBackingDescriptionFromFunctionContext(
+    Isolate* isolate) {
+  Handle<Context> context(isolate->context(), isolate);
+  Handle<Object> name_symbol(context->get(Context::MIN_CONTEXT_SLOTS), isolate);
+  DCHECK(IsSymbol(*name_symbol));
+  Handle<String> description(
+      String::cast(Handle<Symbol>::cast(name_symbol)->description()), isolate);
+  return description;
+}
+}  // namespace
+
+BUILTIN(AutoAccessorGetter) {
+  HandleScope scope(isolate);
+  Handle<JSReceiver> receiver;
+
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, receiver,
+      Object::ToObject(isolate, args.atOrUndefined(isolate, 0)));
+  Handle<String> desc;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, desc,
+      GetAutoAccessorBackingDescriptionFromFunctionContext(isolate));
+
+  Handle<Object> result;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, result, Runtime::GetPrivateMember(isolate, receiver, desc));
+  return *result;
+}
+
+BUILTIN(AutoAccessorSetter) {
+  HandleScope scope(isolate);
+  Handle<JSReceiver> receiver;
+
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, receiver,
+      Object::ToObject(isolate, args.atOrUndefined(isolate, 0)));
+  Handle<String> desc;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, desc,
+      GetAutoAccessorBackingDescriptionFromFunctionContext(isolate));
+
+  Handle<Object> value = args.atOrUndefined(isolate, 1);
+  Handle<Object> result;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, result,
+      Runtime::SetPrivateMember(isolate, receiver, desc, value));
+  return *result;
+}
+
 }  // namespace internal
 }  // namespace v8

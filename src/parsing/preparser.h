@@ -1200,6 +1200,10 @@ class PreParser : public ParserBase<PreParser> {
                                           const PreParserExpression& property,
                                           bool is_constructor,
                                           ClassInfo* class_info) {}
+  V8_INLINE void DeclareAccessorBackingStorageVariable(
+      ClassScope* scope, const PreParserExpression& property, bool is_static,
+      bool is_private, ClassInfo* class_info, const PreParserIdentifier& name) {
+  }
   V8_INLINE void DeclarePublicClassField(ClassScope* scope,
                                          const PreParserExpression& property,
                                          bool is_static, bool is_computed_name,
