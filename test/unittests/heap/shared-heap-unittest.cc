@@ -137,6 +137,27 @@ TEST_F(SharedHeapTest, ConcurrentAllocationInSharedTrustedSpace) {
       });
 }
 
+TEST_F(SharedHeapTest, SharedTrustedSpaceWriteBarrier) {
+  static const uint8_t kRawBytes[] = {0xC3, 0x7E, 0xA5, 0x5A};
+  static const int kRawBytesSize = sizeof(kRawBytes);
+  static const int32_t kFrameSize = 32;
+  static const uint16_t kParameterCount = 2;
+
+  Isolate* isolate = i_isolate();
+  Factory* factory = isolate->factory();
+  Handle<TrustedFixedArray> constant_pool = factory->NewTrustedFixedArray(5);
+  for (int i = 0; i < 5; i++) {
+    Handle<Object> number = factory->NewHeapNumber(i);
+    constant_pool->set(i, *number);
+  }
+
+  Handle<TrustedByteArray> handler_table = factory->NewTrustedByteArray(3);
+  Handle<BytecodeArray> bytecode = factory->NewBytecodeArray(
+      kRawBytesSize, kRawBytes, kFrameSize, kParameterCount, constant_pool,
+      handler_table, AllocationType::kSharedTrusted);
+  USE(bytecode);
+}
+
 namespace {
 class SharedLargeOldSpaceAllocationThread final : public ParkingThread {
  public:
