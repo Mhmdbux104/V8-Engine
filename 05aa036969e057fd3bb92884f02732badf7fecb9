@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4542f6d7_0a1efde9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-05-21T10:30:06Z",
+      "side": 1,
+      "message": "Thanks! LGTM with one question.",
+      "revId": "05aa036969e057fd3bb92884f02732badf7fecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9511867_3c67cc21",
+        "filename": "test/mjsunit/wasm/deopt/deopt-many-params-tagged.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-05-21T10:30:06Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `{i: {gc: gc}}` or is it the same?",
+      "range": {
+        "startLine": 97,
+        "startChar": 33,
+        "endLine": 97,
+        "endChar": 42
+      },
+      "revId": "05aa036969e057fd3bb92884f02732badf7fecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
