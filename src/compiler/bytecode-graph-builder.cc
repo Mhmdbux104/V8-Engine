@@ -3575,6 +3575,16 @@ void BytecodeGraphBuilder::VisitJumpIfFalse() { BuildJumpIfFalse(); }
 
 void BytecodeGraphBuilder::VisitJumpIfFalseConstant() { BuildJumpIfFalse(); }
 
+void BytecodeGraphBuilder::VisitJumpIfTrueAndUpdateFeedback() {
+  // TODO(340100647): Consider using the branch feedback in TF.
+  BuildJumpIfTrue();
+}
+
+void BytecodeGraphBuilder::VisitJumpIfFalseAndUpdateFeedback() {
+  // TODO(340100647): Consider using the branch feedback in TF.
+  BuildJumpIfFalse();
+}
+
 void BytecodeGraphBuilder::VisitJumpIfToBooleanTrue() {
   BuildJumpIfToBooleanTrue();
 }
