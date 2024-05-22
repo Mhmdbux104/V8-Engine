@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a34df97_0a308418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-22T15:33:32Z",
+      "side": 1,
+      "message": "Hi!\n\nThis is still _very_ unpolished, but I wanted to get some early feedback on this. There are a couple of things that I don\u0027t like about the current CL and where I\u0027m looking for feedback. In particular:\n\n1. Currently, the new input (the \"signature\") comes after the actual argument count but before the context value. I\u0027m not sure this is the right approach though. I did this mostly because the context value seems to be somehow special. For example, in TF, it seems to be a special input type (see e.g. `Node::FirstContextIndex`).\n\n2. The CL introduces a new `JSTrampolineWithSignature` interface descriptor, which is a bit awkward. One reason for that is that we seem to have a few builtins that happen to use the JS calling convention, but aren\u0027t actually used as the code of a JSFunction, and so don\u0027t need the signature parameter.\n\n3. The CL currently duplicates `Linkage::GetJSCallDescriptor`, but we probably don\u0027t want to do that. This is to some degree a consequence of the first two issues I think: the signature parameter comes before the context parameter, but we need to be careful to keep the interface descriptor and the call descriptor in sync, otherwise we\u0027ll e.g. treat the signature input as context input or something like that.\n\n4. For non-sandbox builds, we don\u0027t use the signature register which requires some slightly hacky workarounds, e.g. when using `TailCallJSCode`. Maybe there is a better solution to this?\n\nI also don\u0027t feel like I have a solid understanding of how all the parts that this change affects work yet, so there is a good chance that there are much better solutions to some of these problems. Which is why I\u0027m looking for a first round of review now :)",
+      "revId": "78f4f47b74d93b8efbe843d393bf237f25c61bee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
