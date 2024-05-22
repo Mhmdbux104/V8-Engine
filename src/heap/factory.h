@@ -241,6 +241,24 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   inline DirectHandle<Name> InternalizeName(DirectHandle<T> name);
 #endif
 
+  // Import InternalizeJsonString overloads from base class.
+  using FactoryBase::InternalizeJsonString;
+
+  Handle<String> InternalizeJsonString(base::Vector<const char> str,
+                                       bool convert_encoding = false) {
+    return InternalizeJsonString(base::Vector<const uint8_t>::cast(str),
+                                 convert_encoding);
+  }
+
+  Handle<String> InternalizeJsonString(const char* str,
+                                       bool convert_encoding = false) {
+    return InternalizeJsonString(base::OneByteVector(str), convert_encoding);
+  }
+
+  template <typename SeqString>
+  Handle<String> InternalizeJsonString(Handle<SeqString>, int from, int length,
+                                       bool convert_encoding = false);
+
   // String creation functions.  Most of the string creation functions take
   // an AllocationType argument to optionally request that they be
   // allocated in the old generation. Otherwise the default is

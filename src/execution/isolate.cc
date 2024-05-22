@@ -4261,6 +4261,7 @@ void Isolate::Deinit() {
     string_forwarding_table()->TearDown();
   } else {
     DCHECK_NULL(string_table_.get());
+    DCHECK_NULL(json_string_table_.get());
     DCHECK_NULL(string_forwarding_table_.get());
   }
 
@@ -5044,6 +5045,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
   if (OwnsStringTables()) {
     string_table_ = std::make_unique<StringTable>(this);
+    json_string_table_ = std::make_unique<StringTable>(this);
     string_forwarding_table_ = std::make_unique<StringForwardingTable>(this);
   } else {
     // Only refer to shared string table after attaching to the shared isolate.

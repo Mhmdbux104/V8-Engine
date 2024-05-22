@@ -288,6 +288,11 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
   Handle<String> InternalizeString(base::Vector<const uint16_t> string,
                                    bool convert_encoding = false);
 
+  Handle<String> InternalizeJsonString(base::Vector<const uint8_t> string,
+                                       bool convert_encoding = false);
+  Handle<String> InternalizeJsonString(base::Vector<const uint16_t> string,
+                                       bool convert_encoding = false);
+
   template <class StringTableKey>
   Handle<String> InternalizeStringWithKey(StringTableKey* key);
 
