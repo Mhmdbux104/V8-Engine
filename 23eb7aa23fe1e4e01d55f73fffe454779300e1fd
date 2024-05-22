@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ede91c_e95c0b42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-22T08:02:30Z",
+      "side": 1,
+      "message": "PTALA. I believe this CL is now finally good for review.",
+      "revId": "23eb7aa23fe1e4e01d55f73fffe454779300e1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74380d5_f8e3f9c8",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-22T08:02:30Z",
+      "side": 1,
+      "message": "This is the Sparkplug write barrier only. Maglev does not have an indirect pointer\nbarrier at the moment.",
+      "revId": "23eb7aa23fe1e4e01d55f73fffe454779300e1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
