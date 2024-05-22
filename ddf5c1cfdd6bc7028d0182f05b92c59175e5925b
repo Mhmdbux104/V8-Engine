@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ce0389_55543c47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T12:17:46Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "ddf5c1cfdd6bc7028d0182f05b92c59175e5925b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5bba254_e6776800",
@@ -31,6 +48,127 @@
       "writtenOn": "2024-05-22T10:26:49Z",
       "side": 1,
       "message": "In Maglev: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d5564-5626;drc\u003d9e59b9023328e4c85990b20ce6a204a4e90d86c3\n\nAnd in Turbofan, this is more or less https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-call-reducer.cc;l\u003d4117-4148;drc\u003d9ebca66a57409dd9441868a9ce429c0c3f61409d (I used this in particular to check in which order to put the arguments, and for the argc count for the call descriptor).",
+      "revId": "ddf5c1cfdd6bc7028d0182f05b92c59175e5925b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93330ab0_a6544ac4",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T12:17:46Z",
+      "side": 1,
+      "message": "Acknowledged, I\u0027m not trying to read the turbofan implementation though. Too many `RemoveInput` + `ReplaceInput` + `InsertInput`... :D",
+      "parentUuid": "d5bba254_e6776800",
+      "revId": "ddf5c1cfdd6bc7028d0182f05b92c59175e5925b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1249d2fd_e700bc8d",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T12:17:46Z",
+      "side": 1,
+      "message": "I think there should be either a `TODO` for the tracking bug that adds `maglev_inline_api_calls` in this comment or we should make it `UNREACHABLE()` if we don\u0027t think that this would ever be implemented.",
+      "revId": "ddf5c1cfdd6bc7028d0182f05b92c59175e5925b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "129e26b0_ef672ee6",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T12:17:46Z",
+      "side": 1,
+      "message": "Just to clarify: If `!node-\u003eapi_holder().has_value()`, then these two arguments have the same value.",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 598,
+        "endChar": 47
+      },
+      "revId": "ddf5c1cfdd6bc7028d0182f05b92c59175e5925b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0f1ec39_826bf5ec",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T12:17:46Z",
+      "side": 1,
+      "message": "This is `maglev::Input`, so it\u0027s just a pointer? Just to clarify if copying makes sense. (My question could be an argument against using `auto`. 😊)",
+      "range": {
+        "startLine": 599,
+        "startChar": 9,
+        "endLine": 599,
+        "endChar": 13
+      },
+      "revId": "ddf5c1cfdd6bc7028d0182f05b92c59175e5925b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a36289_98f030b0",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T12:17:46Z",
+      "side": 1,
+      "message": "I have some difficulties understanding this: What\u0027s the difference between the implicit receiver and the rest of the special arguments like the context, the callee, the argument count, the `data` and the `api_holder` that are all passed but not part of the `node-\u003enum_args()`?",
+      "range": {
+        "startLine": 617,
+        "startChar": 45,
+        "endLine": 617,
+        "endChar": 70
+      },
+      "revId": "ddf5c1cfdd6bc7028d0182f05b92c59175e5925b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3dc7192_1cf37637",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/api-call-no-prof.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T12:17:46Z",
+      "side": 1,
+      "message": "I feel inclined to propose to add `--no-rcs` here.",
       "revId": "ddf5c1cfdd6bc7028d0182f05b92c59175e5925b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
