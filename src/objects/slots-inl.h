@@ -439,6 +439,28 @@ Tagged<Object> IndirectPointerSlot::ResolveCodePointerHandle(
   Address addr = GetProcessWideCodePointerTable()->GetCodeObject(handle);
   return Tagged<Object>(addr);
 }
+
+void ExternalBufferSlot::init(IsolateForSandbox isolate,
+                              Tagged<HeapObject> host,
+                              std::pair<Address, size_t> value) {
+  ExternalBufferTable& table = isolate.GetExternalBufferTableFor(tag_);
+  ExternalBufferHandle handle = table.AllocateAndInitializeEntry(
+      isolate.GetExternalBufferTableSpaceFor(tag_, host.address()), value,
+      tag_);
+  // Use a Release_Store to ensure that the stores into the table
+  // are not reordered after the store of the handle. Otherwise, other
+  // threads may access an uninitialized table entry and crash.
+  Release_StoreHandle(handle);
+}
+
+ExternalBufferHandle ExternalBufferSlot::Relaxed_LoadHandle() const {
+  return base::AsAtomic32::Relaxed_Load(location());
+}
+
+void ExternalBufferSlot::Release_StoreHandle(
+    ExternalBufferHandle handle) const {
+  return base::AsAtomic32::Release_Store(location(), handle);
+}
 #endif  // V8_ENABLE_SANDBOX
 
 template <typename SlotT>
