@@ -103,6 +103,24 @@
       "parentUuid": "c96d1c7f_95a65e87",
       "revId": "364850235140f393078927c220a540cbe4b7e00a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e348259_e8870ee0",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5882,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-05-22T23:01:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9079376_2ca81e47",
+      "revId": "364850235140f393078927c220a540cbe4b7e00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
