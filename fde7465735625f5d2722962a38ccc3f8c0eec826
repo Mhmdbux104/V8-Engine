@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85d5b8b_3daa9d29",
+        "filename": "test/cctest/wasm/wasm-simd-utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-22T08:37:17Z",
+      "side": 1,
+      "message": "Ah right, my mistake about the `ouputs_rep`; I read a little bit too fast your code and thought that you were doing `if (op.outputs_rep() \u003d\u003d RegisterRepresentation::Simd256())`, which would have been weird. My bad :)",
+      "parentUuid": "00cbd83a_b5cca917",
+      "revId": "fde7465735625f5d2722962a38ccc3f8c0eec826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55dcba2a_9f6fce9c",
