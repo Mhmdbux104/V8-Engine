@@ -163,6 +163,30 @@
       },
       "revId": "85826ed4f78a0660fadada24518c8f3ad883ff97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46fe8e56_cbc96c3b",
+        "filename": "src/heap/marking-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-22T07:17:51Z",
+      "side": 1,
+      "message": "I removed the read only heap part now. This is copied but should be outdated.",
+      "parentUuid": "dda3828d_c366ec73",
+      "range": {
+        "startLine": 388,
+        "startChar": 9,
+        "endLine": 388,
+        "endChar": 39
+      },
+      "revId": "85826ed4f78a0660fadada24518c8f3ad883ff97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
