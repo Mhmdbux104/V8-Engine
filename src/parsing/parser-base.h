@@ -868,6 +868,10 @@ class ParserBase {
     return (peek() == Token::kSemicolon) ? peek_end_position() : end_position();
   }
 
+  V8_INLINE Token::Value PeekAheadAhead() {
+    return scanner()->PeekAheadAhead();
+  }
+
   V8_INLINE Token::Value PeekAhead() { return scanner()->PeekAhead(); }
 
   V8_INLINE Token::Value Next() { return scanner()->Next(); }
@@ -5454,7 +5458,6 @@ ParserBase<Impl>::ParseStatementListItem() {
   // LexicalDeclaration[In, Yield, Await] :
   //   LetOrConst BindingList[?In, ?Yield, ?Await, +Pattern] ;
   //   UsingDeclaration[?In, ?Yield, ?Await, ~Pattern];
-
   switch (peek()) {
     case Token::kFunction:
       return ParseHoistableDeclaration(nullptr, false);
