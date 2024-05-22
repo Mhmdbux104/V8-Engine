@@ -1104,12 +1104,16 @@ Maybe<bool> ValueSerializer::WriteWasmModule(Handle<WasmModuleObject> object) {
     return ThrowDataCloneError(MessageTemplate::kDataCloneError, object);
   }
 
-  // TODO(titzer): introduce a Utils::ToLocal for WasmModuleObject.
   Maybe<uint32_t> transfer_id = delegate_->GetWasmModuleTransferId(
+<<<<<<< HEAD   (043c92 Version 12.0.267.28)
       reinterpret_cast<v8::Isolate*>(isolate_),
       v8::Local<v8::WasmModuleObject>::Cast(
           Utils::ToLocal(Handle<JSObject>::cast(object))));
   RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate_, Nothing<bool>());
+=======
+      reinterpret_cast<v8::Isolate*>(isolate_), Utils::ToLocal(object));
+  RETURN_VALUE_IF_EXCEPTION(isolate_, Nothing<bool>());
+>>>>>>> CHANGE (00413b Merged: Fix and clean up some JSObject::cast())
   uint32_t id = 0;
   if (transfer_id.To(&id)) {
     WriteTag(SerializationTag::kWasmModuleTransfer);

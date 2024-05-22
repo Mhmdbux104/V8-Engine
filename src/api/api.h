@@ -95,6 +95,7 @@ class RegisteredExtension {
   static RegisteredExtension* first_extension_;
 };
 
+<<<<<<< HEAD   (043c92 Version 12.0.267.28)
 #define TO_LOCAL_LIST(V)                               \
   V(ToLocal, AccessorPair, debug::AccessorPair)        \
   V(ToLocal, NativeContext, Context)                   \
@@ -134,6 +135,49 @@ class RegisteredExtension {
   V(FixedArrayToLocal, FixedArray, FixedArray)         \
   V(PrimitiveArrayToLocal, FixedArray, PrimitiveArray) \
   V(ToLocal, ScriptOrModule, ScriptOrModule)
+=======
+#define TO_LOCAL_LIST(V)                                 \
+  V(ToLocal, AccessorPair, debug::AccessorPair)          \
+  V(ToLocal, NativeContext, Context)                     \
+  V(ToLocal, Object, Value)                              \
+  V(ToLocal, Module, Module)                             \
+  V(ToLocal, Name, Name)                                 \
+  V(ToLocal, String, String)                             \
+  V(ToLocal, Symbol, Symbol)                             \
+  V(ToLocal, JSRegExp, RegExp)                           \
+  V(ToLocal, JSReceiver, Object)                         \
+  V(ToLocal, JSObject, Object)                           \
+  V(ToLocal, JSFunction, Function)                       \
+  V(ToLocal, JSArray, Array)                             \
+  V(ToLocal, JSMap, Map)                                 \
+  V(ToLocal, JSSet, Set)                                 \
+  V(ToLocal, JSProxy, Proxy)                             \
+  V(ToLocal, JSArrayBuffer, ArrayBuffer)                 \
+  V(ToLocal, JSArrayBufferView, ArrayBufferView)         \
+  V(ToLocal, JSDataView, DataView)                       \
+  V(ToLocal, JSRabGsabDataView, DataView)                \
+  V(ToLocal, JSTypedArray, TypedArray)                   \
+  V(ToLocalShared, JSArrayBuffer, SharedArrayBuffer)     \
+  V(ToLocal, FunctionTemplateInfo, FunctionTemplate)     \
+  V(ToLocal, ObjectTemplateInfo, ObjectTemplate)         \
+  V(ToLocal, DictionaryTemplateInfo, DictionaryTemplate) \
+  V(SignatureToLocal, FunctionTemplateInfo, Signature)   \
+  V(MessageToLocal, Object, Message)                     \
+  V(PromiseToLocal, JSObject, Promise)                   \
+  V(StackTraceToLocal, FixedArray, StackTrace)           \
+  V(StackFrameToLocal, StackFrameInfo, StackFrame)       \
+  V(NumberToLocal, Object, Number)                       \
+  V(IntegerToLocal, Object, Integer)                     \
+  V(Uint32ToLocal, Object, Uint32)                       \
+  V(ToLocal, BigInt, BigInt)                             \
+  V(ExternalToLocal, JSObject, External)                 \
+  V(CallableToLocal, JSReceiver, Function)               \
+  V(ToLocalPrimitive, Object, Primitive)                 \
+  V(FixedArrayToLocal, FixedArray, FixedArray)           \
+  V(PrimitiveArrayToLocal, FixedArray, PrimitiveArray)   \
+  V(ToLocal, ScriptOrModule, ScriptOrModule)             \
+  IF_WASM(V, ToLocal, WasmModuleObject, WasmModuleObject)
+>>>>>>> CHANGE (00413b Merged: Fix and clean up some JSObject::cast())
 
 #define OPEN_HANDLE_LIST(V)                    \
   V(Template, TemplateInfo)                    \

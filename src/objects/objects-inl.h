@@ -271,7 +271,21 @@ bool IsJSObjectThatCanBeTrackedAsPrototype(Tagged<HeapObject> obj) {
   // Do not optimize objects in the shared heap because it is not
   // threadsafe. Objects in the shared heap have fixed layouts and their maps
   // never change.
+<<<<<<< HEAD   (043c92 Version 12.0.267.28)
   return IsJSObject(obj) && !obj->InWritableSharedSpace();
+=======
+  return IsJSObject(obj) && !InWritableSharedSpace(*obj);
+}
+
+bool IsJSApiWrapperObject(Tagged<Map> map) {
+  const InstanceType instance_type = map->instance_type();
+  return InstanceTypeChecker::IsJSAPIObjectWithEmbedderSlots(instance_type) ||
+         InstanceTypeChecker::IsJSSpecialObject(instance_type);
+}
+
+bool IsJSApiWrapperObject(Tagged<HeapObject> js_obj) {
+  return IsJSApiWrapperObject(js_obj->map());
+>>>>>>> CHANGE (00413b Merged: Fix and clean up some JSObject::cast())
 }
 
 DEF_HEAP_OBJECT_PREDICATE(HeapObject, IsUniqueName) {

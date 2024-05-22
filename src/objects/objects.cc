@@ -1779,6 +1779,7 @@ bool Object::IterationHasObservableEffects(Tagged<Object> obj) {
   Isolate* isolate = array->GetIsolate();
 
   // Check that we have the original ArrayPrototype.
+<<<<<<< HEAD   (043c92 Version 12.0.267.28)
   i::HandleScope handle_scope(isolate);
   i::Handle<i::Context> context;
   if (!array->GetCreationContext().ToHandle(&context)) return false;
@@ -1786,6 +1787,12 @@ bool Object::IterationHasObservableEffects(Tagged<Object> obj) {
   Tagged<JSObject> array_proto = JSObject::cast(array->map()->prototype());
   auto initial_array_prototype =
       context->native_context()->initial_array_prototype();
+=======
+  Tagged<Object> array_proto = array->map()->prototype();
+  if (!IsJSObject(array_proto)) return true;
+  Tagged<NativeContext> native_context = array->GetCreationContext().value();
+  auto initial_array_prototype = native_context->initial_array_prototype();
+>>>>>>> CHANGE (00413b Merged: Fix and clean up some JSObject::cast())
   if (initial_array_prototype != array_proto) return true;
 
   // Check that the ArrayPrototype hasn't been modified in a way that would

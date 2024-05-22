@@ -635,6 +635,12 @@ V8_INLINE bool IsWasmObject(T obj, Isolate* = nullptr) {
 V8_INLINE bool IsJSObjectThatCanBeTrackedAsPrototype(Tagged<Object> obj);
 V8_INLINE bool IsJSObjectThatCanBeTrackedAsPrototype(Tagged<HeapObject> obj);
 
+<<<<<<< HEAD   (043c92 Version 12.0.267.28)
+=======
+V8_INLINE bool IsJSApiWrapperObject(Tagged<HeapObject> obj);
+V8_INLINE bool IsJSApiWrapperObject(Tagged<Map> map);
+
+>>>>>>> CHANGE (00413b Merged: Fix and clean up some JSObject::cast())
 #define DECL_STRUCT_PREDICATE(NAME, Name, name) \
   V8_INLINE bool Is##Name(Tagged<Object> obj);  \
   V8_INLINE bool Is##Name(Tagged<Object> obj, PtrComprCageBase cage_base);
