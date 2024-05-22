@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "933acc00_e29b0552",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5331,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T08:39:00Z",
+      "side": 1,
+      "message": "Ah, I think we can actually apply this change even with the merge conflict. I didn\u0027t realize that. I\u0027ll create a new patchset.",
+      "revId": "4fc369419865a2eff59a070e92dfcce487887ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
