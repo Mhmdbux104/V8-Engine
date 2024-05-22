@@ -17,6 +17,7 @@
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/turboshaft/assembler.h"
 #include "src/compiler/turboshaft/graph.h"
+#include "src/compiler/turboshaft/index.h"
 #include "src/compiler/turboshaft/machine-optimization-reducer.h"
 #include "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h"
 #include "src/compiler/turboshaft/operations.h"
@@ -558,6 +559,70 @@ class GraphBuilder {
 
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::CallKnownApiFunction* node,
+                                const maglev::ProcessingState& state) {
+    V<FrameState> frame_state = BuildFrameState(node->lazy_deopt_info());
+
+    if (node->inline_builtin()) {
+      DCHECK(v8_flags.maglev_inline_api_calls);
+      // TODO(dmercadier, 40912714, 42203760): The flag maglev_inline_api_calls
+      // is currently experimental, and it's not clear at this point if it will
+      // even become non-experimental, so we currently don't support it in the
+      // Maglev->Turboshaft translation. Note that a quick-fix would be to treat
+      // kNoProfilingInlined like kNoProfiling, although this would be slower
+      // than desired.
+      UNIMPLEMENTED();
+    }
+
+    OpIndex api_holder;
+    if (node->api_holder().has_value()) {
+      api_holder = __ HeapConstant(node->api_holder().value().object());
+    } else {
+      api_holder = Map(node->receiver());
+    }
+
+    V<Object> data;
+    if (node->data().IsSmi()) {
+      data = __ SmiConstant(node->data().AsSmi());
+    } else {
+      data = __ HeapConstant(node->data().AsHeapObject().object());
+    }
+
+    ApiFunction function(node->function_template_info().callback(broker_));
+    ExternalReference function_ref = ExternalReference::Create(
+        &function, ExternalReference::DIRECT_API_CALL);
+
+    base::SmallVector<OpIndex, 16> arguments;
+    arguments.push_back(__ ExternalConstant(function_ref));
+    arguments.push_back(__ Word32Constant(node->num_args()));
+    arguments.push_back(data);
+    arguments.push_back(api_holder);
+    arguments.push_back(Map(node->receiver()));
+    for (maglev::Input arg : node->args()) {
+      arguments.push_back(Map(arg));
+    }
+    arguments.push_back(Map(node->context()));
+
+    Builtin builtin;
+    switch (node->mode()) {
+      case maglev::CallKnownApiFunction::Mode::kNoProfiling:
+        builtin = Builtin::kCallApiCallbackOptimizedNoProfiling;
+        break;
+      case maglev::CallKnownApiFunction::Mode::kNoProfilingInlined:
+        // Handled earlier when checking `node->inline_builtin()`.
+        UNREACHABLE();
+      case maglev::CallKnownApiFunction::Mode::kGeneric:
+        builtin = Builtin::kCallApiCallbackOptimized;
+        break;
+    }
+
+    int stack_arg_count = node->num_args() + /* implicit receiver */ 1;
+    V<Any> result = GenerateBuiltinCall(
+        node, builtin, frame_state, base::VectorOf(arguments), stack_arg_count);
+    SetMap(node, result);
+
+    return maglev::ProcessResult::kContinue;
+  }
   V<Any> GenerateBuiltinCall(
       maglev::NodeBase* node, Builtin builtin, V<FrameState> frame_state,
       base::Vector<const OpIndex> arguments,
@@ -643,9 +708,75 @@ class GraphBuilder {
       __ CallRuntime_ThrowAccessedUninitializedVariable(
           isolate_, frame_state, native_context(),
           __ HeapConstant(node->name().object()));
-      // ThrowAccessedUninitializedVariable should not return.
+      // TODO(dmercadier): use RuntimeAbort here instead of Unreachable.
+      // However, before doing so, RuntimeAbort should be changed so that 1)
+      // it's a block terminator and 2) it doesn't call the runtime when
+      // v8_flags.trap_on_abort is true.
       __ Unreachable();
     }
+    return maglev::ProcessResult::kContinue;
+  }
+
+  maglev::ProcessResult Process(maglev::ThrowIfNotSuperConstructor* node,
+                                const maglev::ProcessingState& state) {
+    ThrowingScope throwing_scope(this, node);
+
+    V<HeapObject> constructor = Map(node->constructor());
+    V<i::Map> map = __ LoadMapField(constructor);
+    static_assert(Map::kBitFieldOffsetEnd + 1 - Map::kBitFieldOffset == 1);
+    V<Word32> bitfield =
+        __ template LoadField<Word32>(map, AccessBuilder::ForMapBitField());
+    IF_NOT (LIKELY(__ Word32BitwiseAnd(bitfield,
+                                       Map::Bits1::IsConstructorBit::kMask))) {
+      V<FrameState> frame_state = BuildFrameState(node->lazy_deopt_info());
+      __ CallRuntime_ThrowNotSuperConstructor(isolate_, frame_state,
+                                              native_context(), constructor,
+                                              Map(node->function()));
+      // TODO(dmercadier): use RuntimeAbort here instead of Unreachable.
+      // However, before doing so, RuntimeAbort should be changed so that 1)
+      // it's a block terminator and 2) it doesn't call the runtime when
+      // v8_flags.trap_on_abort is true.
+      __ Unreachable();
+    }
+
+    return maglev::ProcessResult::kContinue;
+  }
+
+  maglev::ProcessResult Process(maglev::ThrowSuperAlreadyCalledIfNotHole* node,
+                                const maglev::ProcessingState& state) {
+    ThrowingScope throwing_scope(this, node);
+
+    IF_NOT (LIKELY(__ RootEqual(Map(node->value()), RootIndex::kTheHoleValue,
+                                isolate_))) {
+      V<FrameState> frame_state = BuildFrameState(node->lazy_deopt_info());
+      __ CallRuntime_ThrowSuperAlreadyCalledError(isolate_, frame_state,
+                                                  native_context());
+      // TODO(dmercadier): use RuntimeAbort here instead of Unreachable.
+      // However, before doing so, RuntimeAbort should be changed so that 1)
+      // it's a block terminator and 2) it doesn't call the runtime when
+      // v8_flags.trap_on_abort is true.
+      __ Unreachable();
+    }
+
+    return maglev::ProcessResult::kContinue;
+  }
+
+  maglev::ProcessResult Process(maglev::ThrowSuperNotCalledIfHole* node,
+                                const maglev::ProcessingState& state) {
+    ThrowingScope throwing_scope(this, node);
+
+    IF (UNLIKELY(__ RootEqual(Map(node->value()), RootIndex::kTheHoleValue,
+                              isolate_))) {
+      V<FrameState> frame_state = BuildFrameState(node->lazy_deopt_info());
+      __ CallRuntime_ThrowSuperNotCalled(isolate_, frame_state,
+                                         native_context());
+      // TODO(dmercadier): use RuntimeAbort here instead of Unreachable.
+      // However, before doing so, RuntimeAbort should be changed so that 1)
+      // it's a block terminator and 2) it doesn't call the runtime when
+      // v8_flags.trap_on_abort is true.
+      __ Unreachable();
+    }
+
     return maglev::ProcessResult::kContinue;
   }
 
@@ -683,6 +814,29 @@ class GraphBuilder {
     SetMap(node,
            __ CallBuiltin_FastNewClosure(isolate_, frame_state, context,
                                          shared_function_info, feedback_cell));
+
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::CreateClosure* node,
+                                const maglev::ProcessingState& state) {
+    DCHECK(!node->properties().can_throw());
+
+    V<Context> context = Map(node->context());
+    V<SharedFunctionInfo> shared_function_info =
+        __ HeapConstant(node->shared_function_info().object());
+    V<FeedbackCell> feedback_cell =
+        __ HeapConstant(node->feedback_cell().object());
+
+    V<JSFunction> closure;
+    if (node->pretenured()) {
+      closure = __ CallRuntime_NewClosure_Tenured(
+          isolate_, context, shared_function_info, feedback_cell);
+    } else {
+      closure = __ CallRuntime_NewClosure(isolate_, context,
+                                          shared_function_info, feedback_cell);
+    }
+
+    SetMap(node, closure);
 
     return maglev::ProcessResult::kContinue;
   }
@@ -887,6 +1041,21 @@ class GraphBuilder {
         __ HeapConstant(node->feedback()), Map(node->context())};
 
     SetMap(node, GenerateBuiltinCall(node, Builtin::kGetIteratorWithFeedback,
+                                     frame_state, base::VectorOf(arguments)));
+    return maglev::ProcessResult::kContinue;
+  }
+
+  maglev::ProcessResult Process(maglev::CreateShallowObjectLiteral* node,
+                                const maglev::ProcessingState& state) {
+    V<FrameState> frame_state = BuildFrameState(node->lazy_deopt_info());
+
+    OpIndex arguments[] = {
+        __ HeapConstant(node->feedback().vector),
+        __ TaggedIndexConstant(node->feedback().index()),
+        __ HeapConstant(node->boilerplate_descriptor().object()),
+        __ SmiConstant(Smi::FromInt(node->flags())), native_context()};
+
+    SetMap(node, GenerateBuiltinCall(node, Builtin::kCreateShallowObjectLiteral,
                                      frame_state, base::VectorOf(arguments)));
     return maglev::ProcessResult::kContinue;
   }
@@ -1171,6 +1340,16 @@ class GraphBuilder {
         check_heap_object, node->transition_sources(),
         node->transition_target(),
         node->eager_deopt_info()->feedback_to_update());
+    return maglev::ProcessResult::kContinue;
+  }
+
+  maglev::ProcessResult Process(maglev::HasInPrototypeChain* node,
+                                const maglev::ProcessingState& state) {
+    ThrowingScope throwing_scope(this, node);
+
+    V<FrameState> frame_state = BuildFrameState(node->lazy_deopt_info());
+    SetMap(node, __ HasInPrototypeChain(Map(node->object()), node->prototype(),
+                                        frame_state, native_context()));
     return maglev::ProcessResult::kContinue;
   }
 
@@ -1901,6 +2080,22 @@ class GraphBuilder {
             node->eager_deopt_info()->feedback_to_update()));
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::CheckedSmiTagFloat64* node,
+                                const maglev::ProcessingState& state) {
+    V<Word32> as_int32 = __ ChangeFloat64ToInt32OrDeopt(
+        Map(node->input()), BuildFrameState(node->eager_deopt_info()),
+        CheckForMinusZeroMode::kCheckForMinusZero,
+        node->eager_deopt_info()->feedback_to_update());
+    SetMap(
+        node,
+        __ ConvertUntaggedToJSPrimitiveOrDeopt(
+            as_int32, BuildFrameState(node->eager_deopt_info()),
+            ConvertUntaggedToJSPrimitiveOrDeoptOp::JSPrimitiveKind::kSmi,
+            RegisterRepresentation::Word32(),
+            ConvertUntaggedToJSPrimitiveOrDeoptOp::InputInterpretation::kSigned,
+            node->eager_deopt_info()->feedback_to_update()));
+    return maglev::ProcessResult::kContinue;
+  }
   maglev::ProcessResult Process(maglev::UnsafeSmiTag* node,
                                 const maglev::ProcessingState& state) {
     SetMap(node, __ TagSmi(Map(node->input())));
@@ -2316,6 +2511,11 @@ class GraphBuilder {
     SetMap(node, __ ChangeInt32ToFloat64(Map(node->input())));
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::ChangeUint32ToFloat64* node,
+                                const maglev::ProcessingState& state) {
+    SetMap(node, __ ChangeUint32ToFloat64(Map(node->input())));
+    return maglev::ProcessResult::kContinue;
+  }
   maglev::ProcessResult Process(maglev::CheckedTruncateFloat64ToInt32* node,
                                 const maglev::ProcessingState& state) {
     SetMap(node,
@@ -2380,6 +2580,42 @@ class GraphBuilder {
                      Map<Object>(node->object_input()),
                      RegisterRepresentation::Tagged(), BranchHint::kNone,
                      SelectOp::Implementation::kBranch));
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::ConvertReceiver* node,
+                                const maglev::ProcessingState& state) {
+    Label<Object> done(this);
+    Label<> non_js_receiver(this);
+    V<Object> receiver = Map(node->receiver_input());
+
+    GOTO_IF(__ IsSmi(receiver), non_js_receiver);
+
+    GOTO_IF(__ JSAnyIsNotPrimitive(V<HeapObject>::Cast(receiver)), done,
+            receiver);
+
+    if (node->mode() != ConvertReceiverMode::kNotNullOrUndefined) {
+      Label<> convert_global_proxy(this);
+      GOTO_IF(__ RootEqual(receiver, RootIndex::kUndefinedValue, isolate_),
+              convert_global_proxy);
+      GOTO_IF_NOT(__ RootEqual(receiver, RootIndex::kNullValue, isolate_),
+                  non_js_receiver);
+      GOTO(convert_global_proxy);
+      BIND(convert_global_proxy);
+      GOTO(done,
+           __ HeapConstant(
+               node->native_context().global_proxy_object(broker_).object()));
+    } else {
+      GOTO(non_js_receiver);
+    }
+
+    BIND(non_js_receiver);
+    GOTO(done, __ CallBuiltin_ToObject(
+                   isolate_, __ HeapConstant(node->native_context().object()),
+                   V<JSPrimitive>::Cast(receiver)));
+
+    BIND(done, result);
+    SetMap(node, result);
+
     return maglev::ProcessResult::kContinue;
   }
 
@@ -2478,7 +2714,7 @@ class GraphBuilder {
 
   maglev::ProcessResult Process(maglev::SetPendingMessage* node,
                                 const maglev::ProcessingState& state) {
-    OpIndex message_address = __ ExternalConstant(
+    V<WordPtr> message_address = __ ExternalConstant(
         ExternalReference::address_of_pending_message(isolate_));
     V<Object> old_message = __ LoadMessage(message_address);
     __ StoreMessage(message_address, Map(node->value()));
@@ -3155,7 +3391,7 @@ class GraphBuilder {
   // exception phi. When emitting a Turboshaft exception block, we thus store
   // the CatchBlockBegin in {catch_block_begin_}, which we then use when trying
   // to map the exception phi corresponding to the accumulator.
-  V<Object> catch_block_begin_ = OpIndex::Invalid();
+  V<Object> catch_block_begin_ = V<Object>::Invalid();
 
   // Maglev loops can have multiple forward edges, while Turboshaft should only
   // have a single one. When a Maglev loop has multiple forward edge, we create
@@ -3174,7 +3410,7 @@ class GraphBuilder {
   int loop_phis_first_input_index_ = -1;
 
   V<NativeContext> native_context_ = V<NativeContext>::Invalid();
-  V<Object> new_target_param_ = OpIndex::Invalid();
+  V<Object> new_target_param_ = V<Object>::Invalid();
   base::SmallVector<int, 16> predecessor_permutation_;
 };
 

@@ -1091,6 +1091,17 @@ struct CapturedAllocation {
     }
   }
 
+  compiler::MapRef GetMap(compiler::JSHeapBroker* broker) const {
+    switch (type) {
+      case CapturedAllocation::kObject:
+        return object.GetMap();
+      case CapturedAllocation::kFixedDoubleArray:
+        return broker->fixed_double_array_map();
+      case CapturedAllocation::kHeapNumber:
+        return broker->heap_number_map();
+    }
+  }
+
   int id;
   enum Type { kObject, kFixedDoubleArray, kHeapNumber } type;
   union {
@@ -4558,7 +4569,7 @@ class ForInPrepare : public FixedInputValueNodeT<2, ForInPrepare> {
       : Base(bitfield), feedback_(feedback) {}
 
   static constexpr OpProperties kProperties =
-      OpProperties::GenericRuntimeOrBuiltinCall();
+      OpProperties::Call() | OpProperties::NotIdempotent();
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
@@ -5097,6 +5108,10 @@ class InlinedAllocation : public FixedInputValueNodeT<1, InlinedAllocation> {
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
 
   int size() const { return captured_allocation_.size(); }
+
+  compiler::MapRef GetMap(compiler::JSHeapBroker* broker) const {
+    return captured_allocation_.GetMap(broker);
+  }
 
   const CapturedAllocation& captured_allocation() const {
     return captured_allocation_;
@@ -8591,6 +8606,7 @@ class CallKnownApiFunction : public ValueNodeT<CallKnownApiFunction> {
     return function_template_info_;
   }
   compiler::ObjectRef data() const { return data_; }
+  compiler::OptionalJSObjectRef api_holder() const { return api_holder_; }
 
   bool inline_builtin() const { return mode() == kNoProfilingInlined; }
 
@@ -8699,6 +8715,9 @@ class ConvertReceiver : public FixedInputValueNodeT<1, ConvertReceiver> {
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 
   auto options() const { return std::tuple{native_context_, mode_}; }
+
+  compiler::NativeContextRef native_context() const { return native_context_; }
+  ConvertReceiverMode mode() const { return mode_; }
 
  private:
   const compiler::NativeContextRef native_context_;
@@ -9014,7 +9033,7 @@ class TransitionElementsKindOrCheckMap
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
   const ZoneVector<compiler::MapRef>& transition_sources() const {
     return transition_sources_;

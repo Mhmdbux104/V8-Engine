@@ -42,6 +42,15 @@
 #include "src/utils/memcopy.h"
 
 namespace v8 {
+
+namespace base {
+template <>
+struct PointerWithPayloadTraits<v8::internal::maglev::ValueNode*> {
+  static_assert(alignof(v8::internal::maglev::ValueNode) >= 8);
+  static constexpr int kAvailableBits = 3;
+};
+}  // namespace base
+
 namespace internal {
 namespace maglev {
 
@@ -99,7 +108,7 @@ class V8_NODISCARD ReduceResult {
 
  private:
   explicit ReduceResult(Kind kind) : payload_(kind) {}
-  base::PointerWithPayload<ValueNode, Kind, 3> payload_;
+  base::PointerWithPayload<ValueNode*, Kind, 3> payload_;
 };
 
 #define RETURN_IF_DONE(result)   \
@@ -434,6 +443,7 @@ class MaglevGraphBuilder {
 
   bool CheckStaticType(ValueNode* node, NodeType type, NodeType* old = nullptr);
   bool CheckType(ValueNode* node, NodeType type, NodeType* old = nullptr);
+  NodeType CheckTypes(ValueNode* node, std::initializer_list<NodeType> types);
   bool EnsureType(ValueNode* node, NodeType type, NodeType* old = nullptr);
   NodeType GetType(ValueNode* node);
 
@@ -2227,6 +2237,11 @@ class MaglevGraphBuilder {
 
   template <Operation kOperation>
   void VisitCompareOperation();
+
+  using TypeOfLiteralFlag = interpreter::TestTypeOfFlags::LiteralFlag;
+  template <typename Function>
+  ReduceResult TryReduceTypeOf(ValueNode* value, const Function& GetResult);
+  ReduceResult TryReduceTypeOf(ValueNode* value);
 
   void MergeIntoFrameState(BasicBlock* block, int target);
   void MergeDeadIntoFrameState(int target);
