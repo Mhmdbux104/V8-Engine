@@ -4,7 +4,6 @@
 
 #include "src/compiler/turboshaft/phase.h"
 
-#include "src/codegen/optimized-compilation-info.h"
 #include "src/compiler/graph-visualizer.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/turboshaft/graph-visualizer.h"
