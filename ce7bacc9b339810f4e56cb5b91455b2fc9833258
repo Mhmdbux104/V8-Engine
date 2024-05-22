@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c368a023_85ba44de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-22T12:13:14Z",
+      "side": 1,
+      "message": "Lots of potential for further cleanup. Will try to postpone to follow-up CL(s).",
+      "revId": "ce7bacc9b339810f4e56cb5b91455b2fc9833258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
