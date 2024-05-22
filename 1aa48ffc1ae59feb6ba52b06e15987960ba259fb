@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e95cc81f_7546f8a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-05-22T15:33:02Z",
+      "side": 1,
+      "message": "Numbers from the microbenchmark at https://crrev.com/i/7316317 (all with `--turboshaft-wasm --turboshaft-wasm-instruction-selection-staged`):\n\ndefault (off):\n```\nindirectCrossModule            561.30 ms\nindirectSameModule             561.23 ms\ncallRefDirectRefSameModule     609.20 ms\ncallRefTableGetCastSameModule  1023.07 ms\ndirectSameModule               408.80 ms\nnoCall                         53.08 ms\ndirectTailCallSameModule       344.78 ms\nindirectTailCallSameModule     538.65 ms\n```\n\nWith `--experimental-wasm-inlining-call-indirect`:\n```\nindirectCrossModule            561.74 ms\nindirectSameModule             138.41 ms\ncallRefDirectRefSameModule     116.97 ms\ncallRefTableGetCastSameModule  277.33 ms\ndirectSameModule               55.26 ms\nnoCall                         53.40 ms\ndirectTailCallSameModule       180.39 ms\nindirectTailCallSameModule     296.45 ms\n```\n\nWith `--experimental-wasm-inlining-call-indirect --wasm-inlining-min-budget\u003d1000` which allows for multiple iterations of the recursive tail call inlining:\n```\n...\ndirectTailCallSameModule       74.01 ms\nindirectTailCallSameModule     74.86 ms\n```\n\nSo it definitely works on this very small microbenchmark. (It will never be as fast as a plain loop, since eventually it has to do the non-inlined tail call, which needs to go through the jump table, whereas the loop back edge is just a jump.)",
+      "revId": "1aa48ffc1ae59feb6ba52b06e15987960ba259fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
