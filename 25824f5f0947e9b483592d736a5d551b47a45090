@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4fa84cf_3b60ebe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-22T15:11:48Z",
+      "side": 1,
+      "message": "Merging to 12.5, PTAL.\nNote that the fix did not apply cleanly because I factored out this code in 12.6.",
+      "revId": "25824f5f0947e9b483592d736a5d551b47a45090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
