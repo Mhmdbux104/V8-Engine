@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e3c7bc_193846c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T11:56:46Z",
+      "side": 1,
+      "message": "LGTM with a nit. Thanks!",
+      "revId": "d37740b96f6e4cf9f1a5a2d494c3dde56aadb6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e6bbee_e0382bd8",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2414,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T11:56:46Z",
+      "side": 1,
+      "message": "Should we add a comment like \"The slow path is a the non-inlined generic call_ref / call_indirect. The slow path might be replaced with a deopt node if enabled.\"?",
+      "range": {
+        "startLine": 2414,
+        "startChar": 8,
+        "endLine": 2414,
+        "endChar": 40
+      },
+      "revId": "d37740b96f6e4cf9f1a5a2d494c3dde56aadb6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef0380c2_bbdacbe2",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2592,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T11:56:46Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "range": {
+        "startLine": 2592,
+        "startChar": 20,
+        "endLine": 2592,
+        "endChar": 33
+      },
+      "revId": "d37740b96f6e4cf9f1a5a2d494c3dde56aadb6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
