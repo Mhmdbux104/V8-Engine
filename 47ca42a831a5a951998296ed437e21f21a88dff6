@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9dc7c26_6a3aadcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2024-05-22T12:37:27Z",
+      "side": 1,
+      "message": "@Michael\n\nPTAL thank you\n\nThe modifications to BUILD.gn and DIR_METADATA come from Chrome.\n\nIn addition, since BUILD.gn in Chrome also introduced fuzzer_test, and fuzzer_test does not exist in V8, I deleted fuzzer_test from BUILD.gn.",
+      "revId": "47ca42a831a5a951998296ed437e21f21a88dff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
