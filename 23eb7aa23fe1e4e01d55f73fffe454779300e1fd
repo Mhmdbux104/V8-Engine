@@ -33,6 +33,24 @@
       "message": "This is the Sparkplug write barrier only. Maglev does not have an indirect pointer\nbarrier at the moment.",
       "revId": "23eb7aa23fe1e4e01d55f73fffe454779300e1fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e425c90_4bc0ab72",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-22T08:09:35Z",
+      "side": 1,
+      "message": "Isn\u0027t this also the barrier that will be used by TF-generated code?",
+      "parentUuid": "c74380d5_f8e3f9c8",
+      "revId": "23eb7aa23fe1e4e01d55f73fffe454779300e1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
