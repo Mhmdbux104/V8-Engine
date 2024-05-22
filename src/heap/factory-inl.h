@@ -63,6 +63,14 @@ DirectHandle<String> Factory::InternalizeString(DirectHandle<T> string) {
 }
 
 template <typename T, typename>
+DirectHandle<String> Factory::InternalizeJsonString(DirectHandle<T> string) {
+  // T should be a subtype of String, which is enforced by the second template
+  // argument.
+  if (IsInternalizedString(*string)) return string;
+  return isolate()->json_string_table()->LookupString(isolate(), string);
+}
+
+template <typename T, typename>
 DirectHandle<Name> Factory::InternalizeName(DirectHandle<T> name) {
   // T should be a subtype of Name, which is enforced by the second template
   // argument.

@@ -615,6 +615,22 @@ template Handle<String> Factory::InternalizeString(
     Handle<SeqTwoByteString> string, int from, int length,
     bool convert_encoding);
 
+template <typename SeqString>
+Handle<String> Factory::InternalizeJsonString(Handle<SeqString> string,
+                                              int from, int length,
+                                              bool convert_encoding) {
+  SeqSubStringKey<SeqString> key(isolate(), string, from, length,
+                                 convert_encoding);
+  return InternalizeStringWithKey(&key);
+}
+
+template Handle<String> Factory::InternalizeJsonString(
+    Handle<SeqOneByteString> string, int from, int length,
+    bool convert_encoding);
+template Handle<String> Factory::InternalizeJsonString(
+    Handle<SeqTwoByteString> string, int from, int length,
+    bool convert_encoding);
+
 namespace {
 void ThrowInvalidEncodedStringBytes(Isolate* isolate, MessageTemplate message) {
 #if V8_ENABLE_WEBASSEMBLY
