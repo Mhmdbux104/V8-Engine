@@ -33,6 +33,24 @@
       "message": "I am surprised that we need to adjust build files before rolling. Is that the general process? @machenbach@chromium.org is a better reviewer here.\n\n(The change itself lg if it compiles.)",
       "revId": "47ca42a831a5a951998296ed437e21f21a88dff6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c7b635_f608c3ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-22T13:11:42Z",
+      "side": 1,
+      "message": "I\u0027m a bit surprised that we can just drop this file from GN separately from rolling re2. I would have expected the DEPS change to come in sync.\n\nWhen we added re2, we decided to fork it and not have a deps entry also on the build file. The argument was that it changes very infrequent. This seems such a change.",
+      "parentUuid": "e0fb2e45_5665214e",
+      "revId": "47ca42a831a5a951998296ed437e21f21a88dff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
