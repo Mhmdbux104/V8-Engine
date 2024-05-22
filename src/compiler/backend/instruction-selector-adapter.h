@@ -709,7 +709,7 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
     bool is_number() const { return op_->kind == Kind::kNumber; }
     double number_value() const {
       DCHECK(is_number());
-      return op_->number();
+      return op_->number().get_scalar();
     }
     bool is_float() const {
       return op_->kind == Kind::kFloat32 || op_->kind == Kind::kFloat64;
@@ -717,9 +717,9 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
     double float_value() const {
       DCHECK(is_float());
       if (op_->kind == Kind::kFloat32) {
-        return op_->float32();
+        return op_->float32().get_scalar();
       } else {
-        return op_->float64();
+        return op_->float64().get_scalar();
       }
     }
 

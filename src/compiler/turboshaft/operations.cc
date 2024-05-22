@@ -519,16 +519,26 @@ void ConstantOp::PrintOptions(std::ostream& os) const {
       os << "smi: " << smi();
       break;
     case Kind::kNumber:
-      os << "number: " << number();
+      os << "number: " << number().get_bits();
       break;
     case Kind::kTaggedIndex:
       os << "tagged index: " << tagged_index();
       break;
     case Kind::kFloat64:
-      os << "float64: " << float64();
+      os << "float64: ";
+      if (std::isnan(float64().get_scalar())) {
+        os << "nan (" << std::hex << float64().get_bits() << std::dec << ")";
+      } else {
+        os << float64().get_scalar();
+      }
       break;
     case Kind::kFloat32:
-      os << "float32: " << float32();
+      os << "float32: ";
+      if (std::isnan(float32().get_scalar())) {
+        os << "nan (" << std::hex << float32().get_bits() << std::dec << ")";
+      } else {
+        os << float32().get_scalar();
+      }
       break;
     case Kind::kExternal:
       os << "external: " << external_reference();

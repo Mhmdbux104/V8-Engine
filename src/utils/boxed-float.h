@@ -48,6 +48,11 @@ class Float32 {
 
   static constexpr Float32 FromBits(uint32_t bits) { return Float32(bits); }
 
+  // Creates a Float32, but accepts NaN values.
+  static Float32 FromFloatMaybeNaN(float value) {
+    return Float32(base::bit_cast<uint32_t>(value));
+  }
+
  private:
   uint32_t bit_pattern_ = 0;
 
@@ -88,6 +93,11 @@ class Float64 {
   uint64_t* get_bits_address() { return &bit_pattern_; }
 
   static constexpr Float64 FromBits(uint64_t bits) { return Float64(bits); }
+
+  // Creates a Float64, but accepts NaN values.
+  static Float64 FromDoubleMaybeNaN(double value) {
+    return Float64(base::bit_cast<uint64_t>(value));
+  }
 
   // Unlike doubles, equality is defined as equally behaving as far as the
   // optimizers are concerned. I.e., two NaN's are equal as long as they are
