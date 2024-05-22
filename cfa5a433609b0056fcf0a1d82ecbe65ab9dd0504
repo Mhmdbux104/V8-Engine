@@ -16,6 +16,23 @@
       "message": "syg@ PTAL.",
       "revId": "cfa5a433609b0056fcf0a1d82ecbe65ab9dd0504",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a11115_2b1e8a3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-22T18:56:57Z",
+      "side": 1,
+      "message": "lgtm, thanks for the cleanup.",
+      "revId": "cfa5a433609b0056fcf0a1d82ecbe65ab9dd0504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
