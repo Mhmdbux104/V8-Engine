@@ -148,6 +148,30 @@
       },
       "revId": "ce7bacc9b339810f4e56cb5b91455b2fc9833258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89643037_f42c4d41",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T15:33:26Z",
+      "side": 1,
+      "message": "Ah I missed the `on the main thread` in the comment. Yeah, actually, I think in this case we are fine here.",
+      "parentUuid": "7253f30e_a7eb87c4",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 29
+      },
+      "revId": "ce7bacc9b339810f4e56cb5b91455b2fc9833258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
