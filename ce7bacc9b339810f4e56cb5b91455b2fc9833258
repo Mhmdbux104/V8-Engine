@@ -50,6 +50,46 @@
       "message": "Nah just kidding, see ya in 2 weeks when I\u0027m done with this review",
       "revId": "ce7bacc9b339810f4e56cb5b91455b2fc9833258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5841ee78_d8fb3f31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T12:58:46Z",
+      "side": 1,
+      "message": "Was I added to component-review `src/wasm` or am I supposed to look at all the files? 😄",
+      "revId": "ce7bacc9b339810f4e56cb5b91455b2fc9833258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b7b966_cce464dd",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T12:58:46Z",
+      "side": 1,
+      "message": "1) In a lot of other places we seem to use a `CodeTracer::Scope` to close the file afterwards. Do we want to do the same here?\n2) This says `Get`. I can see that it lazily creates a `new CodeTracer` but why do we need to initialize it here and not on the first thing that uses it?",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 29
+      },
+      "revId": "ce7bacc9b339810f4e56cb5b91455b2fc9833258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
