@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f729c4_b72bb65c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2024-05-22T03:30:01Z",
+      "side": 1,
+      "message": "test/mjsunit/regress/wasm/regress-1484978.js will trigger those newly added DCHECK on device with AVX-VNNI.",
+      "parentUuid": "477a9f66_cb12fc91",
+      "revId": "3eb5d97016c16426a7d2cf64439ac4b484dd307b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab849259_2faf344f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2024-05-22T03:30:01Z",
+      "side": 1,
+      "message": "Thanks Jakob for reviewing this change!",
+      "revId": "3eb5d97016c16426a7d2cf64439ac4b484dd307b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0caafba0_53474470",
@@ -31,6 +66,30 @@
       "writtenOn": "2024-05-21T10:22:31Z",
       "side": 1,
       "message": "Please drop the `#ifdef`, and just use the new version (`__ GetUnusedRegister(res_rc, {acc}, LiftoffRegList{lhs, rhs});`) unconditionally. That simplifies the code here, and it generally seems like a safer assumption that `dst` won\u0027t alias `lhs` or `rhs`.",
+      "range": {
+        "startLine": 4824,
+        "startChar": 0,
+        "endLine": 4824,
+        "endChar": 31
+      },
+      "revId": "3eb5d97016c16426a7d2cf64439ac4b484dd307b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3c8c97_ff2d99b5",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4824,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2024-05-22T03:30:01Z",
+      "side": 1,
+      "message": "It seems that this will temporarily break arm/s390/riscv at \n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/baseline/arm/liftoff-assembler-arm-inl.h;l\u003d3727?q\u003demit_i32x4_dot_i8x16_i7x16_add_s\u0026ss\u003dchromium \n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/baseline/riscv/liftoff-assembler-riscv-inl.h;l\u003d1469?q\u003demit_i32x4_dot_i8x16_i7x16_add_s\u0026ss\u003dchromium \n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/s390/macro-assembler-s390.cc;l\u003d6240?q\u003dI32x4DotI8x16AddS\u0026ss\u003dchromium\n\nSo we may not be able to remove the original version directly. Shall we cc the owner of above platforms and remove the `ifdef` when it is safe?",
+      "parentUuid": "0caafba0_53474470",
       "range": {
         "startLine": 4824,
         "startChar": 0,
