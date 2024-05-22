@@ -98,6 +98,7 @@ namespace internal {
   V(InterpreterPushArgsThenCall)                     \
   V(InterpreterPushArgsThenConstruct)                \
   V(JSTrampoline)                                    \
+  V(JSTrampolineWithSignature)                       \
   V(KeyedHasICBaseline)                              \
   V(KeyedHasICWithVector)                            \
   V(KeyedLoad)                                       \
@@ -881,6 +882,27 @@ class JSTrampolineDescriptor
   DEFINE_JS_PARAMETER_TYPES()
 
   DECLARE_JS_COMPATIBLE_DESCRIPTOR(JSTrampolineDescriptor)
+};
+
+// TODO(saelo): should this get a different name? This is basically the calling
+// convention used for "real" JavaScript functions, while the above is also
+// used by some builtins that aren't directly usable as JSFunction::code.
+class JSTrampolineWithSignatureDescriptor
+    : public StaticJSCallInterfaceDescriptor<
+          JSTrampolineWithSignatureDescriptor> {
+ public:
+  SANDBOX_EXPOSED_DESCRIPTOR(kJSEntrypointTag)
+#ifdef V8_ENABLE_SANDBOX_CFI
+  DEFINE_JS_PARAMETERS(kSignature)
+  DEFINE_JS_PARAMETER_TYPES(MachineType::Int32())
+#else
+  DEFINE_JS_PARAMETERS()
+  DEFINE_JS_PARAMETER_TYPES()
+#endif  // V8_ENABLE_SANDBOX_CFI
+
+  DECLARE_JS_COMPATIBLE_DESCRIPTOR(JSTrampolineWithSignatureDescriptor)
+
+  static constexpr auto registers();
 };
 
 // Descriptor used for code using the RegExp calling convention, in particular

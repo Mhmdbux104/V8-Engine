@@ -608,6 +608,12 @@ constexpr Register kJavaScriptCallCodeStartRegister = x2;
 constexpr Register kJavaScriptCallTargetRegister = kJSFunctionRegister;
 constexpr Register kJavaScriptCallNewTargetRegister = x3;
 constexpr Register kJavaScriptCallExtraArg1Register = x2;
+#ifdef V8_ENABLE_SANDBOX_CFI
+// Register used for JS signature verification when the sandbox is enabled.
+// This is currently used to guarantee that caller and callee agree on the
+// number of formal parameters. Otherwise, it may lead to stack corruption.
+constexpr Register kJavaScriptCallSignatureRegister = x19;
+#endif
 
 constexpr Register kRuntimeCallFunctionRegister = x1;
 constexpr Register kRuntimeCallArgCountRegister = x0;
