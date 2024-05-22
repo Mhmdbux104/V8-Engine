@@ -164,6 +164,30 @@
       },
       "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc1fac38_0c2a3840",
+        "filename": "src/objects/transitions.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-22T11:39:22Z",
+      "side": 1,
+      "message": "It essentially is.\n\nThe problem I faced is we have two \"null\" values: `{}` and `{Map()}`. One of them should designate \"not found\" and one should designate \"found cleared entry\". I couldn\u0027t decide what is more intuitive. If anything, then probably `{Map()}` should be the cleared entry. However, this contradicts the normal `SearchSpecial`, where `Map()` means not found.\n\nBut thinking about it, another solution would be to change `SearchSpecial` to also return optional, and therefore consistently use `{}` to indicate \"not found\". Wdyt?",
+      "parentUuid": "6c9317f4_71af2b04",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 21
+      },
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
