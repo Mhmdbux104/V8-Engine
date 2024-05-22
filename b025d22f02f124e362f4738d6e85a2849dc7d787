@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9815a51b_c122802e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3323,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-22T14:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "372db557_acd964df",
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71b35e89_e6dc56f7",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-05-22T10:41:18Z",
       "side": 1,
       "message": "The `map-\u003eis_prototype_map()` will crash anyway in case `map.is_null()`, I think you can remove it.",
+      "range": {
+        "startLine": 3331,
+        "startChar": 34,
+        "endLine": 3331,
+        "endChar": 51
+      },
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e570687_2f717117",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3331,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-22T14:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71b35e89_e6dc56f7",
       "range": {
         "startLine": 3331,
         "startChar": 34,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f243daa_0a1936b5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3345,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-22T14:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdf8403e_31c853d8",
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3844f381_13678602",
@@ -88,6 +148,24 @@
       "writtenOn": "2024-05-22T10:41:18Z",
       "side": 1,
       "message": "Given that we filtered out potentially cleared sidestep transitions above this shouldn\u0027t be necessary.",
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a433cd5_943f4de8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3366,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-22T14:03:57Z",
+      "side": 1,
+      "message": "We don\u0027t filter them but actually keep them. Added a block scope to make this a bit clearer. We could also filter them if you prefer, but it seems not necessary.",
+      "parentUuid": "3844f381_13678602",
       "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +189,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "deb4eacc_3d3b8a05",
+        "filename": "src/objects/transitions-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-22T14:03:57Z",
+      "side": 1,
+      "message": "Debatable I guess... The place where I really wanted it is in object printing, where I want to see that this transition exists in the transition array. Otherwise this would be a painful debugging experience.",
+      "parentUuid": "b5939811_665ab8e0",
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7891561e_7e99e2e5",
         "filename": "src/objects/transitions.cc",
         "patchSetId": 22
@@ -122,6 +218,24 @@
       "writtenOn": "2024-05-22T10:41:18Z",
       "side": 1,
       "message": "How about landing a small cleanup making the `TransitionsAccessor::SearchSpecial(Tagged\u003cSymbol\u003e name)` function return `std::optional\u003cTagged\u003cMap\u003e\u003e` instead of `Tagged\u003cMap\u003e` that can sometimes be null?\nThen this function will not be needed.",
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb3b573c_a7c2e49e",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-22T14:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7891561e_7e99e2e5",
       "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +253,24 @@
       "writtenOn": "2024-05-22T10:41:18Z",
       "side": 1,
       "message": "Nit: this check is cheaper than `IsSymbol()` one.",
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02aa3731_0948a6a5",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-22T14:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b665e599_23ba82be",
       "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -228,6 +360,30 @@
       "side": 1,
       "message": "ok, I should finish reading. sg 😊",
       "parentUuid": "d1574a7a_e6b2f2f4",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 21
+      },
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda617c8_cdcda3fc",
+        "filename": "src/objects/transitions.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-22T14:03:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bced14c_998ff9a5",
       "range": {
         "startLine": 78,
         "startChar": 9,
