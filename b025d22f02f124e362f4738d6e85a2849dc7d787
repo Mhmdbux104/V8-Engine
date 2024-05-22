@@ -212,6 +212,30 @@
       },
       "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bced14c_998ff9a5",
+        "filename": "src/objects/transitions.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-22T11:46:38Z",
+      "side": 1,
+      "message": "ok, I should finish reading. sg 😊",
+      "parentUuid": "d1574a7a_e6b2f2f4",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 21
+      },
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
