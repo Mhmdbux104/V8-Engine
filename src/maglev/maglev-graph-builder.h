@@ -1504,7 +1504,7 @@ class MaglevGraphBuilder {
     // {result} must be the last node in the current block.
     DCHECK(current_block_->nodes().Contains(result));
     DCHECK_EQ(result->NextNode(), nullptr);
-    return AddNewNode<GetSecondReturnedValue>({});
+    return AddNewNode<GetSecondReturnedValue>({result});
   }
 
   template <typename NodeT>

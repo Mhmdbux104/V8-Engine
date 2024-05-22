@@ -1781,6 +1781,16 @@ class LazyDeoptInfo : public DeoptInfo {
   uint32_t bitfield_;
 };
 
+inline bool InReturnValues(interpreter::Register reg,
+                           interpreter::Register result_location,
+                           int result_size) {
+  if (result_size == 0 || !result_location.is_valid()) {
+    return false;
+  }
+  return base::IsInRange(reg.index(), result_location.index(),
+                         result_location.index() + result_size - 1);
+}
+
 class ExceptionHandlerInfo {
  public:
   static const int kNoExceptionHandlerPCOffsetMarker = 0xdeadbeef;
@@ -4642,15 +4652,20 @@ class GetIterator : public FixedInputValueNodeT<2, GetIterator> {
 };
 
 class GetSecondReturnedValue
-    : public FixedInputValueNodeT<0, GetSecondReturnedValue> {
-  using Base = FixedInputValueNodeT<0, GetSecondReturnedValue>;
+    : public FixedInputValueNodeT<1, GetSecondReturnedValue> {
+  using Base = FixedInputValueNodeT<1, GetSecondReturnedValue>;
 
  public:
   // TODO(olivf): This is needed because this instruction accesses the raw
   // register content. We should have tuple values instead such that we can
   // refer to both returned values properly.
   static constexpr OpProperties kProperties = OpProperties::NotIdempotent();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
+
   explicit GetSecondReturnedValue(uint64_t bitfield) : Base(bitfield) {}
+
+  Input& first_input() { return input(0); }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);

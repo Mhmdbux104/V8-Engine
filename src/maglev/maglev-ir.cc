@@ -1422,6 +1422,7 @@ void RegisterInput::GenerateCode(MaglevAssembler* masm,
 }
 
 void GetSecondReturnedValue::SetValueLocationConstraints() {
+  UseAny(first_input());
   DefineAsFixed(this, kReturnRegister1);
 }
 void GetSecondReturnedValue::GenerateCode(MaglevAssembler* masm,
