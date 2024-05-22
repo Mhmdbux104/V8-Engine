@@ -196,6 +196,19 @@ Token::Value Scanner::PeekAhead() {
   return next_next().token;
 }
 
+Token::Value Scanner::PeekAheadAhead() {
+  if (next_next_next().token != Token::kUninitialized) {
+    return next_next_next().token;
+  }
+  TokenDesc* temp = next_next_;
+  next_next_ = next_next_next_;
+  next_next().after_line_terminator = false;
+  Scan();
+  next_next_next_ = next_next_;
+  next_next_ = temp;
+  return next_next_next().token;
+}
+
 Token::Value Scanner::SkipSingleHTMLComment() {
   if (flags_.is_module()) {
     ReportScannerError(source_pos(), MessageTemplate::kHtmlCommentInModule);

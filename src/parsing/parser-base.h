@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 
+#include <cstdio>
 #include <utility>
 #include <vector>
 
@@ -866,6 +867,10 @@ class ParserBase {
   // position past the end of the current token otherwise.
   int PositionAfterSemicolon() {
     return (peek() == Token::kSemicolon) ? peek_end_position() : end_position();
+  }
+
+  V8_INLINE Token::Value PeekAheadAhead() {
+    return scanner()->PeekAheadAhead();
   }
 
   V8_INLINE Token::Value PeekAhead() { return scanner()->PeekAhead(); }
