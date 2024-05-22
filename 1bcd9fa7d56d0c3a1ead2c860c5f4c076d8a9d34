@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "281586b7_686083dc",
+        "filename": "test/test262/tools/v8_exporter.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-05-22T23:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bfd1243_6fb93b5d",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "1bcd9fa7d56d0c3a1ead2c860c5f4c076d8a9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c23f67ee_af3f0d37",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-05-22T21:44:24Z",
       "side": 1,
       "message": "The $ signs are not needed in f-strings. Except they should be part of the resulting string.",
+      "range": {
+        "startLine": 65,
+        "startChar": 21,
+        "endLine": 65,
+        "endChar": 22
+      },
+      "revId": "1bcd9fa7d56d0c3a1ead2c860c5f4c076d8a9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ace596_c8cb7393",
+        "filename": "test/test262/tools/v8_exporter.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-05-22T23:02:29Z",
+      "side": 1,
+      "message": "Confused by TS. Thanks!",
+      "parentUuid": "c23f67ee_af3f0d37",
       "range": {
         "startLine": 65,
         "startChar": 21,
@@ -105,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad2e2e4_4641d9c7",
+        "filename": "test/test262/tools/v8_exporter.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-05-22T23:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4232f1fd_58d701e8",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 36
+      },
+      "revId": "1bcd9fa7d56d0c3a1ead2c860c5f4c076d8a9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60052001_29d9a0df",
@@ -118,6 +190,30 @@
       "writtenOn": "2024-05-22T21:44:24Z",
       "side": 1,
       "message": "nit: If you only try-except the first line of the try-block, the error handling would be closer to the actual http request.",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "1bcd9fa7d56d0c3a1ead2c860c5f4c076d8a9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1284abaf_1f765fa3",
+        "filename": "test/test262/tools/v8_exporter.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2024-05-22T23:02:29Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "60052001_29d9a0df",
       "range": {
         "startLine": 78,
         "startChar": 4,
