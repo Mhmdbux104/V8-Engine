@@ -217,9 +217,9 @@ namespace internal {
       MaglevOptimizeCodeOrTailCallOptimizedCodeSlot)                           \
                                                                                \
   /* Code life-cycle */                                                        \
-  TFC(CompileLazy, JSTrampoline)                                               \
-  TFC(CompileLazyDeoptimizedCode, JSTrampoline)                                \
-  TFC(InstantiateAsmJs, JSTrampoline)                                          \
+  TFC(CompileLazy, JSTrampolineWithSignature)                                  \
+  TFC(CompileLazyDeoptimizedCode, JSTrampolineWithSignature)                   \
+  TFC(InstantiateAsmJs, JSTrampolineWithSignature)                             \
   ASM(NotifyDeoptimized, Void)                                                 \
                                                                                \
   /* Trampolines called when returning from a deoptimization that expects   */ \

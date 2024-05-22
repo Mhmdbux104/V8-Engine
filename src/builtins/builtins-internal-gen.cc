@@ -98,9 +98,14 @@ TF_BUILTIN(DebugBreakTrampoline, CodeStubAssembler) {
   Goto(&tailcall_to_shared);
 
   BIND(&tailcall_to_shared);
+  // TODO(saelo): we should instead use the kSignature parameter when the
+  // sandbox is enabled.
+  TNode<Int32T> formal_parameter_count = UncheckedCast<Int32T>(
+      LoadSharedFunctionInfoFormalParameterCountWithReceiver(shared));
   // Tail call into code object on the SharedFunctionInfo.
   TNode<Code> code = GetSharedFunctionInfoCode(shared);
-  TailCallJSCode(code, context, function, new_target, arg_count);
+  TailCallJSCode(code, context, function, new_target, arg_count,
+                 formal_parameter_count);
 }
 
 class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
@@ -1629,8 +1634,13 @@ TF_BUILTIN(InstantiateAsmJs, CodeStubAssembler) {
   // On failure, tail call back to regular JavaScript by re-calling the given
   // function which has been reset to the compile lazy builtin.
 
+#ifdef V8_ENABLE_SANDBOX_CFI
+  auto signature = UncheckedParameter<Int32T>(Descriptor::kSignature);
+#else
+  auto signature = Int32Constant(0);  // Not used
+#endif
   TNode<Code> code = LoadJSFunctionCode(function);
-  TailCallJSCode(code, context, function, new_target, arg_count);
+  TailCallJSCode(code, context, function, new_target, arg_count, signature);
 }
 
 TF_BUILTIN(FindNonDefaultConstructorOrConstruct, CodeStubAssembler) {

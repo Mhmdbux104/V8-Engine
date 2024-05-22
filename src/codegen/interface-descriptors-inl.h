@@ -47,6 +47,21 @@ CallInterfaceDescriptor::DefaultJSRegisterArray() {
       kJavaScriptCallArgCountRegister, kJavaScriptCallExtraArg1Register);
 }
 
+#ifdef V8_ENABLE_SANDBOX_CFI
+constexpr auto JSTrampolineWithSignatureDescriptor::registers() {
+  return RegisterArray(
+      kJavaScriptCallTargetRegister, kJavaScriptCallNewTargetRegister,
+      kJavaScriptCallArgCountRegister, kJavaScriptCallSignatureRegister,
+      kJavaScriptCallExtraArg1Register);
+}
+#else
+constexpr auto JSTrampolineWithSignatureDescriptor::registers() {
+  return RegisterArray(
+      kJavaScriptCallTargetRegister, kJavaScriptCallNewTargetRegister,
+      kJavaScriptCallArgCountRegister, kJavaScriptCallExtraArg1Register);
+}
+#endif  // V8_ENABLE_SANDBOX_CFI
+
 // static
 template <typename DerivedDescriptor>
 constexpr auto StaticCallInterfaceDescriptor<DerivedDescriptor>::registers() {

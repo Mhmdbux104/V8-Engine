@@ -17,9 +17,14 @@ namespace internal {
 void LazyBuiltinsAssembler::GenerateTailCallToJSCode(
     TNode<Code> code, TNode<JSFunction> function) {
   auto argc = UncheckedParameter<Int32T>(Descriptor::kActualArgumentsCount);
+#ifdef V8_ENABLE_SANDBOX_CFI
+  auto parameter_count = UncheckedParameter<Int32T>(Descriptor::kSignature);
+#else
+  auto parameter_count = Int32Constant(0);  // Not used
+#endif
   auto context = Parameter<Context>(Descriptor::kContext);
   auto new_target = Parameter<Object>(Descriptor::kNewTarget);
-  TailCallJSCode(code, context, function, new_target, argc);
+  TailCallJSCode(code, context, function, new_target, argc, parameter_count);
 }
 
 void LazyBuiltinsAssembler::GenerateTailCallToReturnedCode(
