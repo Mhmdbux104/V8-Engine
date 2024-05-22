@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5702722_efc0d8de",
+        "filename": "src/heap/heap-write-barrier.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-22T08:03:57Z",
+      "side": 1,
+      "message": "All values are ExposedTrustedObjects, so no undefined allowed here.",
+      "revId": "e315e9a3320ea45aba6f1a2f2510533cbef0999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
