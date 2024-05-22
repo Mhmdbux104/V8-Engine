@@ -1781,6 +1781,16 @@ class LazyDeoptInfo : public DeoptInfo {
   uint32_t bitfield_;
 };
 
+inline bool InReturnValues(interpreter::Register reg,
+                           interpreter::Register result_location,
+                           int result_size) {
+  if (result_size == 0 || !result_location.is_valid()) {
+    return false;
+  }
+  return base::IsInRange(reg.index(), result_location.index(),
+                         result_location.index() + result_size - 1);
+}
+
 class ExceptionHandlerInfo {
  public:
   static const int kNoExceptionHandlerPCOffsetMarker = 0xdeadbeef;
@@ -4650,6 +4660,7 @@ class GetSecondReturnedValue
   // register content. We should have tuple values instead such that we can
   // refer to both returned values properly.
   static constexpr OpProperties kProperties = OpProperties::NotIdempotent();
+
   explicit GetSecondReturnedValue(uint64_t bitfield) : Base(bitfield) {}
 
   void SetValueLocationConstraints();
