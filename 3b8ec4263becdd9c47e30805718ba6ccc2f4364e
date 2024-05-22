@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41550eaf_2e23df1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-22T00:26:25Z",
+      "side": 1,
+      "message": "I don\u0027t think I like this any better than the current way of opting into `FunctionParsingScope` tbh.",
+      "revId": "3b8ec4263becdd9c47e30805718ba6ccc2f4364e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
