@@ -193,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa20a70a_c25375ee",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2605,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T15:42:30Z",
+      "side": 1,
+      "message": "\u003e 2) Because. Nah, it\u0027s just the JS spec: when the receiver of a function call is undefined, the global proxy is used as receiver instead.\n\nWow, finally an explanation where I think \"oh, yeah, it makes somewhat sense what JS does there\". 😄",
+      "parentUuid": "524ad2e6_c6a49517",
+      "range": {
+        "startLine": 2603,
+        "startChar": 6,
+        "endLine": 2605,
+        "endChar": 78
+      },
+      "revId": "ae75793b8aa8d2f60e8ac1baa2d88f971f7f8d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96ac1346_f58405a8",
