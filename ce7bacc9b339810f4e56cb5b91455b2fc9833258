@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13add4d1_123327c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-22T13:58:56Z",
+      "side": 1,
+      "message": "Would be good if one of you had a brief look at all files at least that I didn\u0027t miss anything fundamental. Besides that I think we should probably be good if all tests pass as those are mostly organizational changes (rather than algorithmic).",
+      "revId": "ce7bacc9b339810f4e56cb5b91455b2fc9833258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6b7b966_cce464dd",
@@ -82,6 +99,30 @@
       "writtenOn": "2024-05-22T12:58:46Z",
       "side": 1,
       "message": "1) In a lot of other places we seem to use a `CodeTracer::Scope` to close the file afterwards. Do we want to do the same here?\n2) This says `Get`. I can see that it lazily creates a `new CodeTracer` but why do we need to initialize it here and not on the first thing that uses it?",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 29
+      },
+      "revId": "ce7bacc9b339810f4e56cb5b91455b2fc9833258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7253f30e_a7eb87c4",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-22T13:58:56Z",
+      "side": 1,
+      "message": "1) No idea. This is merely preserving the previous behavior if I didn\u0027t make a mistake.\n2) The reason is that the initialization is not thread-safe and the `ExecuteJobImpl` (and other parts) can be executed on a background thread. Before I added this, I saw corresponding tsan issues, verifying this assumption. Do you think we need to change anything here?",
+      "parentUuid": "c6b7b966_cce464dd",
       "range": {
         "startLine": 231,
         "startChar": 4,
