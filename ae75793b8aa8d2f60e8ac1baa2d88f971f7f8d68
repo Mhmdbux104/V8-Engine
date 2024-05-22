@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c782eb7a_1d438779",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2590,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-22T14:46:18Z",
+      "side": 1,
+      "message": "The ToObject builtin returns a JSReceiver. I\u0027ve renamed the label to `non_js_receiver`.",
+      "parentUuid": "e3b204f1_a08b9c9d",
+      "range": {
+        "startLine": 2590,
+        "startChar": 32,
+        "endLine": 2590,
+        "endChar": 49
+      },
+      "revId": "ae75793b8aa8d2f60e8ac1baa2d88f971f7f8d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db3e75be_638502e8",
@@ -88,6 +112,30 @@
       "writtenOn": "2024-05-22T12:52:23Z",
       "side": 1,
       "message": "Looking at `Object::ToObject` (Yeah, this is even worse in terms of naming...), there is an error case for `null`: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/objects.cc;l\u003d283\nI don\u0027t really understand the code, so not sure if I missed something.",
+      "range": {
+        "startLine": 2600,
+        "startChar": 18,
+        "endLine": 2600,
+        "endChar": 35
+      },
+      "revId": "ae75793b8aa8d2f60e8ac1baa2d88f971f7f8d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "333ad015_4cb01205",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2600,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-22T14:46:18Z",
+      "side": 1,
+      "message": "I should\u0027ve linked the Maglev code (which I mostly copied), sorry. It\u0027s here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d3570;drc\u003d9e59b9023328e4c85990b20ce6a204a4e90d86c3.\n\nWhen the mode is kNotNullOrUndefined then we have to convert null/undefined to the global proxy. I don\u0027t really know why ToObjects throws for null, but here we don\u0027t want to throw for null.",
+      "parentUuid": "db3e75be_638502e8",
       "range": {
         "startLine": 2600,
         "startChar": 18,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "524ad2e6_c6a49517",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2605,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-22T14:46:18Z",
+      "side": 1,
+      "message": "1) The global proxy is more or less the global object. (when you do `var x` at the top level for instance, it\u0027s like a field on the global object)\n\n2) Because. Nah, it\u0027s just the JS spec: when the receiver of a function call is undefined, the global proxy is used as receiver instead.",
+      "parentUuid": "8553e31d_e4013102",
+      "range": {
+        "startLine": 2603,
+        "startChar": 6,
+        "endLine": 2605,
+        "endChar": 78
+      },
+      "revId": "ae75793b8aa8d2f60e8ac1baa2d88f971f7f8d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96ac1346_f58405a8",
@@ -134,6 +206,30 @@
       "writtenOn": "2024-05-22T12:52:23Z",
       "side": 1,
       "message": "Can we add coverage for the `smi`, `null` and `undefined` cases? Maybe also `4.2` which I guess is a primitive but not an `object` (depending on the definition of `object`).",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "ae75793b8aa8d2f60e8ac1baa2d88f971f7f8d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84ae7d6e_db3da297",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/convert-receiver.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-22T14:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96ac1346_f58405a8",
       "range": {
         "startLine": 7,
         "startChar": 4,
