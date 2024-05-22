@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ade6f65_ab31a527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-22T23:15:57Z",
+      "side": 1,
+      "message": "You can create `mjsunit/decorators/`, but if possible I\u0027d suggest adding to `test262/local-tests/test/staging/decorators` instead. We have a 2-way sync bot to commit staging tests to test262.\n\nTest262 is preferable, if possible, over mjsunit since all other browser engines also import and run test262.\n\nStaging tests don\u0027t have to be as organized and self-contained as test262 tests in the main suite. You can basically write them as mjsunit tests, but with the test262 harness. Feel free to email/ping me if you run into problems with test262.",
+      "parentUuid": "4c11f9c3_ab20cd86",
+      "revId": "364850235140f393078927c220a540cbe4b7e00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c96d1c7f_95a65e87",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 3
