@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a9f3a6_82a2b142",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-22T10:41:18Z",
+      "side": 1,
+      "message": "overall looks good, just some nits and suggestions",
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "372db557_acd964df",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3323,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-22T10:41:18Z",
+      "side": 1,
+      "message": "Just to play safe:\n```\n  else {\n    DCHECK(key is a sidestep transition);\n  }\n```",
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b35e89_e6dc56f7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3331,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-22T10:41:18Z",
+      "side": 1,
+      "message": "The `map-\u003eis_prototype_map()` will crash anyway in case `map.is_null()`, I think you can remove it.",
+      "range": {
+        "startLine": 3331,
+        "startChar": 34,
+        "endLine": 3331,
+        "endChar": 51
+      },
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf8403e_31c853d8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3345,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-22T10:41:18Z",
+      "side": 1,
+      "message": "Nit: it would be nice to use the same `TransitionsAccessor::IsSpecialSidestepTransition()` predicate everywhere for consistency, robustness and readability.\nI think performance wise checking the key name should be the same as checking the back pointer.",
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3844f381_13678602",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3366,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-22T10:41:18Z",
+      "side": 1,
+      "message": "Given that we filtered out potentially cleared sidestep transitions above this shouldn\u0027t be necessary.",
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5939811_665ab8e0",
+        "filename": "src/objects/transitions-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-22T10:41:18Z",
+      "side": 1,
+      "message": "Does it make sense to call the callback for cleared target value?",
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7891561e_7e99e2e5",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-22T10:41:18Z",
+      "side": 1,
+      "message": "How about landing a small cleanup making the `TransitionsAccessor::SearchSpecial(Tagged\u003cSymbol\u003e name)` function return `std::optional\u003cTagged\u003cMap\u003e\u003e` instead of `Tagged\u003cMap\u003e` that can sometimes be null?\nThen this function will not be needed.",
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b665e599_23ba82be",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-22T10:41:18Z",
+      "side": 1,
+      "message": "Nit: this check is cheaper than `IsSymbol()` one.",
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9317f4_71af2b04",
+        "filename": "src/objects/transitions.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-22T10:41:18Z",
+      "side": 1,
+      "message": "Nit: it looks like a typedef for `std::optional\u003cTagged\u003cMap\u003e\u003e`. How about using the latter instead?",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 21
+      },
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
