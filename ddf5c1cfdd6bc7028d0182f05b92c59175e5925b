@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95559b9_29f75b1d",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-22T14:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1249d2fd_e700bc8d",
+      "revId": "ddf5c1cfdd6bc7028d0182f05b92c59175e5925b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "129e26b0_ef672ee6",
@@ -110,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1260fa1_04f52b1d",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-22T14:21:13Z",
+      "side": 1,
+      "message": "Yes :)",
+      "parentUuid": "129e26b0_ef672ee6",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 598,
+        "endChar": 47
+      },
+      "revId": "ddf5c1cfdd6bc7028d0182f05b92c59175e5925b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0f1ec39_826bf5ec",
@@ -123,6 +165,30 @@
       "writtenOn": "2024-05-22T12:17:46Z",
       "side": 1,
       "message": "This is `maglev::Input`, so it\u0027s just a pointer? Just to clarify if copying makes sense. (My question could be an argument against using `auto`. 😊)",
+      "range": {
+        "startLine": 599,
+        "startChar": 9,
+        "endLine": 599,
+        "endChar": 13
+      },
+      "revId": "ddf5c1cfdd6bc7028d0182f05b92c59175e5925b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c94976a_e479806c",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-22T14:21:13Z",
+      "side": 1,
+      "message": "Indeed. I\u0027ve replaced the `auto` by `maglev::Input`.",
+      "parentUuid": "c0f1ec39_826bf5ec",
       "range": {
         "startLine": 599,
         "startChar": 9,
@@ -158,6 +224,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a51f70a_72cef31b",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-22T14:21:13Z",
+      "side": 1,
+      "message": "CallApiCallbackOptimized and CallApiCallbackOptimizedNoProfiling are assembly-written architecture-specific builtins, which directly call API functions (which are written in C++). I\u0027m guessing that our API says that API functions expect the receiver to be at a specific place in the stack, which wouldn\u0027t be right if it was part of the `node-\u003enum_args()`? (and callee, argc, data and api_holder need to be passed in registers some times I think)",
+      "parentUuid": "07a36289_98f030b0",
+      "range": {
+        "startLine": 617,
+        "startChar": 45,
+        "endLine": 617,
+        "endChar": 70
+      },
+      "revId": "ddf5c1cfdd6bc7028d0182f05b92c59175e5925b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3dc7192_1cf37637",
         "filename": "test/mjsunit/turboshaft/maglev-frontend/api-call-no-prof.js",
         "patchSetId": 3
@@ -169,6 +259,24 @@
       "writtenOn": "2024-05-22T12:17:46Z",
       "side": 1,
       "message": "I feel inclined to propose to add `--no-rcs` here.",
+      "revId": "ddf5c1cfdd6bc7028d0182f05b92c59175e5925b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c082d968_225efa18",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/api-call-no-prof.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-22T14:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3dc7192_1cf37637",
       "revId": "ddf5c1cfdd6bc7028d0182f05b92c59175e5925b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
