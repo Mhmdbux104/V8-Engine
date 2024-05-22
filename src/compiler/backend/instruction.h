@@ -1196,8 +1196,7 @@ class V8_EXPORT_PRIVATE Constant final {
 
   explicit Constant(int32_t v);
   explicit Constant(int64_t v) : type_(kInt64), value_(v) {}
-  explicit Constant(float v)
-      : type_(kFloat32), value_(base::bit_cast<int32_t>(v)) {}
+  explicit Constant(Float32 v) : type_(kFloat32), value_(v.get_bits()) {}
   explicit Constant(double v)
       : type_(kFloat64), value_(base::bit_cast<int64_t>(v)) {}
   explicit Constant(ExternalReference ref)
@@ -1234,7 +1233,7 @@ class V8_EXPORT_PRIVATE Constant final {
   }
 
   float ToFloat32() const {
-    // TODO(ahaas): We should remove this function. If value_ has the bit
+    // TODO(evih): We should remove this function. If value_ has the bit
     // representation of a signalling NaN, then returning it as float can cause
     // the signalling bit to flip, and value_ is returned as a quiet NaN.
     DCHECK_EQ(kFloat32, type());

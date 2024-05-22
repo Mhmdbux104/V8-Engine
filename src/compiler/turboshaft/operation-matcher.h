@@ -45,9 +45,9 @@ class OperationMatcher {
       case ConstantOp::Kind::kWord64:
         return op->integral() == 0;
       case ConstantOp::Kind::kFloat32:
-        return op->float32() == 0;
+        return op->float32().get_scalar() == 0;
       case ConstantOp::Kind::kFloat64:
-        return op->float64() == 0;
+        return op->float64().get_scalar() == 0;
       case ConstantOp::Kind::kSmi:
         return op->smi().value() == 0;
       default:
@@ -71,7 +71,7 @@ class OperationMatcher {
     const ConstantOp* op = TryCast<ConstantOp>(matched);
     if (!op) return false;
     if (op->kind != ConstantOp::Kind::kFloat32) return false;
-    *constant = op->float32();
+    *constant = op->float32().get_scalar();
     return true;
   }
 
@@ -79,7 +79,7 @@ class OperationMatcher {
     const ConstantOp* op = TryCast<ConstantOp>(matched);
     if (!op) return false;
     if (op->kind != ConstantOp::Kind::kFloat64) return false;
-    *constant = op->float64();
+    *constant = op->float64().get_scalar();
     return true;
   }
 
@@ -87,10 +87,10 @@ class OperationMatcher {
     const ConstantOp* op = TryCast<ConstantOp>(matched);
     if (!op) return false;
     if (op->kind == ConstantOp::Kind::kFloat64) {
-      *value = op->float64();
+      *value = op->float64().get_scalar();
       return true;
     } else if (op->kind == ConstantOp::Kind::kFloat32) {
-      *value = op->float32();
+      *value = op->float32().get_scalar();
       return true;
     }
     return false;

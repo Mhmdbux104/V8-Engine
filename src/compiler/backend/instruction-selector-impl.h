@@ -392,11 +392,11 @@ class OperandGeneratorT : public Adapter {
           case Kind::kExternal:
             return Constant(constant->external_reference());
           case Kind::kNumber:
-            return Constant(constant->number());
+            return Constant(constant->number().get_scalar());
           case Kind::kFloat32:
-            return Constant(constant->float32());
+            return Constant(constant->float32().get_scalar());
           case Kind::kFloat64:
-            return Constant(constant->float64());
+            return Constant(constant->float64().get_scalar());
           case Kind::kTaggedIndex: {
             // Unencoded index value.
             intptr_t value = static_cast<intptr_t>(constant->tagged_index());
