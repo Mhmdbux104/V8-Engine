@@ -99,7 +99,7 @@ class V8_NODISCARD ReduceResult {
 
  private:
   explicit ReduceResult(Kind kind) : payload_(kind) {}
-  base::PointerWithPayload<ValueNode, Kind, 3> payload_;
+  base::PointerWithPayload<ValueNode*, Kind, 3> payload_;
 };
 
 #define RETURN_IF_DONE(result)   \
