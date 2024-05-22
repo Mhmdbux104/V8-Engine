@@ -33,6 +33,115 @@
       "message": "@victorgomes@chromium.org, PTAL src/maglev :)",
       "revId": "ae75793b8aa8d2f60e8ac1baa2d88f971f7f8d68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d330fbc_c4bbcf04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T12:52:23Z",
+      "side": 1,
+      "message": "I do have a few questions... 😄",
+      "revId": "ae75793b8aa8d2f60e8ac1baa2d88f971f7f8d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b204f1_a08b9c9d",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2590,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T12:52:23Z",
+      "side": 1,
+      "message": "`object` is a bit overloaded. It already is `Object` but a smi isn\u0027t `JSObject` and not javascript `object`. What should it be? `JSReceiver`, `JSObject`, `HeapObject`, the JavaScript `object`? (Does this map to anything in our C++ object hierarchy?)\nLet\u0027s improve the name of this label. 😊\n\nEdit: Looking at `Object::ToObject` it seems the answer is `JSObject`: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/objects.h;l\u003d193\nStill, a `JSProxy` is not a `JSObject` but `typeof new Proxy(...)` is `\"object\"`...",
+      "range": {
+        "startLine": 2590,
+        "startChar": 32,
+        "endLine": 2590,
+        "endChar": 49
+      },
+      "revId": "ae75793b8aa8d2f60e8ac1baa2d88f971f7f8d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db3e75be_638502e8",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2600,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T12:52:23Z",
+      "side": 1,
+      "message": "Looking at `Object::ToObject` (Yeah, this is even worse in terms of naming...), there is an error case for `null`: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/objects.cc;l\u003d283\nI don\u0027t really understand the code, so not sure if I missed something.",
+      "range": {
+        "startLine": 2600,
+        "startChar": 18,
+        "endLine": 2600,
+        "endChar": 35
+      },
+      "revId": "ae75793b8aa8d2f60e8ac1baa2d88f971f7f8d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8553e31d_e4013102",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2605,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T12:52:23Z",
+      "side": 1,
+      "message": "1) What\u0027s the global proxy object?\n2) Why do we need this? Because `undefined` isn\u0027t a JS `object`?",
+      "range": {
+        "startLine": 2603,
+        "startChar": 6,
+        "endLine": 2605,
+        "endChar": 78
+      },
+      "revId": "ae75793b8aa8d2f60e8ac1baa2d88f971f7f8d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96ac1346_f58405a8",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/convert-receiver.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T12:52:23Z",
+      "side": 1,
+      "message": "Can we add coverage for the `smi`, `null` and `undefined` cases? Maybe also `4.2` which I guess is a primitive but not an `object` (depending on the definition of `object`).",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "ae75793b8aa8d2f60e8ac1baa2d88f971f7f8d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
