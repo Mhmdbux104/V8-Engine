@@ -18,6 +18,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c294f20_d16dc3a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-22T10:46:10Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e315e9a3320ea45aba6f1a2f2510533cbef0999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948be353_9cfd558a",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3957,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-22T10:46:10Z",
+      "side": 1,
+      "message": "Lets add a comment stating why we don\u0027t need to check page flags here.",
+      "range": {
+        "startLine": 3957,
+        "startChar": 4,
+        "endLine": 3957,
+        "endChar": 20
+      },
+      "revId": "e315e9a3320ea45aba6f1a2f2510533cbef0999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01ea042e_ab0d594b",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-22T10:46:10Z",
+      "side": 1,
+      "message": "Same here: Let\u0027s repeat the comment on why we don\u0027t need page flag bit checks.",
+      "range": {
+        "startLine": 880,
+        "startChar": 4,
+        "endLine": 880,
+        "endChar": 20
+      },
+      "revId": "e315e9a3320ea45aba6f1a2f2510533cbef0999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5702722_efc0d8de",
@@ -31,6 +94,24 @@
       "writtenOn": "2024-05-22T08:03:57Z",
       "side": 1,
       "message": "All values are ExposedTrustedObjects, so no undefined allowed here.",
+      "revId": "e315e9a3320ea45aba6f1a2f2510533cbef0999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8b88a6_98cfc2d5",
+        "filename": "src/heap/heap-write-barrier.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-22T10:46:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e5702722_efc0d8de",
       "revId": "e315e9a3320ea45aba6f1a2f2510533cbef0999a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
