@@ -4824,8 +4824,10 @@ class LiftoffCompiler {
 #if defined(V8_TARGET_ARCH_X64)
         LiftoffRegister dst =
             __ GetUnusedRegister(res_rc, {acc}, LiftoffRegList{lhs, rhs});
-#else
+#elif defined(V8_TARGET_ARCH_S390X)
         LiftoffRegister dst = __ GetUnusedRegister(res_rc, {lhs, rhs, acc}, {});
+#else
+        LiftoffRegister dst = __ GetUnusedRegister(res_rc, pinned);
 #endif
 
         __ emit_i32x4_dot_i8x16_i7x16_add_s(dst, lhs, rhs, acc);
