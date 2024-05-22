@@ -519,6 +519,7 @@ bool TokenIsAnyIdentifier(Token::Value token) {
     case Token::kSet:
     case Token::kUsing:
     case Token::kOf:
+    case Token::kAccessor:
     case Token::kAsync:
     case Token::kAwait:
     case Token::kYield:
@@ -547,6 +548,7 @@ bool TokenIsCallable(Token::Value token) {
     case Token::kSet:
     case Token::kUsing:
     case Token::kOf:
+    case Token::kAccessor:
     case Token::kAsync:
     case Token::kAwait:
     case Token::kYield:
@@ -575,6 +577,7 @@ bool TokenIsValidIdentifier(Token::Value token, LanguageMode language_mode,
     case Token::kSet:
     case Token::kUsing:
     case Token::kOf:
+    case Token::kAccessor:
     case Token::kAsync:
       return true;
     case Token::kYield:
