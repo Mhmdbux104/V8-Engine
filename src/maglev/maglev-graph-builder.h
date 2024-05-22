@@ -2151,15 +2151,15 @@ class MaglevGraphBuilder {
       compiler::FeedbackSource feedback_source);
 
   InlinedAllocation* ExtendOrReallocateCurrentAllocationBlock(
-      AllocationType allocation_type, CapturedAllocation value);
+      AllocationType allocation_type, CapturedAllocation* value);
   void ClearCurrentAllocationBlock();
 
-  inline void AddDeoptUse(ValueNode* node) {
-    if (InlinedAllocation* alloc = node->TryCast<InlinedAllocation>()) {
-      AddNonEscapingUses(alloc, 1);
-      AddDeoptUse(alloc->captured_allocation());
+  inline void AddDeoptUse(DeoptValueNode node) {
+    if (node.kind() == DeoptValueNode::kCapturedAllocation) {
+      AddNonEscapingUses(node.GetInlinedAllocation(), 1);
+      AddDeoptUse(*node.GetCapturedAllocation());
     }
-    node->add_use();
+    node.value()->add_use();
   }
   void AddDeoptUse(const CapturedAllocation& alloc);
   void AddNonEscapingUses(InlinedAllocation* allocation, int use_count);
@@ -2174,11 +2174,14 @@ class MaglevGraphBuilder {
       int max_depth, int* max_properties);
 
   ValueNode* GetValueNodeFromCapturedValue(CapturedValue& value);
-  ValueNode* BuildInlinedAllocation(Float64 number, AllocationType allocation);
-  ValueNode* BuildInlinedAllocation(CapturedFixedDoubleArray array,
-                                    AllocationType allocation);
-  ValueNode* BuildInlinedAllocation(CapturedObject object,
-                                    AllocationType allocation);
+
+  void Allocate(InlinedAllocation* allocation, Float64 number);
+  void Allocate(InlinedAllocation* allocation, CapturedFixedDoubleArray array);
+  void Allocate(InlinedAllocation* allocation, CapturedObject object,
+                AllocationType allocation_type);
+
+  InlinedAllocation* BuildInlinedAllocation(CapturedObject object,
+                                            AllocationType allocation);
 
   CapturedValue BuildInlinedArgumentsElements(int start_index, int length);
   CapturedValue BuildInlinedUnmappedArgumentsElements(int mapped_count);

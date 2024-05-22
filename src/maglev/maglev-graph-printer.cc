@@ -396,27 +396,29 @@ void PrintSingleDeoptFrame(
         int count = 0;
         frame.as_interpreted().frame_state()->ForEachValue(
             frame.as_interpreted().unit(),
-            [&](ValueNode* node, interpreter::Register reg) { count++; });
+            [&](DeoptValueNode node, interpreter::Register reg) { count++; });
         os << " (" << count << " live vars)";
         return;
       }
       os << " : {";
       os << "<closure>:"
-         << PrintNodeLabel(graph_labeller, frame.as_interpreted().closure())
+         << PrintNodeLabel(graph_labeller,
+                           frame.as_interpreted().closure().value())
          << ":";
-      PrintInputLocation(os, frame.as_interpreted().closure(),
+      PrintInputLocation(os, frame.as_interpreted().closure().value(),
                          current_input_location->operand());
       current_input_location++;
       frame.as_interpreted().frame_state()->ForEachValue(
           frame.as_interpreted().unit(),
-          [&](ValueNode* node, interpreter::Register reg) {
+          [&](DeoptValueNode node, interpreter::Register reg) {
             os << ", " << reg.ToString() << ":";
             if (lazy_deopt_info_if_top_frame &&
                 lazy_deopt_info_if_top_frame->IsResultRegister(reg)) {
               os << "<result>";
             } else {
-              os << PrintNodeLabel(graph_labeller, node) << ":";
-              PrintInputLocation(os, node, current_input_location->operand());
+              os << PrintNodeLabel(graph_labeller, node.value()) << ":";
+              PrintInputLocation(os, node.value(),
+                                 current_input_location->operand());
               current_input_location++;
             }
           });
@@ -428,15 +430,17 @@ void PrintSingleDeoptFrame(
       if (!v8_flags.print_maglev_deopt_verbose) return;
       os << " : {";
       os << "<this>:"
-         << PrintNodeLabel(graph_labeller, frame.as_construct_stub().receiver())
+         << PrintNodeLabel(graph_labeller,
+                           frame.as_construct_stub().receiver().value())
          << ":";
-      PrintInputLocation(os, frame.as_construct_stub().receiver(),
+      PrintInputLocation(os, frame.as_construct_stub().receiver().value(),
                          current_input_location->operand());
       current_input_location++;
       os << ", <context>:"
-         << PrintNodeLabel(graph_labeller, frame.as_construct_stub().context())
+         << PrintNodeLabel(graph_labeller,
+                           frame.as_construct_stub().context().value())
          << ":";
-      PrintInputLocation(os, frame.as_construct_stub().context(),
+      PrintInputLocation(os, frame.as_construct_stub().context().value(),
                          current_input_location->operand());
       current_input_location++;
       os << "}";
@@ -448,16 +452,19 @@ void PrintSingleDeoptFrame(
       os << " : {";
       auto arguments = frame.as_inlined_arguments().arguments();
       DCHECK_GT(arguments.size(), 0);
-      os << "<this>:" << PrintNodeLabel(graph_labeller, arguments[0]) << ":";
-      PrintInputLocation(os, arguments[0], current_input_location->operand());
+      os << "<this>:" << PrintNodeLabel(graph_labeller, arguments[0].value())
+         << ":";
+      PrintInputLocation(os, arguments[0].value(),
+                         current_input_location->operand());
       current_input_location++;
       if (arguments.size() > 1) {
         os << ", ";
       }
       for (size_t i = 1; i < arguments.size(); i++) {
         os << "a" << (i - 1) << ":"
-           << PrintNodeLabel(graph_labeller, arguments[i]) << ":";
-        PrintInputLocation(os, arguments[i], current_input_location->operand());
+           << PrintNodeLabel(graph_labeller, arguments[i].value()) << ":";
+        PrintInputLocation(os, arguments[i].value(),
+                           current_input_location->operand());
         current_input_location++;
         os << ", ";
       }
@@ -469,19 +476,19 @@ void PrintSingleDeoptFrame(
       if (!v8_flags.print_maglev_deopt_verbose) return;
       os << " : {";
       int arg_index = 0;
-      for (ValueNode* node : frame.as_builtin_continuation().parameters()) {
-        os << "a" << arg_index << ":" << PrintNodeLabel(graph_labeller, node)
-           << ":";
-        PrintInputLocation(os, node, current_input_location->operand());
+      for (DeoptValueNode node : frame.as_builtin_continuation().parameters()) {
+        os << "a" << arg_index << ":"
+           << PrintNodeLabel(graph_labeller, node.value()) << ":";
+        PrintInputLocation(os, node.value(), current_input_location->operand());
         arg_index++;
         current_input_location++;
         os << ", ";
       }
       os << "<context>:"
          << PrintNodeLabel(graph_labeller,
-                           frame.as_builtin_continuation().context())
+                           frame.as_builtin_continuation().context().value())
          << ":";
-      PrintInputLocation(os, frame.as_builtin_continuation().context(),
+      PrintInputLocation(os, frame.as_builtin_continuation().context().value(),
                          current_input_location->operand());
       current_input_location++;
       os << "}";
@@ -610,7 +617,7 @@ void PrintExceptionHandlerPoint(std::ostream& os,
   bool first = true;
   lazy_frame->as_interpreted().frame_state()->ForEachValue(
       lazy_frame->as_interpreted().unit(),
-      [&](ValueNode* node, interpreter::Register reg) {
+      [&](DeoptValueNode node, interpreter::Register reg) {
         if (!reg.is_parameter() && !liveness->RegisterIsLive(reg.index())) {
           // Skip, since not live at the handler offset.
           return;
@@ -620,7 +627,8 @@ void PrintExceptionHandlerPoint(std::ostream& os,
         } else {
           os << ", ";
         }
-        os << reg.ToString() << ":" << PrintNodeLabel(graph_labeller, node);
+        os << reg.ToString() << ":"
+           << PrintNodeLabel(graph_labeller, node.value());
       });
   os << "}\n";
 }
