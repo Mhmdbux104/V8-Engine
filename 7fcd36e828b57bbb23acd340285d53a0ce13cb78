@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c4dfdb_83168d43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-22T16:41:48Z",
+      "side": 1,
+      "message": "Cool! LGTM",
+      "revId": "7fcd36e828b57bbb23acd340285d53a0ce13cb78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "370b4911_0436d88d",
+        "filename": "src/heap/marking.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-22T16:41:48Z",
+      "side": 1,
+      "message": "Nit: Should we remove the ctor here?",
+      "revId": "7fcd36e828b57bbb23acd340285d53a0ce13cb78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
