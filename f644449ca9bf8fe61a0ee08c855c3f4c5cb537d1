@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb9cfd4_2c4687d0",
+        "filename": "test/unittests/heap/cppgc/page-memory-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-05-22T12:00:50Z",
+      "side": 1,
+      "message": "Hi Benoit,\n\nThis test is failing on powerpc as `DiscardPooledPages` calls `mmap` with an address not aligned for powerpc as it has a page size of 64k. Issue seems to originate from here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc/globals.h;l\u003d68\n\nSetting ppc kGuardPageSize to `0` similar to arm64 on mac solves the issue. I wanted to ask if you think this is the right approach to fix it?",
+      "revId": "f644449ca9bf8fe61a0ee08c855c3f4c5cb537d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
