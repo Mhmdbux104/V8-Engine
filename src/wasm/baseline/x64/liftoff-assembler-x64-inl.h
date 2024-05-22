@@ -528,6 +528,13 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
     case LoadType::kF32Load:
       Movss(dst.fp(), src_op);
       break;
+    case LoadType::kF32LoadF16: {
+      CpuFeatureScope f16c_scope(this, F16C);
+      CpuFeatureScope avx2_scope(this, AVX2);
+      vpbroadcastw(dst.fp(), src_op);
+      vcvtph2ps(dst.fp(), dst.fp());
+      break;
+    }
     case LoadType::kF64Load:
       Movsd(dst.fp(), src_op);
       break;
@@ -561,6 +568,12 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
     case StoreType::kI64Store:
       movq(dst_op, src.gp());
       break;
+    case StoreType::kF32StoreF16: {
+      CpuFeatureScope fscope(this, F16C);
+      vcvtps2ph(src.fp(), src.fp(), 0);
+      Pextrw(dst_op, src.fp(), static_cast<uint8_t>(0));
+      break;
+    }
     case StoreType::kF32Store:
       Movss(dst_op, src.fp());
       break;
@@ -2678,6 +2691,369 @@ void LiftoffAssembler::emit_f32x4_splat(LiftoffRegister dst,
 void LiftoffAssembler::emit_f64x2_splat(LiftoffRegister dst,
                                         LiftoffRegister src) {
   Movddup(dst.fp(), src.fp());
+}
+
+bool LiftoffAssembler::emit_f16x8_splat(LiftoffRegister dst,
+                                        LiftoffRegister src) {
+  if (!CpuFeatures::IsSupported(F16C) || !CpuFeatures::IsSupported(AVX2)) {
+    return false;
+  }
+  CpuFeatureScope f16c_scope(this, F16C);
+  CpuFeatureScope avx2_scope(this, AVX2);
+  vcvtps2ph(dst.fp(), src.fp(), 0);
+  vpbroadcastw(dst.fp(), dst.fp());
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_extract_lane(LiftoffRegister dst,
+                                               LiftoffRegister lhs,
+                                               uint8_t imm_lane_idx) {
+  if (!CpuFeatures::IsSupported(F16C)) {
+    return false;
+  }
+  CpuFeatureScope f16c_scope(this, F16C);
+  vcvtph2ps(dst.fp(), lhs.fp());
+  Pshufd(dst.fp(), dst.fp(), imm_lane_idx);
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_replace_lane(LiftoffRegister dst,
+                                               LiftoffRegister src1,
+                                               LiftoffRegister src2,
+                                               uint8_t imm_lane_idx) {
+  if (!CpuFeatures::IsSupported(F16C) || !CpuFeatures::IsSupported(AVX)) {
+    return false;
+  }
+  CpuFeatureScope f16c_scope(this, F16C);
+  CpuFeatureScope avx_scope(this, AVX);
+  vcvtps2ph(kScratchDoubleReg, src2.fp(), 0);
+  vmovd(kScratchRegister, kScratchDoubleReg);
+  vpinsrw(dst.fp(), src1.fp(), kScratchRegister, imm_lane_idx);
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_abs(LiftoffRegister dst,
+                                      LiftoffRegister src) {
+  Absph(dst.fp(), src.fp(), kScratchRegister);
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_neg(LiftoffRegister dst,
+                                      LiftoffRegister src) {
+  Negph(dst.fp(), src.fp(), kScratchRegister);
+  return false;
+}
+
+bool LiftoffAssembler::emit_f16x8_sqrt(LiftoffRegister dst,
+                                       LiftoffRegister src) {
+  if (!CpuFeatures::IsSupported(F16C) || !CpuFeatures::IsSupported(AVX)) {
+    return false;
+  }
+  CpuFeatureScope f16c_scope(this, F16C);
+  CpuFeatureScope avx_scope(this, AVX);
+  YMMRegister ydst = YMMRegister::from_code(dst.fp().code());
+  vcvtph2ps(ydst, src.fp());
+  vsqrtps(ydst, ydst);
+  vcvtps2ph(dst.fp(), ydst, 0);
+  return true;
+}
+
+#define F16x8_ROUND(rounding_mode)                                         \
+  if (!CpuFeatures::IsSupported(F16C) || !CpuFeatures::IsSupported(AVX)) { \
+    return false;                                                          \
+  }                                                                        \
+  CpuFeatureScope f16c_scope(this, F16C);                                  \
+  CpuFeatureScope avx_scope(this, AVX);                                    \
+  YMMRegister ydst = YMMRegister::from_code(dst.fp().code());              \
+  vcvtph2ps(ydst, src.fp());                                               \
+  vroundps(ydst, ydst, rounding_mode);                                     \
+  vcvtps2ph(dst.fp(), ydst, 0);                                            \
+  return true;
+
+bool LiftoffAssembler::emit_f16x8_ceil(LiftoffRegister dst,
+                                       LiftoffRegister src) {
+  F16x8_ROUND(kRoundUp)
+}
+
+bool LiftoffAssembler::emit_f16x8_floor(LiftoffRegister dst,
+                                        LiftoffRegister src) {
+  F16x8_ROUND(kRoundDown)
+}
+
+bool LiftoffAssembler::emit_f16x8_trunc(LiftoffRegister dst,
+                                        LiftoffRegister src) {
+  F16x8_ROUND(kRoundToZero)
+}
+
+bool LiftoffAssembler::emit_f16x8_nearest_int(LiftoffRegister dst,
+                                              LiftoffRegister src) {
+  F16x8_ROUND(kRoundToNearest)
+}
+
+#undef F16x8_ROUND
+
+template <void (Assembler::*avx_op)(YMMRegister, YMMRegister, YMMRegister)>
+bool F16x8BinOpViaF32(LiftoffAssembler* assm, LiftoffRegister dst,
+                      LiftoffRegister lhs, LiftoffRegister rhs) {
+  if (!CpuFeatures::IsSupported(F16C) || !CpuFeatures::IsSupported(AVX)) {
+    return false;
+  }
+  CpuFeatureScope f16c_scope(assm, F16C);
+  CpuFeatureScope avx_scope(assm, AVX);
+  YMMRegister ydst = YMMRegister::from_code(dst.fp().code());
+  assm->vcvtph2ps(ydst, lhs.fp());
+  assm->vcvtph2ps(kScratchSimd256Reg, rhs.fp());
+  (assm->*avx_op)(ydst, ydst, kScratchSimd256Reg);
+  assm->vcvtps2ph(dst.fp(), ydst, 0);
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_add(LiftoffRegister dst, LiftoffRegister lhs,
+                                      LiftoffRegister rhs) {
+  return F16x8BinOpViaF32<&Assembler::vaddps>(this, dst, lhs, rhs);
+}
+
+bool LiftoffAssembler::emit_f16x8_sub(LiftoffRegister dst, LiftoffRegister lhs,
+                                      LiftoffRegister rhs) {
+  return F16x8BinOpViaF32<&Assembler::vsubps>(this, dst, lhs, rhs);
+}
+
+bool LiftoffAssembler::emit_f16x8_mul(LiftoffRegister dst, LiftoffRegister lhs,
+                                      LiftoffRegister rhs) {
+  return F16x8BinOpViaF32<&Assembler::vmulps>(this, dst, lhs, rhs);
+}
+
+bool LiftoffAssembler::emit_f16x8_div(LiftoffRegister dst, LiftoffRegister lhs,
+                                      LiftoffRegister rhs) {
+  return F16x8BinOpViaF32<&Assembler::vdivps>(this, dst, lhs, rhs);
+}
+
+bool LiftoffAssembler::emit_f16x8_min(LiftoffRegister dst, LiftoffRegister lhs,
+                                      LiftoffRegister rhs) {
+  return false;
+}
+
+bool LiftoffAssembler::emit_f16x8_max(LiftoffRegister dst, LiftoffRegister lhs,
+                                      LiftoffRegister rhs) {
+  return false;
+}
+
+bool LiftoffAssembler::emit_f16x8_pmin(LiftoffRegister dst, LiftoffRegister lhs,
+                                       LiftoffRegister rhs) {
+  return F16x8BinOpViaF32<&Assembler::vminps>(this, dst, lhs, rhs);
+}
+
+bool LiftoffAssembler::emit_f16x8_pmax(LiftoffRegister dst, LiftoffRegister lhs,
+                                       LiftoffRegister rhs) {
+  return F16x8BinOpViaF32<&Assembler::vmaxps>(this, dst, lhs, rhs);
+}
+
+template <void (Assembler::*avx_op)(YMMRegister, YMMRegister, YMMRegister)>
+bool F16x8RelOpViaF32(LiftoffAssembler* assm, LiftoffRegister dst,
+                      LiftoffRegister lhs, LiftoffRegister rhs) {
+  if (!CpuFeatures::IsSupported(F16C) || !CpuFeatures::IsSupported(AVX) ||
+      !CpuFeatures::IsSupported(AVX2)) {
+    return false;
+  }
+  CpuFeatureScope f16c_scope(assm, F16C);
+  CpuFeatureScope avx_scope(assm, AVX);
+  CpuFeatureScope avx2_scope(assm, AVX2);
+  YMMRegister ydst = YMMRegister::from_code(dst.fp().code());
+  assm->vcvtph2ps(ydst, lhs.fp());
+  assm->vcvtph2ps(kScratchSimd256Reg, rhs.fp());
+  (assm->*avx_op)(ydst, ydst, kScratchSimd256Reg);
+  assm->vpackssdw(ydst, ydst, ydst);
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_eq(LiftoffRegister dst, LiftoffRegister lhs,
+                                     LiftoffRegister rhs) {
+  return F16x8RelOpViaF32<&Assembler::vcmpeqps>(this, dst, lhs, rhs);
+}
+
+bool LiftoffAssembler::emit_f16x8_ne(LiftoffRegister dst, LiftoffRegister lhs,
+                                     LiftoffRegister rhs) {
+  return F16x8RelOpViaF32<&Assembler::vcmpneqps>(this, dst, lhs, rhs);
+}
+
+bool LiftoffAssembler::emit_f16x8_lt(LiftoffRegister dst, LiftoffRegister lhs,
+                                     LiftoffRegister rhs) {
+  return F16x8RelOpViaF32<&Assembler::vcmpltps>(this, dst, lhs, rhs);
+}
+
+bool LiftoffAssembler::emit_f16x8_le(LiftoffRegister dst, LiftoffRegister lhs,
+                                     LiftoffRegister rhs) {
+  return F16x8RelOpViaF32<&Assembler::vcmpleps>(this, dst, lhs, rhs);
+}
+
+bool LiftoffAssembler::emit_f16x8_qfma(LiftoffRegister dst,
+                                       LiftoffRegister src1,
+                                       LiftoffRegister src2,
+                                       LiftoffRegister src3) {
+  if (!CpuFeatures::IsSupported(F16C) || !CpuFeatures::IsSupported(FMA3)) {
+    return false;
+  }
+
+  CpuFeatureScope fma3_scope(this, FMA3);
+  CpuFeatureScope f16c_scope(this, F16C);
+
+  YMMRegister ydst = YMMRegister::from_code(dst.fp().code());
+  YMMRegister tmp = YMMRegister::from_code(kScratchDoubleReg.code());
+  YMMRegister tmp2 = YMMRegister::from_code(liftoff::kScratchDoubleReg2.code());
+
+  if (dst == src1) {
+    vcvtph2ps(ydst, dst.fp());
+    vcvtph2ps(tmp, src2.fp());
+    vcvtph2ps(tmp2, src3.fp());
+    vfmadd213ps(ydst, tmp, tmp2);
+  } else if (dst == src2) {
+    vcvtph2ps(ydst, dst.fp());
+    vcvtph2ps(tmp, src1.fp());
+    vcvtph2ps(tmp2, src3.fp());
+    vfmadd213ps(ydst, tmp, tmp2);
+  } else if (dst == src3) {
+    vcvtph2ps(ydst, dst.fp());
+    vcvtph2ps(tmp, src2.fp());
+    vcvtph2ps(tmp2, src1.fp());
+    vfmadd231ps(ydst, tmp, tmp2);
+  } else {
+    vcvtph2ps(ydst, src1.fp());
+    vcvtph2ps(tmp, src2.fp());
+    vcvtph2ps(tmp2, src3.fp());
+    vfmadd213ps(ydst, tmp, tmp2);
+  }
+  vcvtps2ph(dst.fp(), ydst, 0);
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_qfms(LiftoffRegister dst,
+                                       LiftoffRegister src1,
+                                       LiftoffRegister src2,
+                                       LiftoffRegister src3) {
+  if (!CpuFeatures::IsSupported(F16C) || !CpuFeatures::IsSupported(FMA3)) {
+    return false;
+  }
+
+  CpuFeatureScope fma3_scope(this, FMA3);
+  CpuFeatureScope f16c_scope(this, F16C);
+
+  YMMRegister ydst = YMMRegister::from_code(dst.fp().code());
+  YMMRegister tmp = YMMRegister::from_code(kScratchDoubleReg.code());
+  YMMRegister tmp2 = YMMRegister::from_code(liftoff::kScratchDoubleReg2.code());
+
+  if (dst == src1) {
+    vcvtph2ps(ydst, dst.fp());
+    vcvtph2ps(tmp, src2.fp());
+    vcvtph2ps(tmp2, src3.fp());
+    vfnmadd213ps(ydst, tmp, tmp2);
+  } else if (dst == src2) {
+    vcvtph2ps(ydst, dst.fp());
+    vcvtph2ps(tmp, src1.fp());
+    vcvtph2ps(tmp2, src3.fp());
+    vfnmadd213ps(ydst, tmp, tmp2);
+  } else if (dst == src3) {
+    vcvtph2ps(ydst, dst.fp());
+    vcvtph2ps(tmp, src2.fp());
+    vcvtph2ps(tmp2, src1.fp());
+    vfnmadd231ps(ydst, tmp, tmp2);
+  } else {
+    vcvtph2ps(ydst, src1.fp());
+    vcvtph2ps(tmp, src2.fp());
+    vcvtph2ps(tmp2, src3.fp());
+    vfnmadd213ps(ydst, tmp, tmp2);
+  }
+  vcvtps2ph(dst.fp(), ydst, 0);
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_demote_f32x4_zero(LiftoffRegister dst,
+                                                    LiftoffRegister src) {
+  if (!CpuFeatures::IsSupported(F16C)) {
+    return false;
+  }
+  CpuFeatureScope f16c_scope(this, F16C);
+  YMMRegister ysrc = YMMRegister::from_code(src.fp().code());
+  vcvtps2ph(dst.fp(), ysrc, 0);
+  return true;
+}
+
+bool LiftoffAssembler::emit_f32x4_promote_low_f16x8(LiftoffRegister dst,
+                                                    LiftoffRegister src) {
+  if (!CpuFeatures::IsSupported(F16C)) {
+    return false;
+  }
+  CpuFeatureScope f16c_scope(this, F16C);
+  YMMRegister ydst = YMMRegister::from_code(dst.fp().code());
+  vcvtph2ps(ydst, src.fp());
+  return true;
+}
+
+bool LiftoffAssembler::emit_i16x8_sconvert_f16x8(LiftoffRegister dst,
+                                                 LiftoffRegister src) {
+  if (!CpuFeatures::IsSupported(F16C) || !CpuFeatures::IsSupported(AVX) ||
+      !CpuFeatures::IsSupported(AVX2)) {
+    return false;
+  }
+
+  CpuFeatureScope f16c_scope(this, F16C);
+  CpuFeatureScope avx_scope(this, AVX);
+  CpuFeatureScope avx2_scope(this, AVX2);
+
+  YMMRegister ydst = YMMRegister::from_code(dst.fp().code());
+  YMMRegister ysrc = YMMRegister::from_code(src.fp().code());
+  I16x8SConvertF16x8(ydst, ysrc, kScratchSimd256Reg, kScratchRegister);
+  return true;
+}
+
+bool LiftoffAssembler::emit_i16x8_uconvert_f16x8(LiftoffRegister dst,
+                                                 LiftoffRegister src) {
+  if (!CpuFeatures::IsSupported(F16C) || !CpuFeatures::IsSupported(AVX) ||
+      !CpuFeatures::IsSupported(AVX2)) {
+    return false;
+  }
+
+  CpuFeatureScope f16c_scope(this, F16C);
+  CpuFeatureScope avx_scope(this, AVX);
+  CpuFeatureScope avx2_scope(this, AVX2);
+
+  YMMRegister ydst = YMMRegister::from_code(dst.fp().code());
+  YMMRegister ysrc = YMMRegister::from_code(src.fp().code());
+  I16x8TruncF16x8U(ydst, ysrc, kScratchSimd256Reg);
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_sconvert_i16x8(LiftoffRegister dst,
+                                                 LiftoffRegister src) {
+  if (!CpuFeatures::IsSupported(F16C) || !CpuFeatures::IsSupported(AVX) ||
+      !CpuFeatures::IsSupported(AVX2)) {
+    return false;
+  }
+
+  CpuFeatureScope f16c_scope(this, F16C);
+  CpuFeatureScope avx_scope(this, AVX);
+  CpuFeatureScope avx2_scope(this, AVX2);
+  YMMRegister ydst = YMMRegister::from_code(dst.fp().code());
+  vpmovsxwd(ydst, src.fp());
+  vcvtdq2ps(ydst, ydst);
+  vcvtps2ph(dst.fp(), ydst, 0);
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_uconvert_i16x8(LiftoffRegister dst,
+                                                 LiftoffRegister src) {
+  if (!CpuFeatures::IsSupported(F16C) || !CpuFeatures::IsSupported(AVX) ||
+      !CpuFeatures::IsSupported(AVX2)) {
+    return false;
+  }
+
+  CpuFeatureScope f16c_scope(this, F16C);
+  CpuFeatureScope avx_scope(this, AVX);
+  CpuFeatureScope avx2_scope(this, AVX2);
+  YMMRegister ydst = YMMRegister::from_code(dst.fp().code());
+  vpmovzxwd(ydst, src.fp());
+  vcvtdq2ps(ydst, ydst);
+  vcvtps2ph(dst.fp(), ydst, 0);
+  return true;
 }
 
 void LiftoffAssembler::emit_i8x16_eq(LiftoffRegister dst, LiftoffRegister lhs,

@@ -89,6 +89,10 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64Rbit32:
     case kArm64Rev:
     case kArm64Rev32:
+    case kArm64Float16RoundDown:
+    case kArm64Float16RoundTiesEven:
+    case kArm64Float16RoundTruncate:
+    case kArm64Float16RoundUp:
     case kArm64Float32Cmp:
     case kArm64Float32Add:
     case kArm64Float32Sub:
@@ -191,6 +195,14 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64F32x4Pmin:
     case kArm64F32x4Pmax:
     case kArm64F32x4DemoteF64x2Zero:
+    case kArm64F32x4PromoteLowF16x8:
+    case kArm64F16x8SConvertI16x8:
+    case kArm64F16x8UConvertI16x8:
+    case kArm64F16x8Qfma:
+    case kArm64F16x8Qfms:
+    case kArm64F16x8Pmin:
+    case kArm64F16x8Pmax:
+    case kArm64F16x8DemoteF32x4Zero:
     case kArm64IExtractLane:
     case kArm64IReplaceLane:
     case kArm64ISplat:
@@ -226,6 +238,8 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64I16x8SConvertI32x4:
     case kArm64I16x8Mul:
     case kArm64I16x8ShrU:
+    case kArm64I16x8UConvertF16x8:
+    case kArm64I16x8SConvertF16x8:
     case kArm64I16x8UConvertI32x4:
     case kArm64I16x8Q15MulRSatS:
     case kArm64I16x8BitMask:
@@ -307,6 +321,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
       return kNoOpcodeFlags;
 
     case kArm64LdrS:
+    case kArm64LdrH:
     case kArm64LdrD:
     case kArm64LdrQ:
     case kArm64Ldrb:
@@ -340,6 +355,7 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kArm64Claim:
     case kArm64Poke:
     case kArm64PokePair:
+    case kArm64StrH:
     case kArm64StrS:
     case kArm64StrD:
     case kArm64StrQ:
@@ -446,6 +462,7 @@ int InstructionScheduler::GetInstructionLatency(const Instruction* instr) {
     case kArm64Ldr:
     case kArm64LdrD:
     case kArm64LdrS:
+    case kArm64LdrH:
     case kArm64LdrW:
     case kArm64Ldrb:
     case kArm64Ldrh:
@@ -457,6 +474,7 @@ int InstructionScheduler::GetInstructionLatency(const Instruction* instr) {
     case kArm64Str:
     case kArm64StrD:
     case kArm64StrS:
+    case kArm64StrH:
     case kArm64StrW:
     case kArm64Strb:
     case kArm64Strh:
@@ -504,6 +522,10 @@ int InstructionScheduler::GetInstructionLatency(const Instruction* instr) {
     case kArm64Float64Sqrt:
       return 19;
 
+    case kArm64Float16RoundDown:
+    case kArm64Float16RoundTiesEven:
+    case kArm64Float16RoundTruncate:
+    case kArm64Float16RoundUp:
     case kArm64Float32RoundDown:
     case kArm64Float32RoundTiesEven:
     case kArm64Float32RoundTruncate:
