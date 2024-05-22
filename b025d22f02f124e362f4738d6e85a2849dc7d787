@@ -188,6 +188,30 @@
       },
       "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1574a7a_e6b2f2f4",
+        "filename": "src/objects/transitions.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-22T11:43:38Z",
+      "side": 1,
+      "message": "See my other comment below, I think `SearchSpecial` should have also returned `std::optional\u003cTagged\u003cMap\u003e\u003e` and thus \"not found\" would be just an empty optional.",
+      "parentUuid": "fc1fac38_0c2a3840",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 21
+      },
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
