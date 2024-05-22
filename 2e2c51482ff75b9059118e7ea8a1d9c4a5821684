@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "2e2c51482ff75b9059118e7ea8a1d9c4a5821684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb45c5f5_51330cae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002897
+      },
+      "writtenOn": "2024-05-22T19:15:30Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2e2c51482ff75b9059118e7ea8a1d9c4a5821684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b01a5cf2_fefb4e11",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1002897
+      },
+      "writtenOn": "2024-05-22T19:15:30Z",
+      "side": 1,
+      "message": "remove \".\" for consistency with other flags",
+      "range": {
+        "startLine": 818,
+        "startChar": 24,
+        "endLine": 818,
+        "endChar": 25
+      },
+      "revId": "2e2c51482ff75b9059118e7ea8a1d9c4a5821684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
