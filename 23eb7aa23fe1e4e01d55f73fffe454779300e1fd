@@ -51,6 +51,24 @@
       "parentUuid": "c74380d5_f8e3f9c8",
       "revId": "23eb7aa23fe1e4e01d55f73fffe454779300e1fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "504ca193_5cf1137c",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-22T08:29:03Z",
+      "side": 1,
+      "message": "Turbofan should use a different implementation afaiu, see [0] and the changes to code-generator-x64.cc in this CL. The out of line part should be in OutOfLineRecordWrite in that same file. And all indirect pointer barriers should converge in the slow path in builtins-internal-gen.cc in \nGenerateIndirectPointerBarrier.\n\n0: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/x64/code-generator-x64.cc;l\u003d1791;drc\u003dc0265133106c7647e90f9aaa4377d28190b1a6a9;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "8e425c90_4bc0ab72",
+      "revId": "23eb7aa23fe1e4e01d55f73fffe454779300e1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
