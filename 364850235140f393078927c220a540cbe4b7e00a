@@ -33,6 +33,40 @@
       "message": "@syg@chromium.org is parsing-unittest.cc enough test coverage? or should we add a test using the accessor word as an identifier? If so, where should this test be located?",
       "revId": "364850235140f393078927c220a540cbe4b7e00a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e41f22a_5276d65a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-22T22:02:05Z",
+      "side": 1,
+      "message": "I think this CL incorrectly disallows `accessor` as a normal identifier in e.g. `let accessor \u003d 42`. Is this intentional so as to be fixed later?",
+      "revId": "364850235140f393078927c220a540cbe4b7e00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96d1c7f_95a65e87",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5882,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-22T22:02:05Z",
+      "side": 1,
+      "message": "Usually you\u0027d use `EMPTY_INITIALIZE_GLOBAL_FOR_FEATURE` for this, but perhaps typing it out is intentional as you\u0027ll put stuff into it later?",
+      "revId": "364850235140f393078927c220a540cbe4b7e00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
