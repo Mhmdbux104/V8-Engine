@@ -98,6 +98,30 @@
       },
       "revId": "3eb5d97016c16426a7d2cf64439ac4b484dd307b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51488329_9da56357",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4824,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-22T08:24:13Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t look closely enough to spot the acc/dst overlap there. But I think those platforms are actually broken right now. That\u0027s a separate fix though; it\u0027s fine to land what you have for now. Thanks!",
+      "parentUuid": "4f3c8c97_ff2d99b5",
+      "range": {
+        "startLine": 4824,
+        "startChar": 0,
+        "endLine": 4824,
+        "endChar": 31
+      },
+      "revId": "3eb5d97016c16426a7d2cf64439ac4b484dd307b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
