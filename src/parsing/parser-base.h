@@ -590,13 +590,31 @@ class ParserBase {
 
   struct ClassInfo {
    public:
+    class V8_NODISCARD RestoreClassExpressionParsingScope {
+     public:
+      RestoreClassExpressionParsingScope(ParserBase* parser,
+                                         ClassInfo* class_info)
+          : parser_(parser), expression_scope_(parser_->expression_scope_) {
+        parser_->expression_scope_ = class_info->expression_scope_;
+      }
+
+      ~RestoreClassExpressionParsingScope() {
+        parser_->expression_scope_ = expression_scope_;
+      }
+
+     private:
+      ParserBase* parser_;
+      ExpressionScope* expression_scope_;
+    };
+
     explicit ClassInfo(ParserBase* parser)
         : extends(parser->impl()->NullExpression()),
           public_members(parser->impl()->NewClassPropertyList(4)),
           private_members(parser->impl()->NewClassPropertyList(4)),
           static_elements(parser->impl()->NewClassStaticElementList(4)),
           instance_fields(parser->impl()->NewClassPropertyList(4)),
-          constructor(parser->impl()->NullExpression()) {}
+          constructor(parser->impl()->NullExpression()),
+          expression_scope_(parser->expression_scope_) {}
     ExpressionT extends;
     ClassPropertyListT public_members;
     ClassPropertyListT private_members;
@@ -618,6 +636,11 @@ class ParserBase {
     int computed_field_count = 0;
     Variable* home_object_variable = nullptr;
     Variable* static_home_object_variable = nullptr;
+
+   private:
+    // The innermost expression scope enclosing the class declaration or class
+    // expression.
+    ExpressionScope* expression_scope_;
   };
 
   enum class PropertyPosition { kObjectLiteral, kClassLiteral };
@@ -2480,10 +2503,18 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
       name_expression =
           factory()->NewStringLiteral(prop_info->name, position());
     } else {
+      // Explicitly restore the class expression scope when parsing property
+      // names, as computed property names are parsed in the outer expression
+      // scope.
+      typename ClassInfo::RestoreClassExpressionParsingScope
+          class_expression_scope(impl(), class_info);
       prop_info->is_static = true;
       name_expression = ParseProperty(prop_info);
     }
   } else {
+    // See comment above for ParseProperty.
+    typename ClassInfo::RestoreClassExpressionParsingScope
+        class_expression_scope(impl(), class_info);
     name_expression = ParseProperty(prop_info);
   }
 
@@ -2611,7 +2642,6 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
 template <typename Impl>
 typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseMemberInitializer(
     ClassInfo* class_info, int beg_pos, bool is_static) {
-  FunctionParsingScope body_parsing_scope(impl());
   DeclarationScope* initializer_scope =
       is_static ? class_info->static_elements_scope
                 : class_info->instance_members_scope;
@@ -2661,7 +2691,6 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseClassStaticBlock(
   }
 
   FunctionState initializer_state(&function_state_, &scope_, initializer_scope);
-  FunctionParsingScope body_parsing_scope(impl());
   AcceptINScope accept_in(this, true);
 
   // Each static block has its own var and lexical scope, so make a new var
@@ -4976,6 +5005,15 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteral(
     class_info.extends = ParseLeftHandSideExpression();
     scope.ValidateExpression();
   }
+  // Inside class literal bodies, field initializers and the static
+  // initialization block should not inherit the current expression scope as
+  // they are semantically inside synthetic initializer functions. Only the
+  // property names should be parsed in the class literal's expression scope.
+  //
+  // This FunctionParsingScope ensures the default is the less permissive one.
+  // The class expression scope is explicitly restored when parsing property
+  // names.
+  FunctionParsingScope body_parsing_scope(impl());
   return ParseClassLiteralBody(class_scope, class_info, name, class_token_pos);
 }
 
