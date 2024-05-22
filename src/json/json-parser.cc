@@ -1998,7 +1998,7 @@ Handle<String> JsonParser<Char>::DecodeString(
     if (!hint.is_null() && Matches(data, hint)) return hint;
   }
 
-  return factory()->InternalizeString(intermediate, 0, string.length());
+  return factory()->InternalizeJsonString(intermediate, 0, string.length());
 }
 
 template <typename Char>
@@ -2012,12 +2012,12 @@ Handle<String> JsonParser<Char>::MakeString(const JsonString& string,
       if (Matches(data, hint)) return hint;
     }
     if (chars_may_relocate_) {
-      return factory()->InternalizeString(Handle<SeqString>::cast(source_),
-                                          string.start(), string.length(),
-                                          string.needs_conversion());
+      return factory()->InternalizeJsonString(Handle<SeqString>::cast(source_),
+                                              string.start(), string.length(),
+                                              string.needs_conversion());
     }
     base::Vector<const Char> chars(chars_ + string.start(), string.length());
-    return factory()->InternalizeString(chars, string.needs_conversion());
+    return factory()->InternalizeJsonString(chars, string.needs_conversion());
   }
 
   if (sizeof(Char) == 1 ? V8_LIKELY(!string.needs_conversion())
@@ -2128,8 +2128,7 @@ JsonString JsonParser<Char>::ScanJsonString(bool needs_internalization) {
                                        : bits <= unibrow::Latin1::kMaxChar;
       constexpr int kMaxInternalizedStringValueLength = 10;
       bool internalize =
-          needs_internalization ||
-          (sizeof(Char) == 1 && length < kMaxInternalizedStringValueLength);
+          needs_internalization || length < kMaxInternalizedStringValueLength;
       return JsonString(start, length, convert, internalize, has_escape);
     }
 

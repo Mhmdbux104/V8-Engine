@@ -776,6 +776,22 @@ Handle<String> FactoryBase<Impl>::InternalizeString(
 }
 
 template <typename Impl>
+Handle<String> FactoryBase<Impl>::InternalizeJsonString(
+    base::Vector<const uint8_t> string, bool convert_encoding) {
+  SequentialStringKey<uint8_t> key(string, HashSeed(read_only_roots()),
+                                   convert_encoding);
+  return InternalizeStringWithKey(&key);
+}
+
+template <typename Impl>
+Handle<String> FactoryBase<Impl>::InternalizeJsonString(
+    base::Vector<const uint16_t> string, bool convert_encoding) {
+  SequentialStringKey<uint16_t> key(string, HashSeed(read_only_roots()),
+                                    convert_encoding);
+  return InternalizeStringWithKey(&key);
+}
+
+template <typename Impl>
 Handle<SeqOneByteString> FactoryBase<Impl>::NewOneByteInternalizedString(
     base::Vector<const uint8_t> str, uint32_t raw_hash_field) {
   Handle<SeqOneByteString> result =

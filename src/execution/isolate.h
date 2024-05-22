@@ -762,6 +762,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return OwnsStringTables() ? string_table_.get()
                               : shared_space_isolate()->string_table_.get();
   }
+  // The isolate's json string table.
+  StringTable* json_string_table() const {
+    return OwnsStringTables()
+               ? json_string_table_.get()
+               : shared_space_isolate()->json_string_table_.get();
+  }
   StringForwardingTable* string_forwarding_table() const {
     return OwnsStringTables()
                ? string_forwarding_table_.get()
@@ -2353,6 +2359,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   // These are guaranteed empty when !OwnsStringTables().
   std::unique_ptr<StringTable> string_table_;
+  std::unique_ptr<StringTable> json_string_table_;
   std::unique_ptr<StringForwardingTable> string_forwarding_table_;
 
   const int id_;
