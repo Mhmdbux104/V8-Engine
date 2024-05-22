@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de48f9cc_59a6c6bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-22T08:32:02Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL and please review the diff between patchset 1 and 2 where I manually fixed the merge conflict.\n@mlippautz@chromium.org: Please component-approve (same as the one for 126)",
+      "revId": "b2cc90bc9ad261fbc928f47558190b8a015bb07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
