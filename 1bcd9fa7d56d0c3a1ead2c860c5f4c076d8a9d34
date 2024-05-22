@@ -1,0 +1,131 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784f4d55_8a128ba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-05-22T21:44:24Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "1bcd9fa7d56d0c3a1ead2c860c5f4c076d8a9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bfd1243_6fb93b5d",
+        "filename": "test/test262/tools/v8_exporter.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-05-22T21:44:24Z",
+      "side": 1,
+      "message": "nit: Maybe no negation in the name, e.g. `if not self.is_approvable(pr_number):`",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "1bcd9fa7d56d0c3a1ead2c860c5f4c076d8a9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23f67ee_af3f0d37",
+        "filename": "test/test262/tools/v8_exporter.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-05-22T21:44:24Z",
+      "side": 1,
+      "message": "The $ signs are not needed in f-strings. Except they should be part of the resulting string.",
+      "range": {
+        "startLine": 65,
+        "startChar": 21,
+        "endLine": 65,
+        "endChar": 22
+      },
+      "revId": "1bcd9fa7d56d0c3a1ead2c860c5f4c076d8a9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4232f1fd_58d701e8",
+        "filename": "test/test262/tools/v8_exporter.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-05-22T21:44:24Z",
+      "side": 1,
+      "message": "nit: We mostly use passive language in this file, e.g. \"Validates approval requirements.\"",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3fada9ea_942e5469",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/test262/tools/v8_exporter.py",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "    \"\"\"Validates approval requirements.\"\"\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1bcd9fa7d56d0c3a1ead2c860c5f4c076d8a9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60052001_29d9a0df",
+        "filename": "test/test262/tools/v8_exporter.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-05-22T21:44:24Z",
+      "side": 1,
+      "message": "nit: If you only try-except the first line of the try-block, the error handling would be closer to the actual http request.",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "1bcd9fa7d56d0c3a1ead2c860c5f4c076d8a9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
