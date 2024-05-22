@@ -2100,7 +2100,7 @@ DEFINE_BOOL(cppheap_optimize_sweep_for_mutator, false,
             "optimize sweeping for mutator time (i.e. spend less time in "
             "synchronous sweeping and idle time)")
 
-DEFINE_BOOL(memory_balancer, false,
+DEFINE_BOOL(memory_balancer, true,
             "use membalancer, "
             "a new heap limit balancing algorithm")
 DEFINE_FLOAT(memory_balancer_c_value, 3e-10,
