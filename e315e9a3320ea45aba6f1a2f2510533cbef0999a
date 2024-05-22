@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c3b586_b45e2d46",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3957,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-22T11:54:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "948be353_9cfd558a",
+      "range": {
+        "startLine": 3957,
+        "startChar": 4,
+        "endLine": 3957,
+        "endChar": 20
+      },
+      "revId": "e315e9a3320ea45aba6f1a2f2510533cbef0999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01ea042e_ab0d594b",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-05-22T10:46:10Z",
       "side": 1,
       "message": "Same here: Let\u0027s repeat the comment on why we don\u0027t need page flag bit checks.",
+      "range": {
+        "startLine": 880,
+        "startChar": 4,
+        "endLine": 880,
+        "endChar": 20
+      },
+      "revId": "e315e9a3320ea45aba6f1a2f2510533cbef0999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fedb7fcf_7be496dd",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-22T11:54:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01ea042e_ab0d594b",
       "range": {
         "startLine": 880,
         "startChar": 4,
