@@ -22,6 +22,30 @@
       },
       "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4fee8a_b9882f93",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-05-23T11:10:50Z",
+      "side": 1,
+      "message": "I *think* all writes go through C++, so we should be able to impose a barrier.",
+      "parentUuid": "764dff4f_7ba4e5c3",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 182,
+        "endChar": 15
+      },
+      "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
