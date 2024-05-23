@@ -4483,6 +4483,8 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
         heap_->lo_space()->PromoteNewLargeObject(current);
         current->Chunk()->SetFlagNonExecutable(
             MemoryChunk::PAGE_NEW_OLD_PROMOTION);
+        current->Chunk()->ClearFlagNonExecutable(
+            MemoryChunk::PROHIBIT_YOUNG_GENERATION_ALLOCATION);
         promoted_large_pages_.push_back(current);
         evacuation_items.emplace_back(ParallelWorkItem{}, current);
       }

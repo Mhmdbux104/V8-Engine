@@ -19,6 +19,7 @@
 #include "src/heap/marking.h"
 #include "src/heap/memory-allocator.h"
 #include "src/heap/memory-chunk-layout.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-inl.h"
 #include "src/heap/remembered-set.h"
 #include "src/heap/slot-set.h"
@@ -433,6 +434,14 @@ void NewLargeObjectSpace::FreeDeadObjects(
 
 void NewLargeObjectSpace::SetCapacity(size_t capacity) {
   capacity_ = std::max(capacity, SizeOfObjects());
+}
+
+void NewLargeObjectSpace::AvoidYoungGenerationAllocationOnExistingPages() {
+  for (auto it = begin(); it != end();) {
+    LargePageMetadata* page = *it;
+    page->Chunk()->SetFlagNonExecutable(
+        MemoryChunk::PROHIBIT_YOUNG_GENERATION_ALLOCATION);
+  }
 }
 
 CodeLargeObjectSpace::CodeLargeObjectSpace(Heap* heap)
