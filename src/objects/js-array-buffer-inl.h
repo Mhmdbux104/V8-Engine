@@ -90,9 +90,9 @@ void JSArrayBuffer::SetBackingStoreRefForSerialization(uint32_t ref) {
 
 void JSArrayBuffer::init_extension() {
 #if V8_COMPRESS_POINTERS
-  // The extension field is lazily-initialized, so set it to null initially.
-  base::AsAtomic32::Release_Store(extension_handle_location(),
-                                  kNullExternalPointerHandle);
+  Isolate* isolate = GetIsolateFromWritableObject(*this);
+  InitExternalPointerField<kArrayBufferExtensionTag>(kExtensionOffset, isolate,
+                                                     kNullAddress);
 #else
   base::AsAtomicPointer::Release_Store(extension_location(), nullptr);
 #endif  // V8_COMPRESS_POINTERS
@@ -100,14 +100,10 @@ void JSArrayBuffer::init_extension() {
 
 ArrayBufferExtension* JSArrayBuffer::extension() const {
 #if V8_COMPRESS_POINTERS
-  // We need Acquire semantics here when loading the entry, see below.
-  // Consider adding respective external pointer accessors if non-relaxed
-  // ordering semantics are ever needed in other places as well.
   Isolate* isolate = GetIsolateFromWritableObject(*this);
-  ExternalPointerHandle handle =
-      base::AsAtomic32::Acquire_Load(extension_handle_location());
   return reinterpret_cast<ArrayBufferExtension*>(
-      isolate->external_pointer_table().Get(handle, kArrayBufferExtensionTag));
+      ReadExternalPointerField<kArrayBufferExtensionTag>(kExtensionOffset,
+                                                         isolate));
 #else
   return base::AsAtomicPointer::Acquire_Load(extension_location());
 #endif  // V8_COMPRESS_POINTERS
@@ -115,24 +111,10 @@ ArrayBufferExtension* JSArrayBuffer::extension() const {
 
 void JSArrayBuffer::set_extension(ArrayBufferExtension* extension) {
 #if V8_COMPRESS_POINTERS
-  // TODO(saelo): if we ever use the external pointer table for all external
-  // pointer fields in the no-sandbox-ptr-compression config, replace this code
-  // here and above with the respective external pointer accessors.
-  IsolateForPointerCompression isolate = GetIsolateFromWritableObject(*this);
-  const ExternalPointerTag tag = kArrayBufferExtensionTag;
+  Isolate* isolate = GetIsolateFromWritableObject(*this);
   Address value = reinterpret_cast<Address>(extension);
-  ExternalPointerTable& table = isolate.GetExternalPointerTableFor(tag);
-
-  ExternalPointerHandle current_handle =
-      base::AsAtomic32::Relaxed_Load(extension_handle_location());
-  if (current_handle == kNullExternalPointerHandle) {
-    // We need Release semantics here, see above.
-    ExternalPointerHandle handle = table.AllocateAndInitializeEntry(
-        isolate.GetExternalPointerTableSpaceFor(tag, address()), value, tag);
-    base::AsAtomic32::Release_Store(extension_handle_location(), handle);
-  } else {
-    table.Set(current_handle, value, tag);
-  }
+  WriteExternalPointerField<kArrayBufferExtensionTag>(kExtensionOffset, isolate,
+                                                      value);
 #else
   base::AsAtomicPointer::Release_Store(extension_location(), extension);
 #endif  // V8_COMPRESS_POINTERS
