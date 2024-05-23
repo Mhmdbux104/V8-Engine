@@ -111,6 +111,30 @@
       },
       "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767bdd1e_038e22c7",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-05-23T14:40:17Z",
+      "side": 1,
+      "message": "I think it probably needs fixes in all ExternalPointerSlot instances, not just ArrayBuffer extensions (though ArrayBuffer does have some special treatment because of how it uses the EPT even when the sandbox is off; https://chromium-review.googlesource.com/c/v8/v8/+/5563083).\n\nI propose to add an ExternalPointerSlot write barrier for minor marking which adds the slot to the survivor-to-external-pointer remset, if a mark is in progress.  Then in a followup we could try removing the mark bit from EPT tags and making the barrier mark the EPT entry if a mark is in progress.",
+      "parentUuid": "0e1c9b40_dbb5160d",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 182,
+        "endChar": 15
+      },
+      "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
