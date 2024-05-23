@@ -352,6 +352,13 @@ v8_flag(
     default = False,
 )
 
+# Always move prototype transitions to the start of the transition tree
+# (see issue 332914927).
+v8_flag(
+    name = "v8_move_prototype_transitions_first",
+    default = True,
+)
+
 # Default setting for v8_enable_short_builtin_calls when target is x64.
 # Disable short calls when pointer compression is not enabled.
 selects.config_setting_group(
