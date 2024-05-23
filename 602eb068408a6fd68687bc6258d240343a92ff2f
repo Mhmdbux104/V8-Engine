@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5472e8ff_548cd9cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-23T21:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ef42116_a68855a8",
+      "revId": "602eb068408a6fd68687bc6258d240343a92ff2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8dd11a18_7f6151bc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -48,6 +66,30 @@
       "writtenOn": "2024-05-23T20:13:10Z",
       "side": 1,
       "message": "Please fix the `Peak` typo while you\u0027re here.",
+      "range": {
+        "startLine": 742,
+        "startChar": 34,
+        "endLine": 742,
+        "endChar": 43
+      },
+      "revId": "602eb068408a6fd68687bc6258d240343a92ff2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37092293_e7d72779",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-23T21:00:29Z",
+      "side": 1,
+      "message": "oops. missed that",
+      "parentUuid": "4b68b4e0_121b1d03",
       "range": {
         "startLine": 742,
         "startChar": 34,
