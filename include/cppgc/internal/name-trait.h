@@ -121,7 +121,7 @@ class NameTrait final : public NameTraitBase {
 #undef PRETTY_FUNCTION_VALUE
 
 #else   // !CPPGC_SUPPORTS_OBJECT_NAMES
-    return {NameProvider::kHiddenName, true};
+    return {NameProvider::kHiddenName, false};
 #endif  // !CPPGC_SUPPORTS_OBJECT_NAMES
   }
 };
