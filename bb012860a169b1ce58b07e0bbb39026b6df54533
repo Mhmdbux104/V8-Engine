@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3644bd4_2e2ec57e",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-05-23T11:46:39Z",
+      "side": 1,
+      "message": "Note, the output of a failing check looks like this:\n\n```\n$ git cl presubmit --force\nRunning Python 3 presubmit commit checks ...\n** Presubmit ERRORS: 1 **\nFailed to parse python literal infra/builder_properties.pyl:\n  File \"\u003cunknown\u003e\", line 25\n    {\n    ^\nSyntaxError: invalid syntax\n\n\nThere were Python 3 presubmit errors.\n```",
+      "range": {
+        "startLine": 158,
+        "startChar": 6,
+        "endLine": 158,
+        "endChar": 47
+      },
+      "revId": "bb012860a169b1ce58b07e0bbb39026b6df54533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
