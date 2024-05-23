@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b0bf8eb_711767d4",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-23T19:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c05880b3_db8b5797",
+      "revId": "c3d5123bc60b50ffb57fb7d2b0a1c34abf482a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7439c554_5b22b69f",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-05-23T17:54:31Z",
       "side": 1,
       "message": "This path should also be made aware when `next_next_next()` is already initialized.",
+      "revId": "c3d5123bc60b50ffb57fb7d2b0a1c34abf482a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7db263f1_4e762dd8",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-23T19:05:56Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "7439c554_5b22b69f",
       "revId": "c3d5123bc60b50ffb57fb7d2b0a1c34abf482a68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +102,24 @@
       "side": 1,
       "message": "Oh I see, this was a request from Toon. It\u0027s fine to require that `PeekAhead()` must be called as a precondition, wanted to clarify the intention.\n\nPlease add a comment above the `DCHECK` that `PeekAhead()` must be called first in order to call `PeekAheadAhead()`.",
       "parentUuid": "5a28e1f3_f1c05ebe",
+      "revId": "c3d5123bc60b50ffb57fb7d2b0a1c34abf482a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aee301a_d57af68d",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-23T19:05:56Z",
+      "side": 1,
+      "message": "Sure. Added",
+      "parentUuid": "a860bf32_846f9ada",
       "revId": "c3d5123bc60b50ffb57fb7d2b0a1c34abf482a68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
