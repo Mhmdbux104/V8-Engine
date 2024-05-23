@@ -36,6 +36,13 @@ function g() {
   f.apply(this, arguments);
 }
 
+
+// %PrepareFunctionForOptimization(f);
+// %PrepareFunctionForOptimization(g);
+// g();
+// g();
+// %OptimizeMaglevOnNextCall(g);
+// g();
 for (var i = 0; i < 150000; i++) {
   g(i);
 }

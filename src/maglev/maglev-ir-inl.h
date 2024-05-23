@@ -78,14 +78,28 @@ void DeepForEachInputSingleFrameImpl(
 }
 
 template <typename Function>
-void DeepForCapturedAllocation(const CapturedAllocation& alloc,
+void DeepForCapturedAllocation(const CapturedAllocation* alloc,
                                InputLocation*& input_location, Function&& f) {
-  if (alloc.type != CapturedAllocation::kObject) return;
-  for (CapturedValue& value : alloc.object) {
-    DCHECK_NE(value.type, CapturedValue::kCapturedObject);
-    DCHECK_NE(value.type, CapturedValue::kFixedDoubleArray);
+  if (alloc->type != CapturedAllocation::kObject) return;
+  for (CapturedValue& value : alloc->object) {
     if (value.type == CapturedValue::kRuntimeValue) {
-      f(value.runtime_value, input_location, f);
+      // Since it cannot be an inlined allocation, it only uses one input
+      // location.
+      DCHECK(!value.runtime_value->Is<InlinedAllocation>());
+      DeoptValueNode deopt_value = value.runtime_value;
+      f(deopt_value, input_location);
+      input_location++;
+    } else if (value.type == CapturedValue::kCapturedAllocation) {
+      auto alloc = value.captured_allocation;
+      if (alloc->HasBeenAnalysedAndElided()) {
+        input_location++;  // Reserved for the inlined allocation.
+        DeepForCapturedAllocation(alloc, input_location, f);
+      } else {
+        // The inlined allocation has escaped, we use only one input location.
+        DeoptValueNode deopt_value = alloc->node;
+        f(deopt_value, input_location);
+        input_location++;
+      }
     }
   }
 }
@@ -96,26 +110,19 @@ void DeepForEachInputAndDeoptObject(
     InputLocation*& input_location, Function&& f,
     std::function<bool(interpreter::Register)> is_result_register =
         [](interpreter::Register) { return false; }) {
-  auto update_node = [&f](first_argument<Function> node,
-                          InputLocation*& input_location) {
-    auto lambda = [&f](first_argument<Function> node,
-                       InputLocation*& input_location, const auto& lambda) {
-      size_t input_locations_to_advance = 1;
-      if (const_if_function_first_arg_not_reference<InlinedAllocation,
-                                                    Function>* alloc =
-              node->template TryCast<InlinedAllocation>()) {
-        if (alloc->HasBeenAnalysed() && alloc->HasBeenElided()) {
-          input_location++;  // Reserved for the inlined allocation.
-          return DeepForCapturedAllocation(alloc->captured_allocation(),
-                                           input_location, lambda);
-        }
-        input_locations_to_advance +=
-            alloc->captured_allocation().InputLocationSizeNeeded();
+  auto update_node = [f](first_argument<Function> node,
+                         InputLocation*& input_location) {
+    size_t input_locations_to_advance = 1;
+    if (node.IsCapturedAllocation()) {
+      auto alloc = node.GetCapturedAllocation();
+      if (alloc->HasBeenAnalysedAndElided()) {
+        input_location++;  // Reserved for the inlined allocation.
+        return DeepForCapturedAllocation(alloc, input_location, f);
       }
-      f(node, input_location);
-      input_location += input_locations_to_advance;
-    };
-    lambda(node, input_location, lambda);
+      input_locations_to_advance += alloc->InputLocationSizeNeeded();
+    }
+    f(node, input_location);
+    input_location += input_locations_to_advance;
   };
   DeepForEachInputSingleFrameImpl(frame, input_location, update_node,
                                   is_result_register);
@@ -162,7 +169,7 @@ inline RegList GetGeneralRegistersUsedAsInputs(
     const EagerDeoptInfo* deopt_info) {
   RegList regs;
   detail::DeepForEachInput(deopt_info,
-                           [&regs](ValueNode* value, InputLocation* input) {
+                           [&regs](DeoptValueNode value, InputLocation* input) {
                              if (input->IsGeneralRegister()) {
                                regs.set(input->AssignedGeneralRegister());
                              }

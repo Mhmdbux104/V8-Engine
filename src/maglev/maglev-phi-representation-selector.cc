@@ -1003,9 +1003,9 @@ void MaglevPhiRepresentationSelector::FixLoopPhisBackedge(BasicBlock* block) {
 template <typename DeoptInfoT>
 void MaglevPhiRepresentationSelector::BypassIdentities(DeoptInfoT* deopt_info) {
   detail::DeepForEachInput(deopt_info,
-                           [&](ValueNode*& node, InputLocation* input) {
+                           [&](DeoptValueNode& node, InputLocation* input) {
                              if (node->Is<Identity>()) {
-                               node = node->input(0).node();
+                               node = DeoptValueNode(node->input(0).node());
                              }
                            });
 }
