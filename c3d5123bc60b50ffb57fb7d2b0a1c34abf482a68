@@ -50,6 +50,24 @@
       "message": "Why does this `DCHECK` hold? Is the idea that the caller must call `PeekAhead()` first, otherwise it\u0027s user error?",
       "revId": "c3d5123bc60b50ffb57fb7d2b0a1c34abf482a68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a860bf32_846f9ada",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-23T18:25:46Z",
+      "side": 1,
+      "message": "Oh I see, this was a request from Toon. It\u0027s fine to require that `PeekAhead()` must be called as a precondition, wanted to clarify the intention.\n\nPlease add a comment above the `DCHECK` that `PeekAhead()` must be called first in order to call `PeekAheadAhead()`.",
+      "parentUuid": "5a28e1f3_f1c05ebe",
+      "revId": "c3d5123bc60b50ffb57fb7d2b0a1c34abf482a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
