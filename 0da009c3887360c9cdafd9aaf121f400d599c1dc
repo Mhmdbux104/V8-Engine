@@ -135,6 +135,30 @@
       },
       "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd8035b_071f27da",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-23T15:08:08Z",
+      "side": 1,
+      "message": "IIUC, the problem here is (related to) the lazy initialization of the JSArrayBuffer::extension external pointer slot: the slot is initially empty (kNullExternalPointerHandle), but can then be initialized (at which point an entry in the table is allocated) at any point. Other than that, the handle in an external pointer slot can never change once initialized.\n\nI\u0027m wondering if instead we should disallow lazily-initialized external pointer slots in the external pointer table. I\u0027ll do some benchmarking to see if that would have any impact: https://chromium-review.googlesource.com/c/v8/v8/+/5563666\n\nI think to some degree this again comes down to the question whether we want to treat an EPT entry as a standalone GC object (for which references/handles can be freely written into objects and for which things like marking barriers are needed) or as the \"external\" part of an existing object, with a strict 1:1 relationship between host and entry.",
+      "parentUuid": "767bdd1e_038e22c7",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 182,
+        "endChar": 15
+      },
+      "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
