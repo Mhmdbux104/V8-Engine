@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef42116_a68855a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-23T20:13:10Z",
+      "side": 1,
+      "message": "I\u0027d still put the explicit resource management bug here since it\u0027s in service of that.",
+      "revId": "602eb068408a6fd68687bc6258d240343a92ff2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd11a18_7f6151bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-23T20:13:10Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "602eb068408a6fd68687bc6258d240343a92ff2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b68b4e0_121b1d03",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-23T20:13:10Z",
+      "side": 1,
+      "message": "Please fix the `Peak` typo while you\u0027re here.",
+      "range": {
+        "startLine": 742,
+        "startChar": 34,
+        "endLine": 742,
+        "endChar": 43
+      },
+      "revId": "602eb068408a6fd68687bc6258d240343a92ff2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
