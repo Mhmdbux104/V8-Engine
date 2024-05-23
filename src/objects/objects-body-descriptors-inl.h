@@ -123,7 +123,7 @@ class JSAPIObjectWithEmbedderSlotsOrJSSpecialObjectBodyDescriptor
     v->VisitCppHeapPointer(
         obj, obj->RawCppHeapPointerField(
                  JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset,
-                 kAnyExternalPointerTag));
+                 CppHeapPointerTag::kAnyTag));
   }
 
   template <typename ConcreteType, typename ObjectVisitor>
