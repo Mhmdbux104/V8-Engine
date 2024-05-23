@@ -87,6 +87,30 @@
       },
       "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1c9b40_dbb5160d",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-23T12:41:52Z",
+      "side": 1,
+      "message": "Thanks for catching this again! Could you try to fix this in the write barrier for the ArrayBufferExtension: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/marking-barrier.cc;bpv\u003d1;bpt\u003d1. This should be the bottleneck where we could record that slot.",
+      "parentUuid": "a2defac7_cf593d66",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 182,
+        "endChar": 15
+      },
+      "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
