@@ -817,13 +817,6 @@ void IncrementalMarking::Step(v8::base::TimeDelta max_duration,
   v8::base::TimeDelta max_embedder_duration;
 
   if (v8_flags.concurrent_marking) {
-    // It is safe to merge back all objects that were on hold to the shared
-    // work list at Step because we are at a safepoint where all objects
-    // are properly initialized. The exception is the last allocated object
-    // before invoking an AllocationObserver. This allocation had no way to
-    // escape and get marked though.
-    local_marking_worklists()->MergeOnHold();
-
     heap()->mark_compact_collector()->MaybeEnableBackgroundThreadsInCycle(
         MarkCompactCollector::CallOrigin::kIncrementalMarkingStep);
   }
@@ -831,6 +824,16 @@ void IncrementalMarking::Step(v8::base::TimeDelta max_duration,
     // We cannot publish the pending allocations for V8 step origin because the
     // last object was allocated before invoking the step.
     heap()->PublishMainThreadPendingAllocations();
+    // It is safe to merge back all objects that were on hold to the shared
+    // work list at Step because we are at a safepoint where all objects
+    // are properly initialized. The exception is the last allocated object
+    // before invoking an AllocationObserver. This allocation had no way to
+    // escape and get marked though.
+    //
+    // TODO(340989496): Refine this condition as we could also merge back on
+    // hold objects for V8 step origin but would not pass a DCHECK for original
+    // LAB bounds, see above.
+    local_marking_worklists()->MergeOnHold();
   }
 
   // Perform a single V8 and a single embedder step. In case both have been

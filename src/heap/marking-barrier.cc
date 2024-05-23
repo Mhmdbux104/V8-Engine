@@ -163,7 +163,16 @@ void MarkingBarrier::Write(Tagged<DescriptorArray> descriptor_array,
   // values corresponding to `number_of_own_descriptors`.
   if (DescriptorArrayMarkingState::TryUpdateIndicesToMark(
           gc_epoch, descriptor_array, number_of_own_descriptors)) {
-    worklist->Push(descriptor_array);
+    const auto target_worklist =
+        MarkingHelper::ShouldMarkObject(heap_, descriptor_array);
+    DCHECK(target_worklist);
+    if (target_worklist.value() == MarkingHelper::WorklistTarget::kRegular) {
+      worklist->Push(descriptor_array);
+    } else {
+      DCHECK_EQ(target_worklist.value(),
+                MarkingHelper::WorklistTarget::kOnHold);
+      worklist->PushOnHold(descriptor_array);
+    }
   }
 }
 
