@@ -33,6 +33,24 @@
       "message": "Nit: Should we remove the ctor here?",
       "revId": "7fcd36e828b57bbb23acd340285d53a0ce13cb78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e46e87_8a330b2f",
+        "filename": "src/heap/marking.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-23T08:58:38Z",
+      "side": 1,
+      "message": "Done, inherited from `AllStatic`.",
+      "parentUuid": "370b4911_0436d88d",
+      "revId": "7fcd36e828b57bbb23acd340285d53a0ce13cb78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
