@@ -181,6 +181,8 @@ class MinorMarkSweepCollector final {
     return use_background_threads_in_cycle_.value();
   }
 
+  void DrainMarkingWorklistForTesting() { DrainMarkingWorklist(); }
+
  private:
   using ResizeNewSpaceMode = Heap::ResizeNewSpaceMode;
 
