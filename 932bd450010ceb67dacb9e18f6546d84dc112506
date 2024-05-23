@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2cc4064_8825470d",
+        "filename": "src/common/globals.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-23T22:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e0a9277_c9865f06",
+      "revId": "932bd450010ceb67dacb9e18f6546d84dc112506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2af4855_025a4c37",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-05-17T22:13:19Z",
       "side": 1,
       "message": "```suggestion\n  bool IfStartsWithUsingKeyword() {\n```",
+      "range": {
+        "startLine": 1113,
+        "startChar": 7,
+        "endLine": 1113,
+        "endChar": 24
+      },
+      "revId": "932bd450010ceb67dacb9e18f6546d84dc112506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f363d263_f7f79c77",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-23T22:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2af4855_025a4c37",
       "range": {
         "startLine": 1113,
         "startChar": 7,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6d68d74_9c04a3ca",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5513,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-23T22:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3dee988_f44da979",
+      "revId": "932bd450010ceb67dacb9e18f6546d84dc112506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9b80fc9_7221ba2a",
@@ -71,6 +131,24 @@
       "writtenOn": "2024-05-17T22:13:19Z",
       "side": 1,
       "message": "After discussions with Ron: this needs two token lookahead: [NLT] using [NLT] identifier, because of the cursed Automatic Semicolon Insertion (ASI).\n\nThe example from Ron is the following:\n\n```\nawait using\nx \u003d y\n```\n\nIs this an _AwaitExpression_ _AssignmentExpression_? Or is this _AwaitUsingDeclaration_? Because there\u0027s a newline, [NLT] disambiguates and means it\u0027s an _AwaitExpression_ _AssignmentExpression_. But we can\u0027t tell from _just_ looking at `using`, we also need to look at the token after `using`.",
+      "revId": "932bd450010ceb67dacb9e18f6546d84dc112506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af954cd_095780be",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5515,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-05-23T22:52:48Z",
+      "side": 1,
+      "message": "To apply your comment, we needed three token lookahead in the scanner. I changed the scanner and applied your comment.",
+      "parentUuid": "d9b80fc9_7221ba2a",
       "revId": "932bd450010ceb67dacb9e18f6546d84dc112506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
