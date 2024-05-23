@@ -2870,7 +2870,7 @@ class GraphBuilder {
     AddDeoptInput(builder, frame.closure());
 
     // Parameters
-    for (const maglev::ValueNode* arg : frame.arguments()) {
+    for (const maglev::DeoptValueNode arg : frame.arguments()) {
       AddDeoptInput(builder, arg);
     }
 
@@ -2905,7 +2905,7 @@ class GraphBuilder {
     }
 
     // Parameters
-    for (maglev::ValueNode* param : frame.parameters()) {
+    for (maglev::DeoptValueNode param : frame.parameters()) {
       AddDeoptInput(builder, param);
     }
 
@@ -2952,7 +2952,8 @@ class GraphBuilder {
 
     // Parameters
     frame.frame_state()->ForEachParameter(
-        frame.unit(), [&](maglev::ValueNode* value, interpreter::Register reg) {
+        frame.unit(),
+        [&](maglev::DeoptValueNode value, interpreter::Register reg) {
           AddDeoptInput(builder, value);
         });
 
@@ -2968,7 +2969,8 @@ class GraphBuilder {
     // accumulator later).
     int local_index = 0;
     frame.frame_state()->ForEachLocal(
-        frame.unit(), [&](maglev::ValueNode* value, interpreter::Register reg) {
+        frame.unit(),
+        [&](maglev::DeoptValueNode value, interpreter::Register reg) {
           while (local_index < reg.index()) {
             builder.AddUnusedRegister();
             local_index++;
@@ -3003,8 +3005,9 @@ class GraphBuilder {
   }
 
   void AddDeoptInput(FrameStateData::Builder& builder,
-                     const maglev::ValueNode* node) {
-    builder.AddInput(MachineTypeFor(node->value_representation()), Map(node));
+                     const maglev::DeoptValueNode node) {
+    builder.AddInput(MachineTypeFor(node->value_representation()),
+                     Map(node.value()));
   }
 
   const FrameStateInfo* MakeFrameStateInfo(
@@ -3307,7 +3310,7 @@ class GraphBuilder {
       }
 
       lazy_frame->frame_state()->ForEachValue(
-          lazy_frame->unit(), [this, liveness](maglev::ValueNode* value,
+          lazy_frame->unit(), [this, liveness](maglev::DeoptValueNode node,
                                                interpreter::Register reg) {
             if (!reg.is_parameter() && !liveness->RegisterIsLive(reg.index())) {
               // Skip, since not live at the handler offset.
@@ -3329,7 +3332,7 @@ class GraphBuilder {
             } else {
               var = it->second;
             }
-            __ SetVariable(var, builder_.Map(value));
+            __ SetVariable(var, builder_.Map(node.value()));
           });
 
       DCHECK_EQ(__ current_catch_block(), nullptr);

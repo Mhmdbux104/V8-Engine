@@ -12,6 +12,7 @@
 #include "src/base/enum-set.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
+#include "src/base/pointer-with-payload.h"
 #include "src/base/small-vector.h"
 #include "src/base/threaded-list.h"
 #include "src/codegen/external-reference.h"
@@ -59,8 +60,12 @@ class MaglevCodeGenState;
 class MaglevCompilationUnit;
 class MaglevGraphLabeller;
 class MaglevVregAllocationState;
-class CompactInterpreterFrameState;
 class MergePointInterpreterFrameState;
+
+template <typename RegisterT>
+class CompactFrameState;
+class ValueNode;
+using CompactInterpreterFrameState = CompactFrameState<ValueNode*>;
 
 // Nodes are either
 // 1. side-effecting or value-holding SSA nodes in the body of basic blocks, or
@@ -871,6 +876,7 @@ class BasicBlockRef {
 };
 
 struct CapturedValue;
+struct CapturedAllocation;
 
 class CapturedObject {
  public:
@@ -909,7 +915,8 @@ class CapturedObject {
       compiler::RegExpBoilerplateDescriptionRef literal);
   static CapturedObject CreateJSGeneratorObject(
       Zone* zone, compiler::MapRef map, int instance_size, ValueNode* context,
-      ValueNode* closure, ValueNode* receiver, CapturedObject register_file);
+      ValueNode* closure, ValueNode* receiver,
+      CapturedAllocation* register_file);
   static CapturedObject CreateJSIteratorResult(Zone* zone, compiler::MapRef map,
                                                ValueNode* value,
                                                ValueNode* done);
@@ -972,99 +979,6 @@ struct CapturedFixedDoubleArray {
   Float64* values;
 };
 
-struct CapturedValue {
-  CapturedValue() : type(kUninitalized) {}
-  explicit CapturedValue(ValueNode* runtime_value)
-      : type(kRuntimeValue), runtime_value(runtime_value) {
-    DCHECK(IsValidRuntimeValue());
-  }
-  explicit CapturedValue(compiler::ObjectRef constant)
-      : type(kConstant), constant(constant) {}
-  explicit CapturedValue(RootIndex root_constant)
-      : type(kRootConstant), root_constant(root_constant) {}
-  explicit CapturedValue(int smi) : type(kSmi), smi(smi) {}
-  explicit CapturedValue(ArgumentsElements* arguments_elements)
-      : type(kArgumentsElements), arguments_elements(arguments_elements) {}
-  explicit CapturedValue(ArgumentsLength* arguments_length)
-      : type(kArgumentsLength), arguments_length(arguments_length) {}
-  explicit CapturedValue(RestLength* rest_length)
-      : type(kRestLength), rest_length(rest_length) {}
-  explicit CapturedValue(CapturedObject captured_object)
-      : type(kCapturedObject), captured_object(captured_object) {}
-  explicit CapturedValue(CapturedFixedDoubleArray fixed_double_array)
-      : type(kFixedDoubleArray), fixed_double_array(fixed_double_array) {}
-  explicit CapturedValue(Float64 number) : type(kNumber), number(number) {}
-
-  bool IsValidRuntimeValue() const;
-  size_t InputLocationSizeNeeded() const;
-  std::optional<CapturedObject> GetObjectFromAllocation() const;
-
-  enum Type {
-    kUninitalized,
-    kRuntimeValue,  // This capture value might need more input locations.
-    // These captured values do not need input locations in DeoptInfo.
-    kConstant,
-    kRootConstant,
-    kSmi,
-    kArgumentsElements,
-    kArgumentsLength,
-    kRestLength,
-    // These captured values are used while contructing a CapturedObject, they
-    // are wrap into a nested allocation (RuntimeValue) once we allocate the
-    // object.
-    kCapturedObject,
-    kFixedDoubleArray,
-    kNumber,
-  } type;
-
-  union {
-    char uninitialized_marker;
-    ValueNode* runtime_value;
-    compiler::ObjectRef constant;
-    RootIndex root_constant;
-    int smi;
-    ArgumentsElements* arguments_elements;
-    ArgumentsLength* arguments_length;
-    RestLength* rest_length;
-    CapturedObject captured_object;
-    CapturedFixedDoubleArray fixed_double_array;
-    Float64 number;
-  };
-};
-
-template <typename T>
-inline void CapturedObject::set(unsigned int offset, T value) {
-  set(offset, CapturedValue(value));
-}
-
-inline void CapturedObject::set(unsigned int offset, CapturedValue&& value) {
-  SBXCHECK_LT(offset / kTaggedSize, slot_count_);
-  slots_[offset / kTaggedSize] = value;
-}
-
-inline CapturedValue& CapturedObject::get(unsigned int offset) const {
-  SBXCHECK_LT(offset / kTaggedSize, slot_count_);
-  return slots_[offset / kTaggedSize];
-}
-
-inline CapturedObject::Iterator& CapturedObject::Iterator::operator++() {
-  ++value;
-  return *this;
-}
-
-inline CapturedValue& CapturedObject::Iterator::operator*() const {
-  return *value;
-}
-
-inline CapturedObject::Iterator CapturedObject::begin() const {
-  return Iterator{&slots_[0]};
-}
-
-inline CapturedObject::Iterator CapturedObject::end() const {
-  CapturedValue* start = &slots_[0];
-  return Iterator{start + slot_count_};
-}
-
 struct CapturedAllocation {
   CapturedAllocation(int id, CapturedObject& object)
       : id(id), type(kObject), object(object) {}
@@ -1102,6 +1016,8 @@ struct CapturedAllocation {
     }
   }
 
+  bool HasBeenAnalysedAndElided();
+
   int id;
   enum Type { kObject, kFixedDoubleArray, kHeapNumber } type;
   union {
@@ -1109,7 +1025,93 @@ struct CapturedAllocation {
     CapturedFixedDoubleArray fixed_double_array;
     Float64 number;
   };
+  InlinedAllocation* node = nullptr;
 };
+
+struct CapturedValue {
+  CapturedValue() : type(kUninitalized) {}
+  explicit CapturedValue(ValueNode* runtime_value)
+      : type(kRuntimeValue), runtime_value(runtime_value) {
+    DCHECK(IsValidRuntimeValue());
+  }
+  explicit CapturedValue(compiler::ObjectRef constant)
+      : type(kConstant), constant(constant) {}
+  explicit CapturedValue(RootIndex root_constant)
+      : type(kRootConstant), root_constant(root_constant) {}
+  explicit CapturedValue(int smi) : type(kSmi), smi(smi) {}
+  explicit CapturedValue(ArgumentsElements* arguments_elements)
+      : type(kArgumentsElements), arguments_elements(arguments_elements) {}
+  explicit CapturedValue(ArgumentsLength* arguments_length)
+      : type(kArgumentsLength), arguments_length(arguments_length) {}
+  explicit CapturedValue(RestLength* rest_length)
+      : type(kRestLength), rest_length(rest_length) {}
+  explicit CapturedValue(CapturedAllocation* captured_allocation)
+      : type(kCapturedAllocation), captured_allocation(captured_allocation) {}
+  explicit CapturedValue(Float64 number) : type(kNumber), number(number) {}
+
+  bool IsValidRuntimeValue() const;
+  size_t InputLocationSizeNeeded() const;
+  std::optional<CapturedObject> GetObjectFromAllocation() const;
+
+  enum Type {
+    kUninitalized,
+    kRuntimeValue,
+    kConstant,
+    kRootConstant,
+    kSmi,
+    kArgumentsElements,
+    kArgumentsLength,
+    kRestLength,
+    kNumber,
+    kCapturedAllocation,
+  } type;
+
+  union {
+    char uninitialized_marker;
+    ValueNode* runtime_value;
+    compiler::ObjectRef constant;
+    RootIndex root_constant;
+    int smi;
+    ArgumentsElements* arguments_elements;
+    ArgumentsLength* arguments_length;
+    RestLength* rest_length;
+    Float64 number;
+    CapturedAllocation* captured_allocation;
+  };
+};
+
+template <typename T>
+inline void CapturedObject::set(unsigned int offset, T value) {
+  set(offset, CapturedValue(value));
+}
+
+inline void CapturedObject::set(unsigned int offset, CapturedValue&& value) {
+  SBXCHECK_LT(offset / kTaggedSize, slot_count_);
+  slots_[offset / kTaggedSize] = value;
+}
+
+inline CapturedValue& CapturedObject::get(unsigned int offset) const {
+  SBXCHECK_LT(offset / kTaggedSize, slot_count_);
+  return slots_[offset / kTaggedSize];
+}
+
+inline CapturedObject::Iterator& CapturedObject::Iterator::operator++() {
+  ++value;
+  return *this;
+}
+
+inline CapturedValue& CapturedObject::Iterator::operator*() const {
+  return *value;
+}
+
+inline CapturedObject::Iterator CapturedObject::begin() const {
+  return Iterator{&slots_[0]};
+}
+
+inline CapturedObject::Iterator CapturedObject::end() const {
+  CapturedValue* start = &slots_[0];
+  return Iterator{start + slot_count_};
+}
 
 class OpProperties {
  public:
@@ -1397,6 +1399,59 @@ class Input : public InputLocation {
   ValueNode* node_;
 };
 
+class DeoptValueNode {
+ public:
+  enum Kind {
+    kValueNode = 0,
+    kCapturedAllocation = 1,
+  };
+
+  // NOLINTNEXTLINE
+  DeoptValueNode(nullptr_t) : payload_(nullptr) {}
+
+  // NOLINTNEXTLINE
+  DeoptValueNode(ValueNode* value)
+      : payload_(FromValueNode(value), KindFromValueNode(value)) {}
+
+  Kind kind() const { return payload_.GetPayload(); }
+  bool IsCapturedAllocation() const { return kind() == kCapturedAllocation; }
+
+  ValueNode* value() const;
+
+  ValueNode* operator->() const { return value(); }
+
+  bool operator==(const DeoptValueNode& other) {
+    return payload_ == other.payload_;
+  }
+
+  bool operator!=(const DeoptValueNode& other) { return !(*this == other); }
+
+  size_t GetInputLocationsArraySize() const;
+  InlinedAllocation* GetInlinedAllocation() const;
+
+  ValueNode* GetValueNode() const {
+    return reinterpret_cast<ValueNode*>(
+        payload_.GetPointerWithKnownPayload(kValueNode));
+  }
+
+  CapturedAllocation* GetCapturedAllocation() const {
+    return reinterpret_cast<CapturedAllocation*>(
+        payload_.GetPointerWithKnownPayload(kCapturedAllocation));
+  }
+
+  static base::Vector<DeoptValueNode> FromVector(
+      Zone* zone, base::Vector<ValueNode* const> values);
+
+ private:
+  explicit DeoptValueNode(Kind kind) : payload_(kind) {}
+  base::PointerWithPayload<void*, Kind, 1> payload_;
+
+  static void* FromValueNode(ValueNode* value);
+  static Kind KindFromValueNode(ValueNode* value);
+};
+
+using CompactDeoptFrameState = CompactFrameState<DeoptValueNode>;
+
 class InterpretedDeoptFrame;
 class InlinedArgumentsDeoptFrame;
 class ConstructInvokeStubDeoptFrame;
@@ -1412,8 +1467,8 @@ class DeoptFrame {
 
   struct InterpretedFrameData {
     const MaglevCompilationUnit& unit;
-    const CompactInterpreterFrameState* frame_state;
-    ValueNode* closure;
+    const CompactDeoptFrameState* frame_state;
+    DeoptValueNode closure;
     const BytecodeOffset bytecode_position;
     const SourcePosition source_position;
   };
@@ -1421,21 +1476,21 @@ class DeoptFrame {
   struct InlinedArgumentsFrameData {
     const MaglevCompilationUnit& unit;
     const BytecodeOffset bytecode_position;
-    ValueNode* closure;
-    const base::Vector<ValueNode*> arguments;
+    DeoptValueNode closure;
+    const base::Vector<DeoptValueNode> arguments;
   };
 
   struct ConstructInvokeStubFrameData {
     const MaglevCompilationUnit& unit;
     const SourcePosition source_position;
-    ValueNode* receiver;
-    ValueNode* context;
+    DeoptValueNode receiver;
+    DeoptValueNode context;
   };
 
   struct BuiltinContinuationFrameData {
     const Builtin builtin_id;
-    const base::Vector<ValueNode*> parameters;
-    ValueNode* context;
+    const base::Vector<DeoptValueNode> parameters;
+    DeoptValueNode context;
     compiler::OptionalJSFunctionRef maybe_js_target;
   };
 
@@ -1482,7 +1537,7 @@ class DeoptFrame {
 class InterpretedDeoptFrame : public DeoptFrame {
  public:
   InterpretedDeoptFrame(const MaglevCompilationUnit& unit,
-                        const CompactInterpreterFrameState* frame_state,
+                        const CompactDeoptFrameState* frame_state,
                         ValueNode* closure, BytecodeOffset bytecode_position,
                         SourcePosition source_position, DeoptFrame* parent)
       : DeoptFrame(InterpretedFrameData{unit, frame_state, closure,
@@ -1490,11 +1545,11 @@ class InterpretedDeoptFrame : public DeoptFrame {
                    parent) {}
 
   const MaglevCompilationUnit& unit() const { return data().unit; }
-  const CompactInterpreterFrameState* frame_state() const {
+  const CompactDeoptFrameState* frame_state() const {
     return data().frame_state;
   }
-  ValueNode*& closure() { return data().closure; }
-  ValueNode* closure() const { return data().closure; }
+  DeoptValueNode& closure() { return data().closure; }
+  DeoptValueNode closure() const { return data().closure; }
   BytecodeOffset bytecode_position() const { return data().bytecode_position; }
   SourcePosition source_position() const { return data().source_position; }
 
@@ -1525,14 +1580,15 @@ class InlinedArgumentsDeoptFrame : public DeoptFrame {
                              base::Vector<ValueNode*> arguments,
                              DeoptFrame* parent)
       : DeoptFrame(InlinedArgumentsFrameData{unit, bytecode_position, closure,
-                                             arguments},
+                                             DeoptValueNode::FromVector(
+                                                 unit.zone(), arguments)},
                    parent) {}
 
   const MaglevCompilationUnit& unit() const { return data().unit; }
   BytecodeOffset bytecode_position() const { return data().bytecode_position; }
-  ValueNode*& closure() { return data().closure; }
-  ValueNode* closure() const { return data().closure; }
-  base::Vector<ValueNode*> arguments() const { return data().arguments; }
+  DeoptValueNode& closure() { return data().closure; }
+  DeoptValueNode closure() const { return data().closure; }
+  base::Vector<DeoptValueNode> arguments() const { return data().arguments; }
 
  private:
   InlinedArgumentsFrameData& data() {
@@ -1567,10 +1623,10 @@ class ConstructInvokeStubDeoptFrame : public DeoptFrame {
                    parent) {}
 
   const MaglevCompilationUnit& unit() const { return data().unit; }
-  ValueNode*& receiver() { return data().receiver; }
-  ValueNode* receiver() const { return data().receiver; }
-  ValueNode*& context() { return data().context; }
-  ValueNode* context() const { return data().context; }
+  DeoptValueNode& receiver() { return data().receiver; }
+  DeoptValueNode receiver() const { return data().receiver; }
+  DeoptValueNode& context() { return data().context; }
+  DeoptValueNode context() const { return data().context; }
   SourcePosition source_position() const { return data().source_position; }
 
  private:
@@ -1598,19 +1654,21 @@ inline ConstructInvokeStubDeoptFrame& DeoptFrame::as_construct_stub() {
 
 class BuiltinContinuationDeoptFrame : public DeoptFrame {
  public:
-  BuiltinContinuationDeoptFrame(Builtin builtin_id,
+  BuiltinContinuationDeoptFrame(Zone* zone, Builtin builtin_id,
                                 base::Vector<ValueNode*> parameters,
                                 ValueNode* context,
                                 compiler::OptionalJSFunctionRef maybe_js_target,
                                 DeoptFrame* parent)
-      : DeoptFrame(BuiltinContinuationFrameData{builtin_id, parameters, context,
-                                                maybe_js_target},
-                   parent) {}
+      : DeoptFrame(
+            BuiltinContinuationFrameData{
+                builtin_id, DeoptValueNode::FromVector(zone, parameters),
+                context, maybe_js_target},
+            parent) {}
 
   const Builtin& builtin_id() const { return data().builtin_id; }
-  base::Vector<ValueNode*> parameters() const { return data().parameters; }
-  ValueNode*& context() { return data().context; }
-  ValueNode* context() const { return data().context; }
+  base::Vector<DeoptValueNode> parameters() const { return data().parameters; }
+  DeoptValueNode& context() { return data().context; }
+  DeoptValueNode context() const { return data().context; }
   bool is_javascript() const { return data().maybe_js_target.has_value(); }
   compiler::JSFunctionRef javascript_target() const {
     return data().maybe_js_target.value();
@@ -2389,8 +2447,6 @@ class ValueNode : public Node {
   void DoLoadToRegister(MaglevAssembler*, Register);
   void DoLoadToRegister(MaglevAssembler*, DoubleRegister);
   Handle<Object> Reify(LocalIsolate* isolate) const;
-
-  size_t GetInputLocationsArraySize() const;
 
   void Spill(compiler::AllocatedOperand operand) {
 #ifdef DEBUG
@@ -5090,7 +5146,7 @@ class InlinedAllocation : public FixedInputValueNodeT<1, InlinedAllocation> {
   using List = base::ThreadedList<InlinedAllocation>;
 
   explicit InlinedAllocation(uint64_t bitfield,
-                             CapturedAllocation captured_allocation)
+                             CapturedAllocation* captured_allocation)
       : Base(bitfield),
         captured_allocation_(captured_allocation),
         escape_analysis_result_(EscapeAnalysisResult::kUnknown) {}
@@ -5107,18 +5163,19 @@ class InlinedAllocation : public FixedInputValueNodeT<1, InlinedAllocation> {
 
   void VerifyInputs(MaglevGraphLabeller* graph_labeller) const;
 
-  int size() const { return captured_allocation_.size(); }
+  int size() const { return captured_allocation_->size(); }
 
   compiler::MapRef GetMap(compiler::JSHeapBroker* broker) const {
-    return captured_allocation_.GetMap(broker);
+    return captured_allocation_->GetMap(broker);
   }
 
-  const CapturedAllocation& captured_allocation() const {
+  CapturedAllocation* captured_allocation() { return captured_allocation_; }
+  const CapturedAllocation* captured_allocation() const {
     return captured_allocation_;
   }
   std::optional<CapturedObject> GetObject() {
-    if (captured_allocation_.type == CapturedAllocation::kObject) {
-      return captured_allocation_.object;
+    if (captured_allocation_->type == CapturedAllocation::kObject) {
+      return captured_allocation_->object;
     }
     return {};
   }
@@ -5166,7 +5223,7 @@ class InlinedAllocation : public FixedInputValueNodeT<1, InlinedAllocation> {
   }
 
  private:
-  CapturedAllocation captured_allocation_;
+  CapturedAllocation* captured_allocation_;
   EscapeAnalysisResult escape_analysis_result_;
   int non_escaping_use_count_ = 0;
   int offset_ = -1;  // Set by AllocationBlock.
@@ -5177,6 +5234,51 @@ class InlinedAllocation : public FixedInputValueNodeT<1, InlinedAllocation> {
   friend List;
   friend base::ThreadedListTraits<InlinedAllocation>;
 };
+
+inline InlinedAllocation* DeoptValueNode::GetInlinedAllocation() const {
+  return GetCapturedAllocation()->node;
+}
+
+inline ValueNode* DeoptValueNode::value() const {
+  switch (kind()) {
+    case kValueNode:
+      return GetValueNode();
+    case kCapturedAllocation:
+      return GetInlinedAllocation();
+  }
+}
+
+inline bool CapturedAllocation::HasBeenAnalysedAndElided() {
+  if (!node) return false;
+  return node->HasBeenAnalysed() && node->HasBeenElided();
+}
+
+// static
+inline DeoptValueNode::Kind DeoptValueNode::KindFromValueNode(
+    ValueNode* value) {
+  if (value && value->Is<InlinedAllocation>()) return kCapturedAllocation;
+  return kValueNode;
+}
+
+// static
+inline void* DeoptValueNode::FromValueNode(ValueNode* value) {
+  if (KindFromValueNode(value) == kCapturedAllocation) {
+    return reinterpret_cast<void*>(
+        value->Cast<InlinedAllocation>()->captured_allocation());
+  }
+  return reinterpret_cast<void*>(value);
+}
+
+// static
+inline base::Vector<DeoptValueNode> DeoptValueNode::FromVector(
+    Zone* zone, base::Vector<ValueNode* const> values) {
+  base::Vector<DeoptValueNode> deopt_values =
+      zone->AllocateVector<DeoptValueNode>(values.size());
+  for (size_t i = 0; i < values.size(); i++) {
+    deopt_values[i] = values[i];
+  }
+  return deopt_values;
+}
 
 class AllocationBlock : public FixedInputValueNodeT<0, AllocationBlock> {
   using Base = FixedInputValueNodeT<0, AllocationBlock>;

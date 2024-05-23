@@ -595,7 +595,7 @@ class ExceptionHandlerTrampolineBuilder {
 
   void RecordMoves(
       const MaglevCompilationUnit& unit, BasicBlock* catch_block,
-      const CompactInterpreterFrameState* register_frame,
+      const CompactDeoptFrameState* register_frame,
       ParallelMoveResolver<Register, COMPRESS_POINTERS_BOOL>* direct_moves,
       MoveVector* materialising_moves, bool* save_accumulator) {
     if (!catch_block->has_phi()) return;
@@ -615,7 +615,8 @@ class ExceptionHandlerTrampolineBuilder {
         continue;
       }
 
-      ValueNode* const source = register_frame->GetValueOf(phi->owner(), unit);
+      ValueNode* const source =
+          register_frame->GetValueOf(phi->owner(), unit).value();
       DCHECK_NOT_NULL(source);
       // All registers must have been spilled due to the call.
       // TODO(jgruber): Which call? Because any throw requires at least a call
@@ -1205,8 +1206,8 @@ class MaglevFrameTranslationBuilder {
     // TODO(victorgomes): Technically we don't need all arguments, only the
     // extra ones. But doing this at the moment, since it matches the
     // TurboFan behaviour.
-    for (ValueNode* value : frame.arguments()) {
-      BuildDeoptFrameSingleValue(value, current_input_location);
+    for (DeoptValueNode node : frame.arguments()) {
+      BuildDeoptFrameSingleValue(node, current_input_location);
     }
   }
 
@@ -1247,8 +1248,8 @@ class MaglevFrameTranslationBuilder {
     }
 
     // Parameters
-    for (ValueNode* value : frame.parameters()) {
-      BuildDeoptFrameSingleValue(value, current_input_location);
+    for (DeoptValueNode param : frame.parameters()) {
+      BuildDeoptFrameSingleValue(param, current_input_location);
     }
 
     // Extra fixed JS frame parameters. These at the end since JS builtins
@@ -1267,7 +1268,7 @@ class MaglevFrameTranslationBuilder {
     }
 
     // Context
-    ValueNode* value = frame.context();
+    DeoptValueNode value = frame.context();
     BuildDeoptFrameSingleValue(value, current_input_location);
   }
 
@@ -1385,6 +1386,7 @@ class MaglevFrameTranslationBuilder {
             ReadOnlyRoots(local_isolate_).one_pointer_filler_map()));
         break;
       case CapturedValue::kRuntimeValue:
+        DCHECK(!value.runtime_value->Is<InlinedAllocation>());
         BuildDeoptFrameSingleValue(value.runtime_value, input_location);
         break;
       case CapturedValue::kConstant:
@@ -1413,10 +1415,18 @@ class MaglevFrameTranslationBuilder {
       case CapturedValue::kRestLength:
         translation_array_builder_->RestLength();
         break;
-      case CapturedValue::kCapturedObject:
-      case CapturedValue::kFixedDoubleArray:
       case CapturedValue::kNumber:
-        UNREACHABLE();
+        BuildHeapNumber(value.number);
+        break;
+      case CapturedValue::kCapturedAllocation:
+        if (value.captured_allocation->HasBeenAnalysedAndElided()) {
+          input_location++;
+          BuildCapturedAllocation(value.captured_allocation, input_location);
+        } else {
+          BuildDeoptFrameSingleValue(value.captured_allocation->node,
+                                     input_location);
+        }
+        break;
     }
   }
 
@@ -1428,36 +1438,37 @@ class MaglevFrameTranslationBuilder {
     }
   }
 
-  void BuildCapturedAllocation(const CapturedAllocation& alloc,
+  void BuildCapturedAllocation(const CapturedAllocation* alloc,
                                const InputLocation*& input_location) {
-    if (alloc.type == CapturedAllocation::kHeapNumber) {
-      return BuildHeapNumber(alloc.number);
+    if (alloc->type == CapturedAllocation::kHeapNumber) {
+      return BuildHeapNumber(alloc->number);
     }
-    int dup_id = GetDuplicatedId(alloc.id);
+    int dup_id = GetDuplicatedId(alloc->id);
     if (dup_id != kNotDuplicated) {
       translation_array_builder_->DuplicateObject(dup_id);
-      input_location += alloc.InputLocationSizeNeeded();
+      input_location += alloc->InputLocationSizeNeeded();
       return;
     }
-    if (alloc.type == CapturedAllocation::kFixedDoubleArray) {
-      return BuildFixedDoubleArray(alloc.fixed_double_array);
+    if (alloc->type == CapturedAllocation::kFixedDoubleArray) {
+      return BuildFixedDoubleArray(alloc->fixed_double_array);
     }
-    DCHECK_EQ(alloc.type, CapturedAllocation::kObject);
-    return BuildCapturedObject(alloc.object, input_location);
+    DCHECK_EQ(alloc->type, CapturedAllocation::kObject);
+    return BuildCapturedObject(alloc->object, input_location);
   }
 
-  void BuildDeoptFrameSingleValue(const ValueNode* value,
+  void BuildDeoptFrameSingleValue(const DeoptValueNode value,
                                   const InputLocation*& input_location) {
     DCHECK(!value->Is<Identity>());
     size_t input_locations_to_advance = 1;
-    if (const InlinedAllocation* alloc = value->TryCast<InlinedAllocation>()) {
-      if (alloc->HasBeenElided()) {
+    if (value.IsCapturedAllocation()) {
+      auto captured_allocation = value.GetCapturedAllocation();
+      if (captured_allocation->HasBeenAnalysedAndElided()) {
         input_location++;
-        BuildCapturedAllocation(alloc->captured_allocation(), input_location);
+        BuildCapturedAllocation(captured_allocation, input_location);
         return;
       }
       input_locations_to_advance +=
-          alloc->captured_allocation().InputLocationSizeNeeded();
+          captured_allocation->InputLocationSizeNeeded();
     }
     if (input_location->operand().IsConstant()) {
       translation_array_builder_->StoreLiteral(
@@ -1475,11 +1486,12 @@ class MaglevFrameTranslationBuilder {
     input_location += input_locations_to_advance;
   }
 
-  void BuildDeoptFrameValues(
-      const MaglevCompilationUnit& compilation_unit,
-      const CompactInterpreterFrameState* checkpoint_state,
-      const ValueNode* closure, const InputLocation*& input_location,
-      interpreter::Register result_location, int result_size) {
+  void BuildDeoptFrameValues(const MaglevCompilationUnit& compilation_unit,
+                             const CompactDeoptFrameState* checkpoint_state,
+                             const DeoptValueNode closure,
+                             const InputLocation*& input_location,
+                             interpreter::Register result_location,
+                             int result_size) {
     // TODO(leszeks): The input locations array happens to be in the same
     // order as closure+parameters+context+locals+accumulator are accessed
     // here. We should make this clearer and guard against this invariant
@@ -1492,7 +1504,8 @@ class MaglevFrameTranslationBuilder {
     {
       int i = 0;
       checkpoint_state->ForEachParameter(
-          compilation_unit, [&](ValueNode* value, interpreter::Register reg) {
+          compilation_unit,
+          [&](DeoptValueNode value, interpreter::Register reg) {
             DCHECK_EQ(reg.ToParameterIndex(), i);
             if (InReturnValues(reg, result_location, result_size)) {
               translation_array_builder_->StoreOptimizedOut();
@@ -1504,14 +1517,15 @@ class MaglevFrameTranslationBuilder {
     }
 
     // Context
-    ValueNode* value = checkpoint_state->context(compilation_unit);
+    DeoptValueNode value = checkpoint_state->context(compilation_unit);
     BuildDeoptFrameSingleValue(value, input_location);
 
     // Locals
     {
       int i = 0;
       checkpoint_state->ForEachLocal(
-          compilation_unit, [&](ValueNode* value, interpreter::Register reg) {
+          compilation_unit,
+          [&](DeoptValueNode value, interpreter::Register reg) {
             DCHECK_LE(i, reg.index());
             if (InReturnValues(reg, result_location, result_size)) return;
             while (i < reg.index()) {
@@ -1533,7 +1547,7 @@ class MaglevFrameTranslationBuilder {
       if (checkpoint_state->liveness()->AccumulatorIsLive() &&
           !InReturnValues(interpreter::Register::virtual_accumulator(),
                           result_location, result_size)) {
-        ValueNode* value = checkpoint_state->accumulator(compilation_unit);
+        DeoptValueNode value = checkpoint_state->accumulator(compilation_unit);
         BuildDeoptFrameSingleValue(value, input_location);
       } else {
         translation_array_builder_->StoreOptimizedOut();

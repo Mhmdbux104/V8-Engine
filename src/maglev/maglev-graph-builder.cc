@@ -122,7 +122,7 @@ ValueNode* MaglevGraphBuilder::TryGetParentContext(ValueNode* node) {
   }
 
   if (InlinedAllocation* alloc = node->TryCast<InlinedAllocation>()) {
-    auto value = alloc->captured_allocation().object.get(
+    auto value = alloc->captured_allocation()->object.get(
         Context::OffsetOfElementAt(Context::PREVIOUS_INDEX));
     return GetValueNodeFromCapturedValue(value);
   }
@@ -351,12 +351,13 @@ class V8_NODISCARD MaglevGraphBuilder::DeoptFrameScope {
       : builder_(builder),
         parent_(builder->current_deopt_scope_),
         data_(DeoptFrame::BuiltinContinuationFrameData{
-            continuation, builder->zone()->CloneVector(parameters),
+            continuation,
+            DeoptValueNode::FromVector(builder->zone(), parameters),
             builder->GetContext(), maybe_js_target}) {
     builder_->current_deopt_scope_ = this;
     builder_->AddDeoptUse(
         data_.get<DeoptFrame::BuiltinContinuationFrameData>().context);
-    for (ValueNode* node :
+    for (auto node :
          data_.get<DeoptFrame::BuiltinContinuationFrameData>().parameters) {
       builder_->AddDeoptUse(node);
     }
@@ -1227,8 +1228,9 @@ DeoptFrame* MaglevGraphBuilder::GetParentDeoptFrame() {
       parent_deopt_frame_ = zone()->New<InlinedArgumentsDeoptFrame>(
           *compilation_unit_, caller_bytecode_offset_, GetClosure(),
           inlined_arguments_, parent_deopt_frame_);
-      AddDeoptUse(GetClosure());
-      for (ValueNode* arg : inlined_arguments_) {
+      AddDeoptUse(parent_deopt_frame_->as_inlined_arguments().closure());
+      for (DeoptValueNode arg :
+           parent_deopt_frame_->as_inlined_arguments().arguments()) {
         AddDeoptUse(arg);
       }
     }
@@ -1243,14 +1245,14 @@ DeoptFrame MaglevGraphBuilder::GetLatestCheckpointedFrame() {
   if (!latest_checkpointed_frame_) {
     latest_checkpointed_frame_.emplace(InterpretedDeoptFrame(
         *compilation_unit_,
-        zone()->New<CompactInterpreterFrameState>(
-            *compilation_unit_, GetInLiveness(), current_interpreter_frame_),
+        zone()->New<CompactDeoptFrameState>(*compilation_unit_, GetInLiveness(),
+                                            current_interpreter_frame_),
         GetClosure(), BytecodeOffset(iterator_.current_offset()),
         current_source_position_, GetParentDeoptFrame()));
 
     latest_checkpointed_frame_->as_interpreted().frame_state()->ForEachValue(
         *compilation_unit_,
-        [&](ValueNode* node, interpreter::Register) { AddDeoptUse(node); });
+        [&](DeoptValueNode node, interpreter::Register) { AddDeoptUse(node); });
     AddDeoptUse(latest_checkpointed_frame_->as_interpreted().closure());
 
     // Skip lazy deopt builtin continuations.
@@ -1313,13 +1315,14 @@ DeoptFrame MaglevGraphBuilder::GetDeoptFrameForLazyDeoptHelper(
     }
     InterpretedDeoptFrame ret(
         *compilation_unit_,
-        zone()->New<CompactInterpreterFrameState>(*compilation_unit_, liveness,
-                                                  current_interpreter_frame_),
+        zone()->New<CompactDeoptFrameState>(*compilation_unit_, liveness,
+                                            current_interpreter_frame_),
         GetClosure(), BytecodeOffset(iterator_.current_offset()),
         current_source_position_, GetParentDeoptFrame());
     ret.frame_state()->ForEachValue(
-        *compilation_unit_, [this, result_location, result_size](
-                                ValueNode* node, interpreter::Register reg) {
+        *compilation_unit_,
+        [this, result_location, result_size](DeoptValueNode node,
+                                             interpreter::Register reg) {
           if (result_size == 0 ||
               !base::IsInRange(reg.index(), result_location.index(),
                                result_location.index() + result_size - 1)) {
@@ -1373,7 +1376,7 @@ InterpretedDeoptFrame MaglevGraphBuilder::GetDeoptFrameForEntryStackCheck() {
   DCHECK_NULL(parent_);
   entry_stack_check_frame_.emplace(
       *compilation_unit_,
-      zone()->New<CompactInterpreterFrameState>(
+      zone()->New<CompactDeoptFrameState>(
           *compilation_unit_,
           GetInLivenessFor(graph_->is_osr() ? bailout_for_entrypoint() : 0),
           current_interpreter_frame_),
@@ -1382,9 +1385,10 @@ InterpretedDeoptFrame MaglevGraphBuilder::GetDeoptFrameForEntryStackCheck() {
 
   (*entry_stack_check_frame_)
       .frame_state()
-      ->ForEachValue(
-          *compilation_unit_,
-          [&](ValueNode* node, interpreter::Register) { AddDeoptUse(node); });
+      ->ForEachValue(*compilation_unit_,
+                     [&](DeoptValueNode node, interpreter::Register) {
+                       AddDeoptUse(node);
+                     });
   AddDeoptUse((*entry_stack_check_frame_).closure());
   return *entry_stack_check_frame_;
 }
@@ -6227,7 +6231,7 @@ bool MaglevGraphBuilder::TryBuildFindNonDefaultConstructorOrConstruct(
           // has to store result.second. Also mark result.first as being used,
           // since the lazy deopt frame won't have marked it since it used to be
           // a result register.
-          AddDeoptUse(current_interpreter_frame_.get(result.first));
+          current_interpreter_frame_.get(result.first)->add_use();
           object->lazy_deopt_info()->UpdateResultLocation(result.second, 1);
         }
         StoreRegister(result.second, object);
@@ -8604,10 +8608,10 @@ MaglevGraphBuilder::TryGetNonEscapingArgumentsObject(ValueNode* value) {
   // TODO(victorgomes): We can probably loosen the IsNotEscaping requirement if
   // we keep track of the arguments object changes so far.
   if (alloc->IsEscaping()) return {};
-  if (alloc->captured_allocation().type != CapturedAllocation::kObject) {
+  if (alloc->captured_allocation()->type != CapturedAllocation::kObject) {
     return {};
   }
-  CapturedObject object = alloc->captured_allocation().object;
+  CapturedObject& object = alloc->captured_allocation()->object;
   // TODO(victorgomes): We can loosen the IsSloppyMappedArgumentsObject
   // requirement if there is no stores to  the mapped arguments.
   if (object.IsArgumentsObject() && !object.IsSloppyMappedArgumentsObject()) {
@@ -9000,7 +9004,7 @@ ValueNode* MaglevGraphBuilder::BuildAndAllocateKeyValueArray(ValueNode* key,
       broker()->target_native_context().js_array_packed_elements_map(broker());
   CapturedObject array = CapturedObject::CreateJSArray(
       zone(), map, map.instance_size(), GetSmiConstant(2));
-  array.set(JSArray::kElementsOffset, elements);
+  array.set(JSArray::kElementsOffset, NewCapturedAllocation(elements));
   ValueNode* allocation = BuildInlinedAllocation(array, AllocationType::kYoung);
   // TODO(leszeks): Don't eagerly clear the raw allocation, have the
   // next side effect clear it.
@@ -9072,7 +9076,7 @@ ReduceResult MaglevGraphBuilder::TryBuildAndAllocateJSGeneratorObject(
   CapturedObject generator = CapturedObject::CreateJSGeneratorObject(
       zone(), initial_map, slack_tracking_prediction.instance_size(),
       GetContext(), GetTaggedValue(closure), GetTaggedValue(receiver),
-      register_file);
+      NewCapturedAllocation(register_file));
 
   // Handle in-object properties.
   for (int i = 0; i < slack_tracking_prediction.inobject_property_count();
@@ -9090,8 +9094,8 @@ ReduceResult MaglevGraphBuilder::TryBuildAndAllocateJSGeneratorObject(
 }
 
 namespace {
-CapturedValue BuildElementsArray(Zone* zone, compiler::JSHeapBroker* broker,
-                                 int length) {
+CapturedValue BuildElementsArray(int id, Zone* zone,
+                                 compiler::JSHeapBroker* broker, int length) {
   if (length == 0) {
     return CapturedValue(RootIndex::kEmptyFixedArray);
   }
@@ -9100,7 +9104,7 @@ CapturedValue BuildElementsArray(Zone* zone, compiler::JSHeapBroker* broker,
   for (int i = 0; i < length; i++) {
     elements.set(FixedArray::OffsetOfElementAt(i), RootIndex::kTheHoleValue);
   }
-  return CapturedValue(elements);
+  return CapturedValue(zone->New<CapturedAllocation>(id, elements));
 }
 
 std::optional<int> TryGetArrayContructorLength(CallArguments& args) {
@@ -9156,7 +9160,7 @@ ReduceResult MaglevGraphBuilder::ReduceArrayConstructor(
   if (args.count() == 0) {
     return BuildAndAllocateJSArray(
         initial_map, GetSmiConstant(0),
-        BuildElementsArray(zone(), broker(),
+        BuildElementsArray(NewObjectId(), zone(), broker(),
                            JSArray::kPreallocatedArrayElements),
         slack_tracking_prediction, allocation_type);
   }
@@ -9165,7 +9169,7 @@ ReduceResult MaglevGraphBuilder::ReduceArrayConstructor(
       *maybe_length < JSArray::kInitialMaxFastElementArray) {
     return BuildAndAllocateJSArray(
         initial_map, GetSmiConstant(*maybe_length),
-        BuildElementsArray(zone(), broker(), *maybe_length),
+        BuildElementsArray(NewObjectId(), zone(), broker(), *maybe_length),
         slack_tracking_prediction, allocation_type);
   }
 
@@ -10153,7 +10157,8 @@ MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
           TryReadBoilerplateForFastLiteral(boilerplate_object, allocation,
                                            max_depth - 1, max_properties);
       if (!maybe_object_value.has_value()) return {};
-      fast_literal.set(offset, maybe_object_value.value());
+      fast_literal.set(offset, zone()->New<CapturedAllocation>(
+                                   NewObjectId(), maybe_object_value.value()));
     } else if (property_details.representation().IsDouble()) {
       fast_literal.set(
           offset,
@@ -10201,7 +10206,8 @@ MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
       if (size > kMaxRegularHeapObjectSize) return {};
       CapturedFixedDoubleArray elements = CapturedFixedDoubleArray(
           zone(), boilerplate_elements.AsFixedDoubleArray(), elements_length);
-      fast_literal.set(JSObject::kElementsOffset, elements);
+      fast_literal.set(JSObject::kElementsOffset,
+                       NewCapturedAllocation(elements));
     } else {
       int const size = FixedArray::SizeFor(elements_length);
       if (size > kMaxRegularHeapObjectSize) return {};
@@ -10220,13 +10226,15 @@ MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
                                                allocation, max_depth - 1,
                                                max_properties);
           if (!object.has_value()) return {};
-          elements.set(FixedArray::OffsetOfElementAt(i), *object);
+          elements.set(FixedArray::OffsetOfElementAt(i),
+                       NewCapturedAllocation(*object));
         } else {
           elements.set(FixedArray::OffsetOfElementAt(i), *element_value);
         }
       }
 
-      fast_literal.set(JSObject::kElementsOffset, elements);
+      fast_literal.set(JSObject::kElementsOffset,
+                       NewCapturedAllocation(elements));
     }
   }
 
@@ -10234,8 +10242,8 @@ MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
 }
 
 InlinedAllocation* MaglevGraphBuilder::ExtendOrReallocateCurrentAllocationBlock(
-    AllocationType allocation_type, CapturedAllocation value) {
-  DCHECK_LT(value.size(), kMaxRegularHeapObjectSize);
+    AllocationType allocation_type, CapturedAllocation* value) {
+  DCHECK_LT(value->size(), kMaxRegularHeapObjectSize);
   if (!current_allocation_block_ ||
       current_allocation_block_->allocation_type() != allocation_type ||
       !v8_flags.inline_new) {
@@ -10244,7 +10252,7 @@ InlinedAllocation* MaglevGraphBuilder::ExtendOrReallocateCurrentAllocationBlock(
   }
 
   int current_size = current_allocation_block_->size();
-  if (current_size + value.size() > kMaxRegularHeapObjectSize) {
+  if (current_size + value->size() > kMaxRegularHeapObjectSize) {
     current_allocation_block_ =
         AddNewNode<AllocationBlock>({}, allocation_type);
   }
@@ -10254,6 +10262,7 @@ InlinedAllocation* MaglevGraphBuilder::ExtendOrReallocateCurrentAllocationBlock(
       AddNewNode<InlinedAllocation>({current_allocation_block_}, value);
   graph()->allocations().emplace(allocation, zone());
   current_allocation_block_->Add(allocation);
+  value->node = allocation;
   return allocation;
 }
 
@@ -10274,10 +10283,12 @@ void MaglevGraphBuilder::AddNonEscapingUses(InlinedAllocation* allocation,
 void MaglevGraphBuilder::AddDeoptUse(const CapturedAllocation& alloc) {
   if (alloc.type != CapturedAllocation::kObject) return;
   for (CapturedValue& value : alloc.object) {
-    DCHECK_NE(value.type, CapturedValue::kCapturedObject);
-    DCHECK_NE(value.type, CapturedValue::kFixedDoubleArray);
     if (value.type == CapturedValue::kRuntimeValue) {
-      AddDeoptUse(value.runtime_value);
+      value.runtime_value->add_use();
+    } else if (value.type == CapturedValue::kCapturedAllocation) {
+      value.captured_allocation->node->add_use();
+      AddNonEscapingUses(value.captured_allocation->node, 1);
+      AddDeoptUse(*value.captured_allocation);
     }
   }
 }
@@ -10295,35 +10306,21 @@ ValueNode* MaglevGraphBuilder::GetValueNodeFromCapturedValue(
       return GetRootConstant(value.root_constant);
     case CapturedValue::kSmi:
       return GetSmiConstant(value.smi);
+    case CapturedValue::kNumber:
+      return GetFloat64Constant(value.number);
     case CapturedValue::kArgumentsElements:
       return value.arguments_elements;
     case CapturedValue::kArgumentsLength:
       return value.arguments_length;
     case CapturedValue::kRestLength:
       return value.rest_length;
-    case CapturedValue::kCapturedObject:
-    case CapturedValue::kFixedDoubleArray:
-    case CapturedValue::kNumber:
-      UNREACHABLE();
+    case CapturedValue::kCapturedAllocation:
+      return value.captured_allocation->node;
   }
 }
 
-ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
-    Float64 number, AllocationType allocation_type) {
-  InlinedAllocation* allocation = ExtendOrReallocateCurrentAllocationBlock(
-      allocation_type, CapturedAllocation(number));
-  AddNonEscapingUses(allocation, 2);
-  AddNewNode<StoreMap>({allocation}, broker()->heap_number_map());
-  AddNewNode<StoreFloat64>({allocation, GetFloat64Constant(number)},
-                           static_cast<int>(offsetof(HeapNumber, value_)));
-  EnsureType(allocation, NodeType::kNumber);
-  return allocation;
-}
-
-ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
-    CapturedFixedDoubleArray array, AllocationType allocation_type) {
-  InlinedAllocation* allocation = ExtendOrReallocateCurrentAllocationBlock(
-      allocation_type, CapturedAllocation(NewObjectId(), array));
+void MaglevGraphBuilder::AllocateFixedDoubleArray(
+    InlinedAllocation* allocation, CapturedFixedDoubleArray array) {
   AddNonEscapingUses(allocation, array.length + 2);
   AddNewNode<StoreMap>({allocation}, broker()->fixed_double_array_map());
   AddNewNode<StoreTaggedFieldNoWriteBarrier>(
@@ -10333,42 +10330,63 @@ ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
     AddNewNode<StoreFloat64>({allocation, GetFloat64Constant(array.values[i])},
                              FixedDoubleArray::OffsetOfElementAt(i));
   }
-  return allocation;
 }
 
-ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
-    CapturedObject object, AllocationType allocation_type) {
+void MaglevGraphBuilder::AllocateObject(InlinedAllocation* allocation,
+                                        CapturedObject object,
+                                        AllocationType allocation_type) {
   SmallZoneVector<ValueNode*, 8> values(object.slot_count(), zone());
   for (int i = 0; i < object.slot_count(); i++) {
-    ValueNode* node;
     int offset = i * kTaggedSize;
     CapturedValue& value = object.get(offset);
-    switch (value.type) {
-      case CapturedValue::kCapturedObject:
-        node = BuildInlinedAllocation(value.captured_object, allocation_type);
-        object.set(offset, node);
-        break;
-      case CapturedValue::kFixedDoubleArray:
-        node =
-            BuildInlinedAllocation(value.fixed_double_array, allocation_type);
-        object.set(offset, node);
-        break;
-      case CapturedValue::kNumber:
-        node = BuildInlinedAllocation(value.number, allocation_type);
-        object.set(offset, node);
-        break;
-      default:
-        node = GetValueNodeFromCapturedValue(value);
+    if (value.type == CapturedValue::kNumber) {
+      values[i] = BuildInlinedAllocation(value.number, allocation_type);
+    } else if (value.type == CapturedValue::kCapturedAllocation &&
+               value.captured_allocation->node == nullptr) {
+      InlinedAllocation* nested_allocation =
+          ExtendOrReallocateCurrentAllocationBlock(allocation_type,
+                                                   value.captured_allocation);
+      switch (value.captured_allocation->type) {
+        case CapturedAllocation::kObject:
+          AllocateObject(nested_allocation, value.captured_allocation->object,
+                         allocation_type);
+          break;
+        case CapturedAllocation::kFixedDoubleArray:
+          AllocateFixedDoubleArray(
+              nested_allocation, value.captured_allocation->fixed_double_array);
+          break;
+        case CapturedAllocation::kHeapNumber:
+          UNREACHABLE();
+      }
+      values[i] = nested_allocation;
+    } else {
+      values[i] = GetValueNodeFromCapturedValue(value);
     }
-    values[i] = node;
   }
-  InlinedAllocation* allocation = ExtendOrReallocateCurrentAllocationBlock(
-      allocation_type, CapturedAllocation(NewObjectId(), object));
   AddNonEscapingUses(allocation, object.slot_count());
   BuildStoreMap(allocation, object.GetMap());
   for (int i = 1; i < object.slot_count(); i++) {
     BuildInitializeStoreTaggedField(allocation, values[i], i * kTaggedSize);
   }
+}
+
+InlinedAllocation* MaglevGraphBuilder::BuildInlinedAllocation(
+    Float64 number, AllocationType allocation_type) {
+  InlinedAllocation* allocation = ExtendOrReallocateCurrentAllocationBlock(
+      allocation_type, zone()->New<CapturedAllocation>(number));
+  AddNonEscapingUses(allocation, 2);
+  AddNewNode<StoreMap>({allocation}, broker()->heap_number_map());
+  AddNewNode<StoreFloat64>({allocation, GetFloat64Constant(number)},
+                           static_cast<int>(offsetof(HeapNumber, value_)));
+  EnsureType(allocation, NodeType::kNumber);
+  return allocation;
+}
+
+InlinedAllocation* MaglevGraphBuilder::BuildInlinedAllocation(
+    CapturedObject object, AllocationType allocation_type) {
+  InlinedAllocation* allocation = ExtendOrReallocateCurrentAllocationBlock(
+      allocation_type, NewCapturedAllocation(object));
+  AllocateObject(allocation, object, allocation_type);
   return allocation;
 }
 
@@ -10384,7 +10402,7 @@ CapturedValue MaglevGraphBuilder::BuildInlinedArgumentsElements(int start_index,
     elements.set(FixedArray::OffsetOfElementAt(i),
                  GetInlinedTaggedArgument(i + start_index + 1));
   }
-  return CapturedValue(elements);
+  return CapturedValue(NewCapturedAllocation(elements));
 }
 
 CapturedValue MaglevGraphBuilder::BuildInlinedUnmappedArgumentsElements(
@@ -10404,7 +10422,7 @@ CapturedValue MaglevGraphBuilder::BuildInlinedUnmappedArgumentsElements(
     unmapped_elements.set(FixedArray::OffsetOfElementAt(i),
                           GetInlinedTaggedArgument(i + 1));
   }
-  return CapturedValue(unmapped_elements);
+  return CapturedValue(NewCapturedAllocation(unmapped_elements));
 }
 
 template <CreateArgumentsType type>
@@ -10464,7 +10482,8 @@ CapturedObject MaglevGraphBuilder::BuildCapturedArgumentsObject() {
               zone(), CapturedObject::kSloppyMappedArgumentsObject,
               broker()->target_native_context().fast_aliased_arguments_map(
                   broker()),
-              CapturedValue(length), CapturedValue(elements), GetClosure());
+              CapturedValue(length),
+              CapturedValue(NewCapturedAllocation(elements)), GetClosure());
         } else {
           ArgumentsLength* length = AddNewNode<ArgumentsLength>({});
           EnsureType(length, NodeType::kSmi);
@@ -10492,8 +10511,8 @@ CapturedObject MaglevGraphBuilder::BuildCapturedArgumentsObject() {
               zone(), CapturedObject::kSloppyMappedArgumentsObject,
               broker()->target_native_context().fast_aliased_arguments_map(
                   broker()),
-              CapturedValue(GetTaggedValue(length)), CapturedValue(elements),
-              GetClosure());
+              CapturedValue(GetTaggedValue(length)),
+              CapturedValue(NewCapturedAllocation(elements)), GetClosure());
         }
       }
     case CreateArgumentsType::kUnmappedArguments:
