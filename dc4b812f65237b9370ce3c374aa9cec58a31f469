@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd32b25_8408b21f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T14:16:35Z",
+      "side": 1,
+      "message": "All right, I\u0027m done. Overall looks very nice, thanks! :)",
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "943735e0_2ccc7ffe",
@@ -756,6 +773,46 @@
         "startChar": 0,
         "endLine": 60,
         "endChar": 35
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c2755c_17fdf543",
+        "filename": "src/compiler/turboshaft/zone-with-name.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T14:16:35Z",
+      "side": 1,
+      "message": "Could you add a small comment explaining that ZoneWithNamePointer is wrapper around a regular pointer but provides more C++ type safety and makes it more clear what points into which zone ?",
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf9db486_b40dd9c4",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T14:16:35Z",
+      "side": 1,
+      "message": "Set to false before landing.",
+      "range": {
+        "startLine": 1339,
+        "startChar": 28,
+        "endLine": 1339,
+        "endChar": 32
       },
       "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
