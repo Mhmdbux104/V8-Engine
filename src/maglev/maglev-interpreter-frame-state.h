@@ -530,29 +530,28 @@ class InterpreterFrameState {
   KnownNodeAspects* known_node_aspects_;
 };
 
-class CompactInterpreterFrameState {
+template <typename RegisterT>
+class CompactFrameState {
  public:
-  CompactInterpreterFrameState(const MaglevCompilationUnit& info,
-                               const compiler::BytecodeLivenessState* liveness)
+  CompactFrameState(const MaglevCompilationUnit& info,
+                    const compiler::BytecodeLivenessState* liveness)
       : live_registers_and_accumulator_(
-            info.zone()->AllocateArray<ValueNode*>(SizeFor(info, liveness))),
+            info.zone()->AllocateArray<RegisterT>(SizeFor(info, liveness))),
         liveness_(liveness) {}
 
-  CompactInterpreterFrameState(const MaglevCompilationUnit& info,
-                               const compiler::BytecodeLivenessState* liveness,
-                               const InterpreterFrameState& state)
-      : CompactInterpreterFrameState(info, liveness) {
-    ForEachValue(info, [&](ValueNode*& entry, interpreter::Register reg) {
+  CompactFrameState(const MaglevCompilationUnit& info,
+                    const compiler::BytecodeLivenessState* liveness,
+                    const InterpreterFrameState& state)
+      : CompactFrameState(info, liveness) {
+    ForEachValue(info, [&](RegisterT& entry, interpreter::Register reg) {
       entry = state.get(reg);
     });
   }
 
-  CompactInterpreterFrameState(const CompactInterpreterFrameState&) = delete;
-  CompactInterpreterFrameState(CompactInterpreterFrameState&&) = delete;
-  CompactInterpreterFrameState& operator=(const CompactInterpreterFrameState&) =
-      delete;
-  CompactInterpreterFrameState& operator=(CompactInterpreterFrameState&&) =
-      delete;
+  CompactFrameState(const CompactFrameState&) = delete;
+  CompactFrameState(CompactFrameState&&) = delete;
+  CompactFrameState& operator=(const CompactFrameState&) = delete;
+  CompactFrameState& operator=(CompactFrameState&&) = delete;
 
   template <typename Function>
   void ForEachParameter(const MaglevCompilationUnit& info, Function&& f) const {
@@ -624,24 +623,24 @@ class CompactInterpreterFrameState {
 
   const compiler::BytecodeLivenessState* liveness() const { return liveness_; }
 
-  ValueNode*& accumulator(const MaglevCompilationUnit& info) {
+  RegisterT& accumulator(const MaglevCompilationUnit& info) {
     DCHECK(liveness_->AccumulatorIsLive());
     return live_registers_and_accumulator_[size(info) - 1];
   }
-  ValueNode*& accumulator(const MaglevCompilationUnit& info) const {
+  RegisterT& accumulator(const MaglevCompilationUnit& info) const {
     DCHECK(liveness_->AccumulatorIsLive());
     return live_registers_and_accumulator_[size(info) - 1];
   }
 
-  ValueNode*& context(const MaglevCompilationUnit& info) {
+  RegisterT& context(const MaglevCompilationUnit& info) {
     return live_registers_and_accumulator_[info.parameter_count()];
   }
-  ValueNode*& context(const MaglevCompilationUnit& info) const {
+  RegisterT& context(const MaglevCompilationUnit& info) const {
     return live_registers_and_accumulator_[info.parameter_count()];
   }
 
-  ValueNode* GetValueOf(interpreter::Register reg,
-                        const MaglevCompilationUnit& info) const {
+  RegisterT GetValueOf(interpreter::Register reg,
+                       const MaglevCompilationUnit& info) const {
     DCHECK(reg.is_valid());
     if (reg == interpreter::Register::current_context()) {
       return context(info);
@@ -681,7 +680,7 @@ class CompactInterpreterFrameState {
   // TODO(leszeks): Only include the context register if there are any
   // Push/PopContext calls.
   static const int context_register_count_ = 1;
-  ValueNode** const live_registers_and_accumulator_;
+  RegisterT* const live_registers_and_accumulator_;
   const compiler::BytecodeLivenessState* const liveness_;
 };
 
