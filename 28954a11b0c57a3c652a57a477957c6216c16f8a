@@ -22,6 +22,30 @@
       },
       "revId": "28954a11b0c57a3c652a57a477957c6216c16f8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab03ad32_13d14cf8",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-05-23T18:47:32Z",
+      "side": 1,
+      "message": "reduce_cpu_utilization is a holdback flag for (strict) optimizations we\u0027re implementing this year, for evaluating impact on CWV, while efficiency_mode controls a knobs in the speed/resource tradeoff space (efficiency_mode is not going to always be on).\nHere\u0027s an example of optimization that may go behind reduce_cpu_utilization: https://chromium-review.googlesource.com/c/v8/v8/+/5564256",
+      "parentUuid": "ee134cb5_8990b297",
+      "range": {
+        "startLine": 816,
+        "startChar": 12,
+        "endLine": 816,
+        "endChar": 34
+      },
+      "revId": "28954a11b0c57a3c652a57a477957c6216c16f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
