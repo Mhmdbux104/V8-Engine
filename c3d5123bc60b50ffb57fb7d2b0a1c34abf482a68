@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05880b3_db8b5797",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-23T17:54:31Z",
+      "side": 1,
+      "message": "`DCHECK(next_next_next().token \u003d\u003d Token.kUninitialized)` should hold here, I think.",
+      "revId": "c3d5123bc60b50ffb57fb7d2b0a1c34abf482a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7439c554_5b22b69f",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-23T17:54:31Z",
+      "side": 1,
+      "message": "This path should also be made aware when `next_next_next()` is already initialized.",
+      "revId": "c3d5123bc60b50ffb57fb7d2b0a1c34abf482a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
