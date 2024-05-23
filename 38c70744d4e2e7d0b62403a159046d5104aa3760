@@ -33,6 +33,24 @@
       "message": "In principle, `return_type_is_float64_` could exist completely behind an `#ifdef V8_TARGET_ARCH_RISCV64`. Maybe we should put it behind an `#ifdef` so that the special case for risc does not affect other platforms?",
       "revId": "38c70744d4e2e7d0b62403a159046d5104aa3760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee0e1a1_f07cad50",
+        "filename": "src/execution/encoded-c-signature.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2024-05-23T01:28:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5829c303_d19ba958",
+      "revId": "38c70744d4e2e7d0b62403a159046d5104aa3760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
