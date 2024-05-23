@@ -159,6 +159,30 @@
       },
       "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15b2d9d_2ecc231c",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-23T15:20:43Z",
+      "side": 1,
+      "message": "Agreed, we might want to introduce a write barrier as a proper fix. An alternative fix would be to get rid of lazy initizialization.\n\nBut those approaches are likely not great for back-merges, so we need a simple quick-fix first and Michael prefers the write barrier fix. I agree that the write barrier might not cover all cases but so far we have only seen crashes with Array buffers and at least I am not aware of any other type in the young gen where this could happen.",
+      "parentUuid": "767bdd1e_038e22c7",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 182,
+        "endChar": 15
+      },
+      "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
