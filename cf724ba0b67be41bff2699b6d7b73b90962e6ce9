@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa118e9d_a389eff7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-23T23:29:59Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "cf724ba0b67be41bff2699b6d7b73b90962e6ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd236556_5b06c2eb",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-23T23:29:59Z",
+      "side": 1,
+      "message": "Naming nit: `token_after_using`",
+      "range": {
+        "startLine": 1101,
+        "startChar": 39,
+        "endLine": 1101,
+        "endChar": 44
+      },
+      "revId": "cf724ba0b67be41bff2699b6d7b73b90962e6ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "480f5314_d522ee6d",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4230,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-23T23:29:59Z",
+      "side": 1,
+      "message": "Oops, existing: these two calls to `peek`, not `PeekAhead`. `{ using x [` crashes currently.",
+      "revId": "cf724ba0b67be41bff2699b6d7b73b90962e6ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df7e0025_91eab820",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4241,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-23T23:29:59Z",
+      "side": 1,
+      "message": "You don\u0027t need this `DCHECK`, the `Consume` does it.",
+      "revId": "cf724ba0b67be41bff2699b6d7b73b90962e6ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f90e4712_328f6c5d",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 4245,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-23T23:29:59Z",
+      "side": 1,
+      "message": "These two calls should also be `peek`.",
+      "range": {
+        "startLine": 4245,
+        "startChar": 13,
+        "endLine": 4245,
+        "endChar": 22
+      },
+      "revId": "cf724ba0b67be41bff2699b6d7b73b90962e6ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
