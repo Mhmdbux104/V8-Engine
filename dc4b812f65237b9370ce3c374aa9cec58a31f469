@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "572787ff_2c9a08fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T11:54:58Z",
+      "side": 1,
+      "message": "I haven\u0027t reviewed everything yet, but some initial comment. I\u0027ll finish reviewing later in the afternoon :)",
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "943735e0_2ccc7ffe",
@@ -112,6 +129,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48e45e04_fefefc44",
+        "filename": "src/compiler/pipeline-data-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T11:54:58Z",
+      "side": 1,
+      "message": "I think that it\u0027s because the broker is shared by the TF PipelineData and the TS PipelineData.",
+      "parentUuid": "fa6992cd_da063472",
+      "range": {
+        "startLine": 308,
+        "startChar": 7,
+        "endLine": 308,
+        "endChar": 17
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50fda619_8acda133",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 16
@@ -135,6 +176,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a447b0c0_1f6a8446",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T11:54:58Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment saying that this runs the backend on a Turboshaft graph (ISEL + regalloc + codegen), because it\u0027s not super obvious from the same alone that this won\u0027t run any optimization phase.",
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4adddbd3_9e30f111",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T11:54:58Z",
+      "side": 1,
+      "message": "Doesn\u0027t have to be done in this CL, but given that we always want to crash when ISEL fails, we might as well crash in this ISEL directly, so that we don\u0027t need to CHECK the return of ISEL.",
+      "range": {
+        "startLine": 519,
+        "startChar": 4,
+        "endLine": 519,
+        "endChar": 9
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b0af09f_4538a7fd",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 16
@@ -151,6 +232,52 @@
         "startChar": 4,
         "endLine": 634,
         "endChar": 8
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ae33bf_fe622bee",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2845,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T11:54:58Z",
+      "side": 1,
+      "message": "That\u0027s outdated, right?",
+      "range": {
+        "startLine": 2845,
+        "startChar": 32,
+        "endLine": 2845,
+        "endChar": 58
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c284ff46_4343762f",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3072,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T11:54:58Z",
+      "side": 1,
+      "message": "Maybe `/*isolate*/ nullptr`?",
+      "range": {
+        "startLine": 3072,
+        "startChar": 63,
+        "endLine": 3072,
+        "endChar": 71
       },
       "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -220,6 +347,29 @@
         "startChar": 0,
         "endLine": 113,
         "endChar": 57
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a401049_681f1b75",
+        "filename": "src/compiler/turboshaft/phase.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T11:54:58Z",
+      "side": 1,
+      "message": "Would it be possible to `source_positions_` to always be typed as a zone pointer? Its initialization is quite far away from here, and so it\u0027s not obvious that it\u0027s actually in graph zone.\n\nActually, in general, could it be possible to be more precise with the zone types? Is it realistic to almost never have `Zone*` but instead ZoneWithNames everywhere? (maybe with aliases like GraphZone, RegallocZone, ISELZone, etc)",
+      "range": {
+        "startLine": 158,
+        "startChar": 8,
+        "endLine": 159,
+        "endChar": 30
       },
       "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -353,6 +503,30 @@
       "writtenOn": "2024-05-22T15:33:26Z",
       "side": 1,
       "message": "Nit: I\u0027d prefer to repeat the member access over using the reference to update the value.\nNon-nit: If you\u0027d like to keep the variable (fine with me), please type it `Frame*\u0026`, so it\u0027s more obvious what it does.",
+      "range": {
+        "startLine": 382,
+        "startChar": 10,
+        "endLine": 382,
+        "endChar": 15
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf88aca_b3d80e01",
+        "filename": "src/compiler/turboshaft/phase.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T11:54:58Z",
+      "side": 1,
+      "message": "+1 to repeating the member access.",
+      "parentUuid": "a617256d_814bf5e0",
       "range": {
         "startLine": 382,
         "startChar": 10,
@@ -559,6 +733,29 @@
         "startChar": 9,
         "endLine": 311,
         "endChar": 13
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebeee1a8_7f31e979",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T11:54:58Z",
+      "side": 1,
+      "message": "nit: `simplified` is actually unused.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 35
       },
       "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
