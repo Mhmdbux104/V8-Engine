@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a853704f_37732fca",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-05-23T12:04:47Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "8e801933_2d4f32c4",
+      "range": {
+        "startLine": 144,
+        "startChar": 42,
+        "endLine": 144,
+        "endChar": 47
+      },
+      "revId": "bb012860a169b1ce58b07e0bbb39026b6df54533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26cf9bc8_b2bb2271",
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "bb012860a169b1ce58b07e0bbb39026b6df54533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a06f52_c91caed7",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-05-23T12:04:47Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "26cf9bc8_b2bb2271",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 13
+      },
       "revId": "bb012860a169b1ce58b07e0bbb39026b6df54533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
