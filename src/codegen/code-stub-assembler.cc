@@ -7495,6 +7495,24 @@ TNode<BoolT> CodeStubAssembler::IsJSObjectMap(TNode<Map> map) {
   return IsJSObjectInstanceType(LoadMapInstanceType(map));
 }
 
+TNode<BoolT> CodeStubAssembler::IsJSObjectPrototypeInstanceType(
+    TNode<Int32T> instance_type) {
+  return Word32Equal(instance_type, Int32Constant(JS_OBJECT_PROTOTYPE_TYPE));
+}
+
+TNode<BoolT> CodeStubAssembler::IsJSObjectPrototypeMap(TNode<Map> map) {
+  return IsJSObjectPrototypeInstanceType(LoadMapInstanceType(map));
+}
+
+TNode<BoolT> CodeStubAssembler::IsJSArgumentsObjectInstanceType(
+    TNode<Int32T> instance_type) {
+  return Word32Equal(instance_type, Int32Constant(JS_ARGUMENTS_OBJECT_TYPE));
+}
+
+TNode<BoolT> CodeStubAssembler::IsJSArgumentsObjectMap(TNode<Map> map) {
+  return IsJSArgumentsObjectInstanceType(LoadMapInstanceType(map));
+}
+
 TNode<BoolT> CodeStubAssembler::IsJSApiObjectMap(TNode<Map> map) {
   return IsJSApiObjectInstanceType(LoadMapInstanceType(map));
 }
@@ -11341,6 +11359,11 @@ TNode<BoolT> CodeStubAssembler::IsInterestingProperty(TNode<Name> name) {
   // these strings and interesting symbols.
   GotoIf(IsToJSONString(name), &return_true);
   GotoIf(IsGetString(name), &return_true);
+  // TODO(wenqin): try to split interesting property into two types, type one is
+  // the properties which are not exist on the propotype chain by default, type
+  // two are the properties which are exist on some specail prototype by
+  // default.
+  GotoIf(IsToStringString(name), &return_true);
   GotoIfNot(InstanceTypeEqual(LoadMapInstanceType(LoadMap(name)), SYMBOL_TYPE),
             &return_false);
   Branch(IsSetWord32<Symbol::IsInterestingSymbolBit>(
@@ -11429,6 +11452,75 @@ TNode<Object> CodeStubAssembler::GetInterestingProperty(
   return CallBuiltin(Builtin::kGetPropertyWithReceiver, context,
                      (*var_holder).value(), name, receiver,
                      SmiConstant(OnNonExistent::kReturnUndefined));
+}
+
+TNode<BoolT> CodeStubAssembler::CanUseFastObjectToString(
+    TNode<Context> context, TNode<JSReceiver> receiver) {
+  TVARIABLE(HeapObject, var_holder, receiver);
+  TVARIABLE(Map, var_holder_map, LoadMap(receiver));
+  TVARIABLE(BoolT, var_result, BoolConstant(false));
+  TVARIABLE(Map, last_map, var_holder_map.value());
+
+  Label loop(this, {&var_holder, &var_holder_map, &last_map}),
+      met_null(this, {&last_map, &var_result}),
+      return_label(this, {&last_map, &var_result});
+  Goto(&loop);
+  BIND(&loop);
+  {
+    // Label interesting_properties(this);
+    TNode<HeapObject> holder = var_holder.value();
+    TNode<Map> holder_map = var_holder_map.value();
+    GotoIf(IsNull(holder), &met_null);
+    TNode<DescriptorArray> descriptors = LoadMapDescriptors(holder_map);
+    TNode<Uint32T> desc_may_have =
+        LoadDescriptorArrayMayHaveInterestingProperties2(descriptors);
+    // Print("-------------CSA check--------------\n");
+    // Print("descriptors is: \n", descriptors);
+    // Print("desc_may_have is: ", ChangeUint32ToWord(desc_may_have));
+    GotoIf(Word32NotEqual(desc_may_have, Uint32Constant(0)), &return_label);
+    TNode<Uint32T> holder_bit_field3 = LoadMapBitField3(holder_map);
+    // Didn't check for dict mode yet, because dict mode obj didn't have a
+    // descriptor array, so we couldn't check the bit for toString.
+    GotoIf(IsSetWord32<Map::Bits3::MayHaveInterestingPropertiesBit>(
+               holder_bit_field3),
+           //&interesting_properties);
+           &return_label);
+    last_map = holder_map;
+    var_holder = LoadMapPrototype(holder_map);
+    var_holder_map = LoadMap(var_holder.value());
+    Goto(&loop);
+    /*BIND(&interesting_properties);
+    {
+      GotoIf(IsClearWord32<Map::Bits3::IsDictionaryMapBit>(holder_bit_field3),
+             &return_label);
+      GotoIf(InstanceTypeEqual(LoadMapInstanceType(holder_map), JS_PROXY_TYPE),
+             &return_label);
+      TNode<Object> properties =
+          LoadObjectField(holder, JSObject::kPropertiesOrHashOffset);
+      CSA_DCHECK(this, TaggedIsNotSmi(properties));
+      if constexpr (!V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+        TNode<Smi> flags =
+            GetNameDictionaryFlags<NameDictionary>(CAST(properties));
+        GotoIf(IsSetSmi(flags,
+                        NameDictionary::MayHaveInterestingPropertiesBit::kMask),
+               &return_label);
+        last_map = holder_map;
+        var_holder = LoadMapPrototype(holder_map);
+        var_holder_map = LoadMap(var_holder.value());
+      }
+      Goto(&loop);
+    }*/
+  }
+
+  BIND(&met_null);
+  {
+    GotoIfNot(IsJSObjectPrototypeMap(last_map.value()), &return_label);
+    var_result = BoolConstant(true);
+    Goto(&return_label);
+  }
+
+  BIND(&return_label);
+  return var_result.value();
 }
 
 void CodeStubAssembler::TryLookupElement(
