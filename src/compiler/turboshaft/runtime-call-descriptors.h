@@ -112,7 +112,8 @@ struct RuntimeCallDescriptor {
   };
 
   struct PropagateException : public Descriptor<PropagateException> {
-    static constexpr auto kFunction = Runtime::kPropagateException;
+    static constexpr auto kFunction =
+        Runtime::kPropagateExceptionFromFastApiCallback;
     using arguments_t = std::tuple<>;
     using result_t = V<Object>;
 

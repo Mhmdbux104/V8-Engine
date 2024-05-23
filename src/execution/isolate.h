@@ -2243,6 +2243,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   }
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
+  void ReportExceptionFunctionCallback(Handle<FunctionTemplateInfo> function);
+  void ReportExceptionPropertyCallback(Handle<JSReceiver> holder,
+                                       Handle<Name> name);
+
  private:
   explicit Isolate(IsolateGroup* isolate_group);
   ~Isolate();

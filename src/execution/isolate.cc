@@ -4481,6 +4481,21 @@ bool Isolate::PropagateExceptionToExternalTryCatch(
   return true;
 }
 
+void Isolate::ReportExceptionFunctionCallback(
+    Handle<FunctionTemplateInfo> function) {
+  // PrintF("=== ReportExceptionFunctionCallback: \n");
+  // Print(exception());
+  // Print(*function);
+}
+
+void Isolate::ReportExceptionPropertyCallback(Handle<JSReceiver> holder,
+                                              Handle<Name> name) {
+  // PrintF("=== ReportExceptionPropertyCallback: \n");
+  // Print(exception());
+  // Print(*name);
+  // Print(*holder);
+}
+
 bool Isolate::InitializeCounters() {
   if (async_counters_) return false;
   async_counters_ = std::make_shared<Counters>(this);
