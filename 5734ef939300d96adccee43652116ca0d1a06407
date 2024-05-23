@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9e7160_aea649f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-23T11:16:25Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5734ef939300d96adccee43652116ca0d1a06407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb72b58_88c20956",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-23T11:16:25Z",
+      "side": 1,
+      "message": "If we move this DCEHCK into `MarkingHelper::TryMarkAndPush`, could we get rid of `MarkObject` and `MarkRootObject`?\n(`MarkObject` in the visitor seems a bit harder to get rid of)",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "5734ef939300d96adccee43652116ca0d1a06407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
