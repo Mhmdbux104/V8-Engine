@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d359e46_90f968c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-23T04:31:25Z",
+      "side": 1,
+      "message": "status file update LGTM, I did not look at the liftoff code.",
+      "revId": "6588995a9e85e0c44ace309c0ce9e9112a4c4c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
