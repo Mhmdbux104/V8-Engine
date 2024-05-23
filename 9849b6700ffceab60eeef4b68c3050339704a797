@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "993cb9f7_d2f9c419",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-23T08:39:40Z",
+      "side": 1,
+      "message": "lgtm with minor comments",
+      "revId": "9849b6700ffceab60eeef4b68c3050339704a797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc84d3da_c6db120a",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-23T08:39:40Z",
+      "side": 1,
+      "message": "Please add a DCHECK that we already have the PeakAheadToken when this is requested/computed.",
+      "revId": "9849b6700ffceab60eeef4b68c3050339704a797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3cc62b6_f533519d",
+        "filename": "test/unittests/parser/scanner-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-23T08:39:40Z",
+      "side": 1,
+      "message": "Also add a test that e.g., `await using + 5` works; or whatever is valid syntax that we expect is more complex but fails the `await using` path.",
+      "revId": "9849b6700ffceab60eeef4b68c3050339704a797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
