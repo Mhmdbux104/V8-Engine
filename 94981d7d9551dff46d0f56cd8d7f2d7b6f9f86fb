@@ -33,6 +33,24 @@
       "message": "You have to update the version in Chrome, in https://source.chromium.org/chromium/chromium/src/+/main:DEPS;l\u003d1513;drc\u003d5cd0270f1b3c6c064522c4a0ac769d7c50ec9415. V8 just mirrors whatever is used in Chrome.",
       "revId": "94981d7d9551dff46d0f56cd8d7f2d7b6f9f86fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e654d3f1_f8767924",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3371466
+      },
+      "writtenOn": "2024-05-23T14:24:13Z",
+      "side": 1,
+      "message": "Thank you for pointing me in the direction of Chromium. I\u0027ve opened an issue there and they\u0027ve updated the version of FP16. The fix also was pickep up by V8 yesterday.",
+      "parentUuid": "141c5c3b_00180c08",
+      "revId": "94981d7d9551dff46d0f56cd8d7f2d7b6f9f86fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
