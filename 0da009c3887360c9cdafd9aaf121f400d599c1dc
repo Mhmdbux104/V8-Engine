@@ -63,6 +63,30 @@
       },
       "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2defac7_cf593d66",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-05-23T11:17:30Z",
+      "side": 1,
+      "message": "Thinking out loud: right now all external pointer tags have the mark bit set, which in effect blackens the entry on each write.  If we add a write barrier everywhere, we should probably have it also have it mark the entry if concurrent marking is in progress, as well as adding to the remset.",
+      "parentUuid": "5e4fee8a_b9882f93",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 182,
+        "endChar": 15
+      },
+      "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
