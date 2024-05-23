@@ -172,7 +172,7 @@ InternalIndex OrderedHashTable<Derived, entrysize>::FindEntry(
 
 MaybeHandle<OrderedHashSet> OrderedHashSet::Add(Isolate* isolate,
                                                 Handle<OrderedHashSet> table,
-                                                Handle<Object> key) {
+                                                DirectHandle<Object> key) {
   int hash;
   {
     DisallowGarbageCollection no_gc;
@@ -382,8 +382,8 @@ Address OrderedHashMap::GetHash(Isolate* isolate, Address raw_key) {
 
 MaybeHandle<OrderedHashMap> OrderedHashMap::Add(Isolate* isolate,
                                                 Handle<OrderedHashMap> table,
-                                                Handle<Object> key,
-                                                Handle<Object> value) {
+                                                DirectHandle<Object> key,
+                                                DirectHandle<Object> value) {
   int hash = Object::GetOrCreateHash(*key, isolate).value();
   if (table->NumberOfElements() > 0) {
     int raw_entry = table->HashToEntryRaw(hash);
@@ -463,8 +463,9 @@ InternalIndex OrderedNameDictionary::FindEntry(IsolateT* isolate,
 }
 
 MaybeHandle<OrderedNameDictionary> OrderedNameDictionary::Add(
-    Isolate* isolate, Handle<OrderedNameDictionary> table, Handle<Name> key,
-    Handle<Object> value, PropertyDetails details) {
+    Isolate* isolate, Handle<OrderedNameDictionary> table,
+    DirectHandle<Name> key, DirectHandle<Object> value,
+    PropertyDetails details) {
   DCHECK(IsUniqueName(*key));
   DCHECK(table->FindEntry(isolate, *key).is_not_found());
 
@@ -751,7 +752,7 @@ bool SmallOrderedHashSet::HasKey(Isolate* isolate, Handle<Object> key) {
 
 MaybeHandle<SmallOrderedHashMap> SmallOrderedHashMap::Add(
     Isolate* isolate, Handle<SmallOrderedHashMap> table, Handle<Object> key,
-    Handle<Object> value) {
+    DirectHandle<Object> value) {
   if (table->HasKey(isolate, key)) return table;
 
   if (table->UsedCapacity() >= table->Capacity()) {
@@ -818,7 +819,8 @@ SmallOrderedHashTable<SmallOrderedNameDictionary>::FindEntry(
 
 MaybeHandle<SmallOrderedNameDictionary> SmallOrderedNameDictionary::Add(
     Isolate* isolate, Handle<SmallOrderedNameDictionary> table,
-    Handle<Name> key, Handle<Object> value, PropertyDetails details) {
+    DirectHandle<Name> key, DirectHandle<Object> value,
+    PropertyDetails details) {
   DCHECK(IsUniqueName(*key));
   DCHECK(table->FindEntry(isolate, *key).is_not_found());
 
@@ -1146,7 +1148,7 @@ OrderedHashTableHandler<SmallOrderedNameDictionary,
                                                        Handle<Object> key);
 
 MaybeHandle<OrderedHashMap> OrderedHashMapHandler::AdjustRepresentation(
-    Isolate* isolate, Handle<SmallOrderedHashMap> table) {
+    Isolate* isolate, DirectHandle<SmallOrderedHashMap> table) {
   MaybeHandle<OrderedHashMap> new_table_candidate =
       OrderedHashMap::Allocate(isolate, OrderedHashTableMinSize);
   Handle<OrderedHashMap> new_table;
@@ -1173,7 +1175,7 @@ MaybeHandle<OrderedHashMap> OrderedHashMapHandler::AdjustRepresentation(
 }
 
 MaybeHandle<OrderedHashSet> OrderedHashSetHandler::AdjustRepresentation(
-    Isolate* isolate, Handle<SmallOrderedHashSet> table) {
+    Isolate* isolate, DirectHandle<SmallOrderedHashSet> table) {
   MaybeHandle<OrderedHashSet> new_table_candidate =
       OrderedHashSet::Allocate(isolate, OrderedHashTableMinSize);
   Handle<OrderedHashSet> new_table;
@@ -1198,7 +1200,7 @@ MaybeHandle<OrderedHashSet> OrderedHashSetHandler::AdjustRepresentation(
 
 MaybeHandle<OrderedNameDictionary>
 OrderedNameDictionaryHandler::AdjustRepresentation(
-    Isolate* isolate, Handle<SmallOrderedNameDictionary> table) {
+    Isolate* isolate, DirectHandle<SmallOrderedNameDictionary> table) {
   MaybeHandle<OrderedNameDictionary> new_table_candidate =
       OrderedNameDictionary::Allocate(isolate, OrderedHashTableMinSize);
   Handle<OrderedNameDictionary> new_table;

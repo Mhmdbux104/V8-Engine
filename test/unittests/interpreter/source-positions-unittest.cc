@@ -159,7 +159,7 @@ Handle<BytecodeArray> SourcePositionTest::MakeBytecode(
 
           .ToLocalChecked()
           .As<Function>();
-  Handle<JSFunction> function =
+  DirectHandle<JSFunction> function =
       Handle<JSFunction>::cast(v8::Utils::OpenHandle(*api_function));
   return handle(function->shared()->GetBytecodeArray(i_isolate()), i_isolate());
 }

@@ -86,7 +86,7 @@ MaybeHandle<Object> DefineAccessorProperty(Isolate* isolate,
         InstantiateFunction(isolate,
                             Handle<FunctionTemplateInfo>::cast(getter)),
         Object);
-    Handle<Code> trampoline = BUILTIN_CODE(isolate, DebugBreakTrampoline);
+    DirectHandle<Code> trampoline = BUILTIN_CODE(isolate, DebugBreakTrampoline);
     Handle<JSFunction>::cast(getter)->set_code(*trampoline);
   }
   if (IsFunctionTemplateInfo(*setter) &&
@@ -96,7 +96,7 @@ MaybeHandle<Object> DefineAccessorProperty(Isolate* isolate,
         InstantiateFunction(isolate,
                             Handle<FunctionTemplateInfo>::cast(setter)),
         Object);
-    Handle<Code> trampoline = BUILTIN_CODE(isolate, DebugBreakTrampoline);
+    DirectHandle<Code> trampoline = BUILTIN_CODE(isolate, DebugBreakTrampoline);
     Handle<JSFunction>::cast(setter)->set_code(*trampoline);
   }
   RETURN_ON_EXCEPTION(isolate,
@@ -237,7 +237,8 @@ MaybeHandle<JSObject> ConfigureInstance(Isolate* isolate, Handle<JSObject> obj,
 
   Tagged<Object> maybe_property_list = data->property_list();
   if (IsUndefined(maybe_property_list, isolate)) return obj;
-  Handle<ArrayList> properties(ArrayList::cast(maybe_property_list), isolate);
+  DirectHandle<ArrayList> properties(ArrayList::cast(maybe_property_list),
+                                     isolate);
   if (properties->length() == 0) return obj;
 
   int i = 0;
@@ -471,8 +472,9 @@ MaybeHandle<JSFunction> InstantiateFunction(
   return function;
 }
 
-void AddPropertyToPropertyList(Isolate* isolate, Handle<TemplateInfo> templ,
-                               int length, Handle<Object>* data) {
+void AddPropertyToPropertyList(Isolate* isolate,
+                               DirectHandle<TemplateInfo> templ, int length,
+                               Handle<Object>* data) {
   Tagged<Object> maybe_list = templ->property_list();
   Handle<ArrayList> list;
   if (IsUndefined(maybe_list, isolate)) {
@@ -529,13 +531,13 @@ MaybeHandle<JSObject> ApiNatives::InstantiateObject(
 }
 
 MaybeHandle<JSObject> ApiNatives::InstantiateRemoteObject(
-    Handle<ObjectTemplateInfo> data) {
+    DirectHandle<ObjectTemplateInfo> data) {
   Isolate* isolate = data->GetIsolate();
   InvokeScope invoke_scope(isolate);
 
-  Handle<FunctionTemplateInfo> constructor(
+  DirectHandle<FunctionTemplateInfo> constructor(
       FunctionTemplateInfo::cast(data->constructor()), isolate);
-  Handle<Map> object_map = isolate->factory()->NewContextlessMap(
+  DirectHandle<Map> object_map = isolate->factory()->NewContextlessMap(
       JS_SPECIAL_API_OBJECT_TYPE,
       JSSpecialObject::kHeaderSize +
           data->embedder_field_count() * kEmbedderDataSlotSize,
@@ -591,7 +593,7 @@ void ApiNatives::AddAccessorProperty(Isolate* isolate,
 }
 
 void ApiNatives::AddNativeDataProperty(Isolate* isolate,
-                                       Handle<TemplateInfo> info,
+                                       DirectHandle<TemplateInfo> info,
                                        Handle<AccessorInfo> property) {
   Tagged<Object> maybe_list = info->property_accessors();
   Handle<ArrayList> list;
@@ -645,8 +647,9 @@ Handle<JSFunction> ApiNatives::CreateApiFunction(
   int embedder_field_count = 0;
   bool immutable_proto = false;
   if (!IsUndefined(obj->GetInstanceTemplate(), isolate)) {
-    Handle<ObjectTemplateInfo> GetInstanceTemplate = Handle<ObjectTemplateInfo>(
-        ObjectTemplateInfo::cast(obj->GetInstanceTemplate()), isolate);
+    DirectHandle<ObjectTemplateInfo> GetInstanceTemplate =
+        Handle<ObjectTemplateInfo>(
+            ObjectTemplateInfo::cast(obj->GetInstanceTemplate()), isolate);
     embedder_field_count = GetInstanceTemplate->embedder_field_count();
     immutable_proto = GetInstanceTemplate->immutable_proto();
   }

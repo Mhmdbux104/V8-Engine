@@ -62,7 +62,8 @@ TARGET_TEST_F(CodeStubAssemblerTest, IntPtrMin) {
 
 namespace {
 
-void ExpectArrayListsEqual(Handle<ArrayList> array1, Handle<ArrayList> array2) {
+void ExpectArrayListsEqual(DirectHandle<ArrayList> array1,
+                           DirectHandle<ArrayList> array2) {
   EXPECT_EQ(array1->capacity(), array2->capacity());
   EXPECT_EQ(array1->length(), array2->length());
   for (int i = 0; i < array1->length(); i++) {
@@ -144,9 +145,10 @@ TARGET_TEST_F(CodeStubAssemblerTest, ArrayListElementsEquivalent) {
   for (int i = 0; i < 5; i++) {
     array1 = ArrayList::Add(i_isolate(), array1, Smi::FromInt(i));
   }
-  Handle<FixedArray> elements1 = ArrayList::ToFixedArray(i_isolate(), array1);
+  DirectHandle<FixedArray> elements1 =
+      ArrayList::ToFixedArray(i_isolate(), array1);
   compiler::FunctionTester ft(i_isolate(), allocate_arraylist_in_csa, 0);
-  Handle<FixedArray> elements2 = ft.CallChecked<FixedArray>();
+  DirectHandle<FixedArray> elements2 = ft.CallChecked<FixedArray>();
   EXPECT_EQ(elements1->length(), elements2->length());
   for (int i = 0; i < elements1->length(); i++) {
     EXPECT_EQ(elements1->get(i), elements2->get(i));

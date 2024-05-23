@@ -283,7 +283,7 @@ Handle<PrimitiveHeapObject> CallSiteInfo::GetEvalOrigin(
 
 // static
 Handle<PrimitiveHeapObject> CallSiteInfo::GetFunctionName(
-    Handle<CallSiteInfo> info) {
+    DirectHandle<CallSiteInfo> info) {
   Isolate* isolate = info->GetIsolate();
 #if V8_ENABLE_WEBASSEMBLY
   if (info->IsWasm()) {
@@ -440,7 +440,7 @@ Tagged<PrimitiveHeapObject> InferMethodName(Isolate* isolate,
 }  // namespace
 
 // static
-Handle<Object> CallSiteInfo::GetMethodName(Handle<CallSiteInfo> info) {
+Handle<Object> CallSiteInfo::GetMethodName(DirectHandle<CallSiteInfo> info) {
   Isolate* isolate = info->GetIsolate();
   Handle<Object> receiver_or_instance(info->receiver_or_instance(), isolate);
 #if V8_ENABLE_WEBASSEMBLY
@@ -493,7 +493,7 @@ Handle<Object> CallSiteInfo::GetMethodName(Handle<CallSiteInfo> info) {
     } else if (it.state() == LookupIterator::ACCESSOR) {
       Handle<Object> accessors = it.GetAccessors();
       if (IsAccessorPair(*accessors)) {
-        Handle<AccessorPair> pair = Handle<AccessorPair>::cast(accessors);
+        DirectHandle<AccessorPair> pair = Handle<AccessorPair>::cast(accessors);
         if (pair->getter() == *function || pair->setter() == *function) {
           return name;
         }
@@ -505,7 +505,7 @@ Handle<Object> CallSiteInfo::GetMethodName(Handle<CallSiteInfo> info) {
 }
 
 // static
-Handle<Object> CallSiteInfo::GetTypeName(Handle<CallSiteInfo> info) {
+Handle<Object> CallSiteInfo::GetTypeName(DirectHandle<CallSiteInfo> info) {
   Isolate* isolate = info->GetIsolate();
   if (!info->IsMethodCall()) {
     return isolate->factory()->null_value();
@@ -531,7 +531,8 @@ Tagged<WasmInstanceObject> CallSiteInfo::GetWasmInstance() const {
 }
 
 // static
-Handle<Object> CallSiteInfo::GetWasmModuleName(Handle<CallSiteInfo> info) {
+Handle<Object> CallSiteInfo::GetWasmModuleName(
+    DirectHandle<CallSiteInfo> info) {
   Isolate* isolate = info->GetIsolate();
   if (info->IsWasm()) {
     Handle<String> name;
@@ -595,7 +596,8 @@ bool CallSiteInfo::ComputeLocation(Handle<CallSiteInfo> info,
 }
 
 // static
-int CallSiteInfo::ComputeSourcePosition(Handle<CallSiteInfo> info, int offset) {
+int CallSiteInfo::ComputeSourcePosition(DirectHandle<CallSiteInfo> info,
+                                        int offset) {
   Isolate* isolate = info->GetIsolate();
 #if V8_ENABLE_WEBASSEMBLY
   if (info->IsWasm()) {
@@ -642,7 +644,7 @@ Tagged<SharedFunctionInfo> CallSiteInfo::GetSharedFunctionInfo() const {
 
 // static
 MaybeHandle<Script> CallSiteInfo::GetScript(Isolate* isolate,
-                                            Handle<CallSiteInfo> info) {
+                                            DirectHandle<CallSiteInfo> info) {
   if (auto script = info->GetScript()) {
     return handle(*script, isolate);
   }
@@ -651,7 +653,7 @@ MaybeHandle<Script> CallSiteInfo::GetScript(Isolate* isolate,
 
 namespace {
 
-bool IsNonEmptyString(Handle<Object> object) {
+bool IsNonEmptyString(DirectHandle<Object> object) {
   return (IsString(*object) && String::cast(*object)->length() > 0);
 }
 

@@ -206,7 +206,7 @@ class PipelineImpl final {
   MaybeHandle<Code> FinalizeCode(bool retire_broker = true);
 
   // Step E. Ensure all embedded maps are non-deprecated.
-  bool CheckNoDeprecatedMaps(Handle<Code> code);
+  bool CheckNoDeprecatedMaps(DirectHandle<Code> code);
 
   // Step F. Install any code dependencies.
   bool CommitDependencies(Handle<Code> code);
@@ -334,9 +334,10 @@ class V8_NODISCARD LocalIsolateScope {
 };
 
 void PrintFunctionSource(OptimizedCompilationInfo* info, Isolate* isolate,
-                         int source_id, Handle<SharedFunctionInfo> shared) {
+                         int source_id,
+                         DirectHandle<SharedFunctionInfo> shared) {
   if (!IsUndefined(shared->script(), isolate)) {
-    Handle<Script> script(Script::cast(shared->script()), isolate);
+    DirectHandle<Script> script(Script::cast(shared->script()), isolate);
 
     if (!IsUndefined(script->source(), isolate)) {
       CodeTracer::StreamScope tracing_scope(isolate->GetCodeTracer());
@@ -399,7 +400,7 @@ void PrintParticipatingSource(OptimizedCompilationInfo* info,
 }
 
 // Print the code after compiling it.
-void PrintCode(Isolate* isolate, Handle<Code> code,
+void PrintCode(Isolate* isolate, DirectHandle<Code> code,
                OptimizedCompilationInfo* info) {
   if (v8_flags.print_opt_source && info->IsOptimizing()) {
     PrintParticipatingSource(info, isolate);
@@ -418,7 +419,7 @@ void PrintCode(Isolate* isolate, Handle<Code> code,
     // Print the source code if available.
     const bool print_source = info->IsOptimizing();
     if (print_source) {
-      Handle<SharedFunctionInfo> shared = info->shared_info();
+      DirectHandle<SharedFunctionInfo> shared = info->shared_info();
       if (IsScript(shared->script()) &&
           !IsUndefined(Script::cast(shared->script())->source(), isolate)) {
         os << "--- Raw source ---\n";
@@ -443,7 +444,7 @@ void PrintCode(Isolate* isolate, Handle<Code> code,
       os << "--- Code ---\n";
     }
     if (print_source) {
-      Handle<SharedFunctionInfo> shared = info->shared_info();
+      DirectHandle<SharedFunctionInfo> shared = info->shared_info();
       os << "source_position = " << shared->StartPosition() << "\n";
     }
     code->Disassemble(debug_name.get(), os, isolate);
@@ -4130,7 +4131,7 @@ MaybeHandle<Code> PipelineImpl::GenerateCode(CallDescriptor* call_descriptor,
 // part of a CheckMaps, this check will always fail afterwards and deoptimize.
 // This in turn relies on a runtime invariant that map migrations always target
 // newly allocated maps.
-bool PipelineImpl::CheckNoDeprecatedMaps(Handle<Code> code) {
+bool PipelineImpl::CheckNoDeprecatedMaps(DirectHandle<Code> code) {
   int mode_mask = RelocInfo::EmbeddedObjectModeMask();
   for (RelocIterator it(*code, mode_mask); !it.done(); it.next()) {
     DCHECK(RelocInfo::IsEmbeddedObjectMode(it.rinfo()->rmode()));

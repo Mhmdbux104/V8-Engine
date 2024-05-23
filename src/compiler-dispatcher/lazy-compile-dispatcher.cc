@@ -92,7 +92,7 @@ namespace {
 // into that. Since we have two optional slots (preparse data and job), this
 // gets a little messy.
 void SetUncompiledDataJobPointer(LocalIsolate* isolate,
-                                 Handle<SharedFunctionInfo> shared_info,
+                                 DirectHandle<SharedFunctionInfo> shared_info,
                                  Address job_address) {
   Tagged<UncompiledData> uncompiled_data = shared_info->uncompiled_data();
   switch (uncompiled_data->map(isolate)->instance_type()) {
@@ -116,7 +116,7 @@ void SetUncompiledDataJobPointer(LocalIsolate* isolate,
           UncompiledDataWithPreparseData::cast(uncompiled_data)
               ->preparse_data(),
           isolate);
-      Handle<UncompiledDataWithPreparseDataAndJob> new_uncompiled_data =
+      DirectHandle<UncompiledDataWithPreparseDataAndJob> new_uncompiled_data =
           isolate->factory()->NewUncompiledDataWithPreparseDataAndJob(
               inferred_name, uncompiled_data->start_position(),
               uncompiled_data->end_position(), preparse_data);
@@ -128,10 +128,11 @@ void SetUncompiledDataJobPointer(LocalIsolate* isolate,
     case UNCOMPILED_DATA_WITHOUT_PREPARSE_DATA_TYPE: {
       DCHECK(IsUncompiledDataWithoutPreparseData(uncompiled_data));
       Handle<String> inferred_name(uncompiled_data->inferred_name(), isolate);
-      Handle<UncompiledDataWithoutPreparseDataWithJob> new_uncompiled_data =
-          isolate->factory()->NewUncompiledDataWithoutPreparseDataWithJob(
-              inferred_name, uncompiled_data->start_position(),
-              uncompiled_data->end_position());
+      DirectHandle<UncompiledDataWithoutPreparseDataWithJob>
+          new_uncompiled_data =
+              isolate->factory()->NewUncompiledDataWithoutPreparseDataWithJob(
+                  inferred_name, uncompiled_data->start_position(),
+                  uncompiled_data->end_position());
 
       new_uncompiled_data->set_job(job_address);
       shared_info->set_uncompiled_data(*new_uncompiled_data);
@@ -181,7 +182,7 @@ void LazyCompileDispatcher::Enqueue(
 }
 
 bool LazyCompileDispatcher::IsEnqueued(
-    Handle<SharedFunctionInfo> shared) const {
+    DirectHandle<SharedFunctionInfo> shared) const {
   if (!shared->HasUncompiledData()) return false;
   Job* job = nullptr;
   Tagged<UncompiledData> data = shared->uncompiled_data();
@@ -374,7 +375,7 @@ void LazyCompileDispatcher::AbortAll() {
 }
 
 LazyCompileDispatcher::Job* LazyCompileDispatcher::GetJobFor(
-    Handle<SharedFunctionInfo> shared, const base::MutexGuard&) const {
+    DirectHandle<SharedFunctionInfo> shared, const base::MutexGuard&) const {
   if (!shared->HasUncompiledData()) return nullptr;
   Tagged<UncompiledData> data = shared->uncompiled_data();
   if (IsUncompiledDataWithPreparseDataAndJob(data)) {

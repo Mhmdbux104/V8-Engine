@@ -199,19 +199,20 @@ V8_OBJECT class BigInt : public BigIntBase {
   static Handle<BigInt> UnaryMinus(Isolate* isolate, Handle<BigInt> x);
   static MaybeHandle<BigInt> BitwiseNot(Isolate* isolate, Handle<BigInt> x);
   static MaybeHandle<BigInt> Exponentiate(Isolate* isolate, Handle<BigInt> base,
-                                          Handle<BigInt> exponent);
+                                          DirectHandle<BigInt> exponent);
   static MaybeHandle<BigInt> Multiply(Isolate* isolate, Handle<BigInt> x,
                                       Handle<BigInt> y);
   static MaybeHandle<BigInt> Divide(Isolate* isolate, Handle<BigInt> x,
-                                    Handle<BigInt> y);
+                                    DirectHandle<BigInt> y);
   static MaybeHandle<BigInt> Remainder(Isolate* isolate, Handle<BigInt> x,
-                                       Handle<BigInt> y);
+                                       DirectHandle<BigInt> y);
   static MaybeHandle<BigInt> Add(Isolate* isolate, Handle<BigInt> x,
                                  Handle<BigInt> y);
   static MaybeHandle<BigInt> Subtract(Isolate* isolate, Handle<BigInt> x,
                                       Handle<BigInt> y);
   // More convenient version of "bool LessThan(x, y)".
-  static ComparisonResult CompareToBigInt(Handle<BigInt> x, Handle<BigInt> y);
+  static ComparisonResult CompareToBigInt(DirectHandle<BigInt> x,
+                                          DirectHandle<BigInt> y);
   static bool EqualToBigInt(Tagged<BigInt> x, Tagged<BigInt> y);
 
   // Other parts of the public interface.
@@ -226,7 +227,7 @@ V8_OBJECT class BigInt : public BigIntBase {
 
   bool IsNegative() const { return sign(); }
 
-  static Maybe<bool> EqualToString(Isolate* isolate, Handle<BigInt> x,
+  static Maybe<bool> EqualToString(Isolate* isolate, DirectHandle<BigInt> x,
                                    Handle<String> y);
   static bool EqualToNumber(Handle<BigInt> x, Handle<Object> y);
   static Maybe<ComparisonResult> CompareToString(Isolate* isolate,
@@ -234,8 +235,8 @@ V8_OBJECT class BigInt : public BigIntBase {
                                                  Handle<String> y);
   static ComparisonResult CompareToNumber(Handle<BigInt> x, Handle<Object> y);
   // Exposed for tests, do not call directly. Use CompareToNumber() instead.
-  V8_EXPORT_PRIVATE static ComparisonResult CompareToDouble(Handle<BigInt> x,
-                                                            double y);
+  V8_EXPORT_PRIVATE static ComparisonResult CompareToDouble(
+      DirectHandle<BigInt> x, double y);
 
   static Handle<BigInt> AsIntN(Isolate* isolate, uint64_t n, Handle<BigInt> x);
   static MaybeHandle<BigInt> AsUintN(Isolate* isolate, uint64_t n,
@@ -260,7 +261,8 @@ V8_OBJECT class BigInt : public BigIntBase {
     return sizeof(BigInt) + length * kDigitSize;
   }
 
-  static MaybeHandle<String> ToString(Isolate* isolate, Handle<BigInt> bigint,
+  static MaybeHandle<String> ToString(Isolate* isolate,
+                                      DirectHandle<BigInt> bigint,
                                       int radix = 10,
                                       ShouldThrow should_throw = kThrowOnError);
   // Like the above, but adapted for the needs of producing error messages:

@@ -110,14 +110,14 @@ class PropertyCallbackArguments final
                                        Handle<Name> name);
   inline Handle<Object> CallNamedGetter(Handle<InterceptorInfo> interceptor,
                                         Handle<Name> name);
-  inline Handle<Object> CallNamedSetter(Handle<InterceptorInfo> interceptor,
-                                        Handle<Name> name,
-                                        Handle<Object> value);
-  inline Handle<Object> CallNamedDefiner(Handle<InterceptorInfo> interceptor,
-                                         Handle<Name> name,
-                                         const v8::PropertyDescriptor& desc);
-  inline Handle<Object> CallNamedDeleter(Handle<InterceptorInfo> interceptor,
-                                         Handle<Name> name);
+  inline Handle<Object> CallNamedSetter(
+      DirectHandle<InterceptorInfo> interceptor, Handle<Name> name,
+      Handle<Object> value);
+  inline Handle<Object> CallNamedDefiner(
+      DirectHandle<InterceptorInfo> interceptor, Handle<Name> name,
+      const v8::PropertyDescriptor& desc);
+  inline Handle<Object> CallNamedDeleter(
+      DirectHandle<InterceptorInfo> interceptor, Handle<Name> name);
   inline Handle<Object> CallNamedDescriptor(Handle<InterceptorInfo> interceptor,
                                             Handle<Name> name);
   inline Handle<JSObject> CallNamedEnumerator(
@@ -129,11 +129,12 @@ class PropertyCallbackArguments final
                                          uint32_t index);
   inline Handle<Object> CallIndexedGetter(Handle<InterceptorInfo> interceptor,
                                           uint32_t index);
-  inline Handle<Object> CallIndexedSetter(Handle<InterceptorInfo> interceptor,
-                                          uint32_t index, Handle<Object> value);
-  inline Handle<Object> CallIndexedDefiner(Handle<InterceptorInfo> interceptor,
-                                           uint32_t index,
-                                           const v8::PropertyDescriptor& desc);
+  inline Handle<Object> CallIndexedSetter(
+      DirectHandle<InterceptorInfo> interceptor, uint32_t index,
+      Handle<Object> value);
+  inline Handle<Object> CallIndexedDefiner(
+      DirectHandle<InterceptorInfo> interceptor, uint32_t index,
+      const v8::PropertyDescriptor& desc);
   inline Handle<Object> CallIndexedDeleter(Handle<InterceptorInfo> interceptor,
                                            uint32_t index);
   inline Handle<Object> CallIndexedDescriptor(

@@ -170,7 +170,7 @@ class V8_EXPORT_PRIVATE WasmEngine {
       base::Vector<const uint8_t> asm_js_offset_table_bytes,
       Handle<HeapNumber> uses_bitset, LanguageMode language_mode);
   Handle<WasmModuleObject> FinalizeTranslatedAsmJs(
-      Isolate* isolate, Handle<AsmWasmData> asm_wasm_data,
+      Isolate* isolate, DirectHandle<AsmWasmData> asm_wasm_data,
       Handle<Script> script);
 
   // Synchronously compiles the given bytes that represent an encoded Wasm
@@ -224,7 +224,7 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // Exports the sharable parts of the given module object so that they can be
   // transferred to a different Context/Isolate using the same engine.
   std::shared_ptr<NativeModule> ExportNativeModule(
-      Handle<WasmModuleObject> module_object);
+      DirectHandle<WasmModuleObject> module_object);
 
   // Imports the shared part of a module from a different Context/Isolate using
   // the the same engine, recreating a full module object in the given Isolate.

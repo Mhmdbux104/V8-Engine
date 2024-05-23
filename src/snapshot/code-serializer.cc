@@ -57,7 +57,7 @@ ScriptCompiler::CachedData* CodeSerializer::Serialize(
 
   base::ElapsedTimer timer;
   if (v8_flags.profile_deserialization) timer.Start();
-  Handle<Script> script(Script::cast(info->script()), isolate);
+  DirectHandle<Script> script(Script::cast(info->script()), isolate);
   if (v8_flags.trace_serializer) {
     PrintF("[Serializing from");
     ShortPrint(script->name());
@@ -251,7 +251,7 @@ namespace {
 // functions, otherwise we'll call the builtin IET for those functions (which
 // is not what a user of this flag wants).
 void CreateInterpreterDataForDeserializedCode(
-    Isolate* isolate, Handle<SharedFunctionInfo> result_sfi,
+    Isolate* isolate, DirectHandle<SharedFunctionInfo> result_sfi,
     bool log_code_creation) {
   DCHECK_IMPLIES(isolate->NeedsSourcePositions(), log_code_creation);
 
@@ -273,7 +273,7 @@ void CreateInterpreterDataForDeserializedCode(
     Handle<BytecodeArray> bytecode(sfi->GetBytecodeArray(isolate), isolate);
     Handle<Code> code =
         Builtins::CreateInterpreterEntryTrampolineForProfiling(isolate);
-    Handle<InterpreterData> interpreter_data =
+    DirectHandle<InterpreterData> interpreter_data =
         isolate->factory()->NewInterpreterData(bytecode, code);
 
     if (sfi->HasBaselineCode()) {
@@ -746,7 +746,7 @@ SerializedCodeSanityCheckResult SerializedCodeData::SanityCheckWithoutSource(
   return SerializedCodeSanityCheckResult::kSuccess;
 }
 
-uint32_t SerializedCodeData::SourceHash(Handle<String> source,
+uint32_t SerializedCodeData::SourceHash(DirectHandle<String> source,
                                         ScriptOriginOptions origin_options) {
   const uint32_t source_length = source->length();
 
