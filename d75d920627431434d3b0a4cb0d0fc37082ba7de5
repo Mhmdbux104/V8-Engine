@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d42a9ff_01059a63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T07:45:14Z",
+      "side": 1,
+      "message": "Until a few hours ago, ForInPrepare in Maglev was marked as CanLazyDeopt, and it had multiple return values. I thus made this CL support lazy-deopts with multiple return values.\n\nHowever, after chatting with Toon, it turned out that ForInPrepare cannot actually lazy deopt, and Toon landed a CL to change the properties to reflect this.\n\nStill, I left the multi-return lazy deopt thing in that CL (even though it has nothing to do with for-in loops anymore), and added a test to make sure that it works.",
+      "revId": "d75d920627431434d3b0a4cb0d0fc37082ba7de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6456a4d3_a2c11381",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T07:45:14Z",
+      "side": 1,
+      "message": "In Maglev (just a builtin call as well): https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d2287;drc\u003d9e59b9023328e4c85990b20ce6a204a4e90d86c3",
+      "revId": "d75d920627431434d3b0a4cb0d0fc37082ba7de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1597ecf9_31a63ca6",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T07:45:14Z",
+      "side": 1,
+      "message": "In Maglev (just a builtin call as well): https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d2311;drc\u003d9e59b9023328e4c85990b20ce6a204a4e90d86c3",
+      "revId": "d75d920627431434d3b0a4cb0d0fc37082ba7de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
