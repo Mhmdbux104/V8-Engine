@@ -385,6 +385,11 @@ void PrintInputLocation(std::ostream& os, ValueNode* node,
   os << location;
 }
 
+void PrintInputLocation(std::ostream& os, DeoptValueNode node,
+                        const compiler::InstructionOperand& location) {
+  PrintInputLocation(os, node.value(), location);
+}
+
 void PrintSingleDeoptFrame(
     std::ostream& os, MaglevGraphLabeller* graph_labeller,
     const DeoptFrame& frame, InputLocation*& current_input_location,
@@ -396,7 +401,7 @@ void PrintSingleDeoptFrame(
         int count = 0;
         frame.as_interpreted().frame_state()->ForEachValue(
             frame.as_interpreted().unit(),
-            [&](ValueNode* node, interpreter::Register reg) { count++; });
+            [&](DeoptValueNode node, interpreter::Register reg) { count++; });
         os << " (" << count << " live vars)";
         return;
       }
@@ -409,7 +414,7 @@ void PrintSingleDeoptFrame(
       current_input_location++;
       frame.as_interpreted().frame_state()->ForEachValue(
           frame.as_interpreted().unit(),
-          [&](ValueNode* node, interpreter::Register reg) {
+          [&](DeoptValueNode node, interpreter::Register reg) {
             os << ", " << reg.ToString() << ":";
             if (lazy_deopt_info_if_top_frame &&
                 lazy_deopt_info_if_top_frame->IsResultRegister(reg)) {
@@ -469,7 +474,7 @@ void PrintSingleDeoptFrame(
       if (!v8_flags.print_maglev_deopt_verbose) return;
       os << " : {";
       int arg_index = 0;
-      for (ValueNode* node : frame.as_builtin_continuation().parameters()) {
+      for (DeoptValueNode node : frame.as_builtin_continuation().parameters()) {
         os << "a" << arg_index << ":" << PrintNodeLabel(graph_labeller, node)
            << ":";
         PrintInputLocation(os, node, current_input_location->operand());
@@ -610,7 +615,7 @@ void PrintExceptionHandlerPoint(std::ostream& os,
   bool first = true;
   lazy_frame->as_interpreted().frame_state()->ForEachValue(
       lazy_frame->as_interpreted().unit(),
-      [&](ValueNode* node, interpreter::Register reg) {
+      [&](DeoptValueNode node, interpreter::Register reg) {
         if (!reg.is_parameter() && !liveness->RegisterIsLive(reg.index())) {
           // Skip, since not live at the handler offset.
           return;

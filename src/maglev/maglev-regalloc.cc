@@ -662,28 +662,28 @@ void StraightForwardRegisterAllocator::UpdateUse(
 void StraightForwardRegisterAllocator::AllocateEagerDeopt(
     const EagerDeoptInfo& deopt_info) {
   detail::DeepForEachInput(
-      &deopt_info, [&](ValueNode* node, InputLocation* input) {
+      &deopt_info, [&](DeoptValueNode node, InputLocation* input) {
         DCHECK(!node->Is<Identity>());
         // We might have dropped this node without spilling it. Spill it now.
         if (!node->has_register() && !node->is_loadable()) {
-          Spill(node);
+          Spill(node.value());
         }
         input->InjectLocation(node->allocation());
-        UpdateUse(node, input);
+        UpdateUse(node.value(), input);
       });
 }
 
 void StraightForwardRegisterAllocator::AllocateLazyDeopt(
     const LazyDeoptInfo& deopt_info) {
-  detail::DeepForEachInput(&deopt_info,
-                           [&](ValueNode* node, InputLocation* input) {
-                             DCHECK(!node->Is<Identity>());
-                             // Lazy deopts always need spilling, and should
-                             // always be loaded from their loadable slot.
-                             Spill(node);
-                             input->InjectLocation(node->loadable_slot());
-                             UpdateUse(node, input);
-                           });
+  detail::DeepForEachInput(
+      &deopt_info, [&](DeoptValueNode node, InputLocation* input) {
+        DCHECK(!node.value()->Is<Identity>());
+        // Lazy deopts always need spilling, and should
+        // always be loaded from their loadable slot.
+        Spill(node.value());
+        input->InjectLocation(node.value()->loadable_slot());
+        UpdateUse(node.value(), input);
+      });
 }
 
 #ifdef DEBUG
@@ -1596,7 +1596,8 @@ void StraightForwardRegisterAllocator::SaveRegisterSnapshot(NodeBase* node) {
     // make sure that all the eager deopt registers are included in the
     // snapshot.
     detail::DeepForEachInput(
-        node->eager_deopt_info(), [&](ValueNode* node, InputLocation* input) {
+        node->eager_deopt_info(),
+        [&](DeoptValueNode node, InputLocation* input) {
           if (!input->IsAnyRegister()) return;
           if (input->IsDoubleRegister()) {
             snapshot.live_double_registers.set(input->AssignedDoubleRegister());

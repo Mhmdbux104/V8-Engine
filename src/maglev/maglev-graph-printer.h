@@ -81,6 +81,9 @@ class PrintNodeLabel {
   PrintNodeLabel(MaglevGraphLabeller* graph_labeller, const NodeBase* node)
       : graph_labeller_(graph_labeller), node_(node) {}
 
+  PrintNodeLabel(MaglevGraphLabeller* graph_labeller, const DeoptValueNode node)
+      : graph_labeller_(graph_labeller), node_(node.value()) {}
+
   void Print(std::ostream& os) const;
 
  private:

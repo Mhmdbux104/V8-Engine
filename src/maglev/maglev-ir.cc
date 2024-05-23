@@ -281,22 +281,23 @@ void PrintImpl(std::ostream& os, MaglevGraphLabeller* graph_labeller,
   }
 }
 
-size_t GetInputLocationArraySizeFor(base::Vector<ValueNode*> array) {
+size_t GetInputLocationArraySizeFor(base::Vector<DeoptValueNode> array) {
   size_t size = 0;
-  for (ValueNode* value : array) {
-    size += value->GetInputLocationsArraySize();
+  for (DeoptValueNode node : array) {
+    size += node.GetInputLocationsArraySize();
   }
   return size;
 }
 
 size_t GetInputLocationArraySizeFor(const MaglevCompilationUnit& unit,
-                                    const CompactInterpreterFrameState* frame) {
+                                    const CompactDeoptFrameState* frame) {
   size_t size = 0;
-  frame->ForEachValue(unit, [&size](ValueNode* value, interpreter::Register) {
-    if (value != nullptr) {
-      size += value->GetInputLocationsArraySize();
-    }
-  });
+  frame->ForEachValue(unit,
+                      [&size](DeoptValueNode value, interpreter::Register) {
+                        if (value != nullptr) {
+                          size += value.GetInputLocationsArraySize();
+                        }
+                      });
   return size;
 }
 
@@ -354,6 +355,7 @@ bool CapturedValue::IsValidRuntimeValue() const {
     case Opcode::kArgumentsElements:
     case Opcode::kArgumentsLength:
     case Opcode::kRestLength:
+    case Opcode::kInlinedAllocation:
       return false;
     default:
       return true;
@@ -363,19 +365,21 @@ bool CapturedValue::IsValidRuntimeValue() const {
 size_t CapturedValue::InputLocationSizeNeeded() const {
   switch (type) {
     case kRuntimeValue:
-      return runtime_value->GetInputLocationsArraySize();
+      DCHECK(!runtime_value->Is<InlinedAllocation>());
+      return 1;
+    case kCapturedAllocation:
+      // We allocate the space needed for the captured object plus one location
+      // used if the InlinedAllocation escapes.
+      return captured_allocation->InputLocationSizeNeeded() + 1;
     default:
       return 0;
   }
 }
 
 std::optional<CapturedObject> CapturedValue::GetObjectFromAllocation() const {
-  if (type != kRuntimeValue) return {};
-  if (!runtime_value->Is<InlinedAllocation>()) return {};
-  const CapturedAllocation& allocation =
-      runtime_value->Cast<InlinedAllocation>()->captured_allocation();
-  if (allocation.type != CapturedAllocation::kObject) return {};
-  return allocation.object;
+  if (type != kCapturedAllocation) return {};
+  if (captured_allocation->type != CapturedAllocation::kObject) return {};
+  return captured_allocation->object;
 }
 
 void CapturedObject::set(unsigned int index, ValueNode* value) {
@@ -397,7 +401,8 @@ void CapturedObject::set(unsigned int index, ValueNode* value) {
       set(index, CapturedValue(value->Cast<Float64Constant>()->value()));
       break;
     case Opcode::kInlinedAllocation:
-      set(index, CapturedValue(value->Cast<InlinedAllocation>()));
+      set(index, CapturedValue(
+                     value->Cast<InlinedAllocation>()->captured_allocation()));
       break;
     case Opcode::kArgumentsElements:
       set(index, CapturedValue(value->Cast<ArgumentsElements>()));
@@ -593,7 +598,8 @@ CapturedObject CapturedObject::CreateRegExpLiteral(
 // static
 CapturedObject CapturedObject::CreateJSGeneratorObject(
     Zone* zone, compiler::MapRef map, int instance_size, ValueNode* context,
-    ValueNode* closure, ValueNode* receiver, CapturedObject register_file) {
+    ValueNode* closure, ValueNode* receiver,
+    CapturedAllocation* register_file) {
   int slot_count = instance_size / kTaggedSize;
   InstanceType instance_type = map.instance_type();
   DCHECK(instance_type == JS_GENERATOR_OBJECT_TYPE ||
@@ -664,11 +670,11 @@ CapturedFixedDoubleArray::CapturedFixedDoubleArray(
   }
 }
 
-size_t ValueNode::GetInputLocationsArraySize() const {
-  if (const InlinedAllocation* alloc = TryCast<InlinedAllocation>()) {
+size_t DeoptValueNode::GetInputLocationsArraySize() const {
+  if (kind() == kCapturedAllocation) {
     // We allocate the space needed for the captured object plus one location
     // used if the InlinedAllocation escapes.
-    return alloc->captured_allocation().InputLocationSizeNeeded() + 1;
+    return GetCapturedAllocation()->InputLocationSizeNeeded() + 1;
   }
   return 1;
 }
@@ -680,30 +686,28 @@ size_t DeoptFrame::GetInputLocationsArraySize() const {
     switch (frame->type()) {
       case DeoptFrame::FrameType::kInterpretedFrame:
         size +=
-            frame->as_interpreted().closure()->GetInputLocationsArraySize() +
+            frame->as_interpreted().closure().GetInputLocationsArraySize() +
             GetInputLocationArraySizeFor(frame->as_interpreted().unit(),
                                          frame->as_interpreted().frame_state());
         break;
       case DeoptFrame::FrameType::kInlinedArgumentsFrame:
         size += frame->as_inlined_arguments()
                     .closure()
-                    ->GetInputLocationsArraySize() +
+                    .GetInputLocationsArraySize() +
                 GetInputLocationArraySizeFor(
                     frame->as_inlined_arguments().arguments());
         break;
       case DeoptFrame::FrameType::kConstructInvokeStubFrame:
         size +=
-            frame->as_construct_stub()
-                .receiver()
-                ->GetInputLocationsArraySize() +
-            frame->as_construct_stub().context()->GetInputLocationsArraySize();
+            frame->as_construct_stub().receiver().GetInputLocationsArraySize() +
+            frame->as_construct_stub().context().GetInputLocationsArraySize();
         break;
       case DeoptFrame::FrameType::kBuiltinContinuationFrame:
         size += GetInputLocationArraySizeFor(
                     frame->as_builtin_continuation().parameters()) +
                 frame->as_builtin_continuation()
                     .context()
-                    ->GetInputLocationsArraySize();
+                    .GetInputLocationsArraySize();
         break;
     }
     frame = frame->parent();
@@ -6907,7 +6911,7 @@ void AllocationBlock::PrintParams(std::ostream& os,
 
 void InlinedAllocation::PrintParams(std::ostream& os,
                                     MaglevGraphLabeller* graph_labeller) const {
-  switch (captured_allocation_.type) {
+  switch (captured_allocation_->type) {
     case CapturedAllocation::kHeapNumber:
       os << "(HeapNumber)";
       break;
@@ -6915,7 +6919,7 @@ void InlinedAllocation::PrintParams(std::ostream& os,
       os << "(FixedDoubleArray)";
       break;
     case CapturedAllocation::kObject:
-      os << "(" << *captured_allocation_.object.GetMap().object() << ")";
+      os << "(" << *captured_allocation_->object.GetMap().object() << ")";
   }
 }
 
