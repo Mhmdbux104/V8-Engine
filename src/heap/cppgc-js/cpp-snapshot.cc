@@ -41,7 +41,6 @@ class EmbedderNode : public v8::EmbedderGraph::Node {
   EmbedderNode(const HeapObjectHeader* header_address,
                cppgc::internal::HeapObjectName name, size_t size)
       : header_address_(header_address), name_(name), size_(size) {
-    USE(size_);
   }
   ~EmbedderNode() override = default;
 
@@ -78,6 +77,8 @@ class EmbedderNode : public v8::EmbedderGraph::Node {
   }
 
   const void* GetAddress() override { return header_address_; }
+
+  void AddSize(size_t additional_size) { size_ += additional_size; }
 
  private:
   const void* header_address_;
@@ -307,6 +308,15 @@ class State final : public StateBase {
     }
   }
 
+  bool CanBeOwned() {
+    return !IsVisibleNotDependent() || header()->GetName().name_was_hidden;
+  }
+  State* owner() { return CanBeOwned() ? owner_ : this; }
+  void set_owner(State* owner) {
+    CHECK(CanBeOwned());
+    owner_ = owner;
+  }
+
  private:
   bool is_weak_container_ = false;
   bool was_visited_from_stack_ = false;
@@ -318,6 +328,11 @@ class State final : public StateBase {
   // Values that are eagerly traced and held alive through ephemerons by this
   // particular key.
   std::unordered_map<const void*, cppgc::TraceCallback> eager_ephemeron_edges_;
+  // An unnamed node X is "owned" by a named node Y if, along all paths from any
+  // graph root to X, the last named node is Y. In that case, we can report the
+  // size of Y to include the size of X, which better represents the memory
+  // usage which we would otherwise ignore.
+  State* owner_ = nullptr;
 };
 
 // Root states are similar to regular states with the difference that they are
@@ -334,21 +349,21 @@ class RootState final : public StateBase {
 // different state objects.
 class StateStorage final {
  public:
-  bool StateExists(const void* key) const {
-    return states_.find(key) != states_.end();
+  bool StateExists(const HeapObjectHeader& key) const {
+    return states_.find(&key) != states_.end();
   }
 
-  StateBase& GetExistingState(const void* key) const {
+  bool RootStateExists(const EmbedderRootNode* key) const {
+    return roots_.find(key) != roots_.end();
+  }
+
+  State& GetExistingState(const HeapObjectHeader& key) const {
     CHECK(StateExists(key));
-    return *states_.at(key).get();
-  }
-
-  State& GetExistingState(const HeapObjectHeader& header) const {
-    return static_cast<State&>(GetExistingState(&header));
+    return *states_.at(&key).get();
   }
 
   State& GetOrCreateState(const HeapObjectHeader& header) {
-    if (!StateExists(&header)) {
+    if (!StateExists(header)) {
       auto it = states_.insert(std::make_pair(
           &header, std::make_unique<State>(header, ++state_count_)));
       DCHECK(it.second);
@@ -358,12 +373,12 @@ class StateStorage final {
   }
 
   RootState& CreateRootState(EmbedderRootNode* root_node) {
-    CHECK(!StateExists(root_node));
-    auto it = states_.insert(std::make_pair(
+    CHECK(!RootStateExists(root_node));
+    auto it = roots_.insert(std::make_pair(
         root_node, std::make_unique<RootState>(root_node, ++state_count_)));
     DCHECK(it.second);
     USE(it);
-    return static_cast<RootState&>(*it.first->second);
+    return *it.first->second;
   }
 
   template <typename Callback>
@@ -375,8 +390,18 @@ class StateStorage final {
     }
   }
 
+  template <typename Callback>
+  void ForAllStates(Callback callback) {
+    for (auto& state : states_) {
+      callback(state.second.get());
+    }
+  }
+
  private:
-  std::unordered_map<const void*, std::unique_ptr<StateBase>> states_;
+  std::unordered_map<const HeapObjectHeader*, std::unique_ptr<State>> states_;
+  std::unordered_map<const EmbedderRootNode*, std::unique_ptr<RootState>>
+      roots_;
+  // Count includes both states_ and roots_.
   size_t state_count_ = 0;
 };
 
@@ -447,6 +472,14 @@ void* ExtractEmbedderDataBackref(Isolate* isolate, CppHeap& cpp_heap,
 // For practical reasons, the recursion is transformed into an iteration. We do
 // do not use plain Tarjan's algorithm to avoid another pass over all nodes to
 // create SCCs.
+//
+// A second challenge is to avoid dramatic undercounting of memory usage,
+// despite reporting all unnamed objects as occupying zero size. To that end, we
+// attempt to find "owners" for unnamed objects. An unnamed object X is "owned"
+// by a named object Y if, along all paths from any graph root to X, the last
+// named object is Y. Ownership is computed after completion of the visibility
+// algorithm described above, and then a final pass over each node updates the
+// sizes of named nodes to include the sizes of any unnamed objects they own.
 class CppGraphBuilderImpl final {
  public:
   CppGraphBuilderImpl(CppHeap& cpp_heap, v8::EmbedderGraph& graph)
@@ -478,6 +511,28 @@ class CppGraphBuilderImpl final {
     return static_cast<EmbedderNode*>(graph_.AddNode(
         std::unique_ptr<v8::EmbedderGraph::Node>{new EmbedderNode(
             &header, header.GetName(), header.AllocatedSize())}));
+  }
+
+  void UpdateOwnership(State& parent, const HeapObjectHeader& header) {
+    State* parent_owner = parent.owner();
+    CHECK_NOT_NULL(parent_owner);
+    State& child = states_.GetExistingState(header);
+    State* child_owner = child.owner();
+    if (child_owner == &child || child_owner == parent_owner) {
+      // There is no change necessary if the child is already marked as:
+      // * owned by itself (which includes named nodes), or
+      // * owned by the owner of the parent node.
+      return;
+    }
+    // If the child object was not yet owned, then inherit the parent's owner.
+    // Otherwise, mark the child as owning itself, because no suitable owner
+    // could be found.
+    child.set_owner(child_owner == nullptr ? parent_owner : &child);
+    // Since the child's ownership has been updated, it must be visited. Each
+    // unnamed node can be pushed onto the workstack up to twice: once after
+    // changing from no owner to one owner, and another time after changing from
+    // one owner to owning itself.
+    ownership_workstack_.push(&child);
   }
 
   void AddEdge(State& parent, const HeapObjectHeader& header,
@@ -586,7 +641,8 @@ class CppGraphBuilderImpl final {
   CppHeap& cpp_heap_;
   v8::EmbedderGraph& graph_;
   StateStorage states_;
-  std::vector<std::unique_ptr<WorkstackItemBase>> workstack_;
+  std::vector<std::unique_ptr<WorkstackItemBase>> visibility_workstack_;
+  std::stack<State*> ownership_workstack_;
 };
 
 // Iterating live objects to mark them as visible if needed.
@@ -747,30 +803,51 @@ class GraphBuildingRootVisitor final : public cppgc::internal::RootVisitorBase {
   const ParentScope& parent_scope_;
 };
 
-class GraphBuildingVisitor final : public JSVisitor {
+template <typename Derived>
+class StrongEdgesVisitor : public JSVisitor {
  public:
-  GraphBuildingVisitor(CppGraphBuilderImpl& graph_builder,
-                       const ParentScope& parent_scope)
+  StrongEdgesVisitor(CppGraphBuilderImpl& graph_builder,
+                     const ParentScope& parent_scope)
       : JSVisitor(cppgc::internal::VisitorFactory::CreateKey()),
         graph_builder_(graph_builder),
         parent_scope_(parent_scope) {}
 
   // C++ handling.
   void Visit(const void*, cppgc::TraceDescriptor desc) final {
-    graph_builder_.AddEdge(
-        parent_scope_.ParentAsRegularState(),
-        HeapObjectHeader::FromObject(desc.base_object_payload), edge_name_);
+    static_cast<Derived*>(this)->Visit(
+        HeapObjectHeader::FromObject(desc.base_object_payload));
   }
   void VisitWeakContainer(const void* object,
                           cppgc::TraceDescriptor strong_desc,
                           cppgc::TraceDescriptor weak_desc, cppgc::WeakCallback,
                           const void*) final {
-    // Add an edge from the object holding the weak container to the weak
+    // Visit the edge from the object holding the weak container to the weak
     // container itself.
-    graph_builder_.AddEdge(
-        parent_scope_.ParentAsRegularState(),
-        HeapObjectHeader::FromObject(strong_desc.base_object_payload),
-        edge_name_);
+    Visit(object, strong_desc);
+  }
+
+  void set_edge_name(std::string edge_name) {
+    edge_name_ = std::move(edge_name);
+  }
+
+ protected:
+  using JSVisitor::Visit;
+
+  CppGraphBuilderImpl& graph_builder_;
+  const ParentScope& parent_scope_;
+  std::string edge_name_;
+};
+
+class GraphBuildingVisitor final
+    : public StrongEdgesVisitor<GraphBuildingVisitor> {
+ public:
+  GraphBuildingVisitor(CppGraphBuilderImpl& graph_builder,
+                       const ParentScope& parent_scope)
+      : StrongEdgesVisitor<GraphBuildingVisitor>(graph_builder, parent_scope) {}
+
+  void Visit(const HeapObjectHeader& header) {
+    graph_builder_.AddEdge(parent_scope_.ParentAsRegularState(), header,
+                           edge_name_);
   }
 
   // JS handling.
@@ -779,14 +856,22 @@ class GraphBuildingVisitor final : public JSVisitor {
                            edge_name_);
   }
 
-  void set_edge_name(std::string edge_name) {
-    edge_name_ = std::move(edge_name);
+  using StrongEdgesVisitor<GraphBuildingVisitor>::Visit;
+};
+
+// A visitor that updates State::owner_ for unnamed nodes.
+class OwnershipVisitor final : public StrongEdgesVisitor<OwnershipVisitor> {
+ public:
+  OwnershipVisitor(CppGraphBuilderImpl& graph_builder,
+                   const ParentScope& parent_scope)
+      : StrongEdgesVisitor<OwnershipVisitor>(graph_builder, parent_scope) {}
+
+  void Visit(const HeapObjectHeader& header) {
+    graph_builder_.UpdateOwnership(parent_scope_.ParentAsRegularState(),
+                                   header);
   }
 
- private:
-  CppGraphBuilderImpl& graph_builder_;
-  const ParentScope& parent_scope_;
-  std::string edge_name_;
+  using StrongEdgesVisitor<OwnershipVisitor>::Visit;
 };
 
 // Base class for transforming recursion into iteration. Items are processed
@@ -805,9 +890,10 @@ class CppGraphBuilderImpl::WorkstackItemBase {
 };
 
 void CppGraphBuilderImpl::ProcessPendingObjects() {
-  while (!workstack_.empty()) {
-    std::unique_ptr<WorkstackItemBase> item = std::move(workstack_.back());
-    workstack_.pop_back();
+  while (!visibility_workstack_.empty()) {
+    std::unique_ptr<WorkstackItemBase> item =
+        std::move(visibility_workstack_.back());
+    visibility_workstack_.pop_back();
     item->Process(*this);
   }
 }
@@ -835,8 +921,9 @@ class CppGraphBuilderImpl::VisitationItem final : public WorkstackItemBase {
     if (parent_) {
       // Re-add the same object for post-order processing. This must happen
       // lazily, as the parent's visibility depends on its children.
-      graph_builder.workstack_.push_back(std::unique_ptr<WorkstackItemBase>{
-          new VisitationDoneItem(parent_, current_)});
+      graph_builder.visibility_workstack_.push_back(
+          std::unique_ptr<WorkstackItemBase>{
+              new VisitationDoneItem(parent_, current_)});
     }
     ParentScope parent_scope(current_);
     VisiblityVisitor object_visitor(graph_builder, parent_scope);
@@ -866,7 +953,7 @@ void CppGraphBuilderImpl::VisitForVisibility(State* parent,
   current.MarkVisited();
   if (header.GetName().name_was_hidden) {
     current.MarkPending();
-    workstack_.push_back(std::unique_ptr<WorkstackItemBase>{
+    visibility_workstack_.push_back(std::unique_ptr<WorkstackItemBase>{
         new VisitationItem(parent, current)});
   } else {
     // No need to mark/unmark pending as the node is immediately processed.
@@ -942,9 +1029,17 @@ void CppGraphBuilderImpl::VisitRootForGraphBuilding(
     RootState& root, const HeapObjectHeader& header,
     const cppgc::SourceLocation& loc) {
   State& current = states_.GetExistingState(header);
-  if (!current.IsVisibleNotDependent()) return;
-
-  AddRootEdge(root, current, loc.ToString());
+  if (current.IsVisibleNotDependent()) {
+    AddRootEdge(root, current, loc.ToString());
+  }
+  if (current.CanBeOwned()) {
+    // Unnamed root nodes should be treated as possible owners of other unnamed
+    // nodes. This prevents us from incorrectly folding the size for an unnamed
+    // node into a named node when that unnamed node is also reachable from the
+    // root via only unnamed nodes.
+    current.set_owner(&current);
+    ownership_workstack_.push(&current);
+  }
 }
 
 namespace {
@@ -992,6 +1087,29 @@ class GraphBuildingStackVisitor
   GraphBuildingRootVisitor& root_visitor_;
 };
 
+template <typename TVisitor>
+void VisitStrongEdges(CppGraphBuilderImpl* builder, State& state) {
+  // Emit no edges for the contents of the weak containers. For both, fully
+  // weak and ephemeron containers, the contents should be retained from
+  // somewhere else.
+  if (state.IsWeakContainer()) return;
+
+  ParentScope parent_scope(state);
+  TVisitor object_visitor(*builder, parent_scope);
+  if (!state.header()->IsInConstruction()) {
+    // TODO(mlippautz): Handle in-construction objects.
+    state.header()->Trace(&object_visitor);
+  }
+  object_visitor.set_edge_name("part of key -> value pair in ephemeron table");
+  state.ForAllEphemeronEdges([&object_visitor](const HeapObjectHeader& value) {
+    object_visitor.Visit(value);
+  });
+  state.ForAllEagerEphemeronEdges(
+      [&object_visitor](const void* value, cppgc::TraceCallback callback) {
+        callback(&object_visitor, value);
+      });
+}
+
 }  // namespace
 
 void CppGraphBuilderImpl::Run() {
@@ -999,34 +1117,12 @@ void CppGraphBuilderImpl::Run() {
   // pages have been returned to spaces yet.
   cpp_heap_.sweeper().FinishIfRunning();
   // First pass: Figure out which objects should be included in the graph -- see
-  // class-level comment on CppGraphBuilder.
+  // class-level comment on CppGraphBuilderImpl.
   LiveObjectsForVisibilityIterator visitor(*this);
   visitor.Traverse(cpp_heap_.raw_heap());
   // Second pass: Add graph nodes for objects that must be shown.
-  states_.ForAllVisibleStates([this](StateBase* state_base) {
-    // No roots have been created so far, so all StateBase objects are State.
-    State& state = *static_cast<State*>(state_base);
-
-    // Emit no edges for the contents of the weak containers. For both, fully
-    // weak and ephemeron containers, the contents should be retained from
-    // somewhere else.
-    if (state.IsWeakContainer()) return;
-
-    ParentScope parent_scope(state);
-    GraphBuildingVisitor object_visitor(*this, parent_scope);
-    if (!state.header()->IsInConstruction()) {
-      // TODO(mlippautz): Handle in-construction objects.
-      state.header()->Trace(&object_visitor);
-    }
-    state.ForAllEphemeronEdges([this, &state](const HeapObjectHeader& value) {
-      AddEdge(state, value, "part of key -> value pair in ephemeron table");
-    });
-    object_visitor.set_edge_name(
-        "part of key -> value pair in ephemeron table");
-    state.ForAllEagerEphemeronEdges(
-        [&object_visitor](const void* value, cppgc::TraceCallback callback) {
-          callback(&object_visitor, value);
-        });
+  states_.ForAllVisibleStates([this](State* state) {
+    VisitStrongEdges<GraphBuildingVisitor>(this, *state);
   });
   // Add roots.
   {
@@ -1054,6 +1150,27 @@ void CppGraphBuilderImpl::Run() {
                                             root_object_visitor);
     cpp_heap_.stack()->IteratePointersUntilMarker(&stack_visitor);
   }
+
+  // Third pass: Update ownership information for unnamed objects.
+  states_.ForAllVisibleStates([this](State* visible_state) {
+    if (!visible_state->CanBeOwned()) {
+      ownership_workstack_.push(visible_state);
+    }
+    while (!ownership_workstack_.empty()) {
+      State& state = *ownership_workstack_.top();
+      ownership_workstack_.pop();
+      VisitStrongEdges<OwnershipVisitor>(this, state);
+    }
+  });
+
+  // Fourth pass: update sizes of graph nodes to include the sizes of any
+  // unnamed objects they own.
+  states_.ForAllStates([](State* state) {
+    State* owner = state->owner();
+    if (owner != nullptr && owner != state && owner->IsVisibleNotDependent()) {
+      owner->get_node()->AddSize(state->header()->AllocatedSize());
+    }
+  });
 }
 
 // static
