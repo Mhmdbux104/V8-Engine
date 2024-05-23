@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddca78a2_020e16c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-23T16:23:07Z",
+      "side": 1,
+      "message": "Yeah, reusing the x64 version as you tried in patch set 1 isn\u0027t the right fix for RISC-V. The DCHECK alone isn\u0027t enough though: I have written a regression test that actually failed on RISC-V, see https://chromium-review.googlesource.com/c/v8/v8/+/5563329. That CL subsumes this, so you can abandon this.",
+      "revId": "3cbd70bdbfa44526f9c1d00a79e10a459e28d70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
