@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21afe129_e18533af",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T15:46:24Z",
+      "side": 1,
+      "message": "Some of these architecture actually already support the Turboshaft ISEL I think.\n\nMaybe you shouldn\u0027t put any #ifdef around this, and let the porters add the #ifdef with their architecture if they need it?",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 73
+      },
+      "revId": "6181f5b24a451fb4f6e27fe2da5ceb2ff7279b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ed7f32e_99a7d374",
+        "filename": "test/mjsunit/compiler/dataview-constant.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-23T15:46:24Z",
+      "side": 1,
+      "message": "What\u0027s wrong with this test?",
+      "revId": "6181f5b24a451fb4f6e27fe2da5ceb2ff7279b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
