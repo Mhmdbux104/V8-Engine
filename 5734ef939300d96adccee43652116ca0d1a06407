@@ -39,6 +39,30 @@
       },
       "revId": "5734ef939300d96adccee43652116ca0d1a06407",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c40adc_8523bbe7",
+        "filename": "src/heap/mark-compact-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-23T11:25:52Z",
+      "side": 1,
+      "message": "I think they are obsolete by now here as we do\u0027t use the `host` or the `root`. We can get rid of this in a follow up. \n\nI wonder if it may be useful for debugging purposes to keep them around though as we sometimes want to do something with the host/root (e.g. print) for diagnosing purposes.",
+      "parentUuid": "3bb72b58_88c20956",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "5734ef939300d96adccee43652116ca0d1a06407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
