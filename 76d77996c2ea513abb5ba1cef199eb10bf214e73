@@ -16,6 +16,24 @@
       "message": "There is already precedent below for using atomics here, so I don\u0027t think it\u0027s much of an issue. There also aren\u0027t any concurrent writes, it\u0027s only the decoder that updates this and the background compilation threads will only read this. If this number is \"wrong\" as we didn\u0027t decode the full module yet, the optimizing compiler might decide to use a smaller inlining budget than otherwise.\n\nI don\u0027t think that\u0027s an issue given that tierup is unlikely to be triggered with lots of feedback while streaming compilation is still ongoing.",
       "revId": "76d77996c2ea513abb5ba1cef199eb10bf214e73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51ec587_25b465e1",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-23T10:37:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "62ccf9da_6e7c7cae",
+      "revId": "76d77996c2ea513abb5ba1cef199eb10bf214e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
