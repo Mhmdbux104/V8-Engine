@@ -16,6 +16,69 @@
       "message": "Camillo ptal and let me know what you think. Thanks.",
       "revId": "60a79378759c3226050b336f94b0bc6df9ed7430",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7442222_83ebef21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-05-23T07:42:11Z",
+      "side": 1,
+      "message": "LGTM (minus compilation errors). Actually looking pretty neat!",
+      "revId": "60a79378759c3226050b336f94b0bc6df9ed7430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9cdbe61_a48490c3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-05-23T07:42:11Z",
+      "side": 1,
+      "message": "Side-Q: Would definining a helper flag `_fuzzing_and_concurrent_recompilation` simplify this a bit? Since there are all the same base implication.",
+      "range": {
+        "startLine": 1185,
+        "startChar": 43,
+        "endLine": 1186,
+        "endChar": 74
+      },
+      "revId": "60a79378759c3226050b336f94b0bc6df9ed7430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "246eadc0_d6daf75b",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3199,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-05-23T07:42:11Z",
+      "side": 1,
+      "message": "LGTM, I now wonder why I didn\u0027t do it this way in the past... :P I have some vague memory of some too strict binary size requirement (though I can\u0027t possibly imagine this being so bad).",
+      "range": {
+        "startLine": 3190,
+        "startChar": 0,
+        "endLine": 3199,
+        "endChar": 31
+      },
+      "revId": "60a79378759c3226050b336f94b0bc6df9ed7430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
