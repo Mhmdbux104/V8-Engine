@@ -1,6 +1,88 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e801933_2d4f32c4",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-23T11:56:17Z",
+      "side": 1,
+      "message": "nit: python",
+      "range": {
+        "startLine": 144,
+        "startChar": 42,
+        "endLine": 144,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1235a35f_4eb4fee9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "PRESUBMIT.py",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "  \"\"\"Checks that all .pyl files are valid python literals.\"\"\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bb012860a169b1ce58b07e0bbb39026b6df54533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26cf9bc8_b2bb2271",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-05-23T11:56:17Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "42bbbccd_778a62d4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "PRESUBMIT.py",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 153,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "bb012860a169b1ce58b07e0bbb39026b6df54533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d3644bd4_2e2ec57e",
