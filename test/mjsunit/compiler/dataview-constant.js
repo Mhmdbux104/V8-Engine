@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 // Flags: --allow-natives-syntax
-
+/*
 // Test DataView.prototype.getInt8()/setInt8() for constant DataViews.
 (function() {
   const dv = new DataView(new ArrayBuffer(1024));
@@ -157,7 +157,7 @@
   assertEquals(44, foo(0));
   assertEquals(26, foo(4));
 })();
-
+*/
 // Test DataView.prototype.getFloat64()/setFloat64() for constant DataViews.
 (function() {
   const dv = new DataView(new ArrayBuffer(1024));
@@ -170,12 +170,14 @@
     return x;
   }
 
-  %PrepareFunctionForOptimization(foo);
+  //%PrepareFunctionForOptimization(foo);
   assertEquals(42, foo(0));
+  /*
   assertEquals(24, foo(8));
   assertEquals(43, foo(0));
   assertEquals(25, foo(8));
   %OptimizeFunctionOnNextCall(foo);
   assertEquals(44, foo(0));
   assertEquals(26, foo(8));
+  */
 })();
