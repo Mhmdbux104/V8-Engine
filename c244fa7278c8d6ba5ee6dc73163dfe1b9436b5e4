@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3d5c72_8f4b1300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-05-23T06:59:53Z",
+      "side": 1,
+      "message": "ishell, ptal\n\nI tried to keep this CL minimal; first I tried to propagate TaggedIndex usage everywhere and it was a mess. Now trying to do this gradually.",
+      "revId": "c244fa7278c8d6ba5ee6dc73163dfe1b9436b5e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
