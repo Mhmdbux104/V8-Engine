@@ -1053,6 +1053,12 @@ void Sweeper::RawSweep(PageMetadata* p,
     paged_space->ReduceActiveSystemPages(p,
                                          *active_system_pages_after_sweeping);
   }
+
+  if (p->Chunk()->IsFlagSet(
+          MemoryChunk::PROHIBIT_YOUNG_GENERATION_ALLOCATION)) {
+    p->Chunk()->ClearFlagNonExecutable(
+        MemoryChunk::PROHIBIT_YOUNG_GENERATION_ALLOCATION);
+  }
 }
 
 bool Sweeper::IsIteratingPromotedPages() const {

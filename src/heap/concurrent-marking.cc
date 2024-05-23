@@ -311,13 +311,13 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
           done = true;
           break;
         }
+        Address addr = object.address();
+
         DCHECK(!InReadOnlySpace(object));
         DCHECK_EQ(GetIsolateFromWritableObject(object), isolate);
-        objects_processed++;
-
+#ifdef DEBUG
         Address new_space_top = kNullAddress;
         Address new_space_limit = kNullAddress;
-        Address new_large_object = kNullAddress;
 
         if (new_space_allocator) {
           // The order of the two loads is important.
@@ -325,20 +325,21 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
           new_space_limit = new_space_allocator->original_limit_relaxed();
         }
 
+        DCHECK(!(new_space_top <= addr && addr < new_space_limit));
+#endif
+
+        Address new_large_object = kNullAddress;
         if (heap_->new_lo_space()) {
           new_large_object = heap_->new_lo_space()->pending_object();
         }
 
-        Address addr = object.address();
-
-        if ((new_space_top <= addr && addr < new_space_limit) ||
-            addr == new_large_object) {
+        if (V8_UNLIKELY(addr == new_large_object)) {
           local_marking_worklists.PushOnHold(object);
         } else {
           Tagged<Map> map = object->map(cage_base, kAcquireLoad);
           // The marking worklist should never contain filler objects.
           CHECK(!IsFreeSpaceOrFillerMap(map));
-          if (is_per_context_mode) {
+          if (V8_UNLIKELY(is_per_context_mode)) {
             Address context;
             if (native_context_inferrer.Infer(cage_base, map, object,
                                               &context)) {
@@ -356,8 +357,11 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
           }
           current_marked_bytes += visited_size;
         }
+        objects_processed++;
       }
-      if (objects_processed > 0) another_ephemeron_iteration = true;
+      if (objects_processed > 0) {
+        another_ephemeron_iteration = true;
+      }
       marked_bytes += current_marked_bytes;
       base::AsAtomicWord::Relaxed_Store<size_t>(&task_state->marked_bytes,
                                                 marked_bytes);
