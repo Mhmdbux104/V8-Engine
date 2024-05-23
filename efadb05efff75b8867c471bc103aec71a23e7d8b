@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "efadb05efff75b8867c471bc103aec71a23e7d8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6688b8_77f4cd09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2024-05-23T14:09:43Z",
+      "side": 1,
+      "message": "LGTM, thank you! Will follow up on the issue regarding the failing tests.",
+      "revId": "efadb05efff75b8867c471bc103aec71a23e7d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
