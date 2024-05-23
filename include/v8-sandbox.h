@@ -17,8 +17,15 @@ namespace v8 {
  * with JS API wrapper objects that rely on `v8::Object::Wrap()` and
  * `v8::Object::Unwrap()`.
  */
-enum class CppHeapPointerTag : uint64_t {
-  kDefaultTag = internal::ExternalPointerTag::kExternalObjectValueTag,
+enum class CppHeapPointerTag : uint16_t {
+  kNullTag = 0,
+
+  kDefaultTag = 42 << internal::kCppHeapPointerTagShift,
+
+  kAnyTag = 0xf000,
+  kZappedEntryTag = 0xfff0,
+  kEvacuationEntryTag = 0xfff8,
+  kFreeEntryTag = 0xffff,
 };
 
 namespace internal {
@@ -50,7 +57,13 @@ V8_INLINE static T* ReadCppHeapPointerField(v8::Isolate* isolate,
   const std::atomic<Address>* ptr =
       reinterpret_cast<const std::atomic<Address>*>(&table[index]);
   Address entry = std::atomic_load_explicit(ptr, std::memory_order_relaxed);
-  return reinterpret_cast<T*>(entry & ~static_cast<uint64_t>(tag));
+  uint16_t actual_tag = static_cast<uint16_t>(entry);
+  Address pointer = entry;
+  uint16_t expected_tag = static_cast<uint16_t>(tag);
+  if ((V8_LIKELY(actual_tag - expected_tag <= 1))) {
+    pointer = entry >> kCppHeapPointerPayloadShift;
+  }
+  return reinterpret_cast<T*>(pointer);
 #else   // !V8_COMPRESS_POINTERS
   return reinterpret_cast<T*>(
       Internals::ReadRawField<Address>(heap_object_ptr, offset));
