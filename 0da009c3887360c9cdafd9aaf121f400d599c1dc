@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "764dff4f_7ba4e5c3",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-23T11:07:47Z",
+      "side": 1,
+      "message": "This is not following regular GC behavior: We only record slots for existing objects.\n\nWhat needs to be done to be in sync with the rest of the GC is add slot recording to the write barrier (we already have a WB).\n\nThe question that is still open to me is whether we only have ABs as problematic cases here (which have nice C++ barriers for their extensions) or whether there\u0027s other stuff broken in generated code as well.",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 182,
+        "endChar": 15
+      },
+      "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
