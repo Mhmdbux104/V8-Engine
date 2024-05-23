@@ -11,6 +11,7 @@
 #include <cmath>
 
 #include "src/ast/ast-value-factory.h"
+#include "src/base/logging.h"
 #include "src/base/strings.h"
 #include "src/numbers/conversions-inl.h"
 #include "src/objects/bigint.h"
@@ -194,6 +195,22 @@ Token::Value Scanner::PeekAhead() {
   next_next_ = next_;
   next_ = temp;
   return next_next().token;
+}
+
+Token::Value Scanner::PeekAheadAhead() {
+  if (next_next_next().token != Token::kUninitialized) {
+    return next_next_next().token;
+  }
+  DCHECK(next_next().token != Token::kUninitialized);
+  TokenDesc* temp = next_;
+  TokenDesc* temp_next = next_next_;
+  next_ = next_next_next_;
+  next().after_line_terminator = false;
+  Scan();
+  next_next_next_ = next_;
+  next_next_ = temp_next;
+  next_ = temp;
+  return next_next_next().token;
 }
 
 Token::Value Scanner::SkipSingleHTMLComment() {
