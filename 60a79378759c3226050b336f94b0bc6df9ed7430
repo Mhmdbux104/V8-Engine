@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fc2604f1_adaa708a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-23T08:43:40Z",
+      "side": 1,
+      "message": "I like that idea, and I think it\u0027s doable with neg-neg implications.\nI\u0027ll give that a try after I\u0027m done with the flag contradiction the bots found.\nThanks!",
+      "parentUuid": "a9cdbe61_a48490c3",
+      "range": {
+        "startLine": 1185,
+        "startChar": 43,
+        "endLine": 1186,
+        "endChar": 74
+      },
+      "revId": "60a79378759c3226050b336f94b0bc6df9ed7430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "246eadc0_d6daf75b",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 1
