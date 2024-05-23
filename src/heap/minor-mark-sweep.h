@@ -9,6 +9,7 @@
 #include <memory>
 #include <vector>
 
+#include "src/base/macros.h"
 #include "src/common/globals.h"
 #include "src/heap/heap.h"
 #include "src/heap/index-generator.h"
@@ -179,6 +180,10 @@ class MinorMarkSweepCollector final {
 
   bool UseBackgroundThreadsInCycle() const {
     return use_background_threads_in_cycle_.value();
+  }
+
+  V8_EXPORT_PRIVATE void DrainMarkingWorklistForTesting() {
+    DrainMarkingWorklist();
   }
 
  private:
