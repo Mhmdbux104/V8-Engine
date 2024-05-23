@@ -170,15 +170,17 @@ void YoungGenerationMarkingVisitor<marking_mode>::VisitExternalPointer(
   if (!slot.HasExternalPointerHandle()) return;
 
   ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
-  ExternalPointerTable& table = isolate_->external_pointer_table();
-  auto* space = isolate_->heap()->young_external_pointer_space();
   if (handle != kNullExternalPointerHandle) {
+    ExternalPointerTable& table = isolate_->external_pointer_table();
+    auto* space = isolate_->heap()->young_external_pointer_space();
     table.Mark(space, handle, slot.address());
-
-    auto slot_chunk = MutablePageMetadata::FromHeapObject(host);
-    RememberedSet<SURVIVOR_TO_EXTERNAL_POINTER>::template Insert<
-        AccessMode::ATOMIC>(slot_chunk, slot_chunk->Offset(slot.address()));
   }
+
+  // Add to the remset regardless, as the slot could be set to a non-null value
+  // before the marking pause.
+  auto slot_chunk = MutablePageMetadata::FromHeapObject(host);
+  RememberedSet<SURVIVOR_TO_EXTERNAL_POINTER>::template Insert<
+      AccessMode::ATOMIC>(slot_chunk, slot_chunk->Offset(slot.address()));
 }
 #endif  // V8_COMPRESS_POINTERS
 
