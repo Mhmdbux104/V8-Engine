@@ -19,6 +19,7 @@
 #include "src/heap/marking-state-inl.h"
 #include "src/heap/marking-state.h"
 #include "src/heap/memory-allocator.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/page-inl.h"
 #include "src/heap/paged-spaces.h"
 #include "src/heap/safepoint.h"
@@ -796,7 +797,6 @@ base::Optional<std::pair<Address, Address>> SemiSpaceNewSpace::Allocate(
   Address high = to_space_.page_high();
   int filler_size = Heap::GetFillToAlign(top, alignment);
   int aligned_size_in_bytes = size_in_bytes + filler_size;
-
   if (top + aligned_size_in_bytes <= high) {
     IncrementAllocationTop(high);
     return std::pair(top, high);
@@ -847,6 +847,25 @@ void SemiSpaceNewSpace::Free(Address start, Address end) {
 AllocatorPolicy* SemiSpaceNewSpace::CreateAllocatorPolicy(
     MainAllocator* allocator) {
   return new SemiSpaceNewSpaceAllocatorPolicy(this, allocator);
+}
+
+void SemiSpaceNewSpace::AvoidYoungGenerationAllocationOnExistingPages() {
+  // All current to space semi space pages are set to prohibit allocation on
+  // young generation. The flag does not survive flipping a semi space and as
+  // such is automatically cleared on Scavenge.
+  heap()->main_thread_local_heap()->FreeLinearAllocationAreas();
+
+  for (PageMetadata* page : *heap_->new_space()) {
+    auto* chunk = page->Chunk();
+    chunk->SetFlagNonExecutable(
+        MemoryChunk::PROHIBIT_YOUNG_GENERATION_ALLOCATION);
+  }
+
+  const Address top = allocation_top();
+  const Address page_high = to_space_.page_high();
+  const int remaining_in_page = static_cast<int>(page_high - top);
+  heap()->CreateFillerObjectAt(top, remaining_in_page);
+  SetAllocationTop(page_high);
 }
 
 // -----------------------------------------------------------------------------
@@ -1001,6 +1020,16 @@ PagedNewSpace::~PagedNewSpace() {
 AllocatorPolicy* PagedNewSpace::CreateAllocatorPolicy(
     MainAllocator* allocator) {
   return new PagedNewSpaceAllocatorPolicy(this, allocator);
+}
+
+void PagedNewSpace::AvoidYoungGenerationAllocationOnExistingPages() {
+  heap()->main_thread_local_heap()->FreeLinearAllocationAreas();
+  for (PageMetadata* page : *heap_->new_space()) {
+    auto* chunk = page->Chunk();
+    chunk->SetFlagNonExecutable(
+        MemoryChunk::PROHIBIT_YOUNG_GENERATION_ALLOCATION);
+    paged_space_.UnlinkFreeListCategories(page);
+  }
 }
 
 }  // namespace internal

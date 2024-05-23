@@ -30,6 +30,7 @@
 #include "src/heap/mutable-page.h"
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/objects-visiting.h"
+#include "src/heap/page.h"
 #include "src/heap/safepoint.h"
 #include "src/init/v8.h"
 #include "src/logging/runtime-call-stats-scope.h"
@@ -215,6 +216,10 @@ void IncrementalMarking::Start(GarbageCollector garbage_collector,
                   CreateWithDefaultMinimumMarkedBytesPerStep(
                       v8_flags.predictable);
     schedule_->NotifyIncrementalMarkingStart();
+
+    if (heap_->new_space()) {
+      heap_->new_space()->AvoidYoungGenerationAllocationOnExistingPages();
+    }
   } else {
     // Allocation observers are not currently used by MinorMS because we don't
     // do incremental marking.

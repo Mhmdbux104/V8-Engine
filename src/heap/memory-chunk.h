@@ -116,6 +116,11 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     // enabled, the trusted space is located outside of the sandbox and so its
     // content cannot be corrupted by an attacker.
     IS_TRUSTED = 1u << 21,
+
+    // Prohibits young generation allocation on pages. Used to signal during
+    // incremental marking that certain pages have all their objects fully
+    // constructed.
+    PROHIBIT_YOUNG_GENERATION_ALLOCATION = 1u << 22,
   };
 
   using MainThreadFlags = base::Flags<Flag, uintptr_t>;
