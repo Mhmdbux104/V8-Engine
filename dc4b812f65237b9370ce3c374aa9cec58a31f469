@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e87e6088_5d296f38",
+        "filename": "src/base/template-meta-programming/string-literal.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-24T08:38:24Z",
+      "side": 1,
+      "message": "Acknowledged, thanks for clarifying!",
+      "parentUuid": "77594f85_8761346e",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 6
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "091eac43_7702b272",
@@ -254,6 +278,30 @@
       "side": 1,
       "message": "Yes, currently they are shared between the two datas. This will be nicer once we don\u0027t have to translate back to TurboFan anymore (i.e. wasm ships with Turboshaft ISel), then this will be a `std::unique_ptr\u003c\u003e` and ownership will be transfered properly (I think I should have left a TODO for that somewhere).",
       "parentUuid": "48e45e04_fefefc44",
+      "range": {
+        "startLine": 308,
+        "startChar": 7,
+        "endLine": 308,
+        "endChar": 17
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ab023f_ab8e8ac7",
+        "filename": "src/compiler/pipeline-data-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-24T08:38:24Z",
+      "side": 1,
+      "message": "Thanks, great if it\u0027s just temporary once Turbofan is gone.",
+      "parentUuid": "8bc42b90_b82ae96d",
       "range": {
         "startLine": 308,
         "startChar": 7,
@@ -534,6 +582,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc9eed2_97f1f6c3",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3072,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-24T08:38:24Z",
+      "side": 1,
+      "message": "Not visible on the latest patchset yet. 😊",
+      "parentUuid": "2b2fbe51_c111403a",
+      "range": {
+        "startLine": 3072,
+        "startChar": 63,
+        "endLine": 3072,
+        "endChar": 71
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dd2fa1c_69aa0102",
@@ -571,6 +643,30 @@
       "side": 1,
       "message": "Not sure I understand that. `WasmASsemblerOptions()` is a function.",
       "parentUuid": "4dd2fa1c_69aa0102",
+      "range": {
+        "startLine": 3416,
+        "startChar": 2,
+        "endLine": 3416,
+        "endChar": 40
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e6913da_2f5e6dd6",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3416,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-24T08:38:24Z",
+      "side": 1,
+      "message": "Well in that case it\u0027s one more reason not to use `auto`. I thought you used `auto` because it\u0027s a constructor call on the right and so the type is obvious, but in this case please use `AssemblerOptions options \u003d ...`.",
+      "parentUuid": "0c68ed8b_dbc6a685",
       "range": {
         "startLine": 3416,
         "startChar": 2,
@@ -806,6 +902,30 @@
       "side": 1,
       "message": "I think this is really something your IDE should provide (my VSCode shows the full type both on hovering `auto` as well as `-\u003ezone`). The type here is `ZoneWithName\u003ckInstructionZoneName\u003e` and I think always spelling those longish names add more clutter than readability.",
       "parentUuid": "7b511d82_5fe48b93",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 9
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ebbc79_5f0dc598",
+        "filename": "src/compiler/turboshaft/phase.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-24T08:38:24Z",
+      "side": 1,
+      "message": "Gerrit doesn\u0027t do that, code search might not do it.\nQuoting from our style guide:\n\u003e Use type deduction only if it makes the code clearer to readers who aren\u0027t familiar with the project, or if it makes the code safer. Do not use it merely to avoid the inconvenience of writing an explicit type.\n\nAm I using that as an argument because I\u0027m not a huge fan of auto? Possibly...\nResolving as this is a nit and we do not need to agree on every minor detail. 😊",
+      "parentUuid": "5308958e_8f446867",
       "range": {
         "startLine": 219,
         "startChar": 4,
@@ -1075,6 +1195,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa4c316e_6f0e2943",
+        "filename": "src/compiler/turboshaft/phase.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-24T08:38:24Z",
+      "side": 1,
+      "message": "\u003e (although a compiler that forgets to initialize it should fail to compile anyway)\n\nThat is not generally true, uninitialized members are not invalid, only reading them is which is hard to figure out by a compiler.",
+      "parentUuid": "f92e90d7_0f861dbd",
+      "range": {
+        "startLine": 411,
+        "startChar": 17,
+        "endLine": 411,
+        "endChar": 25
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7428553e_f7fdaf8f",
@@ -1216,6 +1360,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b620d84e_862948b4",
+        "filename": "src/compiler/turboshaft/pipelines.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-24T08:38:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "39e0b84f_5eb2ceb9",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 62
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2fc3da9_5728c52a",
@@ -1253,6 +1421,30 @@
       "side": 1,
       "message": "Yes we had this before. There are dozens of things that can and will be improved with the pipelines implementation, but I\u0027d prefer to defer more changes to another CL.",
       "parentUuid": "a2fc3da9_5728c52a",
+      "range": {
+        "startLine": 72,
+        "startChar": 11,
+        "endLine": 72,
+        "endChar": 17
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c569722f_78c707b5",
+        "filename": "src/compiler/turboshaft/pipelines.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-24T08:38:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9fb125d7_fd06aeb7",
       "range": {
         "startLine": 72,
         "startChar": 11,
@@ -1388,6 +1580,24 @@
       "side": 1,
       "message": "Yeah for some TurboFan graphs along the JS pipeline this was different, but everything else was always unverifiable. Since this is only used in the turboshaft pipeline, there are no such graphs anymore. I\u0027m not 100% sure though, so we should have another look into this. Landing it like this will not break anything, though.",
       "parentUuid": "7f7cea12_e95bb516",
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2046d15b_adf6dabf",
+        "filename": "src/compiler/turboshaft/pipelines.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-24T08:38:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0ccb9801_70c21fe2",
       "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
