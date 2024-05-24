@@ -212,13 +212,13 @@ template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitCppHeapPointer(
     Tagged<HeapObject> host, CppHeapPointerSlot slot) {
 #ifdef V8_COMPRESS_POINTERS
-  DCHECK_NE(slot.tag(), kExternalPointerNullTag);
+  DCHECK_NE(slot.tag(), CppHeapPointerTag::kNullTag);
   const ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
   if (handle == kNullExternalPointerHandle) {
     return;
   }
-  ExternalPointerTable* table = cpp_heap_pointer_table_;
-  ExternalPointerTable::Space* space = heap_->cpp_heap_pointer_space();
+  CppHeapPointerTable* table = cpp_heap_pointer_table_;
+  CppHeapPointerTable::Space* space = heap_->cpp_heap_pointer_space();
   table->Mark(space, handle, slot.address());
 #endif  // V8_COMPRESS_POINTERS
   if (auto cpp_heap_pointer = slot.try_load(heap_->isolate())) {
