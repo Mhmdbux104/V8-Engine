@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1a2759_955d957e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-24T09:32:09Z",
+      "side": 1,
+      "message": "Mention 40063472 as well (or maybe just 40063472, since the one you\u0027re currently mentioned is closed as a dupe of it)",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "20ee0ee2ab95384689cb23505f624dcef6f95f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d1459289_3cdd9895",
@@ -14,6 +37,24 @@
       "writtenOn": "2024-05-24T08:21:54Z",
       "side": 1,
       "message": "@Darius: Can you PTAL as well from the compiler side?",
+      "revId": "20ee0ee2ab95384689cb23505f624dcef6f95f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "316f008d_c31fcff6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-24T09:32:09Z",
+      "side": 1,
+      "message": "LGTM from the compiler side! Thanks for fixing this! :)",
+      "parentUuid": "d1459289_3cdd9895",
       "revId": "20ee0ee2ab95384689cb23505f624dcef6f95f4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
