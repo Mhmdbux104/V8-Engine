@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20363acc_8b6c24df",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-24T10:34:17Z",
+      "side": 1,
+      "message": "Yea I agree that it\u0027s a little bit confusing, but that\u0027s apparently how it works.\n\nStill, I added a test to check that there is no deopt loop (ie, if we\u0027ve tried to allocate an array of size kInitialMaxFastElementArray, then we reoptimizing, maglev won\u0027t generate a AllocateElementsArray).",
+      "parentUuid": "85018a4f_ca21d702",
+      "range": {
+        "startLine": 1440,
+        "startChar": 11,
+        "endLine": 1440,
+        "endChar": 24
+      },
+      "revId": "1c862773247ef3265e741475ae5b602fec6031ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6de94525_41bcf7db",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73c1745_4803e350",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-24T10:34:17Z",
+      "side": 1,
+      "message": "`length` cannot be negative, since Maglev inserts a Length check before this (here https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.cc;l\u003d9179-9198;drc\u003dbc1263ec361c9d364438d66bf5cd311304eaee38).\n\nI\u0027ve changed the initial comparison to use an unsigned comparison rather than a signed one.",
+      "parentUuid": "6de94525_41bcf7db",
+      "range": {
+        "startLine": 1446,
+        "startChar": 26,
+        "endLine": 1446,
+        "endChar": 47
+      },
+      "revId": "1c862773247ef3265e741475ae5b602fec6031ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7196a298_eff216af",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-05-24T08:33:46Z",
       "side": 1,
       "message": "In context of the above mentioned case, should we add a test case for a negative length?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "1c862773247ef3265e741475ae5b602fec6031ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53c4c9f3_2216c24a",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/new-array.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-24T10:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7196a298_eff216af",
       "range": {
         "startLine": 21,
         "startChar": 0,
