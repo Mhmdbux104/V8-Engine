@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "070febca_c5596d8a",
+        "filename": "src/handles/traced-handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-24T10:03:44Z",
+      "side": 1,
+      "message": "Good point. I renamed this method to `IsMetadataCleared()`. I think this describes better what it does.",
+      "parentUuid": "3cfe8d13_d092cccc",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "f96066132a47f25ae9938d2d24d5744d351acc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fcbe9df3_489845e5",
         "filename": "src/handles/traced-handles.h",
         "patchSetId": 4
@@ -71,6 +95,30 @@
       "writtenOn": "2024-05-24T09:01:24Z",
       "side": 1,
       "message": "This can go now.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 45
+      },
+      "revId": "f96066132a47f25ae9938d2d24d5744d351acc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f5dfd8c_1bbab3e8",
+        "filename": "src/handles/traced-handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-24T10:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcbe9df3_489845e5",
       "range": {
         "startLine": 98,
         "startChar": 2,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3e7f5d_b2b7b0a4",
+        "filename": "src/handles/traced-handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-24T10:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6d80170_28dfb4e4",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 5
+      },
+      "revId": "f96066132a47f25ae9938d2d24d5744d351acc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42d0541e_0c7665fa",
@@ -117,6 +189,24 @@
       "writtenOn": "2024-05-24T09:01:24Z",
       "side": 1,
       "message": "Can you add a static assert here that `sizeof(TracedNode) \u003c 2*sizeof(void*)` with a comment saying that this should stay small?",
+      "revId": "f96066132a47f25ae9938d2d24d5744d351acc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b00f3006_7ab982d1",
+        "filename": "src/handles/traced-handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-24T10:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42d0541e_0c7665fa",
       "revId": "f96066132a47f25ae9938d2d24d5744d351acc49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
