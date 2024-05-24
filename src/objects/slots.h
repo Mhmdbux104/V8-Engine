@@ -404,12 +404,12 @@ class CppHeapPointerSlot
       : SlotBase(kNullAddress)
 #ifdef V8_COMPRESS_POINTERS
         ,
-        tag_(kExternalPointerNullTag)
+        tag_(CppHeapPointerTag::kNullTag)
 #endif
   {
   }
 
-  CppHeapPointerSlot(Address ptr, ExternalPointerTag tag)
+  CppHeapPointerSlot(Address ptr, CppHeapPointerTag tag)
       : SlotBase(ptr)
 #ifdef V8_COMPRESS_POINTERS
         ,
@@ -437,15 +437,15 @@ class CppHeapPointerSlot
   inline void init() const;
 
 #ifdef V8_COMPRESS_POINTERS
-  ExternalPointerTag tag() const { return tag_; }
+  CppHeapPointerTag tag() const { return tag_; }
 #else
-  ExternalPointerTag tag() const { return kExternalPointerNullTag; }
+  CppHeapPointerTag tag() const { return CppHeapPointerTag::kNullTag; }
 #endif  // V8_COMPRESS_POINTERS
 
  private:
 #ifdef V8_COMPRESS_POINTERS
   // The tag associated with this slot.
-  ExternalPointerTag tag_;
+  CppHeapPointerTag tag_;
 #endif  // V8_COMPRESS_POINTERS
 };
 
