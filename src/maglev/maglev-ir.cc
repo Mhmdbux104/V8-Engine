@@ -5790,9 +5790,10 @@ void CallKnownApiFunction::GenerateCallApiCallbackOptimizedInline(
   ExternalReference no_thunk_ref;
   Register no_thunk_arg = no_reg;
 
-  CallApiFunctionAndReturn(masm, with_profiling, api_function_address,
-                           no_thunk_ref, no_thunk_arg, kStackUnwindSpace,
-                           nullptr, return_value_operand);
+  CallApiFunctionAndReturn(
+      masm, with_profiling, api_function_address, no_thunk_ref, no_thunk_arg,
+      kStackUnwindSpace, nullptr, return_value_operand,
+      Runtime::kPropagateExceptionFromApiCallbackOptimized);
   __ RecordComment("end of inlined CallApiCallbackOptimized builtin");
 
   __ bind(&done);
