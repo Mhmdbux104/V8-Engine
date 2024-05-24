@@ -2231,6 +2231,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   std::list<std::unique_ptr<detail::WaiterQueueNode>>&
   async_waiter_queue_nodes();
 
+  void ReportExceptionFunctionCallback(Handle<FunctionTemplateInfo> function,
+                                       bool for_constructor);
+  void ReportExceptionPropertyCallback(Handle<JSReceiver> holder,
+                                       Handle<Name> name);
+
 #ifdef V8_ENABLE_WASM_SIMD256_REVEC
   void set_wasm_revec_verifier_for_test(
       compiler::turboshaft::WasmRevecVerifier* verifier) {

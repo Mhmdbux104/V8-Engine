@@ -732,7 +732,8 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, bool with_profiling,
                               Register function_address,
                               ExternalReference thunk_ref, Register thunk_arg,
                               int stack_space, Operand* stack_space_operand,
-                              Operand return_value_operand);
+                              Operand return_value_operand,
+                              Runtime::FunctionId propagate_exception_function);
 
 #define ACCESS_MASM(masm) masm->
 

@@ -4494,9 +4494,12 @@ void Builtins::Generate_CallApiCallbackImpl(MacroAssembler* masm,
 
   const bool with_profiling =
       mode != CallApiCallbackMode::kOptimizedNoProfiling;
-  CallApiFunctionAndReturn(masm, with_profiling, api_function_address,
-                           thunk_ref, thunk_arg, kUseStackSpaceOperand,
-                           &stack_space_operand, return_value_operand);
+  CallApiFunctionAndReturn(
+      masm, with_profiling, api_function_address, thunk_ref, thunk_arg,
+      kUseStackSpaceOperand, &stack_space_operand, return_value_operand,
+      mode == CallApiCallbackMode::kGeneric
+          ? Runtime::kPropagateExceptionFromApiCallbackGeneric
+          : Runtime::kPropagateExceptionFromApiCallbackOptimized);
 }
 
 void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
@@ -4599,7 +4602,8 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   const bool with_profiling = true;
   CallApiFunctionAndReturn(masm, with_profiling, api_function_address,
                            thunk_ref, thunk_arg, kStackUnwindSpace,
-                           kUseStackSpaceConstant, return_value_operand);
+                           kUseStackSpaceConstant, return_value_operand,
+                           Runtime::kPropagateExceptionFromApiGetter);
 }
 
 void Builtins::Generate_DirectCEntry(MacroAssembler* masm) {
