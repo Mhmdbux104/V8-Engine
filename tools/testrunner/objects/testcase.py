@@ -224,9 +224,10 @@ class TestCase(object):
         return any(flag.startswith(conflicting_flag[:-1]) for flag in flags)
       return False
 
-    def check_flags(incompatible_flags, actual_flags, rule):
+    def check_flags(incompatible_flags, actual_flags, rule, other_flag=''):
       for incompatible_flag in incompatible_flags:
-        if has_flag(incompatible_flag, actual_flags):
+        if has_flag(incompatible_flag, actual_flags) and (incompatible_flag
+                                                          != other_flag):
           self._statusfile_outcomes = outproc.OUTCOMES_FAIL
           self._expected_outcomes = outproc.OUTCOMES_FAIL
           self.expected_failure_reason = (
@@ -276,7 +277,8 @@ class TestCase(object):
         if has_flag(extra_flag, extra_flags):
           check_flags(
               incompatible_flags, file_specific_flags,
-              "INCOMPATIBLE_FLAGS_PER_EXTRA_FLAG[\"" + extra_flag + "\"]")
+              "INCOMPATIBLE_FLAGS_PER_EXTRA_FLAG[\"" + extra_flag + "\"]",
+              extra_flag)
     return self._expected_outcomes
 
   @property
