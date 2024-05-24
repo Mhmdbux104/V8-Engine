@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "432af06d_c07a9364",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-24T11:59:54Z",
+      "side": 1,
+      "message": "We really need a design doc for this change.\n\nSome of the object types that existed probably still had a purpose, but they get really confusing after this change. Since this is probably a midway point of fully supporting modifying captured objects, I think there\u0027s some oversight into what\u0027s necessary to fully support it. After thinking about it for the past few hours with the CL and a notebook, I think what we might want is:\n\n- InlinedAllocation is actual node representing the object, which knows whether or not we\u0027ll want to dematerialize it. It\u0027ll point to the live state of the object during graph building.\n- ObjectState could encode the live state, it\u0027s essentially merging CapturedObject and CapturedAllocation into 1; I don\u0027t think we need to distinguish them.\n- I\u0027m not certain why we have CapturedValue really... it seems like a serialized version of ValueNode* into the CaptureValue array. That doesn\u0027t seem to save much space in the best case, and just adds space in the worst case. The more general escape analysis will become, the more overhead this local duplication will impose I think.\n- CompactInterpreterFrameState will never point to the live ObjectState but always to a copy. You tried to do this for deopts, but I don\u0027t think this is enough. Essentially CapturedObjects are extensions to the InterpreterFrameState and we\u0027ll need phis for their members at merge-points. (Even if we don\u0027t actually create phis; we\u0027ll certainly need to make sure that InlinedAllocations with possibly different state across different incoming branches are blocked from being dematerialized if we don\u0027t have phis.)\n- I don\u0027t think we need a DeoptValueNode structure to hold a raw pointer to the ObjectState. Frankly ObjectState and InlinedAllocation are mostly interchangeable too; so ObjectState could really be a ValueNode*. We just need to make sure that we copy it. And we need to make sure we always have a pointer back to the original, canonical InlinedAllocation so we can decide in a central place whether we want to drop all of this because the allocation ends up escaping. If it\u0027s more convenient we could also allocate a new InlinedAllocation to make it point to the ObjectState, but that\u0027s basically the same.\n- We\u0027ll need to make sure that, similar to what we do with object_ids_, we end up guaranteeing that we keep an accurate representation of the entire object graph, including duplicate objects. Mutiple interpreter frame slots can point to the same CapturedObject; but there can also be duplicate references or even cycles in CapturedObject graphs themselves. (Currently there\u0027s some infinite recursion I believe).\n\nIt\u0027s certainly possible I\u0027m overlooking a bunch of details. So please write up a design doc explaining what\u0027s in scope, what\u0027s not, why; and then why we need which different object types and what value they add. That way we can better ensure that there\u0027s no accidental complexity; and have a place to go to to understand the broader context.",
+      "revId": "f4ecd66926845990f2180250c816ba136c6cf19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "426e8ed4_78df13f4",
@@ -14,6 +31,74 @@
       "writtenOn": "2024-05-23T14:52:51Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "f4ecd66926845990f2180250c816ba136c6cf19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "790c7bdc_16c0ef93",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-24T11:59:54Z",
+      "side": 1,
+      "message": "This sentence doesn\u0027t seem complete",
+      "revId": "f4ecd66926845990f2180250c816ba136c6cf19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e51c72fc_6d8ade5d",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-24T11:59:54Z",
+      "side": 1,
+      "message": "iiuc the exact same code already exists in BuildDeoptFrameSingleValue too?",
+      "revId": "f4ecd66926845990f2180250c816ba136c6cf19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f78decd6_89afc314",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-24T11:59:54Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused what this Builds. Doesn\u0027t it basically Record that on deopt we\u0027ll need to restore something e.g., in a field? Wouldn\u0027t e.g., `RecordFieldStore(input_location*\u0026, const ValueNode*...)` be clearer? (Or `RecordDematerializedObjectFieldStore` or `RecordFieldStoreForDeopt` or whatever; although I suspect you won\u0027t just use it for Deopt.)\n\nBasically Build is a bit too overloaded; in maglev it\u0027s mostly used to Build nodes; it would be nice to separate it from \"building\" translation data.",
+      "revId": "f4ecd66926845990f2180250c816ba136c6cf19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a053cc47_1952df28",
+        "filename": "src/maglev/maglev-ir-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-24T11:59:54Z",
+      "side": 1,
+      "message": "What about cycles in the object graph? Even without that we can see the same CapturedObject multiple times and we shouldn\u0027t visit them multiple times; at least for performance, but I guess otherwise we\u0027ll also have too many input_locations?",
       "revId": "f4ecd66926845990f2180250c816ba136c6cf19b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
