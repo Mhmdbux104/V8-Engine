@@ -47,16 +47,7 @@ class TracedNode final {
   bool is_droppable() const { return IsDroppable::decode(flags_); }
   void set_droppable(bool v) { flags_ = IsDroppable::update(flags_, v); }
 
-  template <AccessMode access_mode = AccessMode::NON_ATOMIC>
-  bool is_in_use() const {
-    if constexpr (access_mode == AccessMode::NON_ATOMIC) {
-      return IsInUse::decode(flags_);
-    }
-    const auto flags =
-        reinterpret_cast<const std::atomic<uint8_t>&>(flags_).load(
-            std::memory_order_relaxed);
-    return IsInUse::decode(flags);
-  }
+  bool is_in_use() const { return IsInUse::decode(flags_); }
   void set_is_in_use(bool v) { flags_ = IsInUse::update(flags_, v); }
 
   bool is_in_young_list() const { return IsInYoungList::decode(flags_); }
@@ -69,33 +60,13 @@ class TracedNode final {
     next_free_index_ = next_free_index;
   }
 
-  template <AccessMode access_mode = AccessMode::NON_ATOMIC>
-  void set_markbit() {
-    if constexpr (access_mode == AccessMode::NON_ATOMIC) {
-      flags_ = Markbit::update(flags_, true);
-      return;
-    }
-    std::atomic<uint8_t>& atomic_flags =
-        reinterpret_cast<std::atomic<uint8_t>&>(flags_);
-    const uint8_t new_value =
-        Markbit::update(atomic_flags.load(std::memory_order_relaxed), true);
-    atomic_flags.fetch_or(new_value, std::memory_order_relaxed);
-  }
+  void set_markbit() { marked_.store(true, std::memory_order_relaxed); }
 
-  template <AccessMode access_mode = AccessMode::NON_ATOMIC>
-  bool markbit() const {
-    if constexpr (access_mode == AccessMode::NON_ATOMIC) {
-      return Markbit::decode(flags_);
-    }
-    const auto flags =
-        reinterpret_cast<const std::atomic<uint8_t>&>(flags_).load(
-            std::memory_order_relaxed);
-    return Markbit::decode(flags);
-  }
+  bool markbit() const { return marked_.load(std::memory_order_relaxed); }
 
-  bool FlagsAreCleared() const { return flags_ == 0; }
+  bool FlagsAreCleared() const { return flags_ == 0 && !markbit(); }
 
-  void clear_markbit() { flags_ = Markbit::update(flags_, false); }
+  void clear_markbit() { marked_.store(false, std::memory_order_relaxed); }
 
   bool has_old_host() const { return HasOldHost::decode(flags_); }
   void set_has_old_host(bool v) { flags_ = HasOldHost::update(flags_, v); }
@@ -134,6 +105,7 @@ class TracedNode final {
   IndexType next_free_index_;
   IndexType index_;
   uint8_t flags_ = 0;
+  std::atomic<bool> marked_ = false;
 };
 
 class TracedNodeBlock final {
