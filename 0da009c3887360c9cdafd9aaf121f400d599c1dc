@@ -231,6 +231,30 @@
       },
       "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6484c6_a7971af3",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-24T11:45:28Z",
+      "side": 1,
+      "message": "+1 to your first implementation, now that we know that more types are affected than ArrayBuffers it may be the safer variant.",
+      "parentUuid": "891824e6_7f5fd035",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 182,
+        "endChar": 15
+      },
+      "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
