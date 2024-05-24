@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5f0543_ebb861e2",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-24T09:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d70aa582_dca0df6b",
+      "range": {
+        "startLine": 316,
+        "startChar": 10,
+        "endLine": 316,
+        "endChar": 19
+      },
+      "revId": "15e1c755cfc1bccd384e1bf3c0484d918c7d9483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2fceab9_fc7bc750",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-17T16:10:24Z",
       "side": 1,
       "message": "...and this is still picking the wrong one!\n\n(We really should finish up the `-Wshadow` cleanup project.)",
+      "range": {
+        "startLine": 322,
+        "startChar": 39,
+        "endLine": 322,
+        "endChar": 48
+      },
+      "revId": "15e1c755cfc1bccd384e1bf3c0484d918c7d9483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "754d3353_109046a4",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-24T09:44:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2fceab9_fc7bc750",
       "range": {
         "startLine": 322,
         "startChar": 39,
