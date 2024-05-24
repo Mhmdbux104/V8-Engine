@@ -117,6 +117,14 @@ void MarkingBarrier::Write(Tagged<JSArrayBuffer> host,
   if (is_minor()) {
     if (Heap::InYoungGeneration(host)) {
       extension->YoungMark();
+
+#ifdef V8_COMPRESS_POINTERS
+      ExternalPointerSlot slot = host->RawExternalPointerField(
+          JSArrayBuffer::kExtensionOffset, kArrayBufferExtensionTag);
+      auto slot_chunk = MutablePageMetadata::FromHeapObject(host);
+      RememberedSet<SURVIVOR_TO_EXTERNAL_POINTER>::template Insert<
+          AccessMode::ATOMIC>(slot_chunk, slot_chunk->Offset(slot.address()));
+#endif
     }
   } else {
     extension->Mark();
