@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a4dcf2e_59161490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-24T18:24:11Z",
+      "side": 1,
+      "message": "Looks great, thanks!",
+      "revId": "7af846064d6aa574ba9e869def6eaac4dc0551be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d22ea8_6b365a95",
+        "filename": "test/unittests/parser/parsing-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5901,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-24T18:24:11Z",
+      "side": 1,
+      "message": "such cursed method names",
+      "revId": "7af846064d6aa574ba9e869def6eaac4dc0551be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
