@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2cfbcf5d_1eb22491",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-05-24T23:29:37Z",
+      "side": 1,
+      "message": "Thanks for the quick review, wasn\u0027t sure how much sense this would make sense as a package even though it all came together in my head.",
+      "revId": "413459a691576b99602e97a406bf2f5a08dfdc3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "15344b4e_0d506f60",
         "filename": "src/parsing/preparser.h",
         "patchSetId": 6
@@ -31,6 +48,30 @@
       "writtenOn": "2024-05-24T23:28:04Z",
       "side": 1,
       "message": "That\u0027s interesting that the return type just mismatched between the preparser and the full parser. SFINAE I guess?",
+      "range": {
+        "startLine": 1311,
+        "startChar": 12,
+        "endLine": 1311,
+        "endChar": 16
+      },
+      "revId": "413459a691576b99602e97a406bf2f5a08dfdc3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7725f988_9a0ef4f0",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-05-24T23:29:37Z",
+      "side": 1,
+      "message": "Yeah I thought that was cute. I like not having any nullptrs floating around this code, though, since even the null expression is a valid object.",
+      "parentUuid": "15344b4e_0d506f60",
       "range": {
         "startLine": 1311,
         "startChar": 12,
