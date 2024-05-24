@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b7364e1_140cf00d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-24T14:51:16Z",
+      "side": 1,
+      "message": "Revert before landing. Flip in a separate CL.",
+      "range": {
+        "startLine": 1345,
+        "startChar": 28,
+        "endLine": 1345,
+        "endChar": 32
+      },
+      "revId": "d3216bf9abd57e51ff60fe17e2ded4c4ee9ccc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
