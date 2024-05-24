@@ -37,6 +37,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54432f06_8e9bf297",
+        "filename": "src/base/template-meta-programming/string-literal.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-05-24T09:41:07Z",
+      "side": 1,
+      "message": "I found it slighlty confusing. Extended non-type template parameters (i.e. supporting literal class types) are a separate C++20 feature, which is not part of the concepts TS. There is a feature macro `__cpp_nontype_template_args` for that, so you may consider to define e.g. `HAS_CLASS_TYPES_AS_TEMPLATE_PARMS __cpp_nontype_template_args \u003e\u003d 201911L\"` instead of `HAS_CPP_CONCEPTS`.\n\n(see: https://en.cppreference.com/w/cpp/feature_test#cpp_nontype_template_args)",
+      "range": {
+        "startLine": 16,
+        "startChar": 50,
+        "endLine": 16,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a9c1057a_0df598dc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/base/template-meta-programming/string-literal.h",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "// This class provides a way to pass compile time string literals to templates\n// using extended non-type template parameters.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "828a55f8f96006271835378d46360f333b0932f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b70349_d10ee589",
+        "filename": "src/base/template-meta-programming/string-literal.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-05-24T09:41:07Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this deduction guide be anyway implicitly generated?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "828a55f8f96006271835378d46360f333b0932f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4955d621_76e4cafa",
         "filename": "src/compiler/turboshaft/phase.cc",
         "patchSetId": 18
