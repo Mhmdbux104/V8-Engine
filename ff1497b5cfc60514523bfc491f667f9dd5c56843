@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe8af9f_ee1194fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-24T14:35:24Z",
+      "side": 1,
+      "message": "Thanks Igor.\nDominik, ptal at heap/",
+      "revId": "ff1497b5cfc60514523bfc491f667f9dd5c56843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

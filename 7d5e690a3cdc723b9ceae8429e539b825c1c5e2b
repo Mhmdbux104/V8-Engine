@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "184ea23a_65fd33d1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 3325,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-24T14:35:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56209bd0_40154ee9",
+      "revId": "7d5e690a3cdc723b9ceae8429e539b825c1c5e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "022fbe3d_e20264b5",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-05-24T13:20:37Z",
       "side": 1,
       "message": "Please consider moving this check to the transitions array verifier.",
+      "revId": "7d5e690a3cdc723b9ceae8429e539b825c1c5e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dafb03c_63bf6e73",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 3353,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-24T14:35:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "022fbe3d_e20264b5",
       "revId": "7d5e690a3cdc723b9ceae8429e539b825c1c5e2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ccde60_cd0b2514",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 3368,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-24T14:35:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc5b023d_af4851bc",
+      "revId": "7d5e690a3cdc723b9ceae8429e539b825c1c5e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e15af6f_5aeb4dc0",
@@ -99,6 +153,24 @@
       "writtenOn": "2024-05-24T13:20:37Z",
       "side": 1,
       "message": "Please add a comment about possible results \u003cnot found, found cleared, found\u003e and why we need \"found cleared\" state.",
+      "revId": "7d5e690a3cdc723b9ceae8429e539b825c1c5e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "138fe72a_76b1b8cd",
+        "filename": "src/objects/transitions.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-24T14:35:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e15af6f_5aeb4dc0",
       "revId": "7d5e690a3cdc723b9ceae8429e539b825c1c5e2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
