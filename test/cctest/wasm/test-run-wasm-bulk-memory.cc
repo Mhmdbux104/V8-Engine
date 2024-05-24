@@ -370,7 +370,7 @@ void CheckTable(Isolate* isolate, Handle<WasmTableObject> table, Args... args) {
 }
 
 template <typename WasmRunner, typename... Args>
-void CheckTableCall(Isolate* isolate, Handle<WasmTableObject> table,
+void CheckTableCall(Isolate* isolate, DirectHandle<WasmTableObject> table,
                     WasmRunner* r, uint32_t function_index, Args... args) {
   uint32_t args_length = static_cast<uint32_t>(sizeof...(args));
   CHECK_EQ(table->current_length(), args_length);

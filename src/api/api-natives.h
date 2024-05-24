@@ -43,7 +43,7 @@ class ApiNatives {
       Handle<JSReceiver> new_target = Handle<JSReceiver>());
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSObject> InstantiateRemoteObject(
-      Handle<ObjectTemplateInfo> data);
+      DirectHandle<ObjectTemplateInfo> data);
 
   static Handle<JSFunction> CreateApiFunction(
       Isolate* isolate, Handle<NativeContext> native_context,
@@ -64,7 +64,8 @@ class ApiNatives {
                                   Handle<FunctionTemplateInfo> setter,
                                   PropertyAttributes attributes);
 
-  static void AddNativeDataProperty(Isolate* isolate, Handle<TemplateInfo> info,
+  static void AddNativeDataProperty(Isolate* isolate,
+                                    DirectHandle<TemplateInfo> info,
                                     Handle<AccessorInfo> property);
 };
 

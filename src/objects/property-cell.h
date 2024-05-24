@@ -41,7 +41,8 @@ class PropertyCell
 
   // Changes the value and/or property details.
   // For global properties:
-  inline void Transition(PropertyDetails new_details, Handle<Object> new_value);
+  inline void Transition(PropertyDetails new_details,
+                         DirectHandle<Object> new_value);
   // For protectors:
   void InvalidateProtector();
 
@@ -63,9 +64,9 @@ class PropertyCell
 
   void ClearAndInvalidate(ReadOnlyRoots roots);
   static Handle<PropertyCell> InvalidateAndReplaceEntry(
-      Isolate* isolate, Handle<GlobalDictionary> dictionary,
+      Isolate* isolate, DirectHandle<GlobalDictionary> dictionary,
       InternalIndex entry, PropertyDetails new_details,
-      Handle<Object> new_value);
+      DirectHandle<Object> new_value);
 
   // Whether or not the {details} and {value} fit together. This is an
   // approximation with false positives.

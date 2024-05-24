@@ -96,11 +96,11 @@ class KeyAccumulator final {
  private:
   enum IndexedOrNamed { kIndexed, kNamed };
 
-  V8_WARN_UNUSED_RESULT ExceptionStatus
-  CollectPrivateNames(Handle<JSReceiver> receiver, Handle<JSObject> object);
+  V8_WARN_UNUSED_RESULT ExceptionStatus CollectPrivateNames(
+      DirectHandle<JSReceiver> receiver, Handle<JSObject> object);
   Maybe<bool> CollectAccessCheckInterceptorKeys(
-      Handle<AccessCheckInfo> access_check_info, Handle<JSReceiver> receiver,
-      Handle<JSObject> object);
+      DirectHandle<AccessCheckInfo> access_check_info,
+      Handle<JSReceiver> receiver, Handle<JSObject> object);
 
   Maybe<bool> CollectInterceptorKeysInternal(
       Handle<JSReceiver> receiver, Handle<JSObject> object,
@@ -115,19 +115,19 @@ class KeyAccumulator final {
                                       Handle<JSObject> object);
   Maybe<bool> CollectOwnKeys(Handle<JSReceiver> receiver,
                              Handle<JSObject> object);
-  Maybe<bool> CollectOwnJSProxyKeys(Handle<JSReceiver> receiver,
+  Maybe<bool> CollectOwnJSProxyKeys(DirectHandle<JSReceiver> receiver,
                                     Handle<JSProxy> proxy);
   Maybe<bool> CollectOwnJSProxyTargetKeys(Handle<JSProxy> proxy,
                                           Handle<JSReceiver> target);
 
   V8_WARN_UNUSED_RESULT ExceptionStatus FilterForEnumerableProperties(
-      Handle<JSReceiver> receiver, Handle<JSObject> object,
+      DirectHandle<JSReceiver> receiver, DirectHandle<JSObject> object,
       Handle<InterceptorInfo> interceptor, Handle<JSObject> result,
       IndexedOrNamed type);
 
   Maybe<bool> AddKeysFromJSProxy(Handle<JSProxy> proxy,
                                  Handle<FixedArray> keys);
-  V8_WARN_UNUSED_RESULT ExceptionStatus AddKeys(Handle<FixedArray> array,
+  V8_WARN_UNUSED_RESULT ExceptionStatus AddKeys(DirectHandle<FixedArray> array,
                                                 AddKeyConversion convert);
   V8_WARN_UNUSED_RESULT ExceptionStatus AddKeys(Handle<JSObject> array_like,
                                                 AddKeyConversion convert);
@@ -211,7 +211,7 @@ class FastKeyAccumulator {
   //
   // Returns the keys.
   static Handle<FixedArray> InitializeFastPropertyEnumCache(
-      Isolate* isolate, Handle<Map> map, int enum_length,
+      Isolate* isolate, DirectHandle<Map> map, int enum_length,
       AllocationType allocation = AllocationType::kOld);
 
  private:

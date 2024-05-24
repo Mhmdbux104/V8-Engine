@@ -187,7 +187,8 @@ bool DebugPropertyIterator::FillKeysForCurrentPrototypeAndStage() {
       PrototypeIterator::GetCurrent<JSReceiver>(prototype_iterator_);
   if (stage_ == kExoticIndices) {
     if (skip_indices_ || !IsJSTypedArray(*receiver)) return true;
-    Handle<JSTypedArray> typed_array = Handle<JSTypedArray>::cast(receiver);
+    DirectHandle<JSTypedArray> typed_array =
+        Handle<JSTypedArray>::cast(receiver);
     current_keys_length_ =
         typed_array->WasDetached() ? 0 : typed_array->GetLength();
     return true;
@@ -230,7 +231,8 @@ base::Flags<debug::NativeAccessorType, int> GetNativeAccessorDescriptorInternal(
     return debug::NativeAccessorType::None;
   ACCESSOR_INFO_LIST_GENERATOR(IS_BUILTIN_ACCESSOR, /* not used */)
 #undef IS_BUILTIN_ACCESSOR
-  Handle<AccessorInfo> accessor_info = Handle<AccessorInfo>::cast(structure);
+  DirectHandle<AccessorInfo> accessor_info =
+      Handle<AccessorInfo>::cast(structure);
   if (accessor_info->has_getter(isolate)) {
     result |= debug::NativeAccessorType::HasGetter;
   }

@@ -45,7 +45,7 @@ class JSDateTimeFormat
       Handle<Object> options, const char* service);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSDateTimeFormat>
-  CreateDateTimeFormat(Isolate* isolate, Handle<Map> map,
+  CreateDateTimeFormat(Isolate* isolate, DirectHandle<Map> map,
                        Handle<Object> locales, Handle<Object> options,
                        RequiredOption required, DefaultsOption defaults,
                        const char* service);
@@ -54,10 +54,10 @@ class JSDateTimeFormat
       Isolate* isolate, Handle<JSDateTimeFormat> date_time_format);
 
   V8_WARN_UNUSED_RESULT static Handle<String> Calendar(
-      Isolate* isolate, Handle<JSDateTimeFormat> date_time_format);
+      Isolate* isolate, DirectHandle<JSDateTimeFormat> date_time_format);
 
   V8_WARN_UNUSED_RESULT static Handle<Object> TimeZone(
-      Isolate* isolate, Handle<JSDateTimeFormat> date_time_format);
+      Isolate* isolate, DirectHandle<JSDateTimeFormat> date_time_format);
 
   // ecma402/#sec-unwrapdatetimeformat
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSDateTimeFormat>

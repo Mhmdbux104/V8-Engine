@@ -15,12 +15,12 @@ static Isolate* GetIsolateFrom(LocalContext* context) {
   return reinterpret_cast<Isolate*>((*context)->GetIsolate());
 }
 
-void CopyHashCode(Handle<JSReceiver> from, Handle<JSReceiver> to) {
+void CopyHashCode(DirectHandle<JSReceiver> from, DirectHandle<JSReceiver> to) {
   int hash = Smi::ToInt(Object::GetHash(*from));
   to->SetIdentityHash(hash);
 }
 
-void Verify(Isolate* isolate, Handle<HeapObject> obj) {
+void Verify(Isolate* isolate, DirectHandle<HeapObject> obj) {
 #if VERIFY_HEAP
   Object::ObjectVerify(*obj, isolate);
 #endif
@@ -1520,7 +1520,8 @@ TEST(OrderedNameDictionaryValueAtAndValueAtPut) {
   CHECK_EQ(*found, *value);
 
   // Change the value
-  Handle<String> other_value = isolate->factory()->InternalizeUtf8String("baz");
+  DirectHandle<String> other_value =
+      isolate->factory()->InternalizeUtf8String("baz");
   dict->ValueAtPut(entry, *other_value);
 
   entry = dict->FindEntry(isolate, *key1);
@@ -1741,7 +1742,8 @@ TEST(SmallOrderedNameDictionaryValueAtAndValueAtPut) {
   CHECK_EQ(*found, *value);
 
   // Change the value
-  Handle<String> other_value = isolate->factory()->InternalizeUtf8String("baz");
+  DirectHandle<String> other_value =
+      isolate->factory()->InternalizeUtf8String("baz");
   dict->ValueAtPut(entry, *other_value);
 
   entry = dict->FindEntry(isolate, *key1);
@@ -1916,14 +1918,14 @@ TEST(OrderedNameDictionaryHandlerInsertion) {
 
     for (int j = 0; j <= i; j++) {
       CHECK_LT(0, snprintf(buf, sizeof(buf), "foo%d", j));
-      Handle<Name> key_j = isolate->factory()->InternalizeUtf8String(buf);
+      DirectHandle<Name> key_j = isolate->factory()->InternalizeUtf8String(buf);
       CHECK(OrderedNameDictionaryHandler::FindEntry(isolate, *table, *key_j)
                 .is_found());
     }
 
     for (int j = i + 1; j < 1024; j++) {
       CHECK_LT(0, snprintf(buf, sizeof(buf), "foo%d", j));
-      Handle<Name> key_j = isolate->factory()->InternalizeUtf8String(buf);
+      DirectHandle<Name> key_j = isolate->factory()->InternalizeUtf8String(buf);
       CHECK(OrderedNameDictionaryHandler::FindEntry(isolate, *table, *key_j)
                 .is_not_found());
     }
@@ -2004,7 +2006,8 @@ TEST(OrderedNameDictionarySetEntry) {
   CHECK_EQ(*found, *value);
 
   // Change the value
-  Handle<String> other_value = isolate->factory()->InternalizeUtf8String("baz");
+  DirectHandle<String> other_value =
+      isolate->factory()->InternalizeUtf8String("baz");
   PropertyDetails other_details = PropertyDetails(
       PropertyKind::kAccessor, READ_ONLY, PropertyCellType::kNoCell);
   dict->SetEntry(entry, *key, *other_value, other_details);
@@ -2048,7 +2051,7 @@ TEST(SmallOrderedNameDictionarySetEntry) {
   CHECK_EQ(*found, *value);
 
   // Change the value
-  Handle<String> other_value = factory->InternalizeUtf8String("baz");
+  DirectHandle<String> other_value = factory->InternalizeUtf8String("baz");
   PropertyDetails other_details = PropertyDetails(
       PropertyKind::kAccessor, READ_ONLY, PropertyCellType::kNoCell);
   dict->SetEntry(entry, *key, *other_value, other_details);
@@ -2327,7 +2330,7 @@ TEST(ZeroSizeOrderedHashSet) {
   ReadOnlyRoots ro_roots(isolate);
 
   Handle<Smi> key1(Smi::FromInt(1), isolate);
-  Handle<Smi> value1(Smi::FromInt(1), isolate);
+  DirectHandle<Smi> value1(Smi::FromInt(1), isolate);
 
   Handle<OrderedHashSet> empty =
       Handle<OrderedHashSet>(ro_roots.empty_ordered_hash_set(), isolate);

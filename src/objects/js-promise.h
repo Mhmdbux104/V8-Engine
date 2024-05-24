@@ -52,8 +52,8 @@ class JSPromise
   void set_status(Promise::PromiseState status);
 
   // ES section #sec-fulfillpromise
-  V8_EXPORT_PRIVATE static Handle<Object> Fulfill(Handle<JSPromise> promise,
-                                                  Handle<Object> value);
+  V8_EXPORT_PRIVATE static Handle<Object> Fulfill(
+      DirectHandle<JSPromise> promise, Handle<Object> value);
   // ES section #sec-rejectpromise
   static Handle<Object> Reject(Handle<JSPromise> promise, Handle<Object> reason,
                                bool debug_event = true);
@@ -79,7 +79,7 @@ class JSPromise
   // ES section #sec-triggerpromisereactions
   static Handle<Object> TriggerPromiseReactions(Isolate* isolate,
                                                 Handle<Object> reactions,
-                                                Handle<Object> argument,
+                                                DirectHandle<Object> argument,
                                                 PromiseReaction::Type type);
 
   TQ_OBJECT_CONSTRUCTORS(JSPromise)

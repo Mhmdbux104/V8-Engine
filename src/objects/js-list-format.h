@@ -36,12 +36,12 @@ class JSListFormat
  public:
   // Creates relative time format object with properties derived from input
   // locales and options.
-  static MaybeHandle<JSListFormat> New(Isolate* isolate, Handle<Map> map,
+  static MaybeHandle<JSListFormat> New(Isolate* isolate, DirectHandle<Map> map,
                                        Handle<Object> locales,
                                        Handle<Object> options);
 
-  static Handle<JSObject> ResolvedOptions(Isolate* isolate,
-                                          Handle<JSListFormat> format_holder);
+  static Handle<JSObject> ResolvedOptions(
+      Isolate* isolate, DirectHandle<JSListFormat> format_holder);
 
   // ecma402 #sec-formatlist
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> FormatList(

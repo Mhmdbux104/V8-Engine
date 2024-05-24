@@ -28,7 +28,7 @@ Tagged<DependentCode> DependentCode::GetDependentCode(
 }
 
 void DependentCode::SetDependentCode(Handle<HeapObject> object,
-                                     Handle<DependentCode> dep) {
+                                     DirectHandle<DependentCode> dep) {
   if (IsMap(*object)) {
     Handle<Map>::cast(object)->set_dependent_code(*dep);
   } else if (IsPropertyCell(*object)) {
@@ -78,7 +78,7 @@ void DependentCode::InstallDependency(Isolate* isolate, Handle<Code> code,
 
 Handle<DependentCode> DependentCode::InsertWeakCode(
     Isolate* isolate, Handle<DependentCode> entries, DependencyGroups groups,
-    Handle<Code> code) {
+    DirectHandle<Code> code) {
   if (entries->length() == entries->capacity()) {
     // We'd have to grow - try to compact first.
     entries->IterateAndCompact(

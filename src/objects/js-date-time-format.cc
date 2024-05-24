@@ -622,13 +622,13 @@ Handle<Object> GetTimeZone(Isolate* isolate,
 }  // namespace
 
 Handle<String> JSDateTimeFormat::Calendar(
-    Isolate* isolate, Handle<JSDateTimeFormat> date_time_format) {
+    Isolate* isolate, DirectHandle<JSDateTimeFormat> date_time_format) {
   return GetCalendar(isolate,
                      *(date_time_format->icu_simple_date_format()->raw()));
 }
 
 Handle<Object> JSDateTimeFormat::TimeZone(
-    Isolate* isolate, Handle<JSDateTimeFormat> date_time_format) {
+    Isolate* isolate, DirectHandle<JSDateTimeFormat> date_time_format) {
   return GetTimeZone(isolate,
                      *(date_time_format->icu_simple_date_format()->raw()));
 }
@@ -640,7 +640,7 @@ MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
   // 4. Let options be ! ObjectCreate(%ObjectPrototype%).
   Handle<JSObject> options = factory->NewJSObject(isolate->object_function());
 
-  Handle<Object> resolved_obj;
+  DirectHandle<Object> resolved_obj;
 
   Handle<String> locale = Handle<String>(date_time_format->locale(), isolate);
   DCHECK(!date_time_format->icu_locale().is_null());
@@ -799,7 +799,7 @@ MaybeHandle<JSObject> JSDateTimeFormat::ResolvedOptions(
 namespace {
 
 // #sec-temporal-istemporalobject
-bool IsTemporalObject(Handle<Object> value) {
+bool IsTemporalObject(DirectHandle<Object> value) {
   // 1. If Type(value) is not Object, then
   if (!IsJSReceiver(*value)) {
     // a. Return false.
@@ -876,9 +876,9 @@ struct DateTimeValueRecord {
   PatternKind kind;
 };
 
-DateTimeValueRecord TemporalInstantToRecord(Isolate* isolate,
-                                            Handle<JSTemporalInstant> instant,
-                                            PatternKind kind) {
+DateTimeValueRecord TemporalInstantToRecord(
+    Isolate* isolate, DirectHandle<JSTemporalInstant> instant,
+    PatternKind kind) {
   double milliseconds =
       BigInt::Divide(isolate, Handle<BigInt>(instant->nanoseconds(), isolate),
                      BigInt::FromInt64(isolate, 1000000))
@@ -995,7 +995,7 @@ Maybe<DateTimeValueRecord> HandleDateTimeTemporalDateTime(
       Nothing<DateTimeValueRecord>());
   // 4. If calendar is not "iso8601" and not equal to
   // dateTimeFormat.[[Calendar]], then
-  Handle<JSReceiver> calendar_override;
+  DirectHandle<JSReceiver> calendar_override;
   if (!String::Equals(isolate, calendar,
                       isolate->factory()->iso8601_string()) &&
       !String::Equals(isolate, calendar, date_time_format_calendar)) {
@@ -1024,7 +1024,8 @@ Maybe<DateTimeValueRecord> HandleDateTimeTemporalDateTime(
 Maybe<DateTimeValueRecord> HandleDateTimeTemporalZonedDateTime(
     Isolate* isolate, const icu::SimpleDateFormat& date_time_format,
     Handle<String> date_time_format_calendar,
-    Handle<JSTemporalZonedDateTime> zoned_date_time, const char* method_name) {
+    DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
+    const char* method_name) {
   // 1. Assert: zonedDateTime has an [[InitializedTemporalZonedDateTime]]
   // internal slot.
   // 2. Let pattern be dateTimeFormat.[[TemporalZonedDateTimePattern]].
@@ -1037,7 +1038,7 @@ Maybe<DateTimeValueRecord> HandleDateTimeTemporalZonedDateTime(
       Nothing<DateTimeValueRecord>());
   // 4. If calendar is not "iso8601" and not equal to
   // dateTimeFormat.[[Calendar]], then
-  Handle<JSReceiver> calendar_override;
+  DirectHandle<JSReceiver> calendar_override;
   if (!String::Equals(isolate, calendar,
                       isolate->factory()->iso8601_string()) &&
       !String::Equals(isolate, calendar, date_time_format_calendar)) {
@@ -1100,7 +1101,7 @@ Maybe<DateTimeValueRecord> HandleDateTimeTemporalInstant(
 // #sec-temporal-handledatetimevaluetemporaltime
 Maybe<DateTimeValueRecord> HandleDateTimeTemporalTime(
     Isolate* isolate, const icu::SimpleDateFormat& date_time_format,
-    Handle<JSTemporalPlainTime> temporal_time, const char* method_name) {
+    DirectHandle<JSTemporalPlainTime> temporal_time, const char* method_name) {
   // 1. Assert: temporalTime has an [[InitializedTemporalTime]] internal slot.
   // 2. Let pattern be dateTimeFormat.[[TemporalPlainTimePattern]].
 
@@ -1624,7 +1625,7 @@ MaybeHandle<String> JSDateTimeFormat::TemporalToLocaleString(
 
 MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::UnwrapDateTimeFormat(
     Isolate* isolate, Handle<JSReceiver> format_holder) {
-  Handle<Context> native_context =
+  DirectHandle<Context> native_context =
       Handle<Context>(isolate->context()->native_context(), isolate);
   Handle<JSFunction> constructor = Handle<JSFunction>(
       JSFunction::cast(native_context->intl_date_time_format_function()),
@@ -1920,7 +1921,7 @@ std::unique_ptr<icu::SimpleDateFormat> CreateICUDateFormatFromCache(
 // Right now we want to avoid making the constructor more expensive and
 // increasing overhead in the object.
 std::unique_ptr<icu::DateIntervalFormat> LazyCreateDateIntervalFormat(
-    Isolate* isolate, Handle<JSDateTimeFormat> date_time_format,
+    Isolate* isolate, DirectHandle<JSDateTimeFormat> date_time_format,
     PatternKind kind) {
   Tagged<Managed<icu::DateIntervalFormat>> managed_format =
       date_time_format->icu_date_interval_format();
@@ -1951,7 +1952,7 @@ std::unique_ptr<icu::DateIntervalFormat> LazyCreateDateIntervalFormat(
   if (kind != PatternKind::kDate) {
     return date_interval_format;
   }
-  Handle<Managed<icu::DateIntervalFormat>> managed_interval_format =
+  DirectHandle<Managed<icu::DateIntervalFormat>> managed_interval_format =
       Managed<icu::DateIntervalFormat>::FromUniquePtr(
           isolate, 0, std::move(date_interval_format));
   date_time_format->set_icu_date_interval_format(*managed_interval_format);
@@ -2181,7 +2182,7 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::New(
 }
 
 MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::CreateDateTimeFormat(
-    Isolate* isolate, Handle<Map> map, Handle<Object> locales,
+    Isolate* isolate, DirectHandle<Map> map, Handle<Object> locales,
     Handle<Object> input_options, RequiredOption required,
     DefaultsOption defaults, const char* service) {
   Factory* factory = isolate->factory();
@@ -2648,17 +2649,18 @@ MaybeHandle<JSDateTimeFormat> JSDateTimeFormat::CreateDateTimeFormat(
 
   Maybe<std::string> maybe_locale_str = Intl::ToLanguageTag(resolved_locale);
   MAYBE_RETURN(maybe_locale_str, MaybeHandle<JSDateTimeFormat>());
-  Handle<String> locale_str = isolate->factory()->NewStringFromAsciiChecked(
-      maybe_locale_str.FromJust().c_str());
+  DirectHandle<String> locale_str =
+      isolate->factory()->NewStringFromAsciiChecked(
+          maybe_locale_str.FromJust().c_str());
 
-  Handle<Managed<icu::Locale>> managed_locale =
+  DirectHandle<Managed<icu::Locale>> managed_locale =
       Managed<icu::Locale>::FromRawPtr(isolate, 0, icu_locale.clone());
 
-  Handle<Managed<icu::SimpleDateFormat>> managed_format =
+  DirectHandle<Managed<icu::SimpleDateFormat>> managed_format =
       Managed<icu::SimpleDateFormat>::FromUniquePtr(isolate, 0,
                                                     std::move(icu_date_format));
 
-  Handle<Managed<icu::DateIntervalFormat>> managed_interval_format =
+  DirectHandle<Managed<icu::DateIntervalFormat>> managed_interval_format =
       Managed<icu::DateIntervalFormat>::FromRawPtr(isolate, 0, nullptr);
 
   // Now all properties are ready, so we can allocate the result object.
@@ -2764,7 +2766,7 @@ MaybeHandle<JSArray> FormatMillisecondsByKindToArrayOutputSource(
 }
 
 MaybeHandle<JSArray> FormatToPartsWithTemporalSupport(
-    Isolate* isolate, Handle<JSDateTimeFormat> date_time_format,
+    Isolate* isolate, DirectHandle<JSDateTimeFormat> date_time_format,
     Handle<Object> x, bool output_source, const char* method_name) {
   icu::SimpleDateFormat* format =
       date_time_format->icu_simple_date_format()->raw();

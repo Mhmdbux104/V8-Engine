@@ -147,7 +147,7 @@ TEST_F(CodePagesTest, OptimizedCodeWithCodeRange) {
   RunJS(foo_str.c_str());
   v8::Local<v8::Function> local_foo = v8::Local<v8::Function>::Cast(
       context()->Global()->Get(context(), NewString("foo1")).ToLocalChecked());
-  Handle<JSFunction> foo =
+  DirectHandle<JSFunction> foo =
       Handle<JSFunction>::cast(v8::Utils::OpenHandle(*local_foo));
 
   Tagged<Code> code = foo->code(i_isolate());
@@ -190,7 +190,7 @@ TEST_F(CodePagesTest, OptimizedCodeWithCodePages) {
               ->Global()
               ->Get(context(), NewString(foo_name))
               .ToLocalChecked());
-      Handle<JSFunction> foo =
+      DirectHandle<JSFunction> foo =
           Handle<JSFunction>::cast(v8::Utils::OpenHandle(*local_foo));
 
       // If there is baseline code, check that it's only due to
@@ -294,10 +294,10 @@ TEST_F(CodePagesTest, LargeCodeObject) {
 
   {
     HandleScope scope(i_isolate());
-    Handle<Code> foo_code =
+    DirectHandle<Code> foo_code =
         Factory::CodeBuilder(i_isolate(), desc, CodeKind::FOR_TESTING).Build();
-    Handle<InstructionStream> foo_istream(foo_code->instruction_stream(),
-                                          i_isolate());
+    DirectHandle<InstructionStream> foo_istream(foo_code->instruction_stream(),
+                                                i_isolate());
 
     EXPECT_TRUE(i_isolate()->heap()->InSpace(*foo_istream, CODE_LO_SPACE));
 
@@ -421,10 +421,10 @@ TEST_F(CodePagesTest, LargeCodeObjectWithSignalHandler) {
 
   {
     HandleScope scope(i_isolate());
-    Handle<Code> foo_code =
+    DirectHandle<Code> foo_code =
         Factory::CodeBuilder(i_isolate(), desc, CodeKind::FOR_TESTING).Build();
-    Handle<InstructionStream> foo_istream(foo_code->instruction_stream(),
-                                          i_isolate());
+    DirectHandle<InstructionStream> foo_istream(foo_code->instruction_stream(),
+                                                i_isolate());
 
     EXPECT_TRUE(i_isolate()->heap()->InSpace(*foo_istream, CODE_LO_SPACE));
 
@@ -512,7 +512,7 @@ TEST_F(CodePagesTest, Sorted) {
 
       // Create three large code objects, we'll delete the middle one and check
       // everything is still sorted.
-      Handle<InstructionStream> code2 =
+      DirectHandle<InstructionStream> code2 =
           handle(Factory::CodeBuilder(i_isolate(), desc, CodeKind::FOR_TESTING)
                      .Build()
                      ->instruction_stream(),

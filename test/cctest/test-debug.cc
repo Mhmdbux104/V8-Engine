@@ -45,6 +45,7 @@
 #include "test/cctest/cctest.h"
 #include "test/cctest/heap/heap-utils.h"
 
+using ::v8::internal::DirectHandle;
 using ::v8::internal::Handle;
 using ::v8::internal::StepInto;  // From StepAction enum
 using ::v8::internal::StepNone;  // From StepAction enum
@@ -75,7 +76,7 @@ static v8::Local<v8::Function> CompileFunction(LocalContext* env,
 
 // Is there any debug info for the function?
 static bool HasBreakInfo(v8::Local<v8::Function> fun) {
-  Handle<v8::internal::JSFunction> f =
+  DirectHandle<v8::internal::JSFunction> f =
       Handle<v8::internal::JSFunction>::cast(v8::Utils::OpenHandle(*fun));
   return f->shared()->HasBreakInfo(f->GetIsolate());
 }
@@ -85,12 +86,12 @@ static bool HasBreakInfo(v8::Local<v8::Function> fun) {
 static i::Handle<i::BreakPoint> SetBreakPoint(v8::Local<v8::Function> fun,
                                               int position,
                                               const char* condition = nullptr) {
-  i::Handle<i::JSFunction> function =
+  i::DirectHandle<i::JSFunction> function =
       i::Handle<i::JSFunction>::cast(v8::Utils::OpenHandle(*fun));
   position += function->shared()->StartPosition();
   static int break_point_index = 0;
   i::Isolate* isolate = function->GetIsolate();
-  i::Handle<i::String> condition_string =
+  i::DirectHandle<i::String> condition_string =
       condition ? isolate->factory()->NewStringFromAsciiChecked(condition)
                 : isolate->factory()->empty_string();
   i::Debug* debug = isolate->debug();
@@ -141,7 +142,7 @@ Handle<FixedArray> GetDebuggedFunctions() {
   int i = 0;
   DebugInfoCollection::Iterator it(infos);
   for (; it.HasNext(); it.Advance()) {
-    Handle<DebugInfo> debug_info(it.Next(), isolate);
+    DirectHandle<DebugInfo> debug_info(it.Next(), isolate);
     debugged_functions->set(i++, *debug_info);
   }
 
@@ -4482,7 +4483,8 @@ TEST(BreakLocationIterator) {
       "}             \n"
       "f");
   Handle<i::Object> function_obj = v8::Utils::OpenHandle(*result);
-  Handle<i::JSFunction> function = Handle<i::JSFunction>::cast(function_obj);
+  DirectHandle<i::JSFunction> function =
+      DirectHandle<i::JSFunction>::cast(function_obj);
   Handle<i::SharedFunctionInfo> shared(function->shared(), i_isolate);
 
   EnableDebugger(isolate);
@@ -4830,7 +4832,7 @@ namespace {
 i::MaybeHandle<i::Script> FindScript(
     i::Isolate* isolate, const std::vector<i::Handle<i::Script>>& scripts,
     const char* name) {
-  Handle<i::String> i_name =
+  DirectHandle<i::String> i_name =
       isolate->factory()->NewStringFromAsciiChecked(name);
   for (const auto& script : scripts) {
     if (!IsString(script->name())) continue;
@@ -4876,11 +4878,11 @@ UNINITIALIZED_TEST(LoadedAtStartupScripts) {
 #endif  // V8_ENABLE_WEBASSEMBLY
     CHECK_EQ(count_by_type[i::Script::Type::kInspector], 0);
 
-    i::Handle<i::Script> gc_script =
+    i::DirectHandle<i::Script> gc_script =
         FindScript(i_isolate, scripts, "v8/gc").ToHandleChecked();
     CHECK_EQ(gc_script->type(), i::Script::Type::kExtension);
 
-    i::Handle<i::Script> normal_script =
+    i::DirectHandle<i::Script> normal_script =
         FindScript(i_isolate, scripts, "normal.js").ToHandleChecked();
     CHECK_EQ(normal_script->type(), i::Script::Type::kNormal);
   }
@@ -6300,7 +6302,7 @@ TEST(SuccessfulBreakpointConditionEvaluationEvent) {
   v8::Local<v8::Function> foo =
       CompileFunction(&env, "function foo() { const x = 5; }", "foo");
 
-  i::Handle<i::BreakPoint> bp = SetBreakPoint(foo, 0, "true");
+  i::DirectHandle<i::BreakPoint> bp = SetBreakPoint(foo, 0, "true");
   foo->Call(env.local(), env->Global(), 0, nullptr).ToLocalChecked();
   CHECK_EQ(1, break_point_hit_count);
   CHECK_EQ(bp->id(), delegate.breakpoint_id);
@@ -6322,7 +6324,7 @@ TEST(FailedBreakpointConditoinEvaluationEvent) {
   v8::Local<v8::Function> foo =
       CompileFunction(&env, "function foo() { const x = 5; }", "foo");
 
-  i::Handle<i::BreakPoint> bp = SetBreakPoint(foo, 0, "bar().");
+  i::DirectHandle<i::BreakPoint> bp = SetBreakPoint(foo, 0, "bar().");
   foo->Call(env.local(), env->Global(), 0, nullptr).ToLocalChecked();
   CHECK_EQ(0, break_point_hit_count);
   CHECK_EQ(bp->id(), delegate.breakpoint_id);
