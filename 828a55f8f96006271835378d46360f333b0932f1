@@ -147,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7320dcf0_827c9bec",
+        "filename": "src/base/template-meta-programming/string-literal.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-05-24T10:44:39Z",
+      "side": 1,
+      "message": "ah, we warn on implicit ctad because of the style guide...\n(https://google.github.io/styleguide/cppguide.html#CTAD)",
+      "parentUuid": "1e281c20_99c93554",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "828a55f8f96006271835378d46360f333b0932f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4955d621_76e4cafa",
