@@ -621,7 +621,7 @@ void VisitObjectWithEmbedderFields(Isolate* isolate, Tagged<JSObject> js_object,
 
   // Wrapper using cpp_heap_wrappable field.
   void* wrappable =
-      JSApiWrapper(js_object).GetCppHeapWrappable<kAnyExternalPointerTag>(
+      JSApiWrapper(js_object).GetCppHeapWrappable<CppHeapPointerTag::kAnyTag>(
           isolate);
   if (wrappable) {
     worklist.cpp_marking_state()->MarkAndPush(wrappable);

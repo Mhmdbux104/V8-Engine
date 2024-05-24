@@ -625,7 +625,7 @@ JSApiWrapper::JSApiWrapper(Tagged<JSObject> object) : object_(object) {
   DCHECK(IsJSApiWrapperObject(object));
 }
 
-template <ExternalPointerTag tag>
+template <CppHeapPointerTag tag>
 void* JSApiWrapper::GetCppHeapWrappable(
     IsolateForPointerCompression isolate) const {
   return reinterpret_cast<void*>(object_->TryReadCppHeapPointerField<tag>(
@@ -633,12 +633,12 @@ void* JSApiWrapper::GetCppHeapWrappable(
 }
 
 void* JSApiWrapper::GetCppHeapWrappable(IsolateForPointerCompression isolate,
-                                        ExternalPointerTag tag) const {
+                                        CppHeapPointerTag tag) const {
   return reinterpret_cast<void*>(object_->TryReadCppHeapPointerField(
       kCppHeapWrappableOffset, isolate, tag));
 }
 
-template <ExternalPointerTag tag>
+template <CppHeapPointerTag tag>
 void JSApiWrapper::SetCppHeapWrappable(IsolateForPointerCompression isolate,
                                        void* instance) {
   object_->WriteLazilyInitializedCppHeapPointerField<tag>(
@@ -650,7 +650,7 @@ void JSApiWrapper::SetCppHeapWrappable(IsolateForPointerCompression isolate,
 }
 
 void JSApiWrapper::SetCppHeapWrappable(IsolateForPointerCompression isolate,
-                                       void* instance, ExternalPointerTag tag) {
+                                       void* instance, CppHeapPointerTag tag) {
   object_->WriteLazilyInitializedCppHeapPointerField(
       JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset, isolate,
       reinterpret_cast<Address>(instance), tag);

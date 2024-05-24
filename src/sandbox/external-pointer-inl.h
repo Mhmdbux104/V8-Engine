@@ -8,6 +8,7 @@
 #include "include/v8-internal.h"
 #include "src/base/atomic-utils.h"
 #include "src/objects/slots-inl.h"
+#include "src/sandbox/cppheap-pointer-table-inl.h"
 #include "src/sandbox/external-buffer-table-inl.h"
 #include "src/sandbox/external-pointer-table-inl.h"
 #include "src/sandbox/external-pointer.h"
@@ -87,12 +88,12 @@ V8_INLINE Address ReadExternalPointerField(Address field_address,
 #endif  // V8_ENABLE_SANDBOX
 }
 
-template <ExternalPointerTag tag>
+template <CppHeapPointerTag tag>
 V8_INLINE Address TryReadCppHeapPointerField(
     Address field_address, IsolateForPointerCompression isolate) {
   CppHeapPointerSlot slot(field_address, tag);
 #ifdef V8_COMPRESS_POINTERS
-  static_assert(tag != kExternalPointerNullTag);
+  static_assert(tag != CppHeapPointerTag::kNullTag);
   // Handles may be written to objects from other threads so the handle needs
   // to be loaded atomically. We assume that the load from the table cannot
   // be reordered before the load of the handle due to the data dependency
@@ -110,10 +111,10 @@ V8_INLINE Address TryReadCppHeapPointerField(
 
 V8_INLINE Address TryReadCppHeapPointerField(
     Address field_address, IsolateForPointerCompression isolate,
-    ExternalPointerTag tag) {
+    CppHeapPointerTag tag) {
   CppHeapPointerSlot slot(field_address, tag);
 #ifdef V8_COMPRESS_POINTERS
-  DCHECK_NE(tag, kExternalPointerNullTag);
+  DCHECK_NE(tag, CppHeapPointerTag::kNullTag);
   // Handles may be written to objects from other threads so the handle needs
   // to be loaded atomically. We assume that the load from the table cannot
   // be reordered before the load of the handle due to the data dependency
@@ -129,15 +130,15 @@ V8_INLINE Address TryReadCppHeapPointerField(
 #endif  // !V8_COMPRESS_POINTERS
 }
 
-template <ExternalPointerTag tag>
+template <CppHeapPointerTag tag>
 V8_INLINE void WriteLazilyInitializedCppHeapPointerField(
     Address field_address, IsolateForPointerCompression isolate,
     Address value) {
   CppHeapPointerSlot slot(field_address, tag);
 #ifdef V8_COMPRESS_POINTERS
-  static_assert(tag != kExternalPointerNullTag);
+  static_assert(tag != CppHeapPointerTag::kNullTag);
   // See comment above for why this uses a Relaxed_Load and Release_Store.
-  ExternalPointerTable& table = isolate.GetCppHeapPointerTable();
+  CppHeapPointerTable& table = isolate.GetCppHeapPointerTable();
   const CppHeapPointerHandle handle = slot.Relaxed_LoadHandle();
   if (handle == kNullCppHeapPointerHandle) {
     // Field has not been initialized yet.
@@ -154,12 +155,12 @@ V8_INLINE void WriteLazilyInitializedCppHeapPointerField(
 
 V8_INLINE void WriteLazilyInitializedCppHeapPointerField(
     Address field_address, IsolateForPointerCompression isolate, Address value,
-    ExternalPointerTag tag) {
+    CppHeapPointerTag tag) {
   CppHeapPointerSlot slot(field_address, tag);
 #ifdef V8_COMPRESS_POINTERS
-  DCHECK_NE(tag, kExternalPointerNullTag);
+  DCHECK_NE(tag, CppHeapPointerTag::kNullTag);
   // See comment above for why this uses a Relaxed_Load and Release_Store.
-  ExternalPointerTable& table = isolate.GetCppHeapPointerTable();
+  CppHeapPointerTable& table = isolate.GetCppHeapPointerTable();
   const CppHeapPointerHandle handle = slot.Relaxed_LoadHandle();
   if (handle == kNullCppHeapPointerHandle) {
     // Field has not been initialized yet.
