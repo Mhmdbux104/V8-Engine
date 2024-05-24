@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa0473b_01ff498f",
+        "filename": "src/base/debug/stack_trace_zos.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-05-24T02:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6faf366f_45a2508a",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "b5351f5d548c96368ce40197800ce9952eaf0432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "811ddd00_8ff86457",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-05-23T07:19:25Z",
       "side": 1,
       "message": "constexpr size_t kDefaultStackSize",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "b5351f5d548c96368ce40197800ce9952eaf0432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a74be77d_73676886",
+        "filename": "src/base/debug/stack_trace_zos.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-05-24T02:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "811ddd00_8ff86457",
       "range": {
         "startLine": 31,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01641605_10a61d29",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-05-24T02:44:48Z",
+      "side": 1,
+      "message": "pthread_t on z/OS is a struct (one unsigned long long member). I\u0027ve added a comment in Patchset 2.",
+      "parentUuid": "d02b3259_8ff041c5",
+      "range": {
+        "startLine": 104,
+        "startChar": 16,
+        "endLine": 104,
+        "endChar": 25
+      },
+      "revId": "b5351f5d548c96368ce40197800ce9952eaf0432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af03e8ec_ed809f54",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-05-23T07:19:25Z",
       "side": 1,
       "message": "Let\u0027s use t he tracking bug here.\n\nIt\u0027s concerning that this is the only platform that doesn\u0027t support debug break.",
+      "range": {
+        "startLine": 734,
+        "startChar": 10,
+        "endLine": 734,
+        "endChar": 16
+      },
+      "revId": "b5351f5d548c96368ce40197800ce9952eaf0432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82dea1e8_29df42c1",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-05-24T02:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af03e8ec_ed809f54",
       "range": {
         "startLine": 734,
         "startChar": 10,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afed51e7_15a05730",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-05-24T02:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da49453c_cda2f130",
+      "range": {
+        "startLine": 873,
+        "startChar": 10,
+        "endLine": 873,
+        "endChar": 16
+      },
+      "revId": "b5351f5d548c96368ce40197800ce9952eaf0432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a5b0a5f_441f9439",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-05-23T07:19:25Z",
       "side": 1,
       "message": "I think if `Sampler::PlatformData` would not store a `pthread_t` that is initialized from `pthread_self()` but rather the result of `OS::GetCurrentThreadId()` (as `int`) then this would not require any `ThreadKey()` magic in the .cc file.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/libsampler/sampler.cc;drc\u003dc0265133106c7647e90f9aaa4377d28190b1a6a9;bpv\u003d1;bpt\u003d1;l\u003d198",
+      "range": {
+        "startLine": 157,
+        "startChar": 7,
+        "endLine": 157,
+        "endChar": 20
+      },
+      "revId": "b5351f5d548c96368ce40197800ce9952eaf0432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3368217_baa048dd",
+        "filename": "src/libsampler/sampler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-05-24T02:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a5b0a5f_441f9439",
       "range": {
         "startLine": 157,
         "startChar": 7,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1add3d43_71141190",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-05-24T02:44:48Z",
+      "side": 1,
+      "message": "Thanks Michael for your feedback. Please see updates in the patchset 2.",
+      "revId": "cc62d3877b402c63f11deb9e9aa3299274af78d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
