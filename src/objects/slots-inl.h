@@ -304,7 +304,7 @@ void CppHeapPointerSlot::Release_StoreHandle(
 Address CppHeapPointerSlot::try_load(
     IsolateForPointerCompression isolate) const {
 #ifdef V8_COMPRESS_POINTERS
-  const ExternalPointerTable& table = isolate.GetCppHeapPointerTable();
+  const CppHeapPointerTable& table = isolate.GetCppHeapPointerTable();
   CppHeapPointerHandle handle = Relaxed_LoadHandle();
   if (handle == kNullCppHeapPointerHandle) {
     return kNullAddress;
@@ -318,7 +318,7 @@ Address CppHeapPointerSlot::try_load(
 void CppHeapPointerSlot::store(IsolateForPointerCompression isolate,
                                Address value) const {
 #ifdef V8_COMPRESS_POINTERS
-  ExternalPointerTable& table = isolate.GetCppHeapPointerTable();
+  CppHeapPointerTable& table = isolate.GetCppHeapPointerTable();
   CppHeapPointerHandle handle = Relaxed_LoadHandle();
   table.Set(handle, value, tag_);
 #else   // !V8_COMPRESS_POINTERS
