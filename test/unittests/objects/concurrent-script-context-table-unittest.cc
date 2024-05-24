@@ -102,7 +102,7 @@ TEST_F(ConcurrentScriptContextTableTest, ScriptContextTable_Extend) {
 
   Factory* factory = i_isolate()->factory();
   Handle<NativeContext> native_context = factory->NewNativeContext();
-  Handle<Map> script_context_map = factory->NewContextfulMap(
+  DirectHandle<Map> script_context_map = factory->NewContextfulMap(
       native_context, SCRIPT_CONTEXT_TYPE, kVariableSizeSentinel);
   script_context_map->set_native_context(*native_context);
   native_context->set_script_context_map(*script_context_map);
@@ -110,7 +110,7 @@ TEST_F(ConcurrentScriptContextTableTest, ScriptContextTable_Extend) {
   Handle<ScriptContextTable> script_context_table =
       factory->NewScriptContextTable();
 
-  Handle<ScopeInfo> scope_info =
+  DirectHandle<ScopeInfo> scope_info =
       ReadOnlyRoots(i_isolate()).global_this_binding_scope_info_handle();
 
   for (int i = 0; i < 10; ++i) {
@@ -152,12 +152,12 @@ TEST_F(ConcurrentScriptContextTableTest,
 
   Factory* factory = i_isolate()->factory();
   Handle<NativeContext> native_context = factory->NewNativeContext();
-  Handle<Map> script_context_map = factory->NewContextfulMap(
+  DirectHandle<Map> script_context_map = factory->NewContextfulMap(
       native_context, SCRIPT_CONTEXT_TYPE, kVariableSizeSentinel);
   script_context_map->set_native_context(*native_context);
   native_context->set_script_context_map(*script_context_map);
 
-  Handle<ScopeInfo> scope_info =
+  DirectHandle<ScopeInfo> scope_info =
       ReadOnlyRoots(i_isolate()).global_this_binding_scope_info_handle();
 
   Handle<ScriptContextTable> script_context_table =

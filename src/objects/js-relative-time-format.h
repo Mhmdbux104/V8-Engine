@@ -38,11 +38,11 @@ class JSRelativeTimeFormat
   // Creates relative time format object with properties derived from input
   // locales and options.
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSRelativeTimeFormat> New(
-      Isolate* isolate, Handle<Map> map, Handle<Object> locales,
+      Isolate* isolate, DirectHandle<Map> map, Handle<Object> locales,
       Handle<Object> options);
 
   V8_WARN_UNUSED_RESULT static Handle<JSObject> ResolvedOptions(
-      Isolate* isolate, Handle<JSRelativeTimeFormat> format_holder);
+      Isolate* isolate, DirectHandle<JSRelativeTimeFormat> format_holder);
 
   Handle<String> NumericAsString() const;
 

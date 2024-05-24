@@ -791,7 +791,7 @@ std::shared_ptr<ModuleEmbedderData> GetModuleDataFromContext(
     Local<Context> context) {
   v8::Local<v8::Value> module_data =
       context->GetEmbedderData(kModuleEmbedderDataIndex);
-  i::Handle<i::Managed<ModuleEmbedderData>> module_data_managed =
+  i::DirectHandle<i::Managed<ModuleEmbedderData>> module_data_managed =
       i::Handle<i::Managed<ModuleEmbedderData>>::cast(
           Utils::OpenHandle<Value, i::Object>(module_data));
   return module_data_managed->get();
@@ -956,7 +956,7 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
   }
   if (options.compile_only) return true;
   if (options.compile_options == ScriptCompiler::kConsumeCodeCache) {
-    i::Handle<i::Script> i_script(
+    i::DirectHandle<i::Script> i_script(
         i::Script::cast(Utils::OpenDirectHandle(*script)->shared()->script()),
         i_isolate);
     // TODO(cbruni, chromium:1244145): remove once context-allocated.
@@ -2320,7 +2320,8 @@ void Shell::TestVerifySourcePositions(
         i_isolate);
   }
 
-  i::Handle<i::JSFunction> function = i::Handle<i::JSFunction>::cast(callable);
+  i::DirectHandle<i::JSFunction> function =
+      i::Handle<i::JSFunction>::cast(callable);
   if (!function->shared()->HasBytecodeArray()) {
     ThrowError(isolate, "Function has no BytecodeArray attached.");
     return;

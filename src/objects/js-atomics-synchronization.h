@@ -264,8 +264,8 @@ class JSAtomicsMutex
   inline bool IsHeld();
   inline bool IsCurrentThreadOwner();
 
-  void UnlockAsyncLockedMutex(Isolate* requester,
-                              Handle<Foreign> async_locked_waiter_wrapper);
+  void UnlockAsyncLockedMutex(
+      Isolate* requester, DirectHandle<Foreign> async_locked_waiter_wrapper);
 
   static void CleanupMatchingAsyncWaiters(Isolate* isolate,
                                           WaiterQueueNode* node,
@@ -337,21 +337,21 @@ class JSAtomicsMutex
       Isolate* requester, Handle<JSAtomicsMutex> mutex,
       std::atomic<StateT>* state);
   V8_INLINE static bool BackoffTryLock(Isolate* requester,
-                                       Handle<JSAtomicsMutex> mutex,
+                                       DirectHandle<JSAtomicsMutex> mutex,
                                        std::atomic<StateT>* state);
   static bool DequeueTimedOutAsyncWaiter(Isolate* requester,
-                                         Handle<JSAtomicsMutex> mutex,
+                                         DirectHandle<JSAtomicsMutex> mutex,
                                          std::atomic<StateT>* state,
                                          WaiterQueueNode* timed_out_waiter);
 
-  V8_EXPORT_PRIVATE static bool MaybeEnqueueNode(Isolate* requester,
-                                                 Handle<JSAtomicsMutex> mutex,
-                                                 std::atomic<StateT>* state,
-                                                 WaiterQueueNode* this_waiter);
+  V8_EXPORT_PRIVATE static bool MaybeEnqueueNode(
+      Isolate* requester, DirectHandle<JSAtomicsMutex> mutex,
+      std::atomic<StateT>* state, WaiterQueueNode* this_waiter);
 
   using LockSlowPathWrapper = std::function<bool(std::atomic<StateT>* state)>;
 
-  static inline bool LockImpl(Isolate* requester, Handle<JSAtomicsMutex> mutex,
+  static inline bool LockImpl(Isolate* requester,
+                              DirectHandle<JSAtomicsMutex> mutex,
                               base::Optional<base::TimeDelta> timeout,
                               LockSlowPathWrapper slow_path_wrapper);
 
@@ -412,7 +412,8 @@ class JSAtomicsCondition
 
   V8_EXPORT_PRIVATE static MaybeHandle<JSPromise> WaitAsync(
       Isolate* requester, Handle<JSAtomicsCondition> cv,
-      Handle<JSAtomicsMutex> mutex, base::Optional<base::TimeDelta> timeout);
+      DirectHandle<JSAtomicsMutex> mutex,
+      base::Optional<base::TimeDelta> timeout);
 
   static void HandleAsyncNotify(WaitAsyncWaiterQueueNode* node);
   static void HandleAsyncTimeout(WaitAsyncWaiterQueueNode* node);
@@ -439,12 +440,13 @@ class JSAtomicsCondition
  private:
   friend class Factory;
 
-  static void QueueWaiter(Isolate* requester, Handle<JSAtomicsCondition> cv,
+  static void QueueWaiter(Isolate* requester,
+                          DirectHandle<JSAtomicsCondition> cv,
                           WaiterQueueNode* waiter);
 
   using DequeueAction = std::function<uint32_t(WaiterQueueNode**)>;
   static uint32_t DequeueExplicit(Isolate* requester,
-                                  Handle<JSAtomicsCondition> cv,
+                                  DirectHandle<JSAtomicsCondition> cv,
                                   std::atomic<StateT>* state,
                                   const DequeueAction& dequeue_action);
 };

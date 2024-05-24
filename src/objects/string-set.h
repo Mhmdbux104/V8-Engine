@@ -33,7 +33,7 @@ class StringSet : public HashTable<StringSet, StringSetShape> {
   V8_EXPORT_PRIVATE static Handle<StringSet> Add(Isolate* isolate,
                                                  Handle<StringSet> stringset,
                                                  Handle<String> name);
-  V8_EXPORT_PRIVATE bool Has(Isolate* isolate, Handle<String> name);
+  V8_EXPORT_PRIVATE bool Has(Isolate* isolate, DirectHandle<String> name);
 
   DECL_CAST(StringSet)
   OBJECT_CONSTRUCTORS(StringSet, HashTable<StringSet, StringSetShape>);

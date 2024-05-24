@@ -1044,7 +1044,7 @@ auto Trap::make(Store* store_abs, const Message& message) -> own<Trap> {
   i::Isolate* isolate = store->i_isolate();
   v8::Isolate::Scope isolate_scope(store->isolate());
   i::HandleScope handle_scope(isolate);
-  i::Handle<i::String> string = VecToString(isolate, message);
+  i::DirectHandle<i::String> string = VecToString(isolate, message);
   i::Handle<i::JSObject> exception =
       isolate->factory()->NewError(isolate->error_function(), string);
   i::JSObject::AddProperty(isolate, exception,
@@ -1058,7 +1058,7 @@ auto Trap::message() const -> Message {
   v8::Isolate::Scope isolate_scope(reinterpret_cast<v8::Isolate*>(isolate));
   i::HandleScope handle_scope(isolate);
 
-  i::Handle<i::JSMessageObject> message =
+  i::DirectHandle<i::JSMessageObject> message =
       isolate->CreateMessage(impl(this)->v8_object(), nullptr);
   i::Handle<i::String> result = i::MessageHandler::GetMessage(isolate, message);
   result = i::String::Flatten(isolate, result);  // For performance.
@@ -1073,8 +1073,9 @@ namespace {
 own<Instance> GetInstance(StoreImpl* store,
                           i::Handle<i::WasmInstanceObject> instance);
 
-own<Frame> CreateFrameFromInternal(i::Handle<i::FixedArray> frames, int index,
-                                   i::Isolate* isolate, StoreImpl* store) {
+own<Frame> CreateFrameFromInternal(i::DirectHandle<i::FixedArray> frames,
+                                   int index, i::Isolate* isolate,
+                                   StoreImpl* store) {
   PtrComprCageAccessScope ptr_compr_cage_access_scope(isolate);
   i::Handle<i::CallSiteInfo> frame(i::CallSiteInfo::cast(frames->get(index)),
                                    isolate);
@@ -1205,7 +1206,8 @@ auto Module::imports() const -> ownvec<ImportType> {
   return imports;
 }
 
-ownvec<ExportType> ExportsImpl(i::Handle<i::WasmModuleObject> module_obj) {
+ownvec<ExportType> ExportsImpl(
+    i::DirectHandle<i::WasmModuleObject> module_obj) {
   const i::wasm::NativeModule* native_module = module_obj->native_module();
   const i::wasm::WasmModule* module = native_module->module();
   const v8::base::Vector<const uint8_t> wire_bytes =
@@ -1333,7 +1335,7 @@ auto Extern::copy() const -> own<Extern> { return impl(this)->copy(); }
 
 auto Extern::kind() const -> ExternKind {
   PtrComprCageAccessScope ptr_compr_cage_access_scope(impl(this)->isolate());
-  i::Handle<i::JSReceiver> obj = impl(this)->v8_object();
+  i::DirectHandle<i::JSReceiver> obj = impl(this)->v8_object();
   if (i::WasmExternalFunction::IsWasmExternalFunction(*obj)) {
     return wasm::EXTERN_FUNC;
   }
@@ -1471,7 +1473,7 @@ class SignatureHelper : public i::AllStatic {
   }
 
   static i::Tagged<i::PodArray<i::wasm::ValueType>> GetSig(
-      i::Handle<i::JSFunction> function) {
+      i::DirectHandle<i::JSFunction> function) {
     return i::WasmCapiFunction::cast(*function)->GetSerializedSignature();
   }
 };
@@ -1519,7 +1521,7 @@ auto Func::type() const -> own<FuncType> {
     return SignatureHelper::Deserialize(SignatureHelper::GetSig(func));
   }
   DCHECK(i::WasmExportedFunction::IsWasmExportedFunction(*func));
-  i::Handle<i::WasmExportedFunction> function =
+  i::DirectHandle<i::WasmExportedFunction> function =
       i::Handle<i::WasmExportedFunction>::cast(func);
   return FunctionSigToFuncType(function->instance_data()
                                    ->module()
@@ -1535,7 +1537,7 @@ auto Func::param_arity() const -> size_t {
         SignatureHelper::GetSig(func));
   }
   DCHECK(i::WasmExportedFunction::IsWasmExportedFunction(*func));
-  i::Handle<i::WasmExportedFunction> function =
+  i::DirectHandle<i::WasmExportedFunction> function =
       i::Handle<i::WasmExportedFunction>::cast(func);
   const i::wasm::FunctionSig* sig = function->instance_data()
                                         ->module()
@@ -1552,7 +1554,7 @@ auto Func::result_arity() const -> size_t {
         SignatureHelper::GetSig(func));
   }
   DCHECK(i::WasmExportedFunction::IsWasmExportedFunction(*func));
-  i::Handle<i::WasmExportedFunction> function =
+  i::DirectHandle<i::WasmExportedFunction> function =
       i::Handle<i::WasmExportedFunction>::cast(func);
   const i::wasm::FunctionSig* sig = function->instance_data()
                                         ->module()
@@ -1574,10 +1576,10 @@ i::Handle<i::Object> WasmRefToV8(i::Isolate* isolate, const Ref* ref) {
   return impl(ref)->v8_object();
 }
 
-void PrepareFunctionData(i::Isolate* isolate,
-                         i::Handle<i::WasmExportedFunctionData> function_data,
-                         const i::wasm::FunctionSig* sig,
-                         const i::wasm::WasmModule* module) {
+void PrepareFunctionData(
+    i::Isolate* isolate,
+    i::DirectHandle<i::WasmExportedFunctionData> function_data,
+    const i::wasm::FunctionSig* sig, const i::wasm::WasmModule* module) {
   // If the data is already populated, return immediately.
   // TODO(saelo): We need to use full pointer comparison here while not all Code
   // objects have migrated into trusted space.
@@ -1587,7 +1589,7 @@ void PrepareFunctionData(i::Isolate* isolate,
     return;
   }
   // Compile wrapper code.
-  i::Handle<i::Code> wrapper_code =
+  i::DirectHandle<i::Code> wrapper_code =
       i::compiler::CompileCWasmEntry(isolate, sig, module);
   function_data->set_c_wrapper_code(*wrapper_code);
   // Compute packed args size.
@@ -1719,7 +1721,7 @@ auto Func::call(const Val args[], Val results[]) const -> own<Trap> {
   DCHECK(IsWasmExportedFunctionData(raw_function_data));
   i::Handle<i::WasmExportedFunctionData> function_data{
       i::WasmExportedFunctionData::cast(raw_function_data), isolate};
-  i::Handle<i::WasmTrustedInstanceData> instance_data{
+  i::DirectHandle<i::WasmTrustedInstanceData> instance_data{
       function_data->instance_data(), isolate};
   int function_index = function_data->function_index();
   const i::wasm::WasmModule* module = instance_data->module();
@@ -1905,7 +1907,7 @@ auto Global::make(Store* store_abs, const GlobalType* type, const Val& val)
 }
 
 auto Global::type() const -> own<GlobalType> {
-  i::Handle<i::WasmGlobalObject> v8_global = impl(this)->v8_object();
+  i::DirectHandle<i::WasmGlobalObject> v8_global = impl(this)->v8_object();
   ValKind kind = V8ValueTypeToWasm(v8_global->type());
   Mutability mutability = v8_global->is_mutable() ? VAR : CONST;
   return GlobalType::make(ValType::make(kind), mutability);
@@ -1913,7 +1915,7 @@ auto Global::type() const -> own<GlobalType> {
 
 auto Global::get() const -> Val {
   PtrComprCageAccessScope ptr_compr_cage_access_scope(impl(this)->isolate());
-  i::Handle<i::WasmGlobalObject> v8_global = impl(this)->v8_object();
+  i::DirectHandle<i::WasmGlobalObject> v8_global = impl(this)->v8_object();
   switch (v8_global->type().kind()) {
     case i::wasm::kI32:
       return Val(v8_global->GetI32());
@@ -1954,7 +1956,7 @@ auto Global::get() const -> Val {
 
 void Global::set(const Val& val) {
   v8::Isolate::Scope isolate_scope(impl(this)->store()->isolate());
-  i::Handle<i::WasmGlobalObject> v8_global = impl(this)->v8_object();
+  i::DirectHandle<i::WasmGlobalObject> v8_global = impl(this)->v8_object();
   switch (val.kind()) {
     case I32:
       return v8_global->SetI32(val.i32());
@@ -2032,8 +2034,8 @@ auto Table::make(Store* store_abs, const TableType* type, const Ref* ref)
       maximum, isolate->factory()->null_value());
 
   if (ref) {
-    i::Handle<i::FixedArray> entries{table_obj->entries(), isolate};
-    i::Handle<i::JSReceiver> init = impl(ref)->v8_object();
+    i::DirectHandle<i::FixedArray> entries{table_obj->entries(), isolate};
+    i::DirectHandle<i::JSReceiver> init = impl(ref)->v8_object();
     DCHECK(i::wasm::max_table_init_entries() <= i::kMaxInt);
     for (int i = 0; i < static_cast<int>(minimum); i++) {
       // This doesn't call WasmTableObject::Set because the table has
@@ -2047,7 +2049,7 @@ auto Table::make(Store* store_abs, const TableType* type, const Ref* ref)
 }
 
 auto Table::type() const -> own<TableType> {
-  i::Handle<i::WasmTableObject> table = impl(this)->v8_object();
+  i::DirectHandle<i::WasmTableObject> table = impl(this)->v8_object();
   uint32_t min = table->current_length();
   uint32_t max;
   if (!i::Object::ToUint32(table->maximum_length(), &max)) max = 0xFFFFFFFFu;
@@ -2165,7 +2167,7 @@ auto Memory::make(Store* store_abs, const MemoryType* type) -> own<Memory> {
 
 auto Memory::type() const -> own<MemoryType> {
   PtrComprCageAccessScope ptr_compr_cage_access_scope(impl(this)->isolate());
-  i::Handle<i::WasmMemoryObject> memory = impl(this)->v8_object();
+  i::DirectHandle<i::WasmMemoryObject> memory = impl(this)->v8_object();
   uint32_t min = static_cast<uint32_t>(memory->array_buffer()->byte_length() /
                                        i::wasm::kWasmPageSize);
   uint32_t max =
@@ -2289,7 +2291,7 @@ auto Instance::exports() const -> ownvec<Extern> {
   v8::Isolate::Scope isolate_scope(store->isolate());
   i::HandleScope handle_scope(isolate);
   CheckAndHandleInterrupts(isolate);
-  i::Handle<i::WasmInstanceObject> instance_obj = instance->v8_object();
+  i::DirectHandle<i::WasmInstanceObject> instance_obj = instance->v8_object();
   i::Handle<i::WasmModuleObject> module_obj(instance_obj->module_object(),
                                             isolate);
   i::Handle<i::JSObject> exports_obj(instance_obj->exports_object(), isolate);

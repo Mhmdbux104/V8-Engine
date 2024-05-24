@@ -214,10 +214,11 @@ namespace {
 // Convert the raw frames as written by Isolate::CaptureSimpleStackTrace into
 // a JSArray of JSCallSite objects.
 MaybeHandle<JSArray> GetStackFrames(Isolate* isolate,
-                                    Handle<FixedArray> frames) {
+                                    DirectHandle<FixedArray> frames) {
   int frame_count = frames->length();
   Handle<JSFunction> constructor = isolate->callsite_function();
-  Handle<FixedArray> sites = isolate->factory()->NewFixedArray(frame_count);
+  DirectHandle<FixedArray> sites =
+      isolate->factory()->NewFixedArray(frame_count);
   for (int i = 0; i < frame_count; ++i) {
     Handle<CallSiteInfo> frame(CallSiteInfo::cast(frames->get(i)), isolate);
     Handle<JSObject> site;

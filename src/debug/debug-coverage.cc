@@ -512,7 +512,7 @@ void CollectAndMaybeResetCounts(Isolate* isolate,
       // Feedback vectors are already listed to prevent losing them to GC.
       DCHECK(IsArrayList(
           *isolate->factory()->feedback_vectors_for_profiling_tools()));
-      Handle<ArrayList> list = Handle<ArrayList>::cast(
+      DirectHandle<ArrayList> list = Handle<ArrayList>::cast(
           isolate->factory()->feedback_vectors_for_profiling_tools());
       for (int i = 0; i < list->length(); i++) {
         Tagged<FeedbackVector> vector = FeedbackVector::cast(list->get(i));

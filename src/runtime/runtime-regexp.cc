@@ -83,7 +83,7 @@ int LookupNamedCapture(const std::function<bool(Tagged<String>)>& name_matches,
 class CompiledReplacement {
  public:
   // Return whether the replacement is simple.
-  bool Compile(Isolate* isolate, Handle<JSRegExp> regexp,
+  bool Compile(Isolate* isolate, DirectHandle<JSRegExp> regexp,
                Handle<String> replacement, int capture_count,
                int subject_length);
 
@@ -335,7 +335,8 @@ class CompiledReplacement {
   base::SmallVector<Handle<String>, kStaticVectorSlots> replacement_substrings_;
 };
 
-bool CompiledReplacement::Compile(Isolate* isolate, Handle<JSRegExp> regexp,
+bool CompiledReplacement::Compile(Isolate* isolate,
+                                  DirectHandle<JSRegExp> regexp,
                                   Handle<String> replacement, int capture_count,
                                   int subject_length) {
   {
@@ -385,7 +386,6 @@ bool CompiledReplacement::Compile(Isolate* isolate, Handle<JSRegExp> regexp,
   }
   return false;
 }
-
 
 void CompiledReplacement::Apply(ReplacementStringBuilder* builder,
                                 int match_from, int match_to, int32_t* match) {
@@ -557,8 +557,9 @@ void TruncateRegexpIndicesList(Isolate* isolate) {
 template <typename ResultSeqString>
 V8_WARN_UNUSED_RESULT static Tagged<Object>
 StringReplaceGlobalAtomRegExpWithString(
-    Isolate* isolate, Handle<String> subject, Handle<JSRegExp> pattern_regexp,
-    Handle<String> replacement, Handle<RegExpMatchInfo> last_match_info) {
+    Isolate* isolate, Handle<String> subject,
+    DirectHandle<JSRegExp> pattern_regexp, DirectHandle<String> replacement,
+    Handle<RegExpMatchInfo> last_match_info) {
   DCHECK(subject->IsFlat());
   DCHECK(replacement->IsFlat());
 
@@ -835,7 +836,7 @@ RUNTIME_FUNCTION(Runtime_StringSplit) {
         isolate);
     if (*cached_answer != Smi::zero()) {
       // The cache FixedArray is a COW-array and can therefore be reused.
-      Handle<JSArray> result = isolate->factory()->NewJSArrayWithElements(
+      DirectHandle<JSArray> result = isolate->factory()->NewJSArrayWithElements(
           Handle<FixedArray>::cast(cached_answer));
       return *result;
     }
@@ -861,7 +862,7 @@ RUNTIME_FUNCTION(Runtime_StringSplit) {
   // Create JSArray of substrings separated by separator.
   int part_count = static_cast<int>(indices->size());
 
-  Handle<JSArray> result = isolate->factory()->NewJSArray(
+  DirectHandle<JSArray> result = isolate->factory()->NewJSArray(
       PACKED_ELEMENTS, part_count, part_count,
       ArrayStorageAllocationMode::INITIALIZE_ARRAY_ELEMENTS_WITH_HOLE);
 
@@ -875,7 +876,7 @@ RUNTIME_FUNCTION(Runtime_StringSplit) {
     int part_start = 0;
     FOR_WITH_HANDLE_SCOPE(isolate, int, i = 0, i, i < part_count, i++, {
       int part_end = indices->at(i);
-      Handle<String> substring =
+      DirectHandle<String> substring =
           isolate->factory()->NewProperSubString(subject, part_start, part_end);
       elements->set(i, *substring);
       part_start = part_end + pattern_length;
@@ -986,7 +987,7 @@ RUNTIME_FUNCTION(Runtime_RegExpBuildIndices) {
   Handle<RegExpMatchInfo> match_info = args.at<RegExpMatchInfo>(1);
   Handle<Object> maybe_names = args.at(2);
 #ifdef DEBUG
-  Handle<JSRegExp> regexp = args.at<JSRegExp>(0);
+  DirectHandle<JSRegExp> regexp = args.at<JSRegExp>(0);
   DCHECK(regexp->flags() & JSRegExp::kHasIndices);
 #endif
 
@@ -997,7 +998,7 @@ namespace {
 
 class MatchInfoBackedMatch : public String::Match {
  public:
-  MatchInfoBackedMatch(Isolate* isolate, Handle<JSRegExp> regexp,
+  MatchInfoBackedMatch(Isolate* isolate, DirectHandle<JSRegExp> regexp,
                        Handle<String> subject,
                        Handle<RegExpMatchInfo> match_info)
       : isolate_(isolate), match_info_(match_info) {
@@ -1163,7 +1164,7 @@ class VectorBackedMatch : public String::Match {
 // Create the groups object (see also the RegExp result creation in
 // RegExpBuiltinsAssembler::ConstructNewResultFromMatchInfo).
 Handle<JSObject> ConstructNamedCaptureGroupsObject(
-    Isolate* isolate, Handle<FixedArray> capture_map,
+    Isolate* isolate, DirectHandle<FixedArray> capture_map,
     const std::function<Tagged<Object>(int)>& f_get_capture) {
   Handle<JSObject> groups = isolate->factory()->NewJSObjectWithNullProto();
 
@@ -1239,10 +1240,10 @@ static Tagged<Object> SearchRegExpMultiple(
       for (int i = 0; i < capture_registers; i++) {
         raw_last_match[i] = Smi::ToInt(last_match_cache->get(i));
       }
-      Handle<FixedArray> cached_fixed_array =
+      DirectHandle<FixedArray> cached_fixed_array =
           Handle<FixedArray>(FixedArray::cast(cached_answer), isolate);
       // The cache FixedArray is a COW-array and we need to return a copy.
-      Handle<FixedArray> copied_fixed_array =
+      DirectHandle<FixedArray> copied_fixed_array =
           isolate->factory()->CopyFixedArrayWithMap(
               cached_fixed_array, isolate->factory()->fixed_array_map());
       RegExp::SetLastMatchInfo(isolate, last_match_array, subject,
@@ -1307,7 +1308,7 @@ static Tagged<Object> SearchRegExpMultiple(
           if (start >= 0) {
             int end = current_match[i * 2 + 1];
             DCHECK(start <= end);
-            Handle<String> substring =
+            DirectHandle<String> substring =
                 isolate->factory()->NewSubString(subject, start, end);
             elements->set(cursor++, *substring);
           } else {
@@ -1322,7 +1323,7 @@ static Tagged<Object> SearchRegExpMultiple(
         if (has_named_captures) {
           Handle<FixedArray> capture_map =
               Handle<FixedArray>::cast(maybe_capture_map);
-          Handle<JSObject> groups = ConstructNamedCaptureGroupsObject(
+          DirectHandle<JSObject> groups = ConstructNamedCaptureGroupsObject(
               isolate, capture_map, [=](int ix) { return elements->get(ix); });
           elements->set(cursor++, *groups);
         }
@@ -1356,8 +1357,10 @@ static Tagged<Object> SearchRegExpMultiple(
       for (int i = 0; i < capture_registers; i++) {
         last_match_cache->set(i, Smi::FromInt(last_match[i]));
       }
-      Handle<FixedArray> result_fixed_array = FixedArray::RightTrimOrEmpty(
-          isolate, indirect_handle(builder.array(), isolate), builder.length());
+      DirectHandle<FixedArray> result_fixed_array =
+          FixedArray::RightTrimOrEmpty(
+              isolate, indirect_handle(builder.array(), isolate),
+              builder.length());
       // Cache the result and copy the FixedArray into a COW array.
       Handle<FixedArray> copied_fixed_array =
           isolate->factory()->CopyFixedArrayWithMap(
@@ -1733,7 +1736,7 @@ RUNTIME_FUNCTION(Runtime_RegExpSplit) {
 
     if (!IsNull(*result, isolate)) return *factory->NewJSArray(0);
 
-    Handle<FixedArray> elems = factory->NewFixedArray(1);
+    DirectHandle<FixedArray> elems = factory->NewFixedArray(1);
     elems->set(0, *string);
     return *factory->NewJSArrayWithElements(elems);
   }
@@ -2038,7 +2041,8 @@ RUNTIME_FUNCTION(Runtime_RegExpStringFromFlags) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
   auto regexp = JSRegExp::cast(args[0]);
-  Handle<String> flags = JSRegExp::StringFromFlags(isolate, regexp->flags());
+  DirectHandle<String> flags =
+      JSRegExp::StringFromFlags(isolate, regexp->flags());
   return *flags;
 }
 

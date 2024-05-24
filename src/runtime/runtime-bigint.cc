@@ -37,8 +37,8 @@ RUNTIME_FUNCTION(Runtime_BigIntCompareToString) {
 RUNTIME_FUNCTION(Runtime_BigIntEqualToBigInt) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(2, args.length());
-  Handle<BigInt> lhs = args.at<BigInt>(0);
-  Handle<BigInt> rhs = args.at<BigInt>(1);
+  DirectHandle<BigInt> lhs = args.at<BigInt>(0);
+  DirectHandle<BigInt> rhs = args.at<BigInt>(1);
   bool result = BigInt::EqualToBigInt(*lhs, *rhs);
   return *isolate->factory()->ToBoolean(result);
 }

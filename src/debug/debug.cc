@@ -213,7 +213,7 @@ MaybeHandle<FixedArray> Debug::CheckBreakPointsForLocations(
         debug_info, &break_locations[i], &location_has_break_points);
     has_break_points_at_all |= location_has_break_points;
     if (!check_result.is_null()) {
-      Handle<FixedArray> break_points_current_hit =
+      DirectHandle<FixedArray> break_points_current_hit =
           check_result.ToHandleChecked();
       int num_objects = break_points_current_hit->length();
       for (int j = 0; j < num_objects; ++j) {
@@ -263,9 +263,9 @@ Tagged<JSGeneratorObject> BreakLocation::GetGeneratorObjectForSuspendedFrame(
   return JSGeneratorObject::cast(generator_obj);
 }
 
-int BreakLocation::BreakIndexFromCodeOffset(Handle<DebugInfo> debug_info,
-                                            Handle<AbstractCode> abstract_code,
-                                            int offset) {
+int BreakLocation::BreakIndexFromCodeOffset(
+    Handle<DebugInfo> debug_info, DirectHandle<AbstractCode> abstract_code,
+    int offset) {
   // Run through all break points to locate the one closest to the address.
   int closest_break = 0;
   int distance = kMaxInt;
@@ -633,7 +633,8 @@ Debug::OnInstrumentationBreak() {
       v8::Utils::ToLocal(isolate_->native_context()), kInstrumentationId);
 }
 
-void Debug::Break(JavaScriptFrame* frame, Handle<JSFunction> break_target) {
+void Debug::Break(JavaScriptFrame* frame,
+                  DirectHandle<JSFunction> break_target) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   // Just continue if breaks are disabled or debugger cannot be loaded.
   if (break_disabled()) return;
@@ -820,14 +821,14 @@ bool Debug::IsBreakOnInstrumentation(Handle<DebugInfo> debug_info,
       debug_info->GetBreakPoints(isolate_, location.position());
   DCHECK(!IsUndefined(*break_points, isolate_));
   if (!IsFixedArray(*break_points)) {
-    const Handle<BreakPoint> break_point =
+    const DirectHandle<BreakPoint> break_point =
         Handle<BreakPoint>::cast(break_points);
     return break_point->id() == kInstrumentationId;
   }
 
-  Handle<FixedArray> array(FixedArray::cast(*break_points), isolate_);
+  DirectHandle<FixedArray> array(FixedArray::cast(*break_points), isolate_);
   for (int i = 0; i < array->length(); ++i) {
-    const Handle<BreakPoint> break_point =
+    const DirectHandle<BreakPoint> break_point =
         Handle<BreakPoint>::cast(handle(array->get(i), isolate_));
     if (break_point->id() == kInstrumentationId) {
       return true;
@@ -836,8 +837,8 @@ bool Debug::IsBreakOnInstrumentation(Handle<DebugInfo> debug_info,
   return false;
 }
 
-bool Debug::IsBreakOnDebuggerStatement(Handle<SharedFunctionInfo> function,
-                                       const BreakLocation& location) {
+bool Debug::IsBreakOnDebuggerStatement(
+    DirectHandle<SharedFunctionInfo> function, const BreakLocation& location) {
   if (!function->HasBytecodeArray()) {
     return false;
   }
@@ -869,7 +870,7 @@ MaybeHandle<FixedArray> Debug::CheckBreakPoints(Handle<DebugInfo> debug_info,
 }
 
 bool Debug::IsMutedAtAnyBreakLocation(
-    Handle<SharedFunctionInfo> function,
+    DirectHandle<SharedFunctionInfo> function,
     const std::vector<BreakLocation>& locations) {
   // A break location is considered muted if break locations on the current
   // statement have at least one break point, and all of these break points
@@ -894,7 +895,7 @@ bool Debug::IsMutedAtAnyBreakLocation(
 }
 
 #if V8_ENABLE_WEBASSEMBLY
-void Debug::SetMutedWasmLocation(Handle<Script> script, int position) {
+void Debug::SetMutedWasmLocation(DirectHandle<Script> script, int position) {
   thread_local_.muted_function_ = *script;
   thread_local_.muted_position_ = position;
 }
@@ -918,7 +919,7 @@ bool ToHandle(Isolate* isolate, base::Optional<Tagged<DebugInfo>> debug_info,
 }  // namespace
 
 // Check whether a single break point object is triggered.
-bool Debug::CheckBreakPoint(Handle<BreakPoint> break_point,
+bool Debug::CheckBreakPoint(DirectHandle<BreakPoint> break_point,
                             bool is_break_at_entry) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   HandleScope scope(isolate_);
@@ -993,7 +994,7 @@ bool Debug::SetBreakpoint(Handle<SharedFunctionInfo> shared,
 }
 
 bool Debug::SetBreakPointForScript(Handle<Script> script,
-                                   Handle<String> condition,
+                                   DirectHandle<String> condition,
                                    int* source_position, int* id) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   *id = ++thread_local_.last_breakpoint_id_;
@@ -1089,7 +1090,7 @@ void Debug::ClearBreakPoint(Handle<BreakPoint> break_point) {
     Handle<DebugInfo> debug_info(it.Next(), isolate_);
     if (!debug_info->HasBreakInfo()) continue;
 
-    Handle<Object> result =
+    DirectHandle<Object> result =
         DebugInfo::FindBreakPointInfo(isolate_, debug_info, break_point);
     if (IsUndefined(*result, isolate_)) continue;
 
@@ -1106,10 +1107,10 @@ void Debug::ClearBreakPoint(Handle<BreakPoint> break_point) {
   }
 }
 
-int Debug::GetFunctionDebuggingId(Handle<JSFunction> function) {
+int Debug::GetFunctionDebuggingId(DirectHandle<JSFunction> function) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   Handle<SharedFunctionInfo> shared = handle(function->shared(), isolate_);
-  Handle<DebugInfo> debug_info = GetOrCreateDebugInfo(shared);
+  DirectHandle<DebugInfo> debug_info = GetOrCreateDebugInfo(shared);
   int id = debug_info->debugging_id();
   if (id == DebugInfo::kNoDebuggingId) {
     id = isolate_->heap()->NextDebuggingId();
@@ -1119,7 +1120,7 @@ int Debug::GetFunctionDebuggingId(Handle<JSFunction> function) {
 }
 
 bool Debug::SetBreakpointForFunction(Handle<SharedFunctionInfo> shared,
-                                     Handle<String> condition, int* id,
+                                     DirectHandle<String> condition, int* id,
                                      BreakPointKind kind) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   if (kind == kInstrumentation) {
@@ -1175,7 +1176,8 @@ void Debug::RemoveBreakpointForWasmScript(Handle<Script> script, int id) {
 void Debug::RecordWasmScriptWithBreakpoints(Handle<Script> script) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   if (wasm_scripts_with_break_points_.is_null()) {
-    Handle<WeakArrayList> new_list = isolate_->factory()->NewWeakArrayList(4);
+    DirectHandle<WeakArrayList> new_list =
+        isolate_->factory()->NewWeakArrayList(4);
     wasm_scripts_with_break_points_ =
         isolate_->global_handles()->Create(*new_list);
   }
@@ -1191,7 +1193,7 @@ void Debug::RecordWasmScriptWithBreakpoints(Handle<Script> script) {
       }
     }
   }
-  Handle<WeakArrayList> new_list = WeakArrayList::Append(
+  DirectHandle<WeakArrayList> new_list = WeakArrayList::Append(
       isolate_, wasm_scripts_with_break_points_, MaybeObjectHandle{script});
   if (*new_list != *wasm_scripts_with_break_points_) {
     isolate_->global_handles()->Destroy(
@@ -1262,9 +1264,8 @@ bool Debug::IsBreakOnException(ExceptionBreakType type) {
   }
 }
 
-MaybeHandle<FixedArray> Debug::GetHitBreakPoints(Handle<DebugInfo> debug_info,
-                                                 int position,
-                                                 bool* has_break_points) {
+MaybeHandle<FixedArray> Debug::GetHitBreakPoints(
+    DirectHandle<DebugInfo> debug_info, int position, bool* has_break_points) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   Handle<Object> break_points = debug_info->GetBreakPoints(isolate_, position);
   bool is_break_at_entry = debug_info->BreakAtEntry();
@@ -1281,7 +1282,7 @@ MaybeHandle<FixedArray> Debug::GetHitBreakPoints(Handle<DebugInfo> debug_info,
     return break_points_hit;
   }
 
-  Handle<FixedArray> array(FixedArray::cast(*break_points), isolate_);
+  DirectHandle<FixedArray> array(FixedArray::cast(*break_points), isolate_);
   int num_objects = array->length();
   Handle<FixedArray> break_points_hit =
       isolate_->factory()->NewFixedArray(num_objects);
@@ -1316,7 +1317,7 @@ void Debug::ClearBreakOnNextFunctionCall() {
   UpdateHookOnFunctionCall();
 }
 
-void Debug::PrepareStepIn(Handle<JSFunction> function) {
+void Debug::PrepareStepIn(DirectHandle<JSFunction> function) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   CHECK(last_step_action() >= StepInto || break_on_next_function_call() ||
         scheduled_break_on_function_call());
@@ -1338,7 +1339,7 @@ void Debug::PrepareStepInSuspendedGenerator() {
   if (break_disabled()) return;
   thread_local_.last_step_action_ = StepInto;
   UpdateHookOnFunctionCall();
-  Handle<JSFunction> function(
+  DirectHandle<JSFunction> function(
       JSGeneratorObject::cast(thread_local_.suspended_generator_)->function(),
       isolate_);
   FloodWithOneShot(Handle<SharedFunctionInfo>(function->shared(), isolate_));
@@ -1388,7 +1389,8 @@ void Debug::PrepareStepOnThrow() {
         // functions, we have to check each one for the handler.
         // If it only contains one function, we already found the handler.
         if (summaries.size() > 1) {
-          Handle<AbstractCode> code = summary.AsJavaScript().abstract_code();
+          DirectHandle<AbstractCode> code =
+              summary.AsJavaScript().abstract_code();
           CHECK_EQ(CodeKind::INTERPRETED_FUNCTION, code->kind(isolate_));
           HandlerTable table(code->GetBytecodeArray());
           int code_offset = summary.code_offset();
@@ -1445,7 +1447,7 @@ void Debug::PrepareStep(StepAction step_action) {
 
     // Get the debug info (create it if it does not exist).
     auto summary = FrameSummary::GetTop(frame).AsJavaScript();
-    Handle<JSFunction> function(summary.function());
+    DirectHandle<JSFunction> function(summary.function());
     shared = Handle<SharedFunctionInfo>(function->shared(), isolate_);
     if (!EnsureBreakInfo(shared)) return;
     PrepareFunctionForDebugExecution(shared);
@@ -1525,11 +1527,11 @@ void Debug::PrepareStep(StepAction step_action) {
               isolate_, return_value,
               isolate_->factory()->promise_awaited_by_symbol());
           if (IsWeakFixedArray(*awaited_by_holder, isolate_)) {
-            Handle<WeakFixedArray> weak_fixed_array =
+            DirectHandle<WeakFixedArray> weak_fixed_array =
                 Handle<WeakFixedArray>::cast(awaited_by_holder);
             if (weak_fixed_array->length() == 1 &&
                 weak_fixed_array->get(0).IsWeak()) {
-              Handle<HeapObject> awaited_by(
+              DirectHandle<HeapObject> awaited_by(
                   weak_fixed_array->get(0).GetHeapObjectAssumeWeak(isolate_),
                   isolate_);
               if (IsJSGeneratorObject(*awaited_by)) {
@@ -1595,13 +1597,13 @@ void Debug::PrepareStep(StepAction step_action) {
 // Simple function for returning the source positions for active break points.
 // static
 Handle<Object> Debug::GetSourceBreakLocations(
-    Isolate* isolate, Handle<SharedFunctionInfo> shared) {
+    Isolate* isolate, DirectHandle<SharedFunctionInfo> shared) {
   RCS_SCOPE(isolate, RuntimeCallCounterId::kDebugger);
   if (!shared->HasBreakInfo(isolate)) {
     return isolate->factory()->undefined_value();
   }
 
-  Handle<DebugInfo> debug_info(
+  DirectHandle<DebugInfo> debug_info(
       isolate->debug()->TryGetDebugInfo(*shared).value(), isolate);
   if (debug_info->GetBreakPointCount(isolate) == 0) {
     return isolate->factory()->undefined_value();
@@ -1665,7 +1667,7 @@ void Debug::ClearMutedLocation() {
   thread_local_.muted_position_ = -1;
 }
 
-void Debug::SetMutedLocation(Handle<SharedFunctionInfo> function,
+void Debug::SetMutedLocation(DirectHandle<SharedFunctionInfo> function,
                              const BreakLocation& location) {
   thread_local_.muted_function_ = *function;
   thread_local_.muted_position_ = location.position();
@@ -1788,7 +1790,8 @@ void Debug::PrepareFunctionForDebugExecution(
   // info (containing the debug copy) upfront, but since we do not recompile,
   // preparing for break points cannot fail.
   DCHECK(shared->is_compiled());
-  Handle<DebugInfo> debug_info(TryGetDebugInfo(*shared).value(), isolate_);
+  DirectHandle<DebugInfo> debug_info(TryGetDebugInfo(*shared).value(),
+                                     isolate_);
   if (debug_info->flags(kRelaxedLoad) & DebugInfo::kPreparedForDebugExecution) {
     return;
   }
@@ -1861,7 +1864,7 @@ void Debug::InstallDebugBreakTrampoline() {
   if (!needs_to_use_trampoline) return;
 
   HandleScope scope(isolate_);
-  Handle<Code> trampoline = BUILTIN_CODE(isolate_, DebugBreakTrampoline);
+  DirectHandle<Code> trampoline = BUILTIN_CODE(isolate_, DebugBreakTrampoline);
   std::vector<Handle<JSFunction>> needs_compile;
   using AccessorPairWithContext =
       std::pair<Handle<AccessorPair>, Handle<NativeContext>>;
@@ -2071,7 +2074,7 @@ class SharedFunctionInfoFinder {
 
 namespace {
 Tagged<SharedFunctionInfo> FindSharedFunctionInfoCandidate(
-    int position, Handle<Script> script, Isolate* isolate) {
+    int position, DirectHandle<Script> script, Isolate* isolate) {
   SharedFunctionInfoFinder finder(position);
   SharedFunctionInfo::ScriptIterator iterator(isolate, *script);
   for (Tagged<SharedFunctionInfo> info = iterator.Next(); !info.is_null();
@@ -2279,14 +2282,14 @@ bool Debug::EnsureBreakInfo(Handle<SharedFunctionInfo> shared) {
 void Debug::CreateBreakInfo(Handle<SharedFunctionInfo> shared) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   HandleScope scope(isolate_);
-  Handle<DebugInfo> debug_info = GetOrCreateDebugInfo(shared);
+  DirectHandle<DebugInfo> debug_info = GetOrCreateDebugInfo(shared);
 
   // Initialize with break information.
 
   DCHECK(!debug_info->HasBreakInfo());
 
   Factory* factory = isolate_->factory();
-  Handle<FixedArray> break_points(
+  DirectHandle<FixedArray> break_points(
       factory->NewFixedArray(DebugInfo::kEstimatedNofBreakPointsInFunction));
 
   int flags = debug_info->flags(kRelaxedLoad);
@@ -2299,7 +2302,7 @@ void Debug::CreateBreakInfo(Handle<SharedFunctionInfo> shared) {
 }
 
 Handle<DebugInfo> Debug::GetOrCreateDebugInfo(
-    Handle<SharedFunctionInfo> shared) {
+    DirectHandle<SharedFunctionInfo> shared) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
 
   if (base::Optional<Tagged<DebugInfo>> di = debug_infos_.Find(*shared)) {
@@ -2316,7 +2319,7 @@ void Debug::InstallCoverageInfo(Handle<SharedFunctionInfo> shared,
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   DCHECK(!coverage_info.is_null());
 
-  Handle<DebugInfo> debug_info = GetOrCreateDebugInfo(shared);
+  DirectHandle<DebugInfo> debug_info = GetOrCreateDebugInfo(shared);
 
   DCHECK(!debug_info->HasCoverageInfo());
 
@@ -2328,12 +2331,12 @@ void Debug::InstallCoverageInfo(Handle<SharedFunctionInfo> shared,
 
 void Debug::RemoveAllCoverageInfos() {
   ClearAllDebugInfos(
-      [=](Handle<DebugInfo> info) { info->ClearCoverageInfo(isolate_); });
+      [=](DirectHandle<DebugInfo> info) { info->ClearCoverageInfo(isolate_); });
 }
 
 void Debug::ClearAllDebuggerHints() {
   ClearAllDebugInfos(
-      [=](Handle<DebugInfo> info) { info->set_debugger_hints(0); });
+      [=](DirectHandle<DebugInfo> info) { info->set_debugger_hints(0); });
 }
 
 void Debug::ClearAllDebugInfos(const DebugInfoClearFunction& clear_function) {
@@ -2348,7 +2351,7 @@ void Debug::ClearAllDebugInfos(const DebugInfoClearFunction& clear_function) {
   }
 }
 
-void Debug::RemoveBreakInfoAndMaybeFree(Handle<DebugInfo> debug_info) {
+void Debug::RemoveBreakInfoAndMaybeFree(DirectHandle<DebugInfo> debug_info) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   debug_info->ClearBreakInfo(isolate_);
   if (debug_info->IsEmpty()) {
@@ -2361,7 +2364,8 @@ bool Debug::IsBreakAtReturn(JavaScriptFrame* frame) {
   HandleScope scope(isolate_);
 
   // Get the executing function in which the debug break occurred.
-  Handle<SharedFunctionInfo> shared(frame->function()->shared(), isolate_);
+  DirectHandle<SharedFunctionInfo> shared(frame->function()->shared(),
+                                          isolate_);
 
   // With no debug info there are no break points, so we can't be at a return.
   Handle<DebugInfo> debug_info;
@@ -2383,7 +2387,7 @@ Handle<FixedArray> Debug::GetLoadedScripts() {
   if (!IsWeakArrayList(*factory->script_list())) {
     return factory->empty_fixed_array();
   }
-  Handle<WeakArrayList> array =
+  DirectHandle<WeakArrayList> array =
       Handle<WeakArrayList>::cast(factory->script_list());
   Handle<FixedArray> results = factory->NewFixedArray(array->length());
   int length = 0;
@@ -2641,7 +2645,7 @@ debug::Location GetDebugLocation(Handle<Script> script, int source_position) {
 bool Debug::IsBlackboxed(Handle<SharedFunctionInfo> shared) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   if (!debug_delegate_) return !shared->IsSubjectToDebugging();
-  Handle<DebugInfo> debug_info = GetOrCreateDebugInfo(shared);
+  DirectHandle<DebugInfo> debug_info = GetOrCreateDebugInfo(shared);
   if (!debug_info->computed_debug_is_blackboxed()) {
     bool is_blackboxed =
         !shared->IsSubjectToDebugging() || !IsScript(shared->script());
@@ -2703,7 +2707,7 @@ bool Debug::AllFramesOnStackAreBlackboxed() {
   return true;
 }
 
-bool Debug::CanBreakAtEntry(Handle<SharedFunctionInfo> shared) {
+bool Debug::CanBreakAtEntry(DirectHandle<SharedFunctionInfo> shared) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   // Allow break at entry for builtin functions.
   if (shared->native() || shared->IsApiFunction()) {
@@ -2897,15 +2901,15 @@ void Debug::PrintBreakLocation() {
   PrintF("'.\n");
   if (IsScript(*script_obj)) {
     Handle<Script> script = Handle<Script>::cast(script_obj);
-    Handle<String> source(String::cast(script->source()), isolate_);
+    DirectHandle<String> source(String::cast(script->source()), isolate_);
     Script::InitLineEnds(isolate_, script);
     Script::PositionInfo info;
     Script::GetPositionInfo(script, source_position, &info,
                             Script::OffsetFlag::kNoOffset);
     int line = info.line;
     int column = info.column;
-    Handle<FixedArray> line_ends(FixedArray::cast(script->line_ends()),
-                                 isolate_);
+    DirectHandle<FixedArray> line_ends(FixedArray::cast(script->line_ends()),
+                                       isolate_);
     int line_start = line == 0 ? 0 : Smi::ToInt(line_ends->get(line - 1)) + 1;
     int line_end = Smi::ToInt(line_ends->get(line));
     DisallowGarbageCollection no_gc;
@@ -3023,7 +3027,7 @@ void Debug::StartSideEffectCheckMode() {
   temporary_objects_.reset(new TemporaryObjectsTracker());
   isolate_->heap()->AddHeapObjectAllocationTracker(temporary_objects_.get());
 
-  Handle<RegExpMatchInfo> current_match_info(
+  DirectHandle<RegExpMatchInfo> current_match_info(
       isolate_->native_context()->regexp_last_match_info(), isolate_);
   int register_count = current_match_info->number_of_capture_registers();
   regexp_match_info_ = RegExpMatchInfo::New(
@@ -3066,7 +3070,7 @@ void Debug::StopSideEffectCheckMode() {
   UpdateDebugInfosForExecutionMode();
 }
 
-void Debug::ApplySideEffectChecks(Handle<DebugInfo> debug_info) {
+void Debug::ApplySideEffectChecks(DirectHandle<DebugInfo> debug_info) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   DCHECK(debug_info->HasInstrumentedBytecodeArray());
   Handle<BytecodeArray> debug_bytecode(debug_info->DebugBytecodeArray(isolate_),
@@ -3075,13 +3079,13 @@ void Debug::ApplySideEffectChecks(Handle<DebugInfo> debug_info) {
   debug_info->SetDebugExecutionMode(DebugInfo::kSideEffects);
 }
 
-void Debug::ClearSideEffectChecks(Handle<DebugInfo> debug_info) {
+void Debug::ClearSideEffectChecks(DirectHandle<DebugInfo> debug_info) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   DCHECK(debug_info->HasInstrumentedBytecodeArray());
   Handle<BytecodeArray> debug_bytecode(debug_info->DebugBytecodeArray(isolate_),
                                        isolate_);
-  Handle<BytecodeArray> original(debug_info->OriginalBytecodeArray(isolate_),
-                                 isolate_);
+  DirectHandle<BytecodeArray> original(
+      debug_info->OriginalBytecodeArray(isolate_), isolate_);
   for (interpreter::BytecodeArrayIterator it(debug_bytecode); !it.done();
        it.Advance()) {
     // Restore from original. This may copy only the scaling prefix, which is
@@ -3142,7 +3146,7 @@ Handle<Object> Debug::return_value_handle() {
 }
 
 bool Debug::PerformSideEffectCheckForAccessor(
-    Handle<AccessorInfo> accessor_info, Handle<Object> receiver,
+    DirectHandle<AccessorInfo> accessor_info, Handle<Object> receiver,
     AccessorComponent component) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   DCHECK_EQ(isolate_->debug_execution_mode(), DebugInfo::kSideEffects);
