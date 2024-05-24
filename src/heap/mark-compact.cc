@@ -1995,9 +1995,11 @@ bool MarkCompactCollector::ProcessEphemerons() {
   // Drain marking worklist and push discovered ephemerons into
   // discovered_ephemerons.
   size_t objects_processed;
-  std::tie(std::ignore, objects_processed) =
-      ProcessMarkingWorklist(v8::base::TimeDelta::Max(), SIZE_MAX,
-                             MarkingWorklistProcessingMode::kDefault);
+  std::tie(std::ignore, objects_processed) = ProcessMarkingWorklist(
+      v8::base::TimeDelta::Max(), SIZE_MAX,
+      MarkingWorklistProcessingMode::kDefault,
+      MarkCompactCollector::MarkingWorklistInConstrucitonObjectsMode::
+          kObjectsAreGuranteedToBeConstructed);
 
   // As soon as a single object was processed and potentially marked another
   // object we need another iteration. Otherwise we might miss to apply
@@ -2059,7 +2061,9 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
       // newly_discovered.
       ProcessMarkingWorklist(
           v8::base::TimeDelta::Max(), SIZE_MAX,
-          MarkingWorklistProcessingMode::kTrackNewlyDiscoveredObjects);
+          MarkingWorklistProcessingMode::kTrackNewlyDiscoveredObjects,
+          MarkCompactCollector::MarkingWorklistInConstrucitonObjectsMode::
+              kObjectsAreGuranteedToBeConstructed);
     }
 
     while (local_weak_objects()->discovered_ephemerons_local.Pop(&ephemeron)) {
@@ -2139,7 +2143,8 @@ constexpr size_t kDeadlineCheckInterval = 128u;
 
 std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
     v8::base::TimeDelta max_duration, size_t max_bytes_to_process,
-    MarkingWorklistProcessingMode mode) {
+    MarkingWorklistProcessingMode mode,
+    MarkingWorklistInConstrucitonObjectsMode in_construction) {
   Tagged<HeapObject> object;
   size_t bytes_processed = 0;
   size_t objects_processed = 0;
@@ -2154,7 +2159,9 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
   }
 
   while (local_marking_worklists_->Pop(&object) ||
-         local_marking_worklists_->PopOnHold(&object)) {
+         (in_construction == MarkingWorklistInConstrucitonObjectsMode::
+                                 kObjectsAreGuranteedToBeConstructed &&
+          local_marking_worklists_->PopOnHold(&object))) {
     // The marking worklist should never contain filler objects.
     CHECK(!IsFreeSpaceOrFiller(object, cage_base));
     DCHECK(IsHeapObject(object));
