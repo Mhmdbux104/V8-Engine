@@ -33,6 +33,75 @@
       "message": "In Maglev: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d1509;drc\u003de9a964ec8511a1fb131172eb8b5ede54dda1d113\n\nNote that this is exactly the same as the lowering of NewArray in MachineLoweringReducer, except for the additional max length check, for which I added the initial DeoptimizeIfNot.",
       "revId": "1c862773247ef3265e741475ae5b602fec6031ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85018a4f_ca21d702",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-24T08:33:46Z",
+      "side": 1,
+      "message": "The name `kInitialMaxFastElementArray` sounds like that value should be allowed (as it\u0027s the max value) so I was wondering if it shouldn\u0027t be `length \u003c\u003d kInitialMaxFastElementArray` but it seems that Maglev is excluding the max as well so far, so we can just keep that.",
+      "range": {
+        "startLine": 1440,
+        "startChar": 11,
+        "endLine": 1440,
+        "endChar": 24
+      },
+      "revId": "1c862773247ef3265e741475ae5b602fec6031ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de94525_41bcf7db",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-24T08:33:46Z",
+      "side": 1,
+      "message": "I noticed that we use signed comparison above and here we interpret the value as unsigned, so I just want to clarify that the right things happen here. Can `length` be negative? In that case we would pass the above test and we might end up allocating an array here that is beyond `kInitialMaxFastElementArray`.",
+      "range": {
+        "startLine": 1446,
+        "startChar": 26,
+        "endLine": 1446,
+        "endChar": 47
+      },
+      "revId": "1c862773247ef3265e741475ae5b602fec6031ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7196a298_eff216af",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/new-array.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-24T08:33:46Z",
+      "side": 1,
+      "message": "In context of the above mentioned case, should we add a test case for a negative length?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "1c862773247ef3265e741475ae5b602fec6031ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
