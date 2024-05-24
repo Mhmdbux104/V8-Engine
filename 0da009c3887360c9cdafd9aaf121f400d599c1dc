@@ -183,6 +183,30 @@
       },
       "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "367f7f5f_3849bf6d",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-05-24T08:11:07Z",
+      "side": 1,
+      "message": "There are also external pointer arrays which can be in the young gen (happens when an isolate has to expand its external pointer array), as well as for any embedder data slot.  These all have lazily initialized external pointer slots.  I think we likely want a general solution.",
+      "parentUuid": "a15b2d9d_2ecc231c",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 182,
+        "endChar": 15
+      },
+      "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
