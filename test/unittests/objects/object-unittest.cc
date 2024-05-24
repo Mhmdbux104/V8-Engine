@@ -159,11 +159,11 @@ TEST_F(ObjectWithIsolate, DictionaryGrowth) {
 
 TEST_F(TestWithNativeContext, EmptyFunctionScopeInfo) {
   // Check that the empty_function has a properly set up ScopeInfo.
-  Handle<JSFunction> function = RunJS<JSFunction>("(function(){})");
+  DirectHandle<JSFunction> function = RunJS<JSFunction>("(function(){})");
 
-  Handle<ScopeInfo> scope_info(function->shared()->scope_info(),
-                               function->GetIsolate());
-  Handle<ScopeInfo> empty_function_scope_info(
+  DirectHandle<ScopeInfo> scope_info(function->shared()->scope_info(),
+                                     function->GetIsolate());
+  DirectHandle<ScopeInfo> empty_function_scope_info(
       isolate()->empty_function()->shared()->scope_info(),
       function->GetIsolate());
 
@@ -176,7 +176,7 @@ TEST_F(TestWithNativeContext, EmptyFunctionScopeInfo) {
 
 TEST_F(TestWithNativeContext, RecreateScopeInfoWithLocalsBlocklistWorks) {
   // Create a JSFunction to get a {ScopeInfo} we can use for the test.
-  Handle<JSFunction> function = RunJS<JSFunction>("(function foo() {})");
+  DirectHandle<JSFunction> function = RunJS<JSFunction>("(function foo() {})");
   Handle<ScopeInfo> original_scope_info(function->shared()->scope_info(),
                                         isolate());
   ASSERT_FALSE(original_scope_info->HasLocalsBlockList());
@@ -189,7 +189,7 @@ TEST_F(TestWithNativeContext, RecreateScopeInfoWithLocalsBlocklistWorks) {
   Handle<StringSet> blocklist = StringSet::New(isolate());
   StringSet::Add(isolate(), blocklist, foo_string);
 
-  Handle<ScopeInfo> scope_info = ScopeInfo::RecreateWithBlockList(
+  DirectHandle<ScopeInfo> scope_info = ScopeInfo::RecreateWithBlockList(
       isolate(), original_scope_info, blocklist);
 
   DisallowGarbageCollection no_gc;
@@ -214,9 +214,9 @@ TEST_F(TestWithNativeContext, RecreateScopeInfoWithLocalsBlocklistWorks) {
 
 using ObjectTest = TestWithContext;
 
-static void CheckObject(Isolate* isolate, Handle<Object> obj,
+static void CheckObject(Isolate* isolate, DirectHandle<Object> obj,
                         const char* string) {
-  Handle<String> print_string = String::Flatten(
+  DirectHandle<String> print_string = String::Flatten(
       isolate,
       indirect_handle(Object::NoSideEffectsToString(isolate, obj), isolate));
   CHECK(print_string->IsOneByteEqualTo(base::CStrVector(string)));
@@ -305,13 +305,13 @@ TEST_F(ObjectTest, EnumCache) {
       "cc.b = 2;"
       "cc.cc = 4;");
 
-  Handle<JSObject> a = Handle<JSObject>::cast(v8::Utils::OpenHandle(
+  DirectHandle<JSObject> a = Handle<JSObject>::cast(v8::Utils::OpenHandle(
       *context()->Global()->Get(context(), NewString("a")).ToLocalChecked()));
-  Handle<JSObject> b = Handle<JSObject>::cast(v8::Utils::OpenHandle(
+  DirectHandle<JSObject> b = Handle<JSObject>::cast(v8::Utils::OpenHandle(
       *context()->Global()->Get(context(), NewString("b")).ToLocalChecked()));
-  Handle<JSObject> c = Handle<JSObject>::cast(v8::Utils::OpenHandle(
+  DirectHandle<JSObject> c = Handle<JSObject>::cast(v8::Utils::OpenHandle(
       *context()->Global()->Get(context(), NewString("c")).ToLocalChecked()));
-  Handle<JSObject> cc = Handle<JSObject>::cast(v8::Utils::OpenHandle(
+  DirectHandle<JSObject> cc = Handle<JSObject>::cast(v8::Utils::OpenHandle(
       *context()->Global()->Get(context(), NewString("cc")).ToLocalChecked()));
 
   // Check the transition tree.
@@ -659,7 +659,7 @@ TEST_F(ObjectTest, ConstructorInstanceTypes) {
   i::v8_flags.js_float16array = true;
   v8::HandleScope scope(isolate());
 
-  Handle<NativeContext> context = i_isolate()->native_context();
+  DirectHandle<NativeContext> context = i_isolate()->native_context();
 
   DisallowGarbageCollection no_gc;
   for (int i = 0; i < Context::NATIVE_CONTEXT_SLOTS; i++) {
@@ -736,7 +736,7 @@ TEST_F(ObjectTest, AddDataPropertyNameCollisionDeprecatedMap) {
 
   Handle<JSObject> a = Handle<JSObject>::cast(v8::Utils::OpenHandle(
       *context()->Global()->Get(context(), NewString("a")).ToLocalChecked()));
-  Handle<JSObject> b = Handle<JSObject>::cast(v8::Utils::OpenHandle(
+  DirectHandle<JSObject> b = Handle<JSObject>::cast(v8::Utils::OpenHandle(
       *context()->Global()->Get(context(), NewString("b")).ToLocalChecked()));
 
   CHECK(a->map() == b->map());

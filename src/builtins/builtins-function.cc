@@ -155,7 +155,7 @@ BUILTIN(AsyncFunctionConstructor) {
 
   // Do not lazily compute eval position for AsyncFunction, as they may not be
   // determined after the function is resumed.
-  Handle<JSFunction> func = Handle<JSFunction>::cast(maybe_func);
+  DirectHandle<JSFunction> func = Handle<JSFunction>::cast(maybe_func);
   Handle<Script> script =
       handle(Script::cast(func->shared()->script()), isolate);
   int position = Script::GetEvalPosition(isolate, script);
@@ -174,7 +174,7 @@ BUILTIN(AsyncGeneratorFunctionConstructor) {
 
   // Do not lazily compute eval position for AsyncFunction, as they may not be
   // determined after the function is resumed.
-  Handle<JSFunction> func = Handle<JSFunction>::cast(maybe_func);
+  DirectHandle<JSFunction> func = Handle<JSFunction>::cast(maybe_func);
   Handle<Script> script =
       handle(Script::cast(func->shared()->script()), isolate);
   int position = Script::GetEvalPosition(isolate, script);
@@ -216,7 +216,7 @@ Tagged<Object> DoFunctionBind(Isolate* isolate, BuiltinArguments args,
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
         isolate, proto, JSReceiver::GetPrototype(isolate, target));
   } else if (proto_source == ProtoSource::kNormalFunction) {
-    Handle<NativeContext> native_context(
+    DirectHandle<NativeContext> native_context(
         isolate->global_object()->native_context(), isolate);
     auto function_proto = native_context->function_function()->prototype();
     proto = handle(HeapObject::cast(function_proto), isolate);

@@ -33,10 +33,11 @@ RUNTIME_FUNCTION(Runtime_ThrowUnsupportedSuperError) {
 RUNTIME_FUNCTION(Runtime_ThrowConstructorNonCallableError) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  Handle<JSFunction> constructor = args.at<JSFunction>(0);
+  DirectHandle<JSFunction> constructor = args.at<JSFunction>(0);
   Handle<String> name(constructor->shared()->Name(), isolate);
 
-  Handle<Context> context = handle(constructor->native_context(), isolate);
+  DirectHandle<Context> context =
+      handle(constructor->native_context(), isolate);
   DCHECK(IsNativeContext(*context));
   Handle<JSFunction> realm_type_error_function(
       JSFunction::cast(context->get(Context::TYPE_ERROR_FUNCTION_INDEX)),
@@ -77,7 +78,7 @@ namespace {
 
 Tagged<Object> ThrowNotSuperConstructor(Isolate* isolate,
                                         Handle<Object> constructor,
-                                        Handle<JSFunction> function) {
+                                        DirectHandle<JSFunction> function) {
   DirectHandle<String> super_name;
   if (IsJSFunction(*constructor)) {
     super_name = direct_handle(
@@ -181,7 +182,7 @@ Tagged<Object> GetMethodWithSharedName(Isolate* isolate, RuntimeArguments& args,
     return args[int_index];
   }
 
-  Handle<JSFunction> method = args.at<JSFunction>(int_index);
+  DirectHandle<JSFunction> method = args.at<JSFunction>(int_index);
   DCHECK(method->shared()->HasSharedName());
   return *method;
 }
@@ -214,7 +215,7 @@ bool SubstituteValues(Isolate* isolate, Handle<Dictionary> dictionary,
     Handle<Object> key(maybe_key, isolate);
     Handle<Object> value(dictionary->ValueAt(i), isolate);
     if (IsAccessorPair(*value)) {
-      Handle<AccessorPair> pair = Handle<AccessorPair>::cast(value);
+      DirectHandle<AccessorPair> pair = Handle<AccessorPair>::cast(value);
       Tagged<Object> tmp = pair->getter();
       if (IsSmi(tmp)) {
         Handle<Object> result;
@@ -253,7 +254,7 @@ bool SubstituteValues(Isolate* isolate, Handle<Dictionary> dictionary,
 
 template <typename Dictionary>
 void UpdateProtectors(Isolate* isolate, Handle<JSObject> receiver,
-                      Handle<Dictionary> properties_dictionary) {
+                      DirectHandle<Dictionary> properties_dictionary) {
   ReadOnlyRoots roots(isolate);
   for (InternalIndex i : properties_dictionary->IterateEntries()) {
     Tagged<Object> maybe_key = properties_dictionary->KeyAt(i);
@@ -264,7 +265,7 @@ void UpdateProtectors(Isolate* isolate, Handle<JSObject> receiver,
 }
 
 void UpdateProtectors(Isolate* isolate, Handle<JSObject> receiver,
-                      Handle<DescriptorArray> properties_template) {
+                      DirectHandle<DescriptorArray> properties_template) {
   int nof_descriptors = properties_template->number_of_descriptors();
   for (InternalIndex i : InternalIndex::Range(nof_descriptors)) {
     Handle<Name> name(properties_template->GetKey(i), isolate);
@@ -273,13 +274,13 @@ void UpdateProtectors(Isolate* isolate, Handle<JSObject> receiver,
 }
 
 bool AddDescriptorsByTemplate(
-    Isolate* isolate, Handle<Map> map,
+    Isolate* isolate, DirectHandle<Map> map,
     Handle<DescriptorArray> descriptors_template,
     Handle<NumberDictionary> elements_dictionary_template,
     Handle<JSObject> receiver, RuntimeArguments& args) {
   int nof_descriptors = descriptors_template->number_of_descriptors();
 
-  Handle<DescriptorArray> descriptors =
+  DirectHandle<DescriptorArray> descriptors =
       DescriptorArray::Allocate(isolate, nof_descriptors, 0);
 
   Handle<NumberDictionary> elements_dictionary =
@@ -299,7 +300,7 @@ bool AddDescriptorsByTemplate(
       count++;
     }
   }
-  Handle<PropertyArray> property_array =
+  DirectHandle<PropertyArray> property_array =
       isolate->factory()->NewPropertyArray(count);
 
   // Read values from |descriptors_template| and store possibly post-processed
@@ -308,7 +309,7 @@ bool AddDescriptorsByTemplate(
   for (InternalIndex i : InternalIndex::Range(nof_descriptors)) {
     Tagged<Object> value = descriptors_template->GetStrongValue(i);
     if (IsAccessorPair(value)) {
-      Handle<AccessorPair> pair = AccessorPair::Copy(
+      DirectHandle<AccessorPair> pair = AccessorPair::Copy(
           isolate, handle(AccessorPair::cast(value), isolate));
       value = *pair;
     }
@@ -399,10 +400,10 @@ Handle<T> ToHandle(MaybeHandle<T> h) {
 
 template <typename Dictionary>
 bool AddDescriptorsByTemplate(
-    Isolate* isolate, Handle<Map> map,
+    Isolate* isolate, DirectHandle<Map> map,
     Handle<Dictionary> properties_dictionary_template,
     Handle<NumberDictionary> elements_dictionary_template,
-    Handle<FixedArray> computed_properties, Handle<JSObject> receiver,
+    DirectHandle<FixedArray> computed_properties, Handle<JSObject> receiver,
     RuntimeArguments& args) {
   int computed_properties_length = computed_properties->length();
 
@@ -451,7 +452,8 @@ bool AddDescriptorsByTemplate(
     return false;
   }
 
-  UpdateProtectors(isolate, receiver, properties_dictionary);
+  UpdateProtectors(isolate, receiver,
+                   DirectHandle<Dictionary>(properties_dictionary));
 
   if (elements_dictionary->NumberOfElements() > 0) {
     if (!SubstituteValues<NumberDictionary>(isolate, elements_dictionary,
@@ -477,15 +479,15 @@ Handle<JSObject> CreateClassPrototype(Isolate* isolate) {
 
   // TODO(ishell) Support caching of zero in-object properties map
   // by ObjectLiteralMapFromCache().
-  Handle<Map> map = Map::Create(isolate, 0);
+  DirectHandle<Map> map = Map::Create(isolate, 0);
   return isolate->factory()->NewJSObjectFromMap(map);
 }
 
 bool InitClassPrototype(Isolate* isolate,
-                        Handle<ClassBoilerplate> class_boilerplate,
+                        DirectHandle<ClassBoilerplate> class_boilerplate,
                         Handle<JSObject> prototype,
                         Handle<HeapObject> prototype_parent,
-                        Handle<JSFunction> constructor,
+                        DirectHandle<JSFunction> constructor,
                         RuntimeArguments& args) {
   Handle<Map> map(prototype->map(), isolate);
   map = Map::CopyDropDescriptors(isolate, map);
@@ -528,7 +530,7 @@ bool InitClassPrototype(Isolate* isolate,
 }
 
 bool InitClassConstructor(Isolate* isolate,
-                          Handle<ClassBoilerplate> class_boilerplate,
+                          DirectHandle<ClassBoilerplate> class_boilerplate,
                           Handle<HeapObject> constructor_parent,
                           Handle<JSFunction> constructor,
                           RuntimeArguments& args) {

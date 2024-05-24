@@ -478,7 +478,7 @@ constexpr char AsyncInstantiateCompileResultResolver::kGlobalImportsHandle[];
 
 std::string ToString(const char* name) { return std::string(name); }
 
-std::string ToString(const i::Handle<i::String> name) {
+std::string ToString(const i::DirectHandle<i::String> name) {
   return std::string("Property '") + name->ToCString().get() + "'";
 }
 
@@ -1904,7 +1904,7 @@ void WebAssemblySuspender(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
 namespace {
 
-uint32_t GetEncodedSize(i::Handle<i::WasmTagObject> tag_object) {
+uint32_t GetEncodedSize(i::DirectHandle<i::WasmTagObject> tag_object) {
   auto serialized_sig = tag_object->serialized_signature();
   i::wasm::WasmTagSig sig{
       0, static_cast<size_t>(serialized_sig->length()),
@@ -1912,10 +1912,11 @@ uint32_t GetEncodedSize(i::Handle<i::WasmTagObject> tag_object) {
   return i::WasmExceptionPackage::GetEncodedSize(&sig);
 }
 
-void EncodeExceptionValues(v8::Isolate* isolate,
-                           i::Handle<i::PodArray<i::wasm::ValueType>> signature,
-                           const Local<Value>& arg, ErrorThrower* thrower,
-                           i::Handle<i::FixedArray> values_out) {
+void EncodeExceptionValues(
+    v8::Isolate* isolate,
+    i::DirectHandle<i::PodArray<i::wasm::ValueType>> signature,
+    const Local<Value>& arg, ErrorThrower* thrower,
+    i::Handle<i::FixedArray> values_out) {
   Local<Context> context = isolate->GetCurrentContext();
   uint32_t index = 0;
   if (!arg->IsObject()) {
@@ -2134,7 +2135,7 @@ bool IsPromisingSignature(const i::wasm::FunctionSig* inner_sig,
 }  // namespace
 
 i::Handle<i::JSFunction> NewPromisingWasmExportedFunction(
-    i::Isolate* i_isolate, i::Handle<i::WasmExportedFunctionData> data,
+    i::Isolate* i_isolate, i::DirectHandle<i::WasmExportedFunctionData> data,
     ErrorThrower& thrower, bool with_suspender_param) {
   i::Handle<i::WasmTrustedInstanceData> trusted_instance_data{
       data->instance_data(), i_isolate};
@@ -2146,7 +2147,7 @@ i::Handle<i::JSFunction> NewPromisingWasmExportedFunction(
   int sig_index =
       trusted_instance_data->module()->functions[func_index].sig_index;
   // TODO(14034): Create funcref RTTs lazily?
-  i::Handle<i::Map> rtt =
+  i::DirectHandle<i::Map> rtt =
       handle(i::Map::cast(
                  trusted_instance_data->managed_object_maps()->get(sig_index)),
              i_isolate);
@@ -2365,7 +2366,7 @@ void WebAssemblyPromising(const v8::FunctionCallbackInfo<v8::Value>& info) {
     thrower.TypeError("Argument 0 must be a function");
     return;
   }
-  i::Handle<i::JSReceiver> callable =
+  i::DirectHandle<i::JSReceiver> callable =
       Utils::OpenHandle(*info[0].As<Function>());
 
   if (!i::WasmExportedFunction::IsWasmExportedFunction(*callable)) {
@@ -2683,7 +2684,8 @@ void WebAssemblyMemoryGrowImpl(
     return;
   }
 
-  i::Handle<i::JSArrayBuffer> old_buffer(receiver->array_buffer(), i_isolate);
+  i::DirectHandle<i::JSArrayBuffer> old_buffer(receiver->array_buffer(),
+                                               i_isolate);
 
   uint64_t old_pages64 = old_buffer->byte_length() / i::wasm::kWasmPageSize;
   uint64_t new_pages64 = old_pages64 + static_cast<uint64_t>(delta_pages);
@@ -2712,7 +2714,7 @@ void WebAssemblyMemoryGetBufferImpl(
   ErrorThrower thrower(i_isolate, "WebAssembly.Memory.buffer");
   EXTRACT_THIS(receiver, WasmMemoryObject);
 
-  i::Handle<i::Object> buffer_obj(receiver->array_buffer(), i_isolate);
+  i::DirectHandle<i::Object> buffer_obj(receiver->array_buffer(), i_isolate);
   DCHECK(IsJSArrayBuffer(*buffer_obj));
   i::Handle<i::JSArrayBuffer> buffer(i::JSArrayBuffer::cast(*buffer_obj),
                                      i_isolate);
@@ -2740,7 +2742,7 @@ void WebAssemblyMemoryType(const v8::FunctionCallbackInfo<v8::Value>& info) {
   ErrorThrower thrower(i_isolate, "WebAssembly.Memory.type()");
 
   EXTRACT_THIS(memory, WasmMemoryObject);
-  i::Handle<i::JSArrayBuffer> buffer(memory->array_buffer(), i_isolate);
+  i::DirectHandle<i::JSArrayBuffer> buffer(memory->array_buffer(), i_isolate);
   size_t curr_size = buffer->byte_length() / i::wasm::kWasmPageSize;
   DCHECK_LE(curr_size, std::numeric_limits<uint32_t>::max());
   uint32_t min_size = static_cast<uint32_t>(curr_size);
@@ -3173,7 +3175,7 @@ void InstallGetterSetter(Isolate* isolate, Handle<JSObject> object,
 // make sure the implicit receivers for the constructors in this file have an
 // instance type different from the internal one, they allocate the resulting
 // object explicitly and ignore implicit receiver.
-void SetDummyInstanceTemplate(Isolate* isolate, Handle<JSFunction> fun) {
+void SetDummyInstanceTemplate(Isolate* isolate, DirectHandle<JSFunction> fun) {
   Handle<ObjectTemplateInfo> instance_template = NewObjectTemplate(isolate);
   FunctionTemplateInfo::SetInstanceTemplate(
       isolate, handle(fun->shared()->api_func_data(), isolate),
@@ -3213,7 +3215,7 @@ constexpr wasm::FunctionSig kWasmExceptionTagSignature{
 
 // static
 void WasmJs::PrepareForSnapshot(Isolate* isolate) {
-  Handle<JSGlobalObject> global = isolate->global_object();
+  DirectHandle<JSGlobalObject> global = isolate->global_object();
   Handle<NativeContext> native_context(global->native_context(), isolate);
 
   CHECK(IsUndefined(native_context->get(Context::WASM_MODULE_CONSTRUCTOR_INDEX),
@@ -3374,7 +3376,8 @@ void WasmJs::PrepareForSnapshot(Isolate* isolate) {
 
   // By default, make all exported functions an instance of {Function}.
   {
-    Handle<Map> function_map = isolate->sloppy_function_without_prototype_map();
+    DirectHandle<Map> function_map =
+        isolate->sloppy_function_without_prototype_map();
     native_context->set_wasm_exported_function_map(*function_map);
   }
 
@@ -3419,7 +3422,7 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
 
   // Reset canonical_type_index based on this Isolate's type_canonicalizer.
   {
-    Handle<WasmTagObject> js_tag_object(
+    DirectHandle<WasmTagObject> js_tag_object(
         WasmTagObject::cast(native_context->wasm_js_tag()), isolate);
     js_tag_object->set_canonical_type_index(
         wasm::GetWasmEngine()->type_canonicalizer()->AddRecursiveGroup(
@@ -3498,7 +3501,7 @@ void WasmJs::InstallConditionalFeatures(Isolate* isolate,
 // static
 // Return true if this call results in JSPI being installed.
 bool WasmJs::InstallJSPromiseIntegration(Isolate* isolate,
-                                         Handle<NativeContext> context,
+                                         DirectHandle<NativeContext> context,
                                          Handle<JSObject> webassembly) {
   Handle<String> suspender_string = v8_str(isolate, "Suspender");
   if (JSObject::HasRealNamedProperty(isolate, webassembly, suspender_string)
@@ -3533,7 +3536,7 @@ bool WasmJs::InstallJSPromiseIntegration(Isolate* isolate,
 // static
 // Return true only if this call resulted in installation of type reflection.
 bool WasmJs::InstallTypeReflection(Isolate* isolate,
-                                   Handle<NativeContext> context,
+                                   DirectHandle<NativeContext> context,
                                    Handle<JSObject> webassembly) {
   // First check if any of the type reflection fields already exist. If so, bail
   // out and don't install any new fields.

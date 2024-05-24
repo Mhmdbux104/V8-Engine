@@ -186,10 +186,10 @@ BUILTIN(DateTimeFormatPrototypeFormatRangeToParts) {
 namespace {
 
 Handle<JSFunction> CreateBoundFunction(Isolate* isolate,
-                                       Handle<JSObject> object, Builtin builtin,
-                                       int len) {
-  Handle<NativeContext> native_context(isolate->context()->native_context(),
-                                       isolate);
+                                       DirectHandle<JSObject> object,
+                                       Builtin builtin, int len) {
+  DirectHandle<NativeContext> native_context(
+      isolate->context()->native_context(), isolate);
   Handle<Context> context = isolate->factory()->NewBuiltinContext(
       native_context,
       static_cast<int>(Intl::BoundFunctionContextSlot::kLength));
@@ -471,7 +471,7 @@ BUILTIN(NumberFormatPrototypeFormatNumber) {
       isolate, number_format,
       JSNumberFormat::UnwrapNumberFormat(isolate, receiver));
 
-  Handle<Object> bound_format(number_format->bound_format(), isolate);
+  DirectHandle<Object> bound_format(number_format->bound_format(), isolate);
 
   // 4. If nf.[[BoundFormat]] is undefined, then
   if (!IsUndefined(*bound_format, isolate)) {
@@ -480,7 +480,7 @@ BUILTIN(NumberFormatPrototypeFormatNumber) {
     return *bound_format;
   }
 
-  Handle<JSFunction> new_bound_format_function = CreateBoundFunction(
+  DirectHandle<JSFunction> new_bound_format_function = CreateBoundFunction(
       isolate, number_format, Builtin::kNumberFormatInternalFormatNumber, 1);
 
   // 4. c. Set nf.[[BoundFormat]] to F.
@@ -493,7 +493,7 @@ BUILTIN(NumberFormatPrototypeFormatNumber) {
 BUILTIN(NumberFormatInternalFormatNumber) {
   HandleScope scope(isolate);
 
-  Handle<Context> context = Handle<Context>(isolate->context(), isolate);
+  DirectHandle<Context> context = Handle<Context>(isolate->context(), isolate);
 
   // 1. Let nf be F.[[NumberFormat]].
   // 2. Assert: Type(nf) is Object and nf has an
@@ -576,7 +576,8 @@ BUILTIN(DateTimeFormatPrototypeFormat) {
       isolate, format,
       JSDateTimeFormat::UnwrapDateTimeFormat(isolate, receiver));
 
-  Handle<Object> bound_format = Handle<Object>(format->bound_format(), isolate);
+  DirectHandle<Object> bound_format =
+      Handle<Object>(format->bound_format(), isolate);
 
   // 4. If dtf.[[BoundFormat]] is undefined, then
   if (!IsUndefined(*bound_format, isolate)) {
@@ -585,7 +586,7 @@ BUILTIN(DateTimeFormatPrototypeFormat) {
     return *bound_format;
   }
 
-  Handle<JSFunction> new_bound_format_function = CreateBoundFunction(
+  DirectHandle<JSFunction> new_bound_format_function = CreateBoundFunction(
       isolate, format, Builtin::kDateTimeFormatInternalFormat, 1);
 
   // 4.c. Set dtf.[[BoundFormat]] to F.
@@ -597,7 +598,7 @@ BUILTIN(DateTimeFormatPrototypeFormat) {
 
 BUILTIN(DateTimeFormatInternalFormat) {
   HandleScope scope(isolate);
-  Handle<Context> context = Handle<Context>(isolate->context(), isolate);
+  DirectHandle<Context> context = Handle<Context>(isolate->context(), isolate);
 
   // 1. Let dtf be F.[[DateTimeFormat]].
   // 2. Assert: Type(dtf) is Object and dtf has an [[InitializedDateTimeFormat]]
@@ -1132,14 +1133,14 @@ BUILTIN(CollatorPrototypeCompare) {
   CHECK_RECEIVER(JSCollator, collator, method_name);
 
   // 4. If collator.[[BoundCompare]] is undefined, then
-  Handle<Object> bound_compare(collator->bound_compare(), isolate);
+  DirectHandle<Object> bound_compare(collator->bound_compare(), isolate);
   if (!IsUndefined(*bound_compare, isolate)) {
     DCHECK(IsJSFunction(*bound_compare));
     // 5. Return collator.[[BoundCompare]].
     return *bound_compare;
   }
 
-  Handle<JSFunction> new_bound_compare_function = CreateBoundFunction(
+  DirectHandle<JSFunction> new_bound_compare_function = CreateBoundFunction(
       isolate, collator, Builtin::kCollatorInternalCompare, 2);
 
   // 4.c. Set collator.[[BoundCompare]] to F.
@@ -1151,12 +1152,12 @@ BUILTIN(CollatorPrototypeCompare) {
 
 BUILTIN(CollatorInternalCompare) {
   HandleScope scope(isolate);
-  Handle<Context> context = Handle<Context>(isolate->context(), isolate);
+  DirectHandle<Context> context = Handle<Context>(isolate->context(), isolate);
 
   // 1. Let collator be F.[[Collator]].
   // 2. Assert: Type(collator) is Object and collator has an
   // [[InitializedCollator]] internal slot.
-  Handle<JSCollator> collator = Handle<JSCollator>(
+  DirectHandle<JSCollator> collator = Handle<JSCollator>(
       JSCollator::cast(context->get(
           static_cast<int>(Intl::BoundFunctionContextSlot::kBoundFunction))),
       isolate);
@@ -1285,13 +1286,14 @@ BUILTIN(V8BreakIteratorPrototypeAdoptText) {
 
   CHECK_RECEIVER(JSV8BreakIterator, break_iterator, method_name);
 
-  Handle<Object> bound_adopt_text(break_iterator->bound_adopt_text(), isolate);
+  DirectHandle<Object> bound_adopt_text(break_iterator->bound_adopt_text(),
+                                        isolate);
   if (!IsUndefined(*bound_adopt_text, isolate)) {
     DCHECK(IsJSFunction(*bound_adopt_text));
     return *bound_adopt_text;
   }
 
-  Handle<JSFunction> new_bound_adopt_text_function = CreateBoundFunction(
+  DirectHandle<JSFunction> new_bound_adopt_text_function = CreateBoundFunction(
       isolate, break_iterator, Builtin::kV8BreakIteratorInternalAdoptText, 1);
   break_iterator->set_bound_adopt_text(*new_bound_adopt_text_function);
   return *new_bound_adopt_text_function;
@@ -1299,7 +1301,7 @@ BUILTIN(V8BreakIteratorPrototypeAdoptText) {
 
 BUILTIN(V8BreakIteratorInternalAdoptText) {
   HandleScope scope(isolate);
-  Handle<Context> context = Handle<Context>(isolate->context(), isolate);
+  DirectHandle<Context> context = Handle<Context>(isolate->context(), isolate);
 
   Handle<JSV8BreakIterator> break_iterator = Handle<JSV8BreakIterator>(
       JSV8BreakIterator::cast(context->get(
@@ -1321,13 +1323,13 @@ BUILTIN(V8BreakIteratorPrototypeFirst) {
 
   CHECK_RECEIVER(JSV8BreakIterator, break_iterator, method_name);
 
-  Handle<Object> bound_first(break_iterator->bound_first(), isolate);
+  DirectHandle<Object> bound_first(break_iterator->bound_first(), isolate);
   if (!IsUndefined(*bound_first, isolate)) {
     DCHECK(IsJSFunction(*bound_first));
     return *bound_first;
   }
 
-  Handle<JSFunction> new_bound_first_function = CreateBoundFunction(
+  DirectHandle<JSFunction> new_bound_first_function = CreateBoundFunction(
       isolate, break_iterator, Builtin::kV8BreakIteratorInternalFirst, 0);
   break_iterator->set_bound_first(*new_bound_first_function);
   return *new_bound_first_function;
@@ -1335,7 +1337,7 @@ BUILTIN(V8BreakIteratorPrototypeFirst) {
 
 BUILTIN(V8BreakIteratorInternalFirst) {
   HandleScope scope(isolate);
-  Handle<Context> context = Handle<Context>(isolate->context(), isolate);
+  DirectHandle<Context> context = Handle<Context>(isolate->context(), isolate);
 
   Handle<JSV8BreakIterator> break_iterator = Handle<JSV8BreakIterator>(
       JSV8BreakIterator::cast(context->get(
@@ -1351,13 +1353,13 @@ BUILTIN(V8BreakIteratorPrototypeNext) {
 
   CHECK_RECEIVER(JSV8BreakIterator, break_iterator, method_name);
 
-  Handle<Object> bound_next(break_iterator->bound_next(), isolate);
+  DirectHandle<Object> bound_next(break_iterator->bound_next(), isolate);
   if (!IsUndefined(*bound_next, isolate)) {
     DCHECK(IsJSFunction(*bound_next));
     return *bound_next;
   }
 
-  Handle<JSFunction> new_bound_next_function = CreateBoundFunction(
+  DirectHandle<JSFunction> new_bound_next_function = CreateBoundFunction(
       isolate, break_iterator, Builtin::kV8BreakIteratorInternalNext, 0);
   break_iterator->set_bound_next(*new_bound_next_function);
   return *new_bound_next_function;
@@ -1365,7 +1367,7 @@ BUILTIN(V8BreakIteratorPrototypeNext) {
 
 BUILTIN(V8BreakIteratorInternalNext) {
   HandleScope scope(isolate);
-  Handle<Context> context = Handle<Context>(isolate->context(), isolate);
+  DirectHandle<Context> context = Handle<Context>(isolate->context(), isolate);
 
   Handle<JSV8BreakIterator> break_iterator = Handle<JSV8BreakIterator>(
       JSV8BreakIterator::cast(context->get(
@@ -1380,13 +1382,13 @@ BUILTIN(V8BreakIteratorPrototypeCurrent) {
 
   CHECK_RECEIVER(JSV8BreakIterator, break_iterator, method_name);
 
-  Handle<Object> bound_current(break_iterator->bound_current(), isolate);
+  DirectHandle<Object> bound_current(break_iterator->bound_current(), isolate);
   if (!IsUndefined(*bound_current, isolate)) {
     DCHECK(IsJSFunction(*bound_current));
     return *bound_current;
   }
 
-  Handle<JSFunction> new_bound_current_function = CreateBoundFunction(
+  DirectHandle<JSFunction> new_bound_current_function = CreateBoundFunction(
       isolate, break_iterator, Builtin::kV8BreakIteratorInternalCurrent, 0);
   break_iterator->set_bound_current(*new_bound_current_function);
   return *new_bound_current_function;
@@ -1394,7 +1396,7 @@ BUILTIN(V8BreakIteratorPrototypeCurrent) {
 
 BUILTIN(V8BreakIteratorInternalCurrent) {
   HandleScope scope(isolate);
-  Handle<Context> context = Handle<Context>(isolate->context(), isolate);
+  DirectHandle<Context> context = Handle<Context>(isolate->context(), isolate);
 
   Handle<JSV8BreakIterator> break_iterator = Handle<JSV8BreakIterator>(
       JSV8BreakIterator::cast(context->get(
@@ -1410,13 +1412,14 @@ BUILTIN(V8BreakIteratorPrototypeBreakType) {
 
   CHECK_RECEIVER(JSV8BreakIterator, break_iterator, method_name);
 
-  Handle<Object> bound_break_type(break_iterator->bound_break_type(), isolate);
+  DirectHandle<Object> bound_break_type(break_iterator->bound_break_type(),
+                                        isolate);
   if (!IsUndefined(*bound_break_type, isolate)) {
     DCHECK(IsJSFunction(*bound_break_type));
     return *bound_break_type;
   }
 
-  Handle<JSFunction> new_bound_break_type_function = CreateBoundFunction(
+  DirectHandle<JSFunction> new_bound_break_type_function = CreateBoundFunction(
       isolate, break_iterator, Builtin::kV8BreakIteratorInternalBreakType, 0);
   break_iterator->set_bound_break_type(*new_bound_break_type_function);
   return *new_bound_break_type_function;
@@ -1424,7 +1427,7 @@ BUILTIN(V8BreakIteratorPrototypeBreakType) {
 
 BUILTIN(V8BreakIteratorInternalBreakType) {
   HandleScope scope(isolate);
-  Handle<Context> context = Handle<Context>(isolate->context(), isolate);
+  DirectHandle<Context> context = Handle<Context>(isolate->context(), isolate);
 
   Handle<JSV8BreakIterator> break_iterator = Handle<JSV8BreakIterator>(
       JSV8BreakIterator::cast(context->get(

@@ -63,7 +63,7 @@ class CallSiteInfo : public TorqueGeneratedCallSiteInfo<CallSiteInfo, Struct> {
   // Returns the script ID if one is attached,
   // Message::kNoScriptIdInfo otherwise.
   static MaybeHandle<Script> GetScript(Isolate* isolate,
-                                       Handle<CallSiteInfo> info);
+                                       DirectHandle<CallSiteInfo> info);
   int GetScriptId() const;
   Tagged<Object> GetScriptName() const;
   Tagged<Object> GetScriptNameOrSourceURL() const;
@@ -72,17 +72,17 @@ class CallSiteInfo : public TorqueGeneratedCallSiteInfo<CallSiteInfo, Struct> {
 
   static Handle<PrimitiveHeapObject> GetEvalOrigin(Handle<CallSiteInfo> info);
   V8_EXPORT_PRIVATE static Handle<PrimitiveHeapObject> GetFunctionName(
-      Handle<CallSiteInfo> info);
+      DirectHandle<CallSiteInfo> info);
   static Handle<String> GetFunctionDebugName(Handle<CallSiteInfo> info);
-  static Handle<Object> GetMethodName(Handle<CallSiteInfo> info);
+  static Handle<Object> GetMethodName(DirectHandle<CallSiteInfo> info);
   static Handle<String> GetScriptHash(Handle<CallSiteInfo> info);
-  static Handle<Object> GetTypeName(Handle<CallSiteInfo> info);
+  static Handle<Object> GetTypeName(DirectHandle<CallSiteInfo> info);
 
 #if V8_ENABLE_WEBASSEMBLY
   // These methods are only valid for Wasm and asm.js Wasm frames.
   uint32_t GetWasmFunctionIndex() const;
   Tagged<WasmInstanceObject> GetWasmInstance() const;
-  static Handle<Object> GetWasmModuleName(Handle<CallSiteInfo> info);
+  static Handle<Object> GetWasmModuleName(DirectHandle<CallSiteInfo> info);
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   // Returns the 0-based source position, which is the offset into the
@@ -99,7 +99,7 @@ class CallSiteInfo : public TorqueGeneratedCallSiteInfo<CallSiteInfo, Struct> {
   class BodyDescriptor;
 
  private:
-  static int ComputeSourcePosition(Handle<CallSiteInfo> info, int offset);
+  static int ComputeSourcePosition(DirectHandle<CallSiteInfo> info, int offset);
 
   base::Optional<Tagged<Script>> GetScript() const;
   Tagged<SharedFunctionInfo> GetSharedFunctionInfo() const;

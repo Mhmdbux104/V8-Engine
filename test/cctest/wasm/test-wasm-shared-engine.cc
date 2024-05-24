@@ -68,7 +68,7 @@ class SharedEngineIsolate {
     return instance.ToHandleChecked();
   }
 
-  SharedModule ExportInstance(Handle<WasmInstanceObject> instance) {
+  SharedModule ExportInstance(DirectHandle<WasmInstanceObject> instance) {
     return instance->module_object()->shared_native_module();
   }
 

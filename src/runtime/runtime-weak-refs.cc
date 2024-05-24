@@ -12,7 +12,7 @@ namespace internal {
 RUNTIME_FUNCTION(Runtime_ShrinkFinalizationRegistryUnregisterTokenMap) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  Handle<JSFinalizationRegistry> finalization_registry =
+  DirectHandle<JSFinalizationRegistry> finalization_registry =
       args.at<JSFinalizationRegistry>(0);
 
   if (!IsUndefined(finalization_registry->key_map(), isolate)) {

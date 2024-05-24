@@ -159,11 +159,12 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
   inline bool IsMaybeUnfinalized(Isolate* isolate) const;
 
   Tagged<Object> GetNameOrSourceURL();
-  static Handle<String> GetScriptHash(Isolate* isolate, Handle<Script> script,
+  static Handle<String> GetScriptHash(Isolate* isolate,
+                                      DirectHandle<Script> script,
                                       bool forceForInspector);
 
   // Retrieve source position from where eval was called.
-  static int GetEvalPosition(Isolate* isolate, Handle<Script> script);
+  static int GetEvalPosition(Isolate* isolate, DirectHandle<Script> script);
 
   // Initialize line_ends array with source code positions of line ends if
   // it doesn't exist yet.
@@ -172,13 +173,13 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
 
   // Obtain line ends as a vector, without modifying the script object
   V8_EXPORT_PRIVATE static String::LineEndsVector GetLineEnds(
-      Isolate* isolate, Handle<Script> script);
+      Isolate* isolate, DirectHandle<Script> script);
 
   inline bool has_line_ends() const;
 
   // Will initialize the line ends if required.
   static void SetSource(Isolate* isolate, Handle<Script> script,
-                        Handle<String> source);
+                        DirectHandle<String> source);
 
   bool inline CanHaveLineEnds() const;
 
@@ -238,7 +239,7 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
   // that matches the function literal. Return empty handle if not found.
   template <typename IsolateT>
   static MaybeHandle<SharedFunctionInfo> FindSharedFunctionInfo(
-      Handle<Script> script, IsolateT* isolate,
+      DirectHandle<Script> script, IsolateT* isolate,
       FunctionLiteral* function_literal);
 
   // Iterate over all script objects on the heap.
@@ -280,7 +281,7 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
   template <typename IsolateT>
   EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
   static void V8_PRESERVE_MOST
-      InitLineEndsInternal(IsolateT* isolate, Handle<Script> script);
+      InitLineEndsInternal(IsolateT* isolate, DirectHandle<Script> script);
 };
 
 }  // namespace internal

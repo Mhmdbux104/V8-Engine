@@ -41,7 +41,8 @@ namespace {
 
 Tagged<Object> ConstructBuffer(Isolate* isolate, Handle<JSFunction> target,
                                Handle<JSReceiver> new_target,
-                               Handle<Object> length, Handle<Object> max_length,
+                               DirectHandle<Object> length,
+                               Handle<Object> max_length,
                                InitializedFlag initialized) {
   SharedFlag shared = *target != target->native_context()->array_buffer_fun()
                           ? SharedFlag::kShared

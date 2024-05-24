@@ -106,7 +106,7 @@ void BuiltinsConstantsTableBuilder::Finalize() {
   // An empty map means there's nothing to do.
   if (map_.empty()) return;
 
-  Handle<FixedArray> table =
+  DirectHandle<FixedArray> table =
       isolate_->factory()->NewFixedArray(map_.size(), AllocationType::kOld);
 
   Builtins* builtins = isolate_->builtins();

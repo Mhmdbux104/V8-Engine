@@ -109,7 +109,7 @@ v8::Local<v8::Object> DeprecatedWrapperHelper::CreateWrapper(
       function->NewInstance(context).ToLocalChecked();
   SetWrappableConnection(instance, wrappable_type, wrappable_object);
   CHECK(!instance.IsEmpty());
-  i::Handle<i::JSReceiver> js_obj = v8::Utils::OpenHandle(*instance);
+  i::DirectHandle<i::JSReceiver> js_obj = v8::Utils::OpenHandle(*instance);
   CHECK_EQ(i::JS_API_OBJECT_TYPE, js_obj->map()->instance_type());
   return scope.Escape(instance);
 }
@@ -152,7 +152,7 @@ v8::Local<v8::Object> WrapperHelper::CreateWrapper(
   CHECK(!instance.IsEmpty());
   CHECK_EQ(wrappable_object,
            ReadWrappablePointer(context->GetIsolate(), instance));
-  i::Handle<i::JSReceiver> js_obj = v8::Utils::OpenHandle(*instance);
+  i::DirectHandle<i::JSReceiver> js_obj = v8::Utils::OpenHandle(*instance);
   CHECK_EQ(i::JS_API_OBJECT_TYPE, js_obj->map()->instance_type());
   return scope.Escape(instance);
 }
@@ -160,7 +160,7 @@ v8::Local<v8::Object> WrapperHelper::CreateWrapper(
 // static
 void WrapperHelper::ResetWrappableConnection(v8::Isolate* isolate,
                                              v8::Local<v8::Object> api_object) {
-  i::Handle<i::JSReceiver> js_obj = v8::Utils::OpenHandle(*api_object);
+  i::DirectHandle<i::JSReceiver> js_obj = v8::Utils::OpenHandle(*api_object);
   JSApiWrapper(JSObject::cast(*js_obj))
       .SetCppHeapWrappable<kExternalObjectValueTag>(
           reinterpret_cast<i::Isolate*>(isolate), nullptr);
@@ -170,7 +170,7 @@ void WrapperHelper::ResetWrappableConnection(v8::Isolate* isolate,
 void WrapperHelper::SetWrappableConnection(v8::Isolate* isolate,
                                            v8::Local<v8::Object> api_object,
                                            void* instance) {
-  i::Handle<i::JSReceiver> js_obj = v8::Utils::OpenHandle(*api_object);
+  i::DirectHandle<i::JSReceiver> js_obj = v8::Utils::OpenHandle(*api_object);
   JSApiWrapper(JSObject::cast(*js_obj))
       .SetCppHeapWrappable<kExternalObjectValueTag>(
           reinterpret_cast<i::Isolate*>(isolate), instance);
@@ -179,7 +179,7 @@ void WrapperHelper::SetWrappableConnection(v8::Isolate* isolate,
 // static
 void* WrapperHelper::ReadWrappablePointer(v8::Isolate* isolate,
                                           v8::Local<v8::Object> api_object) {
-  i::Handle<i::JSReceiver> js_obj = v8::Utils::OpenHandle(*api_object);
+  i::DirectHandle<i::JSReceiver> js_obj = v8::Utils::OpenHandle(*api_object);
   return JSApiWrapper(JSObject::cast(*js_obj))
       .GetCppHeapWrappable<kExternalObjectValueTag>(
           reinterpret_cast<i::Isolate*>(isolate));

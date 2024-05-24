@@ -34,7 +34,7 @@ class CompilationCacheEvalOrScript {
   void Clear();
 
   // Removes given shared function info from sub-cache.
-  void Remove(Handle<SharedFunctionInfo> function_info);
+  void Remove(DirectHandle<SharedFunctionInfo> function_info);
 
  protected:
   Isolate* isolate() const { return isolate_; }

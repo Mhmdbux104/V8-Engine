@@ -147,7 +147,7 @@ Local<String> GetFunctionDescription(Local<Function> function) {
     auto js_function = i::Handle<i::JSFunction>::cast(receiver);
 #if V8_ENABLE_WEBASSEMBLY
     if (js_function->shared()->HasWasmExportedFunctionData()) {
-      i::Handle<i::WasmExportedFunctionData> function_data(
+      i::DirectHandle<i::WasmExportedFunctionData> function_data(
           js_function->shared()->wasm_exported_function_data(), i_isolate);
       int func_index = function_data->function_index();
       i::Handle<i::WasmTrustedInstanceData> instance_data(
@@ -201,7 +201,8 @@ using VariableModeFilter = std::function<bool(i::VariableMode)>;
 using ContextLocalIterator = std::function<void(
     i::VariableMode, i::Handle<i::String>, i::Handle<i::Object>)>;
 
-void ForEachContextLocal(i::Isolate* isolate, i::Handle<i::Context> context,
+void ForEachContextLocal(i::Isolate* isolate,
+                         i::DirectHandle<i::Context> context,
                          const VariableModeFilter& var_mode_filter,
                          const FlagFilter& flag_filter,
                          const ContextLocalIterator& context_local_it) {
@@ -266,10 +267,9 @@ bool GetPrivateMembers(Local<Context> context, Local<Object> object, int filter,
 
   // Estimate number of private fields and private instance methods/accessors.
   int private_entries_count = 0;
-  auto count_private_entry = [&](i::VariableMode mode, i::Handle<i::String>,
-                                 i::Handle<i::Object>) {
-    private_entries_count++;
-  };
+  auto count_private_entry =
+      [&](i::VariableMode mode, i::DirectHandle<i::String>,
+          i::DirectHandle<i::Object>) { private_entries_count++; };
   for (int i = 0; i < keys->length(); ++i) {
     // Exclude the private brand symbols.
     i::Handle<i::Symbol> key(i::Symbol::cast(keys->get(i)), isolate);
@@ -595,7 +595,7 @@ bool Script::IsModule() const {
 
 namespace {
 
-int GetSmiValue(i::Handle<i::FixedArray> array, int index) {
+int GetSmiValue(i::DirectHandle<i::FixedArray> array, int index) {
   return i::Smi::ToInt(array->get(index));
 }
 

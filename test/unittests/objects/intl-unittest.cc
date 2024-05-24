@@ -304,7 +304,7 @@ TEST_F(IntlTest, StringLocaleCompareFastPath) {
       continue;
     }
 
-    Handle<JSCollator> collator =
+    DirectHandle<JSCollator> collator =
         JSCollator::New(i_isolate(), constructor_map, locale_string, options,
                         kMethodName)
             .ToHandleChecked();

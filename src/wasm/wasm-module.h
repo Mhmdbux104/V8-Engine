@@ -936,7 +936,8 @@ Handle<JSArray> GetImports(Isolate* isolate, Handle<WasmModuleObject> module);
 Handle<JSArray> GetExports(Isolate* isolate, Handle<WasmModuleObject> module);
 Handle<JSArray> GetCustomSections(Isolate* isolate,
                                   Handle<WasmModuleObject> module,
-                                  Handle<String> name, ErrorThrower* thrower);
+                                  DirectHandle<String> name,
+                                  ErrorThrower* thrower);
 
 // Get the source position from a given function index and byte offset,
 // for either asm.js or pure Wasm modules.
