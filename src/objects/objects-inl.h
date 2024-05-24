@@ -812,7 +812,7 @@ Address HeapObject::ReadExternalPointerField(size_t offset,
   return i::ReadExternalPointerField<tag>(field_address(offset), isolate);
 }
 
-template <ExternalPointerTag tag>
+template <CppHeapPointerTag tag>
 Address HeapObject::TryReadCppHeapPointerField(
     size_t offset, IsolateForPointerCompression isolate) const {
   return i::TryReadCppHeapPointerField<tag>(field_address(offset), isolate);
@@ -820,7 +820,7 @@ Address HeapObject::TryReadCppHeapPointerField(
 
 Address HeapObject::TryReadCppHeapPointerField(
     size_t offset, IsolateForPointerCompression isolate,
-    ExternalPointerTag tag) const {
+    CppHeapPointerTag tag) const {
   return i::TryReadCppHeapPointerField(field_address(offset), isolate, tag);
 }
 
@@ -843,10 +843,10 @@ void HeapObject::SetupLazilyInitializedExternalPointerField(size_t offset) {
 }
 
 void HeapObject::SetupLazilyInitializedCppHeapPointerField(size_t offset) {
-  CppHeapPointerSlot(field_address(offset), kAnyExternalPointerTag).init();
+  CppHeapPointerSlot(field_address(offset), CppHeapPointerTag::kAnyTag).init();
 }
 
-template <ExternalPointerTag tag>
+template <CppHeapPointerTag tag>
 void HeapObject::WriteLazilyInitializedCppHeapPointerField(
     size_t offset, IsolateForPointerCompression isolate, Address value) {
   i::WriteLazilyInitializedCppHeapPointerField<tag>(field_address(offset),
@@ -855,7 +855,7 @@ void HeapObject::WriteLazilyInitializedCppHeapPointerField(
 
 void HeapObject::WriteLazilyInitializedCppHeapPointerField(
     size_t offset, IsolateForPointerCompression isolate, Address value,
-    ExternalPointerTag tag) {
+    CppHeapPointerTag tag) {
   i::WriteLazilyInitializedCppHeapPointerField(field_address(offset), isolate,
                                                value, tag);
 }
@@ -972,7 +972,7 @@ ExternalPointerSlot HeapObject::RawExternalPointerField(
 }
 
 CppHeapPointerSlot HeapObject::RawCppHeapPointerField(
-    int byte_offset, ExternalPointerTag tag) const {
+    int byte_offset, CppHeapPointerTag tag) const {
   return CppHeapPointerSlot(field_address(byte_offset), tag);
 }
 
