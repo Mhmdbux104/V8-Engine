@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c57d9a1_b2422a72",
+        "filename": "src/codegen/s390/assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-05-24T16:45:05Z",
+      "side": 0,
+      "message": "curious on why this block had to be moved to constants-s390.h?",
+      "revId": "0dafe51a6b0934304bf16d844120939069eb6fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
