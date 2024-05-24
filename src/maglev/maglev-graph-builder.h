@@ -2181,6 +2181,10 @@ class MaglevGraphBuilder {
                                     AllocationType allocation);
   ValueNode* BuildInlinedAllocation(CapturedObject object,
                                     AllocationType allocation);
+  template <typename Function>
+  ValueNode* BuildInlinedAllocation(
+      CapturedObject object, AllocationType allocation,
+      const Function& InitialValue = [](int i, ValueNode*) {});
 
   CapturedValue BuildInlinedArgumentsElements(int start_index, int length);
   CapturedValue BuildInlinedUnmappedArgumentsElements(int mapped_count);

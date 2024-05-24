@@ -10338,32 +10338,58 @@ ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
 
 ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
     CapturedObject object, AllocationType allocation_type) {
+  return BuildInlinedAllocation(object, allocation_type,
+                                [](ValueNode*, int, ValueNode*) {});
+}
+
+template <typename Function>
+ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
+    CapturedObject object, AllocationType allocation_type,
+    const Function& InitialValue) {
+  InlinedAllocation* allocation = ExtendOrReallocateCurrentAllocationBlock(
+      allocation_type, CapturedAllocation(NewObjectId(), object));
   SmallZoneVector<ValueNode*, 8> values(object.slot_count(), zone());
   for (int i = 0; i < object.slot_count(); i++) {
     ValueNode* node;
     int offset = i * kTaggedSize;
     CapturedValue& value = object.get(offset);
+    ValueNode* initial_value = nullptr;
     switch (value.type) {
       case CapturedValue::kCapturedObject:
-        node = BuildInlinedAllocation(value.captured_object, allocation_type);
+        initial_value = node =
+            BuildInlinedAllocation(value.captured_object, allocation_type);
         object.set(offset, node);
         break;
       case CapturedValue::kFixedDoubleArray:
-        node =
+        initial_value = node =
             BuildInlinedAllocation(value.fixed_double_array, allocation_type);
         object.set(offset, node);
         break;
       case CapturedValue::kNumber:
         node = BuildInlinedAllocation(value.number, allocation_type);
         object.set(offset, node);
+        // Not passing node to avoid leaking mutable double box.
+        initial_value = GetFloat64Constant(value.number);
+        break;
+      case CapturedValue::kUninitalized:
+        node = GetValueNodeFromCapturedValue(value);
+        break;
+      case CapturedValue::kConstant:
+        node = GetValueNodeFromCapturedValue(value);
+        if (!value.constant.equals(broker()->one_pointer_filler_map()) &&
+            !value.constant.equals(broker()->uninitialized_value())) {
+          initial_value = node;
+        }
         break;
       default:
-        node = GetValueNodeFromCapturedValue(value);
+        initial_value = node = GetValueNodeFromCapturedValue(value);
+        break;
     }
     values[i] = node;
+    if (initial_value && i > 0) {
+      InitialValue(allocation, i, initial_value);
+    }
   }
-  InlinedAllocation* allocation = ExtendOrReallocateCurrentAllocationBlock(
-      allocation_type, CapturedAllocation(NewObjectId(), object));
   AddNonEscapingUses(allocation, object.slot_count());
   BuildStoreMap(allocation, object.GetMap());
   for (int i = 1; i < object.slot_count(); i++) {
@@ -10574,7 +10600,22 @@ ReduceResult MaglevGraphBuilder::TryBuildFastCreateObjectOrArrayLiteral(
   // TODO(leszeks): Add support for unwinding graph modifications, so that we
   // can get rid of this two pass approach.
   broker()->dependencies()->DependOnElementsKinds(site);
-  ReduceResult result = BuildInlinedAllocation(*maybe_value, allocation_type);
+  auto map = maybe_value->GetMap();
+  auto descriptors = map.instance_descriptors(broker());
+  int start = map.GetInObjectPropertiesStartInWords();
+  ReduceResult result = BuildInlinedAllocation(
+      *maybe_value, allocation_type,
+      [&](ValueNode* object, int offset, ValueNode* value) {
+        if (offset >= start) {
+          DCHECK_LT(offset - start,
+                    map.GetInObjectProperties() - map.UnusedPropertyFields());
+          RecordKnownProperty(object,
+                              descriptors.GetPropertyKey(
+                                  broker(), InternalIndex(offset - start)),
+                              value, false,
+                              compiler::AccessMode::kStoreInLiteral);
+        }
+      });
   // TODO(leszeks): Don't eagerly clear the raw allocation, have the next side
   // effect clear it.
   ClearCurrentAllocationBlock();
