@@ -16,6 +16,109 @@
       "message": "PTAL",
       "revId": "f96066132a47f25ae9938d2d24d5744d351acc49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d410c824_10e0a9d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-24T09:01:24Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f96066132a47f25ae9938d2d24d5744d351acc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cfe8d13_d092cccc",
+        "filename": "src/handles/traced-handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-24T09:01:24Z",
+      "side": 1,
+      "message": "nit: This is slightly confusing as it\u0027s not just flags but I guess we can live with it.",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "f96066132a47f25ae9938d2d24d5744d351acc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcbe9df3_489845e5",
+        "filename": "src/handles/traced-handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-24T09:01:24Z",
+      "side": 1,
+      "message": "This can go now.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 45
+      },
+      "revId": "f96066132a47f25ae9938d2d24d5744d351acc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d80170_28dfb4e4",
+        "filename": "src/handles/traced-handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-24T09:01:24Z",
+      "side": 1,
+      "message": "nit: Can you add a comment saying that this could in theory move into `flags_` but it is separate because of clarity?",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 5
+      },
+      "revId": "f96066132a47f25ae9938d2d24d5744d351acc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d0541e_0c7665fa",
+        "filename": "src/handles/traced-handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-24T09:01:24Z",
+      "side": 1,
+      "message": "Can you add a static assert here that `sizeof(TracedNode) \u003c 2*sizeof(void*)` with a comment saying that this should stay small?",
+      "revId": "f96066132a47f25ae9938d2d24d5744d351acc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
