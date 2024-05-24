@@ -677,6 +677,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8efbf9cb_289c30c0",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3416,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-05-24T10:33:27Z",
+      "side": 1,
+      "message": "You really don\u0027t like `auto`, do you? 😊",
+      "parentUuid": "3e6913da_2f5e6dd6",
+      "range": {
+        "startLine": 3416,
+        "startChar": 2,
+        "endLine": 3416,
+        "endChar": 40
+      },
+      "revId": "dc4b812f65237b9370ce3c374aa9cec58a31f469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4301d51_152aff6e",
