@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1459289_3cdd9895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-05-24T08:21:54Z",
+      "side": 1,
+      "message": "@Darius: Can you PTAL as well from the compiler side?",
+      "revId": "20ee0ee2ab95384689cb23505f624dcef6f95f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
