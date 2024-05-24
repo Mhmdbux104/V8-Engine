@@ -246,7 +246,7 @@ RUNTIME_FUNCTION(Runtime_InitializeDisposableStack) {
 
   Handle<JSDisposableStack> disposable_stack =
       isolate->factory()->NewJSDisposableStack();
-  JSDisposableStack::Initialize(isolate, disposable_stack);
+  JSDisposableStack::InitializeDisposableStack(isolate, disposable_stack);
   return *disposable_stack;
 }
 

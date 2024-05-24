@@ -31,7 +31,7 @@ BUILTIN(DisposableStackConstructor) {
       isolate->factory()->NewJSDisposableStack();
   // 3. Set disposableStack.[[DisposableState]] to pending.
   // 4. Set disposableStack.[[DisposeCapability]] to NewDisposeCapability().
-  JSDisposableStack::Initialize(isolate, disposable_stack);
+  JSDisposableStack::InitializeDisposableStack(isolate, disposable_stack);
   // 5. Return disposableStack.
   return *disposable_stack;
 }

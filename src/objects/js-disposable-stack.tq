@@ -3,10 +3,12 @@
 // found in the LICENSE file.
 
 extern enum DisposableStackState extends uint31 { kDisposed, kPending }
+extern enum DisposableStackHint extends uint31 { kSyncDispose, kAsyncDispose }
 
 bitfield struct DisposableStackStatus extends uint31 {
   state: DisposableStackState: 1 bit;
-  length: int32: 30 bit;
+  hint: DisposableStackHint: 1 bit;
+  length: int32: 29 bit;
 }
 
 extern class JSDisposableStack extends JSObject {
