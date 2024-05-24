@@ -270,9 +270,9 @@ class PreParserExpression {
             ExpressionTypeField::decode(code_) ==
                 kCallTaggedTemplateExpression);
   }
-  PreParserExpression* AsCall() {
-    if (IsCall()) return this;
-    return nullptr;
+  PreParserExpression AsCall() {
+    DCHECK(IsCall());
+    return *this;
   }
 
   bool IsSuperCallReference() const {
