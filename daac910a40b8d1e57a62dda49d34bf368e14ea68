@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "791c4fca_95a4cb16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-24T16:25:40Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "daac910a40b8d1e57a62dda49d34bf368e14ea68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93441fbe_096351ee",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6454,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-24T16:25:40Z",
+      "side": 1,
+      "message": "The change in this line is enough to fix the known repro. The other changes in this CL fix other occurrences that looked suspiciously similar.",
+      "range": {
+        "startLine": 6454,
+        "startChar": 35,
+        "endLine": 6454,
+        "endChar": 48
+      },
+      "revId": "daac910a40b8d1e57a62dda49d34bf368e14ea68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
