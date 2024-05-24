@@ -798,5 +798,31 @@ RUNTIME_FUNCTION(Runtime_StoreKeyedToSuper) {
                             StoreOrigin::kMaybeKeyed));
 }
 
+RUNTIME_FUNCTION(Runtime_MakeAutoAccessors) {
+  HandleScope scope(isolate);
+  Handle<Symbol> private_name_symbol = args.at<Symbol>(0);
+  Handle<Context> context = isolate->factory()->NewBuiltinContext(
+      isolate->native_context(), Context::MIN_CONTEXT_SLOTS + 1);
+  context->set(Context::MIN_CONTEXT_SLOTS, *private_name_symbol);
+
+  Handle<SharedFunctionInfo> getter_info(
+      isolate->heap()->auto_accessor_getter_sfi(), isolate);
+  Handle<JSFunction> getter =
+      Factory::JSFunctionBuilder{isolate, getter_info, context}
+          .set_map(isolate->strict_function_without_prototype_map())
+          .Build();
+
+  Handle<SharedFunctionInfo> setter_info(
+      isolate->heap()->auto_accessor_setter_sfi(), isolate);
+  Handle<JSFunction> setter =
+      Factory::JSFunctionBuilder{isolate, setter_info, context}
+          .set_map(isolate->strict_function_without_prototype_map())
+          .Build();
+
+  Handle<AccessorPair> pair = isolate->factory()->NewAccessorPair();
+  pair->SetComponents(*getter, *setter);
+  return *pair;
+}
+
 }  // namespace internal
 }  // namespace v8

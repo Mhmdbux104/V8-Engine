@@ -33,6 +33,19 @@ RUNTIME_FUNCTION(Runtime_CreatePrivateBrandSymbol) {
   return *symbol;
 }
 
+RUNTIME_FUNCTION(Runtime_CreateAutoAccessorPrivateNameSymbol) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  Handle<String> name = args.at<String>(0);
+  IncrementalStringBuilder builder(isolate);
+  builder.AppendString(name);
+  builder.AppendCStringLiteral("accessor storage");
+  Handle<String> description =
+      isolate->factory()->InternalizeString(builder.Finish().ToHandleChecked());
+  Handle<Symbol> symbol = isolate->factory()->NewPrivateNameSymbol(description);
+  return *symbol;
+}
+
 RUNTIME_FUNCTION(Runtime_CreatePrivateNameSymbol) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
