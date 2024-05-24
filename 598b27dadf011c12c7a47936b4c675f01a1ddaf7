@@ -70,6 +70,24 @@
       "parentUuid": "b175e671_e79e2626",
       "revId": "598b27dadf011c12c7a47936b4c675f01a1ddaf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7dbf0bd_f0190022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-24T11:56:08Z",
+      "side": 1,
+      "message": "Just to make sure, did you run with --minor-ms? Otherwise the test immediately bails out and \"passes\" without doing anything.",
+      "parentUuid": "a2da85f3_47c074ee",
+      "revId": "598b27dadf011c12c7a47936b4c675f01a1ddaf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
