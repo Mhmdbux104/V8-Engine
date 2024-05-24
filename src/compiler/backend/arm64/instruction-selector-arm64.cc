@@ -5943,9 +5943,25 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitBitcastWord32PairToFloat64(
   node_t hi = bitcast.high_word32();
   node_t lo = bitcast.low_word32();
 
-  InstructionOperand temps[] = {g.TempRegister()};
-  Emit(kArm64Float64FromWord32Pair, g.DefineAsRegister(node), g.Use(hi),
-       g.Use(lo), arraysize(temps), temps);
+  // InstructionOperand temps[] = {g.TempRegister()};
+  // Emit(kArm64Float64FromWord32Pair, g.DefineAsRegister(node), g.Use(hi),
+  //      g.Use(lo), arraysize(temps), temps);
+//  auto temp = g.TempRegister();
+
+  /*
+  auto t = g.TempRegister();
+  Emit(kArm64Mov32, t, g.UseRegister(lo));
+  auto t2 = g.TempRegister();
+  Emit(kArm64Bfi, t, g.UseUniqueRegister(hi), g.TempImmediate(32), g.TempImmediate(32));
+  Emit(kArm64Float64MoveU64, g.DefineAsRegister(node), t);
+  */
+
+  int vreg = g.AllocateVirtualRegister();
+  UnallocatedOperand temp(vreg, 0);
+  Emit(kArm64Bfi, temp, g.UseRegister(lo), g.UseRegister(hi), g.TempImmediate(32), g.TempImmediate(32));
+  Emit(kArm64Float64MoveU64, g.DefineAsRegister(node),
+    UnallocatedOperand(UnallocatedOperand::MUST_HAVE_REGISTER, UnallocatedOperand::USED_AT_START, vreg));
+
 }
 
 template <typename Adapter>
