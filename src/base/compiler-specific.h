@@ -142,4 +142,8 @@
 #define V8_DONT_STRIP_SYMBOL
 #endif
 
+#ifdef __cpp_concepts
+#define HAS_CPP_CONCEPTS
+#endif
+
 #endif  // V8_BASE_COMPILER_SPECIFIC_H_
