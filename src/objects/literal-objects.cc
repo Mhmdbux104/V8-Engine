@@ -688,6 +688,9 @@ Handle<ClassBoilerplate> ClassBoilerplate::New(IsolateT* isolate,
           ++dynamic_argument_index;
         }
         continue;
+      case ClassLiteral::Property::ACCESSOR: {
+        UNIMPLEMENTED();
+      }
     }
 
     ObjectDescriptor<IsolateT>& desc =

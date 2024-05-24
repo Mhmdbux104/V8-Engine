@@ -3196,6 +3196,21 @@ Variable* Parser::CreatePrivateNameVariable(ClassScope* scope,
   return proxy->var();
 }
 
+void Parser::DeclareAccessorBackingStorageVariable(
+    ClassScope* scope, ClassLiteralProperty* property, bool is_static,
+    bool is_private, ClassInfo* class_info, const AstRawString* name) {
+  Variable* backing_storage_var =
+      CreateSyntheticContextVariable(AutoAccessorVariableName(
+          ast_value_factory(), class_info->autoaccessor_count++));
+  property->set_auto_accessor_backing_storage_var(backing_storage_var);
+  if (is_static) {
+    class_info->static_elements->Add(
+        factory()->NewClassLiteralStaticElement(property), zone());
+  } else {
+    class_info->instance_fields->Add(property, zone());
+  }
+}
+
 void Parser::DeclarePublicClassField(ClassScope* scope,
                                      ClassLiteralProperty* property,
                                      bool is_static, bool is_computed_name,
