@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab95ffd9_5e34b688",
+        "filename": "src/handles/traced-handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-24T10:06:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "070febca_c5596d8a",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "f96066132a47f25ae9938d2d24d5744d351acc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcbe9df3_489845e5",
