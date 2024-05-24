@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "0a393c6f59af97d09cb376d2518c5d8330a9b661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c5ff45_209d43b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-24T08:08:28Z",
+      "side": 1,
+      "message": "lgtm, thanks for the through investigation and the fix here!",
+      "revId": "0a393c6f59af97d09cb376d2518c5d8330a9b661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a3b822_cdf1e041",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4620,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-24T08:08:28Z",
+      "side": 1,
+      "message": "nit: drop explicit",
+      "range": {
+        "startLine": 4620,
+        "startChar": 2,
+        "endLine": 4620,
+        "endChar": 10
+      },
+      "revId": "0a393c6f59af97d09cb376d2518c5d8330a9b661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
