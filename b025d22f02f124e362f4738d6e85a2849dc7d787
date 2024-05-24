@@ -172,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80a25f4f_dd4ddddd",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3366,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-24T13:20:37Z",
+      "side": 1,
+      "message": "Are we keeping them for the follow-up CL? I had an impression we came up with a better approach...\nIf you are going to keep those entries, please add a comment about why.",
+      "parentUuid": "4a433cd5_943f4de8",
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5939811_665ab8e0",
         "filename": "src/objects/transitions-inl.h",
         "patchSetId": 22
@@ -201,6 +219,24 @@
       "side": 1,
       "message": "Debatable I guess... The place where I really wanted it is in object printing, where I want to see that this transition exists in the transition array. Otherwise this would be a painful debugging experience.",
       "parentUuid": "b5939811_665ab8e0",
+      "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36425e1e_10bce4a7",
+        "filename": "src/objects/transitions-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-24T13:20:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "deb4eacc_3d3b8a05",
       "revId": "b025d22f02f124e362f4738d6e85a2849dc7d787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

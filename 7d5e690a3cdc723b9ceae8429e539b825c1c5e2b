@@ -16,6 +16,91 @@
       "message": "ptal",
       "revId": "7d5e690a3cdc723b9ceae8429e539b825c1c5e2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923db654_05b62050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-24T13:20:37Z",
+      "side": 1,
+      "message": "lgtm with final nits",
+      "revId": "7d5e690a3cdc723b9ceae8429e539b825c1c5e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56209bd0_40154ee9",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 3325,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-24T13:20:37Z",
+      "side": 1,
+      "message": "Please add a comment about that only this kind of transitions can be cleared.",
+      "revId": "7d5e690a3cdc723b9ceae8429e539b825c1c5e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022fbe3d_e20264b5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 3353,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-24T13:20:37Z",
+      "side": 1,
+      "message": "Please consider moving this check to the transitions array verifier.",
+      "revId": "7d5e690a3cdc723b9ceae8429e539b825c1c5e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5b023d_af4851bc",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 3368,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-24T13:20:37Z",
+      "side": 1,
+      "message": "Ditto, comment.",
+      "revId": "7d5e690a3cdc723b9ceae8429e539b825c1c5e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e15af6f_5aeb4dc0",
+        "filename": "src/objects/transitions.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-24T13:20:37Z",
+      "side": 1,
+      "message": "Please add a comment about possible results \u003cnot found, found cleared, found\u003e and why we need \"found cleared\" state.",
+      "revId": "7d5e690a3cdc723b9ceae8429e539b825c1c5e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
