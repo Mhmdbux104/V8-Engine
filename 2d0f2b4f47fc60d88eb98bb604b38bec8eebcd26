@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b603789_ce83218f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-05-24T20:23:01Z",
+      "side": 1,
+      "message": "Thanks Michael and Milad for your feedback. I had to revert the libsampler change (to use int vm_tid_), as the pthread_kill() in Sampler::DoSample() requires pthread_self() rather then GetCurrentThreadId(), and that regressed many tests in at least linux-s390x. Hopefully the original patch that uses new ThreadKey() will be accepted.",
+      "revId": "2d0f2b4f47fc60d88eb98bb604b38bec8eebcd26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

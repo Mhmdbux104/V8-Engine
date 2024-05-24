@@ -16,6 +16,24 @@
       "message": "curious on why this block had to be moved to constants-s390.h?",
       "revId": "0dafe51a6b0934304bf16d844120939069eb6fce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1939ff40_17fab036",
+        "filename": "src/codegen/s390/assembler-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-05-24T20:23:01Z",
+      "side": 0,
+      "message": "I have a comment about that in the CL\u0027s description (under 5a):\n-  Move define of ABI_USES_FUNCTION_DESCRIPTORS (1 for z/OS, 0 LoZ) and\n   related macros from assembler-s390.h to constants-s390.h, so that\n   for z/OS they\u0027re defined when checked, as in simulator.h\n   (which includes simulator-s390.h that includes constants-s390.h).",
+      "parentUuid": "9c57d9a1_b2422a72",
+      "revId": "0dafe51a6b0934304bf16d844120939069eb6fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
