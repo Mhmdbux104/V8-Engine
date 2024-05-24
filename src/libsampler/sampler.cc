@@ -16,7 +16,7 @@
 #include <sys/time.h>
 #include <atomic>
 
-#if !V8_OS_QNX && !V8_OS_AIX
+#if !V8_OS_QNX && !V8_OS_AIX && !V8_OS_ZOS
 #include <sys/syscall.h>
 #endif
 
@@ -69,6 +69,17 @@ using zx_thread_state_general_regs_t = zx_arm64_general_regs_t;
 
 #include "src/base/atomic-utils.h"
 #include "src/base/platform/platform.h"
+
+#if V8_OS_ZOS
+// Header from zoslib, for __mcontext_t_:
+#include "edcwccwi.h"
+
+inline int ThreadKey(pthread_t& thread_id) {
+  return static_cast<int>(thread_id.__ & 0x7fffffff);
+}
+#else
+inline pthread_t ThreadKey(pthread_t& thread_id) { return thread_id; }
+#endif
 
 #if V8_OS_ANDROID && !defined(__BIONIC_HAVE_UCONTEXT_T)
 
@@ -208,11 +219,11 @@ void SamplerManager::AddSampler(Sampler* sampler) {
   AtomicGuard atomic_guard(&samplers_access_counter_);
   DCHECK(sampler->IsActive());
   pthread_t thread_id = sampler->platform_data()->vm_tid();
-  auto it = sampler_map_.find(thread_id);
+  auto it = sampler_map_.find(ThreadKey(thread_id));
   if (it == sampler_map_.end()) {
     SamplerList samplers;
     samplers.push_back(sampler);
-    sampler_map_.emplace(thread_id, std::move(samplers));
+    sampler_map_.emplace(ThreadKey(thread_id), std::move(samplers));
   } else {
     SamplerList& samplers = it->second;
     auto sampler_it = std::find(samplers.begin(), samplers.end(), sampler);
@@ -224,7 +235,7 @@ void SamplerManager::RemoveSampler(Sampler* sampler) {
   AtomicGuard atomic_guard(&samplers_access_counter_);
   DCHECK(sampler->IsActive());
   pthread_t thread_id = sampler->platform_data()->vm_tid();
-  auto it = sampler_map_.find(thread_id);
+  auto it = sampler_map_.find(ThreadKey(thread_id));
   DCHECK_NE(it, sampler_map_.end());
   SamplerList& samplers = it->second;
   samplers.erase(std::remove(samplers.begin(), samplers.end(), sampler),
@@ -239,7 +250,7 @@ void SamplerManager::DoSample(const v8::RegisterState& state) {
   // TODO(petermarshall): Add stat counters for the bailouts here.
   if (!atomic_guard.is_success()) return;
   pthread_t thread_id = pthread_self();
-  auto it = sampler_map_.find(thread_id);
+  auto it = sampler_map_.find(ThreadKey(thread_id));
   if (it == sampler_map_.end()) return;
   SamplerList& samplers = it->second;
 
@@ -392,10 +403,12 @@ void SignalHandler::HandleProfilerSignal(int signal, siginfo_t* info,
 void SignalHandler::FillRegisterState(void* context, RegisterState* state) {
   // Extracting the sample from the context is extremely machine dependent.
   ucontext_t* ucontext = reinterpret_cast<ucontext_t*>(context);
-#if !(V8_OS_OPENBSD || \
-      (V8_OS_LINUX &&  \
+#if !(V8_OS_OPENBSD || V8_OS_ZOS || \
+      (V8_OS_LINUX &&               \
        (V8_HOST_ARCH_PPC || V8_HOST_ARCH_S390 || V8_HOST_ARCH_PPC64)))
   mcontext_t& mcontext = ucontext->uc_mcontext;
+#elif V8_OS_ZOS
+  __mcontext_t_* mcontext = reinterpret_cast<__mcontext_t_*>(context);
 #endif
 #if V8_OS_LINUX
 #if V8_HOST_ARCH_IA32
@@ -467,6 +480,12 @@ void SignalHandler::FillRegisterState(void* context, RegisterState* state) {
   state->fp = reinterpret_cast<void*>(mcontext.__gregs[REG_S0]);
   state->lr = reinterpret_cast<void*>(mcontext.__gregs[REG_RA]);
 #endif  // V8_HOST_ARCH_*
+
+#elif V8_OS_ZOS
+  state->pc = reinterpret_cast<void*>(mcontext->__mc_psw);
+  state->sp = reinterpret_cast<void*>(mcontext->__mc_gr[15]);
+  state->fp = reinterpret_cast<void*>(mcontext->__mc_gr[11]);
+  state->lr = reinterpret_cast<void*>(mcontext->__mc_gr[14]);
 #elif V8_OS_IOS
 
 #if V8_TARGET_ARCH_ARM64
