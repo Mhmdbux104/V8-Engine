@@ -207,6 +207,30 @@
       },
       "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891824e6_7f5fd035",
+        "filename": "src/heap/young-generation-marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-24T11:31:44Z",
+      "side": 1,
+      "message": "We want a general solution that doesn\u0027t always record slots but only when things are there.\n\nFor the fix in here: It would have been nice if this is scoped to just ABE as that\u0027s where we see the crashes. Since we seem to have more data structures that can be used over the API _and_ this is merely for minor-ms (which is only shipped till Beta), I am also fine with just fixing this with always recording for now.",
+      "parentUuid": "367f7f5f_3849bf6d",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 182,
+        "endChar": 15
+      },
+      "revId": "0da009c3887360c9cdafd9aaf121f400d599c1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
