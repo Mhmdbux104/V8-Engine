@@ -34,6 +34,24 @@
       "parentUuid": "92bdc087_d31f5138",
       "revId": "598b27dadf011c12c7a47936b4c675f01a1ddaf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b175e671_e79e2626",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-05-24T10:45:09Z",
+      "side": 1,
+      "message": "The patch passes that test:\n```\n[----------] 1 test from HeapTest\n[ RUN      ] HeapTest.Regress341769455\n[       OK ] HeapTest.Regress341769455 (169 ms)\n[----------] 1 test from HeapTest (169 ms total)\n```\n\nDo you want me to squash that test in this CL ?",
+      "parentUuid": "a3a85be9_0149b3e5",
+      "revId": "598b27dadf011c12c7a47936b4c675f01a1ddaf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
