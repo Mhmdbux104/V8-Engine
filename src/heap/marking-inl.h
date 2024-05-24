@@ -366,6 +366,9 @@ std::optional<MarkingHelper::WorklistTarget> MarkingHelper::ShouldMarkObject(
     return {};
   }
   if (V8_LIKELY(!(flags & MemoryChunk::IN_WRITABLE_SHARED_SPACE))) {
+    if (flags & MemoryChunk::kIsInYoungGenerationMask) {
+      return {MarkingHelper::WorklistTarget::kOnHold};
+    }
     return {MarkingHelper::WorklistTarget::kRegular};
   }
   // Object in shared writable space. Only mark it if the Isolate is owning the
@@ -410,6 +413,9 @@ bool MarkingHelper::TryMarkAndPush(Heap* heap,
   if (marking_state->TryMark(object)) {
     if (V8_LIKELY(target_worklist == WorklistTarget::kRegular)) {
       marking_worklist->Push(object);
+    } else {
+      DCHECK_EQ(target_worklist, WorklistTarget::kOnHold);
+      marking_worklist->PushOnHold(object);
     }
     return true;
   }
