@@ -33,6 +33,23 @@
       "message": "dmercadier, ptal @ maglev",
       "revId": "4afed4f6cd5099e619c9cf9d0b491f6632d5d878",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5559c6_d31126ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-24T10:00:09Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4afed4f6cd5099e619c9cf9d0b491f6632d5d878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
