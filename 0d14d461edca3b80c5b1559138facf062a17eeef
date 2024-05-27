@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6ed56ef8_59541259",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-27T13:39:12Z",
+      "side": 1,
+      "message": "There is such a check in `module-instantiate.cc`, so if there\u0027s anything to be done at all, it would be to _move_ that check (rather than introduce it). (I haven\u0027t formed an opinion whether checking here or there is better.)",
+      "parentUuid": "b1451298_14a0e08e",
+      "range": {
+        "startLine": 764,
+        "startChar": 0,
+        "endLine": 765,
+        "endChar": 42
+      },
+      "revId": "0d14d461edca3b80c5b1559138facf062a17eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ecd029f1_b279f8ff",
         "filename": "src/wasm/module-decoder-impl.h",
         "patchSetId": 3
@@ -77,6 +101,30 @@
       "writtenOn": "2024-05-27T12:50:42Z",
       "side": 1,
       "message": "To make it consistent with `WasmMemory`",
+      "range": {
+        "startLine": 622,
+        "startChar": 0,
+        "endLine": 622,
+        "endChar": 44
+      },
+      "revId": "0d14d461edca3b80c5b1559138facf062a17eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a40b42e_8e3ac545",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-27T13:39:12Z",
+      "side": 1,
+      "message": "But then it becomes inconsistent with `imported` and `exported` 😊",
+      "parentUuid": "36ba2e75_50191c1f",
       "range": {
         "startLine": 622,
         "startChar": 0,
