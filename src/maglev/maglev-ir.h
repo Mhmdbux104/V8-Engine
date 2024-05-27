@@ -770,16 +770,19 @@ static constexpr uint32_t kFirstValidNodeId = 1;
 // Represents either a direct BasicBlock pointer, or an entry in a list of
 // unresolved BasicBlockRefs which will be mutated (in place) at some point into
 // direct BasicBlock pointers.
+// Probably keeping the basic block refs organized is a problem somehow?
 class BasicBlockRef {
   struct BasicBlockRefBuilder;
 
  public:
   BasicBlockRef() : next_ref_(nullptr) {
+    printf("Created basic block %p in state kRefList\n", this);
 #ifdef DEBUG
     state_ = kRefList;
 #endif
   }
   explicit BasicBlockRef(BasicBlock* block) : block_ptr_(block) {
+    printf("Created basic block %p in state kBlockPointer\n", this);
 #ifdef DEBUG
     state_ = kBlockPointer;
 #endif
@@ -803,6 +806,7 @@ class BasicBlockRef {
   // Change this ref to a direct basic block pointer, returning the old "next"
   // pointer of the current ref.
   BasicBlockRef* SetToBlockAndReturnNext(BasicBlock* block) {
+    printf("SetToBlockAndReturnNext %p changing the state to kBlockPointer\n", this);
     DCHECK_EQ(state_, kRefList);
 
     BasicBlockRef* old_next_ptr = next_ref_;
@@ -836,7 +840,9 @@ class BasicBlockRef {
   }
 
   void Bind(BasicBlock* block) {
-    DCHECK_EQ(state_, kRefList);
+    printf("Trying to bind basic block ref %p to block %p\n", this, block);
+    DCHECK_EQ(state_, kRefList); // FIXME: this fails. why???
+    // Maybe creating basic blocks out of order is not such a great idea?
 
     BasicBlockRef* next_ref = SetToBlockAndReturnNext(block);
     while (next_ref != nullptr) {

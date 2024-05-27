@@ -6357,6 +6357,8 @@ DEF_STORE_TYPED_ARRAY(StoreDoubleTypedArrayElement, DoubleRegister,
 void Jump::SetValueLocationConstraints() {}
 void Jump::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   // Avoid emitting a jump to the next block.
+  // FIXME: make this hit
+  // FIXME: what's this ProcessingState thingy anyway
   if (target() != state.next_block()) {
     __ Jump(target()->label());
   }

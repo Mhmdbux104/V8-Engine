@@ -888,9 +888,12 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
          (bytecode().length() + 1) * sizeof(InterpreterFrameState*));
   // Default construct basic block refs.
   // TODO(leszeks): This could be a memset of nullptr to ..._jump_targets_.
+  printf("Allocating an array of basicblockrefs\n");
   for (int i = 0; i < bytecode().length(); ++i) {
+    printf("%d\n", i);
     new (&jump_targets_[i]) BasicBlockRef();
   }
+  printf("Allocating an array of basicblockrefs done\n");
 
   if (is_inline()) {
     DCHECK_NOT_NULL(parent_);
@@ -11218,6 +11221,11 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfRootConstant(
     }
   }
   // TODO(340100647): If the jump is never taken, do the reverse.
+  if (branch_hint == BranchHint::kMostlyTrue) {
+    printf("---- jump mostly taken, delay the part right after the jump: %d %d\n", iterator_.next_offset(), builder.jump_target_bytecode_offset());
+    delayed_bytecode_regions_[iterator_.next_offset()] = std::make_pair(builder.jump_target_bytecode_offset(), current_block_);
+  }
+  // mmmmaybe it's not going to be this easy. how do we bind the references to the delayed block correctly????
 
   if (root_index != RootIndex::kTrueValue &&
       root_index != RootIndex::kFalseValue) {

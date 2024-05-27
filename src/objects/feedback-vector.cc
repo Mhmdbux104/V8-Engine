@@ -1398,23 +1398,31 @@ BranchHint FeedbackNexus::GetBranchFeedback() const {
   DCHECK_EQ(kind(), FeedbackSlotKind::kBranch);
   int branch_taken = GetFeedback().ToSmi().value();
   int branch_not_taken = GetFeedbackExtra().ToSmi().value();
-  constexpr int kThresholdForMostlyTakenPercentage = 90;
+  constexpr int kThresholdForMostlyTakenPercentage = 80;
+    printf("branch feedback: taken %d not taken %d\n", branch_taken, branch_not_taken);
   if (branch_taken == 0) {
     if (branch_not_taken == 0) {
+      printf("none\n");
       return BranchHint::kNone;
     }
+      printf("false\n");
     return BranchHint::kFalse;
   }
   if (branch_not_taken == 0) {
+      printf("true\n");
     return BranchHint::kTrue;
   }
   int percentage_taken = 100 * branch_taken / (branch_taken + branch_not_taken);
+  printf("percentage taken: %d\n", percentage_taken);
   if (percentage_taken > kThresholdForMostlyTakenPercentage) {
+    printf("mostly true\n");
     return BranchHint::kMostlyTrue;
   }
   if (percentage_taken < 100 - kThresholdForMostlyTakenPercentage) {
+    printf("mostly false\n");
     return BranchHint::kMostlyFalse;
   }
+    printf("fallthrough none\n");
   return BranchHint::kNone;
 }
 
