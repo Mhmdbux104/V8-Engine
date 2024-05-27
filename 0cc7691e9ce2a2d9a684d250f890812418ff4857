@@ -117,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f73d36d_e475ba03",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-27T15:50:46Z",
+      "side": 1,
+      "message": "Hah, ack :)",
+      "parentUuid": "4a52d028_3bf646b3",
+      "range": {
+        "startLine": 361,
+        "startChar": 40,
+        "endLine": 361,
+        "endChar": 41
+      },
+      "revId": "0cc7691e9ce2a2d9a684d250f890812418ff4857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8b7e3e8_75746e36",

@@ -33,6 +33,23 @@
       "message": "+1 as far as I\u0027m concerned, I\u0027ll let Michi do the actual re-stamp just to make sure.",
       "revId": "f062e785f226e93458c118a04edb14fc65d6676e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10797892_e0035520",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-27T15:50:46Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f062e785f226e93458c118a04edb14fc65d6676e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
