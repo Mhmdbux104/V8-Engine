@@ -758,15 +758,16 @@ class ModuleDecoderImpl : public Decoder {
             break;
           }
           table->type = type;
-          auto [has_maximum, shared] = consume_table_flags("element count");
-          table->has_maximum_size = has_maximum;
-          table->shared = shared;
-          if (shared) module_->has_shared_part = true;
+          consume_table_flags("element count", &table->has_maximum_size,
+                              &table->shared, &table->is_table64);
+          if (table->shared) module_->has_shared_part = true;
+          // TODO(evih): Limit the size of the tables to
+          // v8_flags.wasm_max_table_size.
           consume_resizable_limits(
               "element count", "elements", std::numeric_limits<uint32_t>::max(),
               &table->initial_size, table->has_maximum_size,
               std::numeric_limits<uint32_t>::max(), &table->maximum_size,
-              k32BitLimits);
+              table->is_table64 ? k64BitLimits : k32BitLimits);
           break;
         }
         case kExternalMemory: {
@@ -880,6 +881,7 @@ class ModuleDecoderImpl : public Decoder {
   }
 
   void DecodeTableSection() {
+    static_assert(kV8MaxWasmTables <= kMaxUInt32);
     uint32_t table_count = consume_count("table count", kV8MaxWasmTables);
 
     for (uint32_t i = 0; ok() && i < table_count; i++) {
@@ -915,19 +917,20 @@ class ModuleDecoderImpl : public Decoder {
       }
       table->type = table_type;
 
-      auto [has_maximum, shared] = consume_table_flags("table elements");
-      table->has_maximum_size = has_maximum;
-      table->shared = shared;
-      if (shared) module_->has_shared_part = true;
-      consume_resizable_limits("table elements", "elements",
-                               std::numeric_limits<uint32_t>::max(),
-                               &table->initial_size, table->has_maximum_size,
-                               std::numeric_limits<uint32_t>::max(),
-                               &table->maximum_size, k32BitLimits);
+      consume_table_flags("table elements", &table->has_maximum_size,
+                          &table->shared, &table->is_table64);
+      if (table->shared) module_->has_shared_part = true;
+      // TODO(evih): Limit the size of the tables to
+      // v8_flags.wasm_max_table_size.
+      consume_resizable_limits(
+          "table elements", "elements", std::numeric_limits<uint32_t>::max(),
+          &table->initial_size, table->has_maximum_size,
+          std::numeric_limits<uint32_t>::max(), &table->maximum_size,
+          table->is_table64 ? k64BitLimits : k32BitLimits);
 
       if (has_initializer) {
         table->initial_value =
-            consume_init_expr(module_.get(), table_type, shared);
+            consume_init_expr(module_.get(), table_type, table->shared);
       }
     }
   }
@@ -1897,32 +1900,54 @@ class ModuleDecoderImpl : public Decoder {
     return index;
   }
 
-  std::pair<bool, bool> consume_table_flags(const char* name) {
+  // Decodes the limits byte for memories and tables.
+  std::tuple<bool, bool, bool> decode_limits_byte(uint8_t flags) {
+    bool has_maximum = flags & 0x1;
+    bool is_shared = flags & 0x2;
+    bool is_64bit = flags & 0x4;
+
+    return {has_maximum, is_shared, is_64bit};
+  }
+
+  // TODO(evih): Make error messages consistent with `consume_memory_flags()`.
+  void consume_table_flags(const char* name, bool* has_maximum_out,
+                           bool* is_shared_out, bool* is_table64_out) {
     if (tracer_) tracer_->Bytes(pc_, 1);
     uint8_t flags = consume_u8("table limits flags");
-    if (flags & ~0b11) {
+    // Flags 0..7 are valid (3 bits).
+    if (flags & ~0x7) {
       errorf(pc() - 1, "invalid %s limits flags", name);
-      return {};
     }
-    bool with_maximum = flags & 1;
-    bool shared = flags & 0b10;
+    auto [with_maximum, is_shared, is_table64] = decode_limits_byte(flags);
+    // Store into output parameters.
+    *has_maximum_out = with_maximum;
+    *is_shared_out = is_shared;
+    *is_table64_out = is_table64;
 
-    if (shared && !v8_flags.experimental_wasm_shared) {
+    if (is_shared && !v8_flags.experimental_wasm_shared) {
       errorf(pc() - 1,
              "invalid %s limits flags, enable with --experimental-wasm-shared",
              name);
-      return {};
     }
 
+    if (is_table64 && !enabled_features_.has_memory64()) {
+      errorf(pc() - 1,
+             "invalid limits flags 0x%x (enable with "
+             "--experimental-wasm-memory64)",
+             flags);
+    }
+
+    // Tracing.
     if (tracer_) {
       tracer_->Description(with_maximum ? " no maximum" : " with maximum");
-      tracer_->Description(shared ? " shared" : "");
+      if (is_shared) tracer_->Description(" shared");
+      if (is_table64) tracer_->Description(" table64");
       tracer_->NextLine();
     }
-
-    return {with_maximum, shared};
   }
 
+  // TODO(evih): Change order of parameters to correspond to the order in the
+  // limits byte.
   void consume_memory_flags(bool* is_shared_out, bool* is_memory64_out,
                             bool* has_maximum_out) {
     if (tracer_) tracer_->Bytes(pc_, 1);
@@ -1932,9 +1957,7 @@ class ModuleDecoderImpl : public Decoder {
       errorf(pc() - 1, "invalid memory limits flags 0x%x", flags);
     }
     // Decode the three bits.
-    bool has_maximum = flags & 0x1;
-    bool is_shared = flags & 0x2;
-    bool is_memory64 = flags & 0x4;
+    auto [has_maximum, is_shared, is_memory64] = decode_limits_byte(flags);
     // Store into output parameters.
     *has_maximum_out = has_maximum;
     *is_shared_out = is_shared;
