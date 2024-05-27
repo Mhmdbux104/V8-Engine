@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31be35b7_59f78b24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-05-27T13:25:24Z",
+      "side": 1,
+      "message": "parser lgtm -- discussed offline that we should ideally (in a followup) remove the ability to create `ParkedScope[IfOnBackground]` outside of `ExecuteWhileParked*`, so that we don\u0027t accidentally reintroduce incorrect code.",
+      "revId": "0cc7691e9ce2a2d9a684d250f890812418ff4857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10a66ec1_e36219bc",
