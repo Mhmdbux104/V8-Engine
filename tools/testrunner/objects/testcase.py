@@ -217,15 +217,15 @@ class TestCase(object):
       return [negate_flag(flag) for flag in normalized_flags]
 
     def has_flag(conflicting_flag, flags):
-      conflicting_flag = normalize_flag(conflicting_flag)
-      if conflicting_flag in flags:
-        return True
-      if conflicting_flag.endswith("*"):
-        return any(flag.startswith(conflicting_flag[:-1]) for flag in flags)
-      return False
+      return normalize_flag(conflicting_flag) in flags
 
-    def check_flags(incompatible_flags, actual_flags, rule):
+    def check_flags(incompatible_flags,
+                    actual_flags,
+                    rule,
+                    check_only_bool_flags=False):
       for incompatible_flag in incompatible_flags:
+        if check_only_bool_flags:
+          assert not incompatible_flag.endswith("*")
         if has_flag(incompatible_flag, actual_flags):
           self._statusfile_outcomes = outproc.OUTCOMES_FAIL
           self._expected_outcomes = outproc.OUTCOMES_FAIL
@@ -253,8 +253,10 @@ class TestCase(object):
       # Contradiction: flags specified through the "Flags:" annotation are
       # incompatible with the variant.
       if self.variant in INCOMPATIBLE_FLAGS_PER_VARIANT:
-        check_flags(INCOMPATIBLE_FLAGS_PER_VARIANT[self.variant], file_specific_flags,
-                    "INCOMPATIBLE_FLAGS_PER_VARIANT[\""+self.variant+"\"]")
+        check_flags(INCOMPATIBLE_FLAGS_PER_VARIANT[self.variant],
+                    file_specific_flags,
+                    "INCOMPATIBLE_FLAGS_PER_VARIANT[\"" + self.variant + "\"]",
+                    True)
 
       # Contradiction: flags specified through the "Flags:" annotation are
       # incompatible with the build.
@@ -264,19 +266,21 @@ class TestCase(object):
           if not self.suite.statusfile.variables[variable[1:]]:
             check_flags(
                 incompatible_flags, file_specific_flags,
-                "INCOMPATIBLE_FLAGS_PER_BUILD_VARIABLE[\"" + variable + "\"]")
+                "INCOMPATIBLE_FLAGS_PER_BUILD_VARIABLE[\"" + variable + "\"]",
+                True)
         else:
           if self.suite.statusfile.variables[variable]:
             check_flags(
                 incompatible_flags, file_specific_flags,
-                "INCOMPATIBLE_FLAGS_PER_BUILD_VARIABLE[\"" + variable + "\"]")
+                "INCOMPATIBLE_FLAGS_PER_BUILD_VARIABLE[\"" + variable + "\"]",
+                True)
 
       # Contradiction: flags passed through --extra-flags are incompatible.
       for extra_flag, incompatible_flags in INCOMPATIBLE_FLAGS_PER_EXTRA_FLAG.items():
         if has_flag(extra_flag, extra_flags):
           check_flags(
               incompatible_flags, file_specific_flags,
-              "INCOMPATIBLE_FLAGS_PER_EXTRA_FLAG[\"" + extra_flag + "\"]")
+              "INCOMPATIBLE_FLAGS_PER_EXTRA_FLAG[\"" + extra_flag + "\"]", True)
     return self._expected_outcomes
 
   @property
