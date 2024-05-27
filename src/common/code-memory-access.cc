@@ -5,6 +5,7 @@
 #include "src/common/code-memory-access.h"
 
 #include "src/common/code-memory-access-inl.h"
+#include "src/objects/instruction-stream-inl.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {
@@ -635,12 +636,33 @@ bool ThreadIsolation::CanLookupStartOfJitAllocationAt(Address inner_pointer) {
   return true;
 }
 
+// static
+WritableJitAllocation WritableJitAllocation::ForInstructionStream(
+    Tagged<InstructionStream> istream) {
+  return WritableJitAllocation(
+      istream->address(), istream->Size(),
+      ThreadIsolation::JitAllocationType::kInstructionStream,
+      JitAllocationSource::kLookup);
+}
+
 #if DEBUG
 
 // static
 void ThreadIsolation::CheckTrackedMemoryEmpty() {
   DCHECK(trusted_data_.jit_pages_->empty());
 }
+
+template <size_t offset>
+void WritableFreeSpace::ClearTagged(size_t count) const {
+  base::Address start = address_ + offset;
+  // TODO(v8:13355): add validation before the write.
+  MemsetTagged(ObjectSlot(start), Tagged<Object>(kClearedFreeMemoryValue),
+               count);
+}
+
+template void WritableFreeSpace::ClearTagged<kTaggedSize>(size_t count) const;
+template void WritableFreeSpace::ClearTagged<2 * kTaggedSize>(
+    size_t count) const;
 
 #endif  // DEBUG
 

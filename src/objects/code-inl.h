@@ -675,8 +675,11 @@ DEF_GETTER(Code, instruction_start, Address) {
 
 void Code::set_instruction_start(IsolateForSandbox isolate, Address value) {
 #ifdef V8_ENABLE_SANDBOX
-  WriteCodeEntrypointViaCodePointerField(kSelfIndirectPointerOffset, value,
-                                         entrypoint_tag());
+  {
+    RwxMemoryWriteScope scope("");
+    WriteCodeEntrypointViaCodePointerField(kSelfIndirectPointerOffset, value,
+                                           entrypoint_tag());
+  }
 #else
   WriteField<Address>(kInstructionStartOffset, value);
 #endif

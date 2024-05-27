@@ -5,6 +5,7 @@
 #ifndef V8_SANDBOX_CODE_POINTER_TABLE_INL_H_
 #define V8_SANDBOX_CODE_POINTER_TABLE_INL_H_
 
+#include "src/common/code-memory-access-inl.h"
 #include "src/sandbox/code-pointer-table.h"
 #include "src/sandbox/external-entity-table-inl.h"
 
@@ -12,6 +13,10 @@
 
 namespace v8 {
 namespace internal {
+
+CodePointerTableEntry::WriteScope CodePointerTableEntry::UnlockForWrite() {
+  return WriteScope("TODO");
+}
 
 void CodePointerTableEntry::MakeCodePointerEntry(Address code,
                                                  Address entrypoint,
@@ -22,6 +27,7 @@ void CodePointerTableEntry::MakeCodePointerEntry(Address code,
   DCHECK_NE(tag, kFreeCodePointerTableEntryTag);
 
   if (mark_as_alive) code |= kMarkingBit;
+  WriteScope write_scope = UnlockForWrite();
   entrypoint_.store(entrypoint ^ tag, std::memory_order_relaxed);
   code_.store(code, std::memory_order_relaxed);
 }
@@ -57,6 +63,12 @@ void CodePointerTableEntry::SetCodeObject(Address new_value) {
 }
 
 void CodePointerTableEntry::MakeFreelistEntry(uint32_t next_entry_index) {
+  WriteScope write_scope = UnlockForWrite();
+  MakeFreelistEntryUnlocked(next_entry_index);
+}
+
+void CodePointerTableEntry::MakeFreelistEntryUnlocked(
+    uint32_t next_entry_index) {
   Address value = kFreeEntryTag | next_entry_index;
   entrypoint_.store(value, std::memory_order_relaxed);
   code_.store(kNullAddress, std::memory_order_relaxed);
@@ -74,6 +86,8 @@ uint32_t CodePointerTableEntry::GetNextFreelistEntryIndex() const {
 void CodePointerTableEntry::Mark() {
   Address old_value = code_.load(std::memory_order_relaxed);
   Address new_value = old_value | kMarkingBit;
+
+  WriteScope write_scope = UnlockForWrite();
 
   // We don't need to perform the CAS in a loop since it can only fail if a new
   // value has been written into the entry. This, however, will also have set
