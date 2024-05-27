@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fbad4f_af1a2ffb",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-27T14:08:20Z",
+      "side": 0,
+      "message": "`kWasmInstanceRegister` is only used directly before the call, not necessarily at the beginning of the `call_ref` wasm instruction.",
+      "range": {
+        "startLine": 971,
+        "startChar": 52,
+        "endLine": 971,
+        "endChar": 73
+      },
+      "revId": "f8fb24da64e9ef5eec802e61920a803b37194841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
