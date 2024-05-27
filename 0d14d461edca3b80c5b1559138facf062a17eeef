@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a466e253_fdfc4f03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-27T12:50:42Z",
+      "side": 1,
+      "message": "Could you take a look please? \nI added some TODOs for myself which I will do later.",
+      "revId": "0d14d461edca3b80c5b1559138facf062a17eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1451298_14a0e08e",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-27T12:50:42Z",
+      "side": 1,
+      "message": "I don\u0027t know why we didn\u0027t use that limit before in `consume_resizable_limits`, but probably we should.",
+      "range": {
+        "startLine": 764,
+        "startChar": 0,
+        "endLine": 765,
+        "endChar": 42
+      },
+      "revId": "0d14d461edca3b80c5b1559138facf062a17eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd029f1_b279f8ff",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-27T12:50:42Z",
+      "side": 1,
+      "message": "The body looks more similar to `consume_memory_flags` now.",
+      "range": {
+        "startLine": 1913,
+        "startChar": 7,
+        "endLine": 1913,
+        "endChar": 26
+      },
+      "revId": "0d14d461edca3b80c5b1559138facf062a17eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ba2e75_50191c1f",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-27T12:50:42Z",
+      "side": 1,
+      "message": "To make it consistent with `WasmMemory`",
+      "range": {
+        "startLine": 622,
+        "startChar": 0,
+        "endLine": 622,
+        "endChar": 44
+      },
+      "revId": "0d14d461edca3b80c5b1559138facf062a17eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9070f0_60920bac",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-27T12:50:42Z",
+      "side": 1,
+      "message": "In many tests (with memory and table sections) it\u0027s confusing to read long lists of integer parameters, e.g. here I could replace here 0 with `kNoMaximum`.",
+      "range": {
+        "startLine": 1499,
+        "startChar": 0,
+        "endLine": 1499,
+        "endChar": 57
+      },
+      "revId": "0d14d461edca3b80c5b1559138facf062a17eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
