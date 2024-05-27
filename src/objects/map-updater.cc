@@ -45,7 +45,7 @@ V8_WARN_UNUSED_RESULT Handle<FieldType> GeneralizeFieldType(
 }
 
 void PrintGeneralization(
-    Isolate* isolate, Handle<Map> map, FILE* file, const char* reason,
+    Isolate* isolate, DirectHandle<Map> map, FILE* file, const char* reason,
     InternalIndex modify_index, int split, int descriptors,
     bool descriptor_to_field, Representation old_representation,
     Representation new_representation, PropertyConstness old_constness,
@@ -163,7 +163,7 @@ Handle<FieldType> MapUpdater::GetOrComputeFieldType(
 }
 
 Handle<FieldType> MapUpdater::GetOrComputeFieldType(
-    Handle<DescriptorArray> descriptors, InternalIndex descriptor,
+    DirectHandle<DescriptorArray> descriptors, InternalIndex descriptor,
     PropertyLocation location, Representation representation) {
   // |location| is just a pre-fetched GetDetails(descriptor).location().
   DCHECK_EQ(descriptors->GetDetails(descriptor).location(), location);
@@ -709,7 +709,7 @@ MapUpdater::State MapUpdater::FindTargetMap() {
         isolate_, target_map_, GetKey(i), old_details.kind(),
         old_details.attributes());
     if (!maybe_tmp_map.ToHandle(&tmp_map)) break;
-    Handle<DescriptorArray> tmp_descriptors(
+    DirectHandle<DescriptorArray> tmp_descriptors(
         tmp_map->instance_descriptors(isolate_), isolate_);
 
     // Check if target map is incompatible.
@@ -806,7 +806,7 @@ MapUpdater::State MapUpdater::FindTargetMap() {
         isolate_, target_map_, GetKey(i), old_details.kind(),
         old_details.attributes());
     if (!maybe_tmp_map.ToHandle(&tmp_map)) break;
-    Handle<DescriptorArray> tmp_descriptors(
+    DirectHandle<DescriptorArray> tmp_descriptors(
         tmp_map->instance_descriptors(isolate_), isolate_);
 #ifdef DEBUG
     // Check that target map is compatible.
@@ -990,7 +990,8 @@ Handle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
   return new_descriptors;
 }
 
-Handle<Map> MapUpdater::FindSplitMap(Handle<DescriptorArray> descriptors) {
+Handle<Map> MapUpdater::FindSplitMap(
+    DirectHandle<DescriptorArray> descriptors) {
   int root_nof = root_map_->NumberOfOwnDescriptors();
   Tagged<Map> current = *root_map_;
   for (InternalIndex i : InternalIndex::Range(root_nof, old_nof_)) {
@@ -1028,7 +1029,7 @@ Handle<Map> MapUpdater::FindSplitMap(Handle<DescriptorArray> descriptors) {
 
 MapUpdater::State MapUpdater::ConstructNewMap() {
 #ifdef DEBUG
-  Handle<EnumCache> old_enum_cache =
+  DirectHandle<EnumCache> old_enum_cache =
       handle(old_map_->instance_descriptors()->enum_cache(), isolate_);
 #endif
   Handle<DescriptorArray> new_descriptors = BuildDescriptorArray();
@@ -1153,7 +1154,7 @@ MapUpdater::State MapUpdater::ConstructNewMapWithIntegrityLevelTransition() {
 
 namespace {
 
-void PrintReconfiguration(Isolate* isolate, Handle<Map> map, FILE* file,
+void PrintReconfiguration(Isolate* isolate, DirectHandle<Map> map, FILE* file,
                           InternalIndex modify_index, PropertyKind kind,
                           PropertyAttributes attributes) {
   OFStream os(file);
@@ -1199,7 +1200,7 @@ Handle<Map> MapUpdater::ReconfigureExistingProperty(
 }
 
 // static
-void MapUpdater::UpdateFieldType(Isolate* isolate, Handle<Map> map,
+void MapUpdater::UpdateFieldType(Isolate* isolate, DirectHandle<Map> map,
                                  InternalIndex descriptor, Handle<Name> name,
                                  PropertyConstness new_constness,
                                  Representation new_representation,
@@ -1273,8 +1274,8 @@ void MapUpdater::GeneralizeField(Isolate* isolate, Handle<Map> map,
   DCHECK(!map->is_deprecated());
 
   // Check if we actually need to generalize the field type at all.
-  Handle<DescriptorArray> old_descriptors(map->instance_descriptors(isolate),
-                                          isolate);
+  DirectHandle<DescriptorArray> old_descriptors(
+      map->instance_descriptors(isolate), isolate);
   PropertyDetails old_details = old_descriptors->GetDetails(modify_index);
   PropertyConstness old_constness = old_details.constness();
   Representation old_representation = old_details.representation();
@@ -1299,7 +1300,7 @@ void MapUpdater::GeneralizeField(Isolate* isolate, Handle<Map> map,
 
   // Determine the field owner.
   Handle<Map> field_owner(map->FindFieldOwner(isolate, modify_index), isolate);
-  Handle<DescriptorArray> descriptors(
+  DirectHandle<DescriptorArray> descriptors(
       field_owner->instance_descriptors(isolate), isolate);
   DCHECK_EQ(*old_field_type, descriptors->GetFieldType(modify_index));
 

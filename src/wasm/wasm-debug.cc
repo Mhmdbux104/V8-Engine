@@ -967,7 +967,7 @@ int GetBreakpointPos(Isolate* isolate,
 }
 
 int FindBreakpointInfoInsertPos(Isolate* isolate,
-                                Handle<FixedArray> breakpoint_infos,
+                                DirectHandle<FixedArray> breakpoint_infos,
                                 int position) {
   // Find insert location via binary search, taking care of undefined values on
   // the right. {position} is either {kOnEntryBreakpointPosition} (which is -1),
@@ -993,7 +993,7 @@ int FindBreakpointInfoInsertPos(Isolate* isolate,
 }  // namespace
 
 // static
-bool WasmScript::ClearBreakPoint(Handle<Script> script, int position,
+bool WasmScript::ClearBreakPoint(DirectHandle<Script> script, int position,
                                  Handle<BreakPoint> break_point) {
   if (!script->has_wasm_breakpoint_infos()) return false;
 
@@ -1044,7 +1044,8 @@ bool WasmScript::ClearBreakPointById(Handle<Script> script, int breakpoint_id) {
     return false;
   }
   Isolate* isolate = script->GetIsolate();
-  Handle<FixedArray> breakpoint_infos(script->wasm_breakpoint_infos(), isolate);
+  DirectHandle<FixedArray> breakpoint_infos(script->wasm_breakpoint_infos(),
+                                            isolate);
   // If the array exists, it should not be empty.
   DCHECK_LT(0, breakpoint_infos->length());
 
@@ -1074,7 +1075,7 @@ void WasmScript::ClearAllBreakpoints(Tagged<Script> script) {
 }
 
 // static
-void WasmScript::AddBreakpointToInfo(Handle<Script> script, int position,
+void WasmScript::AddBreakpointToInfo(DirectHandle<Script> script, int position,
                                      Handle<BreakPoint> break_point) {
   Isolate* isolate = script->GetIsolate();
   Handle<FixedArray> breakpoint_infos;
@@ -1199,7 +1200,7 @@ bool WasmScript::GetPossibleBreakpoints(
 
 namespace {
 
-bool CheckBreakPoint(Isolate* isolate, Handle<BreakPoint> break_point,
+bool CheckBreakPoint(Isolate* isolate, DirectHandle<BreakPoint> break_point,
                      StackFrameId frame_id) {
   if (break_point->condition()->length() == 0) return true;
 
@@ -1235,7 +1236,7 @@ MaybeHandle<FixedArray> WasmScript::CheckBreakPoints(Isolate* isolate,
   Handle<Object> maybe_breakpoint_info(breakpoint_infos->get(insert_pos),
                                        isolate);
   if (IsUndefined(*maybe_breakpoint_info, isolate)) return {};
-  Handle<BreakPointInfo> breakpoint_info =
+  DirectHandle<BreakPointInfo> breakpoint_info =
       Handle<BreakPointInfo>::cast(maybe_breakpoint_info);
   if (breakpoint_info->source_position() != position) return {};
 
@@ -1255,7 +1256,7 @@ MaybeHandle<FixedArray> WasmScript::CheckBreakPoints(Isolate* isolate,
     return break_points_hit;
   }
 
-  Handle<FixedArray> array = Handle<FixedArray>::cast(break_points);
+  DirectHandle<FixedArray> array = Handle<FixedArray>::cast(break_points);
   Handle<FixedArray> break_points_hit =
       isolate->factory()->NewFixedArray(array->length());
   int break_points_hit_count = 0;

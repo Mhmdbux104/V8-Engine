@@ -124,11 +124,11 @@ class ValueSerializer {
   Maybe<bool> WriteJSObjectSlow(Handle<JSObject> object) V8_WARN_UNUSED_RESULT;
   Maybe<bool> WriteJSArray(Handle<JSArray> array) V8_WARN_UNUSED_RESULT;
   void WriteJSDate(Tagged<JSDate> date);
-  Maybe<bool> WriteJSPrimitiveWrapper(Handle<JSPrimitiveWrapper> value)
+  Maybe<bool> WriteJSPrimitiveWrapper(DirectHandle<JSPrimitiveWrapper> value)
       V8_WARN_UNUSED_RESULT;
-  void WriteJSRegExp(Handle<JSRegExp> regexp);
-  Maybe<bool> WriteJSMap(Handle<JSMap> map) V8_WARN_UNUSED_RESULT;
-  Maybe<bool> WriteJSSet(Handle<JSSet> map) V8_WARN_UNUSED_RESULT;
+  void WriteJSRegExp(DirectHandle<JSRegExp> regexp);
+  Maybe<bool> WriteJSMap(DirectHandle<JSMap> map) V8_WARN_UNUSED_RESULT;
+  Maybe<bool> WriteJSSet(DirectHandle<JSSet> map) V8_WARN_UNUSED_RESULT;
   Maybe<bool> WriteJSArrayBuffer(Handle<JSArrayBuffer> array_buffer)
       V8_WARN_UNUSED_RESULT;
   Maybe<bool> WriteJSArrayBufferView(Tagged<JSArrayBufferView> array_buffer);
@@ -140,10 +140,10 @@ class ValueSerializer {
 #if V8_ENABLE_WEBASSEMBLY
   Maybe<bool> WriteWasmModule(Handle<WasmModuleObject> object)
       V8_WARN_UNUSED_RESULT;
-  Maybe<bool> WriteWasmMemory(Handle<WasmMemoryObject> object)
+  Maybe<bool> WriteWasmMemory(DirectHandle<WasmMemoryObject> object)
       V8_WARN_UNUSED_RESULT;
 #endif  // V8_ENABLE_WEBASSEMBLY
-  Maybe<bool> WriteSharedObject(Handle<HeapObject> object)
+  Maybe<bool> WriteSharedObject(DirectHandle<HeapObject> object)
       V8_WARN_UNUSED_RESULT;
   Maybe<bool> WriteHostObject(Handle<JSObject> object) V8_WARN_UNUSED_RESULT;
 
@@ -152,8 +152,9 @@ class ValueSerializer {
    * buffer. Returns the number of keys actually written, which may be smaller
    * if some keys are not own properties when accessed.
    */
-  Maybe<uint32_t> WriteJSObjectPropertiesSlow(
-      Handle<JSObject> object, Handle<FixedArray> keys) V8_WARN_UNUSED_RESULT;
+  Maybe<uint32_t> WriteJSObjectPropertiesSlow(Handle<JSObject> object,
+                                              DirectHandle<FixedArray> keys)
+      V8_WARN_UNUSED_RESULT;
 
   Maybe<bool> IsHostObject(Handle<JSObject> object);
 
@@ -267,7 +268,7 @@ class ValueDeserializer {
 
   // Reads a string if it matches the one provided.
   // Returns true if this was the case. Otherwise, nothing is consumed.
-  bool ReadExpectedString(Handle<String> expected) V8_WARN_UNUSED_RESULT;
+  bool ReadExpectedString(DirectHandle<String> expected) V8_WARN_UNUSED_RESULT;
 
   // Like ReadObject, but skips logic for special cases in simulating the
   // "stack machine".
@@ -301,7 +302,7 @@ class ValueDeserializer {
   MaybeHandle<JSArrayBuffer> ReadTransferredJSArrayBuffer()
       V8_WARN_UNUSED_RESULT;
   MaybeHandle<JSArrayBufferView> ReadJSArrayBufferView(
-      Handle<JSArrayBuffer> buffer) V8_WARN_UNUSED_RESULT;
+      DirectHandle<JSArrayBuffer> buffer) V8_WARN_UNUSED_RESULT;
   bool ValidateJSArrayBufferViewFlags(
       Tagged<JSArrayBuffer> buffer, uint32_t serialized_flags,
       bool& is_length_tracking, bool& is_backed_by_rab) V8_WARN_UNUSED_RESULT;

@@ -145,7 +145,7 @@ void CompilationCacheRegExp::Clear() {
 }
 
 void CompilationCacheEvalOrScript::Remove(
-    Handle<SharedFunctionInfo> function_info) {
+    DirectHandle<SharedFunctionInfo> function_info) {
   if (IsUndefined(table_, isolate())) return;
   CompilationCacheTable::cast(table_)->Remove(*function_info);
 }
@@ -236,7 +236,7 @@ MaybeHandle<FixedArray> CompilationCacheRegExp::Lookup(Handle<String> source,
   Handle<Object> result = isolate()->factory()->undefined_value();
   int generation;
   for (generation = 0; generation < kGenerations; generation++) {
-    Handle<CompilationCacheTable> table = GetTable(generation);
+    DirectHandle<CompilationCacheTable> table = GetTable(generation);
     result = table->LookupRegExp(source, flags);
     if (IsFixedArray(*result)) break;
   }

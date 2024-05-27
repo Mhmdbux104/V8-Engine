@@ -68,9 +68,9 @@ TEST_F(WeakMapsTest, Weakness) {
   Handle<Object> key;
   {
     HandleScope inner_scope(isolate);
-    Handle<Map> map = factory->NewContextfulMapForCurrentContext(
+    DirectHandle<Map> map = factory->NewContextfulMapForCurrentContext(
         JS_OBJECT_TYPE, JSObject::kHeaderSize);
-    Handle<JSObject> object = factory->NewJSObjectFromMap(map);
+    DirectHandle<JSObject> object = factory->NewJSObjectFromMap(map);
     key = global_handles->Create(*object);
   }
   CHECK(!global_handles->IsWeak(key.location()));
@@ -78,7 +78,7 @@ TEST_F(WeakMapsTest, Weakness) {
   // Put two chained entries into weak map.
   {
     HandleScope inner_scope(isolate);
-    Handle<Map> map = factory->NewContextfulMapForCurrentContext(
+    DirectHandle<Map> map = factory->NewContextfulMapForCurrentContext(
         JS_OBJECT_TYPE, JSObject::kHeaderSize);
     Handle<JSObject> object = factory->NewJSObjectFromMap(map);
     Handle<Smi> smi(Smi::FromInt(23), isolate);
@@ -132,7 +132,7 @@ TEST_F(WeakMapsTest, Shrinking) {
   // Fill up weak map to trigger capacity change.
   {
     HandleScope inner_scope(isolate);
-    Handle<Map> map = factory->NewContextfulMapForCurrentContext(
+    DirectHandle<Map> map = factory->NewContextfulMapForCurrentContext(
         JS_OBJECT_TYPE, JSObject::kHeaderSize);
     for (int i = 0; i < 32; i++) {
       Handle<JSObject> object = factory->NewJSObjectFromMap(map);
@@ -179,7 +179,7 @@ TEST_F(WeakMapsTest, WeakMapPromotionMarkCompact) {
 
   CHECK(!ObjectInYoungGeneration(weakmap->table()));
 
-  Handle<Map> map = factory->NewContextfulMapForCurrentContext(
+  DirectHandle<Map> map = factory->NewContextfulMapForCurrentContext(
       JS_OBJECT_TYPE, JSObject::kHeaderSize);
   Handle<JSObject> object = factory->NewJSObjectFromMap(map);
   Handle<Smi> smi(Smi::FromInt(1), isolate);
@@ -213,7 +213,7 @@ TEST_F(WeakMapsTest, WeakMapScavenge) {
   InvokeAtomicMinorGC();
   CHECK(ObjectInYoungGeneration(weakmap->table()));
 
-  Handle<Map> map = factory->NewContextfulMapForCurrentContext(
+  DirectHandle<Map> map = factory->NewContextfulMapForCurrentContext(
       JS_OBJECT_TYPE, JSObject::kHeaderSize);
   Handle<JSObject> object = factory->NewJSObjectFromMap(map);
   Handle<Smi> smi(Smi::FromInt(1), isolate);

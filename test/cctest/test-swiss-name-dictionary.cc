@@ -27,7 +27,7 @@ class RuntimeTestRunner {
   void Add(Handle<Name> key, Handle<Object> value, PropertyDetails details);
   InternalIndex FindEntry(Handle<Name> key);
   // Updates the value and property details of the given entry.
-  void Put(InternalIndex entry, Handle<Object> new_value,
+  void Put(InternalIndex entry, DirectHandle<Object> new_value,
            PropertyDetails new_details);
   void Delete(InternalIndex entry);
   void RehashInplace();
@@ -81,7 +81,7 @@ Handle<FixedArray> RuntimeTestRunner::GetData(InternalIndex entry) {
   }
 }
 
-void RuntimeTestRunner::Put(InternalIndex entry, Handle<Object> new_value,
+void RuntimeTestRunner::Put(InternalIndex entry, DirectHandle<Object> new_value,
                             PropertyDetails new_details) {
   CHECK(entry.is_found());
 
@@ -116,7 +116,7 @@ void RuntimeTestRunner::CheckEnumerationOrder(
     Tagged<Object> key;
     if (table->ToKey(roots, index, &key)) {
       CHECK_LT(i, expected_keys.size());
-      Handle<Name> expected_key =
+      DirectHandle<Name> expected_key =
           CreateKeyWithHash(isolate_, this->keys_, Key{expected_keys[i]});
 
       CHECK_EQ(key, *expected_key);
@@ -133,7 +133,7 @@ void RuntimeTestRunner::Shrink() {
 }
 
 void RuntimeTestRunner::CheckCopy() {
-  Handle<SwissNameDictionary> copy =
+  DirectHandle<SwissNameDictionary> copy =
       SwissNameDictionary::ShallowCopy(isolate_, table);
 
   CHECK(table->EqualsForTesting(*copy));

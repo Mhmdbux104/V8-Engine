@@ -130,7 +130,7 @@ struct IndexedDebugProxy {
     return Handle<JSObject>::cast(Utils::OpenHandle(*info.Holder()));
   }
 
-  static Handle<Provider> GetProvider(Handle<JSObject> holder,
+  static Handle<Provider> GetProvider(DirectHandle<JSObject> holder,
                                       Isolate* isolate) {
     return handle(Provider::cast(holder->GetEmbedderField(kProviderField)),
                   isolate);
@@ -288,24 +288,26 @@ struct NamedDebugProxy : IndexedDebugProxy<T, id, Provider> {
 struct FunctionsProxy : NamedDebugProxy<FunctionsProxy, kFunctionsProxy> {
   static constexpr char const* kClassName = "Functions";
 
-  static uint32_t Count(Isolate* isolate, Handle<WasmInstanceObject> instance) {
+  static uint32_t Count(Isolate* isolate,
+                        DirectHandle<WasmInstanceObject> instance) {
     return static_cast<uint32_t>(instance->module()->functions.size());
   }
 
   static Handle<Object> Get(Isolate* isolate,
-                            Handle<WasmInstanceObject> instance,
+                            DirectHandle<WasmInstanceObject> instance,
                             uint32_t index) {
     Handle<WasmTrustedInstanceData> trusted_data{
         instance->trusted_data(isolate), isolate};
-    Handle<WasmFuncRef> func_ref = WasmTrustedInstanceData::GetOrCreateFuncRef(
-        isolate, trusted_data, index);
+    DirectHandle<WasmFuncRef> func_ref =
+        WasmTrustedInstanceData::GetOrCreateFuncRef(isolate, trusted_data,
+                                                    index);
     Handle<WasmInternalFunction> internal_function{func_ref->internal(isolate),
                                                    isolate};
     return WasmInternalFunction::GetOrCreateExternal(internal_function);
   }
 
   static Handle<String> GetName(Isolate* isolate,
-                                Handle<WasmInstanceObject> instance,
+                                DirectHandle<WasmInstanceObject> instance,
                                 uint32_t index) {
     i::Handle<i::WasmTrustedInstanceData> instance_data{
         instance->trusted_data(isolate), isolate};
@@ -317,12 +319,13 @@ struct FunctionsProxy : NamedDebugProxy<FunctionsProxy, kFunctionsProxy> {
 struct GlobalsProxy : NamedDebugProxy<GlobalsProxy, kGlobalsProxy> {
   static constexpr char const* kClassName = "Globals";
 
-  static uint32_t Count(Isolate* isolate, Handle<WasmInstanceObject> instance) {
+  static uint32_t Count(Isolate* isolate,
+                        DirectHandle<WasmInstanceObject> instance) {
     return static_cast<uint32_t>(instance->module()->globals.size());
   }
 
   static Handle<Object> Get(Isolate* isolate,
-                            Handle<WasmInstanceObject> instance,
+                            DirectHandle<WasmInstanceObject> instance,
                             uint32_t index) {
     Handle<WasmModuleObject> module(instance->module_object(), isolate);
     return WasmValueObject::New(
@@ -333,7 +336,7 @@ struct GlobalsProxy : NamedDebugProxy<GlobalsProxy, kGlobalsProxy> {
   }
 
   static Handle<String> GetName(Isolate* isolate,
-                                Handle<WasmInstanceObject> instance,
+                                DirectHandle<WasmInstanceObject> instance,
                                 uint32_t index) {
     wasm::NamesProvider* names =
         instance->module_object()->native_module()->GetNamesProvider();
@@ -347,19 +350,20 @@ struct GlobalsProxy : NamedDebugProxy<GlobalsProxy, kGlobalsProxy> {
 struct MemoriesProxy : NamedDebugProxy<MemoriesProxy, kMemoriesProxy> {
   static constexpr char const* kClassName = "Memories";
 
-  static uint32_t Count(Isolate* isolate, Handle<WasmInstanceObject> instance) {
+  static uint32_t Count(Isolate* isolate,
+                        DirectHandle<WasmInstanceObject> instance) {
     return instance->trusted_data(isolate)->memory_objects()->length();
   }
 
   static Handle<Object> Get(Isolate* isolate,
-                            Handle<WasmInstanceObject> instance,
+                            DirectHandle<WasmInstanceObject> instance,
                             uint32_t index) {
     return handle(instance->trusted_data(isolate)->memory_object(index),
                   isolate);
   }
 
   static Handle<String> GetName(Isolate* isolate,
-                                Handle<WasmInstanceObject> instance,
+                                DirectHandle<WasmInstanceObject> instance,
                                 uint32_t index) {
     wasm::NamesProvider* names =
         instance->module_object()->native_module()->GetNamesProvider();
@@ -373,19 +377,20 @@ struct MemoriesProxy : NamedDebugProxy<MemoriesProxy, kMemoriesProxy> {
 struct TablesProxy : NamedDebugProxy<TablesProxy, kTablesProxy> {
   static constexpr char const* kClassName = "Tables";
 
-  static uint32_t Count(Isolate* isolate, Handle<WasmInstanceObject> instance) {
+  static uint32_t Count(Isolate* isolate,
+                        DirectHandle<WasmInstanceObject> instance) {
     return instance->trusted_data(isolate)->tables()->length();
   }
 
   static Handle<Object> Get(Isolate* isolate,
-                            Handle<WasmInstanceObject> instance,
+                            DirectHandle<WasmInstanceObject> instance,
                             uint32_t index) {
     return handle(instance->trusted_data(isolate)->tables()->get(index),
                   isolate);
   }
 
   static Handle<String> GetName(Isolate* isolate,
-                                Handle<WasmInstanceObject> instance,
+                                DirectHandle<WasmInstanceObject> instance,
                                 uint32_t index) {
     wasm::NamesProvider* names =
         instance->module_object()->native_module()->GetNamesProvider();
@@ -421,11 +426,11 @@ struct LocalsProxy : NamedDebugProxy<LocalsProxy, kLocalsProxy, FixedArray> {
     return NamedDebugProxy::Create(isolate, values);
   }
 
-  static uint32_t Count(Isolate* isolate, Handle<FixedArray> values) {
+  static uint32_t Count(Isolate* isolate, DirectHandle<FixedArray> values) {
     return values->length() - 2;
   }
 
-  static Handle<Object> Get(Isolate* isolate, Handle<FixedArray> values,
+  static Handle<Object> Get(Isolate* isolate, DirectHandle<FixedArray> values,
                             uint32_t index) {
     return handle(values->get(index), isolate);
   }
@@ -466,11 +471,11 @@ struct StackProxy : IndexedDebugProxy<StackProxy, kStackProxy, FixedArray> {
     return IndexedDebugProxy::Create(isolate, values);
   }
 
-  static uint32_t Count(Isolate* isolate, Handle<FixedArray> values) {
+  static uint32_t Count(Isolate* isolate, DirectHandle<FixedArray> values) {
     return values->length();
   }
 
-  static Handle<Object> Get(Isolate* isolate, Handle<FixedArray> values,
+  static Handle<Object> Get(Isolate* isolate, DirectHandle<FixedArray> values,
                             uint32_t index) {
     return handle(values->get(index), isolate);
   }
@@ -498,7 +503,8 @@ template <typename Proxy>
 Handle<JSObject> GetOrCreateInstanceProxy(Isolate* isolate,
                                           Handle<WasmInstanceObject> instance) {
   static_assert(Proxy::kId < kNumInstanceProxies);
-  Handle<FixedArray> proxies = GetOrCreateInstanceProxyCache(isolate, instance);
+  DirectHandle<FixedArray> proxies =
+      GetOrCreateInstanceProxyCache(isolate, instance);
   if (!proxies->is_the_hole(isolate, Proxy::kId)) {
     return handle(JSObject::cast(proxies->get(Proxy::kId)), isolate);
   }
@@ -775,8 +781,8 @@ Handle<String> GetRefTypeName(Isolate* isolate, wasm::ValueType type,
 
 // static
 Handle<WasmValueObject> WasmValueObject::New(Isolate* isolate,
-                                             Handle<String> type,
-                                             Handle<Object> value) {
+                                             DirectHandle<String> type,
+                                             DirectHandle<Object> value) {
   auto maps = GetOrCreateDebugMaps(isolate);
   if (maps->is_the_hole(isolate, kWasmValueMapIndex)) {
     Handle<Map> map = isolate->factory()->NewContextfulMapForCurrentContext(
@@ -802,7 +808,7 @@ Handle<WasmValueObject> WasmValueObject::New(Isolate* isolate,
     map->set_is_extensible(false);
     maps->set(kWasmValueMapIndex, *map);
   }
-  Handle<Map> value_map =
+  DirectHandle<Map> value_map =
       handle(Map::cast(maps->get(kWasmValueMapIndex)), isolate);
   Handle<WasmValueObject> object = Handle<WasmValueObject>::cast(
       isolate->factory()->NewJSObjectFromMap(value_map));
@@ -820,8 +826,9 @@ struct StructProxy : NamedDebugProxy<StructProxy, kStructProxy, FixedArray> {
   static const int kTypeIndexIndex = 2;
   static const int kLength = 3;
 
-  static Handle<JSObject> Create(Isolate* isolate, Handle<WasmStruct> value,
-                                 Handle<WasmModuleObject> module) {
+  static Handle<JSObject> Create(Isolate* isolate,
+                                 DirectHandle<WasmStruct> value,
+                                 DirectHandle<WasmModuleObject> module) {
     Handle<FixedArray> data = isolate->factory()->NewFixedArray(kLength);
     data->set(kObjectIndex, *value);
     data->set(kModuleIndex, *module);
@@ -830,19 +837,20 @@ struct StructProxy : NamedDebugProxy<StructProxy, kStructProxy, FixedArray> {
     return NamedDebugProxy::Create(isolate, data);
   }
 
-  static uint32_t Count(Isolate* isolate, Handle<FixedArray> data) {
+  static uint32_t Count(Isolate* isolate, DirectHandle<FixedArray> data) {
     return WasmStruct::cast(data->get(kObjectIndex))->type()->field_count();
   }
 
-  static Handle<Object> Get(Isolate* isolate, Handle<FixedArray> data,
+  static Handle<Object> Get(Isolate* isolate, DirectHandle<FixedArray> data,
                             uint32_t index) {
-    Handle<WasmStruct> obj(WasmStruct::cast(data->get(kObjectIndex)), isolate);
+    DirectHandle<WasmStruct> obj(WasmStruct::cast(data->get(kObjectIndex)),
+                                 isolate);
     Handle<WasmModuleObject> module(
         WasmModuleObject::cast(data->get(kModuleIndex)), isolate);
     return WasmValueObject::New(isolate, obj->GetFieldValue(index), module);
   }
 
-  static Handle<String> GetName(Isolate* isolate, Handle<FixedArray> data,
+  static Handle<String> GetName(Isolate* isolate, DirectHandle<FixedArray> data,
                                 uint32_t index) {
     wasm::NativeModule* native_module =
         WasmModuleObject::cast(data->get(kModuleIndex))->native_module();
@@ -862,8 +870,9 @@ struct ArrayProxy : IndexedDebugProxy<ArrayProxy, kArrayProxy, FixedArray> {
   static const int kModuleIndex = 1;
   static const int kLength = 2;
 
-  static Handle<JSObject> Create(Isolate* isolate, Handle<WasmArray> value,
-                                 Handle<WasmModuleObject> module) {
+  static Handle<JSObject> Create(Isolate* isolate,
+                                 DirectHandle<WasmArray> value,
+                                 DirectHandle<WasmModuleObject> module) {
     Handle<FixedArray> data = isolate->factory()->NewFixedArray(kLength);
     data->set(kObjectIndex, *value);
     data->set(kModuleIndex, *module);
@@ -886,13 +895,14 @@ struct ArrayProxy : IndexedDebugProxy<ArrayProxy, kArrayProxy, FixedArray> {
     return templ;
   }
 
-  static uint32_t Count(Isolate* isolate, Handle<FixedArray> data) {
+  static uint32_t Count(Isolate* isolate, DirectHandle<FixedArray> data) {
     return WasmArray::cast(data->get(kObjectIndex))->length();
   }
 
-  static Handle<Object> Get(Isolate* isolate, Handle<FixedArray> data,
+  static Handle<Object> Get(Isolate* isolate, DirectHandle<FixedArray> data,
                             uint32_t index) {
-    Handle<WasmArray> array(WasmArray::cast(data->get(kObjectIndex)), isolate);
+    DirectHandle<WasmArray> array(WasmArray::cast(data->get(kObjectIndex)),
+                                  isolate);
     Handle<WasmModuleObject> module(
         WasmModuleObject::cast(data->get(kModuleIndex)), isolate);
     return WasmValueObject::New(isolate, array->GetElement(index), module);
@@ -1027,7 +1037,7 @@ std::unique_ptr<debug::ScopeIterator> GetWasmScopeIterator(WasmFrame* frame) {
 }
 
 Handle<String> GetWasmFunctionDebugName(
-    Isolate* isolate, Handle<WasmTrustedInstanceData> instance_data,
+    Isolate* isolate, DirectHandle<WasmTrustedInstanceData> instance_data,
     uint32_t func_index) {
   wasm::NativeModule* native_module = instance_data->native_module();
   wasm::NamesProvider* names = native_module->GetNamesProvider();
@@ -1096,7 +1106,7 @@ Handle<ArrayList> AddWasmModuleObjectInternalProperties(
 Handle<ArrayList> AddWasmTableObjectInternalProperties(
     Isolate* isolate, Handle<ArrayList> result, Handle<WasmTableObject> table) {
   int length = table->current_length();
-  Handle<FixedArray> entries = isolate->factory()->NewFixedArray(length);
+  DirectHandle<FixedArray> entries = isolate->factory()->NewFixedArray(length);
   for (int i = 0; i < length; ++i) {
     Handle<Object> entry = WasmTableObject::Get(isolate, table, i);
     wasm::WasmValue wasm_value(entry, table->type());
@@ -1106,7 +1116,7 @@ Handle<ArrayList> AddWasmTableObjectInternalProperties(
           WasmInstanceObject::cast(table->instance())->module_object(),
           isolate);
     }
-    Handle<Object> debug_value =
+    DirectHandle<Object> debug_value =
         WasmValueObject::New(isolate, wasm_value, module);
     entries->set(i, *debug_value);
   }

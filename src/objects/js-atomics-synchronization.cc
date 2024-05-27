@@ -46,9 +46,9 @@ MaybeHandle<JSPromise> PerformPromiseThen(
 }
 
 MaybeHandle<Context> SetAsyncUnlockHandlers(
-    Isolate* isolate, Handle<JSAtomicsMutex> mutex,
+    Isolate* isolate, DirectHandle<JSAtomicsMutex> mutex,
     Handle<JSPromise> waiting_for_callback_promise,
-    Handle<JSPromise> unlocked_promise) {
+    DirectHandle<JSPromise> unlocked_promise) {
   Handle<Context> handlers_context = isolate->factory()->NewBuiltinContext(
       isolate->native_context(), JSAtomicsMutex::kAsyncContextLength);
   handlers_context->set(JSAtomicsMutex::kMutexAsyncContextSlot, *mutex);
@@ -81,7 +81,7 @@ MaybeHandle<Context> SetAsyncUnlockHandlers(
 }
 
 void AddPromiseToNativeContext(Isolate* isolate, Handle<JSPromise> promise) {
-  Handle<NativeContext> native_context(isolate->native_context());
+  DirectHandle<NativeContext> native_context(isolate->native_context());
   Handle<OrderedHashSet> promises(native_context->atomics_waitasync_promises(),
                                   isolate);
   promises = OrderedHashSet::Add(isolate, promises, promise).ToHandleChecked();
@@ -89,7 +89,7 @@ void AddPromiseToNativeContext(Isolate* isolate, Handle<JSPromise> promise) {
 }
 
 void RemovePromiseFromNativeContext(Isolate* isolate,
-                                    Handle<JSPromise> promise) {
+                                    DirectHandle<JSPromise> promise) {
   Handle<OrderedHashSet> promises(
       isolate->native_context()->atomics_waitasync_promises(), isolate);
   bool was_deleted = OrderedHashSet::Delete(isolate, *promises, *promise);
@@ -538,7 +538,8 @@ void JSAtomicsMutex::CleanupMatchingAsyncWaiters(Isolate* isolate,
     // other threads.
     return;
   }
-  Handle<JSAtomicsMutex> mutex = async_node->GetSynchronizationPrimitive();
+  DirectHandle<JSAtomicsMutex> mutex =
+      async_node->GetSynchronizationPrimitive();
   std::atomic<StateT>* state = mutex->AtomicStatePtr();
   StateT current_state = state->load(std::memory_order_relaxed);
 
@@ -590,7 +591,7 @@ bool JSAtomicsMutex::TryLockExplicit(std::atomic<StateT>* state,
 }
 
 bool JSAtomicsMutex::BackoffTryLock(Isolate* requester,
-                                    Handle<JSAtomicsMutex> mutex,
+                                    DirectHandle<JSAtomicsMutex> mutex,
                                     std::atomic<StateT>* state) {
   // The backoff algorithm is copied from PartitionAlloc's SpinningMutex.
   constexpr int kSpinCount = 64;
@@ -613,7 +614,7 @@ bool JSAtomicsMutex::BackoffTryLock(Isolate* requester,
 }
 
 bool JSAtomicsMutex::MaybeEnqueueNode(Isolate* requester,
-                                      Handle<JSAtomicsMutex> mutex,
+                                      DirectHandle<JSAtomicsMutex> mutex,
                                       std::atomic<StateT>* state,
                                       WaiterQueueNode* this_waiter) {
   DCHECK_NOT_NULL(this_waiter);
@@ -847,7 +848,7 @@ MaybeHandle<JSPromise> JSAtomicsMutex::LockOrEnqueuePromise(
   // Use a kGenericForeignTag because using a kWaiterQueueNodeTag will cause
   // the pointer to be stored in the shared external pointer table, which is not
   // necessary since this object is only visible in this thread.
-  Handle<Foreign> wrapper =
+  DirectHandle<Foreign> wrapper =
       requester->factory()->NewForeign<kGenericForeignTag>(
           reinterpret_cast<Address>(waiter_node));
   handlers_context->set(JSAtomicsMutex::kAsyncLockedWaiterAsyncContextSlot,
@@ -946,7 +947,7 @@ bool JSAtomicsMutex::LockOrEnqueueAsyncNode(Isolate* isolate,
 }
 
 void JSAtomicsMutex::UnlockAsyncLockedMutex(
-    Isolate* requester, Handle<Foreign> async_locked_waiter_wrapper) {
+    Isolate* requester, DirectHandle<Foreign> async_locked_waiter_wrapper) {
   LockAsyncWaiterQueueNode* waiter_node =
       reinterpret_cast<LockAsyncWaiterQueueNode*>(
           async_locked_waiter_wrapper->foreign_address<kGenericForeignTag>(
@@ -956,7 +957,7 @@ void JSAtomicsMutex::UnlockAsyncLockedMutex(
 }
 
 bool JSAtomicsMutex::DequeueTimedOutAsyncWaiter(
-    Isolate* requester, Handle<JSAtomicsMutex> mutex,
+    Isolate* requester, DirectHandle<JSAtomicsMutex> mutex,
     std::atomic<StateT>* state, WaiterQueueNode* timed_out_waiter) {
   // First acquire the queue lock, which is itself a spinlock.
   StateT current_state = state->load(std::memory_order_relaxed);
@@ -1043,7 +1044,8 @@ void JSAtomicsMutex::HandleAsyncNotify(LockAsyncWaiterQueueNode* waiter) {
     // it is possible that other threads are holding references to the
     // synchronization primitive. Try to notify the next waiter.
     if (!waiter->synchronization_primitive_.IsEmpty()) {
-      Handle<JSAtomicsMutex> js_mutex = waiter->GetSynchronizationPrimitive();
+      DirectHandle<JSAtomicsMutex> js_mutex =
+          waiter->GetSynchronizationPrimitive();
       std::atomic<StateT>* state = js_mutex->AtomicStatePtr();
       StateT current_state = state->load(std::memory_order_acquire);
       if (HasWaitersField::decode(current_state)) {
@@ -1106,7 +1108,8 @@ void JSAtomicsCondition::CleanupMatchingAsyncWaiters(Isolate* isolate,
     // for it in the event loop. So it is safe to delete the it.
     return;
   }
-  Handle<JSAtomicsCondition> cv = async_node->GetSynchronizationPrimitive();
+  DirectHandle<JSAtomicsCondition> cv =
+      async_node->GetSynchronizationPrimitive();
   std::atomic<StateT>* state = cv->AtomicStatePtr();
   StateT current_state = state->load(std::memory_order_relaxed);
 
@@ -1124,7 +1127,7 @@ void JSAtomicsCondition::CleanupMatchingAsyncWaiters(Isolate* isolate,
 
 // static
 void JSAtomicsCondition::QueueWaiter(Isolate* requester,
-                                     Handle<JSAtomicsCondition> cv,
+                                     DirectHandle<JSAtomicsCondition> cv,
                                      WaiterQueueNode* waiter) {
   // The state pointer should not be used outside of this block as a shared GC
   // may reallocate it after waiting.
@@ -1189,7 +1192,7 @@ bool JSAtomicsCondition::WaitFor(Isolate* requester,
 
 // static
 uint32_t JSAtomicsCondition::DequeueExplicit(
-    Isolate* requester, Handle<JSAtomicsCondition> cv,
+    Isolate* requester, DirectHandle<JSAtomicsCondition> cv,
     std::atomic<StateT>* state, const DequeueAction& action_under_lock) {
   // First acquire the queue lock, which is itself a spinlock.
   StateT current_state = state->load(std::memory_order_relaxed);
@@ -1259,7 +1262,8 @@ uint32_t JSAtomicsCondition::Notify(Isolate* requester,
 // static
 MaybeHandle<JSPromise> JSAtomicsCondition::WaitAsync(
     Isolate* requester, Handle<JSAtomicsCondition> cv,
-    Handle<JSAtomicsMutex> mutex, base::Optional<base::TimeDelta> timeout) {
+    DirectHandle<JSAtomicsMutex> mutex,
+    base::Optional<base::TimeDelta> timeout) {
   Handle<JSPromise> internal_waiting_promise =
       requester->factory()->NewJSPromise();
   Handle<Context> handler_context = requester->factory()->NewBuiltinContext(

@@ -219,7 +219,7 @@ void TestReturnMultipleValues(MachineType type, int min_count, int max_count) {
 #ifdef ENABLE_DISASSEMBLER
       if (v8_flags.print_code) {
         StdoutStream os;
-        Handle<Code> code2 = mt.GetCode();
+        DirectHandle<Code> code2 = mt.GetCode();
         code2->Disassemble("multi_value_call", os, handles.main_isolate());
       }
 #endif

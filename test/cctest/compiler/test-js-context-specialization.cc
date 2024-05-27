@@ -66,9 +66,9 @@ class ContextSpecializationTester : public HandleAndZoneScope,
   JSGraph* jsgraph() { return &jsgraph_; }
   Graph* graph() { return graph_; }
 
-  void CheckChangesToValue(Node* node, Handle<HeapObject> expected_value);
+  void CheckChangesToValue(Node* node, DirectHandle<HeapObject> expected_value);
   void CheckContextInputAndDepthChanges(
-      Node* node, Handle<Context> expected_new_context_object,
+      Node* node, DirectHandle<Context> expected_new_context_object,
       size_t expected_new_depth);
   void CheckContextInputAndDepthChanges(Node* node, Node* expected_new_context,
                                         size_t expected_new_depth);
@@ -87,7 +87,7 @@ class ContextSpecializationTester : public HandleAndZoneScope,
 };
 
 void ContextSpecializationTester::CheckChangesToValue(
-    Node* node, Handle<HeapObject> expected_value) {
+    Node* node, DirectHandle<HeapObject> expected_value) {
   Reduction r = spec()->Reduce(node);
   CHECK(r.Changed());
   HeapObjectMatcher match(r.replacement());
@@ -96,7 +96,7 @@ void ContextSpecializationTester::CheckChangesToValue(
 }
 
 void ContextSpecializationTester::CheckContextInputAndDepthChanges(
-    Node* node, Handle<Context> expected_new_context_object,
+    Node* node, DirectHandle<Context> expected_new_context_object,
     size_t expected_new_depth) {
   ContextAccess access = ContextAccessOf(node->op());
   Reduction r = spec()->Reduce(node);
@@ -131,17 +131,19 @@ void ContextSpecializationTester::CheckContextInputAndDepthChanges(
 namespace {
 
 Handle<Context> NewContextForTesting(Isolate* isolate,
-                                     Handle<Context> previous) {
-  Handle<ScopeInfo> scope_info = ScopeInfo::CreateForWithScope(isolate, {});
-  Handle<JSObject> extension = isolate->factory()->NewJSObjectWithNullProto();
+                                     DirectHandle<Context> previous) {
+  DirectHandle<ScopeInfo> scope_info =
+      ScopeInfo::CreateForWithScope(isolate, {});
+  DirectHandle<JSObject> extension =
+      isolate->factory()->NewJSObjectWithNullProto();
   return isolate->factory()->NewWithContext(previous, scope_info, extension);
 }
 
 Handle<Context> NewCanonicalContextForTesting(ContextSpecializationTester& t,
-                                              Handle<Context> previous) {
-  Handle<ScopeInfo> scope_info =
+                                              DirectHandle<Context> previous) {
+  DirectHandle<ScopeInfo> scope_info =
       t.CanonicalHandle(*ScopeInfo::CreateForWithScope(t.isolate(), {}));
-  Handle<JSObject> extension =
+  DirectHandle<JSObject> extension =
       t.CanonicalHandle(*t.isolate()->factory()->NewJSObjectWithNullProto());
   return t.CanonicalHandle(
       *t.isolate()->factory()->NewWithContext(previous, scope_info, extension));
@@ -161,7 +163,7 @@ TEST(ReduceJSLoadContext0) {
   Handle<Context> native = t.CanonicalHandle(*t.factory()->NewNativeContext());
   Handle<Context> subcontext1 = NewCanonicalContextForTesting(t, native);
   Handle<Context> subcontext2 = NewCanonicalContextForTesting(t, subcontext1);
-  Handle<Object> expected =
+  DirectHandle<Object> expected =
       t.CanonicalHandle(*t.factory()->InternalizeUtf8String("gboy!"));
   const int slot = 5;
   native->set(slot, *expected);
@@ -475,7 +477,7 @@ TEST(ReduceJSStoreContext0) {
   Handle<Context> native = t.CanonicalHandle(*t.factory()->NewNativeContext());
   Handle<Context> subcontext1 = NewCanonicalContextForTesting(t, native);
   Handle<Context> subcontext2 = NewCanonicalContextForTesting(t, subcontext1);
-  Handle<Object> expected =
+  DirectHandle<Object> expected =
       t.CanonicalHandle(*t.factory()->InternalizeUtf8String("gboy!"));
   const int slot = 5;
   native->set(slot, *expected);
@@ -584,9 +586,9 @@ TEST(ReduceJSStoreContext2) {
   const i::compiler::Operator* create_function_context =
       t.javascript()->CreateFunctionContext(empty, 42, FUNCTION_SCOPE);
 
-  Handle<HeapObject> slot_value0 =
+  DirectHandle<HeapObject> slot_value0 =
       t.CanonicalHandle(*t.factory()->InternalizeUtf8String("0"));
-  Handle<HeapObject> slot_value1 =
+  DirectHandle<HeapObject> slot_value1 =
       t.CanonicalHandle(*t.factory()->InternalizeUtf8String("1"));
 
   Handle<Context> context_object0 =
@@ -639,9 +641,9 @@ TEST(ReduceJSStoreContext3) {
 
   CanonicalHandles canonical_handles(isolate, handle_zone_scope.main_zone());
 
-  Handle<HeapObject> slot_value0 =
+  DirectHandle<HeapObject> slot_value0 =
       canonical_handles.Create(factory->InternalizeUtf8String("0"));
-  Handle<HeapObject> slot_value1 =
+  DirectHandle<HeapObject> slot_value1 =
       canonical_handles.Create(factory->InternalizeUtf8String("1"));
 
   Handle<Context> context_object0 =

@@ -41,7 +41,7 @@ class IC {
   // and name.
   void UpdateState(Handle<Object> lookup_start_object, Handle<Object> name);
 
-  bool RecomputeHandlerForName(Handle<Object> name);
+  bool RecomputeHandlerForName(DirectHandle<Object> name);
   void MarkRecomputeHandler(Handle<Object> name) {
     DCHECK(RecomputeHandlerForName(name));
     old_state_ = state_;
@@ -80,7 +80,7 @@ class IC {
   inline bool vector_needs_update();
 
   // Configure for most states.
-  bool ConfigureVectorState(IC::State new_state, Handle<Object> key);
+  bool ConfigureVectorState(IC::State new_state, DirectHandle<Object> key);
   // Configure the vector for MONOMORPHIC.
   void ConfigureVectorState(Handle<Name> name, Handle<Map> map,
                             Handle<Object> handler);
@@ -102,9 +102,10 @@ class IC {
   MaybeHandle<Object> ReferenceError(Handle<Name> name);
 
   void UpdateMonomorphicIC(const MaybeObjectHandle& handler, Handle<Name> name);
-  bool UpdateMegaDOMIC(const MaybeObjectHandle& handler, Handle<Name> name);
+  bool UpdateMegaDOMIC(const MaybeObjectHandle& handler,
+                       DirectHandle<Name> name);
   bool UpdatePolymorphicIC(Handle<Name> name, const MaybeObjectHandle& handler);
-  void UpdateMegamorphicCache(Handle<Map> map, Handle<Name> name,
+  void UpdateMegamorphicCache(DirectHandle<Map> map, DirectHandle<Name> name,
                               const MaybeObjectHandle& handler);
 
   StubCache* stub_cache();
@@ -135,7 +136,7 @@ class IC {
   bool ShouldRecomputeHandler(Handle<String> name);
 
   Handle<Map> lookup_start_object_map() { return lookup_start_object_map_; }
-  inline void update_lookup_start_object_map(Handle<Object> object);
+  inline void update_lookup_start_object_map(DirectHandle<Object> object);
 
   void TargetMaps(MapHandles* list) {
     FindTargetMaps();
