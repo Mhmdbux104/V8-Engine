@@ -11,6 +11,7 @@
 #include "src/base/atomicops.h"
 #include "src/base/memory.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/code-memory-access.h"
 #include "src/common/globals.h"
 #include "src/sandbox/compactible-external-entity-table.h"
 #include "src/sandbox/tagged-payload.h"
@@ -80,6 +81,7 @@ struct ExternalPointerTableEntry {
   // Make this entry a freelist entry, containing the index of the next entry
   // on the freelist.
   inline void MakeFreelistEntry(uint32_t next_entry_index);
+  inline void MakeFreelistEntryUnlocked(uint32_t next_entry_index);
 
   // Get the index of the next entry on the freelist. This method may be
   // called even when the entry is not a freelist entry. However, the result
@@ -101,6 +103,9 @@ struct ExternalPointerTableEntry {
 
   // Mark this entry as alive during table garbage collection.
   inline void Mark();
+
+  typedef NopRwxMemoryWriteScope WriteScope;
+  static WriteScope UnlockForWrite() { return WriteScope(); }
 
  private:
   friend class ExternalPointerTable;

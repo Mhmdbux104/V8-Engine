@@ -84,6 +84,11 @@ void ExternalPointerTableEntry::MakeZappedEntry() {
 }
 
 void ExternalPointerTableEntry::MakeFreelistEntry(uint32_t next_entry_index) {
+  return MakeFreelistEntryUnlocked(next_entry_index);
+}
+
+void ExternalPointerTableEntry::MakeFreelistEntryUnlocked(
+    uint32_t next_entry_index) {
   // The next freelist entry is stored in the lower bits of the entry.
   static_assert(kMaxExternalPointers <= std::numeric_limits<uint32_t>::max());
   Payload new_payload(next_entry_index, kExternalPointerFreeEntryTag);
