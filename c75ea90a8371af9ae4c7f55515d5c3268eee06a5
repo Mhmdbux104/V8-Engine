@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a187e0_6d87abe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-27T14:20:25Z",
+      "side": 1,
+      "message": "PTAL! :)",
+      "revId": "c75ea90a8371af9ae4c7f55515d5c3268eee06a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5beec5e_adb88f38",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2495,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-27T14:20:25Z",
+      "side": 1,
+      "message": "Maglev x64: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/x64/maglev-ir-x64.cc;l\u003d529;drc\u003d6f4e7882edc5bf171ae04ae5826df4c965f25fe9",
+      "revId": "c75ea90a8371af9ae4c7f55515d5c3268eee06a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ca16e9_ee640170",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-27T14:20:25Z",
+      "side": 1,
+      "message": "Maglev x64 (it\u0027s architecture specific, but the semantics is always the same of course): https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/x64/maglev-ir-x64.cc;l\u003d656;drc\u003d6f4e7882edc5bf171ae04ae5826df4c965f25fe9",
+      "revId": "c75ea90a8371af9ae4c7f55515d5c3268eee06a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
