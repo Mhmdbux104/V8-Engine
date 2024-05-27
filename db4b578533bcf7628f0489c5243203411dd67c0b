@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32bf3b2_a95d65b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-27T14:20:03Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "db4b578533bcf7628f0489c5243203411dd67c0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cabba40_3db0ad49",
+        "filename": "test/mjsunit/regress/wasm/regress-1255354.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-27T14:20:03Z",
+      "side": 1,
+      "message": "Maybe I should check the `function-body-decoder-impl.h` or the wasm spec to figure out the interface of wasm instructions but instead I end up copying from a test case where the comments are wrong... 😄",
+      "revId": "db4b578533bcf7628f0489c5243203411dd67c0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
