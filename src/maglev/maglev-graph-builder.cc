@@ -479,6 +479,7 @@ class MaglevGraphBuilder::MaglevSubGraphBuilder::BorrowParentKnownNodeAspects {
 
 void MaglevGraphBuilder::BranchBuilder::StartFallthroughBlock(
     BasicBlock* predecessor) {
+  // FIXME: need to do something here? with PatchAccumulatorScope at least?
   switch (mode()) {
     case kBytecodeJumpTarget: {
       auto& data = data_.bytecode_target;
@@ -568,7 +569,12 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BranchBuilder::Build(
   BasicBlock* block = builder_->FinishBlock<ControlNodeT>(
       control_inputs, std::forward<Args>(args)..., true_target(),
       false_target());
+  printf("BranchBuilder::Build called finishblock and got %p\n", block);
   StartFallthroughBlock(block);
+  if (reordered_bytecode_) {
+    builder_->merge_states_[fallthrough_offset()].set_has_back_edges_from_reordered_bytecode();
+  }
+  printf("BranchBuilder started fallthrough block, it is %p\n", builder_->current_block_);
   return BranchResult::kDefault;
 }
 
@@ -888,9 +894,12 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
          (bytecode().length() + 1) * sizeof(InterpreterFrameState*));
   // Default construct basic block refs.
   // TODO(leszeks): This could be a memset of nullptr to ..._jump_targets_.
+  printf("Allocating an array of basicblockrefs\n");
   for (int i = 0; i < bytecode().length(); ++i) {
+    printf("%d\n", i);
     new (&jump_targets_[i]) BasicBlockRef();
   }
+  printf("Allocating an array of basicblockrefs done\n");
 
   if (is_inline()) {
     DCHECK_NOT_NULL(parent_);
@@ -11115,6 +11124,7 @@ MaglevGraphBuilder::BranchResult
 MaglevGraphBuilder::BuildBranchIfReferenceEqual(BranchBuilder& builder,
                                                 ValueNode* lhs,
                                                 ValueNode* rhs) {
+  printf("buildbranchifreferencequal\n");
   if (RootConstant* root_constant = rhs->TryCast<RootConstant>()) {
     return builder.Build<BranchIfRootConstant>({lhs}, root_constant->index());
   }
@@ -11218,6 +11228,24 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfRootConstant(
     }
   }
   // TODO(340100647): If the jump is never taken, do the reverse.
+  if (branch_hint == BranchHint::kMostlyTrue) {
+    // This jump is mostly taken. Generate the part where we jump to next and
+    // delay the fallthrough.
+
+    printf("---- jump mostly taken, delay the part right after the jump: %d %d\n", iterator_.next_offset(), builder.jump_target_bytecode_offset());
+    delayed_bytecode_regions_[iterator_.next_offset()] = std::make_pair(builder.jump_target_bytecode_offset(), current_block_);
+
+    // FIXME: we need to invert the jump condition? do we?
+    //builder.SwapTargets(); // this also doesn't do the right thing...
+    builder.SwapTargetsForBytecodeReordering();
+  }
+  // FIXME: we need a merge point where the fall through meets the point where
+  // we jumped to; does that get generated automatically?
+
+  // FIXME: deoptimization; what if we deopt into out of order bytecode?
+  // will deopting into in-order bytecode work just fine?
+  // FIXME: merge points, do they now work out of the box?
+  // FIXME: what does the delayed branch assume about the state of the world?
 
   if (root_index != RootIndex::kTrueValue &&
       root_index != RootIndex::kFalseValue) {
@@ -11228,10 +11256,12 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfRootConstant(
   }
   switch (node->opcode()) {
     case Opcode::kTaggedEqual:
+      printf("opcode: taggedequal\n");
       return BuildBranchIfReferenceEqual(
           builder, node->Cast<TaggedEqual>()->lhs().node(),
           node->Cast<TaggedEqual>()->rhs().node());
     case Opcode::kTaggedNotEqual:
+      printf("opcode: taggednotequal\n");
       // Swapped true and false targets.
       builder.SwapTargets();
       return BuildBranchIfReferenceEqual(

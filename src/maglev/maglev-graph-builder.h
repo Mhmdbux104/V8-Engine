@@ -278,8 +278,31 @@ class MaglevGraphBuilder {
               loop_headers_to_peel_.Contains(iterator_.current_offset()))) {
         PeelLoop();
       }
+      auto it = delayed_bytecode_regions_.find(iterator_.current_offset());
+      if (it != delayed_bytecode_regions_.end()) {
+        printf("Delaying creating bytecode for offset %d, jumping to %d instead\n",
+               iterator_.current_offset(), it->second.first);
+        iterator_.SetOffset(it->second.first);
+      }
       VisitSingleBytecode();
     }
+    // FIXME: need to create a merge state here! But what's a merge state?
+    // no no no, just need a new block
+    for (const auto it : delayed_bytecode_regions_) {
+      int start_offset = it.first;
+      int end_offset = it.second.first;
+      //BasicBlock* predecessor = it.second.second;
+      printf("Generating delayed region %d %d\n", it.first, it.second.first);
+
+      //StartNewBlock(start_offset, predecessor); // FIXME: this might be wrong
+      current_block_ = jump_targets_[start_offset].block_ptr();
+
+      for (iterator_.SetOffset(start_offset); !iterator_.done() && iterator_.next_offset() != end_offset;
+         iterator_.Advance()) {
+          VisitSingleBytecode();
+      }
+    }
+    // FIXME: visit delayed
   }
 
   SmiConstant* GetSmiConstant(int constant) const {
@@ -532,6 +555,15 @@ class MaglevGraphBuilder {
     }
   }
 
+  void ProcessMergePointForReorderedBytecode(int offset) {
+    // First copy the merge state to be the current state.
+    MergePointInterpreterFrameState& merge_state = *merge_states_[offset];
+    current_interpreter_frame_.CopyFrom(*compilation_unit_, merge_state);
+
+    // FIXME: how? what? edge splitting? wat?
+    //ProcessMergePointPredecessors(merge_state, jump_targets_[offset]);
+  }
+
   void ProcessMergePoint(int offset) {
     // First copy the merge state to be the current state.
     MergePointInterpreterFrameState& merge_state = *merge_states_[offset];
@@ -664,11 +696,13 @@ class MaglevGraphBuilder {
           inlining_id_);
       source_position_iterator_.Advance();
     } else {
-      DCHECK_GT(source_position_iterator_.code_offset(), offset);
+      // FIXME
+      //DCHECK_GT(source_position_iterator_.code_offset(), offset);
     }
   }
 
   void VisitSingleBytecode() {
+    printf("xxxxxxxxxxxxxx VisitSingleBytecode, offset %d\n", iterator_.current_offset());
     if (v8_flags.trace_maglev_graph_building) {
       std::cout << std::setw(4) << iterator_.current_offset() << " : ";
       interpreter::BytecodeDecoder::Decode(std::cout,
@@ -681,6 +715,7 @@ class MaglevGraphBuilder {
 
     MergePointInterpreterFrameState* merge_state = merge_states_[offset];
     if (V8_UNLIKELY(merge_state != nullptr)) {
+      printf("have merge state for this offset\n");
       if (current_block_ != nullptr) {
         // TODO(leszeks): Re-evaluate this DCHECK, we might hit it if the only
         // bytecodes in this basic block were only register juggling.
@@ -691,6 +726,9 @@ class MaglevGraphBuilder {
           predecessor =
               FinishBlock<CheckpointedJump>({}, &jump_targets_[offset]);
         } else {
+          // FIXME: we should skip this maybe? Why do we even do this?
+          // we have already finished the block...
+          // FIXME: alternatively, make current_block_ nullptr?
           predecessor = FinishBlock<Jump>({}, &jump_targets_[offset]);
         }
         merge_state->Merge(this, current_interpreter_frame_, predecessor);
@@ -722,9 +760,14 @@ class MaglevGraphBuilder {
         static_assert(kLoopsMustBeEnteredThroughHeader);
         MarkBytecodeDead();
         return;
-      } else {
+      } else if (merge_state->has_back_edges_from_reordered_bytecode()) {
+        // FIXME: what?
+        ProcessMergePointForReorderedBytecode();
+      }  else {
         ProcessMergePoint(offset);
       }
+      // FIXME: another branch here for handling merge points for our
+      // newly created backwards jumps?
 
       // We pass nullptr for the `predecessor` argument of StartNewBlock because
       // this block is guaranteed to have a merge_state_, and hence to not have
@@ -1687,6 +1730,7 @@ class MaglevGraphBuilder {
   }
 
   void StartNewBlock(int offset, BasicBlock* predecessor) {
+    printf("StartNewBlock, the basic block ref is %p\n", &jump_targets_[offset]);
     StartNewBlock(predecessor, merge_states_[offset], jump_targets_[offset]);
   }
 
@@ -1735,6 +1779,7 @@ class MaglevGraphBuilder {
   }
 
   void StartFallthroughBlock(int next_block_offset, BasicBlock* predecessor) {
+    printf("StartFallthroughBlock for offset %d\n", next_block_offset);
     // Start a new block for the fallthrough path, unless it's a merge point, in
     // which case we merge our state into it. That merge-point could also be a
     // loop header, in which case the merge state might not exist yet (if the
@@ -2366,6 +2411,13 @@ class MaglevGraphBuilder {
     }
     void SwapTargets() { jump_type_ = NegateBranchType(jump_type_); }
 
+    void SwapTargetsForBytecodeReordering() {
+      DCHECK_EQ(mode(), kBytecodeJumpTarget);
+      jump_type_ = NegateBranchType(jump_type_);
+      auto& data = data_.bytecode_target;
+      std::swap(data.jump_target_offset, data.fallthrough_offset);
+    }
+
     BasicBlockRef* jump_target();
     BasicBlockRef* fallthrough();
     BasicBlockRef* true_target();
@@ -2378,6 +2430,11 @@ class MaglevGraphBuilder {
     template <typename NodeT, typename... Args>
     BranchResult Build(std::initializer_list<ValueNode*> inputs,
                        Args&&... args);
+
+    int jump_target_bytecode_offset() {
+      DCHECK(mode() == kBytecodeJumpTarget);
+      return data_.bytecode_target.jump_target_offset;
+    }
 
    private:
     MaglevGraphBuilder* builder_;
@@ -2710,6 +2767,8 @@ class MaglevGraphBuilder {
     }
     return hash;
   }
+
+  std::unordered_map<int, std::pair<int, BasicBlock*>> delayed_bytecode_regions_;
 };
 
 }  // namespace maglev
