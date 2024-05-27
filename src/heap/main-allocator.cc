@@ -346,6 +346,10 @@ void MainAllocator::ExtendLAB(Address limit) {
   DCHECK(supports_extending_lab());
   DCHECK_LE(limit, original_limit_relaxed());
   allocation_info().SetLimit(limit);
+
+  if (SupportsPendingAllocation()) {
+    MoveOriginalTopForward();
+  }
 }
 
 Address MainAllocator::ComputeLimit(Address start, Address end,
