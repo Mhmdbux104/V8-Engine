@@ -1241,7 +1241,8 @@ void MapUpdater::UpdateFieldType(Isolate* isolate, Handle<Map> map,
 #ifdef V8_MOVE_PROTOYPE_TRANSITIONS_FIRST
           backlog.push(target);
 #endif
-        });
+        },
+        TransitionsAccessor::TransitionFilter::kIncludeSideStepTransitions);
     Tagged<DescriptorArray> descriptors =
         current->instance_descriptors(isolate);
     details = descriptors->GetDetails(descriptor);
