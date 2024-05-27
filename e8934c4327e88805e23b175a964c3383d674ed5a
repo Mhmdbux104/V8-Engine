@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9079d14_0d12a35c",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-27T07:39:22Z",
+      "side": 1,
+      "message": "FYI, I was using Float64-\u003eInt64-\u003eUint32 because I didn\u0027t realize that we had a Float64-\u003eUint32 change operator available; this is now fixed ;)",
+      "range": {
+        "startLine": 118,
+        "startChar": 25,
+        "endLine": 118,
+        "endChar": 80
+      },
+      "revId": "e8934c4327e88805e23b175a964c3383d674ed5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
