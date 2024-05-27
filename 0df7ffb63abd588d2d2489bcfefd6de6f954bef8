@@ -16,6 +16,46 @@
       "message": "@jkummerow@chromium.org: PTAL.",
       "revId": "0df7ffb63abd588d2d2489bcfefd6de6f954bef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f959c51d_e8ef1c10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-27T14:44:10Z",
+      "side": 1,
+      "message": "LGTM with an optional nit (feel free to disregard).",
+      "revId": "0df7ffb63abd588d2d2489bcfefd6de6f954bef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6733be83_0447671b",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-27T14:44:10Z",
+      "side": 1,
+      "message": "nit: I probably would have put this into `DoComputeOutputFramesWasmImpl` to keep this call site super concise, but I don\u0027t feel strongly about it.",
+      "range": {
+        "startLine": 1212,
+        "startChar": 4,
+        "endLine": 1212,
+        "endChar": 38
+      },
+      "revId": "0df7ffb63abd588d2d2489bcfefd6de6f954bef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
