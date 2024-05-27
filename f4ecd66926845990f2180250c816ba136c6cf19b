@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f1b921_049704f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-27T07:04:06Z",
+      "side": 1,
+      "message": "Thanks for the review. I think you\u0027re right. I should write a design doc for this. It is getting a bit complicated. A few notes regarding your comments:\n- \"InlinedAllocation is actual node representing the object, which knows whether or not we\u0027ll want to dematerialize it. It\u0027ll point to the live state of the object during graph building.\" : This is exactly what I am doing it.\n- \"ObjectState could encode the live state, it\u0027s essentially merging CapturedObject and CapturedAllocation into 1; I don\u0027t think we need to distinguish them.\" I agree the names are bit confusing. It used to be called FastObject. :) I think it is possible to merge them, but the reason they exist is  2 folds: quickly distinguish the objects that need to deduplicated in the deoptimizer (heap numbers don\u0027t need to) and that each slot are tagged size (different in DoubleFixedArray). In this CL, I also introduced a pointer to the original InlinedAllocation.\n- I disagree that CapturedValue does not save space. A captured value is usually 2 machine words: a type and a pointer. Much smaller than a ValueNode. I don\u0027t see what is the overhead you\u0027re talking about. The idea was to differentiate what info needs to be tracked via the control flow and in registers (like the kRuntimeValue) and what does not need to be track at all, since it is only used in deopt points for re-materialization of the object. Otherwise you would need to check the opcode of every ValueNodes when traversing the object graph during DeoptInfo creation.\n- I think the CompactFrameState is enough for what I was planning. As a first approach, my plan was to immediately escape any InlinedAllocation when one of their fields is a phi.\n- The reason CapturedObject (you\u0027re calling ObjectState) is different than a ValueNode is to point it out that it is not part of the program graph. It does not have an input location for instance. It is used to materialise objects in deopt points. I agree that unifying the types could be beneficial, but it can also make it more difficult to understand what is what.\n- There are duplicated references in the deopt frame state, but they are just pointers and they will be deduplicated in maglev-codegen.\n- Currently there are no recursions in the object graph (by construction). I agree that allowing the load/store optimization that I am planning can introduce these loops. They don\u0027t exist currently. And they can easily be rule out by a simple monotonicity rule. No infinite recursion.",
+      "parentUuid": "432af06d_c07a9364",
+      "revId": "f4ecd66926845990f2180250c816ba136c6cf19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "426e8ed4_78df13f4",
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2792bef5_10eddc29",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-27T07:04:06Z",
+      "side": 1,
+      "message": "Yes, these here represent building a value for nested allocations. The BuildDeoptFrameSingleValue are the top allocation.",
+      "parentUuid": "e51c72fc_6d8ade5d",
+      "revId": "f4ecd66926845990f2180250c816ba136c6cf19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f78decd6_89afc314",
         "filename": "src/maglev/maglev-code-generator.cc",
         "patchSetId": 7
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0381376_66641ab9",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-27T07:04:06Z",
+      "side": 1,
+      "message": "I agree... Naming is hard. Here \"Build\" is building a TranslatedState metadata value.",
+      "parentUuid": "f78decd6_89afc314",
+      "revId": "f4ecd66926845990f2180250c816ba136c6cf19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a053cc47_1952df28",
         "filename": "src/maglev/maglev-ir-inl.h",
         "patchSetId": 7
@@ -99,6 +153,24 @@
       "writtenOn": "2024-05-24T11:59:54Z",
       "side": 1,
       "message": "What about cycles in the object graph? Even without that we can see the same CapturedObject multiple times and we shouldn\u0027t visit them multiple times; at least for performance, but I guess otherwise we\u0027ll also have too many input_locations?",
+      "revId": "f4ecd66926845990f2180250c816ba136c6cf19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46295d97_04530484",
+        "filename": "src/maglev/maglev-ir-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-27T07:04:06Z",
+      "side": 1,
+      "message": "Currently no cycles in the graph. When implementing the optimization per se, my plan was to block it (and simply escape all these objects) if cycles arise. This can easily be checked by ensuring a monotonicity rule for the object ids when setting fields.",
+      "parentUuid": "a053cc47_1952df28",
       "revId": "f4ecd66926845990f2180250c816ba136c6cf19b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
