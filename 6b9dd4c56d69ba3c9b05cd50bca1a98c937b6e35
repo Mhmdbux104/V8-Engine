@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a2e288_0ee4b048",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-27T15:29:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f5e5dbfb_3f297448",
+      "range": {
+        "startLine": 923,
+        "startChar": 6,
+        "endLine": 924,
+        "endChar": 38
+      },
+      "revId": "6b9dd4c56d69ba3c9b05cd50bca1a98c937b6e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec651371_10bfc822",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-05-27T13:39:12Z",
       "side": 1,
       "message": "Idea:\n```\nstruct LimitsByte {\n  uint8_t flags;\n  \n  bool valid() const { return (flags \u0026 ~0x7) \u003d\u003d 0; }\n  bool has_maximum() const { return flags \u0026 0x1; }\n  ...\n};\n```\nAnd then call sites become:\n```\n  LimitsByte limits{consume_u8(\"table limits flags\")};\n  if (!limits.valid()) errorf(...);\n  *has_maximum_out \u003d limits.has_maximum();\n  ...\n```\nwhich avoids the risk of mixing up the order of `auto [with_maximum, is_shared, is_table64]`.\n\nOr you can keep what you have if you prefer it; this is just an idea 😊",
+      "range": {
+        "startLine": 1903,
+        "startChar": 2,
+        "endLine": 1910,
+        "endChar": 3
+      },
+      "revId": "6b9dd4c56d69ba3c9b05cd50bca1a98c937b6e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b77b22c_cfb8cfb7",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-27T15:29:12Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "parentUuid": "ec651371_10bfc822",
       "range": {
         "startLine": 1903,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beef5ac4_f34e284b",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-27T15:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0266940b_0884b74b",
+      "range": {
+        "startLine": 1913,
+        "startChar": 45,
+        "endLine": 1914,
+        "endChar": 68
+      },
+      "revId": "6b9dd4c56d69ba3c9b05cd50bca1a98c937b6e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d899a9d0_c37af2f3",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-05-27T13:39:12Z",
       "side": 1,
       "message": "nit: useless comment",
+      "range": {
+        "startLine": 1922,
+        "startChar": 4,
+        "endLine": 1922,
+        "endChar": 36
+      },
+      "revId": "6b9dd4c56d69ba3c9b05cd50bca1a98c937b6e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1feb43_7b3dab9e",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-27T15:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d899a9d0_c37af2f3",
       "range": {
         "startLine": 1922,
         "startChar": 4,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6739b44e_20714486",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-27T15:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec056902_29e1ff25",
+      "range": {
+        "startLine": 1940,
+        "startChar": 4,
+        "endLine": 1940,
+        "endChar": 15
+      },
+      "revId": "6b9dd4c56d69ba3c9b05cd50bca1a98c937b6e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9586b1a2_bcda64d5",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-05-27T13:39:12Z",
       "side": 1,
       "message": "Same here: the ordering would become a non-issue if you pass in a `WasmMemory*`.",
+      "range": {
+        "startLine": 1949,
+        "startChar": 2,
+        "endLine": 1950,
+        "endChar": 17
+      },
+      "revId": "6b9dd4c56d69ba3c9b05cd50bca1a98c937b6e35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6c0537_0a1df9f6",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-27T15:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9586b1a2_bcda64d5",
       "range": {
         "startLine": 1949,
         "startChar": 2,

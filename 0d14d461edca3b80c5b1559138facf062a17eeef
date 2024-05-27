@@ -67,6 +67,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e431e7d3_1eac1322",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-27T15:29:12Z",
+      "side": 1,
+      "message": "Right, but as far as I see, in `module-instantiate.cc` we don\u0027t check if the maximum is in-bounds just the initial size.\nIn `consume_resizable_limits()` we check for both and return the same error message as in `module-instantiate.cc`. \n\nAs we probably should check both and the `WasmMemory` is already checked in `consume_resizable_limits()`, I will remove the check from `module-instantiate.cc` and add the limits to `consume_resizable_limits()` as a follow-up.",
+      "parentUuid": "6ed56ef8_59541259",
+      "range": {
+        "startLine": 764,
+        "startChar": 0,
+        "endLine": 765,
+        "endChar": 42
+      },
+      "revId": "0d14d461edca3b80c5b1559138facf062a17eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ecd029f1_b279f8ff",
         "filename": "src/wasm/module-decoder-impl.h",
         "patchSetId": 3
@@ -125,6 +149,30 @@
       "side": 1,
       "message": "But then it becomes inconsistent with `imported` and `exported` 😊",
       "parentUuid": "36ba2e75_50191c1f",
+      "range": {
+        "startLine": 622,
+        "startChar": 0,
+        "endLine": 622,
+        "endChar": 44
+      },
+      "revId": "0d14d461edca3b80c5b1559138facf062a17eeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb3f268_49968d1a",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-27T15:29:12Z",
+      "side": 1,
+      "message": "😭 But it\u0027s gonna be the exact same inconsistence as in `WasmMemory` 🤓\nJokes aside, I guess I shouldn\u0027t really care \u003d\u003d\u003e I remove the TODO",
+      "parentUuid": "7a40b42e_8e3ac545",
       "range": {
         "startLine": 622,
         "startChar": 0,
