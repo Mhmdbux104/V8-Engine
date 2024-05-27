@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bc19c67_b1d7173a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-05-27T20:42:14Z",
+      "side": 1,
+      "message": "Hello. Please review latest patch 7. Thanks.",
+      "revId": "ba8bd2b2d52fb2525cf06e5c338b2c695b623411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f47e25d_eff57c65",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-05-27T08:44:15Z",
       "side": 1,
       "message": "This will be hard to maintain which is why we have our base abstraction. \n\nWhy do we need to mask away the top bits? Are they non-deterministic, i.e., will subsequent calls to pthread_self() yield in different MSBs?",
+      "range": {
+        "startLine": 78,
+        "startChar": 41,
+        "endLine": 78,
+        "endChar": 51
+      },
+      "revId": "ba8bd2b2d52fb2525cf06e5c338b2c695b623411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86cc8de0_5bdd645e",
+        "filename": "src/libsampler/sampler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-05-27T20:42:14Z",
+      "side": 1,
+      "message": "I removed ThreadKey(), and changed `pthread_t vm_tid()` to return int from `base::OS::GetCurrentThreadId()` as you suggested earlier, and also added a new `pthread_t vm_tself()` to use in the pthread_kill command.\n\nFor a given thread, those masked bits will always be the same. I\u0027ll call the `int gettid()` (from zoslib) instead. pthread_t.__ is `unsigned long long` for alignment.",
+      "parentUuid": "1f47e25d_eff57c65",
       "range": {
         "startLine": 78,
         "startChar": 41,
