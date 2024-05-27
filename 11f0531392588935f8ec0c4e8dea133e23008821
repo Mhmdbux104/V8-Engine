@@ -121,6 +121,24 @@
       "parentUuid": "48230992_f76a44b6",
       "revId": "11f0531392588935f8ec0c4e8dea133e23008821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caaf99c8_16537a5e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7271,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2024-05-27T13:19:55Z",
+      "side": 1,
+      "message": "Thanks! I will support the `loop` solution in the follow up CLs.",
+      "parentUuid": "d772baa6_9247cffb",
+      "revId": "11f0531392588935f8ec0c4e8dea133e23008821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
