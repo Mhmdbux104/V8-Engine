@@ -3637,7 +3637,8 @@ void TransitionArray::PrintInternal(std::ostream& os) {
     os << "   Transition array #" << num_transitions << ":";
     for (int i = 0; i < num_transitions; i++) {
       Tagged<Name> key = GetKey(i);
-      Tagged<Map> target = GetTarget(i);
+      Tagged<Map> target;
+      GetTargetIfExists(i, GetIsolateFromWritableObject(*this), &target);
       TransitionsAccessor::PrintOneTransition(os, key, target);
     }
   }

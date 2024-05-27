@@ -675,8 +675,12 @@ void TransitionsAccessor::TraverseTransitionTreeInternal(
             }
           }
         }
+        ReadOnlyRoots roots(isolate_);
         for (int i = 0; i < transitions->number_of_transitions(); ++i) {
-          stack.emplace_back(transitions->GetTarget(i));
+          if (!TransitionsAccessor::IsSpecialSidestepTransition(
+                  roots, transitions->GetKey(i))) {
+            stack.emplace_back(transitions->GetTarget(i));
+          }
         }
         break;
       }
