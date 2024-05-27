@@ -39,6 +39,11 @@ bool ExternalBufferTableEntry::HasExternalBuffer(ExternalBufferTag tag) const {
 }
 
 void ExternalBufferTableEntry::MakeFreelistEntry(uint32_t next_entry_index) {
+  return MakeFreelistEntryUnlocked(next_entry_index);
+}
+
+void ExternalBufferTableEntry::MakeFreelistEntryUnlocked(
+    uint32_t next_entry_index) {
   // The next freelist entry is stored in the lower bits of the entry.
   Payload new_payload(next_entry_index, kExternalBufferFreeEntryTag);
   payload_.store(new_payload, std::memory_order_relaxed);

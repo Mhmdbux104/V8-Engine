@@ -11,8 +11,9 @@
 #include "include/v8-platform.h"
 #include "src/base/build_config.h"
 #include "src/base/macros.h"
+#include "src/base/memory.h"
 #include "src/base/platform/mutex.h"
-#include "src/heap/mutable-page.h"
+#include "src/common/globals.h"
 
 namespace v8 {
 namespace internal {
@@ -375,8 +376,8 @@ class WritableJitAllocation {
   WritableJitAllocation& operator=(const WritableJitAllocation&) = delete;
   V8_INLINE ~WritableJitAllocation();
 
-  static V8_INLINE WritableJitAllocation
-  ForInstructionStream(Tagged<InstructionStream> istream);
+  static WritableJitAllocation ForInstructionStream(
+      Tagged<InstructionStream> istream);
 
   // WritableJitAllocations are used during reloc iteration. But in some
   // cases, we relocate code off-heap, e.g. when growing AssemblerBuffers.
@@ -464,7 +465,7 @@ class WritableFreeSpace {
   template <typename T, size_t offset>
   V8_INLINE void WriteHeaderSlot(Tagged<T> value, RelaxedStoreTag) const;
   template <size_t offset>
-  V8_INLINE void ClearTagged(size_t count) const;
+  void ClearTagged(size_t count) const;
 
   base::Address Address() const { return address_; }
   int Size() const { return size_; }
@@ -479,6 +480,11 @@ class WritableFreeSpace {
 
   friend class WritableJitPage;
 };
+
+extern template void WritableFreeSpace::ClearTagged<kTaggedSize>(
+    size_t count) const;
+extern template void WritableFreeSpace::ClearTagged<2 * kTaggedSize>(
+    size_t count) const;
 
 class WritableJitPage {
  public:
@@ -533,7 +539,7 @@ bool operator!=(const ThreadIsolation::StlAllocator<T>&,
 // This class is a no-op version of the RwxMemoryWriteScope class above.
 // It's used as a target type for other scope type definitions when a no-op
 // semantics is required.
-class V8_NODISCARD NopRwxMemoryWriteScope final {
+class V8_NODISCARD V8_ALLOW_UNUSED NopRwxMemoryWriteScope final {
  public:
   V8_INLINE explicit NopRwxMemoryWriteScope(const char* comment) {
     // Define a constructor to avoid unused variable warnings.

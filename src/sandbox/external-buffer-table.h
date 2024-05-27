@@ -6,6 +6,7 @@
 #define V8_SANDBOX_EXTERNAL_BUFFER_TABLE_H_
 
 #include "include/v8config.h"
+#include "src/common/code-memory-access.h"
 #include "src/common/globals.h"
 #include "src/sandbox/compactible-external-entity-table.h"
 #include "src/sandbox/external-buffer-tag.h"
@@ -35,6 +36,9 @@ class Counters;
  *    algorithm overview for more details about these entries.
  */
 struct ExternalBufferTableEntry {
+  typedef NopRwxMemoryWriteScope WriteScope;
+  static WriteScope UnlockForWrite() { return WriteScope("TODO"); }
+
   // Make this entry an external buffer entry containing the given pointer
   // tagged with the given tag and the given buffer size.
   inline void MakeExternalBufferEntry(std::pair<Address, size_t> buffer,
@@ -53,6 +57,7 @@ struct ExternalBufferTableEntry {
   // Make this entry a freelist entry, containing the index of the next entry
   // on the freelist.
   inline void MakeFreelistEntry(uint32_t next_entry_index);
+  inline void MakeFreelistEntryUnlocked(uint32_t next_entry_index);
 
   // Get the index of the next entry on the freelist. This method may be
   // called even when the entry is not a freelist entry. However, the result
