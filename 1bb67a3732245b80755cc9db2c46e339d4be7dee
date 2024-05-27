@@ -16,6 +16,23 @@
       "message": "Ah, fun one! LGTM",
       "revId": "1bb67a3732245b80755cc9db2c46e339d4be7dee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1a340b3_d422bc99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-05-27T14:40:50Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "1bb67a3732245b80755cc9db2c46e339d4be7dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
