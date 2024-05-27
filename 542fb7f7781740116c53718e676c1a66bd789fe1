@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcbbbf62_79764279",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-27T17:48:20Z",
+      "side": 1,
+      "message": "looks good but with a discussible suggestion",
+      "revId": "542fb7f7781740116c53718e676c1a66bd789fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c166750a_f67aacdb",
+        "filename": "src/objects/transitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-27T17:48:20Z",
+      "side": 1,
+      "message": "Something that might make the implementation a bit easier to read: if you used this as a set of bits (no `class` just to make the code shorter)\n```\nenum IterationMode {\n  kDefault \u003d 0,\n  kWithSideStepTransitions \u003d 1\u003c\u003c0,\n  kWithClearedSideStepTransitions \u003d 1\u003c\u003c1,\n};\n```\nand ...",
+      "revId": "542fb7f7781740116c53718e676c1a66bd789fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb7335fb_a0186e78",
+        "filename": "src/objects/transitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-27T17:48:20Z",
+      "side": 1,
+      "message": "... if you passed `base::Flags\u003cIterationMode\u003e` here then the implementation could just do `mode \u0026 kWithSideStepTransitions` for processing additional entries. The overall code might look a bit nicer.",
+      "range": {
+        "startLine": 112,
+        "startChar": 25,
+        "endLine": 112,
+        "endChar": 41
+      },
+      "revId": "542fb7f7781740116c53718e676c1a66bd789fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
