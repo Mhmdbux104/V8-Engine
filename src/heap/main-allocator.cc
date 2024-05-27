@@ -346,6 +346,13 @@ void MainAllocator::ExtendLAB(Address limit) {
   DCHECK(supports_extending_lab());
   DCHECK_LE(limit, original_limit_relaxed());
   allocation_info().SetLimit(limit);
+
+  if (SupportsPendingAllocation()) {
+    base::SharedMutexGuard<base::kExclusive> guard(
+        linear_area_original_data().linear_area_lock());
+    linear_area_original_data().set_original_top_release(
+        allocation_info().top());
+  }
 }
 
 Address MainAllocator::ComputeLimit(Address start, Address end,
