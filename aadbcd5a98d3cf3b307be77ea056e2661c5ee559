@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd9c7f9_f159a96a",
+        "filename": "src/base/pointer-with-payload.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-05-27T13:44:46Z",
+      "side": 1,
+      "message": "this is no longer correct -- `PointerWithPayloadTraits\u003cPointerType\u003e::kAvailableBits` now uses the alignment of the _pointer value_, not the alignment of the _pointed-to type_. This means that the `static_assert` will always succeed, even if invalid; in particular, `PointerWithPayload\u003cchar*, ...\u003e` will now succeed, even though the pointer is not aligned and so doesn\u0027t have room for a payload.\n\nI don\u0027t think we can have a valid static_assert for validity of `PointerWithPayload` with forward declaration of the pointed-to type (which means we could get equivalent code by reverting this CL and just removing this `static_assert`).",
+      "range": {
+        "startLine": 104,
+        "startChar": 23,
+        "endLine": 104,
+        "endChar": 37
+      },
+      "revId": "aadbcd5a98d3cf3b307be77ea056e2661c5ee559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
