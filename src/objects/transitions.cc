@@ -676,7 +676,10 @@ void TransitionsAccessor::TraverseTransitionTreeInternal(
           }
         }
         for (int i = 0; i < transitions->number_of_transitions(); ++i) {
-          stack.emplace_back(transitions->GetTarget(i));
+          Tagged<Map> target;
+          if (transitions->GetTargetIfExists(i, isolate_, &target)) {
+            stack.emplace_back(target);
+          }
         }
         break;
       }
