@@ -16,6 +16,23 @@
       "message": "Simon, could you take a look at this too? I think this is alright, and I don\u0027t expect any significant impact on e.g. performance and memory, especially since this is only used for the sampling allocation profiler. Nevertheless I think you are more versed with V8 code than I am these days :)",
       "revId": "6d9c3941b78e932faa789a11149a23f039c69609",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "774dea96_02c4e05e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-05-27T04:41:30Z",
+      "side": 1,
+      "message": "I\u0027m not very familiar with this code.\n\nMichael, can you also take a look? Specifically I\u0027m curious if the \"DisallowHeapAllocation\" scope is save to remove from heap snapshot serialization and if the code is holding the weak handle right.",
+      "revId": "6d9c3941b78e932faa789a11149a23f039c69609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
