@@ -300,6 +300,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e48e5f65_b110218f",
+        "filename": "src/d8/d8-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-27T08:41:48Z",
+      "side": 1,
+      "message": "In that case it should be `ifndef V8_OS_ZOS`?\n\n`__MVS__` is used for toggling `ZOS`. We should do that centrally and then use the more declarative name.",
+      "parentUuid": "6ba57d0f_4be6834d",
+      "revId": "cc62d3877b402c63f11deb9e9aa3299274af78d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffd941ed_e0acabec",
         "filename": "src/execution/execution.cc",
         "patchSetId": 3
@@ -335,6 +353,30 @@
       "side": 1,
       "message": "Please see https://github.com/ibmruntimes/zoslib/blob/main/include/zos-savstack.h#L21-L37. I\u0027ll remove it, and can revisit it if/when needed.",
       "parentUuid": "ffd941ed_e0acabec",
+      "range": {
+        "startLine": 420,
+        "startChar": 6,
+        "endLine": 420,
+        "endChar": 21
+      },
+      "revId": "cc62d3877b402c63f11deb9e9aa3299274af78d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "577baa68_6aac7c1c",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-27T08:41:48Z",
+      "side": 1,
+      "message": "I am not familiar with ZOS. The comment only describes what it does not not why. We should be able to provide proper reasoning why this is needed if we add it.",
+      "parentUuid": "643d18f7_ea30f38b",
       "range": {
         "startLine": 420,
         "startChar": 6,
@@ -581,6 +623,30 @@
       "side": 1,
       "message": "The \"b\" mode creates the file (embedded.s) as \u0027mixed\u0027 type, as opposed to binary or text, and the clang compiler fails to read it. Does the file created here need to be binary?",
       "parentUuid": "ab5f65b7_ede704b3",
+      "range": {
+        "startLine": 99,
+        "startChar": 37,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "cc62d3877b402c63f11deb9e9aa3299274af78d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c36a1b5_a6cb705b",
+        "filename": "src/snapshot/embedded/embedded-file-writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-27T08:41:48Z",
+      "side": 1,
+      "message": "Adding @leszeks@chromium.org as an OWNER to help judge this. I am not familiar with the code.",
+      "parentUuid": "49bb9e41_2fba1b7f",
       "range": {
         "startLine": 99,
         "startChar": 37,
