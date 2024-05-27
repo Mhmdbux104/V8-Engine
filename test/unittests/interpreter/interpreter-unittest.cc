@@ -4799,6 +4799,8 @@ TEST_F(InterpreterTest, InterpreterGetBytecodeHandler) {
 }
 
 TEST_F(InterpreterTest, InterpreterCollectSourcePositions) {
+  // Running with logging enabled eagerly creates source positions.
+  if (v8_flags.log) return;
   v8_flags.enable_lazy_source_positions = true;
   v8_flags.stress_lazy_source_positions = false;
 
@@ -4824,6 +4826,8 @@ TEST_F(InterpreterTest, InterpreterCollectSourcePositions) {
 }
 
 TEST_F(InterpreterTest, InterpreterCollectSourcePositions_StackOverflow) {
+  // Running with logging enabled eagerly creates source positions.
+  if (v8_flags.log) return;
   v8_flags.enable_lazy_source_positions = true;
   v8_flags.stress_lazy_source_positions = false;
 
@@ -4860,6 +4864,8 @@ TEST_F(InterpreterTest, InterpreterCollectSourcePositions_StackOverflow) {
 }
 
 TEST_F(InterpreterTest, InterpreterCollectSourcePositions_ThrowFrom1stFrame) {
+  // Running with logging enabled eagerly creates source positions.
+  if (v8_flags.log) return;
   v8_flags.enable_lazy_source_positions = true;
   v8_flags.stress_lazy_source_positions = false;
 
@@ -4894,6 +4900,8 @@ TEST_F(InterpreterTest, InterpreterCollectSourcePositions_ThrowFrom1stFrame) {
 }
 
 TEST_F(InterpreterTest, InterpreterCollectSourcePositions_ThrowFrom2ndFrame) {
+  // Running with logging enabled eagerly creates source positions.
+  if (v8_flags.log) return;
   v8_flags.enable_lazy_source_positions = true;
   v8_flags.stress_lazy_source_positions = false;
 
@@ -4949,6 +4957,8 @@ void CheckStringEqual(const char* expected_ptr, Handle<Object> actual_handle) {
 }  // namespace
 
 TEST_F(InterpreterTest, InterpreterCollectSourcePositions_GenerateStackTrace) {
+  // Running with logging enabled eagerly creates source positions.
+  if (v8_flags.log) return;
   v8_flags.enable_lazy_source_positions = true;
   v8_flags.stress_lazy_source_positions = false;
 
