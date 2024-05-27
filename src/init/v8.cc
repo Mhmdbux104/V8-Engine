@@ -263,6 +263,11 @@ void V8::Initialize() {
   // already reads flags, so they should not be changed afterwards.
   if (v8_flags.freeze_flags_after_init) FlagList::FreezeFlags();
 
+  // Fetch the ThreadIsolatedAllocator once since we need to keep the pointer in
+  // protected memory.
+  ThreadIsolation::Initialize(
+      GetCurrentPlatform()->GetThreadIsolatedAllocator());
+
 #if defined(V8_ENABLE_SANDBOX)
   // If enabled, the sandbox must be initialized first.
   GetProcessWideSandbox()->Initialize(GetPlatformVirtualAddressSpace());
@@ -289,11 +294,6 @@ void V8::Initialize() {
   ElementsAccessor::InitializeOncePerProcess();
   Bootstrapper::InitializeOncePerProcess();
   CallDescriptors::InitializeOncePerProcess();
-
-  // Fetch the ThreadIsolatedAllocator once since we need to keep the pointer in
-  // protected memory.
-  ThreadIsolation::Initialize(
-      GetCurrentPlatform()->GetThreadIsolatedAllocator());
 
 #if V8_ENABLE_WEBASSEMBLY
   wasm::WasmEngine::InitializeOncePerProcess();

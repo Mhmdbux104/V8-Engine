@@ -182,6 +182,8 @@ class V8_EXPORT_PRIVATE CodePointerTable
   // The base address of this table, for use in JIT compilers.
   Address base_address() const { return base(); }
 
+  void Initialize();
+
  private:
   inline uint32_t HandleToIndex(CodePointerHandle handle) const;
   inline CodePointerHandle IndexToHandle(uint32_t index) const;

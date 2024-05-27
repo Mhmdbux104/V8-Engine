@@ -5268,6 +5268,7 @@ void MarkCompactCollector::UpdatePointersInPointerTables() {
         Tagged<ExposedTrustedObject> relocated_object = process_entry(content);
         if (!relocated_object.is_null()) {
           DCHECK_EQ(handle, relocated_object->self_indirect_pointer_handle());
+          RwxMemoryWriteScope rwx_scope("");
           cpt->SetCodeObject(handle, relocated_object.address());
         }
       });

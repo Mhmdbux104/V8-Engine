@@ -360,6 +360,7 @@ class ReadOnlyPromotionImpl final : public AllStatic {
       for (auto [_src, dst] : *moves_) {
         promoted_objects_.emplace(dst);
         if (IsCode(dst)) {
+          RwxMemoryWriteScope scope("");
           PromoteCodePointerEntryFor(Tagged<Code>::cast(dst));
         }
       }

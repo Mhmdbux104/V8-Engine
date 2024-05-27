@@ -819,6 +819,7 @@ void FullMarkingVisitorBase<ConcreteVisitor>::MarkPointerTableEntry(
   if (slot.tag() == kCodeIndirectPointerTag) {
     CodePointerTable* table = GetProcessWideCodePointerTable();
     CodePointerTable::Space* space = this->heap_->code_pointer_space();
+    RwxMemoryWriteScope rwx_scope("");
     table->Mark(space, handle);
   } else {
     TrustedPointerTable* table = this->trusted_pointer_table_;
