@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5187bc67_1b3bd4da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-05-27T15:19:52Z",
+      "side": 1,
+      "message": "Thanks for suggesting this. Done in patchset 6.",
+      "parentUuid": "31be35b7_59f78b24",
+      "revId": "0cc7691e9ce2a2d9a684d250f890812418ff4857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10a66ec1_e36219bc",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a52d028_3bf646b3",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-05-27T15:19:52Z",
+      "side": 1,
+      "message": "It\u0027s a static method.",
+      "parentUuid": "10a66ec1_e36219bc",
+      "range": {
+        "startLine": 361,
+        "startChar": 40,
+        "endLine": 361,
+        "endChar": 41
+      },
+      "revId": "0cc7691e9ce2a2d9a684d250f890812418ff4857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8b7e3e8_75746e36",
@@ -88,6 +130,30 @@
       "writtenOn": "2024-05-27T12:28:31Z",
       "side": 1,
       "message": "What\u0027s the case where we have an entry but the entry is `nullptr`?",
+      "range": {
+        "startLine": 113,
+        "startChar": 26,
+        "endLine": 113,
+        "endChar": 37
+      },
+      "revId": "0cc7691e9ce2a2d9a684d250f890812418ff4857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476d7040_5adfe2f1",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-05-27T15:19:52Z",
+      "side": 1,
+      "message": "You\u0027re right, this should never happen. I\u0027m turning this into a `DCHECK`.",
+      "parentUuid": "a8b7e3e8_75746e36",
       "range": {
         "startLine": 113,
         "startChar": 26,
