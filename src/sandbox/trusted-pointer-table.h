@@ -9,6 +9,7 @@
 #include "src/base/atomicops.h"
 #include "src/base/memory.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/code-memory-access.h"
 #include "src/common/globals.h"
 #include "src/sandbox/external-entity-table.h"
 #include "src/sandbox/indirect-pointer-tag.h"
@@ -36,6 +37,7 @@ struct TrustedPointerTableEntry {
   // Make this entry a freelist entry, containing the index of the next entry
   // on the freelist.
   inline void MakeFreelistEntry(uint32_t next_entry_index);
+  inline void MakeFreelistEntryUnlocked(uint32_t next_entry_index);
 
   // Retrieve the pointer stored in this entry. This entry must be tagged with
   // the given tag, otherwise an inaccessible pointer will be returned.
@@ -63,6 +65,9 @@ struct TrustedPointerTableEntry {
 
   // Test whether this entry is currently marked as alive.
   inline bool IsMarked() const;
+
+  typedef NopRwxMemoryWriteScope WriteScope;
+  static WriteScope UnlockForWrite() { return WriteScope(); }
 
  private:
   friend class TrustedPointerTable;

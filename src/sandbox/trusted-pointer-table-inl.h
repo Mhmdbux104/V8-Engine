@@ -23,6 +23,11 @@ void TrustedPointerTableEntry::MakeTrustedPointerEntry(Address pointer,
 }
 
 void TrustedPointerTableEntry::MakeFreelistEntry(uint32_t next_entry_index) {
+  return MakeFreelistEntryUnlocked(next_entry_index);
+}
+
+void TrustedPointerTableEntry::MakeFreelistEntryUnlocked(
+    uint32_t next_entry_index) {
   auto payload = Payload::ForFreelistEntry(next_entry_index);
   payload_.store(payload, std::memory_order_relaxed);
 }
