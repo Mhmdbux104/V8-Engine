@@ -16,6 +16,23 @@
       "message": "Lovely.  Thank you!!",
       "revId": "ac26b53e3e0f47e624e319207d960d89c4e730da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f9234d7_6d695900",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-05-27T14:31:32Z",
+      "side": 1,
+      "message": "lgtm, for what that is worth!",
+      "revId": "ac26b53e3e0f47e624e319207d960d89c4e730da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
