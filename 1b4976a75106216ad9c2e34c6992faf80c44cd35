@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4efcce13_e22ffff4",
+        "filename": "src/base/compiler-specific.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-27T08:14:28Z",
+      "side": 1,
+      "message": "Nit: Typo.",
+      "range": {
+        "startLine": 150,
+        "startChar": 31,
+        "endLine": 150,
+        "endChar": 38
+      },
+      "revId": "1b4976a75106216ad9c2e34c6992faf80c44cd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
