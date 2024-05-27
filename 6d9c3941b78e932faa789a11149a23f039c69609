@@ -33,6 +33,70 @@
       "message": "I\u0027m not very familiar with this code.\n\nMichael, can you also take a look? Specifically I\u0027m curious if the \"DisallowHeapAllocation\" scope is save to remove from heap snapshot serialization and if the code is holding the weak handle right.",
       "revId": "6d9c3941b78e932faa789a11149a23f039c69609",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee7974d_4c348809",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-27T10:27:28Z",
+      "side": 1,
+      "message": "I am also not super familiar :) I guess this is all relatively old code.\n\nI think it\u0027s okay to remove it.",
+      "parentUuid": "774dea96_02c4e05e",
+      "revId": "6d9c3941b78e932faa789a11149a23f039c69609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d5a2c4_e7bd29ee",
+        "filename": "src/profiler/allocation-tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-27T10:27:28Z",
+      "side": 1,
+      "message": "Can this be a proper `Global`? We are trying hard to have `Handle` actually mean on-stack handle.\n\n(Alternatively, this needs to be `IndirectHandle` to signal that).",
+      "range": {
+        "startLine": 155,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "6d9c3941b78e932faa789a11149a23f039c69609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ce88d3_e7968b85",
+        "filename": "src/profiler/allocation-tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-27T10:27:28Z",
+      "side": 1,
+      "message": "To double check: @szuend@chromium.org: All of what this is doing is keeping the line ends alive weakly in case the script gets reclaimed while the tracker is running. \n\nAre the `ScriptId`s unique? If they are then we are merely temporarily leaking the line ends which may be okay? \n\nIf this is too much, then indeed, this is the way to add weak handling here.",
+      "range": {
+        "startLine": 161,
+        "startChar": 17,
+        "endLine": 161,
+        "endChar": 34
+      },
+      "revId": "6d9c3941b78e932faa789a11149a23f039c69609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93fa66f5_9f1cc468",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3095,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-27T10:27:28Z",
+      "side": 0,
+      "message": "I don\u0027t see why this would be necessary, if we are assuming that we work on a fully propagated heap snapshot -- which we should. If we still are looking up information on the heap for parts in the snapshot then prohibiting GC may help. \n\nHowever, as anything may happen between taking the snapshot and serializing it, we probably shouldn\u0027t rely on that.",
+      "range": {
+        "startLine": 3095,
+        "startChar": 2,
+        "endLine": 3095,
+        "endChar": 24
+      },
+      "revId": "0dafe51a6b0934304bf16d844120939069eb6fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
