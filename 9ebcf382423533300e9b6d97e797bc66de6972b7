@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b94621d_7f2bd8ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-28T08:26:07Z",
+      "side": 1,
+      "message": "general lgtm\n\nAlex, can yu check the python stuff?",
+      "revId": "9ebcf382423533300e9b6d97e797bc66de6972b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a7fce22_86269af1",
