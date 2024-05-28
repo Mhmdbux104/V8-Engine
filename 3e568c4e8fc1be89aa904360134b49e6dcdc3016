@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24bef501_c0a04a93",
+        "filename": "src/builtins/builtins-object.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-05-28T17:35:57Z",
+      "side": 1,
+      "message": "@syg@chromium.org I think this should be a torque builtin for performance reasons, but I didn\u0027t find an equivalent to `Runtime::GetPrivateMember` so I settle on this at least for the first review. A couple of quesitons:\n1. Do you know if the equivalent method already exists?\n2. If not, do we want to introduce it before landing this CL or can we leave it as a follow up?",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 0
+      },
+      "revId": "3e568c4e8fc1be89aa904360134b49e6dcdc3016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3c64d1_a08020bd",
+        "filename": "src/runtime/runtime-symbol.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-05-28T17:35:57Z",
+      "side": 1,
+      "message": "@syg@chromium.org I\u0027m not sure if this is the correct spot to internalize this string. I think another alternative would be to allocate a `ASTConsString` holding the concatenation of the name and the prefix and it should get internalized with all the other strings (I think).",
+      "range": {
+        "startLine": 44,
+        "startChar": 26,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "3e568c4e8fc1be89aa904360134b49e6dcdc3016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
