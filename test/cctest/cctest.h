@@ -370,8 +370,7 @@ static inline uint16_t* AsciiToTwoByteString(const char16_t* source,
 }
 
 template <typename T>
-static inline i::Handle<T> GetGlobal(const char* name) {
-  i::Isolate* isolate = CcTest::i_isolate();
+static inline i::Handle<T> GetGlobal(i::Isolate* isolate, const char* name) {
   i::Handle<i::String> str_name =
       isolate->factory()->InternalizeUtf8String(name);
 
@@ -379,6 +378,11 @@ static inline i::Handle<T> GetGlobal(const char* name) {
       i::Object::GetProperty(isolate, isolate->global_object(), str_name)
           .ToHandleChecked();
   return i::Handle<T>::cast(value);
+}
+
+template <typename T>
+static inline i::Handle<T> GetGlobal(const char* name) {
+  return GetGlobal<T>(CcTest::i_isolate(), name);
 }
 
 static inline v8::Local<v8::Boolean> v8_bool(bool val) {
