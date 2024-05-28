@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc3e0b72_ec7d22f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-28T08:21:36Z",
+      "side": 1,
+      "message": "CQ is green now. I needed to update also how we check contradiction of non-bool flags and how the expectations for variants are set. ptal again.\n+mlippautz@ for v8.cc.\n+alexschulze for fyi on changes that would affect CI.",
+      "revId": "4a0116326406426a6e7b8e6a4413f181bcbd6b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
