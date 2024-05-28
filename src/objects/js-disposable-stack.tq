@@ -3,12 +3,15 @@
 // found in the LICENSE file.
 
 extern enum DisposableStackState extends uint31 { kDisposed, kPending }
+extern enum DisposableStackHint extends uint31 { kSyncDispose, kAsyncDispose }
 
 bitfield struct DisposableStackStatus extends uint31 {
   state: DisposableStackState: 1 bit;
-  length: int32: 30 bit;
+  hint: DisposableStackHint: 1 bit;
+  length: int32: 29 bit;
 }
 
+@abstract
 extern class JSDisposableStack extends JSObject {
   // In the stack, [i] is the value that the initializer evaluates to, [i+1]
   // is dispose method, and [i+2] determines if the value is the argument of the
@@ -17,3 +20,7 @@ extern class JSDisposableStack extends JSObject {
   stack: FixedArray;
   status: SmiTagged<DisposableStackStatus>;
 }
+
+extern class JSSyncDisposableStack extends JSDisposableStack {}
+
+extern class JSAsyncDisposableStack extends JSDisposableStack {}

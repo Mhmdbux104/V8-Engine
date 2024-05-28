@@ -2487,7 +2487,9 @@ int JSObject::GetHeaderSize(InstanceType type,
       return JSPrimitiveWrapper::kHeaderSize;
     case JS_DATE_TYPE:
       return JSDate::kHeaderSize;
-    case JS_DISPOSABLE_STACK_TYPE:
+    case JS_ASYNC_DISPOSABLE_STACK_TYPE:
+      return JSDisposableStack::kHeaderSize;
+    case JS_SYNC_DISPOSABLE_STACK_TYPE:
       return JSDisposableStack::kHeaderSize;
     case JS_ARRAY_TYPE:
       return JSArray::kHeaderSize;

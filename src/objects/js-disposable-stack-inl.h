@@ -21,11 +21,16 @@ namespace internal {
 #include "torque-generated/src/objects/js-disposable-stack-tq-inl.inc"
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSDisposableStack)
+TQ_OBJECT_CONSTRUCTORS_IMPL(JSSyncDisposableStack)
+TQ_OBJECT_CONSTRUCTORS_IMPL(JSAsyncDisposableStack)
 
 CAST_ACCESSOR(JSDisposableStack)
+CAST_ACCESSOR(JSSyncDisposableStack)
+CAST_ACCESSOR(JSAsyncDisposableStack)
 
 BIT_FIELD_ACCESSORS(JSDisposableStack, status, state,
                     JSDisposableStack::StateBit)
+BIT_FIELD_ACCESSORS(JSDisposableStack, status, hint, JSDisposableStack::HintBit)
 BIT_FIELD_ACCESSORS(JSDisposableStack, status, length,
                     JSDisposableStack::LengthBits)
 
