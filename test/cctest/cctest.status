@@ -500,6 +500,15 @@
 }],  # variant == no_wasm_traps
 
 ##############################################################################
+['variant == profiling', {
+  "test-api/ScriptPositionInfoWithLineEnds" : [FAIL],
+  "test-api/TriggerDelayedMainThreadMetricsEvent" : [FAIL],
+  "test-api/TriggerMainThreadMetricsEvent" : [SKIP],
+  "test-cpu-profiler/*" : [SKIP],
+  "test-serialize/CodeSerializerWithProfiler" : [FAIL],
+}],  # variant == profiling
+
+##############################################################################
 # The stack unwinder API is only supported on x64, arm64 and arm.
 ['arch != x64 and arch != arm64 and arch != arm', {
   'test-unwinder-code-pages/*': [SKIP]
