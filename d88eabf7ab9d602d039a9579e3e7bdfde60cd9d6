@@ -118,6 +118,30 @@
       },
       "revId": "d88eabf7ab9d602d039a9579e3e7bdfde60cd9d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa0c516_32896704",
+        "filename": "test/cctest/compiler/test-baseline-batch-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-05-28T14:16:22Z",
+      "side": 1,
+      "message": "sorry it took so long -- I attempted to create a version of this using set_force_oom. It still kind of seems like \"assert that a function that returns a MaybeHandle returns a null handle\", and I\u0027m not totally sure how to best to get a background thread LocalIsolate, so it is using the main thread one\u003e, but maybe it\u0027s fine.",
+      "parentUuid": "8a62ffe8_84a028e0",
+      "range": {
+        "startLine": 94,
+        "startChar": 19,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "d88eabf7ab9d602d039a9579e3e7bdfde60cd9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
