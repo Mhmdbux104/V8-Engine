@@ -22,6 +22,30 @@
       },
       "revId": "63dd158747ff2d8b9e2bccb8613a6f2e7ad59786",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6384d35a_7a013220",
+        "filename": "test/unittests/heap/direct-handles-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-05-28T10:54:05Z",
+      "side": 0,
+      "message": "They were indeed death tests, checking that a background thread could not hold direct handles when parking. Now they can, so these are no longer death tests (I removed `ExpectFailure` from line 138 above).",
+      "parentUuid": "af97d136_f1063751",
+      "range": {
+        "startLine": 162,
+        "startChar": 26,
+        "endLine": 162,
+        "endChar": 67
+      },
+      "revId": "63dd158747ff2d8b9e2bccb8613a6f2e7ad59786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

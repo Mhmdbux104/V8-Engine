@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "597183b6_90feba7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-05-28T10:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28742d3b_755f781e",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 44
+      },
+      "revId": "f062e785f226e93458c118a04edb14fc65d6676e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8c6793c5_c5c57d2d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -115,6 +139,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72ce3b7_7c87c999",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-05-28T10:54:05Z",
+      "side": 1,
+      "message": "Thanks for pointing this out! It turns out that I need both in disjunction:\n- if `is_shared_space_isolate()`, then this is the main isolate in a shared-space context, so we can bail out,\n- otherwise, if `!has_shared_space()`, then we\u0027re not in a spared-space context, so we can still bail out.",
+      "parentUuid": "681f97d3_8e24867b",
+      "range": {
+        "startLine": 384,
+        "startChar": 48,
+        "endLine": 384,
+        "endChar": 64
+      },
+      "revId": "f062e785f226e93458c118a04edb14fc65d6676e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4c842d9_2d9242cd",
@@ -128,6 +176,30 @@
       "writtenOn": "2024-05-28T09:26:32Z",
       "side": 1,
       "message": "Can this be part of the `Park` method?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 41
+      },
+      "revId": "f062e785f226e93458c118a04edb14fc65d6676e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe44b7e3_395c0758",
+        "filename": "src/heap/parked-scope.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-05-28T10:54:05Z",
+      "side": 1,
+      "message": "No, because `Park` is also used in other places, e.g., in the destructor of `UnparkedScope`. This is for counting nested `ParkedScope`s.",
+      "parentUuid": "f4c842d9_2d9242cd",
       "range": {
         "startLine": 25,
         "startChar": 0,
