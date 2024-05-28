@@ -9,6 +9,7 @@
 #include "src/base/atomicops.h"
 #include "src/base/memory.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/code-memory-access.h"
 #include "src/common/globals.h"
 #include "src/sandbox/external-entity-table.h"
 #include "src/sandbox/indirect-pointer-tag.h"
@@ -63,6 +64,11 @@ struct TrustedPointerTableEntry {
 
   // Test whether this entry is currently marked as alive.
   inline bool IsMarked() const;
+
+  // We write-protect the code pointer table on some platforms. These are here
+  // for compatibility.
+  typedef NopRwxMemoryWriteScope WriteScope;
+  static WriteScope UnlockForFreelistWrite() { return WriteScope(); }
 
  private:
   friend class TrustedPointerTable;

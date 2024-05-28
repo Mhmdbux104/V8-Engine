@@ -9,6 +9,7 @@
 #include "src/base/atomicops.h"
 #include "src/base/memory.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/code-memory-access.h"
 #include "src/common/globals.h"
 #include "src/sandbox/code-entrypoint-tag.h"
 #include "src/sandbox/external-entity-table.h"
@@ -28,6 +29,14 @@ class Counters;
  * the Code's entrypoint.
  */
 struct CodePointerTableEntry {
+  typedef CFIMetadataWriteScope WriteScope;
+
+  // We write-protect the code pointer table for CFI on some platforms, for
+  // example with Intel pkeys. The caller needs to create this WriteScope object
+  // before calling the MakeFreelistEntry method. All other methods will disable
+  // the write protection automatically.
+  static inline WriteScope UnlockForFreelistWrite();
+
   // Make this entry a code pointer entry for the given code object and
   // entrypoint.
   inline void MakeCodePointerEntry(Address code, Address entrypoint,
@@ -35,6 +44,7 @@ struct CodePointerTableEntry {
 
   // Make this entry a freelist entry, containing the index of the next entry
   // on the freelist.
+  // The caller needs to hold a WriteScope object before calling this method.
   inline void MakeFreelistEntry(uint32_t next_entry_index);
 
   // Load code entrypoint pointer stored in this entry.
@@ -73,6 +83,8 @@ struct CodePointerTableEntry {
 
  private:
   friend class CodePointerTable;
+
+  static inline WriteScope UnlockForWrite();
 
   // Freelist entries contain the index of the next free entry in their lower 32
   // bits and are tagged with the kFreeCodePointerTableEntryTag.
@@ -181,6 +193,8 @@ class V8_EXPORT_PRIVATE CodePointerTable
 
   // The base address of this table, for use in JIT compilers.
   Address base_address() const { return base(); }
+
+  void Initialize();
 
  private:
   inline uint32_t HandleToIndex(CodePointerHandle handle) const;
