@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "64ba7447_56367ad2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-05-28T13:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ddbb02f_1166fbfe",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "e58e6210d249b96a31d573fcb6e32462fe48e8c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4d271ec1_42bbfe7d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 12
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef8f8146_f11dc193",
+        "filename": "src/sandbox/code-pointer-table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-05-28T13:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "978b0057_c76b3c80",
+      "range": {
+        "startLine": 34,
+        "startChar": 53,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "e58e6210d249b96a31d573fcb6e32462fe48e8c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64bee877_ba6b75b2",
@@ -77,6 +125,24 @@
       "writtenOn": "2024-05-28T08:37:11Z",
       "side": 1,
       "message": "Do we still need this version or do we always use the `*Unlocked` one now?",
+      "revId": "e58e6210d249b96a31d573fcb6e32462fe48e8c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4399f8_03e06369",
+        "filename": "src/sandbox/code-pointer-table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-05-28T13:23:31Z",
+      "side": 1,
+      "message": "There\u0027s only MakeFreelistEntry now and I renamed the unlock function",
+      "parentUuid": "64bee877_ba6b75b2",
       "revId": "e58e6210d249b96a31d573fcb6e32462fe48e8c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
