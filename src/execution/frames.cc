@@ -734,7 +734,7 @@ StackFrame::Type ComputeBuiltinFrameType(Tagged<GcSafeCode> code) {
 StackFrame::Type SafeStackFrameType(StackFrame::Type candidate) {
   DCHECK_LE(static_cast<uintptr_t>(candidate), StackFrame::NUMBER_OF_TYPES);
   switch (candidate) {
-    case StackFrame::API_CALLBACK_EXIT:
+    case StackFrame::API_CALLBACK_GENERIC_EXIT:
     case StackFrame::BUILTIN_CONTINUATION:
     case StackFrame::BUILTIN_EXIT:
     case StackFrame::CONSTRUCT:
@@ -1037,7 +1037,7 @@ StackFrame::Type ExitFrame::ComputeFrameType(Address fp) {
   StackFrame::Type frame_type = static_cast<StackFrame::Type>(marker_int >> 1);
   switch (frame_type) {
     case BUILTIN_EXIT:
-    case API_CALLBACK_EXIT:
+    case API_CALLBACK_GENERIC_EXIT:
 #if V8_ENABLE_WEBASSEMBLY
     case WASM_EXIT:
     case STACK_SWITCH:
@@ -1132,25 +1132,27 @@ bool BuiltinExitFrame::IsConstructor() const {
 }
 
 // Ensure layout of v8::FunctionCallbackInfo is in sync with
-// ApiCallbackExitFrameConstants.
+// ApiCallbackGenericExitFrameConstants.
 static_assert(
-    ApiCallbackExitFrameConstants::kFunctionCallbackInfoNewTargetIndex ==
+    ApiCallbackGenericExitFrameConstants::kFunctionCallbackInfoNewTargetIndex ==
     FunctionCallbackArguments::kNewTargetIndex);
-static_assert(ApiCallbackExitFrameConstants::kFunctionCallbackInfoArgsLength ==
-              FunctionCallbackArguments::kArgsLength);
+static_assert(
+    ApiCallbackGenericExitFrameConstants::kFunctionCallbackInfoArgsLength ==
+    FunctionCallbackArguments::kArgsLength);
 
-Tagged<HeapObject> ApiCallbackExitFrame::target() const {
+Tagged<HeapObject> ApiCallbackGenericExitFrame::target() const {
   Tagged<Object> function = *target_slot();
   DCHECK(IsJSFunction(function) || IsFunctionTemplateInfo(function));
   return HeapObject::cast(function);
 }
 
-void ApiCallbackExitFrame::set_target(Tagged<HeapObject> function) const {
+void ApiCallbackGenericExitFrame::set_target(
+    Tagged<HeapObject> function) const {
   DCHECK(IsJSFunction(function) || IsFunctionTemplateInfo(function));
   target_slot().store(function);
 }
 
-Handle<JSFunction> ApiCallbackExitFrame::GetFunction() const {
+Handle<JSFunction> ApiCallbackGenericExitFrame::GetFunction() const {
   Tagged<HeapObject> maybe_function = target();
   if (IsJSFunction(maybe_function)) {
     return Handle<JSFunction>(target_slot().location());
@@ -1173,18 +1175,18 @@ Handle<JSFunction> ApiCallbackExitFrame::GetFunction() const {
   return function;
 }
 
-Tagged<Object> ApiCallbackExitFrame::receiver() const {
+Tagged<Object> ApiCallbackGenericExitFrame::receiver() const {
   return *receiver_slot();
 }
 
-Tagged<Object> ApiCallbackExitFrame::GetParameter(int i) const {
+Tagged<Object> ApiCallbackGenericExitFrame::GetParameter(int i) const {
   DCHECK(i >= 0 && i < ComputeParametersCount());
-  int offset = ApiCallbackExitFrameConstants::kFirstArgumentOffset +
+  int offset = ApiCallbackGenericExitFrameConstants::kFirstArgumentOffset +
                i * kSystemPointerSize;
   return Tagged<Object>(Memory<Address>(fp() + offset));
 }
 
-int ApiCallbackExitFrame::ComputeParametersCount() const {
+int ApiCallbackGenericExitFrame::ComputeParametersCount() const {
   Tagged<Object> argc_value = *argc_slot();
   DCHECK(IsSmi(argc_value));
   int argc = Smi::ToInt(argc_value);
@@ -1192,7 +1194,7 @@ int ApiCallbackExitFrame::ComputeParametersCount() const {
   return argc;
 }
 
-Handle<FixedArray> ApiCallbackExitFrame::GetParameters() const {
+Handle<FixedArray> ApiCallbackGenericExitFrame::GetParameters() const {
   if (V8_LIKELY(!v8_flags.detailed_error_stack_trace)) {
     return isolate()->factory()->empty_fixed_array();
   }
@@ -1204,11 +1206,12 @@ Handle<FixedArray> ApiCallbackExitFrame::GetParameters() const {
   return parameters;
 }
 
-bool ApiCallbackExitFrame::IsConstructor() const {
+bool ApiCallbackGenericExitFrame::IsConstructor() const {
   return !IsUndefined(*new_target_slot(), isolate());
 }
 
-void ApiCallbackExitFrame::Summarize(std::vector<FrameSummary>* frames) const {
+void ApiCallbackGenericExitFrame::Summarize(
+    std::vector<FrameSummary>* frames) const {
   DCHECK(frames->empty());
   Handle<FixedArray> parameters = GetParameters();
   Handle<JSFunction> function = GetFunction();
@@ -1271,8 +1274,8 @@ void BuiltinExitFrame::Print(StringStream* accumulator, PrintMode mode,
   accumulator->Add(")\n\n");
 }
 
-void ApiCallbackExitFrame::Print(StringStream* accumulator, PrintMode mode,
-                                 int index) const {
+void ApiCallbackGenericExitFrame::Print(StringStream* accumulator,
+                                        PrintMode mode, int index) const {
   Handle<JSFunction> function = GetFunction();
   DisallowGarbageCollection no_gc;
   Tagged<Object> receiver = this->receiver();

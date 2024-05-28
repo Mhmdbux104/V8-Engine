@@ -4916,31 +4916,33 @@ void Builtins::Generate_CallApiCallbackImpl(MacroAssembler* masm,
   static_assert(FCA::kLengthOffset == 2 * kSystemPointerSize);
   const int exit_frame_params_count =
       mode == CallApiCallbackMode::kGeneric
-          ? ApiCallbackExitFrameConstants::kAdditionalParametersCount
+          ? ApiCallbackGenericExitFrameConstants::kAdditionalParametersCount
           : 0;
 
   FrameScope frame_scope(masm, StackFrame::MANUAL);
   if (mode == CallApiCallbackMode::kGeneric) {
-    ASM_CODE_COMMENT_STRING(masm, "Push API_CALLBACK_EXIT frame arguments");
+    ASM_CODE_COMMENT_STRING(masm,
+                            "Push API_CALLBACK_GENERIC_EXIT frame arguments");
     __ Claim(exit_frame_params_count, kSystemPointerSize);
 
     // Context parameter and padding.
-    static_assert(ApiCallbackExitFrameConstants::kOptionalPaddingSize ==
+    static_assert(ApiCallbackGenericExitFrameConstants::kOptionalPaddingSize ==
                   kSystemPointerSize);
-    static_assert(ApiCallbackExitFrameConstants::kOptionalPaddingOffset ==
-                  5 * kSystemPointerSize);
-    static_assert(ApiCallbackExitFrameConstants::kContextOffset ==
+    static_assert(
+        ApiCallbackGenericExitFrameConstants::kOptionalPaddingOffset ==
+        5 * kSystemPointerSize);
+    static_assert(ApiCallbackGenericExitFrameConstants::kContextOffset ==
                   4 * kSystemPointerSize);
     __ Stp(kContextRegister, xzr, MemOperand(sp, 2 * kSystemPointerSize));
 
     // Argc parameter as a Smi.
-    static_assert(ApiCallbackExitFrameConstants::kArgcOffset ==
+    static_assert(ApiCallbackGenericExitFrameConstants::kArgcOffset ==
                   3 * kSystemPointerSize);
     __ SmiTag(scratch, argc);
     __ Str(scratch, MemOperand(sp, 1 * kSystemPointerSize));
 
     // Target parameter.
-    static_assert(ApiCallbackExitFrameConstants::kTargetOffset ==
+    static_assert(ApiCallbackGenericExitFrameConstants::kTargetOffset ==
                   2 * kSystemPointerSize);
     __ Str(callback, MemOperand(sp, 0 * kSystemPointerSize));
 
@@ -4950,7 +4952,8 @@ void Builtins::Generate_CallApiCallbackImpl(MacroAssembler* masm,
                         FunctionTemplateInfo::kMaybeRedirectedCallbackOffset),
         kFunctionTemplateInfoCallbackTag);
 
-    __ EnterExitFrame(scratch, kApiStackSpace, StackFrame::API_CALLBACK_EXIT);
+    __ EnterExitFrame(scratch, kApiStackSpace,
+                      StackFrame::API_CALLBACK_GENERIC_EXIT);
   } else {
     __ EnterExitFrame(scratch, kApiStackSpace, StackFrame::EXIT);
   }

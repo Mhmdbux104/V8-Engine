@@ -412,7 +412,7 @@ class BuiltinExitFrameConstants : public ExitFrameConstants {
 // Behaves like an exit frame but with target and arguments count args followed
 // by v8::FunctionCallbackInfo's implicit arguments, followed by JS arguments
 // passed to the JS function (receiver and etc.).
-class ApiCallbackExitFrameConstants : public ExitFrameConstants {
+class ApiCallbackGenericExitFrameConstants : public ExitFrameConstants {
  public:
   // The following two constants must be in sync with v8::FunctionCallbackInfo's
   // layout.

@@ -4492,29 +4492,31 @@ void Builtins::Generate_CallApiCallbackImpl(MacroAssembler* masm,
   static_assert((kApiStackSpace - 1) * kSystemPointerSize == FCA::kSize);
   const int exit_frame_params_count =
       mode == CallApiCallbackMode::kGeneric
-          ? ApiCallbackExitFrameConstants::kAdditionalParametersCount
+          ? ApiCallbackGenericExitFrameConstants::kAdditionalParametersCount
           : 0;
 
   if (mode == CallApiCallbackMode::kGeneric) {
-    ASM_CODE_COMMENT_STRING(masm, "Push API_CALLBACK_EXIT frame arguments");
+    ASM_CODE_COMMENT_STRING(masm,
+                            "Push API_CALLBACK_GENERIC_EXIT frame arguments");
 
     // No padding is required.
-    static_assert(ApiCallbackExitFrameConstants::kOptionalPaddingSize == 0);
+    static_assert(ApiCallbackGenericExitFrameConstants::kOptionalPaddingSize ==
+                  0);
 
     // Context parameter.
-    static_assert(ApiCallbackExitFrameConstants::kContextOffset ==
+    static_assert(ApiCallbackGenericExitFrameConstants::kContextOffset ==
                   4 * kSystemPointerSize);
     __ Push(kContextRegister);
 
     // Argc parameter as a Smi.
-    static_assert(ApiCallbackExitFrameConstants::kArgcOffset ==
+    static_assert(ApiCallbackGenericExitFrameConstants::kArgcOffset ==
                   3 * kSystemPointerSize);
     __ Move(kScratchRegister, argc);
     __ SmiTag(kScratchRegister);
     __ Push(kScratchRegister);  // argc as a Smi
 
     // Target parameter.
-    static_assert(ApiCallbackExitFrameConstants::kTargetOffset ==
+    static_assert(ApiCallbackGenericExitFrameConstants::kTargetOffset ==
                   2 * kSystemPointerSize);
     __ Push(callback);
 
@@ -4526,7 +4528,7 @@ void Builtins::Generate_CallApiCallbackImpl(MacroAssembler* masm,
                      FunctionTemplateInfo::kMaybeRedirectedCallbackOffset),
         kFunctionTemplateInfoCallbackTag, kScratchRegister);
 
-    __ EnterExitFrame(kApiStackSpace, StackFrame::API_CALLBACK_EXIT,
+    __ EnterExitFrame(kApiStackSpace, StackFrame::API_CALLBACK_GENERIC_EXIT,
                       api_function_address);
   } else {
     __ PushReturnAddressFrom(scratch);

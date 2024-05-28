@@ -135,7 +135,7 @@ class StackHandler {
   V(FAST_CONSTRUCT, FastConstructFrame)                                   \
   V(BUILTIN, BuiltinFrame)                                                \
   V(BUILTIN_EXIT, BuiltinExitFrame)                                       \
-  V(API_CALLBACK_EXIT, ApiCallbackExitFrame)                              \
+  V(API_CALLBACK_GENERIC_EXIT, ApiCallbackGenericExitFrame)               \
   V(NATIVE, NativeFrame)                                                  \
   V(IRREGEXP, IrregexpFrame)
 
@@ -266,7 +266,9 @@ class StackFrame {
   bool is_construct() const { return type() == CONSTRUCT; }
   bool is_fast_construct() const { return type() == FAST_CONSTRUCT; }
   bool is_builtin_exit() const { return type() == BUILTIN_EXIT; }
-  bool is_api_callback_exit() const { return type() == API_CALLBACK_EXIT; }
+  bool is_api_callback_exit() const {
+    return type() == API_CALLBACK_GENERIC_EXIT;
+  }
   bool is_irregexp() const { return type() == IRREGEXP; }
 
   static bool IsJavaScript(Type t) {
@@ -890,11 +892,11 @@ class BuiltinExitFrame : public ExitFrame {
 // whenever an Api functions (such as v8::Function or v8::FunctionTemplate) are
 // called. Their main purpose is to allow these functions to appear in stack
 // traces.
-class ApiCallbackExitFrame : public ExitFrame {
+class ApiCallbackGenericExitFrame : public ExitFrame {
  public:
-  Type type() const override { return API_CALLBACK_EXIT; }
+  Type type() const override { return API_CALLBACK_GENERIC_EXIT; }
 
-  // ApiCallbackExitFrame might contain either FunctionTemplateInfo or
+  // ApiCallbackGenericExitFrame might contain either FunctionTemplateInfo or
   // JSFunction in the function slot.
   Tagged<HeapObject> target() const;
 
@@ -916,13 +918,13 @@ class ApiCallbackExitFrame : public ExitFrame {
   // Summarize Frame
   void Summarize(std::vector<FrameSummary>* frames) const override;
 
-  static ApiCallbackExitFrame* cast(StackFrame* frame) {
+  static ApiCallbackGenericExitFrame* cast(StackFrame* frame) {
     DCHECK(frame->is_api_callback_exit());
-    return static_cast<ApiCallbackExitFrame*>(frame);
+    return static_cast<ApiCallbackGenericExitFrame*>(frame);
   }
 
  protected:
-  inline explicit ApiCallbackExitFrame(StackFrameIteratorBase* iterator);
+  inline explicit ApiCallbackGenericExitFrame(StackFrameIteratorBase* iterator);
 
  private:
   inline void set_target(Tagged<HeapObject> function) const;

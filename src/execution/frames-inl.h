@@ -167,30 +167,34 @@ inline Tagged<Object> BuiltinExitFrame::new_target_slot_object() const {
       fp() + BuiltinExitFrameConstants::kNewTargetOffset));
 }
 
-inline ApiCallbackExitFrame::ApiCallbackExitFrame(
+inline ApiCallbackGenericExitFrame::ApiCallbackGenericExitFrame(
     StackFrameIteratorBase* iterator)
     : ExitFrame(iterator) {}
 
-inline FullObjectSlot ApiCallbackExitFrame::receiver_slot() const {
+inline FullObjectSlot ApiCallbackGenericExitFrame::receiver_slot() const {
   // The receiver is the first argument on the frame.
+  return FullObjectSlot(
+      fp() + ApiCallbackGenericExitFrameConstants::kFirstArgumentOffset);
+}
+
+inline FullObjectSlot ApiCallbackGenericExitFrame::argc_slot() const {
   return FullObjectSlot(fp() +
-                        ApiCallbackExitFrameConstants::kFirstArgumentOffset);
+                        ApiCallbackGenericExitFrameConstants::kArgcOffset);
 }
 
-inline FullObjectSlot ApiCallbackExitFrame::argc_slot() const {
-  return FullObjectSlot(fp() + ApiCallbackExitFrameConstants::kArgcOffset);
+inline FullObjectSlot ApiCallbackGenericExitFrame::context_slot() const {
+  return FullObjectSlot(fp() +
+                        ApiCallbackGenericExitFrameConstants::kContextOffset);
 }
 
-inline FullObjectSlot ApiCallbackExitFrame::context_slot() const {
-  return FullObjectSlot(fp() + ApiCallbackExitFrameConstants::kContextOffset);
+inline FullObjectSlot ApiCallbackGenericExitFrame::target_slot() const {
+  return FullObjectSlot(fp() +
+                        ApiCallbackGenericExitFrameConstants::kTargetOffset);
 }
 
-inline FullObjectSlot ApiCallbackExitFrame::target_slot() const {
-  return FullObjectSlot(fp() + ApiCallbackExitFrameConstants::kTargetOffset);
-}
-
-inline FullObjectSlot ApiCallbackExitFrame::new_target_slot() const {
-  return FullObjectSlot(fp() + ApiCallbackExitFrameConstants::kNewTargetOffset);
+inline FullObjectSlot ApiCallbackGenericExitFrame::new_target_slot() const {
+  return FullObjectSlot(fp() +
+                        ApiCallbackGenericExitFrameConstants::kNewTargetOffset);
 }
 
 inline CommonFrame::CommonFrame(StackFrameIteratorBase* iterator)
@@ -369,7 +373,7 @@ inline bool StackFrameIteratorForProfiler::IsValidFrameType(
     StackFrame::Type type) {
   return StackFrame::IsJavaScript(type) || type == StackFrame::EXIT ||
          type == StackFrame::BUILTIN_EXIT ||
-         type == StackFrame::API_CALLBACK_EXIT ||
+         type == StackFrame::API_CALLBACK_GENERIC_EXIT ||
 #if V8_ENABLE_WEBASSEMBLY
          type == StackFrame::WASM || type == StackFrame::WASM_TO_JS ||
          type == StackFrame::JS_TO_WASM ||

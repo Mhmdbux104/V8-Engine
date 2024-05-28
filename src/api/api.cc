@@ -11763,12 +11763,13 @@ inline void InvokeFunctionCallback(
   switch (mode) {
     case CallApiCallbackMode::kGeneric: {
       if (V8_UNLIKELY(i_isolate->should_check_side_effects())) {
-        // Load FunctionTemplateInfo from API_CALLBACK_EXIT frame.
+        // Load FunctionTemplateInfo from API_CALLBACK_GENERIC_EXIT frame.
         // If this ever becomes a performance bottleneck, one can pass function
         // template info here explicitly.
         StackFrameIterator it(i_isolate);
         CHECK(it.frame()->is_api_callback_exit());
-        ApiCallbackExitFrame* frame = ApiCallbackExitFrame::cast(it.frame());
+        ApiCallbackGenericExitFrame* frame =
+            ApiCallbackGenericExitFrame::cast(it.frame());
         Tagged<FunctionTemplateInfo> fti =
             FunctionTemplateInfo::cast(frame->target());
         if (!i_isolate->debug()->PerformSideEffectCheckForCallback(
