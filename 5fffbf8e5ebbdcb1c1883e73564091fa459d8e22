@@ -16,6 +16,23 @@
       "message": "PTAL, see difference to PS1 and changed commit message for the manual changes.\nHopefully, this fixes the msan build. I\u0027ll search for the culprit in the instrumented_libraries diff.",
       "revId": "5fffbf8e5ebbdcb1c1883e73564091fa459d8e22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd8c9f01_dca3b087",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-28T10:12:12Z",
+      "side": 1,
+      "message": "LGTM (the manual change just does not update instrumented_libs)",
+      "revId": "5fffbf8e5ebbdcb1c1883e73564091fa459d8e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
