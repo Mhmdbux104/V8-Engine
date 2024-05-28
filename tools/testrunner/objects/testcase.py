@@ -203,7 +203,7 @@ class TestCase(object):
       return flag.replace("_", "-").replace("--no-", "--no")
 
     def normalize_flags(flags):
-      return [normalize_flag(flag) for flag in filter_flags(flags)]
+      return [normalize_flag(flag) for flag in flags]
 
     # Note this can get it wrong if the flag name starts with the characters
     # "--no" where "no" is part of the flag name, e.g. "--nobodys-perfect".
@@ -216,16 +216,22 @@ class TestCase(object):
     def negate_flags(normalized_flags):
       return [negate_flag(flag) for flag in normalized_flags]
 
-    def has_flag(conflicting_flag, flags):
+    def has_flag(conflicting_flag, flags, normalized_flags):
       conflicting_flag = normalize_flag(conflicting_flag)
       if conflicting_flag in flags:
         return True
       if conflicting_flag.endswith("*"):
-        return any(flag.startswith(conflicting_flag[:-1]) for flag in flags)
+        conflicting_flag = conflicting_flag[:-1]
+        return any(flag.startswith(conflicting_flag) for flag in flags)
       return False
 
-    def check_flags(incompatible_flags, actual_flags, rule):
+    def check_flags(incompatible_flags,
+                    actual_flags,
+                    rule,
+                    skipped_flags=None):
       for incompatible_flag in incompatible_flags:
+        if skipped_flags and incompatible_flag in skipped_flags:
+          continue
         if has_flag(incompatible_flag, actual_flags):
           self._statusfile_outcomes = outproc.OUTCOMES_FAIL
           self._expected_outcomes = outproc.OUTCOMES_FAIL
@@ -237,24 +243,28 @@ class TestCase(object):
     if not self._checked_flag_contradictions:
       self._checked_flag_contradictions = True
 
-      file_specific_flags = (self._get_source_flags() + self._get_suite_flags()
-                             + self._get_statusfile_flags())
+      file_specific_flags = filter_flags(self._get_source_flags() +
+                                         self._get_suite_flags() +
+                                         self._get_statusfile_flags())
       file_specific_flags = normalize_flags(file_specific_flags)
-      extra_flags = normalize_flags(self._get_extra_flags())
+      extra_flags = filter_flags(self._get_extra_flags())
+      extra_flags = normalize_flags(extra_flags)
 
       # Contradiction: flags contains both a flag --foo and its negation
       # --no-foo.
       if self.variant in ALL_VARIANT_FLAGS:
         for flags in ALL_VARIANT_FLAGS[self.variant]:
-          all_flags = (file_specific_flags + extra_flags
-                       + normalize_flags(flags))
+          all_flags = (
+              file_specific_flags + extra_flags +
+              normalize_flags(flags))
           check_flags(negate_flags(all_flags), all_flags, "Flag negations")
 
       # Contradiction: flags specified through the "Flags:" annotation are
       # incompatible with the variant.
       if self.variant in INCOMPATIBLE_FLAGS_PER_VARIANT:
-        check_flags(INCOMPATIBLE_FLAGS_PER_VARIANT[self.variant], file_specific_flags,
-                    "INCOMPATIBLE_FLAGS_PER_VARIANT[\""+self.variant+"\"]")
+        check_flags(INCOMPATIBLE_FLAGS_PER_VARIANT[self.variant],
+                    file_specific_flags,
+                    "INCOMPATIBLE_FLAGS_PER_VARIANT[\"" + self.variant + "\"]")
 
       # Contradiction: flags specified through the "Flags:" annotation are
       # incompatible with the build.
@@ -276,7 +286,8 @@ class TestCase(object):
         if has_flag(extra_flag, extra_flags):
           check_flags(
               incompatible_flags, file_specific_flags,
-              "INCOMPATIBLE_FLAGS_PER_EXTRA_FLAG[\"" + extra_flag + "\"]")
+              "INCOMPATIBLE_FLAGS_PER_EXTRA_FLAG[\"" + extra_flag + "\"]",
+              [extra_flag])
     return self._expected_outcomes
 
   @property
