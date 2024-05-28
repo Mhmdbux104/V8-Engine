@@ -73,7 +73,7 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
   static std::unique_ptr<BackingStore> WrapAllocation(
       void* allocation_base, size_t allocation_length,
       v8::BackingStore::DeleterCallback deleter, void* deleter_data,
-      SharedFlag shared);
+      SharedFlag shared, v8::BackingStore::AllocationKind allocation_kind);
 
   // Create an empty backing store.
   static std::unique_ptr<BackingStore> EmptyBackingStore(SharedFlag shared);
@@ -90,6 +90,7 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
   bool is_resizable_by_js() const { return is_resizable_by_js_; }
   bool is_wasm_memory() const { return is_wasm_memory_; }
   bool has_guard_regions() const { return has_guard_regions_; }
+  bool is_external() const { return is_external_; }
 
   bool IsEmpty() const {
     DCHECK_GE(byte_capacity_, byte_length_);
@@ -167,7 +168,8 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
   BackingStore(void* buffer_start, size_t byte_length, size_t max_byte_length,
                size_t byte_capacity, SharedFlag shared, ResizableFlag resizable,
                bool is_wasm_memory, bool is_wasm_memory64,
-               bool has_guard_regions, bool custom_deleter, bool empty_deleter);
+               bool has_guard_regions, bool custom_deleter, bool empty_deleter,
+               bool is_external);
   BackingStore(const BackingStore&) = delete;
   BackingStore& operator=(const BackingStore&) = delete;
   void SetAllocatorFromIsolate(Isolate* isolate);
@@ -224,6 +226,7 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
   bool globally_registered_ : 1;
   const bool custom_deleter_ : 1;
   const bool empty_deleter_ : 1;
+  const bool is_external_ : 1;
 };
 
 // A global, per-process mapping from buffer addresses to backing stores

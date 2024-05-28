@@ -3642,11 +3642,55 @@ JSNativeContextSpecialization::
           receiver, effect, control);
     }
 
-    // Load the external pointer for the {receiver}.
-    external_pointer = effect =
-        graph()->NewNode(simplified()->LoadField(
-                             AccessBuilder::ForJSTypedArrayExternalPointer()),
-                         receiver, effect, control);
+    // Load the buffer for the {receiver}.
+    Node* buffer =
+        typed_array.has_value()
+            ? jsgraph()->ConstantNoHole(typed_array->buffer(broker()), broker())
+            : (effect = graph()->NewNode(
+                   simplified()->LoadField(
+                       AccessBuilder::ForJSArrayBufferViewBuffer()),
+                   receiver, effect, control));
+
+    Node* buffer_bit_field = effect = graph()->NewNode(
+        simplified()->LoadField(AccessBuilder::ForJSArrayBufferBitField()),
+        buffer, effect, control);
+    Node* check = graph()->NewNode(
+        simplified()->NumberEqual(),
+        graph()->NewNode(simplified()->NumberBitwiseAnd(), buffer_bit_field,
+                         jsgraph()->ConstantNoHole(
+                             JSArrayBuffer::IsBackingStoreExternalBit::kMask)),
+        jsgraph()->ZeroConstant());
+    Node* branch =
+        graph()->NewNode(common()->Branch(BranchHint::kNone), check, control);
+
+    Node* external_ptr_true;
+    Node* bs_check_etrue = effect;
+    Node* bs_check_if_true = graph()->NewNode(common()->IfTrue(), branch);
+    {
+      // Load the external pointer from the {iterated_object}.
+      external_ptr_true = bs_check_etrue =
+          graph()->NewNode(simplified()->LoadField(
+                               AccessBuilder::ForJSTypedArrayOffHeapPointer()),
+                           receiver, bs_check_etrue, bs_check_if_true);
+    }
+
+    Node* external_ptr_false;
+    Node* bs_check_efalse = effect;
+    Node* bs_check_if_false = graph()->NewNode(common()->IfFalse(), branch);
+    {
+      external_ptr_false = bs_check_efalse =
+          graph()->NewNode(simplified()->LoadField(
+                               AccessBuilder::ForJSTypedArrayExternalPointer()),
+                           receiver, bs_check_efalse, bs_check_if_false);
+    }
+
+    control = graph()->NewNode(common()->Merge(2), bs_check_if_true,
+                               bs_check_if_false);
+    effect = graph()->NewNode(common()->EffectPhi(2), bs_check_etrue,
+                              bs_check_efalse, control);
+    external_pointer =
+        graph()->NewNode(common()->Phi(MachineRepresentation::kWord64, 2),
+                         external_ptr_true, external_ptr_false, control);
   }
 
   // See if we can skip the detaching check.

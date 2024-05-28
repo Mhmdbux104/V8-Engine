@@ -467,12 +467,12 @@ void Deserializer<Isolate>::PostProcessNewJSReceiver(Tagged<Map> map,
     // available here for is_on_heap(). See also: CanBeDeferred.
     // Fixup typed array pointers.
     if (typed_array->is_on_heap()) {
-      typed_array->AddExternalPointerCompensationForDeserialization(
+      typed_array->AddOffHeapPointerCompensationForDeserialization(
           main_thread_isolate());
     } else {
       // Serializer writes backing store ref as a DataPtr() value.
       uint32_t store_index =
-          typed_array->GetExternalBackingStoreRefForDeserialization();
+          typed_array->GetOffHeapBackingStoreRefForDeserialization();
       auto backing_store = backing_stores_[store_index];
       void* start = backing_store ? backing_store->buffer_start() : nullptr;
       if (!start) start = EmptyBackingStoreBuffer();

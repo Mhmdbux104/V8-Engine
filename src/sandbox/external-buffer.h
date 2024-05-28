@@ -22,7 +22,9 @@ class ExternalBufferMember {
 
   inline std::pair<Address, size_t> load(const IsolateForSandbox isolate) const;
 
-  Address storage_address() { return reinterpret_cast<Address>(storage_); }
+  Address storage_address() const {
+    return reinterpret_cast<Address>(storage_);
+  }
 
  private:
   alignas(alignof(Tagged_t)) char storage_[sizeof(ExternalBuffer_t)];

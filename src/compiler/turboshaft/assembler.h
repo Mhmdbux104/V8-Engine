@@ -2501,7 +2501,8 @@ class TurboshaftAssemblerOpInterface
     V<Rep> value = Load(object, kind, rep, access.offset);
 #ifdef V8_ENABLE_SANDBOX
     if (is_sandboxed_external) {
-      value = DecodeExternalPointer(value, access.external_pointer_tag);
+      value = DecodeExternalPointer(value, access.external_pointer_tag,
+                                    access.external_buffer_tag);
     }
     if (access.is_bounded_size_access) {
       DCHECK(!is_sandboxed_external);
@@ -2662,8 +2663,9 @@ class TurboshaftAssemblerOpInterface
     return uninitialized.ReleaseObject();
   }
 
-  OpIndex DecodeExternalPointer(OpIndex handle, ExternalPointerTag tag) {
-    return ReduceIfReachableDecodeExternalPointer(handle, tag);
+  OpIndex DecodeExternalPointer(OpIndex handle, ExternalPointerTag tag,
+                                ExternalBufferTag buffer_tag) {
+    return ReduceIfReachableDecodeExternalPointer(handle, tag, buffer_tag);
   }
 
   void StackCheck(StackCheckOp::Kind kind) {

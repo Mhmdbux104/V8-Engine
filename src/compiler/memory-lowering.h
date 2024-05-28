@@ -114,6 +114,8 @@ class MemoryLowering final : public Reducer {
   Node* ComputeIndex(ElementAccess const& access, Node* node);
   void EnsureAllocateOperator();
   Node* GetWasmInstanceNode();
+  Node* GetSharedExternalTable(bool is_pointer_table);
+  Node* GetExternalTable(bool is_pointer_table);
 
   // Align the value to kObjectAlignment8GbHeap if V8_COMPRESS_POINTERS_8GB is
   // defined.
