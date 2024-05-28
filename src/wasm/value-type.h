@@ -458,6 +458,12 @@ constexpr int value_kind_size_log2(ValueKind kind) {
 #undef VALUE_KIND_SIZE_LOG2
   };
 
+  // Here and below: the ValueKind may be read from inside the sandbox and so
+  // should be considered untrusted. As it is used to index into out-of-sandbox
+  // arrays here, we need a bounds check. Note that these array accesses are
+  // all reads, and so technically these wouldn't be sandbox violations, but we
+  // still want to avoid them to keep the fuzzers happy.
+  SBXCHECK_LT(kind, arraysize(kValueKindSizeLog2));
   int size_log_2 = kValueKindSizeLog2[kind];
   DCHECK_LE(0, size_log_2);
   return size_log_2;
@@ -471,6 +477,7 @@ constexpr int value_kind_size(ValueKind kind) {
 #undef ELEM_SIZE_LOG2
   };
 
+  SBXCHECK_LT(kind, arraysize(kElementSize));
   int size = kElementSize[kind];
   DCHECK_LT(0, size);
   return size;
@@ -491,6 +498,7 @@ constexpr char short_name(ValueKind kind) {
 #undef SHORT_NAME
   };
 
+  SBXCHECK_LT(kind, arraysize(kShortName));
   return kShortName[kind];
 }
 
@@ -502,6 +510,7 @@ constexpr const char* name(ValueKind kind) {
 #undef TYPE_NAME
   };
 
+  SBXCHECK_LT(kind, arraysize(kKindName));
   return kKindName[kind];
 }
 
@@ -515,6 +524,7 @@ constexpr MachineType machine_type(ValueKind kind) {
 #undef MACH_TYPE
   };
 
+  SBXCHECK_LT(kind, arraysize(kMachineType));
   return kMachineType[kind];
 }
 
