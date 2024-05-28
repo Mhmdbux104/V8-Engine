@@ -96,18 +96,23 @@ struct CppHeapPointerTableEntry {
       Address content = encoded_word_;
       if (V8_LIKELY(tag_range.CheckTagOf(content))) {
         content >>= kCppHeapPointerPayloadShift;
-      }
-#ifdef V8_TARGET_ARCH_ARM64
-      // On Arm64, we potentially have top byte ignore, and so we cannot rely on
-      // a pointer access crashing if some of the top 16 bits are set (only if
-      // the second most significant byte is non-zero). In addition, there
-      // shouldn't be a different on Arm64 between returning nullptr or the
-      // original entry, since it will simply compile to a `csel x0, x8, xzr,
-      // lo` instead of a `csel x0, x10, x8, lo` instruction.
-      else {
+      } else {
+        // If the type check failed, we simply return nullptr here. That way:
+        //  1. The null handle always results in nullptr being returned here,
+        //     which is a desired property. Otherwise, we may need an explicit
+        //     check for the null handle in the caller, and therefore an
+        //     additional branch.
+        //  2. The returned pointer is guaranteed to crash even on platforms
+        //     with top byte ignore (TBI), such as Arm64. The alternative would
+        //     be to simply return the original entry with the left-shifted
+        //     payload. However, due to TBI, an access to that may not always
+        //     result in a crash (specifically, if the second most significant
+        //     byte happens to be zero). In addition, there shouldn't be a
+        //     difference on Arm64 between returning nullptr or the original
+        //     entry, since it will simply compile to a `csel x0, x8, xzr, lo`
+        //     instead of a `csel x0, x10, x8, lo` instruction.
         content = 0;
       }
-#endif
       return content;
     }
 
