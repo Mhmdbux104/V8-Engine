@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9439b95d_e0710c19",
+        "filename": "src/profiler/allocation-tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-28T14:47:28Z",
+      "side": 1,
+      "message": "Yes, here is an example on hw to use it: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/test-api.cc;drc\u003dc0265133106c7647e90f9aaa4377d28190b1a6a9;bpv\u003d1;bpt\u003d1;l\u003d4343\n\nIt\u0027s essentially the API version of the internal calls you were using with the benfit that we are not hiding behind \"Handle\".",
+      "parentUuid": "9dffbad1_f01316d8",
+      "range": {
+        "startLine": 155,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "6d9c3941b78e932faa789a11149a23f039c69609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0ce88d3_e7968b85",
         "filename": "src/profiler/allocation-tracker.h",
         "patchSetId": 2
@@ -137,6 +161,30 @@
       "side": 1,
       "message": "I am assuming ScriptId is unique, as calculated in Heap::NextScriptId, and that an allocation tracker only tracks one heap. Is that assumption right?",
       "parentUuid": "e0ce88d3_e7968b85",
+      "range": {
+        "startLine": 161,
+        "startChar": 17,
+        "endLine": 161,
+        "endChar": 34
+      },
+      "revId": "6d9c3941b78e932faa789a11149a23f039c69609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c5811d_766764ae",
+        "filename": "src/profiler/allocation-tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-28T14:47:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1fc498d3_2dbe3a6e",
       "range": {
         "startLine": 161,
         "startChar": 17,
