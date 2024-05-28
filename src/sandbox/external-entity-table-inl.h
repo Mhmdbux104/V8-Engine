@@ -339,11 +339,16 @@ ExternalEntityTable<Entry, size>::Extend(Space* space, Segment segment) {
 #endif  // DEBUG
     first = kInternalNullEntryIndex + 1;
   }
-  for (uint32_t i = first; i < last; i++) {
-    uint32_t next_free_entry = i + 1;
-    at(i).MakeFreelistEntry(next_free_entry);
+
+  {
+    typename Entry::WriteScope write_scope = Entry::UnlockForFreelistWrite();
+
+    for (uint32_t i = first; i < last; i++) {
+      uint32_t next_free_entry = i + 1;
+      at(i).MakeFreelistEntry(next_free_entry);
+    }
+    at(last).MakeFreelistEntry(0);
   }
-  at(last).MakeFreelistEntry(0);
 
   // This must be a release store to prevent reordering of the preceeding
   // stores to the freelist from being reordered past this store. See
@@ -374,31 +379,36 @@ uint32_t ExternalEntityTable<Entry, size>::GenericSweep(Space* space) {
   uint32_t current_freelist_head = 0;
   uint32_t current_freelist_length = 0;
   std::vector<Segment> segments_to_deallocate;
-  for (auto segment : base::Reversed(space->segments_)) {
-    // Remember the state of the freelist before this segment in case this
-    // segment turns out to be completely empty and we deallocate it.
-    uint32_t previous_freelist_head = current_freelist_head;
-    uint32_t previous_freelist_length = current_freelist_length;
+  {
+    typename Entry::WriteScope write_scope = Entry::UnlockForFreelistWrite();
 
-    // Process every entry in this segment, again going top to bottom.
-    for (uint32_t i = segment.last_entry(); i >= segment.first_entry(); i--) {
-      if (!at(i).IsMarked()) {
-        at(i).MakeFreelistEntry(current_freelist_head);
-        current_freelist_head = i;
-        current_freelist_length++;
-      } else {
-        at(i).Unmark();
+    for (auto segment : base::Reversed(space->segments_)) {
+      // Remember the state of the freelist before this segment in case this
+      // segment turns out to be completely empty and we deallocate it.
+      uint32_t previous_freelist_head = current_freelist_head;
+      uint32_t previous_freelist_length = current_freelist_length;
+
+      // Process every entry in this segment, again going top to bottom.
+      for (uint32_t i = segment.last_entry(); i >= segment.first_entry(); i--) {
+        if (!at(i).IsMarked()) {
+          at(i).MakeFreelistEntry(current_freelist_head);
+          current_freelist_head = i;
+          current_freelist_length++;
+        } else {
+          at(i).Unmark();
+        }
       }
-    }
 
-    // If a segment is completely empty, free it.
-    uint32_t free_entries = current_freelist_length - previous_freelist_length;
-    bool segment_is_empty = free_entries == kEntriesPerSegment;
-    if (segment_is_empty) {
-      segments_to_deallocate.push_back(segment);
-      // Restore the state of the freelist before this segment.
-      current_freelist_head = previous_freelist_head;
-      current_freelist_length = previous_freelist_length;
+      // If a segment is completely empty, free it.
+      uint32_t free_entries =
+          current_freelist_length - previous_freelist_length;
+      bool segment_is_empty = free_entries == kEntriesPerSegment;
+      if (segment_is_empty) {
+        segments_to_deallocate.push_back(segment);
+        // Restore the state of the freelist before this segment.
+        current_freelist_head = previous_freelist_head;
+        current_freelist_length = previous_freelist_length;
+      }
     }
   }
 

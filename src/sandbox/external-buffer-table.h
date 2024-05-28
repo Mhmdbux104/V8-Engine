@@ -6,6 +6,7 @@
 #define V8_SANDBOX_EXTERNAL_BUFFER_TABLE_H_
 
 #include "include/v8config.h"
+#include "src/common/code-memory-access.h"
 #include "src/common/globals.h"
 #include "src/sandbox/compactible-external-entity-table.h"
 #include "src/sandbox/external-buffer-tag.h"
@@ -52,6 +53,8 @@ struct ExternalBufferTableEntry {
 
   // Make this entry a freelist entry, containing the index of the next entry
   // on the freelist.
+  // Note that if you call this function on a CodePointerTableEntry, you first
+  // need to allow write access with UnlockForFreelistWrite().
   inline void MakeFreelistEntry(uint32_t next_entry_index);
 
   // Get the index of the next entry on the freelist. This method may be
@@ -73,6 +76,11 @@ struct ExternalBufferTableEntry {
 
   // Mark this entry as alive during table garbage collection.
   inline void Mark();
+
+  // We write-protect the code pointer table on some platforms. These are here
+  // for compatibility.
+  typedef NopRwxMemoryWriteScope WriteScope;
+  static WriteScope UnlockForFreelistWrite() { return WriteScope(); }
 
  private:
   friend class ExternalBufferTable;

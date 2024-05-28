@@ -5,6 +5,7 @@
 #ifndef V8_SANDBOX_CODE_POINTER_TABLE_INL_H_
 #define V8_SANDBOX_CODE_POINTER_TABLE_INL_H_
 
+#include "src/common/code-memory-access-inl.h"
 #include "src/sandbox/code-pointer-table.h"
 #include "src/sandbox/external-entity-table-inl.h"
 
@@ -12,6 +13,15 @@
 
 namespace v8 {
 namespace internal {
+
+CodePointerTableEntry::WriteScope
+CodePointerTableEntry::UnlockForFreelistWrite() {
+  return UnlockForWrite();
+}
+
+CodePointerTableEntry::WriteScope CodePointerTableEntry::UnlockForWrite() {
+  return WriteScope("Unlock CodePointerTable");
+}
 
 void CodePointerTableEntry::MakeCodePointerEntry(Address code,
                                                  Address entrypoint,
@@ -22,6 +32,7 @@ void CodePointerTableEntry::MakeCodePointerEntry(Address code,
   DCHECK_NE(tag, kFreeCodePointerTableEntryTag);
 
   if (mark_as_alive) code |= kMarkingBit;
+  WriteScope write_scope = UnlockForWrite();
   entrypoint_.store(entrypoint ^ tag, std::memory_order_relaxed);
   code_.store(code, std::memory_order_relaxed);
 }
@@ -37,6 +48,7 @@ void CodePointerTableEntry::SetEntrypoint(Address value,
   DCHECK_EQ(value >> kCodeEntrypointTagShift, 0);
   DCHECK_NE(tag, kFreeCodePointerTableEntryTag);
 
+  WriteScope write_scope = UnlockForWrite();
   entrypoint_.store(value ^ tag, std::memory_order_relaxed);
 }
 
@@ -53,6 +65,7 @@ void CodePointerTableEntry::SetCodeObject(Address new_value) {
   // is always automatically the case, but if this ever fails, we might need to
   // manually copy the marking bit.
   DCHECK_EQ(code_ & kMarkingBit, new_value & kMarkingBit);
+  WriteScope write_scope = UnlockForWrite();
   code_.store(new_value, std::memory_order_relaxed);
 }
 
@@ -74,6 +87,8 @@ uint32_t CodePointerTableEntry::GetNextFreelistEntryIndex() const {
 void CodePointerTableEntry::Mark() {
   Address old_value = code_.load(std::memory_order_relaxed);
   Address new_value = old_value | kMarkingBit;
+
+  WriteScope write_scope = UnlockForWrite();
 
   // We don't need to perform the CAS in a loop since it can only fail if a new
   // value has been written into the entry. This, however, will also have set
