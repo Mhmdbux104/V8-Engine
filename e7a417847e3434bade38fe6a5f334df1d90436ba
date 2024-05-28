@@ -33,6 +33,24 @@
       "message": "I don\u0027t think we should do this like that. I think we should track the object modification and elide loads/stores based on them. This object tracking will be more robust than current KNA. https://docs.google.com/document/d/1W6m8pxwGE8hrkTIWt9p7o6UhK2chSh1y-rlssyxVKNI/edit#heading\u003dh.l63g9i5dehv2",
       "revId": "e7a417847e3434bade38fe6a5f334df1d90436ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a02025d9_8c26daa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-28T14:48:00Z",
+      "side": 1,
+      "message": "Yeah, I was kinda expecting that there will be some overlap. Happy to wait for a proper solution. So, let\u0027s pause this for now. I can always ping you again should I get convinced that there is justification for a short-term hack.",
+      "parentUuid": "5b2bace5_fd0c6621",
+      "revId": "e7a417847e3434bade38fe6a5f334df1d90436ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
