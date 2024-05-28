@@ -34,6 +34,24 @@
       "parentUuid": "2702a7e4_277beefe",
       "revId": "1ecc8c685ee656487b00a4abb45e8a67b2473baf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31f3926_2d3b3b71",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/new-array.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-05-28T12:00:42Z",
+      "side": 1,
+      "message": "Thanks Darius,\n\nI\u0027ve emailed you the log for `new-array.js`, seems like it deoptimizes with this log:\n```\nbailout (kind: deopt-eager, reason: out of bounds): begin. deoptimizing ...\n```\n\nFor `dataview.js` it doesn\u0027t happen with `--trace-turbo-graph` added. It seems to also disappear with `--no-sparkplug` added, it\u0027s very sensitive to timing probably related to concurrent compilation. It also goes away if I delete a single other test from that file so separating the test fixes it. It\u0027s probably a separate issue from the above test.",
+      "parentUuid": "793b3ef9_a0c6c846",
+      "revId": "1ecc8c685ee656487b00a4abb45e8a67b2473baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
