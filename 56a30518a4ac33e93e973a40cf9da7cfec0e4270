@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e7db97_836035c5",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4261,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-28T09:33:09Z",
+      "side": 1,
+      "message": "Nice idea!",
+      "parentUuid": "843fd58c_a1c68a91",
+      "revId": "56a30518a4ac33e93e973a40cf9da7cfec0e4270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "047be251_0bc72c72",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-05-28T09:18:00Z",
       "side": 1,
       "message": "If `IsFastElementsKind` we can assume it\u0027s NodeType::kSmi, otherwise it can be NodeType::kNumber.",
+      "revId": "56a30518a4ac33e93e973a40cf9da7cfec0e4270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5900a74_ff6d6efb",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6926,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-28T09:33:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "047be251_0bc72c72",
       "revId": "56a30518a4ac33e93e973a40cf9da7cfec0e4270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
