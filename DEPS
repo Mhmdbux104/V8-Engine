@@ -126,7 +126,7 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '5ecb9a97ae3b4d106163114ab1592fbedb71db7d',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '73d0a1dba417d2e486a00e7ce1214dfb61d68216',
   'buildtools':
     Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'efa920ce144e4dc1c1841e73179cd7e23b9f0d5e',
   'buildtools/linux64': {
@@ -284,7 +284,7 @@ deps = {
   'third_party/icu':
     Var('chromium_url') + '/chromium/deps/icu.git' + '@' + '98f2494518c2dbb9c488e83e507b070ea5910e95',
   'third_party/instrumented_libs': {
-    'url': Var('chromium_url') + '/chromium/third_party/instrumented_libraries.git' + '@' + '563ee6c6daadda4f51eae123e9c4f5f9ef490a90',
+    'url': Var('chromium_url') + '/chromium/third_party/instrumented_libraries.git' + '@' + 'f75a3f1cdded4fed506e00411243a6a5c6634b43',
     'condition': 'checkout_instrumented_libraries',
   },
   'third_party/ittapi': {
