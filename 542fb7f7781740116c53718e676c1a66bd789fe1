@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e14ca8_2e2fc3e9",
+        "filename": "src/objects/transitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-28T06:48:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c166750a_f67aacdb",
+      "revId": "542fb7f7781740116c53718e676c1a66bd789fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb7335fb_a0186e78",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-05-27T17:48:20Z",
       "side": 1,
       "message": "... if you passed `base::Flags\u003cIterationMode\u003e` here then the implementation could just do `mode \u0026 kWithSideStepTransitions` for processing additional entries. The overall code might look a bit nicer.",
+      "range": {
+        "startLine": 112,
+        "startChar": 25,
+        "endLine": 112,
+        "endChar": 41
+      },
+      "revId": "542fb7f7781740116c53718e676c1a66bd789fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b4021d_daa39e87",
+        "filename": "src/objects/transitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-28T06:48:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb7335fb_a0186e78",
       "range": {
         "startLine": 112,
         "startChar": 25,
