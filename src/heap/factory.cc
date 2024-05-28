@@ -9,6 +9,7 @@
 #include <string>
 #include <utility>  // For move
 
+#include "allocation-result.h"
 #include "src/ast/ast-source-ranges.h"
 #include "src/base/bits.h"
 #include "src/builtins/accessors.h"
@@ -284,6 +285,12 @@ Tagged<HeapObject> Factory::AllocateRaw(int size, AllocationType allocation,
                                         AllocationAlignment alignment) {
   return allocator()->AllocateRawWith<HeapAllocator::kRetryOrFail>(
       size, allocation, AllocationOrigin::kRuntime, alignment);
+}
+
+AllocationResult Factory::TryAllocateRaw(int size, AllocationType allocation,
+                                         AllocationAlignment alignment) {
+  return allocator()->AllocateRaw(size, allocation, AllocationOrigin::kRuntime,
+                                  alignment);
 }
 
 Tagged<HeapObject> Factory::AllocateRawWithAllocationSite(
