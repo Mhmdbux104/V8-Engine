@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c8b4ed5_3de4daa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162574
+      },
+      "writtenOn": "2024-05-28T11:31:39Z",
+      "side": 1,
+      "message": "comment to trigger a reindex for b/340989503",
+      "revId": "4f598b01de00065f72ddde1ea00cd0a042d3ba73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
