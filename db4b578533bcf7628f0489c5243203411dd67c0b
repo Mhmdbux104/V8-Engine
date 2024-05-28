@@ -72,6 +72,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a48476ea_610973f0",
+        "filename": "test/mjsunit/regress/wasm/regress-1255354.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-28T08:40:19Z",
+      "side": 1,
+      "message": "Oh, yeah, to do something it probably would have to disable lazy compilation... Not sure if we have a bot config where that is the default, otherwise this test might not cover more than the eager validation...",
+      "parentUuid": "1671433a_9225654a",
+      "revId": "db4b578533bcf7628f0489c5243203411dd67c0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "effb8611_f5ef50b3",
         "filename": "test/mjsunit/wasm/deopt/deopt-memory-access.js",
         "patchSetId": 1
@@ -83,6 +101,30 @@
       "writtenOn": "2024-05-27T14:50:34Z",
       "side": 1,
       "message": "Well, you also copy from a testcase (in your own previous CL) that has an overly long line :P\n(I don\u0027t care enough to ask for another patch set just for this.)",
+      "range": {
+        "startLine": 25,
+        "startChar": 80,
+        "endLine": 25,
+        "endChar": 81
+      },
+      "revId": "db4b578533bcf7628f0489c5243203411dd67c0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d77105c_c299a817",
+        "filename": "test/mjsunit/wasm/deopt/deopt-memory-access.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-28T08:40:19Z",
+      "side": 1,
+      "message": "It\u0027s 1 (in words: ONE) character! 😋\nNow you\u0027ll have to re-approve it because I changed it in the other files as well.\nI guess, I wouldn\u0027t get a +1 if I just removed the `;` and relied on ASI. 😄",
+      "parentUuid": "effb8611_f5ef50b3",
       "range": {
         "startLine": 25,
         "startChar": 80,
