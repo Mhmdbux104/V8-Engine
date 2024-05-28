@@ -1521,6 +1521,17 @@ void Heap::CreateInitialMutableObjects() {
     set_promise_any_reject_element_shared_fun(*info);
   }
 
+  // Decorators auto-accessors:
+
+  {
+    Handle<SharedFunctionInfo> info =
+        CreateSharedFunctionInfo(isolate_, Builtin::kAutoAccessorGetter, 1);
+    set_auto_accessor_getter_sfi(*info);
+
+    info = CreateSharedFunctionInfo(isolate_, Builtin::kAutoAccessorSetter, 2);
+    set_auto_accessor_setter_sfi(*info);
+  }
+
   // ProxyRevoke:
   {
     Handle<SharedFunctionInfo> info =

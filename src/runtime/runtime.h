@@ -481,11 +481,13 @@ namespace internal {
   F(StringToArray, 2, 1)                  \
   F(StringToWellFormed, 1, 1)
 
-#define FOR_EACH_INTRINSIC_SYMBOL(F, I)    \
-  F(CreatePrivateNameSymbol, 1, 1)         \
-  F(CreatePrivateBrandSymbol, 1, 1)        \
-  F(CreatePrivateSymbol, -1 /* <= 1 */, 1) \
-  F(SymbolDescriptiveString, 1, 1)         \
+#define FOR_EACH_INTRINSIC_SYMBOL(F, I)        \
+  F(CreateAutoAccessorPrivateNameSymbol, 1, 1) \
+  F(MakeAutoAccessors, 1, 1)                   \
+  F(CreatePrivateNameSymbol, 1, 1)             \
+  F(CreatePrivateBrandSymbol, 1, 1)            \
+  F(CreatePrivateSymbol, -1 /* <= 1 */, 1)     \
+  F(SymbolDescriptiveString, 1, 1)             \
   F(SymbolIsPrivate, 1, 1)
 
 #define FOR_EACH_INTRINSIC_TEMPORAL(F, I) \
