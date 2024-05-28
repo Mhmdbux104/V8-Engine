@@ -104,12 +104,12 @@ function CreateBenchmark(name, f) {
   new BenchmarkSuite(name, [100], [ new Benchmark(name, false, false, 0, f) ]);
 }
 
-CreateBenchmark('Babel', Babel);
-CreateBenchmark('BabelAndOverwrite', BabelAndOverwrite);
-CreateBenchmark('BabelAndExtend', BabelAndExtend);
-CreateBenchmark('ObjectAssign', ObjectAssign);
-CreateBenchmark('ObjectAssignAndOverwrite', ObjectAssignAndOverwrite);
-CreateBenchmark('ObjectAssignAndExtend', ObjectAssignAndExtend);
+// CreateBenchmark('Babel', Babel);
+// CreateBenchmark('BabelAndOverwrite', BabelAndOverwrite);
+// CreateBenchmark('BabelAndExtend', BabelAndExtend);
+// CreateBenchmark('ObjectAssign', ObjectAssign);
+// CreateBenchmark('ObjectAssignAndOverwrite', ObjectAssignAndOverwrite);
+// CreateBenchmark('ObjectAssignAndExtend', ObjectAssignAndExtend);
 CreateBenchmark('ObjectSpread', ObjectSpread);
 CreateBenchmark('ObjectSpreadAndOverwrite', ObjectSpreadAndOverwrite);
 CreateBenchmark('ObjectSpreadAndExtend', ObjectSpreadAndExtend);
