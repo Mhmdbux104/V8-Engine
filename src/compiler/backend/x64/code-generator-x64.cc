@@ -7749,9 +7749,6 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
   if (v8_flags.trace_turbo_stack_accesses) {
     IncrementStackAccessCounter(source, destination);
   }
-  // Whether the ymm source should be used as a xmm.
-  const bool src_simd256_as_simd128 =
-      source->IsSimd256Register() && destination->IsSimd128Register();
 
   // Dispatch on the source and destination operand kinds.
   switch (MoveType::InferMove(source, destination)) {
@@ -7769,14 +7766,8 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
             LocationOperand::cast(source)->representation();
         if (rep == MachineRepresentation::kSimd256) {
           CpuFeatureScope avx_scope(masm(), AVX);
-          if (src_simd256_as_simd128) {
-            __ vmovapd(g.ToSimd128Register(destination),
-                       g.ToSimd128Register(source));
-
-          } else {
-            __ vmovapd(g.ToSimd256Register(destination),
-                       g.ToSimd256Register(source));
-          }
+          __ vmovapd(g.ToSimd256Register(destination),
+                     g.ToSimd256Register(source));
         } else {
           __ Movapd(g.ToDoubleRegister(destination),
                     g.ToDoubleRegister(source));
@@ -7795,12 +7786,9 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
         if (rep == MachineRepresentation::kSimd128) {
           __ Movups(dst, src);
         } else if (rep == MachineRepresentation::kSimd256) {
+          YMMRegister src = g.ToSimd256Register(source);
           CpuFeatureScope avx_scope(masm(), AVX);
-          if (src_simd256_as_simd128) {
-            __ vmovups(dst, g.ToSimd128Register(source));
-          } else {
-            __ vmovups(dst, g.ToSimd256Register(source));
-          }
+          __ vmovups(dst, src);
         } else {
           __ Movsd(dst, src);
         }
@@ -7823,12 +7811,9 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
         if (rep == MachineRepresentation::kSimd128) {
           __ Movups(dst, src);
         } else if (rep == MachineRepresentation::kSimd256) {
+          YMMRegister dst = g.ToSimd256Register(destination);
           CpuFeatureScope avx_scope(masm(), AVX);
-          if (src_simd256_as_simd128) {
-            __ vmovups(g.ToSimd128Register(destination), src);
-          } else {
-            __ vmovups(g.ToSimd256Register(destination), src);
-          }
+          __ vmovups(dst, src);
         } else {
           __ Movsd(dst, src);
         }
@@ -7857,13 +7842,8 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
           __ Movups(dst, kScratchDoubleReg);
         } else if (rep == MachineRepresentation::kSimd256) {
           CpuFeatureScope avx_scope(masm(), AVX);
-          if (src_simd256_as_simd128) {
-            __ vmovups(kScratchDoubleReg, src);
-            __ vmovups(dst, kScratchDoubleReg);
-          } else {
-            __ vmovups(kScratchSimd256Reg, src);
-            __ vmovups(dst, kScratchSimd256Reg);
-          }
+          __ vmovups(kScratchSimd256Reg, src);
+          __ vmovups(dst, kScratchSimd256Reg);
         } else {
           __ Movsd(kScratchDoubleReg, src);
           __ Movsd(dst, kScratchDoubleReg);
