@@ -2480,7 +2480,7 @@ class FunctionLiteral final : public Expression {
 // about a class literal's properties from the parser to the code generator.
 class ClassLiteralProperty final : public LiteralProperty {
  public:
-  enum Kind : uint8_t { METHOD, GETTER, SETTER, FIELD };
+  enum Kind : uint8_t { METHOD, GETTER, SETTER, FIELD, ACCESSOR };
 
   Kind kind() const { return kind_; }
 
@@ -2509,6 +2509,15 @@ class ClassLiteralProperty final : public LiteralProperty {
     return private_or_computed_name_var_;
   }
 
+  void set_auto_accessor_backing_storage_var(Variable* var) {
+    DCHECK_EQ(ACCESSOR, kind_);
+    autoaccessor_backing_storage_var_ = var;
+  }
+  Variable* auto_accessor_backing_storage_var() const {
+    DCHECK_EQ(ACCESSOR, kind_);
+    return autoaccessor_backing_storage_var_;
+  }
+
  private:
   friend class AstNodeFactory;
   friend Zone;
@@ -2520,6 +2529,7 @@ class ClassLiteralProperty final : public LiteralProperty {
   bool is_static_;
   bool is_private_;
   Variable* private_or_computed_name_var_;
+  Variable* autoaccessor_backing_storage_var_;
 };
 
 class ClassLiteralStaticElement final : public ZoneObject {

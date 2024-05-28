@@ -1147,6 +1147,9 @@ void AstPrinter::PrintClassProperty(ClassLiteral::Property* property) {
     case ClassLiteral::Property::FIELD:
       prop_kind = "FIELD";
       break;
+    case ClassLiteral::Property::ACCESSOR:
+      prop_kind = "AUTO ACCESSOR";
+      break;
   }
   base::EmbeddedVector<char, 128> buf;
   SNPrintF(buf, "PROPERTY%s%s - %s", property->is_static() ? " - STATIC" : "",

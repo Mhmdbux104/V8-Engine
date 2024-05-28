@@ -348,6 +348,11 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                                  ClassLiteralProperty* property,
                                  ClassLiteralProperty::Kind kind,
                                  bool is_static, ClassInfo* class_info);
+  void DeclareAccessorBackingStorageVariable(ClassScope* scope,
+                                             ClassLiteralProperty* property,
+                                             bool is_static, bool is_private,
+                                             ClassInfo* class_info,
+                                             const AstRawString* name);
   void DeclarePublicClassMethod(const AstRawString* class_name,
                                 ClassLiteralProperty* property,
                                 bool is_constructor, ClassInfo* class_info);
