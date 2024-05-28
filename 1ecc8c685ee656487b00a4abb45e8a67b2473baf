@@ -16,6 +16,24 @@
       "message": "Hi Darius,\n\nThis assert is failing on ppc/s390 which don\u0027t have maglev enabled yet.\nA similar assert is also failing on s390 but intermittently:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/turboshaft/turboshaft-maglev-frontend.js;l\u003d1029\n\nWould you suspect it\u0027s related to maglve not being there or could it be unrelated?",
       "revId": "1ecc8c685ee656487b00a4abb45e8a67b2473baf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "793b3ef9_a0c6c846",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/new-array.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-28T07:52:11Z",
+      "side": 1,
+      "message": "Hi!\n\n--turboshaft-from-maglev only uses Maglev\u0027s frontend and thus works on all platforms, even those that don\u0027t have full Maglev support.\n\nUnfortunately, my local ppc/s390 simulator builds are failing, so it\u0027s a bit hard for me to investigate what\u0027s going on. If you can run this test with --trace-turbo-graph --trace-opt --trace-deopt and send me the traces, I should be able to see what\u0027s going on.\nOtherwise, disabling the test on ppc/s390 might be reasonable.\n\nRegarding the failure in turboshaft-maglev-frontend.js: likewise. If you want to disable the test, I suggest extracting it in a separate file (`test/mjsunit/turboshaft/maglev-frontend/dataview.js` for instance) and disabling only this on ppc/s390.\n(I\u0027m planning to split this large test file soonish btw; this should make such operations easier in the future)",
+      "parentUuid": "2702a7e4_277beefe",
+      "revId": "1ecc8c685ee656487b00a4abb45e8a67b2473baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
