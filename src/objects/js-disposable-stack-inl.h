@@ -26,6 +26,7 @@ CAST_ACCESSOR(JSDisposableStack)
 
 BIT_FIELD_ACCESSORS(JSDisposableStack, status, state,
                     JSDisposableStack::StateBit)
+BIT_FIELD_ACCESSORS(JSDisposableStack, status, hint, JSDisposableStack::HintBit)
 BIT_FIELD_ACCESSORS(JSDisposableStack, status, length,
                     JSDisposableStack::LengthBits)
 
