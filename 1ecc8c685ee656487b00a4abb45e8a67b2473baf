@@ -52,6 +52,24 @@
       "parentUuid": "793b3ef9_a0c6c846",
       "revId": "1ecc8c685ee656487b00a4abb45e8a67b2473baf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af8b562_a8a3c70d",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/new-array.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-28T12:05:46Z",
+      "side": 1,
+      "message": "Ok. Feedback collection and concurrent compilation are sometimes affected by unrelated things. So I think that moving the test to a separate fix is a reasonable fix for this.\nThe Maglev-\u003eTurboshaft translation doesn\u0027t support everything yet, so it\u0027s fine to ignore this issue for now: once the translation is complete, I\u0027ll create a special variant for it, which will flush such bugs, and then I\u0027ll fix them :)",
+      "parentUuid": "a31f3926_2d3b3b71",
+      "revId": "1ecc8c685ee656487b00a4abb45e8a67b2473baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
