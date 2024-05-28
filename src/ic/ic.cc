@@ -3385,7 +3385,7 @@ bool CanFastCloneObjectWithDifferentMaps(Handle<Map> source_map,
     // In the case the clone also involves a proto transition, we do not cache
     // the target and thus cannot keep track of representation dependencies. We
     // can only allow the most generic target representation.
-    if (null_proto_literal &&
+    if ((null_proto_literal || !v8_flags.clone_object_sidestep_transitions) &&
         !details.representation().MostGenericInPlaceChange().Equals(
             target_details.representation())) {
       return false;
@@ -3449,7 +3449,7 @@ namespace {
 
 std::optional<Tagged<Map>> GetCloneTargetMap(Isolate* isolate,
                                              Handle<Map> source_map) {
-  if (!v8_flags.clone_object_sidestep_transitions) Handle<Map>();
+  if (!v8_flags.clone_object_sidestep_transitions) return {};
   ReadOnlyRoots roots(isolate);
   auto maybe_target =
       TransitionsAccessor(isolate, *source_map)
@@ -3489,7 +3489,8 @@ void SetCloneTargetMap(Isolate* isolate, Handle<Map> source_map,
   if (!v8_flags.clone_object_sidestep_transitions) return;
   // Adding this transition also ensures that when the source map field
   // generalizes, we also generalize the target map.
-  DCHECK(!GetCloneTargetMap(isolate, source_map));
+  DCHECK(!GetCloneTargetMap(isolate, source_map) ||
+         (*GetCloneTargetMap(isolate, source_map))->is_deprecated());
   DCHECK(IsSmiOrObjectElementsKind(new_target_map->elements_kind()));
   TransitionsAccessor::Insert(
       isolate, source_map,
@@ -3503,7 +3504,8 @@ void SetCloneTargetMapUnsupported(Isolate* isolate, Handle<Map> source_map) {
   if (!v8_flags.clone_object_sidestep_transitions) return;
   // Adding this transition also ensures that when the source map field
   // generalizes, we also generalize the target map.
-  DCHECK(!GetCloneTargetMap(isolate, source_map));
+  DCHECK(!GetCloneTargetMap(isolate, source_map) ||
+         (*GetCloneTargetMap(isolate, source_map))->is_deprecated());
   TransitionsAccessor::InsertNoneSentinel(
       isolate, source_map,
       ReadOnlyRoots(isolate).object_clone_transition_symbol_handle());
@@ -3536,7 +3538,12 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
         if (auto maybe_target = GetCloneTargetMap(isolate, source_map)) {
           if (maybe_target->is_null()) {
             unsupported = true;
-          } else {
+          } else if ((*maybe_target)->is_deprecated()) {
+            if (nexus) {
+              nexus->ConfigureCloneObject(
+                  source_map,
+                  MaybeObjectHandle(handle(*maybe_target, isolate)));
+            }
             return *maybe_target;
           }
         }
