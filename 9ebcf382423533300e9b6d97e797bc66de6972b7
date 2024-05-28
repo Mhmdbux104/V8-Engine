@@ -120,6 +120,54 @@
       },
       "revId": "9ebcf382423533300e9b6d97e797bc66de6972b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e530bdd5_1d2e7e27",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-28T15:52:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd26c88_709b7496",
+      "range": {
+        "startLine": 219,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 16
+      },
+      "revId": "9ebcf382423533300e9b6d97e797bc66de6972b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cdba29f_0ff810e5",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-28T15:52:10Z",
+      "side": 1,
+      "message": "I\u0027ve been looking into that. We currently have no tests in `testcase_test.py` that deal with flags. It is possible to add such tests, but we would need to introduce infrastructure for it as well. If we want to do that, I think it should be in a separate followup CL. I\u0027m landing as is for now. Let\u0027s sync about this offline.",
+      "parentUuid": "65b04b2b_a40867dc",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 1
+      },
+      "revId": "9ebcf382423533300e9b6d97e797bc66de6972b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
