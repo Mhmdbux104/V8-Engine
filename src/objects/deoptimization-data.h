@@ -349,7 +349,7 @@ class DeoptimizationData : public ProtectedFixedArray {
   DECL_CAST(DeoptimizationData)
 
 #ifdef DEBUG
-  void Verify(Handle<BytecodeArray> bytecode) const;
+  void Verify(DirectHandle<BytecodeArray> bytecode) const;
 #endif
 #ifdef ENABLE_DISASSEMBLER
   void PrintDeoptimizationData(std::ostream& os) const;

@@ -85,7 +85,7 @@ TEST_F(PersistentHandlesTest, Iterate) {
 
   size_t handles_in_empty_scope = count_handles(isolate);
 
-  Handle<Object> init(ReadOnlyRoots(heap).empty_string(), isolate);
+  IndirectHandle<Object> init(ReadOnlyRoots(heap).empty_string(), isolate);
   Address* old_limit = data->limit;
   CHECK_EQ(count_handles(isolate), handles_in_empty_scope + 1);
 
@@ -141,7 +141,7 @@ class PersistentHandlesThread final : public v8::base::Thread {
 
     local_heap.ExecuteWhileParked([this]() { sema_gc_finished_->Wait(); });
 
-    for (Handle<HeapNumber> handle : handles_) {
+    for (DirectHandle<HeapNumber> handle : handles_) {
       CHECK_EQ(42.0, handle->value());
     }
 

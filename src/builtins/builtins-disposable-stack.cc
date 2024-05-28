@@ -27,7 +27,7 @@ BUILTIN(DisposableStackConstructor) {
   // 2. Let disposableStack be ? OrdinaryCreateFromConstructor(NewTarget,
   //    "%DisposableStack.prototype%", « [[DisposableState]],
   //    [[DisposeCapability]] »).
-  Handle<JSDisposableStack> disposable_stack =
+  DirectHandle<JSDisposableStack> disposable_stack =
       isolate->factory()->NewJSDisposableStack();
   // 3. Set disposableStack.[[DisposableState]] to pending.
   // 4. Set disposableStack.[[DisposeCapability]] to NewDisposeCapability().
@@ -218,7 +218,7 @@ BUILTIN(DisposableStackPrototypeMove) {
   //    "%DisposableStack.prototype%", « [[DisposableState]],
   //     [[DisposeCapability]] »).
   // 5. Set newDisposableStack.[[DisposableState]] to pending.
-  Handle<JSDisposableStack> new_disposable_stack =
+  DirectHandle<JSDisposableStack> new_disposable_stack =
       isolate->factory()->NewJSDisposableStack();
 
   // 6. Set newDisposableStack.[[DisposeCapability]] to

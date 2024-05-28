@@ -63,9 +63,9 @@ bool ToPropertyDescriptorFastPath(Isolate* isolate, Handle<JSReceiver> obj,
     if (raw_map->is_dictionary_map()) return false;
   }
 
-  Handle<Map> map(obj->map(isolate), isolate);
+  DirectHandle<Map> map(obj->map(isolate), isolate);
 
-  Handle<DescriptorArray> descs =
+  DirectHandle<DescriptorArray> descs =
       Handle<DescriptorArray>(map->instance_descriptors(isolate), isolate);
   ReadOnlyRoots roots(isolate);
   for (InternalIndex i : map->IterateOwnDescriptors()) {

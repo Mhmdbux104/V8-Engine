@@ -49,7 +49,7 @@ DebugScopeIterator::DebugScopeIterator(Isolate* isolate,
 }
 
 DebugScopeIterator::DebugScopeIterator(Isolate* isolate,
-                                       Handle<JSFunction> function)
+                                       DirectHandle<JSFunction> function)
     : iterator_(isolate, function) {
   if (!Done() && ShouldIgnore()) Advance();
 }

@@ -18,7 +18,7 @@ namespace internal {
 
 using BigIntWithIsolate = TestWithIsolate;
 
-void Compare(Handle<BigInt> x, double value, ComparisonResult expected) {
+void Compare(DirectHandle<BigInt> x, double value, ComparisonResult expected) {
   CHECK_EQ(expected, BigInt::CompareToDouble(x, value));
 }
 
