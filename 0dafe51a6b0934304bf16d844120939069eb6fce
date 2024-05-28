@@ -22,6 +22,30 @@
       },
       "revId": "0dafe51a6b0934304bf16d844120939069eb6fce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "513e5f56_4b491b97",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3095,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2024-05-28T14:41:03Z",
+      "side": 0,
+      "message": "Essentially that\u0027s it, serializing can happen quite independent of the snapshot capture. Now, after this change, it will already capture the heap line ends information and calculate the position at capture time. So here it does not require or block any heap access.",
+      "parentUuid": "93fa66f5_9f1cc468",
+      "range": {
+        "startLine": 3095,
+        "startChar": 2,
+        "endLine": 3095,
+        "endChar": 24
+      },
+      "revId": "0dafe51a6b0934304bf16d844120939069eb6fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
