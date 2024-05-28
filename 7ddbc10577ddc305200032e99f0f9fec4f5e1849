@@ -67,6 +67,24 @@
       "message": "How about:\n```\n kIncludeClearedTransitions \u003d 1 \u003c\u003c 1,\n \n kIncludeClearedSideStepTransitions \u003d kIncludeSideStepTransitions | kIncludeClearedTransitions,\n```",
       "revId": "7ddbc10577ddc305200032e99f0f9fec4f5e1849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97301af0_cdb0253e",
+        "filename": "src/objects/transitions.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-28T07:56:46Z",
+      "side": 1,
+      "message": "yeah, but then you can construct a state that is invalid, namely `kIncludeClearedTransitions` without side-step... tbh, I found the original approach with just an enum cleaner.",
+      "parentUuid": "337d2e8b_cf97c14d",
+      "revId": "7ddbc10577ddc305200032e99f0f9fec4f5e1849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
