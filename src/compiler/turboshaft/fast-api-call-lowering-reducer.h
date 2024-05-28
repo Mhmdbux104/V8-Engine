@@ -433,10 +433,16 @@ class FastApiCallLoweringReducer : public Next {
                                          JSArrayBuffer::IsSharedBit::kMask)),
             bailout);
 
+    // Go to the slow path if the {buffer} has external backing store.
+    GOTO_IF(
+        UNLIKELY(__ Word32BitwiseAnd(
+            buffer_bitfield, JSArrayBuffer::IsBackingStoreExternalBit::kMask)),
+        bailout);
+
     // Unpack the store and length, and store them to a struct
     // FastApiTypedArray.
     OpIndex external_pointer =
-        __ LoadField(argument, AccessBuilder::ForJSTypedArrayExternalPointer());
+        __ LoadField(argument, AccessBuilder::ForJSTypedArrayOffHeapPointer());
 
     // Load the base pointer for the buffer. This will always be Smi
     // zero unless we allow on-heap TypedArrays, which is only the case

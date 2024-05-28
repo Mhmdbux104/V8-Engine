@@ -592,7 +592,7 @@ void Serializer::ObjectSerializer::SerializeJSTypedArray() {
     DisallowGarbageCollection no_gc;
     Tagged<JSTypedArray> typed_array = JSTypedArray::cast(*object_);
     if (typed_array->is_on_heap()) {
-      typed_array->RemoveExternalPointerCompensationForSerialization(isolate());
+      typed_array->RemoveOffHeapPointerCompensationForSerialization(isolate());
     } else {
       if (!typed_array->IsDetachedOrOutOfBounds()) {
         // Explicitly serialize the backing store now.
@@ -620,9 +620,9 @@ void Serializer::ObjectSerializer::SerializeJSTypedArray() {
 
         uint32_t ref =
             SerializeBackingStore(backing_store, byte_length, max_byte_length);
-        typed_array->SetExternalBackingStoreRefForSerialization(ref);
+        typed_array->SetOffHeapBackingStoreRefForSerialization(ref);
       } else {
-        typed_array->SetExternalBackingStoreRefForSerialization(0);
+        typed_array->SetOffHeapBackingStoreRefForSerialization(0);
       }
     }
   }

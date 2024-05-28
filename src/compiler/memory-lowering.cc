@@ -427,13 +427,54 @@ Reduction MemoryLowering::ReduceLoadElement(Node* node) {
   return Changed(node);
 }
 
+Node* MemoryLowering::GetSharedExternalTable(bool is_pointer_table) {
+#ifdef V8_ENABLE_SANDBOX
+  ExternalReference table_address_ref =
+      is_pointer_table
+          ? ExternalReference::shared_external_pointer_table_address_address(
+                isolate())
+          : ExternalReference::shared_external_buffer_table_address_address(
+                isolate());
+  int table_base_ptr_offset =
+      is_pointer_table ? Internals::kExternalPointerTableBasePointerOffset
+                       : Internals::kExternalBufferTableBasePointerOffset;
+  Node* table_address =
+      __ Load(MachineType::Pointer(), __ ExternalConstant(table_address_ref),
+              __ IntPtrConstant(0));
+  return __ Load(MachineType::Pointer(), table_address, table_base_ptr_offset);
+#else
+  UNREACHABLE();
+#endif
+}
+
+Node* MemoryLowering::GetExternalTable(bool is_pointer_table) {
+#ifdef V8_ENABLE_SANDBOX
+  ExternalReference table_address_ref =
+      is_pointer_table
+          ? ExternalReference::external_pointer_table_address(isolate())
+          : ExternalReference::external_buffer_table_address(isolate());
+  int table_base_ptr_offset =
+      is_pointer_table ? Internals::kExternalPointerTableBasePointerOffset
+                       : Internals::kExternalBufferTableBasePointerOffset;
+  return __ Load(MachineType::Pointer(), __ ExternalConstant(table_address_ref),
+                 table_base_ptr_offset);
+#else
+  UNREACHABLE();
+#endif
+}
+
 Reduction MemoryLowering::ReduceLoadExternalPointerField(Node* node) {
   DCHECK_EQ(node->opcode(), IrOpcode::kLoadField);
   FieldAccess const& access = FieldAccessOf(node->op());
 
 #ifdef V8_ENABLE_SANDBOX
   ExternalPointerTag tag = access.external_pointer_tag;
-  DCHECK_NE(tag, kExternalPointerNullTag);
+  ExternalBufferTag buffer_tag = access.external_buffer_tag;
+  if (buffer_tag != kExternalBufferNullTag) {
+    DCHECK_EQ(tag, kExternalPointerNullTag);
+  } else {
+    DCHECK_NE(tag, kExternalPointerNullTag);
+  }
   // Fields for sandboxed external pointer contain a 32-bit handle, not a
   // 64-bit raw pointer.
   NodeProperties::ChangeOp(node, machine()->Load(MachineType::Uint32()));
@@ -445,39 +486,48 @@ Reduction MemoryLowering::ReduceLoadExternalPointerField(Node* node) {
   // Clone the load node and put it here.
   // TODO(turbofan): consider adding GraphAssembler::Clone() suitable for
   // cloning nodes from arbitrary locations in effect/control chains.
-  static_assert(kExternalPointerIndexShift > kSystemPointerSizeLog2);
   Node* handle = __ AddNode(graph()->CloneNode(node));
-  Node* shift_amount =
-      __ Int32Constant(kExternalPointerIndexShift - kSystemPointerSizeLog2);
-  Node* offset = __ Word32Shr(handle, shift_amount);
+  Node* offset;
+  if (buffer_tag != kExternalBufferNullTag) {
+    Node* index =
+        __ Word32Shr(handle, __ Int32Constant(kExternalBufferHandleShift));
+    offset = __ Word32Shl(index,
+                          __ Int32Constant(kExternalBufferTableEntrySizeLog2));
+  } else {
+    static_assert(kExternalPointerIndexShift > kSystemPointerSizeLog2);
+    Node* shift_amount =
+        __ Int32Constant(kExternalPointerIndexShift - kSystemPointerSizeLog2);
+    offset = __ Word32Shr(handle, shift_amount);
+  }
 
   // Uncomment this to generate a breakpoint for debugging purposes.
   // __ DebugBreak();
 
   // Decode loaded external pointer.
   //
-  // Here we access the external pointer table through an ExternalReference.
-  // Alternatively, we could also hardcode the address of the table since it
-  // is never reallocated. However, in that case we must be able to guarantee
-  // that the generated code is never executed under a different Isolate, as
-  // that would allow access to external objects from different Isolates. It
-  // also would break if the code is serialized/deserialized at some point.
-  Node* table_address =
-      IsSharedExternalPointerType(tag)
-          ? __
-            Load(MachineType::Pointer(),
-                 __ ExternalConstant(
-                     ExternalReference::
-                         shared_external_pointer_table_address_address(
-                             isolate())),
-                 __ IntPtrConstant(0))
-          : __ ExternalConstant(
-                ExternalReference::external_pointer_table_address(isolate()));
-  Node* table = __ Load(MachineType::Pointer(), table_address,
-                        Internals::kExternalPointerTableBasePointerOffset);
-  Node* pointer =
-      __ Load(MachineType::Pointer(), table, __ ChangeUint32ToUint64(offset));
-  pointer = __ WordAnd(pointer, __ IntPtrConstant(~tag));
+  // Here we access the external pointer table or external buffer table through
+  // an ExternalReference. Alternatively, we could also hardcode the address of
+  // the table since they are never reallocated. However, in that case we must
+  // be able to guarantee that the generated code is never executed under a
+  // different Isolate, as that would allow access to external objects from
+  // different Isolates. It also would break if the code is
+  // serialized/deserialized at some point.
+  Node* pointer;
+  if (buffer_tag != kExternalBufferNullTag) {
+    Node* table = IsSharedExternalBufferType(buffer_tag)
+                      ? GetSharedExternalTable(false)
+                      : GetExternalTable(false);
+    pointer =
+        __ Load(MachineType::Pointer(), table, __ ChangeUint32ToUint64(offset));
+    pointer = __ WordAnd(pointer, __ IntPtrConstant(~buffer_tag));
+  } else {
+    Node* table = IsSharedExternalPointerType(tag)
+                      ? GetSharedExternalTable(true)
+                      : GetExternalTable(true);
+    pointer =
+        __ Load(MachineType::Pointer(), table, __ ChangeUint32ToUint64(offset));
+    pointer = __ WordAnd(pointer, __ IntPtrConstant(~tag));
+  }
   return Replace(pointer);
 #else
   NodeProperties::ChangeOp(node, machine()->Load(access.machine_type));

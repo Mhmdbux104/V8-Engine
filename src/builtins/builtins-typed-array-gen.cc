@@ -456,15 +456,24 @@ void TypedArrayBuiltinsAssembler::SetJSTypedArrayOnHeapDataPtr(
     // See JSTypedArray::AddExternalPointerCompensationForDeserialization().
     DCHECK_EQ(
         isolate()->cage_base(),
-        JSTypedArray::ExternalPointerCompensationForOnHeapArray(isolate()));
+        JSTypedArray::OffHeapPointerCompensationForOnHeapArray(isolate()));
     offset = Unsigned(IntPtrAdd(offset, ptr_compr_cage_base));
   }
 
   StoreJSTypedArrayBasePointer(holder, base);
-  StoreJSTypedArrayExternalPointerPtr(holder, ReinterpretCast<RawPtrT>(offset));
+  StoreJSTypedArrayOffHeapPointerPtr(holder, ReinterpretCast<RawPtrT>(offset));
 }
 
 void TypedArrayBuiltinsAssembler::SetJSTypedArrayOffHeapDataPtr(
+    TNode<JSTypedArray> holder, TNode<RawPtrT> base, TNode<UintPtrT> offset) {
+  StoreObjectFieldNoWriteBarrier(holder, JSTypedArray::kBasePointerOffset,
+                                 SmiConstant(0));
+
+  base = RawPtrAdd(base, Signed(offset));
+  StoreJSTypedArrayOffHeapPointerPtr(holder, base);
+}
+
+void TypedArrayBuiltinsAssembler::SetJSTypedArrayExternalDataPtr(
     TNode<JSTypedArray> holder, TNode<RawPtrT> base, TNode<UintPtrT> offset) {
   StoreObjectFieldNoWriteBarrier(holder, JSTypedArray::kBasePointerOffset,
                                  SmiConstant(0));

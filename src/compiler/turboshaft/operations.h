@@ -3282,6 +3282,7 @@ struct AllocateOp : FixedArityOperationT<1, AllocateOp> {
 struct DecodeExternalPointerOp
     : FixedArityOperationT<1, DecodeExternalPointerOp> {
   ExternalPointerTag tag;
+  ExternalBufferTag buffer_tag;
 
   // Accessing external pointers is only safe if the garbage collected pointer
   // keeping the external pointer alive is retained for the length of the
@@ -3299,14 +3300,19 @@ struct DecodeExternalPointerOp
 
   OpIndex handle() const { return input(0); }
 
-  DecodeExternalPointerOp(OpIndex handle, ExternalPointerTag tag)
-      : Base(handle), tag(tag) {}
+  DecodeExternalPointerOp(OpIndex handle, ExternalPointerTag tag,
+                          ExternalBufferTag buffer_tag = kExternalBufferNullTag)
+      : Base(handle), tag(tag), buffer_tag(buffer_tag) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK_NE(tag, kExternalPointerNullTag);
+    if (buffer_tag != kExternalBufferNullTag) {
+      DCHECK_EQ(tag, kExternalPointerNullTag);
+    } else {
+      DCHECK_NE(tag, kExternalPointerNullTag);
+    }
   }
   void PrintOptions(std::ostream& os) const;
-  auto options() const { return std::tuple{tag}; }
+  auto options() const { return std::tuple{tag, buffer_tag}; }
 };
 
 // Wasm stack check or JS function entry stack check. Note that JS loop

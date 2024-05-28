@@ -9001,20 +9001,24 @@ std::unique_ptr<v8::BackingStore> v8::ArrayBuffer::NewBackingStore(
 
 std::unique_ptr<v8::BackingStore> v8::ArrayBuffer::NewBackingStore(
     void* data, size_t byte_length, v8::BackingStore::DeleterCallback deleter,
-    void* deleter_data) {
+    void* deleter_data, v8::BackingStore::AllocationKind allocation_kind) {
   CHECK_LE(byte_length, i::JSArrayBuffer::kMaxByteLength);
 #ifdef V8_ENABLE_SANDBOX
-  Utils::ApiCheck(!data || i::GetProcessWideSandbox()->Contains(data),
-                  "v8_ArrayBuffer_NewBackingStore",
-                  "When the V8 Sandbox is enabled, ArrayBuffer backing stores "
-                  "must be allocated inside the sandbox address space. Please "
-                  "use an appropriate ArrayBuffer::Allocator to allocate these "
-                  "buffers, or disable the sandbox.");
+  if (allocation_kind == v8::BackingStore::AllocationKind::kInternal) {
+    Utils::ApiCheck(
+        !data || i::GetProcessWideSandbox()->Contains(data),
+        "v8_ArrayBuffer_NewBackingStore",
+        "When the V8 Sandbox is enabled, ArrayBuffer backing stores "
+        "must be allocated inside the sandbox address space. Please "
+        "use an appropriate ArrayBuffer::Allocator to allocate these "
+        "buffers, or disable the sandbox.");
+  }
 #endif  // V8_ENABLE_SANDBOX
 
   std::unique_ptr<i::BackingStoreBase> backing_store =
       i::BackingStore::WrapAllocation(data, byte_length, deleter, deleter_data,
-                                      i::SharedFlag::kNotShared);
+                                      i::SharedFlag::kNotShared,
+                                      allocation_kind);
   return std::unique_ptr<v8::BackingStore>(
       static_cast<v8::BackingStore*>(backing_store.release()));
 }
@@ -9311,11 +9315,11 @@ std::unique_ptr<v8::BackingStore> v8::SharedArrayBuffer::NewBackingStore(
 
 std::unique_ptr<v8::BackingStore> v8::SharedArrayBuffer::NewBackingStore(
     void* data, size_t byte_length, v8::BackingStore::DeleterCallback deleter,
-    void* deleter_data) {
+    void* deleter_data, v8::BackingStore::AllocationKind allocation_kind) {
   CHECK_LE(byte_length, i::JSArrayBuffer::kMaxByteLength);
   std::unique_ptr<i::BackingStoreBase> backing_store =
       i::BackingStore::WrapAllocation(data, byte_length, deleter, deleter_data,
-                                      i::SharedFlag::kShared);
+                                      i::SharedFlag::kShared, allocation_kind);
   return std::unique_ptr<v8::BackingStore>(
       static_cast<v8::BackingStore*>(backing_store.release()));
 }

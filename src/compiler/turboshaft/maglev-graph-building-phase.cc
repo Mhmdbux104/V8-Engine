@@ -3084,8 +3084,21 @@ class GraphBuilder {
 
   std::pair<V<WordPtr>, V<Object>> GetTypedArrayDataAndBasePointers(
       V<JSTypedArray> typed_array) {
-    V<WordPtr> data_pointer = __ LoadField<WordPtr>(
-        typed_array, AccessBuilder::ForJSTypedArrayExternalPointer());
+    Label<WordPtr> done(this);
+    V<Word32> buffer_bitfield = __ LoadField<Word32>(
+        typed_array, AccessBuilder::ForJSArrayBufferBitField());
+    GOTO_IF(
+        UNLIKELY(__ Word32BitwiseAnd(
+            buffer_bitfield, JSArrayBuffer::IsBackingStoreExternalBit::kMask)),
+        done,
+        __ LoadField<WordPtr>(typed_array,
+                              AccessBuilder::ForJSTypedArrayExternalPointer()));
+
+    GOTO(done,
+         __ LoadField<WordPtr>(typed_array,
+                               AccessBuilder::ForJSTypedArrayOffHeapPointer()));
+
+    BIND(done, data_pointer);
     V<Object> base_pointer = __ LoadField<Object>(
         typed_array, AccessBuilder::ForJSTypedArrayBasePointer());
     return {data_pointer, base_pointer};

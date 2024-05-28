@@ -9,6 +9,7 @@
 #include "src/objects/js-array-buffer.h"
 #include "src/objects/js-objects-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/sandbox/external-buffer-inl.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -46,13 +47,29 @@ void JSArrayBuffer::set_max_byte_length(size_t value) {
 }
 
 DEF_GETTER(JSArrayBuffer, backing_store, void*) {
-  Address value = ReadSandboxedPointerField(kBackingStoreOffset, cage_base);
-  return reinterpret_cast<void*>(value);
+  if (V8_ENABLE_SANDBOX_BOOL && is_backing_store_external()) {
+    Isolate* isolate = GetIsolateFromWritableObject(*this);
+    Address value;
+    std::tie(value, std::ignore) =
+        ReadExternalBufferField<kArrayBufferBackingStoreTag>(
+            field_address(kBackingStoreOffset), isolate);
+    return reinterpret_cast<void*>(value);
+  } else {
+    Address value = ReadSandboxedPointerField(kBackingStoreOffset, cage_base);
+    return reinterpret_cast<void*>(value);
+  }
 }
 
 void JSArrayBuffer::set_backing_store(Isolate* isolate, void* value) {
   Address addr = reinterpret_cast<Address>(value);
   WriteSandboxedPointerField(kBackingStoreOffset, isolate, addr);
+}
+
+void JSArrayBuffer::set_external_backing_store(Isolate* isolate, void* value,
+                                               size_t len) {
+  InitExternalBufferField<kArrayBufferBackingStoreTag>(
+      address(), field_address(kBackingStoreOffset), isolate,
+      {reinterpret_cast<Address>(value), len});
 }
 
 std::shared_ptr<BackingStore> JSArrayBuffer::GetBackingStore() const {
@@ -180,6 +197,8 @@ BIT_FIELD_ACCESSORS(JSArrayBuffer, bit_field, is_shared,
                     JSArrayBuffer::IsSharedBit)
 BIT_FIELD_ACCESSORS(JSArrayBuffer, bit_field, is_resizable_by_js,
                     JSArrayBuffer::IsResizableByJsBit)
+BIT_FIELD_ACCESSORS(JSArrayBuffer, bit_field, is_backing_store_external,
+                    JSArrayBuffer::IsBackingStoreExternalBit)
 
 bool JSArrayBuffer::IsEmpty() const {
   auto backing_store = GetBackingStore();
@@ -212,6 +231,8 @@ BIT_FIELD_ACCESSORS(JSArrayBufferView, bit_field, is_length_tracking,
                     JSArrayBufferView::IsLengthTrackingBit)
 BIT_FIELD_ACCESSORS(JSArrayBufferView, bit_field, is_backed_by_rab,
                     JSArrayBufferView::IsBackedByRabBit)
+BIT_FIELD_ACCESSORS(JSArrayBufferView, bit_field, is_backing_store_external,
+                    JSArrayBufferView::IsBackingStoreExternalBit)
 
 bool JSArrayBufferView::IsVariableLength() const {
   return is_length_tracking() || is_backed_by_rab();
@@ -285,15 +306,30 @@ void JSTypedArray::set_length(size_t value) {
   WriteBoundedSizeField(kRawLengthOffset, value);
 }
 
+DEF_GETTER(JSTypedArray, off_heap_pointer, Address) {
+  return ReadSandboxedPointerField(kOffHeapPointerOffset, cage_base);
+}
+
+void JSTypedArray::set_off_heap_pointer(Isolate* isolate, Address value) {
+  WriteSandboxedPointerField(kOffHeapPointerOffset, isolate, value);
+}
+
 DEF_GETTER(JSTypedArray, external_pointer, Address) {
-  return ReadSandboxedPointerField(kExternalPointerOffset, cage_base);
+  Isolate* isolate = GetIsolateFromWritableObject(*this);
+  Address value;
+  std::tie(value, std::ignore) =
+      ReadExternalBufferField<kArrayBufferViewExternalPointerTag>(
+          field_address(kExternalPointerOffset), isolate);
+  return value;
 }
 
 void JSTypedArray::set_external_pointer(Isolate* isolate, Address value) {
-  WriteSandboxedPointerField(kExternalPointerOffset, isolate, value);
+  InitExternalBufferField<kArrayBufferViewExternalPointerTag>(
+      address(), field_address(kExternalPointerOffset), isolate,
+      {reinterpret_cast<Address>(value), 0});
 }
 
-Address JSTypedArray::ExternalPointerCompensationForOnHeapArray(
+Address JSTypedArray::OffHeapPointerCompensationForOnHeapArray(
     PtrComprCageBase cage_base) {
 #ifdef V8_COMPRESS_POINTERS
   return cage_base.address();
@@ -302,30 +338,30 @@ Address JSTypedArray::ExternalPointerCompensationForOnHeapArray(
 #endif
 }
 
-uint32_t JSTypedArray::GetExternalBackingStoreRefForDeserialization() const {
+uint32_t JSTypedArray::GetOffHeapBackingStoreRefForDeserialization() const {
   DCHECK(!is_on_heap());
-  return static_cast<uint32_t>(ReadField<Address>(kExternalPointerOffset));
+  return static_cast<uint32_t>(ReadField<Address>(kOffHeapPointerOffset));
 }
 
-void JSTypedArray::SetExternalBackingStoreRefForSerialization(uint32_t ref) {
+void JSTypedArray::SetOffHeapBackingStoreRefForSerialization(uint32_t ref) {
   DCHECK(!is_on_heap());
-  WriteField<Address>(kExternalPointerOffset, static_cast<Address>(ref));
+  WriteField<Address>(kOffHeapPointerOffset, static_cast<Address>(ref));
 }
 
-void JSTypedArray::RemoveExternalPointerCompensationForSerialization(
+void JSTypedArray::RemoveOffHeapPointerCompensationForSerialization(
     Isolate* isolate) {
   DCHECK(is_on_heap());
   Address offset =
-      external_pointer() - ExternalPointerCompensationForOnHeapArray(isolate);
-  WriteField<Address>(kExternalPointerOffset, offset);
+      off_heap_pointer() - OffHeapPointerCompensationForOnHeapArray(isolate);
+  WriteField<Address>(kOffHeapPointerOffset, offset);
 }
 
-void JSTypedArray::AddExternalPointerCompensationForDeserialization(
+void JSTypedArray::AddOffHeapPointerCompensationForDeserialization(
     Isolate* isolate) {
   DCHECK(is_on_heap());
-  Address pointer = ReadField<Address>(kExternalPointerOffset) +
-                    ExternalPointerCompensationForOnHeapArray(isolate);
-  set_external_pointer(isolate, pointer);
+  Address pointer = ReadField<Address>(kOffHeapPointerOffset) +
+                    OffHeapPointerCompensationForOnHeapArray(isolate);
+  set_off_heap_pointer(isolate, pointer);
 }
 
 void* JSTypedArray::DataPtr() {
@@ -334,14 +370,22 @@ void* JSTypedArray::DataPtr() {
   // compensated offset value) will decompress the tagged value.
   // See JSTypedArray::ExternalPointerCompensationForOnHeapArray() for details.
   static_assert(kOffHeapDataPtrEqualsExternalPointer);
-  return reinterpret_cast<void*>(external_pointer() +
-                                 static_cast<Tagged_t>(base_pointer().ptr()));
+  if (is_backing_store_external()) {
+    return reinterpret_cast<void*>(external_pointer());
+  } else {
+    return reinterpret_cast<void*>(off_heap_pointer() +
+                                   static_cast<Tagged_t>(base_pointer().ptr()));
+  }
 }
 
 void JSTypedArray::SetOffHeapDataPtr(Isolate* isolate, void* base,
                                      Address offset) {
   Address address = reinterpret_cast<Address>(base) + offset;
-  set_external_pointer(isolate, address);
+  if (is_backing_store_external()) {
+    set_external_pointer(isolate, address);
+  } else {
+    set_off_heap_pointer(isolate, address);
+  }
   // This is the only spot in which the `base_pointer` field can be mutated
   // after object initialization. Note this can happen at most once, when
   // `JSTypedArray::GetBuffer` transitions from an on- to off-heap

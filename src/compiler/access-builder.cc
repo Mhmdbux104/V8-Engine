@@ -529,10 +529,10 @@ FieldAccess AccessBuilder::ForJSTypedArrayBasePointer() {
 }
 
 // static
-FieldAccess AccessBuilder::ForJSTypedArrayExternalPointer() {
+FieldAccess AccessBuilder::ForJSTypedArrayOffHeapPointer() {
   FieldAccess access = {
       kTaggedBase,
-      JSTypedArray::kExternalPointerOffset,
+      JSTypedArray::kOffHeapPointerOffset,
       MaybeHandle<Name>(),
       OptionalMapRef(),
 #ifdef V8_ENABLE_SANDBOX
@@ -543,10 +543,28 @@ FieldAccess AccessBuilder::ForJSTypedArrayExternalPointer() {
       MachineType::Pointer(),
 #endif
       kNoWriteBarrier,
+      "JSTypedArrayOffHeapPointer",
+      ConstFieldInfo::None(),
+      false,
+  };
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForJSTypedArrayExternalPointer() {
+  FieldAccess access = {
+      kTaggedBase,
+      JSTypedArray::kExternalPointerOffset,
+      MaybeHandle<Name>(),
+      OptionalMapRef(),
+      Type::ExternalPointer(),
+      MachineType::Pointer(),
+      kNoWriteBarrier,
       "JSTypedArrayExternalPointer",
       ConstFieldInfo::None(),
       false,
   };
+  access.external_buffer_tag = kArrayBufferViewExternalPointerTag;
   return access;
 }
 

@@ -113,6 +113,8 @@ class V8_EXPORT BackingStore : public v8::internal::BackingStoreBase {
    */
   static void EmptyDeleter(void* data, size_t length, void* deleter_data);
 
+  enum class AllocationKind { kInternal, kExternal };
+
  private:
   /**
    * See [Shared]ArrayBuffer::GetBackingStore and
@@ -260,7 +262,9 @@ class V8_EXPORT ArrayBuffer : public Object {
    */
   static std::unique_ptr<BackingStore> NewBackingStore(
       void* data, size_t byte_length, v8::BackingStore::DeleterCallback deleter,
-      void* deleter_data);
+      void* deleter_data,
+      v8::BackingStore::AllocationKind allocation_kind =
+          v8::BackingStore::AllocationKind::kInternal);
 
   /**
    * Returns a new resizable standalone BackingStore that is allocated using the
@@ -489,7 +493,9 @@ class V8_EXPORT SharedArrayBuffer : public Object {
    */
   static std::unique_ptr<BackingStore> NewBackingStore(
       void* data, size_t byte_length, v8::BackingStore::DeleterCallback deleter,
-      void* deleter_data);
+      void* deleter_data,
+      v8::BackingStore::AllocationKind allocation_kind =
+          v8::BackingStore::AllocationKind::kInternal);
 
   /**
    * Get a shared pointer to the backing store of this array buffer. This

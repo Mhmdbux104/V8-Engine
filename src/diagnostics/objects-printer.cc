@@ -1895,8 +1895,13 @@ void JSTypedArray::JSTypedArrayPrint(std::ostream& os) {
   Tagged_t base_ptr = static_cast<Tagged_t>(base_pointer().ptr());
   os << "\n   - base_pointer: "
      << reinterpret_cast<void*>(static_cast<Address>(base_ptr));
-  os << "\n   - external_pointer: "
-     << reinterpret_cast<void*>(external_pointer());
+  if (is_backing_store_external()) {
+    os << "\n   - external_pointer: "
+       << reinterpret_cast<void*>(external_pointer());
+  } else {
+    os << "\n   - off_heap_pointer: "
+       << reinterpret_cast<void*>(off_heap_pointer());
+  }
   if (!IsJSArrayBuffer(buffer())) {
     os << "\n <invalid buffer>\n";
     return;

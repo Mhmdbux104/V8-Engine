@@ -175,6 +175,9 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to JSTypedArray::base_pointer() field.
   static FieldAccess ForJSTypedArrayBasePointer();
 
+  // Provides access to JSTypedArray::off_heap_pointer() field.
+  static FieldAccess ForJSTypedArrayOffHeapPointer();
+
   // Provides access to JSTypedArray::external_pointer() field.
   static FieldAccess ForJSTypedArrayExternalPointer();
 

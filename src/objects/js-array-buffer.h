@@ -47,6 +47,8 @@ class JSArrayBuffer
   // It should not be assumed that this will be nullptr for empty ArrayBuffers.
   DECL_GETTER(backing_store, void*)
   inline void set_backing_store(Isolate* isolate, void* value);
+  inline void set_external_backing_store(Isolate* isolate, void* value,
+                                         size_t len);
 
   // [extension]: extension object used for GC
   DECL_PRIMITIVE_ACCESSORS(extension, ArrayBufferExtension*)
@@ -80,6 +82,8 @@ class JSArrayBuffer
   // [is_resizable_by_js]: true if this is a ResizableArrayBuffer or a
   // GrowableSharedArrayBuffer.
   DECL_BOOLEAN_ACCESSORS(is_resizable_by_js)
+
+  DECL_BOOLEAN_ACCESSORS(is_backing_store_external)
 
   // An ArrayBuffer is empty if its BackingStore is empty or if there is none.
   // An empty ArrayBuffer will have a byte_length of zero but not necessarily a
@@ -272,6 +276,7 @@ class JSArrayBufferView
 
   DECL_BOOLEAN_ACCESSORS(is_length_tracking)
   DECL_BOOLEAN_ACCESSORS(is_backed_by_rab)
+  DECL_BOOLEAN_ACCESSORS(is_backing_store_external)
   inline bool IsVariableLength() const;
 
   static_assert(IsAligned(kRawByteOffsetOffset, kUIntptrSize));
@@ -340,7 +345,7 @@ class JSTypedArray
   // is a simple addition of a (potentially sign-extended) |base_pointer| loaded
   // as Tagged_t value and an |external_pointer| value.
   // For full-pointer mode the compensation value is zero.
-  static inline Address ExternalPointerCompensationForOnHeapArray(
+  static inline Address OffHeapPointerCompensationForOnHeapArray(
       PtrComprCageBase cage_base);
 
   //
@@ -352,15 +357,14 @@ class JSTypedArray
   // array object and upon deserialization it is converted back to actual
   // external (off-heap) pointer value.
   // The backing store reference is stored in the external_pointer field.
-  inline uint32_t GetExternalBackingStoreRefForDeserialization() const;
-  inline void SetExternalBackingStoreRefForSerialization(uint32_t ref);
+  inline uint32_t GetOffHeapBackingStoreRefForDeserialization() const;
+  inline void SetOffHeapBackingStoreRefForSerialization(uint32_t ref);
 
   // Subtracts external pointer compensation from the external pointer value.
-  inline void RemoveExternalPointerCompensationForSerialization(
+  inline void RemoveOffHeapPointerCompensationForSerialization(
       Isolate* isolate);
   // Adds external pointer compensation to the external pointer value.
-  inline void AddExternalPointerCompensationForDeserialization(
-      Isolate* isolate);
+  inline void AddOffHeapPointerCompensationForDeserialization(Isolate* isolate);
 
   static inline MaybeHandle<JSTypedArray> Validate(Isolate* isolate,
                                                    Handle<Object> receiver,
@@ -397,10 +401,12 @@ class JSTypedArray
   inline size_t LengthUnchecked() const;
 
   DECL_GETTER(external_pointer, Address)
+  DECL_GETTER(off_heap_pointer, Address)
 
   DECL_SETTER(base_pointer, Tagged<Object>)
   DECL_RELEASE_SETTER(base_pointer, Tagged<Object>)
 
+  inline void set_off_heap_pointer(Isolate* isolate, Address value);
   inline void set_external_pointer(Isolate* isolate, Address value);
 
   TQ_OBJECT_CONSTRUCTORS(JSTypedArray)

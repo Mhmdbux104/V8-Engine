@@ -91,15 +91,20 @@ void JSArrayBuffer::Attach(std::shared_ptr<BackingStore> backing_store) {
   // provided pointer: Either is acceptable. If pointers are sandboxed then
   // null pointers must be replaced by a special null entry.
   if (V8_ENABLE_SANDBOX_BOOL && !backing_store_buffer) {
+    CHECK_IMPLIES(!backing_store_buffer, !backing_store->is_external());
     backing_store_buffer = EmptyBackingStoreBuffer();
   }
-  set_backing_store(isolate, backing_store_buffer);
-
   // GSABs need to read their byte_length from the BackingStore. Maintain the
   // invariant that their byte_length field is always 0.
   auto byte_len =
       (is_shared() && is_resizable_by_js()) ? 0 : backing_store->byte_length();
   CHECK_LE(backing_store->byte_length(), kMaxByteLength);
+  if (V8_ENABLE_SANDBOX_BOOL && backing_store->is_external()) {
+    set_is_backing_store_external(true);
+    set_external_backing_store(isolate, backing_store_buffer, byte_len);
+  } else {
+    set_backing_store(isolate, backing_store_buffer);
+  }
   set_byte_length(byte_len);
   // For Wasm memories, it is possible for the backing store maximum to be
   // different from the JSArrayBuffer maximum. The maximum pages allowed on a
