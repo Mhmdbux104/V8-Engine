@@ -16,6 +16,40 @@
       "message": "PTAL!",
       "revId": "56a30518a4ac33e93e973a40cf9da7cfec0e4270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843fd58c_a1c68a91",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4261,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-28T09:18:00Z",
+      "side": 1,
+      "message": "If it\u0027s not kSmi it should be kNumber I guess? What about passing the NodeType in as argument instead of the flag",
+      "revId": "56a30518a4ac33e93e973a40cf9da7cfec0e4270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047be251_0bc72c72",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6926,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-05-28T09:18:00Z",
+      "side": 1,
+      "message": "If `IsFastElementsKind` we can assume it\u0027s NodeType::kSmi, otherwise it can be NodeType::kNumber.",
+      "revId": "56a30518a4ac33e93e973a40cf9da7cfec0e4270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
