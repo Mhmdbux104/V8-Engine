@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a7fce22_86269af1",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-05-28T08:24:37Z",
+      "side": 1,
+      "message": "Changes in this file are so that variants don\u0027t expect a failure when the same non-bool flag is set twice with the same value.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 1
+      },
+      "revId": "9ebcf382423533300e9b6d97e797bc66de6972b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
