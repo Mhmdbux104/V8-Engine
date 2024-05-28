@@ -55,6 +55,11 @@ void CppHeapPointerTableEntry::MakeZappedEntry() {
 }
 
 void CppHeapPointerTableEntry::MakeFreelistEntry(uint32_t next_entry_index) {
+  MakeFreelistEntryUnlocked(next_entry_index);
+}
+
+void CppHeapPointerTableEntry::MakeFreelistEntryUnlocked(
+    uint32_t next_entry_index) {
   static_assert(kMaxCppHeapPointers <= std::numeric_limits<uint32_t>::max());
   Payload new_payload(next_entry_index, CppHeapPointerTag::kFreeEntryTag);
   payload_.store(new_payload, std::memory_order_relaxed);
