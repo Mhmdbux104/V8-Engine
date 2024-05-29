@@ -70,6 +70,24 @@
       "parentUuid": "a31f3926_2d3b3b71",
       "revId": "1ecc8c685ee656487b00a4abb45e8a67b2473baf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "752013bb_058b5c41",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/new-array.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-05-29T01:24:35Z",
+      "side": 1,
+      "message": "Thanks Darius, I can\u0027t reproduce the problem on the main branch, will separate the tests if it happens again.",
+      "parentUuid": "4af8b562_a8a3c70d",
+      "revId": "1ecc8c685ee656487b00a4abb45e8a67b2473baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
