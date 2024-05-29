@@ -34,6 +34,24 @@
       "parentUuid": "8c0c17ba_fbab46e1",
       "revId": "aabb0de7fec43862f6d184f4438c5f164da4c903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be2384f_420c9876",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525732
+      },
+      "writtenOn": "2024-05-29T06:54:16Z",
+      "side": 1,
+      "message": "Thanks for helping to revert this CL. I will add the SpeculationMode condition check.",
+      "parentUuid": "5b94e4f1_153191fa",
+      "revId": "aabb0de7fec43862f6d184f4438c5f164da4c903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
