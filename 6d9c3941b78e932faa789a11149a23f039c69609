@@ -150,6 +150,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d94a0ffc_bc8babb4",
+        "filename": "src/profiler/allocation-tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-29T12:25:54Z",
+      "side": 1,
+      "message": "Global accepts only API types. So you need to pass it via Local\u003cType\u003e.",
+      "parentUuid": "1c46442b_57a8344a",
+      "range": {
+        "startLine": 155,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "6d9c3941b78e932faa789a11149a23f039c69609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0ce88d3_e7968b85",
         "filename": "src/profiler/allocation-tracker.h",
         "patchSetId": 2
