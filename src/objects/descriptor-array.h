@@ -226,6 +226,9 @@ class DescriptorArray
   using EntryDetailsField = TaggedField<Smi, kEntryDetailsOffset>;
   using EntryValueField = TaggedField<MaybeObject, kEntryValueOffset>;
 
+  // inline bool may_have_interesting_properties_2() const;
+  DECL_PRIMITIVE_ACCESSORS(may_have_interesting_properties_2, bool)
+
  private:
   inline void SetKey(InternalIndex descriptor_number, Tagged<Name> key);
   inline void SetValue(InternalIndex descriptor_number,
