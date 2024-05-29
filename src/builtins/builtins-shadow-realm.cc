@@ -46,7 +46,7 @@ BUILTIN(ShadowRealmConstructor) {
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, result,
       JSObject::New(target, new_target, Handle<AllocationSite>::null()));
-  Handle<JSShadowRealm> O = Handle<JSShadowRealm>::cast(result);
+  DirectHandle<JSShadowRealm> O = Handle<JSShadowRealm>::cast(result);
 
   // 4. Set O.[[ShadowRealm]] to realmRec.
   // 9. Set O.[[ExecutionContext]] to context.
@@ -59,9 +59,9 @@ BUILTIN(ShadowRealmConstructor) {
 namespace {
 
 // https://tc39.es/proposal-shadowrealm/#sec-getwrappedvalue
-MaybeHandle<Object> GetWrappedValue(Isolate* isolate,
-                                    Handle<NativeContext> creation_context,
-                                    Handle<Object> value) {
+MaybeHandle<Object> GetWrappedValue(
+    Isolate* isolate, DirectHandle<NativeContext> creation_context,
+    Handle<Object> value) {
   // 1. If Type(value) is Object, then
   if (!IsJSReceiver(*value)) {
     // 2. Return value.
@@ -100,7 +100,8 @@ BUILTIN(ShadowRealmPrototypeEvaluate) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kIncompatibleMethodReceiver));
   }
-  Handle<JSShadowRealm> shadow_realm = Handle<JSShadowRealm>::cast(receiver);
+  DirectHandle<JSShadowRealm> shadow_realm =
+      Handle<JSShadowRealm>::cast(receiver);
 
   // 3. If Type(sourceText) is not String, throw a TypeError exception.
   if (!IsString(*source_text)) {
@@ -194,8 +195,9 @@ BUILTIN(ShadowRealmPrototypeEvaluate) {
     isolate->clear_internal_exception();
     if (is_parse_failed) {
       Handle<JSObject> error_object = Handle<JSObject>::cast(exception);
-      Handle<String> message = Handle<String>::cast(JSReceiver::GetDataProperty(
-          isolate, error_object, factory->message_string()));
+      DirectHandle<String> message =
+          Handle<String>::cast(JSReceiver::GetDataProperty(
+              isolate, error_object, factory->message_string()));
 
       return isolate->ReThrow(
           *factory->NewError(isolate->syntax_error_function(), message));

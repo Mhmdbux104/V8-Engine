@@ -34,7 +34,7 @@ class CompilationCacheEvalOrScript {
   void Clear();
 
   // Removes given shared function info from sub-cache.
-  void Remove(Handle<SharedFunctionInfo> function_info);
+  void Remove(DirectHandle<SharedFunctionInfo> function_info);
 
  protected:
   Isolate* isolate() const { return isolate_; }
@@ -82,11 +82,11 @@ class CompilationCacheEval : public CompilationCacheEvalOrScript {
 
   InfoCellPair Lookup(Handle<String> source,
                       Handle<SharedFunctionInfo> outer_info,
-                      Handle<Context> native_context,
+                      DirectHandle<Context> native_context,
                       LanguageMode language_mode, int position);
 
   void Put(Handle<String> source, Handle<SharedFunctionInfo> outer_info,
-           Handle<SharedFunctionInfo> function_info,
+           DirectHandle<SharedFunctionInfo> function_info,
            Handle<Context> native_context, Handle<FeedbackCell> feedback_cell,
            int position);
 
@@ -104,7 +104,7 @@ class CompilationCacheRegExp {
   MaybeHandle<FixedArray> Lookup(Handle<String> source, JSRegExp::Flags flags);
 
   void Put(Handle<String> source, JSRegExp::Flags flags,
-           Handle<FixedArray> data);
+           DirectHandle<FixedArray> data);
 
   // The number of generations for the RegExp sub cache.
   static const int kGenerations = 2;
@@ -182,7 +182,7 @@ class V8_EXPORT_PRIVATE CompilationCache {
   void Clear();
 
   // Remove given shared function info from all caches.
-  void Remove(Handle<SharedFunctionInfo> function_info);
+  void Remove(DirectHandle<SharedFunctionInfo> function_info);
 
   // GC support.
   void Iterate(RootVisitor* v);

@@ -75,7 +75,7 @@ Tagged<SharedFunctionInfo> DeoptimizationData::GetInlinedFunction(int index) {
 }
 
 #ifdef DEBUG
-void DeoptimizationData::Verify(Handle<BytecodeArray> bytecode) const {
+void DeoptimizationData::Verify(DirectHandle<BytecodeArray> bytecode) const {
 #ifdef V8_USE_ZLIB
   if (V8_UNLIKELY(v8_flags.turbo_compress_frame_translations)) {
     return;
