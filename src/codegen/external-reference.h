@@ -92,12 +92,15 @@ class StatsCounter;
   EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_SANDBOX(V)
 
 #ifdef V8_ENABLE_SANDBOX
-#define EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_SANDBOX(V)         \
-  V(external_pointer_table_address,                             \
-    "Isolate::external_pointer_table_address()")                \
-  V(shared_external_pointer_table_address_address,              \
-    "Isolate::shared_external_pointer_table_address_address()") \
-  V(trusted_pointer_table_base_address,                         \
+#define EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_SANDBOX(V)                        \
+  V(external_pointer_table_address,                                            \
+    "Isolate::external_pointer_table_address()")                               \
+  V(shared_external_pointer_table_address_address,                             \
+    "Isolate::shared_external_pointer_table_address_address()")                \
+  V(external_buffer_table_address, "Isolate::external_buffer_table_address()") \
+  V(shared_external_buffer_table_address_address,                              \
+    "Isolate::shared_external_buffer_table_address_address()")                 \
+  V(trusted_pointer_table_base_address,                                        \
     "Isolate::trusted_pointer_table_base_address()")
 #else
 #define EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_SANDBOX(V)
@@ -126,6 +129,8 @@ class StatsCounter;
   V(address_of_uint32_bias, "uint32_bias")                                     \
   V(allocate_and_initialize_young_external_pointer_table_entry,                \
     "AllocateAndInitializeYoungExternalPointerTableEntry")                     \
+  V(allocate_and_initialize_external_buffer_table_entry,                       \
+    "AllocateAndInitializeExternalBufferTableEntry")                           \
   V(baseline_pc_for_bytecode_offset, "BaselinePCForBytecodeOffset")            \
   V(baseline_pc_for_next_executed_bytecode,                                    \
     "BaselinePCForNextExecutedBytecode")                                       \

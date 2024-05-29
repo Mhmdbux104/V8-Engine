@@ -94,6 +94,9 @@ class TypedArrayBuiltinsAssembler : public CodeStubAssembler {
   void SetJSTypedArrayOffHeapDataPtr(TNode<JSTypedArray> holder,
                                      TNode<RawPtrT> base,
                                      TNode<UintPtrT> offset);
+  void SetJSTypedArrayExternalDataPtr(TNode<JSTypedArray> holder,
+                                      TNode<RawPtrT> base,
+                                      TNode<UintPtrT> offset);
   void StoreJSTypedArrayElementFromNumeric(TNode<Context> context,
                                            TNode<JSTypedArray> typed_array,
                                            TNode<UintPtrT> index_node,

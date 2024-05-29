@@ -1793,6 +1793,19 @@ TNode<RawPtrT> CodeStubAssembler::ExternalPointerTableAddress(
   return ExternalConstant(
       ExternalReference::external_pointer_table_address(isolate()));
 }
+
+TNode<RawPtrT> CodeStubAssembler::ExternalBufferTableAddress(
+    ExternalBufferTag tag) {
+  if (IsSharedExternalBufferType(tag)) {
+    TNode<ExternalReference> table_address_address = ExternalConstant(
+        ExternalReference::shared_external_buffer_table_address_address(
+            isolate()));
+    return UncheckedCast<RawPtrT>(
+        Load(MachineType::Pointer(), table_address_address));
+  }
+  return ExternalConstant(
+      ExternalReference::external_buffer_table_address(isolate()));
+}
 #endif  // V8_ENABLE_SANDBOX
 
 TNode<RawPtrT> CodeStubAssembler::LoadExternalPointerFromObject(
@@ -1959,6 +1972,61 @@ TNode<RawPtrT> CodeStubAssembler::LoadCodeEntrypointViaCodePointerField(
     entry = UncheckedCast<UintPtrT>(WordXor(entry, UintPtrConstant(tag)));
   }
   return UncheckedCast<RawPtrT>(UncheckedCast<WordT>(entry));
+}
+
+std::pair<TNode<RawPtrT>, TNode<UintPtrT>>
+CodeStubAssembler::LoadExternalBufferFromObject(TNode<HeapObject> object,
+                                                TNode<IntPtrT> offset,
+                                                ExternalBufferTag tag) {
+  DCHECK_NE(tag, kExternalBufferNullTag);
+  TNode<RawPtrT> external_buffer_table_address =
+      ExternalBufferTableAddress(tag);
+  TNode<RawPtrT> table = UncheckedCast<RawPtrT>(
+      Load(MachineType::Pointer(), external_buffer_table_address,
+           UintPtrConstant(Internals::kExternalBufferTableBasePointerOffset)));
+
+  TNode<ExternalBufferHandleT> handle =
+      LoadObjectField<ExternalBufferHandleT>(object, offset);
+
+  TNode<Uint32T> index =
+      Word32Shr(handle, UniqueUint32Constant(kExternalBufferHandleShift));
+  TNode<UintPtrT> entry_offset = ChangeUint32ToWord(Word32Shl(
+      index, UniqueUint32Constant(kExternalBufferTableEntrySizeLog2)));
+
+  TNode<UintPtrT> entry = Load<UintPtrT>(table, entry_offset);
+  entry = UncheckedCast<UintPtrT>(WordAnd(entry, UintPtrConstant(~tag)));
+  TNode<RawPtrT> pointer = UncheckedCast<RawPtrT>(UncheckedCast<WordT>(entry));
+
+  entry_offset = UintPtrAdd(entry_offset,
+                            UintPtrConstant(kExternalBufferTableEntrySize / 2));
+  TNode<UintPtrT> size = Load<UintPtrT>(table, entry_offset);
+  return {pointer, size};
+}
+
+void CodeStubAssembler::StoreExternalBufferToObject(TNode<HeapObject> object,
+                                                    TNode<IntPtrT> offset,
+                                                    TNode<RawPtrT> pointer,
+                                                    ExternalBufferTag tag) {
+  DCHECK_NE(tag, kExternalBufferNullTag);
+
+  const TNode<ExternalReference>
+      allocate_and_initialize_external_buffer_table_entry_function =
+          ExternalConstant(
+              ExternalReference::
+                  allocate_and_initialize_external_buffer_table_entry());
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+  TNode<ExternalBufferHandleT> handle =
+      UncheckedCast<ExternalBufferHandleT>(CallCFunction(
+          allocate_and_initialize_external_buffer_table_entry_function,
+          MachineType::Uint32(),
+          std::make_pair(MachineType::Pointer(), isolate_ptr),
+          std::make_pair(MachineType::UintPtr(), pointer),
+          std::make_pair(MachineType::Uint64(), Uint64Constant(tag))));
+
+  StoreNoWriteBarrier(MachineRepresentation::kWord32, object,
+                      IntPtrSub(offset, IntPtrConstant(kHeapObjectTag)),
+                      handle);
 }
 #endif  // V8_ENABLE_SANDBOX
 
@@ -2799,9 +2867,12 @@ TNode<IntPtrT> CodeStubAssembler::LoadPropertyArrayLength(
 TNode<RawPtrT> CodeStubAssembler::LoadJSTypedArrayDataPtr(
     TNode<JSTypedArray> typed_array) {
   // Data pointer = external_pointer + static_cast<Tagged_t>(base_pointer).
-  TNode<RawPtrT> external_pointer =
-      LoadJSTypedArrayExternalPointerPtr(typed_array);
+  TVARIABLE(RawPtrT, var_result);
+  Label is_external(this), done(this);
+  GotoIf(IsJSArrayBufferViewBackingStoreExternal(typed_array), &is_external);
 
+  TNode<RawPtrT> external_pointer =
+      LoadJSTypedArrayOffHeapPointerPtr(typed_array);
   TNode<IntPtrT> base_pointer;
   if (COMPRESS_POINTERS_BOOL) {
     TNode<Int32T> compressed_base =
@@ -2816,7 +2887,17 @@ TNode<RawPtrT> CodeStubAssembler::LoadJSTypedArrayDataPtr(
     base_pointer =
         LoadObjectField<IntPtrT>(typed_array, JSTypedArray::kBasePointerOffset);
   }
-  return RawPtrAdd(external_pointer, base_pointer);
+  var_result = RawPtrAdd(external_pointer, base_pointer);
+  Goto(&done);
+
+  BIND(&is_external);
+  {
+    var_result = LoadJSTypedArrayExternalPointerPtr(typed_array);
+    Goto(&done);
+  }
+
+  BIND(&done);
+  return var_result.value();
 }
 
 TNode<BigInt> CodeStubAssembler::LoadFixedBigInt64ArrayElementAsTagged(
@@ -16074,8 +16155,16 @@ void CodeStubAssembler::ThrowIfArrayBufferViewBufferIsDetached(
 
 TNode<UintPtrT> CodeStubAssembler::LoadJSArrayBufferByteLength(
     TNode<JSArrayBuffer> array_buffer) {
+#if 1
   return LoadBoundedSizeFromObject(array_buffer,
                                    JSArrayBuffer::kRawByteLengthOffset);
+#else
+  TNode<UintPtrT> size;
+  std::tie(std::ignore, size) = LoadExternalBufferFromObject(
+      array_buffer, IntPtrConstant(offsetof(JSArrayBuffer, backing_store_)),
+      kArrayBufferBackingStoreTag);
+  return size;
+#endif
 }
 
 TNode<UintPtrT> CodeStubAssembler::LoadJSArrayBufferMaxByteLength(
@@ -16086,8 +16175,25 @@ TNode<UintPtrT> CodeStubAssembler::LoadJSArrayBufferMaxByteLength(
 
 TNode<RawPtrT> CodeStubAssembler::LoadJSArrayBufferBackingStorePtr(
     TNode<JSArrayBuffer> array_buffer) {
-  return LoadSandboxedPointerFromObject(array_buffer,
-                                        JSArrayBuffer::kBackingStoreOffset);
+  TVARIABLE(RawPtrT, var_result);
+  Label if_external_backing_store(this), done(this);
+  GotoIf(IsArrayBufferBackingStoreExternal(array_buffer),
+         &if_external_backing_store);
+
+  var_result = LoadSandboxedPointerFromObject(
+      array_buffer, JSArrayBuffer::kBackingStoreOffset);
+  Goto(&done);
+
+  BIND(&if_external_backing_store);
+  {
+    std::tie(var_result, std::ignore) = LoadExternalBufferFromObject(
+        array_buffer, IntPtrConstant(JSArrayBuffer::kBackingStoreOffset),
+        kArrayBufferBackingStoreTag);
+    Goto(&done);
+  }
+
+  BIND(&done);
+  return var_result.value();
 }
 
 TNode<JSArrayBuffer> CodeStubAssembler::LoadJSArrayBufferViewBuffer(

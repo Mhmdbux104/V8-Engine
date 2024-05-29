@@ -42,11 +42,13 @@ constexpr uint64_t kExternalBufferTagShift = 48;
 // in this way must therefore always be thread-safe.
 #define SHARED_EXTERNAL_BUFFER_TAGS(V) \
   V(kFirstSharedBufferTag, TAG(0))     \
-  V(kLastSharedBufferTag, TAG(0))
+  V(kLastSharedBufferTag,  TAG(0))
 
 // External buffers using these tags are kept in a per-Isolate external
 // buffer table and can only be accessed when this Isolate is active.
-#define PER_ISOLATE_EXTERNAL_BUFFER_TAGS(V)
+#define PER_ISOLATE_EXTERNAL_BUFFER_TAGS(V)        \
+  V(kArrayBufferBackingStoreTag,        TAG(10))   \
+  V(kArrayBufferViewExternalPointerTag, TAG(11))
 
 // All external buffer tags.
 #define ALL_EXTERNAL_BUFFER_TAGS(V) \

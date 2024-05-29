@@ -2123,8 +2123,17 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return isolate_data_.external_buffer_table_;
   }
 
+  Address external_buffer_table_address() {
+    return reinterpret_cast<Address>(&isolate_data_.external_buffer_table_);
+  }
+
   ExternalBufferTable& shared_external_buffer_table() {
     return *isolate_data_.shared_external_buffer_table_;
+  }
+
+  Address shared_external_buffer_table_address_address() {
+    return reinterpret_cast<Address>(
+        &isolate_data_.shared_external_buffer_table_);
   }
 
   ExternalBufferTable::Space* shared_external_buffer_space() {

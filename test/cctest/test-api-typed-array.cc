@@ -360,15 +360,26 @@ void ObjectWithExternalArrayTestHelper(Local<Context> context,
 
 template <typename ElementType, typename TypedArray, class ArrayBufferType>
 void TypedArrayTestHelper(i::ExternalArrayType array_type, int64_t low,
-                          int64_t high) {
+                          int64_t high, bool use_external_bs) {
   const int kElementCount = 50;
+  uint8_t* external_buffer = nullptr;
 
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   v8::HandleScope handle_scope(isolate);
 
-  Local<ArrayBufferType> ab =
-      ArrayBufferType::New(isolate, (kElementCount + 2) * sizeof(ElementType));
+  size_t length = (kElementCount + 2) * sizeof(ElementType);
+  Local<ArrayBufferType> ab;
+  if (use_external_bs) {
+    external_buffer = new uint8_t[length];
+    std::unique_ptr<v8::BackingStore> backing_store =
+        ArrayBufferType::NewBackingStore(
+            external_buffer, length, v8::BackingStore::EmptyDeleter, nullptr,
+            v8::BackingStore::AllocationKind::kExternal);
+    ab = ArrayBufferType::New(isolate, std::move(backing_store));
+  } else {
+    ab = ArrayBufferType::New(isolate, length);
+  }
   Local<TypedArray> ta =
       TypedArray::New(ab, 2 * sizeof(ElementType), kElementCount);
   CheckInternalFieldsAreZero<v8::ArrayBufferView>(ta);
@@ -391,54 +402,41 @@ void TypedArrayTestHelper(i::ExternalArrayType array_type, int64_t low,
   i::Handle<i::JSTypedArray> i_ta = v8::Utils::OpenHandle(*ta);
   CHECK(!i_ta->is_length_tracking());
   CHECK(!i_ta->is_backed_by_rab());
+  if (use_external_bs) {
+    delete[] external_buffer;
+  }
 }
 
 }  // namespace
 
-THREADED_TEST(Uint8Array) {
-  TypedArrayTestHelper<uint8_t, v8::Uint8Array, v8::ArrayBuffer>(
-      i::kExternalUint8Array, 0, 0xFF);
-}
+#define TEST_TYPED_ARRAY(array_name, array_type, element_type, low, high)      \
+  THREADED_TEST(array_name) {                                                  \
+    TypedArrayTestHelper<element_type, v8::array_name, v8::ArrayBuffer>(       \
+        array_type, low, high, false);                                         \
+  }                                                                            \
+  THREADED_TEST(Shared##array_name) {                                          \
+    TypedArrayTestHelper<element_type, v8::array_name, v8::SharedArrayBuffer>( \
+        array_type, low, high, false);                                         \
+  }                                                                            \
+  THREADED_TEST(External##array_name) {                                        \
+    TypedArrayTestHelper<element_type, v8::array_name, v8::ArrayBuffer>(       \
+        array_type, low, high, true);                                          \
+  }                                                                            \
+  THREADED_TEST(External_Shared##array_name) {                                 \
+    TypedArrayTestHelper<element_type, v8::array_name, v8::SharedArrayBuffer>( \
+        array_type, low, high, true);                                          \
+  }
 
-THREADED_TEST(Int8Array) {
-  TypedArrayTestHelper<int8_t, v8::Int8Array, v8::ArrayBuffer>(
-      i::kExternalInt8Array, -0x80, 0x7F);
-}
-
-THREADED_TEST(Uint16Array) {
-  TypedArrayTestHelper<uint16_t, v8::Uint16Array, v8::ArrayBuffer>(
-      i::kExternalUint16Array, 0, 0xFFFF);
-}
-
-THREADED_TEST(Int16Array) {
-  TypedArrayTestHelper<int16_t, v8::Int16Array, v8::ArrayBuffer>(
-      i::kExternalInt16Array, -0x8000, 0x7FFF);
-}
-
-THREADED_TEST(Uint32Array) {
-  TypedArrayTestHelper<uint32_t, v8::Uint32Array, v8::ArrayBuffer>(
-      i::kExternalUint32Array, 0, UINT_MAX);
-}
-
-THREADED_TEST(Int32Array) {
-  TypedArrayTestHelper<int32_t, v8::Int32Array, v8::ArrayBuffer>(
-      i::kExternalInt32Array, INT_MIN, INT_MAX);
-}
-
-THREADED_TEST(Float32Array) {
-  TypedArrayTestHelper<float, v8::Float32Array, v8::ArrayBuffer>(
-      i::kExternalFloat32Array, -500, 500);
-}
-
-THREADED_TEST(Float64Array) {
-  TypedArrayTestHelper<double, v8::Float64Array, v8::ArrayBuffer>(
-      i::kExternalFloat64Array, -500, 500);
-}
-
-THREADED_TEST(Uint8ClampedArray) {
-  TypedArrayTestHelper<uint8_t, v8::Uint8ClampedArray, v8::ArrayBuffer>(
-      i::kExternalUint8ClampedArray, 0, 0xFF);
-}
+TEST_TYPED_ARRAY(Uint8Array, i::kExternalUint8Array, uint8_t, 0, 0xFF)
+TEST_TYPED_ARRAY(Int8Array, i::kExternalInt8Array, int8_t, -0x80, 0x7F)
+TEST_TYPED_ARRAY(Uint16Array, i::kExternalUint16Array, uint16_t, 0, 0xFFFF)
+TEST_TYPED_ARRAY(Int16Array, i::kExternalInt16Array, int16_t, -0x8000, 0x7FFF)
+TEST_TYPED_ARRAY(Uint32Array, i::kExternalUint32Array, uint32_t, 0, UINT_MAX)
+TEST_TYPED_ARRAY(Int32Array, i::kExternalInt32Array, int32_t, INT_MIN, INT_MAX)
+TEST_TYPED_ARRAY(Float32Array, i::kExternalFloat32Array, float, -500, 500)
+TEST_TYPED_ARRAY(Float64Array, i::kExternalFloat64Array, double, -500, 500)
+TEST_TYPED_ARRAY(Uint8ClampedArray, i::kExternalUint8ClampedArray, uint8_t, 0,
+                 0xFF)
 
 THREADED_TEST(DataView) {
   const int kSize = 50;
@@ -459,51 +457,6 @@ THREADED_TEST(DataView) {
   i::Handle<i::JSDataViewOrRabGsabDataView> i_dv = v8::Utils::OpenHandle(*dv);
   CHECK(!i_dv->is_length_tracking());
   CHECK(!i_dv->is_backed_by_rab());
-}
-
-THREADED_TEST(SharedUint8Array) {
-  TypedArrayTestHelper<uint8_t, v8::Uint8Array, v8::SharedArrayBuffer>(
-      i::kExternalUint8Array, 0, 0xFF);
-}
-
-THREADED_TEST(SharedInt8Array) {
-  TypedArrayTestHelper<int8_t, v8::Int8Array, v8::SharedArrayBuffer>(
-      i::kExternalInt8Array, -0x80, 0x7F);
-}
-
-THREADED_TEST(SharedUint16Array) {
-  TypedArrayTestHelper<uint16_t, v8::Uint16Array, v8::SharedArrayBuffer>(
-      i::kExternalUint16Array, 0, 0xFFFF);
-}
-
-THREADED_TEST(SharedInt16Array) {
-  TypedArrayTestHelper<int16_t, v8::Int16Array, v8::SharedArrayBuffer>(
-      i::kExternalInt16Array, -0x8000, 0x7FFF);
-}
-
-THREADED_TEST(SharedUint32Array) {
-  TypedArrayTestHelper<uint32_t, v8::Uint32Array, v8::SharedArrayBuffer>(
-      i::kExternalUint32Array, 0, UINT_MAX);
-}
-
-THREADED_TEST(SharedInt32Array) {
-  TypedArrayTestHelper<int32_t, v8::Int32Array, v8::SharedArrayBuffer>(
-      i::kExternalInt32Array, INT_MIN, INT_MAX);
-}
-
-THREADED_TEST(SharedFloat32Array) {
-  TypedArrayTestHelper<float, v8::Float32Array, v8::SharedArrayBuffer>(
-      i::kExternalFloat32Array, -500, 500);
-}
-
-THREADED_TEST(SharedFloat64Array) {
-  TypedArrayTestHelper<double, v8::Float64Array, v8::SharedArrayBuffer>(
-      i::kExternalFloat64Array, -500, 500);
-}
-
-THREADED_TEST(SharedUint8ClampedArray) {
-  TypedArrayTestHelper<uint8_t, v8::Uint8ClampedArray, v8::SharedArrayBuffer>(
-      i::kExternalUint8ClampedArray, 0, 0xFF);
 }
 
 THREADED_TEST(SharedDataView) {

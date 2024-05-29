@@ -319,7 +319,7 @@ inline void MaglevAssembler::BuildTypedArrayDataPointer(Register data_pointer,
                                                         Register object) {
   DCHECK_NE(data_pointer, object);
   ldr(data_pointer,
-      FieldMemOperand(object, JSTypedArray::kExternalPointerOffset));
+      FieldMemOperand(object, JSTypedArray::kOffHeapPointerOffset));
   if (JSTypedArray::kMaxSizeInHeap == 0) return;
   ScratchRegisterScope temps(this);
   Register base = temps.Acquire();

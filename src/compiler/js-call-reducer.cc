@@ -6652,10 +6652,52 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
             graph()->NewNode(simplified()->LoadField(
                                  AccessBuilder::ForJSTypedArrayBasePointer()),
                              iterated_object, etrue, if_true);
-        Node* external_ptr = etrue = graph()->NewNode(
-            simplified()->LoadField(
-                AccessBuilder::ForJSTypedArrayExternalPointer()),
-            iterated_object, etrue, if_true);
+        // Check if {iterated_object}s JSArrayBuffer has external backing store.
+        Node* buffer = etrue =
+            graph()->NewNode(simplified()->LoadField(
+                                 AccessBuilder::ForJSArrayBufferViewBuffer()),
+                             iterated_object, etrue, if_true);
+        Node* buffer_bit_field = etrue = graph()->NewNode(
+            simplified()->LoadField(AccessBuilder::ForJSArrayBufferBitField()),
+            buffer, etrue, if_true);
+        Node* check = graph()->NewNode(
+            simplified()->NumberEqual(),
+            graph()->NewNode(
+                simplified()->NumberBitwiseAnd(), buffer_bit_field,
+                jsgraph()->ConstantNoHole(
+                    JSArrayBuffer::IsBackingStoreExternalBit::kMask)),
+            jsgraph()->ZeroConstant());
+        Node* branch = graph()->NewNode(common()->Branch(BranchHint::kNone),
+                                        check, if_true);
+
+        Node* external_ptr_true;
+        Node* bs_check_etrue = etrue;
+        Node* bs_check_if_true = graph()->NewNode(common()->IfTrue(), branch);
+        {
+          // Load the external pointer from the {iterated_object}.
+          external_ptr_true = bs_check_etrue = graph()->NewNode(
+              simplified()->LoadField(
+                  AccessBuilder::ForJSTypedArrayOffHeapPointer()),
+              iterated_object, bs_check_etrue, bs_check_if_true);
+        }
+
+        Node* external_ptr_false;
+        Node* bs_check_efalse = etrue;
+        Node* bs_check_if_false = graph()->NewNode(common()->IfFalse(), branch);
+        {
+          external_ptr_false = bs_check_efalse = graph()->NewNode(
+              simplified()->LoadField(
+                  AccessBuilder::ForJSTypedArrayExternalPointer()),
+              iterated_object, bs_check_efalse, bs_check_if_false);
+        }
+
+        if_true = graph()->NewNode(common()->Merge(2), bs_check_if_true,
+                                   bs_check_if_false);
+        etrue = graph()->NewNode(common()->EffectPhi(2), bs_check_etrue,
+                                 bs_check_efalse, if_true);
+        Node* external_ptr =
+            graph()->NewNode(common()->Phi(MachineRepresentation::kWord64, 2),
+                             external_ptr_true, external_ptr_false, if_true);
 
         ExternalArrayType array_type = kExternalInt8Array;
         switch (elements_kind) {
@@ -6668,11 +6710,6 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
             UNREACHABLE();
 #undef TYPED_ARRAY_CASE
         }
-
-        Node* buffer = etrue =
-            graph()->NewNode(simplified()->LoadField(
-                                 AccessBuilder::ForJSArrayBufferViewBuffer()),
-                             iterated_object, etrue, if_true);
 
         value_true = etrue =
             graph()->NewNode(simplified()->LoadTypedElement(array_type), buffer,

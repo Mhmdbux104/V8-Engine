@@ -547,6 +547,47 @@ TEST(ArrayBuffer_NewBackingStore_EmptyDeleter) {
   CcTest::array_buffer_allocator()->Free(buffer, size);
 }
 
+TEST(ArrayBuffer_ExternalBackingStore) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::HandleScope handle_scope(isolate);
+  const size_t length = 4;
+  uint8_t* buffer = new uint8_t[length];
+  static bool bs_custom_deleter_called = false;
+  auto free_callback = [](void* data, size_t bs_deleter_length,
+                          void* deleter_data) {
+    delete[] static_cast<uint8_t*>(data);
+    bs_custom_deleter_called = true;
+  };
+  std::unique_ptr<v8::BackingStore> backing_store =
+      v8::ArrayBuffer::NewBackingStore(
+          buffer, length, free_callback, nullptr,
+          v8::BackingStore::AllocationKind::kExternal);
+  for (size_t i = 0; i < length; i++) {
+    buffer[i] = static_cast<uint8_t>(i);
+  }
+  v8::Local<v8::ArrayBuffer> ab =
+      v8::ArrayBuffer::New(isolate, std::move(backing_store));
+
+  CHECK(env->Global()->Set(env.local(), v8_str("buffer"), ab).FromJust());
+
+  v8::Local<v8::Value> result =
+      CompileRunChecked(isolate,
+                        "const view = new Int32Array(buffer);"
+                        "view.length;");
+  CHECK_EQ(1, result->Int32Value(env.local()).FromJust());
+  uint32_t value =
+      buffer[0] | (buffer[1] << 8) | (buffer[2] << 16) | (buffer[3] << 24);
+  CHECK_EQ(value, v8_run_int32value(v8_compile("view[0]")));
+  CHECK_EQ(8092, v8_run_int32value(v8_compile("view[0] = 8092; view[0]")));
+  CHECK_EQ(0, memcmp(buffer, "\x9C\x1F", 4));
+  Externalize(ab);
+  ab->Detach(v8::Local<v8::Value>()).Check();
+  CHECK_EQ(0, ab->ByteLength());
+  CHECK_EQ(0, v8_run_int32value(v8_compile("buffer.byteLength")));
+  CHECK(bs_custom_deleter_called);
+}
+
 TEST(SharedArrayBuffer_NewBackingStore_EmptyDeleter) {
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
@@ -582,6 +623,11 @@ THREADED_TEST(BackingStore_NotShared) {
              BackingStoreCustomDeleter,
              reinterpret_cast<void*>(backing_store_custom_deleter_data))
              ->IsShared());
+  uint8_t buffer[10];
+  CHECK(!v8::ArrayBuffer::NewBackingStore(
+             &buffer, 10, v8::BackingStore::EmptyDeleter, nullptr,
+             v8::BackingStore::AllocationKind::kExternal)
+             ->IsShared());
 }
 
 THREADED_TEST(BackingStore_Shared) {
@@ -598,6 +644,11 @@ THREADED_TEST(BackingStore_Shared) {
             backing_store_custom_data, backing_store_custom_length,
             BackingStoreCustomDeleter,
             reinterpret_cast<void*>(backing_store_custom_deleter_data))
+            ->IsShared());
+  uint8_t buffer[10];
+  CHECK(v8::SharedArrayBuffer::NewBackingStore(
+            &buffer, 10, v8::BackingStore::EmptyDeleter, nullptr,
+            v8::BackingStore::AllocationKind::kExternal)
             ->IsShared());
 }
 

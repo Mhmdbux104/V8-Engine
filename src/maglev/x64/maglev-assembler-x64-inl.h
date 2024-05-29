@@ -330,7 +330,7 @@ inline void MaglevAssembler::BuildTypedArrayDataPointer(Register data_pointer,
                                                         Register object) {
   DCHECK_NE(data_pointer, object);
   LoadExternalPointerField(
-      data_pointer, FieldOperand(object, JSTypedArray::kExternalPointerOffset));
+      data_pointer, FieldOperand(object, JSTypedArray::kOffHeapPointerOffset));
   if (JSTypedArray::kMaxSizeInHeap == 0) return;
 
   Register base = kScratchRegister;
