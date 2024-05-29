@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e879b15_e9c24934",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-29T12:20:39Z",
+      "side": 1,
+      "message": "nit: include",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "7704f02f39ca330b82c1dfbd35e91caf4d5dc9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a8ecd96_49c0a6e1",
         "filename": "test/cctest/heap/test-heap.cc",
         "patchSetId": 14
@@ -14,6 +37,24 @@
       "writtenOn": "2024-05-29T01:32:28Z",
       "side": 1,
       "message": "I\u0027m not entirely sure how to get this symbol linkable in some of those builders which failed. explicitly instantiating with LocalIsolate in baseline-compiler.cc didn\u0027t seem to work.",
+      "revId": "7704f02f39ca330b82c1dfbd35e91caf4d5dc9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf89003_7bc41cc7",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 7491,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-29T12:20:39Z",
+      "side": 1,
+      "message": "V8_EXPORT missing on the builder (or the methods that are used in cctest).",
+      "parentUuid": "4a8ecd96_49c0a6e1",
       "revId": "7704f02f39ca330b82c1dfbd35e91caf4d5dc9da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
