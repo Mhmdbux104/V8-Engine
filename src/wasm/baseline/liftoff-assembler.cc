@@ -10,6 +10,7 @@
 #include "src/base/platform/memory.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/macro-assembler-inl.h"
+#include "src/compiler/linkage.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/utils/ostreams.h"
 #include "src/wasm/baseline/liftoff-assembler-inl.h"
@@ -904,6 +905,14 @@ void LiftoffAssembler::FinishCall(const ValueKindSig* sig,
     LiftoffRegister reg_pair[2] = {kGpCacheRegList.GetFirstRegSet(),
                                    kGpCacheRegList.GetFirstRegSet()};
     LiftoffRegList pinned;
+    // Make sure not to clobber results in registers (which might not be the
+    // first values to be processed) prematurely.
+    if (rc == kGpReg) {
+      for (Register r : kGpReturnRegisters) pinned.set(r);
+    } else {
+      DCHECK(rc == kFpReg || rc == kFpRegPair);
+      for (DoubleRegister r : kFpReturnRegisters) pinned.set(r);
+    }
     for (int pair_idx = 0; pair_idx < num_lowered_params; ++pair_idx) {
       LinkageLocation loc =
           call_descriptor->GetReturnLocation(call_desc_return_idx++);
