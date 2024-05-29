@@ -20,6 +20,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e1d34c01_aca7ca8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-29T14:34:52Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8016a1d7_7671dd62",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-29T14:34:52Z",
+      "side": 1,
+      "message": "Do we need this to be non-void as well?",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 24
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "02415d5d_b6ccb98c",
         "filename": "src/builtins/wasm.tq",
         "patchSetId": 2
@@ -41,6 +81,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "07924c89_79c1ec38",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-29T14:34:52Z",
+      "side": 1,
+      "message": "Let\u0027s add an `\u003d nullptr` here.",
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "65897c7d_12e0a458",
@@ -54,6 +111,30 @@
       "writtenOn": "2024-05-29T13:26:17Z",
       "side": 1,
       "message": "If you think this comment is too detailed, I\u0027m happy to drop the interface descriptions from it.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 2
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d62c7d9_fbdf177e",
+        "filename": "src/wasm/signature-hashing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-29T14:34:52Z",
+      "side": 1,
+      "message": "I think it\u0027s nice.",
+      "parentUuid": "65897c7d_12e0a458",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -128,6 +209,76 @@
         "startChar": 15,
         "endLine": 124,
         "endChar": 39
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba0574f_065fe8b1",
+        "filename": "src/wasm/signature-hashing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-29T14:34:52Z",
+      "side": 1,
+      "message": "Up to you but having a few more cases covered might be interesting also for the future in case somebody touches the hashing / signature.",
+      "parentUuid": "3f690821_9eb8bc83",
+      "range": {
+        "startLine": 124,
+        "startChar": 15,
+        "endLine": 124,
+        "endChar": 39
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8937909_4b9791fb",
+        "filename": "src/wasm/signature-hashing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-29T14:34:52Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be zero? (Same for line 150)\nWhat do I miss?",
+      "range": {
+        "startLine": 148,
+        "startChar": 34,
+        "endLine": 148,
+        "endChar": 65
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d85ed7d_7a264218",
+        "filename": "src/wasm/signature-hashing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-29T14:34:52Z",
+      "side": 1,
+      "message": "Shouldn\u0027t all of these be `unsigned`?\nOtherwise, what happens if I have `4` untagged in registers? Wouldn\u0027t that be `0b100` and then it would be sign-extended to `0b111[...]11000` when decoding it? (I guess, you don\u0027t decode it anywhere as you only use it for hashing.)",
+      "range": {
+        "startLine": 169,
+        "startChar": 39,
+        "endLine": 169,
+        "endChar": 42
       },
       "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
