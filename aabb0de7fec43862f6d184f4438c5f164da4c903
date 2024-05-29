@@ -16,6 +16,24 @@
       "message": "Hi @Toon, @Victor, this CL caused a regression( https://issues.chromium.org/issues/343069824), which is related to the `SpeculationMode DECHECK`. Please help me to revert this CL and I will reland it after figure out the root cause, thanks! Moreover, do you know if the `if(current_speculation_mode\u003d\u003dSpeculationMode::kDisallowSpeculation)` preconditions can fix this regression?",
       "revId": "aabb0de7fec43862f6d184f4438c5f164da4c903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b94e4f1_153191fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-29T06:39:30Z",
+      "side": 1,
+      "message": "Yes.\n```\n  if (current_speculation_mode_ \u003d\u003d SpeculationMode::kDisallowSpeculation) {\n    return ReduceResult::Fail();\n  }\n```\n should probably be enough to fix the regression.\n \n I\u0027ll revert the CL for you.",
+      "parentUuid": "8c0c17ba_fbab46e1",
+      "revId": "aabb0de7fec43862f6d184f4438c5f164da4c903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
