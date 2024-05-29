@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c113d2e_eb606eb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T15:32:36Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "516ff6d0377987515d9486cebf24992f0b01819e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878c2503_435f64c2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4113,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T15:32:36Z",
+      "side": 1,
+      "message": "nit: one `(` is enough.",
+      "range": {
+        "startLine": 4113,
+        "startChar": 16,
+        "endLine": 4113,
+        "endChar": 18
+      },
+      "revId": "516ff6d0377987515d9486cebf24992f0b01819e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cf14928_fb5edb20",
@@ -31,6 +71,30 @@
       "writtenOn": "2024-05-29T15:02:48Z",
       "side": 1,
       "message": "This was the main issue. I quickly figured out the `compilation_progress_` but I missed the `std::unique_ptr\u003cstd::atomic\u003cbool\u003e[]\u003e top_tier_compiled_;` in `CompilationQueues`.",
+      "range": {
+        "startLine": 4118,
+        "startChar": 33,
+        "endLine": 4118,
+        "endChar": 55
+      },
+      "revId": "516ff6d0377987515d9486cebf24992f0b01819e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31203520_48672c82",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4118,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T15:32:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3cf14928_fb5edb20",
       "range": {
         "startLine": 4118,
         "startChar": 33,
@@ -59,6 +123,99 @@
         "startChar": 0,
         "endLine": 9,
         "endChar": 26
+      },
+      "revId": "516ff6d0377987515d9486cebf24992f0b01819e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a95bf9ca_0c3bd411",
+        "filename": "test/mjsunit/wasm/deopt/deopt-dynamic-tierup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T15:32:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "84d99cbe_ccb4e91f",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "516ff6d0377987515d9486cebf24992f0b01819e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d195ba6_cce6babf",
+        "filename": "test/mjsunit/wasm/deopt/deopt-dynamic-tierup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T15:32:36Z",
+      "side": 1,
+      "message": "I don\u0027t see that in the code. Stale comment copied from elsewhere?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "516ff6d0377987515d9486cebf24992f0b01819e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aec33d9_92e27ae0",
+        "filename": "test/mjsunit/wasm/deopt/deopt-dynamic-tierup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T15:32:36Z",
+      "side": 1,
+      "message": "Unused.",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "516ff6d0377987515d9486cebf24992f0b01819e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2769b492_a1ab531a",
+        "filename": "test/mjsunit/wasm/deopt/deopt-dynamic-tierup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T15:32:36Z",
+      "side": 1,
+      "message": "Contrary to the second loop below, we could probably replace this with manual `%WasmTierUpFunction`, right? (Probably doesn\u0027t matter, just asking for my understanding.)",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 3
       },
       "revId": "516ff6d0377987515d9486cebf24992f0b01819e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
