@@ -69,6 +69,41 @@
       "parentUuid": "4c86440c_cdd3047e",
       "revId": "31dc884d815ff115bad24e1c49c44b0f4da7cb8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a9a5fc_c431cd58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-29T13:53:43Z",
+      "side": 1,
+      "message": "r",
+      "revId": "31dc884d815ff115bad24e1c49c44b0f4da7cb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "231780d6_186c7917",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-05-29T13:53:43Z",
+      "side": 1,
+      "message": "Fair enough, but that\u0027s a bit more complicated, let\u0027s do that in a different CL.\nI guess we need to always pass a static type to GetOrCreateInfoFor. Otherwise we will re-create the issue here.",
+      "parentUuid": "57e83375_7f6c8173",
+      "revId": "31dc884d815ff115bad24e1c49c44b0f4da7cb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
