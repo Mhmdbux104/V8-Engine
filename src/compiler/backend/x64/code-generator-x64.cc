@@ -1466,6 +1466,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
           __ Call(wasm_code, constant.rmode());
         }
       } else {
+        __ CFICheckWasmBranch(i.InputRegister(0));
         __ call(i.InputRegister(0));
       }
       RecordCallPosition(instr);
@@ -1483,6 +1484,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
           __ jmp(kScratchRegister);
         }
       } else {
+        __ CFICheckWasmBranch(i.InputRegister(0));
         __ jmp(i.InputRegister(0));
       }
       unwinding_info_writer_.MarkBlockWillExit();
