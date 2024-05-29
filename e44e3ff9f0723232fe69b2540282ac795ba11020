@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69fb942c_54c70a63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-29T07:39:40Z",
+      "side": 1,
+      "message": "So the approach lgtm, but it looks like there are still a number of tests to fix. Do you plan on excluding them for now, or are you working on actually fixing them?",
+      "revId": "e44e3ff9f0723232fe69b2540282ac795ba11020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
