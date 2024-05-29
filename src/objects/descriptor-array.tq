@@ -22,6 +22,9 @@ extern class DescriptorArray extends HeapObject {
   number_of_descriptors: uint16;
   // Raw GC state that is maintained during marking.
   // See `DescriptorArrayMarkingState`.
+  // TODO(wenqin): try to use the unused bits on number_of_all_descriptors
+  // later.
+  may_have_interesting_properties_2: uint32;
   raw_gc_state: uint32;
   enum_cache: EnumCache;
   descriptors[number_of_all_descriptors]: DescriptorEntry;

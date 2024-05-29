@@ -803,6 +803,8 @@ void DescriptorArray::DescriptorArrayPrint(std::ostream& os) {
   os << "\n - nof slack descriptors: " << number_of_slack_descriptors();
   os << "\n - nof descriptors: " << number_of_descriptors();
   const auto raw = raw_gc_state(kRelaxedLoad);
+  os << "\n - may_have_interesting_properties_2: "
+     << (may_have_interesting_properties_2() ? "true" : "false");
   os << "\n - raw gc state: mc epoch "
      << DescriptorArrayMarkingState::Epoch::decode(raw) << ", marked "
      << DescriptorArrayMarkingState::Marked::decode(raw) << ", delta "

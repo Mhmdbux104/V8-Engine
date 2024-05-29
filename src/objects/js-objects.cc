@@ -2768,6 +2768,10 @@ void JSObject::SetNormalizedProperty(Handle<JSObject> object, Handle<Name> name,
       if (name->IsInteresting(isolate)) {
         dictionary->set_may_have_interesting_properties(true);
       }
+
+      if (*name == *(isolate->factory()->toString_string())) {
+        dictionary->set_may_have_not_default_tostring(true);
+      }
     }
   }
 }
@@ -3329,6 +3333,10 @@ void MigrateFastToSlow(Isolate* isolate, Handle<JSObject> object,
     // TODO(pthier): Add flags to swiss dictionaries.
     dictionary->set_may_have_interesting_properties(
         map->may_have_interesting_properties());
+
+    dictionary->set_may_have_not_default_tostring(
+        map->instance_descriptors(isolate)
+            ->may_have_interesting_properties_2());
   }
 
   // From here on we cannot fail and we shouldn't GC anymore.

@@ -261,8 +261,21 @@ transitioning builtin OrdinaryToPrimitive_String(
 transitioning macro OrdinaryToPrimitive_String_Inline(
     implicit context: Context)(input: JSAny): JSPrimitive {
   try {
-    return TryToPrimitiveMethod(input, ToStringStringConstant())
-        otherwise String;
+    const receiver = UnsafeCast<JSReceiver>(input);
+    if (CanUseFastObjectToString(context, receiver)) {
+      goto FastPath;
+    } else {
+      // Print("SlowPath");
+      return TryToPrimitiveMethod(input, ToStringStringConstant())
+          otherwise String;
+    }
+  } label FastPath {
+    // Print("FastPath");
+    const receiver = UnsafeCast<JSReceiver>(input);
+    if (IsJSArgumentsObjectMap(receiver.map)) {
+      return kArgumentsToString;
+    }
+    return kObjectToString;
   } label String {
     return TryToPrimitiveMethod(input, ValueOfStringConstant()) otherwise Throw;
   } label Throw {
