@@ -4966,7 +4966,7 @@ void ToObject::GenerateCode(MaglevAssembler* masm,
   __ CallBuiltin<Builtin::kToObject>(context(),     // context
                                      value_input()  // input
   );
-  masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
+  masm->DefineExceptionHandlerPoint(this);
   __ bind(&done);
 }
 
