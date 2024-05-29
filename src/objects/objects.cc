@@ -6220,8 +6220,16 @@ Handle<JSArray> JSWeakCollection::GetEntries(Handle<JSWeakCollection> holder,
   return isolate->factory()->NewJSArrayWithElements(entries);
 }
 
-void JSDisposableStack::Initialize(Isolate* isolate,
-                                   Handle<JSDisposableStack> disposable_stack) {
+void JSSyncDisposableStack::InitializeSyncDisposableStack(
+    Isolate* isolate, Handle<JSSyncDisposableStack> disposable_stack) {
+  Handle<FixedArray> array = isolate->factory()->NewFixedArray(0);
+  disposable_stack->set_stack(*array);
+  disposable_stack->set_length(0);
+  disposable_stack->set_state(DisposableStackState::kPending);
+}
+
+void JSAsyncDisposableStack::InitializeAsyncDisposableStack(
+    Isolate* isolate, Handle<JSAsyncDisposableStack> disposable_stack) {
   Handle<FixedArray> array = isolate->factory()->NewFixedArray(0);
   disposable_stack->set_stack(*array);
   disposable_stack->set_length(0);

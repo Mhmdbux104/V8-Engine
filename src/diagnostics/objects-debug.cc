@@ -1632,8 +1632,15 @@ void JSAtomicsCondition::JSAtomicsConditionVerify(Isolate* isolate) {
   JSObjectVerify(isolate);
 }
 
-void JSDisposableStack::JSDisposableStackVerify(Isolate* isolate) {
-  CHECK(IsJSDisposableStack(*this));
+void JSSyncDisposableStack::JSSyncDisposableStackVerify(Isolate* isolate) {
+  CHECK(IsJSSyncDisposableStack(*this));
+  JSObjectVerify(isolate);
+  CHECK_EQ(length() % 3, 0);
+  CHECK_GE(stack()->capacity(), length());
+}
+
+void JSAsyncDisposableStack::JSAsyncDisposableStackVerify(Isolate* isolate) {
+  CHECK(IsJSAsyncDisposableStack(*this));
   JSObjectVerify(isolate);
   CHECK_EQ(length() % 3, 0);
   CHECK_GE(stack()->capacity(), length());
