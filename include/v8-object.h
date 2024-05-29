@@ -574,6 +574,19 @@ class V8_EXPORT Object : public Value {
   static V8_INLINE T* Unwrap(v8::Isolate* isolate,
                              const BasicTracedReference<Object>& wrapper);
 
+  template <CppHeapPointerTag lower_bound, CppHeapPointerTag upper_bound,
+            typename T = void>
+  static V8_INLINE T* Unwrap(v8::Isolate* isolate,
+                             const v8::Local<v8::Object>& wrapper);
+  template <CppHeapPointerTag lower_bound, CppHeapPointerTag upper_bound,
+            typename T = void>
+  static V8_INLINE T* Unwrap(v8::Isolate* isolate,
+                             const PersistentBase<Object>& wrapper);
+  template <CppHeapPointerTag lower_bound, CppHeapPointerTag upper_bound,
+            typename T = void>
+  static V8_INLINE T* Unwrap(v8::Isolate* isolate,
+                             const BasicTracedReference<Object>& wrapper);
+
   /**
    * Wraps a JS wrapper with a C++ instance.
    *
@@ -815,7 +828,7 @@ class V8_EXPORT Object : public Value {
 
  private:
   static void* Unwrap(v8::Isolate* isolate, internal::Address wrapper_obj,
-                      CppHeapPointerTag tag);
+                      CppHeapPointerTagRange tag_range);
   static void Wrap(v8::Isolate* isolate, internal::Address wrapper_obj,
                    CppHeapPointerTag tag, void* wrappable);
 
@@ -906,7 +919,8 @@ T* Object::Unwrap(v8::Isolate* isolate, const v8::Local<v8::Object>& wrapper) {
   return internal::ReadCppHeapPointerField<tag, T>(
       isolate, obj, internal::Internals::kJSObjectHeaderSize);
 #else   // defined(V8_ENABLE_CHECKS)
-  return reinterpret_cast<T*>(Unwrap(isolate, obj, tag));
+  return reinterpret_cast<T*>(
+      Unwrap(isolate, obj, CppHeapPointerTagRange(tag, tag)));
 #endif  // defined(V8_ENABLE_CHECKS)
 }
 
@@ -920,7 +934,8 @@ T* Object::Unwrap(v8::Isolate* isolate, const PersistentBase<Object>& wrapper) {
       isolate, obj, internal::Internals::kJSObjectHeaderSize);
 #else   // defined(V8_ENABLE_CHECKS)
 
-  return reinterpret_cast<T*>(Unwrap(isolate, obj, tag));
+  return reinterpret_cast<T*>(
+      Unwrap(isolate, obj, CppHeapPointerTagRange(tag, tag)));
 #endif  // defined(V8_ENABLE_CHECKS)
 }
 
@@ -934,7 +949,54 @@ T* Object::Unwrap(v8::Isolate* isolate,
   return internal::ReadCppHeapPointerField<tag, T>(
       isolate, obj, internal::Internals::kJSObjectHeaderSize);
 #else   // defined(V8_ENABLE_CHECKS)
-  return reinterpret_cast<T*>(Unwrap(isolate, obj, tag));
+  return reinterpret_cast<T*>(
+      Unwrap(isolate, obj, CppHeapPointerTagRange(tag, tag)));
+#endif  // defined(V8_ENABLE_CHECKS)
+}
+
+// static
+template <CppHeapPointerTag lower_bound, CppHeapPointerTag upper_bound,
+          typename T>
+T* Object::Unwrap(v8::Isolate* isolate, const v8::Local<v8::Object>& wrapper) {
+  auto obj = internal::ValueHelper::ValueAsAddress(*wrapper);
+#if !defined(V8_ENABLE_CHECKS)
+  return internal::ReadCppHeapPointerField<lower_bound, upper_bound, T>(
+      isolate, obj, internal::Internals::kJSObjectHeaderSize);
+#else   // defined(V8_ENABLE_CHECKS)
+  return reinterpret_cast<T*>(
+      Unwrap(isolate, obj, CppHeapPointerTagRange(lower_bound, upper_bound)));
+#endif  // defined(V8_ENABLE_CHECKS)
+}
+
+// static
+template <CppHeapPointerTag lower_bound, CppHeapPointerTag upper_bound,
+          typename T>
+T* Object::Unwrap(v8::Isolate* isolate, const PersistentBase<Object>& wrapper) {
+  auto obj =
+      internal::ValueHelper::ValueAsAddress(wrapper.template value<Object>());
+#if !defined(V8_ENABLE_CHECKS)
+  return internal::ReadCppHeapPointerField<lower_bound, upper_bound, T>(
+      isolate, obj, internal::Internals::kJSObjectHeaderSize);
+#else   // defined(V8_ENABLE_CHECKS)
+
+  return reinterpret_cast<T*>(
+      Unwrap(isolate, obj, CppHeapPointerTagRange(lower_bound, upper_bound)));
+#endif  // defined(V8_ENABLE_CHECKS)
+}
+
+// static
+template <CppHeapPointerTag lower_bound, CppHeapPointerTag upper_bound,
+          typename T>
+T* Object::Unwrap(v8::Isolate* isolate,
+                  const BasicTracedReference<Object>& wrapper) {
+  auto obj =
+      internal::ValueHelper::ValueAsAddress(wrapper.template value<Object>());
+#if !defined(V8_ENABLE_CHECKS)
+  return internal::ReadCppHeapPointerField<lower_bound, upper_bound, T>(
+      isolate, obj, internal::Internals::kJSObjectHeaderSize);
+#else   // defined(V8_ENABLE_CHECKS)
+  return reinterpret_cast<T*>(
+      Unwrap(isolate, obj, CppHeapPointerTagRange(lower_bound, upper_bound)));
 #endif  // defined(V8_ENABLE_CHECKS)
 }
 
