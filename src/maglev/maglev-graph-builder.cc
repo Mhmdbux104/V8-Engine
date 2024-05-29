@@ -3564,7 +3564,8 @@ bool MaglevGraphBuilder::CheckType(ValueNode* node, NodeType type,
 
 NodeType MaglevGraphBuilder::GetType(ValueNode* node) {
   auto it = known_node_aspects().FindInfo(node);
-  if (!known_node_aspects().IsValid(it)) {
+  if (!known_node_aspects().IsValid(it) ||
+      it->second.type() == NodeType::kUnknown) {
     return StaticTypeForNode(broker(), local_isolate(), node);
   }
   return it->second.type();
