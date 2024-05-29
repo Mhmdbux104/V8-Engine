@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "157c502d_6e208232",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-29T14:37:19Z",
+      "side": 1,
+      "message": "well, once I was done double-checking what I proposed while reviewing your CL I already had a CL myself... ptal",
+      "revId": "fa0b8fa4a18d4d32875262ce017e631cde641b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
