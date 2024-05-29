@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "084be98e_24674cde",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-05-29T13:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e879b15_e9c24934",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "7704f02f39ca330b82c1dfbd35e91caf4d5dc9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a8ecd96_49c0a6e1",
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "V8_EXPORT missing on the builder (or the methods that are used in cctest).",
       "parentUuid": "4a8ecd96_49c0a6e1",
+      "revId": "7704f02f39ca330b82c1dfbd35e91caf4d5dc9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2750941a_61a7d89e",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 7491,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-05-29T13:02:35Z",
+      "side": 1,
+      "message": "Done, thanks for the help",
+      "parentUuid": "edf89003_7bc41cc7",
       "revId": "7704f02f39ca330b82c1dfbd35e91caf4d5dc9da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
