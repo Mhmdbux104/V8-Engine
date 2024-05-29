@@ -157,7 +157,7 @@ class ObjectCacheIndexMap {
     *index_out = *find_result.entry;
     return find_result.already_exists;
   }
-  bool LookupOrInsert(Handle<HeapObject> obj, int* index_out) {
+  bool LookupOrInsert(DirectHandle<HeapObject> obj, int* index_out) {
     return LookupOrInsert(*obj, index_out);
   }
 
@@ -311,7 +311,7 @@ class Serializer : public SerializerDeserializer {
   void CountAllocation(Tagged<Map> map, int size, SnapshotSpace space);
 
 #ifdef DEBUG
-  void PushStack(Handle<HeapObject> o) { stack_.Push(*o); }
+  void PushStack(DirectHandle<HeapObject> o) { stack_.Push(*o); }
   void PopStack();
   void PrintStack();
   void PrintStack(std::ostream&);

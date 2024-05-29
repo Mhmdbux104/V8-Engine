@@ -712,7 +712,7 @@ TEST_F(UnifiedHeapTest, TracingInEphemerons) {
 
   v8::Local<v8::Object> key =
       v8::Local<v8::Object>::New(v8_isolate(), v8::Object::New(v8_isolate()));
-  Handle<JSWeakMap> weak_map = i_isolate()->factory()->NewJSWeakMap();
+  DirectHandle<JSWeakMap> weak_map = i_isolate()->factory()->NewJSWeakMap();
   {
     v8::HandleScope inner_scope(v8_isolate());
     // C++ object that should be traced through ephemeron value.

@@ -107,7 +107,7 @@ class V8_EXPORT_PRIVATE LocalIsolate final : private HiddenLocalFactory {
   bool has_active_deserializer() const;
 
   template <typename T>
-  Handle<T> Throw(Handle<Object> exception) {
+  Handle<T> Throw(DirectHandle<Object> exception) {
     UNREACHABLE();
   }
   [[noreturn]] void FatalProcessOutOfHeapMemory(const char* location) {

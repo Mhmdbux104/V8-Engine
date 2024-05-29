@@ -50,11 +50,11 @@ class FunctionTester : public InitializedHandleScope {
   void CheckThrows(Handle<Object> a, Handle<Object> b);
   v8::Local<v8::Message> CheckThrowsReturnMessage(Handle<Object> a,
                                                   Handle<Object> b);
-  void CheckCall(Handle<Object> expected, Handle<Object> a, Handle<Object> b,
-                 Handle<Object> c, Handle<Object> d);
+  void CheckCall(DirectHandle<Object> expected, Handle<Object> a,
+                 Handle<Object> b, Handle<Object> c, Handle<Object> d);
 
-  void CheckCall(Handle<Object> expected, Handle<Object> a, Handle<Object> b,
-                 Handle<Object> c) {
+  void CheckCall(DirectHandle<Object> expected, Handle<Object> a,
+                 Handle<Object> b, Handle<Object> c) {
     return CheckCall(expected, a, b, c, undefined());
   }
 
