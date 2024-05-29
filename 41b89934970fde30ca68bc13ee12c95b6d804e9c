@@ -16,6 +16,97 @@
       "message": "ptal",
       "revId": "41b89934970fde30ca68bc13ee12c95b6d804e9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90aa48e3_05a609fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-29T08:38:18Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "41b89934970fde30ca68bc13ee12c95b6d804e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae64ac96_87555289",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3493,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-29T08:38:18Z",
+      "side": 1,
+      "message": "Nit: could you please call it only once even though it\u0027s a debug-only thing?",
+      "range": {
+        "startLine": 3493,
+        "startChar": 11,
+        "endLine": 3493,
+        "endChar": 28
+      },
+      "revId": "41b89934970fde30ca68bc13ee12c95b6d804e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c3e2aa_92e0db94",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3500,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-29T08:38:18Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "41b89934970fde30ca68bc13ee12c95b6d804e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb994bd_aafc1c8a",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3508,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-29T08:38:18Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "41b89934970fde30ca68bc13ee12c95b6d804e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4a753b3_2304c72d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3513,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-29T08:38:18Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "41b89934970fde30ca68bc13ee12c95b6d804e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
