@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "31dc884d815ff115bad24e1c49c44b0f4da7cb8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d33b23_0b19618a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-29T08:30:00Z",
+      "side": 1,
+      "message": "It seems to me that this is just masking over some other bugs. Two things that I think must be going wrong here:\n\n1. Why are we miscompiling if the type is unknown? That should send us down the most generic implementation always.\n\n2. Why is the node type unknown if we have a more precise static type? That should never happen.",
+      "revId": "31dc884d815ff115bad24e1c49c44b0f4da7cb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
