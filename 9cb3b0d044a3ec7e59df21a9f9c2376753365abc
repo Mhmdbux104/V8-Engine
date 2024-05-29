@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a370f6_1d9dd9db",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-29T13:59:31Z",
+      "side": 0,
+      "message": "I don\u0027t really see how the code below depends on this, and this no longer holds with my changes, thus removing it.",
+      "revId": "9cb3b0d044a3ec7e59df21a9f9c2376753365abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
