@@ -29,8 +29,8 @@ namespace v8 {
 namespace internal {
 namespace {
 
-bool CompareSubstrings(Handle<String> s1, int pos1, Handle<String> s2, int pos2,
-                       int len) {
+bool CompareSubstrings(DirectHandle<String> s1, int pos1,
+                       DirectHandle<String> s2, int pos2, int len) {
   for (int i = 0; i < len; i++) {
     if (s1->Get(i + pos1) != s2->Get(i + pos2)) return false;
   }
@@ -577,7 +577,7 @@ class FunctionDataMap : public ThreadVisitor {
     return Lookup(GetFuncId(script->id(), sfi), data);
   }
 
-  bool Lookup(Handle<Script> script, FunctionLiteral* literal,
+  bool Lookup(DirectHandle<Script> script, FunctionLiteral* literal,
               FunctionData** data) {
     return Lookup(GetFuncId(script->id(), literal), data);
   }
@@ -689,8 +689,8 @@ class FunctionDataMap : public ThreadVisitor {
   std::map<FuncId, FunctionData> map_;
 };
 
-bool CanPatchScript(const LiteralMap& changed, Handle<Script> script,
-                    Handle<Script> new_script,
+bool CanPatchScript(const LiteralMap& changed, DirectHandle<Script> script,
+                    DirectHandle<Script> new_script,
                     FunctionDataMap& function_data_map,
                     bool allow_top_frame_live_editing,
                     debug::LiveEditResult* result) {
@@ -724,13 +724,14 @@ bool CanPatchScript(const LiteralMap& changed, Handle<Script> script,
   return true;
 }
 
-void TranslateSourcePositionTable(Isolate* isolate, Handle<BytecodeArray> code,
+void TranslateSourcePositionTable(Isolate* isolate,
+                                  DirectHandle<BytecodeArray> code,
                                   const std::vector<SourceChangeRange>& diffs) {
   Zone zone(isolate->allocator(), ZONE_NAME);
   SourcePositionTableBuilder builder(&zone);
 
-  Handle<TrustedByteArray> source_position_table(code->SourcePositionTable(),
-                                                 isolate);
+  DirectHandle<TrustedByteArray> source_position_table(
+      code->SourcePositionTable(), isolate);
   for (SourcePositionTableIterator iterator(*source_position_table);
        !iterator.done(); iterator.Advance()) {
     SourcePosition position = iterator.source_position();
@@ -740,7 +741,7 @@ void TranslateSourcePositionTable(Isolate* isolate, Handle<BytecodeArray> code,
                         iterator.is_statement());
   }
 
-  Handle<TrustedByteArray> new_source_position_table(
+  DirectHandle<TrustedByteArray> new_source_position_table(
       builder.ToSourcePositionTable(isolate));
   code->set_source_position_table(*new_source_position_table, kReleaseStore);
   LOG_CODE_EVENT(isolate,
@@ -749,7 +750,7 @@ void TranslateSourcePositionTable(Isolate* isolate, Handle<BytecodeArray> code,
                                             JitCodeEvent::BYTE_CODE));
 }
 
-void UpdatePositions(Isolate* isolate, Handle<SharedFunctionInfo> sfi,
+void UpdatePositions(Isolate* isolate, DirectHandle<SharedFunctionInfo> sfi,
                      FunctionLiteral* new_function,
                      const std::vector<SourceChangeRange>& diffs) {
   sfi->UpdateFromFunctionLiteralForLiveEdit(new_function);
@@ -761,7 +762,7 @@ void UpdatePositions(Isolate* isolate, Handle<SharedFunctionInfo> sfi,
 
 #ifdef DEBUG
 Tagged<ScopeInfo> FindOuterScopeInfoFromScriptSfi(Isolate* isolate,
-                                                  Handle<Script> script) {
+                                                  DirectHandle<Script> script) {
   // We take some SFI from the script and walk outwards until we find the
   // EVAL_SCOPE. Then we do the same search as `DetermineOuterScopeInfo` and
   // check that we found the same ScopeInfo.
@@ -802,7 +803,7 @@ Tagged<ScopeInfo> FindOuterScopeInfoFromScriptSfi(Isolate* isolate,
 // For sloppy eval we need to know the ScopeInfo the eval was compiled in and
 // re-use it when we compile the new version of the script.
 MaybeHandle<ScopeInfo> DetermineOuterScopeInfo(Isolate* isolate,
-                                               Handle<Script> script) {
+                                               DirectHandle<Script> script) {
   if (!script->has_eval_from_shared()) return kNullMaybeHandle;
   DCHECK_EQ(script->compilation_type(), Script::CompilationType::kEval);
   Tagged<ScopeInfo> scope_info = script->eval_from_shared()->scope_info();
@@ -914,7 +915,7 @@ void LiveEdit::PatchScript(Isolate* isolate, Handle<Script> script,
     isolate->compilation_cache()->Remove(sfi);
     isolate->debug()->DeoptimizeFunction(sfi);
     if (base::Optional<Tagged<DebugInfo>> di = sfi->TryGetDebugInfo(isolate)) {
-      Handle<DebugInfo> debug_info(di.value(), isolate);
+      DirectHandle<DebugInfo> debug_info(di.value(), isolate);
       isolate->debug()->RemoveBreakInfoAndMaybeFree(debug_info);
     }
     SharedFunctionInfo::EnsureSourcePositionsAvailable(isolate, sfi);

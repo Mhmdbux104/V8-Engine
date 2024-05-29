@@ -30,7 +30,7 @@ bool FunctionTemplateInfo::HasInstanceType() {
 }
 
 Handle<SharedFunctionInfo> FunctionTemplateInfo::GetOrCreateSharedFunctionInfo(
-    Isolate* isolate, Handle<FunctionTemplateInfo> info,
+    Isolate* isolate, DirectHandle<FunctionTemplateInfo> info,
     MaybeHandle<Name> maybe_name) {
   Tagged<Object> current_info = info->shared_function_info();
   if (IsSharedFunctionInfo(current_info)) {
@@ -133,9 +133,10 @@ bool FunctionTemplateInfo::IsLeafTemplateForApiObject(
 // static
 Tagged<FunctionTemplateRareData>
 FunctionTemplateInfo::AllocateFunctionTemplateRareData(
-    Isolate* isolate, Handle<FunctionTemplateInfo> function_template_info) {
+    Isolate* isolate,
+    DirectHandle<FunctionTemplateInfo> function_template_info) {
   DCHECK(IsUndefined(function_template_info->rare_data(kAcquireLoad), isolate));
-  Handle<FunctionTemplateRareData> rare_data =
+  DirectHandle<FunctionTemplateRareData> rare_data =
       isolate->factory()->NewFunctionTemplateRareData();
   function_template_info->set_rare_data(*rare_data, kReleaseStore);
   return *rare_data;
@@ -179,13 +180,14 @@ const CFunctionInfo* FunctionTemplateInfo::GetCSignature(int index) const {
 // static
 Handle<DictionaryTemplateInfo> DictionaryTemplateInfo::Create(
     Isolate* isolate, const v8::MemorySpan<const std::string_view>& names) {
-  Handle<FixedArray> property_names = isolate->factory()->NewFixedArray(
+  DirectHandle<FixedArray> property_names = isolate->factory()->NewFixedArray(
       static_cast<int>(names.size()), AllocationType::kOld);
   int index = 0;
   uint32_t unused_array_index;
   for (const std::string_view& name : names) {
-    Handle<String> internalized_name = isolate->factory()->InternalizeString(
-        base::Vector<const char>(name.data(), name.length()));
+    DirectHandle<String> internalized_name =
+        isolate->factory()->InternalizeString(
+            base::Vector<const char>(name.data(), name.length()));
     // Check that property name cannot be used as index.
     CHECK(!internalized_name->AsArrayIndex(&unused_array_index));
     property_names->set(index, *internalized_name);
@@ -197,7 +199,7 @@ Handle<DictionaryTemplateInfo> DictionaryTemplateInfo::Create(
 namespace {
 
 Handle<JSObject> CreateSlowJSObjectWithProperties(
-    Isolate* isolate, Handle<FixedArray> property_names,
+    Isolate* isolate, DirectHandle<FixedArray> property_names,
     const MemorySpan<MaybeLocal<Value>>& property_values,
     int num_properties_set) {
   Handle<JSObject> object = isolate->factory()->NewSlowJSObjectFromMap(
@@ -226,7 +228,8 @@ Handle<JSObject> DictionaryTemplateInfo::NewInstance(
     DirectHandle<DictionaryTemplateInfo> self,
     const MemorySpan<MaybeLocal<Value>>& property_values) {
   Isolate* isolate = context->GetIsolate();
-  Handle<FixedArray> property_names = handle(self->property_names(), isolate);
+  DirectHandle<FixedArray> property_names =
+      handle(self->property_names(), isolate);
 
   const int property_names_len = property_names->length();
   CHECK_EQ(property_names_len, static_cast<int>(property_values.size()));
@@ -254,7 +257,7 @@ Handle<JSObject> DictionaryTemplateInfo::NewInstance(
       // Verify that the cached map can be reused.
       auto descriptors = handle(cached_map->instance_descriptors(), isolate);
       for (int i = 0; i < static_cast<int>(property_values.size()); ++i) {
-        Handle<Object> value =
+        DirectHandle<Object> value =
             Utils::OpenHandle(*property_values[i].ToLocalChecked());
         InternalIndex descriptor{static_cast<size_t>(i)};
         const auto details = descriptors->GetDetails(descriptor);
@@ -283,7 +286,7 @@ Handle<JSObject> DictionaryTemplateInfo::NewInstance(
         DisallowGarbageCollection no_gc;
         for (int i = 0; i < static_cast<int>(property_values.size()); ++i) {
           Local<Value> property_value = property_values[i].ToLocalChecked();
-          Handle<Object> value = Utils::OpenHandle(*property_value);
+          DirectHandle<Object> value = Utils::OpenHandle(*property_value);
           const FieldIndex index = FieldIndex::ForPropertyIndex(
               *cached_map, i, Representation::Tagged());
           object->FastPropertyAtPut(index, *value,
