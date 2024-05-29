@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "880aa217_39be1675",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-29T17:17:52Z",
+      "side": 1,
+      "message": "Since this has a template parameter, you should probably initially instantiate the template.",
+      "range": {
+        "startLine": 62,
+        "startChar": 19,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "00d0caf5897a95230546d89073b3c77b619c25bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4042c47_da5896ac",
+        "filename": "src/baseline/baseline-compiler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-29T17:17:52Z",
+      "side": 1,
+      "message": "Not needed here when it\u0027s on the method.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "00d0caf5897a95230546d89073b3c77b619c25bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b84f14de_22db1c10",
+        "filename": "src/baseline/baseline-compiler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-05-29T17:17:52Z",
+      "side": 1,
+      "message": "I think this would usually be\n```\ntemplate \u003ctypename IsolateT\u003e\nV8_EXPORT_PRIVATE MaybeHandle\u003cTrustedByteArray\u003e \nToBytecodeOffsetTable(IsolateT* isolate);\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 32,
+        "endLine": 41,
+        "endChar": 49
+      },
+      "revId": "00d0caf5897a95230546d89073b3c77b619c25bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
