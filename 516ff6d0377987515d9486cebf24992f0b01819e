@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa3affb_45d56911",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4113,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-29T16:32:58Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "878c2503_435f64c2",
+      "range": {
+        "startLine": 4113,
+        "startChar": 16,
+        "endLine": 4113,
+        "endChar": 18
+      },
+      "revId": "516ff6d0377987515d9486cebf24992f0b01819e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cf14928_fb5edb20",
@@ -175,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb7102b_102a4665",
+        "filename": "test/mjsunit/wasm/deopt/deopt-dynamic-tierup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-29T16:32:58Z",
+      "side": 1,
+      "message": "Oopsie.",
+      "parentUuid": "6d195ba6_cce6babf",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "516ff6d0377987515d9486cebf24992f0b01819e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4aec33d9_92e27ae0",
@@ -198,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b05fba_e28f8c59",
+        "filename": "test/mjsunit/wasm/deopt/deopt-dynamic-tierup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-29T16:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4aec33d9_92e27ae0",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "516ff6d0377987515d9486cebf24992f0b01819e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2769b492_a1ab531a",
@@ -211,6 +283,30 @@
       "writtenOn": "2024-05-29T15:32:36Z",
       "side": 1,
       "message": "Contrary to the second loop below, we could probably replace this with manual `%WasmTierUpFunction`, right? (Probably doesn\u0027t matter, just asking for my understanding.)",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "516ff6d0377987515d9486cebf24992f0b01819e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6e1e58_da16c8ff",
+        "filename": "test/mjsunit/wasm/deopt/deopt-dynamic-tierup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-29T16:32:58Z",
+      "side": 1,
+      "message": "If we called `%WasmTierupFunction` here, the test (based on my understanding) wouldn\u0027t fail even without adapthing the code: `TierUpNowForTesting` calls `wasm::GetWasmEngine()-\u003eCompileFunction` which calls `WasmCompilationUnit::CompileWasmFunction` which calls `native_module-\u003ePublishCode` directly and does therefore not execute `CompilationStateImpl::OnFinishedUnits` and therefore not update `compilation_progress_` to Turbofan and it doesn\u0027t seem to set `top_tier_compiled_` on the `CompilationUnitQueues` either.\nSo this makes sure that the test reproduces a \"realistic\" situation.",
+      "parentUuid": "2769b492_a1ab531a",
       "range": {
         "startLine": 43,
         "startChar": 2,
