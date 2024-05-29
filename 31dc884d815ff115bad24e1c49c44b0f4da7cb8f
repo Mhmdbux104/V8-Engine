@@ -51,6 +51,24 @@
       "parentUuid": "61d33b23_0b19618a",
       "revId": "31dc884d815ff115bad24e1c49c44b0f4da7cb8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57e83375_7f6c8173",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-29T12:53:46Z",
+      "side": 1,
+      "message": "1. ok\n2. Right, my question was why aren\u0027t we initializing the kna with the static node type at least. Like, if this value comes from GetOrCreateInfoFor, why aren\u0027t we initializing it there?",
+      "parentUuid": "4c86440c_cdd3047e",
+      "revId": "31dc884d815ff115bad24e1c49c44b0f4da7cb8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
