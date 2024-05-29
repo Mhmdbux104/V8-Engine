@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d6ff63b_7c4e565a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T13:26:17Z",
+      "side": 1,
+      "message": "PTAL.\nI will address the two self-review comments along with any review comments you might have.",
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02415d5d_b6ccb98c",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T13:26:17Z",
+      "side": 1,
+      "message": "The Torque formatter insists on this weird indentation.",
+      "range": {
+        "startLine": 708,
+        "startChar": 0,
+        "endLine": 708,
+        "endChar": 7
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65897c7d_12e0a458",
+        "filename": "src/wasm/signature-hashing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T13:26:17Z",
+      "side": 1,
+      "message": "If you think this comment is too detailed, I\u0027m happy to drop the interface descriptions from it.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 2
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df567630_1557fb90",
+        "filename": "src/wasm/signature-hashing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T13:26:17Z",
+      "side": 1,
+      "message": "Self-review: changed my mind on this, so this line is outdated. Will drop.",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 45
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa5d0bc_99413ee6",
+        "filename": "src/wasm/signature-hashing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T13:26:17Z",
+      "side": 1,
+      "message": "As discussed offline, this is almost the same as the old `BuildLocations` (wasm-compiler-definitions.h), just extended to produce two more output values (`untagged_*_slots`).",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f690821_9eb8bc83",
+        "filename": "src/wasm/signature-hashing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T13:26:17Z",
+      "side": 1,
+      "message": "I considered writing unit tests to check that various pairs of signatures indeed get different computed hash values. I\u0027m not sure that\u0027d be worthwhile, considering the implementation of `GetHash`. Do you think it would be useful to have such tests?\nFWIW, the included mjsunit test does cover one example, so we can be sure that this implementation isn\u0027t _entirely_ dysfunctional.",
+      "range": {
+        "startLine": 124,
+        "startChar": 15,
+        "endLine": 124,
+        "endChar": 39
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "706f7552_a21ccf45",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6938,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T13:26:17Z",
+      "side": 1,
+      "message": "This is the performance-critical part of the CL: one load, one comparison.",
+      "range": {
+        "startLine": 6934,
+        "startChar": 4,
+        "endLine": 6938,
+        "endChar": 71
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50e1b86_9a351f21",
+        "filename": "test/mjsunit/sandbox/regress/regress-334120897.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T13:26:17Z",
+      "side": 1,
+      "message": "This change ensures that this test continues to exercise the scenario it was meant to exercise, as opposed to being killed by the newly introduced signature verification.",
+      "range": {
+        "startLine": 16,
+        "startChar": 34,
+        "endLine": 16,
+        "endChar": 35
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f0acfcb_40bd946c",
+        "filename": "test/mjsunit/sandbox/wasm-signature-verification.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T13:26:17Z",
+      "side": 1,
+      "message": "Self-review: this test needs an entry in `mjsunit.status` to be skipped for non-Wasm configurations. Will fix.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
