@@ -56,6 +56,30 @@
       },
       "revId": "de62f5626139c539a5f10b704bfdeec1cc1a0636",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b30832_325d63f6",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-05-29T10:47:18Z",
+      "side": 1,
+      "message": "Turbofan/Turboshaft Call nodes always have the context as the last argument (as defined Linkage in linkage.h). The ISEL will query Linkage to know what to do with the inputs, which should tell it to put the context in a specific register.",
+      "parentUuid": "d0367cff_f2c759aa",
+      "range": {
+        "startLine": 1073,
+        "startChar": 27,
+        "endLine": 1073,
+        "endChar": 46
+      },
+      "revId": "de62f5626139c539a5f10b704bfdeec1cc1a0636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
