@@ -27,7 +27,7 @@ class BytecodeArray;
 
 namespace baseline {
 
-class BytecodeOffsetTableBuilder {
+class V8_EXPORT_PRIVATE BytecodeOffsetTableBuilder {
  public:
   void AddPosition(size_t pc_offset) {
     size_t pc_diff = pc_offset - previous_pc_;
@@ -38,7 +38,8 @@ class BytecodeOffsetTableBuilder {
   }
 
   template <typename IsolateT>
-  Handle<TrustedByteArray> ToBytecodeOffsetTable(IsolateT* isolate);
+  MaybeHandle<TrustedByteArray> V8_EXPORT_PRIVATE
+  ToBytecodeOffsetTable(IsolateT* isolate);
 
   void Reserve(size_t size) { bytes_.reserve(size); }
 
