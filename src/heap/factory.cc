@@ -3201,11 +3201,20 @@ Handle<JSGeneratorObject> Factory::NewJSGeneratorObject(
   return Handle<JSGeneratorObject>::cast(NewJSObjectFromMap(map));
 }
 
-Handle<JSDisposableStack> Factory::NewJSDisposableStack() {
+Handle<JSSyncDisposableStack> Factory::NewJSSyncDisposableStack() {
   Handle<NativeContext> native_context = isolate()->native_context();
-  Handle<Map> map(native_context->js_disposable_stack_map(), isolate());
-  Handle<JSDisposableStack> disposable_stack(
-      Handle<JSDisposableStack>::cast(NewJSObjectFromMap(map)));
+  Handle<Map> map(native_context->js_sync_disposable_stack_map(), isolate());
+  Handle<JSSyncDisposableStack> disposable_stack(
+      Handle<JSSyncDisposableStack>::cast(NewJSObjectFromMap(map)));
+  disposable_stack->set_status(0);
+  return disposable_stack;
+}
+
+Handle<JSAsyncDisposableStack> Factory::NewJSAsyncDisposableStack() {
+  Handle<NativeContext> native_context = isolate()->native_context();
+  Handle<Map> map(native_context->js_async_disposable_stack_map(), isolate());
+  Handle<JSAsyncDisposableStack> disposable_stack(
+      Handle<JSAsyncDisposableStack>::cast(NewJSObjectFromMap(map)));
   disposable_stack->set_status(0);
   return disposable_stack;
 }

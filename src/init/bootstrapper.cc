@@ -5815,14 +5815,16 @@ void Genesis::InitializeGlobal_js_explicit_resource_management() {
   native_context()->set_initial_disposable_stack_prototype(
       *disposable_stack_prototype);
 
-  Handle<Map> js_disposable_stack_map =
+  Handle<Map> js_sync_disposable_stack_map =
       factory->NewContextfulMapForCurrentContext(
-          JS_DISPOSABLE_STACK_TYPE, JSDisposableStack::kHeaderSize);
-  Map::SetPrototype(isolate(), js_disposable_stack_map,
+          JS_SYNC_DISPOSABLE_STACK_TYPE, JSSyncDisposableStack::kHeaderSize);
+  Map::SetPrototype(isolate(), js_sync_disposable_stack_map,
                     disposable_stack_prototype);
-  js_disposable_stack_map->SetConstructor(native_context()->object_function());
-  native_context()->set_js_disposable_stack_map(*js_disposable_stack_map);
-  LOG(isolate(), MapDetails(*js_disposable_stack_map));
+  js_sync_disposable_stack_map->SetConstructor(
+      native_context()->object_function());
+  native_context()->set_js_sync_disposable_stack_map(
+      *js_sync_disposable_stack_map);
+  LOG(isolate(), MapDetails(*js_sync_disposable_stack_map));
 
   Handle<JSFunction> disposable_stack_function =
       InstallFunction(isolate(), global, "DisposableStack", JS_OBJECT_TYPE,

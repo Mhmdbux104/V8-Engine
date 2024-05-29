@@ -21,18 +21,21 @@ namespace internal {
 #include "torque-generated/src/objects/js-disposable-stack-tq-inl.inc"
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSDisposableStack)
+TQ_OBJECT_CONSTRUCTORS_IMPL(JSSyncDisposableStack)
+TQ_OBJECT_CONSTRUCTORS_IMPL(JSAsyncDisposableStack)
 
 CAST_ACCESSOR(JSDisposableStack)
+CAST_ACCESSOR(JSSyncDisposableStack)
+CAST_ACCESSOR(JSAsyncDisposableStack)
 
 BIT_FIELD_ACCESSORS(JSDisposableStack, status, state,
                     JSDisposableStack::StateBit)
 BIT_FIELD_ACCESSORS(JSDisposableStack, status, length,
                     JSDisposableStack::LengthBits)
 
-inline void JSDisposableStack::Add(Isolate* isolate,
-                                   Handle<JSDisposableStack> disposable_stack,
-                                   Handle<Object> value, Handle<Object> method,
-                                   DisposeMethodCallType type) {
+inline void JSSyncDisposableStack::Add(
+    Isolate* isolate, Handle<JSSyncDisposableStack> disposable_stack,
+    Handle<Object> value, Handle<Object> method, DisposeMethodCallType type) {
   DCHECK(!IsUndefined(disposable_stack->stack()));
   int length = disposable_stack->length();
   Handle<Smi> call_type(Smi::FromEnum(type), isolate);

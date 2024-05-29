@@ -1639,6 +1639,20 @@ void JSDisposableStack::JSDisposableStackVerify(Isolate* isolate) {
   CHECK_GE(stack()->capacity(), length());
 }
 
+void JSSyncDisposableStack::JSSyncDisposableStackVerify(Isolate* isolate) {
+  CHECK(IsJSSyncDisposableStack(*this));
+  JSObjectVerify(isolate);
+  CHECK_EQ(length() % 3, 0);
+  CHECK_GE(stack()->capacity(), length());
+}
+
+void JSAsyncDisposableStack::JSAsyncDisposableStackVerify(Isolate* isolate) {
+  CHECK(IsJSAsyncDisposableStack(*this));
+  JSObjectVerify(isolate);
+  CHECK_EQ(length() % 3, 0);
+  CHECK_GE(stack()->capacity(), length());
+}
+
 void JSSharedArray::JSSharedArrayVerify(Isolate* isolate) {
   CHECK(IsJSSharedArray(*this));
   JSObjectVerify(isolate);
