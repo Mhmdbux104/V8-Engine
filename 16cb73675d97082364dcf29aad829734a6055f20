@@ -41,6 +41,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad8a9d8_c73a6104",
+        "filename": "src/compiler/wasm-compiler-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-29T10:59:30Z",
+      "side": 1,
+      "message": "I\u0027m wondering if someone who stumbles over this comment is more likely to know the reordering of parameter slots in the future than the reordering of results. I think it would be better to just describe how results get ordered, without mentioning parameters.\n\n```\nFor efficient signature verification, order results by taggedness, such that all \nuntagged results appear first in registers and on the stack, followed by tagged \nresults. That way, we can simply check the number of untagged and tagged results, \nrather than needing a bit map.\n```",
+      "range": {
+        "startLine": 158,
+        "startChar": 71,
+        "endLine": 159,
+        "endChar": 32
+      },
+      "revId": "16cb73675d97082364dcf29aad829734a6055f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b11d5891_ea75c3ce",
@@ -60,6 +83,23 @@
         "endLine": 13,
         "endChar": 33
       },
+      "revId": "16cb73675d97082364dcf29aad829734a6055f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9569b753_6a73f221",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-05-29T10:59:30Z",
+      "side": 1,
+      "message": "Could you not just add all return registers unconditionally to pinned? That\u0027s probably even possible to do `constexpr`.",
       "revId": "16cb73675d97082364dcf29aad829734a6055f20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
