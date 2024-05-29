@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc3e7bdb_a4d08c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-29T15:02:48Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "516ff6d0377987515d9486cebf24992f0b01819e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf14928_fb5edb20",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4118,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-29T15:02:48Z",
+      "side": 1,
+      "message": "This was the main issue. I quickly figured out the `compilation_progress_` but I missed the `std::unique_ptr\u003cstd::atomic\u003cbool\u003e[]\u003e top_tier_compiled_;` in `CompilationQueues`.",
+      "range": {
+        "startLine": 4118,
+        "startChar": 33,
+        "endLine": 4118,
+        "endChar": 55
+      },
+      "revId": "516ff6d0377987515d9486cebf24992f0b01819e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d99cbe_ccb4e91f",
+        "filename": "test/mjsunit/wasm/deopt/deopt-dynamic-tierup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-29T15:02:48Z",
+      "side": 1,
+      "message": "I acknowledge that the amount of flags in these tests are getting out of hand...",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "516ff6d0377987515d9486cebf24992f0b01819e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

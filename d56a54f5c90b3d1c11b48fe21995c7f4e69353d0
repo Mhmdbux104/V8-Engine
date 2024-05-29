@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7602e5d7_dc3cb15f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4373,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-29T15:02:48Z",
+      "side": 0,
+      "message": "I don\u0027t think I understand why it `std::move`s a `std::vector` into a `base::VectorOf()`.\n\nMaybe because it looks like the function expects an r-value reference but it actually doesn\u0027t?\n```\ntemplate \u003ctypename Container\u003e\ninline constexpr auto VectorOf(Container\u0026\u0026 c)\n    -\u003e decltype(VectorOf(std::data(c), std::size(c))) {\n```",
+      "range": {
+        "startLine": 4373,
+        "startChar": 18,
+        "endLine": 4373,
+        "endChar": 59
+      },
+      "revId": "d56a54f5c90b3d1c11b48fe21995c7f4e69353d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
