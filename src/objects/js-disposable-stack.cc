@@ -15,8 +15,8 @@ namespace v8 {
 namespace internal {
 
 // https://arai-a.github.io/ecma262-compare/?pr=3000&id=sec-disposeresources
-Maybe<bool> JSDisposableStack::DisposeResources(
-    Isolate* isolate, Handle<JSDisposableStack> disposable_stack,
+Maybe<bool> JSSyncDisposableStack::DisposeResources(
+    Isolate* isolate, Handle<JSSyncDisposableStack> disposable_stack,
     MaybeHandle<Object> maybe_original_error) {
   DCHECK(!IsUndefined(disposable_stack->stack()));
   DCHECK_NE(disposable_stack->state(), DisposableStackState::kDisposed);
