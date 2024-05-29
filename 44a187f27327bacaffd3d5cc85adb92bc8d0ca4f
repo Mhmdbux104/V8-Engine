@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc96d58_ccabbb52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-05-29T09:30:58Z",
+      "side": 1,
+      "message": "Corp machines don\u0027t use this option, but off-corp machines will appreciate this. PTAL.",
+      "revId": "44a187f27327bacaffd3d5cc85adb92bc8d0ca4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
