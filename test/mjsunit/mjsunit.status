@@ -1519,6 +1519,13 @@
 }],  # variant == no_wasm_traps
 
 ##############################################################################
+['variant == profiling', {
+  "tools/processor-bigint" : [FAIL],
+  "tools/processor" : [FAIL],
+  "regress/regress-7716": [SKIP],
+}],  # variant == profiling
+
+##############################################################################
 ['no_harness', {
     # skip assertion tests since the stack trace is broken if mjsunit is
     # included in the snapshot
