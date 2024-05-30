@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "319716ff_ee3d3417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-05-30T11:48:52Z",
+      "side": 1,
+      "message": "PTAL, this is need for Node.js\u0027s canary branch to work with the GitHub actions.",
+      "revId": "7416136d83f6f50264fd32c71a8eac3a545d47b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
