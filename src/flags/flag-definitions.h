@@ -1475,6 +1475,7 @@ DEFINE_BOOL(optimize_for_size, false,
             "speed")
 DEFINE_VALUE_IMPLICATION(optimize_for_size, max_semi_space_size, size_t{1})
 
+DEFINE_BOOL(maglev_inline_exception, true, "ML")
 // Flags for WebAssembly.
 #if V8_ENABLE_WEBASSEMBLY
 
@@ -2401,7 +2402,7 @@ DEFINE_BOOL_READONLY(fast_map_update, false,
 DEFINE_INT(max_valid_polymorphic_map_count, 4,
            "maximum number of valid maps to track in POLYMORPHIC state")
 DEFINE_BOOL_READONLY(
-    clone_object_sidestep_transitions, true,
+    clone_object_sidestep_transitions, false,
     "support sidestep transitions for dependency tracking object clone maps")
 
 // map-inl.h
