@@ -267,6 +267,9 @@ void NameDictionary::set_flags(uint32_t flags) {
 BIT_FIELD_ACCESSORS(NameDictionary, flags, may_have_interesting_properties,
                     NameDictionary::MayHaveInterestingPropertiesBit)
 
+BIT_FIELD_ACCESSORS(NameDictionary, flags, may_have_not_default_tostring,
+                    NameDictionary::MayHaveNotDefaultToStringPropertiesBit)
+
 Tagged<PropertyCell> GlobalDictionary::CellAt(InternalIndex entry) {
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
   return CellAt(cage_base, entry);

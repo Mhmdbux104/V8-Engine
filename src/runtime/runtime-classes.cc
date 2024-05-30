@@ -443,6 +443,11 @@ bool AddDescriptorsByTemplate(
           properties_dictionary->set_may_have_interesting_properties(true);
         }
       }
+      if (*name == *(isolate->factory()->toString_string())) {
+        if constexpr (!V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+          properties_dictionary->set_may_have_not_default_tostring(true);
+        }
+      }
     }
   }
 
