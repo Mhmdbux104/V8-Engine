@@ -1219,6 +1219,19 @@ void Assembler::cmovl(Condition cc, Register dst, Operand src) {
   emit_operand(dst, src);
 }
 
+void Assembler::crashne() {
+  cmovq(Condition::not_equal, rsp, rax);
+  // emit(0x48);
+  // emit(0x0f);
+  // emit(0x45);
+  // emit(0x24);
+  // emit(0x25);
+  // emit(0x00);
+  // emit(0x00);
+  // emit(0x00);
+  // emit(0x00);
+}
+
 void Assembler::cmpb_al(Immediate imm8) {
   DCHECK(is_int8(imm8.value_) || is_uint8(imm8.value_));
   EnsureSpace ensure_space(this);

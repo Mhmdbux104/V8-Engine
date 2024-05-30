@@ -46,7 +46,7 @@ namespace {
 // base::Flags<> instead, which should solve this.
 constexpr turboshaft::EffectDimensions kTurboshaftEffectLevelMask =
     turboshaft::OpEffects().CanReadMemory().produces;
-}
+}  // namespace
 
 Tagged<Smi> NumberConstantToSmi(Node* node) {
   DCHECK_EQ(node->opcode(), IrOpcode::kNumberConstant);
@@ -2537,10 +2537,14 @@ void InstructionSelectorT<Adapter>::VisitCall(node_t node, block_t handler) {
       opcode = EncodeCallDescriptorFlags(kArchCallJSFunction, flags);
       break;
 #if V8_ENABLE_WEBASSEMBLY
-    case CallDescriptor::kCallWasmCapiFunction:
     case CallDescriptor::kCallWasmFunction:
-    case CallDescriptor::kCallWasmImportWrapper:
       opcode = EncodeCallDescriptorFlags(kArchCallWasmFunction, flags);
+      break;
+    case CallDescriptor::kCallWasmCapiFunction:
+      opcode = EncodeCallDescriptorFlags(kArchCallWasmCapi, flags);
+      break;
+    case CallDescriptor::kCallWasmImportWrapper:
+      opcode = EncodeCallDescriptorFlags(kArchCallWasmImportWrapper, flags);
       break;
 #endif  // V8_ENABLE_WEBASSEMBLY
     case CallDescriptor::kCallBuiltinPointer:
