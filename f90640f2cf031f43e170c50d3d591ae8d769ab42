@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "359f3895_e619646b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-30T17:00:05Z",
+      "side": 1,
+      "message": "PTAL! We\u0027ll probably need this for the regression test added in https://chromium-review.googlesource.com/c/v8/v8/+/5577681\n\nI\u0027m not 100% happy with this (e.g. the enum names are kind of long), but also didn\u0027t like the alternatives that I could come up with:\n* have the exit status be a separate global variable \u003d\u003e only useful in one specific mode, so that should maybe be ensured. Also probably overkill, we really just need success or failure\n* Split the IgnoreDcheckFailures into a separate global variable \u003d\u003e this only seems to be useful in combination with the ExitWithXyz part, so making it separate from that is probably more confusing\n\nBut let me know if you have other ideas for how to make this nicer! :)",
+      "revId": "f90640f2cf031f43e170c50d3d591ae8d769ab42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
