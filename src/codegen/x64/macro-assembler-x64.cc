@@ -2376,6 +2376,11 @@ void MacroAssembler::JumpIfNotSmi(Operand src, Label* on_not_smi,
   j(NegateCondition(smi), on_not_smi, near_jump);
 }
 
+void MacroAssembler::CFICheckWasmBranch(Register reg) {
+  cmpl(Operand(reg, 0), Immediate(0xfa1e0ff3));
+  crashne();
+}
+
 void MacroAssembler::SmiAddConstant(Operand dst, Tagged<Smi> constant) {
   if (constant.value() != 0) {
     if (SmiValuesAre32Bits()) {
