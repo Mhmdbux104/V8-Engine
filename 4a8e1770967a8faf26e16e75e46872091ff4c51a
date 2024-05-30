@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ddb3928_563a5c05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-05-30T18:55:43Z",
+      "side": 1,
+      "message": "I guess the baseline isn\u0027t built at all in lite mode, ok. once more and it should be green. really sorry about the spam",
+      "revId": "4a8e1770967a8faf26e16e75e46872091ff4c51a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
