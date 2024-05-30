@@ -16,6 +16,7 @@
 
 #include <optional>
 
+#include "absl/container/btree_map.h"
 #include "src/base/bounds.h"
 #include "src/base/small-vector.h"
 #include "src/base/strings.h"
@@ -758,6 +759,92 @@ class BranchTableIterator {
   const uint8_t* pc_;
   uint32_t index_ = 0;          // the current index.
   const uint32_t table_count_;  // the count of entries, not including default.
+};
+
+// An analysis to determine whether a br_table should be lowered to a switch or
+// a series of compare and branch. This can be for small tables or larger
+// 'sparse' ones, which include many cases but few targets. A sparse table may
+// look like this: br_table [ 1, 0, 0, 0, 0, 0, 2, 0 ] which can be lowered to
+// two conditional branches followed by an unconditional one. The advantages of
+// this are reducing the space required for the table and reducing the latency.
+template <typename ValidationTag>
+class BrTableAnalysis {
+ public:
+#ifdef V8_TARGET_ARCH_ARM64
+  static constexpr int32_t kMaxComparesPerTarget = 2;
+  static constexpr uint32_t kMaxTargets = 3;
+  static constexpr int32_t kMaxTableCount = 20;
+#else
+  static constexpr int32_t kMaxComparesPerTarget = 0;
+  static constexpr uint32_t kMaxTargets = 0;
+  static constexpr int32_t kMaxTableCount = 0;
+#endif
+  using CaseVector = base::SmallVector<uint8_t, 8>;
+  using TargetMap = absl::btree_map<uint32_t, CaseVector>;
+
+  bool LowerToBranches(Decoder* decoder, const BranchTableImmediate& imm) {
+#ifndef V8_TARGET_ARCH_ARM64
+    return false;
+#else
+    BranchTableIterator<ValidationTag> iterator(decoder, imm);
+    while (iterator.has_next()) {
+      uint32_t i = iterator.cur_index();
+      uint32_t target = iterator.next();
+
+      if (i == imm.table_count) {
+        AddDefault(target);
+      } else if (!TryAddTarget(target, i)) {
+        return false;
+      }
+    }
+    primary_indices_ = other_targets_[primary_target()];
+    other_targets_.erase(primary_target());
+    size_t total_targets = other_targets_.size() + 1;
+    if (default_target() != primary_target() &&
+        !other_targets_.count(default_target())) {
+      total_targets++;
+    }
+    return total_targets <= kMaxTargets;
+#endif
+  }
+  // The most often occurring target, or the default if there is no other
+  // target with multiple cases.
+  uint32_t primary_target() const { return primary_target_.value(); }
+  // The default target, for when the br_table index is out-of-range.
+  uint32_t default_target() const { return default_target_.value(); }
+  // other_targets doesn't include the primary target, nor the default if it
+  // isn't an in-range target.
+  const TargetMap& other_targets() const { return other_targets_; }
+  // All the indices which target the primary target.
+  const CaseVector& primary_indices() const { return primary_indices_; }
+
+ private:
+  bool TryAddTarget(uint32_t target, uint32_t index) {
+    DCHECK_LT(index, kMaxTableCount);
+    CaseVector& cases = other_targets_[target];
+    if (other_targets_.size() > kMaxTargets) {
+      return false;
+    }
+    if (cases.size() == kMaxComparesPerTarget) {
+      if (primary_target_.has_value() && target != primary_target()) {
+        return false;
+      }
+      primary_target_ = target;
+    }
+    cases.push_back(index);
+    return true;
+  }
+  void AddDefault(uint32_t target) {
+    default_target_ = target;
+    if (!primary_target_.has_value()) {
+      primary_target_ = default_target();
+    }
+  }
+
+  base::Optional<uint32_t> default_target_;
+  base::Optional<uint32_t> primary_target_;
+  CaseVector primary_indices_;
+  TargetMap other_targets_;
 };
 
 struct CatchCase {
