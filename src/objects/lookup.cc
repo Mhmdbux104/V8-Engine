@@ -725,6 +725,9 @@ void LookupIterator::ApplyTransitionToDataProperty(
       if (name()->IsInteresting(isolate())) {
         dictionary->set_may_have_interesting_properties(true);
       }
+      if (*name() == *(isolate()->factory()->toString_string())) {
+        dictionary->set_may_have_not_default_tostring(true);
+      }
       // Reload details containing proper enumeration index value.
       property_details_ = dictionary->DetailsAt(number_);
     }

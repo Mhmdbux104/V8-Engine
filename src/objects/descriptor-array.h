@@ -225,6 +225,8 @@ class DescriptorArray
   using EntryDetailsField = TaggedField<Smi, kEntryDetailsOffset>;
   using EntryValueField = TaggedField<MaybeObject, kEntryValueOffset>;
 
+  DECL_PRIMITIVE_ACCESSORS(may_have_no_default_tostring, bool)
+
  private:
   inline void SetKey(InternalIndex descriptor_number, Tagged<Name> key);
   inline void SetValue(InternalIndex descriptor_number,

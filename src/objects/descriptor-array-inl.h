@@ -37,6 +37,16 @@ RELAXED_INT16_ACCESSORS(DescriptorArray, number_of_descriptors,
                         kNumberOfDescriptorsOffset)
 RELAXED_UINT32_ACCESSORS(DescriptorArray, raw_gc_state, kRawGcStateOffset)
 
+void DescriptorArray::set_may_have_no_default_tostring(bool v) {
+  uint32_t value = v ? 1 : 0;
+  RELAXED_WRITE_INT32_FIELD(*this, kMayHaveNoDefaultTostringOffset, value);
+}
+bool DescriptorArray::may_have_no_default_tostring() const {
+  uint32_t value =
+      RELAXED_READ_INT32_FIELD(*this, kMayHaveNoDefaultTostringOffset);
+  return value != 0;
+}
+
 inline int16_t DescriptorArray::number_of_slack_descriptors() const {
   return number_of_all_descriptors() - number_of_descriptors();
 }
@@ -134,6 +144,9 @@ void DescriptorArray::SetKey(InternalIndex descriptor_number,
                              Tagged<Name> key) {
   DCHECK_LT(descriptor_number.as_int(), number_of_descriptors());
   int entry_offset = OffsetOfDescriptorAt(descriptor_number.as_int());
+  if (key == EarlyGetReadOnlyRoots().toString_string()) {
+    set_may_have_no_default_tostring(true);
+  }
   EntryKeyField::Relaxed_Store(*this, entry_offset, key);
   WRITE_BARRIER(*this, entry_offset + kEntryKeyOffset, key);
 }
