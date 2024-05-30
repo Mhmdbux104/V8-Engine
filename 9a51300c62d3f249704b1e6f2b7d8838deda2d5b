@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de211dcf_c076c3ea",
+        "filename": "src/sandbox/cppheap-pointer-table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-30T13:59:39Z",
+      "side": 1,
+      "message": "But this is the CppHeapPointerTableEntry?",
+      "revId": "9a51300c62d3f249704b1e6f2b7d8838deda2d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36334e08_8a4a002a",
+        "filename": "src/sandbox/external-entity-table-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-30T13:59:39Z",
+      "side": 1,
+      "message": "I\u0027m wondering if, instead of adding a no-op `UnlockForFreelistWrite` into the various entry types, we could do something like\n```\n// Some tables use write-protected entries (e.g. using PKEYs). To avoid unlocking\n// the table for every freelist write, we unlock the table once, then perform batch writes.\nWriteScope write_scope \u003d NopWriteScope();\nif constexpr (Entry::UsesWriteProtection) {\n    write_scope \u003d UnlockForWrite();\n}\n```\nAnd then only adding the `static constexpr bool UsesWriteProtection` into the entry classes or so? Not sure exactly if that\u0027d work, but I think it could be nice.",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 77
+      },
+      "revId": "9a51300c62d3f249704b1e6f2b7d8838deda2d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d72c070_50b2148d",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-30T13:59:39Z",
+      "side": 1,
+      "message": "But this class is the ExternalPointerTableEntry?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 78
+      },
+      "revId": "9a51300c62d3f249704b1e6f2b7d8838deda2d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d89ccc12_043ae03c",
+        "filename": "src/sandbox/trusted-pointer-table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-30T13:59:39Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "9a51300c62d3f249704b1e6f2b7d8838deda2d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
