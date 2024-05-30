@@ -198,6 +198,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ea4a116_2fbac024",
+        "filename": "src/profiler/allocation-tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2024-05-30T08:34:35Z",
+      "side": 1,
+      "message": "I managed to have it working, and will send the patch for review once I verify it works properly.\n\nWhat puzzles me a bit still is that AllocationTracker uses only internal types everywhere. And then, for ScriptData, the change I am preparing would mean using API types, and just only for the weak handling.",
+      "parentUuid": "d94a0ffc_bc8babb4",
+      "range": {
+        "startLine": 155,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "6d9c3941b78e932faa789a11149a23f039c69609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0ce88d3_e7968b85",
         "filename": "src/profiler/allocation-tracker.h",
         "patchSetId": 2
