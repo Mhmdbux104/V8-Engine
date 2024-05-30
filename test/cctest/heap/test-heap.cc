@@ -32,6 +32,7 @@
 #include "include/v8-function.h"
 #include "src/api/api-inl.h"
 #include "src/base/strings.h"
+#include "src/baseline/baseline-compiler.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/compilation-cache.h"
 #include "src/codegen/compiler.h"
@@ -7473,6 +7474,33 @@ TEST(LongTaskStatsYoung) {
       0u,
       v8::metrics::LongTaskStats::Get(isolate).gc_young_wall_clock_duration_us);
 }
+
+// During background compilation, it's possible for BytecodeOffsetTableBuilder
+// to fail to allocate an object. In this situation, a near heap limit callback
+// is not invoked. This test illustrates that we do not see a fatal error in the
+// event this allocation fails, and are instead able to safely abort
+// compilation.
+#ifndef V8_LITE_MODE
+HEAP_TEST(BaselineBytecodeOffsetTableAllocationFailure) {
+  CcTest::InitializeVM();
+  i::Isolate* isolate = CcTest::i_isolate();
+  i::LocalIsolate* local_isolate = isolate->main_thread_local_isolate();
+  i::baseline::BytecodeOffsetTableBuilder builder;
+
+  i::HandleScope scope(isolate);
+  isolate->heap()->set_force_oom(true);
+  auto result = builder.ToBytecodeOffsetTable(local_isolate);
+  CHECK(result.ToHandleChecked().is_identical_to(
+      isolate->factory()->empty_trusted_byte_array()));
+
+  builder.AddPosition(100);
+  auto result2 = builder.ToBytecodeOffsetTable(local_isolate);
+  CHECK(result2.is_null());  // In an E2E test, we should abort baseline
+                             // compilation here.
+
+  isolate->heap()->set_force_oom(false);
+}
+#endif  // V8_LITE_MODE
 
 }  // namespace heap
 }  // namespace internal
