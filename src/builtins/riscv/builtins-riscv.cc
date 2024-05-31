@@ -3535,19 +3535,14 @@ void Builtins::Generate_CallApiCallbackImpl(MacroAssembler* masm,
 
     // Context parameter.
     static_assert(ApiCallbackExitFrameConstants::kContextOffset ==
-                  4 * kSystemPointerSize);
-    __ StoreWord(kContextRegister, MemOperand(sp, 2 * kSystemPointerSize));
+                  3 * kSystemPointerSize);
+    __ StoreWord(kContextRegister, MemOperand(sp, 1 * kSystemPointerSize));
 
     // Argc parameter as a Smi.
     static_assert(ApiCallbackExitFrameConstants::kArgcOffset ==
-                  3 * kSystemPointerSize);
-    __ SmiTag(scratch, argc);
-    __ StoreWord(scratch, MemOperand(sp, 1 * kSystemPointerSize));
-
-    // Target parameter.
-    static_assert(ApiCallbackExitFrameConstants::kTargetOffset ==
                   2 * kSystemPointerSize);
-    __ StoreWord(callback, MemOperand(sp, 0 * kSystemPointerSize));
+    __ SmiTag(scratch, argc);
+    __ StoreWord(scratch, MemOperand(sp, 0 * kSystemPointerSize));
 
     __ LoadExternalPointerField(
         api_function_address,
