@@ -35,6 +35,7 @@
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-atomics-synchronization-inl.h"
+#include "src/objects/js-disposable-stack.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
 #include "src/objects/trusted-object.h"
@@ -1637,6 +1638,16 @@ void JSDisposableStack::JSDisposableStackVerify(Isolate* isolate) {
   JSObjectVerify(isolate);
   CHECK_EQ(length() % 3, 0);
   CHECK_GE(stack()->capacity(), length());
+}
+
+void JSSyncDisposableStack::JSSyncDisposableStackVerify(Isolate* isolate) {
+  CHECK(IsJSSyncDisposableStack(*this));
+  JSDisposableStack::JSDisposableStackVerify(isolate);
+}
+
+void JSAsyncDisposableStack::JSAsyncDisposableStackVerify(Isolate* isolate) {
+  CHECK(IsJSAsyncDisposableStack(*this));
+  JSDisposableStack::JSDisposableStackVerify(isolate);
 }
 
 void JSSharedArray::JSSharedArrayVerify(Isolate* isolate) {
