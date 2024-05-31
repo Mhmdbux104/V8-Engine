@@ -1513,14 +1513,14 @@ bool InterpreterAssembler::TargetSupportsUnalignedAccess() {
 }
 
 void InterpreterAssembler::AbortIfRegisterCountInvalid(
-    TNode<FixedArray> parameters_and_registers,
-    TNode<IntPtrT> formal_parameter_count, TNode<UintPtrT> register_count) {
+    TNode<FixedArray> parameters_and_registers, TNode<IntPtrT> parameter_count,
+    TNode<UintPtrT> register_count) {
   TNode<IntPtrT> array_size =
       LoadAndUntagFixedArrayBaseLength(parameters_and_registers);
 
   Label ok(this), abort(this, Label::kDeferred);
-  Branch(UintPtrLessThanOrEqual(
-             IntPtrAdd(formal_parameter_count, register_count), array_size),
+  Branch(UintPtrLessThanOrEqual(IntPtrAdd(parameter_count, register_count),
+                                array_size),
          &ok, &abort);
 
   BIND(&abort);
@@ -1532,11 +1532,11 @@ void InterpreterAssembler::AbortIfRegisterCountInvalid(
 
 TNode<FixedArray> InterpreterAssembler::ExportParametersAndRegisterFile(
     TNode<FixedArray> array, const RegListNodePair& registers,
-    TNode<Int32T> formal_parameter_count) {
+    TNode<Int32T> parameter_count) {
   // Store the formal parameters (without receiver) followed by the
   // registers into the generator's internal parameters_and_registers field.
   TNode<IntPtrT> formal_parameter_count_intptr =
-      Signed(ChangeUint32ToWord(formal_parameter_count));
+      Signed(ChangeUint32ToWord(parameter_count));
   TNode<UintPtrT> register_count = ChangeUint32ToWord(registers.reg_count());
   if (v8_flags.debug_code) {
     CSA_DCHECK(this, IntPtrEqual(registers.base_reg_location(),
@@ -1606,9 +1606,9 @@ TNode<FixedArray> InterpreterAssembler::ExportParametersAndRegisterFile(
 
 TNode<FixedArray> InterpreterAssembler::ImportRegisterFile(
     TNode<FixedArray> array, const RegListNodePair& registers,
-    TNode<Int32T> formal_parameter_count) {
+    TNode<Int32T> parameter_count) {
   TNode<IntPtrT> formal_parameter_count_intptr =
-      Signed(ChangeUint32ToWord(formal_parameter_count));
+      Signed(ChangeUint32ToWord(parameter_count));
   TNode<UintPtrT> register_count = ChangeUint32ToWord(registers.reg_count());
   if (v8_flags.debug_code) {
     CSA_DCHECK(this, IntPtrEqual(registers.base_reg_location(),
