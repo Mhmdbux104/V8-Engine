@@ -16,6 +16,69 @@
       "message": "Leszek, PTAL @ all\nNico, PTAL @ compiler",
       "revId": "f4dca9ec40d43045a14bc78be71dfb8655e80e75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c84d91_578fed57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-05-31T13:48:01Z",
+      "side": 1,
+      "message": "lgtm modulo redness",
+      "revId": "f4dca9ec40d43045a14bc78be71dfb8655e80e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72499c5_4084e27c",
+        "filename": "include/v8-function-callback.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-05-31T13:48:01Z",
+      "side": 1,
+      "message": "is this an accessor we might want to cache somehow?",
+      "range": {
+        "startLine": 604,
+        "startChar": 38,
+        "endLine": 604,
+        "endChar": 42
+      },
+      "revId": "f4dca9ec40d43045a14bc78be71dfb8655e80e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80416ab6_56913c34",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11530,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-05-31T13:48:01Z",
+      "side": 1,
+      "message": "nit: for a non-obvious case, prefer explicit types (here, I assume `i::Handle\u003ci::Object\u003e`)",
+      "range": {
+        "startLine": 11530,
+        "startChar": 2,
+        "endLine": 11530,
+        "endChar": 6
+      },
+      "revId": "f4dca9ec40d43045a14bc78be71dfb8655e80e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
