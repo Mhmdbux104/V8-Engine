@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e63a4433_b29be896",
+        "filename": "include/v8-function-callback.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-31T14:11:35Z",
+      "side": 1,
+      "message": "I think we don\u0027t want that because I\u0027m trying to improve generic case by doing less work and we don\u0027t want to waste stack space just in case it might be necessary. It\u0027s simple to do on the callback side in case it\u0027s really necessary. Although I believe that the usual use pattern for this `Data()` value is to call it once per callback.",
+      "parentUuid": "e72499c5_4084e27c",
+      "range": {
+        "startLine": 604,
+        "startChar": 38,
+        "endLine": 604,
+        "endChar": 42
+      },
+      "revId": "f4dca9ec40d43045a14bc78be71dfb8655e80e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80416ab6_56913c34",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-05-31T13:48:01Z",
       "side": 1,
       "message": "nit: for a non-obvious case, prefer explicit types (here, I assume `i::Handle\u003ci::Object\u003e`)",
+      "range": {
+        "startLine": 11530,
+        "startChar": 2,
+        "endLine": 11530,
+        "endChar": 6
+      },
+      "revId": "f4dca9ec40d43045a14bc78be71dfb8655e80e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4938431c_8131b95d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11530,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-05-31T14:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80416ab6_56913c34",
       "range": {
         "startLine": 11530,
         "startChar": 2,
