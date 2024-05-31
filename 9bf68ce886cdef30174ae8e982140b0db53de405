@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae48828_bcd3bbc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1317674
+      },
+      "writtenOn": "2024-05-31T17:32:21Z",
+      "side": 1,
+      "message": "Non-v8-committer lgtm. For Microsoft Edge we\u0027ve been running with this flag enabled for Windows x64 since M117 and all platforms since M118 with no observed issues.",
+      "revId": "9bf68ce886cdef30174ae8e982140b0db53de405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
