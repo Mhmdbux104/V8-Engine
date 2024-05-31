@@ -443,6 +443,8 @@ constexpr bool is_numeric(ValueKind kind) {
   }
 }
 
+constexpr bool is_valid(ValueKind kind) { return kind <= kBottom; }
+
 constexpr bool is_reference(ValueKind kind) {
   return kind == kRef || kind == kRefNull || kind == kRtt;
 }
@@ -587,6 +589,7 @@ class ValueType {
 
   // Useful when deserializing a type stored in a runtime object.
   static constexpr ValueType FromRawBitField(uint32_t bit_field) {
+    SBXCHECK(is_valid(KindField::decode(bit_field)));
     return ValueType(bit_field);
   }
 
