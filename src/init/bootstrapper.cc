@@ -5726,6 +5726,8 @@ void Genesis::InitializeGlobal_harmony_struct() {
     mutex_fun->shared()->set_length(0);
     JSObject::AddProperty(isolate(), atomics_object, mutex_str, mutex_fun,
                           DONT_ENUM);
+    JSSynchronizationPrimitive::InitializeSyncWaiterQueueNodeInIsolate(
+        isolate());
 
     SimpleInstallFunction(isolate(), mutex_fun, "lock",
                           Builtin::kAtomicsMutexLock, 2, true);
