@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdbb8f0c_192f6b8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-31T14:40:13Z",
+      "side": 1,
+      "message": "LGTM (with two tiny nits). Thank you!",
+      "revId": "18755c25294ce6d0862d88f949ce74b05bb05d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fefe410_0b3c52e2",
@@ -43,6 +60,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36b339d9_a8d8b644",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-31T14:40:13Z",
+      "side": 1,
+      "message": "`array_get`",
+      "range": {
+        "startLine": 74,
+        "startChar": 41,
+        "endLine": 74,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "375efae2_6eb18bf1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.h",
+              "range": {
+                "startLine": 74,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "  void ProcessArrayGet(const ArrayGetOp\u0026 array_get);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18755c25294ce6d0862d88f949ce74b05bb05d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f604c1_7e58a2e4",
+        "filename": "test/mjsunit/wasm/gc-optimization-array-get.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-31T14:40:13Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "18755c25294ce6d0862d88f949ce74b05bb05d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a11d1f8e_984a5c13",
         "filename": "test/mjsunit/wasm/gc-optimization-array-get.js",
         "patchSetId": 1
@@ -54,6 +135,30 @@
       "writtenOn": "2024-05-31T13:57:53Z",
       "side": 1,
       "message": "Yeah, those tests don\u0027t properly test the optimizations. I guess, we could spend more time on that but this is similar to `gc-optimizations.js`.\nThe difficulty is that the optimizations shouldn\u0027t change the behavior, so there isn\u0027t a good way to write unit tests for them.",
+      "range": {
+        "startLine": 54,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 34
+      },
+      "revId": "18755c25294ce6d0862d88f949ce74b05bb05d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51034cf_97c662c2",
+        "filename": "test/mjsunit/wasm/gc-optimization-array-get.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-05-31T14:40:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a11d1f8e_984a5c13",
       "range": {
         "startLine": 54,
         "startChar": 14,
