@@ -102,7 +102,7 @@
       !defined(V8_TARGET_ARCH_MIPS64) && !defined(V8_TARGET_ARCH_PPC) &&    \
       !defined(V8_TARGET_ARCH_PPC64) && !defined(V8_TARGET_ARCH_RISCV64) && \
       !defined(V8_TARGET_ARCH_RISCV32)) ||                                  \
-     (defined(__clang__) && __cplusplus > 201300L))
+     defined(__clang__))
 #define V8_NOEXCEPT noexcept
 #else
 #define V8_NOEXCEPT
@@ -146,8 +146,6 @@
 #define HAS_CPP_CONCEPTS 1
 #endif
 
-#if __cplusplus >= 202002L
 #define HAS_CPP_CLASS_TYPES_AS_TEMPLATE_ARGS 1
-#endif
 
 #endif  // V8_BASE_COMPILER_SPECIFIC_H_
