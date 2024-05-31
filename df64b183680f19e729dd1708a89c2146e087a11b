@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "115b1edf_4b9cb3fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-31T09:22:19Z",
+      "side": 1,
+      "message": "Didn\u0027t realize Jakob is ooo today. Matthias, can you take a look?",
+      "revId": "df64b183680f19e729dd1708a89c2146e087a11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
