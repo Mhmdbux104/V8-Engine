@@ -100,7 +100,6 @@
 #include "src/objects/source-text-module-inl.h"
 #include "src/objects/string-set-inl.h"
 #include "src/objects/visitors.h"
-#include "src/objects/waiter-queue-node.h"
 #include "src/profiler/heap-profiler.h"
 #include "src/profiler/tracing-cpu-profiler.h"
 #include "src/regexp/regexp-stack.h"
@@ -6976,6 +6975,11 @@ Tagged<Object> Isolate::LocalsBlockListCacheGet(Handle<ScopeInfo> scope_info) {
 std::list<std::unique_ptr<detail::WaiterQueueNode>>&
 Isolate::async_waiter_queue_nodes() {
   return async_waiter_queue_nodes_;
+}
+
+std::unique_ptr<detail::SyncWaiterQueueNode>&
+Isolate::blocking_sync_waiter_queue_node() {
+  return blocking_sync_waiter_queue_node_;
 }
 
 void DefaultWasmAsyncResolvePromiseCallback(
