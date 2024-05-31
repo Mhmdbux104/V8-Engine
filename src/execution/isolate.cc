@@ -6978,6 +6978,11 @@ Isolate::async_waiter_queue_nodes() {
   return async_waiter_queue_nodes_;
 }
 
+std::unique_ptr<detail::SyncWaiterQueueNode>&
+Isolate::blocking_sync_waiter_queue_node() {
+  return blocking_sync_waiter_queue_node_;
+}
+
 void DefaultWasmAsyncResolvePromiseCallback(
     v8::Isolate* isolate, v8::Local<v8::Context> context,
     v8::Local<v8::Promise::Resolver> resolver, v8::Local<v8::Value> result,

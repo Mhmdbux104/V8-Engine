@@ -133,7 +133,12 @@ JSAtomicsMutex::LockGuardBase::LockGuardBase(Isolate* isolate,
     : isolate_(isolate), mutex_(mutex), locked_(locked) {}
 
 JSAtomicsMutex::LockGuardBase::~LockGuardBase() {
-  if (locked_) mutex_->Unlock(isolate_);
+  if (locked_) {
+    if (!isolate_->is_execution_terminating() ||
+        mutex_->IsCurrentThreadOwner()) {
+      mutex_->Unlock(isolate_);
+    }
+  }
 }
 
 JSAtomicsMutex::LockGuard::LockGuard(Isolate* isolate,
