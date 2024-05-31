@@ -16,6 +16,23 @@
       "message": "@syg@chromium.org PTAL, thanks!",
       "revId": "2222ca8a3e1986541f5dbd8e6ca5a1f58154af79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b2b42b7_c4353f32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-05-31T22:14:41Z",
+      "side": 1,
+      "message": "Sorry for the delay and thank you for the cleanup.",
+      "revId": "2222ca8a3e1986541f5dbd8e6ca5a1f58154af79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
