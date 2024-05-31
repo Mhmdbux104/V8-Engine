@@ -166,75 +166,6 @@ class V8_NODISCARD WaiterQueueLockGuard final {
   StateT new_state_;
 };
 
-class V8_NODISCARD SyncWaiterQueueNode final : public WaiterQueueNode {
- public:
-  explicit SyncWaiterQueueNode(Isolate* requester)
-      : WaiterQueueNode(requester), should_wait_(true) {}
-
-  void Wait() {
-    AllowGarbageCollection allow_before_parking;
-    requester_->main_thread_local_heap()->ExecuteWhileParked([this]() {
-      base::MutexGuard guard(&wait_lock_);
-      while (should_wait_) {
-        wait_cond_var_.Wait(&wait_lock_);
-      }
-    });
-  }
-
-  // Returns false if timed out, true otherwise.
-  bool WaitFor(const base::TimeDelta& rel_time) {
-    bool result;
-    AllowGarbageCollection allow_before_parking;
-    requester_->main_thread_local_heap()->ExecuteWhileParked([this, rel_time,
-                                                              &result]() {
-      base::MutexGuard guard(&wait_lock_);
-      base::TimeTicks current_time = base::TimeTicks::Now();
-      base::TimeTicks timeout_time = current_time + rel_time;
-      for (;;) {
-        if (!should_wait_) {
-          result = true;
-          return;
-        }
-        current_time = base::TimeTicks::Now();
-        if (current_time >= timeout_time) {
-          result = false;
-          return;
-        }
-        base::TimeDelta time_until_timeout = timeout_time - current_time;
-        bool wait_res = wait_cond_var_.WaitFor(&wait_lock_, time_until_timeout);
-        USE(wait_res);
-        // The wake up may have been spurious, so loop again.
-      }
-    });
-    return result;
-  }
-
-  void Notify() override {
-    base::MutexGuard guard(&wait_lock_);
-    should_wait_ = false;
-    wait_cond_var_.NotifyOne();
-    SetNotInListForVerification();
-  }
-
-  bool IsSameIsolateForAsyncCleanup(Isolate* isolate) override {
-    // Sync waiters are only queued while the thread is sleeping, so there
-    // should not be sync nodes while cleaning up the isolate.
-    DCHECK_NE(requester_, isolate);
-    return false;
-  }
-
-  void CleanupMatchingAsyncWaiters(const DequeueMatcher& matcher) override {
-    UNREACHABLE();
-  }
-
- private:
-  void SetReadyForAsyncCleanup() override { UNREACHABLE(); }
-
-  base::Mutex wait_lock_;
-  base::ConditionVariable wait_cond_var_;
-  bool should_wait_;
-};
-
 template <typename T>
 class AsyncWaiterNotifyTask : public CancelableTask {
  public:
@@ -409,12 +340,19 @@ class V8_NODISCARD AsyncWaiterQueueNode final : public WaiterQueueNode {
 };
 }  // namespace detail
 
-using detail::SyncWaiterQueueNode;
 using LockAsyncWaiterQueueNode = detail::AsyncWaiterQueueNode<JSAtomicsMutex>;
 using WaitAsyncWaiterQueueNode =
     detail::AsyncWaiterQueueNode<JSAtomicsCondition>;
 using AsyncWaitTimeoutTask = detail::AsyncWaiterTimeoutTask<JSAtomicsCondition>;
 using AsyncLockTimeoutTask = detail::AsyncWaiterTimeoutTask<JSAtomicsMutex>;
+
+// static
+void JSSynchronizationPrimitive::InitializeSyncWaiterQueueNodeInIsolate(
+    Isolate* isolate) {
+  std::unique_ptr<SyncWaiterQueueNode> node =
+      std::make_unique<SyncWaiterQueueNode>(isolate);
+  isolate->blocking_sync_waiter_queue_node().swap(node);
+}
 
 // static
 void JSSynchronizationPrimitive::IsolateDeinit(Isolate* isolate) {
@@ -423,6 +361,7 @@ void JSSynchronizationPrimitive::IsolateDeinit(Isolate* isolate) {
   });
 }
 
+// static
 void JSSynchronizationPrimitive::CleanupAsyncWaiterLists(
     Isolate* isolate, DequeueMatcher matcher) {
   DisallowGarbageCollection no_gc;
@@ -731,6 +670,9 @@ bool JSAtomicsMutex::LockSlowPath(Isolate* requester,
                                   Handle<JSAtomicsMutex> mutex,
                                   std::atomic<StateT>* state,
                                   base::Optional<base::TimeDelta> timeout) {
+  // Get the global sync waiter queue node for this isolate.
+  SyncWaiterQueueNode* this_waiter =
+      SyncWaiterQueueNode::GetSyncWaiterNode(requester);
   for (;;) {
     // Spin for a little bit to try to acquire the lock, so as to be fast under
     // microcontention.
@@ -738,31 +680,27 @@ bool JSAtomicsMutex::LockSlowPath(Isolate* requester,
 
     // At this point the lock is considered contended, so try to go to sleep and
     // put the requester thread on the waiter queue.
-
-    // Allocate a waiter queue node on-stack, since this thread is going to
-    // sleep and will be blocked anyway.
-    SyncWaiterQueueNode this_waiter(requester);
-    if (!MaybeEnqueueNode(requester, mutex, state, &this_waiter)) return true;
-
+    if (!MaybeEnqueueNode(requester, mutex, state, this_waiter)) return true;
+    this_waiter->SetShouldWaitUnprotected();
     bool rv;
     // Wait for another thread to release the lock and wake us up.
     if (timeout) {
-      rv = this_waiter.WaitFor(*timeout);
-      // Reload the state pointer after wake up in case of shared GC while
-      // blocked.
-      state = mutex->AtomicStatePtr();
-      if (!rv) {
-        // If timed out, remove ourself from the waiter list, which is usually
-        // done by the thread performing the notifying.
-        rv = mutex->LockJSMutexOrDequeueTimedOutWaiter(requester, state,
-                                                       &this_waiter);
-        return rv;
-      }
+      bool thread_terminated = false;
+      rv = this_waiter->WaitFor(*timeout, &thread_terminated);
     } else {
-      this_waiter.Wait();
-      // Reload the state pointer after wake up in case of shared GC while
-      // blocked.
-      state = mutex->AtomicStatePtr();
+      // The return value can be false if the thread is being terminated.
+      rv = this_waiter->Wait();
+    }
+    // Reload the state pointer after wake up in case of shared GC while
+    // blocked.
+    state = mutex->AtomicStatePtr();
+    if (!rv) {
+      // If timed out or the thread is being terminated, remove ourself from the
+      // waiter list, which is usually done by the thread performing the
+      // notifying.
+      rv = mutex->LockJSMutexOrDequeueTimedOutWaiter(requester, state,
+                                                     this_waiter);
+      return rv;
     }
 
     // After wake up we try to acquire the lock again by spinning, as the
@@ -1147,44 +1085,47 @@ void JSAtomicsCondition::QueueWaiter(Isolate* requester,
 }
 
 // static
-bool JSAtomicsCondition::WaitFor(Isolate* requester,
-                                 Handle<JSAtomicsCondition> cv,
-                                 Handle<JSAtomicsMutex> mutex,
-                                 base::Optional<base::TimeDelta> timeout) {
+Maybe<bool> JSAtomicsCondition::WaitFor(
+    Isolate* requester, Handle<JSAtomicsCondition> cv,
+    Handle<JSAtomicsMutex> mutex, base::Optional<base::TimeDelta> timeout) {
   DisallowGarbageCollection no_gc;
 
   bool rv;
+  bool thread_terminated = false;
   {
-    // Allocate a waiter queue node on-stack, since this thread is going to
-    // sleep and will be blocked anyway.
-    SyncWaiterQueueNode this_waiter(requester);
+    // Get the global sync waiter queue node for this isolate.
+    SyncWaiterQueueNode* this_waiter =
+        SyncWaiterQueueNode::GetSyncWaiterNode(requester);
 
-    JSAtomicsCondition::QueueWaiter(requester, cv, &this_waiter);
+    JSAtomicsCondition::QueueWaiter(requester, cv, this_waiter);
+    this_waiter->SetShouldWaitUnprotected();
 
     // Release the mutex and wait for another thread to wake us up, reacquiring
     // the mutex upon wakeup.
     mutex->Unlock(requester);
     if (timeout) {
-      rv = this_waiter.WaitFor(*timeout);
-      if (!rv) {
-        // If timed out, remove ourself from the waiter list, which is usually
-        // done by the thread performing the notifying.
-        std::atomic<StateT>* state = cv->AtomicStatePtr();
-        DequeueExplicit(
-            requester, cv, state, [&](WaiterQueueNode** waiter_head) {
-              WaiterQueueNode* dequeued = WaiterQueueNode::DequeueMatching(
-                  waiter_head,
-                  [&](WaiterQueueNode* node) { return node == &this_waiter; });
-              return dequeued ? 1 : 0;
-            });
-      }
+      rv = this_waiter->WaitFor(*timeout, &thread_terminated);
     } else {
-      this_waiter.Wait();
-      rv = true;
+      rv = this_waiter->Wait();
+      thread_terminated = !rv;
+    }
+    if (!rv) {
+      // If timed out or the thread is being terminated, remove ourself from the
+      // waiter list, which is usually done by the thread performing the
+      // notifying.
+      std::atomic<StateT>* state = cv->AtomicStatePtr();
+      DequeueExplicit(requester, cv, state, [&](WaiterQueueNode** waiter_head) {
+        WaiterQueueNode* dequeued = WaiterQueueNode::DequeueMatching(
+            waiter_head,
+            [&](WaiterQueueNode* node) { return node == this_waiter; });
+        return dequeued ? 1 : 0;
+      });
     }
   }
-  JSAtomicsMutex::Lock(requester, mutex);
-  return rv;
+  if (thread_terminated || !JSAtomicsMutex::Lock(requester, mutex)) {
+    return Nothing<bool>();
+  }
+  return rv ? Just(true) : Just(false);
 }
 
 // static
