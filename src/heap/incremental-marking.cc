@@ -356,7 +356,11 @@ void IncrementalMarking::StartBlackAllocation() {
   DCHECK(!black_allocation_);
   DCHECK(IsMajorMarking());
   black_allocation_ = true;
+#if 0
   heap()->allocator()->MarkLinearAllocationAreasBlack();
+#else
+  heap()->allocator()->FreeLinearAllocationAreaAndFreeList();
+#endif
   if (isolate()->is_shared_space_isolate()) {
     isolate()->global_safepoint()->IterateSharedSpaceAndClientIsolates(
         [](Isolate* client) {
@@ -364,7 +368,11 @@ void IncrementalMarking::StartBlackAllocation() {
         });
   }
   heap()->safepoint()->IterateLocalHeaps([](LocalHeap* local_heap) {
+#if 0
     local_heap->MarkLinearAllocationAreasBlack();
+#else
+    local_heap->FreeLinearAllocationAreaAndFreeList();
+#endif
   });
   StartPointerTableBlackAllocation();
   if (v8_flags.trace_incremental_marking) {
@@ -375,7 +383,11 @@ void IncrementalMarking::StartBlackAllocation() {
 
 void IncrementalMarking::PauseBlackAllocation() {
   DCHECK(IsMajorMarking());
+#if 0
   heap()->allocator()->UnmarkLinearAllocationsArea();
+#else
+  FixUpMarkBitsInBlackAllocatedPages();
+#endif
   if (isolate()->is_shared_space_isolate()) {
     isolate()->global_safepoint()->IterateSharedSpaceAndClientIsolates(
         [](Isolate* client) {
@@ -877,6 +889,36 @@ void IncrementalMarking::Step(v8::base::TimeDelta max_duration,
         heap()->tracer()->IncrementalMarkingSpeedInBytesPerMillisecond() *
             1000 / MB);
   }
+}
+
+void IncrementalMarking::RegisterBlackAllocatedPage(MutablePageMetadata* page) {
+  DCHECK(IsMajorMarking());
+  DCHECK_EQ(std::find(black_allocated_pages_.begin(),
+                      black_allocated_pages_.end(), page),
+            black_allocated_pages_.end());
+  black_allocated_pages_.push_back(page);
+}
+
+void IncrementalMarking::FixUpMarkBitsInBlackAllocatedPages() {
+  for (auto* page : black_allocated_pages_) {
+    auto* chunk = page->Chunk();
+    DCHECK(chunk->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
+    if (chunk->IsLargePage()) {
+      const bool marked = marking_state_->TryMarkAndAccountLiveBytes(
+          static_cast<const LargePageMetadata*>(page)->GetObject());
+      DCHECK(marked);
+    } else {
+      // Fix up the marking bitmap.
+      for (Tagged<HeapObject> obj :
+           HeapObjectRange(static_cast<const PageMetadata*>(page))) {
+        const bool marked = marking_state_->TryMarkAndAccountLiveBytes(obj);
+        DCHECK(marked);
+      }
+    }
+    RwxMemoryWriteScope scope("For writing flags.");
+    chunk->ClearFlagUnlocked(MemoryChunk::BLACK_ALLOCATED);
+  }
+  black_allocated_pages_.clear();
 }
 
 Isolate* IncrementalMarking::isolate() const { return heap_->isolate(); }

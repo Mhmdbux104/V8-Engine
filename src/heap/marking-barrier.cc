@@ -166,7 +166,8 @@ void MarkingBarrier::Write(Tagged<DescriptorArray> descriptor_array,
 #ifdef DEBUG
     const auto target_worklist =
         MarkingHelper::ShouldMarkObject(heap_, descriptor_array);
-    DCHECK(target_worklist);
+    if (!target_worklist)
+      return;
     DCHECK_EQ(target_worklist.value(), MarkingHelper::WorklistTarget::kRegular);
 #endif  // DEBUG
     worklist->Push(descriptor_array);

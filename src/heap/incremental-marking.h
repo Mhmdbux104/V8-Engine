@@ -140,6 +140,9 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
 
   uint64_t current_trace_id() const { return current_trace_id_.value(); }
 
+  void RegisterBlackAllocatedPage(MutablePageMetadata* page);
+  void FixUpMarkBitsInBlackAllocatedPages();
+
  private:
   class Observer final : public AllocationObserver {
    public:
@@ -216,6 +219,10 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
       background_live_bytes_;
   std::unique_ptr<::heap::base::IncrementalMarkingSchedule> schedule_;
   base::Optional<uint64_t> current_trace_id_;
+
+  // Old pages that are allocated during incremental marking. Must be empty
+  // without incremental marking.
+  std::vector<MutablePageMetadata*> black_allocated_pages_;
 
   friend class IncrementalMarkingJob;
 };

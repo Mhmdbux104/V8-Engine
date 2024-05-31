@@ -6108,11 +6108,15 @@ TEST(ContinuousRightTrimFixedArrayInBlackArea) {
   Address start_address = array->address();
   Address end_address = start_address + array->Size();
   PageMetadata* page = PageMetadata::FromAddress(start_address);
+#if 0
   NonAtomicMarkingState* marking_state = heap->non_atomic_marking_state();
   CHECK(marking_state->IsMarked(*array));
   CHECK(page->marking_bitmap()->AllBitsSetInRange(
       MarkingBitmap::AddressToIndex(start_address),
       MarkingBitmap::LimitAddressToIndex(end_address)));
+#else
+  CHECK(page->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
+#endif
   CHECK(heap->old_space()->Contains(*array));
 
   // Trim it once by one word to make checking for white marking color uniform.
@@ -6131,9 +6135,13 @@ TEST(ContinuousRightTrimFixedArrayInBlackArea) {
       isolate->heap()->RightTrimArray(*array, new_capacity, old_capacity);
       filler = HeapObject::FromAddress(previous);
       CHECK(IsFreeSpaceOrFiller(filler));
+#if 0
       CHECK(marking_state->IsUnmarked(filler));
+#endif
     }
   }
+
+  // TODO: Ensure the flag is removed and the marking bitmap is fixed.
 
   heap::InvokeAtomicMajorGC(heap);
 }

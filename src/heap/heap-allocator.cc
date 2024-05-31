@@ -213,6 +213,12 @@ void HeapAllocator::UnmarkLinearAllocationsArea() {
   code_space_allocator_->UnmarkLinearAllocationArea();
 }
 
+void HeapAllocator::FreeLinearAllocationAreaAndFreeList() {
+  old_space_allocator_->FreeLinearAllocationAreaAndFreeList();
+  trusted_space_allocator_->FreeLinearAllocationAreaAndFreeList();
+  code_space_allocator_->FreeLinearAllocationAreaAndFreeList();
+}
+
 void HeapAllocator::MarkSharedLinearAllocationAreasBlack() {
   if (shared_space_allocator_) {
     shared_space_allocator_->MarkLinearAllocationAreaBlack();

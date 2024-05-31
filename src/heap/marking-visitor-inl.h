@@ -492,14 +492,13 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitFixedArrayWithProgressBar(
     if (end < size) {
       // The object can be pushed back onto the marking worklist only after
       // progress bar was updated.
-#ifdef DEBUG
       const auto target_worklist =
           MarkingHelper::ShouldMarkObject(heap_, object);
-      DCHECK(target_worklist);
-      DCHECK_EQ(target_worklist.value(),
-                MarkingHelper::WorklistTarget::kRegular);
-#endif  // DEBUG
-      local_marking_worklists_->Push(object);
+      if (target_worklist) {
+        DCHECK_EQ(target_worklist.value(),
+                  MarkingHelper::WorklistTarget::kRegular);
+        local_marking_worklists_->Push(object);
+      }
     }
   }
   return end - start;
@@ -812,17 +811,18 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorsForMap(
     // std::min<int>() below.
     const auto descriptors_to_mark = std::min<int>(
         number_of_own_descriptors, descriptors->number_of_descriptors());
-    concrete_visitor()->marking_state()->TryMark(descriptors);
-    if (DescriptorArrayMarkingState::TryUpdateIndicesToMark(
-            mark_compact_epoch_, descriptors, descriptors_to_mark)) {
-#ifdef DEBUG
-      const auto target_worklist =
-          MarkingHelper::ShouldMarkObject(heap_, descriptors);
-      DCHECK(target_worklist);
-      DCHECK_EQ(target_worklist.value(),
-                MarkingHelper::WorklistTarget::kRegular);
-#endif  // DEBUG
-      local_marking_worklists_->Push(descriptors);
+    if (MarkingHelper::ShouldMarkObject(heap_, descriptors)) {
+      concrete_visitor()->marking_state()->TryMark(descriptors);
+      if (DescriptorArrayMarkingState::TryUpdateIndicesToMark(
+              mark_compact_epoch_, descriptors, descriptors_to_mark)) {
+        const auto target_worklist =
+            MarkingHelper::ShouldMarkObject(heap_, descriptors);
+        if (target_worklist) {
+          DCHECK_EQ(target_worklist.value(),
+                    MarkingHelper::WorklistTarget::kRegular);
+          local_marking_worklists_->Push(descriptors);
+        }
+      }
     }
   }
 }

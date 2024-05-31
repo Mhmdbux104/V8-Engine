@@ -428,6 +428,16 @@ PageMetadata* MemoryAllocator::AllocatePage(
   }
   MemoryChunk* chunk;
   MemoryChunk::MainThreadFlags flags = metadata->InitialFlags(executable);
+  // TODO: Change to IncrementalMarking::NotifyNewPageCreated().
+  if (isolate_->heap()->incremental_marking()->black_allocation() &&
+      !(space->identity() == NEW_SPACE || space->identity() == NEW_LO_SPACE)) {
+    // Disable the write barrier for objects pointing to this page.
+    flags &= ~MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING;
+    // And mark the page as black allocated.
+    flags |= MemoryChunk::BLACK_ALLOCATED;
+    isolate_->heap()->incremental_marking()->RegisterBlackAllocatedPage(
+        metadata);
+  }
   if (executable) {
     RwxMemoryWriteScope scope("Initialize a new MemoryChunk.");
     chunk = new (chunk_info->chunk) MemoryChunk(flags, metadata);

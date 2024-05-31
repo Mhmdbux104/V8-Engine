@@ -230,6 +230,8 @@ class MainAllocator {
   void MarkLinearAllocationAreaBlack();
   void UnmarkLinearAllocationArea();
 
+  void FreeLinearAllocationAreaAndFreeList();
+
   V8_EXPORT_PRIVATE Address AlignTopForTesting(AllocationAlignment alignment,
                                                int offset);
 

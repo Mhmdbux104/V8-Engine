@@ -277,6 +277,16 @@ void MainAllocator::UnmarkLinearAllocationArea() {
   }
 }
 
+void MainAllocator::FreeLinearAllocationAreaAndFreeList() {
+  FreeLinearAllocationArea();
+#if 0
+  space_->free_list_->Reset();
+#else
+  PagedSpaceBase* main_space = space_heap()->paged_space(identity());
+  main_space->ResetFreeList();
+#endif
+}
+
 void MainAllocator::MoveOriginalTopForward() {
   DCHECK(SupportsPendingAllocation());
   base::SharedMutexGuard<base::kExclusive> guard(

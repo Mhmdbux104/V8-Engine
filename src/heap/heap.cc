@@ -3585,10 +3585,12 @@ void Heap::RightTrimArray(Tagged<Array> object, int new_capacity,
     // This is an optimization. The sweeper will release black fillers anyway.
     if (incremental_marking()->black_allocation() &&
         marking_state()->IsMarked(filler)) {
+#if 0
       PageMetadata* page = PageMetadata::FromAddress(new_end);
       page->marking_bitmap()->ClearRange<AccessMode::ATOMIC>(
           MarkingBitmap::AddressToIndex(new_end),
           MarkingBitmap::LimitAddressToIndex(new_end + bytes_to_trim));
+#endif
     }
   } else if (clear_slots) {
     // Large objects are not swept, so it is not necessary to clear the

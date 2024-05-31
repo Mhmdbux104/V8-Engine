@@ -408,6 +408,10 @@ void LocalHeap::UnmarkLinearAllocationsArea() {
   heap_allocator_.UnmarkLinearAllocationsArea();
 }
 
+void LocalHeap::FreeLinearAllocationAreaAndFreeList() {
+  heap_allocator_.FreeLinearAllocationAreaAndFreeList();
+}
+
 void LocalHeap::MarkSharedLinearAllocationAreasBlack() {
   if (heap_allocator_.shared_space_allocator()) {
     heap_allocator_.shared_space_allocator()->MarkLinearAllocationAreaBlack();
