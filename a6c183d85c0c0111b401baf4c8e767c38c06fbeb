@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8386221b_c6b9cdc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2024-05-31T05:16:49Z",
+      "side": 1,
+      "message": "Hi Olivier, thank you for your excellent work on this `Object.assign` optimization!\n\nI saw you have tried to utilize some bits in descriptor array to acceleare the check for `non-enumerable` properties in the target object, but in this new CL I didn\u0027t found you do this check, is there any better way to slove this problem? Becasue I\u0027m also working on another CL which also want to utilize some bits in descriptor array to avoid redundant check.\n\nIf there is also something that I could do for `Object.assign`, please feel free to ping me!",
+      "revId": "a6c183d85c0c0111b401baf4c8e767c38c06fbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
