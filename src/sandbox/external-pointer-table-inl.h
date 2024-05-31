@@ -178,6 +178,7 @@ void ExternalPointerTable::Set(ExternalPointerHandle handle, Address value,
   DCHECK_NE(kNullExternalPointerHandle, handle);
   uint32_t index = HandleToIndex(handle);
   FreeManagedResourceIfPresent(index);
+  TakeOwnershipOfManagedResourceIfNecessary(value, handle, tag);
   at(index).SetExternalPointer(value, tag);
 }
 
@@ -209,19 +210,8 @@ ExternalPointerHandle ExternalPointerTable::AllocateAndInitializeEntry(
   DCHECK(space->BelongsTo(this));
   uint32_t index = AllocateEntry(space);
   at(index).MakeExternalPointerEntry(initial_value, tag);
-
   ExternalPointerHandle handle = IndexToHandle(index);
-
-  // If we allocated the entry for a managed resource, we need to also
-  // initialize that resource's back reference to the table entry.
-  if (IsManagedExternalPointerType(tag) && initial_value != kNullAddress) {
-    ManagedResource* resource =
-        reinterpret_cast<ManagedResource*>(initial_value);
-    DCHECK_EQ(resource->ept_entry_, kNullExternalPointerHandle);
-    resource->owning_table_ = this;
-    resource->ept_entry_ = handle;
-  }
-
+  TakeOwnershipOfManagedResourceIfNecessary(initial_value, handle, tag);
   return handle;
 }
 
@@ -353,6 +343,16 @@ void ExternalPointerTable::ManagedResource::ZapExternalPointerTableEntry() {
     owning_table_->Zap(ept_entry_);
   }
   ept_entry_ = kNullExternalPointerHandle;
+}
+
+void ExternalPointerTable::TakeOwnershipOfManagedResourceIfNecessary(
+    Address value, ExternalPointerHandle handle, ExternalPointerTag tag) {
+  if (IsManagedExternalPointerType(tag) && value != kNullAddress) {
+    ManagedResource* resource = reinterpret_cast<ManagedResource*>(value);
+    DCHECK_EQ(resource->ept_entry_, kNullExternalPointerHandle);
+    resource->owning_table_ = this;
+    resource->ept_entry_ = handle;
+  }
 }
 
 void ExternalPointerTable::FreeManagedResourceIfPresent(uint32_t entry_index) {
