@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d59acaa5_feb127f7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4176,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-31T13:47:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff5e9663_c52bf2b4",
+      "range": {
+        "startLine": 4176,
+        "startChar": 65,
+        "endLine": 4176,
+        "endChar": 75
+      },
+      "revId": "df64b183680f19e729dd1708a89c2146e087a11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5520a9a_2b02de22",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-05-31T13:10:07Z",
       "side": 1,
       "message": "Do we need this branch? If `src_rc !\u003d result_rc` does it really hurt if we pin some of the source registers? Those anyways shouldn\u0027t be used for the result, should they?",
+      "range": {
+        "startLine": 4179,
+        "startChar": 14,
+        "endLine": 4179,
+        "endChar": 50
+      },
+      "revId": "df64b183680f19e729dd1708a89c2146e087a11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb4628b_9a7a1a25",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4179,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-31T13:47:14Z",
+      "side": 1,
+      "message": "True, I also don\u0027t see how it could make a difference, removed.",
+      "parentUuid": "b5520a9a_2b02de22",
       "range": {
         "startLine": 4179,
         "startChar": 14,
