@@ -80,6 +80,30 @@
       },
       "revId": "882d5e5962a5f4ea20c72e68a7a4de8e5f6baaa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "917acf75_e5dd8fce",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-31T15:51:19Z",
+      "side": 1,
+      "message": "Acknowledged, you\u0027re right. Just weird that it shows it in green when looking at https://chromium-review.googlesource.com/c/v8/v8/+/5581071/4..6 while the other rebasing is purple. Maybe because of the conflict it treats it as touched...",
+      "parentUuid": "793fa977_7a16282d",
+      "range": {
+        "startLine": 1774,
+        "startChar": 24,
+        "endLine": 1774,
+        "endChar": 33
+      },
+      "revId": "882d5e5962a5f4ea20c72e68a7a4de8e5f6baaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
