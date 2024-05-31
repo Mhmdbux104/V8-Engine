@@ -15,8 +15,8 @@ namespace v8 {
 namespace internal {
 
 // https://arai-a.github.io/ecma262-compare/?pr=3000&id=sec-disposeresources
-Maybe<bool> JSDisposableStack::DisposeResources(
-    Isolate* isolate, Handle<JSDisposableStack> disposable_stack,
+Maybe<bool> JSSyncDisposableStack::DisposeResources(
+    Isolate* isolate, Handle<JSSyncDisposableStack> disposable_stack,
     MaybeHandle<Object> maybe_original_error) {
   DCHECK(!IsUndefined(disposable_stack->stack()));
   DCHECK_NE(disposable_stack->state(), DisposableStackState::kDisposed);
@@ -34,7 +34,7 @@ Maybe<bool> JSDisposableStack::DisposeResources(
   // 1. For each element resource of
   // disposeCapability.[[DisposableResourceStack]], in reverse list order, do
   while (length > 0) {
-    Tagged<Object> call_type = stack->get(--length);
+    Tagged<Object> stack_type = stack->get(--length);
 
     Tagged<Object> tagged_method = stack->get(--length);
     Handle<Object> method(tagged_method, isolate);
@@ -42,16 +42,25 @@ Maybe<bool> JSDisposableStack::DisposeResources(
     Tagged<Object> tagged_value = stack->get(--length);
     Handle<Object> value(tagged_value, isolate);
 
+    Handle<Object> argv[] = {value};
+
     //  a. Let result be Completion(Dispose(resource.[[ResourceValue]],
     //  resource.[[Hint]], resource.[[DisposeMethod]])).
-    auto call_type_case =
-        static_cast<DisposeMethodCallType>(Smi::cast(call_type).value());
-    switch (call_type_case) {
-      case DisposeMethodCallType::kValueIsReceiver:
+    auto stack_type_case =
+        static_cast<DisposableStackType>(Smi::cast(stack_type).value());
+    switch (stack_type_case) {
+      case DisposableStackType::kValueIsReceiverAndSyncDispose:
         result = Execution::Call(isolate, method, value, 0, nullptr);
         break;
-      case DisposeMethodCallType::kValueIsArgument:
-        Handle<Object> argv[] = {value};
+      case DisposableStackType::kValueIsArgumentAndSyncDispose:
+        result = Execution::Call(
+            isolate, method, ReadOnlyRoots(isolate).undefined_value_handle(), 1,
+            argv);
+        break;
+      case DisposableStackType::kValueIsReceiverAndAsyncDispose:
+        result = Execution::Call(isolate, method, value, 0, nullptr);
+        break;
+      case DisposableStackType::kValueIsArgumentAndAsyncDispose:
         result = Execution::Call(
             isolate, method, ReadOnlyRoots(isolate).undefined_value_handle(), 1,
             argv);
