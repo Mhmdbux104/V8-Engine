@@ -50,6 +50,24 @@
       "message": "The comment and the `DCHECK(!InReadOnlySpace(*source_map))` followed by the check seems pretty cursed. What\u0027s happening here? We can\u0027t ensure it in release builds so we... also check it?",
       "revId": "e37c52cbbabc896a600b23fd0b89391b7a5c351f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3760c3e7_b1ee82ab",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-05-31T07:34:47Z",
+      "side": 1,
+      "message": "Fair point. Basically it depends on what kind of objects we put in R/O space and if all of these objects are handled in the clone IC. It\u0027s a performance dcheck. I mainly put it as a sanity check to convince myself that I handled all the ones we have now. In the interest of fixing the immediate issue I am gonna land as is but added a todo with a bit more explanation there.",
+      "parentUuid": "e243a4e3_4b3458d9",
+      "revId": "e37c52cbbabc896a600b23fd0b89391b7a5c351f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
