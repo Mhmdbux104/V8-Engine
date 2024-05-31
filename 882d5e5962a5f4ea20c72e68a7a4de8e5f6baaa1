@@ -16,6 +16,46 @@
       "message": "PTAL again, I just adjusted mjsunit.status to skip the test on no_simd configs.",
       "revId": "882d5e5962a5f4ea20c72e68a7a4de8e5f6baaa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7664d7_a0d77c52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-31T15:27:24Z",
+      "side": 1,
+      "message": "LGTM with a comment",
+      "revId": "882d5e5962a5f4ea20c72e68a7a4de8e5f6baaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "219025c7_c9eebf6f",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-31T15:27:24Z",
+      "side": 1,
+      "message": "How was this merged if it didn\u0027t pass?",
+      "range": {
+        "startLine": 1774,
+        "startChar": 24,
+        "endLine": 1774,
+        "endChar": 33
+      },
+      "revId": "882d5e5962a5f4ea20c72e68a7a4de8e5f6baaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
