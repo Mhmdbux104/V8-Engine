@@ -68,7 +68,7 @@ size_t ArrayBufferList::BytesSlow() const {
     sum += current->accounting_length();
     current = current->next();
   }
-  DCHECK_GE(sum, ApproximateBytes());
+  DCHECK_EQ(sum, ApproximateBytes());
   return sum;
 }
 
@@ -87,7 +87,13 @@ class ArrayBufferSweeper::SweepingState final {
                 TreatAllYoungAsPromoted treat_all_young_as_promoted,
                 uint64_t trace_id);
 
-  ~SweepingState() { DCHECK(job_handle_ && !job_handle_->IsValid()); }
+  ~SweepingState() {
+    DCHECK(job_handle_ && !job_handle_->IsValid());
+    DCHECK(young_.IsEmpty());
+    DCHECK(old_.IsEmpty());
+    DCHECK(new_young_.IsEmpty());
+    DCHECK(new_old_.IsEmpty());
+  }
 
   void SetDone() { status_.store(Status::kDone, std::memory_order_relaxed); }
   bool IsDone() const {
@@ -95,21 +101,57 @@ class ArrayBufferSweeper::SweepingState final {
   }
 
   void MergeTo(ArrayBufferSweeper* sweeper) {
+    DCHECK(!job_handle_ || !job_handle_->IsValid());
+    DCHECK_IMPLIES(IsDone(), young_.IsEmpty());
+    DCHECK_IMPLIES(IsDone(), old_.IsEmpty());
+    if (!IsDone()) {
+      if (treat_all_young_as_promoted_ == TreatAllYoungAsPromoted::kYes) {
+        sweeper->old_.Append(young_);
+      } else {
+        sweeper->young_.Append(young_);
+      }
+      sweeper->old_.Append(old_);
+    }
     sweeper->young_.Append(new_young_);
     sweeper->old_.Append(new_old_);
     sweeper->DecrementExternalMemoryCounters(freed_bytes_);
   }
 
   void StartBackgroundSweeping() { job_handle_->NotifyConcurrencyIncrease(); }
+
   void FinishSweeping() {
     DCHECK(job_handle_ && job_handle_->IsValid());
     job_handle_->Join();
   }
 
+  bool CancelSweepingIfPossible() {
+    DCHECK(job_handle_ && job_handle_->IsValid());
+    if (treat_all_young_as_promoted_ == TreatAllYoungAsPromoted::kNo) {
+      return false;
+    }
+    job_handle_->Cancel();
+    ClearMarkbits(young_);
+    ClearMarkbits(old_);
+    return true;
+  }
+
  private:
   class SweepingJob;
 
+  void ClearMarkbits(ArrayBufferList& list) {
+    ArrayBufferExtension* current = list.head_;
+    while (current) {
+      current->Unmark();
+      current = current->next();
+    }
+  }
+
   std::atomic<Status> status_{Status::kInProgress};
+  const SweepingType type_;
+  const TreatAllYoungAsPromoted treat_all_young_as_promoted_;
+  const uint64_t trace_id_;
+  ArrayBufferList young_;
+  ArrayBufferList old_;
   ArrayBufferList new_young_;
   ArrayBufferList new_old_;
   size_t freed_bytes_{0};
@@ -118,18 +160,8 @@ class ArrayBufferSweeper::SweepingState final {
 
 class ArrayBufferSweeper::SweepingState::SweepingJob final : public JobTask {
  public:
-  SweepingJob(Heap* heap, SweepingState& state, ArrayBufferList young,
-              ArrayBufferList old, SweepingType type,
-              TreatAllYoungAsPromoted treat_all_young_as_promoted,
-              uint64_t trace_id)
-      : heap_(heap),
-        state_(state),
-        young_(young),
-        old_(old),
-        type_(type),
-        treat_all_young_as_promoted_(treat_all_young_as_promoted),
-        trace_id_(trace_id),
-        local_sweeper_(heap_->sweeper()) {}
+  SweepingJob(Heap* heap, SweepingState& state)
+      : heap_(heap), state_(state), local_sweeper_(heap_->sweeper()) {}
 
   ~SweepingJob() override = default;
 
@@ -152,11 +184,6 @@ class ArrayBufferSweeper::SweepingState::SweepingJob final : public JobTask {
 
   Heap* const heap_;
   SweepingState& state_;
-  ArrayBufferList young_;
-  ArrayBufferList old_;
-  const SweepingType type_;
-  const TreatAllYoungAsPromoted treat_all_young_as_promoted_;
-  const uint64_t trace_id_;
   Sweeper::LocalSweeper local_sweeper_;
 };
 
@@ -164,11 +191,11 @@ void ArrayBufferSweeper::SweepingState::SweepingJob::Run(
     JobDelegate* delegate) {
   const ThreadKind thread_kind =
       delegate->IsJoiningThread() ? ThreadKind::kMain : ThreadKind::kBackground;
-  if (treat_all_young_as_promoted_ == TreatAllYoungAsPromoted::kNo) {
+  if (state_.treat_all_young_as_promoted_ == TreatAllYoungAsPromoted::kNo) {
     // Waiting for promoted page iteration is only needed when not all young
     // array buffers are promoted.
     GCTracer::Scope::ScopeId scope_id =
-        type_ == SweepingType::kYoung
+        state_.type_ == SweepingType::kYoung
             ? thread_kind == ThreadKind::kMain
                   ? GCTracer::Scope::MINOR_MS_SWEEP
                   : GCTracer::Scope::MINOR_MS_BACKGROUND_SWEEPING
@@ -186,15 +213,15 @@ void ArrayBufferSweeper::SweepingState::SweepingJob::Run(
     DCHECK(!heap_->sweeper()->IsIteratingPromotedPages());
   }
   GCTracer::Scope::ScopeId scope_id =
-      type_ == SweepingType::kYoung
+      state_.type_ == SweepingType::kYoung
           ? thread_kind == ThreadKind::kMain
                 ? GCTracer::Scope::YOUNG_ARRAY_BUFFER_SWEEP
                 : GCTracer::Scope::BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP
       : thread_kind == ThreadKind::kMain
           ? GCTracer::Scope::FULL_ARRAY_BUFFER_SWEEP
           : GCTracer::Scope::BACKGROUND_FULL_ARRAY_BUFFER_SWEEP;
-  TRACE_GC_EPOCH_WITH_FLOW(heap_->tracer(), scope_id, thread_kind, trace_id_,
-                           TRACE_EVENT_FLAG_FLOW_IN);
+  TRACE_GC_EPOCH_WITH_FLOW(heap_->tracer(), scope_id, thread_kind,
+                           state_.trace_id_, TRACE_EVENT_FLAG_FLOW_IN);
   Sweep(delegate);
 }
 
@@ -203,21 +230,24 @@ ArrayBufferSweeper::SweepingState::SweepingState(
     ArrayBufferSweeper::SweepingType type,
     ArrayBufferSweeper::TreatAllYoungAsPromoted treat_all_young_as_promoted,
     uint64_t trace_id)
-    : job_handle_(V8::GetCurrentPlatform()->CreateJob(
+    : type_(type),
+      treat_all_young_as_promoted_(treat_all_young_as_promoted),
+      trace_id_(trace_id),
+      young_(std::move(young)),
+      old_(std::move(old)),
+      job_handle_(V8::GetCurrentPlatform()->CreateJob(
           TaskPriority::kUserVisible,
-          std::make_unique<SweepingJob>(
-              heap, *this, std::move(young), std::move(old), type,
-              treat_all_young_as_promoted, trace_id))) {}
+          std::make_unique<SweepingJob>(heap, *this))) {}
 
 ArrayBufferSweeper::ArrayBufferSweeper(Heap* heap) : heap_(heap) {}
 
 ArrayBufferSweeper::~ArrayBufferSweeper() {
-  EnsureFinished();
+  CancelIfPossibleOrFinishIfRunning();
   ReleaseAll(&old_);
   ReleaseAll(&young_);
 }
 
-void ArrayBufferSweeper::EnsureFinished() {
+void ArrayBufferSweeper::FinishIfRunning() {
   if (!sweeping_in_progress()) return;
 
   Finish();
@@ -238,6 +268,18 @@ void ArrayBufferSweeper::FinishIfDone() {
       Finish();
     }
   }
+}
+
+void ArrayBufferSweeper::CancelIfPossibleOrFinishIfRunning() {
+  if (!sweeping_in_progress()) return;
+
+  if (state_->CancelSweepingIfPossible()) {
+    state_->MergeTo(this);
+    state_.reset();
+  } else {
+    Finish();
+  }
+  DCHECK(!sweeping_in_progress());
 }
 
 void ArrayBufferSweeper::RequestSweep(
@@ -380,7 +422,7 @@ void ArrayBufferSweeper::SweepingState::SweepingJob::Sweep(
     JobDelegate* delegate) {
   CHECK(!state_.IsDone());
   bool is_finished;
-  switch (type_) {
+  switch (state_.type_) {
     case SweepingType::kYoung:
       is_finished = SweepYoung(delegate);
       break;
@@ -397,9 +439,9 @@ void ArrayBufferSweeper::SweepingState::SweepingJob::Sweep(
 
 bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepFull(
     JobDelegate* delegate) {
-  DCHECK_EQ(SweepingType::kFull, type_);
-  if (!SweepListFull(delegate, young_)) return false;
-  return SweepListFull(delegate, old_);
+  DCHECK_EQ(SweepingType::kFull, state_.type_);
+  if (!SweepListFull(delegate, state_.young_)) return false;
+  return SweepListFull(delegate, state_.old_);
 }
 
 bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepListFull(
@@ -453,8 +495,10 @@ bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepYoung(
   static_assert(base::bits::IsPowerOfTwo(kYieldCheckInterval),
                 "kYieldCheckInterval must be power of 2");
 
-  DCHECK_EQ(SweepingType::kYoung, type_);
-  ArrayBufferExtension* current = young_.head_;
+  DCHECK_EQ(SweepingType::kYoung, state_.type_);
+  DCHECK_EQ(SweepingType::kYoung, state_.type_);
+  ArrayBufferList& list = state_.young_;
+  ArrayBufferExtension* current = list.head_;
 
   ArrayBufferList& new_old = state_.new_old_;
   ArrayBufferList& new_young = state_.new_young_;
@@ -474,7 +518,8 @@ bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepYoung(
       if (bytes) freed_bytes += bytes;
     } else {
       if (bytes) surviving_bytes += bytes;
-      if ((treat_all_young_as_promoted_ == TreatAllYoungAsPromoted::kYes) ||
+      if ((state_.treat_all_young_as_promoted_ ==
+           TreatAllYoungAsPromoted::kYes) ||
           current->IsYoungPromoted()) {
         current->YoungUnmark();
         new_old.Append(current);
@@ -488,15 +533,15 @@ bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepYoung(
   }
 
   state_.freed_bytes_ += freed_bytes;
-  DCHECK_GE(young_.bytes_, freed_bytes + surviving_bytes);
+  DCHECK_GE(list.bytes_, freed_bytes + surviving_bytes);
 
   if (!current) {
-    young_ = ArrayBufferList();
+    list = ArrayBufferList();
     return true;
   }
 
-  young_.head_ = current;
-  young_.bytes_ -= freed_bytes + surviving_bytes;
+  list.head_ = current;
+  list.bytes_ -= freed_bytes + surviving_bytes;
   return false;
 }
 

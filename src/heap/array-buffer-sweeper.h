@@ -54,7 +54,8 @@ class ArrayBufferSweeper final {
 
   void RequestSweep(SweepingType sweeping_type,
                     TreatAllYoungAsPromoted treat_all_young_as_promoted);
-  void EnsureFinished();
+  void FinishIfRunning();
+  void CancelIfPossibleOrFinishIfRunning();
 
   // Track the given ArrayBufferExtension for the given JSArrayBuffer.
   void Append(Tagged<JSArrayBuffer> object, ArrayBufferExtension* extension);

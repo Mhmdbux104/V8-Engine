@@ -2023,34 +2023,53 @@ void Heap::StartIncrementalMarking(GCFlags gc_flags,
 }
 
 namespace {
+GCTracer::Scope::ScopeId GetArrayBufferSweepingScopeId(GCTracer* tracer) {
+  switch (tracer->GetCurrentCollector()) {
+    case GarbageCollector::MINOR_MARK_SWEEPER:
+      return GCTracer::Scope::MINOR_MS_COMPLETE_SWEEP_ARRAY_BUFFERS;
+    case GarbageCollector::SCAVENGER:
+      return GCTracer::Scope::SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS;
+    case GarbageCollector::MARK_COMPACTOR:
+      return GCTracer::Scope::MC_COMPLETE_SWEEP_ARRAY_BUFFERS;
+  }
+}
 void CompleteArrayBufferSweeping(Heap* heap) {
   auto* array_buffer_sweeper = heap->array_buffer_sweeper();
   if (array_buffer_sweeper->sweeping_in_progress()) {
     auto* tracer = heap->tracer();
-    GCTracer::Scope::ScopeId scope_id;
-
-    switch (tracer->GetCurrentCollector()) {
-      case GarbageCollector::MINOR_MARK_SWEEPER:
-        scope_id = GCTracer::Scope::MINOR_MS_COMPLETE_SWEEP_ARRAY_BUFFERS;
-        break;
-      case GarbageCollector::SCAVENGER:
-        scope_id = GCTracer::Scope::SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS;
-        break;
-      case GarbageCollector::MARK_COMPACTOR:
-        scope_id = GCTracer::Scope::MC_COMPLETE_SWEEP_ARRAY_BUFFERS;
-    }
-
+    const GCTracer::Scope::ScopeId scope_id =
+        GetArrayBufferSweepingScopeId(tracer);
     TRACE_GC_EPOCH_WITH_FLOW(
         tracer, scope_id, ThreadKind::kMain,
         array_buffer_sweeper->GetTraceIdForFlowEvent(scope_id),
         TRACE_EVENT_FLAG_FLOW_IN);
-    array_buffer_sweeper->EnsureFinished();
+    array_buffer_sweeper->FinishIfRunning();
   }
 }
+
+void CancelIfPossibleOrCompleteArrayBufferSweeping(Heap* heap) {
+  auto* array_buffer_sweeper = heap->array_buffer_sweeper();
+  if (array_buffer_sweeper->sweeping_in_progress()) {
+    auto* tracer = heap->tracer();
+    const GCTracer::Scope::ScopeId scope_id =
+        GetArrayBufferSweepingScopeId(tracer);
+    TRACE_GC_EPOCH_WITH_FLOW(
+        tracer, scope_id, ThreadKind::kMain,
+        array_buffer_sweeper->GetTraceIdForFlowEvent(scope_id),
+        TRACE_EVENT_FLAG_FLOW_IN);
+    array_buffer_sweeper->CancelIfPossibleOrFinishIfRunning();
+  }
+}
+
 }  // namespace
 
 void Heap::CompleteSweepingFull() {
-  EnsureSweepingCompleted(SweepingForcedFinalizationMode::kUnifiedHeap);
+  // When completing sweeping before starting a new GC cycle, we can abort array
+  // buffer sweeping and the remaining array buffers will be handled by the
+  // next run of the ArrayBufferSweeper.
+  EnsureSweepingCompleted(
+      SweepingForcedFinalizationMode::kUnifiedHeap,
+      ArrayBufferSweepingFinalizationMode::kCancelIfPossible);
 
   DCHECK(!sweeping_in_progress());
   DCHECK_IMPLIES(cpp_heap(),
@@ -2516,7 +2535,10 @@ bool Heap::CollectGarbageFromAnyThread(LocalHeap* local_heap,
 
 void Heap::CompleteSweepingYoung() {
   DCHECK(!v8_flags.sticky_mark_bits);
-  CompleteArrayBufferSweeping(this);
+  // When completing sweeping before starting a new GC cycle, we can abort
+  // array buffer sweeping and the remaining array buffers will be handled
+  // by the next run of the ArrayBufferSweeper.
+  CancelIfPossibleOrCompleteArrayBufferSweeping(this);
 
   // If sweeping is in progress and there are no sweeper tasks running, finish
   // the sweeping here, to avoid having to pause and resume during the young
@@ -7545,7 +7567,12 @@ void Heap::FinishSweepingIfOutOfWork() {
     // to complete sweeping though.
     DCHECK_IMPLIES(!delay_sweeper_tasks_for_testing_,
                    !sweeper()->HasUnsweptPagesForMajorSweeping());
-    EnsureSweepingCompleted(SweepingForcedFinalizationMode::kV8Only);
+    // When completing sweeping before starting a new GC cycle, we can abort
+    // array buffer sweeping and the remaining array buffers will be handled
+    // by the next run of the ArrayBufferSweeper.
+    EnsureSweepingCompleted(
+        SweepingForcedFinalizationMode::kV8Only,
+        ArrayBufferSweepingFinalizationMode::kCancelIfPossible);
   }
   if (cpp_heap()) {
     // Ensure that sweeping is also completed for the C++ managed heap, if one
@@ -7554,8 +7581,16 @@ void Heap::FinishSweepingIfOutOfWork() {
   }
 }
 
-void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
-  CompleteArrayBufferSweeping(this);
+void Heap::EnsureSweepingCompleted(
+    SweepingForcedFinalizationMode mode,
+    ArrayBufferSweepingFinalizationMode array_buffer_sweeping_mode) {
+  switch (array_buffer_sweeping_mode) {
+    case ArrayBufferSweepingFinalizationMode::kFinalize:
+      CompleteArrayBufferSweeping(this);
+      break;
+    case ArrayBufferSweepingFinalizationMode::kCancelIfPossible:
+      CancelIfPossibleOrCompleteArrayBufferSweeping(this);
+  }
 
   if (sweeper()->sweeping_in_progress()) {
     bool was_minor_sweeping_in_progress = minor_sweeping_in_progress();
