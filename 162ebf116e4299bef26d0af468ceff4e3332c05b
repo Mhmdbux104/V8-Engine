@@ -16,6 +16,24 @@
       "message": "Alternatively, I could convert all of these arrays into switch statements with an UNREACHABLE default case and let the compiler figure out the best way to implement that. Happy to do that, let me know what you prefer!",
       "revId": "162ebf116e4299bef26d0af468ceff4e3332c05b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a3e694_2b407b3f",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-31T11:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18df39bd_193c9990",
+      "revId": "162ebf116e4299bef26d0af468ceff4e3332c05b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

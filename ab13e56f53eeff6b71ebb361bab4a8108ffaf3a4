@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ff0867_22bfa932",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-31T11:41:42Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027ve now moved the check to the place where the ValueKind is read from the heap. Let me know what you think!",
+      "revId": "ab13e56f53eeff6b71ebb361bab4a8108ffaf3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
