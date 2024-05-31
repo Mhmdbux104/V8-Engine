@@ -13,6 +13,7 @@
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-base.h"
 #include "src/heap/cppgc/heap-object-header.h"
+#include "src/heap/cppgc/page-memory.h"
 #include "src/heap/cppgc/raw-heap.h"
 #include "src/heap/cppgc/stats-collector.h"
 
@@ -108,6 +109,11 @@ HeapStatistics HeapStatisticsCollector::CollectDetailedStatistics(
       stats.type_names[it.second] = reinterpret_cast<const char*>(it.first);
     }
   }
+
+  size_t pooled_memory = heap->page_backend()->page_pool().PooledMemory();
+  stats.committed_size_bytes += pooled_memory;
+  stats.resident_size_bytes += pooled_memory;
+  stats.pooled_memory_size_bytes = pooled_memory;
 
   // Resident set size may be smaller than the than the recorded size in
   // `StatsCollector` due to discarded memory that is tracked on page level.
