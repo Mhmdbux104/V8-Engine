@@ -25,10 +25,12 @@ namespace internal {
 namespace detail {
 class WaiterQueueLockGuard;
 class WaiterQueueNode;
+class SyncWaiterQueueNode;
 template <typename T>
 class AsyncWaiterQueueNode;
 }  // namespace detail
 
+using detail::SyncWaiterQueueNode;
 using detail::WaiterQueueLockGuard;
 using detail::WaiterQueueNode;
 using LockAsyncWaiterQueueNode = detail::AsyncWaiterQueueNode<JSAtomicsMutex>;
@@ -47,6 +49,8 @@ class JSSynchronizationPrimitive
   // Synchronization only store raw data as state.
   static constexpr int kEndOfTaggedFieldsOffset = JSObject::kHeaderSize;
   class BodyDescriptor;
+
+  static void InitializeSyncWaiterQueueNodeInIsolate(Isolate* isolate);
 
   static void IsolateDeinit(Isolate* isolate);
   Tagged<Object> NumWaitersForTesting(Isolate* requester);
@@ -406,7 +410,7 @@ class JSAtomicsCondition
   DECL_PRINTER(JSAtomicsCondition)
   EXPORT_DECL_VERIFIER(JSAtomicsCondition)
 
-  V8_EXPORT_PRIVATE static bool WaitFor(
+  V8_EXPORT_PRIVATE static Maybe<bool> WaitFor(
       Isolate* requester, Handle<JSAtomicsCondition> cv,
       Handle<JSAtomicsMutex> mutex, base::Optional<base::TimeDelta> timeout);
 

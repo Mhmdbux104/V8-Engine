@@ -193,6 +193,7 @@ class WasmOrphanedGlobalHandle;
 
 namespace detail {
 class WaiterQueueNode;
+class SyncWaiterQueueNode;
 }  // namespace detail
 
 #define RETURN_FAILURE_IF_EXCEPTION(isolate)         \
@@ -2231,6 +2232,9 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   std::list<std::unique_ptr<detail::WaiterQueueNode>>&
   async_waiter_queue_nodes();
 
+  std::unique_ptr<detail::SyncWaiterQueueNode>&
+  blocking_sync_waiter_queue_node();
+
 #ifdef V8_ENABLE_WASM_SIMD256_REVEC
   void set_wasm_revec_verifier_for_test(
       compiler::turboshaft::WasmRevecVerifier* verifier) {
@@ -2698,6 +2702,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // List to manage the lifetime of the WaiterQueueNodes used to track async
   // waiters for JSSynchronizationPrimitives.
   std::list<std::unique_ptr<detail::WaiterQueueNode>> async_waiter_queue_nodes_;
+  // The WaiterQueueNode that is currently blocking the thread for a synchronous
+  // Atomics.Mutex.lock or Atomics.Mutex.wait.
+  std::unique_ptr<detail::SyncWaiterQueueNode>
+      blocking_sync_waiter_queue_node_ = nullptr;
 
   // Used to track and safepoint all client isolates attached to this shared
   // isolate.
