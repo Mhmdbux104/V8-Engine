@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e26f00_8540fe2f",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-31T15:41:30Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "6fefe410_0b3c52e2",
+      "range": {
+        "startLine": 237,
+        "startChar": 59,
+        "endLine": 237,
+        "endChar": 67
+      },
+      "revId": "18755c25294ce6d0862d88f949ce74b05bb05d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36b339d9_a8d8b644",
@@ -99,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde193c0_99583005",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-31T15:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36b339d9_a8d8b644",
+      "range": {
+        "startLine": 74,
+        "startChar": 41,
+        "endLine": 74,
+        "endChar": 51
+      },
+      "revId": "18755c25294ce6d0862d88f949ce74b05bb05d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27f604c1_7e58a2e4",
@@ -112,6 +160,30 @@
       "writtenOn": "2024-05-31T14:40:13Z",
       "side": 1,
       "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "18755c25294ce6d0862d88f949ce74b05bb05d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eefc18e_607eb304",
+        "filename": "test/mjsunit/wasm/gc-optimization-array-get.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-05-31T15:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27f604c1_7e58a2e4",
       "range": {
         "startLine": 1,
         "startChar": 13,
