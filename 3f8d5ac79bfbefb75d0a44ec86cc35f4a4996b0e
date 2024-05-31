@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b44eda_2c7865da",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-05-31T15:36:49Z",
+      "side": 1,
+      "message": "I needed to make this accessible to the IGNITION_HANDLERs. Let me know if there are any concerns about that. I guess we could also expose a dedicated routine instead (e.g. `LoadBytecodeArray()`)",
+      "revId": "3f8d5ac79bfbefb75d0a44ec86cc35f4a4996b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
