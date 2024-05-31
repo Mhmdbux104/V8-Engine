@@ -56,6 +56,30 @@
       },
       "revId": "882d5e5962a5f4ea20c72e68a7a4de8e5f6baaa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "793fa977_7a16282d",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-05-31T15:49:40Z",
+      "side": 1,
+      "message": "The diff from the last reviewed patchset is misleading, this is the result of a merge conflict.\nThis line was already there, which is clearer when looking at the diff from the initial upload.",
+      "parentUuid": "219025c7_c9eebf6f",
+      "range": {
+        "startLine": 1774,
+        "startChar": 24,
+        "endLine": 1774,
+        "endChar": 33
+      },
+      "revId": "882d5e5962a5f4ea20c72e68a7a4de8e5f6baaa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
