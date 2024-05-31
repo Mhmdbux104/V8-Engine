@@ -10,6 +10,19 @@
 
 namespace v8 {
 namespace internal {
+
+namespace {
+
+bool WasInterruptedWithoutException(Isolate* requester, bool interrupted) {
+  if (interrupted) {
+    return !IsException(requester->stack_guard()->HandleInterrupts(),
+                        requester);
+  }
+  return false;
+}
+
+}  // namespace
+
 namespace detail {
 
 WaiterQueueNode::WaiterQueueNode(Isolate* requester) : requester_(requester) {}
@@ -165,6 +178,102 @@ void WaiterQueueNode::SetNotInListForVerification() {
 #ifdef DEBUG
   next_ = prev_ = nullptr;
 #endif
+}
+
+// static
+SyncWaiterQueueNode* SyncWaiterQueueNode::GetSyncWaiterNode(
+    Isolate* requester) {
+  DCHECK_NOT_NULL(requester->blocking_sync_waiter_queue_node());
+  return requester->blocking_sync_waiter_queue_node().get();
+}
+
+bool SyncWaiterQueueNode::Wait() {
+  AllowGarbageCollection allow_before_parking;
+  // Outer loop checks for interruptions.
+  for (;;) {
+    bool result;
+    requester_->main_thread_local_heap()->BlockWhileParked([this, &result]() {
+      base::MutexGuard guard(&wait_lock_);
+      while (should_wait_ && !thread_terminated_) {
+        wait_cond_var_.Wait(&wait_lock_);
+      }
+      if (thread_terminated_) {
+        result = false;
+        thread_terminated_ = false;
+        return;
+      }
+      result = true;
+    });
+    if (WasInterruptedWithoutException(requester_, !result)) {
+      continue;
+    }
+    return result;
+  }
+}
+
+bool SyncWaiterQueueNode::WaitFor(const base::TimeDelta& rel_time,
+                                  bool* thread_terminated) {
+  AllowGarbageCollection allow_before_parking;
+  // Outer loop checks for interruptions.
+  for (;;) {
+    bool result;
+    requester_->main_thread_local_heap()->BlockWhileParked(
+        [this, rel_time, &result, thread_terminated]() {
+          base::MutexGuard guard(&wait_lock_);
+          base::TimeTicks current_time = base::TimeTicks::Now();
+          base::TimeTicks timeout_time = current_time + rel_time;
+          for (;;) {
+            if (thread_terminated_) {
+              result = false;
+              *thread_terminated = true;
+              thread_terminated_ = false;
+              return;
+            }
+            if (!should_wait_) {
+              result = true;
+              return;
+            }
+            current_time = base::TimeTicks::Now();
+            if (current_time >= timeout_time) {
+              result = false;
+              return;
+            }
+            base::TimeDelta time_until_timeout = timeout_time - current_time;
+            bool wait_res =
+                wait_cond_var_.WaitFor(&wait_lock_, time_until_timeout);
+            USE(wait_res);
+            // The wake up may have been spurious, so loop again.
+          }
+        });
+    if (WasInterruptedWithoutException(requester_, *thread_terminated)) {
+      continue;
+    }
+    return result;
+  }
+}
+
+void SyncWaiterQueueNode::Notify() {
+  base::MutexGuard guard(&wait_lock_);
+  should_wait_ = false;
+  wait_cond_var_.NotifyOne();
+  SetNotInListForVerification();
+}
+
+void SyncWaiterQueueNode::NotifyInterrupted() {
+  base::MutexGuard guard(&wait_lock_);
+  thread_terminated_ = true;
+  wait_cond_var_.NotifyOne();
+}
+
+// Sets `should_wait_` to true without taking the mutex, it must be called
+// only when the node is not visible to other threads.
+void SyncWaiterQueueNode::SetShouldWaitUnprotected() { should_wait_ = true; }
+
+bool SyncWaiterQueueNode::IsSameIsolateForAsyncCleanup(Isolate* isolate) {
+  // Sync waiters are only queued while the thread is sleeping, so there
+  // should not be sync nodes while cleaning up the isolate.
+  DCHECK_NE(requester_, isolate);
+  return false;
 }
 
 }  // namespace detail

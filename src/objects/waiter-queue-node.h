@@ -40,6 +40,8 @@ class V8_NODISCARD WaiterQueueNode {
  public:
   virtual ~WaiterQueueNode();
 
+  void SetNotInListForVerification();
+
   // Enqueues {new_tail}, mutating {head} to be the new head.
   static void Enqueue(WaiterQueueNode** head, WaiterQueueNode* new_tail);
 
@@ -76,8 +78,6 @@ class V8_NODISCARD WaiterQueueNode {
  protected:
   explicit WaiterQueueNode(Isolate* requester);
 
-  void SetNotInListForVerification();
-
   virtual void SetReadyForAsyncCleanup() = 0;
 
   Isolate* requester_;
@@ -89,6 +89,39 @@ class V8_NODISCARD WaiterQueueNode {
  private:
   void DequeueUnchecked(WaiterQueueNode** head);
   void VerifyNotInList();
+};
+
+class V8_NODISCARD SyncWaiterQueueNode final : public WaiterQueueNode {
+ public:
+  explicit SyncWaiterQueueNode(Isolate* requester)
+      : WaiterQueueNode(requester), should_wait_(false) {}
+
+  static SyncWaiterQueueNode* GetSyncWaiterNode(Isolate* requester);
+
+  bool Wait();
+
+  // Returns false if timed out, true otherwise.
+  bool WaitFor(const base::TimeDelta& rel_time, bool* thread_terminated);
+
+  void Notify() override;
+
+  void NotifyInterrupted();
+
+  void SetShouldWaitUnprotected();
+
+  bool IsSameIsolateForAsyncCleanup(Isolate* isolate) override;
+
+  void CleanupMatchingAsyncWaiters(const DequeueMatcher& matcher) override {
+    UNREACHABLE();
+  }
+
+ private:
+  void SetReadyForAsyncCleanup() override { UNREACHABLE(); }
+
+  base::Mutex wait_lock_;
+  base::ConditionVariable wait_cond_var_;
+  bool should_wait_;
+  bool thread_terminated_ = false;
 };
 
 }  // namespace detail
