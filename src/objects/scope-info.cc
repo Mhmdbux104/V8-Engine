@@ -1151,7 +1151,7 @@ std::ostream& operator<<(std::ostream& os, VariableAllocationInfo var_info) {
 }
 
 template <typename IsolateT>
-Handle<ModuleRequest> ModuleRequest::New(IsolateT* isolate,
+Handle<ModuleRequest> ModuleRequest::New(IsolateT* isolate, int import_phase,
                                          Handle<String> specifier,
                                          Handle<FixedArray> import_attributes,
                                          int position) {
@@ -1160,16 +1160,17 @@ Handle<ModuleRequest> ModuleRequest::New(IsolateT* isolate,
   DisallowGarbageCollection no_gc;
   Tagged<ModuleRequest> raw = *result;
   raw->set_specifier(*specifier);
+  raw->set_phase(import_phase);
   raw->set_import_attributes(*import_attributes);
   raw->set_position(position);
   return result;
 }
 
 template Handle<ModuleRequest> ModuleRequest::New(
-    Isolate* isolate, Handle<String> specifier,
+    Isolate* isolate, int import_phase, Handle<String> specifier,
     Handle<FixedArray> import_attributes, int position);
 template Handle<ModuleRequest> ModuleRequest::New(
-    LocalIsolate* isolate, Handle<String> specifier,
+    LocalIsolate* isolate, int import_phase, Handle<String> specifier,
     Handle<FixedArray> import_attributes, int position);
 
 template <typename IsolateT>

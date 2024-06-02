@@ -252,6 +252,44 @@ class V8_BASE_EXPORT OS {
                                   FileMode mode = FileMode::kReadWrite);
     static MemoryMappedFile* create(const char* name, size_t size,
                                     void* initial);
+
+    class Iterator {
+     public:
+      using iterator_category = std::forward_iterator_tag;
+      using value_type = uint8_t;
+      using difference_type = std::ptrdiff_t;
+      using pointer = value_type*;
+      using reference = value_type&;
+
+      value_type& operator*() const { return *ptr_; }
+      value_type* operator->() const { return ptr_; }
+
+      bool operator==(Iterator other) const { return ptr_ == other.ptr_; }
+      bool operator!=(Iterator other) const { return !(*this == other); }
+
+      Iterator& operator++() {
+        ++ptr_;
+        return *this;
+      }
+
+      Iterator operator++(int) {
+        Iterator temp(*this);
+        ++(*this);
+        return temp;
+      }
+
+     private:
+      friend class MemoryMappedFile;
+
+      explicit Iterator(value_type* ptr) : ptr_(ptr) {}
+
+      value_type* ptr_ = nullptr;
+    };
+
+    Iterator begin() const { return Iterator(static_cast<uint8_t*>(memory())); }
+    Iterator end() const {
+      return Iterator(static_cast<uint8_t*>(memory()) + size());
+    }
   };
 
   // Safe formatting print. Ensures that str is always null-terminated.

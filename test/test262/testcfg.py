@@ -66,6 +66,7 @@ FEATURE_FLAGS = {
     'Float16Array': '--js-float16array',
     'explicit-resource-management': '--js_explicit_resource_management',
     'decorators': '--js-decorators',
+    'source-phase-imports': '--js-source-phase-imports',
 }
 
 SKIPPED_FEATURES = set([])

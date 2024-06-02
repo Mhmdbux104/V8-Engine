@@ -7191,6 +7191,12 @@ void BytecodeGenerator::VisitImportCallExpression(ImportCallExpression* expr) {
   if (expr->import_options()) {
     VisitForRegisterValue(expr->import_options(), args[2]);
   }
+  if (expr->phase() == ModuleImportPhase::kSource) {
+    builder()
+        ->MoveRegister(Register::function_closure(), args[0])
+        .CallRuntime(Runtime::kDynamicImportSourceCall, args);
+    return;
+  }
   builder()
       ->MoveRegister(Register::function_closure(), args[0])
       .CallRuntime(Runtime::kDynamicImportCall, args);

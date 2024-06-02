@@ -172,7 +172,8 @@ class SourceTextModule
   static V8_WARN_UNUSED_RESULT bool PrepareInstantiate(
       Isolate* isolate, Handle<SourceTextModule> module,
       v8::Local<v8::Context> context,
-      v8::Module::ResolveModuleCallback callback);
+      v8::Module::ResolveModuleCallback module_callback,
+      v8::Module::ResolveSourceCallback source_callback);
   static V8_WARN_UNUSED_RESULT bool FinishInstantiate(
       Isolate* isolate, Handle<SourceTextModule> module,
       ZoneForwardList<Handle<SourceTextModule>>* stack, unsigned* dfs_index,
@@ -286,7 +287,8 @@ class ModuleRequest
   DECL_VERIFIER(ModuleRequest)
 
   template <typename IsolateT>
-  static Handle<ModuleRequest> New(IsolateT* isolate, Handle<String> specifier,
+  static Handle<ModuleRequest> New(IsolateT* isolate, int import_phase,
+                                   Handle<String> specifier,
                                    Handle<FixedArray> import_attributes,
                                    int position);
 

@@ -34,6 +34,11 @@ class String;
 class UnboundScript;
 class Value;
 
+enum ModuleImportPhase {
+  kSource,
+  kEvaluation,
+};
+
 /**
  * A JIT code event is issued each time code is added, moved or removed.
  *

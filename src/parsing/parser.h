@@ -276,6 +276,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   Statement* ParseModuleItem();
   const AstRawString* ParseModuleSpecifier();
   void ParseImportDeclaration();
+  bool CheckImportSourceDeclaration();
   Statement* ParseExportDeclaration();
   Statement* ParseExportDefault();
   void ParseExportStar();
