@@ -38,6 +38,7 @@ class SourceTextModuleDescriptor : public ZoneObject {
   void AddImport(const AstRawString* import_name,
                  const AstRawString* local_name,
                  const AstRawString* module_request,
+                 const ModuleImportPhase import_phase,
                  const ImportAttributes* import_attributes,
                  const Scanner::Location loc,
                  const Scanner::Location specifier_loc, Zone* zone);
@@ -125,9 +126,11 @@ class SourceTextModuleDescriptor : public ZoneObject {
   class AstModuleRequest : public ZoneObject {
    public:
     AstModuleRequest(const AstRawString* specifier,
+                     const ModuleImportPhase import_phase,
                      const ImportAttributes* import_attributes, int position,
                      int index)
         : specifier_(specifier),
+          import_phase_(import_phase),
           import_attributes_(import_attributes),
           position_(position),
           index_(index) {}
@@ -145,6 +148,7 @@ class SourceTextModuleDescriptor : public ZoneObject {
 
    private:
     const AstRawString* specifier_;
+    const ModuleImportPhase import_phase_;
     const ImportAttributes* import_attributes_;
 
     // The JS source code position of the request, used for reporting errors.
@@ -264,14 +268,15 @@ class SourceTextModuleDescriptor : public ZoneObject {
   void AssignCellIndices();
 
   int AddModuleRequest(const AstRawString* specifier,
+                       const ModuleImportPhase import_phase,
                        const ImportAttributes* import_attributes,
                        Scanner::Location specifier_loc, Zone* zone) {
     DCHECK_NOT_NULL(specifier);
     int module_requests_count = static_cast<int>(module_requests_.size());
     auto it = module_requests_
                   .insert(zone->New<AstModuleRequest>(
-                      specifier, import_attributes, specifier_loc.beg_pos,
-                      module_requests_count))
+                      specifier, import_phase, import_attributes,
+                      specifier_loc.beg_pos, module_requests_count))
                   .first;
     return (*it)->index();
   }

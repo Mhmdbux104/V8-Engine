@@ -286,7 +286,8 @@ class ModuleRequest
   DECL_VERIFIER(ModuleRequest)
 
   template <typename IsolateT>
-  static Handle<ModuleRequest> New(IsolateT* isolate, Handle<String> specifier,
+  static Handle<ModuleRequest> New(IsolateT* isolate, int import_phase,
+                                   Handle<String> specifier,
                                    Handle<FixedArray> import_attributes,
                                    int position);
 
