@@ -89,7 +89,12 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
   }
 
   static FILE* GetFileDescriptorOrDie(const char* filename) {
+#if V8_OS_ZOS
+    // The binary mode results in an unreadable mixed mode embedded.S.
+    FILE* fp = v8::base::OS::FOpen(filename, "w");
+#else
     FILE* fp = v8::base::OS::FOpen(filename, "wb");
+#endif
     if (fp == nullptr) {
       i::PrintF("Unable to open file \"%s\" for writing.\n", filename);
       exit(1);
@@ -147,9 +152,12 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
     w->SectionRoData();
     w->AlignToDataAlignment();
     w->DeclareSymbolGlobal(EmbeddedBlobDataSymbol().c_str());
+    w->DeclareLabelProlog(EmbeddedBlobDataSymbol().c_str());
     w->DeclareLabel(EmbeddedBlobDataSymbol().c_str());
 
     WriteBinaryContentsAsInlineAssembly(w, blob->data(), blob->data_size());
+    w->DeclareLabelEpilogue();
+    w->Newline();
   }
 
   void WriteBuiltin(PlatformEmbeddedFileWriterBase* w,
