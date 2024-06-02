@@ -193,6 +193,10 @@ inline FullObjectSlot ApiCallbackExitFrame::new_target_slot() const {
   return FullObjectSlot(fp() + ApiCallbackExitFrameConstants::kNewTargetOffset);
 }
 
+inline ApiAccessorExitFrame::ApiAccessorExitFrame(
+    StackFrameIteratorBase* iterator)
+    : ExitFrame(iterator) {}
+
 inline CommonFrame::CommonFrame(StackFrameIteratorBase* iterator)
     : StackFrame(iterator) {}
 
@@ -369,6 +373,7 @@ inline bool StackFrameIteratorForProfiler::IsValidFrameType(
     StackFrame::Type type) {
   return StackFrame::IsJavaScript(type) || type == StackFrame::EXIT ||
          type == StackFrame::BUILTIN_EXIT ||
+         type == StackFrame::API_ACCESSOR_EXIT ||
          type == StackFrame::API_CALLBACK_EXIT ||
 #if V8_ENABLE_WEBASSEMBLY
          type == StackFrame::WASM || type == StackFrame::WASM_TO_JS ||

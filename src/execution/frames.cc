@@ -612,7 +612,7 @@ void StackFrameIteratorForProfiler::Advance() {
     }
 #endif  // V8_ENABLE_WEBASSEMBLY
     if (frame_->is_exit() || frame_->is_builtin_exit() ||
-        frame_->is_api_callback_exit()) {
+        frame_->is_api_accessor_exit() || frame_->is_api_callback_exit()) {
       // Some of the EXIT frames may have ExternalCallbackScope allocated on
       // top of them. In that case the scope corresponds to the first EXIT
       // frame beneath it. There may be other EXIT frames on top of the
@@ -734,6 +734,7 @@ StackFrame::Type ComputeBuiltinFrameType(Tagged<GcSafeCode> code) {
 StackFrame::Type SafeStackFrameType(StackFrame::Type candidate) {
   DCHECK_LE(static_cast<uintptr_t>(candidate), StackFrame::NUMBER_OF_TYPES);
   switch (candidate) {
+    case StackFrame::API_ACCESSOR_EXIT:
     case StackFrame::API_CALLBACK_EXIT:
     case StackFrame::BUILTIN_CONTINUATION:
     case StackFrame::BUILTIN_EXIT:
@@ -1037,6 +1038,7 @@ StackFrame::Type ExitFrame::ComputeFrameType(Address fp) {
   StackFrame::Type frame_type = static_cast<StackFrame::Type>(marker_int >> 1);
   switch (frame_type) {
     case BUILTIN_EXIT:
+    case API_ACCESSOR_EXIT:
     case API_CALLBACK_EXIT:
 #if V8_ENABLE_WEBASSEMBLY
     case WASM_EXIT:
@@ -1221,6 +1223,19 @@ void ApiCallbackExitFrame::Summarize(std::vector<FrameSummary>* frames) const {
   frames->push_back(summary);
 }
 
+void ApiAccessorExitFrame::Summarize(std::vector<FrameSummary>* frames) const {
+  DCHECK(frames->empty());
+  // Handle<FixedArray> parameters = GetParameters();
+  // Handle<JSFunction> function = GetFunction();
+  // DisallowGarbageCollection no_gc;
+  // Tagged<Code> code = LookupCode();
+  // int code_offset = code->GetOffsetFromInstructionStart(isolate(), pc());
+  // FrameSummary::JavaScriptFrameSummary summary(
+  //     isolate(), receiver(), *function, AbstractCode::cast(code),
+  //     code_offset, IsConstructor(), *parameters);
+  // frames->push_back(summary);
+}
+
 namespace {
 void PrintIndex(StringStream* accumulator, StackFrame::PrintMode mode,
                 int index) {
@@ -1290,6 +1305,29 @@ void ApiCallbackExitFrame::Print(StringStream* accumulator, PrintMode mode,
   for (int i = 0; i < parameters_count; i++) {
     accumulator->Add(",%o", GetParameter(i));
   }
+
+  accumulator->Add(")\n\n");
+}
+
+void ApiAccessorExitFrame::Print(StringStream* accumulator, PrintMode mode,
+                                 int index) const {
+  // Handle<JSFunction> function = GetFunction();
+  DisallowGarbageCollection no_gc;
+  // Tagged<Object> receiver = this->receiver();
+
+  // accumulator->PrintSecurityTokenIfChanged(*function);
+  // PrintIndex(accumulator, mode, index);
+  accumulator->Add("api callback exit frame: ");
+  // if (IsConstructor()) accumulator->Add("new ");
+  // accumulator->PrintFunction(*function, receiver);
+
+  // accumulator->Add("(this=%o", receiver);
+
+  // // Print the parameters.
+  // int parameters_count = ComputeParametersCount();
+  // for (int i = 0; i < parameters_count; i++) {
+  //   accumulator->Add(",%o", GetParameter(i));
+  // }
 
   accumulator->Add(")\n\n");
 }

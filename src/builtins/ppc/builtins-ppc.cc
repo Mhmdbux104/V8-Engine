@@ -3903,7 +3903,7 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   constexpr int kStackUnwindSpace = PCA::kArgsLength + kNameOnStackSize;
 
   FrameScope frame_scope(masm, StackFrame::MANUAL);
-  __ EnterExitFrame(apiStackSpace, StackFrame::EXIT);
+  __ EnterExitFrame(apiStackSpace, StackFrame::API_ACCESSOR_EXIT);
 
   if (!ABI_PASSES_HANDLES_IN_REGS) {
     // pass 1st arg by reference
