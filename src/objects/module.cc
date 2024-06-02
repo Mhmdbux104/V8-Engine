@@ -118,7 +118,9 @@ void Module::ResetGraph(Isolate* isolate, Handle<Module> module) {
     if (IsModule(*descendant)) {
       ResetGraph(isolate, Handle<Module>::cast(descendant));
     } else {
-      DCHECK(IsUndefined(*descendant, isolate));
+      // The requested module is either an undefined or a ModuleSource object.
+      DCHECK(IsUndefined(*descendant, isolate) ||
+             IsJSReceiver(*descendant, isolate));
     }
   }
 }
@@ -172,12 +174,14 @@ MaybeHandle<Cell> Module::ResolveExport(Isolate* isolate, Handle<Module> module,
 
 bool Module::Instantiate(Isolate* isolate, Handle<Module> module,
                          v8::Local<v8::Context> context,
-                         v8::Module::ResolveModuleCallback callback) {
+                         v8::Module::ResolveModuleCallback module_callback,
+                         v8::Module::ResolveSourceCallback source_callback) {
 #ifdef DEBUG
   PrintStatusMessage(*module, "Instantiating module ");
 #endif  // DEBUG
 
-  if (!PrepareInstantiate(isolate, module, context, callback)) {
+  if (!PrepareInstantiate(isolate, module, context, module_callback,
+                          source_callback)) {
     ResetGraph(isolate, module);
     DCHECK_EQ(module->status(), kUnlinked);
     return false;
@@ -196,9 +200,10 @@ bool Module::Instantiate(Isolate* isolate, Handle<Module> module,
   return true;
 }
 
-bool Module::PrepareInstantiate(Isolate* isolate, Handle<Module> module,
-                                v8::Local<v8::Context> context,
-                                v8::Module::ResolveModuleCallback callback) {
+bool Module::PrepareInstantiate(
+    Isolate* isolate, Handle<Module> module, v8::Local<v8::Context> context,
+    v8::Module::ResolveModuleCallback module_callback,
+    v8::Module::ResolveSourceCallback source_callback) {
   DCHECK_NE(module->status(), kEvaluating);
   DCHECK_NE(module->status(), kLinking);
   if (module->status() >= kPreLinking) return true;
@@ -207,7 +212,8 @@ bool Module::PrepareInstantiate(Isolate* isolate, Handle<Module> module,
 
   if (IsSourceTextModule(*module)) {
     return SourceTextModule::PrepareInstantiate(
-        isolate, Handle<SourceTextModule>::cast(module), context, callback);
+        isolate, Handle<SourceTextModule>::cast(module), context,
+        module_callback, source_callback);
   } else {
     return SyntheticModule::PrepareInstantiate(
         isolate, Handle<SyntheticModule>::cast(module), context);

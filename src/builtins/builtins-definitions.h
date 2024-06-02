@@ -351,9 +351,13 @@ namespace internal {
   /* Special internal builtins */                                              \
   CPP(EmptyFunction)                                                           \
   CPP(Illegal)                                                                 \
+  CPP(IllegalInvocation)                                                       \
   CPP(StrictPoisonPillThrower)                                                 \
   CPP(UnsupportedThrower)                                                      \
   TFJ(ReturnReceiver, kJSArgcReceiverSlots, kReceiver)                         \
+                                                                               \
+  /* AbstractModuleSource */                                                   \
+  CPP(AbstractModuleSourceToStringTag)                                         \
                                                                                \
   /* Array */                                                                  \
   TFC(ArrayConstructor, JSTrampoline)                                          \
