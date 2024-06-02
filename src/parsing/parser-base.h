@@ -3930,16 +3930,24 @@ typename ParserBase<Impl>::ExpressionT
 ParserBase<Impl>::ParseImportExpressions() {
   Consume(Token::kImport);
   int pos = position();
-  if (Check(Token::kPeriod)) {
-    ExpectContextualKeyword(ast_value_factory()->meta_string(), "import.meta",
-                            pos);
-    if (!flags().is_module()) {
-      impl()->ReportMessageAt(scanner()->location(),
-                              MessageTemplate::kImportMetaOutsideModule);
-      return impl()->FailureExpression();
-    }
 
-    return impl()->ImportMetaExpression(pos);
+  ModuleImportPhase phase = ModuleImportPhase::kEvaluation;
+
+  // Distinguish import meta and import phase calls.
+  if (Check(Token::kPeriod)) {
+    if (v8_flags.js_source_phase_imports &&
+        CheckContextualKeyword(ast_value_factory()->source_string())) {
+      phase = ModuleImportPhase::kSource;
+    } else {
+      ExpectContextualKeyword(ast_value_factory()->meta_string(), "import.meta",
+                              pos);
+      if (!flags().is_module()) {
+        impl()->ReportMessageAt(scanner()->location(),
+                                MessageTemplate::kImportMetaOutsideModule);
+        return impl()->FailureExpression();
+      }
+      return impl()->ImportMetaExpression(pos);
+    }
   }
 
   if (V8_UNLIKELY(peek() != Token::kLeftParen)) {
@@ -3962,23 +3970,26 @@ ParserBase<Impl>::ParseImportExpressions() {
   AcceptINScope scope(this, true);
   ExpressionT specifier = ParseAssignmentExpressionCoverGrammar();
 
+  DCHECK_IMPLIES(phase == ModuleImportPhase::kSource,
+                 v8_flags.js_source_phase_imports);
   if ((v8_flags.harmony_import_assertions ||
        v8_flags.harmony_import_attributes) &&
       Check(Token::kComma)) {
     if (Check(Token::kRightParen)) {
       // A trailing comma allowed after the specifier.
-      return factory()->NewImportCallExpression(specifier, pos);
+      return factory()->NewImportCallExpression(specifier, phase, pos);
     } else {
       ExpressionT import_options = ParseAssignmentExpressionCoverGrammar();
       Check(Token::kComma);  // A trailing comma is allowed after the import
                              // assertions.
       Expect(Token::kRightParen);
-      return factory()->NewImportCallExpression(specifier, import_options, pos);
+      return factory()->NewImportCallExpression(specifier, phase,
+                                                import_options, pos);
     }
   }
 
   Expect(Token::kRightParen);
-  return factory()->NewImportCallExpression(specifier, pos);
+  return factory()->NewImportCallExpression(specifier, phase, pos);
 }
 
 template <typename Impl>

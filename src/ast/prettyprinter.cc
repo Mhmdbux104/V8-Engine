@@ -578,6 +578,9 @@ void CallPrinter::VisitTemplateLiteral(TemplateLiteral* node) {
 
 void CallPrinter::VisitImportCallExpression(ImportCallExpression* node) {
   Print("ImportCall(");
+  if (node->phase() == ModuleImportPhase::kSource) {
+    Print("kSource,");
+  }
   Find(node->specifier(), true);
   if (node->import_options()) {
     Find(node->import_options(), true);
@@ -1488,6 +1491,8 @@ void AstPrinter::VisitTemplateLiteral(TemplateLiteral* node) {
 
 void AstPrinter::VisitImportCallExpression(ImportCallExpression* node) {
   IndentedScope indent(this, "IMPORT-CALL", node->position());
+  PrintIndented("PHASE");
+  Print(" %d\n", static_cast<uint32_t>(node->phase()));
   Visit(node->specifier());
   if (node->import_options()) {
     Visit(node->import_options());

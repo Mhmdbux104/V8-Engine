@@ -9646,6 +9646,9 @@ TEST_F(ParsingTest, DestructuringAssignmentNegativeTests) {
     "{ import.meta }",
     "{ x: import.meta }",
     "{ x: import.meta = 1 }",
+    "{ import.source }",
+    "{ x: import.source }",
+    "{ x: import.source = 1 }",
     "[x--]",
     "[--x = 1]",
     "[x()]",
@@ -9655,6 +9658,8 @@ TEST_F(ParsingTest, DestructuringAssignmentNegativeTests) {
     "[new.target = 1]",
     "[import.meta]",
     "[import.meta = 1]",
+    "[import.source]",
+    "[import.source = 1]",
     "[super]",
     "[super = 1]",
     "[function f() {}]",
@@ -10101,6 +10106,144 @@ TEST_F(ParsingTest, ImportMetaFailure) {
     nullptr
   };
 
+  // clang-format on
+
+  RunParserSyncTest(context_data, data, kError);
+  RunModuleParserSyncTest(context_data, data, kError);
+}
+
+TEST_F(ParsingTest, ImportSourceSuccess) {
+  i::v8_flags.js_source_phase_imports = true;
+  // clang-format off
+  const char* context_data[][2] = {
+    {"", ""},
+    {"'use strict';", ""},
+    {nullptr}
+  };
+
+  const char* data[] = {
+    // Basic import declarations, not a source phase import
+    "import source from ''",
+    "import from from ''",
+    // Source phase imports
+    "import source source from ''",
+    "import source from from ''",
+    "import source x from ''",
+    nullptr
+  };
+  // clang-format on
+
+  RunParserSyncTest(context_data, data, kError);
+  // Skip preparser
+  RunModuleParserSyncTest(context_data, data, kSuccess, nullptr, 0, nullptr, 0,
+                          nullptr, 0, false);
+}
+
+TEST_F(ParsingTest, ImportSourceFailure) {
+  i::v8_flags.js_source_phase_imports = true;
+  // clang-format off
+  const char* context_data[][2] = {
+    {"", ""},
+    {"'use strict';", ""},
+    {"function f() {", "}"},
+    {"'use strict'; function f() {", "}"},
+    {"var f = function() {", "}"},
+    {"'use strict'; var f = function() {", "}"},
+    {"({m: function() {", "}})"},
+    {"'use strict'; ({m: function() {", "}})"},
+    {"({m() {", "}})"},
+    {"'use strict'; ({m() {", "}})"},
+    {"({get x() {", "}})"},
+    {"'use strict'; ({get x() {", "}})"},
+    {"({set x(_) {", "}})"},
+    {"'use strict'; ({set x(_) {", "}})"},
+    {"class C {m() {", "}}"},
+    {"class C {get x() {", "}}"},
+    {"class C {set x(_) {", "}}"},
+    {nullptr}
+  };
+
+  const char* data[] = {
+    "import source source source from ''",
+    "import source from from from ''",
+    "import source default from ''",
+    "import source * from from ''",
+    "import * source from from ''",
+    nullptr
+  };
+  // clang-format on
+
+  RunParserSyncTest(context_data, data, kError);
+  RunModuleParserSyncTest(context_data, data, kError);
+}
+
+TEST_F(ParsingTest, ImportCallSourceSuccess) {
+  i::v8_flags.js_source_phase_imports = true;
+  // clang-format off
+  const char* context_data[][2] = {
+    {"", ""},
+    {"'use strict';", ""},
+    {"function f() {", "}"},
+    {"'use strict'; function f() {", "}"},
+    {"var f = function() {", "}"},
+    {"'use strict'; var f = function() {", "}"},
+    {"({m: function() {", "}})"},
+    {"'use strict'; ({m: function() {", "}})"},
+    {"({m() {", "}})"},
+    {"'use strict'; ({m() {", "}})"},
+    {"({get x() {", "}})"},
+    {"'use strict'; ({get x() {", "}})"},
+    {"({set x(_) {", "}})"},
+    {"'use strict'; ({set x(_) {", "}})"},
+    {"class C {m() {", "}}"},
+    {"class C {get x() {", "}}"},
+    {"class C {set x(_) {", "}}"},
+    {nullptr}
+  };
+
+  const char* data[] = {
+    "import.source('')",
+    "import.source('', {})",
+    "import.source('', { with: '' })",
+    nullptr
+  };
+  // clang-format on
+
+  RunParserSyncTest(context_data, data, kSuccess);
+  RunModuleParserSyncTest(context_data, data, kSuccess);
+}
+
+TEST_F(ParsingTest, ImportCallSourceFailure) {
+  i::v8_flags.js_source_phase_imports = true;
+  // clang-format off
+  const char* context_data[][2] = {
+    {"", ""},
+    {"var ", ""},
+    {"let ", ""},
+    {"const ", ""},
+    {"var [", "] = [1]"},
+    {"([", "] = [1])"},
+    {"({", "} = {1})"},
+    {"var {", " = 1} = 1"},
+    {"for (var ", " of [1]) {}"},
+    {"(", ") => {}"},
+    {"let f = ", " => {}"},
+    {nullptr}
+  };
+
+  const char* data[] = {
+    "import.source",
+    "import.source.url",
+    "import.source[0]",
+    "import.source.couldBeMutable = true",
+    "import.source()",
+    "new import.source.MagicClass",
+    "new import.source",
+    "t = [...import.source]",
+    "f = {...import.source}",
+    "delete import.source",
+    nullptr
+  };
   // clang-format on
 
   RunParserSyncTest(context_data, data, kError);
