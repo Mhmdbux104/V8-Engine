@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49eab6f5_8bf860fb",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-03T08:13:29Z",
+      "side": 1,
+      "message": "also rename this?",
+      "range": {
+        "startLine": 1538,
+        "startChar": 17,
+        "endLine": 1538,
+        "endChar": 24
+      },
+      "revId": "3f8d5ac79bfbefb75d0a44ec86cc35f4a4996b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52b44eda_2c7865da",
         "filename": "src/interpreter/interpreter-assembler.h",
         "patchSetId": 1
@@ -14,6 +37,24 @@
       "writtenOn": "2024-05-31T15:36:49Z",
       "side": 1,
       "message": "I needed to make this accessible to the IGNITION_HANDLERs. Let me know if there are any concerns about that. I guess we could also expose a dedicated routine instead (e.g. `LoadBytecodeArray()`)",
+      "revId": "3f8d5ac79bfbefb75d0a44ec86cc35f4a4996b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac1896d_205cab06",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-03T08:13:29Z",
+      "side": 1,
+      "message": "fine to keep as-is -- this isn\u0027t necessarily a \"load\" as it might be the bytecode array coming in as a dispatch calling convention parameter. That said, you could instead expose a `LoadParameterCountWithoutReceiver` on `InterpreterAssembler` and use that directly in `ExportParametersAndRegisterFile`.",
+      "parentUuid": "52b44eda_2c7865da",
       "revId": "3f8d5ac79bfbefb75d0a44ec86cc35f4a4996b0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
