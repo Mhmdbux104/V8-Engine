@@ -9,6 +9,7 @@
 #include "src/base/atomicops.h"
 #include "src/base/memory.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/code-memory-access.h"
 #include "src/common/globals.h"
 #include "src/sandbox/external-entity-table.h"
 #include "src/sandbox/indirect-pointer-tag.h"
@@ -28,6 +29,8 @@ class Counters;
  * Each entry contains an (absolute) pointer to a TrustedObject.
  */
 struct TrustedPointerTableEntry {
+  static constexpr bool IsWriteProtected = false;
+
   // Make this entry a "regular" entry, containing an absolute pointer to a
   // TrustedObject.
   inline void MakeTrustedPointerEntry(Address pointer, IndirectPointerTag tag,
@@ -170,7 +173,7 @@ class V8_EXPORT_PRIVATE TrustedPointerTable
   // currently in use, i.e. has been allocated and not yet freed, and will
   // receive the handle and content of that entry.
   template <typename Callback>
-  void IterateActiveEntriesIn(Space* space, Callback callback);
+  void IterateActiveEntriesIn(Space* space, Callback callback) const;
 
   // The base address of this table, for use in JIT compilers.
   Address base_address() const { return base(); }

@@ -164,12 +164,12 @@ Address ExternalPointerTable::Get(ExternalPointerHandle handle,
   // will then be ignored by the crash filter.
   // This check is, however, not needed when accessing the null entry, as that
   // is always valid (it just contains nullptr).
-  CHECK(index == 0 || at(index).HasExternalPointer(tag));
+  CHECK(index == 0 || at(index)->HasExternalPointer(tag));
 #else
   // Otherwise, this is just a DCHECK.
-  DCHECK(index == 0 || at(index).HasExternalPointer(tag));
+  DCHECK(index == 0 || at(index)->HasExternalPointer(tag));
 #endif
-  return at(index).GetExternalPointer(tag);
+  return at(index)->GetExternalPointer(tag);
 }
 
 void ExternalPointerTable::Set(ExternalPointerHandle handle, Address value,
@@ -177,7 +177,7 @@ void ExternalPointerTable::Set(ExternalPointerHandle handle, Address value,
   DCHECK_NE(kNullExternalPointerHandle, handle);
   uint32_t index = HandleToIndex(handle);
   FreeManagedResourceIfPresent(index);
-  at(index).SetExternalPointer(value, tag);
+  at(index, kWritable)->SetExternalPointer(value, tag);
 }
 
 Address ExternalPointerTable::Exchange(ExternalPointerHandle handle,
@@ -185,13 +185,13 @@ Address ExternalPointerTable::Exchange(ExternalPointerHandle handle,
   DCHECK_NE(kNullExternalPointerHandle, handle);
   DCHECK(!IsManagedExternalPointerType(tag));
   uint32_t index = HandleToIndex(handle);
-  return at(index).ExchangeExternalPointer(value, tag);
+  return at(index, kWritable)->ExchangeExternalPointer(value, tag);
 }
 
 ExternalPointerTag ExternalPointerTable::GetTag(
     ExternalPointerHandle handle) const {
   uint32_t index = HandleToIndex(handle);
-  return at(index).GetExternalPointerTag();
+  return at(index)->GetExternalPointerTag();
 }
 
 void ExternalPointerTable::Zap(ExternalPointerHandle handle) {
@@ -200,14 +200,14 @@ void ExternalPointerTable::Zap(ExternalPointerHandle handle) {
   // deleted. See SweepAndCompact.
   if (handle == kNullExternalPointerHandle) return;
   uint32_t index = HandleToIndex(handle);
-  at(index).MakeZappedEntry();
+  at(index, kWritable)->MakeZappedEntry();
 }
 
 ExternalPointerHandle ExternalPointerTable::AllocateAndInitializeEntry(
     Space* space, Address initial_value, ExternalPointerTag tag) {
   DCHECK(space->BelongsTo(this));
   uint32_t index = AllocateEntry(space);
-  at(index).MakeExternalPointerEntry(initial_value, tag);
+  at(index, kWritable)->MakeExternalPointerEntry(initial_value, tag);
 
   ExternalPointerHandle handle = IndexToHandle(index);
 
@@ -251,7 +251,7 @@ void ExternalPointerTable::Mark(Space* space, ExternalPointerHandle handle,
 
   // Even if the entry is marked for evacuation, it still needs to be marked as
   // alive as it may be visited during sweeping before being evacuation.
-  at(index).Mark();
+  at(index, kWritable)->Mark();
 }
 
 void ExternalPointerTable::Evacuate(Space* from_space, Space* to_space,
@@ -277,10 +277,10 @@ void ExternalPointerTable::Evacuate(Space* from_space, Space* to_space,
   DCHECK(from_space->Contains(from_index));
   uint32_t to_index = AllocateEntry(to_space);
 
-  at(from_index).Evacuate(at(to_index), mode);
+  at(from_index, kWritable)->Evacuate(*at(to_index, kWritable), mode);
   ExternalPointerHandle new_handle = IndexToHandle(to_index);
 
-  if (Address addr = at(to_index).ExtractManagedResourceOrNull()) {
+  if (Address addr = at(to_index)->ExtractManagedResourceOrNull()) {
     ManagedResource* resource = reinterpret_cast<ManagedResource*>(addr);
     DCHECK_EQ(resource->ept_entry_, handle);
     resource->ept_entry_ = new_handle;
@@ -359,7 +359,7 @@ void ExternalPointerTable::FreeManagedResourceIfPresent(uint32_t entry_index) {
   // resource. Currently, the deletion still happens elsewhere, and so here we
   // instead set the resource's handle to the null handle so that the resource
   // does not attempt to zap its entry when it is eventually destroyed.
-  if (Address addr = at(entry_index).ExtractManagedResourceOrNull()) {
+  if (Address addr = at(entry_index)->ExtractManagedResourceOrNull()) {
     ManagedResource* resource = reinterpret_cast<ManagedResource*>(addr);
     DCHECK_EQ(resource->ept_entry_, IndexToHandle(entry_index));
     resource->ept_entry_ = kNullExternalPointerHandle;

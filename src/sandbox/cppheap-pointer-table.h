@@ -11,6 +11,7 @@
 #include "src/base/bounds.h"
 #include "src/base/memory.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/code-memory-access.h"
 #include "src/common/globals.h"
 #include "src/sandbox/compactible-external-entity-table.h"
 #include "src/sandbox/tagged-payload.h"
@@ -38,6 +39,8 @@ class Counters;
  *    evacuated into this entry.
  */
 struct CppHeapPointerTableEntry {
+  static constexpr bool IsWriteProtected = false;
+
   // Make this entry a cpp heap pointer entry containing the given pointer
   // tagged with the given tag.
   inline void MakePointerEntry(Address value, CppHeapPointerTag tag);
@@ -172,7 +175,7 @@ struct CppHeapPointerTableEntry {
     Address encoded_word_;
   };
 
-  inline Payload GetRawPayload() {
+  inline Payload GetRawPayload() const {
     return payload_.load(std::memory_order_relaxed);
   }
   inline void SetRawPayload(Payload new_payload) {

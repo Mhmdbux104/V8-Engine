@@ -61,7 +61,7 @@ uint32_t ExternalBufferTable::SweepAndCompact(Space* space,
   uint32_t current_freelist_head = 0;
   uint32_t current_freelist_length = 0;
   auto AddToFreelist = [&](uint32_t entry_index) {
-    at(entry_index).MakeFreelistEntry(current_freelist_head);
+    at(entry_index, kWritable)->MakeFreelistEntry(current_freelist_head);
     current_freelist_head = entry_index;
     current_freelist_length++;
   };
@@ -78,7 +78,7 @@ uint32_t ExternalBufferTable::SweepAndCompact(Space* space,
 
     // Process every entry in this segment, again going top to bottom.
     for (uint32_t i = segment.last_entry(); i >= segment.first_entry(); i--) {
-      auto payload = at(i).GetRawPayload();
+      auto payload = at(i)->GetRawPayload();
       if (payload.ContainsEvacuationEntry()) {
         // Segments that will be evacuated cannot contain evacuation entries
         // into which other entries would be evacuated.
@@ -113,8 +113,8 @@ uint32_t ExternalBufferTable::SweepAndCompact(Space* space,
           // the entry that was evacuated must have been processed already (it
           // is in an evacuated segment, which are processed first as they are
           // at the end of the space). This will have cleared the marking bit.
-          DCHECK(at(i).GetRawPayload().ContainsPointer());
-          DCHECK(!at(i).GetRawPayload().HasMarkBitSet());
+          DCHECK(at(i)->GetRawPayload().ContainsPointer());
+          DCHECK(!at(i)->GetRawPayload().HasMarkBitSet());
         } else {
           // If the evacuation entry hasn't been resolved for whatever reason,
           // we must clear it now as we would otherwise have a stale evacuation
@@ -126,12 +126,12 @@ uint32_t ExternalBufferTable::SweepAndCompact(Space* space,
       } else {
         auto new_payload = payload;
         new_payload.ClearMarkBit();
-        at(i).SetRawPayload(new_payload);
+        at(i, kWritable)->SetRawPayload(new_payload);
       }
 
       // We must have resolved all evacuation entries. Otherwise, we'll try to
       // process them again during the next GC, which would cause problems.
-      DCHECK(!at(i).HasEvacuationEntry());
+      DCHECK(!at(i)->HasEvacuationEntry());
     }
 
     // If a segment is completely empty, or if all live entries will be
@@ -190,8 +190,8 @@ bool ExternalBufferTable::TryResolveEvacuationEntryDuringSweeping(
   // the front of the table. These DCHECKs verify this invariant.
   DCHECK_GE(old_index, start_of_evacuation_area);
   DCHECK_LT(new_index, start_of_evacuation_area);
-  auto& new_entry = at(new_index);
-  at(old_index).MigrateInto(new_entry);
+  Iterator new_entry = at(new_index, kWritable);
+  at(old_index, kWritable)->MigrateInto(*new_entry);
   *handle_location = new_handle;
   return true;
 }

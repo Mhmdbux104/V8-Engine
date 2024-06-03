@@ -112,22 +112,22 @@ void CppHeapPointerTableEntry::Evacuate(CppHeapPointerTableEntry& dest) {
 Address CppHeapPointerTable::Get(CppHeapPointerHandle handle,
                                  CppHeapPointerTagRange tag_range) const {
   uint32_t index = HandleToIndex(handle);
-  DCHECK(index == 0 || at(index).HasPointer(tag_range));
-  return at(index).GetPointer(tag_range);
+  DCHECK(index == 0 || at(index)->HasPointer(tag_range));
+  return at(index)->GetPointer(tag_range);
 }
 
 void CppHeapPointerTable::Set(CppHeapPointerHandle handle, Address value,
                               CppHeapPointerTag tag) {
   DCHECK_NE(kNullCppHeapPointerHandle, handle);
   uint32_t index = HandleToIndex(handle);
-  at(index).SetPointer(value, tag);
+  at(index, kWritable)->SetPointer(value, tag);
 }
 
 CppHeapPointerHandle CppHeapPointerTable::AllocateAndInitializeEntry(
     Space* space, Address initial_value, CppHeapPointerTag tag) {
   DCHECK(space->BelongsTo(this));
   uint32_t index = AllocateEntry(space);
-  at(index).MakePointerEntry(initial_value, tag);
+  at(index, kWritable)->MakePointerEntry(initial_value, tag);
 
   CppHeapPointerHandle handle = IndexToHandle(index);
 
@@ -161,7 +161,7 @@ void CppHeapPointerTable::Mark(Space* space, CppHeapPointerHandle handle,
 
   // Even if the entry is marked for evacuation, it still needs to be marked as
   // alive as it may be visited during sweeping before being evacuation.
-  at(index).Mark();
+  at(index, kWritable)->Mark();
 }
 
 // static
