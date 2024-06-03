@@ -9,6 +9,7 @@
 #include "src/base/atomicops.h"
 #include "src/base/memory.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/code-memory-access.h"
 #include "src/common/globals.h"
 #include "src/sandbox/code-entrypoint-tag.h"
 #include "src/sandbox/external-entity-table.h"
@@ -28,6 +29,8 @@ class Counters;
  * the Code's entrypoint.
  */
 struct CodePointerTableEntry {
+  static constexpr bool IsWriteProtected = true;
+
   // Make this entry a code pointer entry for the given code object and
   // entrypoint.
   inline void MakeCodePointerEntry(Address code, Address entrypoint,
@@ -177,10 +180,12 @@ class V8_EXPORT_PRIVATE CodePointerTable
   // currently in use, i.e. has been allocated and not yet freed, and will
   // receive the handle and content (Code object pointer) of that entry.
   template <typename Callback>
-  void IterateActiveEntriesIn(Space* space, Callback callback);
+  void IterateActiveEntriesIn(Space* space, Callback callback) const;
 
   // The base address of this table, for use in JIT compilers.
   Address base_address() const { return base(); }
+
+  void Initialize();
 
  private:
   inline uint32_t HandleToIndex(CodePointerHandle handle) const;

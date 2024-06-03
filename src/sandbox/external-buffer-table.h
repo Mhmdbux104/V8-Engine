@@ -6,6 +6,7 @@
 #define V8_SANDBOX_EXTERNAL_BUFFER_TABLE_H_
 
 #include "include/v8config.h"
+#include "src/common/code-memory-access.h"
 #include "src/common/globals.h"
 #include "src/sandbox/compactible-external-entity-table.h"
 #include "src/sandbox/external-buffer-tag.h"
@@ -35,6 +36,8 @@ class Counters;
  *    algorithm overview for more details about these entries.
  */
 struct ExternalBufferTableEntry {
+  static constexpr bool IsWriteProtected = false;
+
   // Make this entry an external buffer entry containing the given pointer
   // tagged with the given tag and the given buffer size.
   inline void MakeExternalBufferEntry(std::pair<Address, size_t> buffer,
@@ -89,7 +92,7 @@ struct ExternalBufferTableEntry {
 
   using Payload = TaggedPayload<ExternalBufferTaggingScheme>;
 
-  inline Payload GetRawPayload() {
+  inline Payload GetRawPayload() const {
     return payload_.load(std::memory_order_relaxed);
   }
   inline void SetRawPayload(Payload new_payload) {

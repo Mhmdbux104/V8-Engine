@@ -101,8 +101,8 @@ void ExternalBufferTableEntry::MigrateInto(ExternalBufferTableEntry& other) {
 std::pair<Address, size_t> ExternalBufferTable::Get(
     ExternalBufferHandle handle, ExternalBufferTag tag) const {
   uint32_t index = HandleToIndex(handle);
-  DCHECK(index == 0 || at(index).HasExternalBuffer(tag));
-  return at(index).GetExternalBuffer(tag);
+  DCHECK(index == 0 || at(index)->HasExternalBuffer(tag));
+  return at(index)->GetExternalBuffer(tag);
 }
 
 ExternalBufferHandle ExternalBufferTable::AllocateAndInitializeEntry(
@@ -110,7 +110,7 @@ ExternalBufferHandle ExternalBufferTable::AllocateAndInitializeEntry(
     ExternalBufferTag tag) {
   DCHECK(space->BelongsTo(this));
   uint32_t index = AllocateEntry(space);
-  at(index).MakeExternalBufferEntry(initial_buffer, tag);
+  at(index, kWritable)->MakeExternalBufferEntry(initial_buffer, tag);
 
   return IndexToHandle(index);
 }
@@ -136,7 +136,7 @@ void ExternalBufferTable::Mark(Space* space, ExternalBufferHandle handle,
 
   // Even if the entry is marked for evacuation, it still needs to be marked as
   // alive as it may be visited during sweeping before being evacuation.
-  at(index).Mark();
+  at(index, kWritable)->Mark();
 }
 
 // static

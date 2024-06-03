@@ -9,6 +9,7 @@
 #include "src/base/emulated-virtual-address-subspace.h"
 #include "src/base/iterator.h"
 #include "src/common/assert-scope.h"
+#include "src/common/code-memory-access-inl.h"
 #include "src/sandbox/external-entity-table.h"
 #include "src/utils/allocation.h"
 
@@ -59,13 +60,15 @@ bool ExternalEntityTable<Entry, size>::Space::Contains(uint32_t index) {
 }
 
 template <typename Entry, size_t size>
-Entry& ExternalEntityTable<Entry, size>::at(uint32_t index) {
-  return base_[index];
+typename ExternalEntityTable<Entry, size>::Iterator
+ExternalEntityTable<Entry, size>::at(uint32_t index, WritableTag) {
+  return Iterator(base_, index);
 }
 
 template <typename Entry, size_t size>
-const Entry& ExternalEntityTable<Entry, size>::at(uint32_t index) const {
-  return base_[index];
+typename ExternalEntityTable<Entry, size>::ConstIterator
+ExternalEntityTable<Entry, size>::at(uint32_t index) const {
+  return ConstIterator(base_[index]);
 }
 
 template <typename Entry, size_t size>
@@ -79,6 +82,11 @@ Address ExternalEntityTable<Entry, size>::base() const {
   DCHECK(is_initialized());
   return reinterpret_cast<Address>(base_);
 }
+
+template <typename Entry, size_t size>
+ExternalEntityTable<Entry, size>::Iterator::Iterator(Entry* base,
+                                                     uint32_t index)
+    : base_(base), index_(index), write_scope_("pointer table write") {}
 
 template <typename Entry, size_t size>
 void ExternalEntityTable<Entry, size>::Initialize() {
@@ -281,7 +289,7 @@ bool ExternalEntityTable<Entry, size>::TryAllocateEntryFromFreelist(
   DCHECK(!freelist.is_empty());
   DCHECK(space->Contains(freelist.next()));
 
-  Entry& freelist_entry = at(freelist.next());
+  const Entry& freelist_entry = *at(freelist.next());
   uint32_t next_freelist_entry = freelist_entry.GetNextFreelistEntryIndex();
   FreelistHead new_freelist(next_freelist_entry, freelist.length() - 1);
   bool success = space->freelist_head_.compare_exchange_strong(
@@ -335,15 +343,19 @@ ExternalEntityTable<Entry, size>::Extend(Space* space, Segment segment) {
 #ifdef DEBUG
     CHECK_EQ(first, kInternalNullEntryIndex);
     static constexpr uint8_t kNullBytes[kEntrySize] = {0};
-    CHECK_EQ(memcmp(&at(first), kNullBytes, kEntrySize), 0);
+    CHECK_EQ(memcmp(&*at(first), kNullBytes, kEntrySize), 0);
 #endif  // DEBUG
     first = kInternalNullEntryIndex + 1;
   }
-  for (uint32_t i = first; i < last; i++) {
-    uint32_t next_free_entry = i + 1;
-    at(i).MakeFreelistEntry(next_free_entry);
+
+  {
+    Iterator it = at(first, kWritable);
+    while (it.index() != last) {
+      it->MakeFreelistEntry(it.index() + 1);
+      ++it;
+    }
+    it->MakeFreelistEntry(0);
   }
-  at(last).MakeFreelistEntry(0);
 
   // This must be a release store to prevent reordering of the preceeding
   // stores to the freelist from being reordered past this store. See
@@ -374,6 +386,7 @@ uint32_t ExternalEntityTable<Entry, size>::GenericSweep(Space* space) {
   uint32_t current_freelist_head = 0;
   uint32_t current_freelist_length = 0;
   std::vector<Segment> segments_to_deallocate;
+
   for (auto segment : base::Reversed(space->segments_)) {
     // Remember the state of the freelist before this segment in case this
     // segment turns out to be completely empty and we deallocate it.
@@ -381,13 +394,14 @@ uint32_t ExternalEntityTable<Entry, size>::GenericSweep(Space* space) {
     uint32_t previous_freelist_length = current_freelist_length;
 
     // Process every entry in this segment, again going top to bottom.
-    for (uint32_t i = segment.last_entry(); i >= segment.first_entry(); i--) {
-      if (!at(i).IsMarked()) {
-        at(i).MakeFreelistEntry(current_freelist_head);
-        current_freelist_head = i;
+    for (Iterator it = at(segment.last_entry(), kWritable);
+         it.index() >= segment.first_entry(); --it) {
+      if (!it->IsMarked()) {
+        it->MakeFreelistEntry(current_freelist_head);
+        current_freelist_head = it.index();
         current_freelist_length++;
       } else {
-        at(i).Unmark();
+        it->Unmark();
       }
     }
 
@@ -441,8 +455,8 @@ void ExternalEntityTable<Entry, size>::FreeTableSegment(Segment segment) {
 
 template <typename Entry, size_t size>
 template <typename Callback>
-void ExternalEntityTable<Entry, size>::IterateEntriesIn(Space* space,
-                                                        Callback callback) {
+void ExternalEntityTable<Entry, size>::IterateEntriesIn(
+    Space* space, Callback callback) const {
   DCHECK(space->BelongsTo(this));
 
   base::MutexGuard guard(&space->mutex_);
