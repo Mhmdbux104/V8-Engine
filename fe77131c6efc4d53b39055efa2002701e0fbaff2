@@ -16,6 +16,46 @@
       "message": "PTAL! :)",
       "revId": "fe77131c6efc4d53b39055efa2002701e0fbaff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb84a3e_b89401de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-06-03T12:16:15Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "fe77131c6efc4d53b39055efa2002701e0fbaff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff19e3a9_56aa4b9a",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-06-03T12:16:15Z",
+      "side": 1,
+      "message": "nit: I think we don\u0027t need this additional branch.",
+      "range": {
+        "startLine": 522,
+        "startChar": 5,
+        "endLine": 522,
+        "endChar": 70
+      },
+      "revId": "fe77131c6efc4d53b39055efa2002701e0fbaff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
