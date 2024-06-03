@@ -796,7 +796,6 @@ base::Optional<std::pair<Address, Address>> SemiSpaceNewSpace::Allocate(
   Address high = to_space_.page_high();
   int filler_size = Heap::GetFillToAlign(top, alignment);
   int aligned_size_in_bytes = size_in_bytes + filler_size;
-
   if (top + aligned_size_in_bytes <= high) {
     IncrementAllocationTop(high);
     return std::pair(top, high);
@@ -847,6 +846,14 @@ void SemiSpaceNewSpace::Free(Address start, Address end) {
 AllocatorPolicy* SemiSpaceNewSpace::CreateAllocatorPolicy(
     MainAllocator* allocator) {
   return new SemiSpaceNewSpaceAllocatorPolicy(this, allocator);
+}
+
+void SemiSpaceNewSpace::IncrementalMarkingStarted() {
+  const Address top = allocation_top();
+  if (top) {
+    MutablePageMetadata::FromAddress(top)->Chunk()->SetFlagNonExecutable(
+        MemoryChunk::UNKNOWN_OBJECT_CONSTRUCTIION_STATE);
+  }
 }
 
 // -----------------------------------------------------------------------------
@@ -1001,6 +1008,13 @@ PagedNewSpace::~PagedNewSpace() {
 AllocatorPolicy* PagedNewSpace::CreateAllocatorPolicy(
     MainAllocator* allocator) {
   return new PagedNewSpaceAllocatorPolicy(this, allocator);
+}
+
+void PagedNewSpace::IncrementalMarkingStarted() {
+  heap()->main_thread_local_heap()->FreeLinearAllocationAreas();
+  for (PageMetadata* page : *heap_->new_space()) {
+    paged_space()->DropFreeListCategories(page);
+  }
 }
 
 }  // namespace internal
