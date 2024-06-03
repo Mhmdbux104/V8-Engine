@@ -16,6 +16,29 @@
       "message": "PTAL.",
       "revId": "89aebd4f7d6b0ab7f3413f9fa5be95e3e7a047f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b3a12f_e123a9fe",
+        "filename": "src/compiler/turboshaft/decompression-optimization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-03T13:38:21Z",
+      "side": 1,
+      "message": "Maybe `!input.Cast\u003cLoadOp\u003e().loaded_rep.IsTagged()` would be more precise no? This might also apply to IndirectPointer/SandboxedPointer, no?",
+      "range": {
+        "startLine": 196,
+        "startChar": 10,
+        "endLine": 197,
+        "endChar": 54
+      },
+      "revId": "89aebd4f7d6b0ab7f3413f9fa5be95e3e7a047f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
