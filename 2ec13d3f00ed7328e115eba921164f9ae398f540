@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b39875b_d5838d3e",
+        "filename": "src/builtins/builtins-atomics-synchronization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-06-03T15:06:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c5468cf_9c90ab02",
+      "revId": "2ec13d3f00ed7328e115eba921164f9ae398f540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b13443e2_7a2da41e",
@@ -66,6 +84,24 @@
       "writtenOn": "2024-05-31T22:49:32Z",
       "side": 1,
       "message": "AFAICT the only reason this returns `unique_ptr\u0026` instead of an ordinary pointer is so that it can be initialized. Can we make it return an ordinary pointer and have Isolate itself initialize it? I see that `SyncWaiterQueueNode` is in the header file now, so `isolate.cc` should be able to include it and initialize it itself.",
+      "revId": "2ec13d3f00ed7328e115eba921164f9ae398f540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76299895_403cea22",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6980,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-06-03T15:06:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b13443e2_7a2da41e",
       "revId": "2ec13d3f00ed7328e115eba921164f9ae398f540",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ac6279f_4d780eaf",
+        "filename": "src/objects/js-atomics-synchronization-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-06-03T15:06:11Z",
+      "side": 1,
+      "message": "This required a large comment. Done.",
+      "parentUuid": "a085862e_3a32d976",
+      "revId": "2ec13d3f00ed7328e115eba921164f9ae398f540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ff4a6b7_7856d26a",
@@ -104,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde19d2e_14ad95f1",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-06-03T15:06:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ff4a6b7_7856d26a",
+      "revId": "2ec13d3f00ed7328e115eba921164f9ae398f540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13c164e1_b0f46c1d",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-05-31T22:49:32Z",
       "side": 1,
       "message": "As a followup, might be worth returning an enum instead of a `bool` in addition to taking another `bool` outparameter.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 4
+      },
+      "revId": "2ec13d3f00ed7328e115eba921164f9ae398f540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e032f7_09c9274b",
+        "filename": "src/objects/waiter-queue-node.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-06-03T15:06:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13c164e1_b0f46c1d",
       "range": {
         "startLine": 220,
         "startChar": 0,
