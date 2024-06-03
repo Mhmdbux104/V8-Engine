@@ -22,6 +22,30 @@
       },
       "revId": "213482052842ff47d1f0492d3aadddaf539a65e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a2e1efa_3bd63111",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-03T07:23:01Z",
+      "side": 1,
+      "message": "Yes, it\u0027s correct. In order to pass a C++ pointer the embedder has to wrap it to `v8::External` object.",
+      "parentUuid": "1a926c48_7cebca96",
+      "range": {
+        "startLine": 1290,
+        "startChar": 8,
+        "endLine": 1290,
+        "endChar": 14
+      },
+      "revId": "213482052842ff47d1f0492d3aadddaf539a65e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
