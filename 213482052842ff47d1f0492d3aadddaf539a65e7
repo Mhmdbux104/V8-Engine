@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a926c48_7cebca96",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-06-03T06:09:13Z",
+      "side": 1,
+      "message": "Is this type annotation correct? I thought `TNode\u003cObject\u003e` means a node to a JS object, but isn\u0027t the callback data a node to a C++ object?",
+      "range": {
+        "startLine": 1290,
+        "startChar": 8,
+        "endLine": 1290,
+        "endChar": 14
+      },
+      "revId": "213482052842ff47d1f0492d3aadddaf539a65e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
