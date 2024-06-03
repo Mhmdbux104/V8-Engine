@@ -542,7 +542,6 @@ void BaselineAssembler::EmitReturn(MacroAssembler* masm) {
 
   // Drop receiver + arguments.
   __ masm()->DropArguments(params_size, scratch,
-                           MacroAssembler::kCountIsInteger,
                            MacroAssembler::kCountIncludesReceiver);
   __ masm()->Ret();
 }
