@@ -2473,7 +2473,11 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
   }
 
   ConstantOp(Kind kind, Storage storage)
-      : Base(), kind(kind), storage(storage) {}
+      : Base(), kind(kind), storage(storage) {
+    if (kind == Kind::kHeapObject) {
+      printf(">>SHU here\n");
+    }
+  }
 
   void Validate(const Graph& graph) const {
     DCHECK_IMPLIES(

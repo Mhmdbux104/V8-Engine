@@ -7,6 +7,7 @@
 #include <stdlib.h>
 
 #include <atomic>
+#include <chrono>
 #include <cstdint>
 #include <fstream>
 #include <memory>
@@ -5158,7 +5159,33 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   if (create_heap_objects) {
     builtins_constants_table_builder_ = new BuiltinsConstantsTableBuilder(this);
 
-    setup_delegate_->SetupBuiltins(this, true);
+    {
+      if (v8_flags.concurrent_builtin_generation) {
+        optimizing_compile_dispatcher_ = new OptimizingCompileDispatcher(this);
+      }
+
+      std::chrono::steady_clock::time_point begin =
+          std::chrono::steady_clock::now();
+      setup_delegate_->SetupBuiltins(this, true);
+      std::chrono::steady_clock::time_point end =
+          std::chrono::steady_clock::now();
+      std::cout << "Total SetupBuiltins time = "
+                << std::chrono::duration_cast<std::chrono::milliseconds>(end -
+                                                                         begin)
+                       .count()
+                << "[ms]" << std::endl;
+
+      std::cout << "CSA time = "
+                << std::chrono::duration_cast<std::chrono::milliseconds>(
+                       generator_duration_)
+                       .count()
+                << "[ms]" << std::endl;
+
+      if (v8_flags.concurrent_builtin_generation) {
+        delete optimizing_compile_dispatcher_;
+        optimizing_compile_dispatcher_ = nullptr;
+      }
+    }
 
     builtins_constants_table_builder_->Finalize();
     delete builtins_constants_table_builder_;
