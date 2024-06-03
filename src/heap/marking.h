@@ -282,6 +282,7 @@ struct MarkingHelper final : public AllStatic {
   // TryMarkAndPush().
   enum class WorklistTarget : uint8_t {
     kRegular,
+    kOnHold,
   };
 
   enum class LivenessMode : uint8_t {
