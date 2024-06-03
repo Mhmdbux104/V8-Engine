@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aadb053_6707e166",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-03T09:34:31Z",
+      "side": 1,
+      "message": "Cool! Thanks for the cleanup!",
+      "revId": "10c7b7bc517a79ba215448705be45e6a67cb3fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35f2eae2_28ce36be",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3523,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-03T09:34:31Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 3521,
+        "startChar": 0,
+        "endLine": 3523,
+        "endChar": 60
+      },
+      "revId": "10c7b7bc517a79ba215448705be45e6a67cb3fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
