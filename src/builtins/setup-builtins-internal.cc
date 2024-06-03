@@ -7,11 +7,14 @@
 #include "src/builtins/builtins-inl.h"
 #include "src/builtins/profile-data-reader.h"
 #include "src/codegen/assembler-inl.h"
+#include "src/codegen/compiler.h"
 #include "src/codegen/interface-descriptors.h"
 #include "src/codegen/macro-assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/codegen/reloc-info-inl.h"
+#include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 #include "src/compiler/code-assembler.h"
+#include "src/compiler/pipeline.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/heap-inl.h"
@@ -180,40 +183,29 @@ Tagged<Code> BuildAdaptor(Isolate* isolate, Builtin builtin,
   return *code;
 }
 
-// Builder for builtins implemented in TurboFan with JS linkage.
-V8_NOINLINE Tagged<Code> BuildWithCodeStubAssemblerJS(
-    Isolate* isolate, Builtin builtin, CodeAssemblerGenerator generator,
-    int argc, const char* name) {
-  HandleScope scope(isolate);
-
-  Zone zone(isolate->allocator(), ZONE_NAME, kCompressGraphZone);
-  compiler::CodeAssemblerState state(isolate, &zone, argc, CodeKind::BUILTIN,
-                                     name, builtin);
-  generator(&state);
-  Handle<Code> code = compiler::CodeAssembler::GenerateCode(
-      &state, BuiltinAssemblerOptions(isolate, builtin),
-      ProfileDataFromFile::TryRead(name));
-  return *code;
+V8_NOINLINE void BuildWithCodeStubAssemblerJS(Isolate* isolate, Builtin builtin,
+                                              CodeAssemblerGenerator generator,
+                                              int argc, const char* name,
+                                              int& num_builtins_compiled) {
+  std::unique_ptr<TurbofanCompilationJob> job(
+      compiler::Pipeline::NewJSLinkageCodeStubBuiltinCompilationJob(
+          isolate, builtin, generator,
+          BuiltinAssemblerOptions(isolate, builtin), argc, name,
+          ProfileDataFromFile::TryRead(name), num_builtins_compiled));
+  compiler::CodeAssembler::CompileCode(isolate, std::move(job));
 }
 
 // Builder for builtins implemented in TurboFan with CallStub linkage.
-V8_NOINLINE Tagged<Code> BuildWithCodeStubAssemblerCS(
+V8_NOINLINE void BuildWithCodeStubAssemblerCS(
     Isolate* isolate, Builtin builtin, CodeAssemblerGenerator generator,
-    CallDescriptors::Key interface_descriptor, const char* name) {
-  HandleScope scope(isolate);
-  Zone zone(isolate->allocator(), ZONE_NAME, kCompressGraphZone);
-  // The interface descriptor with given key must be initialized at this point
-  // and this construction just queries the details from the descriptors table.
-  CallInterfaceDescriptor descriptor(interface_descriptor);
-  // Ensure descriptor is already initialized.
-  DCHECK_LE(0, descriptor.GetRegisterParameterCount());
-  compiler::CodeAssemblerState state(isolate, &zone, descriptor,
-                                     CodeKind::BUILTIN, name, builtin);
-  generator(&state);
-  Handle<Code> code = compiler::CodeAssembler::GenerateCode(
-      &state, BuiltinAssemblerOptions(isolate, builtin),
-      ProfileDataFromFile::TryRead(name));
-  return *code;
+    CallDescriptors::Key interface_descriptor, const char* name,
+    int& num_builtins_compiled) {
+  std::unique_ptr<TurbofanCompilationJob> job(
+      compiler::Pipeline::NewCSLinkageCodeStubBuiltinCompilationJob(
+          isolate, builtin, generator,
+          BuiltinAssemblerOptions(isolate, builtin), interface_descriptor, name,
+          ProfileDataFromFile::TryRead(name), num_builtins_compiled));
+  compiler::CodeAssembler::CompileCode(isolate, std::move(job));
 }
 
 }  // anonymous namespace
@@ -328,35 +320,28 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   AddBuiltin(builtins, Builtin::k##Name, code);              \
   index++;
 
-#define BUILD_TFJ(Name, Argc, ...)                                         \
-  code = BuildWithCodeStubAssemblerJS(                                     \
-      isolate, Builtin::k##Name, &Builtins::Generate_##Name, Argc, #Name); \
-  AddBuiltin(builtins, Builtin::k##Name, code);                            \
-  index++;
+#define BUILD_TFJ(Name, Argc, ...)                                      \
+  BuildWithCodeStubAssemblerJS(isolate, Builtin::k##Name,               \
+                               &Builtins::Generate_##Name, Argc, #Name, \
+                               index);
 
 #define BUILD_TFC(Name, InterfaceDescriptor)                      \
   /* Return size is from the provided CallInterfaceDescriptor. */ \
-  code = BuildWithCodeStubAssemblerCS(                            \
+  BuildWithCodeStubAssemblerCS(                                   \
       isolate, Builtin::k##Name, &Builtins::Generate_##Name,      \
-      CallDescriptors::InterfaceDescriptor, #Name);               \
-  AddBuiltin(builtins, Builtin::k##Name, code);                   \
-  index++;
+      CallDescriptors::InterfaceDescriptor, #Name, index);
 
 #define BUILD_TFS(Name, ...)                                            \
   /* Return size for generic TF builtins (stub linkage) is always 1. */ \
-  code = BuildWithCodeStubAssemblerCS(isolate, Builtin::k##Name,        \
-                                      &Builtins::Generate_##Name,       \
-                                      CallDescriptors::Name, #Name);    \
-  AddBuiltin(builtins, Builtin::k##Name, code);                         \
-  index++;
+  BuildWithCodeStubAssemblerCS(isolate, Builtin::k##Name,               \
+                               &Builtins::Generate_##Name,              \
+                               CallDescriptors::Name, #Name, index);
 
 #define BUILD_TFH(Name, InterfaceDescriptor)                 \
   /* Return size for IC builtins/handlers is always 1. */    \
-  code = BuildWithCodeStubAssemblerCS(                       \
+  BuildWithCodeStubAssemblerCS(                              \
       isolate, Builtin::k##Name, &Builtins::Generate_##Name, \
-      CallDescriptors::InterfaceDescriptor, #Name);          \
-  AddBuiltin(builtins, Builtin::k##Name, code);              \
-  index++;
+      CallDescriptors::InterfaceDescriptor, #Name, index);
 
 #define BUILD_BCH(Name, OperandScale, Bytecode)                           \
   code = GenerateBytecodeHandler(isolate, Builtin::k##Name, OperandScale, \
@@ -380,6 +365,11 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
 #undef BUILD_TFH
 #undef BUILD_BCH
 #undef BUILD_ASM
+
+  if (v8_flags.concurrent_builtin_generation) {
+    isolate->optimizing_compile_dispatcher()->AwaitCompileTasks();
+    isolate->optimizing_compile_dispatcher()->InstallGeneratedBuiltins();
+  }
   CHECK_EQ(Builtins::kBuiltinCount, index);
 
   ReplacePlaceholders(isolate);

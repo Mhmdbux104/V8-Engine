@@ -91,6 +91,7 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
   void QueueForOptimization(TurbofanCompilationJob* job);
   void AwaitCompileTasks();
   void InstallOptimizedFunctions();
+  void InstallGeneratedBuiltins();
 
   inline bool IsQueueAvailable() { return input_queue_.IsAvailable(); }
 
