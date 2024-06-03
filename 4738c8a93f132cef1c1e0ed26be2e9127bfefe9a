@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa43868f_5d3a31a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-03T05:08:09Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "4738c8a93f132cef1c1e0ed26be2e9127bfefe9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca71ad2d_c65433ae",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1477,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-03T05:08:09Z",
+      "side": 1,
+      "message": "I don\u0027t think so. It ends up in `section.emit_u32v(element);` (wasm-module-builder.js:1981 in my checkout right now).",
+      "range": {
+        "startLine": 1477,
+        "startChar": 10,
+        "endLine": 1477,
+        "endChar": 55
+      },
+      "revId": "4738c8a93f132cef1c1e0ed26be2e9127bfefe9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
