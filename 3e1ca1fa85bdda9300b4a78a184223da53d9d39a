@@ -33,6 +33,24 @@
       "message": "Please move the `DCHECK_NOT_NULL` into the `Isolate` getter.",
       "revId": "3e1ca1fa85bdda9300b4a78a184223da53d9d39a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79f647f_0154c10e",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-06-03T17:26:29Z",
+      "side": 1,
+      "message": "Done. Thanks for the review!",
+      "parentUuid": "98a99fa9_8e71f96e",
+      "revId": "3e1ca1fa85bdda9300b4a78a184223da53d9d39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
