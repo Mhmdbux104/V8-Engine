@@ -252,6 +252,30 @@
       },
       "revId": "5dd7d66bbe96efc632f7cea671849f0cb7b57942",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c4dfd4_7e47f8c8",
+        "filename": "src/objects/bytecode-array.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-03T08:53:06Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "71faf423_fbfba121",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "5dd7d66bbe96efc632f7cea671849f0cb7b57942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
