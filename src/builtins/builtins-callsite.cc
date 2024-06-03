@@ -23,7 +23,8 @@ namespace internal {
         NewTypeError(MessageTemplate::kCallSiteMethod,                        \
                      isolate->factory()->NewStringFromAsciiChecked(method))); \
   }                                                                           \
-  Handle<CallSiteInfo> frame = Handle<CallSiteInfo>::cast(it.GetDataValue())
+  IndirectHandle<CallSiteInfo> frame =                                        \
+      IndirectHandle<CallSiteInfo>::cast(it.GetDataValue())
 
 namespace {
 
