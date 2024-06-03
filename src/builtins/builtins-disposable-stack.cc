@@ -27,11 +27,11 @@ BUILTIN(DisposableStackConstructor) {
   // 2. Let disposableStack be ? OrdinaryCreateFromConstructor(NewTarget,
   //    "%DisposableStack.prototype%", « [[DisposableState]],
   //    [[DisposeCapability]] »).
-  Handle<JSDisposableStack> disposable_stack =
-      isolate->factory()->NewJSDisposableStack();
+  Handle<JSSyncDisposableStack> disposable_stack =
+      isolate->factory()->NewJSSyncDisposableStack();
   // 3. Set disposableStack.[[DisposableState]] to pending.
   // 4. Set disposableStack.[[DisposeCapability]] to NewDisposeCapability().
-  JSDisposableStack::Initialize(isolate, disposable_stack);
+  JSDisposableStack::InitializeDisposableStack(isolate, disposable_stack);
   // 5. Return disposableStack.
   return *disposable_stack;
 }
@@ -43,7 +43,7 @@ BUILTIN(DisposableStackPrototypeUse) {
 
   // 1. Let disposableStack be the this value.
   // 2. Perform ? RequireInternalSlot(disposableStack, [[DisposableState]]).
-  CHECK_RECEIVER(JSDisposableStack, disposable_stack, kMethodName);
+  CHECK_RECEIVER(JSSyncDisposableStack, disposable_stack, kMethodName);
   Handle<Object> value = args.at(1);
 
   // use(value) does nothing when the value is null or undefined, so return
@@ -70,7 +70,8 @@ BUILTIN(DisposableStackPrototypeUse) {
   // 4. Perform ? AddDisposableResource(disposableStack.[[DisposeCapability]],
   //    value, sync-dispose).
   JSDisposableStack::Add(isolate, disposable_stack, value, method,
-                         DisposeMethodCallType::kValueIsReceiver);
+                         DisposeMethodCallType::kValueIsReceiver,
+                         DisposableStackHint::kSyncDispose);
 
   // 5. Return value.
   return *value;
@@ -82,7 +83,7 @@ BUILTIN(DisposableStackPrototypeDispose) {
 
   // 1. Let disposableStack be the this value.
   // 2. Perform ? RequireInternalSlot(disposableStack, [[DisposableState]]).
-  CHECK_RECEIVER(JSDisposableStack, disposable_stack, kMethodName);
+  CHECK_RECEIVER(JSSyncDisposableStack, disposable_stack, kMethodName);
 
   // 3. If disposableStack.[[DisposableState]] is disposed, return undefined.
   if (disposable_stack->state() == DisposableStackState::kDisposed) {
@@ -106,7 +107,7 @@ BUILTIN(DisposableStackPrototypeGetDisposed) {
 
   // 1. Let disposableStack be the this value.
   // 2. Perform ? RequireInternalSlot(disposableStack, [[DisposableState]]).
-  CHECK_RECEIVER(JSDisposableStack, disposable_stack, kMethodName);
+  CHECK_RECEIVER(JSSyncDisposableStack, disposable_stack, kMethodName);
 
   // 3. If disposableStack.[[DisposableState]] is disposed, return true.
   if (disposable_stack->state() == DisposableStackState::kDisposed) {
@@ -125,7 +126,7 @@ BUILTIN(DisposableStackPrototypeAdopt) {
 
   // 1. Let disposableStack be the this value.
   // 2. Perform ? RequireInternalSlot(disposableStack, [[DisposableState]]).
-  CHECK_RECEIVER(JSDisposableStack, disposable_stack, kMethodName);
+  CHECK_RECEIVER(JSSyncDisposableStack, disposable_stack, kMethodName);
 
   // 3. If disposableStack.[[DisposableState]] is disposed, throw a
   //    ReferenceError exception.
@@ -153,7 +154,8 @@ BUILTIN(DisposableStackPrototypeAdopt) {
   // DisposeMethodCallType::kArgument so at the time of disposal, the value will
   // be passed as the argument to the method.
   JSDisposableStack::Add(isolate, disposable_stack, value, on_dispose,
-                         DisposeMethodCallType::kValueIsArgument);
+                         DisposeMethodCallType::kValueIsArgument,
+                         DisposableStackHint::kSyncDispose);
 
   // 8. Return value.
   return *value;
@@ -167,7 +169,7 @@ BUILTIN(DisposableStackPrototypeDefer) {
 
   // 1. Let disposableStack be the this value.
   // 2. Perform ? RequireInternalSlot(disposableStack, [[DisposableState]]).
-  CHECK_RECEIVER(JSDisposableStack, disposable_stack, kMethodName);
+  CHECK_RECEIVER(JSSyncDisposableStack, disposable_stack, kMethodName);
 
   // 3. If disposableStack.[[DisposableState]] is disposed, throw a
   // ReferenceError exception.
@@ -189,7 +191,8 @@ BUILTIN(DisposableStackPrototypeDefer) {
   // undefined, sync-dispose, onDispose).
   JSDisposableStack::Add(isolate, disposable_stack,
                          ReadOnlyRoots(isolate).undefined_value_handle(),
-                         on_dispose, DisposeMethodCallType::kValueIsReceiver);
+                         on_dispose, DisposeMethodCallType::kValueIsReceiver,
+                         DisposableStackHint::kSyncDispose);
 
   // 6. Return undefined.
   return ReadOnlyRoots(isolate).undefined_value();
@@ -201,7 +204,7 @@ BUILTIN(DisposableStackPrototypeMove) {
 
   // 1. Let disposableStack be the this value.
   // 2. Perform ? RequireInternalSlot(disposableStack, [[DisposableState]]).
-  CHECK_RECEIVER(JSDisposableStack, disposable_stack, kMethodName);
+  CHECK_RECEIVER(JSSyncDisposableStack, disposable_stack, kMethodName);
 
   // 3. If disposableStack.[[DisposableState]] is disposed, throw a
   //    ReferenceError exception.
@@ -218,8 +221,8 @@ BUILTIN(DisposableStackPrototypeMove) {
   //    "%DisposableStack.prototype%", « [[DisposableState]],
   //     [[DisposeCapability]] »).
   // 5. Set newDisposableStack.[[DisposableState]] to pending.
-  Handle<JSDisposableStack> new_disposable_stack =
-      isolate->factory()->NewJSDisposableStack();
+  Handle<JSSyncDisposableStack> new_disposable_stack =
+      isolate->factory()->NewJSSyncDisposableStack();
 
   // 6. Set newDisposableStack.[[DisposeCapability]] to
   //    disposableStack.[[DisposeCapability]].

@@ -324,6 +324,8 @@ namespace internal {
   F(HasFastPackedElements, 1, 1)                                       \
   F(HasInPrototypeChain, 2, 1)                                         \
   F(HasProperty, 2, 1)                                                 \
+  F(InitializeAsyncDisposableStack, 0, 1)                              \
+  F(InitializeSyncDisposableStack, 0, 1)                               \
   F(InitializeDisposableStack, 0, 1)                                   \
   F(InternalSetPrototype, 2, 1)                                        \
   F(IsJSReceiver, 1, 1)                                                \
