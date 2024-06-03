@@ -116,6 +116,11 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     // enabled, the trusted space is located outside of the sandbox and so its
     // content cannot be corrupted by an attacker.
     IS_TRUSTED = 1u << 21,
+
+    // When starting marking all young generation pages are marked to have
+    // unkown in-construction states. Pages that were properly filled with
+    // objects before marking is started will not have this flag set.
+    UNKNOWN_OBJECT_CONSTRUCTIION_STATE = 1u << 22,
   };
 
   using MainThreadFlags = base::Flags<Flag, uintptr_t>;
@@ -138,6 +143,8 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
       MainThreadFlags(kIsInYoungGenerationMask);
 
   // Page flags copied from from-space to to-space when flipping semispaces.
+  // There's no need to copy `UNKNOWN_OBJECT_CONSTRUCTIION_STATE` as objects are
+  // fully constructed when the Scavenger runs _and_ markers are stopped.
   static constexpr MainThreadFlags kCopyOnFlipFlagsMask =
       MainThreadFlags(POINTERS_TO_HERE_ARE_INTERESTING) |
       MainThreadFlags(POINTERS_FROM_HERE_ARE_INTERESTING) |

@@ -13,6 +13,7 @@
 #include "src/heap/memory-allocator.h"
 #include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk-metadata.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-inl.h"
 #include "src/heap/spaces.h"
 #include "src/objects/heap-object.h"
@@ -66,6 +67,9 @@ MemoryChunk::MainThreadFlags MutablePageMetadata::InitialFlags(
   if (owner()->identity() == NEW_SPACE || owner()->identity() == NEW_LO_SPACE) {
     flags |= MemoryChunk::YoungGenerationPageFlags(
         heap()->incremental_marking()->marking_mode());
+    if (heap()->incremental_marking()->IsMajorMarking()) {
+      flags |= MemoryChunk::UNKNOWN_OBJECT_CONSTRUCTIION_STATE;
+    }
   } else {
     flags |= MemoryChunk::OldGenerationPageFlags(
         heap()->incremental_marking()->marking_mode(), owner()->identity());

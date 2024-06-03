@@ -19,6 +19,7 @@
 #include "src/heap/marking.h"
 #include "src/heap/memory-allocator.h"
 #include "src/heap/memory-chunk-layout.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-inl.h"
 #include "src/heap/remembered-set.h"
 #include "src/heap/slot-set.h"
@@ -434,6 +435,8 @@ void NewLargeObjectSpace::FreeDeadObjects(
 void NewLargeObjectSpace::SetCapacity(size_t capacity) {
   capacity_ = std::max(capacity, SizeOfObjects());
 }
+
+void NewLargeObjectSpace::IncrementalMarkingStarted() {}
 
 CodeLargeObjectSpace::CodeLargeObjectSpace(Heap* heap)
     : OldLargeObjectSpace(heap, CODE_LO_SPACE) {}
