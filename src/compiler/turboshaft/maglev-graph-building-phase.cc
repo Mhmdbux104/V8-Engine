@@ -1061,6 +1061,22 @@ class GraphBuilder {
     return maglev::ProcessResult::kContinue;
   }
 
+  maglev::ProcessResult Process(maglev::LoadNamedFromSuperGeneric* node,
+                                const maglev::ProcessingState& state) {
+    V<FrameState> frame_state = BuildFrameState(node->lazy_deopt_info());
+
+    OpIndex arguments[] = {Map(node->receiver()),
+                           Map(node->lookup_start_object()),
+                           __ HeapConstant(node->name().object()),
+                           __ TaggedIndexConstant(node->feedback().index()),
+                           __ HeapConstant(node->feedback().vector),
+                           Map(node->context())};
+
+    SetMap(node, GenerateBuiltinCall(node, Builtin::kLoadSuperIC, frame_state,
+                                     base::VectorOf(arguments)));
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::LoadGlobal* node,
                                 const maglev::ProcessingState& state) {
     V<FrameState> frame_state = BuildFrameState(node->lazy_deopt_info());
@@ -2162,6 +2178,30 @@ class GraphBuilder {
     return maglev::ProcessResult::kContinue;
   }
 
+  maglev::ProcessResult Process(maglev::CheckDetectableCallable* node,
+                                const maglev::ProcessingState& state) {
+    V<Object> receiver = Map(node->receiver_input());
+
+    ObjectIsOp::InputAssumptions assumptions;
+    switch (node->check_type()) {
+      case maglev::CheckType::kCheckHeapObject:
+        assumptions = ObjectIsOp::InputAssumptions::kNone;
+        break;
+      case maglev::CheckType::kOmitHeapObjectCheck:
+        assumptions = ObjectIsOp::InputAssumptions::kHeapObject;
+        break;
+    }
+
+    __ DeoptimizeIfNot(
+        __ ObjectIs(receiver, ObjectIsOp::Kind::kDetectableCallable,
+                    assumptions),
+        BuildFrameState(node->eager_deopt_info()),
+        DeoptimizeReason::kNotDetectableReceiver,
+        node->eager_deopt_info()->feedback_to_update());
+
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::BranchIfToBooleanTrue* node,
                                 const maglev::ProcessingState& state) {
     TruncateJSPrimitiveToUntaggedOp::InputAssumptions assumption =
@@ -2452,10 +2492,33 @@ class GraphBuilder {
                                      __ Word32Constant(-1)));
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::Int32AbsWithOverflow* node,
+                                const maglev::ProcessingState& state) {
+    V<Word32> input = Map(node->input());
+    ScopedVariable<Word32, AssemblerT> result(this, input);
+
+    IF (__ Int32LessThan(input, 0)) {
+      V<Tuple<Word32, Word32>> result_with_ovf =
+          __ Int32MulCheckOverflow(input, -1);
+      __ DeoptimizeIf(__ Projection<1>(result_with_ovf),
+                      BuildFrameState(node->eager_deopt_info()),
+                      DeoptimizeReason::kOverflow,
+                      node->eager_deopt_info()->feedback_to_update());
+      result = __ Projection<0>(result_with_ovf);
+    }
+
+    SetMap(node, result);
+    return maglev::ProcessResult::kContinue;
+  }
 
   maglev::ProcessResult Process(maglev::Float64Negate* node,
                                 const maglev::ProcessingState& state) {
     SetMap(node, __ Float64Negate(Map(node->input())));
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::Float64Abs* node,
+                                const maglev::ProcessingState& state) {
+    SetMap(node, __ Float64Abs(Map(node->input())));
     return maglev::ProcessResult::kContinue;
   }
   maglev::ProcessResult Process(maglev::Float64Round* node,
@@ -2851,6 +2914,18 @@ class GraphBuilder {
   maglev::ProcessResult Process(maglev::HoleyFloat64ToMaybeNanFloat64* node,
                                 const maglev::ProcessingState& state) {
     SetMap(node, __ Float64SilenceNaN(Map(node->input())));
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::CheckedHoleyFloat64ToFloat64* node,
+                                const maglev::ProcessingState& state) {
+    V<Float64> input = Map(node->input());
+
+    __ DeoptimizeIf(__ Float64IsHole(input),
+                    BuildFrameState(node->eager_deopt_info()),
+                    DeoptimizeReason::kHole,
+                    node->eager_deopt_info()->feedback_to_update());
+
+    SetMap(node, input);
     return maglev::ProcessResult::kContinue;
   }
   maglev::ProcessResult Process(maglev::ConvertHoleToUndefined* node,
