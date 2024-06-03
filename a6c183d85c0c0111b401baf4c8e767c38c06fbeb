@@ -16,6 +16,24 @@
       "message": "Hi Olivier, thank you for your excellent work on this `Object.assign` optimization!\n\nI saw you have tried to utilize some bits in descriptor array to acceleare the check for `non-enumerable` properties in the target object, but in this new CL I didn\u0027t found you do this check, is there any better way to slove this problem? Becasue I\u0027m also working on another CL which also want to utilize some bits in descriptor array to avoid redundant check.\n\nIf there is also something that I could do for `Object.assign`, please feel free to ping me!",
       "revId": "a6c183d85c0c0111b401baf4c8e767c38c06fbeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "687ae01b_f24ec83a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-03T15:39:00Z",
+      "side": 1,
+      "message": "Hi Wenquin, this new approach caches the result. Thus I do not need to speed-up the properties enumeration anymore. If you need bits in the descriptors I would steal some from `number_of_descriptors`. Note that the descriptors are shared between maps. Thus they will be fairly imprecise and also be set for maps which have fewer descriptors than are present in the array.",
+      "parentUuid": "8386221b_c6b9cdc0",
+      "revId": "a6c183d85c0c0111b401baf4c8e767c38c06fbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
