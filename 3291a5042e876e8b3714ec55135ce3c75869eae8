@@ -69,6 +69,24 @@
       "parentUuid": "499f03c6_a8c4c3dc",
       "revId": "3291a5042e876e8b3714ec55135ce3c75869eae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755ddbb8_c9276cea",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-03T13:48:09Z",
+      "side": 1,
+      "message": "I\u0027ll add a few tests just to make sure that it works on all architectures :)",
+      "parentUuid": "36a25c8d_199f999c",
+      "revId": "3291a5042e876e8b3714ec55135ce3c75869eae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
