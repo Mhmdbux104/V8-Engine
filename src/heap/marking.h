@@ -278,10 +278,9 @@ class LiveObjectRange final {
 };
 
 struct MarkingHelper final : public AllStatic {
-  // TODO(340989496): Add on hold as target in ShouldMarkObject() and
-  // TryMarkAndPush().
   enum class WorklistTarget : uint8_t {
     kRegular,
+    kOnHold,
   };
 
   enum class LivenessMode : uint8_t {
