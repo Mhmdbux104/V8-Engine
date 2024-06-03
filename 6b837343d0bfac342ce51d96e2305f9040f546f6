@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78b49a98_206fe4c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-03T08:27:11Z",
+      "side": 1,
+      "message": "Nice idea of putting the maximum frame size in the bytecode array!",
+      "revId": "6b837343d0bfac342ce51d96e2305f9040f546f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7dc528_4d7d5916",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-03T08:27:11Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this be\ndeopt_frame-\u003eas_interpreterd().unit().bytecode().frame_size_for_stack_check() ?",
+      "range": {
+        "startLine": 123,
+        "startChar": 19,
+        "endLine": 125,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6a79a666_ed2143ae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-compiler.cc",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "      frame_size \u003d deopt_frame-\u003eas_interpreted()\n                       .unit()\n                       .bytecode()\n                       .GetArgumentsLength() *\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6b837343d0bfac342ce51d96e2305f9040f546f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

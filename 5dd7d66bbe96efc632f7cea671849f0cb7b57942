@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5281cce6_08a2d4ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-03T08:27:11Z",
+      "side": 1,
+      "message": "Expanding the title here would be nice: explain that we are adding a field with the maximum size of the frame in the bytecode array for instance, so that we can check stack limits.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "5dd7d66bbe96efc632f7cea671849f0cb7b57942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb0fd1d4_c160ec70",
+        "filename": "src/codegen/arm/macro-assembler-arm.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-03T08:27:11Z",
+      "side": 1,
+      "message": "Removing CountIsSmi would be nice!",
+      "range": {
+        "startLine": 82,
+        "startChar": 45,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "5dd7d66bbe96efc632f7cea671849f0cb7b57942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ade7441_aee14541",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6081,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-03T08:27:11Z",
+      "side": 1,
+      "message": "Does this include the receiver?",
+      "range": {
+        "startLine": 6081,
+        "startChar": 0,
+        "endLine": 6081,
+        "endChar": 71
+      },
+      "revId": "5dd7d66bbe96efc632f7cea671849f0cb7b57942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306a403a_17982cdc",
+        "filename": "src/objects/bytecode-array.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-03T08:27:11Z",
+      "side": 1,
+      "message": "nit: max_unoptimized_frame_size? max_frame_size? frame_size_upper_bound?",
+      "range": {
+        "startLine": 60,
+        "startChar": 17,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5b441a69_4f5e142b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/objects/bytecode-array.h",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "  inline int32_t max_frame_size() const;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5dd7d66bbe96efc632f7cea671849f0cb7b57942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c41767c7_a6597da4",
+        "filename": "src/objects/bytecode-array.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-03T08:27:11Z",
+      "side": 1,
+      "message": "nit: max_outgoing_argument_size?\nAvoid confusion with incoming arguments (for instance the above parameter size).",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "5dd7d66bbe96efc632f7cea671849f0cb7b57942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff66dcd7_31c8ca9f",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-03T08:27:11Z",
+      "side": 0,
+      "message": "Nice!",
+      "range": {
+        "startLine": 823,
+        "startChar": 0,
+        "endLine": 823,
+        "endChar": 76
+      },
+      "revId": "12c5742ed201c3cfa47959846b2e50e719df779a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
