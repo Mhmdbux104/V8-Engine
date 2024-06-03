@@ -9,6 +9,7 @@
 #include "src/base/atomicops.h"
 #include "src/base/memory.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/code-memory-access.h"
 #include "src/common/globals.h"
 #include "src/sandbox/compactible-external-entity-table.h"
 #include "src/sandbox/tagged-payload.h"
@@ -38,6 +39,8 @@ class ReadOnlyArtifacts;
  *    algorithm overview for more details about these entries.
  */
 struct ExternalPointerTableEntry {
+  static constexpr bool IsWriteProtected = false;
+
   enum class EvacuateMarkMode { kTransferMark, kLeaveUnmarked, kClearMark };
 
   // Make this entry an external pointer entry containing the given pointer
@@ -115,7 +118,7 @@ struct ExternalPointerTableEntry {
 
   using Payload = TaggedPayload<ExternalPointerTaggingScheme>;
 
-  inline Payload GetRawPayload() {
+  inline Payload GetRawPayload() const {
     return payload_.load(std::memory_order_relaxed);
   }
   inline void SetRawPayload(Payload new_payload) {

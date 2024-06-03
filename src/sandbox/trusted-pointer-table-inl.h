@@ -103,9 +103,9 @@ Address TrustedPointerTable::Get(TrustedPointerHandle handle,
   CHECK(index == 0 || at(index).HasPointer(tag));
 #else
   // Otherwise, this is just a DCHECK.
-  DCHECK(index == 0 || at(index).HasPointer(tag));
+  DCHECK(index == 0 || at(index)->HasPointer(tag));
 #endif
-  return at(index).GetPointer(tag);
+  return at(index)->GetPointer(tag);
 }
 
 void TrustedPointerTable::Set(TrustedPointerHandle handle, Address pointer,
@@ -113,7 +113,7 @@ void TrustedPointerTable::Set(TrustedPointerHandle handle, Address pointer,
   DCHECK_NE(kNullTrustedPointerHandle, handle);
   Validate(pointer, tag);
   uint32_t index = HandleToIndex(handle);
-  at(index).SetPointer(pointer, tag);
+  at(index, kWritable)->SetPointer(pointer, tag);
 }
 
 TrustedPointerHandle TrustedPointerTable::AllocateAndInitializeEntry(
@@ -121,7 +121,8 @@ TrustedPointerHandle TrustedPointerTable::AllocateAndInitializeEntry(
   DCHECK(space->BelongsTo(this));
   Validate(pointer, tag);
   uint32_t index = AllocateEntry(space);
-  at(index).MakeTrustedPointerEntry(pointer, tag, space->allocate_black());
+  at(index, kWritable)
+      ->MakeTrustedPointerEntry(pointer, tag, space->allocate_black());
   return IndexToHandle(index);
 }
 
@@ -133,15 +134,15 @@ void TrustedPointerTable::Mark(Space* space, TrustedPointerHandle handle) {
   uint32_t index = HandleToIndex(handle);
   DCHECK(space->Contains(index));
 
-  at(index).Mark();
+  at(index, kWritable)->Mark();
 }
 
 template <typename Callback>
 void TrustedPointerTable::IterateActiveEntriesIn(Space* space,
-                                                 Callback callback) {
+                                                 Callback callback) const {
   IterateEntriesIn(space, [&](uint32_t index) {
-    if (!at(index).IsFreelistEntry()) {
-      Address pointer = at(index).GetPointer(kUnknownIndirectPointerTag);
+    if (!at(index)->IsFreelistEntry()) {
+      Address pointer = at(index)->GetPointer(kUnknownIndirectPointerTag);
       callback(IndexToHandle(index), pointer);
     }
   });

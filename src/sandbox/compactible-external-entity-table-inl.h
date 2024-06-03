@@ -97,7 +97,8 @@ void CompactibleExternalEntityTable<Entry, size>::MaybeCreateEvacuationEntry(
       // fail) to allocate the same table entry, thereby causing a read from
       // this memory location. Without an atomic store here, TSan would then
       // complain about a data race.
-      Base::at(new_index).MakeEvacuationEntry(handle_location);
+      Base::at(new_index, Base::kWritable)
+          ->MakeEvacuationEntry(handle_location);
     } else {
       // In this case, the application has allocated a sufficiently large
       // number of entries from the freelist so that new entries would now be
