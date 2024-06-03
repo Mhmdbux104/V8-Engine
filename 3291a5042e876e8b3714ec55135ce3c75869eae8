@@ -87,6 +87,24 @@
       "parentUuid": "36a25c8d_199f999c",
       "revId": "3291a5042e876e8b3714ec55135ce3c75869eae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ba2527_b59b944d",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-03T14:12:18Z",
+      "side": 1,
+      "message": "Actually, it\u0027s pretty hard to check; I\u0027m having a hard time generating this node with random values in Maglev :/\n\nStill, I added a DCHECK that the value we\u0027re comparing with is not NaN (which holds because if it is, Maglev inserts a CheckFloat64IsNaN instead).",
+      "parentUuid": "755ddbb8_c9276cea",
+      "revId": "3291a5042e876e8b3714ec55135ce3c75869eae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
