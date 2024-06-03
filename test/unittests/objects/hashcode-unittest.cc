@@ -32,7 +32,7 @@ class HashcodeTest : public TestWithContext {
     return Handle<T>::cast(value);
   }
 
-  int AddToSetAndGetHash(Handle<JSObject> obj, bool has_fast_properties) {
+  int AddToSetAndGetHash(DirectHandle<JSObject> obj, bool has_fast_properties) {
     CHECK_EQ(has_fast_properties, obj->HasFastProperties());
     CHECK_EQ(ReadOnlyRoots(i_isolate()).undefined_value(),
              Object::GetHash(*obj));
@@ -42,7 +42,7 @@ class HashcodeTest : public TestWithContext {
     return Smi::ToInt(Object::GetHash(*obj));
   }
 
-  int GetPropertyDictionaryHash(Handle<JSObject> obj) {
+  int GetPropertyDictionaryHash(DirectHandle<JSObject> obj) {
     if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
       return obj->property_dictionary_swiss()->Hash();
     } else {
@@ -50,7 +50,7 @@ class HashcodeTest : public TestWithContext {
     }
   }
 
-  int GetPropertyDictionaryLength(Handle<JSObject> obj) {
+  int GetPropertyDictionaryLength(DirectHandle<JSObject> obj) {
     if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
       return obj->property_dictionary_swiss()->Capacity();
     } else {
@@ -58,7 +58,7 @@ class HashcodeTest : public TestWithContext {
     }
   }
 
-  void CheckIsDictionaryModeObject(Handle<JSObject> obj) {
+  void CheckIsDictionaryModeObject(DirectHandle<JSObject> obj) {
     if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
       CHECK(IsSwissNameDictionary(obj->raw_properties_or_hash()));
     } else {
@@ -66,14 +66,14 @@ class HashcodeTest : public TestWithContext {
     }
   }
 
-  void CheckFastObject(Handle<JSObject> obj, int hash) {
+  void CheckFastObject(DirectHandle<JSObject> obj, int hash) {
     CHECK(obj->HasFastProperties());
     CHECK(IsPropertyArray(obj->raw_properties_or_hash()));
     CHECK_EQ(Smi::FromInt(hash), Object::GetHash(*obj));
     CHECK_EQ(hash, obj->property_array()->Hash());
   }
 
-  void CheckDictionaryObject(Handle<JSObject> obj, int hash) {
+  void CheckDictionaryObject(DirectHandle<JSObject> obj, int hash) {
     CHECK(!obj->HasFastProperties());
     CheckIsDictionaryModeObject(obj);
     CHECK_EQ(Smi::FromInt(hash), Object::GetHash(*obj));
