@@ -8,6 +8,7 @@
 
 #include "src/base/logging.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/heap-write-barrier.h"
 #include "src/heap/heap.h"
 #include "src/heap/incremental-marking-inl.h"
@@ -136,7 +137,7 @@ void MarkingBarrier::Write(Tagged<DescriptorArray> descriptor_array,
   }
 
   unsigned gc_epoch;
-  MarkingWorklists::Local* worklist;
+  MarkingWorklists::Local* worklists;
   if (V8_UNLIKELY(uses_shared_heap_) &&
       InWritableSharedSpace(descriptor_array) && !is_shared_space_isolate_) {
     gc_epoch = isolate()
@@ -145,10 +146,10 @@ void MarkingBarrier::Write(Tagged<DescriptorArray> descriptor_array,
                    ->mark_compact_collector()
                    ->epoch();
     DCHECK(shared_heap_worklists_.has_value());
-    worklist = &*shared_heap_worklists_;
+    worklists = &*shared_heap_worklists_;
   } else {
     gc_epoch = major_collector_->epoch();
-    worklist = current_worklists_.get();
+    worklists = current_worklists_.get();
   }
 
   // The DescriptorArray needs to be marked black here to ensure that slots
@@ -163,13 +164,14 @@ void MarkingBarrier::Write(Tagged<DescriptorArray> descriptor_array,
   // values corresponding to `number_of_own_descriptors`.
   if (DescriptorArrayMarkingState::TryUpdateIndicesToMark(
           gc_epoch, descriptor_array, number_of_own_descriptors)) {
-#ifdef DEBUG
     const auto target_worklist =
         MarkingHelper::ShouldMarkObject(heap_, descriptor_array);
     DCHECK(target_worklist);
-    DCHECK_EQ(target_worklist.value(), MarkingHelper::WorklistTarget::kRegular);
-#endif  // DEBUG
-    worklist->Push(descriptor_array);
+    if (target_worklist.value() == MarkingHelper::WorklistTarget::kRegular) {
+      worklists->Push(descriptor_array);
+    } else {
+      worklists->PushOnHold(descriptor_array);
+    }
   }
 }
 
