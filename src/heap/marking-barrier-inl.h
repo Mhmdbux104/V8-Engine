@@ -18,7 +18,7 @@ template <typename TSlot>
 void MarkingBarrier::Write(Tagged<HeapObject> host, TSlot slot,
                            Tagged<HeapObject> value) {
   DCHECK(IsCurrentMarkingBarrier(host));
-  DCHECK(is_activated_ || shared_heap_worklist_.has_value());
+  DCHECK(is_activated_ || shared_heap_worklists_.has_value());
   DCHECK(MemoryChunk::FromHeapObject(host)->IsMarking());
 
   MarkValue(host, value);
@@ -33,7 +33,7 @@ void MarkingBarrier::MarkValue(Tagged<HeapObject> host,
   if (InReadOnlySpace(value)) return;
 
   DCHECK(IsCurrentMarkingBarrier(host));
-  DCHECK(is_activated_ || shared_heap_worklist_.has_value());
+  DCHECK(is_activated_ || shared_heap_worklists_.has_value());
 
   // When shared heap isn't enabled all objects are local, we can just run the
   // local marking barrier. Also from the point-of-view of the shared space
@@ -67,11 +67,11 @@ void MarkingBarrier::MarkValueShared(Tagged<HeapObject> value) {
 
   // We should only reach this on client isolates (= worker isolates).
   DCHECK(!is_shared_space_isolate_);
-  DCHECK(shared_heap_worklist_.has_value());
+  DCHECK(shared_heap_worklists_.has_value());
 
   // Mark shared object and push it onto shared heap worklist.
   if (marking_state_.TryMark(value)) {
-    shared_heap_worklist_->Push(value);
+    shared_heap_worklists_->Push(value);
   }
 }
 
@@ -117,15 +117,16 @@ bool MarkingBarrier::IsCompacting(Tagged<HeapObject> object) const {
     return true;
   }
 
-  return shared_heap_worklist_.has_value() && InWritableSharedSpace(object);
+  return shared_heap_worklists_.has_value() && InWritableSharedSpace(object);
 }
 
 bool MarkingBarrier::WhiteToGreyAndPush(Tagged<HeapObject> obj) {
-  if (marking_state_.TryMark(obj)) {
-    current_worklist_->Push(obj);
-    return true;
-  }
-  return false;
+  fprintf(stderr, "Write barrier push: %p\n", (void*)obj->address());
+  const auto target_worklist = MarkingHelper::ShouldMarkObject(heap_, obj);
+  DCHECK(target_worklist);
+  return MarkingHelper::TryMarkAndPush(heap_, current_worklists_.get(),
+                                       &marking_state_, target_worklist.value(),
+                                       obj);
 }
 
 }  // namespace internal
