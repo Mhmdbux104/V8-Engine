@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca70ac78_24575352",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-03T08:17:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2cb3988_a679ab4d",
+      "range": {
+        "startLine": 455,
+        "startChar": 19,
+        "endLine": 455,
+        "endChar": 22
+      },
+      "revId": "06a4e96231fc375182669735213d19e17d021887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9c7392b_993b4f40",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-06-03T07:51:49Z",
       "side": 1,
       "message": "nit: Initially wrote a comment to `static_assert` this, before I saw you added the asserts in `frames.cc`. Maybe worth mentioning that in a comment here to avoid future confusion.",
+      "range": {
+        "startLine": 455,
+        "startChar": 2,
+        "endLine": 456,
+        "endChar": 12
+      },
+      "revId": "06a4e96231fc375182669735213d19e17d021887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb7f0fca_30dce16f",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-03T08:17:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9c7392b_993b4f40",
       "range": {
         "startLine": 455,
         "startChar": 2,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8fd96a_89a52c14",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-03T08:17:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e33c8f9_dcde7dc6",
+      "range": {
+        "startLine": 1321,
+        "startChar": 24,
+        "endLine": 1321,
+        "endChar": 30
+      },
+      "revId": "06a4e96231fc375182669735213d19e17d021887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20fe279c_e8bea8ef",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-06-03T07:51:49Z",
       "side": 1,
       "message": "```suggestion\n  accumulator-\u003eAdd(\"(this\u003d%o, holder\u003d%o, name\u003d%o)\\n\", receiver, holder, name);\n```",
+      "range": {
+        "startLine": 1326,
+        "startChar": 2,
+        "endLine": 1327,
+        "endChar": 26
+      },
+      "revId": "06a4e96231fc375182669735213d19e17d021887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7330a291_8aafaf70",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-03T08:17:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20fe279c_e8bea8ef",
       "range": {
         "startLine": 1326,
         "startChar": 2,
