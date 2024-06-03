@@ -46,6 +46,30 @@
       },
       "revId": "213482052842ff47d1f0492d3aadddaf539a65e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694fac19_5d44da7f",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-06-03T09:09:59Z",
+      "side": 1,
+      "message": "But isn\u0027t this the options parameter of the fast API call? That on is actually a pointer to a stack slot.",
+      "parentUuid": "7a2e1efa_3bd63111",
+      "range": {
+        "startLine": 1290,
+        "startChar": 8,
+        "endLine": 1290,
+        "endChar": 14
+      },
+      "revId": "213482052842ff47d1f0492d3aadddaf539a65e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
