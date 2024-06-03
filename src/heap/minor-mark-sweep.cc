@@ -767,7 +767,8 @@ void MinorMarkSweepCollector::DrainMarkingWorklist() {
     PerformWrapperTracing();
 
     Tagged<HeapObject> heap_object;
-    while (marking_worklists_local->Pop(&heap_object)) {
+    while (marking_worklists_local->Pop(&heap_object) ||
+           marking_worklists_local->PopOnHold(&heap_object)) {
       DCHECK(!IsFreeSpaceOrFiller(heap_object, cage_base));
       DCHECK(IsHeapObject(heap_object));
       DCHECK(heap_->Contains(heap_object));
