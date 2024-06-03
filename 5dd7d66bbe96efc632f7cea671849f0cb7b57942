@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "405eeb2d_d0c466bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-03T08:48:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5281cce6_08a2d4ac",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "5dd7d66bbe96efc632f7cea671849f0cb7b57942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb0fd1d4_c160ec70",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af125c77_5f4c2c6c",
+        "filename": "src/codegen/arm/macro-assembler-arm.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-03T08:48:58Z",
+      "side": 1,
+      "message": "Done in a follow-up https://chromium-review.googlesource.com/c/v8/v8/+/5591670",
+      "parentUuid": "eb0fd1d4_c160ec70",
+      "range": {
+        "startLine": 82,
+        "startChar": 45,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "5dd7d66bbe96efc632f7cea671849f0cb7b57942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ade7441_aee14541",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-06-03T08:27:11Z",
       "side": 1,
       "message": "Does this include the receiver?",
+      "range": {
+        "startLine": 6081,
+        "startChar": 0,
+        "endLine": 6081,
+        "endChar": 71
+      },
+      "revId": "5dd7d66bbe96efc632f7cea671849f0cb7b57942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d74a4af_27f05c2f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6081,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-03T08:48:58Z",
+      "side": 1,
+      "message": "I\u0027m not entirely sure; from code in the context it kinda seems like (e.g., when we call with undefined we skip 1 of the arguments). In general off-by-a-constant isn\u0027t too much of an issue since we\u0027re mostly trying to avoid having unbounded pushes. We do have some extra space beyond the checked stack limit.",
+      "parentUuid": "6ade7441_aee14541",
       "range": {
         "startLine": 6081,
         "startChar": 0,
@@ -111,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac496d43_67a9fbe2",
+        "filename": "src/objects/bytecode-array.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-03T08:48:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "306a403a_17982cdc",
+      "range": {
+        "startLine": 60,
+        "startChar": 17,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "5dd7d66bbe96efc632f7cea671849f0cb7b57942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c41767c7_a6597da4",
@@ -124,6 +220,30 @@
       "writtenOn": "2024-06-03T08:27:11Z",
       "side": 1,
       "message": "nit: max_outgoing_argument_size?\nAvoid confusion with incoming arguments (for instance the above parameter size).",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "5dd7d66bbe96efc632f7cea671849f0cb7b57942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71faf423_fbfba121",
+        "filename": "src/objects/bytecode-array.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-03T08:48:58Z",
+      "side": 1,
+      "message": "We always call incoming _parameters_ and outgoing _arguments_ already though.",
+      "parentUuid": "c41767c7_a6597da4",
       "range": {
         "startLine": 16,
         "startChar": 2,

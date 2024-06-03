@@ -74,6 +74,30 @@
       ],
       "revId": "6b837343d0bfac342ce51d96e2305f9040f546f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd23f450_4bc191d3",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-03T08:48:58Z",
+      "side": 1,
+      "message": "It would be if we\u0027d skip counting the bytes for the top JS frame itself. Since that\u0027s counted below I\u0027m just adding the argc here.",
+      "parentUuid": "3e7dc528_4d7d5916",
+      "range": {
+        "startLine": 123,
+        "startChar": 19,
+        "endLine": 125,
+        "endChar": 5
+      },
+      "revId": "6b837343d0bfac342ce51d96e2305f9040f546f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
