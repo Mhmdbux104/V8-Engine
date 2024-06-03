@@ -254,6 +254,7 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
 
   void UnlinkFreeListCategories(PageMetadata* page);
   size_t RelinkFreeListCategories(PageMetadata* page);
+  void DropFreeListCategories(PageMetadata* page);
 
   PageMetadata* first_page() override {
     return reinterpret_cast<PageMetadata*>(memory_chunk_list_.front());
