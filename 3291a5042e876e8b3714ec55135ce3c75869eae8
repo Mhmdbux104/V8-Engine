@@ -51,6 +51,24 @@
       "parentUuid": "50ae1d6b_bf0ea1db",
       "revId": "3291a5042e876e8b3714ec55135ce3c75869eae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a25c8d_199f999c",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-03T13:40:11Z",
+      "side": 1,
+      "message": "Very good point. Float64Equal in Turboshaft doesn\u0027t have special NaN handling, but per ieee754 spec, it returns false for NaN, which is actually the special behavior we want. So, I think that it\u0027s fine to ignore NaN here.\n(but I also forgot to ignore NaN in other places of the translation; I\u0027ll send a separate CL to fix this)",
+      "parentUuid": "499f03c6_a8c4c3dc",
+      "revId": "3291a5042e876e8b3714ec55135ce3c75869eae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
