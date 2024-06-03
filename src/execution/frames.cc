@@ -1150,6 +1150,8 @@ bool BuiltinExitFrame::IsConstructor() const {
 
 // Ensure layout of v8::FunctionCallbackInfo is in sync with
 // ApiCallbackExitFrameConstants.
+static_assert(ApiCallbackExitFrameConstants::kFunctionCallbackInfoTargetIndex ==
+              FunctionCallbackArguments::kTargetIndex);
 static_assert(
     ApiCallbackExitFrameConstants::kFunctionCallbackInfoNewTargetIndex ==
     FunctionCallbackArguments::kNewTargetIndex);

@@ -418,28 +418,26 @@ class ApiCallbackExitFrameConstants : public ExitFrameConstants {
  public:
   // The following constants must be in sync with v8::FunctionCallbackInfo's
   // layout. This is guaraneed by static_asserts elsewhere.
+  static constexpr int kFunctionCallbackInfoTargetIndex = 4;
   static constexpr int kFunctionCallbackInfoNewTargetIndex = 5;
   static constexpr int kFunctionCallbackInfoArgsLength = 6;
 
-  // Target, argc, context and optional padding (for arm64).
-  static constexpr int kTargetOffset = kCallerPCOffset + 1 * kSystemPointerSize;
-  static constexpr int kArgcOffset = kTargetOffset + 1 * kSystemPointerSize;
+  // Argc, context and optional padding (for arm64).
+  static constexpr int kArgcOffset = kCallerPCOffset + 1 * kSystemPointerSize;
   static constexpr int kContextOffset = kArgcOffset + 1 * kSystemPointerSize;
   static constexpr int kOptionalPaddingOffset =
       kContextOffset + 1 * kSystemPointerSize;
 
-#if V8_TARGET_ARCH_ARM64
-  // Padding is required to keep the stack 16-byte aligned.
-  static constexpr int kOptionalPaddingSize = kSystemPointerSize;
-  static constexpr int kAdditionalParametersCount = 4;
-#else
+  // Padding might be required on arm64 to keep the stack 16-byte aligned.
   static constexpr int kOptionalPaddingSize = 0;
-  static constexpr int kAdditionalParametersCount = 3;
-#endif  // V8_TARGET_ARCH_ARM64
+  static constexpr int kAdditionalParametersCount = 2;
 
   // v8::FunctionCallbackInfo.
   static constexpr int kFunctionCallbackInfoOffset =
       kOptionalPaddingOffset + kOptionalPaddingSize;
+  static constexpr int kTargetOffset =
+      kFunctionCallbackInfoOffset +
+      kFunctionCallbackInfoTargetIndex * kSystemPointerSize;
   static constexpr int kNewTargetOffset =
       kFunctionCallbackInfoOffset +
       kFunctionCallbackInfoNewTargetIndex * kSystemPointerSize;
