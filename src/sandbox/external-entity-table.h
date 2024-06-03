@@ -12,6 +12,7 @@
 #include "src/base/atomicops.h"
 #include "src/base/memory.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/code-memory-access.h"
 #include "src/common/globals.h"
 
 #ifdef V8_COMPRESS_POINTERS
@@ -54,6 +55,7 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
   static constexpr int kEntrySize = sizeof(Entry);
   static constexpr size_t kReservationSize = size;
   static constexpr size_t kMaxCapacity = kReservationSize / kEntrySize;
+  static constexpr bool IsWriteProtected = Entry::IsWriteProtected;
 
   // For managing the table's backing memory, the table is partitioned into
   // segments of this size. Segments can then be allocated and freed using the
@@ -228,9 +230,47 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
   ExternalEntityTable(const ExternalEntityTable&) = delete;
   ExternalEntityTable& operator=(const ExternalEntityTable&) = delete;
 
+  class Iterator {
+   public:
+    explicit Iterator(Entry* base, uint32_t index);
+
+    uint32_t index() const { return index_; }
+    Entry* operator->() { return &base_[index_]; }
+    Entry& operator*() { return base_[index_]; }
+    Iterator& operator++() {
+      index_++;
+      return *this;
+    }
+    Iterator& operator--() {
+      index_--;
+      return *this;
+    }
+
+   private:
+    Entry* base_;
+    uint32_t index_;
+    std::conditional_t<IsWriteProtected, CFIMetadataWriteScope,
+                       NopRwxMemoryWriteScope>
+        write_scope_;
+  };
+
+  class ConstIterator {
+   public:
+    explicit ConstIterator(const Entry& entry) : entry_(entry) {}
+
+    const Entry* operator->() { return &entry_; }
+    const Entry& operator*() { return entry_; }
+
+   private:
+    const Entry& entry_;
+  };
+
+  struct WritableTag {};
+  static constexpr WritableTag kWritable = {};
+
   // Access the entry at the specified index.
-  Entry& at(uint32_t index);
-  const Entry& at(uint32_t index) const;
+  Iterator at(uint32_t index, WritableTag);
+  ConstIterator at(uint32_t index) const;
 
   // Returns true if this table has been initialized.
   bool is_initialized() const;
@@ -296,7 +336,7 @@ class V8_EXPORT_PRIVATE ExternalEntityTable {
   // The callback function will be invoked for every entry and be passed the
   // index of that entry as argument.
   template <typename Callback>
-  void IterateEntriesIn(Space* space, Callback callback);
+  void IterateEntriesIn(Space* space, Callback callback) const;
 
   // Marker value for the freelist_head_ member to indicate that entry
   // allocation is currently forbidden, for example because the table is being
