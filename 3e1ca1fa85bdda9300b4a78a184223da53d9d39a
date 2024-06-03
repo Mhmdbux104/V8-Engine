@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2632a70d_8a3c2365",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-03T17:00:47Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "3e1ca1fa85bdda9300b4a78a184223da53d9d39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a99fa9_8e71f96e",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-03T17:00:47Z",
+      "side": 1,
+      "message": "Please move the `DCHECK_NOT_NULL` into the `Isolate` getter.",
+      "revId": "3e1ca1fa85bdda9300b4a78a184223da53d9d39a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
