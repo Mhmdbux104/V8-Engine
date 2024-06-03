@@ -3505,7 +3505,16 @@ void CommonFrame::IterateExpressions(RootVisitor* v) const {
   FullObjectSlot base(&Memory<Address>(sp()));
   FullObjectSlot limit(&Memory<Address>(fp() + last_object_offset) + 1);
   if (StackFrame::IsTypeMarker(marker)) {
-    v->VisitRootPointers(Root::kStackRoots, nullptr, base, limit);
+    if (StackFrame::MarkerToType(marker) == StackFrame::CONSTRUCT) {
+      // The frame contains the actual argument count (intptr) that should not
+      // be visited.
+      FullObjectSlot argc(
+          &Memory<Address>(fp() + ConstructFrameConstants::kLengthOffset));
+      v->VisitRootPointers(Root::kStackRoots, nullptr, base, argc);
+      v->VisitRootPointers(Root::kStackRoots, nullptr, argc + 1, limit);
+    } else {
+      v->VisitRootPointers(Root::kStackRoots, nullptr, base, limit);
+    }
   } else {
     // The frame contains the actual argument count (intptr) that should not be
     // visited.
