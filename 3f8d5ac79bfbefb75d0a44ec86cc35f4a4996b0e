@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfcada01_bd2f1e5a",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-06-03T08:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49eab6f5_8bf860fb",
+      "range": {
+        "startLine": 1538,
+        "startChar": 17,
+        "endLine": 1538,
+        "endChar": 24
+      },
+      "revId": "3f8d5ac79bfbefb75d0a44ec86cc35f4a4996b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52b44eda_2c7865da",
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "fine to keep as-is -- this isn\u0027t necessarily a \"load\" as it might be the bytecode array coming in as a dispatch calling convention parameter. That said, you could instead expose a `LoadParameterCountWithoutReceiver` on `InterpreterAssembler` and use that directly in `ExportParametersAndRegisterFile`.",
       "parentUuid": "52b44eda_2c7865da",
+      "revId": "3f8d5ac79bfbefb75d0a44ec86cc35f4a4996b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e575558_58c36b23",
+        "filename": "src/interpreter/interpreter-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-06-03T08:54:50Z",
+      "side": 1,
+      "message": "Ah yes, that\u0027s a nice idea!",
+      "parentUuid": "bac1896d_205cab06",
       "revId": "3f8d5ac79bfbefb75d0a44ec86cc35f4a4996b0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
