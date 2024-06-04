@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c523307_35cf0d82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-04T18:33:13Z",
+      "side": 1,
+      "message": "thanks for having a look!",
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3dceeab_4bdd1633",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a93d42be_273da098",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-04T18:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3dceeab_4bdd1633",
+      "range": {
+        "startLine": 602,
+        "startChar": 4,
+        "endLine": 602,
+        "endChar": 42
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "566eaf6b_bb7651df",
@@ -54,6 +95,30 @@
       "writtenOn": "2024-06-04T08:38:50Z",
       "side": 1,
       "message": "int",
+      "range": {
+        "startLine": 603,
+        "startChar": 4,
+        "endLine": 603,
+        "endChar": 8
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf12034_e7d0f37b",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-04T18:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "566eaf6b_bb7651df",
       "range": {
         "startLine": 603,
         "startChar": 4,
@@ -128,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d017c564_fb19514f",
+        "filename": "src/common/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-04T18:33:13Z",
+      "side": 1,
+      "message": "Leaving this as a follow-up, since this CL is already big without that renaming.",
+      "parentUuid": "905c09b1_f97267d2",
+      "range": {
+        "startLine": 1668,
+        "startChar": 0,
+        "endLine": 1669,
+        "endChar": 9
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33f724cc_5b13e294",
@@ -141,6 +230,30 @@
       "writtenOn": "2024-06-04T08:38:50Z",
       "side": 1,
       "message": "I guess this is doing double duty: enabling the branch feedback in maglev and isolating the defer mechanism in the generic GraphProcessor for this pass!\nShouldn\u0027t the code be here instead?",
+      "range": {
+        "startLine": 1612,
+        "startChar": 0,
+        "endLine": 1612,
+        "endChar": 59
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e478678f_2f21804f",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1612,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-04T18:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33f724cc_5b13e294",
       "range": {
         "startLine": 1612,
         "startChar": 0,
@@ -174,6 +287,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b3d76cc_0d3805ec",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3676,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-04T18:33:13Z",
+      "side": 1,
+      "message": "As discussed, moved this to BranchBuilder and added a TODO for more automatic Branch -\u003e Check conversion.",
+      "parentUuid": "c5639d6f_2c9d2569",
+      "range": {
+        "startLine": 3676,
+        "startChar": 25,
+        "endLine": 3676,
+        "endChar": 44
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49b0e225_8557b79c",
@@ -187,6 +324,30 @@
       "writtenOn": "2024-06-04T08:38:50Z",
       "side": 1,
       "message": "GetBooleanConstant(check_true)",
+      "range": {
+        "startLine": 3698,
+        "startChar": 47,
+        "endLine": 3698,
+        "endChar": 69
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "234da501_7ab20698",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3698,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-04T18:33:13Z",
+      "side": 1,
+      "message": "This part of the code is now gone.",
+      "parentUuid": "49b0e225_8557b79c",
       "range": {
         "startLine": 3698,
         "startChar": 47,
@@ -220,6 +381,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b35a69f_9f44d53e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11280,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-04T18:33:13Z",
+      "side": 1,
+      "message": "Done (assuming by BranchInfo you meant BranchHint?)",
+      "parentUuid": "3909b72a_a8d19ca2",
+      "range": {
+        "startLine": 11279,
+        "startChar": 0,
+        "endLine": 11280,
+        "endChar": 66
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab15babd_3ba4b8f1",
@@ -233,6 +418,30 @@
       "writtenOn": "2024-06-04T08:38:50Z",
       "side": 1,
       "message": "I think all this logic should be in BranchBuilder::Build (which is a choke point to all branches)",
+      "range": {
+        "startLine": 11300,
+        "startChar": 1,
+        "endLine": 11335,
+        "endChar": 0
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8a69fd_f44c525b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11335,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-04T18:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab15babd_3ba4b8f1",
       "range": {
         "startLine": 11300,
         "startChar": 1,
@@ -266,6 +475,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2cabc2_08b75497",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-04T18:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0823be30_115e79e5",
+      "range": {
+        "startLine": 2367,
+        "startChar": 6,
+        "endLine": 2367,
+        "endChar": 56
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcadf155_8d794f5c",
@@ -289,6 +522,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52dcf681_405f3757",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-04T18:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcadf155_8d794f5c",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 0
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f031f41b_70a9b6aa",
@@ -302,6 +559,30 @@
       "writtenOn": "2024-06-04T08:38:50Z",
       "side": 1,
       "message": "Should this be part of the MaglevCodeGen pass instead?",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 216,
+        "endChar": 0
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96e78231_81831a71",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-04T18:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f031f41b_70a9b6aa",
       "range": {
         "startLine": 191,
         "startChar": 3,
@@ -353,6 +634,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0759bdfd_b46984d9",
+        "filename": "src/maglev/maglev-graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-04T18:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b591360_69a65061",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 47
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e84df20e_dade14ca",
@@ -366,6 +671,30 @@
       "writtenOn": "2024-06-04T08:38:50Z",
       "side": 1,
       "message": "Do you think uint16 would be enough for the counts?\nWe can use a single slot in this case.",
+      "range": {
+        "startLine": 280,
+        "startChar": 8,
+        "endLine": 280,
+        "endChar": 34
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74652fd0_bc2fee72",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-04T18:33:13Z",
+      "side": 1,
+      "message": "Then I\u0027d need to check for overflows and that would make the code more complicated. It might be rare that we overflow (at least we would typically tier up before that? But maybe not if we deopted and are again running in baseline?) so I\u0027d leave this as a future optimization (added a TODO here), wdyt?",
+      "parentUuid": "e84df20e_dade14ca",
       "range": {
         "startLine": 280,
         "startChar": 8,
@@ -399,6 +728,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e09bf7_c468cbb4",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-04T18:33:13Z",
+      "side": 1,
+      "message": "Added flags for these + also a separate flag for whether we also do the \"deopt if branch was taken / not taken\".",
+      "parentUuid": "48bcf6c9_d1bb7738",
+      "range": {
+        "startLine": 1401,
+        "startChar": 0,
+        "endLine": 1402,
+        "endChar": 56
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4ca3fdf_fbbf2dd7",
@@ -412,6 +765,30 @@
       "writtenOn": "2024-06-04T08:38:50Z",
       "side": 1,
       "message": "Do you think this can create a deopt loop by not collecting feedback in the interpreter?\n\nEx:\n1. Optimize to SP, branch always taken\n2. Optimize to Maglev assuming branch always taken\n3. Branch is not taken, deopt\n4. Run branch is not taken in Interpreter (no updates to the feedback)\n5. Loop",
+      "range": {
+        "startLine": 1410,
+        "startChar": 0,
+        "endLine": 1410,
+        "endChar": 29
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ae737d_75fe4802",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-04T18:33:13Z",
+      "side": 1,
+      "message": "Thanks for pointing that out, that can indeed happen.\n\n-\u003e I\u0027m convinced we should also update the feedback in interpreter \u0026 I restored the implementation from a previous version. :)",
+      "parentUuid": "a4ca3fdf_fbbf2dd7",
       "range": {
         "startLine": 1410,
         "startChar": 0,
