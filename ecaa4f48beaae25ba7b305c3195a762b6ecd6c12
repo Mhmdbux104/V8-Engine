@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5482879_97d9073d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-06-04T08:56:05Z",
+      "side": 1,
+      "message": "Fixed by https://chromium.googlesource.com/v8/v8/+/56ed1ceafd79b34b8a4c9f293015c921da3c2ed7, drop this CL.",
+      "revId": "ecaa4f48beaae25ba7b305c3195a762b6ecd6c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
