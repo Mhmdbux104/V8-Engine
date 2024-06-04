@@ -725,6 +725,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void cmovq(Condition cc, Register dst, Operand src);
   void cmovl(Condition cc, Register dst, Register src);
   void cmovl(Condition cc, Register dst, Operand src);
+  void crash(Condition cc);
 
   void cmpb(Register dst, Immediate src) {
     immediate_arithmetic_op_8(0x7, dst, src);

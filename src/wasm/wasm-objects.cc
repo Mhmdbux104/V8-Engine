@@ -1202,7 +1202,7 @@ Handle<WasmTrustedInstanceData> WasmTrustedInstanceData::New(
     trusted_data->set_globals_start(empty_backing_store_buffer);
     trusted_data->set_native_context(*isolate->native_context());
     trusted_data->set_jump_table_start(
-        module_object->native_module()->jump_table_start());
+        module_object->native_module()->global_jump_table_start());
     trusted_data->set_hook_on_function_call_address(
         isolate->debug()->hook_on_function_call_address());
     trusted_data->set_managed_object_maps(
@@ -1289,8 +1289,12 @@ Address WasmTrustedInstanceData::GetCallTarget(uint32_t func_index) {
   if (func_index < native_module->num_imported_functions()) {
     return dispatch_table_for_imports()->target(func_index);
   }
+  // return jump_table_start() +
+  //       JumpTableOffset(native_module->module(), func_index);
   return jump_table_start() +
-         JumpTableOffset(native_module->module(), func_index);
+         GlobalJumpTableOffset(native_module->module(), func_index);
+  // return
+  // GetProcessWideWasmCodePointerTable()->At(native_module->GetCodePointerTableHandle(func_index));
 }
 
 // static
@@ -1446,7 +1450,8 @@ Handle<WasmFuncRef> WasmTrustedInstanceData::GetOrCreateFuncRef(
     }
     // Wrapper code does not move, so we store the call target directly in the
     // internal function.
-    internal_function->set_call_target(wrapper_entry);
+    internal_function->set_call_target(
+        GetProcessWideWasmCodePointerTable()->Wrap(wrapper_entry));
   } else {
     internal_function->set_call_target(
         trusted_instance_data->GetCallTarget(function_index));
@@ -1834,7 +1839,8 @@ void WasmDispatchTable::Set(int index, Tagged<Object> ref, Address call_target,
   WriteProtectedPointerField(offset + kRefBias, TrustedObject::cast(ref));
   CONDITIONAL_WRITE_BARRIER(*this, offset + kRefBias, ref,
                             UPDATE_WRITE_BARRIER);
-  WriteField<Address>(offset + kTargetBias, call_target);
+  WriteField<Address>(offset + kTargetBias,
+                      GetProcessWideWasmCodePointerTable()->Wrap(call_target));
   WriteField<int>(offset + kSigBias, sig_id);
 }
 
@@ -1848,7 +1854,8 @@ void WasmDispatchTable::SetForImport(int index,
   WriteProtectedPointerField(offset + kRefBias, TrustedObject::cast(ref));
   CONDITIONAL_WRITE_BARRIER(*this, offset + kRefBias, ref,
                             UPDATE_WRITE_BARRIER);
-  WriteField<Address>(offset + kTargetBias, call_target);
+  WriteField<Address>(offset + kTargetBias,
+                      GetProcessWideWasmCodePointerTable()->Wrap(call_target));
   // Leave the signature untouched, it is unused for imports.
   DCHECK_EQ(-1, ReadField<int>(offset + kSigBias));
 }
@@ -1864,7 +1871,8 @@ void WasmDispatchTable::Clear(int index) {
 void WasmDispatchTable::SetTarget(int index, Address call_target) {
   SBXCHECK_LT(index, length());
   const int offset = OffsetOf(index) + kTargetBias;
-  WriteField<Address>(offset, call_target);
+  WriteField<Address>(offset,
+                      GetProcessWideWasmCodePointerTable()->Wrap(call_target));
 }
 
 // static
@@ -2389,7 +2397,8 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
   } else if (UseGenericWasmToJSWrapper(wasm::kDefaultImportCallKind, sig,
                                        suspend)) {
     internal_function->set_call_target(
-        Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate));
+        GetProcessWideWasmCodePointerTable()->Wrap(
+            Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate)));
   } else {
     int suspender_count = suspend == wasm::kSuspendWithSuspender ? 1 : 0;
     int expected_arity = parameter_count - suspender_count;

@@ -4,6 +4,8 @@
 
 #include "src/sandbox/code-pointer-table.h"
 
+#include <sys/mman.h>
+
 #include "src/execution/isolate.h"
 #include "src/logging/counters.h"
 #include "src/sandbox/code-pointer-table-inl.h"
@@ -21,6 +23,74 @@ uint32_t CodePointerTable::Sweep(Space* space, Counters* counters) {
 
 DEFINE_LAZY_LEAKY_OBJECT_GETTER(CodePointerTable,
                                 GetProcessWideCodePointerTable)
+
+DEFINE_LAZY_LEAKY_OBJECT_GETTER(WasmCodePointerTable,
+                                GetProcessWideWasmCodePointerTable)
+
+void WasmCodePointerTable::Initialize() {
+  base_ = mmap(nullptr, kWasmCodePointerTableReservationSize,
+               PROT_READ | PROT_WRITE | PROT_EXEC,
+               MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
+  CHECK_NE(base_, MAP_FAILED);
+}
+
+namespace {
+struct WasmCodePointerTableCode {
+  uint64_t jmp;
+  std::atomic<Address> address;
+};
+}  // namespace
+
+// WasmCodePointerTable::Handle WasmCodePointerTable::CreateEntry(Address
+// address) {
+//   Handle handle = next_handle_.fetch_add(1);
+//   WasmCodePointerTableCode* jit =
+//       &static_cast<WasmCodePointerTableCode*>(base_)[handle];
+//   jit->jmp = 0xff2502000000llu;
+//   jit->address.store(address);
+//   return handle;
+// }
+
+WasmCodePointerTable::Handle WasmCodePointerTable::Reserve(uint32_t count) {
+  Handle start = next_handle_.fetch_add(count);
+  Handle end = start + count;
+  CHECK_LE(start, end);
+  CHECK_LT(end, kEntryCount);
+
+  for (Handle handle = start; handle < end; handle++) {
+    WasmCodePointerTableCode* jit =
+        &(static_cast<WasmCodePointerTableCode*>(base_)[handle]);
+    jit->jmp = 0x0000000225ffllu;
+    jit->address.store(0, std::memory_order_relaxed);
+  }
+  return start;
+}
+
+void WasmCodePointerTable::UpdateEntry(Handle handle, Address address) {
+  WasmCodePointerTableCode* jit =
+      &(static_cast<WasmCodePointerTableCode*>(base_)[handle]);
+  jit->address.store(address);
+}
+
+Address WasmCodePointerTable::At(Handle handle) {
+  return reinterpret_cast<Address>(
+      &(static_cast<WasmCodePointerTableCode*>(base_)[handle]));
+}
+
+Address WasmCodePointerTable::Wrap(Address address) {
+  if (Contains(address)) {
+    return address;
+  }
+  Handle handle = Reserve(1);
+  UpdateEntry(handle, address);
+  return At(handle);
+}
+
+bool WasmCodePointerTable::Contains(Address address) {
+  Address base = reinterpret_cast<Address>(base_);
+  return address >= base &&
+         address < base + kWasmCodePointerTableReservationSize;
+}
 
 }  // namespace internal
 }  // namespace v8

@@ -195,6 +195,8 @@ void V8::Initialize() {
   GetProcessWideCodePointerTable()->Initialize();
 #endif
 
+  GetProcessWideWasmCodePointerTable()->Initialize();
+
 #if defined(V8_USE_PERFETTO)
   if (perfetto::Tracing::IsInitialized()) {
     TrackEvent::Register();

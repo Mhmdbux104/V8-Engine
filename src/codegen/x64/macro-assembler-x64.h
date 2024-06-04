@@ -341,6 +341,8 @@ class V8_EXPORT_PRIVATE MacroAssembler
   void JumpIfNotSmi(Operand src, Label* on_not_smi,
                     Label::Distance near_jump = Label::kFar);
 
+  void CFICheckWasmBranch(Register dst);
+
   // Operations on tagged smi values.
 
   // Smis represent a subset of integers. The subset is always equivalent to
