@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37fc8da_5fab5b7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-04T14:39:08Z",
+      "side": 1,
+      "message": "Sorry for noticing the comment this late. The CL is relatively old so I glossed over it. My apologies for causing churn on your side. I\u0027ll try to be more mindful about it in the future. Thanks for working around it.",
+      "revId": "e48c47268c53499814c88c35064d564dbb92e6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65b3eecb_f7eb5d8f",
