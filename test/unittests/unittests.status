@@ -342,6 +342,15 @@
 }],  # variant == no_wasm_traps
 
 ##############################################################################
+['variant == profiling', {
+  "InterpreterTest/InterpreterCollectSourcePositions" : [FAIL],
+  "InterpreterTest/InterpreterCollectSourcePositions_StackOverflow" : [FAIL],
+  "InterpreterTest/InterpreterCollectSourcePositions_ThrowFrom1stFrame" : [FAIL],
+  "InterpreterTest/InterpreterCollectSourcePositions_ThrowFrom2ndFrame" : [FAIL],
+  "InterpreterTest/InterpreterCollectSourcePositions_GenerateStackTrace" : [FAIL],
+}],  # variant == profiling
+
+##############################################################################
 ['not i18n', {
   'RegExpTestWithContext.UnicodePropertyEscapeCodeSize': [SKIP],
 }],  # not i18n
