@@ -59,6 +59,7 @@ ALL_VARIANT_FLAGS = {
     "nooptimization": [[
         "--disable-optimizing-compilers", "--no-wasm-lazy-compilation"
     ]],
+    "profiling": [["--prof"]],
     "rehash_snapshot": [["--rehash-snapshot"]],
     "slow_path": [["--force-slow-path"]],
     "stress": [[
