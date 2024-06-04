@@ -125,6 +125,16 @@ class VariableReducer : public RequiredOptimizationReducer<AfterNext> {
     table_.StartNewSnapshot(base::VectorOf(predecessors_), merge_variables);
     current_block_ = new_block;
     if (new_block->IsLoop()) {
+      // When starting a loop, we need to create a PendingLoopPhi for each
+      // currently active variable (except those that are marked as
+      // loop-invariant).
+      // We create a special snapshot for this purpose, which will only contain
+      // PendingLoopPhis, and which we store in {block_to_snapshot_mapping_} in
+      // the forward predecessor of the loop (overwriding its previous snapshot,
+      // which is fine since loop header predecessors always end with Goto and
+      // thus have a single successor).
+      // We then use this Snapshot in `REDUCE(Goto)` to easily replace the
+      // PendingLoopPhis by regular Phis.
       for (Variable var : table_.active_loop_variables) {
         MaybeRegisterRepresentation rep = var.data().rep;
         DCHECK_NE(rep, MaybeRegisterRepresentation::None());
@@ -155,37 +165,42 @@ class VariableReducer : public RequiredOptimizationReducer<AfterNext> {
     if (!destination->IsBound()) {
       return result;
     }
+
+    // For loops, we have to "fix" the PendingLoopPhis (= replace them with
+    // regular loop phis).
     DCHECK(destination->IsLoop());
     DCHECK(destination->PredecessorCount() == 2);
+
+    // In `Bind`, we've created a Snapshot with a PendingLoopPhi for each active
+    // Variable, which we stored in {block_to_snapshot_mapping_} in the forward
+    // predecessor of the header.
     Snapshot loop_header_snapshot =
         *block_to_snapshot_mapping_
             [destination->LastPredecessor()->NeighboringPredecessor()->index()];
-    Snapshot backedge_snapshot = table_.Seal();
-    block_to_snapshot_mapping_[current_block_->index()] = backedge_snapshot;
-    auto fix_loop_phis =
-        [&](Variable var, base::Vector<const OpIndex> predecessors) -> OpIndex {
-      if (var.data().loop_invariant) {
-        return predecessors[0];
-      }
-      const OpIndex backedge_value = predecessors[1];
-      if (!backedge_value.valid()) {
-        return OpIndex::Invalid();
-      }
+
+    // To fix those PendingLoopPhis, we just need to iterate the Snapshot, and
+    // the backedge value is the current value in the table (since we're
+    // currently on the backedge).
+    table_.IterSnapshot(loop_header_snapshot, [&](OpIndex loop_header_op_idx,
+                                                  OpIndex backedge_value) {
+      // Since we don't create empty Snapshots, if no Variables were active at
+      // the begining of the loop, then the Snapshots that should contain the
+      // PendingLoopPhi would have been empty, and thus its predecessor was
+      // returned instead. As such, {loop_header_op_idx} could be Invalid (if
+      // the change recorded in the Snapshot was from Valid to Invalid), or it
+      // could be something else than a PendingLoopPhi.
+      if (!loop_header_op_idx.valid()) return;
+      const Operation& loop_header_op = __ Get(loop_header_op_idx);
+      if (!loop_header_op.Is<PendingLoopPhiOp>()) return;
+
+      CHECK(backedge_value.valid());
       const PendingLoopPhiOp& pending_phi =
-          __ Get(predecessors[0]).template Cast<PendingLoopPhiOp>();
+          loop_header_op.Cast<PendingLoopPhiOp>();
       __ output_graph().template Replace<PhiOp>(
-          predecessors[0],
+          loop_header_op_idx,
           base::VectorOf({pending_phi.first(), backedge_value}),
           pending_phi.rep);
-      return predecessors[0];
-    };
-
-    table_.StartNewSnapshot(
-        base::VectorOf({loop_header_snapshot, backedge_snapshot}),
-        fix_loop_phis);
-    // We throw away this snapshot.
-    table_.Seal();
-    current_block_ = nullptr;
+    });
 
     return result;
   }
