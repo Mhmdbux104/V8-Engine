@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e110d8_d9366334",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-04T11:26:15Z",
+      "side": 1,
+      "message": "This doesn\u0027t work since ToObject will actually throw when the object is `undefined` or `null`. E.g.,\n\n```\nfunction f(o) {\n  try {\n    with (o) {}\n  } catch (e) { print(\"catch\"); }\n}\n\n%PrepareFunctionForOptimization(f);\nf({});\nf({});\nf({});\n%OptimizeMaglevOnNextCall(f);\nf(undefined);\n```\n\nfails with CHECK",
+      "revId": "08cc88a755f56c5711c8475b107e614a16b5fd09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
