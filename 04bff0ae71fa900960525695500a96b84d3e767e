@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19bd5289_bb4ca472",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-06-04T11:27:07Z",
+      "side": 1,
+      "message": "PTAL - should now also pass msvc after the fix for that landed. This is like the original, but includes 2 fixes indicated on https://crbug.com/343086053",
+      "revId": "04bff0ae71fa900960525695500a96b84d3e767e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
