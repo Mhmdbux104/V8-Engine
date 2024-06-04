@@ -1,0 +1,425 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9863b813_22dda3af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "Nice CL!",
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3dceeab_4bdd1633",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "No need for this comment, just use: kHeapObjectTag",
+      "range": {
+        "startLine": 602,
+        "startChar": 4,
+        "endLine": 602,
+        "endChar": 42
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "566eaf6b_bb7651df",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "int",
+      "range": {
+        "startLine": 603,
+        "startChar": 4,
+        "endLine": 603,
+        "endChar": 8
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "717b125f_c614c457",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "What about JumpIfNotRoot ?\nSome bytecode handlers only uses this version, see: VisitThrowReferenceErrorIfHole, VisitJumpIfNotNull, VisitJumpIfNotUndefined ....\n\nRe-reading the comment, it seems you\u0027re doing this to selected bytecodes... Fair.",
+      "range": {
+        "startLine": 620,
+        "startChar": 23,
+        "endLine": 620,
+        "endChar": 36
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "905c09b1_f97267d2",
+        "filename": "src/common/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "Nit: kAlwaysTrue? and kAlwaysFalse? It seems more descriptive to me.",
+      "range": {
+        "startLine": 1668,
+        "startChar": 0,
+        "endLine": 1669,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "42b5ebd4_dfd69c74",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/common/globals.h",
+              "range": {
+                "startLine": 1668,
+                "startChar": 0,
+                "endLine": 1672,
+                "endChar": 0
+              },
+              "replacement": " kAlwaysTrue,\n kAlwaysFalse,\n kLikelyTrue,\n kLikelyFalse\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33f724cc_5b13e294",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1612,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "I guess this is doing double duty: enabling the branch feedback in maglev and isolating the defer mechanism in the generic GraphProcessor for this pass!\nShouldn\u0027t the code be here instead?",
+      "range": {
+        "startLine": 1612,
+        "startChar": 0,
+        "endLine": 1612,
+        "endChar": 59
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5639d6f_2c9d2569",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3676,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "I don\u0027t think this will scale well with other optimizations.\n\nWhat about having the check in BranchBuilder::Build?\n\nWe can swap the Branch bytecode with its corresponding Check.\nIe, BranchIfInt32Compare -\u003e CheckInt32Condition",
+      "range": {
+        "startLine": 3676,
+        "startChar": 25,
+        "endLine": 3676,
+        "endChar": 44
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b0e225_8557b79c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3698,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "GetBooleanConstant(check_true)",
+      "range": {
+        "startLine": 3698,
+        "startChar": 47,
+        "endLine": 3698,
+        "endChar": 69
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3909b72a_a8d19ca2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11280,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "We usually read the feedback close to the visitor (ie, VisitJumpIfTrue).\nI think it would be better to pass the BranchInfo along instead of the BranchSlot.",
+      "range": {
+        "startLine": 11279,
+        "startChar": 0,
+        "endLine": 11280,
+        "endChar": 66
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab15babd_3ba4b8f1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11335,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "I think all this logic should be in BranchBuilder::Build (which is a choke point to all branches)",
+      "range": {
+        "startLine": 11300,
+        "startChar": 1,
+        "endLine": 11335,
+        "endChar": 0
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0823be30_115e79e5",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "Suggestion: why don\u0027t we pass the branch_hint to the BranchBuilder instead?",
+      "range": {
+        "startLine": 2367,
+        "startChar": 6,
+        "endLine": 2367,
+        "endChar": 56
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcadf155_8d794f5c",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "The GraphProcessor is a generic mechanism run by all passes. This code is run by all passes. Is that what we want?\n\nShould we have a single pass re-wiring the blocks instead?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 0
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f031f41b_70a9b6aa",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "Should this be part of the MaglevCodeGen pass instead?",
+      "range": {
+        "startLine": 191,
+        "startChar": 3,
+        "endLine": 216,
+        "endChar": 0
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b591360_69a65061",
+        "filename": "src/maglev/maglev-graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "why do we need this?\n\nI saw it later, I think we should not do the pass in the generic class, but in the MaglevCodegenPass, a zone should be already be available there.",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8645649c_5dd13236",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-graph.h",
+              "range": {
+                "startLine": 189,
+                "startChar": 0,
+                "endLine": 191,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84df20e_dade14ca",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "Do you think uint16 would be enough for the counts?\nWe can use a single slot in this case.",
+      "range": {
+        "startLine": 280,
+        "startChar": 8,
+        "endLine": 280,
+        "endChar": 34
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48bcf6c9_d1bb7738",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "Should these be flags?",
+      "range": {
+        "startLine": 1401,
+        "startChar": 0,
+        "endLine": 1402,
+        "endChar": 56
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4ca3fdf_fbbf2dd7",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-04T08:38:50Z",
+      "side": 1,
+      "message": "Do you think this can create a deopt loop by not collecting feedback in the interpreter?\n\nEx:\n1. Optimize to SP, branch always taken\n2. Optimize to Maglev assuming branch always taken\n3. Branch is not taken, deopt\n4. Run branch is not taken in Interpreter (no updates to the feedback)\n5. Loop",
+      "range": {
+        "startLine": 1410,
+        "startChar": 0,
+        "endLine": 1410,
+        "endChar": 29
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
