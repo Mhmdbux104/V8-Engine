@@ -525,6 +525,7 @@ using DebugObjectCache = std::vector<Handle<HeapObject>>;
   V(MicrotaskQueue*, default_microtask_queue, nullptr)                        \
   V(CodeTracer*, code_tracer, nullptr)                                        \
   V(PromiseRejectCallback, promise_reject_callback, nullptr)                  \
+  V(ExceptionPropagationCallback, exception_propagation_callback, nullptr)    \
   V(const v8::StartupData*, snapshot_blob, nullptr)                           \
   V(int, code_and_metadata_size, 0)                                           \
   V(int, bytecode_and_metadata_size, 0)                                       \
@@ -2213,6 +2214,13 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   async_waiter_queue_nodes();
 
   detail::SyncWaiterQueueNode* blocking_sync_waiter_queue_node();
+
+  void ReportExceptionFunctionCallback(Handle<FunctionTemplateInfo> function,
+                                       bool for_constructor);
+  void ReportExceptionPropertyCallback(Handle<JSReceiver> holder,
+                                       Handle<Name> name,
+                                       ExceptionContext exception_context);
+  void SetExceptionPropagationCallback(ExceptionPropagationCallback callback);
 
 #ifdef V8_ENABLE_WASM_SIMD256_REVEC
   void set_wasm_revec_verifier_for_test(

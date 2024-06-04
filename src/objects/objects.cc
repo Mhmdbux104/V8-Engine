@@ -1452,6 +1452,11 @@ MaybeHandle<Object> Object::GetPropertyWithAccessor(LookupIterator* it) {
     PropertyCallbackArguments args(isolate, info->data(), *receiver, *holder,
                                    Just(kDontThrow));
     Handle<Object> result = args.CallAccessorGetter(info, name);
+    if (v8_flags.experimental_report_exceptions_from_callbacks &&
+        isolate->has_exception()) {
+      isolate->ReportExceptionPropertyCallback(holder, name,
+                                               ExceptionContext::kAttributeGet);
+    }
     RETURN_EXCEPTION_IF_EXCEPTION(isolate);
     if (result.is_null()) return isolate->factory()->undefined_value();
     Handle<Object> reboxed_result = handle(*result, isolate);
@@ -1533,6 +1538,11 @@ Maybe<bool> Object::SetPropertyWithAccessor(
     // cannot have been set, so the result of Call will be null.  In the case of
     // AccessorNameBooleanSetterCallback, the result will either be null
     // (signalling an exception) or a boolean Oddball.
+    if (v8_flags.experimental_report_exceptions_from_callbacks &&
+        isolate->has_exception()) {
+      isolate->ReportExceptionPropertyCallback(holder, name,
+                                               ExceptionContext::kAttributeSet);
+    }
     RETURN_VALUE_IF_EXCEPTION(isolate, Nothing<bool>());
     if (result.is_null()) return Just(true);
     DCHECK(Object::BooleanValue(*result, isolate) ||

@@ -3088,11 +3088,11 @@ void MacroAssembler::TryLoadOptimizedOsrCode(Register scratch_and_result,
 // *stack_space_operand * kSystemPointerSize or stack_space * kSystemPointerSize
 // (GCed, includes the call JS arguments space and the additional space
 // allocated for the fast call).
-void CallApiFunctionAndReturn(MacroAssembler* masm, bool with_profiling,
-                              Register function_address,
-                              ExternalReference thunk_ref, Register thunk_arg,
-                              int stack_space, MemOperand* stack_space_operand,
-                              MemOperand return_value_operand) {
+void CallApiFunctionAndReturn(
+    MacroAssembler* masm, bool with_profiling, Register function_address,
+    ExternalReference thunk_ref, Register thunk_arg, int stack_space,
+    MemOperand* stack_space_operand, MemOperand return_value_operand,
+    Runtime::FunctionId propagate_exception_function) {
   ASM_CODE_COMMENT(masm);
 
   using ER = ExternalReference;
@@ -3243,9 +3243,18 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, bool with_profiling,
     __ b(&done_api_call);
   }
 
-  __ RecordComment("An exception was thrown. Propagate it.");
-  __ bind(&propagate_exception);
-  __ TailCallRuntime(Runtime::kPropagateException);
+  {
+    __ RecordComment("An exception was thrown. Propagate it.");
+    __ bind(&propagate_exception);
+    DCHECK(propagate_exception_function ==
+               Runtime::kPropagateExceptionFromApiCallbackGeneric ||
+           propagate_exception_function ==
+               Runtime::kPropagateExceptionFromApiCallbackOptimized ||
+           propagate_exception_function ==
+               Runtime::kPropagateExceptionFromApiGetter);
+    __ TailCallRuntime(propagate_exception_function);
+  }
+
   {
     ASM_CODE_COMMENT_STRING(
         masm, "HandleScope limit has changed. Delete allocated extensions.");
