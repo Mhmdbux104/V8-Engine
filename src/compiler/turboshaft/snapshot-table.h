@@ -106,6 +106,16 @@ class SnapshotTable {
    public:
     bool operator==(Snapshot other) const { return data_ == other.data_; }
 
+    // Snapshots are usually not empty, because we avoid creating empty
+    // snapshots and instead return their parent on Seal. Still, when the 1st
+    // Snapshot is sealed, this can create an empty Snapshot.
+    bool IsEmpty() const {
+      bool is_empty = data_->log_begin == data_->log_end;
+      // Only the 1st Snapshot can be empty
+      DCHECK_IMPLIES(is_empty, data_->log_begin == 0);
+      return is_empty;
+    }
+
    private:
     friend SnapshotTable;
     friend MaybeSnapshot;
@@ -266,6 +276,9 @@ class SnapshotTable {
 
   // Returns true if {current_snapshot_} is sealed.
   bool IsSealed() { return current_snapshot_->IsSealed(); }
+
+  template <typename Function>
+  void IterSnapshot(Snapshot snapshot, Function&& fun);
 
  private:
   Zone* zone_;
@@ -507,6 +520,20 @@ void SnapshotTable<Value, KeyData>::MergePredecessors(
     if (Set(key, std::move(value))) {
       change_callback(key, old_value, entry->value);
     }
+  }
+}
+
+template <class Value, class KeyData>
+template <typename Function>
+void SnapshotTable<Value, KeyData>::IterSnapshot(Snapshot snapshot,
+                                                 Function&& fun) {
+  if (snapshot.IsEmpty()) {
+    DCHECK_EQ(snapshot.data_, root_snapshot_);
+    return;
+  }
+  base::Vector<LogEntry> log_entries = LogEntries(snapshot.data_);
+  for (const LogEntry& entry : base::Reversed(log_entries)) {
+    fun(entry.new_value, entry.table_entry.value);
   }
 }
 
