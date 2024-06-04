@@ -878,6 +878,10 @@ class V8_EXPORT_PRIVATE MacroAssembler
   // ---------------------------------------------------------------------------
   // JavaScript invokes
 
+  void AdaptArguments(Register num_additional_arguments);
+  void AdaptArgumentsIfNecessary(Register expected_parameter_count,
+                                 bool update_actual_argument_count = false);
+
   // Invoke the JavaScript function code by either calling or jumping.
   void InvokeFunctionCode(Register function, Register new_target,
                           Register expected_parameter_count,
