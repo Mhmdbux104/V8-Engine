@@ -43,7 +43,7 @@ RUNTIME_FUNCTION(Runtime_FunctionGetSourceCode) {
   DCHECK_EQ(1, args.length());
   Handle<JSReceiver> function = args.at<JSReceiver>(0);
   if (IsJSFunction(*function)) {
-    Handle<SharedFunctionInfo> shared(
+    DirectHandle<SharedFunctionInfo> shared(
         Handle<JSFunction>::cast(function)->shared(), isolate);
     return *SharedFunctionInfo::GetSourceCode(isolate, shared);
   }

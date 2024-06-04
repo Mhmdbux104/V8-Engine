@@ -292,7 +292,7 @@ TEST(Unwind_CodeObjectPCInMiddle_Success_CodePagesAPI) {
   CompileRun(foo_source);
   v8::Local<v8::Function> local_foo = v8::Local<v8::Function>::Cast(
       env.local()->Global()->Get(env.local(), v8_str("foo")).ToLocalChecked());
-  Handle<JSFunction> foo =
+  DirectHandle<JSFunction> foo =
       Handle<JSFunction>::cast(v8::Utils::OpenHandle(*local_foo));
 
   // Put the current PC inside of the created code object.
@@ -672,7 +672,7 @@ TEST(PCIsInV8_LargeCodeObject_CodePagesAPI) {
   desc.unwinding_info = nullptr;
   desc.unwinding_info_size = 0;
   desc.origin = nullptr;
-  Handle<Code> foo_code =
+  DirectHandle<Code> foo_code =
       Factory::CodeBuilder(i_isolate, desc, CodeKind::FOR_TESTING).Build();
 
   CHECK(i_isolate->heap()->InSpace(foo_code->instruction_stream(),
