@@ -19,7 +19,7 @@ std::unique_ptr<debug::ScopeIterator> debug::ScopeIterator::CreateForFunction(
   // JSFunctions.
   if (!IsJSFunction(*receiver)) return nullptr;
 
-  internal::Handle<internal::JSFunction> function =
+  internal::DirectHandle<internal::JSFunction> function =
       internal::Handle<internal::JSFunction>::cast(receiver);
 
   CHECK(function->has_context());
@@ -49,7 +49,7 @@ DebugScopeIterator::DebugScopeIterator(Isolate* isolate,
 }
 
 DebugScopeIterator::DebugScopeIterator(Isolate* isolate,
-                                       Handle<JSFunction> function)
+                                       DirectHandle<JSFunction> function)
     : iterator_(isolate, function) {
   if (!Done() && ShouldIgnore()) Advance();
 }

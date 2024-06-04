@@ -40,7 +40,8 @@ BUILTIN(DataViewConstructor) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kDataViewNotArrayBuffer));
   }
-  Handle<JSArrayBuffer> array_buffer = Handle<JSArrayBuffer>::cast(buffer);
+  DirectHandle<JSArrayBuffer> array_buffer =
+      Handle<JSArrayBuffer>::cast(buffer);
 
   // 3. Let offset be ? ToIndex(byteOffset).
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
@@ -121,7 +122,7 @@ BUILTIN(DataViewConstructor) {
         JSObject::New(target, new_target, Handle<AllocationSite>::null(),
                       NewJSObjectType::kAPIWrapper));
   }
-  Handle<JSDataViewOrRabGsabDataView> data_view =
+  DirectHandle<JSDataViewOrRabGsabDataView> data_view =
       Handle<JSDataViewOrRabGsabDataView>::cast(result);
   {
     // Must fully initialize the JSDataViewOrRabGsabDataView here so that it

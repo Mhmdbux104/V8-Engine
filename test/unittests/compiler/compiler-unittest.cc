@@ -289,14 +289,15 @@ TEST_F(CompilerTest, FeedbackVectorPreservedAcrossRecompiles) {
       "%PrepareFunctionForOptimization(f);"
       "function f(a) { a(); } f(fun1);");
 
-  Handle<JSFunction> f = Handle<JSFunction>::cast(v8::Utils::OpenHandle(
+  DirectHandle<JSFunction> f = Handle<JSFunction>::cast(v8::Utils::OpenHandle(
       *v8::Local<v8::Function>::Cast(context()
                                          ->Global()
                                          ->Get(context(), NewString("f"))
                                          .ToLocalChecked())));
 
   // Verify that we gathered feedback.
-  Handle<FeedbackVector> feedback_vector(f->feedback_vector(), f->GetIsolate());
+  DirectHandle<FeedbackVector> feedback_vector(f->feedback_vector(),
+                                               f->GetIsolate());
   EXPECT_TRUE(!feedback_vector->is_empty());
   FeedbackSlot slot_for_a(0);
   Tagged<MaybeObject> object = feedback_vector->Get(slot_for_a);
@@ -339,7 +340,7 @@ TEST_F(CompilerTest, FeedbackVectorUnaffectedByScopeChanges) {
       "}"
       "morphing_call = builder();");
 
-  Handle<JSFunction> f = Handle<JSFunction>::cast(
+  DirectHandle<JSFunction> f = Handle<JSFunction>::cast(
       v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
           context()
               ->Global()
@@ -380,13 +381,13 @@ TEST_F(CompilerTest, OptimizedCodeSharing1) {
         "%DebugPrint(closure0());"
         "closure1();"
         "var closure2 = MakeClosure(); closure2();");
-    Handle<JSFunction> fun1 = Handle<JSFunction>::cast(
+    DirectHandle<JSFunction> fun1 = Handle<JSFunction>::cast(
         v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
             context()
                 ->Global()
                 ->Get(context(), NewString("closure1"))
                 .ToLocalChecked())));
-    Handle<JSFunction> fun2 = Handle<JSFunction>::cast(
+    DirectHandle<JSFunction> fun2 = Handle<JSFunction>::cast(
         v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
             context()
                 ->Global()
@@ -739,7 +740,8 @@ TEST_F(CompilerTest, InvocationCount) {
       "function foo() { return bar(); };"
       "%EnsureFeedbackVectorForFunction(foo);"
       "foo();");
-  Handle<JSFunction> foo = Handle<JSFunction>::cast(GetGlobalProperty("foo"));
+  DirectHandle<JSFunction> foo =
+      Handle<JSFunction>::cast(GetGlobalProperty("foo"));
   EXPECT_EQ(1, foo->feedback_vector()->invocation_count());
   RunJS("foo()");
   EXPECT_EQ(2, foo->feedback_vector()->invocation_count());
@@ -920,7 +922,7 @@ TEST_F(CompilerTest, ProfilerEnabledDuringBackgroundCompile) {
                                   v8::ScriptOrigin(NewString("foo")))
           .ToLocalChecked();
 
-  i::Handle<i::Object> obj = Utils::OpenHandle(*script);
+  i::DirectHandle<i::Object> obj = Utils::OpenHandle(*script);
   EXPECT_TRUE(i::JSFunction::cast(*obj)->shared()->AreSourcePositionsAvailable(
       i_isolate()));
 
