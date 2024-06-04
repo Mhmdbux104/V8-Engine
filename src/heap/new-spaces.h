@@ -271,6 +271,8 @@ class NewSpace : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
 
   virtual bool EnsureCurrentCapacity() = 0;
 
+  virtual void NotifyIncrementalMarkingStart() = 0;
+
  protected:
   static const int kAllocationBufferParkingThreshold = 4 * KB;
 
@@ -446,6 +448,8 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
   bool IsPromotionCandidate(const MutablePageMetadata* page) const final;
 
   AllocatorPolicy* CreateAllocatorPolicy(MainAllocator* allocator) final;
+
+  void NotifyIncrementalMarkingStart() final;
 
   int GetSpaceRemainingOnCurrentPageForTesting();
   void FillCurrentPageForTesting();
@@ -717,6 +721,8 @@ class V8_EXPORT_PRIVATE PagedNewSpace final : public NewSpace {
   void ReleasePage(PageMetadata* page) { paged_space_.ReleasePage(page); }
 
   AllocatorPolicy* CreateAllocatorPolicy(MainAllocator* allocator) final;
+
+  void NotifyIncrementalMarkingStart() final;
 
  private:
   void RemovePage(PageMetadata* page) final { paged_space_.RemovePage(page); }
