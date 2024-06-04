@@ -190,6 +190,8 @@ class NewLargeObjectSpace : public LargeObjectSpace {
 
   void SetCapacity(size_t capacity);
 
+  void NotifyIncrementalMarkingStart();
+
  private:
   size_t capacity_;
 };
