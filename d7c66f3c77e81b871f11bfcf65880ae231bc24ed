@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c1134c_d32064af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-06-04T15:07:19Z",
+      "side": 1,
+      "message": "Still lot\u0027s of things to fix, but here is a first draft.",
+      "revId": "d7c66f3c77e81b871f11bfcf65880ae231bc24ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
