@@ -70,6 +70,11 @@ class MarkCompactCollector final {
     kTrackNewlyDiscoveredObjects
   };
 
+  enum class MarkingWorklistInConstrucitonObjectsMode {
+    kObjectsAreGuranteedToBeConstructed,
+    kObjectsMayBeInConstruction,
+  };
+
   enum class CallOrigin {
     kIncrementalMarkingStep,
     kAtomicGC,
@@ -82,7 +87,8 @@ class MarkCompactCollector final {
 
   std::pair<size_t, size_t> ProcessMarkingWorklist(
       v8::base::TimeDelta max_duration, size_t max_bytes_to_process,
-      MarkingWorklistProcessingMode mode);
+      MarkingWorklistProcessingMode mode,
+      MarkingWorklistInConstrucitonObjectsMode in_construction);
 
   void TearDown();
 

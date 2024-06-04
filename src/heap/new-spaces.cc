@@ -849,6 +849,15 @@ AllocatorPolicy* SemiSpaceNewSpace::CreateAllocatorPolicy(
   return new SemiSpaceNewSpaceAllocatorPolicy(this, allocator);
 }
 
+void SemiSpaceNewSpace::NotifyIncrementalMarkingStart() {
+  const Address top = allocation_top();
+  if (top) {
+    PageMetadata::FromAllocationAreaAddress(allocation_top())
+        ->Chunk()
+        ->SetFlagNonExecutable(MemoryChunk::UNKNOWN_OBJECT_CONSTRUCTION_STATE);
+  }
+}
+
 // -----------------------------------------------------------------------------
 // PagedSpaceForNewSpace implementation
 
@@ -1001,6 +1010,13 @@ PagedNewSpace::~PagedNewSpace() {
 AllocatorPolicy* PagedNewSpace::CreateAllocatorPolicy(
     MainAllocator* allocator) {
   return new PagedNewSpaceAllocatorPolicy(this, allocator);
+}
+
+void PagedNewSpace::NotifyIncrementalMarkingStart() {
+  heap()->main_thread_local_heap()->FreeLinearAllocationAreas();
+  for (PageMetadata* page : *heap_->new_space()) {
+    paged_space()->DropFreeListCategories(page);
+  }
 }
 
 }  // namespace internal
