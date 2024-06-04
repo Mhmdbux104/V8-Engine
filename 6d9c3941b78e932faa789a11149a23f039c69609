@@ -244,6 +244,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "313366bb_9a51f5db",
+        "filename": "src/profiler/allocation-tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-04T17:32:19Z",
+      "side": 1,
+      "message": "This is okay.\n\nWell, for internal types, you\u0027d be introducing something we have another person refactoring (Handle\u003c\u003e not used on stack), so that\u0027s just not preferrable at this point.",
+      "parentUuid": "a2c4f61f_ff6b69e0",
+      "range": {
+        "startLine": 155,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "6d9c3941b78e932faa789a11149a23f039c69609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0ce88d3_e7968b85",
