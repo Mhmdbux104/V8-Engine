@@ -21,8 +21,12 @@ namespace internal {
 #include "torque-generated/src/objects/js-disposable-stack-tq-inl.inc"
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSDisposableStack)
+TQ_OBJECT_CONSTRUCTORS_IMPL(JSSyncDisposableStack)
+TQ_OBJECT_CONSTRUCTORS_IMPL(JSAsyncDisposableStack)
 
 CAST_ACCESSOR(JSDisposableStack)
+CAST_ACCESSOR(JSSyncDisposableStack)
+CAST_ACCESSOR(JSAsyncDisposableStack)
 
 BIT_FIELD_ACCESSORS(JSDisposableStack, status, state,
                     JSDisposableStack::StateBit)
@@ -32,14 +36,16 @@ BIT_FIELD_ACCESSORS(JSDisposableStack, status, length,
 inline void JSDisposableStack::Add(Isolate* isolate,
                                    Handle<JSDisposableStack> disposable_stack,
                                    Handle<Object> value, Handle<Object> method,
-                                   DisposeMethodCallType type) {
+                                   DisposeMethodCallType type,
+                                   DisposableStackHint hint) {
   DCHECK(!IsUndefined(disposable_stack->stack()));
   int length = disposable_stack->length();
-  Handle<Smi> call_type(Smi::FromEnum(type), isolate);
+  int stack_type = (static_cast<int>(type) << 1) | static_cast<int>(hint);
+  Handle<Smi> stack_type_handle(Smi::FromInt(stack_type), isolate);
   Handle<FixedArray> array(disposable_stack->stack(), isolate);
   array = FixedArray::SetAndGrow(isolate, array, length++, value);
   array = FixedArray::SetAndGrow(isolate, array, length++, method);
-  array = FixedArray::SetAndGrow(isolate, array, length++, call_type);
+  array = FixedArray::SetAndGrow(isolate, array, length++, stack_type_handle);
 
   disposable_stack->set_length(length);
   disposable_stack->set_stack(*array);

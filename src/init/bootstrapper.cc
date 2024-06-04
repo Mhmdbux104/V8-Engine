@@ -5824,25 +5824,43 @@ void Genesis::InitializeGlobal_js_explicit_resource_management() {
   native_context()->set_js_disposable_stack_map(*js_disposable_stack_map);
   LOG(isolate(), MapDetails(*js_disposable_stack_map));
 
+  Handle<JSObject> sync_disposable_stack_prototype =
+      factory->NewJSObject(isolate()->object_function(), AllocationType::kOld);
+
+  native_context()->set_initial_sync_disposable_stack_prototype(
+      *sync_disposable_stack_prototype);
+
+  Handle<Map> js_sync_disposable_stack_map =
+      factory->NewContextfulMapForCurrentContext(
+          JS_SYNC_DISPOSABLE_STACK_TYPE, JSSyncDisposableStack::kHeaderSize);
+  Map::SetPrototype(isolate(), js_sync_disposable_stack_map,
+                    sync_disposable_stack_prototype);
+  js_sync_disposable_stack_map->SetConstructor(
+      native_context()->object_function());
+  native_context()->set_js_sync_disposable_stack_map(
+      *js_sync_disposable_stack_map);
+  LOG(isolate(), MapDetails(*js_sync_disposable_stack_map));
+
   Handle<JSFunction> disposable_stack_function =
       InstallFunction(isolate(), global, "DisposableStack", JS_OBJECT_TYPE,
-                      JSObject::kHeaderSize, 0, disposable_stack_prototype,
+                      JSObject::kHeaderSize, 0, sync_disposable_stack_prototype,
                       Builtin::kDisposableStackConstructor);
   disposable_stack_function->shared()->DontAdaptArguments();
   disposable_stack_function->shared()->set_length(0);
-  SimpleInstallFunction(isolate(), disposable_stack_prototype, "use",
+  SimpleInstallFunction(isolate(), sync_disposable_stack_prototype, "use",
                         Builtin::kDisposableStackPrototypeUse, 1, true);
-  SimpleInstallFunction(isolate(), disposable_stack_prototype, "dispose",
+  SimpleInstallFunction(isolate(), sync_disposable_stack_prototype, "dispose",
                         Builtin::kDisposableStackPrototypeDispose, 0, true);
-  SimpleInstallFunction(isolate(), disposable_stack_prototype, "adopt",
+  SimpleInstallFunction(isolate(), sync_disposable_stack_prototype, "adopt",
                         Builtin::kDisposableStackPrototypeAdopt, 2, true);
-  SimpleInstallFunction(isolate(), disposable_stack_prototype, "defer",
+  SimpleInstallFunction(isolate(), sync_disposable_stack_prototype, "defer",
                         Builtin::kDisposableStackPrototypeDefer, 1, true);
-  SimpleInstallFunction(isolate(), disposable_stack_prototype, "move",
+  SimpleInstallFunction(isolate(), sync_disposable_stack_prototype, "move",
                         Builtin::kDisposableStackPrototypeMove, 0, true);
 
-  InstallToStringTag(isolate(), disposable_stack_prototype, "DisposableStack");
-  SimpleInstallGetter(isolate(), disposable_stack_prototype,
+  InstallToStringTag(isolate(), sync_disposable_stack_prototype,
+                     "DisposableStack");
+  SimpleInstallGetter(isolate(), sync_disposable_stack_prototype,
                       factory->InternalizeUtf8String("disposed"),
                       Builtin::kDisposableStackPrototypeGetDisposed, true);
 }
