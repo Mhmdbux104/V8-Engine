@@ -163,13 +163,10 @@ void MarkingBarrier::Write(Tagged<DescriptorArray> descriptor_array,
   // values corresponding to `number_of_own_descriptors`.
   if (DescriptorArrayMarkingState::TryUpdateIndicesToMark(
           gc_epoch, descriptor_array, number_of_own_descriptors)) {
-#ifdef DEBUG
     const auto target_worklist =
         MarkingHelper::ShouldMarkObject(heap_, descriptor_array);
     DCHECK(target_worklist);
-    DCHECK_EQ(target_worklist.value(), MarkingHelper::WorklistTarget::kRegular);
-#endif  // DEBUG
-    worklist->Push(descriptor_array);
+    MarkingHelper::Push(worklist, target_worklist.value(), descriptor_array);
   }
 }
 
