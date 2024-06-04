@@ -1166,6 +1166,42 @@ void CaptureAsyncStackTrace(Isolate* isolate, Handle<JSPromise> promise,
       } else {
         // Otherwise the {promise_or_capability} must be undefined here.
         CHECK(IsUndefined(*promise_or_capability, isolate));
+        // TODO(crbug/42203654): Check if this is a suspended Wasm frame (using
+        // TryGetWasmSuspender), add any suspended Wasm frames from the
+        // continuation, then continue by setting promise to the Wasm suspender
+        // promise.
+#if V8_ENABLE_WEBASSEMBLY
+        Handle<WasmSuspenderObject> suspender;
+        if (TryGetWasmSuspender(isolate, reaction).ToHandle(&suspender)) {
+          Tagged<Object> current = suspender->continuation();
+          while (!IsUndefined(current)) {
+            Tagged<WasmContinuationObject> continuation =
+                WasmContinuationObject::cast(current);
+            wasm::StackMemory* stack =
+                Managed<wasm::StackMemory>::cast(continuation->stack())->raw();
+            for (StackFrameIterator it(isolate, stack); !it.done();
+                 it.Advance()) {
+              if (it.frame()->is_wasm()) {
+                std::vector<FrameSummary> functions;
+                CommonFrame::cast(it.frame())->Summarize(&functions);
+                for (auto function : functions) {
+                  builder->Visit(function);
+                }
+              }
+            }
+            current = continuation->parent();
+
+            // Should we loop over all of them? For some reason I'm getting the
+            // full stack from the first continuation, and the second will crash
+            // when we try to iterate through its StackIterator, so stopping
+            // here.
+            // TODO(crbug/42203654): fixme
+            break;
+          }
+          promise = handle(suspender->promise(), isolate);
+          continue;
+        }
+#endif  // V8_ENABLE_WEBASSEMBLY
         return;
       }
     }
