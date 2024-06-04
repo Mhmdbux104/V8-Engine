@@ -145,4 +145,10 @@
   'wasm-finish-compilation': [PASS, FAIL],
 }],  # 'verify_predictable'
 
+##############################################################################
+['variant == profiling and system == windows', {
+    # Logging pollutes stdout on windows.
+   '*': [SKIP],
+}], # varant == profiling
+
 ]
