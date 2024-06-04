@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38dcf53c_c5e498f9",
+        "filename": "test/inspector/debugger/wasm-jspi-async-stack-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-06-04T09:20:29Z",
+      "side": 1,
+      "message": "Weird that these stack traces end here rather than continue past the suspender to another wrapperFunc. Also, the suspended JSPI frames should be labeled async.",
+      "range": {
+        "startLine": 192,
+        "startChar": 7,
+        "endLine": 192,
+        "endChar": 17
+      },
+      "revId": "c3fd4829af36de92027b56400a0fc28e81d1eeff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
