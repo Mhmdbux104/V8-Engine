@@ -435,6 +435,14 @@ void NewLargeObjectSpace::SetCapacity(size_t capacity) {
   capacity_ = std::max(capacity, SizeOfObjects());
 }
 
+void NewLargeObjectSpace::NotifyIncrementalMarkingStart() {
+  if (pending_object()) {
+    PageMetadata::FromAddress(pending_object())
+        ->Chunk()
+        ->SetFlagsNonExecutable(MemoryChunk::UNKNOWN_OBJECT_CONSTRUCTION_STATE);
+  }
+}
+
 CodeLargeObjectSpace::CodeLargeObjectSpace(Heap* heap)
     : OldLargeObjectSpace(heap, CODE_LO_SPACE) {}
 

@@ -110,6 +110,7 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
   void ResumeAllocationObservers();
 
   void PublishPendingAllocations();
+  void PublishPendingYoungAllocations();
 
   void AddAllocationObserver(AllocationObserver* observer,
                              AllocationObserver* new_space_observer);
