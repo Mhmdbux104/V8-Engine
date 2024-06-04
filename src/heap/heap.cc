@@ -2344,6 +2344,10 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
       PauseConcurrentThreadsInClients(collector);
 
   FreeLinearAllocationAreas();
+  // In addition to freeing LABs we also must publish pending young allocations
+  // so that the parallel markers don't find any pending objects in regular work
+  // lists.
+  heap_allocator_->PublishPendingYoungAllocations();
 
   tracer()->StartInSafepoint(atomic_pause_start_time);
 
