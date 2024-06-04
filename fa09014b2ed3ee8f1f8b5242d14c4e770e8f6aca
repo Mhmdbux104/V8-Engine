@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "81e300f5_859ca3f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-06-04T10:40:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcac946c_9ad6b439",
+      "revId": "fa09014b2ed3ee8f1f8b5242d14c4e770e8f6aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "06b4233f_460cc003",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2024-06-04T09:18:35Z",
       "side": 1,
       "message": "Thanks! Just to double check: so the issue was that the optimized bounds-checks could \"swallow\" an unaligned access, which would then cause a failure in (e.g.) the simulator?",
+      "revId": "fa09014b2ed3ee8f1f8b5242d14c4e770e8f6aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb28a45_f091c1c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-06-04T10:40:21Z",
+      "side": 1,
+      "message": "What happened is that when we detect a OOB access we set `effective_index \u003d memory-\u003emax_memory_size` to make sure that the invalid access happens in a guard page and it\u0027s handled by the trap handler. But if `offset` is not aligned this mechanism would cause a spurious unaligned access, which in the fuzzer test caused a DCHECK failure in the simulator.\nProbably the right thing is to just Trap with `TrapId::kTrapMemOutOfBounds` when this happens.\n\nFixing also for TurboShaft, which had the same issue.",
+      "parentUuid": "06b4233f_460cc003",
       "revId": "fa09014b2ed3ee8f1f8b5242d14c4e770e8f6aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
