@@ -287,6 +287,7 @@ class ModuleRequest
 
   template <typename IsolateT>
   static Handle<ModuleRequest> New(IsolateT* isolate, Handle<String> specifier,
+                                   ModuleImportPhase phase,
                                    Handle<FixedArray> import_attributes,
                                    int position);
 
