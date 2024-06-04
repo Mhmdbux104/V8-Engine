@@ -107,6 +107,10 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> HandleApiCallHelper(
                                      *new_target, argv, argc);
     Handle<Object> result = custom.Call(*fun_data);
 
+    if (v8_flags.experimental_report_exceptions_from_callbacks &&
+        isolate->has_exception()) {
+      isolate->ReportExceptionFunctionCallback(fun_data, is_construct);
+    }
     RETURN_EXCEPTION_IF_EXCEPTION(isolate);
     if (result.is_null()) {
       if (is_construct) return js_receiver;
@@ -246,6 +250,11 @@ HandleApiCallAsFunctionOrConstructorDelegate(Isolate* isolate,
       result = ReadOnlyRoots(isolate).undefined_value();
     } else {
       result = *result_handle;
+    }
+    if (v8_flags.experimental_report_exceptions_from_callbacks &&
+        isolate->has_exception()) {
+      isolate->ReportExceptionFunctionCallback(handle(templ, isolate),
+                                               is_construct_call);
     }
   }
   // Check for exceptions and return result.

@@ -4,6 +4,7 @@
 
 #include <memory>
 
+#include "src/api/api-arguments-inl.h"
 #include "src/api/api-inl.h"
 #include "src/api/api.h"
 #include "src/builtins/builtins.h"
@@ -211,6 +212,175 @@ RUNTIME_FUNCTION(Runtime_PropagateException) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(0, args.length());
   DCHECK(isolate->has_exception());
+  return ReadOnlyRoots(isolate).exception();
+}
+
+RUNTIME_FUNCTION(Runtime_PropagateExceptionFromApiCallbackGeneric) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+  DCHECK(isolate->has_exception());
+  if (!v8_flags.experimental_report_exceptions_from_callbacks) {
+    return ReadOnlyRoots(isolate).exception();
+  }
+
+  using FCA = FunctionCallbackArguments;
+  static_assert(FCA::kNewTargetIndex == 5);
+  static_assert(FCA::kTargetIndex == 4);
+  static_assert(FCA::kReturnValueIndex == 3);
+  static_assert(FCA::kUnusedIndex == 2);
+  static_assert(FCA::kIsolateIndex == 1);
+  static_assert(FCA::kHolderIndex == 0);
+
+  // Stack looks like this:
+  //   arg N
+  //   ...
+  //   arg 1
+  //   receiver
+  //   FunctionCallbackInfo (6 words)
+  //   ApiCallbackExitFrame parameters (target, argc, context
+  //                                    and optional padding (for arm64))
+  //   PC                             <- args.address_of_arg_at(0)
+  constexpr int kPCOnStack = 1;
+
+  // PrintF("=== exception thrown from Api callback Generic: \n");
+
+  using ACE = ApiCallbackExitFrameConstants;
+  // Target, argc, context and optional padding (for arm64).
+  constexpr int kTargetIndex =
+      (ACE::kTargetOffset - ACE::kCallerSPOffset) / kSystemPointerSize +
+      kPCOnStack;
+  Handle<Object> target(args.address_of_arg_at(0) + kTargetIndex);
+  DCHECK(IsCallableJSFunction(*target) || IsFunctionTemplateInfo(*target));
+  DCHECK_IMPLIES(IsCallableJSFunction(*target),
+                 Handle<JSFunction>::cast(target)->shared()->IsApiFunction());
+
+  Address* callback_info =
+      args.address_of_arg_at(0) + ACE::kAdditionalParametersCount + kPCOnStack;
+  // Sanity check.
+  CHECK_EQ(callback_info[FCA::kIsolateIndex],
+           reinterpret_cast<Address>(isolate));
+
+  Handle<FunctionTemplateInfo> function_template_info;
+  if (IsFunctionTemplateInfo(*target)) {
+    function_template_info = Handle<FunctionTemplateInfo>::cast(target);
+  } else {
+    function_template_info = handle(
+        Handle<JSFunction>::cast(target)->shared()->api_func_data(), isolate);
+  }
+
+  Handle<Object> holder(&callback_info[FCA::kHolderIndex]);
+  DCHECK(IsJSReceiver(*holder));
+
+  isolate->ReportExceptionFunctionCallback(function_template_info, false);
+
+  return ReadOnlyRoots(isolate).exception();
+}
+
+RUNTIME_FUNCTION(Runtime_PropagateExceptionFromApiCallbackOptimized) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+  DCHECK(isolate->has_exception());
+  if (!v8_flags.experimental_report_exceptions_from_callbacks) {
+    return ReadOnlyRoots(isolate).exception();
+  }
+
+  using FCA = FunctionCallbackArguments;
+  static_assert(FCA::kNewTargetIndex == 5);
+  static_assert(FCA::kTargetIndex == 4);
+  static_assert(FCA::kReturnValueIndex == 3);
+  static_assert(FCA::kUnusedIndex == 2);
+  static_assert(FCA::kIsolateIndex == 1);
+  static_assert(FCA::kHolderIndex == 0);
+
+  // Stack looks like this:
+  //   arg N
+  //   ...
+  //   arg 1
+  //   receiver
+  //   FunctionCallbackInfo (6 words)
+  //   PC                             <- args.address_of_arg_at(0)
+  constexpr int kPCOnStack = 1;
+
+  // PrintF("=== exception thrown from Api callback Optimized: \n");
+
+  Address* callback_info = args.address_of_arg_at(0) + kPCOnStack;
+  // Sanity check.
+  CHECK_EQ(callback_info[FCA::kIsolateIndex],
+           reinterpret_cast<Address>(isolate));
+
+  JavaScriptStackFrameIterator iter(isolate);
+  CHECK(!iter.done());
+  Handle<JSFunction> target(iter.frame()->function(), isolate);
+  DCHECK(IsCallableJSFunction(*target));
+  if (!target->shared()->IsApiFunction()) {
+    // TODO(ishell): this must not happen but it does.
+    return ReadOnlyRoots(isolate).exception();
+  }
+  DCHECK(target->shared()->IsApiFunction());
+
+  Handle<FunctionTemplateInfo> function_template_info(
+      target->shared()->api_func_data(), isolate);
+
+  Handle<Object> holder(&callback_info[FCA::kHolderIndex]);
+  DCHECK(IsJSReceiver(*holder));
+
+  isolate->ReportExceptionFunctionCallback(function_template_info, false);
+
+  return ReadOnlyRoots(isolate).exception();
+}
+
+RUNTIME_FUNCTION(Runtime_PropagateExceptionFromFastApiCallback) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+  DCHECK(isolate->has_exception());
+  if (!v8_flags.experimental_report_exceptions_from_callbacks) {
+    return ReadOnlyRoots(isolate).exception();
+  }
+  // TODO(ishell): implement
+  // PrintF("=== exception thrown from fast Api callback: \n");
+  return ReadOnlyRoots(isolate).exception();
+}
+
+RUNTIME_FUNCTION(Runtime_PropagateExceptionFromApiGetter) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+  DCHECK(isolate->has_exception());
+  if (!v8_flags.experimental_report_exceptions_from_callbacks) {
+    return ReadOnlyRoots(isolate).exception();
+  }
+
+  using PCA = PropertyCallbackArguments;
+  static_assert(PCA::kShouldThrowOnErrorIndex == 0);
+  static_assert(PCA::kHolderIndex == 1);
+  static_assert(PCA::kIsolateIndex == 2);
+  static_assert(PCA::kUnusedIndex == 3);
+  static_assert(PCA::kReturnValueIndex == 4);
+  static_assert(PCA::kDataIndex == 5);
+  static_assert(PCA::kThisIndex == 6);
+  static_assert(PCA::kArgsLength == 7);
+
+  // Stack looks like this:
+  //   PropertyCallbackInfo (7 words)
+  //   name
+  //   PC                             <- args.address_of_arg_at(0)
+  constexpr int kNameOnStack = 1;
+  constexpr int kPCOnStack = 1;
+
+  // PrintF("=== exception thrown from Api getter: \n");
+
+  Handle<Name> name(args.address_of_arg_at(0) + kPCOnStack);
+  Address* callback_info =
+      args.address_of_arg_at(0) + kPCOnStack + kNameOnStack;
+  // Sanity check.
+  CHECK_EQ(callback_info[PCA::kIsolateIndex],
+           reinterpret_cast<Address>(isolate));
+
+  Handle<Object> holder(&callback_info[PCA::kHolderIndex]);
+  DCHECK(IsJSReceiver(*holder));
+
+  isolate->ReportExceptionPropertyCallback(
+      Handle<JSReceiver>::cast(holder), name, ExceptionContext::kAttributeGet);
+
   return ReadOnlyRoots(isolate).exception();
 }
 

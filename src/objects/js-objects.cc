@@ -578,6 +578,14 @@ std::pair<MaybeHandle<JSFunction>, Handle<String>> GetConstructorHelper(
           !name->Equals(ReadOnlyRoots(isolate).Object_string())) {
         return std::make_pair(constructor, name);
       }
+    } else if (IsFunctionTemplateInfo(*maybe_constructor)) {
+      Handle<FunctionTemplateInfo> function_template =
+          Handle<FunctionTemplateInfo>::cast(maybe_constructor);
+      if (!IsUndefined(function_template->class_name(), isolate)) {
+        return std::make_pair(
+            MaybeHandle<JSFunction>(),
+            handle(String::cast(function_template->class_name()), isolate));
+      }
     }
   }
 
@@ -1194,6 +1202,14 @@ MaybeHandle<Object> GetPropertyWithInterceptorInternal(
     result = args.CallNamedGetter(interceptor, it->name());
   }
 
+  if (v8_flags.experimental_report_exceptions_from_callbacks &&
+      isolate->has_exception()) {
+    ExceptionContext exception_context = it->IsElement(*holder)
+                                             ? ExceptionContext::kIndexedGetter
+                                             : ExceptionContext::kNamedGetter;
+    isolate->ReportExceptionPropertyCallback(holder, it->GetName(),
+                                             exception_context);
+  }
   RETURN_VALUE_IF_EXCEPTION_DETECTOR(isolate, args, MaybeHandle<Object>());
   if (result.is_null()) return isolate->factory()->undefined_value();
   *done = true;
@@ -1249,6 +1265,16 @@ Maybe<PropertyAttributes> GetPropertyAttributesWithInterceptorInternal(
     } else {
       result = args.CallNamedGetter(interceptor, it->name());
     }
+
+    if (v8_flags.experimental_report_exceptions_from_callbacks &&
+        isolate->has_exception()) {
+      ExceptionContext exception_context =
+          it->IsElement(*holder) ? ExceptionContext::kIndexedGetter
+                                 : ExceptionContext::kNamedGetter;
+      isolate->ReportExceptionPropertyCallback(holder, it->GetName(),
+                                               exception_context);
+    }
+
     if (!result.is_null()) {
       args.AcceptSideEffects();
       return Just(DONT_ENUM);
@@ -1290,6 +1316,14 @@ Maybe<bool> SetPropertyWithInterceptorInternal(
     result = !args.CallNamedSetter(interceptor, it->name(), value).is_null();
   }
 
+  if (v8_flags.experimental_report_exceptions_from_callbacks &&
+      isolate->has_exception()) {
+    ExceptionContext exception_context = it->IsElement(*holder)
+                                             ? ExceptionContext::kIndexedSetter
+                                             : ExceptionContext::kNamedSetter;
+    isolate->ReportExceptionPropertyCallback(holder, it->GetName(),
+                                             exception_context);
+  }
   RETURN_VALUE_IF_EXCEPTION_DETECTOR(it->isolate(), args, Nothing<bool>());
   if (result) args.AcceptSideEffects();
   return Just(result);
