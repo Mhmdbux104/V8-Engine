@@ -492,6 +492,14 @@ class Block : public RandomAccessStackDominatorNode<Block> {
     return custom_data_;
   }
 
+  CustomDataKind get_custom_data_kind() const {
+#ifdef DEBUG
+    return custom_data_kind_for_debug_check_;
+#else
+    return CustomDataKind::kUnset;
+#endif
+  }
+
   void clear_custom_data() {
     custom_data_ = 0;
 #ifdef DEBUG
