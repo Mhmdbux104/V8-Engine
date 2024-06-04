@@ -546,19 +546,15 @@ size_t PagedSpaceBase::RelinkFreeListCategories(PageMetadata* page) {
   return added;
 }
 
-namespace {
-
-void DropFreeListCategories(PageMetadata* page, FreeList* free_list) {
+void PagedSpaceBase::DropFreeListCategories(PageMetadata* page) {
   size_t previously_available = 0;
   page->ForAllFreeListCategories(
-      [free_list, &previously_available](FreeListCategory* category) {
+      [this, &previously_available](FreeListCategory* category) {
         previously_available += category->available();
-        category->Reset(free_list);
+        free_list()->RemoveCategory(category);
       });
   page->add_wasted_memory(previously_available);
 }
-
-}  // namespace
 
 void PagedSpaceBase::RefillFreeList() {
   // Any PagedSpace might invoke RefillFreeList.
@@ -572,7 +568,7 @@ void PagedSpaceBase::RefillFreeList() {
     // We regularly sweep NEVER_ALLOCATE_ON_PAGE pages. We drop the freelist
     // entries here to make them unavailable for allocations.
     if (p->Chunk()->IsFlagSet(MemoryChunk::NEVER_ALLOCATE_ON_PAGE)) {
-      DropFreeListCategories(p, free_list());
+      DropFreeListCategories(p);
     }
 
     ConcurrentAllocationMutex guard(this);
@@ -604,7 +600,7 @@ void CompactionSpace::RefillFreeList() {
     // We regularly sweep NEVER_ALLOCATE_ON_PAGE pages. We drop the freelist
     // entries here to make them unavailable for allocations.
     if (p->Chunk()->IsFlagSet(MemoryChunk::NEVER_ALLOCATE_ON_PAGE)) {
-      DropFreeListCategories(p, free_list());
+      DropFreeListCategories(p);
     }
 
     // Only during compaction pages can actually change ownership. This is
