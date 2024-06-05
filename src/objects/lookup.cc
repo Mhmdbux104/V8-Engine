@@ -132,7 +132,7 @@ template void LookupIterator::RestartInternal<false>(InterceptorState);
 
 // static
 MaybeHandle<JSReceiver> LookupIterator::GetRootForNonJSReceiver(
-    Isolate* isolate, Handle<Object> lookup_start_object, size_t index,
+    Isolate* isolate, Handle<JSPrimitive> lookup_start_object, size_t index,
     Configuration configuration) {
   // Strings are the only non-JSReceiver objects with properties (only elements
   // and 'length') directly on the wrapper. Hence we can skip generating

@@ -786,7 +786,7 @@ bool ScopeInfo::HasSharedFunctionName() const {
   return FunctionName() != SharedFunctionInfo::kNoSharedNameSentinel;
 }
 
-void ScopeInfo::SetFunctionName(Tagged<Object> name) {
+void ScopeInfo::SetFunctionName(Tagged<Union<Smi, String>> name) {
   DCHECK(HasFunctionName());
   DCHECK(IsString(name) || name == SharedFunctionInfo::kNoSharedNameSentinel);
   DCHECK_IMPLIES(HasContextAllocatedFunctionName(), IsInternalizedString(name));
@@ -831,7 +831,7 @@ Tagged<StringSet> ScopeInfo::LocalsBlockList() const {
 
 bool ScopeInfo::HasContext() const { return ContextLength() > 0; }
 
-Tagged<Object> ScopeInfo::FunctionName() const {
+Tagged<Union<Smi, String>> ScopeInfo::FunctionName() const {
   DCHECK(HasFunctionName());
   return function_variable_info_name();
 }
@@ -1174,10 +1174,10 @@ template Handle<ModuleRequest> ModuleRequest::New(
 
 template <typename IsolateT>
 Handle<SourceTextModuleInfoEntry> SourceTextModuleInfoEntry::New(
-    IsolateT* isolate, Handle<PrimitiveHeapObject> export_name,
-    Handle<PrimitiveHeapObject> local_name,
-    Handle<PrimitiveHeapObject> import_name, int module_request, int cell_index,
-    int beg_pos, int end_pos) {
+    IsolateT* isolate, Handle<Union<String, Undefined>> export_name,
+    Handle<Union<String, Undefined>> local_name,
+    Handle<Union<String, Undefined>> import_name, int module_request,
+    int cell_index, int beg_pos, int end_pos) {
   Handle<SourceTextModuleInfoEntry> result =
       Handle<SourceTextModuleInfoEntry>::cast(isolate->factory()->NewStruct(
           SOURCE_TEXT_MODULE_INFO_ENTRY_TYPE, AllocationType::kOld));
@@ -1194,15 +1194,15 @@ Handle<SourceTextModuleInfoEntry> SourceTextModuleInfoEntry::New(
 }
 
 template Handle<SourceTextModuleInfoEntry> SourceTextModuleInfoEntry::New(
-    Isolate* isolate, Handle<PrimitiveHeapObject> export_name,
-    Handle<PrimitiveHeapObject> local_name,
-    Handle<PrimitiveHeapObject> import_name, int module_request, int cell_index,
-    int beg_pos, int end_pos);
+    Isolate* isolate, Handle<Union<String, Undefined>> export_name,
+    Handle<Union<String, Undefined>> local_name,
+    Handle<Union<String, Undefined>> import_name, int module_request,
+    int cell_index, int beg_pos, int end_pos);
 template Handle<SourceTextModuleInfoEntry> SourceTextModuleInfoEntry::New(
-    LocalIsolate* isolate, Handle<PrimitiveHeapObject> export_name,
-    Handle<PrimitiveHeapObject> local_name,
-    Handle<PrimitiveHeapObject> import_name, int module_request, int cell_index,
-    int beg_pos, int end_pos);
+    LocalIsolate* isolate, Handle<Union<String, Undefined>> export_name,
+    Handle<Union<String, Undefined>> local_name,
+    Handle<Union<String, Undefined>> import_name, int module_request,
+    int cell_index, int beg_pos, int end_pos);
 
 template <typename IsolateT>
 Handle<SourceTextModuleInfo> SourceTextModuleInfo::New(

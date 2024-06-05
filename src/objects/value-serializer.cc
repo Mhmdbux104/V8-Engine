@@ -1933,7 +1933,7 @@ MaybeHandle<JSPrimitiveWrapper> ValueDeserializer::ReadJSPrimitiveWrapper(
       if (!ReadDouble().To(&number)) return MaybeHandle<JSPrimitiveWrapper>();
       value = Handle<JSPrimitiveWrapper>::cast(
           isolate_->factory()->NewJSObject(isolate_->number_function()));
-      Handle<Object> number_object = isolate_->factory()->NewNumber(number);
+      Handle<Number> number_object = isolate_->factory()->NewNumber(number);
       value->set_value(*number_object);
       break;
     }
