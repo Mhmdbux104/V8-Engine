@@ -2000,9 +2000,11 @@ bool MarkCompactCollector::ProcessEphemerons() {
   // Drain marking worklist and push discovered ephemerons into
   // discovered_ephemerons.
   size_t objects_processed;
-  std::tie(std::ignore, objects_processed) =
-      ProcessMarkingWorklist(v8::base::TimeDelta::Max(), SIZE_MAX,
-                             MarkingWorklistProcessingMode::kDefault);
+  std::tie(std::ignore, objects_processed) = ProcessMarkingWorklist(
+      v8::base::TimeDelta::Max(), SIZE_MAX,
+      MarkingWorklistProcessingMode::kDefault,
+      MarkCompactCollector::MarkingWorklistInConstrucitonObjectsMode::
+          kObjectsAreGuranteedToBeConstructed);
 
   // As soon as a single object was processed and potentially marked another
   // object we need another iteration. Otherwise we might miss to apply
@@ -2064,7 +2066,9 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
       // newly_discovered.
       ProcessMarkingWorklist(
           v8::base::TimeDelta::Max(), SIZE_MAX,
-          MarkingWorklistProcessingMode::kTrackNewlyDiscoveredObjects);
+          MarkingWorklistProcessingMode::kTrackNewlyDiscoveredObjects,
+          MarkCompactCollector::MarkingWorklistInConstrucitonObjectsMode::
+              kObjectsAreGuranteedToBeConstructed);
     }
 
     while (local_weak_objects()->discovered_ephemerons_local.Pop(&ephemeron)) {
@@ -2081,10 +2085,12 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
       local_weak_objects()->next_ephemerons_local.Publish();
       weak_objects_.next_ephemerons.Iterate([&](Ephemeron ephemeron) {
         if (non_atomic_marking_state_->IsMarked(ephemeron.key)) {
-          DCHECK(MarkingHelper::ShouldMarkObject(heap_, ephemeron.value));
+          const auto target_worklist =
+              MarkingHelper::ShouldMarkObject(heap_, ephemeron.value);
+          DCHECK(target_worklist);
           MarkingHelper::TryMarkAndPush(
               heap_, local_marking_worklists_.get(), non_atomic_marking_state_,
-              MarkingHelper::WorklistTarget::kRegular, ephemeron.value);
+              target_worklist.value(), ephemeron.value);
         }
       });
 
@@ -2144,7 +2150,8 @@ constexpr size_t kDeadlineCheckInterval = 128u;
 
 std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
     v8::base::TimeDelta max_duration, size_t max_bytes_to_process,
-    MarkingWorklistProcessingMode mode) {
+    MarkingWorklistProcessingMode mode,
+    MarkingWorklistInConstrucitonObjectsMode in_construction) {
   Tagged<HeapObject> object;
   size_t bytes_processed = 0;
   size_t objects_processed = 0;
@@ -2159,7 +2166,9 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
   }
 
   while (local_marking_worklists_->Pop(&object) ||
-         local_marking_worklists_->PopOnHold(&object)) {
+         (in_construction == MarkingWorklistInConstrucitonObjectsMode::
+                                 kObjectsAreGuranteedToBeConstructed &&
+          local_marking_worklists_->PopOnHold(&object))) {
     // The marking worklist should never contain filler objects.
     CHECK(!IsFreeSpaceOrFiller(object, cage_base));
     DCHECK(IsHeapObject(object));
@@ -2347,7 +2356,13 @@ void MarkCompactCollector::RetainMaps() {
       Tagged<Map> map = Map::cast(map_heap_object);
       if (should_retain_maps && marking_state_->IsUnmarked(map)) {
         if (ShouldRetainMap(marking_state_, map, age)) {
-          DCHECK(MarkingHelper::ShouldMarkObject(heap_, map));
+#ifdef DEBUG
+          const auto target_worklist =
+              MarkingHelper::ShouldMarkObject(heap_, map);
+          DCHECK(target_worklist);
+          DCHECK_EQ(target_worklist.value(),
+                    MarkingHelper::WorklistTarget::kRegular);
+#endif  // DEBUG
           MarkingHelper::TryMarkAndPush(
               heap_, local_marking_worklists_.get(), marking_state_,
               MarkingHelper::WorklistTarget::kRegular, map);
