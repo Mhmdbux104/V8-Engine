@@ -33,6 +33,23 @@
       "message": "Example output:\n```\nlet $struct0 \u003d builder.nextTypeIndex();\n/* $struct0 */ builder.addStruct([makeField(wasmRefNullType($struct0), true)], kNoSuperType, false);\nbuilder.startRecGroup();\nlet $struct3 \u003d builder.nextTypeIndex() + 2;\nlet $struct1 \u003d builder.addStruct([makeField(wasmRefNullType($struct3), true)], kNoSuperType, false);\nlet $struct2 \u003d builder.addStruct([makeField(wasmRefNullType($struct3), true)], kNoSuperType, false);\n/* $struct3 */ builder.addStruct([makeField(wasmRefNullType($struct1), true)], kNoSuperType, false);\nbuilder.endRecGroup();\n```",
       "revId": "7ea73d0533afcbc03d9067d44652f7fb5e349b7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e12fe42_7438c222",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-05T09:06:39Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "7ea73d0533afcbc03d9067d44652f7fb5e349b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
