@@ -132,7 +132,7 @@ template void LookupIterator::RestartInternal<false>(InterceptorState);
 
 // static
 MaybeHandle<JSReceiver> LookupIterator::GetRootForNonJSReceiver(
-    Isolate* isolate, Handle<Object> lookup_start_object, size_t index,
+    Isolate* isolate, Handle<JSPrimitive> lookup_start_object, size_t index,
     Configuration configuration) {
   // Strings are the only non-JSReceiver objects with properties (only elements
   // and 'length') directly on the wrapper. Hence we can skip generating
@@ -901,25 +901,26 @@ bool LookupIterator::HolderIsReceiverOrHiddenPrototype() const {
              isolate_) == *holder_;
 }
 
-Handle<Object> LookupIterator::FetchValue(
+Handle<JSAny> LookupIterator::FetchValue(
     AllocationPolicy allocation_policy) const {
-  Tagged<Object> result;
+  Tagged<JSAny> result;
   DCHECK(!IsWasmObject(*holder_));
   if (IsElement(*holder_)) {
     Handle<JSObject> holder = GetHolder<JSObject>();
     ElementsAccessor* accessor = holder->GetElementsAccessor(isolate_);
-    return accessor->Get(isolate_, holder, number_);
+    return Cast<JSAny>(accessor->Get(isolate_, holder, number_));
   } else if (IsJSGlobalObject(*holder_, isolate_)) {
     Handle<JSGlobalObject> holder = GetHolder<JSGlobalObject>();
-    result = holder->global_dictionary(isolate_, kAcquireLoad)
-                 ->ValueAt(isolate_, dictionary_entry());
+    result = Cast<JSAny>(holder->global_dictionary(isolate_, kAcquireLoad)
+                             ->ValueAt(isolate_, dictionary_entry()));
   } else if (!holder_->HasFastProperties(isolate_)) {
     if constexpr (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
-      result = holder_->property_dictionary_swiss(isolate_)->ValueAt(
-          dictionary_entry());
+      result =
+          Cast<JSAny>(holder_->property_dictionary_swiss(isolate_)->ValueAt(
+              dictionary_entry()));
     } else {
-      result = holder_->property_dictionary(isolate_)->ValueAt(
-          isolate_, dictionary_entry());
+      result = Cast<JSAny>(holder_->property_dictionary(isolate_)->ValueAt(
+          isolate_, dictionary_entry()));
     }
   } else if (property_details_.location() == PropertyLocation::kField) {
     DCHECK_EQ(PropertyKind::kData, property_details_.kind());
@@ -1045,14 +1046,14 @@ Handle<Object> LookupIterator::GetAccessors() const {
   return FetchValue();
 }
 
-Handle<Object> LookupIterator::GetDataValue(
+Handle<JSAny> LookupIterator::GetDataValue(
     AllocationPolicy allocation_policy) const {
   DCHECK_EQ(DATA, state_);
-  Handle<Object> value = FetchValue(allocation_policy);
+  Handle<JSAny> value = FetchValue(allocation_policy);
   return value;
 }
 
-Handle<Object> LookupIterator::GetDataValue(SeqCstAccessTag tag) const {
+Handle<JSAny> LookupIterator::GetDataValue(SeqCstAccessTag tag) const {
   DCHECK_EQ(DATA, state_);
   // Currently only shared structs and arrays support sequentially consistent
   // access.
@@ -1061,7 +1062,8 @@ Handle<Object> LookupIterator::GetDataValue(SeqCstAccessTag tag) const {
   Handle<JSObject> holder = GetHolder<JSObject>();
   if (IsElement(*holder)) {
     ElementsAccessor* accessor = holder->GetElementsAccessor(isolate_);
-    return accessor->GetAtomic(isolate_, holder, number_, kSeqCstAccess);
+    return Cast<JSAny>(
+        accessor->GetAtomic(isolate_, holder, number_, kSeqCstAccess));
   }
   DCHECK_EQ(PropertyLocation::kField, property_details_.location());
   DCHECK_EQ(PropertyKind::kData, property_details_.kind());

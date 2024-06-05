@@ -299,6 +299,54 @@ std::string UnionType::GetGeneratedTNodeTypeNameImpl() const {
   return parent()->GetGeneratedTNodeTypeName();
 }
 
+std::string UnionType::GetRuntimeType() const {
+  for (const Type* t : types_) {
+    if (!t->IsSubtypeOf(TypeOracle::GetTaggedType())) {
+      return parent()->GetRuntimeType();
+    }
+  }
+  return "Tagged<" + GetConstexprGeneratedTypeName() + ">";
+}
+
+std::string UnionType::GetConstexprGeneratedTypeName() const {
+  // For non-tagged unions, use the superclass GetConstexprGeneratedTypeName.
+  for (const Type* t : types_) {
+    if (!t->IsSubtypeOf(TypeOracle::GetTaggedType())) {
+      return this->Type::GetConstexprGeneratedTypeName();
+    }
+  }
+
+  if (types_.size() <= 3) {
+    std::set<std::string> members;
+    for (const Type* t : types_) {
+      members.insert(t->GetConstexprGeneratedTypeName());
+    }
+    if (members == std::set<std::string>{"Smi", "HeapObject"}) {
+      return "Object";
+    }
+    if (members == std::set<std::string>{"Smi", "HeapNumber"}) {
+      return "Number";
+    }
+    if (members == std::set<std::string>{"Smi", "HeapNumber", "BigInt"}) {
+      return "Numeric";
+    }
+  }
+  std::stringstream result;
+  result << "UnionImpl<";
+  bool first = true;
+  for (const Type* t : types_) {
+    if (!first) {
+      result << ", ";
+    }
+    first = false;
+    result << t->GetConstexprGeneratedTypeName();
+  }
+  result << ">";
+  return result.str();
+}
+
+std::string UnionType::GetDebugType() const { return parent()->GetDebugType(); }
+
 void UnionType::RecomputeParent() {
   const Type* parent = nullptr;
   for (const Type* t : types_) {

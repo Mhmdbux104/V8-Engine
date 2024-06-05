@@ -21,6 +21,12 @@ template <typename T>
 MaybeHandle<T>::MaybeHandle(Tagged<T> object, LocalHeap* local_heap)
     : MaybeHandle(handle(object, local_heap)) {}
 
+template <typename To, typename From>
+inline MaybeHandle<To> Cast(MaybeHandle<From> value) {
+  DCHECK_IMPLIES(!value.is_null(), Is<To>(*value.ToHandleChecked()));
+  return MaybeHandle<To>(value.location_);
+}
+
 #ifdef V8_ENABLE_DIRECT_HANDLE
 template <typename T>
 template <typename S>
@@ -152,6 +158,12 @@ MaybeDirectHandle<T>::MaybeDirectHandle(Tagged<T> object, Isolate* isolate)
 template <typename T>
 MaybeDirectHandle<T>::MaybeDirectHandle(Tagged<T> object, LocalHeap* local_heap)
     : MaybeDirectHandle(direct_handle(object, local_heap)) {}
+
+template <typename To, typename From>
+inline MaybeDirectHandle<To> Cast(MaybeDirectHandle<From> value) {
+  DCHECK_IMPLIES(!value.is_null(), Is<To>(*value.ToHandleChecked()));
+  return MaybeDirectHandle<To>(value.location_);
+}
 
 template <typename T>
 inline std::ostream& operator<<(std::ostream& os, MaybeDirectHandle<T> handle) {

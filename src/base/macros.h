@@ -13,7 +13,7 @@
 #include "src/base/logging.h"
 
 // No-op macro which is used to work around MSVC's funky VA_ARGS support.
-#define EXPAND(x) x
+#define EXPAND(...) __VA_ARGS__
 
 // This macro does nothing. That's all.
 #define NOTHING(...)

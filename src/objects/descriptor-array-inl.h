@@ -10,6 +10,7 @@
 #include "src/heap/heap-write-barrier.h"
 #include "src/heap/heap.h"
 #include "src/objects/descriptor-array.h"
+#include "src/objects/dictionary.h"
 #include "src/objects/field-type.h"
 #include "src/objects/heap-object-inl.h"
 #include "src/objects/lookup-cache-inl.h"
@@ -157,15 +158,14 @@ void DescriptorArray::SetSortedKey(int descriptor_number, int pointer) {
   SetDetails(InternalIndex(descriptor_number), details.set_pointer(pointer));
 }
 
-Tagged<Object> DescriptorArray::GetStrongValue(
-    InternalIndex descriptor_number) {
+Tagged<JSAny> DescriptorArray::GetStrongValue(InternalIndex descriptor_number) {
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
   return GetStrongValue(cage_base, descriptor_number);
 }
 
-Tagged<Object> DescriptorArray::GetStrongValue(
-    PtrComprCageBase cage_base, InternalIndex descriptor_number) {
-  return Tagged<Object>::cast(GetValue(cage_base, descriptor_number));
+Tagged<JSAny> DescriptorArray::GetStrongValue(PtrComprCageBase cage_base,
+                                              InternalIndex descriptor_number) {
+  return Cast<JSAny>(GetValue(cage_base, descriptor_number));
 }
 
 void DescriptorArray::SetValue(InternalIndex descriptor_number,

@@ -307,9 +307,9 @@ class SourceTextModuleInfoEntry
 
   template <typename IsolateT>
   static Handle<SourceTextModuleInfoEntry> New(
-      IsolateT* isolate, Handle<PrimitiveHeapObject> export_name,
-      Handle<PrimitiveHeapObject> local_name,
-      Handle<PrimitiveHeapObject> import_name, int module_request,
+      IsolateT* isolate, Handle<Union<String, Undefined>> export_name,
+      Handle<Union<String, Undefined>> local_name,
+      Handle<Union<String, Undefined>> import_name, int module_request,
       int cell_index, int beg_pos, int end_pos);
 
   using BodyDescriptor = StructBodyDescriptor;

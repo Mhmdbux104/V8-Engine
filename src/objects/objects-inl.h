@@ -35,6 +35,7 @@
 #include "src/objects/keys.h"
 #include "src/objects/literal-objects.h"
 #include "src/objects/lookup-inl.h"  // TODO(jkummerow): Drop.
+#include "src/objects/object-list-macros.h"
 #include "src/objects/objects.h"
 #include "src/objects/oddball-inl.h"
 #include "src/objects/property-details.h"
@@ -199,6 +200,64 @@ bool IsNoSharedNameSentinel(Tagged<Object> obj) {
   return obj == SharedFunctionInfo::kNoSharedNameSentinel;
 }
 
+// TODO(leszeks): Expand Is<T> to all types.
+#define IS_HELPER_DEF(type_)                                                 \
+  template <>                                                                \
+  struct IsHelper<type_> {                                                   \
+    static inline bool Is(Tagged<Object> value) { return Is##type_(value); } \
+    static inline bool Is(Tagged<HeapObject> value) {                        \
+      return Is##type_(value);                                               \
+    }                                                                        \
+  };
+HEAP_OBJECT_ORDINARY_TYPE_LIST(IS_HELPER_DEF)
+IS_HELPER_DEF(Number)
+IS_HELPER_DEF(Smi)
+IS_HELPER_DEF(PromiseReaction)
+#undef IS_HELPER_DEF
+#define IS_HELPER_DEF(Type, Value, _)                                       \
+  template <>                                                               \
+  struct IsHelper<Type> {                                                   \
+    static inline bool Is(Tagged<Object> value) { return Is##Type(value); } \
+    static inline bool Is(Tagged<HeapObject> value) {                       \
+      return Is##Type(value);                                               \
+    }                                                                       \
+  };
+ODDBALL_LIST(IS_HELPER_DEF)
+#undef IS_HELPER_DEF
+
+template <typename... T>
+struct IsHelper<UnionImpl<T...>> {
+  static inline bool Is(Tagged<Object> value) {
+    return (i::Is<T>(value) || ...);
+  }
+  static inline bool Is(Tagged<HeapObject> value) {
+    return (i::Is<T>(value) || ...);
+  }
+};
+template <>
+struct IsHelper<JSPrimitive> {
+  static inline bool Is(Tagged<Object> value) { return IsPrimitive(value); }
+  static inline bool Is(Tagged<HeapObject> value) { return IsPrimitive(value); }
+};
+template <>
+struct IsHelper<JSAny> {
+  static inline bool Is(Tagged<Object> value) {
+    return IsPrimitive(value) || IsJSReceiver(value);
+  }
+  static inline bool Is(Tagged<HeapObject> value) {
+    return IsPrimitive(value) || IsJSReceiver(value);
+  }
+};
+template <>
+struct IsHelper<HeapObject> {
+  static inline bool Is(Tagged<Object> value) { return IsHeapObject(value); }
+  static inline bool Is(Tagged<HeapObject> value) { return true; }
+};
+template <>
+struct IsHelper<Object> {
+  static inline bool Is(Tagged<Object> value) { return true; }
+};
+
 template <class T,
           typename std::enable_if<(std::is_arithmetic<T>::value ||
                                    std::is_enum<T>::value) &&
@@ -240,8 +299,9 @@ Tagged<Object> HeapObject::SeqCst_CompareAndSwapField(
         !IsNumber(actual_expected)) {
       return old_value;
     }
-    if (!Object::SameNumberValue(Object::NumberValue(old_value),
-                                 Object::NumberValue(actual_expected))) {
+    if (!Object::SameNumberValue(
+            Object::NumberValue(Cast<Number>(old_value)),
+            Object::NumberValue(Cast<Number>(actual_expected)))) {
       return old_value;
     }
     // The pointer comparison failed, but the numbers are equal. This can
@@ -551,11 +611,22 @@ STRUCT_LIST(MAKE_STRUCT_PREDICATE)
 #undef MAKE_STRUCT_PREDICATE
 
 // static
-double Object::NumberValue(Tagged<Object> obj) {
+double Object::NumberValue(Tagged<Number> obj) {
   DCHECK(IsNumber(obj));
   return IsSmi(obj)
              ? static_cast<double>(Tagged<Smi>::unchecked_cast(obj).value())
              : HeapNumber::unchecked_cast(obj)->value();
+}
+// TODO(leszeks): Remove in favour of Tagged<Number>
+// static
+double Object::NumberValue(Tagged<Object> obj) {
+  return NumberValue(Cast<Number>(obj));
+}
+double Object::NumberValue(Tagged<HeapNumber> obj) {
+  return NumberValue(Cast<Number>(obj));
+}
+double Object::NumberValue(Tagged<Smi> obj) {
+  return NumberValue(Cast<Number>(obj));
 }
 
 // static
@@ -686,31 +757,31 @@ MaybeHandle<Object> Object::ToPrimitive(Isolate* isolate, Handle<Object> input,
 }
 
 // static
-MaybeHandle<Object> Object::ToNumber(Isolate* isolate, Handle<Object> input) {
-  if (IsNumber(*input)) return input;  // Shortcut.
-  return ConvertToNumberOrNumeric(isolate, input, Conversion::kToNumber);
+MaybeHandle<Number> Object::ToNumber(Isolate* isolate, Handle<Object> input) {
+  if (IsNumber(*input)) return Cast<Number>(input);  // Shortcut.
+  return ConvertToNumber(isolate, input);
 }
 
 // static
 MaybeHandle<Object> Object::ToNumeric(Isolate* isolate, Handle<Object> input) {
   if (IsNumber(*input) || IsBigInt(*input)) return input;  // Shortcut.
-  return ConvertToNumberOrNumeric(isolate, input, Conversion::kToNumeric);
+  return ConvertToNumeric(isolate, input);
 }
 
 // static
-MaybeHandle<Object> Object::ToInteger(Isolate* isolate, Handle<Object> input) {
-  if (IsSmi(*input)) return input;
+MaybeHandle<Number> Object::ToInteger(Isolate* isolate, Handle<Object> input) {
+  if (IsSmi(*input)) return Handle<Smi>::cast(input);
   return ConvertToInteger(isolate, input);
 }
 
 // static
-MaybeHandle<Object> Object::ToInt32(Isolate* isolate, Handle<Object> input) {
-  if (IsSmi(*input)) return input;
+MaybeHandle<Number> Object::ToInt32(Isolate* isolate, Handle<Object> input) {
+  if (IsSmi(*input)) return Handle<Smi>::cast(input);
   return ConvertToInt32(isolate, input);
 }
 
 // static
-MaybeHandle<Object> Object::ToUint32(Isolate* isolate, Handle<Object> input) {
+MaybeHandle<Number> Object::ToUint32(Isolate* isolate, Handle<Object> input) {
   if (IsSmi(*input)) {
     return handle(Smi::ToUint32Smi(Smi::cast(*input)), isolate);
   }

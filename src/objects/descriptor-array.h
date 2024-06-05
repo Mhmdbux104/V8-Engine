@@ -70,9 +70,9 @@ class DescriptorArray
   inline Tagged<Name> GetKey(InternalIndex descriptor_number) const;
   inline Tagged<Name> GetKey(PtrComprCageBase cage_base,
                              InternalIndex descriptor_number) const;
-  inline Tagged<Object> GetStrongValue(InternalIndex descriptor_number);
-  inline Tagged<Object> GetStrongValue(PtrComprCageBase cage_base,
-                                       InternalIndex descriptor_number);
+  inline Tagged<JSAny> GetStrongValue(InternalIndex descriptor_number);
+  inline Tagged<JSAny> GetStrongValue(PtrComprCageBase cage_base,
+                                      InternalIndex descriptor_number);
   inline Tagged<MaybeObject> GetValue(InternalIndex descriptor_number);
   inline Tagged<MaybeObject> GetValue(PtrComprCageBase cage_base,
                                       InternalIndex descriptor_number);
