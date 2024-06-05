@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a0eddc9_dfdb4b35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-05T00:08:14Z",
+      "side": 1,
+      "message": "Overall I think the implementation strategy here to key the storage using an actual private name is too inefficient. It\u0027s specced as a private name because that\u0027s the private storage mechanism available to the spec. AFAICT this private name in the spec never escapes to user code. Ideally we can reserve a slot and use that instead. The storage can\u0027t be reconfigured or deleted, right?\n\nMight be worth starting an informal design doc to brainstorm alternatives.",
+      "revId": "a5a6c003bd00a71a1ac86fdf8de408bddb0fc398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc6fa35d_eac6706b",
+        "filename": "src/builtins/builtins-object.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-05T00:08:14Z",
+      "side": 1,
+      "message": "IIRC `GetPrivateMember` and `SetPrivateMember` are for debug-evaluate, not ordinary evaluation. So something smells off here.",
+      "revId": "a5a6c003bd00a71a1ac86fdf8de408bddb0fc398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
