@@ -336,9 +336,6 @@ void MacroAssembler::RecordWriteField(Register object, int offset,
     Label ok;
     UseScratchRegisterScope temps(this);
     Register scratch = temps.Acquire();
-    if (AreAliased(object, value, scratch)) {
-      std::cout << object << " " << value << " " << scratch << std::endl;
-    }
     DCHECK(!AreAliased(object, value, scratch));
     AddWord(scratch, object, offset - kHeapObjectTag);
     And(scratch, scratch, Operand(kTaggedSize - 1));
@@ -6964,10 +6961,6 @@ void MacroAssembler::DropArguments(Register count, ArgumentsCountType type,
       DCHECK_NE(scratch, no_reg);
       SmiScale(scratch, count, kSystemPointerSizeLog2);
       AddWord(sp, sp, scratch);
-      break;
-    }
-    case kCountIsBytes: {
-      AddWord(sp, sp, count);
       break;
     }
   }
