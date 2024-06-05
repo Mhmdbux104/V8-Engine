@@ -246,8 +246,34 @@ RUNTIME_FUNCTION(Runtime_InitializeDisposableStack) {
 
   Handle<JSDisposableStack> disposable_stack =
       isolate->factory()->NewJSDisposableStack();
-  JSDisposableStack::Initialize(isolate, disposable_stack);
+  JSDisposableStack::InitializeDisposableStack(isolate, disposable_stack);
   return *disposable_stack;
+}
+
+RUNTIME_FUNCTION(Runtime_InitializeSyncDisposableStack) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+
+  Handle<JSSyncDisposableStack> disposable_stack =
+      isolate->factory()->NewJSSyncDisposableStack();
+  JSDisposableStack::InitializeDisposableStack(isolate, disposable_stack);
+  return *disposable_stack;
+}
+
+RUNTIME_FUNCTION(Runtime_InitializeAsyncDisposableStack) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+
+  Handle<JSAsyncDisposableStack> disposable_stack =
+      isolate->factory()->NewJSAsyncDisposableStack();
+  JSDisposableStack::InitializeDisposableStack(isolate, disposable_stack);
+  return *disposable_stack;
+}
+
+void AddToDisposableStack(Isolate* isolate, Handle<JSDisposableStack> stack,
+                          Handle<Object> value, Handle<Object> method,
+                          DisposeMethodCallType type, DisposeMethodHint hint) {
+  JSDisposableStack::Add(isolate, stack, value, method, type, hint);
 }
 
 RUNTIME_FUNCTION(Runtime_AddDisposableValue) {
@@ -270,8 +296,9 @@ RUNTIME_FUNCTION(Runtime_AddDisposableValue) {
 
   // Return the DisposableResource Record { [[ResourceValue]]: V, [[Hint]]:
   // hint, [[DisposeMethod]]: method }.
-  JSDisposableStack::Add(isolate, stack, value, dispose_method,
-                         DisposeMethodCallType::kValueIsReceiver);
+  AddToDisposableStack(isolate, stack, value, dispose_method,
+                       DisposeMethodCallType::kValueIsReceiver,
+                       DisposeMethodHint::kSyncDispose);
 
   return *value;
 }

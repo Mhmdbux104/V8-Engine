@@ -28,6 +28,13 @@ enum class DisposableStackState { kDisposed, kPending };
 // kValueIsArgument as DisposeMethodCallType.
 enum class DisposeMethodCallType { kValueIsReceiver = 0, kValueIsArgument = 1 };
 
+// Valid hints for a DisposableStack.
+// https://arai-a.github.io/ecma262-compare/?pr=3000&id=sec-disposableresource-records
+enum class DisposeMethodHint { kSyncDispose = 0, kAsyncDispose = 1 };
+
+using CallTypeBit = base::BitField<DisposeMethodCallType, 0, 1, uint32_t>;
+using HintBit = CallTypeBit::Next<DisposeMethodHint, 1>;
+
 class JSDisposableStack
     : public TorqueGeneratedJSDisposableStack<JSDisposableStack, JSObject> {
  public:
@@ -39,10 +46,11 @@ class JSDisposableStack
   DECL_PRIMITIVE_ACCESSORS(state, DisposableStackState)
   DECL_INT_ACCESSORS(length)
 
-  static void Initialize(Isolate* isolate, Handle<JSDisposableStack> stack);
+  static void InitializeDisposableStack(Isolate* isolate,
+                                        Handle<JSDisposableStack> stack);
   static void Add(Isolate* isolate, Handle<JSDisposableStack> disposable_stack,
                   Handle<Object> value, Handle<Object> method,
-                  DisposeMethodCallType type);
+                  DisposeMethodCallType type, DisposeMethodHint hint);
   static MaybeHandle<Object> CheckValueAndGetDisposeMethod(
       Isolate* isolate, Handle<Object> value);
   static Maybe<bool> DisposeResources(
@@ -50,6 +58,31 @@ class JSDisposableStack
       MaybeHandle<Object> maybe_error);
 
   TQ_OBJECT_CONSTRUCTORS(JSDisposableStack)
+};
+
+class JSSyncDisposableStack
+    : public TorqueGeneratedJSSyncDisposableStack<JSSyncDisposableStack,
+                                                  JSDisposableStack> {
+ public:
+  DECL_CAST(JSSyncDisposableStack)
+  DECL_VERIFIER(JSSyncDisposableStack)
+
+  static Maybe<bool> DisposeResources(
+      Isolate* isolate, Handle<JSSyncDisposableStack> disposable_stack,
+      MaybeHandle<Object> maybe_error);
+
+  TQ_OBJECT_CONSTRUCTORS(JSSyncDisposableStack)
+};
+
+class JSAsyncDisposableStack
+    : public TorqueGeneratedJSAsyncDisposableStack<JSAsyncDisposableStack,
+                                                   JSDisposableStack> {
+ public:
+  DECL_CAST(JSAsyncDisposableStack)
+  DECL_PRINTER(JSAsyncDisposableStack)
+  DECL_VERIFIER(JSAsyncDisposableStack)
+
+  TQ_OBJECT_CONSTRUCTORS(JSAsyncDisposableStack)
 };
 
 }  // namespace internal
