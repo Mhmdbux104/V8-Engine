@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dde50519_fd60f13c",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-05T13:20:06Z",
+      "side": 1,
+      "message": "Yes, see existing comment in `wasm.tq`.",
+      "parentUuid": "8016a1d7_7671dd62",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 24
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "02415d5d_b6ccb98c",
         "filename": "src/builtins/wasm.tq",
         "patchSetId": 2
@@ -94,6 +118,24 @@
       "writtenOn": "2024-05-29T14:34:52Z",
       "side": 1,
       "message": "Let\u0027s add an `\u003d nullptr` here.",
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd02fa3_66bd6700",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-05T13:20:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07924c89_79c1ec38",
       "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -158,6 +200,30 @@
       "writtenOn": "2024-05-29T13:26:17Z",
       "side": 1,
       "message": "Self-review: changed my mind on this, so this line is outdated. Will drop.",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 45
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "478def70_9bf24a09",
+        "filename": "src/wasm/signature-hashing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-05T13:20:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df567630_1557fb90",
       "range": {
         "startLine": 39,
         "startChar": 6,
@@ -238,6 +304,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "361eb348_e2f5d751",
+        "filename": "src/wasm/signature-hashing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-05T13:20:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ba0574f_065fe8b1",
+      "range": {
+        "startLine": 124,
+        "startChar": 15,
+        "endLine": 124,
+        "endChar": 39
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8937909_4b9791fb",
@@ -261,6 +351,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee3b484_d8bfd730",
+        "filename": "src/wasm/signature-hashing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-05T13:20:06Z",
+      "side": 1,
+      "message": "You\u0027re missing the fact that this is a typo 😊\nMeant to subtract `untagged...`.\nFixed.",
+      "parentUuid": "d8937909_4b9791fb",
+      "range": {
+        "startLine": 148,
+        "startChar": 34,
+        "endLine": 148,
+        "endChar": 65
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d85ed7d_7a264218",
@@ -274,6 +388,30 @@
       "writtenOn": "2024-05-29T14:34:52Z",
       "side": 1,
       "message": "Shouldn\u0027t all of these be `unsigned`?\nOtherwise, what happens if I have `4` untagged in registers? Wouldn\u0027t that be `0b100` and then it would be sign-extended to `0b111[...]11000` when decoding it? (I guess, you don\u0027t decode it anywhere as you only use it for hashing.)",
+      "range": {
+        "startLine": 169,
+        "startChar": 39,
+        "endLine": 169,
+        "endChar": 42
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1970e06_82138283",
+        "filename": "src/wasm/signature-hashing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-05T13:20:06Z",
+      "side": 1,
+      "message": "Done. (Shouldn\u0027t make a difference though: as you said, we never decode them.)",
+      "parentUuid": "6d85ed7d_7a264218",
       "range": {
         "startLine": 169,
         "startChar": 39,
@@ -343,6 +481,30 @@
       "writtenOn": "2024-05-29T13:26:17Z",
       "side": 1,
       "message": "Self-review: this test needs an entry in `mjsunit.status` to be skipped for non-Wasm configurations. Will fix.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "5eb443aeff382c2fc971325d5b819b897973ca6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21797cc2_cdd667e3",
+        "filename": "test/mjsunit/sandbox/wasm-signature-verification.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-05T13:20:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f0acfcb_40bd946c",
       "range": {
         "startLine": 6,
         "startChar": 0,
