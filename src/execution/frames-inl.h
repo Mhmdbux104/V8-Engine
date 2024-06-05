@@ -173,12 +173,7 @@ inline ApiCallbackExitFrame::ApiCallbackExitFrame(
 
 inline FullObjectSlot ApiCallbackExitFrame::receiver_slot() const {
   // The receiver is the first argument on the frame.
-  return FullObjectSlot(fp() +
-                        ApiCallbackExitFrameConstants::kFirstArgumentOffset);
-}
-
-inline FullObjectSlot ApiCallbackExitFrame::argc_slot() const {
-  return FullObjectSlot(fp() + ApiCallbackExitFrameConstants::kArgcOffset);
+  return FullObjectSlot(fp() + ApiCallbackExitFrameConstants::kReceiverOffset);
 }
 
 inline FullObjectSlot ApiCallbackExitFrame::context_slot() const {
@@ -191,6 +186,35 @@ inline FullObjectSlot ApiCallbackExitFrame::target_slot() const {
 
 inline FullObjectSlot ApiCallbackExitFrame::new_target_slot() const {
   return FullObjectSlot(fp() + ApiCallbackExitFrameConstants::kNewTargetOffset);
+}
+
+Tagged<Object> ApiCallbackExitFrame::receiver() const {
+  return *receiver_slot();
+}
+
+Tagged<HeapObject> ApiCallbackExitFrame::target() const {
+  Tagged<Object> function = *target_slot();
+  DCHECK(IsJSFunction(function) || IsFunctionTemplateInfo(function));
+  return HeapObject::cast(function);
+}
+
+void ApiCallbackExitFrame::set_target(Tagged<HeapObject> function) const {
+  DCHECK(IsJSFunction(function) || IsFunctionTemplateInfo(function));
+  target_slot().store(function);
+}
+
+int ApiCallbackExitFrame::ComputeParametersCount() const {
+  int argc = static_cast<int>(base::Memory<Address>(
+      fp() + ApiCallbackExitFrameConstants::kFCIArgcOffset));
+  DCHECK_GE(argc, 0);
+  return argc;
+}
+
+Tagged<Object> ApiCallbackExitFrame::GetParameter(int i) const {
+  DCHECK(i >= 0 && i < ComputeParametersCount());
+  int offset = ApiCallbackExitFrameConstants::kFirstArgumentOffset +
+               i * kSystemPointerSize;
+  return Tagged<Object>(base::Memory<Address>(fp() + offset));
 }
 
 inline ApiAccessorExitFrame::ApiAccessorExitFrame(

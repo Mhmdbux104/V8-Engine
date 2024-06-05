@@ -4546,19 +4546,14 @@ void Builtins::Generate_CallApiCallbackImpl(MacroAssembler* masm,
 
     // Context parameter.
     static_assert(ApiCallbackExitFrameConstants::kContextOffset ==
-                  4 * kSystemPointerSize);
+                  3 * kSystemPointerSize);
     __ Push(kContextRegister);
 
     // Argc parameter as a Smi.
     static_assert(ApiCallbackExitFrameConstants::kArgcOffset ==
-                  3 * kSystemPointerSize);
+                  2 * kSystemPointerSize);
     __ SmiTag(api_function_address);
     __ Push(api_function_address);
-
-    // Target parameter.
-    static_assert(ApiCallbackExitFrameConstants::kTargetOffset ==
-                  2 * kSystemPointerSize);
-    __ push(func_templ);
 
     __ PushReturnAddressFrom(argc);
 

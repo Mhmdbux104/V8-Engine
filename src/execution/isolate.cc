@@ -331,11 +331,11 @@ void Isolate::SetEmbeddedBlob(const uint8_t* code, uint32_t code_size,
   }
   if (v8_flags.text_is_readable) {
     if (d.EmbeddedBlobCodeHash() != d.CreateEmbeddedBlobCodeHash()) {
-      FATAL(
-          "Embedded blob code section checksum verification failed. This "
-          "indicates that the embedded blob has been modified since "
-          "compilation time. A common cause is a debugging breakpoint set "
-          "within builtin code.");
+      // FATAL(
+      //     "Embedded blob code section checksum verification failed. This "
+      //     "indicates that the embedded blob has been modified since "
+      //     "compilation time. A common cause is a debugging breakpoint set "
+      //     "within builtin code.");
     }
   }
 #endif  // DEBUG

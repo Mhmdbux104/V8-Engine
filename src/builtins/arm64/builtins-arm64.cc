@@ -4890,25 +4890,16 @@ void Builtins::Generate_CallApiCallbackImpl(MacroAssembler* masm,
     ASM_CODE_COMMENT_STRING(masm, "Push API_CALLBACK_EXIT frame arguments");
     __ Claim(exit_frame_params_count, kSystemPointerSize);
 
-    // Context parameter and padding.
-    static_assert(ApiCallbackExitFrameConstants::kOptionalPaddingSize ==
-                  kSystemPointerSize);
-    static_assert(ApiCallbackExitFrameConstants::kOptionalPaddingOffset ==
-                  5 * kSystemPointerSize);
+    // No padding is required.
+    static_assert(ApiCallbackExitFrameConstants::kOptionalPaddingSize == 0);
     static_assert(ApiCallbackExitFrameConstants::kContextOffset ==
-                  4 * kSystemPointerSize);
-    __ Stp(kContextRegister, xzr, MemOperand(sp, 2 * kSystemPointerSize));
-
-    // Argc parameter as a Smi.
-    static_assert(ApiCallbackExitFrameConstants::kArgcOffset ==
                   3 * kSystemPointerSize);
-    __ SmiTag(scratch, argc);
-    __ Str(scratch, MemOperand(sp, 1 * kSystemPointerSize));
-
-    // Target parameter.
-    static_assert(ApiCallbackExitFrameConstants::kTargetOffset ==
+    static_assert(ApiCallbackExitFrameConstants::kArgcOffset ==
                   2 * kSystemPointerSize);
-    __ Str(func_templ, MemOperand(sp, 0 * kSystemPointerSize));
+
+    // Argc parameter as Smi and context parameter.
+    __ SmiTag(scratch, argc);
+    __ Stp(scratch, kContextRegister, MemOperand(sp, 0 * kSystemPointerSize));
 
     __ LoadExternalPointerField(
         api_function_address,
