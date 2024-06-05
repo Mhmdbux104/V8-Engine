@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd8f7d5_d67e9c88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-05T11:52:17Z",
+      "side": 1,
+      "message": "Thanks for the data points. If it has a hardly measurable improvement on x86, it might still be beneficial for decreasing code size.\nSo yeah, I think it\u0027s probably best to ship it for all platforms and then we can tweak it on individual platforms if we see the need for it or if we think it would be impactful.",
+      "parentUuid": "cf65f144_31dcf8fe",
+      "revId": "0892c57f96919e2ee4f94798502c6c382014bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05aac568_2b98d00b",
