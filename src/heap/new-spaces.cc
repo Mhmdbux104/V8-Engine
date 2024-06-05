@@ -199,9 +199,13 @@ bool SemiSpace::GrowTo(size_t new_capacity) {
     memory_chunk_list_.PushBack(new_page);
     new_page->ClearLiveness();
     IncrementCommittedPhysicalMemory(new_page->CommittedPhysicalMemory());
-    // Duplicate the flags that was set on the old page.
-    new_page->Chunk()->SetFlagsNonExecutable(last_page()->Chunk()->GetFlags(),
-                                             MemoryChunk::kCopyOnFlipFlagsMask);
+    // `AllocatePage()` already initializes the basic flags for the new page. We
+    // merely need to set whether the page is in from or to space.
+    if (id_ == kToSpace) {
+      new_page->Chunk()->SetFlagNonExecutable(MemoryChunk::TO_PAGE);
+    } else {
+      new_page->Chunk()->SetFlagNonExecutable(MemoryChunk::FROM_PAGE);
+    }
     heap()->CreateFillerObjectAt(new_page->area_start(),
                                  static_cast<int>(new_page->area_size()));
   }
@@ -236,20 +240,16 @@ void SemiSpace::ShrinkTo(size_t new_capacity) {
   target_capacity_ = new_capacity;
 }
 
-void SemiSpace::FixPagesFlags(MemoryChunk::MainThreadFlags flags,
-                              MemoryChunk::MainThreadFlags mask) {
+void SemiSpace::FixPagesFlags() {
+  const auto basic_page_flags = MemoryChunk::YoungGenerationPageFlags(
+      heap()->incremental_marking()->marking_mode());
+  const auto to_space_flags = basic_page_flags | MemoryChunk::TO_PAGE;
+  const auto from_space_flags = basic_page_flags | MemoryChunk::FROM_PAGE;
   for (PageMetadata* page : *this) {
     MemoryChunk* chunk = page->Chunk();
     page->set_owner(this);
-    chunk->SetFlagsNonExecutable(flags, mask);
-    if (id_ == kToSpace) {
-      chunk->ClearFlagNonExecutable(MemoryChunk::FROM_PAGE);
-      chunk->SetFlagNonExecutable(MemoryChunk::TO_PAGE);
-      chunk->ClearFlagNonExecutable(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK);
-    } else {
-      chunk->SetFlagNonExecutable(MemoryChunk::FROM_PAGE);
-      chunk->ClearFlagNonExecutable(MemoryChunk::TO_PAGE);
-    }
+    chunk->SetFlagsNonExecutable(id_ == kToSpace ? to_space_flags
+                                                 : from_space_flags);
     DCHECK(chunk->InYoungGeneration());
   }
 }
@@ -303,8 +303,6 @@ void SemiSpace::Swap(SemiSpace* from, SemiSpace* to) {
   DCHECK(from->first_page());
   DCHECK(to->first_page());
 
-  auto saved_to_space_flags = to->current_page()->Chunk()->GetFlags();
-
   // We swap all properties but id_.
   std::swap(from->target_capacity_, to->target_capacity_);
   std::swap(from->maximum_capacity_, to->maximum_capacity_);
@@ -325,8 +323,10 @@ void SemiSpace::Swap(SemiSpace* from, SemiSpace* to) {
       });
   std::swap(from->committed_physical_memory_, to->committed_physical_memory_);
 
-  to->FixPagesFlags(saved_to_space_flags, MemoryChunk::kCopyOnFlipFlagsMask);
-  from->FixPagesFlags(MemoryChunk::NO_FLAGS, MemoryChunk::NO_FLAGS);
+  // Swapping the `memory_cunk_list_` essentially swaps out the pages (actual
+  // payload) from to and from space.
+  to->FixPagesFlags();
+  from->FixPagesFlags();
 }
 
 void SemiSpace::IncrementCommittedPhysicalMemory(size_t increment_value) {
