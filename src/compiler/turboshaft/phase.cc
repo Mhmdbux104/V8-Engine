@@ -104,6 +104,18 @@ void PrintTurboshaftGraphForTurbolizer(std::ofstream& stream,
       });
 #ifdef DEBUG
   PrintTurboshaftCustomDataPerBlock(
+      stream, "Custom Data", graph,
+      [](std::ostream& stream, const turboshaft::Graph& graph,
+         turboshaft::BlockIndex index) -> bool {
+        const Block& block = graph.Get(index);
+        auto kind = block.get_custom_data_kind();
+        if (kind == Block::CustomDataKind::kUnset) return false;
+        stream << "\\n"
+               << block.get_custom_data(kind)
+               << "(kind:" << static_cast<int>(kind) << ")\\n";
+        return true;
+      });
+  PrintTurboshaftCustomDataPerBlock(
       stream, "Type Refinements", graph,
       [](std::ostream& stream, const turboshaft::Graph& graph,
          turboshaft::BlockIndex index) -> bool {
