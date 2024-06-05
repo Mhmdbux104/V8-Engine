@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bdc5b85_82330226",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-05T08:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60e40955_6235995e",
+      "range": {
+        "startLine": 1105,
+        "startChar": 6,
+        "endLine": 1105,
+        "endChar": 7
+      },
+      "revId": "3b862e56e0088588bd47a29711d666f4c19aa5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c389a7a2_9183c52f",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-06-04T10:06:22Z",
       "side": 1,
       "message": "nit: Should we give this a name (e.g. `LazyDeoptSentinel`)? Same in the other places where we check for `-1`.",
+      "range": {
+        "startLine": 2515,
+        "startChar": 57,
+        "endLine": 2515,
+        "endChar": 59
+      },
+      "revId": "3b862e56e0088588bd47a29711d666f4c19aa5c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d57d93_2b6b0b80",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2515,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-05T08:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c389a7a2_9183c52f",
       "range": {
         "startLine": 2515,
         "startChar": 57,
