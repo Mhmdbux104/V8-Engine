@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03739b88_2b6333d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-05T10:05:05Z",
+      "side": 1,
+      "message": "Sorry for the late review.\nThis is somewhat complicated. Do we have real world use cases or benchmkarks benefiting from it to measure this on other platforms as well?\nIt would be a bit unfortunate to have this only for arm64.",
+      "revId": "0892c57f96919e2ee4f94798502c6c382014bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05aac568_2b98d00b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-05T10:05:05Z",
+      "side": 1,
+      "message": "Is there any reason to put this into this file? Otherwise let\u0027s move it into thurboshaft-graph-interface.cc.",
+      "range": {
+        "startLine": 764,
+        "startChar": 3,
+        "endLine": 764,
+        "endChar": 27
+      },
+      "revId": "0892c57f96919e2ee4f94798502c6c382014bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb70ec65_13306cb3",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-05T10:05:05Z",
+      "side": 1,
+      "message": "This is only unreachable because we assume that `kMaxComparesPerTarget \u003c\u003d 2`?\nWe should add a `static_assert` here.",
+      "range": {
+        "startLine": 671,
+        "startChar": 14,
+        "endLine": 671,
+        "endChar": 28
+      },
+      "revId": "0892c57f96919e2ee4f94798502c6c382014bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74233de2_59ca218b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-05T10:05:05Z",
+      "side": 1,
+      "message": "Nit: For readability, this might be better:\n```suggestion\n              return __ Word32BitwiseOr(__ Word32Equal(key.op, cases[0]),\n                                        __ Word32Equal(key.op, cases[1]));\n```",
+      "range": {
+        "startLine": 675,
+        "startChar": 0,
+        "endLine": 678,
+        "endChar": 72
+      },
+      "revId": "0892c57f96919e2ee4f94798502c6c382014bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99cf5a9_cfd8e9df",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-05T10:05:05Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n              __ Word32Equal(__ Int32LessThan(key.op, 0), 0);\n```",
+      "range": {
+        "startLine": 707,
+        "startChar": 14,
+        "endLine": 708,
+        "endChar": 51
+      },
+      "revId": "0892c57f96919e2ee4f94798502c6c382014bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
