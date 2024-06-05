@@ -28,6 +28,7 @@
 #include "include/v8-unwinder-state.h"
 #include "include/v8-util.h"
 #include "include/v8-wasm.h"
+#include "src/api/api-arguments.h"
 #include "src/api/api-inl.h"
 #include "src/api/api-natives.h"
 #include "src/base/functional.h"
@@ -3942,6 +3943,20 @@ i::Isolate* i::IsolateFromNeverReadOnlySpaceObject(i::Address obj) {
   return i::GetIsolateFromWritableObject(
       i::HeapObject::cast(i::Tagged<i::Object>(obj)));
 }
+
+namespace api_internal {
+void InitializePropertyCallbackInfoHolderV2(internal::Address* args) {
+  using PCA = i::PropertyCallbackArguments;
+  i::Tagged<i::JSReceiver> holder =
+      i::JSReceiver::cast(i::Tagged<i::Object>(args[PCA::kHolderIndex]));
+  if (i::IsJSGlobalObject(holder)) {
+    args[PCA::kHolderV2Index] =
+        i::JSGlobalObject::cast(holder)->global_proxy().ptr();
+  } else {
+    args[PCA::kHolderV2Index] = holder.ptr();
+  }
+}
+}  // namespace api_internal
 
 bool i::ShouldThrowOnError(i::Isolate* i_isolate) {
   return i::GetShouldThrow(i_isolate, Nothing<i::ShouldThrow>()) ==
@@ -11901,7 +11916,16 @@ bool ValidatePropertyCallbackInfo(const PropertyCallbackInfo<T>& info) {
   auto* i_isolate = reinterpret_cast<i::Isolate*>(info.GetIsolate());
   CHECK_EQ(i_isolate, Isolate::Current());
   CHECK(info.This()->IsValue());
+  // Allow usages of v8::PropertyCallbackInfo<T>::Holder() for now.
+  // TODO(https://crbug.com/333672197): remove.
+  START_ALLOW_USE_DEPRECATED()
   CHECK(info.Holder()->IsObject());
+  END_ALLOW_USE_DEPRECATED()
+  CHECK(info.HolderV2()->IsObject());
+  i::DirectHandle<i::JSReceiver> holderV2 =
+      Utils::OpenDirectHandle(*info.HolderV2());
+  CHECK(!i::IsJSGlobalObject(*holderV2));
+
   CHECK(info.Data()->IsValue());
   USE(info.ShouldThrowOnError());
   if (!std::is_same<T, void>::value) {

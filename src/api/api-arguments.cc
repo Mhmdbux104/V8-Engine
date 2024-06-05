@@ -19,7 +19,12 @@ PropertyCallbackArguments::PropertyCallbackArguments(
 #endif  // DEBUG
 {
   slot_at(T::kThisIndex).store(self);
-  slot_at(T::kHolderIndex).store(holder);
+  if (IsJSGlobalObject(holder)) {
+    slot_at(T::kHolderIndex)
+        .store(JSGlobalObject::cast(holder)->global_proxy());
+  } else {
+    slot_at(T::kHolderIndex).store(holder);
+  }
   slot_at(T::kDataIndex).store(data);
   slot_at(T::kIsolateIndex)
       .store(Tagged<Object>(reinterpret_cast<Address>(isolate)));
@@ -32,7 +37,7 @@ PropertyCallbackArguments::PropertyCallbackArguments(
   // It cannot escape into js as it's removed in Call below.
   Tagged<HeapObject> the_hole_value = ReadOnlyRoots(isolate).the_hole_value();
   slot_at(T::kReturnValueIndex).store(the_hole_value);
-  slot_at(T::kUnusedIndex).store(Smi::zero());
+  slot_at(T::kHolderV2Index).store(Smi::zero());
   DCHECK(IsHeapObject(*slot_at(T::kHolderIndex)));
   DCHECK(IsSmi(*slot_at(T::kIsolateIndex)));
 }
