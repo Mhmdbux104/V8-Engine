@@ -67,8 +67,15 @@ MemoryChunk::MainThreadFlags MutablePageMetadata::InitialFlags(
     flags |= MemoryChunk::YoungGenerationPageFlags(
         heap()->incremental_marking()->marking_mode());
   } else {
-    flags |= MemoryChunk::OldGenerationPageFlags(
-        heap()->incremental_marking()->marking_mode(), owner()->identity());
+    const auto marking_mode = heap()->incremental_marking()->marking_mode();
+    flags |=
+        MemoryChunk::OldGenerationPageFlags(marking_mode, owner()->identity());
+    if (heap()->incremental_marking()->black_allocation()) {
+      // Disable the write barrier for objects pointing to this page.
+      flags &= ~MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING;
+      // And mark the page as black allocated.
+      flags |= MemoryChunk::BLACK_ALLOCATED;
+    }
   }
 
   if (executable == EXECUTABLE) {
