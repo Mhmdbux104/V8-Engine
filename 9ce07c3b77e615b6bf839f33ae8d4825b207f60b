@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b64adf16_b94c0c2c",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1002897
+      },
+      "writtenOn": "2024-06-05T17:53:04Z",
+      "side": 1,
+      "message": "Update the comment to reflect the API change:\n\n```suggestion\n  // Find the first gap between existing virtual memory ranges that has enough\n  // space to place a region with minimum_size within (boundary_start, \n  // boundary_end)\n```",
+      "range": {
+        "startLine": 314,
+        "startChar": 2,
+        "endLine": 315,
+        "endChar": 78
+      },
+      "revId": "9ce07c3b77e615b6bf839f33ae8d4825b207f60b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
