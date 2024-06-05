@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6833dbb_7a5d11b1",
+        "filename": "src/sandbox/cppheap-pointer-table.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-06-05T14:24:08Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "de211dcf_c076c3ea",
+      "revId": "9a51300c62d3f249704b1e6f2b7d8838deda2d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36334e08_8a4a002a",
@@ -125,6 +143,30 @@
       "writtenOn": "2024-05-30T13:59:39Z",
       "side": 1,
       "message": "Is this still needed?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "9a51300c62d3f249704b1e6f2b7d8838deda2d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd814fc_090c6c95",
+        "filename": "src/sandbox/trusted-pointer-table.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-06-05T14:24:08Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "d89ccc12_043ae03c",
       "range": {
         "startLine": 7,
         "startChar": 0,

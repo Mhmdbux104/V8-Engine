@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0447c6a3_c86ad10c",
+        "filename": "src/sandbox/external-entity-table-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-06-05T14:24:08Z",
+      "side": 1,
+      "message": "I only kept the writable iterator, so this doesn\u0027t apply anymore",
+      "parentUuid": "8892fdaa_880a79ce",
+      "revId": "9a34cceaef963b86a59bf836767d57ef7796187a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04e3bf5c_47786064",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-06-04T07:58:01Z",
       "side": 1,
       "message": "Maybe add DCHECKs here and below that this doesn\u0027t underflow or is incremented past `kMaxCapacity`?",
+      "revId": "9a34cceaef963b86a59bf836767d57ef7796187a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb5c7bf_2e33b35d",
+        "filename": "src/sandbox/external-entity-table.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-06-05T14:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04e3bf5c_47786064",
       "revId": "9a34cceaef963b86a59bf836767d57ef7796187a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc2636b_2d83d341",
+        "filename": "src/sandbox/external-entity-table.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-06-05T14:24:08Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "ac70a8eb_34719b61",
+      "revId": "9a34cceaef963b86a59bf836767d57ef7796187a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1b81312_14ed438a",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-06-04T07:58:01Z",
       "side": 1,
       "message": "I wonder if we can have the best of both worlds:\n* Keep `at` the way it was, returning a `Entry\u0026`. This is consistent with e.g. std::vector::at and makes the code a little nicer IMO (e.g. avoid things like `\u0026*at(first)`)\n* Add an additional `iter_at` method that returns in iterator\n* Only use `iter_at` in the base class (with a comment above its definition that it should be used for writes in base classes since child classes might be write protected), but use `at` in the child classes, potentially with an explicit scope even (which is maybe actually better as it makes it explicit that the table is being unlocked)\n\nWDYT?",
+      "revId": "9a34cceaef963b86a59bf836767d57ef7796187a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a8d293_fbabc1f1",
+        "filename": "src/sandbox/external-entity-table.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-06-05T14:24:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1b81312_14ed438a",
       "revId": "9a34cceaef963b86a59bf836767d57ef7796187a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
