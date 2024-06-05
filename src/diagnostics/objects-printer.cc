@@ -2157,6 +2157,7 @@ void Code::CodePrint(std::ostream& os, const char* name, Address current_pc) {
     os << "\n - constant_pool_offset: " << constant_pool_offset();
   }
   os << "\n - code_comments_offset: " << code_comments_offset();
+  os << "\n - parameter_count: " << parameter_count();
 
   // Then, InstructionStream:
   if (has_instruction_stream()) {

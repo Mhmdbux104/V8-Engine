@@ -45,11 +45,70 @@ namespace internal {
 #define __ ACCESS_MASM(masm)
 
 void Builtins::Generate_Adaptor(MacroAssembler* masm, Address address) {
+  // ----------- S t a t e -------------
+  //  -- rax: number of arguments (untagged)
+  //  -- rdi: function
+  //  -- rdx: new target
+  //  -- rsi: context
+  //  -- sp[...]: arguments
+  // -----------------------------------
   __ CodeEntry();
+
+  // TODO(saelo): probably we want to move this back into
+  // AdaptorWithBuiltinExitFrame, but that may now need to become an ASM
+  // builtin.
+
+  auto actual_argc = rax;
+
+  // Perform argument adaption if necessary.
+  __ LoadTaggedField(r15, FieldOperand(kJavaScriptCallTargetRegister,
+                                       JSFunction::kSharedFunctionInfoOffset));
+  __ movzxwq(
+      r15, FieldOperand(r15, SharedFunctionInfo::kFormalParameterCountOffset));
+  // TODO(saelo) don't fetch the parameter count from the SFI. Instead, for
+  // example pass it as parameter to Generate_Adaptor, along with the address.
+  const bool update_actual_argument_count = true;
+  __ AdaptArgumentsIfNecessary(r15, update_actual_argument_count);
+
+  // Update arguments count for CEntry to contain the number of arguments
+  // including the receiver and the extra arguments.
+  __ addl(actual_argc,
+          Immediate(BuiltinExitFrameConstants::kNumExtraArgsWithoutReceiver));
+
+  // Make sure we operate in the context of the called function (for example
+  // ConstructStubs implemented in C++ will be run in the context of the caller
+  // instead of the callee, due to the way that [[Construct]] is defined for
+  // ordinary functions).
+  __ LoadTaggedField(
+      kContextRegister,
+      FieldOperand(kJavaScriptCallTargetRegister, JSFunction::kContextOffset));
+
+  // Push additional arguments.
+  __ PopReturnAddressTo(r15);
+  __ PushRoot(RootIndex::kTheHoleValue);  // Padding
+  __ SmiTag(rcx, rax);
+  __ Push(rcx);  // Smi argument count
+  __ Push(kJavaScriptCallTargetRegister);
+  __ Push(kJavaScriptCallNewTargetRegister);
+  __ PushReturnAddressFrom(r15);
 
   __ LoadAddress(kJavaScriptCallExtraArg1Register,
                  ExternalReference::Create(address));
-  __ TailCallBuiltin(Builtin::kAdaptorWithBuiltinExitFrame);
+
+  const bool builtin_exit_frame = true;
+  const bool switch_to_central_stack = false;
+  Builtin centry = Builtins::CEntry(1, ArgvMode::kStack, builtin_exit_frame,
+                                    switch_to_central_stack);
+  __ TailCallBuiltin(centry);
+}
+
+void Builtins::Generate_OutOfLineAdaptArguments(MacroAssembler* masm) {
+  Register scratch = rbx;
+  __ PopReturnAddressTo(scratch);
+  __ subl(r15, rax);
+  __ AdaptArguments(r15);
+  __ PushReturnAddressFrom(scratch);
+  __ ret(0);
 }
 
 namespace {
@@ -1093,11 +1152,18 @@ void Builtins::Generate_InterpreterEntryTrampoline(
 
   // Get the bytecode array from the function object and load it into
   // kInterpreterBytecodeArrayRegister.
-  const Register shared_function_info(r11);
+  const Register shared_function_info(r12);
   __ LoadTaggedField(
       shared_function_info,
       FieldOperand(closure, JSFunction::kSharedFunctionInfoOffset));
   ResetSharedFunctionInfoAge(masm, shared_function_info);
+
+  // TODO(saelo) don't fetch the parameter count from the SFI. Instead, obtain
+  // it from the BytecodeArray or the (baseline) Code.
+  __ movzxwq(r15,
+             FieldOperand(shared_function_info,
+                          SharedFunctionInfo::kFormalParameterCountOffset));
+  __ AdaptArgumentsIfNecessary(r15);
 
   // The bytecode array could have been flushed from the shared function info,
   // if so, call into CompileLazy.
@@ -1105,6 +1171,11 @@ void Builtins::Generate_InterpreterEntryTrampoline(
   GetSharedFunctionInfoBytecodeOrBaseline(
       masm, shared_function_info, kInterpreterBytecodeArrayRegister,
       kScratchRegister, &is_baseline, &compile_lazy);
+
+  // TODO(saelo): use this instead of loading the parameter count from the SFI.
+  // __ movzxwl(r15, FieldOperand(kInterpreterBytecodeArrayRegister,
+  //                             BytecodeArray::kParameterSizeOffset));
+  // __ AdaptArgumentsIfNecessary(r15);
 
   Label push_stack_frame;
   Register feedback_vector = rbx;
@@ -1222,12 +1293,14 @@ void Builtins::Generate_InterpreterEntryTrampoline(
     masm->isolate()->heap()->SetInterpreterEntryReturnPCOffset(
         masm->pc_offset());
   } else {
+    /*
     DCHECK_EQ(mode, InterpreterEntryTrampolineMode::kForProfiling);
     // Both versions must be the same up to this point otherwise the builtins
     // will not be interchangable.
     CHECK_EQ(
         masm->isolate()->heap()->interpreter_entry_return_pc_offset().value(),
         masm->pc_offset());
+    */
   }
 
   // Any returns to the entry trampoline are either due to the return bytecode
@@ -1310,9 +1383,15 @@ void Builtins::Generate_InterpreterEntryTrampoline(
     __ ReplaceClosureCodeWithOptimizedCode(
         rcx, closure, kInterpreterBytecodeArrayRegister,
         WriteBarrierDescriptor::SlotAddressRegister());
+
+    // TODO(saelo): use this instead of loading the value from the SFI.
+    // __ movzxwl(r15, FieldOperand(rcx, Code::kParameterCountOffset));
+    // __ AdaptArgumentsIfNecessary(r15);
+
     __ JumpCodeObject(rcx, kJSEntrypointTag);
 
     __ bind(&install_baseline_code);
+    // TODO(saelo): probably also need argument adaption here?
     __ GenerateTailCallToReturnedCode(Runtime::kInstallBaselineCode);
   }
 #endif  // !V8_JITLESS
@@ -2577,8 +2656,9 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
   //  -- rsi : the function context.
   // -----------------------------------
 
-  __ movzxwq(
-      rbx, FieldOperand(rdx, SharedFunctionInfo::kFormalParameterCountOffset));
+  __ LoadTrustedPointerField(rbx, FieldOperand(rdi, JSFunction::kCodeOffset),
+                             kCodeIndirectPointerTag, kScratchRegister);
+  __ movzxwq(rbx, FieldOperand(rbx, Code::kParameterCountOffset));
   __ InvokeFunctionCode(rdi, no_reg, rbx, rax, InvokeType::kJump);
 }
 

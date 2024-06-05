@@ -14,23 +14,26 @@
 namespace v8 {
 namespace internal {
 
-void LazyBuiltinsAssembler::GenerateTailCallToJSCode(
-    TNode<Code> code, TNode<JSFunction> function) {
+void LazyBuiltinsAssembler::GenerateTailCallToJSCode(TNode<Code> code,
+                                                     TNode<JSFunction> function,
+                                                     bool adapt_arguments) {
   auto argc = UncheckedParameter<Int32T>(Descriptor::kActualArgumentsCount);
   auto context = Parameter<Context>(Descriptor::kContext);
   auto new_target = Parameter<Object>(Descriptor::kNewTarget);
-  TailCallJSCode(code, context, function, new_target, argc);
+  TailCallJSCode(code, context, function, new_target, argc, adapt_arguments);
 }
 
 void LazyBuiltinsAssembler::GenerateTailCallToReturnedCode(
-    Runtime::FunctionId function_id, TNode<JSFunction> function) {
+    Runtime::FunctionId function_id, TNode<JSFunction> function,
+    bool adapt_arguments) {
   auto context = Parameter<Context>(Descriptor::kContext);
   TNode<Code> code = CAST(CallRuntime(function_id, context, function));
-  GenerateTailCallToJSCode(code, function);
+  GenerateTailCallToJSCode(code, function, adapt_arguments);
 }
 
 void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
-    TNode<JSFunction> function, TNode<FeedbackVector> feedback_vector) {
+    TNode<JSFunction> function, TNode<FeedbackVector> feedback_vector,
+    bool adapt_arguments) {
   Label fallthrough(this), may_have_optimized_code(this),
       maybe_needs_logging(this);
 
@@ -47,14 +50,15 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
   GotoIfNot(
       IsSetWord32(flags, FeedbackVector::kFlagsTieringStateIsAnyRequested),
       &maybe_needs_logging);
-  GenerateTailCallToReturnedCode(Runtime::kCompileOptimized, function);
+  GenerateTailCallToReturnedCode(Runtime::kCompileOptimized, function,
+                                 adapt_arguments);
 
   BIND(&maybe_needs_logging);
   {
     GotoIfNot(IsSetWord32(flags, FeedbackVector::kFlagsLogNextExecution),
               &may_have_optimized_code);
-    GenerateTailCallToReturnedCode(Runtime::kFunctionLogNextExecution,
-                                   function);
+    GenerateTailCallToReturnedCode(Runtime::kFunctionLogNextExecution, function,
+                                   adapt_arguments);
   }
 
   BIND(&may_have_optimized_code);
@@ -78,13 +82,14 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
     // the optimized functions list, then tail call the optimized code.
     StoreCodePointerField(function, JSFunction::kCodeOffset, optimized_code);
     Comment("MaybeTailCallOptimizedCodeSlot:: GenerateTailCallToJSCode");
-    GenerateTailCallToJSCode(optimized_code, function);
+    GenerateTailCallToJSCode(optimized_code, function, adapt_arguments);
 
     // Optimized code slot contains deoptimized code, or the code is cleared
     // and tiering state hasn't yet been updated. Evict the code, update the
     // state and re-enter the closure's code.
     BIND(&heal_optimized_code_slot);
-    GenerateTailCallToReturnedCode(Runtime::kHealOptimizedCodeSlot, function);
+    GenerateTailCallToReturnedCode(Runtime::kHealOptimizedCodeSlot, function,
+                                   adapt_arguments);
   }
 
   // Fall-through if the optimized code cell is clear and the tiering state is
@@ -123,7 +128,7 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
   CSA_DCHECK(this, IsFeedbackVector(feedback_cell_value));
 
   // Is there a tiering state or optimized code in the feedback vector?
-  MaybeTailCallOptimizedCodeSlot(function, CAST(feedback_cell_value));
+  MaybeTailCallOptimizedCodeSlot(function, CAST(feedback_cell_value), true);
   Goto(&maybe_use_sfi_code);
 
   // At this point we have a candidate InstructionStream object. It's *not* a
@@ -152,10 +157,10 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
   Goto(&tailcall_code);
 
   BIND(&tailcall_code);
-  GenerateTailCallToJSCode(code.value(), function);
+  GenerateTailCallToJSCode(code.value(), function, true);
 
   BIND(&compile_function);
-  GenerateTailCallToReturnedCode(Runtime::kCompileLazy, function);
+  GenerateTailCallToReturnedCode(Runtime::kCompileLazy, function, true);
 }
 
 TF_BUILTIN(CompileLazy, LazyBuiltinsAssembler) {
@@ -170,7 +175,7 @@ TF_BUILTIN(CompileLazyDeoptimizedCode, LazyBuiltinsAssembler) {
   TNode<Code> code = HeapConstantNoHole(BUILTIN_CODE(isolate(), CompileLazy));
   // Set the code slot inside the JSFunction to CompileLazy.
   StoreCodePointerField(function, JSFunction::kCodeOffset, code);
-  GenerateTailCallToJSCode(code, function);
+  GenerateTailCallToJSCode(code, function, false);
 }
 
 }  // namespace internal
