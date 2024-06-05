@@ -242,10 +242,12 @@ void SemiSpace::ShrinkTo(size_t new_capacity) {
 }
 
 void SemiSpace::FixPagesFlags() {
-  const auto to_space_flags =
-      MemoryChunk::YoungGenerationPageFlags(
-          heap()->incremental_marking()->marking_mode()) |
-      MemoryChunk::TO_PAGE;
+  auto to_space_flags = MemoryChunk::YoungGenerationPageFlags(
+                            heap()->incremental_marking()->marking_mode()) |
+                        MemoryChunk::TO_PAGE;
+  if (heap()->incremental_marking()->IsMajorMarking()) {
+    to_space_flags |= MemoryChunk::UNKNOWN_OBJECT_CONSTRUCTION_STATE;
+  }
   for (PageMetadata* page : *this) {
     MemoryChunk* chunk = page->Chunk();
     page->set_owner(this);
@@ -364,14 +366,28 @@ void SemiSpace::AddRangeToActiveSystemPages(Address start, Address end) {
                                    MemoryAllocator::GetCommitPageSize());
 }
 
-void SemiSpace::set_age_mark(Address mark) {
+void SemiSpace::MarkObjectsAsConstructed(Address mark) {
   age_mark_ = mark;
   PageMetadata* age_mark_page = PageMetadata::FromAllocationAreaAddress(mark);
   DCHECK_EQ(age_mark_page->owner(), this);
   // Mark all pages up to the one containing mark.
   for (PageMetadata* p : *this) {
-    p->Chunk()->SetFlagNonExecutable(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK);
-    if (p == age_mark_page) break;
+    auto* chunk = p->Chunk();
+    chunk->SetFlagNonExecutable(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK);
+    if (p == age_mark_page) {
+      break;
+    }
+    // All pages that are strictly before the page containing the age mark are
+    // guaranteed to only ever contain objects that are fully constructed.
+    chunk->ClearFlagNonExecutable(
+        MemoryChunk::UNKNOWN_OBJECT_CONSTRUCTION_STATE);
+  }
+}
+
+void SemiSpace::MarkAllPagesAsFullyConstructed() {
+  for (PageMetadata* p : *this) {
+    p->Chunk()->ClearFlagNonExecutable(
+        MemoryChunk::UNKNOWN_OBJECT_CONSTRUCTION_STATE);
   }
 }
 
@@ -515,8 +531,8 @@ void SemiSpaceNewSpace::Grow() {
   DCHECK_SEMISPACE_ALLOCATION_TOP(allocation_top(), to_space_);
 }
 
-void SemiSpaceNewSpace::set_age_mark_to_top() {
-  to_space_.set_age_mark(allocation_top());
+void SemiSpaceNewSpace::MarkObjectsAsConstructed() {
+  to_space_.MarkObjectsAsConstructed(allocation_top());
 }
 
 void SemiSpaceNewSpace::Shrink() {
@@ -769,7 +785,9 @@ void SemiSpaceNewSpace::EvacuatePrologue() {
 }
 
 void SemiSpaceNewSpace::GarbageCollectionEpilogue() {
-  set_age_mark_to_top();
+  MarkObjectsAsConstructed();
+  to_space_.MarkAllPagesAsFullyConstructed();
+  from_space_.MarkAllPagesAsFullyConstructed();
 }
 
 void SemiSpaceNewSpace::ZapUnusedMemory() {
@@ -852,6 +870,19 @@ void SemiSpaceNewSpace::Free(Address start, Address end) {
 AllocatorPolicy* SemiSpaceNewSpace::CreateAllocatorPolicy(
     MainAllocator* allocator) {
   return new SemiSpaceNewSpaceAllocatorPolicy(this, allocator);
+}
+
+void SemiSpaceNewSpace::NotifyIncrementalMarkingStart() {
+  ResetParkedAllocationBuffers();
+  const Address top = allocation_top();
+  if (top) {
+    auto* meta = PageMetadata::FromAllocationAreaAddress(allocation_top());
+    while (meta) {
+      meta->Chunk()->SetFlagNonExecutable(
+          MemoryChunk::UNKNOWN_OBJECT_CONSTRUCTION_STATE);
+      meta = meta->next_page();
+    }
+  }
 }
 
 // -----------------------------------------------------------------------------
@@ -1006,6 +1037,13 @@ PagedNewSpace::~PagedNewSpace() {
 AllocatorPolicy* PagedNewSpace::CreateAllocatorPolicy(
     MainAllocator* allocator) {
   return new PagedNewSpaceAllocatorPolicy(this, allocator);
+}
+
+void PagedNewSpace::NotifyIncrementalMarkingStart() {
+  heap()->main_thread_local_heap()->FreeLinearAllocationAreas();
+  for (PageMetadata* page : *heap_->new_space()) {
+    paged_space()->DropFreeListCategories(page);
+  }
 }
 
 }  // namespace internal

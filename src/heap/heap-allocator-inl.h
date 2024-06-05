@@ -99,6 +99,10 @@ V8_WARN_UNUSED_RESULT V8_INLINE AllocationResult HeapAllocator::AllocateRaw(
     local_heap_->Safepoint();
   }
 
+#ifdef DEBUG
+  PublishPendingYoungAllocations();
+#endif  // DEBUG
+
   const size_t large_object_threshold = heap_->MaxRegularHeapObjectSize(type);
   const bool large_object =
       static_cast<size_t>(size_in_bytes) > large_object_threshold;
