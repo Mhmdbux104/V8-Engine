@@ -705,6 +705,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "321e14c9_435946a5",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-05T08:41:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "74652fd0_bc2fee72",
+      "range": {
+        "startLine": 280,
+        "startChar": 8,
+        "endLine": 280,
+        "endChar": 34
+      },
+      "revId": "0fbd6f10eba2fd20cb855c86c028619df60faf17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48bcf6c9_d1bb7738",

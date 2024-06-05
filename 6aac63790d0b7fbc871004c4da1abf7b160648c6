@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1659845_4bb26863",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-05T08:41:48Z",
+      "side": 1,
+      "message": "Do we need the vector to be zone\u0027d allocated? Should we try a stack based one?\nMaybe a SmallVector\u003c32\u003e (32 blocks? or maybe a bit more) would suffice for most cases and should be faster? Specially if we pop_back the value in the next loop (so it doesn\u0027t grow to deferred_count).",
+      "range": {
+        "startLine": 987,
+        "startChar": 4,
+        "endLine": 987,
+        "endChar": 46
+      },
+      "revId": "6aac63790d0b7fbc871004c4da1abf7b160648c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c7cd74_a3f4b76b",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-05T08:41:48Z",
+      "side": 1,
+      "message": "You are adding things to the work queue and loop with with an index. Are you sure this is correct?\n\nUsually I\u0027d do something like that:\n```\nwhile(!work_queue.empty()) {\n  auto block \u003d work_queue.last();\n  work_queue.pop_back();\n  // algo that maybe adds something to the queue\n}\n```",
+      "range": {
+        "startLine": 1000,
+        "startChar": 3,
+        "endLine": 1000,
+        "endChar": 52
+      },
+      "revId": "6aac63790d0b7fbc871004c4da1abf7b160648c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c1cf5e1_cf46756b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-05T08:41:48Z",
+      "side": 1,
+      "message": "Maybe we should have an weak implication in flags instead of this DCHECK?",
+      "range": {
+        "startLine": 571,
+        "startChar": 6,
+        "endLine": 571,
+        "endChar": 46
+      },
+      "revId": "6aac63790d0b7fbc871004c4da1abf7b160648c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0634d5ae_b0d0b8ef",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-05T08:41:48Z",
+      "side": 1,
+      "message": "This could be written as:\n\n```\nbool check_is_true \u003d (GetCurrentBranchType() \u003d\u003d BranchType::kBranchIfTrue);\nif (BuildCheckCondition\u003cControlNodeT\u003e(check_is_true, \n    DeoptimizeReason::kUnexpectedBranch, control_inputs,\n    std::forward\u003cArgs\u003e(args)...)) {\n  return FromBool(check_is_true);\n}\n```",
+      "range": {
+        "startLine": 575,
+        "startChar": 0,
+        "endLine": 584,
+        "endChar": 7
+      },
+      "revId": "6aac63790d0b7fbc871004c4da1abf7b160648c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c59069a6_f06f7701",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-05T08:41:48Z",
+      "side": 1,
+      "message": "Same here?",
+      "revId": "6aac63790d0b7fbc871004c4da1abf7b160648c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d197c20a_e1a9a6d2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-05T08:41:48Z",
+      "side": 1,
+      "message": "Similar to this.",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 5
+      },
+      "revId": "6aac63790d0b7fbc871004c4da1abf7b160648c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eaf4d4f_3d7253d0",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-05T08:41:48Z",
+      "side": 1,
+      "message": "The control inputs shopuld be the same right? It is coming from BranchIfInt32Compare.\nWhy not change all that to:\n```\nreturn builder_-\u003eAddNewNode\u003cCheckInt32Condition\u003e(\n            control_inputs, AssertConditionFromOperation(check_true ? operation : NegateOperation(operation)), reason);\n```",
+      "range": {
+        "startLine": 627,
+        "startChar": 0,
+        "endLine": 644,
+        "endChar": 3
+      },
+      "revId": "6aac63790d0b7fbc871004c4da1abf7b160648c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
