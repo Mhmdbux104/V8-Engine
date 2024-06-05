@@ -39,6 +39,30 @@
       },
       "revId": "4738c8a93f132cef1c1e0ed26be2e9127bfefe9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "799ce9c6_9214d07d",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1477,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-05T08:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca71ad2d_c65433ae",
+      "range": {
+        "startLine": 1477,
+        "startChar": 10,
+        "endLine": 1477,
+        "endChar": 55
+      },
+      "revId": "4738c8a93f132cef1c1e0ed26be2e9127bfefe9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
