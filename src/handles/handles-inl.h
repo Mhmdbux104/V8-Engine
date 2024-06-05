@@ -47,8 +47,14 @@ Handle<T> Handle<T>::New(Tagged<T> object, Isolate* isolate) {
 template <typename T>
 template <typename S>
 const Handle<T> Handle<T>::cast(Handle<S> that) {
-  T::cast(*FullObjectSlot(that.location()));
+  Tagged<T>::cast(*FullObjectSlot(that.location()));
   return Handle<T>(that.location_);
+}
+
+template <typename To, typename From>
+inline Handle<To> Cast(Handle<From> value) {
+  DCHECK_IMPLIES(!value.is_null(), Is<To>(*value));
+  return Handle<To>(value.location_);
 }
 
 template <typename T>
@@ -120,6 +126,12 @@ V8_INLINE const DirectHandle<T> DirectHandle<T>::cast(Handle<S> that) {
   DCHECK(that.location() != nullptr);
   T::cast(*FullObjectSlot(that.address()));
   return DirectHandle<T>(*that.location());
+}
+
+template <typename To, typename From>
+inline DirectHandle<To> Cast(DirectHandle<From> value) {
+  DCHECK(Is<To>(*value));
+  return DirectHandle<To>(value.location_);
 }
 
 template <typename T>

@@ -162,7 +162,7 @@ Handle<Object> PropertyCallbackArguments::CallNamedQuery(
   }
 }
 
-Handle<Object> PropertyCallbackArguments::CallNamedGetter(
+Handle<JSAny> PropertyCallbackArguments::CallNamedGetter(
     Handle<InterceptorInfo> interceptor, Handle<Name> name) {
   DCHECK_NAME_COMPATIBLE(interceptor, name);
   Isolate* isolate = this->isolate();
@@ -176,18 +176,18 @@ Handle<Object> PropertyCallbackArguments::CallNamedGetter(
     PREPARE_CALLBACK_INFO_INTERCEPTOR(isolate, f, v8::Value, interceptor);
     auto intercepted = f(v8::Utils::ToLocal(name), callback_info);
     if (intercepted == v8::Intercepted::kNo) return {};
-    return GetReturnValueNoHoleCheck<Object>(isolate);
+    return GetReturnValueNoHoleCheck<JSAny>(isolate);
 
   } else {
     GenericNamedPropertyGetterCallback f =
         ToCData<GenericNamedPropertyGetterCallback>(interceptor->getter());
     PREPARE_CALLBACK_INFO_INTERCEPTOR(isolate, f, v8::Value, interceptor);
     f(v8::Utils::ToLocal(name), callback_info);
-    return GetReturnValue<Object>(isolate);
+    return GetReturnValue<JSAny>(isolate);
   }
 }
 
-Handle<Object> PropertyCallbackArguments::CallNamedDescriptor(
+Handle<JSAny> PropertyCallbackArguments::CallNamedDescriptor(
     Handle<InterceptorInfo> interceptor, Handle<Name> name) {
   DCHECK_NAME_COMPATIBLE(interceptor, name);
   Isolate* isolate = this->isolate();
@@ -201,7 +201,7 @@ Handle<Object> PropertyCallbackArguments::CallNamedDescriptor(
     PREPARE_CALLBACK_INFO_INTERCEPTOR(isolate, f, v8::Value, interceptor);
     auto intercepted = f(v8::Utils::ToLocal(name), callback_info);
     if (intercepted == v8::Intercepted::kNo) return {};
-    return GetReturnValueNoHoleCheck<Object>(isolate);
+    return GetReturnValueNoHoleCheck<JSAny>(isolate);
 
   } else {
     GenericNamedPropertyDescriptorCallback f =
@@ -209,7 +209,7 @@ Handle<Object> PropertyCallbackArguments::CallNamedDescriptor(
             interceptor->descriptor());
     PREPARE_CALLBACK_INFO_INTERCEPTOR(isolate, f, v8::Value, interceptor);
     f(v8::Utils::ToLocal(name), callback_info);
-    return GetReturnValue<Object>(isolate);
+    return GetReturnValue<JSAny>(isolate);
   }
 }
 
@@ -339,7 +339,7 @@ Handle<Object> PropertyCallbackArguments::CallIndexedQuery(
   }
 }
 
-Handle<Object> PropertyCallbackArguments::CallIndexedGetter(
+Handle<JSAny> PropertyCallbackArguments::CallIndexedGetter(
     Handle<InterceptorInfo> interceptor, uint32_t index) {
   DCHECK(!interceptor->is_named());
   Isolate* isolate = this->isolate();
@@ -353,18 +353,18 @@ Handle<Object> PropertyCallbackArguments::CallIndexedGetter(
     PREPARE_CALLBACK_INFO_INTERCEPTOR(isolate, f, v8::Value, interceptor);
     auto intercepted = f(index, callback_info);
     if (intercepted == v8::Intercepted::kNo) return {};
-    return GetReturnValueNoHoleCheck<Object>(isolate);
+    return GetReturnValueNoHoleCheck<JSAny>(isolate);
 
   } else {
     IndexedPropertyGetterCallback f =
         ToCData<IndexedPropertyGetterCallback>(interceptor->getter());
     PREPARE_CALLBACK_INFO_INTERCEPTOR(isolate, f, v8::Value, interceptor);
     f(index, callback_info);
-    return GetReturnValue<Object>(isolate);
+    return GetReturnValue<JSAny>(isolate);
   }
 }
 
-Handle<Object> PropertyCallbackArguments::CallIndexedDescriptor(
+Handle<JSAny> PropertyCallbackArguments::CallIndexedDescriptor(
     Handle<InterceptorInfo> interceptor, uint32_t index) {
   DCHECK(!interceptor->is_named());
   Isolate* isolate = this->isolate();
@@ -378,14 +378,14 @@ Handle<Object> PropertyCallbackArguments::CallIndexedDescriptor(
     PREPARE_CALLBACK_INFO_INTERCEPTOR(isolate, f, v8::Value, interceptor);
     auto intercepted = f(index, callback_info);
     if (intercepted == v8::Intercepted::kNo) return {};
-    return GetReturnValueNoHoleCheck<Object>(isolate);
+    return GetReturnValueNoHoleCheck<JSAny>(isolate);
 
   } else {
     IndexedPropertyDescriptorCallback f =
         ToCData<IndexedPropertyDescriptorCallback>(interceptor->descriptor());
     PREPARE_CALLBACK_INFO_INTERCEPTOR(isolate, f, v8::Value, interceptor);
     f(index, callback_info);
-    return GetReturnValue<Object>(isolate);
+    return GetReturnValue<JSAny>(isolate);
   }
 }
 
@@ -490,7 +490,7 @@ Handle<JSObject> PropertyCallbackArguments::CallPropertyEnumerator(
 // -------------------------------------------------------------------------
 // Accessors
 
-Handle<Object> PropertyCallbackArguments::CallAccessorGetter(
+Handle<JSAny> PropertyCallbackArguments::CallAccessorGetter(
     Handle<AccessorInfo> info, Handle<Name> name) {
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kAccessorGetterCallback);
@@ -503,10 +503,10 @@ Handle<Object> PropertyCallbackArguments::CallAccessorGetter(
   PREPARE_CALLBACK_INFO_ACCESSOR(isolate, f, v8::Value, info,
                                  handle(receiver(), isolate), ACCESSOR_GETTER);
   f(v8::Utils::ToLocal(name), callback_info);
-  return GetReturnValue<Object>(isolate);
+  return GetReturnValue<JSAny>(isolate);
 }
 
-Handle<Object> PropertyCallbackArguments::CallAccessorSetter(
+Handle<JSAny> PropertyCallbackArguments::CallAccessorSetter(
     Handle<AccessorInfo> accessor_info, Handle<Name> name,
     Handle<Object> value) {
   Isolate* isolate = this->isolate();
@@ -520,7 +520,7 @@ Handle<Object> PropertyCallbackArguments::CallAccessorSetter(
   PREPARE_CALLBACK_INFO_ACCESSOR(isolate, f, void, accessor_info,
                                  handle(receiver(), isolate), ACCESSOR_SETTER);
   f(v8::Utils::ToLocal(name), v8::Utils::ToLocal(value), callback_info);
-  return GetReturnValue<Object>(isolate);
+  return GetReturnValue<JSAny>(isolate);
 }
 
 #undef PREPARE_CALLBACK_INFO_ACCESSOR
