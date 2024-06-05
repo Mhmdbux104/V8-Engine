@@ -1473,6 +1473,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArchTailCallWasm: {
+      DCHECK(!instr->HasCallDescriptorFlag(
+          CallDescriptor::kIsTailCallWithArgumentAdaption));
       if (HasImmediateInput(instr, 0)) {
         Constant constant = i.ToConstant(instr->InputAt(0));
         Address wasm_code = static_cast<Address>(constant.ToInt64());
@@ -1492,6 +1494,16 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
 #endif  // V8_ENABLE_WEBASSEMBLY
     case kArchTailCallCodeObject: {
+      if (instr->HasCallDescriptorFlag(
+              CallDescriptor::kIsTailCallWithArgumentAdaption)) {
+        // TODO(saelo): can we DCHECk here that the call uses JS linkage?
+        __ LoadTrustedPointerField(rbx,
+                                   FieldOperand(kJavaScriptCallTargetRegister,
+                                                JSFunction::kCodeOffset),
+                                   kCodeIndirectPointerTag, kScratchRegister);
+        __ movzxwq(rbx, FieldOperand(rbx, Code::kParameterCountOffset));
+        __ InvokePrologue(rbx, rax, InvokeType::kJump);
+      }
       if (HasImmediateInput(instr, 0)) {
         Handle<Code> code = i.InputCode(0);
         __ Jump(code, RelocInfo::CODE_TARGET);
@@ -1511,6 +1523,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArchTailCallAddress: {
+      DCHECK(!instr->HasCallDescriptorFlag(
+          CallDescriptor::kIsTailCallWithArgumentAdaption));
       CHECK(!HasImmediateInput(instr, 0));
       Register reg = i.InputRegister(0);
       DCHECK_IMPLIES(

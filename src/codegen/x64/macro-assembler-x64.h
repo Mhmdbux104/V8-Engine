@@ -878,6 +878,10 @@ class V8_EXPORT_PRIVATE MacroAssembler
   // ---------------------------------------------------------------------------
   // JavaScript invokes
 
+  void AdaptArguments(Register num_additional_arguments);
+  void AdaptArgumentsIfNecessary(Register expected_parameter_count,
+                                 bool update_actual_argument_count = false);
+
   // Invoke the JavaScript function code by either calling or jumping.
   void InvokeFunctionCode(Register function, Register new_target,
                           Register expected_parameter_count,
@@ -895,6 +899,10 @@ class V8_EXPORT_PRIVATE MacroAssembler
 
   void InvokeFunction(Register function, Register new_target,
                       Register expected_parameter_count,
+                      Register actual_parameter_count, InvokeType type);
+
+  // Helper functions for generating invokes.
+  void InvokePrologue(Register expected_parameter_count,
                       Register actual_parameter_count, InvokeType type);
 
   // ---------------------------------------------------------------------------
@@ -1111,10 +1119,6 @@ class V8_EXPORT_PRIVATE MacroAssembler
   void DropArguments(Register count);
 
  private:
-  // Helper functions for generating invokes.
-  void InvokePrologue(Register expected_parameter_count,
-                      Register actual_parameter_count, InvokeType type);
-
   DISALLOW_IMPLICIT_CONSTRUCTORS(MacroAssembler);
 };
 
