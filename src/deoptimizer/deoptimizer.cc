@@ -863,7 +863,7 @@ CompileWithLiftoffAndGetDeoptInfo(wasm::NativeModule* native_module,
 
 FrameDescription* Deoptimizer::DoComputeWasmLiftoffFrame(
     TranslatedFrame& frame, wasm::NativeModule* native_module,
-    int frame_index) {
+    Tagged<WasmTrustedInstanceData> wasm_trusted_instance, int frame_index) {
 #if !V8_ENABLE_WEBASSEMBLY
   UNREACHABLE();
 #else
@@ -945,14 +945,6 @@ FrameDescription* Deoptimizer::DoComputeWasmLiftoffFrame(
   DCHECK_EQ(output_frame_size, output_offset);
   int base_offset = output_frame_size;
 
-  // TODO(mliedtke): Move this outside the loop?
-  // Read the trusted instance data from the input frame.
-  Tagged<WasmTrustedInstanceData> wasm_trusted_instance =
-      Tagged<WasmTrustedInstanceData>::cast(
-          (Tagged<Object>(input_->GetFrameSlot(
-              input_->GetFrameSize() -
-              (2 + input_->parameter_count()) * kSystemPointerSize -
-              WasmLiftoffFrameConstants::kInstanceDataOffset))));
   // Set trusted instance data on output frame.
   output_frame->SetFrameSlot(
       base_offset - WasmLiftoffFrameConstants::kInstanceDataOffset,
@@ -1060,10 +1052,8 @@ FrameDescription* Deoptimizer::DoComputeWasmLiftoffFrame(
       wasm_trusted_instance->feedback_vectors();
   uint32_t feedback_offset =
       base_offset - WasmLiftoffFrameConstants::kFeedbackVectorOffset;
-  // There isn't feedback for imported functions, so feedback index 0 belongs to
-  // the first non-imported function etc.
-  uint32_t fct_feedback_index = frame.wasm_function_index() -
-                                native_module->module()->num_imported_functions;
+  uint32_t fct_feedback_index = wasm::declared_function_index(
+      native_module->module(), frame.wasm_function_index());
   CHECK_LT(fct_feedback_index, module_feedback->length());
   output_frame->SetFrameSlot(feedback_offset,
                              module_feedback->get(fct_feedback_index).ptr());
@@ -1165,9 +1155,18 @@ void Deoptimizer::DoComputeOutputFramesWasmImpl() {
                                       deopt_entry.bytecode_offset, false);
   }
 
+  // Read the trusted instance data from the input frame.
+  Tagged<WasmTrustedInstanceData> wasm_trusted_instance =
+      Tagged<WasmTrustedInstanceData>::cast(
+          (Tagged<Object>(input_->GetFrameSlot(
+              input_->GetFrameSize() -
+              (2 + input_->parameter_count()) * kSystemPointerSize -
+              WasmLiftoffFrameConstants::kInstanceDataOffset))));
+
   for (int i = 0; i < output_count_; ++i) {
     TranslatedFrame& frame = translated_state_.frames()[i];
-    output_[i] = DoComputeWasmLiftoffFrame(frame, native_module, i);
+    output_[i] = DoComputeWasmLiftoffFrame(frame, native_module,
+                                           wasm_trusted_instance, i);
   }
 
   {
@@ -1189,6 +1188,12 @@ void Deoptimizer::DoComputeOutputFramesWasmImpl() {
       }
     }
   }
+
+  // Reset tiering budget of the function that triggered the deopt.
+  int declared_func_index =
+      wasm::declared_function_index(native_module->module(), code->index());
+  wasm_trusted_instance->tiering_budget_array()[declared_func_index] =
+      v8_flags.wasm_tiering_budget;
 
   if (verbose_tracing_enabled()) {
     TraceDeoptEnd(timer.Elapsed().InMillisecondsF());
