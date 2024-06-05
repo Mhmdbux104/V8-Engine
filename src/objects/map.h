@@ -888,13 +888,7 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   V8_EXPORT_PRIVATE static Handle<Map> TransitionRootMapToPrototypeForNewObject(
       Isolate* isolate, Handle<Map> map, Handle<HeapObject> prototype);
   V8_EXPORT_PRIVATE static Handle<Map> TransitionToUpdatePrototype(
-      Isolate* isolate, Handle<Map> map, Handle<HeapObject> prototype) {
-    bool unused;
-    return TransitionToUpdatePrototype(isolate, map, prototype, &unused);
-  }
-  V8_EXPORT_PRIVATE static Handle<Map> TransitionToUpdatePrototype(
-      Isolate* isolate, Handle<Map> map, Handle<HeapObject> prototype,
-      bool* is_cached);
+      Isolate* isolate, Handle<Map> map, Handle<HeapObject> prototype);
 
   static Handle<Map> TransitionToImmutableProto(Isolate* isolate,
                                                 Handle<Map> map);
@@ -1000,12 +994,11 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   static Handle<Map> CopyAddDescriptor(Isolate* isolate, Handle<Map> map,
                                        Descriptor* descriptor,
                                        TransitionFlag flag);
-  static Handle<Map> CopyReplaceDescriptors(Isolate* isolate, Handle<Map> map,
-                                            Handle<DescriptorArray> descriptors,
-                                            TransitionFlag flag,
-                                            MaybeHandle<Name> maybe_name,
-                                            const char* reason,
-                                            TransitionKindFlag transition_kind);
+  static Handle<Map> CopyReplaceDescriptors(
+      Isolate* isolate, Handle<Map> map, Handle<DescriptorArray> descriptors,
+      TransitionFlag flag, MaybeHandle<Name> maybe_name,
+      MaybeHandle<HeapObject> maybe_prototype, const char* reason,
+      TransitionKindFlag transition_kind);
 
   static Handle<Map> CopyReplaceDescriptor(Isolate* isolate, Handle<Map> map,
                                            Handle<DescriptorArray> descriptors,

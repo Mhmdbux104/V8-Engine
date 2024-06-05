@@ -1527,6 +1527,7 @@ Handle<Map> Map::CopyReplaceDescriptors(Isolate* isolate, Handle<Map> map,
                                         Handle<DescriptorArray> descriptors,
                                         TransitionFlag flag,
                                         MaybeHandle<Name> maybe_name,
+                                        MaybeHandle<HeapObject> maybe_prototype,
                                         const char* reason,
                                         TransitionKindFlag transition_kind) {
   DCHECK(descriptors->IsSortedNoDuplicates());
@@ -1543,26 +1544,32 @@ Handle<Map> Map::CopyReplaceDescriptors(Isolate* isolate, Handle<Map> map,
   if (map->is_prototype_map()) {
     result->InitializeDescriptors(isolate, *descriptors);
   } else {
-    if (flag == INSERT_TRANSITION &&
+    if (flag == INSERT_TRANSITION && transition_kind != PROTOTYPE_TRANSITION &&
         TransitionsAccessor::CanHaveMoreTransitions(isolate, map)) {
       result->InitializeDescriptors(isolate, *descriptors);
 
       DCHECK(!maybe_name.is_null());
       ConnectTransition(isolate, map, result, name, transition_kind);
       is_connected = true;
-    } else if ((transition_kind == PROTOTYPE_TRANSITION &&
-                v8_flags.move_prototype_transitions_first) ||
-               isolate->bootstrapper()->IsActive()) {
-      // Prototype transitions are always between root maps. UpdatePrototype
-      // uses the MapUpdater and instance migration. Thus, field generalization
-      // is allowed to happen lazily.
-      DCHECK_IMPLIES(transition_kind == PROTOTYPE_TRANSITION,
+    } else if (flag == INSERT_TRANSITION &&
+               transition_kind == PROTOTYPE_TRANSITION) {
+      // With move_prototype_transitions_first prototype transitions are always
+      // between root maps. UpdatePrototype uses the MapUpdater and instance
+      // migration. Thus, field generalization is allowed to happen lazily.
+      DCHECK_IMPLIES(v8_flags.move_prototype_transitions_first,
                      IsUndefined(map->GetBackPointer()));
+      if (!TransitionsAccessor::PutPrototypeTransition(
+              isolate, map, maybe_prototype.ToHandleChecked(), result)) {
+        DCHECK_NE(result->GetBackPointer(), *map);
+      }
+      if (!v8_flags.move_prototype_transitions_first) {
+        descriptors->GeneralizeAllFields(true);
+      }
+      result->InitializeDescriptors(isolate, *descriptors);
+    } else if (isolate->bootstrapper()->IsActive()) {
       result->InitializeDescriptors(isolate, *descriptors);
     } else {
-      DCHECK_IMPLIES(transition_kind == PROTOTYPE_TRANSITION,
-                     !v8_flags.move_prototype_transitions_first);
-      descriptors->GeneralizeAllFields(transition_kind == PROTOTYPE_TRANSITION);
+      descriptors->GeneralizeAllFields(false);
       result->InitializeDescriptors(isolate, *descriptors);
     }
   }
@@ -1764,8 +1771,8 @@ Handle<Map> Map::CopyForPrototypeTransition(Isolate* isolate, Handle<Map> map,
   Handle<DescriptorArray> new_descriptors = DescriptorArray::CopyUpTo(
       isolate, descriptors, number_of_own_descriptors);
   Handle<Map> new_map = CopyReplaceDescriptors(
-      isolate, map, new_descriptors, OMIT_TRANSITION, MaybeHandle<Name>(),
-      "TransitionToPrototype", PROTOTYPE_TRANSITION);
+      isolate, map, new_descriptors, INSERT_TRANSITION, MaybeHandle<Name>(),
+      prototype, "TransitionToPrototype", PROTOTYPE_TRANSITION);
   Map::SetPrototype(isolate, new_map, prototype);
   return new_map;
 }
@@ -1776,9 +1783,9 @@ Handle<Map> Map::Copy(Isolate* isolate, Handle<Map> map, const char* reason) {
   int number_of_own_descriptors = map->NumberOfOwnDescriptors();
   Handle<DescriptorArray> new_descriptors = DescriptorArray::CopyUpTo(
       isolate, descriptors, number_of_own_descriptors);
-  auto res =
-      CopyReplaceDescriptors(isolate, map, new_descriptors, OMIT_TRANSITION,
-                             MaybeHandle<Name>(), reason, SPECIAL_TRANSITION);
+  auto res = CopyReplaceDescriptors(
+      isolate, map, new_descriptors, OMIT_TRANSITION, MaybeHandle<Name>(),
+      MaybeHandle<HeapObject>(), reason, SPECIAL_TRANSITION);
   return res;
 }
 
@@ -1820,9 +1827,9 @@ Handle<Map> Map::CopyForPreventExtensions(
   // Do not track transitions during bootstrapping.
   TransitionFlag flag =
       isolate->bootstrapper()->IsActive() ? OMIT_TRANSITION : INSERT_TRANSITION;
-  Handle<Map> new_map =
-      CopyReplaceDescriptors(isolate, map, new_desc, flag, transition_marker,
-                             reason, SPECIAL_TRANSITION);
+  Handle<Map> new_map = CopyReplaceDescriptors(
+      isolate, map, new_desc, flag, transition_marker,
+      MaybeHandle<HeapObject>(), reason, SPECIAL_TRANSITION);
   new_map->set_is_extensible(false);
   if (!IsTypedArrayOrRabGsabTypedArrayElementsKind(map->elements_kind())) {
     ElementsKind new_kind = IsStringWrapperElementsKind(map->elements_kind())
@@ -2162,7 +2169,8 @@ Handle<Map> Map::CopyAddDescriptor(Isolate* isolate, Handle<Map> map,
   new_descriptors->Append(descriptor);
 
   return CopyReplaceDescriptors(isolate, map, new_descriptors, flag,
-                                descriptor->GetKey(), "CopyAddDescriptor",
+                                descriptor->GetKey(), MaybeHandle<HeapObject>(),
+                                "CopyAddDescriptor",
                                 SIMPLE_PROPERTY_TRANSITION);
 }
 
@@ -2205,6 +2213,7 @@ Handle<Map> Map::CopyReplaceDescriptor(Isolate* isolate, Handle<Map> map,
           ? SIMPLE_PROPERTY_TRANSITION
           : PROPERTY_TRANSITION;
   return CopyReplaceDescriptors(isolate, map, new_descriptors, flag, key,
+                                MaybeHandle<HeapObject>(),
                                 "CopyReplaceDescriptor", simple_flag);
 }
 
@@ -2465,19 +2474,15 @@ Handle<Map> Map::TransitionRootMapToPrototypeForNewObject(
 }
 
 Handle<Map> Map::TransitionToUpdatePrototype(Isolate* isolate, Handle<Map> map,
-                                             Handle<HeapObject> prototype,
-                                             bool* is_cached) {
+                                             Handle<HeapObject> prototype) {
   Handle<Map> new_map;
   DCHECK_IMPLIES(v8_flags.move_prototype_transitions_first,
                  IsUndefined(map->GetBackPointer()));
   if (auto maybe_map = TransitionsAccessor::GetPrototypeTransition(
           isolate, *map, *prototype)) {
     new_map = handle(*maybe_map, isolate);
-    *is_cached = true;
   } else {
     new_map = CopyForPrototypeTransition(isolate, map, prototype);
-    *is_cached = TransitionsAccessor::PutPrototypeTransition(
-        isolate, map, prototype, new_map);
   }
   DCHECK_IMPLIES(map->IsInobjectSlackTrackingInProgress(),
                  new_map->IsInobjectSlackTrackingInProgress());

@@ -672,27 +672,13 @@ MapUpdater::State MapUpdater::FindRootMap() {
   // map.
   if (root_map_->prototype() != *new_prototype_) {
     DCHECK(v8_flags.move_prototype_transitions_first);
-    bool is_cached;
-    Handle<Map> new_root_map_ = Map::TransitionToUpdatePrototype(
-        isolate_, root_map_, new_prototype_, &is_cached);
+    Handle<Map> new_root_map_ =
+        Map::TransitionToUpdatePrototype(isolate_, root_map_, new_prototype_);
     root_map_ = new_root_map_;
 
     if (!old_map_->EquivalentToForTransition(
             *root_map_, ConcurrencyMode::kSynchronous, new_prototype_)) {
       return Normalize("Normalize_NotEquivalent");
-    }
-    // If the proto transitions overflow we can't keep track of the relations
-    // anymore. This means field updates do not propagate and we must ensure
-    // that prototype transitions always connect to a more generic map.
-    if (!root_map_->is_dictionary_map() && !is_cached) {
-      root_map_->instance_descriptors()->GeneralizeAllFields(true);
-      // Transitions between JSFunctions require that all fields have the same
-      // representation.
-      if (IsJSFunctionMap(*old_map_) &&
-          !old_map_->EquivalentToForTransition(
-              *root_map_, ConcurrencyMode::kSynchronous, new_prototype_)) {
-        old_map_->instance_descriptors()->GeneralizeAllFields(true);
-      }
     }
   }
   root_map_ = Map::AsElementsKind(isolate_, root_map_, to_kind);
