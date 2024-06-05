@@ -34,6 +34,24 @@
       "parentUuid": "8386221b_c6b9cdc0",
       "revId": "a6c183d85c0c0111b401baf4c8e767c38c06fbeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e04f7ecb_098ae608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2024-06-05T06:42:24Z",
+      "side": 1,
+      "message": "GOt it!\n\nThank you for your clarification! It\u0027s a pretty idea to cache the cloned map in transition array!",
+      "parentUuid": "687ae01b_f24ec83a",
+      "revId": "a6c183d85c0c0111b401baf4c8e767c38c06fbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
