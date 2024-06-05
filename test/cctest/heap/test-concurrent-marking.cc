@@ -4,8 +4,10 @@
 
 #include <stdlib.h>
 
+#include "src/common/globals.h"
 #include "src/heap/concurrent-marking.h"
 #include "src/heap/heap.h"
+#include "src/heap/page-metadata.h"
 #include "test/cctest/cctest.h"
 #include "test/cctest/heap/heap-utils.h"
 
@@ -26,13 +28,26 @@ TEST(ConcurrentMarkingMarkedBytes) {
   // starting incremental marking.
   v8::Global<Value> global_root(CcTest::isolate(),
                                 Utils::ToLocal(Handle<Object>::cast(root)));
-
+  heap->PublishMainThreadPendingAllocations();
   heap::SimulateIncrementalMarking(heap, false);
   // Ensure that objects are published to the global marking worklist such that
   // the concurrent markers can pick it up.
   heap->mark_compact_collector()->local_marking_worklists()->Publish();
   heap->concurrent_marking()->Join();
-  CHECK_GE(heap->concurrent_marking()->TotalMarkedBytes(), root->Size());
+  const size_t concurrent_marked =
+      heap->concurrent_marking()->TotalMarkedBytes();
+  // Clear the in construction state of the large object to allow it being
+  // processed concurrently. Otherwise, only one segment of the FixedArray will
+  // be processed concurrently and it will be repushed to the on-hold list.
+  PageMetadata::FromHeapObject(*root)->Chunk()->ClearFlagNonExecutable(
+      MemoryChunk::UNKNOWN_OBJECT_CONSTRUCTION_STATE);
+  heap->mark_compact_collector()->local_marking_worklists()->Publish();
+  heap->mark_compact_collector()->local_marking_worklists()->MergeOnHold();
+  heap->concurrent_marking()->RescheduleJobIfNeeded(
+      GarbageCollector::MARK_COMPACTOR);
+  heap->concurrent_marking()->Join();
+  CHECK_GE(concurrent_marked + heap->concurrent_marking()->TotalMarkedBytes(),
+           root->Size());
 }
 
 UNINITIALIZED_TEST(ConcurrentMarkingStoppedOnTeardown) {

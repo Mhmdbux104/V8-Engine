@@ -2344,6 +2344,10 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
       PauseConcurrentThreadsInClients(collector);
 
   FreeLinearAllocationAreas();
+  // In addition to freeing LABs we also must publish pending young allocations
+  // so that the parallel markers don't find any pending objects in regular work
+  // lists.
+  heap_allocator_->PublishPendingYoungAllocations();
 
   tracer()->StartInSafepoint(atomic_pause_start_time);
 
@@ -2769,6 +2773,11 @@ void Heap::Scavenge() {
   scavenger_collector_->CollectGarbage();
 
   SetGCState(NOT_IN_GC);
+
+  if (v8_flags.concurrent_marking && !concurrent_marking()->IsStopped()) {
+    mark_compact_collector()->local_marking_worklists()->Publish();
+    mark_compact_collector()->local_marking_worklists()->MergeOnHold();
+  }
 }
 
 bool Heap::ExternalStringTable::Contains(Tagged<String> string) {
