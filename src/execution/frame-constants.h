@@ -157,6 +157,7 @@ class StandardFrameConstants : public CommonFrameConstants {
 //
 class TypedFrameConstants : public CommonFrameConstants {
  public:
+  // FP-relative.
   static constexpr int kFrameTypeSize = kContextOrFrameTypeSize;
   static constexpr int kFrameTypeOffset = kContextOrFrameTypeOffset;
   static constexpr int kFixedFrameSizeFromFp = kCPSlotSize + kFrameTypeSize;
@@ -385,6 +386,7 @@ class BuiltinContinuationFrameConstants : public TypedFrameConstants {
 
 class ExitFrameConstants : public TypedFrameConstants {
  public:
+  // FP-relative.
   static constexpr int kSPOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(0);
   static constexpr int kLastExitFrameField = kSPOffset;
   DEFINE_TYPED_FRAME_SIZES(1);
@@ -412,41 +414,108 @@ class BuiltinExitFrameConstants : public ExitFrameConstants {
 };
 
 // Behaves like an exit frame but with target and arguments count args followed
-// by v8::FunctionCallbackInfo's implicit arguments, followed by JS arguments
-// passed to the JS function (receiver and etc.).
+// by v8::FunctionCallbackInfo's implicit arguments (FCI), followed by JS
+// arguments passed to the JS function (receiver and etc.).
+//
+//  slot      JS frame
+//       +-----------------+--------------------------------
+// -n-1-k|   parameter n   |                            ^
+//       |- - - - - - - - -|                            |
+//  -n-k |  parameter n-1  |                          Caller
+//  ...  |       ...       |                       frame slots
+//  -2-k |   parameter 1   |                       (slot < 0)
+//       |- - - - - - - - -|                            |
+//  -1-k |    receiver     |                            v
+//  -----+-----------------+--------------------------------
+//  -k   |   FCI slot k-1  |                            ^
+//       |- - - - - - - - -|                            |
+//  -k+1 |   FCI slot k-2  |                 v8::FunctionCallbackInfo's
+//  ...  |       ...       |                   FCI::implicit_args[k]
+//  -2   |   FCI slot 1    |                   k := FCI::kArgsLength
+//       |- - - - - - - - -|                            |
+//  -1   |   FCI slot 0    |                            v
+//  -----+-----------------+--------------------------------
+//   0   |   return addr   |   ^                        ^
+//       |- - - - - - - - -|   |                        |
+//   1   | saved frame ptr | Fixed                      |
+//       |- - - - - - - - -| Header <-- frame ptr       |
+//   2   | [Constant Pool] |   |                        |
+//       |- - - - - - - - -|   |                        |
+// 2+cp  |Frame Type Marker|   v   if a constant pool   |
+//       |-----------------+----    is used, cp = 1,    |
+// 3+cp  |    caller SP    |   ^   otherwise, cp = 0    |
+//       |- - - - - - - - -|   |                        |
+// 4+cp  | FCI::arc_       |   |                      Callee
+//       |- - - - - - - - -|   |                   frame slots
+// 5+cp  | FCI::values_    | Frame slots           (slot >= 0)
+//       |- - - - - - - - -|   |                        |
+// 6+cp  | FCI::imp._args_ |   |                        |
+//       |- - - - - - - - -|   |                        |
+//  ...  | C function args |   |                        |
+//       |- - - - - - - - -|   |                        |
+//       |                 |   v                        |
+//  -----+-----------------+----- <-- stack ptr -------------
+//
 class ApiCallbackExitFrameConstants : public ExitFrameConstants {
  public:
   // The following constants must be in sync with v8::FunctionCallbackInfo's
   // layout. This is guaraneed by static_asserts elsewhere.
+  static constexpr int kFunctionCallbackInfoContextIndex = 2;
+  static constexpr int kFunctionCallbackInfoReturnValueIndex = 3;
+  static constexpr int kFunctionCallbackInfoTargetIndex = 4;
   static constexpr int kFunctionCallbackInfoNewTargetIndex = 5;
   static constexpr int kFunctionCallbackInfoArgsLength = 6;
 
-  // Target, argc, context and optional padding (for arm64).
-  static constexpr int kTargetOffset = kCallerPCOffset + 1 * kSystemPointerSize;
-  static constexpr int kArgcOffset = kTargetOffset + 1 * kSystemPointerSize;
-  static constexpr int kContextOffset = kArgcOffset + 1 * kSystemPointerSize;
-  static constexpr int kOptionalPaddingOffset =
-      kContextOffset + 1 * kSystemPointerSize;
+  // FP-relative.
+  // This is a part of standard ExitFrame.
+  static constexpr int kSPOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(0);
+  static_assert(kSPOffset == ExitFrameConstants::kSPOffset);
+
+  // v8::FunctionCallbackInfo struct (implicit_args_, args_, argc_).
+  static constexpr int kFCIArgcOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(1);
+  static constexpr int kFCIValuesOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(2);
+  static constexpr int kFCIImplicitArgsOffset =
+      TYPED_FRAME_PUSHED_VALUE_OFFSET(3);
 
 #if V8_TARGET_ARCH_ARM64
   // Padding is required to keep the stack 16-byte aligned.
+  static constexpr int kOptionalPaddingOffset =
+      TYPED_FRAME_PUSHED_VALUE_OFFSET(4);
   static constexpr int kOptionalPaddingSize = kSystemPointerSize;
-  static constexpr int kAdditionalParametersCount = 4;
+
+  DEFINE_TYPED_FRAME_SIZES(5);
 #else
+  static constexpr int kOptionalPaddingOffset = 0;
   static constexpr int kOptionalPaddingSize = 0;
-  static constexpr int kAdditionalParametersCount = 3;
+
+  DEFINE_TYPED_FRAME_SIZES(4);
 #endif  // V8_TARGET_ARCH_ARM64
 
-  // v8::FunctionCallbackInfo.
-  static constexpr int kFunctionCallbackInfoOffset =
-      kOptionalPaddingOffset + kOptionalPaddingSize;
+  // v8::FunctionCallbackInfo's struct allocated right below the exit frame.
+  static constexpr int kFunctionCallbackInfoOffset = kFCIImplicitArgsOffset;
+
+  // v8::FunctionCallbackInfo's implicit_args array.
+  static constexpr int kImplicitArgsArrayOffset = kFixedFrameSizeAboveFp;
+  static constexpr int kTargetOffset =
+      kImplicitArgsArrayOffset +
+      kFunctionCallbackInfoTargetIndex * kSystemPointerSize;
   static constexpr int kNewTargetOffset =
-      kFunctionCallbackInfoOffset +
+      kImplicitArgsArrayOffset +
       kFunctionCallbackInfoNewTargetIndex * kSystemPointerSize;
+  static constexpr int kContextOffset =
+      kImplicitArgsArrayOffset +
+      kFunctionCallbackInfoContextIndex * kSystemPointerSize;
+  static constexpr int kReturnValueOffset =
+      kImplicitArgsArrayOffset +
+      kFunctionCallbackInfoReturnValueIndex * kSystemPointerSize;
+
   // JS arguments.
-  static constexpr int kFirstArgumentOffset =
-      kFunctionCallbackInfoOffset +
+  static constexpr int kReceiverOffset =
+      kImplicitArgsArrayOffset +
       kFunctionCallbackInfoArgsLength * kSystemPointerSize;
+
+  static constexpr int kFirstArgumentOffset =
+      kReceiverOffset + kSystemPointerSize;
 };
 
 // Behaves like an exit frame but with v8::PropertyCallbackInfo's arguments

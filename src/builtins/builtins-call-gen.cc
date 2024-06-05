@@ -787,10 +787,11 @@ void CallOrConstructBuiltinsAssembler::CallFunctionTemplate(
   // Perform the actual API callback invocation via CallApiCallback.
   switch (mode) {
     case CallFunctionTemplateMode::kGeneric:
-      TailCallBuiltin(Builtin::kCallApiCallbackGeneric, context,
-                      TruncateIntPtrToInt32(args.GetLengthWithoutReceiver()),
-                      topmost_script_having_context, function_template_info,
-                      holder);
+      TailCallBuiltin(
+          Builtin::kCallApiCallbackGeneric, context,
+          TruncateIntPtrToInt32(args.GetLengthWithoutReceiver()),
+          //                      TruncateIntPtrToInt32(args.GetLengthWithReceiver()),
+          topmost_script_having_context, function_template_info, holder);
       break;
 
     case CallFunctionTemplateMode::kCheckAccess:
@@ -798,10 +799,11 @@ void CallOrConstructBuiltinsAssembler::CallFunctionTemplate(
     case CallFunctionTemplateMode::kCheckCompatibleReceiver: {
       TNode<RawPtrT> callback_address =
           LoadFunctionTemplateInfoJsCallbackPtr(function_template_info);
-      TailCallBuiltin(Builtin::kCallApiCallbackOptimized, context,
-                      callback_address,
-                      TruncateIntPtrToInt32(args.GetLengthWithoutReceiver()),
-                      function_template_info, holder);
+      TailCallBuiltin(
+          Builtin::kCallApiCallbackOptimized, context, callback_address,
+          TruncateIntPtrToInt32(args.GetLengthWithoutReceiver()),
+          //                      TruncateIntPtrToInt32(args.GetLengthWithReceiver()),
+          function_template_info, holder);
       break;
     }
   }

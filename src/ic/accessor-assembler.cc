@@ -436,6 +436,7 @@ void AccessorAssembler::HandleLoadAccessor(
   BIND(&load);
   {
     TNode<Int32T> argc = Int32Constant(0);
+    //    TNode<Int32T> argc = JSParameterCount(0);
     TNode<Context> caller_context = p->context();
     exit_point->Return(CallBuiltin(Builtin::kCallApiCallbackGeneric, context,
                                    argc, caller_context, function_template_info,
@@ -2084,6 +2085,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(
       BIND(&store);
       {
         TNode<Int32T> argc = Int32Constant(1);
+        //        TNode<Int32T> argc = JSParameterCount(1);
         TNode<Context> caller_context = p->context();
         Return(CallBuiltin(Builtin::kCallApiCallbackGeneric, context, argc,
                            caller_context, function_template_info,
