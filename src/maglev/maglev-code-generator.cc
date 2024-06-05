@@ -709,10 +709,33 @@ class ExceptionHandlerTrampolineBuilder {
 
 class MaglevCodeGeneratingNodeProcessor {
  public:
-  explicit MaglevCodeGeneratingNodeProcessor(MaglevAssembler* masm)
-      : masm_(masm) {}
+  MaglevCodeGeneratingNodeProcessor(MaglevAssembler* masm, Zone* zone)
+      : masm_(masm), zone_(zone) {}
 
   void PreProcessGraph(Graph* graph) {
+    if (v8_flags.maglev_branch_feedback) {
+      int deferred_count = ComputeDeferred(graph);
+      int non_deferred_count = graph->num_blocks() - deferred_count;
+
+      // Reorder the blocks so that dererred blocks are at the end.
+      ZoneVector<BasicBlock*> new_blocks(graph->num_blocks(), zone_);
+
+      size_t ix_non_deferred = 0;
+      size_t ix_deferred = non_deferred_count;
+      for (auto block_it = graph->begin(); block_it != graph->end();
+           ++block_it) {
+        BasicBlock* block = *block_it;
+        if (block->is_deferred()) {
+          new_blocks[ix_deferred++] = block;
+        } else {
+          new_blocks[ix_non_deferred++] = block;
+        }
+      }
+      DCHECK_EQ(ix_deferred, graph->num_blocks());
+      DCHECK_EQ(ix_non_deferred, non_deferred_count);
+      graph->set_blocks(new_blocks);
+    }
+
     // TODO(victorgomes): I wonder if we want to create a struct that shares
     // these fields between graph and code_gen_state.
     code_gen_state()->set_untagged_slots(graph->untagged_stack_slots());
@@ -957,7 +980,58 @@ class MaglevCodeGeneratingNodeProcessor {
   }
 
  private:
+  int ComputeDeferred(Graph* graph) {
+    int deferred_count = 0;
+    // Propagate deferredness: If a block is deferred, defer all its successors,
+    // except if a successor has another predecessor which is not deferred.
+    SmallZoneVector<BasicBlock*, 32> work_queue(zone_);
+    for (auto block_it = graph->begin(); block_it != graph->end(); ++block_it) {
+      BasicBlock* block = *block_it;
+      if (block->is_deferred()) {
+        ++deferred_count;
+        work_queue.emplace_back(block);
+      }
+    }
+
+    // The algorithm below is O(e^2) where e is the maximum number of
+    // predecessors. We check whether we should defer a block at most e times
+    // where e is the number of predecessors. When doing the check, we check
+    // each predecessor once.
+    while (!work_queue.empty()) {
+      BasicBlock* block = work_queue.back();
+      work_queue.pop_back();
+      DCHECK(block->is_deferred());
+      for (BasicBlock* successor : block->successors()) {
+        if (successor->is_deferred()) {
+          continue;
+        }
+        if (successor->has_state()) {
+          int predecessor_count = successor->predecessor_count();
+          bool should_defer = true;
+          for (int p = 0; p < predecessor_count; ++p) {
+            if (!successor->predecessor_at(p)->is_deferred()) {
+              should_defer = false;
+              break;
+            }
+          }
+          if (should_defer) {
+            ++deferred_count;
+            work_queue.emplace_back(successor);
+            successor->set_deferred(true);
+          }
+        } else {
+          ++deferred_count;
+          DCHECK_EQ(successor->predecessor(), block);
+          work_queue.emplace_back(successor);
+          successor->set_deferred(true);
+        }
+      }
+    }
+    return deferred_count;
+  }
+
   MaglevAssembler* const masm_;
+  Zone* zone_;
 };
 
 class SafepointingNodeProcessor {
@@ -1552,7 +1626,8 @@ MaglevCodeGenerator::MaglevCodeGenerator(
       masm_(isolate->GetMainThreadIsolateUnsafe(), &code_gen_state_),
       graph_(graph),
       deopt_literals_(isolate->heap()->heap()),
-      retained_maps_(isolate->heap()) {
+      retained_maps_(isolate->heap()),
+      zone_(compilation_info->zone()) {
   DCHECK(maglev::IsMaglevEnabled());
   DCHECK_IMPLIES(compilation_info->toplevel_is_osr(),
                  maglev::IsMaglevOsrEnabled());
@@ -1609,7 +1684,7 @@ bool MaglevCodeGenerator::EmitCode() {
   GraphProcessor<NodeMultiProcessor<SafepointingNodeProcessor,
                                     MaglevCodeGeneratingNodeProcessor>>
       processor(SafepointingNodeProcessor{local_isolate_},
-                MaglevCodeGeneratingNodeProcessor{masm()});
+                MaglevCodeGeneratingNodeProcessor{masm(), zone_});
   RecordInlinedFunctions();
 
   if (graph_->is_osr()) {
