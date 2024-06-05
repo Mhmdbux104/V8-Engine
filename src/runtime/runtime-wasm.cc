@@ -414,7 +414,7 @@ RUNTIME_FUNCTION(Runtime_WasmCompileLazy) {
   }
 
   return Smi::FromInt(
-      wasm::JumpTableOffset(trusted_instance_data->module(), func_index));
+      wasm::GlobalJumpTableOffset(trusted_instance_data->module(), func_index));
 }
 
 RUNTIME_FUNCTION(Runtime_WasmAllocateFeedbackVector) {

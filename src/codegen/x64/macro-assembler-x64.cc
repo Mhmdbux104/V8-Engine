@@ -2376,6 +2376,40 @@ void MacroAssembler::JumpIfNotSmi(Operand src, Label* on_not_smi,
   j(NegateCondition(smi), on_not_smi, near_jump);
 }
 
+void MacroAssembler::CFICheckWasmBranch(Register reg) {
+  ExternalReference global_jump_table =
+      ExternalReference::wasm_global_jump_table_start();
+  Move(kScratchRegister, global_jump_table);
+  // cmpq(reg, kScratchRegister);
+  xorq(kScratchRegister, reg);
+  // This is probably wrong
+  testq(kScratchRegister,
+        Immediate(~static_cast<uint32_t>(
+            WasmCodePointerTable::kWasmCodePointerTableReservationMask)));
+  Check(Condition::zero, AbortReason::kOperandIsNotACode);
+  // addq(kScratchRegister,
+  // WasmCodePointerTable::kWasmCodePointerTableReservationSize);
+
+  // ExternalReference global_jump_table_end =
+  //     ExternalReference::wasm_global_jump_table_end();
+  // cmpq(reg, ExternalReferenceAsOperand(global_jump_table_end));
+  // Check(Condition::below, AbortReason::kOperandIsNotACode);
+
+  // cmpl(reg,
+  // Immediate(static_cast<uint32_t>(GetProcessWideWasmCodePointerTable()->At(0))));
+  // Check(Condition::below, AbortReason::kOperandIsNotACode);
+  // cmpl(reg,
+  //      Immediate(static_cast<uint32_t>(GetProcessWideWasmCodePointerTable()->At(0)
+  //      +
+  //                  WasmCodePointerTable::kWasmCodePointerTableReservationSize)));
+  // Check(Condition::above_equal, AbortReason::kOperandIsNotACode);
+
+  // cmpl(Operand(reg, 0), Immediate(0xfa1e0ff3));
+  // crash(Condition::not_equal);
+  // cmpl(reg, Immediate(WasmCodePointerTable::kEntryCount));
+  // crash(Condition::above_equal);
+}
+
 void MacroAssembler::SmiAddConstant(Operand dst, Tagged<Smi> constant) {
   if (constant.value() != 0) {
     if (SmiValuesAre32Bits()) {

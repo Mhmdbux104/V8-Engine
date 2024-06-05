@@ -211,6 +211,8 @@ void V8::Initialize() {
   }
 #endif  // V8_ENABLE_SANDBOX
 
+  GetProcessWideWasmCodePointerTable()->Initialize();
+
 #if defined(V8_USE_PERFETTO)
   if (perfetto::Tracing::IsInitialized()) {
     TrackEvent::Register();

@@ -3611,6 +3611,7 @@ void JSToWasmWrapperHelper(MacroAssembler* masm, bool stack_switch) {
       MemOperand(kRootRegister, Isolate::thread_in_wasm_flag_address_offset()));
   __ movl(MemOperand(thread_in_wasm_flag_addr, 0), Immediate(1));
 
+  __ CFICheckWasmBranch(call_target);
   __ call(call_target);
 
   __ movq(
@@ -3970,6 +3971,7 @@ void Builtins::Generate_WasmOnStackReplace(MacroAssembler* masm) {
   MemOperand OSRTargetSlot(rbp, -wasm::kOSRTargetOffset);
   __ movq(kScratchRegister, OSRTargetSlot);
   __ Move(OSRTargetSlot, 0);
+  // __ CFICheckWasmBranch(kScratchRegister);
   __ jmp(kScratchRegister);
 }
 
