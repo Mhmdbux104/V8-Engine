@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf65f144_31dcf8fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-06-05T11:39:52Z",
+      "side": 1,
+      "message": "Indeed, the only reason I didn\u0027t enable this for other targets, is that my x86 machine is just annoyingly noisy and I got fed up benchmarking on it; however, it was a net improvement, just not one I felt super confident about. But I\u0027m happy to remove the current restrictions though, if that is preferred.\n\nMy suite includes real programs taken from the llvm test suite, and a subset of spec2017, along with extra webby stuff like sqlite3, quickjs, wasm3 and zlib. On my arm box, this change affects ~30% of my benchmarks and of those it gives an ~0.4% speedup.\n\nAnd for what it\u0027s worth, on my x86 machine it affected ~50% of the suite with a ~0.2% uplift.",
+      "parentUuid": "03739b88_2b6333d0",
+      "revId": "0892c57f96919e2ee4f94798502c6c382014bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05aac568_2b98d00b",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-06-05T10:05:05Z",
       "side": 1,
       "message": "Is there any reason to put this into this file? Otherwise let\u0027s move it into thurboshaft-graph-interface.cc.",
+      "range": {
+        "startLine": 764,
+        "startChar": 3,
+        "endLine": 764,
+        "endChar": 27
+      },
+      "revId": "0892c57f96919e2ee4f94798502c6c382014bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "532c9aba_91842f07",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-06-05T11:39:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05aac568_2b98d00b",
       "range": {
         "startLine": 764,
         "startChar": 3,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65cb1b9_06e0d64b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-06-05T11:39:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb70ec65_13306cb3",
+      "range": {
+        "startLine": 671,
+        "startChar": 14,
+        "endLine": 671,
+        "endChar": 28
+      },
+      "revId": "0892c57f96919e2ee4f94798502c6c382014bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74233de2_59ca218b",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac8a3619_029d13c9",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-06-05T11:39:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74233de2_59ca218b",
+      "range": {
+        "startLine": 675,
+        "startChar": 0,
+        "endLine": 678,
+        "endChar": 72
+      },
+      "revId": "0892c57f96919e2ee4f94798502c6c382014bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e99cf5a9_cfd8e9df",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-06-05T10:05:05Z",
       "side": 1,
       "message": "Nit:\n```suggestion\n              __ Word32Equal(__ Int32LessThan(key.op, 0), 0);\n```",
+      "range": {
+        "startLine": 707,
+        "startChar": 14,
+        "endLine": 708,
+        "endChar": 51
+      },
+      "revId": "0892c57f96919e2ee4f94798502c6c382014bc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "435c7c4a_b26121f3",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-06-05T11:39:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e99cf5a9_cfd8e9df",
       "range": {
         "startLine": 707,
         "startChar": 14,
