@@ -200,6 +200,12 @@ void IncrementalMarking::Start(GarbageCollector garbage_collector,
   bytes_marked_concurrently_ = 0;
 
   if (is_major) {
+    if (heap_->new_space()) {
+      heap_->new_space()->NotifyIncrementalMarkingStart();
+    }
+    if (heap_->new_lo_space()) {
+      heap_->new_lo_space()->NotifyIncrementalMarkingStart();
+    }
     StartMarkingMajor();
     heap_->allocator()->AddAllocationObserver(&old_generation_observer_,
                                               &new_generation_observer_);
@@ -215,6 +221,7 @@ void IncrementalMarking::Start(GarbageCollector garbage_collector,
                   CreateWithDefaultMinimumMarkedBytesPerStep(
                       v8_flags.predictable);
     schedule_->NotifyIncrementalMarkingStart();
+
   } else {
     // Allocation observers are not currently used by MinorMS because we don't
     // do incremental marking.
@@ -720,7 +727,9 @@ void IncrementalMarking::AdvanceAndFinalizeIfNecessary() {
 
 void IncrementalMarking::AdvanceForTesting(v8::base::TimeDelta max_duration,
                                            size_t max_bytes_to_mark) {
-  Step(max_duration, max_bytes_to_mark, StepOrigin::kV8);
+  // Marking steps for testing are executed from regular C++. Such steps can
+  // assume the same invariants hold as running steps from a task.
+  Step(max_duration, max_bytes_to_mark, StepOrigin::kTask);
 }
 
 bool IncrementalMarking::IsAheadOfSchedule() const {
@@ -816,21 +825,25 @@ void IncrementalMarking::Step(v8::base::TimeDelta max_duration,
   v8::base::TimeDelta embedder_duration;
   v8::base::TimeDelta max_embedder_duration;
 
+  if (step_origin == StepOrigin::kTask) {
+    // We cannot publish the pending allocations for V8 step origin because the
+    // last object was allocated before invoking the step.
+    heap()->PublishMainThreadPendingAllocations();
+  }
   if (v8_flags.concurrent_marking) {
     // It is safe to merge back all objects that were on hold to the shared
     // work list at Step because we are at a safepoint where all objects
     // are properly initialized. The exception is the last allocated object
     // before invoking an AllocationObserver. This allocation had no way to
     // escape and get marked though.
+    //
+    // Note that young generation allocaton resets LAB bounds (even when
+    // extending), so it is save to merge back and check objects against LAB
+    // bounds.
     local_marking_worklists()->MergeOnHold();
 
     heap()->mark_compact_collector()->MaybeEnableBackgroundThreadsInCycle(
         MarkCompactCollector::CallOrigin::kIncrementalMarkingStep);
-  }
-  if (step_origin == StepOrigin::kTask) {
-    // We cannot publish the pending allocations for V8 step origin because the
-    // last object was allocated before invoking the step.
-    heap()->PublishMainThreadPendingAllocations();
   }
 
   // Perform a single V8 and a single embedder step. In case both have been
@@ -842,7 +855,12 @@ void IncrementalMarking::Step(v8::base::TimeDelta max_duration,
   std::tie(v8_bytes_processed, std::ignore) =
       major_collector_->ProcessMarkingWorklist(
           max_duration, max_bytes_to_process,
-          MarkCompactCollector::MarkingWorklistProcessingMode::kDefault);
+          MarkCompactCollector::MarkingWorklistProcessingMode::kDefault,
+          step_origin == StepOrigin::kTask
+              ? MarkCompactCollector::MarkingWorklistInConstrucitonObjectsMode::
+                    kObjectsAreGuranteedToBeConstructed
+              : MarkCompactCollector::MarkingWorklistInConstrucitonObjectsMode::
+                    kObjectsMayBeInConstruction);
   main_thread_marked_bytes_ += v8_bytes_processed;
   schedule_->UpdateMutatorThreadMarkedBytes(main_thread_marked_bytes_);
   const auto v8_time = v8::base::TimeTicks::Now() - start;

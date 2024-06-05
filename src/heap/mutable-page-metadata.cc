@@ -66,6 +66,9 @@ MemoryChunk::MainThreadFlags MutablePageMetadata::InitialFlags(
   if (owner()->identity() == NEW_SPACE || owner()->identity() == NEW_LO_SPACE) {
     flags |= MemoryChunk::YoungGenerationPageFlags(
         heap()->incremental_marking()->marking_mode());
+    if (heap()->incremental_marking()->IsMajorMarking()) {
+      flags |= MemoryChunk::UNKNOWN_OBJECT_CONSTRUCTION_STATE;
+    }
   } else {
     flags |= MemoryChunk::OldGenerationPageFlags(
         heap()->incremental_marking()->marking_mode(), owner()->identity());
