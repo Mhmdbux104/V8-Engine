@@ -364,6 +364,8 @@ size_t ValueNode::GetInputLocationsArraySize() const {
     // We allocate the space needed for the captured object plus one location
     // used if the InlinedAllocation escapes.
     return alloc->object()->InputLocationSizeNeeded() + 1;
+  } else if (const VirtualObject* vobj = TryCast<VirtualObject>()) {
+    return vobj->InputLocationSizeNeeded() + 1;
   }
   return 1;
 }

@@ -4,6 +4,7 @@
 
 #include "src/maglev/maglev-interpreter-frame-state.h"
 
+#include "src/base/logging.h"
 #include "src/handles/handles-inl.h"
 #include "src/interpreter/bytecode-register.h"
 #include "src/maglev/maglev-basic-block.h"
@@ -12,6 +13,7 @@
 #include "src/maglev/maglev-graph-builder.h"
 #include "src/maglev/maglev-graph-printer.h"
 #include "src/maglev/maglev-graph.h"
+#include "src/maglev/maglev-ir.h"
 #include "src/objects/function-kind.h"
 
 namespace v8 {
@@ -508,6 +510,14 @@ NodeType GetNodeType(compiler::JSHeapBroker* broker, LocalIsolate* isolate,
   return StaticTypeForNode(broker, isolate, node);
 }
 
+ValueNode* GetSealedObject(ValueNode* value) {
+  if (const InlinedAllocation* alloc = value->TryCast<InlinedAllocation>()) {
+    alloc->object()->Seal();
+    return alloc->object();
+  }
+  return value;
+}
+
 }  // namespace
 
 NodeType MergePointInterpreterFrameState::AlternativeType(
@@ -534,7 +544,7 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
     } else {
       DCHECK(is_exception_handler());
     }
-    return unmerged;
+    return GetSealedObject(unmerged);
   }
 
   Phi* result = merged->TryCast<Phi>();
@@ -565,6 +575,18 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
     }
 
     return result;
+  }
+
+  if (InlinedAllocation* unmerged_allocation =
+          unmerged->TryCast<InlinedAllocation>()) {
+    if (merged == unmerged_allocation->object()) {
+      return merged;
+    }
+    if (VirtualObject* merged_vobject = merged->TryCast<VirtualObject>()) {
+      // TODO: merged 2 obejcts!
+      USE(merged_vobject);
+      UNREACHABLE();
+    }
   }
 
   if (merged == unmerged) {
@@ -613,6 +635,13 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
     for (int i = 0; i < predecessor_count_; i++) {
       result->initialize_input_null(i);
     }
+  }
+
+  // If merge is a VirtualObject, we should escape the ject and patch back the
+  // inlined allocation to add it to the Phi.
+  if (VirtualObject* merged_vobject = merged->TryCast<VirtualObject>()) {
+    merged_vobject->allocation()->ForceEscaping();
+    merged = merged_vobject->allocation();
   }
 
   NodeType merged_type =
