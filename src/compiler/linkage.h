@@ -89,13 +89,16 @@ class V8_EXPORT_PRIVATE CallDescriptor final
     // frame construction.
     kIsTailCallForTierUp = 1u << 8,
 
-    // AIX has a function descriptor by default but it can be disabled for a
-    // certain CFunction call (only used for Kind::kCallAddress).
-    kNoFunctionDescriptor = 1u << 9,
+    kIsTailCallWithArgumentAdaption = 1 << 9,
 
     // Flags past here are *not* encoded in InstructionCode and are thus not
     // accessible from the code generator. See also
     // kFlagsBitsEncodedInInstructionCode.
+
+    // AIX has a function descriptor by default but it can be disabled for a
+    // certain CFunction call (only used for Kind::kCallAddress).
+    kNoFunctionDescriptor = 1u << 9,
+
   };
   using Flags = base::Flags<Flag>;
 

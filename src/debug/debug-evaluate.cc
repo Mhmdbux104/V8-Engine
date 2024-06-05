@@ -1149,6 +1149,7 @@ static bool TransitivelyCalledBuiltinHasNoSideEffect(Builtin caller,
     case Builtin::kNonPrimitiveToPrimitive_Number:
     case Builtin::kNumberToString:
     case Builtin::kObjectToString:
+    case Builtin::kOutOfLineAdaptArguments:
     case Builtin::kOrderedHashTableHealIndex:
     case Builtin::kOrdinaryToPrimitive_Number:
     case Builtin::kOrdinaryToPrimitive_String:
