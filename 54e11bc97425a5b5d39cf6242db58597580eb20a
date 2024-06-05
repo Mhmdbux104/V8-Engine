@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa5816a6_8683a4e2",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2417,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-06-05T08:31:44Z",
+      "side": 0,
+      "message": "Need to make sure this assumption isn\u0027t anywhere else. Or maybe we need a separate flag for JSPI suspended? Or maybe we need to change the meaning of `IsAsync()` to be an async JS function, and have another accessor to check if it is a suspended Wasm function?",
+      "range": {
+        "startLine": 2417,
+        "startChar": 0,
+        "endLine": 2417,
+        "endChar": 38
+      },
+      "revId": "54e11bc97425a5b5d39cf6242db58597580eb20a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
