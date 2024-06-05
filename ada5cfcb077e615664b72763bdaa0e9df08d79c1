@@ -56,6 +56,30 @@
       },
       "revId": "ada5cfcb077e615664b72763bdaa0e9df08d79c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82095a0_2ed9398e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4012,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-05T17:05:31Z",
+      "side": 1,
+      "message": "It\u0027s also called from the Scavenger where `EvacuatePrologue()` is a bit misleading. Renamed it back as I don\u0027t have a strong opinion here.",
+      "parentUuid": "6a7d36e2_04c1c2f7",
+      "range": {
+        "startLine": 4012,
+        "startChar": 42,
+        "endLine": 4012,
+        "endChar": 67
+      },
+      "revId": "ada5cfcb077e615664b72763bdaa0e9df08d79c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
