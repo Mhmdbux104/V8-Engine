@@ -166,7 +166,7 @@ class FunctionCallbackInfo {
 
   static constexpr int kHolderIndex = 0;
   static constexpr int kIsolateIndex = 1;
-  static constexpr int kUnusedIndex = 2;
+  static constexpr int kContextIndex = 2;
   static constexpr int kReturnValueIndex = 3;
   static constexpr int kTargetIndex = 4;
   static constexpr int kNewTargetIndex = 5;
@@ -190,7 +190,7 @@ class FunctionCallbackInfo {
                                  internal::Address* values, int length);
   internal::Address* implicit_args_;
   internal::Address* values_;
-  int length_;
+  internal::Address length_;
 };
 
 /**
@@ -576,7 +576,7 @@ FunctionCallbackInfo<T>::FunctionCallbackInfo(internal::Address* implicit_args,
 template <typename T>
 Local<Value> FunctionCallbackInfo<T>::operator[](int i) const {
   // values_ points to the first argument (not the receiver).
-  if (i < 0 || length_ <= i) return Undefined(GetIsolate());
+  if (i < 0 || Length() <= i) return Undefined(GetIsolate());
   return Local<Value>::FromSlot(values_ + i);
 }
 
@@ -624,7 +624,7 @@ bool FunctionCallbackInfo<T>::IsConstructCall() const {
 
 template <typename T>
 int FunctionCallbackInfo<T>::Length() const {
-  return length_;
+  return static_cast<int>(length_);
 }
 
 template <typename T>
