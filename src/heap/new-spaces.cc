@@ -19,6 +19,7 @@
 #include "src/heap/marking-state-inl.h"
 #include "src/heap/marking-state.h"
 #include "src/heap/memory-allocator.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/page-metadata-inl.h"
 #include "src/heap/paged-spaces.h"
 #include "src/heap/safepoint.h"
@@ -199,9 +200,12 @@ bool SemiSpace::GrowTo(size_t new_capacity) {
     memory_chunk_list_.PushBack(new_page);
     new_page->ClearLiveness();
     IncrementCommittedPhysicalMemory(new_page->CommittedPhysicalMemory());
-    // Duplicate the flags that was set on the old page.
-    new_page->Chunk()->SetFlagsNonExecutable(last_page()->Chunk()->GetFlags(),
-                                             MemoryChunk::kCopyOnFlipFlagsMask);
+    // `AllocatePage()` already initializes the basic flags for the new page.
+    if (id_ == kToSpace) {
+      new_page->Chunk()->SetFlagNonExecutable(MemoryChunk::TO_PAGE);
+    } else {
+      new_page->Chunk()->SetFlagNonExecutable(MemoryChunk::FROM_PAGE);
+    }
     heap()->CreateFillerObjectAt(new_page->area_start(),
                                  static_cast<int>(new_page->area_size()));
   }
@@ -236,20 +240,16 @@ void SemiSpace::ShrinkTo(size_t new_capacity) {
   target_capacity_ = new_capacity;
 }
 
-void SemiSpace::FixPagesFlags(MemoryChunk::MainThreadFlags flags,
-                              MemoryChunk::MainThreadFlags mask) {
+void SemiSpace::FixPagesFlags() {
+  const auto basic_page_flags = MemoryChunk::YoungGenerationPageFlags(
+      heap()->incremental_marking()->marking_mode());
+  const auto to_space_flags = basic_page_flags | MemoryChunk::TO_PAGE;
+  const auto from_space_flags = basic_page_flags | MemoryChunk::FROM_PAGE;
   for (PageMetadata* page : *this) {
     MemoryChunk* chunk = page->Chunk();
     page->set_owner(this);
-    chunk->SetFlagsNonExecutable(flags, mask);
-    if (id_ == kToSpace) {
-      chunk->ClearFlagNonExecutable(MemoryChunk::FROM_PAGE);
-      chunk->SetFlagNonExecutable(MemoryChunk::TO_PAGE);
-      chunk->ClearFlagNonExecutable(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK);
-    } else {
-      chunk->SetFlagNonExecutable(MemoryChunk::FROM_PAGE);
-      chunk->ClearFlagNonExecutable(MemoryChunk::TO_PAGE);
-    }
+    chunk->SetFlagsNonExecutable(id_ == kToSpace ? to_space_flags
+                                                 : from_space_flags);
     DCHECK(chunk->InYoungGeneration());
   }
 }
@@ -303,8 +303,6 @@ void SemiSpace::Swap(SemiSpace* from, SemiSpace* to) {
   DCHECK(from->first_page());
   DCHECK(to->first_page());
 
-  auto saved_to_space_flags = to->current_page()->Chunk()->GetFlags();
-
   // We swap all properties but id_.
   std::swap(from->target_capacity_, to->target_capacity_);
   std::swap(from->maximum_capacity_, to->maximum_capacity_);
@@ -325,8 +323,10 @@ void SemiSpace::Swap(SemiSpace* from, SemiSpace* to) {
       });
   std::swap(from->committed_physical_memory_, to->committed_physical_memory_);
 
-  to->FixPagesFlags(saved_to_space_flags, MemoryChunk::kCopyOnFlipFlagsMask);
-  from->FixPagesFlags(MemoryChunk::NO_FLAGS, MemoryChunk::NO_FLAGS);
+  // Swapping the `memory_cunk_list_` essentially swaps out the pages (actual
+  // payload) from to and from space.
+  to->FixPagesFlags();
+  from->FixPagesFlags();
 }
 
 void SemiSpace::IncrementCommittedPhysicalMemory(size_t increment_value) {
@@ -357,14 +357,28 @@ void SemiSpace::AddRangeToActiveSystemPages(Address start, Address end) {
                                    MemoryAllocator::GetCommitPageSize());
 }
 
-void SemiSpace::set_age_mark(Address mark) {
+void SemiSpace::MarkObjectsAsConstructed(Address mark) {
   age_mark_ = mark;
   PageMetadata* age_mark_page = PageMetadata::FromAllocationAreaAddress(mark);
   DCHECK_EQ(age_mark_page->owner(), this);
   // Mark all pages up to the one containing mark.
   for (PageMetadata* p : *this) {
-    p->Chunk()->SetFlagNonExecutable(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK);
-    if (p == age_mark_page) break;
+    auto* chunk = p->Chunk();
+    chunk->SetFlagNonExecutable(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK);
+    if (p == age_mark_page) {
+      break;
+    }
+    // All pages that are strictly before the page containing the age mark are
+    // guaranteed to only ever contain objects that are fully constructed.
+    chunk->ClearFlagNonExecutable(
+        MemoryChunk::UNKNOWN_OBJECT_CONSTRUCTION_STATE);
+  }
+}
+
+void SemiSpace::MarkAllPagesAsFullyConstructed() {
+  for (PageMetadata* p : *this) {
+    p->Chunk()->ClearFlagNonExecutable(
+        MemoryChunk::UNKNOWN_OBJECT_CONSTRUCTION_STATE);
   }
 }
 
@@ -508,8 +522,8 @@ void SemiSpaceNewSpace::Grow() {
   DCHECK_SEMISPACE_ALLOCATION_TOP(allocation_top(), to_space_);
 }
 
-void SemiSpaceNewSpace::set_age_mark_to_top() {
-  to_space_.set_age_mark(allocation_top());
+void SemiSpaceNewSpace::MarkObjectsAsConstructed() {
+  to_space_.MarkObjectsAsConstructed(allocation_top());
 }
 
 void SemiSpaceNewSpace::Shrink() {
@@ -764,7 +778,9 @@ void SemiSpaceNewSpace::EvacuatePrologue() {
 }
 
 void SemiSpaceNewSpace::GarbageCollectionEpilogue() {
-  set_age_mark_to_top();
+  MarkObjectsAsConstructed();
+  to_space_.MarkAllPagesAsFullyConstructed();
+  from_space_.MarkAllPagesAsFullyConstructed();
 }
 
 void SemiSpaceNewSpace::ZapUnusedMemory() {
@@ -847,6 +863,19 @@ void SemiSpaceNewSpace::Free(Address start, Address end) {
 AllocatorPolicy* SemiSpaceNewSpace::CreateAllocatorPolicy(
     MainAllocator* allocator) {
   return new SemiSpaceNewSpaceAllocatorPolicy(this, allocator);
+}
+
+void SemiSpaceNewSpace::NotifyIncrementalMarkingStart() {
+  ResetParkedAllocationBuffers();
+  const Address top = allocation_top();
+  if (top) {
+    auto* meta = PageMetadata::FromAllocationAreaAddress(allocation_top());
+    while (meta) {
+      meta->Chunk()->SetFlagNonExecutable(
+          MemoryChunk::UNKNOWN_OBJECT_CONSTRUCTION_STATE);
+      meta = meta->next_page();
+    }
+  }
 }
 
 // -----------------------------------------------------------------------------
@@ -1001,6 +1030,13 @@ PagedNewSpace::~PagedNewSpace() {
 AllocatorPolicy* PagedNewSpace::CreateAllocatorPolicy(
     MainAllocator* allocator) {
   return new PagedNewSpaceAllocatorPolicy(this, allocator);
+}
+
+void PagedNewSpace::NotifyIncrementalMarkingStart() {
+  heap()->main_thread_local_heap()->FreeLinearAllocationAreas();
+  for (PageMetadata* page : *heap_->new_space()) {
+    paged_space()->DropFreeListCategories(page);
+  }
 }
 
 }  // namespace internal
