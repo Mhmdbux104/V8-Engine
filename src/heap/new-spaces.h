@@ -181,9 +181,8 @@ class SemiSpace final : public Space {
  private:
   void RewindPages(int num_pages);
 
-  // Copies the flags into the masked positions on all pages in the space.
-  void FixPagesFlags(MemoryChunk::MainThreadFlags flags,
-                     MemoryChunk::MainThreadFlags mask);
+  // Iterates all pages and properly initializes page flags for this space.
+  void FixPagesFlags();
 
   void IncrementCommittedPhysicalMemory(size_t increment_value);
   void DecrementCommittedPhysicalMemory(size_t decrement_value);
@@ -262,8 +261,6 @@ class NewSpace : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
   virtual const_iterator end() const = 0;
 
   virtual Address first_allocatable_address() const = 0;
-
-  virtual void Prologue() {}
 
   virtual void GarbageCollectionEpilogue() = 0;
 
@@ -435,9 +432,7 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
 
   bool ShouldBePromoted(Address address) const;
 
-  void Prologue() final;
-
-  void EvacuatePrologue();
+  void GarbageCollectionPrologue();
 
   void GarbageCollectionEpilogue() final;
 
