@@ -5,6 +5,8 @@
 #ifndef V8_HEAP_MEMORY_CHUNK_H_
 #define V8_HEAP_MEMORY_CHUNK_H_
 
+#include <atomic>
+
 #include "src/base/build_config.h"
 #include "src/base/functional.h"
 #include "src/flags/flags.h"
@@ -116,6 +118,11 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     // enabled, the trusted space is located outside of the sandbox and so its
     // content cannot be corrupted by an attacker.
     IS_TRUSTED = 1u << 21,
+
+    // When starting marking all young generation pages are marked to have
+    // unkown in-construction states. Pages that were properly filled with
+    // objects before marking is started will not have this flag set.
+    UNKNOWN_OBJECT_CONSTRUCTION_STATE = 1u << 22,
   };
 
   using MainThreadFlags = base::Flags<Flag, uintptr_t>;
@@ -196,6 +203,18 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   void ClearFlagSlow(Flag flag);
 
   V8_INLINE MainThreadFlags GetFlags() const { return main_thread_flags_; }
+
+  V8_INLINE void AtomicClearFlagUnlocked(Flag flag) {
+    MainThreadFlags new_flags = main_thread_flags_.without(flag);
+    reinterpret_cast<std::atomic<uintptr_t>*>(&main_thread_flags_)
+        ->store(static_cast<uintptr_t>(new_flags), std::memory_order_relaxed);
+  }
+
+  V8_INLINE MainThreadFlags AtomicGetFlags() const {
+    return MainThreadFlags(
+        reinterpret_cast<const std::atomic<uintptr_t>*>(&main_thread_flags_)
+            ->load(std::memory_order_relaxed));
+  }
 
   V8_INLINE void SetFlagUnlocked(Flag flag) { main_thread_flags_ |= flag; }
   V8_INLINE void ClearFlagUnlocked(Flag flag) {
