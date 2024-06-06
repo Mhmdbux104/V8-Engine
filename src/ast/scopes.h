@@ -722,6 +722,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   template <typename IsolateT>
   void AllocateScopeInfosRecursively(IsolateT* isolate,
                                      MaybeHandle<ScopeInfo> outer_scope);
+  void RestoreScopeInfosRecursively(Isolate* isolate, Handle<Script> script,
+                                    int* current_function, int limit);
 
   void AllocateDebuggerScopeInfos(Isolate* isolate,
                                   MaybeHandle<ScopeInfo> outer_scope);
@@ -1159,7 +1161,10 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
   // Does nothing if ScopeInfo is already allocated.
   template <typename IsolateT>
   V8_EXPORT_PRIVATE static void AllocateScopeInfos(ParseInfo* info,
+                                                   Handle<Script> script,
                                                    IsolateT* isolate);
+  static void RestoreScopeInfos(ParseInfo* info, Handle<Script> script,
+                                Isolate* isolate);
 
   // Determine if we can use lazy compilation for this scope.
   bool AllowsLazyCompilation() const;

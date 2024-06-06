@@ -1107,6 +1107,8 @@ FunctionLiteral* Parser::DoParseFunction(Isolate* isolate, ParseInfo* info,
         flags().has_static_private_methods_or_accessors());
   }
 
+  info->set_max_function_literal_id(GetLastFunctionLiteralId());
+
   DCHECK_IMPLIES(result, function_literal_id == result->function_literal_id());
   return result;
 }
