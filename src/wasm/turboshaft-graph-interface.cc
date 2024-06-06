@@ -2611,7 +2611,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           bool is_last_feedback_case = (i == feedback_cases.size() - 1);
           if (use_deopt_slowpath && is_last_feedback_case) {
             // TODO(42204618,335082212): Deopt support for call_indirect.
-            UNIMPLEMENTED();
+            __ TrapIfNot(__ WordPtrEqual(target, inlined_target),
+                         OpIndex::Invalid(), TrapId::kTrapFuncSigMismatch);
           } else {
             TSBlock* inline_block = __ NewBlock();
             BranchHint hint =
