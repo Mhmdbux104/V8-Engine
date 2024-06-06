@@ -106,9 +106,11 @@ class SemiSpace final : public Space {
 
   PageMetadata* InitializePage(MutablePageMetadata* chunk) final;
 
+  void MarkObjectsAsConstructed(Address mark);
+  void MarkAllPagesAsFullyConstructed();
+
   // Age mark accessors.
   Address age_mark() const { return age_mark_; }
-  void set_age_mark(Address mark);
 
   // Returns the current capacity of the semispace.
   size_t current_capacity() const { return current_capacity_; }
@@ -269,6 +271,8 @@ class NewSpace : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
 
   virtual bool EnsureCurrentCapacity() = 0;
 
+  virtual void NotifyIncrementalMarkingStart() = 0;
+
  protected:
   static const int kAllocationBufferParkingThreshold = 4 * KB;
 
@@ -378,8 +382,8 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
   // Get the age mark of the inactive semispace.
   Address age_mark() const { return from_space_.age_mark(); }
 
-  // Set the age mark in the active semispace to the current top pointer.
-  void set_age_mark_to_top();
+  // Marks all objects in the active semispace as being fully constructed.
+  void MarkObjectsAsConstructed();
 
   // Try to switch the active semispace to a new, empty, page.
   // Returns false if this isn't possible or reasonable (i.e., there
@@ -443,6 +447,8 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
   bool IsPromotionCandidate(const MutablePageMetadata* page) const final;
 
   AllocatorPolicy* CreateAllocatorPolicy(MainAllocator* allocator) final;
+
+  void NotifyIncrementalMarkingStart() final;
 
   int GetSpaceRemainingOnCurrentPageForTesting();
   void FillCurrentPageForTesting();
@@ -714,6 +720,8 @@ class V8_EXPORT_PRIVATE PagedNewSpace final : public NewSpace {
   void ReleasePage(PageMetadata* page) { paged_space_.ReleasePage(page); }
 
   AllocatorPolicy* CreateAllocatorPolicy(MainAllocator* allocator) final;
+
+  void NotifyIncrementalMarkingStart() final;
 
  private:
   void RemovePage(PageMetadata* page) final { paged_space_.RemovePage(page); }
