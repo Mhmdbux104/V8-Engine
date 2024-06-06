@@ -16,6 +16,40 @@
       "message": "@clemensb@chromium.org: PTAL 😊",
       "revId": "565a92933e1c89a33a3b5fffb1c6f926c558d697",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "820ec211_5b4cb251",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-06T15:32:32Z",
+      "side": 1,
+      "message": "One comment as discussed, otherwise LGTM.",
+      "revId": "565a92933e1c89a33a3b5fffb1c6f926c558d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b3af59_a11e7119",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-06T15:32:32Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s add a little comment about the order of things (that the on-heap feedback vector will be updated as the first thing in the Liftoff code, and that this updated feedback will then be reprocessed on the next relevant tier-up).",
+      "revId": "565a92933e1c89a33a3b5fffb1c6f926c558d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
