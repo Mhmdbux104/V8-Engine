@@ -582,7 +582,10 @@ struct FunctionTypeFeedback {
 
   static constexpr uint32_t kUninitializedLiftoffFrameSize = -1;
   // The size of the stack frame in liftoff in bytes.
-  uint32_t liftoff_frame_size = kUninitializedLiftoffFrameSize;
+  uint32_t liftoff_frame_size : 31 = kUninitializedLiftoffFrameSize;
+  // Flag whether the cached {feedback_vector} has to be reprocessed as the data
+  // is outdated (signaled by a deopt).
+  bool needs_reprocessing_after_deopt : 1 = false;
 
   static constexpr uint32_t kCallRef = 0xFFFFFFFF;
   static constexpr uint32_t kCallIndirect = kCallRef - 1;
