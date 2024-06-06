@@ -428,6 +428,10 @@ PageMetadata* MemoryAllocator::AllocatePage(
   }
   MemoryChunk* chunk;
   MemoryChunk::MainThreadFlags flags = metadata->InitialFlags(executable);
+  if (flags & MemoryChunk::BLACK_ALLOCATED) {
+    isolate_->heap()->incremental_marking()->RegisterBlackAllocatedPage(
+        metadata);
+  }
   if (executable) {
     RwxMemoryWriteScope scope("Initialize a new MemoryChunk.");
     chunk = new (chunk_info->chunk) MemoryChunk(flags, metadata);
@@ -490,6 +494,10 @@ LargePageMetadata* MemoryAllocator::AllocateLargePage(
   }
   MemoryChunk* chunk;
   MemoryChunk::MainThreadFlags flags = metadata->InitialFlags(executable);
+  if (flags & MemoryChunk::BLACK_ALLOCATED) {
+    isolate_->heap()->incremental_marking()->RegisterBlackAllocatedPage(
+        metadata);
+  }
   if (executable) {
     RwxMemoryWriteScope scope("Initialize a new MemoryChunk.");
     chunk = new (chunk_info->chunk) MemoryChunk(flags, metadata);
