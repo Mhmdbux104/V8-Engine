@@ -73,12 +73,14 @@ class BasicBlock {
   bool has_phi() const { return has_state() && state_->has_phi(); }
 
   bool is_merge_block() const { return type_ == kMerge; }
-  bool is_edge_split_block() const { return type_ == kEdgeSplit; }
+  bool is_edge_split_block() const {
+    return type_ == kEdgeSplit || type_ == kEdgeSplitWithRegisterState;
+  }
 
   bool is_loop() const { return has_state() && state()->is_loop(); }
 
   MergePointRegisterState& edge_split_block_register_state() {
-    DCHECK(is_edge_split_block());
+    DCHECK_EQ(type_, kEdgeSplitWithRegisterState);
     return *edge_split_block_register_state_;
   }
 
@@ -89,6 +91,7 @@ class BasicBlock {
   void set_edge_split_block_register_state(
       MergePointRegisterState* register_state) {
     DCHECK(is_edge_split_block());
+    type_ = kEdgeSplitWithRegisterState;
     edge_split_block_register_state_ = register_state;
   }
 
@@ -167,7 +170,12 @@ class BasicBlock {
   ZonePtrList<ValueNode>& spill_hints() { return spill_hints_; }
 
  private:
-  enum : uint8_t { kMerge, kEdgeSplit, kOther } type_ = kMerge;
+  enum : uint8_t {
+    kMerge,
+    kEdgeSplit,
+    kEdgeSplitWithRegisterState,
+    kOther
+  } type_ = kMerge;
   bool is_start_block_of_switch_case_ = false;
   Node::List nodes_;
   ControlNode* control_node_;
