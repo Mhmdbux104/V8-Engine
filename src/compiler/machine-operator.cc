@@ -878,6 +878,15 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(Int64SubWithOverflow, Operator::kNoProperties)                         \
   V(Int64MulWithOverflow, Operator::kAssociative | Operator::kCommutative)
 
+// The format is:
+// V(Name, opcode, properties, value_input_count, control_input_count,
+// output_count)
+#define NO_OVERFLOW_OP_LIST(V)                                               \
+  V(Int32AddNoOverflow, Int32Add,                                            \
+    Operator::kAssociative | Operator::kCommutative | Operator::kNoOverflow, \
+    2, 0, 1)                                                                 \
+  V(Int32SubNoOverflow, Int32Sub, Operator::kNoOverflow, 2, 0, 1)
+
 #define MACHINE_TYPE_LIST(V) \
   V(Float32)                 \
   V(Float64)                 \
@@ -1234,6 +1243,18 @@ struct MachineOperatorGlobalCache {
   Name##Operator k##Name;
   OVERFLOW_OP_LIST(OVERFLOW_OP)
 #undef OVERFLOW_OP
+
+#define NO_OVERFLOW_OP(Name, opcode, properties, value_input_count,            \
+                       control_input_count, output_count)                      \
+  struct Name##Operator final : public Operator {                              \
+    Name##Operator()                                                           \
+        : Operator(IrOpcode::k##opcode, Operator::kPure | properties, #Name,   \
+                   value_input_count, 0, control_input_count, output_count, 0, \
+                   0) {}                                                       \
+  };                                                                           \
+  Name##Operator k##Name;
+  NO_OVERFLOW_OP_LIST(NO_OVERFLOW_OP)
+#undef NO_OVERFLOW_OP
 
 // ProtectedLoad and LoadTrapOnNull are not marked kNoWrite, so potentially
 // trapping loads are not eliminated if their result is unused.
@@ -1884,6 +1905,12 @@ PURE_OPTIONAL_OP_LIST(PURE)
   const Operator* MachineOperatorBuilder::Name() { return &cache_.k##Name; }
 OVERFLOW_OP_LIST(OVERFLOW_OP)
 #undef OVERFLOW_OP
+
+#define NO_OVERFLOW_OP(Name, not_used1, not_used2, not_used3, not_used4, \
+                       not_used5)                                        \
+  const Operator* MachineOperatorBuilder::Name() { return &cache_.k##Name; }
+NO_OVERFLOW_OP_LIST(NO_OVERFLOW_OP)
+#undef NO_OVERFLOW_OP
 
 const Operator* MachineOperatorBuilder::TraceInstruction(uint32_t markid) {
   return zone_->New<Operator1<uint32_t>>(
@@ -2721,6 +2748,7 @@ const Operator* MachineOperatorBuilder::SetStackPointer() {
 #undef MACHINE_PURE_OP_LIST
 #undef PURE_OPTIONAL_OP_LIST
 #undef OVERFLOW_OP_LIST
+#undef NO_OVERFLOW_OP_LIST
 #undef MACHINE_TYPE_LIST
 #undef MACHINE_REPRESENTATION_LIST
 #undef ATOMIC_TYPE_LIST

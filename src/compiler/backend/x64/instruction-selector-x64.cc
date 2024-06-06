@@ -4056,6 +4056,43 @@ bool IsWordAnd(InstructionSelectorT<TurboshaftAdapter>* selector,
   return false;
 }
 
+bool TryVisitCompareZeroWithNoOverflowFlagsSetOp(
+    InstructionSelectorT<TurbofanAdapter>* selector, Node* user, Node* node,
+    FlagsContinuationT<TurbofanAdapter>* cont) {
+  if (cont->IsBranch() && (cont->condition() == kSignedLessThanOrEqual ||
+                           cont->condition() == kSignedLessThan ||
+                           cont->condition() == kSignedGreaterThan ||
+                           cont->condition() == kSignedGreaterThanOrEqual)) {
+    switch (node->opcode()) {
+#define NO_OVERFLOW_FLAGS_SET_BINOP_LIST(V) \
+  V(kInt32Add, VisitBinop, kX64Add32)       \
+  V(kInt32Sub, VisitBinop, kX64Sub32)
+
+#define VISIT_FLAGS_SET_BINOP(opcode, Visit, archOpcode)     \
+  case IrOpcode::opcode:                                     \
+    if (selector->IsOnlyUserOfNodeInSameBlock(user, node) && \
+        selector->IsNoOverflow(node)) {                      \
+      Visit(selector, node, archOpcode, cont);               \
+      return true;                                           \
+    }                                                        \
+    break;
+      NO_OVERFLOW_FLAGS_SET_BINOP_LIST(VISIT_FLAGS_SET_BINOP)
+#undef VISIT_FLAGS_SET_BINOP
+#undef NO_OVERFLOW_FLAGS_SET_BINOP_LIST
+
+      default:
+        break;
+    }
+  }
+  return false;
+}
+
+bool TryVisitCompareZeroWithNoOverflowFlagsSetOp(
+    InstructionSelectorT<TurboshaftAdapter>* selector, turboshaft::OpIndex user,
+    turboshaft::OpIndex node, FlagsContinuationT<TurboshaftAdapter>* cont) {
+  return false;
+}
+
 // The result of WordAnd with a positive interger constant in X64 is known to
 // be sign(zero)-extended. Comparing this result with another positive interger
 // constant can have narrowed operand.
@@ -4223,8 +4260,8 @@ void VisitWordCompare(InstructionSelectorT<Adapter>* selector,
                       FlagsContinuationT<Adapter>* cont) {
   X64OperandGeneratorT<Adapter> g(selector);
   DCHECK_EQ(selector->value_input_count(node), 2);
-  auto left = selector->input_at(node, 0);
-  auto right = selector->input_at(node, 1);
+  typename Adapter::node_t left = selector->input_at(node, 0);
+  typename Adapter::node_t right = selector->input_at(node, 1);
 
   // The 32-bit comparisons automatically truncate Word64
   // values to Word32 range, no need to do that explicitly.
@@ -4256,6 +4293,11 @@ void VisitWordCompare(InstructionSelectorT<Adapter>* selector,
 
   // Match immediates on right side of comparison.
   if (g.CanBeImmediate(right)) {
+    if (g.GetImmediateIntegerValue(right) == 0) {
+      if (TryVisitCompareZeroWithNoOverflowFlagsSetOp(selector, node, left,
+                                                      cont))
+        return;
+    }
     if (g.CanBeMemoryOperand(opcode, node, left, effect_level)) {
       return VisitCompareWithMemoryOperand(selector, opcode, left,
                                            g.UseImmediate(right), cont);

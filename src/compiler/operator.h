@@ -46,6 +46,7 @@ class V8_EXPORT_PRIVATE Operator : public NON_EXPORTED_BASE(ZoneObject) {
                             // create new scheduling dependencies.
     kNoThrow = 1 << 5,      // Can never generate an exception.
     kNoDeopt = 1 << 6,      // Can never generate an eager deoptimization exit.
+    kNoOverflow = 1 << 7,   // Can never overflow.
     kFoldable = kNoRead | kNoWrite,
     kEliminatable = kNoDeopt | kNoWrite | kNoThrow,
     kKontrol = kNoDeopt | kFoldable | kNoThrow,
@@ -55,7 +56,8 @@ class V8_EXPORT_PRIVATE Operator : public NON_EXPORTED_BASE(ZoneObject) {
 // List of all bits, for the visualizer.
 #define OPERATOR_PROPERTY_LIST(V) \
   V(Commutative)                  \
-  V(Associative) V(Idempotent) V(NoRead) V(NoWrite) V(NoThrow) V(NoDeopt)
+  V(Associative)                  \
+  V(Idempotent) V(NoRead) V(NoWrite) V(NoThrow) V(NoDeopt) V(NoOverflow)
 
   using Properties = base::Flags<Property, uint8_t>;
   enum class PrintVerbosity { kVerbose, kSilent };

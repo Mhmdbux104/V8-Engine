@@ -568,8 +568,10 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
 
   const Operator* Int32Add();
   const Operator* Int32AddWithOverflow();
+  const Operator* Int32AddNoOverflow();
   const Operator* Int32Sub();
   const Operator* Int32SubWithOverflow();
+  const Operator* Int32SubNoOverflow();
   const Operator* Int32Mul();
   const Operator* Int32MulWithOverflow();
   const Operator* Int32MulHigh();

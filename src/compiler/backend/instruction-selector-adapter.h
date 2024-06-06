@@ -634,6 +634,9 @@ struct TurbofanAdapter {
   bool IsCommutative(node_t node) const {
     return node->op()->HasProperty(Operator::kCommutative);
   }
+  bool IsNoOverflow(node_t node) const {
+    return node->op()->HasProperty(Operator::kNoOverflow);
+  }
 };
 
 struct TurboshaftAdapter : public turboshaft::OperationMatcher {

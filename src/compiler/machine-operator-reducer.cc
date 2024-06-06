@@ -1097,6 +1097,7 @@ Reduction MachineOperatorReducer::ReduceTruncateInt64ToInt32(Node* node) {
 
 Reduction MachineOperatorReducer::ReduceInt32Add(Node* node) {
   DCHECK_EQ(IrOpcode::kInt32Add, node->opcode());
+  // if (node->op()->HasProperty(Operator::kNoOverflow)) return NoChange();
   Int32BinopMatcher m(node);
   if (m.right().Is(0)) return Replace(m.left().node());  // x + 0 => x
   if (m.IsFoldable()) {  // K + K => K  (K stands for arbitrary constants)
@@ -1108,7 +1109,11 @@ Reduction MachineOperatorReducer::ReduceInt32Add(Node* node) {
     if (mleft.left().Is(0)) {  // (0 - x) + y => y - x
       node->ReplaceInput(0, m.right().node());
       node->ReplaceInput(1, mleft.right().node());
-      NodeProperties::ChangeOp(node, machine()->Int32Sub());
+      if (node->op()->HasProperty(Operator::kNoOverflow)) {
+        NodeProperties::ChangeOp(node, machine()->Int32SubNoOverflow());
+      } else {
+        NodeProperties::ChangeOp(node, machine()->Int32Sub());
+      }
       return Changed(node).FollowedBy(ReduceInt32Sub(node));
     }
   }
@@ -1116,7 +1121,11 @@ Reduction MachineOperatorReducer::ReduceInt32Add(Node* node) {
     Int32BinopMatcher mright(m.right().node());
     if (mright.left().Is(0)) {  // y + (0 - x) => y - x
       node->ReplaceInput(1, mright.right().node());
-      NodeProperties::ChangeOp(node, machine()->Int32Sub());
+      if (node->op()->HasProperty(Operator::kNoOverflow)) {
+        NodeProperties::ChangeOp(node, machine()->Int32SubNoOverflow());
+      } else {
+        NodeProperties::ChangeOp(node, machine()->Int32Sub());
+      }
       return Changed(node).FollowedBy(ReduceInt32Sub(node));
     }
   }
@@ -1159,6 +1168,7 @@ Reduction MachineOperatorReducer::ReduceInt64Add(Node* node) {
 
 Reduction MachineOperatorReducer::ReduceInt32Sub(Node* node) {
   DCHECK_EQ(IrOpcode::kInt32Sub, node->opcode());
+  // if (node->op()->HasProperty(Operator::kNoOverflow)) return NoChange();
   Int32BinopMatcher m(node);
   if (m.right().Is(0)) return Replace(m.left().node());  // x - 0 => x
   if (m.IsFoldable()) {  // K - K => K  (K stands for arbitrary constants)
@@ -1170,7 +1180,11 @@ Reduction MachineOperatorReducer::ReduceInt32Sub(Node* node) {
     node->ReplaceInput(
         1,
         Int32Constant(base::NegateWithWraparound(m.right().ResolvedValue())));
-    NodeProperties::ChangeOp(node, machine()->Int32Add());
+    if (node->op()->HasProperty(Operator::kNoOverflow)) {
+      NodeProperties::ChangeOp(node, machine()->Int32AddNoOverflow());
+    } else {
+      NodeProperties::ChangeOp(node, machine()->Int32Add());
+    }
     return Changed(node).FollowedBy(ReduceInt32Add(node));
   }
   return NoChange();
