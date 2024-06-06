@@ -341,6 +341,8 @@ class MaglevGraphBuilder {
   static compiler::OptionalHeapObjectRef TryGetConstant(
       compiler::JSHeapBroker* broker, LocalIsolate* isolate, ValueNode* node);
 
+  BranchHint GetBranchHint(FeedbackSlot branch_slot) const;
+
   Graph* graph() const { return graph_; }
   Zone* zone() const { return compilation_unit_->zone(); }
   MaglevCompilationUnit* compilation_unit() const { return compilation_unit_; }
@@ -492,6 +494,8 @@ class MaglevGraphBuilder {
     current_block_ = zone()->New<BasicBlock>(nullptr, zone());
     BasicBlock* result = FinishBlock<Jump>({}, &jump_targets);
     result->set_edge_split_block(predecessor);
+    result->set_deferred(jump_targets.is_deferred());
+    jump_targets.set_deferred(false);
 #ifdef DEBUG
     new_nodes_.clear();
 #endif
@@ -2335,12 +2339,14 @@ class MaglevGraphBuilder {
     };
 
     // Creates a branch builder for bytecode offsets.
-    BranchBuilder(MaglevGraphBuilder* builder, BranchType jump_type)
+    BranchBuilder(MaglevGraphBuilder* builder, BranchType jump_type,
+                  BranchHint branch_hint)
         : builder_(builder),
           sub_builder_(nullptr),
           jump_type_(jump_type),
           data_(builder->iterator_.GetJumpTargetOffset(),
-                builder->iterator_.next_offset()) {}
+                builder->iterator_.next_offset()),
+          branch_hint_(branch_hint) {}
 
     // Creates a branch builder for subgraph label.
     BranchBuilder(MaglevGraphBuilder* builder,
@@ -2376,20 +2382,38 @@ class MaglevGraphBuilder {
                        Args&&... args);
 
    private:
+    template <typename ControlNodeT, typename... Args>
+    bool BuildCheckCondition(bool check_true, DeoptimizeReason reason,
+                             std::initializer_list<ValueNode*> control_inputs,
+                             Args&&... args) {
+      // TODO(340100647): Add an automatic way to convert BranchIf* nodes to
+      // corresponding Check* nodes.
+      if constexpr (Node::opcode_of<ControlNodeT> ==
+                    Opcode::kBranchIfInt32Compare) {
+        return BuildCheckConditionInt32Compare(check_true, reason,
+                                               control_inputs, args...);
+      }
+      return false;
+    }
+    bool BuildCheckConditionInt32Compare(
+        bool check_true, DeoptimizeReason reason,
+        std::initializer_list<ValueNode*> control_inputs, Operation operation);
     MaglevGraphBuilder* builder_;
     MaglevGraphBuilder::MaglevSubGraphBuilder* sub_builder_;
     BranchType jump_type_;
     BranchSpecializationMode branch_specialization_mode_ =
         BranchSpecializationMode::kDefault;
     Data data_;
+    BranchHint branch_hint_ = BranchHint::kNone;
 
     void StartFallthroughBlock(BasicBlock* predecessor);
     void SetAccumulatorInBranch(BranchType jump_type) const;
   };
 
   BranchBuilder CreateBranchBuilder(
-      BranchType jump_type = BranchType::kBranchIfTrue) {
-    return BranchBuilder(this, jump_type);
+      BranchType jump_type = BranchType::kBranchIfTrue,
+      BranchHint branch_hint = BranchHint::kNone) {
+    return BranchBuilder(this, jump_type, branch_hint);
   }
   BranchBuilder CreateBranchBuilder(
       MaglevSubGraphBuilder* subgraph, MaglevSubGraphBuilder::Label* jump_label,
