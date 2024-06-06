@@ -2083,10 +2083,12 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
       local_weak_objects()->next_ephemerons_local.Publish();
       weak_objects_.next_ephemerons.Iterate([&](Ephemeron ephemeron) {
         if (non_atomic_marking_state_->IsMarked(ephemeron.key)) {
-          DCHECK(MarkingHelper::ShouldMarkObject(heap_, ephemeron.value));
+          const auto target_worklist =
+              MarkingHelper::ShouldMarkObject(heap_, ephemeron.value);
+          DCHECK(target_worklist);
           MarkingHelper::TryMarkAndPush(
               heap_, local_marking_worklists_.get(), non_atomic_marking_state_,
-              MarkingHelper::WorklistTarget::kRegular, ephemeron.value);
+              target_worklist.value(), ephemeron.value);
         }
       });
 
@@ -2349,7 +2351,13 @@ void MarkCompactCollector::RetainMaps() {
       Tagged<Map> map = Map::cast(map_heap_object);
       if (should_retain_maps && marking_state_->IsUnmarked(map)) {
         if (ShouldRetainMap(marking_state_, map, age)) {
-          DCHECK(MarkingHelper::ShouldMarkObject(heap_, map));
+#ifdef DEBUG
+          const auto target_worklist =
+              MarkingHelper::ShouldMarkObject(heap_, map);
+          DCHECK(target_worklist);
+          DCHECK_EQ(target_worklist.value(),
+                    MarkingHelper::WorklistTarget::kRegular);
+#endif  // DEBUG
           MarkingHelper::TryMarkAndPush(
               heap_, local_marking_worklists_.get(), marking_state_,
               MarkingHelper::WorklistTarget::kRegular, map);
