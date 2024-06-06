@@ -155,12 +155,6 @@ class V8_EXPORT_PRIVATE MarkingWorklists::Local final {
   inline void PushOnHold(Tagged<HeapObject> object);
   inline bool PopOnHold(Tagged<HeapObject>* object);
 
-  using WrapperSnapshot = CppMarkingState::EmbedderDataSnapshot;
-  inline bool ExtractWrapper(Tagged<Map> map, Tagged<JSObject> object,
-                             WrapperSnapshot& snapshot);
-  inline void PushExtractedWrapper(const WrapperSnapshot& snapshot);
-  inline bool SupportsExtractWrapper();
-
   void Publish();
   bool IsEmpty();
   bool IsWrapperEmpty() const;
