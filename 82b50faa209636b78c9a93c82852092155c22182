@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "128b6e8d_0a245a99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-06T17:43:59Z",
+      "side": 1,
+      "message": "PTAL -- I kept this tagged object only for now, not generic C++ casting, but we could extract that out in the future.\n\nInitial uses (for Union) are in a followup (still WIP): https://chromium-review.googlesource.com/c/v8/v8/+/5600543",
+      "revId": "82b50faa209636b78c9a93c82852092155c22182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
