@@ -16,6 +16,161 @@
       "message": "ptal",
       "revId": "96d1086ce2b0a8a7da4137305fbe5ceb32c69ad4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f04133_36d7d286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-06T11:33:38Z",
+      "side": 1,
+      "message": "Nice, Marja! Thanks... LGTM + some suggestions",
+      "revId": "96d1086ce2b0a8a7da4137305fbe5ceb32c69ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3a33284_489df9b3",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-06T11:33:38Z",
+      "side": 1,
+      "message": "Could you update the contructor to set always set type_, something along the lines of:\n```\nexplicit BasicBlock(MergePointInterpreterFrameState* state, Zone* zone)\n      : type_(state \u003d\u003d nullptr ? kOther : kMerge),\n        control_node_(nullptr),\n        state_(state),\n        reload_hints_(0, zone),\n        spill_hints_(0, zone) {}\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0fec71e7_eb6fbe3b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-basic-block.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "      : type_(state \u003d\u003d nullptr ? kOther : kMerge),\n        control_node_(nullptr),\n"
+            },
+            {
+              "path": "src/maglev/maglev-basic-block.h",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "        spill_hints_(0, zone) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "96d1086ce2b0a8a7da4137305fbe5ceb32c69ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b46abd66_471ce094",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-06T11:33:38Z",
+      "side": 1,
+      "message": "DCHECK_EQ(type_, kEdgeSplit);",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 34
+      },
+      "revId": "96d1086ce2b0a8a7da4137305fbe5ceb32c69ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7733eb7_933c396f",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-06T11:33:38Z",
+      "side": 1,
+      "message": "Technically this could be UB, better to check the type...\nDCHECK_EQ(type_, kOther);",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "10f9a3cb_4295af3a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-basic-block.h",
+              "range": {
+                "startLine": 101,
+                "startChar": 0,
+                "endLine": 102,
+                "endChar": 0
+              },
+              "replacement": "    DCHECK_EQ(type_, kOther);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "96d1086ce2b0a8a7da4137305fbe5ceb32c69ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b6b2a41_e3646af0",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-06T11:33:38Z",
+      "side": 1,
+      "message": "Nit: maybe update this comment.\nSay something linke, after register allocation, kEdgeSplit blocks transition to kEdgeSplitBlockWithRegisterState",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 80
+      },
+      "revId": "96d1086ce2b0a8a7da4137305fbe5ceb32c69ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
