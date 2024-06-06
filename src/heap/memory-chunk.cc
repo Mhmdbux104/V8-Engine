@@ -216,6 +216,7 @@ MemoryChunk::MainThreadFlags MemoryChunk::YoungGenerationPageFlags(
     flags |= MemoryChunk::INCREMENTAL_MARKING;
     if (marking_mode == MarkingMode::kMajorMarking) {
       flags |= MemoryChunk::IS_MAJOR_GC_IN_PROGRESS;
+      flags |= MemoryChunk::UNKNOWN_OBJECT_CONSTRUCTION_STATE;
     }
   }
   return flags;

@@ -278,10 +278,9 @@ class LiveObjectRange final {
 };
 
 struct MarkingHelper final : public AllStatic {
-  // TODO(340989496): Add on hold as target in ShouldMarkObject() and
-  // TryMarkAndPush().
   enum class WorklistTarget : uint8_t {
     kRegular,
+    kOnHold,
   };
 
   enum class LivenessMode : uint8_t {
@@ -303,12 +302,23 @@ struct MarkingHelper final : public AllStatic {
 
   // Convenience helper around marking and pushing an object.
   //
-  //  Can be used with full GC and young GC using sticky markbits.
+  // Can be used with full GC and young GC using sticky markbits.
   template <typename MarkingState>
   static V8_INLINE bool TryMarkAndPush(
       Heap* heap, MarkingWorklists::Local* marking_worklist,
-      MarkingState* marking_state, WorklistTarget target_worklis,
+      MarkingState* marking_state, WorklistTarget target_worklist,
       Tagged<HeapObject> object);
+
+  // Convenience helper around merely pushing an object. Should only be used
+  // when the object is already marked.
+  //
+  // Can be used with full GC and young GC using sticky markbits.
+  template <typename MarkingState>
+  static V8_INLINE void PushMarked(Heap* heap,
+                                   MarkingWorklists::Local* marking_worklist,
+                                   MarkingState* marking_state,
+                                   WorklistTarget target_worklist,
+                                   Tagged<HeapObject> object);
 };
 
 }  // namespace v8::internal

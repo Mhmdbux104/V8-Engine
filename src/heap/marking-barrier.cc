@@ -137,6 +137,7 @@ void MarkingBarrier::Write(Tagged<DescriptorArray> descriptor_array,
 
   unsigned gc_epoch;
   MarkingWorklists::Local* worklist;
+  bool shared_worklist = false;
   if (V8_UNLIKELY(uses_shared_heap_) &&
       InWritableSharedSpace(descriptor_array) && !is_shared_space_isolate_) {
     gc_epoch = isolate()
@@ -146,13 +147,8 @@ void MarkingBarrier::Write(Tagged<DescriptorArray> descriptor_array,
                    ->epoch();
     DCHECK(shared_heap_worklists_.has_value());
     worklist = &*shared_heap_worklists_;
+    shared_worklist = true;
   } else {
-#ifdef DEBUG
-    const auto target_worklist =
-        MarkingHelper::ShouldMarkObject(heap_, descriptor_array);
-    DCHECK(target_worklist);
-    DCHECK_EQ(target_worklist.value(), MarkingHelper::WorklistTarget::kRegular);
-#endif  // DEBUG
     gc_epoch = major_collector_->epoch();
     worklist = current_worklists_.get();
   }
@@ -169,7 +165,17 @@ void MarkingBarrier::Write(Tagged<DescriptorArray> descriptor_array,
   // values corresponding to `number_of_own_descriptors`.
   if (DescriptorArrayMarkingState::TryUpdateIndicesToMark(
           gc_epoch, descriptor_array, number_of_own_descriptors)) {
-    worklist->Push(descriptor_array);
+    if (shared_worklist) {
+      MarkingHelper::PushMarked(heap(), worklist, &marking_state_,
+                                MarkingHelper::WorklistTarget::kRegular,
+                                descriptor_array);
+    } else {
+      const auto target_worklist =
+          MarkingHelper::ShouldMarkObject(heap_, descriptor_array);
+      DCHECK(target_worklist);
+      MarkingHelper::PushMarked(heap(), worklist, &marking_state_,
+                                target_worklist.value(), descriptor_array);
+    }
   }
 }
 
