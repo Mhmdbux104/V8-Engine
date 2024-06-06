@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cef8f91_d6219092",
+        "filename": "test/cctest/test-unscopables-hidden-prototype.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-06T12:46:47Z",
+      "side": 0,
+      "message": "It\u0027s not a hidden prototype, it\u0027s a regular prototype.",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 40
+      },
+      "revId": "6cbf94b3b3fd85754afa5615e2538d617019fc71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
