@@ -544,21 +544,9 @@ template <typename T, typename TBodyDescriptor>
 inline int MarkingVisitorBase<ConcreteVisitor>::
     VisitEmbedderTracingSubClassWithEmbedderTracing(Tagged<Map> map,
                                                     Tagged<T> object) {
-  const int size =
-      VisitEmbedderTracingSubClassNoEmbedderTracing<T, TBodyDescriptor>(map,
-                                                                        object);
-  if (size == 0) {
-    return 0;
-  }
-
-  DCHECK(local_marking_worklists_->SupportsExtractWrapper());
-
-  // Process embedder fields
-  MarkingWorklists::Local::WrapperSnapshot wrapper_snapshot;
-  if (local_marking_worklists_->ExtractWrapper(map, object, wrapper_snapshot)) {
-    local_marking_worklists_->PushExtractedWrapper(wrapper_snapshot);
-  }
-  return size;
+  // TODO(mlippautz): Remove.
+  return VisitEmbedderTracingSubClassNoEmbedderTracing<T, TBodyDescriptor>(
+      map, object);
 }
 
 template <typename ConcreteVisitor>
@@ -566,7 +554,7 @@ template <typename T, typename TBodyDescriptor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitEmbedderTracingSubclass(
     Tagged<Map> map, Tagged<T> object) {
   DCHECK(object->MayHaveEmbedderFields());
-  if (V8_UNLIKELY(trace_embedder_fields_)) {
+  if (V8_UNLIKELY(false)) {
     return VisitEmbedderTracingSubClassWithEmbedderTracing<T, TBodyDescriptor>(
         map, object);
   }

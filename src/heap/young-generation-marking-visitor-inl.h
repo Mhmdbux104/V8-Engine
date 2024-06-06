@@ -70,16 +70,8 @@ template <typename T, typename TBodyDescriptor>
 int YoungGenerationMarkingVisitor<marking_mode>::
     VisitEmbedderTracingSubClassWithEmbedderTracing(Tagged<Map> map,
                                                     Tagged<T> object) {
-  const int size = VisitJSObjectSubclass<T, TBodyDescriptor>(map, object);
-  if (!marking_worklists_local_.SupportsExtractWrapper()) return size;
-  MarkingWorklists::Local::WrapperSnapshot wrapper_snapshot;
-  const bool valid_snapshot =
-      marking_worklists_local_.ExtractWrapper(map, object, wrapper_snapshot);
-  if (size && valid_snapshot) {
-    // Success: The object needs to be processed for embedder references.
-    marking_worklists_local_.PushExtractedWrapper(wrapper_snapshot);
-  }
-  return size;
+  // TODO(mlippautz): Remove.
+  return VisitJSObjectSubclass<T, TBodyDescriptor>(map, object);
 }
 
 template <YoungGenerationMarkingVisitationMode marking_mode>
