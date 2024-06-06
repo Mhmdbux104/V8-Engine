@@ -505,6 +505,11 @@ RUNTIME_FUNCTION(Runtime_WasmCompileWrapper) {
       continue;
     }
     int index = static_cast<int>(exp.index);
+    int other_is_imported =
+        index < static_cast<int32_t>(module->num_imported_functions);
+    if (imported != other_is_imported) {
+      continue;
+    }
     const wasm::WasmFunction& exp_function = module->functions[index];
     if (exp_function.sig == sig && index != function_index) {
       ReplaceWrapper(isolate, trusted_data, index, wrapper_code);

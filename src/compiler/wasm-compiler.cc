@@ -7522,30 +7522,20 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         modify_thread_in_wasm_flag_builder.emplace(this, gasm_.get());
       }
 
-      if (is_import) {
-        // Call to an imported function.
-        // Load function index from {WasmExportedFunctionData}.
-        Node* function_index = gasm_->BuildChangeSmiToInt32(
-            gasm_->LoadExportedFunctionIndexAsSmi(function_data));
-        BuildImportCall(sig_, base::VectorOf(args), base::VectorOf(rets),
-                        wasm::kNoCodePosition, function_index, kCallContinues,
-                        frame_state);
-      } else {
-        // Call to a wasm function defined in this module.
-        // The (cached) call target is the jump table slot for that function.
-        Node* internal = gasm_->LoadProtectedPointerFromObject(
-            function_data, wasm::ObjectAccess::ToTagged(
-                               WasmFunctionData::kProtectedInternalOffset));
-        args[0] =
-            gasm_->LoadFromObject(MachineType::Pointer(), internal,
-                                  wasm::ObjectAccess::ToTagged(
-                                      WasmInternalFunction::kCallTargetOffset));
-        Node* instance_data = gasm_->LoadProtectedPointerFromObject(
-            internal, wasm::ObjectAccess::ToTagged(
-                          WasmInternalFunction::kProtectedRefOffset));
-        BuildWasmCall(sig_, base::VectorOf(args), base::VectorOf(rets),
-                      wasm::kNoCodePosition, instance_data, frame_state);
-      }
+      // Call to a wasm function defined in this module.
+      // The (cached) call target is the jump table slot for that function.
+      Node* internal = gasm_->LoadProtectedPointerFromObject(
+          function_data, wasm::ObjectAccess::ToTagged(
+                             WasmFunctionData::kProtectedInternalOffset));
+      args[0] =
+          gasm_->LoadFromObject(MachineType::Pointer(), internal,
+                                wasm::ObjectAccess::ToTagged(
+                                    WasmInternalFunction::kCallTargetOffset));
+      Node* instance_data = gasm_->LoadProtectedPointerFromObject(
+          internal, wasm::ObjectAccess::ToTagged(
+                        WasmInternalFunction::kProtectedRefOffset));
+      BuildWasmCall(sig_, base::VectorOf(args), base::VectorOf(rets),
+                    wasm::kNoCodePosition, instance_data, frame_state);
     }
 
     Node* jsval;

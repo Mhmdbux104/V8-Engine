@@ -374,33 +374,21 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
         modify_thread_in_wasm_flag_builder.emplace(this, Asm());
       }
 
-      V<WasmTrustedInstanceData> instance_data =
+      V<WasmTrustedInstanceData> internal =
           V<WasmTrustedInstanceData>::Cast(__ LoadProtectedPointerField(
               function_data, LoadOp::Kind::TaggedBase().Immutable(),
-              WasmExportedFunctionData::kProtectedInstanceDataOffset));
+              WasmExportedFunctionData::kProtectedInternalOffset));
+      V<ExposedTrustedObject> ref =
+          V<ExposedTrustedObject>::Cast(__ LoadProtectedPointerField(
+              internal, LoadOp::Kind::TaggedBase().Immutable(),
+              WasmInternalFunction::kProtectedRefOffset));
 
-      if (is_import) {
-        // Call to an imported function.
-        // Load function index from {WasmExportedFunctionData}.
-        V<Word32> function_index = BuildChangeSmiToInt32(
-            LoadExportedFunctionIndexAsSmi(function_data));
-        auto [target, ref] =
-            BuildImportedFunctionTargetAndRef(function_index, instance_data);
-        BuildCallWasmFromWrapper(__ phase_zone(), sig_, target, ref, args,
-                                 rets);
-      } else {
-        // Call to a wasm function defined in this module.
-        // The (cached) call target is the jump table slot for that function.
-        V<WasmInternalFunction> internal =
-            V<WasmInternalFunction>::Cast(__ LoadProtectedPointerField(
-                function_data, LoadOp::Kind::TaggedBase().Immutable(),
-                WasmExportedFunctionData::kProtectedInternalOffset));
-        V<WordPtr> callee = __ Load(internal, LoadOp::Kind::TaggedBase(),
-                                    MemoryRepresentation::UintPtr(),
-                                    WasmInternalFunction::kCallTargetOffset);
-        BuildCallWasmFromWrapper(__ phase_zone(), sig_, callee, instance_data,
-                                 args, rets);
-      }
+      // Call to a wasm function defined in this module.
+      // The (cached) call target is the jump table slot for that function.
+      V<WordPtr> callee = __ Load(internal, LoadOp::Kind::TaggedBase(),
+                                  MemoryRepresentation::UintPtr(),
+                                  WasmInternalFunction::kCallTargetOffset);
+      BuildCallWasmFromWrapper(__ phase_zone(), sig_, callee, ref, args, rets);
     }
 
     V<Object> jsval;
