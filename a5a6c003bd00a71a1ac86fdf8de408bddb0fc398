@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca903b4_34588ae0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-06-06T16:53:28Z",
+      "side": 1,
+      "message": "Thanks for the initial feedback! Taking this back to WIP while we discuss the design in a doc.",
+      "revId": "a5a6c003bd00a71a1ac86fdf8de408bddb0fc398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b31d4eb_ff25a8cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-06-06T16:53:28Z",
+      "side": 1,
+      "message": "Happy to share a doc.\n\nMy reasoning here was that, as per the spec, the generated getter will look for the Private Name in the `this` object; and since we will expose the generated getter and setter though decorators, this would allow for decorators to apply the generated getters in other classes by passing a different receiver, hence, accessing properties in such other class created with the same backing storage name. After having that in my mind for a while, I think the spec disallows it because Private Names are considered globally unique even if they have the same description.",
+      "parentUuid": "8a0eddc9_dfdb4b35",
+      "revId": "a5a6c003bd00a71a1ac86fdf8de408bddb0fc398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc6fa35d_eac6706b",
@@ -31,6 +66,24 @@
       "writtenOn": "2024-06-05T00:08:14Z",
       "side": 1,
       "message": "IIRC `GetPrivateMember` and `SetPrivateMember` are for debug-evaluate, not ordinary evaluation. So something smells off here.",
+      "revId": "a5a6c003bd00a71a1ac86fdf8de408bddb0fc398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "117ae16f_1e70894c",
+        "filename": "src/builtins/builtins-object.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-06-06T16:53:28Z",
+      "side": 1,
+      "message": "I agree, as I said in [this comment](https://chromium-review.googlesource.com/c/v8/v8/+/5547688/comment/24bef501_c0a04a93) doing all of this is runtime was good for an easy initial implementation, but it shouldn\u0027t stick. We\u0027ve probably change how the getter and setter are defined, so I don\u0027t think we\u0027ll be using this anymore.",
+      "parentUuid": "cc6fa35d_eac6706b",
       "revId": "a5a6c003bd00a71a1ac86fdf8de408bddb0fc398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
