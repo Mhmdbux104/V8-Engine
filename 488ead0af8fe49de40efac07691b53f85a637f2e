@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "488ead0af8fe49de40efac07691b53f85a637f2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07c902b_8c11ab85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-06T09:09:35Z",
+      "side": 1,
+      "message": "lgtm modulo redness. I guess it has to be a regular flag",
+      "revId": "488ead0af8fe49de40efac07691b53f85a637f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
