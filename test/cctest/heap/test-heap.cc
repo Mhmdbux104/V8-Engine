@@ -6077,7 +6077,7 @@ TEST(Regress631969) {
   }
 }
 
-TEST(ContinuousRightTrimFixedArrayInBlackArea) {
+TEST(RightTrimFixedArrayInBlackArea) {
   if (!v8_flags.incremental_marking) return;
   v8_flags.stress_concurrent_allocation = false;  // For SimulateFullSpace.
   CcTest::InitializeVM();
@@ -6104,17 +6104,13 @@ TEST(ContinuousRightTrimFixedArrayInBlackArea) {
   heap::SimulateFullSpace(heap->old_space());
   isolate->factory()->NewFixedArray(10, AllocationType::kOld);
 
-  // Allocate the fixed array that will be trimmed later.
+  // Allocate the small fixed array that will be trimmed later.
   Handle<FixedArray> array =
       isolate->factory()->NewFixedArray(100, AllocationType::kOld);
   Address start_address = array->address();
   Address end_address = start_address + array->Size();
   PageMetadata* page = PageMetadata::FromAddress(start_address);
-  NonAtomicMarkingState* marking_state = heap->non_atomic_marking_state();
-  CHECK(marking_state->IsMarked(*array));
-  CHECK(page->marking_bitmap()->AllBitsSetInRange(
-      MarkingBitmap::AddressToIndex(start_address),
-      MarkingBitmap::LimitAddressToIndex(end_address)));
+  CHECK(page->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
   CHECK(heap->old_space()->Contains(*array));
 
   // Trim it once by one word to make checking for white marking color uniform.
@@ -6123,18 +6119,40 @@ TEST(ContinuousRightTrimFixedArrayInBlackArea) {
 
   Tagged<HeapObject> filler = HeapObject::FromAddress(previous);
   CHECK(IsFreeSpaceOrFiller(filler));
+  CHECK(page->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
 
-  // Trim 10 times by one, two, and three word.
-  for (int i = 1; i <= 3; i++) {
-    for (int j = 0; j < 10; j++) {
-      previous -= kTaggedSize * i;
-      int old_capacity = array->capacity();
-      int new_capacity = old_capacity - i;
-      isolate->heap()->RightTrimArray(*array, new_capacity, old_capacity);
-      filler = HeapObject::FromAddress(previous);
-      CHECK(IsFreeSpaceOrFiller(filler));
-      CHECK(marking_state->IsUnmarked(filler));
-    }
+  {
+    IsolateSafepointScope safepoint_scope(heap);
+    IncrementalMarking::PauseBlackAllocationScope pause_black_allocation(
+        heap->incremental_marking());
+    CHECK(!page->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
+    NonAtomicMarkingState* marking_state = heap->non_atomic_marking_state();
+    CHECK(marking_state->IsMarked(*array));
+    // The filler must never be marked.
+    CHECK(marking_state->IsUnmarked(filler));
+  }
+
+  // Allocate the large fixed array that will be trimmed later.
+  array = isolate->factory()->NewFixedArray(200000, AllocationType::kOld);
+  start_address = array->address();
+  end_address = start_address + array->Size();
+  page = PageMetadata::FromAddress(start_address);
+  CHECK(page->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
+  CHECK(heap->lo_space()->Contains(*array));
+
+  // Trim it once by one word to make checking for white marking color uniform.
+  previous = end_address - kTaggedSize;
+  isolate->heap()->RightTrimArray(*array, 199999, 200000);
+
+  CHECK(page->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
+
+  {
+    IsolateSafepointScope safepoint_scope(heap);
+    IncrementalMarking::PauseBlackAllocationScope pause_black_allocation(
+        heap->incremental_marking());
+    CHECK(!page->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
+    NonAtomicMarkingState* marking_state = heap->non_atomic_marking_state();
+    CHECK(marking_state->IsMarked(*array));
   }
 
   heap::InvokeAtomicMajorGC(heap);

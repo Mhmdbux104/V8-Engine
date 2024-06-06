@@ -94,9 +94,6 @@ class PageMetadata : public MutablePageMetadata {
 
   V8_EXPORT_PRIVATE size_t ShrinkToHighWaterMark();
 
-  V8_EXPORT_PRIVATE void CreateBlackArea(Address start, Address end);
-  void DestroyBlackArea(Address start, Address end);
-
   void InitializeFreeListCategories();
   void AllocateFreeListCategories();
   void ReleaseFreeListCategories();

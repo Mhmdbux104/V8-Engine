@@ -3580,16 +3580,6 @@ void Heap::RightTrimArray(Tagged<Array> object, int new_capacity,
     NotifyObjectSizeChange(
         object, old_size, old_size - bytes_to_trim,
         clear_slots ? ClearRecordedSlots::kYes : ClearRecordedSlots::kNo);
-    Tagged<HeapObject> filler = HeapObject::FromAddress(new_end);
-    // Clear the mark bits of the black area that belongs now to the filler.
-    // This is an optimization. The sweeper will release black fillers anyway.
-    if (incremental_marking()->black_allocation() &&
-        marking_state()->IsMarked(filler)) {
-      PageMetadata* page = PageMetadata::FromAddress(new_end);
-      page->marking_bitmap()->ClearRange<AccessMode::ATOMIC>(
-          MarkingBitmap::AddressToIndex(new_end),
-          MarkingBitmap::LimitAddressToIndex(new_end + bytes_to_trim));
-    }
   } else if (clear_slots) {
     // Large objects are not swept, so it is not necessary to clear the
     // recorded slot.
@@ -3653,20 +3643,12 @@ void Heap::FreeMainThreadLinearAllocationAreas() {
   allocator()->FreeLinearAllocationAreas();
 }
 
-void Heap::MarkSharedLinearAllocationAreasBlack() {
-  allocator()->MarkSharedLinearAllocationAreasBlack();
-  main_thread_local_heap()->MarkSharedLinearAllocationAreasBlack();
+void Heap::FreeSharedLinearAllocationAreasAndFreeLists() {
+  allocator()->FreeSharedLinearAllocationAreasAndFreeLists();
+  main_thread_local_heap()->FreeSharedLinearAllocationAreasAndFreeLists();
 
   safepoint()->IterateLocalHeaps([](LocalHeap* local_heap) {
-    local_heap->MarkSharedLinearAllocationAreasBlack();
-  });
-}
-
-void Heap::UnmarkSharedLinearAllocationAreas() {
-  allocator()->UnmarkSharedLinearAllocationAreas();
-  main_thread_local_heap()->UnmarkSharedLinearAllocationsArea();
-  safepoint()->IterateLocalHeaps([](LocalHeap* local_heap) {
-    local_heap->UnmarkSharedLinearAllocationsArea();
+    local_heap->FreeSharedLinearAllocationAreasAndFreeLists();
   });
 }
 
