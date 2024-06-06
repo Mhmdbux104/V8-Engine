@@ -2424,6 +2424,7 @@ DEFINE_IMPLICATION(log_maps, log_code)
 DEFINE_EXPERIMENTAL_FEATURE(
     move_prototype_transitions_first,
     "Always move prototype transitions to the front of the tree")
+DEFINE_WEAK_IMPLICATION(future, move_prototype_transitions_first)
 
 // parser.cc
 DEFINE_BOOL(allow_natives_syntax, false, "allow natives syntax")
