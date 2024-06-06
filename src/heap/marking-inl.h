@@ -6,8 +6,10 @@
 #define V8_HEAP_MARKING_INL_H_
 
 #include "src/base/build_config.h"
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/marking-worklist-inl.h"
 #include "src/heap/marking.h"
 #include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk-metadata.h"
@@ -366,12 +368,15 @@ std::optional<MarkingHelper::WorklistTarget> MarkingHelper::ShouldMarkObject(
     return {};
   }
   if (V8_LIKELY(!(flags & MemoryChunk::IN_WRITABLE_SHARED_SPACE))) {
+    if (flags & MemoryChunk::UNKNOWN_OBJECT_CONSTRUCTION_STATE) {
+      return {MarkingHelper::WorklistTarget::kOnHold};
+    }
     return {MarkingHelper::WorklistTarget::kRegular};
   }
   // Object in shared writable space. Only mark it if the Isolate is owning the
-  // shared space.
-  //
-  // TODO(340989496): Speed up check here by keeping the flag on Heap.
+  // shared space. The flag is currently on Isolate but the indirection from
+  // Heap to Isolate is just a constant offset and doesn't require additional
+  // loads.
   if (heap->isolate()->is_shared_space_isolate()) {
     return {MarkingHelper::WorklistTarget::kRegular};
   }
@@ -408,12 +413,24 @@ bool MarkingHelper::TryMarkAndPush(Heap* heap,
                                    Tagged<HeapObject> object) {
   DCHECK(heap->Contains(object));
   if (marking_state->TryMark(object)) {
-    if (V8_LIKELY(target_worklist == WorklistTarget::kRegular)) {
-      marking_worklist->Push(object);
-    }
+    PushMarked(marking_worklist, target_worklist, object);
     return true;
   }
   return false;
+}
+
+// static
+V8_INLINE void MarkingHelper::PushMarked(
+    MarkingWorklists::Local* marking_worklist, WorklistTarget target_worklist,
+    Tagged<HeapObject> object) {
+  // We cannot DCHECK the markbit here (even with `GetLivenessMode()`) because
+  // of the reference summarizer which treats all objects as always unmarked.
+  if (V8_LIKELY(target_worklist == WorklistTarget::kRegular)) {
+    marking_worklist->Push(object);
+  } else {
+    DCHECK_EQ(target_worklist, WorklistTarget::kOnHold);
+    marking_worklist->PushOnHold(object);
+  }
 }
 
 }  // namespace v8::internal
