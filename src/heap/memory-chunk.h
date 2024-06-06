@@ -116,6 +116,11 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     // enabled, the trusted space is located outside of the sandbox and so its
     // content cannot be corrupted by an attacker.
     IS_TRUSTED = 1u << 21,
+
+    // When starting marking all young generation pages are marked to have
+    // unkown in-construction states. Pages that were properly filled with
+    // objects before marking is started will not have this flag set.
+    UNKNOWN_OBJECT_CONSTRUCTION_STATE = 1u << 22,
   };
 
   using MainThreadFlags = base::Flags<Flag, uintptr_t>;

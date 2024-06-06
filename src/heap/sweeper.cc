@@ -1084,6 +1084,9 @@ void Sweeper::RawSweep(PageMetadata* p,
     paged_space->ReduceActiveSystemPages(p,
                                          *active_system_pages_after_sweeping);
   }
+
+  p->Chunk()->ClearFlagNonExecutable(
+      MemoryChunk::UNKNOWN_OBJECT_CONSTRUCTION_STATE);
 }
 
 bool Sweeper::IsIteratingPromotedPages() const {
