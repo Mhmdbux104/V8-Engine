@@ -4154,10 +4154,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
         JSObject::cast(array_buffer_fun->instance_prototype()), isolate_);
     SimpleInstallGetter(isolate_, array_buffer_prototype,
                         factory->max_byte_length_string(),
-                        Builtin::kArrayBufferPrototypeGetMaxByteLength, false);
+                        Builtin::kArrayBufferPrototypeGetMaxByteLength, true);
     SimpleInstallGetter(isolate_, array_buffer_prototype,
                         factory->resizable_string(),
-                        Builtin::kArrayBufferPrototypeGetResizable, false);
+                        Builtin::kArrayBufferPrototypeGetResizable, true);
     SimpleInstallFunction(isolate_, array_buffer_prototype, "resize",
                           Builtin::kArrayBufferPrototypeResize, 1, true);
     SimpleInstallFunction(isolate_, array_buffer_prototype, "transfer",
@@ -4167,7 +4167,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
         Builtin::kArrayBufferPrototypeTransferToFixedLength, 0, false);
     SimpleInstallGetter(isolate_, array_buffer_prototype,
                         factory->detached_string(),
-                        Builtin::kArrayBufferPrototypeGetDetached, false);
+                        Builtin::kArrayBufferPrototypeGetDetached, true);
   }
 
   {  // -- S h a r e d A r r a y B u f f e r
@@ -4184,10 +4184,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     SimpleInstallGetter(isolate_, shared_array_buffer_prototype,
                         factory->max_byte_length_string(),
                         Builtin::kSharedArrayBufferPrototypeGetMaxByteLength,
-                        false);
+                        true);
     SimpleInstallGetter(isolate_, shared_array_buffer_prototype,
                         factory->growable_string(),
-                        Builtin::kSharedArrayBufferPrototypeGetGrowable, false);
+                        Builtin::kSharedArrayBufferPrototypeGetGrowable, true);
     SimpleInstallFunction(isolate_, shared_array_buffer_prototype, "grow",
                           Builtin::kSharedArrayBufferPrototypeGrow, 1, true);
   }
@@ -5454,7 +5454,6 @@ void Genesis::InitializeGlobal_harmony_iterator_helpers() {
   Handle<JSFunction> iterator_function = InstallFunction(
       isolate(), global, "Iterator", JS_OBJECT_TYPE, JSObject::kHeaderSize, 0,
       iterator_prototype, Builtin::kIteratorConstructor);
-  iterator_function->shared()->DontAdaptArguments();
   iterator_function->shared()->set_length(0);
   SimpleInstallFunction(isolate(), iterator_function, "from",
                         Builtin::kIteratorFrom, 1, true);
@@ -6003,7 +6002,7 @@ Handle<JSFunction> Genesis::CreateArrayBuffer(
 
       // Install the "byteLength" getter on the {prototype}.
       SimpleInstallGetter(isolate(), prototype, factory()->byte_length_string(),
-                          Builtin::kArrayBufferPrototypeGetByteLength, false);
+                          Builtin::kArrayBufferPrototypeGetByteLength, true);
       SimpleInstallFunction(isolate(), prototype, "slice",
                             Builtin::kArrayBufferPrototypeSlice, 2, true);
       break;
