@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dcd8779_0bba869a",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2767,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-06T08:27:30Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be always true in this file?",
+      "range": {
+        "startLine": 2767,
+        "startChar": 1,
+        "endLine": 2767,
+        "endChar": 29
+      },
+      "revId": "02789aaf997dd4b345755d3133b9a82726576a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50f05ad_6fc1ac2f",
+        "filename": "test/unittests/compiler/riscv64/turboshaft-instruction-selector-riscv64-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-06T08:27:30Z",
+      "side": 1,
+      "message": "Just rubberstamping this file. If any of the commented out sections are not portable to turboshaft, feel free to reach out.",
+      "revId": "02789aaf997dd4b345755d3133b9a82726576a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
