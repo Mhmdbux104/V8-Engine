@@ -669,8 +669,12 @@ class GraphBuilder {
       arguments.push_back(Map(node->context_input()));
     }
 
-    V<Any> call_idx = GenerateBuiltinCall(node, node->builtin(), frame_state,
-                                          base::VectorOf(arguments));
+    int stack_arg_count =
+        node->InputCountWithoutContext() - node->InputsInRegisterCount();
+
+    V<Any> call_idx =
+        GenerateBuiltinCall(node, node->builtin(), frame_state,
+                            base::VectorOf(arguments), stack_arg_count);
     const Operation& call_op = __ output_graph().Get(call_idx);
     if (const TupleOp* tuple = call_op.TryCast<TupleOp>()) {
       // If the builtin call returned multiple values, then in Maglev, {node} is
