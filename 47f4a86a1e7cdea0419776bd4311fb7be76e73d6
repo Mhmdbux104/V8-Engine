@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "47f4a86a1e7cdea0419776bd4311fb7be76e73d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8bbd3e3_ef3c2b1c",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-06T16:32:25Z",
+      "side": 1,
+      "message": "I can probably add a fast-path for initial compilation to simply verify that no nested SFIs exist. I believe we have uncompiled data in that case?",
+      "revId": "47f4a86a1e7cdea0419776bd4311fb7be76e73d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
