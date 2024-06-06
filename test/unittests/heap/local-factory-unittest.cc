@@ -85,7 +85,8 @@ class LocalFactoryTest : public TestWithIsolateAndZone {
     parser.ParseOnBackground(local_isolate(), parse_info(), 0, 0,
                              kFunctionLiteralIdTopLevel);
 
-    DeclarationScope::AllocateScopeInfos(parse_info(), local_isolate());
+    DeclarationScope::AllocateScopeInfos(parse_info(), script_,
+                                         local_isolate());
 
     // Create the SFI list on the script so that SFI SetScript works.
     Handle<WeakFixedArray> infos = local_factory()->NewWeakFixedArray(

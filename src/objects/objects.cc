@@ -4635,6 +4635,49 @@ Handle<String> Script::GetScriptHash(Isolate* isolate, Handle<Script> script,
   return result;
 }
 
+MaybeHandle<ScopeInfo> Script::FindOuterScopeInfo(Isolate* isolate,
+                                                  Handle<Script> script,
+                                                  DeclarationScope* scope,
+                                                  int* current_function,
+                                                  int limit) {
+  CHECK_LE(limit, script->shared_function_info_count());
+
+  for (; *current_function < limit; (*current_function)++) {
+    Tagged<MaybeObject> shared =
+        script->shared_function_infos()->get(*current_function);
+    Tagged<HeapObject> heap_object;
+    if (!shared.GetHeapObject(&heap_object)) continue;
+    if (IsUndefined(heap_object, isolate)) continue;
+
+    Tagged<SharedFunctionInfo> sfi = SharedFunctionInfo::cast(heap_object);
+    // Looking at a function before the current function scope, continue
+    // looking.
+    if (sfi->StartPosition() < scope->start_position()) continue;
+    // Looking at a function after the current function scope; no nested SFI
+    // exists.
+    if (sfi->StartPosition() > scope->end_position()) return {};
+    if (!sfi->HasOuterScopeInfo()) return {};
+
+    Tagged<ScopeInfo> scope_info = sfi->GetOuterScopeInfo();
+    // First check the SFI's start position, because it might not be compiled.
+    // If we find a match, directly return the outer scope info.
+    if (sfi->StartPosition() == scope->start_position()) {
+      return handle(scope_info, isolate);
+    }
+    // Outerwise find an outer function scope for the declaration scope.
+    while (scope_info->HasOuterScopeInfo() &&
+           (scope_info->scope_type() != FUNCTION_SCOPE ||
+            scope_info->StartPosition() != scope->start_position())) {
+      scope_info = scope_info->OuterScopeInfo();
+    }
+    // If this function has no outer scope it can't have free variables. Skip
+    // it.
+    if (!scope_info->HasOuterScopeInfo()) return {};
+    scope_info = scope_info->OuterScopeInfo();
+    return handle(scope_info, isolate);
+  }
+  return {};
+}
 template <typename IsolateT>
 MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
     Handle<Script> script, IsolateT* isolate,
