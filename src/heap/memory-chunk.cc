@@ -5,6 +5,7 @@
 #include "src/heap/memory-chunk.h"
 
 #include "src/common/code-memory-access-inl.h"
+#include "src/common/globals.h"
 #include "src/heap/base-space.h"
 #include "src/heap/large-page-metadata.h"
 #include "src/heap/page-metadata.h"
@@ -146,9 +147,13 @@ bool MemoryChunk::InReadOnlySpace() const {
 
 bool MemoryChunk::IsTrusted() const {
   bool is_trusted = IsFlagSet(IS_TRUSTED);
-  DCHECK_EQ(is_trusted,
-            Metadata()->owner()->identity() == TRUSTED_SPACE ||
-                Metadata()->owner()->identity() == TRUSTED_LO_SPACE);
+#if DEBUG
+  AllocationSpace id = Metadata()->owner()->identity();
+  DCHECK_EQ(is_trusted, id == TRUSTED_SPACE || id == TRUSTED_LO_SPACE ||
+                            id == SHARED_TRUSTED_SPACE ||
+                            id == SHARED_TRUSTED_LO_SPACE || id == CODE_SPACE ||
+                            id == CODE_LO_SPACE);
+#endif
   return is_trusted;
 }
 
