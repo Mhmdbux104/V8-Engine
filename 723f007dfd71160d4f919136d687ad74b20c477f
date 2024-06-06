@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3b32b54b_8cc7b771",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1536297
+      },
+      "writtenOn": "2024-06-06T14:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19fae694_8561fb7d",
+      "revId": "723f007dfd71160d4f919136d687ad74b20c477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "76d7fe09_383b1004",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70f27e71_5e52d3c1",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1536297
+      },
+      "writtenOn": "2024-06-06T14:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65c1663e_a1e83321",
+      "range": {
+        "startLine": 1801,
+        "startChar": 7,
+        "endLine": 1802,
+        "endChar": 14
+      },
+      "revId": "723f007dfd71160d4f919136d687ad74b20c477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8365765f_cc2b7981",
@@ -88,6 +130,30 @@
       "writtenOn": "2024-06-06T11:24:06Z",
       "side": 1,
       "message": "and `{}` here.",
+      "range": {
+        "startLine": 1809,
+        "startChar": 9,
+        "endLine": 1809,
+        "endChar": 15
+      },
+      "revId": "723f007dfd71160d4f919136d687ad74b20c477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef0bd30_e0dde28c",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1536297
+      },
+      "writtenOn": "2024-06-06T14:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8365765f_cc2b7981",
       "range": {
         "startLine": 1809,
         "startChar": 9,
@@ -121,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7684573_b2fb9451",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1536297
+      },
+      "writtenOn": "2024-06-06T14:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55d6caf9_5dab5b0b",
+      "range": {
+        "startLine": 317,
+        "startChar": 9,
+        "endLine": 317,
+        "endChar": 13
+      },
+      "revId": "723f007dfd71160d4f919136d687ad74b20c477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba2d59f0_58355d9d",
@@ -134,6 +224,30 @@
       "writtenOn": "2024-06-06T11:24:06Z",
       "side": 1,
       "message": "nit: `const auto`",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 10
+      },
+      "revId": "723f007dfd71160d4f919136d687ad74b20c477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20cf401d_328fab48",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1536297
+      },
+      "writtenOn": "2024-06-06T14:46:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba2d59f0_58355d9d",
       "range": {
         "startLine": 44,
         "startChar": 6,
