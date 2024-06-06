@@ -15,6 +15,7 @@
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
+#include "v8-template.h"
 
 namespace v8 {
 
@@ -94,46 +95,52 @@ class FunctionTemplateInfo
     : public TorqueGeneratedFunctionTemplateInfo<FunctionTemplateInfo,
                                                  TemplateInfo> {
  public:
-#define DECL_RARE_ACCESSORS(Name, CamelName, Type)               \
-  DECL_GETTER(Get##CamelName, Tagged<Type>)                      \
+#define DECL_RARE_ACCESSORS(Name, CamelName, ...)                \
+  DECL_GETTER(Get##CamelName, Tagged<__VA_ARGS__>)               \
   static inline void Set##CamelName(                             \
       Isolate* isolate,                                          \
       DirectHandle<FunctionTemplateInfo> function_template_info, \
-      DirectHandle<Type> Name);
+      DirectHandle<__VA_ARGS__> Name);
 
   // ObjectTemplateInfo or Undefined, used for the prototype property of the
   // resulting JSFunction instance of this FunctionTemplate.
-  DECL_RARE_ACCESSORS(prototype_template, PrototypeTemplate, HeapObject)
+  DECL_RARE_ACCESSORS(prototype_template, PrototypeTemplate,
+                      Union<Undefined, ObjectTemplateInfo>)
 
   // In the case the prototype_template is Undefined we use the
   // prototype_provider_template to retrieve the instance prototype. Either
   // contains an FunctionTemplateInfo or Undefined.
   DECL_RARE_ACCESSORS(prototype_provider_template, PrototypeProviderTemplate,
-                      HeapObject)
+                      Union<Undefined, FunctionTemplateInfo>)
 
   // Used to create prototype chains. The parent_template's prototype is set as
   // __proto__ of this FunctionTemplate's instance prototype. Is either a
   // FunctionTemplateInfo or Undefined.
-  DECL_RARE_ACCESSORS(parent_template, ParentTemplate, HeapObject)
+  DECL_RARE_ACCESSORS(parent_template, ParentTemplate,
+                      Union<Undefined, FunctionTemplateInfo>)
 
   // Returns an InterceptorInfo or Undefined for named properties.
-  DECL_RARE_ACCESSORS(named_property_handler, NamedPropertyHandler, HeapObject)
+  DECL_RARE_ACCESSORS(named_property_handler, NamedPropertyHandler,
+                      Union<Undefined, InterceptorInfo>)
   // Returns an InterceptorInfo or Undefined for indexed properties/elements.
   DECL_RARE_ACCESSORS(indexed_property_handler, IndexedPropertyHandler,
-                      HeapObject)
+                      Union<Undefined, InterceptorInfo>)
 
   // An ObjectTemplateInfo that is used when instantiating the JSFunction
   // associated with this FunctionTemplateInfo. Contains either an
   // ObjectTemplateInfo or Undefined. A default instance_template is assigned
   // upon first instantiation if it's Undefined.
-  DECL_RARE_ACCESSORS(instance_template, InstanceTemplate, HeapObject)
+  DECL_RARE_ACCESSORS(instance_template, InstanceTemplate,
+                      Union<Undefined, ObjectTemplateInfo>)
 
   // Either a FunctionTemplateInfo or Undefined. If an instance_call_handler is
   // provided the instances created from the associated JSFunction are marked as
   // callable.
-  DECL_RARE_ACCESSORS(instance_call_handler, InstanceCallHandler, HeapObject)
+  DECL_RARE_ACCESSORS(instance_call_handler, InstanceCallHandler,
+                      Union<Undefined, FunctionTemplateInfo>)
 
-  DECL_RARE_ACCESSORS(access_check_info, AccessCheckInfo, HeapObject)
+  DECL_RARE_ACCESSORS(access_check_info, AccessCheckInfo,
+                      Union<Undefined, AccessCheckInfo>)
 
   DECL_RARE_ACCESSORS(c_function_overloads, CFunctionOverloads, FixedArray)
 #undef DECL_RARE_ACCESSORS
