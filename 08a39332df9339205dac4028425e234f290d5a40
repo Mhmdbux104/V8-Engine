@@ -33,6 +33,23 @@
       "message": "Well deserved!",
       "revId": "08a39332df9339205dac4028425e234f290d5a40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f74bad7_a24cac1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-06T08:11:53Z",
+      "side": 1,
+      "message": "Agreed, very well deserved.",
+      "revId": "08a39332df9339205dac4028425e234f290d5a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
