@@ -863,7 +863,7 @@ bool IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
         finalize_unoptimized_compilation_data_list,
     DeferredFinalizationJobDataList*
         jobs_to_retry_finalization_on_main_thread) {
-  DeclarationScope::AllocateScopeInfos(parse_info, isolate);
+  DeclarationScope::AllocateScopeInfos(parse_info, script, isolate);
 
   std::vector<FunctionLiteral*> functions_to_compile;
   functions_to_compile.push_back(parse_info->literal());
@@ -876,8 +876,9 @@ bool IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
     Handle<SharedFunctionInfo> shared_info;
     if (is_first) {
       // We get the first SharedFunctionInfo directly as outer_shared_info
-      // rather than with Compiler::GetSharedFunctionInfo, to support
-      // placeholder SharedFunctionInfos that aren't on the script's SFI list.
+      // rather than with Compiler::GetSharedFunctionInfo, to
+      // susrc/ast/scopes.hpport placeholder SharedFunctionInfos that aren't on
+      // the script's SFI list.
       DCHECK_EQ(literal->function_literal_id(),
                 outer_shared_info->function_literal_id());
       shared_info = outer_shared_info;

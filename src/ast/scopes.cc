@@ -2669,7 +2669,9 @@ void Scope::AllocateScopeInfosRecursively(IsolateT* isolate,
   MaybeHandle<ScopeInfo> next_outer_scope = outer_scope;
 
   if (NeedsScopeInfo()) {
-    scope_info_ = ScopeInfo::Create(isolate, zone(), this, outer_scope);
+    if (scope_info_.is_null()) {
+      scope_info_ = ScopeInfo::Create(isolate, zone(), this, outer_scope);
+    }
     // The ScopeInfo chain should mirror the context chain, so we only link to
     // the next outer scope that needs a context.
     if (NeedsContext()) next_outer_scope = scope_info_;
@@ -2733,8 +2735,58 @@ void DeclarationScope::RecordNeedsPrivateNameContextChainRecalc() {
 }
 
 // static
+void Scope::RestoreScopeInfosRecursively(Isolate* isolate,
+                                         Handle<Script> script,
+                                         int* current_function, int limit) {
+  // Allocate ScopeInfos for inner scopes.
+  for (Scope* scope = inner_scope_; scope != nullptr; scope = scope->sibling_) {
+    if (!scope->is_function_scope() ||
+        scope->AsDeclarationScope()->ShouldEagerCompile()) {
+      scope->RestoreScopeInfosRecursively(isolate, script, current_function,
+                                          limit);
+    }
+  }
+  if (is_function_scope() && scope_info_.is_null()) {
+    Handle<ScopeInfo> scope_info;
+    if (Script::FindOuterScopeInfo(isolate, script, AsDeclarationScope(),
+                                   current_function, limit)
+            .ToHandle(&scope_info)) {
+      Scope* scope = outer_scope_;
+      while (true) {
+        // Find the next scope that needs a context.
+        while (!scope->NeedsContext()) scope = scope->outer_scope();
+        // If it already has a scope_info_ attached, it must match the current
+        // scope_info.
+        if (!scope->scope_info_.is_null()) {
+          CHECK_EQ(*scope->scope_info_, *scope_info);
+          return;
+        }
+        // Otherwise its position must match the current scope info position.
+        CHECK_EQ(scope->start_position(), scope_info->StartPosition());
+        // Attach the scope info.
+        scope->scope_info_ = scope_info;
+        // Continue in the parent scope and scope_info.
+        scope = scope->outer_scope_;
+        scope_info = handle(scope_info->OuterScopeInfo(), isolate);
+      }
+    }
+  }
+}
+
+// static
+void DeclarationScope::RestoreScopeInfos(ParseInfo* info, Handle<Script> script,
+                                         Isolate* isolate) {
+  int current_id = std::max(1, info->literal()->function_literal_id());
+  DeclarationScope* scope = info->literal()->scope();
+  scope->RestoreScopeInfosRecursively(isolate, script, &current_id,
+                                      info->max_function_literal_id());
+}
+
+// static
 template <typename IsolateT>
-void DeclarationScope::AllocateScopeInfos(ParseInfo* info, IsolateT* isolate) {
+void DeclarationScope::AllocateScopeInfos(ParseInfo* info,
+                                          Handle<Script> script,
+                                          IsolateT* isolate) {
   DeclarationScope* scope = info->literal()->scope();
 
   // No one else should have allocated a scope info for this scope yet.
@@ -2742,13 +2794,19 @@ void DeclarationScope::AllocateScopeInfos(ParseInfo* info, IsolateT* isolate) {
 
   MaybeHandle<ScopeInfo> outer_scope;
   if (scope->outer_scope_ != nullptr) {
-    DCHECK((std::is_same<Isolate, v8::internal::Isolate>::value));
     outer_scope = scope->outer_scope_->scope_info_;
   }
 
   if (scope->needs_private_name_context_chain_recalc()) {
     scope->RecalcPrivateNameContextChain();
   }
+
+  if constexpr (std::is_same<IsolateT, Isolate>::value) {
+    if (scope->outer_scope_ != nullptr) {
+      RestoreScopeInfos(info, script, isolate);
+    }
+  }
+
   scope->AllocateScopeInfosRecursively(isolate, outer_scope);
 
   // The debugger expects all shared function infos to contain a scope info.
@@ -2768,9 +2826,9 @@ void DeclarationScope::AllocateScopeInfos(ParseInfo* info, IsolateT* isolate) {
 }
 
 template V8_EXPORT_PRIVATE void DeclarationScope::AllocateScopeInfos(
-    ParseInfo* info, Isolate* isolate);
+    ParseInfo* info, Handle<Script> script, Isolate* isolate);
 template V8_EXPORT_PRIVATE void DeclarationScope::AllocateScopeInfos(
-    ParseInfo* info, LocalIsolate* isolate);
+    ParseInfo* info, Handle<Script> script, LocalIsolate* isolate);
 
 int Scope::ContextLocalCount() const {
   if (num_heap_slots() == 0) return 0;
