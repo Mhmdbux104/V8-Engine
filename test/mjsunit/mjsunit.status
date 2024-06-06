@@ -229,6 +229,9 @@
 
   # TODO(v8:12783): Turboshaft instruction selection not ported to these platforms yet.
   'wasm/turboshaft/instruction-selection': [PASS, ['arch in [riscv32]', SKIP]],
+
+  # Wrong test out of sync from Temporal spec
+  'temporal/duration-to-json-boundary-cases': [FAIL],
 }],  # ALWAYS
 
 ################################################################################
