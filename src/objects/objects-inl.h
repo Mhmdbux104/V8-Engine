@@ -264,6 +264,11 @@ bool InReadOnlySpace(Tagged<HeapObject> obj) {
   return IsReadOnlyHeapObject(obj);
 }
 
+bool InBlackAllocatedPage(Tagged<HeapObject> obj) {
+  return MemoryChunk::FromHeapObject(obj)->GetFlags() &
+         MemoryChunk::BLACK_ALLOCATED;
+}
+
 constexpr bool FastInReadOnlySpaceOrSmallSmi(Tagged_t obj) {
 #if V8_STATIC_ROOTS_BOOL
   // The following assert ensures that the page size check covers all our static

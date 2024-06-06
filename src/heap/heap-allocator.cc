@@ -201,33 +201,18 @@ void HeapAllocator::VerifyLinearAllocationAreas() const {
 }
 #endif  // DEBUG
 
-void HeapAllocator::MarkLinearAllocationAreasBlack() {
-  old_space_allocator_->MarkLinearAllocationAreaBlack();
-  trusted_space_allocator_->MarkLinearAllocationAreaBlack();
-  code_space_allocator_->MarkLinearAllocationAreaBlack();
+void HeapAllocator::FreeLinearAllocationAreasAndFreeLists() {
+  old_space_allocator_->FreeLinearAllocationAreaAndFreeList();
+  trusted_space_allocator_->FreeLinearAllocationAreaAndFreeList();
+  code_space_allocator_->FreeLinearAllocationAreaAndFreeList();
 }
 
-void HeapAllocator::UnmarkLinearAllocationsArea() {
-  old_space_allocator_->UnmarkLinearAllocationArea();
-  trusted_space_allocator_->UnmarkLinearAllocationArea();
-  code_space_allocator_->UnmarkLinearAllocationArea();
-}
-
-void HeapAllocator::MarkSharedLinearAllocationAreasBlack() {
+void HeapAllocator::FreeSharedLinearAllocationAreasAndFreeLists() {
   if (shared_space_allocator_) {
-    shared_space_allocator_->MarkLinearAllocationAreaBlack();
+    shared_space_allocator_->FreeLinearAllocationAreaAndFreeList();
   }
   if (shared_trusted_space_allocator_) {
-    shared_trusted_space_allocator_->MarkLinearAllocationAreaBlack();
-  }
-}
-
-void HeapAllocator::UnmarkSharedLinearAllocationAreas() {
-  if (shared_space_allocator_) {
-    shared_space_allocator_->UnmarkLinearAllocationArea();
-  }
-  if (shared_trusted_space_allocator_) {
-    shared_trusted_space_allocator_->UnmarkLinearAllocationArea();
+    shared_trusted_space_allocator_->FreeLinearAllocationAreaAndFreeList();
   }
 }
 
