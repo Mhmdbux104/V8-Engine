@@ -564,11 +564,63 @@ template <typename ControlNodeT, typename... Args>
 MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BranchBuilder::Build(
     std::initializer_list<ValueNode*> control_inputs, Args&&... args) {
   static_assert(IsConditionalControlNode(Node::opcode_of<ControlNodeT>));
+
+  DCHECK_IMPLIES(branch_hint_ != BranchHint::kNone,
+                 v8_flags.maglev_branch_feedback);
+  if (v8_flags.maglev_branch_feedback_for_deopts) {
+    if (branch_hint_ == BranchHint::kTrue) {
+      // The jump was always taken. Generate a check that the condition is
+      // true this time too, and an unconditional jump. The fallthrough
+      // block will be dead.
+      bool check_is_true =
+          (GetCurrentBranchType() == BranchType::kBranchIfTrue);
+      if (BuildCheckCondition<ControlNodeT>(
+              check_is_true, DeoptimizeReason::kUnexpectedBranch,
+              control_inputs, std::forward<Args>(args)...)) {
+        return FromBool(check_is_true);
+      }
+    } else if (branch_hint_ == BranchHint::kFalse) {
+      // The jump was never taken. Generate a check that the condition was
+      // false this time too.
+      bool check_is_true =
+          (GetCurrentBranchType() == BranchType::kBranchIfFalse);
+      if (BuildCheckCondition<ControlNodeT>(
+              check_is_true, DeoptimizeReason::kUnexpectedBranch,
+              control_inputs, std::forward<Args>(args)...)) {
+        return FromBool(check_is_true);
+      }
+    }
+  }
+
+  if (branch_hint_ == BranchHint::kMostlyTrue ||
+      branch_hint_ == BranchHint::kTrue) {
+    // Reorder the code so that the block where we jump to is generated right
+    // after the jump, and the fallthrough block is generated later. We will
+    // still execute all code conceptually in the "forward" order, just
+    // the basic blocks will be laid in memory in a different order.
+    fallthrough()->set_deferred(true);
+  } else if (branch_hint_ == BranchHint::kMostlyFalse ||
+             branch_hint_ == BranchHint::kFalse) {
+    // Defer the block where we'd jump to.
+    jump_target()->set_deferred(true);
+  }
+
   BasicBlock* block = builder_->FinishBlock<ControlNodeT>(
       control_inputs, std::forward<Args>(args)..., true_target(),
       false_target());
   StartFallthroughBlock(block);
   return BranchResult::kDefault;
+}
+
+bool MaglevGraphBuilder::BranchBuilder::BuildCheckConditionInt32Compare(
+    bool check_true, DeoptimizeReason reason,
+    std::initializer_list<ValueNode*> control_inputs, Operation operation) {
+  builder_->AddNewNode<CheckInt32Condition>(
+      control_inputs,
+      check_true ? AssertConditionFor(operation)
+                 : NegateAssertCondition(AssertConditionFor(operation)),
+      reason);
+  return true;
 }
 
 MaglevGraphBuilder::MaglevSubGraphBuilder::MaglevSubGraphBuilder(
@@ -11645,12 +11697,28 @@ void MaglevGraphBuilder::VisitJumpIfToBooleanFalse() {
   auto branch_builder = CreateBranchBuilder(BranchType::kBranchIfFalse);
   BuildBranchIfToBooleanTrue(branch_builder, GetRawAccumulator());
 }
+
+BranchHint MaglevGraphBuilder::GetBranchHint(FeedbackSlot branch_slot) const {
+  BranchHint branch_hint = BranchHint::kNone;
+  if (v8_flags.maglev_branch_feedback && !branch_slot.IsInvalid()) {
+    compiler::FeedbackSource feedback_source{feedback(), branch_slot};
+    branch_hint = broker()->GetFeedbackForBranch(feedback_source);
+  }
+  return branch_hint;
+}
+
 void MaglevGraphBuilder::VisitJumpIfTrue() {
-  auto branch_builder = CreateBranchBuilder(BranchType::kBranchIfTrue);
+  FeedbackSlot branch_slot = GetSlotOperand(1);
+  BranchHint branch_hint = GetBranchHint(branch_slot);
+  auto branch_builder =
+      CreateBranchBuilder(BranchType::kBranchIfTrue, branch_hint);
   BuildBranchIfTrue(branch_builder, GetRawAccumulator());
 }
 void MaglevGraphBuilder::VisitJumpIfFalse() {
-  auto branch_builder = CreateBranchBuilder(BranchType::kBranchIfFalse);
+  FeedbackSlot branch_slot = GetSlotOperand(1);
+  BranchHint branch_hint = GetBranchHint(branch_slot);
+  auto branch_builder =
+      CreateBranchBuilder(BranchType::kBranchIfFalse, branch_hint);
   BuildBranchIfTrue(branch_builder, GetRawAccumulator());
 }
 void MaglevGraphBuilder::VisitJumpIfNull() {
