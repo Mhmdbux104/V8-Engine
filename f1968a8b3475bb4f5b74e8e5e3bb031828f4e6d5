@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b1303a_89b888aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-07T09:16:53Z",
+      "side": 1,
+      "message": "This is just a prototype, to investigate what could be gained by specializing StringConcat to NewConsString when we statically know that the size is greater than ConsString::kMinLength.\n\nThis optimization, combined with pretenuring young allocations stored in old allocations in Turbofan speeds up greatly Splay (\u003d~ x2 average score).\n\nHere are my results with --no-turbofan (\u003d maglev only) on Splay:\noriginal: x1.00\nwith NewConsString: x1.02\nwith NewConsString always old: x1.89\n(note that NewConsString is not fully complete yet, as it doesn\u0027t throw for too-large strings and doesn\u0027t handle cons strings)\n\u003d\u003d\u003e Looks promising\n\nHowever, when re-enabling Turbofan, this doesn\u0027t change performance whatsoever. I suspect that pretenuring happens slightly late; too late for Maglev to benefit from it.\n\u003d\u003d\u003e I\u0027m not investing any more time on this.",
+      "revId": "f1968a8b3475bb4f5b74e8e5e3bb031828f4e6d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
