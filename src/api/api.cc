@@ -9996,6 +9996,7 @@ void Isolate::SetContinuationPreservedEmbedderData(Local<Value> data) {
 void Isolate::GetHeapStatistics(HeapStatistics* heap_statistics) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
   i::Heap* heap = i_isolate->heap();
+  DCHECK_EQ(i::ThreadId::Current(), i_isolate->thread_id());
 
   heap->FreeMainThreadLinearAllocationAreas();
 
