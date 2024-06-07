@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "65f4d791_1cd97e5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-07T08:58:23Z",
+      "side": 1,
+      "message": "Good idea, added.",
+      "parentUuid": "80b4dda8_7ae1d23b",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "69ceb3a1f39fd52f53319ba1614af4b2cd3f1dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9fe18030_7b827a44",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-06T19:13:29Z",
       "side": 1,
       "message": "I see `Cast()` and `UncheckedCast()` in here. Would you agree that we should also have a `DynamicCast()` that doesn\u0027t `DCHECK` `Is()` but rather branch on it?",
+      "range": {
+        "startLine": 49,
+        "startChar": 18,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "69ceb3a1f39fd52f53319ba1614af4b2cd3f1dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "164dec6e_1f5ef0b5",
+        "filename": "src/objects/casting.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-07T08:58:23Z",
+      "side": 1,
+      "message": "I agree that it would be nice, but I\u0027d leave it to a followup, since we\u0027d need to decide on an API for it. e.g. `std::optional\u003cTagged\u003cT\u003e\u003e DynamicCast(Tagged\u003cU\u003e)` vs. `Tagged\u003cT\u003e DynamicCast(Tagged\u003cU\u003e)` (which requires an `operator bool` on `Tagged\u003c\u003e` and we need to figure out what to do with `Tagged\u003cSmi\u003e`) vs. `bool DynamicCast(Tagged\u003cU\u003e, Tagged\u003cT\u003e*)`",
+      "parentUuid": "8132d5e1_86456b12",
       "range": {
         "startLine": 49,
         "startChar": 18,
