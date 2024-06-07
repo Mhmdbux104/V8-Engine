@@ -4404,6 +4404,44 @@ void StringConcat::GenerateCode(MaglevAssembler* masm,
   DCHECK_EQ(kReturnRegister0, ToRegister(result()));
 }
 
+void NewConsString::SetValueLocationConstraints() {
+  UseRegister(lhs());
+  UseRegister(rhs());
+  DefineAsRegister(this);
+  set_temporaries_needed(1);
+}
+
+void NewConsString::GenerateCode(MaglevAssembler* masm,
+                                 const ProcessingState& state) {
+  Register left = ToRegister(lhs());
+  Register right = ToRegister(rhs());
+  Register res = ToRegister(result());
+
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  Register length = temps.Acquire();
+  __ StringLength(length, left);
+  __ StringLength(res, right);
+  __ AddInt32(length, res);
+  // TODO: check if need to throw.
+
+  // TODO: check if 2-byte ==> length *= 2
+
+  RegisterSnapshot snapshot = register_snapshot();
+  __ Allocate(snapshot, res, sizeof(ConsString), AllocationType::kOld);
+  // TODO: check if 2-byte
+  __ SetMapAsRoot(res, RootIndex::kConsOneByteStringMap);
+  // TODO: use `offsetof(Name, raw_hash_field_)` rather than this `4`.
+  __ StoreInt32Field(res, 4, Name::kEmptyHashField);
+  // TODO: this field isn't tagged.
+  // TODO: use `offsetof(String, length_)` instead of 8
+  __ StoreTaggedFieldNoWriteBarrier(res, 8, length);
+  // TODO: maybe use write barrier?
+  // TODO: use `offsetof(ConsString, first_)` instead of 12
+  __ StoreTaggedFieldNoWriteBarrier(res, 12, left);
+  // TODO: use `offsetof(ConsString, second_)` instead of 16
+  __ StoreTaggedFieldNoWriteBarrier(res, 16, right);
+}
+
 void StringEqual::SetValueLocationConstraints() {
   using D = StringEqualDescriptor;
   UseFixed(lhs(), D::GetRegisterParameter(D::kLeft));
