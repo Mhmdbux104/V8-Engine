@@ -104,6 +104,24 @@
       "parentUuid": "5ea9ea1c_5f8561df",
       "revId": "ce4dd382fe5b8a78866ba58c23bcc8698a17c14a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "319fdfe5_9a9d45a6",
+        "filename": "test/mjsunit/wasm/deopt/deopt-dynamic-tierup.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-07T16:27:45Z",
+      "side": 1,
+      "message": "Not a fan of having large amounts of tracking bugs, so I added a `TODO` for the deopt tracking bug. I do have multiple of these `TODO`s already (plus a large number with my ldap) and I\u0027m anyways re-iterating over them regularly while trying to get progress on the deopt implementation.",
+      "parentUuid": "dfa0064b_15d80fbb",
+      "revId": "ce4dd382fe5b8a78866ba58c23bcc8698a17c14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
