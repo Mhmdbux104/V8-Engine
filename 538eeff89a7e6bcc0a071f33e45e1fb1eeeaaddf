@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a667260_899e867c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-07T16:34:15Z",
+      "side": 1,
+      "message": "LGTM, thank you! Seems like one should never add a pipeline that modifies large portions of the graph or all bugs will bisect to that change... 😄",
+      "revId": "538eeff89a7e6bcc0a071f33e45e1fb1eeeaaddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7722e810_7526cfdb",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-07T16:34:15Z",
+      "side": 1,
+      "message": "`sizeof(int32_t)` (or use `4` in the two other places here, but at least make it consistent please. 😊",
+      "range": {
+        "startLine": 337,
+        "startChar": 56,
+        "endLine": 337,
+        "endChar": 57
+      },
+      "revId": "538eeff89a7e6bcc0a071f33e45e1fb1eeeaaddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
