@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17ed1691_aa390467",
+        "filename": "include/v8-initialization.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-07T09:14:35Z",
+      "side": 1,
+      "message": "Aha, so one is isolate-specific and one is global. We should try to use them consistently then. In `V8_Fatal` we do not have an isolate, so only using the global one is fine, but in `Utils::ReportApiFailure` we should fall back to the global callback if no callback is available for the isolate (or the isolate is `nullptr`).\n\nI still wonder if we can find a slightly better name which expresses that this is the v8-global callback. Maybe just `V8FatalErrorCallback`?",
+      "parentUuid": "daa765b2_53093650",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "89a7647de632a057ad071e593aeafe5fb2943e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ad94fbb_8085a915",
         "filename": "src/base/logging.cc",
         "patchSetId": 5
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "I opted for explicit, but fair enough, will go with the simpler version.",
       "parentUuid": "0ad94fbb_8085a915",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 62
+      },
+      "revId": "89a7647de632a057ad071e593aeafe5fb2943e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e6c0de_8858965c",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-07T09:14:35Z",
+      "side": 1,
+      "message": "Ack, and don\u0027t forget to upload the new patch set if you made changes locally.",
+      "parentUuid": "a0180f4b_88fa7cfc",
       "range": {
         "startLine": 77,
         "startChar": 21,
