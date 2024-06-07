@@ -86,6 +86,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc915e8_a12914be",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-07T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3a33284_489df9b3",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 5
+      },
+      "revId": "96d1086ce2b0a8a7da4137305fbe5ceb32c69ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b46abd66_471ce094",
@@ -99,6 +123,30 @@
       "writtenOn": "2024-06-06T11:33:38Z",
       "side": 1,
       "message": "DCHECK_EQ(type_, kEdgeSplit);",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 34
+      },
+      "revId": "96d1086ce2b0a8a7da4137305fbe5ceb32c69ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af59dab3_55851a0a",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-07T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b46abd66_471ce094",
       "range": {
         "startLine": 93,
         "startChar": 4,
@@ -150,6 +198,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4082306_597b6dfe",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-07T09:37:56Z",
+      "side": 1,
+      "message": "Done\n\nBut: why UB? We\u0027ve set state_ in the ctor.",
+      "parentUuid": "f7733eb7_933c396f",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 24
+      },
+      "revId": "96d1086ce2b0a8a7da4137305fbe5ceb32c69ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b6b2a41_e3646af0",
@@ -163,6 +235,30 @@
       "writtenOn": "2024-06-06T11:33:38Z",
       "side": 1,
       "message": "Nit: maybe update this comment.\nSay something linke, after register allocation, kEdgeSplit blocks transition to kEdgeSplitBlockWithRegisterState",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 80
+      },
+      "revId": "96d1086ce2b0a8a7da4137305fbe5ceb32c69ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f62ec2_a70ba57b",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-07T09:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b6b2a41_e3646af0",
       "range": {
         "startLine": 185,
         "startChar": 0,
