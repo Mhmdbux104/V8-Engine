@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa89c14a_8a4d9fbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-07T14:51:31Z",
+      "side": 1,
+      "message": "PTAL, Leszek! :)\n\n(no unit tests attached, but some existing unit tests already cover this, like `test/mjsunit/compiler/regress-store-store-elim.js`)",
+      "revId": "95d15d2da1d88c3ae6804413e39671a64b539f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
