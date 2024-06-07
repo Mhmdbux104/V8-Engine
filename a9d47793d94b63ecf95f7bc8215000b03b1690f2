@@ -34,6 +34,24 @@
       "parentUuid": "a03b4980_7f677257",
       "revId": "a9d47793d94b63ecf95f7bc8215000b03b1690f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8318fb6_a0dadca4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4125,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-07T15:42:01Z",
+      "side": 1,
+      "message": "Don\u0027t know how to easily quote here, so I\u0027ll just reply to both comments here.\n\nWhat is weird is that after this change, we will in `OnFinishedUnits`, i.e. the last step of compilation, look at the currently installed code (independent of what the current unit actually compiled) and change the compilation progress back to Liftoff. As this action is related to the installation of deopted Liftoff code, this should actually happen when publishing that code. Did you try if that would work, or would we still have race conditions?\n\nOverall, this hassle hints at a significant design problem. The split between the state in the native module and the state in the compilation progress does not fit any more, so sooner or later we will have to refactor it. So if we do not find an easy enough workaround, then instead of making compilation significantly more costly (taking another look for every finished unit) and (more importantly) more complex, I would prefer to *first* refactor and *then* make the change. In the spirit of \"first make the change easy, then make the easy change\", if you know that concept.\n\nIf it\u0027s pressing to get something working we can also ignore that principle and hack around the not-any-more-fitting current design, leave a TODO, and then later come back to this, but assuming that we will fix it eventually, this should be similar effort, with the risk that we will reprioritize in the meantime and never come back to this, which will leave the code in a worse state.\n\nHappy to discuss this on Monday, maybe also in a bigger round.\nMaybe we are lucky though and just calling `AllowAnotherTopTierJob` when publishing the de-opted code works and we don\u0027t need to worry about any of this for now :)",
+      "parentUuid": "86efff7d_3411ebd5",
+      "revId": "a9d47793d94b63ecf95f7bc8215000b03b1690f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
