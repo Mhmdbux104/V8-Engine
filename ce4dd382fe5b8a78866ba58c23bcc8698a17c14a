@@ -86,6 +86,24 @@
       "parentUuid": "45aac48b_3110511e",
       "revId": "ce4dd382fe5b8a78866ba58c23bcc8698a17c14a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa0064b_15d80fbb",
+        "filename": "test/mjsunit/wasm/deopt/deopt-dynamic-tierup.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-07T15:44:55Z",
+      "side": 1,
+      "message": "I see, missed that line in the status file.\nYes, a bit concerning that we do not have any coverage for multi-isolate scenarios then :/ \nI guess we will add tests for this once we run into actual problems. Feel free to open a tracking bug already to add such tests eventually.",
+      "parentUuid": "5ea9ea1c_5f8561df",
+      "revId": "ce4dd382fe5b8a78866ba58c23bcc8698a17c14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
