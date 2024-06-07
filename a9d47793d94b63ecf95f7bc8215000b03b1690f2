@@ -16,6 +16,24 @@
       "message": "Since this is the rare case, shouldn\u0027t this instead happen when we install the de-opted Liftoff code?\nAlso, it looks like overall the design of splitting information between the native module and the compilation state does not really fit any more. Do you have an idea how to refactor this to better match the new requirements?",
       "revId": "a9d47793d94b63ecf95f7bc8215000b03b1690f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86efff7d_3411ebd5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4125,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-07T14:30:34Z",
+      "side": 1,
+      "message": "\u003e shouldn\u0027t this instead happen when we install the de-opted Liftoff code?\n\nThat is exactly what the previous code on the left did (if I don\u0027t misunderstand your suggestion). But that is not enough as the race happens when the background thread compiling the optimized turbofan code installs the code first, then the deopt happens in the foreground thread installing the liftoff code and updating the `compilation_progress_` to liftoff and then the background thread sets the `compilation_progress` to Turbofan which is wrong as that is outdated.\n\n\u003e Do you have an idea how to refactor this to better match the new requirements?\n\nNo, I think the whole current machinery would also completely break if we just added a third compilation tier (e.g. an interpreter) as we\u0027d then have the same issues if we have two different kinds of background compilations with different tiers.\n\nIf you think this is somewhat of a blocker, I can add a `TODO` to re-visit this before finching any deopt experiments. I don\u0027t think though that this will be an easy task. Refactoring this has the huge risk that it wouldn\u0027t be behind a `v8_flags.wasm_deopt` flag but instead impact everybody... :/",
+      "parentUuid": "a03b4980_7f677257",
+      "revId": "a9d47793d94b63ecf95f7bc8215000b03b1690f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
