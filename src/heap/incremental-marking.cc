@@ -356,15 +356,19 @@ void IncrementalMarking::StartBlackAllocation() {
   DCHECK(!black_allocation_);
   DCHECK(IsMajorMarking());
   black_allocation_ = true;
-  heap()->allocator()->MarkLinearAllocationAreasBlack();
+  heap()->allocator()->FreeLinearAllocationAreasAndFreeLists();
   if (isolate()->is_shared_space_isolate()) {
     isolate()->global_safepoint()->IterateSharedSpaceAndClientIsolates(
         [](Isolate* client) {
-          client->heap()->MarkSharedLinearAllocationAreasBlack();
+          client->heap()->FreeSharedLinearAllocationAreasAndFreeLists();
         });
   }
   heap()->safepoint()->IterateLocalHeaps([](LocalHeap* local_heap) {
-    local_heap->MarkLinearAllocationAreasBlack();
+    // The freelists of the underlying spaces must anyway be empty after the
+    // first call to FreeLinearAllocationAreasAndFreeLists(). However, don't
+    // call FreeLinearAllocationAreas(), since it also frees the shared-space
+    // areas.
+    local_heap->FreeLinearAllocationAreasAndFreeLists();
   });
   StartPointerTableBlackAllocation();
   if (v8_flags.trace_incremental_marking) {
@@ -375,15 +379,15 @@ void IncrementalMarking::StartBlackAllocation() {
 
 void IncrementalMarking::PauseBlackAllocation() {
   DCHECK(IsMajorMarking());
-  heap()->allocator()->UnmarkLinearAllocationsArea();
+  FixUpMarkBitsInBlackAllocatedPages();
   if (isolate()->is_shared_space_isolate()) {
     isolate()->global_safepoint()->IterateSharedSpaceAndClientIsolates(
         [](Isolate* client) {
-          client->heap()->UnmarkSharedLinearAllocationAreas();
+          client->heap()
+              ->incremental_marking()
+              ->FixUpMarkBitsInBlackAllocatedPages();
         });
   }
-  heap()->safepoint()->IterateLocalHeaps(
-      [](LocalHeap* local_heap) { local_heap->UnmarkLinearAllocationsArea(); });
   StopPointerTableBlackAllocation();
   if (v8_flags.trace_incremental_marking) {
     isolate()->PrintWithTimestamp(
@@ -393,13 +397,16 @@ void IncrementalMarking::PauseBlackAllocation() {
 }
 
 void IncrementalMarking::FinishBlackAllocation() {
-  if (black_allocation_) {
-    black_allocation_ = false;
-    StopPointerTableBlackAllocation();
-    if (v8_flags.trace_incremental_marking) {
-      isolate()->PrintWithTimestamp(
-          "[IncrementalMarking] Black allocation finished\n");
-    }
+  if (!black_allocation_) {
+    return;
+  }
+  // Don't fixup the marking bitmaps of the black allocated pages, since the
+  // concurrent marker may still be running and will access the page flags.
+  black_allocation_ = false;
+  StopPointerTableBlackAllocation();
+  if (v8_flags.trace_incremental_marking) {
+    isolate()->PrintWithTimestamp(
+        "[IncrementalMarking] Black allocation finished\n");
   }
 }
 
@@ -877,6 +884,45 @@ void IncrementalMarking::Step(v8::base::TimeDelta max_duration,
         heap()->tracer()->IncrementalMarkingSpeedInBytesPerMillisecond() *
             1000 / MB);
   }
+}
+
+void IncrementalMarking::RegisterBlackAllocatedPage(MutablePageMetadata* page) {
+  DCHECK(IsMajorMarking());
+  base::MutexGuard guard(&black_allocated_pages_mutex_);
+  DCHECK_EQ(std::find(black_allocated_pages_.begin(),
+                      black_allocated_pages_.end(), page),
+            black_allocated_pages_.end());
+  black_allocated_pages_.push_back(page);
+}
+
+void IncrementalMarking::FixUpMarkBitsInBlackAllocatedPages() {
+  heap()->allocator()->MakeLinearAllocationAreasIterable();
+  // The black_allocated_pages_mutex_ doesn't have to be locked here, since the
+  // function cannot be called when concurrency is in progress.
+  for (auto* page : black_allocated_pages_) {
+    auto* chunk = page->Chunk();
+    DCHECK(chunk->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
+    if (chunk->IsLargePage()) {
+      const bool was_just_marked = marking_state_->TryMarkAndAccountLiveBytes(
+          static_cast<const LargePageMetadata*>(page)->GetObject());
+      USE(was_just_marked);
+      DCHECK_IMPLIES(!was_just_marked,
+                     IsAnySharedSpace(page->owner_identity()));
+    } else {
+      // Fix up the marking bitmap.
+      for (Tagged<HeapObject> obj :
+           HeapObjectRange(static_cast<const PageMetadata*>(page))) {
+        const bool was_just_marked =
+            marking_state_->TryMarkAndAccountLiveBytes(obj);
+        USE(was_just_marked);
+        DCHECK_IMPLIES(!was_just_marked,
+                       IsAnySharedSpace(page->owner_identity()));
+      }
+    }
+    RwxMemoryWriteScope scope("For writing flags.");
+    chunk->ClearFlagUnlocked(MemoryChunk::BLACK_ALLOCATED);
+  }
+  black_allocated_pages_.clear();
 }
 
 Isolate* IncrementalMarking::isolate() const { return heap_->isolate(); }

@@ -121,15 +121,11 @@ class V8_EXPORT_PRIVATE LocalHeap {
   // Make all LABs iterable.
   void MakeLinearAllocationAreasIterable();
 
-  // Mark/Unmark all LABs except for new and shared space. Use for black
-  // allocation.
-  void MarkLinearAllocationAreasBlack();
-  void UnmarkLinearAllocationsArea();
+  // Free all LABs and reset free-lists except for the new and shared space.
+  // Used on black allocation.
+  void FreeLinearAllocationAreasAndFreeLists();
 
-  // Mark/Unmark linear allocation areas in shared heap black. Used for black
-  // allocation.
-  void MarkSharedLinearAllocationAreasBlack();
-  void UnmarkSharedLinearAllocationsArea();
+  void FreeSharedLinearAllocationAreasAndFreeLists();
 
   // Fetches a pointer to the local heap from the thread local storage.
   // It is intended to be used in handle and write barrier code where it is
