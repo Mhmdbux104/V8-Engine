@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a03b4980_7f677257",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4125,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-07T13:47:17Z",
+      "side": 1,
+      "message": "Since this is the rare case, shouldn\u0027t this instead happen when we install the de-opted Liftoff code?\nAlso, it looks like overall the design of splitting information between the native module and the compilation state does not really fit any more. Do you have an idea how to refactor this to better match the new requirements?",
+      "revId": "a9d47793d94b63ecf95f7bc8215000b03b1690f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
