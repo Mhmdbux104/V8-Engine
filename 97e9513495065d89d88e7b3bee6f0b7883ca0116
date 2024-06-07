@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68091571_a740483b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-07T15:00:44Z",
+      "side": 1,
+      "message": "PTAL, this is `sed` + a few interesting lines that I\u0027ve noted.",
+      "revId": "97e9513495065d89d88e7b3bee6f0b7883ca0116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5f79d0c_339d3a74",
+        "filename": "src/objects/casting.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-07T15:00:44Z",
+      "side": 1,
+      "message": "these lines are vaguely interesting",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 2
+      },
+      "revId": "97e9513495065d89d88e7b3bee6f0b7883ca0116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe78832_dc934569",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-07T15:00:44Z",
+      "side": 1,
+      "message": "these lines are vaguely interesting",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 8
+      },
+      "revId": "97e9513495065d89d88e7b3bee6f0b7883ca0116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77695b9b_637d40d2",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-07T15:00:44Z",
+      "side": 1,
+      "message": "these lines are vaguely interesting",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 8
+      },
+      "revId": "97e9513495065d89d88e7b3bee6f0b7883ca0116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
