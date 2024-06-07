@@ -17,17 +17,20 @@ class LazyBuiltinsAssembler : public CodeStubAssembler {
   explicit LazyBuiltinsAssembler(compiler::CodeAssemblerState* state)
       : CodeStubAssembler(state) {}
 
-  void GenerateTailCallToJSCode(TNode<Code> code, TNode<JSFunction> function);
+  void GenerateTailCallToJSCode(TNode<Code> code, TNode<JSFunction> function,
+                                bool adapt_arguments);
 
   void GenerateTailCallToReturnedCode(Runtime::FunctionId function_id,
-                                      TNode<JSFunction> function);
+                                      TNode<JSFunction> function,
+                                      bool adapt_arguments);
   void TailCallRuntimeIfStateEquals(TNode<Uint32T> state,
                                     TieringState expected_state,
                                     Runtime::FunctionId function_id,
                                     TNode<JSFunction> function);
 
   void MaybeTailCallOptimizedCodeSlot(TNode<JSFunction> function,
-                                      TNode<FeedbackVector> feedback_vector);
+                                      TNode<FeedbackVector> feedback_vector,
+                                      bool adapt_arguments);
   void CompileLazy(TNode<JSFunction> function);
 };
 

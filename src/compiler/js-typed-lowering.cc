@@ -1935,7 +1935,16 @@ Reduction JSTypedLowering::ReduceJSCall(Node* node) {
 
     int formal_count =
         shared->internal_formal_parameter_count_without_receiver();
-    if (formal_count > arity) {
+    // TODO(saelo): CppBuiltins currently use callee-side argument adaption, so
+    // we must not do that here. Probably we want to avoid that, but for that
+    // we first need to make sure the for CppBuiltins,
+    // function->code()->parameter_count() ==
+    // function->shared()->formal_parameter_count(). Then, here we should again
+    // have the `formal_count > arity` case come first.
+    if (shared->HasBuiltinId() && Builtins::IsCpp(shared->builtin_id())) {
+      // Patch {node} to a direct CEntry call.
+      ReduceBuiltin(jsgraph(), node, shared->builtin_id(), arity, flags);
+    } else if (formal_count > arity) {
       node->RemoveInput(n.FeedbackVectorIndex());
       // Underapplication. Massage the arguments to match the expected number of
       // arguments.
@@ -1952,10 +1961,6 @@ Reduction JSTypedLowering::ReduceJSCall(Node* node) {
                                common()->Call(Linkage::GetJSCallDescriptor(
                                    graph()->zone(), false, 1 + formal_count,
                                    flags | CallDescriptor::kCanUseRoots)));
-    } else if (shared->HasBuiltinId() &&
-               Builtins::IsCpp(shared->builtin_id())) {
-      // Patch {node} to a direct CEntry call.
-      ReduceBuiltin(jsgraph(), node, shared->builtin_id(), arity, flags);
     } else if (shared->HasBuiltinId()) {
       DCHECK(Builtins::HasJSLinkage(shared->builtin_id()));
       // Patch {node} to a direct code object call.
