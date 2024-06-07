@@ -52,6 +52,24 @@
       "parentUuid": "86efff7d_3411ebd5",
       "revId": "a9d47793d94b63ecf95f7bc8215000b03b1690f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67da8f72_cdddbf9e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4125,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-07T15:54:40Z",
+      "side": 1,
+      "message": "You can \"quote\" by putting a `\u003c` at the beginning. 😊\n\n\u003e Maybe we are lucky though and just calling AllowAnotherTopTierJob when publishing the de-opted code works and we don\u0027t need to worry about any of this for now :)\n\nThat unfortunately isn\u0027t enough, `AddCompilationUnitInternal` will just skip over it if the reached_tier is not in sync: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-compiler.cc;l\u003d3839\n\n\u003e As this action is related to the installation of deopted Liftoff code, this should actually happen when publishing that code. Did you try if that would work, or would we still have race conditions?\n\nIt doesn\u0027t matter if for the deopt case this happens in `PublishCodeLocked` or in `OnFinishedUnits` as in the race condition of the bug both of these actions for the deopt case happen in between `PublishCode` of the Turbofan job and `OnFinishedUnits` of the Turbofan job.\n\nSo the issue is not in the deopt but in the background compilation job setting the `compilation_progress_` to an outdated value (which if we had racing liftoff and Turbofan compilations in the background, I think we should be able to reproduce this but I\u0027m not sure if that is even a possible scenario right now. It would also require the Turbofan compilation to publish the code before the liftoff compilation which is unlikely.)\n\n\u003e Happy to discuss this on Monday, maybe also in a bigger round.\n\nLet\u0027s do that, I agree that there is a design issue here.\nMy main problem is that I don\u0027t feel very confident in rewriting this as a lot of the reasons are unclear to me, e.g. do we really need 3 properties with the current tier (the installed code, the `CompilationStateImpl::compilation_progress_` and the `CompilationUnitQueues::top_tier_compiled_`) that we all need to keep in sync?",
+      "parentUuid": "c8318fb6_a0dadca4",
+      "revId": "a9d47793d94b63ecf95f7bc8215000b03b1690f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
