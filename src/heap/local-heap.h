@@ -149,8 +149,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
       AllocationAlignment alignment = kTaggedAligned);
 
   // Allocate an uninitialized object.
-  enum AllocationRetryMode { kLightRetry, kRetryOrFail };
-  template <AllocationRetryMode mode>
+  template <HeapAllocator::AllocationRetryMode mode>
   Tagged<HeapObject> AllocateRawWith(
       int size_in_bytes, AllocationType allocation,
       AllocationOrigin origin = AllocationOrigin::kRuntime,
@@ -297,12 +296,6 @@ class V8_EXPORT_PRIVATE LocalHeap {
     std::atomic<uint8_t> raw_state_;
   };
 
-  // Slow path of allocation that performs GC and then retries allocation in
-  // loop.
-  AllocationResult PerformCollectionAndAllocateAgain(
-      int object_size, AllocationType type, AllocationOrigin origin,
-      AllocationAlignment alignment);
-
 #ifdef DEBUG
   bool IsSafeForConservativeStackScanning() const;
 #endif
@@ -378,6 +371,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
   friend class CollectionBarrier;
   friend class GlobalSafepoint;
   friend class Heap;
+  friend class HeapAllocator;
   friend class Isolate;
   friend class IsolateSafepoint;
   friend class IsolateSafepointScope;
