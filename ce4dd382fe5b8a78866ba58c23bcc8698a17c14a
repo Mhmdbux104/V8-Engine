@@ -16,6 +16,40 @@
       "message": "PTAL.",
       "revId": "ce4dd382fe5b8a78866ba58c23bcc8698a17c14a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "925fd800_05e8f5ce",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1943,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-07T13:44:44Z",
+      "side": 1,
+      "message": "This can also be a relaxed load.",
+      "revId": "ce4dd382fe5b8a78866ba58c23bcc8698a17c14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45aac48b_3110511e",
+        "filename": "test/mjsunit/wasm/deopt/deopt-dynamic-tierup.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-07T13:44:44Z",
+      "side": 1,
+      "message": "Is this test skipped in the \u0027isolates\u0027 variant (where the test runs in parallel to itself in two isolates in the same process)? I can\u0027t find a respective entry in the status file.\nI would have expected it to already fail before this CL, so I am a bit confused.",
+      "revId": "ce4dd382fe5b8a78866ba58c23bcc8698a17c14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
