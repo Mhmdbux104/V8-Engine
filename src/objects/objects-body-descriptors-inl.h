@@ -70,25 +70,31 @@ void BodyDescriptorBase::IterateJSObjectBodyImpl(Tagged<Map> map,
                                                  ObjectVisitor* v) {
 #ifdef V8_COMPRESS_POINTERS
   static_assert(kEmbedderDataSlotSize == 2 * kTaggedSize);
-  int header_end_offset = JSObject::GetHeaderSize(map);
-  int inobject_fields_start_offset = map->GetInObjectPropertyOffset(0);
+  const int inobject_fields_start_offset = map->GetInObjectPropertyOffset(0);
   // We are always requested to process header and embedder fields.
   DCHECK_LE(inobject_fields_start_offset, end_offset);
-  // Embedder fields are located between header and inobject properties.
-  if (header_end_offset < inobject_fields_start_offset) {
-    // There are embedder fields.
-    DCHECK_EQ(header_end_offset, JSObject::GetEmbedderFieldsStartOffset(map));
-    IteratePointers(obj, start_offset, header_end_offset, v);
-    for (int offset = header_end_offset; offset < inobject_fields_start_offset;
-         offset += kEmbedderDataSlotSize) {
-      IteratePointer(obj, offset + EmbedderDataSlot::kTaggedPayloadOffset, v);
-      v->VisitExternalPointer(
-          obj, obj->RawExternalPointerField(
-                   offset + EmbedderDataSlot::kExternalPointerOffset,
-                   kEmbedderDataSlotPayloadTag));
+  // Fast check whether `start_offset` is at the inobject property offset
+  // meaning that there are no embedder fields. This is faster for API wrappers
+  // that use CppHeapPointers, as it avoids loding the header size from the map.
+  if (V8_UNLIKELY(inobject_fields_start_offset != start_offset)) {
+    const int header_end_offset = JSObject::GetHeaderSize(map);
+    // Embedder fields are located between header and inobject properties.
+    if (header_end_offset < inobject_fields_start_offset) {
+      // There are embedder fields.
+      DCHECK_EQ(header_end_offset, JSObject::GetEmbedderFieldsStartOffset(map));
+      IteratePointers(obj, start_offset, header_end_offset, v);
+      for (int offset = header_end_offset;
+           offset < inobject_fields_start_offset;
+           offset += kEmbedderDataSlotSize) {
+        IteratePointer(obj, offset + EmbedderDataSlot::kTaggedPayloadOffset, v);
+        v->VisitExternalPointer(
+            obj, obj->RawExternalPointerField(
+                     offset + EmbedderDataSlot::kExternalPointerOffset,
+                     kEmbedderDataSlotPayloadTag));
+      }
+      // Proceed processing inobject properties.
+      start_offset = inobject_fields_start_offset;
     }
-    // Proceed processing inobject properties.
-    start_offset = inobject_fields_start_offset;
   }
 #else
   // We store raw aligned pointers as Smis, so it's safe to iterate the whole
