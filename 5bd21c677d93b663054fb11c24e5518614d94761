@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "390e0b02_b6aef290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-07T14:48:05Z",
+      "side": 1,
+      "message": "Toon, PTAL overall. Quite a lot of this is mechanic type propagation, there\u0027s interesting stuff in the new file (src/objects/union.h), and the template magic in src/objects/tagged.h. This is also starting to using the new Is/Cast helpers, which might be interesting.",
+      "revId": "5bd21c677d93b663054fb11c24e5518614d94761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
