@@ -166,6 +166,31 @@ class BasicBlock {
   ZonePtrList<ValueNode>& reload_hints() { return reload_hints_; }
   ZonePtrList<ValueNode>& spill_hints() { return spill_hints_; }
 
+  BasicBlock* RealJumpTarget() {
+    // If this BasicBlock is empty and just a jump to some other basic block,
+    // return that other basic block.
+    BasicBlock* target = this;
+    Jump* control;
+    // Try 1. Pretty desperately adding more conditions so this won't kick
+    // in where it shouldn't.
+    /*while (target->nodes_.is_empty() && !target->has_phi() &&
+           (control = target->control_node()->TryCast<Jump>()) &&
+           !control->target()->has_phi()) {
+      target = control->target();
+    }*/
+    // Try 2.
+    if (is_edge_split_block() && nodes_.is_empty()) {
+      control = target->control_node()->TryCast<Jump>();
+      DCHECK(control);
+      target = control->target();
+    }
+    if (target != this) {
+      printf("Streamlining %p to %p\n", this, target);
+    }
+    return target;
+    // return this;
+  }
+
  private:
   enum : uint8_t { kMerge, kEdgeSplit, kOther } type_ = kMerge;
   bool is_start_block_of_switch_case_ = false;
