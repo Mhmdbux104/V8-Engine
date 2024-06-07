@@ -2292,7 +2292,25 @@ void MaglevGraphBuilder::VisitBinaryOperation() {
         }
         BuildCheckString(left);
         BuildCheckString(right);
-        SetAccumulator(AddNewNode<StringConcat>({left, right}));
+
+        bool build_cons_string = false;
+        if (const Constant* cst = left->TryCast<Constant>()) {
+          if (cst->ref().IsString() &&
+              cst->ref().AsString().length() >= ConsString::kMinLength) {
+            build_cons_string = true;
+          }
+        } else if (const Constant* cst = right->TryCast<Constant>()) {
+          if (cst->ref().IsString() &&
+              cst->ref().AsString().length() >= ConsString::kMinLength) {
+            build_cons_string = true;
+          }
+        }
+
+        if (build_cons_string) {
+          SetAccumulator(AddNewNode<NewConsString>({left, right}));
+        } else {
+          SetAccumulator(AddNewNode<StringConcat>({left, right}));
+        }
         return;
       }
       break;

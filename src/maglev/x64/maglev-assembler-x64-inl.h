@@ -522,6 +522,10 @@ inline void MaglevAssembler::AddInt32(Register reg, int amount) {
   addl(reg, Immediate(amount));
 }
 
+inline void MaglevAssembler::AddInt32(Register dst_src1, Register src2) {
+  addl(dst_src1, src2);
+}
+
 inline void MaglevAssembler::ShiftLeft(Register reg, int amount) {
   shll(reg, Immediate(amount));
 }
