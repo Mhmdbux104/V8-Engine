@@ -21,7 +21,7 @@ static const int kMaxInobjectProperties = JSObject::kMaxInObjectProperties;
 template <typename T>
 static Handle<T> OpenHandle(v8::Local<v8::Value> value) {
   Handle<Object> obj = v8::Utils::OpenHandle(*value);
-  return Handle<T>::cast(obj);
+  return Cast<T>(obj);
 }
 
 
@@ -50,7 +50,7 @@ Handle<T> GetLexical(const char* name) {
         script_contexts->get(lookup_result.context_index);
     Handle<Object> result(script_context->get(lookup_result.slot_index),
                           isolate);
-    return Handle<T>::cast(result);
+    return Cast<T>(result);
   }
   return Handle<T>();
 }
@@ -710,8 +710,8 @@ TEST(InobjectPropetiesCountOverflowInSubclass) {
 }
 
 static void CheckExpectedProperties(int expected, std::ostringstream& os) {
-  Handle<HeapObject> obj = Handle<HeapObject>::cast(
-      v8::Utils::OpenHandle(*CompileRun(os.str().c_str())));
+  Handle<HeapObject> obj =
+      Cast<HeapObject>(v8::Utils::OpenHandle(*CompileRun(os.str().c_str())));
   CHECK_EQ(expected, obj->map()->GetInObjectProperties());
 }
 

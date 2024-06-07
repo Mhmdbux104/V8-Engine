@@ -31,10 +31,10 @@ Handle<JSPromise> UnlockAsyncLockedMutexFromPromiseHandler(Isolate* isolate) {
       context->get(JSAtomicsMutex::kAsyncLockedWaiterAsyncContextSlot),
       isolate);
 
-  Handle<JSAtomicsMutex> js_mutex = Handle<JSAtomicsMutex>::cast(mutex);
-  Handle<JSPromise> js_unlock_promise = Handle<JSPromise>::cast(unlock_promise);
+  Handle<JSAtomicsMutex> js_mutex = Cast<JSAtomicsMutex>(mutex);
+  Handle<JSPromise> js_unlock_promise = Cast<JSPromise>(unlock_promise);
   Handle<Foreign> async_locked_waiter_wrapper =
-      Handle<Foreign>::cast(waiter_wrapper_obj);
+      Cast<Foreign>(waiter_wrapper_obj);
   js_mutex->UnlockAsyncLockedMutex(isolate, async_locked_waiter_wrapper);
   return js_unlock_promise;
 }
@@ -59,7 +59,7 @@ BUILTIN(AtomicsMutexLock) {
                               isolate->factory()->NewStringFromAsciiChecked(
                                   method_name)));
   }
-  Handle<JSAtomicsMutex> js_mutex = Handle<JSAtomicsMutex>::cast(js_mutex_obj);
+  Handle<JSAtomicsMutex> js_mutex = Cast<JSAtomicsMutex>(js_mutex_obj);
   Handle<Object> run_under_lock = args.atOrUndefined(isolate, 2);
   if (!IsCallable(*run_under_lock)) {
     THROW_NEW_ERROR_RETURN_FAILURE(
@@ -101,7 +101,7 @@ BUILTIN(AtomicsMutexTryLock) {
                               isolate->factory()->NewStringFromAsciiChecked(
                                   method_name)));
   }
-  Handle<JSAtomicsMutex> js_mutex = Handle<JSAtomicsMutex>::cast(js_mutex_obj);
+  Handle<JSAtomicsMutex> js_mutex = Cast<JSAtomicsMutex>(js_mutex_obj);
   Handle<Object> run_under_lock = args.atOrUndefined(isolate, 2);
   if (!IsCallable(*run_under_lock)) {
     THROW_NEW_ERROR_RETURN_FAILURE(
@@ -140,7 +140,7 @@ BUILTIN(AtomicsMutexLockWithTimeout) {
                               isolate->factory()->NewStringFromAsciiChecked(
                                   method_name)));
   }
-  Handle<JSAtomicsMutex> js_mutex = Handle<JSAtomicsMutex>::cast(js_mutex_obj);
+  Handle<JSAtomicsMutex> js_mutex = Cast<JSAtomicsMutex>(js_mutex_obj);
   Handle<Object> run_under_lock = args.atOrUndefined(isolate, 2);
   if (!IsCallable(*run_under_lock)) {
     THROW_NEW_ERROR_RETURN_FAILURE(
@@ -199,7 +199,7 @@ BUILTIN(AtomicsMutexLockAsync) {
                               isolate->factory()->NewStringFromAsciiChecked(
                                   method_name)));
   }
-  Handle<JSAtomicsMutex> js_mutex = Handle<JSAtomicsMutex>::cast(js_mutex_obj);
+  Handle<JSAtomicsMutex> js_mutex = Cast<JSAtomicsMutex>(js_mutex_obj);
   Handle<Object> run_under_lock = args.atOrUndefined(isolate, 2);
   if (!IsCallable(*run_under_lock)) {
     THROW_NEW_ERROR_RETURN_FAILURE(
@@ -294,8 +294,8 @@ BUILTIN(AtomicsConditionWait) {
   }
 
   Handle<JSAtomicsCondition> js_condition =
-      Handle<JSAtomicsCondition>::cast(js_condition_obj);
-  Handle<JSAtomicsMutex> js_mutex = Handle<JSAtomicsMutex>::cast(js_mutex_obj);
+      Cast<JSAtomicsCondition>(js_condition_obj);
+  Handle<JSAtomicsMutex> js_mutex = Cast<JSAtomicsMutex>(js_mutex_obj);
 
   if (!js_mutex->IsCurrentThreadOwner()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
@@ -337,7 +337,7 @@ BUILTIN(AtomicsConditionNotify) {
   }
 
   Handle<JSAtomicsCondition> js_condition =
-      Handle<JSAtomicsCondition>::cast(js_condition_obj);
+      Cast<JSAtomicsCondition>(js_condition_obj);
   return *isolate->factory()->NewNumberFromUint(
       JSAtomicsCondition::Notify(isolate, js_condition, count));
 }
@@ -369,8 +369,8 @@ BUILTIN(AtomicsConditionWaitAsync) {
   }
 
   Handle<JSAtomicsCondition> js_condition =
-      Handle<JSAtomicsCondition>::cast(js_condition_obj);
-  Handle<JSAtomicsMutex> js_mutex = Handle<JSAtomicsMutex>::cast(js_mutex_obj);
+      Cast<JSAtomicsCondition>(js_condition_obj);
+  Handle<JSAtomicsMutex> js_mutex = Cast<JSAtomicsMutex>(js_mutex_obj);
 
   if (!js_mutex->IsCurrentThreadOwner()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
@@ -392,7 +392,7 @@ BUILTIN(AtomicsConditionAcquireLock) {
   Handle<Context> context = Handle<Context>(isolate->context(), isolate);
   Handle<Object> js_mutex_obj = Handle<Object>(
       context->get(JSAtomicsCondition::kMutexAsyncContextSlot), isolate);
-  Handle<JSAtomicsMutex> js_mutex = Handle<JSAtomicsMutex>::cast(js_mutex_obj);
+  Handle<JSAtomicsMutex> js_mutex = Cast<JSAtomicsMutex>(js_mutex_obj);
   Handle<JSPromise> lock_promise =
       JSAtomicsMutex::LockAsyncWrapperForWait(isolate, js_mutex);
   return *lock_promise;

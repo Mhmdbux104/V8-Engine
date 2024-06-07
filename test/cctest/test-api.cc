@@ -3031,7 +3031,7 @@ TEST(InternalFieldsSubclassing) {
         constructor->NewInstance(env.local()).ToLocalChecked();
 
     i::Handle<i::JSObject> i_obj =
-        i::Handle<i::JSObject>::cast(v8::Utils::OpenHandle(*obj));
+        i::Cast<i::JSObject>(v8::Utils::OpenHandle(*obj));
     CHECK_EQ(nof_embedder_fields, obj->InternalFieldCount());
     CHECK_EQ(0, i_obj->map()->GetInObjectProperties());
     // Check writing and reading internal fields.
@@ -3095,7 +3095,7 @@ TEST(InternalFieldsSubclassing) {
       Local<v8::Object> value = CompileRun(src.str().c_str()).As<v8::Object>();
 
       i::Handle<i::JSObject> i_value =
-          i::Handle<i::JSObject>::cast(v8::Utils::OpenHandle(*value));
+          i::Cast<i::JSObject>(v8::Utils::OpenHandle(*value));
 #ifdef VERIFY_HEAP
       i_value->HeapObjectVerify(i_isolate);
       i_value->map()->HeapObjectVerify(i_isolate);
@@ -10793,7 +10793,7 @@ THREADED_TEST(ShadowObjectAndDataProperty) {
       "%EnsureFeedbackVectorForFunction(foo);"
       "foo(0)");
 
-  i::Handle<i::JSFunction> foo(i::Handle<i::JSFunction>::cast(
+  i::Handle<i::JSFunction> foo(i::Cast<i::JSFunction>(
       v8::Utils::OpenHandle(*context->Global()
                                  ->Get(context.local(), v8_str("foo"))
                                  .ToLocalChecked())));
@@ -10843,7 +10843,7 @@ THREADED_TEST(ShadowObjectAndDataPropertyTurbo) {
       "%PrepareFunctionForOptimization(foo);"
       "foo(0)");
 
-  i::Handle<i::JSFunction> foo(i::Handle<i::JSFunction>::cast(
+  i::Handle<i::JSFunction> foo(i::Cast<i::JSFunction>(
       v8::Utils::OpenHandle(*context->Global()
                                  ->Get(context.local(), v8_str("foo"))
                                  .ToLocalChecked())));
@@ -14019,14 +14019,10 @@ UNINITIALIZED_TEST(SetJitCodeEventHandler) {
       CompileRun(script);
 
       // Keep a strong reference to the code object in the handle scope.
-      i::Handle<i::JSFunction> bar(i::Handle<i::JSFunction>::cast(
-          v8::Utils::OpenHandle(*env->Global()
-                                     ->Get(env.local(), v8_str("bar"))
-                                     .ToLocalChecked())));
-      i::Handle<i::JSFunction> foo(i::Handle<i::JSFunction>::cast(
-          v8::Utils::OpenHandle(*env->Global()
-                                     ->Get(env.local(), v8_str("foo"))
-                                     .ToLocalChecked())));
+      i::Handle<i::JSFunction> bar(i::Cast<i::JSFunction>(v8::Utils::OpenHandle(
+          *env->Global()->Get(env.local(), v8_str("bar")).ToLocalChecked())));
+      i::Handle<i::JSFunction> foo(i::Cast<i::JSFunction>(v8::Utils::OpenHandle(
+          *env->Global()->Get(env.local(), v8_str("foo")).ToLocalChecked())));
 
       i::PagedSpace* foo_owning_space = reinterpret_cast<i::PagedSpace*>(
           i::PageMetadata::FromHeapObject(foo->abstract_code(i_isolate))
@@ -15863,7 +15859,7 @@ TEST(ErrorLevelWarning) {
 
   const char* source = "fake = 1;";
   v8::Local<v8::Script> lscript = CompileWithOrigin(source, "test", false);
-  i::Handle<i::SharedFunctionInfo> obj = i::Handle<i::SharedFunctionInfo>::cast(
+  i::Handle<i::SharedFunctionInfo> obj = i::Cast<i::SharedFunctionInfo>(
       v8::Utils::OpenHandle(*lscript->GetUnboundScript()));
   CHECK(IsScript(obj->script()));
   i::Handle<i::Script> script(i::Script::cast(obj->script()), i_isolate);
@@ -20552,7 +20548,7 @@ namespace {
 void AssertCowElements(bool expected, const char* source) {
   Local<Value> object = CompileRun(source);
   i::Handle<i::JSObject> array =
-      i::Handle<i::JSObject>::cast(v8::Utils::OpenHandle(*object.As<Object>()));
+      i::Cast<i::JSObject>(v8::Utils::OpenHandle(*object.As<Object>()));
   CHECK_EQ(expected, array->elements()->IsCowArray());
 }
 
@@ -20943,8 +20939,7 @@ void TestJSONParseArray(Local<Context> context, const char* input_str,
   Local<Value> obj =
       v8::JSON::Parse(context, v8_str(input_str)).ToLocalChecked();
 
-  i::Handle<i::JSArray> a =
-      i::Handle<i::JSArray>::cast(v8::Utils::OpenHandle(*obj));
+  i::Handle<i::JSArray> a = i::Cast<i::JSArray>(v8::Utils::OpenHandle(*obj));
   CHECK_EQ(expected_elements_kind, a->GetElementsKind());
 
   Local<Object> global = context->Global();
@@ -21617,11 +21612,10 @@ THREADED_TEST(FunctionNew) {
   Local<Value> result = CompileRun("func();");
   CHECK(v8::Integer::New(isolate, 17)->Equals(env.local(), result).FromJust());
   // Serial number should be invalid => should not be cached.
-  auto serial_number =
-      i::Handle<i::JSFunction>::cast(v8::Utils::OpenHandle(*func))
-          ->shared()
-          ->api_func_data()
-          ->serial_number();
+  auto serial_number = i::Cast<i::JSFunction>(v8::Utils::OpenHandle(*func))
+                           ->shared()
+                           ->api_func_data()
+                           ->serial_number();
   CHECK_EQ(i::TemplateInfo::kDoNotCache, serial_number);
 
   // Verify that each Function::New creates a new function instance
@@ -22930,7 +22924,7 @@ TEST(ScriptPositionInfo) {
   Local<Script> script =
       v8::ScriptCompiler::Compile(env.local(), &script_source).ToLocalChecked();
 
-  i::Handle<i::SharedFunctionInfo> obj = i::Handle<i::SharedFunctionInfo>::cast(
+  i::Handle<i::SharedFunctionInfo> obj = i::Cast<i::SharedFunctionInfo>(
       v8::Utils::OpenHandle(*script->GetUnboundScript()));
   CHECK(IsScript(obj->script()));
 
@@ -23022,7 +23016,7 @@ TEST(ScriptPositionInfoWithLineEnds) {
   Local<Script> script =
       v8::ScriptCompiler::Compile(env.local(), &script_source).ToLocalChecked();
 
-  i::Handle<i::SharedFunctionInfo> obj = i::Handle<i::SharedFunctionInfo>::cast(
+  i::Handle<i::SharedFunctionInfo> obj = i::Cast<i::SharedFunctionInfo>(
       v8::Utils::OpenHandle(*script->GetUnboundScript()));
   CHECK(IsScript(obj->script()));
 
@@ -23885,13 +23879,13 @@ void StreamingWithIsolateScriptCache(bool run_gc) {
       // referring to functions in that script, so the script itself should stay
       // alive and reachable via the Isolate script cache.
       i::Handle<i::JSFunction> script_function =
-          i::Handle<i::JSFunction>::cast(v8::Utils::OpenHandle(*script));
+          i::Cast<i::JSFunction>(v8::Utils::OpenHandle(*script));
       i::SharedFunctionInfo::EnsureOldForTesting(script_function->shared());
     }
   }
 
-  first_function = i::Handle<i::JSFunction>::cast(
-      v8::Utils::OpenHandle(*first_function_untyped));
+  first_function =
+      i::Cast<i::JSFunction>(v8::Utils::OpenHandle(*first_function_untyped));
 
   // Run the same script in another Context without streaming.
   {
@@ -23913,8 +23907,7 @@ void StreamingWithIsolateScriptCache(bool run_gc) {
              run_gc ? v8::ScriptCompiler::InMemoryCacheResult::kPartial
                     : v8::ScriptCompiler::InMemoryCacheResult::kHit);
     v8::Local<Value> result(script->Run(env.local()).ToLocalChecked());
-    second_function =
-        i::Handle<i::JSFunction>::cast(v8::Utils::OpenHandle(*result));
+    second_function = i::Cast<i::JSFunction>(v8::Utils::OpenHandle(*result));
   }
 
   // The functions created by both copies of the script should refer to the same
@@ -24190,7 +24183,7 @@ TEST(CreateSyntheticModule) {
       isolate, v8_str("CreateSyntheticModule-TestSyntheticModule"), context,
       export_names, UnexpectedSyntheticModuleEvaluationStepsCallback);
   i::Handle<i::SyntheticModule> i_module =
-      i::Handle<i::SyntheticModule>::cast(v8::Utils::OpenHandle(*module));
+      i::Cast<i::SyntheticModule>(v8::Utils::OpenHandle(*module));
   i::Handle<i::ObjectHashTable> exports(i_module->exports(), i_isolate);
   i::Handle<i::String> default_name =
       i_isolate->factory()->NewStringFromAsciiChecked("default");
@@ -24198,7 +24191,7 @@ TEST(CreateSyntheticModule) {
   CHECK(
       IsCell(*i::Handle<i::Object>(exports->Lookup(default_name), i_isolate)));
   CHECK(IsUndefined(
-      i::Handle<i::Cell>::cast(
+      i::Cast<i::Cell>(
           i::Handle<i::Object>(exports->Lookup(default_name), i_isolate))
           ->value()));
   CHECK_EQ(i_module->export_names()->length(), 1);
@@ -24260,7 +24253,7 @@ TEST(CreateSyntheticModuleGCName) {
   i::heap::InvokeMajorGC(CcTest::heap());
 #ifdef VERIFY_HEAP
   i::Handle<i::HeapObject> i_module =
-      i::Handle<i::HeapObject>::cast(v8::Utils::OpenHandle(*module));
+      i::Cast<i::HeapObject>(v8::Utils::OpenHandle(*module));
   i_module->HeapObjectVerify(reinterpret_cast<i::Isolate*>(isolate));
 #endif
 }
@@ -24283,10 +24276,10 @@ TEST(SyntheticModuleSetExports) {
       export_names, UnexpectedSyntheticModuleEvaluationStepsCallback);
 
   i::Handle<i::SyntheticModule> i_module =
-      i::Handle<i::SyntheticModule>::cast(v8::Utils::OpenHandle(*module));
+      i::Cast<i::SyntheticModule>(v8::Utils::OpenHandle(*module));
   i::Handle<i::ObjectHashTable> exports(i_module->exports(), i_isolate);
 
-  i::Handle<i::Cell> foo_cell = i::Handle<i::Cell>::cast(i::Handle<i::Object>(
+  i::Handle<i::Cell> foo_cell = i::Cast<i::Cell>(i::Handle<i::Object>(
       exports->Lookup(v8::Utils::OpenHandle(*foo_string)), i_isolate));
 
   // During Instantiation there should be a Cell for the export initialized to
@@ -24301,8 +24294,7 @@ TEST(SyntheticModuleSetExports) {
   CHECK_EQ(exports->Lookup(v8::Utils::OpenHandle(*foo_string)), *foo_cell);
 
   // Test that the export value was actually set.
-  CHECK(i::Handle<i::String>::cast(
-            i::Handle<i::Object>(foo_cell->value(), i_isolate))
+  CHECK(i::Cast<i::String>(i::Handle<i::Object>(foo_cell->value(), i_isolate))
             ->Equals(*v8::Utils::OpenDirectHandle(*bar_string)));
 }
 
@@ -24323,7 +24315,7 @@ TEST(SyntheticModuleSetMissingExport) {
       {}, UnexpectedSyntheticModuleEvaluationStepsCallback);
 
   i::Handle<i::SyntheticModule> i_module =
-      i::Handle<i::SyntheticModule>::cast(v8::Utils::OpenHandle(*module));
+      i::Cast<i::SyntheticModule>(v8::Utils::OpenHandle(*module));
   i::Handle<i::ObjectHashTable> exports(i_module->exports(), i_isolate);
 
   TryCatch try_catch(isolate);
@@ -24398,13 +24390,11 @@ TEST(SyntheticModuleEvaluationStepsSetExport) {
       context, export_names, SyntheticModuleEvaluationStepsCallbackSetExport);
 
   i::Handle<i::SyntheticModule> i_module =
-      i::Handle<i::SyntheticModule>::cast(v8::Utils::OpenHandle(*module));
+      i::Cast<i::SyntheticModule>(v8::Utils::OpenHandle(*module));
   i::Handle<i::ObjectHashTable> exports(i_module->exports(), i_isolate);
 
-  i::Handle<i::Cell> test_export_cell =
-      i::Handle<i::Cell>::cast(i::Handle<i::Object>(
-          exports->Lookup(v8::Utils::OpenHandle(*test_export_string)),
-          i_isolate));
+  i::Handle<i::Cell> test_export_cell = i::Cast<i::Cell>(i::Handle<i::Object>(
+      exports->Lookup(v8::Utils::OpenHandle(*test_export_string)), i_isolate));
   CHECK(IsUndefined(test_export_cell->value()));
 
   Local<Value> completion_value = module->Evaluate(context).ToLocalChecked();
@@ -25645,7 +25635,7 @@ TEST(ObjectTemplatePerContextIntrinsics) {
 
   auto values = Local<Function>::Cast(
       object->Get(env.local(), v8_str("values")).ToLocalChecked());
-  auto fn = i::Handle<i::JSFunction>::cast(v8::Utils::OpenHandle(*values));
+  auto fn = i::Cast<i::JSFunction>(v8::Utils::OpenHandle(*values));
   auto ctx = v8::Utils::OpenHandle(*env.local());
   CHECK_EQ(fn->GetCreationContext().value(), *ctx);
 
@@ -25661,7 +25651,7 @@ TEST(ObjectTemplatePerContextIntrinsics) {
 
     auto values2 = Local<Function>::Cast(
         object2->Get(env2.local(), v8_str("values")).ToLocalChecked());
-    auto fn2 = i::Handle<i::JSFunction>::cast(v8::Utils::OpenHandle(*values2));
+    auto fn2 = i::Cast<i::JSFunction>(v8::Utils::OpenHandle(*values2));
     auto ctx2 = v8::Utils::OpenHandle(*env2.local());
     CHECK_EQ(fn2->GetCreationContext().value(), *ctx2);
   }
@@ -26312,7 +26302,7 @@ TEST(ImportMeta) {
   i::Handle<i::JSObject> meta =
       i::SourceTextModule::GetImportMeta(
           i_isolate,
-          i::Handle<i::SourceTextModule>::cast(v8::Utils::OpenHandle(*module)))
+          i::Cast<i::SourceTextModule>(v8::Utils::OpenHandle(*module)))
           .ToHandleChecked();
   Local<Object> meta_obj = Local<Object>::Cast(v8::Utils::ToLocal(meta));
   CHECK(meta_obj->Get(context.local(), v8_str("foo"))
@@ -28415,7 +28405,7 @@ void CallAndDeopt() {
       "func;");
   CHECK(function->IsFunction());
   i::Handle<i::JSFunction> ifunction =
-      i::Handle<i::JSFunction>::cast(v8::Utils::OpenHandle(*function));
+      i::Cast<i::JSFunction>(v8::Utils::OpenHandle(*function));
   CHECK(ifunction->HasAttachedOptimizedCode(CcTest::i_isolate()));
 }
 

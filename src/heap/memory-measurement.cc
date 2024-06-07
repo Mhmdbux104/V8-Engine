@@ -137,7 +137,7 @@ MeasureMemoryDelegate::~MeasureMemoryDelegate() {
 
 bool MeasureMemoryDelegate::ShouldMeasure(v8::Local<v8::Context> context) {
   Handle<NativeContext> native_context =
-      Handle<NativeContext>::cast(Utils::OpenHandle(*context));
+      Cast<NativeContext>(Utils::OpenHandle(*context));
   return context_->security_token() == native_context->security_token();
 }
 

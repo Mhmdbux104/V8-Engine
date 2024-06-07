@@ -305,13 +305,13 @@ TEST_F(ObjectTest, EnumCache) {
       "cc.b = 2;"
       "cc.cc = 4;");
 
-  Handle<JSObject> a = Handle<JSObject>::cast(v8::Utils::OpenHandle(
+  Handle<JSObject> a = Cast<JSObject>(v8::Utils::OpenHandle(
       *context()->Global()->Get(context(), NewString("a")).ToLocalChecked()));
-  Handle<JSObject> b = Handle<JSObject>::cast(v8::Utils::OpenHandle(
+  Handle<JSObject> b = Cast<JSObject>(v8::Utils::OpenHandle(
       *context()->Global()->Get(context(), NewString("b")).ToLocalChecked()));
-  Handle<JSObject> c = Handle<JSObject>::cast(v8::Utils::OpenHandle(
+  Handle<JSObject> c = Cast<JSObject>(v8::Utils::OpenHandle(
       *context()->Global()->Get(context(), NewString("c")).ToLocalChecked()));
-  Handle<JSObject> cc = Handle<JSObject>::cast(v8::Utils::OpenHandle(
+  Handle<JSObject> cc = Cast<JSObject>(v8::Utils::OpenHandle(
       *context()->Global()->Get(context(), NewString("cc")).ToLocalChecked()));
 
   // Check the transition tree.
@@ -734,9 +734,9 @@ TEST_F(ObjectTest, AddDataPropertyNameCollisionDeprecatedMap) {
       "a = {'regular_prop':5};"
       "b = {'regular_prop':5};");
 
-  Handle<JSObject> a = Handle<JSObject>::cast(v8::Utils::OpenHandle(
+  Handle<JSObject> a = Cast<JSObject>(v8::Utils::OpenHandle(
       *context()->Global()->Get(context(), NewString("a")).ToLocalChecked()));
-  Handle<JSObject> b = Handle<JSObject>::cast(v8::Utils::OpenHandle(
+  Handle<JSObject> b = Cast<JSObject>(v8::Utils::OpenHandle(
       *context()->Global()->Get(context(), NewString("b")).ToLocalChecked()));
 
   CHECK(a->map() == b->map());

@@ -1285,7 +1285,7 @@ void Heap::CreateMutableApiObjects() {
 void Heap::CreateReadOnlyApiObjects() {
   HandleScope scope(isolate());
   Handle<InterceptorInfo> info =
-      Handle<InterceptorInfo>::cast(isolate()->factory()->NewStruct(
+      Cast<InterceptorInfo>(isolate()->factory()->NewStruct(
           INTERCEPTOR_INFO_TYPE, AllocationType::kReadOnly));
   info->set_flags(0);
   set_noop_interceptor_info(*info);

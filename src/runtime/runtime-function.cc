@@ -16,9 +16,9 @@ RUNTIME_FUNCTION(Runtime_FunctionGetScriptSource) {
   Handle<JSReceiver> function = args.at<JSReceiver>(0);
 
   if (IsJSFunction(*function)) {
-    Handle<Object> script(
-        Handle<JSFunction>::cast(function)->shared()->script(), isolate);
-    if (IsScript(*script)) return Handle<Script>::cast(script)->source();
+    Handle<Object> script(Cast<JSFunction>(function)->shared()->script(),
+                          isolate);
+    if (IsScript(*script)) return Cast<Script>(script)->source();
   }
   return ReadOnlyRoots(isolate).undefined_value();
 }
@@ -29,10 +29,10 @@ RUNTIME_FUNCTION(Runtime_FunctionGetScriptId) {
   Handle<JSReceiver> function = args.at<JSReceiver>(0);
 
   if (IsJSFunction(*function)) {
-    Handle<Object> script(
-        Handle<JSFunction>::cast(function)->shared()->script(), isolate);
+    Handle<Object> script(Cast<JSFunction>(function)->shared()->script(),
+                          isolate);
     if (IsScript(*script)) {
-      return Smi::FromInt(Handle<Script>::cast(script)->id());
+      return Smi::FromInt(Cast<Script>(script)->id());
     }
   }
   return Smi::FromInt(-1);
@@ -43,8 +43,8 @@ RUNTIME_FUNCTION(Runtime_FunctionGetSourceCode) {
   DCHECK_EQ(1, args.length());
   Handle<JSReceiver> function = args.at<JSReceiver>(0);
   if (IsJSFunction(*function)) {
-    Handle<SharedFunctionInfo> shared(
-        Handle<JSFunction>::cast(function)->shared(), isolate);
+    Handle<SharedFunctionInfo> shared(Cast<JSFunction>(function)->shared(),
+                                      isolate);
     return *SharedFunctionInfo::GetSourceCode(isolate, shared);
   }
   return ReadOnlyRoots(isolate).undefined_value();

@@ -158,7 +158,7 @@ i::Tagged<i::AbstractCode> CreateCode(i::Isolate* isolate, LocalContext* env) {
                  name_start, counter, name_start, name_start);
   CompileRun(script.begin());
 
-  i::Handle<i::JSFunction> fun = i::Handle<i::JSFunction>::cast(
+  i::Handle<i::JSFunction> fun = i::Cast<i::JSFunction>(
       v8::Utils::OpenHandle(*GetFunction(env->local(), name_start)));
   return fun->abstract_code(isolate);
 }
@@ -1310,7 +1310,7 @@ static void TickLines(bool optimize) {
 
   CompileRun(script.begin());
 
-  i::Handle<i::JSFunction> func = i::Handle<i::JSFunction>::cast(
+  i::Handle<i::JSFunction> func = i::Cast<i::JSFunction>(
       v8::Utils::OpenHandle(*GetFunction(env.local(), func_name)));
   CHECK(!func->shared().is_null());
   CHECK(!func->shared()->abstract_code(isolate).is_null());
@@ -4282,8 +4282,8 @@ enum class EntryCountMode { kAll, kOnlyInlined };
 int GetSourcePositionEntryCount(i::Isolate* isolate, const char* source,
                                 EntryCountMode mode = EntryCountMode::kAll) {
   std::unordered_set<int64_t> raw_position_set;
-  i::Handle<i::JSFunction> function = i::Handle<i::JSFunction>::cast(
-      v8::Utils::OpenHandle(*CompileRun(source)));
+  i::Handle<i::JSFunction> function =
+      i::Cast<i::JSFunction>(v8::Utils::OpenHandle(*CompileRun(source)));
   if (function->ActiveTierIsIgnition(isolate)) return -1;
   i::Handle<i::Code> code(function->code(isolate), isolate);
   i::SourcePositionTableIterator iterator(
@@ -4533,7 +4533,7 @@ TEST(NoProfilingProtectorCPUProfiler) {
   // Prepare the code.
   v8::Local<v8::Function> function = CreateApiCode(&env);
   Handle<JSFunction> i_function =
-      Handle<JSFunction>::cast(v8::Utils::OpenHandle(*function));
+      Cast<JSFunction>(v8::Utils::OpenHandle(*function));
 
   CHECK(!i_function->code(i_isolate)->is_optimized_code());
   CompileRun("foo(42);");
@@ -4752,7 +4752,7 @@ TEST(BytecodeFlushEventsEagerLogging) {
         Object::GetProperty(i_isolate, i_isolate->global_object(), foo_name)
             .ToHandleChecked();
     CHECK(IsJSFunction(*func_value));
-    Handle<JSFunction> function = Handle<JSFunction>::cast(func_value);
+    Handle<JSFunction> function = Cast<JSFunction>(func_value);
     CHECK(function->shared()->is_compiled());
 
     Tagged<BytecodeArray> compiled_data =
