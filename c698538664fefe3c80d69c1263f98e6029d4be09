@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4635dab_4a53a97b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-07T12:29:20Z",
+      "side": 1,
+      "message": "LGTM, feel free to land. Or let me know if you can\u0027t land yourself, and I\u0027ll click the button.",
+      "revId": "c698538664fefe3c80d69c1263f98e6029d4be09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

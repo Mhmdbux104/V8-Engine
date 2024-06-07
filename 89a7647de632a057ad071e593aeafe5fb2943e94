@@ -130,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d09ea570_72a08d5e",
+        "filename": "include/v8-initialization.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-07T12:29:20Z",
+      "side": 1,
+      "message": "Thanks, I think the current state makes sense, given the documentation on the new `SetFatalErrorHandler`.",
+      "parentUuid": "df3188c8_6047cd09",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "89a7647de632a057ad071e593aeafe5fb2943e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ad94fbb_8085a915",
