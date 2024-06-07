@@ -3661,11 +3661,9 @@ void MacroAssembler::InvokeFunction(Register function, Register new_target,
                                     Register actual_parameter_count,
                                     InvokeType type) {
   ASM_CODE_COMMENT(this);
-  LoadTaggedField(
-      rbx, FieldOperand(function, JSFunction::kSharedFunctionInfoOffset));
-  movzxwq(rbx,
-          FieldOperand(rbx, SharedFunctionInfo::kFormalParameterCountOffset));
-
+  LoadTrustedPointerField(rbx, FieldOperand(function, JSFunction::kCodeOffset),
+                          kCodeIndirectPointerTag, kScratchRegister);
+  movzxwq(rbx, FieldOperand(rbx, Code::kParameterCountOffset));
   InvokeFunction(function, new_target, rbx, actual_parameter_count, type);
 }
 
@@ -3831,6 +3829,81 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
       int3();  // This should be unreachable.
     }
     bind(&regular_invoke);
+}
+
+void MacroAssembler::AdaptArguments(Register num_additional_arguments) {
+  // Clobbered regs: r8, r9, r11, kScratchRegister
+  Label done, stack_overflow;
+  StackOverflowCheck(num_additional_arguments, &stack_overflow);
+
+  {
+    Label copy, check;
+    Register src = r8, dest = rsp, num = r9, current = r11;
+    movq(src, rsp);
+    leaq(kScratchRegister,
+         Operand(num_additional_arguments, times_system_pointer_size, 0));
+    AllocateStackSpace(kScratchRegister);
+    int extra_words = kReturnAddressStackSlotCount;
+
+    leaq(num, Operand(rax, extra_words));  // Number of words to copy.
+    Move(current, 0);
+    // Fall-through to the loop body because there are non-zero words to copy.
+    bind(&copy);
+    movq(kScratchRegister, Operand(src, current, times_system_pointer_size, 0));
+    movq(Operand(dest, current, times_system_pointer_size, 0),
+         kScratchRegister);
+    incq(current);
+    bind(&check);
+    cmpq(current, num);
+    j(less, &copy);
+    leaq(r8, Operand(rsp, num, times_system_pointer_size, 0));
+  }
+  // Fill remaining expected arguments with undefined values.
+  LoadRoot(kScratchRegister, RootIndex::kUndefinedValue);
+  {
+    Register remaining = r9;
+    movq(r9, num_additional_arguments);
+    Label loop;
+    bind(&loop);
+    decq(remaining);
+    movq(Operand(r8, remaining, times_system_pointer_size, 0),
+         kScratchRegister);
+    j(greater, &loop, Label::kNear);
+  }
+
+  jmp(&done);
+
+  bind(&stack_overflow);
+  {
+    FrameScope frame(
+        this, has_frame() ? StackFrame::NO_FRAME_TYPE : StackFrame::INTERNAL);
+    CallRuntime(Runtime::kThrowStackOverflow);
+    int3();  // This should be unreachable.
+  }
+
+  bind(&done);
+}
+
+void MacroAssembler::AdaptArgumentsIfNecessary(
+    Register expected_parameter_count, bool update_actual_argument_count) {
+  Register actual_argument_count = rax;
+
+  Label regular_invoke;
+
+  cmpl(expected_parameter_count, actual_argument_count);
+  j(less_equal, &regular_invoke);
+  // Underapplication. Move the arguments already on the stack, including the
+  // receiver and the return address, down, then pad with 'undefined'.
+  Register num_additional_arguments = expected_parameter_count;
+
+  DCHECK_EQ(expected_parameter_count, r15);
+  CallBuiltin(Builtin::kOutOfLineAdaptArguments);
+
+  if (update_actual_argument_count) {
+    addl(actual_argument_count, num_additional_arguments);
+  }
+
+  bind(&regular_invoke);
 }
 
 void MacroAssembler::CallDebugOnFunctionCall(Register fun, Register new_target,
@@ -4303,7 +4376,40 @@ void MacroAssembler::BailoutIfDeoptimized(Register scratch) {
   LoadProtectedPointerField(scratch,
                             Operand(kJavaScriptCallCodeStartRegister, offset));
   TestCodeIsMarkedForDeoptimization(scratch);
-  TailCallBuiltin(Builtin::kCompileLazyDeoptimizedCode, not_zero);
+
+  Label ok, done;
+  j(zero, &ok);
+  // Drop any padded arguments as the CompileLazy builtin or the
+  // InterpreterEntryTrampoline will perform argument adaption again.
+  // TODO(saelo): implement this properly and move into the
+  // CompileLazyDeoptimizedCode builtin to not increase the code size of every
+  // optimized function.
+  movzxwq(scratch, FieldOperand(scratch, Code::kParameterCountOffset));
+  subl(scratch, rax);
+  j(less_equal, &done);
+
+  // Drop additional arguments
+  DCHECK(!AreAliased(scratch, r15, kScratchRegister));
+  Register source = r15, destination = scratch;
+  leaq(source, Operand(rsp, rax, times_system_pointer_size, 0));
+  leaq(destination, Operand(source, scratch, times_system_pointer_size, 0));
+
+  Label loop;
+  bind(&loop);
+  movq(kScratchRegister, MemOperand(source, 0));
+  movq(MemOperand(destination, 0), kScratchRegister);
+  subq(source, Immediate(kSystemPointerSize));
+  subq(destination, Immediate(kSystemPointerSize));
+  cmpq(source, rsp);
+  j(greater_equal, &loop);
+
+  // TODO(saelo): fold these? Destination now points to one below the new rsp
+  movq(rsp, destination);
+  addq(rsp, Immediate(8));
+
+  bind(&done);
+  TailCallBuiltin(Builtin::kCompileLazyDeoptimizedCode);
+  bind(&ok);
 }
 
 void MacroAssembler::CallForDeoptimization(Builtin target, int, Label* exit,

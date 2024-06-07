@@ -5558,7 +5558,14 @@ void CallKnownJSFunction::GenerateCode(MaglevAssembler* masm,
   MaglevAssembler::ScratchRegisterScope temps(masm);
   Register scratch = temps.Acquire();
   int actual_parameter_count = num_args() + 1;
-  if (actual_parameter_count < expected_parameter_count_) {
+  // TODO(saelo): CppBuiltins currently use callee-side argument adaption, so
+  // we must not do that here. Probably we want to avoid that, but for that we
+  // first need to make sure the for CppBuiltins,
+  // function->code()->parameter_count() ==
+  // function->shared()->formal_parameter_count().
+  if (actual_parameter_count < expected_parameter_count_ &&
+      !(shared_function_info().HasBuiltinId() &&
+        Builtins::IsCpp(shared_function_info().builtin_id()))) {
     int number_of_undefineds =
         expected_parameter_count_ - actual_parameter_count;
     __ LoadRoot(scratch, RootIndex::kUndefinedValue);

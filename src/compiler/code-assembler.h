@@ -1334,7 +1334,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   // only be used after arguments adaptation has been performed already.
   void TailCallJSCode(TNode<Code> code, TNode<Context> context,
                       TNode<JSFunction> function, TNode<Object> new_target,
-                      TNode<Int32T> arg_count);
+                      TNode<Int32T> arg_count, bool adapt_arguments = false);
 
   template <class... TArgs>
   TNode<Object> CallJS(Builtin builtin, TNode<Context> context,
