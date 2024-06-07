@@ -858,15 +858,7 @@ class BasicBlockRef {
     return old_next_ptr;
   }
 
-  void Bind(BasicBlock* block) {
-    DCHECK_EQ(state_, kRefList);
-
-    BasicBlockRef* next_ref = SetToBlockAndReturnNext(block);
-    while (next_ref != nullptr) {
-      next_ref = next_ref->SetToBlockAndReturnNext(block);
-    }
-    DCHECK_EQ(block_ptr(), block);
-  }
+  void Bind(BasicBlock* block);
 
   BasicBlock* block_ptr() const {
     DCHECK_EQ(state_, kBlockPointer);
@@ -883,6 +875,9 @@ class BasicBlockRef {
     return next_ref_ != nullptr;
   }
 
+  void set_deferred(bool is_deferred) { is_deferred_ = is_deferred; }
+  bool is_deferred() const { return is_deferred_; }
+
  private:
   union {
     BasicBlock* block_ptr_;
@@ -891,6 +886,8 @@ class BasicBlockRef {
 #ifdef DEBUG
   enum { kBlockPointer, kRefList } state_;
 #endif  // DEBUG
+
+  bool is_deferred_ = false;
 };
 
 class OpProperties {
@@ -5414,6 +5411,43 @@ inline std::ostream& operator<<(std::ostream& os, const AssertCondition cond) {
 #undef CASE
   }
   return os;
+}
+
+constexpr AssertCondition AssertConditionFor(Operation operation) {
+  switch (operation) {
+    case Operation::kEqual:
+    case Operation::kStrictEqual:
+      return AssertCondition::kEqual;
+    case Operation::kLessThan:
+      return AssertCondition::kLessThan;
+    case Operation::kLessThanOrEqual:
+      return AssertCondition::kLessThanEqual;
+    case Operation::kGreaterThan:
+      return AssertCondition::kGreaterThan;
+    case Operation::kGreaterThanOrEqual:
+      return AssertCondition::kGreaterThanEqual;
+    default:
+      UNREACHABLE();
+  }
+}
+
+constexpr AssertCondition NegateAssertCondition(AssertCondition cond) {
+  switch (cond) {
+    case AssertCondition::kEqual:
+      return AssertCondition::kNotEqual;
+    case AssertCondition::kNotEqual:
+      return AssertCondition::kEqual;
+    case AssertCondition::kLessThan:
+      return AssertCondition::kGreaterThanEqual;
+    case AssertCondition::kLessThanEqual:
+      return AssertCondition::kGreaterThan;
+    case AssertCondition::kGreaterThan:
+      return AssertCondition::kLessThanEqual;
+    case AssertCondition::kGreaterThanEqual:
+      return AssertCondition::kLessThan;
+    default:
+      UNREACHABLE();
+  }
 }
 
 class AssertInt32 : public FixedInputNodeT<2, AssertInt32> {

@@ -350,6 +350,17 @@ size_t NestedInputLocationSizeNeeded(ValueNode* node) {
 
 }  // namespace
 
+void BasicBlockRef::Bind(BasicBlock* block) {
+  DCHECK_EQ(state_, kRefList);
+
+  BasicBlockRef* next_ref = SetToBlockAndReturnNext(block);
+  while (next_ref != nullptr) {
+    next_ref = next_ref->SetToBlockAndReturnNext(block);
+  }
+  DCHECK_EQ(block_ptr(), block);
+  block->set_deferred(is_deferred_);
+}
+
 size_t VirtualObject::InputLocationSizeNeeded() const {
   if (type() != kDefault) return 0;
   size_t size = 0;
@@ -6501,7 +6512,10 @@ void Switch::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   __ SignExtend32To64Bits(val, val);
   __ Switch(scratch, val, value_base(), labels.get(), size());
   if (has_fallthrough()) {
-    DCHECK_EQ(fallthrough(), state.next_block());
+    if (fallthrough() != state.next_block()) {
+      DCHECK(fallthrough()->is_deferred());
+      __ Jump(fallthrough()->label());
+    }
   } else {
     __ Trap();
   }
