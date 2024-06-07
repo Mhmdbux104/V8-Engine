@@ -16,6 +16,23 @@
       "message": "All changes in this CL should be trivial.\n\n- Replacements `s/Handle/DirectHandle/` (mostly by the tool, some manually)\n- Replacements `s/handle/direct_handle/`\n- Replacements `s/OpenHandle/OpenDirectHandle/`\n- Two explicit `IndirectHandle`, marked with comments\n- Simplified handle initializations, e.g. `auto h \u003d DirectHandle\u003cT\u003e::cast(...);` or `DirectHandle\u003cT\u003e h(obj, isolate);`",
       "revId": "41bb97b1b3d9172732e5f02ede898d01955adf99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea0f14f_9558802f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-07T09:32:27Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "41bb97b1b3d9172732e5f02ede898d01955adf99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
