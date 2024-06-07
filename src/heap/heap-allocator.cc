@@ -117,20 +117,31 @@ AllocationResult HeapAllocator::AllocateRawWithLightRetrySlowPath(
 
   // Two GCs before returning failure.
   for (int i = 0; i < 2; i++) {
-    if (IsSharedAllocationType(allocation)) {
-      heap_->CollectGarbageShared(heap_->main_thread_local_heap(),
-                                  GarbageCollectionReason::kAllocationFailure);
-    } else {
-      AllocationSpace space_to_gc = AllocationTypeToGCSpace(allocation);
-      heap_->CollectGarbage(space_to_gc,
-                            GarbageCollectionReason::kAllocationFailure);
-    }
-    result = AllocateRaw(size, allocation, origin, alignment);
+    const bool collection_performed = CollectGarbage(allocation);
+    result = RetryAllocateRaw(collection_performed, size, allocation, origin,
+                              alignment);
     if (!result.IsFailure()) {
       return result;
     }
   }
   return result;
+}
+
+bool HeapAllocator::CollectGarbage(AllocationType allocation) {
+  if (IsSharedAllocationType(allocation)) {
+    return heap_->CollectGarbageShared(
+        heap_->main_thread_local_heap(),
+        GarbageCollectionReason::kAllocationFailure);
+  } else if (local_heap_->is_main_thread()) {
+    // On the main thread we can directly start the GC.
+    AllocationSpace space_to_gc = AllocationTypeToGCSpace(allocation);
+    heap_->CollectGarbage(space_to_gc,
+                          GarbageCollectionReason::kAllocationFailure);
+    return true;
+  } else {
+    // Request GC from main thread.
+    return heap_->CollectGarbageFromAnyThread(local_heap_);
+  }
 }
 
 AllocationResult HeapAllocator::AllocateRawWithRetryOrFailSlowPath(
@@ -140,22 +151,9 @@ AllocationResult HeapAllocator::AllocateRawWithRetryOrFailSlowPath(
       AllocateRawWithLightRetrySlowPath(size, allocation, origin, alignment);
   if (!result.IsFailure()) return result;
 
-  if (IsSharedAllocationType(allocation)) {
-    heap_->CollectGarbageShared(heap_->main_thread_local_heap(),
-                                GarbageCollectionReason::kLastResort);
-
-    // We need always_allocate() to be true both on the client- and
-    // server-isolate. It is used in both code paths.
-    AlwaysAllocateScope shared_scope(
-        heap_->isolate()->shared_space_isolate()->heap());
-    AlwaysAllocateScope client_scope(heap_);
-    result = AllocateRaw(size, allocation, origin, alignment);
-  } else {
-    heap_->CollectAllAvailableGarbage(GarbageCollectionReason::kLastResort);
-
-    AlwaysAllocateScope scope(heap_);
-    result = AllocateRaw(size, allocation, origin, alignment);
-  }
+  const bool collection_performed = CollectAllAvailableGarbage(allocation);
+  result = RetryAllocateRaw(collection_performed, size, allocation, origin,
+                            alignment);
 
   if (!result.IsFailure()) {
     return result;
@@ -163,6 +161,42 @@ AllocationResult HeapAllocator::AllocateRawWithRetryOrFailSlowPath(
 
   V8::FatalProcessOutOfMemory(heap_->isolate(), "CALL_AND_RETRY_LAST",
                               V8::kHeapOOM);
+}
+
+bool HeapAllocator::CollectAllAvailableGarbage(AllocationType allocation) {
+  if (IsSharedAllocationType(allocation)) {
+    return heap_->CollectGarbageShared(heap_->main_thread_local_heap(),
+                                       GarbageCollectionReason::kLastResort);
+  } else if (local_heap_->is_main_thread()) {
+    // On the main thread we can directly start the GC.
+    heap_->CollectAllAvailableGarbage(GarbageCollectionReason::kLastResort);
+    return true;
+  } else {
+    // Request GC from main thread.
+    return heap_->CollectGarbageFromAnyThread(local_heap_);
+  }
+}
+
+AllocationResult HeapAllocator::RetryAllocateRaw(
+    bool collection_performed, int size_in_bytes, AllocationType allocation,
+    AllocationOrigin origin, AllocationAlignment alignment) {
+  // Initially flags on the LocalHeap are always disabled. They are only
+  // active while this method is running.
+  DCHECK(!local_heap_->allocation_failed_);
+  DCHECK(!local_heap_->main_thread_parked_);
+  local_heap_->allocation_failed_ = true;
+
+  if (!collection_performed) {
+    // Requesting a GC only fails if the main thread is parked.
+    local_heap_->main_thread_parked_ = true;
+  }
+
+  AllocationResult result =
+      AllocateRaw(size_in_bytes, allocation, origin, alignment);
+
+  local_heap_->allocation_failed_ = false;
+  local_heap_->main_thread_parked_ = false;
+  return result;
 }
 
 void HeapAllocator::MakeLinearAllocationAreasIterable() {
