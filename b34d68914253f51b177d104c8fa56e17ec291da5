@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d13565_e130534f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-07T11:57:25Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "b34d68914253f51b177d104c8fa56e17ec291da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f551a5bb_48ddcfb9",
@@ -48,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbee5d32_adfa5bb1",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-07T11:57:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9ffda7f2_545df5f2",
+      "range": {
+        "startLine": 596,
+        "startChar": 23,
+        "endLine": 597,
+        "endChar": 17
+      },
+      "revId": "b34d68914253f51b177d104c8fa56e17ec291da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93d69e1b_e24c6482",
@@ -85,6 +126,30 @@
       "side": 1,
       "message": "Fallback is still supported but unused by Chrome. I removed the test code now, because d8 is not allowed to use deprecated API, but other than that the fallback code is fully functional.",
       "parentUuid": "93d69e1b_e24c6482",
+      "range": {
+        "startLine": 598,
+        "startChar": 7,
+        "endLine": 598,
+        "endChar": 15
+      },
+      "revId": "b34d68914253f51b177d104c8fa56e17ec291da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2896611b_ac9b6c86",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-07T11:57:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0b9e9057_6a638363",
       "range": {
         "startLine": 598,
         "startChar": 7,
