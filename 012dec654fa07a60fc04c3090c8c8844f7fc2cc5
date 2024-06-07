@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed4718d4_de801374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-07T08:50:13Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "012dec654fa07a60fc04c3090c8c8844f7fc2cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8204697d_db63ec3c",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-06-07T08:45:07Z",
       "side": 1,
       "message": "I don\u0027t think this is the right check for the normal JSObject case -- start_offset will include the JSObject property and elements arrays, so it\u0027ll always be at least 2 behind the in-object properties (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/objects-body-descriptors-inl.h;l\u003d292;drc\u003dadb007db011fe274af8fc2914a211424c86cd669). It\u0027s also not the case that `start_offset + 2 !\u003d inobject_fields_start_offset` \u003d\u003e embedder fields, e.g. JSArray\u0027s length field will be between the start offset and the inobject_fields start offset.\n\nI guess the idea here is that we won\u0027t call this function for kVisitJSObjectFast, but we\u0027ll currently still call it for non-visitor-id based visitation that uses JSObject::BodyDescriptor. We might want to first add the same \"no embedder fields\" optimization to `BodyDescriptorApply`, and rename this BodyDescriptor to smth like \"EmbedderFieldBodyDescriptor\" or similar.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 48
+      },
+      "revId": "012dec654fa07a60fc04c3090c8c8844f7fc2cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a0c656a_e084108f",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-07T08:50:13Z",
+      "side": 1,
+      "message": "The idea was to optimize the API wrapper case which still could have embedder fields (in theory) but won\u0027t in Blink because we only need the CppHeapPointer for wrapping an object.\n\nI will separate this case differently in a follow up.",
+      "parentUuid": "8204697d_db63ec3c",
       "range": {
         "startLine": 76,
         "startChar": 0,
