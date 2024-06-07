@@ -224,6 +224,9 @@ class NodeGroup {
     return indexes_[0] != other.indexes_[0] || indexes_[1] != other.indexes_[1];
   }
 
+  void set_force_pack() { should_force_pack_ = true; }
+  bool need_force_pack() { return should_force_pack_; }
+
   template <typename T>
   struct Iterator {
     T* p;
@@ -237,6 +240,7 @@ class NodeGroup {
 
  private:
   OpIndex indexes_[kSize];
+  bool should_force_pack_ = false;
 };
 
 // A PackNode consists of a fixed number of isomorphic simd128 nodes which can
@@ -379,7 +383,7 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
         root_(nullptr),
         node_to_packnode_(zone) {}
 
-  PackNode* BuildTree(const NodeGroup& roots);
+  PackNode* BuildTree(NodeGroup& roots);
   void DeleteTree();
 
   PackNode* GetPackNode(OpIndex node);
@@ -391,7 +395,7 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
 
  private:
   // This is the recursive part of BuildTree.
-  PackNode* BuildTreeRec(const NodeGroup& node_group, unsigned depth);
+  PackNode* BuildTreeRec(NodeGroup& node_group, unsigned depth);
 
   // Baseline: create a new PackNode, and return.
   PackNode* NewPackNode(const NodeGroup& node_group);
@@ -430,7 +434,7 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
 #endif  // V8_TARGET_ARCH_X64
 
   bool IsSideEffectFree(OpIndex first, OpIndex second);
-  bool CanBePacked(const NodeGroup& node_group);
+  bool CanBePacked(NodeGroup& node_group);
   bool IsEqual(const OpIndex node0, const OpIndex node1);
 
   Graph& graph() const { return graph_; }
@@ -720,6 +724,9 @@ class WasmRevecReducer : public UniformReducerAdapter<WasmRevecReducer, Next> {
   V<Simd128> REDUCE_INPUT_GRAPH(Simd128Unary)(V<Simd128> ig_index,
                                               const Simd128UnaryOp& unary) {
     if (auto pnode = analyzer_.GetPackNode(ig_index)) {
+      if (pnode->is_force_pack()) {
+        return Adapter::ReduceInputGraphSimd128Unary(ig_index, unary);
+      }
       V<Simd256> og_index = pnode->RevectorizedNode();
       // Skip revectorized node.
       if (!og_index.valid()) {
@@ -740,6 +747,9 @@ class WasmRevecReducer : public UniformReducerAdapter<WasmRevecReducer, Next> {
   V<Simd128> REDUCE_INPUT_GRAPH(Simd128Binop)(V<Simd128> ig_index,
                                               const Simd128BinopOp& op) {
     if (auto pnode = analyzer_.GetPackNode(ig_index)) {
+      if (pnode->is_force_pack()) {
+        return Adapter::ReduceInputGraphSimd128Binop(ig_index, op);
+      }
       V<Simd256> og_index = pnode->RevectorizedNode();
       // Skip revectorized node.
       if (!og_index.valid()) {

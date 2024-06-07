@@ -494,7 +494,7 @@ std::pair<bool, bool> IsPackableSignExtensionOp(Operation& op0,
 #undef BINOP_CASE
 }
 
-bool SLPTree::CanBePacked(const NodeGroup& node_group) {
+bool SLPTree::CanBePacked(NodeGroup& node_group) {
   OpIndex node0 = node_group[0];
   OpIndex node1 = node_group[1];
   Operation& op0 = graph_.Get(node0);
@@ -520,10 +520,9 @@ bool SLPTree::CanBePacked(const NodeGroup& node_group) {
   auto [is_sign_ext, is_packable_sign_ext] =
       IsPackableSignExtensionOp(op0, op1);
   if (is_sign_ext) {
-    if (!is_packable_sign_ext) {
-      TRACE("Illegal sign extension op pair");
-    }
-    return is_packable_sign_ext;
+    auto is_force_packable_sign_ext = IsSameOpAndKind(op0, op1);
+    if (is_force_packable_sign_ext) node_group.set_force_pack();
+    return is_packable_sign_ext || is_force_packable_sign_ext;
   }
 
   if (!IsSameOpAndKind(op0, op1)) {
@@ -550,7 +549,7 @@ bool SLPTree::IsEqual(const OpIndex node0, const OpIndex node1) {
   return false;
 }
 
-PackNode* SLPTree::BuildTree(const NodeGroup& roots) {
+PackNode* SLPTree::BuildTree(NodeGroup& roots) {
   root_ = BuildTreeRec(roots, 0);
   return root_;
 }
@@ -581,7 +580,7 @@ bool IsLoadSplat(const Simd128LoadTransformOp& op) {
   }
 }
 
-PackNode* SLPTree::BuildTreeRec(const NodeGroup& node_group,
+PackNode* SLPTree::BuildTreeRec(NodeGroup& node_group,
                                 unsigned recursion_depth) {
   DCHECK_EQ(node_group.size(), 2);
 
@@ -714,10 +713,18 @@ PackNode* SLPTree::BuildTreeRec(const NodeGroup& node_group,
     }
     case Opcode::kSimd128Unary: {
 #define UNARY_CASE(op_128, not_used) case Simd128UnaryOp::Kind::k##op_128:
-#define UNARY_SING_EXTENSION_CASE(op_low, not_used1, not_used2) \
-  case Simd128UnaryOp::Kind::k##op_low:
+#define UNARY_SING_EXTENSION_CASE(op_low, not_used1, op_high) \
+  case Simd128UnaryOp::Kind::k##op_low:                       \
+  case Simd128UnaryOp::Kind::k##op_high:
       switch (op0.Cast<Simd128UnaryOp>().kind) {
         SIMD256_UNARY_SIGN_EXTENSION_OP(UNARY_SING_EXTENSION_CASE) {
+          if (node_group.need_force_pack()) {
+            auto force_pack_type = node0 == node1
+                                       ? PackNode::ForcePackType::kSplat
+                                       : PackNode::ForcePackType::kGeneral;
+            TRACE("Added a vector of force packed sign extension unop\n");
+            return NewForcePackNode(node_group, force_pack_type, graph_);
+          }
           TRACE("Added a vector of sign extension unop and stop build tree\n");
           return NewPackNode(node_group);
         }
@@ -741,6 +748,13 @@ PackNode* SLPTree::BuildTreeRec(const NodeGroup& node_group,
   case Simd128BinopOp::Kind::k##op_low:
       switch (op0.Cast<Simd128BinopOp>().kind) {
         SIMD256_BINOP_SIGN_EXTENSION_OP(BINOP_SING_EXTENSION_CASE) {
+          if (node_group.need_force_pack()) {
+            auto force_pack_type = node0 == node1
+                                       ? PackNode::ForcePackType::kSplat
+                                       : PackNode::ForcePackType::kGeneral;
+            TRACE("Added a vector of force packed sign extension binop\n");
+            return NewForcePackNode(node_group, force_pack_type, graph_);
+          }
           TRACE("Added a vector of sign extension binop and stop build tree\n");
           return NewPackNode(node_group);
         }
