@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8c31f9_3a2fce19",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4888,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-07T12:29:32Z",
+      "side": 0,
+      "message": "These were added for Maglev; now that Maglev doesn\u0027t use them anymore I just rollback to before https://crrev.com/c/5342758",
+      "range": {
+        "startLine": 4861,
+        "startChar": 0,
+        "endLine": 4888,
+        "endChar": 3
+      },
+      "revId": "3c732a4723f96e0cecddd90260b40de381926140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
