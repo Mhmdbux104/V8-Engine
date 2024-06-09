@@ -1150,22 +1150,16 @@ bool BuiltinExitFrame::IsConstructor() const {
 
 // Ensure layout of v8::FunctionCallbackInfo is in sync with
 // ApiCallbackExitFrameConstants.
-static_assert(
-    ApiCallbackExitFrameConstants::kFunctionCallbackInfoNewTargetIndex ==
-    FunctionCallbackArguments::kNewTargetIndex);
-static_assert(ApiCallbackExitFrameConstants::kFunctionCallbackInfoArgsLength ==
-              FunctionCallbackArguments::kArgsLength);
-
-Tagged<HeapObject> ApiCallbackExitFrame::target() const {
-  Tagged<Object> function = *target_slot();
-  DCHECK(IsJSFunction(function) || IsFunctionTemplateInfo(function));
-  return HeapObject::cast(function);
-}
-
-void ApiCallbackExitFrame::set_target(Tagged<HeapObject> function) const {
-  DCHECK(IsJSFunction(function) || IsFunctionTemplateInfo(function));
-  target_slot().store(function);
-}
+namespace ensure_layout {
+using FC = ApiCallbackExitFrameConstants;
+using FCA = FunctionCallbackArguments;
+static_assert(FC::kFunctionCallbackInfoContextIndex == FCA::kContextIndex);
+static_assert(FC::kFunctionCallbackInfoReturnValueIndex ==
+              FCA::kReturnValueIndex);
+static_assert(FC::kFunctionCallbackInfoTargetIndex == FCA::kTargetIndex);
+static_assert(FC::kFunctionCallbackInfoNewTargetIndex == FCA::kNewTargetIndex);
+static_assert(FC::kFunctionCallbackInfoArgsLength == FCA::kArgsLength);
+}  // namespace ensure_layout
 
 Handle<JSFunction> ApiCallbackExitFrame::GetFunction() const {
   Tagged<HeapObject> maybe_function = target();
@@ -1177,9 +1171,9 @@ Handle<JSFunction> ApiCallbackExitFrame::GetFunction() const {
       FunctionTemplateInfo::cast(maybe_function), isolate());
 
   // Instantiate function for the correct context.
-  DCHECK(IsContext(*context_slot()));
+  DCHECK(IsContext(context()));
   Handle<NativeContext> native_context(
-      Context::cast(*context_slot())->native_context(), isolate());
+      Context::cast(context())->native_context(), isolate());
 
   Handle<JSFunction> function =
       ApiNatives::InstantiateFunction(isolate(), native_context,
@@ -1188,25 +1182,6 @@ Handle<JSFunction> ApiCallbackExitFrame::GetFunction() const {
 
   set_target(*function);
   return function;
-}
-
-Tagged<Object> ApiCallbackExitFrame::receiver() const {
-  return *receiver_slot();
-}
-
-Tagged<Object> ApiCallbackExitFrame::GetParameter(int i) const {
-  DCHECK(i >= 0 && i < ComputeParametersCount());
-  int offset = ApiCallbackExitFrameConstants::kFirstArgumentOffset +
-               i * kSystemPointerSize;
-  return Tagged<Object>(Memory<Address>(fp() + offset));
-}
-
-int ApiCallbackExitFrame::ComputeParametersCount() const {
-  Tagged<Object> argc_value = *argc_slot();
-  DCHECK(IsSmi(argc_value));
-  int argc = Smi::ToInt(argc_value);
-  DCHECK_GE(argc, 0);
-  return argc;
 }
 
 Handle<FixedArray> ApiCallbackExitFrame::GetParameters() const {
@@ -1219,10 +1194,6 @@ Handle<FixedArray> ApiCallbackExitFrame::GetParameters() const {
     parameters->set(i, GetParameter(i));
   }
   return parameters;
-}
-
-bool ApiCallbackExitFrame::IsConstructor() const {
-  return !IsUndefined(*new_target_slot(), isolate());
 }
 
 void ApiCallbackExitFrame::Summarize(std::vector<FrameSummary>* frames) const {
