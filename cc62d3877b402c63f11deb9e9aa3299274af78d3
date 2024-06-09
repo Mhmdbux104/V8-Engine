@@ -334,6 +334,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af105657_2ac5f6cd",
+        "filename": "src/d8/d8-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-06-09T15:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a133ef1_d947cb47",
+      "revId": "cc62d3877b402c63f11deb9e9aa3299274af78d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffd941ed_e0acabec",
@@ -665,6 +683,30 @@
       "side": 1,
       "message": "Adding @leszeks@chromium.org as an OWNER to help judge this. I am not familiar with the code.",
       "parentUuid": "49bb9e41_2fba1b7f",
+      "range": {
+        "startLine": 99,
+        "startChar": 37,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "cc62d3877b402c63f11deb9e9aa3299274af78d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d7e8c2_91a17e00",
+        "filename": "src/snapshot/embedded/embedded-file-writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-06-09T15:50:14Z",
+      "side": 1,
+      "message": "I\u0027ve now reverted this change, so it doesn\u0027t block this CL. After it\u0027s approved and merged, I\u0027ll file an issue to propose replacing the \"wb\" with \"w\".",
+      "parentUuid": "2c36a1b5_a6cb705b",
       "range": {
         "startLine": 99,
         "startChar": 37,
