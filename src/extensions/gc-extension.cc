@@ -14,9 +14,13 @@
 #include "include/v8-primitive.h"
 #include "include/v8-profiler.h"
 #include "include/v8-template.h"
+#include "src/api/api-inl.h"
 #include "src/api/api.h"
 #include "src/execution/isolate.h"
 #include "src/heap/heap.h"
+#include "src/objects/heap-object.h"
+#include "src/objects/js-objects.h"
+#include "src/objects/string.h"
 #include "src/profiler/heap-profiler.h"
 #include "src/tasks/cancelable-task.h"
 
@@ -56,12 +60,17 @@ MaybeLocal<v8::String> ReadProperty(v8::Isolate* isolate,
                                     v8::Local<v8::Object> object,
                                     const char* key) {
   auto k = v8::String::NewFromUtf8(isolate, key).ToLocalChecked();
-  auto maybe_property = object->Get(ctx, k);
-  v8::Local<v8::Value> property;
-  if (!maybe_property.ToLocal(&property) || !property->IsString()) {
-    return {};
+  i::Handle<i::JSReceiver> js_receiver = Utils::OpenHandle(*object);
+  // Switch to internal APIs to be able to avoid any side effects when trying to
+  // read the property.
+  Handle<Object> property =
+      JSReceiver::GetDataProperty(reinterpret_cast<i::Isolate*>(isolate),
+                                  js_receiver, Utils::OpenHandle(*k));
+  if (IsString(*property)) {
+    {};
   }
-  return MaybeLocal<v8::String>(property.As<v8::String>());
+  return MaybeLocal<v8::String>(
+      Utils::ToLocal(Handle<i::String>::cast(property)));
 }
 
 void ParseType(v8::Isolate* isolate, MaybeLocal<v8::String> maybe_type,
