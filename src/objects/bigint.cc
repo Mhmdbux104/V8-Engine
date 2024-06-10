@@ -29,6 +29,7 @@
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/heap.h"
 #include "src/numbers/conversions.h"
+#include "src/objects/casting.h"
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/instance-type-inl.h"
 #include "src/objects/objects-inl.h"
@@ -77,7 +78,7 @@ V8_OBJECT class MutableBigInt : public FreshlyAllocatedBigInt {
 
   static Handle<MutableBigInt> Cast(Handle<FreshlyAllocatedBigInt> bigint) {
     SLOW_DCHECK(IsBigInt(*bigint));
-    return Handle<MutableBigInt>::cast(bigint);
+    return Cast<MutableBigInt>(bigint);
   }
   static Tagged<MutableBigInt> cast(Tagged<Object> o) {
     SLOW_DCHECK(IsBigInt(o));
@@ -150,6 +151,9 @@ V8_OBJECT class MutableBigInt : public FreshlyAllocatedBigInt {
 } V8_OBJECT_END;
 
 NEVER_READ_ONLY_SPACE_IMPL(MutableBigInt)
+
+template <>
+struct CastTraits<MutableBigInt> : public CastTraits<BigInt> {};
 
 bigint::Digits BigIntBase::digits() const {
   return bigint::Digits(reinterpret_cast<const digit_t*>(raw_digits()),
@@ -298,7 +302,7 @@ MaybeHandle<BigInt> MutableBigInt::MakeImmutable(
 template <typename IsolateT>
 Handle<BigInt> MutableBigInt::MakeImmutable(Handle<MutableBigInt> result) {
   MutableBigInt::Canonicalize(*result);
-  return Handle<BigInt>::cast(result);
+  return Cast<BigInt>(result);
 }
 
 void MutableBigInt::Canonicalize(Tagged<MutableBigInt> result) {
@@ -671,7 +675,7 @@ bool BigInt::EqualToNumber(DirectHandle<BigInt> x, Handle<Object> y) {
             static_cast<digit_t>(std::abs(static_cast<int64_t>(value))));
   }
   DCHECK(IsHeapNumber(*y));
-  double value = Handle<HeapNumber>::cast(y)->value();
+  double value = Cast<HeapNumber>(y)->value();
   return CompareToDouble(x, value) == ComparisonResult::kEqual;
 }
 
@@ -700,7 +704,7 @@ ComparisonResult BigInt::CompareToNumber(DirectHandle<BigInt> x,
     return ComparisonResult::kEqual;
   }
   DCHECK(IsHeapNumber(*y));
-  double value = DirectHandle<HeapNumber>::cast(y)->value();
+  double value = Cast<HeapNumber>(y)->value();
   return CompareToDouble(x, value);
 }
 
@@ -965,7 +969,7 @@ MaybeHandle<BigInt> BigInt::FromObject(Isolate* isolate, Handle<Object> obj) {
   if (IsJSReceiver(*obj)) {
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, obj,
-        JSReceiver::ToPrimitive(isolate, Handle<JSReceiver>::cast(obj),
+        JSReceiver::ToPrimitive(isolate, Cast<JSReceiver>(obj),
                                 ToPrimitiveHint::kNumber));
   }
 
@@ -974,15 +978,15 @@ MaybeHandle<BigInt> BigInt::FromObject(Isolate* isolate, Handle<Object> obj) {
                                      Object::BooleanValue(*obj, isolate));
   }
   if (IsBigInt(*obj)) {
-    return Handle<BigInt>::cast(obj);
+    return Cast<BigInt>(obj);
   }
   if (IsString(*obj)) {
     Handle<BigInt> n;
-    if (!StringToBigInt(isolate, Handle<String>::cast(obj)).ToHandle(&n)) {
+    if (!StringToBigInt(isolate, Cast<String>(obj)).ToHandle(&n)) {
       if (isolate->has_exception()) {
         return MaybeHandle<BigInt>();
       } else {
-        Handle<String> str = Handle<String>::cast(obj);
+        Handle<String> str = Cast<String>(obj);
         constexpr int kMaxRenderedLength = 1000;
         if (str->length() > kMaxRenderedLength) {
           Factory* factory = isolate->factory();

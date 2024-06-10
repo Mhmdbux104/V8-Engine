@@ -588,7 +588,7 @@ TEST(ConsStringWithEmptyFirstFlatten) {
                                  ->NewConsString(initial_fst, initial_snd)
                                  .ToHandleChecked();
   CHECK(IsConsString(*str));
-  auto cons = i::Handle<i::ConsString>::cast(str);
+  auto cons = i::Cast<i::ConsString>(str);
 
   const int initial_length = cons->length();
 
@@ -680,7 +680,7 @@ void TestStringCharacterStream(BuildString build, int test_cases) {
     static_assert(kTaggedCanConvertToRawObjects);
     Tagged<String> flat_string_ptr =
         IsConsString(*flat_string)
-            ? Tagged(Tagged<ConsString>::cast(*flat_string)->first())
+            ? Tagged(Cast<ConsString>(*flat_string)->first())
             : *flat_string;
     VerifyCharacterStream(flat_string_ptr, *cons_string);
   }
@@ -1425,8 +1425,8 @@ TEST(SliceFromExternal) {
   CHECK(IsExternalString(SlicedString::cast(*slice)->parent()));
   CHECK(slice->IsFlat());
   // This avoids the GC from trying to free stack allocated resources.
-  i::Handle<i::ExternalOneByteString>::cast(string)->SetResource(
-      CcTest::i_isolate(), nullptr);
+  i::Cast<i::ExternalOneByteString>(string)->SetResource(CcTest::i_isolate(),
+                                                         nullptr);
 }
 
 static void ExternalizeDuringJsonStringifyCallback(
@@ -1924,8 +1924,7 @@ TEST(InternalizeExternalString) {
   CHECK(IsExternalString(*string));
 
   // Check it is not uncached.
-  DirectHandle<ExternalString> external =
-      DirectHandle<ExternalString>::cast(string);
+  DirectHandle<ExternalString> external = Cast<ExternalString>(string);
   CHECK(!external->is_uncached());
 
   // Internalize succesfully, without a copy.
@@ -1950,8 +1949,7 @@ TEST(InternalizeExternalStringTwoByte) {
   CHECK(IsExternalString(*string));
 
   // Check it is not uncached.
-  DirectHandle<ExternalString> external =
-      DirectHandle<ExternalString>::cast(string);
+  DirectHandle<ExternalString> external = Cast<ExternalString>(string);
   CHECK(!external->is_uncached());
 
   // Internalize succesfully, without a copy.
@@ -1992,7 +1990,7 @@ TEST(InternalizeExternalStringUncachedWithCopy) {
   CHECK(IsExternalString(*string));
 
   // Check it is uncached.
-  Handle<ExternalString> external = Handle<ExternalString>::cast(string);
+  Handle<ExternalString> external = Cast<ExternalString>(string);
   CHECK(external->is_uncached());
 
   // Internalize succesfully, with a copy.
@@ -2035,7 +2033,7 @@ TEST(InternalizeExternalStringUncachedWithCopyTwoByte) {
   CHECK(IsExternalString(*string));
 
   // Check it is uncached.
-  Handle<ExternalString> external = Handle<ExternalString>::cast(string);
+  Handle<ExternalString> external = Cast<ExternalString>(string);
   CHECK(external->is_uncached());
 
   // Internalize succesfully, with a copy.
@@ -2076,7 +2074,7 @@ TEST(CheckCachedDataInternalExternalUncachedString) {
   // Check that the external string is uncached, its resource is cacheable, and
   // that we indeed cached it.
   Handle<ExternalOneByteString> external_string =
-      Handle<ExternalOneByteString>::cast(string);
+      Cast<ExternalOneByteString>(string);
   // If the sandbox is enabled, string objects will always be cacheable because
   // they are smaller.
   CHECK(V8_ENABLE_SANDBOX_BOOL || external_string->is_uncached());
@@ -2121,7 +2119,7 @@ TEST(CheckCachedDataInternalExternalUncachedStringTwoByte) {
   // Check that the external string is uncached, its resource is cacheable, and
   // that we indeed cached it.
   Handle<ExternalTwoByteString> external_string =
-      Handle<ExternalTwoByteString>::cast(string);
+      Cast<ExternalTwoByteString>(string);
   // If the sandbox is enabled, string objects will always be cacheable because
   // they are smaller.
   CHECK(V8_ENABLE_SANDBOX_BOOL || external_string->is_uncached());

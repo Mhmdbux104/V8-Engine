@@ -416,7 +416,7 @@ TEST(GetObjectProperties) {
   CheckStructProp(*flags.struct_fields[2], "bool", "is_strict", 0, 1, 6);
 
   // Get data about a different bitfield struct which is contained within a smi.
-  Handle<i::JSFunction> function = Handle<i::JSFunction>::cast(o);
+  Handle<i::JSFunction> function = Cast<i::JSFunction>(o);
   Handle<i::SharedFunctionInfo> shared(function->shared(), i_isolate);
   Handle<i::DebugInfo> debug_info =
       i_isolate->debug()->GetOrCreateDebugInfo(shared);

@@ -292,8 +292,7 @@ TEST(Unwind_CodeObjectPCInMiddle_Success_CodePagesAPI) {
   CompileRun(foo_source);
   v8::Local<v8::Function> local_foo = v8::Local<v8::Function>::Cast(
       env.local()->Global()->Get(env.local(), v8_str("foo")).ToLocalChecked());
-  Handle<JSFunction> foo =
-      Handle<JSFunction>::cast(v8::Utils::OpenHandle(*local_foo));
+  Handle<JSFunction> foo = Cast<JSFunction>(v8::Utils::OpenHandle(*local_foo));
 
   // Put the current PC inside of the created code object.
   Tagged<Code> code = foo->code(i_isolate);

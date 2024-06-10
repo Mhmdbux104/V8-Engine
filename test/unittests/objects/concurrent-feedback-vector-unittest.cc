@@ -167,12 +167,12 @@ TEST_F(ConcurrentFeedbackVectorTest, CheckLoadICStates) {
   HandleScope handle_scope(i_isolate());
 
   Handle<HeapObject> o1 =
-      Handle<HeapObject>::cast(Utils::OpenHandle(*RunJS("o1 = { bar: {} };")));
-  Handle<HeapObject> o2 = Handle<HeapObject>::cast(
-      Utils::OpenHandle(*RunJS("o2 = { baz: 3, bar: 3 };")));
-  Handle<HeapObject> o3 = Handle<HeapObject>::cast(
+      Cast<HeapObject>(Utils::OpenHandle(*RunJS("o1 = { bar: {} };")));
+  Handle<HeapObject> o2 =
+      Cast<HeapObject>(Utils::OpenHandle(*RunJS("o2 = { baz: 3, bar: 3 };")));
+  Handle<HeapObject> o3 = Cast<HeapObject>(
       Utils::OpenHandle(*RunJS("o3 = { blu: 3, baz: 3, bar: 3 };")));
-  Handle<HeapObject> o4 = Handle<HeapObject>::cast(
+  Handle<HeapObject> o4 = Cast<HeapObject>(
       Utils::OpenHandle(*RunJS("o4 = { ble: 3, blu: 3, baz: 3, bar: 3 };")));
   auto result = RunJS(
       "function foo(o) {"
@@ -181,8 +181,7 @@ TEST_F(ConcurrentFeedbackVectorTest, CheckLoadICStates) {
       "}"
       "foo(o1);"
       "foo;");
-  Handle<JSFunction> function =
-      Handle<JSFunction>::cast(Utils::OpenHandle(*result));
+  Handle<JSFunction> function = Cast<JSFunction>(Utils::OpenHandle(*result));
   Handle<FeedbackVector> vector(function->feedback_vector(), i_isolate());
   FeedbackSlot slot(0);
   FeedbackNexus nexus(vector, slot);
@@ -195,7 +194,7 @@ TEST_F(ConcurrentFeedbackVectorTest, CheckLoadICStates) {
   base::Semaphore vector_ready(0);
   base::Semaphore vector_consumed(0);
   Handle<FeedbackVector> persistent_vector =
-      Handle<FeedbackVector>::cast(ph->NewHandle(vector));
+      Cast<FeedbackVector>(ph->NewHandle(vector));
   std::unique_ptr<FeedbackVectorExplorationThread> thread(
       new FeedbackVectorExplorationThread(i_isolate()->heap(), &sema_started,
                                           &vector_ready, &vector_consumed,
