@@ -1921,6 +1921,7 @@ class Heap final {
   static const int kMaxLoadTimeMs = 7000;
 
   V8_EXPORT_PRIVATE bool ShouldOptimizeForLoadTime();
+  void NotifyLoadingStarted();
 
   size_t old_generation_allocation_limit() const {
     return old_generation_allocation_limit_.load(std::memory_order_relaxed);
@@ -1982,6 +1983,10 @@ class Heap final {
   size_t GlobalMemoryAvailable();
 
   void RecomputeLimits(GarbageCollector collector, base::TimeTicks time);
+  void RecomputeLimitsAfterLoadingIfNeeded();
+  static void ComputeNewAllocationLimits(
+      Heap* heap, size_t* new_old_generation_allocation_limit,
+      size_t* new_global_allocation_limit);
 
   // ===========================================================================
   // GC Tasks. =================================================================
@@ -2401,6 +2406,8 @@ class Heap final {
   ResizeNewSpaceMode resize_new_space_mode_ = ResizeNewSpaceMode::kNone;
 
   std::unique_ptr<MemoryBalancer> mb_;
+
+  bool update_allocation_limits_after_loading_ = false;
 
   // Classes in "heap" can be friends.
   friend class ActivateMemoryReducerTask;
