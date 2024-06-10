@@ -39,6 +39,30 @@
       },
       "revId": "bf75cce3640b7dd7fc3dbac5cc370c79d58a1687",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13bce12c_f42206cb",
+        "filename": "src/objects/casting.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-10T12:53:32Z",
+      "side": 1,
+      "message": "A comparable situation is that `Cast\u003cT\u003e(Handle)` succeeds unconditionally if the `Handle` is null.",
+      "parentUuid": "ecd52885_8450dc38",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 41
+      },
+      "revId": "bf75cce3640b7dd7fc3dbac5cc370c79d58a1687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
