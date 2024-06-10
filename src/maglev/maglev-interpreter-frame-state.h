@@ -283,7 +283,7 @@ struct KnownNodeAspects {
   // invalidated in the loop body, and similarly stable maps will have
   // dependencies installed. Unstable maps however might be invalidated by
   // calls, and we don't know about these until it's too late.
-  KnownNodeAspects* CloneForLoopHeader(Zone* zone) const {
+  KnownNodeAspects* CloneForLoopHeader(Zone* zone, bool optimistic) const {
     KnownNodeAspects* clone = zone->New<KnownNodeAspects>(zone);
     if (!any_map_for_any_node_is_unstable) {
       clone->node_infos = node_infos;
@@ -292,6 +292,10 @@ struct KnownNodeAspects {
         DCHECK(!it.second.any_map_is_unstable());
       }
 #endif
+    } else if (optimistic) {
+      clone->node_infos = node_infos;
+      clone->any_map_for_any_node_is_unstable =
+          any_map_for_any_node_is_unstable;
     } else {
       for (const auto& it : node_infos) {
         clone->node_infos.emplace(it.first,
@@ -303,8 +307,9 @@ struct KnownNodeAspects {
 
     // To account for the back-jump we must not allow effects to be reshuffled
     // across loop headers.
-    // TODO(olivf): Only do this if the loop contains write effects.
-    clone->effect_epoch_++;
+    if (!optimistic) {
+      clone->effect_epoch_++;
+    }
     return clone;
   }
 
@@ -769,6 +774,9 @@ class MergePointInterpreterFrameState {
   void Merge(MaglevGraphBuilder* graph_builder,
              MaglevCompilationUnit& compilation_unit,
              InterpreterFrameState& unmerged, BasicBlock* predecessor);
+  void MergeInitialOptimisticLoopState(MaglevGraphBuilder* graph_builder,
+                                       InterpreterFrameState& unmerged,
+                                       BasicBlock* predecessor);
 
   // Merges an unmerged framestate with a possibly merged framestate into |this|
   // framestate.
@@ -779,6 +787,11 @@ class MergePointInterpreterFrameState {
                  MaglevCompilationUnit& compilation_unit,
                  InterpreterFrameState& loop_end_state,
                  BasicBlock* loop_end_block);
+  // Merges a frame-state that might not be mergable, in which case we need to
+  // re-compile the loop again.
+  bool TryMergeLoop(MaglevGraphBuilder* graph_builder,
+                    InterpreterFrameState& loop_end_state,
+                    const std::function<BasicBlock*()>& FinishBlock);
 
   // Merges an unmerged framestate into a possibly merged framestate at the
   // start of the target catchblock.
@@ -943,7 +956,8 @@ class MergePointInterpreterFrameState {
                         interpreter::Register owner,
                         const KnownNodeAspects& unmerged_aspects,
                         ValueNode* merged, ValueNode* unmerged,
-                        Alternatives::List* per_predecessor_alternatives);
+                        Alternatives::List* per_predecessor_alternatives,
+                        bool optimist_loop_phis = false);
 
   void ReducePhiPredecessorCount(interpreter::Register owner, ValueNode* merged,
                                  unsigned num = 1);

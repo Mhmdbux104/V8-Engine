@@ -252,7 +252,7 @@ class MaglevGraphBuilder {
                                         ValueNode* new_target = nullptr);
   void BuildMergeStates();
   BasicBlock* EndPrologue();
-  void PeelLoop();
+  bool PeelLoop();
 
   void OsrAnalyzePrequel();
 
@@ -268,7 +268,7 @@ class MaglevGraphBuilder {
       local_isolate_->heap()->Safepoint();
       if (V8_UNLIKELY(
               loop_headers_to_peel_.Contains(iterator_.current_offset()))) {
-        PeelLoop();
+        if (!PeelLoop()) continue;
       }
       VisitSingleBytecode();
     }
@@ -608,6 +608,34 @@ class MaglevGraphBuilder {
     return ReduceResult::DoneWithAbort();
   }
 
+  void KillPeeledLoopTargets() {
+    DCHECK_EQ(iterator_.current_bytecode(), interpreter::Bytecode::kJumpLoop);
+    int target = iterator_.GetJumpTargetOffset();
+    // Since we ended up not peeling we must kill all the doubly accounted
+    // jumps out of the loop.
+    interpreter::BytecodeArrayIterator iterator(bytecode().object());
+    for (iterator.SetOffset(target);
+         iterator.current_offset() < iterator_.current_offset();
+         iterator.Advance()) {
+      interpreter::Bytecode bc = iterator.current_bytecode();
+      DCHECK_NE(bc, interpreter::Bytecode::kJumpLoop);
+      int kill = -1;
+      if (interpreter::Bytecodes::IsJump(bc) &&
+          iterator.GetJumpTargetOffset() > iterator_.current_offset()) {
+        kill = iterator.GetJumpTargetOffset();
+      } else if (is_inline() && interpreter::Bytecodes::Returns(bc)) {
+        kill = inline_exit_offset();
+      }
+      if (kill != -1) {
+        if (!merge_states_[kill]) {
+          predecessors_[kill]--;
+        } else {
+          merge_states_[kill]->MergeDead(*compilation_unit_);
+        }
+      }
+    }
+  }
+
   void MarkBytecodeDead() {
     DCHECK_NULL(current_block_);
     if (v8_flags.trace_maglev_graph_building) {
@@ -631,9 +659,7 @@ class MaglevGraphBuilder {
     } else if (bytecode == interpreter::Bytecode::kJumpLoop) {
       // JumpLoop merges into its loop header, which has to be treated
       // specially by the merge.
-      if (!in_peeled_iteration_) {
-        MergeDeadLoopIntoFrameState(iterator_.GetJumpTargetOffset());
-      }
+      MergeDeadLoopIntoFrameState(iterator_.GetJumpTargetOffset());
     } else if (interpreter::Bytecodes::IsSwitch(bytecode)) {
       // Switches merge into their targets, and into the fallthrough.
       for (auto offset : iterator_.GetJumpTableTargetOffsets()) {
@@ -689,7 +715,12 @@ class MaglevGraphBuilder {
         } else {
           predecessor = FinishBlock<Jump>({}, &jump_targets_[offset]);
         }
-        merge_state->Merge(this, current_interpreter_frame_, predecessor);
+        if (in_peeled_iteration_ && loop_headers_to_peel_.Contains(offset)) {
+          merge_state->MergeInitialOptimisticLoopState(
+              this, current_interpreter_frame_, predecessor);
+        } else {
+          merge_state->Merge(this, current_interpreter_frame_, predecessor);
+        }
       }
       if (v8_flags.trace_maglev_graph_building) {
         auto detail = merge_state->is_exception_handler() ? "exception handler"
@@ -2458,9 +2489,7 @@ class MaglevGraphBuilder {
         // complicated.
         if (loop_info.innermost() && !loop_info.resumable() &&
             (loop_info.loop_end() - loop_info.loop_start()) <
-                v8_flags.maglev_loop_peeling_max_size &&
-            (!v8_flags.maglev_loop_peeling_only_trivial ||
-             loop_info.trivial())) {
+                v8_flags.maglev_loop_peeling_max_size) {
           DCHECK(!is_loop_peeling_iteration);
           is_loop_peeling_iteration = true;
           loop_headers_to_peel_.Add(iterator.current_offset());
@@ -2535,9 +2564,13 @@ class MaglevGraphBuilder {
   compiler::BytecodeArrayRef bytecode() const {
     return compilation_unit_->bytecode();
   }
+
+ public:
   const compiler::BytecodeAnalysis& bytecode_analysis() const {
     return bytecode_analysis_;
   }
+
+ private:
   int parameter_count() const { return compilation_unit_->parameter_count(); }
   int parameter_count_without_receiver() const { return parameter_count() - 1; }
   int register_count() const { return compilation_unit_->register_count(); }
