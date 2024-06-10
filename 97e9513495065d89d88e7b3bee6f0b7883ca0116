@@ -41,6 +41,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9acbe7_8704495c",
+        "filename": "src/objects/casting.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-10T12:26:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d5f79d0c_339d3a74",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 2
+      },
+      "revId": "97e9513495065d89d88e7b3bee6f0b7883ca0116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9103e435_f5869636",
+        "filename": "src/objects/casting.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-10T12:26:37Z",
+      "side": 1,
+      "message": "I guess this can sometimes lead to surprising effects? I think overall it\u0027s still the simplest to go from weak-\u003estrong and then only require one overload to check.",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 85,
+        "endChar": 58
+      },
+      "revId": "97e9513495065d89d88e7b3bee6f0b7883ca0116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fe78832_dc934569",
@@ -64,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46d9f81_d178778b",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-10T12:26:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2fe78832_dc934569",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 8
+      },
+      "revId": "97e9513495065d89d88e7b3bee6f0b7883ca0116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77695b9b_637d40d2",
@@ -77,6 +148,30 @@
       "writtenOn": "2024-06-07T15:00:44Z",
       "side": 1,
       "message": "these lines are vaguely interesting",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 8
+      },
+      "revId": "97e9513495065d89d88e7b3bee6f0b7883ca0116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e790ac_a5da8cf3",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-10T12:26:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "77695b9b_637d40d2",
       "range": {
         "startLine": 377,
         "startChar": 0,
