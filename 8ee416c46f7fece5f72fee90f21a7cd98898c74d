@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04cdd16d_81f5e01f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-10T14:28:54Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "8ee416c46f7fece5f72fee90f21a7cd98898c74d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a03c0d_93f85ea0",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-10T14:28:54Z",
+      "side": 1,
+      "message": "Let\u0027s repeat the TODO from `ToFloat32()` here. `ToFloat64` always returns a boxed value, so `ToFloat32` should do the same. It\u0027s easy to miss that there is also this \"safe\" version.",
+      "revId": "8ee416c46f7fece5f72fee90f21a7cd98898c74d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ba19b44_826e4fe6",
@@ -31,6 +65,30 @@
       "writtenOn": "2024-06-07T16:21:34Z",
       "side": 1,
       "message": "I do not know why the compiler uses `base::Double` for constants during instruction selection ([link](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/instruction.h;l\u003d1249)) and the deoptimizer uses `Float64` for `TranslatedValue`s ([link](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/deoptimizer/translated-state.h;l\u003d177)).\nStill, at some point we need to go from one to the other. (For JavaScript this is done by just going to an intermediate `double` representation ([link](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/code-generator.cc;l\u003d1517)) which defeats the purpose of these classes but for JavaScript it doesn\u0027t matter anyways.\n\nChanging either one of them would be a mess (the instruction selection would then also require changing the code generators including their architecture-specific code and changing it in the deoptimizer would lead to having a `base::Double` for F64 and a `Float32` for F32 which are two very distinct classes with very different properties.)",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 38
+      },
+      "revId": "8ee416c46f7fece5f72fee90f21a7cd98898c74d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c9279c_c052581a",
+        "filename": "src/utils/boxed-float.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-10T14:28:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1ba19b44_826e4fe6",
       "range": {
         "startLine": 78,
         "startChar": 11,
