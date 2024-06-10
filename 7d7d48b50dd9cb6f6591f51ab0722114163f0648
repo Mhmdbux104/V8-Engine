@@ -88,6 +88,24 @@
       "parentUuid": "82cd0465_2beb1ac0",
       "revId": "7d7d48b50dd9cb6f6591f51ab0722114163f0648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087b4a14_91dfa2e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-10T16:41:12Z",
+      "side": 1,
+      "message": "Thanks for your suggestions !\nI added the second one, the dynamic memory check. At each `FORK` instruction, the intepreter computes an approximation of the memory usage using the total thread count and the size of the memory allocated per thread (computed at the start of the execution). If the memory overflows a prefedefined threshold (I set 1GiB, but this is subject to change), the `RunActiveThread()` function returns a runtime error.\n\nThis check is currently done on each FORK, which is precise but costly, but it could be done once at the start of the execution, since the total number of threads is always bounded by `2 * bytecode.length()`. This would be an overestimation, but would not create any cost overhead, and avoid failing in the middle of the execution.\n\nI am unsure how those runtime errors should be handled. To my understanding, they trigger a Javascript exception, but in the case where the engine defaulted to experimental, then it should instead fall back to irregexp ? To implement this, I thought about having the check in the `CanBeHandledVisitor`, but it is hard to estimate the size of the bytecode at this point of the compilation.\n\nI also implemented an optimization which does not record anything for quantifiers that do not contain capture groups.\n\nWith those changes, the tests that were failing now pass. However, there are still some cases that run on the main branch, but not on this version. For example the snippet\n```js\nvar re \u003d (\"(?:\".repeat(10000) + \"(a)\" + \")?\".repeat(10000)).repeat(100)\nvar string \u003d \"a\".repeat(100);\nstring.match(RegExp(re, \"\"));\n```\nruns fine on the experimental engine on the main branch, but neither on this version nor the irregexp. Do you think those edge cases warrant a flag ?",
+      "parentUuid": "4c5d5307_c89308e0",
+      "revId": "7d7d48b50dd9cb6f6591f51ab0722114163f0648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
