@@ -159,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21b60272_417733c3",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-06-10T20:33:53Z",
+      "side": 1,
+      "message": "I\u0027m trying out a simpler version in which import calls and import.meta expressions are permitted with `is_module() || IsParsingWhileDebugging()` -- However, the existing implementation of the the GetImportMetaObject intrinsic doesn\u0027t really handle the case where it\u0027s reached from non-module code (which would apply to the Debugger)\n\nSo to work properly, I think the simplest possible change is:\n\n- when desugaring ImportMetaExpression in parser.cc, if we are parsing while debugging (and thus !flags().is_module()), we always invoke the runtime version of GetImportMetaObject()\n\n- Context needs a way of getting an optional SourceTextModule, which could replace or be in addition to the existing Context::module() method\n\n- Runtime_GetImportMetaObject() would use the optional version instead of the fixed version\n\nso there\u0027d be no CSA changes, but would be some minor changes to the runtime and a new Context method (or an alteration to the existing one which replaces the return type with an optional/Maybe)\n\nsomething similar is probably needed for dynamic import, haven\u0027t gotten that far yet.",
+      "parentUuid": "5bae79e4_4829664b",
+      "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a37612ee_1e585884",
         "filename": "test/cctest/test-debug.cc",
         "patchSetId": 3
