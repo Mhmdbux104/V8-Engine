@@ -22,6 +22,30 @@
       },
       "revId": "574a3280d2721faf0b55c2c7cab89a865c04e472",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd8c025c_16f2d42c",
+        "filename": "test/mjsunit/regress/wasm/regress-344014332.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-10T10:01:56Z",
+      "side": 1,
+      "message": "The max array size is not the same for all configs. In particular, MaxLength contains a `- kHeaderSize`, which, without pointer compression, is larger than with pointer compression. So, without pointer compression, we end up with a \"requested new array is too large\" error :/",
+      "parentUuid": "0d77d08a_c8c4d968",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 47
+      },
+      "revId": "574a3280d2721faf0b55c2c7cab89a865c04e472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
