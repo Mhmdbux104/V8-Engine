@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b72d7ae_7901eb8d",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-10T14:48:32Z",
+      "side": 1,
+      "message": "Done. If it wasn\u0027t used in platform-specific code, I\u0027d probably rename it to `ToFloat32Unsafe`. On the other hand I also don\u0027t want anybody to freak out if the ISel / Code generation calls something called `Unsafe` for JS that is totally fine in the context of JS.\n\nUnfortunately, there also many more places using `float` and `double` (and in many cases it\u0027s fine as apparently the only issue is returning them (not passing them as first argument). Eva and me looked into it on a differential fuzzing bug for Turboshaft and we ended up with many lines touched and then hitting all kinds of DCHECKs and weird behavior and decided to only fix the actual reported issue and not trying to rewrite Turboshaft to not use `double` at all for constants.",
+      "parentUuid": "44a03c0d_93f85ea0",
+      "revId": "8ee416c46f7fece5f72fee90f21a7cd98898c74d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ba19b44_826e4fe6",
