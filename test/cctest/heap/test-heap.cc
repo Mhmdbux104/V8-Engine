@@ -317,7 +317,7 @@ TEST(HeapObjects) {
   CHECK(IsString(*s));
   CHECK_EQ(10, s->length());
 
-  Handle<String> object_string = Handle<String>::cast(factory->Object_string());
+  Handle<String> object_string = Cast<String>(factory->Object_string());
   Handle<JSGlobalObject> global(CcTest::i_isolate()->context()->global_object(),
                                 isolate);
   CHECK(Just(true) ==
@@ -394,7 +394,7 @@ TEST(GarbageCollection) {
   Handle<Object> func_value =
       Object::GetProperty(isolate, global, name).ToHandleChecked();
   CHECK(IsJSFunction(*func_value));
-  Handle<JSFunction> function = Handle<JSFunction>::cast(func_value);
+  Handle<JSFunction> function = Cast<JSFunction>(func_value);
 
   {
     HandleScope inner_scope(isolate);
@@ -770,7 +770,7 @@ TEST(ObjectProperties) {
       Object::GetProperty(isolate, CcTest::i_isolate()->global_object(),
                           object_string)
           .ToHandleChecked();
-  Handle<JSFunction> constructor = Handle<JSFunction>::cast(object);
+  Handle<JSFunction> constructor = Cast<JSFunction>(object);
   Handle<JSObject> obj = factory->NewJSObject(constructor);
   Handle<String> first = factory->InternalizeUtf8String("first");
   Handle<String> second = factory->InternalizeUtf8String("second");
@@ -868,12 +868,12 @@ TEST(JSArray) {
   Handle<Object> fun_obj =
       Object::GetProperty(isolate, CcTest::i_isolate()->global_object(), name)
           .ToHandleChecked();
-  Handle<JSFunction> function = Handle<JSFunction>::cast(fun_obj);
+  Handle<JSFunction> function = Cast<JSFunction>(fun_obj);
 
   // Allocate the object.
   Handle<Object> element;
   Handle<JSObject> object = factory->NewJSObject(function);
-  Handle<JSArray> array = Handle<JSArray>::cast(object);
+  Handle<JSArray> array = Cast<JSArray>(object);
   // We just initialized the VM, no heap allocation failure yet.
   JSArray::Initialize(array, 0);
 
@@ -921,7 +921,7 @@ TEST(JSObjectCopy) {
       Object::GetProperty(isolate, CcTest::i_isolate()->global_object(),
                           object_string)
           .ToHandleChecked();
-  Handle<JSFunction> constructor = Handle<JSFunction>::cast(object);
+  Handle<JSFunction> constructor = Cast<JSFunction>(object);
   Handle<JSObject> obj = factory->NewJSObject(constructor);
   Handle<String> first = factory->InternalizeUtf8String("first");
   Handle<String> second = factory->InternalizeUtf8String("second");
@@ -1115,7 +1115,7 @@ TEST(TestBytecodeFlushing) {
         Object::GetProperty(i_isolate, i_isolate->global_object(), foo_name)
             .ToHandleChecked();
     CHECK(IsJSFunction(*func_value));
-    Handle<JSFunction> function = Handle<JSFunction>::cast(func_value);
+    Handle<JSFunction> function = Cast<JSFunction>(func_value);
     CHECK(function->shared()->is_compiled());
 
     // The code will survive at least two GCs.
@@ -1189,7 +1189,7 @@ static void TestMultiReferencedBytecodeFlushing(bool sparkplug_compile) {
         Object::GetProperty(i_isolate, i_isolate->global_object(), foo_name)
             .ToHandleChecked();
     CHECK(IsJSFunction(*func_value));
-    Handle<JSFunction> function = Handle<JSFunction>::cast(func_value);
+    Handle<JSFunction> function = Cast<JSFunction>(func_value);
     Handle<SharedFunctionInfo> shared = handle(function->shared(), i_isolate);
     CHECK(shared->is_compiled());
 
@@ -1269,7 +1269,7 @@ HEAP_TEST(Regress10560) {
         Object::GetProperty(i_isolate, i_isolate->global_object(), foo_name)
             .ToHandleChecked();
     CHECK(IsJSFunction(*func_value));
-    Handle<JSFunction> function = Handle<JSFunction>::cast(func_value);
+    Handle<JSFunction> function = Cast<JSFunction>(func_value);
     CHECK(function->shared()->is_compiled());
     CHECK(!function->has_feedback_vector());
 
@@ -1443,7 +1443,7 @@ TEST(TestOptimizeAfterBytecodeFlushingCandidate) {
       Object::GetProperty(isolate, isolate->global_object(), foo_name)
           .ToHandleChecked();
   CHECK(IsJSFunction(*func_value));
-  Handle<JSFunction> function = Handle<JSFunction>::cast(func_value);
+  Handle<JSFunction> function = Cast<JSFunction>(func_value);
   CHECK(function->shared()->is_compiled());
 
   // The code will survive at least two GCs.
@@ -1518,7 +1518,7 @@ TEST(TestUseOfIncrementalBarrierOnCompileLazy) {
   Handle<Object> f_value =
       Object::GetProperty(isolate, isolate->global_object(), f_name)
           .ToHandleChecked();
-  Handle<JSFunction> f_function = Handle<JSFunction>::cast(f_value);
+  Handle<JSFunction> f_function = Cast<JSFunction>(f_value);
   CHECK(f_function->is_compiled(isolate));
 
   // Check g is not compiled.
@@ -1526,7 +1526,7 @@ TEST(TestUseOfIncrementalBarrierOnCompileLazy) {
   Handle<Object> g_value =
       Object::GetProperty(isolate, isolate->global_object(), g_name)
           .ToHandleChecked();
-  Handle<JSFunction> g_function = Handle<JSFunction>::cast(g_value);
+  Handle<JSFunction> g_function = Cast<JSFunction>(g_value);
   CHECK(!g_function->is_compiled(isolate));
 
   heap::SimulateIncrementalMarking(heap);
@@ -1640,7 +1640,7 @@ template <typename T>
 Handle<SharedFunctionInfo> GetSharedFunctionInfo(
     v8::Local<T> function_or_script) {
   Handle<JSFunction> i_function =
-      Handle<JSFunction>::cast(v8::Utils::OpenHandle(*function_or_script));
+      Cast<JSFunction>(v8::Utils::OpenHandle(*function_or_script));
   return handle(i_function->shared(), CcTest::i_isolate());
 }
 
@@ -2670,8 +2670,8 @@ TEST(InstanceOfStubWriteBarrier) {
   CcTest::heap()->StartIncrementalMarking(i::GCFlag::kNoFlags,
                                           i::GarbageCollectionReason::kTesting);
 
-  i::Handle<JSFunction> f = i::Handle<JSFunction>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
+  i::Handle<JSFunction> f =
+      i::Cast<JSFunction>(v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
           CcTest::global()->Get(ctx, v8_str("f")).ToLocalChecked())));
 
   CHECK(f->HasAttachedOptimizedCode(isolate));
@@ -2793,11 +2793,11 @@ TEST(OptimizedPretenuringAllocationFolding) {
 
   v8::Local<v8::Value> int_array =
       v8::Object::Cast(*res)->Get(ctx, v8_str("0")).ToLocalChecked();
-  i::Handle<JSObject> int_array_handle = i::Handle<JSObject>::cast(
+  i::Handle<JSObject> int_array_handle = i::Cast<JSObject>(
       v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(int_array)));
   v8::Local<v8::Value> double_array =
       v8::Object::Cast(*res)->Get(ctx, v8_str("1")).ToLocalChecked();
-  i::Handle<JSObject> double_array_handle = i::Handle<JSObject>::cast(
+  i::Handle<JSObject> double_array_handle = i::Cast<JSObject>(
       v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(double_array)));
 
   i::Handle<JSReceiver> o =
@@ -2842,8 +2842,8 @@ TEST(OptimizedPretenuringObjectArrayLiterals) {
 
   v8::Local<v8::Value> res = CompileRun(source.begin());
 
-  i::Handle<JSObject> o = Handle<JSObject>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
+  i::Handle<JSObject> o =
+      Cast<JSObject>(v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
 
   CHECK(CcTest::heap()->InOldSpace(o->elements()));
   CHECK(CcTest::heap()->InOldSpace(*o));
@@ -2885,8 +2885,8 @@ TEST(OptimizedPretenuringNestedInObjectProperties) {
 
   v8::Local<v8::Value> res = CompileRun(source.begin());
 
-  i::Handle<JSObject> o = Handle<JSObject>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
+  i::Handle<JSObject> o =
+      Cast<JSObject>(v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
 
   // Nested literal sites are only pretenured if the top level
   // literal is pretenured
@@ -2925,8 +2925,8 @@ TEST(OptimizedPretenuringMixedInObjectProperties) {
 
   v8::Local<v8::Value> res = CompileRun(source.begin());
 
-  i::Handle<JSObject> o = Handle<JSObject>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
+  i::Handle<JSObject> o =
+      Cast<JSObject>(v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
 
   CHECK(CcTest::heap()->InOldSpace(*o));
   FieldIndex idx1 = FieldIndex::ForPropertyIndex(o->map(), 0);
@@ -2972,8 +2972,8 @@ TEST(OptimizedPretenuringDoubleArrayProperties) {
 
   v8::Local<v8::Value> res = CompileRun(source.begin());
 
-  i::Handle<JSObject> o = Handle<JSObject>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
+  i::Handle<JSObject> o =
+      Cast<JSObject>(v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
 
   CHECK(CcTest::heap()->InOldSpace(*o));
   CHECK_EQ(o->property_array(),
@@ -3012,8 +3012,8 @@ TEST(OptimizedPretenuringDoubleArrayLiterals) {
 
   v8::Local<v8::Value> res = CompileRun(source.begin());
 
-  i::Handle<JSObject> o = Handle<JSObject>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
+  i::Handle<JSObject> o =
+      Cast<JSObject>(v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
 
   CHECK(CcTest::heap()->InOldSpace(o->elements()));
   CHECK(CcTest::heap()->InOldSpace(*o));
@@ -3054,15 +3054,15 @@ TEST(OptimizedPretenuringNestedMixedArrayLiterals) {
 
   v8::Local<v8::Value> int_array =
       v8::Object::Cast(*res)->Get(ctx, v8_str("0")).ToLocalChecked();
-  i::Handle<JSObject> int_array_handle = i::Handle<JSObject>::cast(
+  i::Handle<JSObject> int_array_handle = i::Cast<JSObject>(
       v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(int_array)));
   v8::Local<v8::Value> double_array =
       v8::Object::Cast(*res)->Get(ctx, v8_str("1")).ToLocalChecked();
-  i::Handle<JSObject> double_array_handle = i::Handle<JSObject>::cast(
+  i::Handle<JSObject> double_array_handle = i::Cast<JSObject>(
       v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(double_array)));
 
-  Handle<JSObject> o = Handle<JSObject>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
+  Handle<JSObject> o =
+      Cast<JSObject>(v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
   CHECK(CcTest::heap()->InOldSpace(*o));
   CHECK(CcTest::heap()->InOldSpace(*int_array_handle));
   CHECK(CcTest::heap()->InOldSpace(int_array_handle->elements()));
@@ -3105,15 +3105,15 @@ TEST(OptimizedPretenuringNestedObjectLiterals) {
 
   v8::Local<v8::Value> int_array_1 =
       v8::Object::Cast(*res)->Get(ctx, v8_str("0")).ToLocalChecked();
-  Handle<JSObject> int_array_handle_1 = Handle<JSObject>::cast(
+  Handle<JSObject> int_array_handle_1 = Cast<JSObject>(
       v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(int_array_1)));
   v8::Local<v8::Value> int_array_2 =
       v8::Object::Cast(*res)->Get(ctx, v8_str("1")).ToLocalChecked();
-  Handle<JSObject> int_array_handle_2 = Handle<JSObject>::cast(
+  Handle<JSObject> int_array_handle_2 = Cast<JSObject>(
       v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(int_array_2)));
 
-  Handle<JSObject> o = Handle<JSObject>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
+  Handle<JSObject> o =
+      Cast<JSObject>(v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
   CHECK(CcTest::heap()->InOldSpace(*o));
   CHECK(CcTest::heap()->InOldSpace(*int_array_handle_1));
   CHECK(CcTest::heap()->InOldSpace(int_array_handle_1->elements()));
@@ -3156,15 +3156,15 @@ TEST(OptimizedPretenuringNestedDoubleLiterals) {
 
   v8::Local<v8::Value> double_array_1 =
       v8::Object::Cast(*res)->Get(ctx, v8_str("0")).ToLocalChecked();
-  i::Handle<JSObject> double_array_handle_1 = i::Handle<JSObject>::cast(
+  i::Handle<JSObject> double_array_handle_1 = i::Cast<JSObject>(
       v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(double_array_1)));
   v8::Local<v8::Value> double_array_2 =
       v8::Object::Cast(*res)->Get(ctx, v8_str("1")).ToLocalChecked();
-  i::Handle<JSObject> double_array_handle_2 = Handle<JSObject>::cast(
+  i::Handle<JSObject> double_array_handle_2 = Cast<JSObject>(
       v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(double_array_2)));
 
-  i::Handle<JSObject> o = Handle<JSObject>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
+  i::Handle<JSObject> o =
+      Cast<JSObject>(v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
   CHECK(CcTest::heap()->InOldSpace(*o));
   CHECK(CcTest::heap()->InOldSpace(*double_array_handle_1));
   CHECK(CcTest::heap()->InOldSpace(double_array_handle_1->elements()));
@@ -3198,8 +3198,8 @@ TEST(OptimizedAllocationArrayLiterals) {
                                        ->Int32Value(ctx)
                                        .FromJust());
 
-  i::Handle<JSObject> o = Handle<JSObject>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
+  i::Handle<JSObject> o =
+      Cast<JSObject>(v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(res)));
 
   CHECK(InCorrectGeneration(o->elements()));
 }
@@ -3262,11 +3262,10 @@ TEST(Regress1465) {
 }
 
 static i::Handle<JSObject> GetByName(const char* name) {
-  return i::Handle<JSObject>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(
-          CcTest::global()
-              ->Get(CcTest::isolate()->GetCurrentContext(), v8_str(name))
-              .ToLocalChecked())));
+  return i::Cast<JSObject>(v8::Utils::OpenHandle(*v8::Local<v8::Object>::Cast(
+      CcTest::global()
+          ->Get(CcTest::isolate()->GetCurrentContext(), v8_str(name))
+          .ToLocalChecked())));
 }
 
 #ifdef DEBUG
@@ -3501,8 +3500,8 @@ TEST(PrintSharedFunctionInfo) {
       "f = function() { return 987654321; }\n"
       "g = function() { return 123456789; }\n";
   CompileRun(source);
-  i::Handle<JSFunction> g = i::Handle<JSFunction>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
+  i::Handle<JSFunction> g =
+      i::Cast<JSFunction>(v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
           CcTest::global()->Get(ctx, v8_str("g")).ToLocalChecked())));
 
   StdoutStream os;
@@ -3537,8 +3536,8 @@ TEST(IncrementalMarkingPreservesMonomorphicCallIC) {
       "function f(a, b) { a(); b(); } %EnsureFeedbackVectorForFunction(f); "
       "f(fun1, fun2);");
 
-  Handle<JSFunction> f = Handle<JSFunction>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
+  Handle<JSFunction> f =
+      Cast<JSFunction>(v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
           CcTest::global()->Get(ctx, v8_str("f")).ToLocalChecked())));
 
   Handle<FeedbackVector> feedback_vector(f->feedback_vector(), f->GetIsolate());
@@ -3582,8 +3581,8 @@ TEST(IncrementalMarkingPreservesMonomorphicConstructor) {
       "function f(o) { return new o(); }"
       "%EnsureFeedbackVectorForFunction(f);"
       "f(fun); f(fun);");
-  Handle<JSFunction> f = Handle<JSFunction>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
+  Handle<JSFunction> f =
+      Cast<JSFunction>(v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
           CcTest::global()->Get(ctx, v8_str("f")).ToLocalChecked())));
 
   Handle<FeedbackVector> vector(f->feedback_vector(), f->GetIsolate());
@@ -3609,8 +3608,8 @@ TEST(IncrementalMarkingPreservesMonomorphicIC) {
       "function fun() { this.x = 1; }; var obj = new fun();"
       "%EnsureFeedbackVectorForFunction(f);"
       "function f(o) { return o.x; } f(obj); f(obj);");
-  Handle<JSFunction> f = Handle<JSFunction>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
+  Handle<JSFunction> f =
+      Cast<JSFunction>(v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
           CcTest::global()->Get(ctx, v8_str("f")).ToLocalChecked())));
 
   CheckVectorIC(f, 0, InlineCacheState::MONOMORPHIC);
@@ -3651,8 +3650,8 @@ TEST(IncrementalMarkingPreservesPolymorphicIC) {
       "function f(o) { return o.x; }; "
       "%EnsureFeedbackVectorForFunction(f);"
       "f(obj1); f(obj1); f(obj2);");
-  Handle<JSFunction> f = Handle<JSFunction>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
+  Handle<JSFunction> f =
+      Cast<JSFunction>(v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
           CcTest::global()->Get(ctx, v8_str("f")).ToLocalChecked())));
 
   CheckVectorIC(f, 0, InlineCacheState::POLYMORPHIC);
@@ -3694,8 +3693,8 @@ TEST(ContextDisposeDoesntClearPolymorphicIC) {
       "function f(o) { return o.x; }; "
       "%EnsureFeedbackVectorForFunction(f);"
       "f(obj1); f(obj1); f(obj2);");
-  Handle<JSFunction> f = Handle<JSFunction>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
+  Handle<JSFunction> f =
+      Cast<JSFunction>(v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
           CcTest::global()->Get(ctx, v8_str("f")).ToLocalChecked())));
 
   CheckVectorIC(f, 0, InlineCacheState::POLYMORPHIC);
@@ -3847,8 +3846,7 @@ void DetailedErrorStackTraceTest(const char* src,
   CHECK(try_catch.HasCaught());
   Handle<Object> exception = v8::Utils::OpenHandle(*try_catch.Exception());
 
-  test(CcTest::i_isolate()->GetSimpleStackTrace(
-      Handle<JSReceiver>::cast(exception)));
+  test(CcTest::i_isolate()->GetSimpleStackTrace(Cast<JSReceiver>(exception)));
 }
 
 Tagged<FixedArray> ParametersOf(Handle<FixedArray> stack_trace,
@@ -3883,7 +3881,7 @@ TEST(DetailedErrorStackTrace) {
     CHECK_EQ(bar_parameters->length(), 2);
     CHECK(IsJSObject(bar_parameters->get(0)));
     CHECK(IsBoolean(bar_parameters->get(1)));
-    Handle<Object> foo = Handle<Object>::cast(GetByName("foo"));
+    Handle<Object> foo = Cast<Object>(GetByName("foo"));
     CHECK_EQ(bar_parameters->get(0), *foo);
     CHECK(!Object::BooleanValue(bar_parameters->get(1), CcTest::i_isolate()));
 
@@ -4271,16 +4269,15 @@ TEST(EnsureAllocationSiteDependentCodesProcessed) {
     // One allocation site should have been created.
     int new_count = AllocationSitesCount(heap);
     CHECK_EQ(new_count, (count + 1));
-    site = Handle<AllocationSite>::cast(global_handles->Create(
+    site = Cast<AllocationSite>(global_handles->Create(
         AllocationSite::cast(heap->allocation_sites_list())));
 
     CompileRun("%OptimizeFunctionOnNextCall(bar); bar();");
 
-    Handle<JSFunction> bar_handle = Handle<JSFunction>::cast(
-        v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
-            CcTest::global()
-                ->Get(context.local(), v8_str("bar"))
-                .ToLocalChecked())));
+    Handle<JSFunction> bar_handle = Cast<JSFunction>(v8::Utils::OpenHandle(
+        *v8::Local<v8::Function>::Cast(CcTest::global()
+                                           ->Get(context.local(), v8_str("bar"))
+                                           .ToLocalChecked())));
 
     // Expect a dependent code object for transitioning and pretenuring.
     Tagged<DependentCode> dependency = site->dependent_code();
@@ -4444,7 +4441,7 @@ TEST(CellsInOptimizedCodeAreWeak) {
         "  bar(foo);"
         "  return bar;})();");
 
-    Handle<JSFunction> bar = Handle<JSFunction>::cast(v8::Utils::OpenHandle(
+    Handle<JSFunction> bar = Cast<JSFunction>(v8::Utils::OpenHandle(
         *v8::Local<v8::Function>::Cast(CcTest::global()
                                            ->Get(context.local(), v8_str("bar"))
                                            .ToLocalChecked())));
@@ -4491,7 +4488,7 @@ TEST(ObjectsInOptimizedCodeAreWeak) {
         "%OptimizeFunctionOnNextCall(bar);"
         "bar();");
 
-    Handle<JSFunction> bar = Handle<JSFunction>::cast(v8::Utils::OpenHandle(
+    Handle<JSFunction> bar = Cast<JSFunction>(v8::Utils::OpenHandle(
         *v8::Local<v8::Function>::Cast(CcTest::global()
                                            ->Get(context.local(), v8_str("bar"))
                                            .ToLocalChecked())));
@@ -4544,12 +4541,12 @@ TEST(NewSpaceObjectsInOptimizedCode) {
         "  bar_func();"
         "})();");
 
-    Handle<JSFunction> bar = Handle<JSFunction>::cast(v8::Utils::OpenHandle(
+    Handle<JSFunction> bar = Cast<JSFunction>(v8::Utils::OpenHandle(
         *v8::Local<v8::Function>::Cast(CcTest::global()
                                            ->Get(context.local(), v8_str("bar"))
                                            .ToLocalChecked())));
 
-    Handle<JSFunction> foo = Handle<JSFunction>::cast(v8::Utils::OpenHandle(
+    Handle<JSFunction> foo = Cast<JSFunction>(v8::Utils::OpenHandle(
         *v8::Local<v8::Function>::Cast(CcTest::global()
                                            ->Get(context.local(), v8_str("foo"))
                                            .ToLocalChecked())));
@@ -4605,7 +4602,7 @@ TEST(ObjectsInEagerlyDeoptimizedCodeAreWeak) {
         "bar();"
         "%DeoptimizeFunction(bar);");
 
-    Handle<JSFunction> bar = Handle<JSFunction>::cast(v8::Utils::OpenHandle(
+    Handle<JSFunction> bar = Cast<JSFunction>(v8::Utils::OpenHandle(
         *v8::Local<v8::Function>::Cast(CcTest::global()
                                            ->Get(context.local(), v8_str("bar"))
                                            .ToLocalChecked())));
@@ -4679,11 +4676,10 @@ TEST(WeakFunctionInConstructor) {
       "function createObj(obj) {"
       "  return new obj();"
       "}");
-  i::Handle<JSFunction> createObj = Handle<JSFunction>::cast(
-      v8::Utils::OpenHandle(*v8::Local<v8::Function>::Cast(
-          CcTest::global()
-              ->Get(env.local(), v8_str("createObj"))
-              .ToLocalChecked())));
+  i::Handle<JSFunction> createObj = Cast<JSFunction>(v8::Utils::OpenHandle(
+      *v8::Local<v8::Function>::Cast(CcTest::global()
+                                         ->Get(env.local(), v8_str("createObj"))
+                                         .ToLocalChecked())));
 
   v8::Persistent<v8::Object> garbage;
   {
@@ -4927,7 +4923,7 @@ Handle<JSFunction> GetFunctionByName(Isolate* isolate, const char* name) {
   Handle<Object> obj =
       Object::GetProperty(isolate, isolate->global_object(), str)
           .ToHandleChecked();
-  return Handle<JSFunction>::cast(obj);
+  return Cast<JSFunction>(obj);
 }
 
 void CheckIC(Handle<JSFunction> function, int slot_index,
@@ -5351,7 +5347,7 @@ void CheckMapRetainingFor(int n) {
     v8::Local<v8::Context> ctx = v8::Context::New(isolate);
     Handle<Context> context = Utils::OpenHandle(*ctx);
     CHECK(IsNativeContext(*context));
-    native_context = Handle<NativeContext>::cast(context);
+    native_context = Cast<NativeContext>(context);
     global_ctxt.Reset(isolate, ctx);
     ctx->Enter();
   }
@@ -5398,7 +5394,7 @@ TEST(RetainedMapsCleanup) {
   v8::Local<v8::Context> ctx = v8::Context::New(CcTest::isolate());
   Handle<Context> context = Utils::OpenHandle(*ctx);
   CHECK(IsNativeContext(*context));
-  Handle<NativeContext> native_context = Handle<NativeContext>::cast(context);
+  Handle<NativeContext> native_context = Cast<NativeContext>(context);
 
   ctx->Enter();
   Handle<WeakFixedArray> array_with_map =
@@ -5433,7 +5429,7 @@ TEST(PreprocessStackTrace) {
       Object::GetElement(isolate, stack_trace, 3).ToHandleChecked();
   CHECK(IsSmi(*pos));
 
-  Handle<FixedArray> frame_array = Handle<FixedArray>::cast(stack_trace);
+  Handle<FixedArray> frame_array = Cast<FixedArray>(stack_trace);
   int array_length = frame_array->length();
   for (int i = 0; i < array_length; i++) {
     Handle<Object> element =
@@ -5572,8 +5568,8 @@ static void CheckEqualSharedFunctionInfos(
   CHECK(i::ValidateCallbackInfo(info));
   Handle<Object> obj1 = v8::Utils::OpenHandle(*info[0]);
   Handle<Object> obj2 = v8::Utils::OpenHandle(*info[1]);
-  Handle<JSFunction> fun1 = Handle<JSFunction>::cast(obj1);
-  Handle<JSFunction> fun2 = Handle<JSFunction>::cast(obj2);
+  Handle<JSFunction> fun1 = Cast<JSFunction>(obj1);
+  Handle<JSFunction> fun2 = Cast<JSFunction>(obj2);
   CHECK(fun1->shared() == fun2->shared());
 }
 
@@ -5581,7 +5577,7 @@ static void RemoveCodeAndGC(const v8::FunctionCallbackInfo<v8::Value>& info) {
   CHECK(i::ValidateCallbackInfo(info));
   Isolate* isolate = CcTest::i_isolate();
   Handle<Object> obj = v8::Utils::OpenHandle(*info[0]);
-  Handle<JSFunction> fun = Handle<JSFunction>::cast(obj);
+  Handle<JSFunction> fun = Cast<JSFunction>(obj);
   // Bytecode is code too.
   SharedFunctionInfo::DiscardCompiled(isolate, handle(fun->shared(), isolate));
   fun->set_code(*BUILTIN_CODE(isolate, CompileLazy));
@@ -5843,8 +5839,7 @@ TEST(Regress598319) {
           get()->set(i, *tmp);
         }
       }
-      global_root.Reset(CcTest::isolate(),
-                        Utils::ToLocal(Handle<Object>::cast(root)));
+      global_root.Reset(CcTest::isolate(), Utils::ToLocal(Cast<Object>(root)));
     }
 
     Tagged<FixedArray> get() { return FixedArray::cast(root->get(0)); }
@@ -6072,8 +6067,7 @@ TEST(Regress631969) {
     s3->MakeExternal(&external_string);
     heap::InvokeMajorGC(heap);
     // This avoids the GC from trying to free stack allocated resources.
-    i::Handle<i::ExternalOneByteString>::cast(s3)->SetResource(isolate,
-                                                               nullptr);
+    i::Cast<i::ExternalOneByteString>(s3)->SetResource(isolate, nullptr);
   }
 }
 

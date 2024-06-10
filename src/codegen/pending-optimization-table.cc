@@ -50,7 +50,7 @@ bool ManualOptimizationTable::IsMarkedForManualOptimization(
   Handle<Object> entry =
       IsUndefined(*table)
           ? handle(ReadOnlyRoots(isolate).the_hole_value(), isolate)
-          : handle(Handle<ObjectHashTable>::cast(table)->Lookup(
+          : handle(Cast<ObjectHashTable>(table)->Lookup(
                        handle(function->shared(), isolate)),
                    isolate);
 

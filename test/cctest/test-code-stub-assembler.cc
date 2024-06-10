@@ -244,12 +244,12 @@ TEST(ToUint32) {
 
     // Check with Smi input.
     if (IsSmi(*input_obj)) {
-      Handle<Smi> input_smi = Handle<Smi>::cast(input_obj);
+      Handle<Smi> input_smi = Cast<Smi>(input_obj);
       Handle<Object> result = ft.Call(input_smi).ToHandleChecked();
       CheckToUint32Result(expectations[i], result);
       input_num = factory->NewHeapNumber(inputs[i]);
     } else {
-      input_num = Handle<HeapNumber>::cast(input_obj);
+      input_num = Cast<HeapNumber>(input_obj);
     }
 
     // Check with HeapNumber input.
@@ -560,7 +560,7 @@ TEST(ToString) {
     Handle<String> expected = handle(String::cast(test->get(1)), isolate);
     Handle<Object> result = ft.Call(obj).ToHandleChecked();
     CHECK(IsString(*result));
-    CHECK(String::Equals(isolate, Handle<String>::cast(result), expected));
+    CHECK(String::Equals(isolate, Cast<String>(result), expected));
   }
 }
 
@@ -1174,7 +1174,7 @@ void AddProperties(Handle<JSObject> object, Handle<Name> names[],
   for (size_t i = 0; i < names_count; i++) {
     Handle<Object> value = values[(seed + i) % values_count];
     if (IsAccessorPair(*value)) {
-      Handle<AccessorPair> pair = Handle<AccessorPair>::cast(value);
+      Handle<AccessorPair> pair = Cast<AccessorPair>(value);
       Handle<Object> getter(pair->getter(), isolate);
       Handle<Object> setter(pair->setter(), isolate);
       JSObject::DefineOwnAccessorIgnoreAttributes(object, names[i], getter,
@@ -1767,7 +1767,7 @@ TEST(TryLookupElement) {
     Handle<JSFunction> constructor = isolate->string_function();
     Handle<JSObject> object = factory->NewJSObject(constructor);
     Handle<String> str = factory->InternalizeUtf8String("ab");
-    Handle<JSPrimitiveWrapper>::cast(object)->set_value(*str);
+    Cast<JSPrimitiveWrapper>(object)->set_value(*str);
     AddElement(object, 13, smi0);
     CHECK_EQ(FAST_STRING_WRAPPER_ELEMENTS, object->map()->elements_kind());
 
@@ -1782,7 +1782,7 @@ TEST(TryLookupElement) {
     Handle<JSFunction> constructor = isolate->string_function();
     Handle<JSObject> object = factory->NewJSObject(constructor);
     Handle<String> str = factory->InternalizeUtf8String("ab");
-    Handle<JSPrimitiveWrapper>::cast(object)->set_value(*str);
+    Cast<JSPrimitiveWrapper>(object)->set_value(*str);
     AddElement(object, 13, smi0);
     JSObject::NormalizeElements(object);
     CHECK_EQ(SLOW_STRING_WRAPPER_ELEMENTS, object->map()->elements_kind());
@@ -1875,7 +1875,7 @@ TEST(AllocateJSObjectFromMap) {
         factory->empty_property_array();
     for (size_t i = 0; i < arraysize(maps); i++) {
       Handle<Map> map = maps[i];
-      Handle<JSObject> result = Handle<JSObject>::cast(
+      Handle<JSObject> result = Cast<JSObject>(
           ft.Call(map, empty_fixed_array, empty_fixed_array).ToHandleChecked());
       CHECK_EQ(result->map(), *map);
       CHECK_EQ(result->property_array(), *empty_property_array);
@@ -1889,7 +1889,7 @@ TEST(AllocateJSObjectFromMap) {
 
   {
     // TODO(cbruni): handle in-object properties
-    Handle<JSObject> object = Handle<JSObject>::cast(
+    Handle<JSObject> object = Cast<JSObject>(
         v8::Utils::OpenHandle(*CompileRun("var object = {a:1,b:2, 1:1, 2:2}; "
                                           "object")));
     JSObject::NormalizeProperties(isolate, object, KEEP_INOBJECT_PROPERTIES, 0,
@@ -1898,10 +1898,10 @@ TEST(AllocateJSObjectFromMap) {
         V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL
             ? Handle<HeapObject>(object->property_dictionary_swiss(), isolate)
             : handle(object->property_dictionary(), isolate);
-    Handle<JSObject> result = Handle<JSObject>::cast(
-        ft.Call(handle(object->map(), isolate), properties,
-                handle(object->elements(), isolate))
-            .ToHandleChecked());
+    Handle<JSObject> result =
+        Cast<JSObject>(ft.Call(handle(object->map(), isolate), properties,
+                               handle(object->elements(), isolate))
+                           .ToHandleChecked());
     CHECK_EQ(result->map(), object->map());
     if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
       CHECK_EQ(result->property_dictionary_swiss(),
@@ -1943,7 +1943,7 @@ TEST(AllocationFoldingCSA) {
   {
     auto fixed_array_length = Handle<Smi>(Smi::FromInt(kNumArrays), isolate);
     Handle<FixedArray> result =
-        Handle<FixedArray>::cast(ft.Call(fixed_array_length).ToHandleChecked());
+        Cast<FixedArray>(ft.Call(fixed_array_length).ToHandleChecked());
     CHECK_EQ(result->length(), kNumArrays);
     if (V8_COMPRESS_POINTERS_8GB_BOOL) {
       CHECK(IsAligned(result->address(), kObjectAlignment8GbHeap));
@@ -2003,7 +2003,7 @@ void TestDictionaryAllocation(CSAAllocator<Dictionary> csa_alloc,
 
   {
     for (int i = 0; i < max_capacity; i = i * 1.1 + 1) {
-      Handle<HeapObject> result = Handle<HeapObject>::cast(
+      Handle<HeapObject> result = Cast<HeapObject>(
           ft.Call(handle(Smi::FromInt(i), isolate)).ToHandleChecked());
       Handle<Dictionary> dict = alloc(isolate, i);
       // Both dictionaries should be memory equal.
@@ -2106,7 +2106,7 @@ TNode<Object> MakeConstantNode(CodeStubAssembler& m, Handle<Object> value) {
   if (IsSmi(*value)) {
     return m.SmiConstant(Smi::ToInt(*value));
   }
-  return m.HeapConstantNoHole(Handle<HeapObject>::cast(value));
+  return m.HeapConstantNoHole(Cast<HeapObject>(value));
 }
 
 // Buids a CSA function that calls |target| function with given arguments
@@ -2263,16 +2263,16 @@ TEST(OneToTwoByteStringCopy) {
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
   ft.Call(string1, string2);
   DisallowGarbageCollection no_gc;
-  CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[0],
-           Handle<SeqTwoByteString>::cast(string2)->GetChars(no_gc)[0]);
-  CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[1],
-           Handle<SeqTwoByteString>::cast(string2)->GetChars(no_gc)[1]);
-  CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[2],
-           Handle<SeqTwoByteString>::cast(string2)->GetChars(no_gc)[2]);
-  CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[3],
-           Handle<SeqTwoByteString>::cast(string2)->GetChars(no_gc)[3]);
-  CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[4],
-           Handle<SeqTwoByteString>::cast(string2)->GetChars(no_gc)[4]);
+  CHECK_EQ(Cast<SeqOneByteString>(string1)->GetChars(no_gc)[0],
+           Cast<SeqTwoByteString>(string2)->GetChars(no_gc)[0]);
+  CHECK_EQ(Cast<SeqOneByteString>(string1)->GetChars(no_gc)[1],
+           Cast<SeqTwoByteString>(string2)->GetChars(no_gc)[1]);
+  CHECK_EQ(Cast<SeqOneByteString>(string1)->GetChars(no_gc)[2],
+           Cast<SeqTwoByteString>(string2)->GetChars(no_gc)[2]);
+  CHECK_EQ(Cast<SeqOneByteString>(string1)->GetChars(no_gc)[3],
+           Cast<SeqTwoByteString>(string2)->GetChars(no_gc)[3]);
+  CHECK_EQ(Cast<SeqOneByteString>(string1)->GetChars(no_gc)[4],
+           Cast<SeqTwoByteString>(string2)->GetChars(no_gc)[4]);
 }
 
 TEST(OneToOneByteStringCopy) {
@@ -2296,16 +2296,16 @@ TEST(OneToOneByteStringCopy) {
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
   ft.Call(string1, string2);
   DisallowGarbageCollection no_gc;
-  CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[0],
-           Handle<SeqOneByteString>::cast(string2)->GetChars(no_gc)[0]);
-  CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[1],
-           Handle<SeqOneByteString>::cast(string2)->GetChars(no_gc)[1]);
-  CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[2],
-           Handle<SeqOneByteString>::cast(string2)->GetChars(no_gc)[2]);
-  CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[3],
-           Handle<SeqOneByteString>::cast(string2)->GetChars(no_gc)[3]);
-  CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[4],
-           Handle<SeqOneByteString>::cast(string2)->GetChars(no_gc)[4]);
+  CHECK_EQ(Cast<SeqOneByteString>(string1)->GetChars(no_gc)[0],
+           Cast<SeqOneByteString>(string2)->GetChars(no_gc)[0]);
+  CHECK_EQ(Cast<SeqOneByteString>(string1)->GetChars(no_gc)[1],
+           Cast<SeqOneByteString>(string2)->GetChars(no_gc)[1]);
+  CHECK_EQ(Cast<SeqOneByteString>(string1)->GetChars(no_gc)[2],
+           Cast<SeqOneByteString>(string2)->GetChars(no_gc)[2]);
+  CHECK_EQ(Cast<SeqOneByteString>(string1)->GetChars(no_gc)[3],
+           Cast<SeqOneByteString>(string2)->GetChars(no_gc)[3]);
+  CHECK_EQ(Cast<SeqOneByteString>(string1)->GetChars(no_gc)[4],
+           Cast<SeqOneByteString>(string2)->GetChars(no_gc)[4]);
 }
 
 TEST(OneToOneByteStringCopyNonZeroStart) {
@@ -2329,13 +2329,13 @@ TEST(OneToOneByteStringCopyNonZeroStart) {
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
   ft.Call(string1, string2);
   DisallowGarbageCollection no_gc;
-  CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[0],
-           Handle<SeqOneByteString>::cast(string2)->GetChars(no_gc)[3]);
-  CHECK_EQ(Handle<SeqOneByteString>::cast(string1)->GetChars(no_gc)[1],
-           Handle<SeqOneByteString>::cast(string2)->GetChars(no_gc)[4]);
-  CHECK_EQ(100, Handle<SeqOneByteString>::cast(string2)->GetChars(no_gc)[0]);
-  CHECK_EQ(101, Handle<SeqOneByteString>::cast(string2)->GetChars(no_gc)[1]);
-  CHECK_EQ(102, Handle<SeqOneByteString>::cast(string2)->GetChars(no_gc)[2]);
+  CHECK_EQ(Cast<SeqOneByteString>(string1)->GetChars(no_gc)[0],
+           Cast<SeqOneByteString>(string2)->GetChars(no_gc)[3]);
+  CHECK_EQ(Cast<SeqOneByteString>(string1)->GetChars(no_gc)[1],
+           Cast<SeqOneByteString>(string2)->GetChars(no_gc)[4]);
+  CHECK_EQ(100, Cast<SeqOneByteString>(string2)->GetChars(no_gc)[0]);
+  CHECK_EQ(101, Cast<SeqOneByteString>(string2)->GetChars(no_gc)[1]);
+  CHECK_EQ(102, Cast<SeqOneByteString>(string2)->GetChars(no_gc)[2]);
 }
 
 TEST(TwoToTwoByteStringCopy) {
@@ -2362,16 +2362,16 @@ TEST(TwoToTwoByteStringCopy) {
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
   ft.Call(string1, string2);
   DisallowGarbageCollection no_gc;
-  CHECK_EQ(Handle<SeqTwoByteString>::cast(string1)->GetChars(no_gc)[0],
-           Handle<SeqTwoByteString>::cast(string2)->GetChars(no_gc)[0]);
-  CHECK_EQ(Handle<SeqTwoByteString>::cast(string1)->GetChars(no_gc)[1],
-           Handle<SeqTwoByteString>::cast(string2)->GetChars(no_gc)[1]);
-  CHECK_EQ(Handle<SeqTwoByteString>::cast(string1)->GetChars(no_gc)[2],
-           Handle<SeqTwoByteString>::cast(string2)->GetChars(no_gc)[2]);
-  CHECK_EQ(Handle<SeqTwoByteString>::cast(string1)->GetChars(no_gc)[3],
-           Handle<SeqTwoByteString>::cast(string2)->GetChars(no_gc)[3]);
-  CHECK_EQ(Handle<SeqTwoByteString>::cast(string1)->GetChars(no_gc)[4],
-           Handle<SeqTwoByteString>::cast(string2)->GetChars(no_gc)[4]);
+  CHECK_EQ(Cast<SeqTwoByteString>(string1)->GetChars(no_gc)[0],
+           Cast<SeqTwoByteString>(string2)->GetChars(no_gc)[0]);
+  CHECK_EQ(Cast<SeqTwoByteString>(string1)->GetChars(no_gc)[1],
+           Cast<SeqTwoByteString>(string2)->GetChars(no_gc)[1]);
+  CHECK_EQ(Cast<SeqTwoByteString>(string1)->GetChars(no_gc)[2],
+           Cast<SeqTwoByteString>(string2)->GetChars(no_gc)[2]);
+  CHECK_EQ(Cast<SeqTwoByteString>(string1)->GetChars(no_gc)[3],
+           Cast<SeqTwoByteString>(string2)->GetChars(no_gc)[3]);
+  CHECK_EQ(Cast<SeqTwoByteString>(string1)->GetChars(no_gc)[4],
+           Cast<SeqTwoByteString>(string2)->GetChars(no_gc)[4]);
 }
 
 TEST(Arguments) {
@@ -2804,7 +2804,7 @@ TEST(NewJSPromise2) {
   Handle<Object> result =
       ft.Call(isolate->factory()->undefined_value()).ToHandleChecked();
   CHECK(IsJSPromise(*result));
-  Handle<JSPromise> js_promise = Handle<JSPromise>::cast(result);
+  Handle<JSPromise> js_promise = Cast<JSPromise>(result);
   CHECK_EQ(v8::Promise::kRejected, js_promise->status());
   CHECK_EQ(Smi::FromInt(1), js_promise->result());
   CHECK(!js_promise->has_handler());
@@ -2888,7 +2888,7 @@ TEST(CreatePromiseResolvingFunctionsContext) {
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
   Handle<Object> result = ft.Call().ToHandleChecked();
   CHECK(IsContext(*result));
-  Handle<Context> context_js = Handle<Context>::cast(result);
+  Handle<Context> context_js = Cast<Context>(result);
   CHECK_EQ(isolate->root(RootIndex::kEmptyScopeInfo), context_js->scope_info());
   CHECK_EQ(*isolate->native_context(), context_js->native_context());
   CHECK(IsJSPromise(context_js->get(PromiseBuiltins::kPromiseSlot)));
@@ -2922,7 +2922,7 @@ TEST(CreatePromiseResolvingFunctions) {
   Handle<Object> result_obj =
       ft.Call(isolate->factory()->undefined_value()).ToHandleChecked();
   CHECK(IsFixedArray(*result_obj));
-  Handle<FixedArray> result_arr = Handle<FixedArray>::cast(result_obj);
+  Handle<FixedArray> result_arr = Cast<FixedArray>(result_obj);
   CHECK(IsJSFunction(result_arr->get(0)));
   CHECK(IsJSFunction(result_arr->get(1)));
 }
@@ -3013,7 +3013,7 @@ TEST(AllocateFunctionWithMapAndContext) {
   Handle<Object> result_obj =
       ft.Call(isolate->factory()->undefined_value()).ToHandleChecked();
   CHECK(IsJSFunction(*result_obj));
-  Handle<JSFunction> fun = Handle<JSFunction>::cast(result_obj);
+  Handle<JSFunction> fun = Cast<JSFunction>(result_obj);
   CHECK_EQ(ReadOnlyRoots(isolate).empty_property_array(),
            fun->property_array());
   CHECK_EQ(ReadOnlyRoots(isolate).empty_fixed_array(), fun->elements());
@@ -3047,7 +3047,7 @@ TEST(CreatePromiseGetCapabilitiesExecutorContext) {
   Handle<Object> result_obj =
       ft.Call(isolate->factory()->undefined_value()).ToHandleChecked();
   CHECK(IsContext(*result_obj));
-  Handle<Context> context_js = Handle<Context>::cast(result_obj);
+  Handle<Context> context_js = Cast<Context>(result_obj);
   CHECK_EQ(PromiseBuiltins::kCapabilitiesContextLength, context_js->length());
   CHECK_EQ(isolate->root(RootIndex::kEmptyScopeInfo), context_js->scope_info());
   CHECK_EQ(*isolate->native_context(), context_js->native_context());
@@ -3077,8 +3077,7 @@ TEST(NewPromiseCapability) {
 
     Handle<Object> result_obj = ft.Call().ToHandleChecked();
     CHECK(IsPromiseCapability(*result_obj));
-    Handle<PromiseCapability> result =
-        Handle<PromiseCapability>::cast(result_obj);
+    Handle<PromiseCapability> result = Cast<PromiseCapability>(result_obj);
 
     CHECK(IsJSPromise(result->promise()));
     CHECK(IsJSFunction(result->resolve()));
@@ -3123,7 +3122,7 @@ TEST(NewPromiseCapability) {
     FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
 
     Handle<JSFunction> constructor_fn =
-        Handle<JSFunction>::cast(v8::Utils::OpenHandle(*CompileRun(
+        Cast<JSFunction>(v8::Utils::OpenHandle(*CompileRun(
             "(function FakePromise(executor) {"
             "  var self = this;"
             "  function resolve(value) { self.resolvedValue = value; }"
@@ -3133,8 +3132,7 @@ TEST(NewPromiseCapability) {
 
     Handle<Object> result_obj = ft.Call(constructor_fn).ToHandleChecked();
     CHECK(IsPromiseCapability(*result_obj));
-    Handle<PromiseCapability> result =
-        Handle<PromiseCapability>::cast(result_obj);
+    Handle<PromiseCapability> result = Cast<PromiseCapability>(result_obj);
 
     CHECK(IsJSObject(result->promise()));
     Handle<JSObject> promise(JSObject::cast(result->promise()), isolate);
@@ -3783,8 +3781,8 @@ TEST(ExtractFixedArraySimpleIntPtrParameters) {
   CHECK_EQ(Smi::cast(result->get(0)).value(), 1234);
   CHECK(IsTheHole(result->get(1), isolate));
 
-  Handle<FixedDoubleArray> source_double = Handle<FixedDoubleArray>::cast(
-      isolate->factory()->NewFixedDoubleArray(5));
+  Handle<FixedDoubleArray> source_double =
+      Cast<FixedDoubleArray>(isolate->factory()->NewFixedDoubleArray(5));
   source_double->set(0, 10);
   source_double->set(1, 11);
   source_double->set(2, 12);
@@ -3913,39 +3911,37 @@ TEST(IsDoubleElementsKind) {
         m.IsDoubleElementsKind(m.SmiToInt32(m.Parameter<Smi>(1))))));
   }
   FunctionTester ft(ft_tester.GenerateCode(), kNumParams);
-  CHECK_EQ(
-      (*Handle<Smi>::cast(
-           ft.Call(Handle<Smi>(Smi::FromInt(PACKED_DOUBLE_ELEMENTS), isolate))
-               .ToHandleChecked()))
-          .value(),
-      1);
-  CHECK_EQ(
-      (*Handle<Smi>::cast(
-           ft.Call(Handle<Smi>(Smi::FromInt(HOLEY_DOUBLE_ELEMENTS), isolate))
-               .ToHandleChecked()))
-          .value(),
-      1);
-  CHECK_EQ((*Handle<Smi>::cast(
-                ft.Call(Handle<Smi>(Smi::FromInt(HOLEY_ELEMENTS), isolate))
-                    .ToHandleChecked()))
+  CHECK_EQ((*Cast<Smi>(ft.Call(Handle<Smi>(Smi::FromInt(PACKED_DOUBLE_ELEMENTS),
+                                           isolate))
+                           .ToHandleChecked()))
                .value(),
-           0);
-  CHECK_EQ((*Handle<Smi>::cast(
-                ft.Call(Handle<Smi>(Smi::FromInt(PACKED_ELEMENTS), isolate))
-                    .ToHandleChecked()))
+           1);
+  CHECK_EQ((*Cast<Smi>(ft.Call(Handle<Smi>(Smi::FromInt(HOLEY_DOUBLE_ELEMENTS),
+                                           isolate))
+                           .ToHandleChecked()))
                .value(),
-           0);
-  CHECK_EQ((*Handle<Smi>::cast(
+           1);
+  CHECK_EQ(
+      (*Cast<Smi>(ft.Call(Handle<Smi>(Smi::FromInt(HOLEY_ELEMENTS), isolate))
+                      .ToHandleChecked()))
+          .value(),
+      0);
+  CHECK_EQ(
+      (*Cast<Smi>(ft.Call(Handle<Smi>(Smi::FromInt(PACKED_ELEMENTS), isolate))
+                      .ToHandleChecked()))
+          .value(),
+      0);
+  CHECK_EQ((*Cast<Smi>(
                 ft.Call(Handle<Smi>(Smi::FromInt(PACKED_SMI_ELEMENTS), isolate))
                     .ToHandleChecked()))
                .value(),
            0);
-  CHECK_EQ((*Handle<Smi>::cast(
+  CHECK_EQ((*Cast<Smi>(
                 ft.Call(Handle<Smi>(Smi::FromInt(HOLEY_SMI_ELEMENTS), isolate))
                     .ToHandleChecked()))
                .value(),
            0);
-  CHECK_EQ((*Handle<Smi>::cast(
+  CHECK_EQ((*Cast<Smi>(
                 ft.Call(Handle<Smi>(Smi::FromInt(DICTIONARY_ELEMENTS), isolate))
                     .ToHandleChecked()))
                .value(),
@@ -3988,7 +3984,7 @@ void TestCallJumpBuiltin(CallJumpMode mode,
   FunctionTester ft(asm_tester.GenerateCode(options), kNumParams);
   MaybeHandle<Object> result = ft.Call(CcTest::MakeString("abcdef"));
   CHECK(String::Equals(isolate, CcTest::MakeString("abcdefabcdef"),
-                       Handle<String>::cast(result.ToHandleChecked())));
+                       Cast<String>(result.ToHandleChecked())));
 }
 
 }  // namespace

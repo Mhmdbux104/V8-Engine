@@ -18,7 +18,7 @@ class FeedbackVectorTest : public TestWithContext {
     v8::MaybeLocal<v8::Value> v8_f =
         v8_context()->Global()->Get(v8_context(), NewString(name));
     Handle<JSFunction> f =
-        Handle<JSFunction>::cast(v8::Utils::OpenHandle(*v8_f.ToLocalChecked()));
+        Cast<JSFunction>(v8::Utils::OpenHandle(*v8_f.ToLocalChecked()));
     return f;
   }
 };
@@ -460,7 +460,7 @@ TEST_F(FeedbackVectorTest, VectorLoadICStates) {
   v8::MaybeLocal<v8::Value> v8_o =
       v8_context()->Global()->Get(v8_context(), NewString("o"));
   Handle<JSObject> o =
-      Handle<JSObject>::cast(v8::Utils::OpenHandle(*v8_o.ToLocalChecked()));
+      Cast<JSObject>(v8::Utils::OpenHandle(*v8_o.ToLocalChecked()));
   CHECK_EQ(o->map(), nexus.GetFirstMap());
 
   // Now go polymorphic.
@@ -569,7 +569,7 @@ TEST_F(FeedbackVectorTest, VectorLoadICOnSmi) {
   v8::MaybeLocal<v8::Value> v8_o =
       v8_context()->Global()->Get(v8_context(), NewString("o"));
   Handle<JSObject> o =
-      Handle<JSObject>::cast(v8::Utils::OpenHandle(*v8_o.ToLocalChecked()));
+      Cast<JSObject>(v8::Utils::OpenHandle(*v8_o.ToLocalChecked()));
   bool number_map_found = false;
   bool o_map_found = false;
   for (Handle<Map> current : maps) {

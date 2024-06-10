@@ -78,7 +78,7 @@ struct Input {
                                                                               \
     i::Handle<i::JSObject> exception_handle(                                  \
         i::JSObject::cast((isolate)->exception()), (isolate));                \
-    i::Handle<i::String> message_string = i::Handle<i::String>::cast(         \
+    i::Handle<i::String> message_string = i::Cast<i::String>(                 \
         i::JSReceiver::GetProperty((isolate), exception_handle, "message")    \
             .ToHandleChecked());                                              \
     (isolate)->clear_exception();                                             \
@@ -276,7 +276,7 @@ class ParsingTest : public TestWithContextAndZone {
       CHECK(isolate->has_exception());
       i::Handle<i::JSObject> exception_handle(
           i::JSObject::cast(isolate->exception()), isolate);
-      i::Handle<i::String> message_string = i::Handle<i::String>::cast(
+      i::Handle<i::String> message_string = i::Cast<i::String>(
           i::JSReceiver::GetProperty(isolate, exception_handle, "message")
               .ToHandleChecked());
       isolate->clear_exception();
@@ -3271,7 +3271,7 @@ TEST_F(ParsingTest, SerializationOfMaybeAssignmentFlag) {
   printf("\n");
   v8::Local<v8::Value> v = RunJS(src);
   i::Handle<i::Object> o = v8::Utils::OpenHandle(*v);
-  i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(o);
+  i::Handle<i::JSFunction> f = i::Cast<i::JSFunction>(o);
   i::Handle<i::Context> context(f->context(), isolate);
   i::AstValueFactory avf(zone(), isolate->ast_string_constants(),
                          HashSeed(isolate));
@@ -3317,7 +3317,7 @@ TEST_F(ParsingTest, IfArgumentsArrayAccessedThenParametersMaybeAssigned) {
   printf("\n");
   v8::Local<v8::Value> v = RunJS(src);
   i::Handle<i::Object> o = v8::Utils::OpenHandle(*v);
-  i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(o);
+  i::Handle<i::JSFunction> f = i::Cast<i::JSFunction>(o);
   i::Handle<i::Context> context(f->context(), isolate);
   i::AstValueFactory avf(zone(), isolate->ast_string_constants(),
                          HashSeed(isolate));
@@ -3474,7 +3474,7 @@ TEST_F(ParsingTest, InnerAssignment) {
           printf("%s\n", program.begin());
           v8::Local<v8::Value> v = RunJS(program.begin());
           i::Handle<i::Object> o = v8::Utils::OpenHandle(*v);
-          i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(o);
+          i::Handle<i::JSFunction> f = i::Cast<i::JSFunction>(o);
           i::Handle<i::SharedFunctionInfo> shared =
               i::handle(f->shared(), isolate);
           i::UnoptimizedCompileFlags flags =
@@ -3592,7 +3592,7 @@ TEST_F(ParsingTest, MaybeAssignedParameters) {
       printf("%s\n", program.begin());
       v8::Local<v8::Value> v = RunJS(program.begin());
       i::Handle<i::Object> o = v8::Utils::OpenHandle(*v);
-      i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(o);
+      i::Handle<i::JSFunction> f = i::Cast<i::JSFunction>(o);
       i::Handle<i::SharedFunctionInfo> shared = i::handle(f->shared(), isolate);
       i::UnoptimizedCompileState state;
       i::ReusableUnoptimizedCompileState reusable_state(isolate);
@@ -4192,7 +4192,7 @@ i::Scope* DeserializeFunctionScope(i::Isolate* isolate, i::Zone* zone,
                                    i::Handle<i::JSObject> m, const char* name) {
   i::AstValueFactory avf(zone, isolate->ast_string_constants(),
                          HashSeed(isolate));
-  i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(
+  i::Handle<i::JSFunction> f = i::Cast<i::JSFunction>(
       i::JSReceiver::GetProperty(isolate, m, name).ToHandleChecked());
   i::DeclarationScope* script_scope =
       zone->New<i::DeclarationScope>(zone, &avf);
@@ -4218,7 +4218,7 @@ TEST_F(ParsingTest, AsmModuleFlag) {
 
   v8::Local<v8::Value> v = RunJS(src);
   i::Handle<i::Object> o = v8::Utils::OpenHandle(*v);
-  i::Handle<i::JSObject> m = i::Handle<i::JSObject>::cast(o);
+  i::Handle<i::JSObject> m = i::Cast<i::JSObject>(o);
 
   // The asm.js module should be marked as such.
   i::Scope* s = DeserializeFunctionScope(isolate, zone(), m, "f");

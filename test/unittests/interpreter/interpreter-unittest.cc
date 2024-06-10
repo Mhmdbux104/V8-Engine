@@ -1630,8 +1630,7 @@ TEST_F(InterpreterTest, InterpreterJumpConstantWith16BitOperand) {
   }
 
   Handle<Object> return_value = RunBytecode(bytecode_array, metadata);
-  CHECK_EQ(Handle<HeapNumber>::cast(return_value)->value(),
-           256.0 / 2 * (1.5 + 256.5));
+  CHECK_EQ(Cast<HeapNumber>(return_value)->value(), 256.0 / 2 * (1.5 + 256.5));
 }
 
 TEST_F(InterpreterTest, InterpreterJumpWith32BitOperand) {
@@ -1671,7 +1670,7 @@ TEST_F(InterpreterTest, InterpreterJumpWith32BitOperand) {
   }
 
   Handle<Object> return_value = RunBytecode(bytecode_array);
-  CHECK_EQ(Handle<HeapNumber>::cast(return_value)->value(), 65536.5);
+  CHECK_EQ(Cast<HeapNumber>(return_value)->value(), 65536.5);
 }
 
 static const Token::Value kComparisonTypes[] = {
@@ -2143,7 +2142,7 @@ TEST_F(InterpreterTest, InterpreterInstanceOf) {
   Handle<i::JSFunction> func = factory->NewFunctionForTesting(name);
   Handle<i::JSObject> instance = factory->NewJSObject(func);
   Handle<i::Object> other = factory->NewNumber(3.3333);
-  Handle<i::Object> cases[] = {Handle<i::Object>::cast(instance), other};
+  Handle<i::Object> cases[] = {Cast<i::Object>(instance), other};
   for (size_t i = 0; i < arraysize(cases); i++) {
     bool expected_value = (i == 0);
     FeedbackVectorSpec feedback_spec(zone());
@@ -2273,7 +2272,7 @@ TEST_F(InterpreterTest, InterpreterTypeof) {
 
     auto callable = tester.GetCallable<>();
     Handle<v8::internal::String> return_value =
-        Handle<v8::internal::String>::cast(callable().ToHandleChecked());
+        Cast<v8::internal::String>(callable().ToHandleChecked());
     auto actual = return_value->ToCString();
     CHECK_EQ(strcmp(&actual[0], typeof_vals[i].second), 0);
   }
@@ -4320,7 +4319,7 @@ TEST_F(InterpreterTest, InterpreterCallWideRegisters) {
     InterpreterTester tester(i_isolate(), source.c_str());
     auto callable = tester.GetCallable();
     Handle<Object> return_val = callable().ToHandleChecked();
-    Handle<String> return_string = Handle<String>::cast(return_val);
+    Handle<String> return_string = Cast<String>(return_val);
     CHECK_EQ(return_string->length(), kLength);
     for (int i = 0; i < kLength; i += 1) {
       CHECK_EQ(return_string->Get(i), 65 + (i % kPeriod));
@@ -4756,7 +4755,7 @@ TEST_F(InterpreterTest, InterpreterWithNativeStack) {
                                           .ToLocalChecked())
            .ToLocalChecked());
 
-  i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(o);
+  i::Handle<i::JSFunction> f = i::Cast<i::JSFunction>(o);
 
   CHECK(f->shared()->HasBytecodeArray());
   i::Tagged<i::Code> code = f->shared()->GetCode(i_isolate());
@@ -4807,7 +4806,7 @@ TEST_F(InterpreterTest, InterpreterCollectSourcePositions) {
       "  return 1;\n"
       "})";
 
-  Handle<JSFunction> function = Handle<JSFunction>::cast(v8::Utils::OpenHandle(
+  Handle<JSFunction> function = Cast<JSFunction>(v8::Utils::OpenHandle(
       *v8::Local<v8::Function>::Cast(CompileRun(source))));
 
   Handle<SharedFunctionInfo> sfi = handle(function->shared(), i_isolate());
@@ -4832,7 +4831,7 @@ TEST_F(InterpreterTest, InterpreterCollectSourcePositions_StackOverflow) {
       "  return 1;\n"
       "})";
 
-  Handle<JSFunction> function = Handle<JSFunction>::cast(v8::Utils::OpenHandle(
+  Handle<JSFunction> function = Cast<JSFunction>(v8::Utils::OpenHandle(
       *v8::Local<v8::Function>::Cast(CompileRun(source))));
 
   Handle<SharedFunctionInfo> sfi = handle(function->shared(), i_isolate());
@@ -4870,7 +4869,7 @@ TEST_F(InterpreterTest, InterpreterCollectSourcePositions_ThrowFrom1stFrame) {
       });
       )javascript";
 
-  Handle<JSFunction> function = Handle<JSFunction>::cast(v8::Utils::OpenHandle(
+  Handle<JSFunction> function = Cast<JSFunction>(v8::Utils::OpenHandle(
       *v8::Local<v8::Function>::Cast(CompileRun(source))));
 
   Handle<SharedFunctionInfo> sfi = handle(function->shared(), i_isolate());
@@ -4906,7 +4905,7 @@ TEST_F(InterpreterTest, InterpreterCollectSourcePositions_ThrowFrom2ndFrame) {
       });
       )javascript";
 
-  Handle<JSFunction> function = Handle<JSFunction>::cast(v8::Utils::OpenHandle(
+  Handle<JSFunction> function = Cast<JSFunction>(v8::Utils::OpenHandle(
       *v8::Local<v8::Function>::Cast(CompileRun(source))));
 
   Handle<SharedFunctionInfo> sfi = handle(function->shared(), i_isolate());
@@ -4940,9 +4939,8 @@ void CheckStringEqual(const char* expected_ptr, const char* actual_ptr) {
 }
 
 void CheckStringEqual(const char* expected_ptr, Handle<Object> actual_handle) {
-  v8::String::Utf8Value utf8(
-      v8::Isolate::GetCurrent(),
-      v8::Utils::ToLocal(Handle<String>::cast(actual_handle)));
+  v8::String::Utf8Value utf8(v8::Isolate::GetCurrent(),
+                             v8::Utils::ToLocal(Cast<String>(actual_handle)));
   CheckStringEqual(expected_ptr, *utf8);
 }
 
@@ -4963,7 +4961,7 @@ TEST_F(InterpreterTest, InterpreterCollectSourcePositions_GenerateStackTrace) {
       });
       )javascript";
 
-  Handle<JSFunction> function = Handle<JSFunction>::cast(v8::Utils::OpenHandle(
+  Handle<JSFunction> function = Cast<JSFunction>(v8::Utils::OpenHandle(
       *v8::Local<v8::Function>::Cast(CompileRun(source))));
 
   Handle<SharedFunctionInfo> sfi = handle(function->shared(), i_isolate());
