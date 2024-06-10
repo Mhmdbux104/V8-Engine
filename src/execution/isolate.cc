@@ -4905,9 +4905,6 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
   has_fatal_error_ = false;
 
-  // The initialization process does not handle memory exhaustion.
-  AlwaysAllocateScope always_allocate(heap());
-
 #define ASSIGN_ELEMENT(CamelName, hacker_name)                  \
   isolate_addresses_[IsolateAddressId::k##CamelName##Address] = \
       reinterpret_cast<Address>(hacker_name##_address());
