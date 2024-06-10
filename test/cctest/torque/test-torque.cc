@@ -829,7 +829,7 @@ TEST(TestFullyGeneratedClassFromCpp) {
   { m.Return(m.TestFullyGeneratedClassFromCpp()); }
   FunctionTester ft(asm_tester.GenerateCode(), kNumParams);
   Handle<ExportedSubClass> result =
-      Handle<ExportedSubClass>::cast(ft.Call().ToHandleChecked());
+      Cast<ExportedSubClass>(ft.Call().ToHandleChecked());
   CHECK_EQ(result->c_field(), 7);
   CHECK_EQ(result->d_field(), 8);
   CHECK_EQ(result->e_field(), 9);

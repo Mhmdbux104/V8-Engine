@@ -522,7 +522,7 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
     MaybeObjectHandle maybe_handler = nexus.ExtractMegaDOMHandler();
     if (!maybe_handler.is_null()) {
       Handle<MegaDomHandler> handler =
-          Handle<MegaDomHandler>::cast(maybe_handler.object());
+          Cast<MegaDomHandler>(maybe_handler.object());
       if (!handler->accessor(kAcquireLoad).IsCleared()) {
         FunctionTemplateInfoRef info = MakeRefAssumeMemoryFence(
             this, FunctionTemplateInfo::cast(
@@ -596,8 +596,7 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForGlobalAccess(
   // The wanted name belongs (or did belong) to a property on the global
   // object and the feedback is the cell holding its value.
   return *zone()->New<GlobalAccessFeedback>(
-      MakeRefAssumeMemoryFence(this,
-                               Handle<PropertyCell>::cast(feedback_value)),
+      MakeRefAssumeMemoryFence(this, Cast<PropertyCell>(feedback_value)),
       nexus.kind());
 }
 

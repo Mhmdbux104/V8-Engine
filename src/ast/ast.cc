@@ -517,7 +517,7 @@ void ObjectLiteralBoilerplateBuilder::BuildBoilerplateDescription(
             ? isolate->factory()
                   ->template NewNumberFromUint<AllocationType::kOld>(
                       element_index)
-            : Handle<Object>::cast(key_literal->AsRawPropertyName()->string());
+            : Cast<Object>(key_literal->AsRawPropertyName()->string());
     Handle<Object> value = GetBoilerplateValue(property->value(), isolate);
     boilerplate_description->set_key_value(position++, *key, *value);
   }

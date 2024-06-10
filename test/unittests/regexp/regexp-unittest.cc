@@ -646,8 +646,7 @@ static Handle<JSRegExp> CreateJSRegExp(Handle<String> source, Handle<Code> code,
   Isolate* isolate = reinterpret_cast<i::Isolate*>(v8::Isolate::GetCurrent());
   Factory* factory = isolate->factory();
   Handle<JSFunction> constructor = isolate->regexp_function();
-  Handle<JSRegExp> regexp =
-      Handle<JSRegExp>::cast(factory->NewJSObject(constructor));
+  Handle<JSRegExp> regexp = Cast<JSRegExp>(factory->NewJSObject(constructor));
 
   factory->SetRegExpIrregexpData(regexp, source, {}, 0,
                                  JSRegExp::kNoBacktrackLimit);
@@ -679,12 +678,12 @@ TEST_F(RegExpTest, MacroAssemblerNativeSuccess) {
 
   Handle<String> source = factory->NewStringFromStaticChars("");
   Handle<Object> code_object = m.GetCode(source);
-  Handle<Code> code = Handle<Code>::cast(code_object);
+  Handle<Code> code = Cast<Code>(code_object);
   Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
 
   int captures[4] = {42, 37, 87, 117};
   Handle<String> input = factory->NewStringFromStaticChars("foofoo");
-  Handle<SeqOneByteString> seq_input = Handle<SeqOneByteString>::cast(input);
+  Handle<SeqOneByteString> seq_input = Cast<SeqOneByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
   NativeRegExpMacroAssembler::Result result = Execute(
@@ -726,12 +725,12 @@ TEST_F(RegExpTest, MacroAssemblerNativeSimple) {
 
   Handle<String> source = factory->NewStringFromStaticChars("^foo");
   Handle<Object> code_object = m.GetCode(source);
-  Handle<Code> code = Handle<Code>::cast(code_object);
+  Handle<Code> code = Cast<Code>(code_object);
   Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
 
   int captures[4] = {42, 37, 87, 117};
   Handle<String> input = factory->NewStringFromStaticChars("foofoo");
-  Handle<SeqOneByteString> seq_input = Handle<SeqOneByteString>::cast(input);
+  Handle<SeqOneByteString> seq_input = Cast<SeqOneByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
   NativeRegExpMacroAssembler::Result result = Execute(
@@ -744,7 +743,7 @@ TEST_F(RegExpTest, MacroAssemblerNativeSimple) {
   CHECK_EQ(-1, captures[3]);
 
   input = factory->NewStringFromStaticChars("barbarbar");
-  seq_input = Handle<SeqOneByteString>::cast(input);
+  seq_input = Cast<SeqOneByteString>(input);
   start_adr = seq_input->GetCharsAddress();
 
   result = Execute(*regexp, *input, 0, start_adr, start_adr + input->length(),
@@ -782,7 +781,7 @@ TEST_F(RegExpTest, MacroAssemblerNativeSimpleUC16) {
 
   Handle<String> source = factory->NewStringFromStaticChars("^foo");
   Handle<Object> code_object = m.GetCode(source);
-  Handle<Code> code = Handle<Code>::cast(code_object);
+  Handle<Code> code = Cast<Code>(code_object);
   Handle<JSRegExp> regexp = CreateJSRegExp(source, code, true);
 
   int captures[4] = {42, 37, 87, 117};
@@ -792,7 +791,7 @@ TEST_F(RegExpTest, MacroAssemblerNativeSimpleUC16) {
       factory
           ->NewStringFromTwoByte(base::Vector<const base::uc16>(input_data, 6))
           .ToHandleChecked();
-  Handle<SeqTwoByteString> seq_input = Handle<SeqTwoByteString>::cast(input);
+  Handle<SeqTwoByteString> seq_input = Cast<SeqTwoByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
   NativeRegExpMacroAssembler::Result result = Execute(
@@ -810,7 +809,7 @@ TEST_F(RegExpTest, MacroAssemblerNativeSimpleUC16) {
       factory
           ->NewStringFromTwoByte(base::Vector<const base::uc16>(input_data2, 9))
           .ToHandleChecked();
-  seq_input = Handle<SeqTwoByteString>::cast(input);
+  seq_input = Cast<SeqTwoByteString>(input);
   start_adr = seq_input->GetCharsAddress();
 
   result = Execute(*regexp, *input, 0, start_adr,
@@ -840,11 +839,11 @@ TEST_F(RegExpTest, MacroAssemblerNativeBacktrack) {
 
   Handle<String> source = factory->NewStringFromStaticChars("..........");
   Handle<Object> code_object = m.GetCode(source);
-  Handle<Code> code = Handle<Code>::cast(code_object);
+  Handle<Code> code = Cast<Code>(code_object);
   Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
 
   Handle<String> input = factory->NewStringFromStaticChars("foofoo");
-  Handle<SeqOneByteString> seq_input = Handle<SeqOneByteString>::cast(input);
+  Handle<SeqOneByteString> seq_input = Cast<SeqOneByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
   NativeRegExpMacroAssembler::Result result = Execute(
@@ -878,11 +877,11 @@ TEST_F(RegExpTest, MacroAssemblerNativeBackReferenceLATIN1) {
 
   Handle<String> source = factory->NewStringFromStaticChars("^(..)..\1");
   Handle<Object> code_object = m.GetCode(source);
-  Handle<Code> code = Handle<Code>::cast(code_object);
+  Handle<Code> code = Cast<Code>(code_object);
   Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
 
   Handle<String> input = factory->NewStringFromStaticChars("fooofo");
-  Handle<SeqOneByteString> seq_input = Handle<SeqOneByteString>::cast(input);
+  Handle<SeqOneByteString> seq_input = Cast<SeqOneByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
   int output[4];
@@ -921,7 +920,7 @@ TEST_F(RegExpTest, MacroAssemblerNativeBackReferenceUC16) {
 
   Handle<String> source = factory->NewStringFromStaticChars("^(..)..\1");
   Handle<Object> code_object = m.GetCode(source);
-  Handle<Code> code = Handle<Code>::cast(code_object);
+  Handle<Code> code = Cast<Code>(code_object);
   Handle<JSRegExp> regexp = CreateJSRegExp(source, code, true);
 
   const base::uc16 input_data[6] = {'f', 0x2028, 'o', 'o', 'f', 0x2028};
@@ -929,7 +928,7 @@ TEST_F(RegExpTest, MacroAssemblerNativeBackReferenceUC16) {
       factory
           ->NewStringFromTwoByte(base::Vector<const base::uc16>(input_data, 6))
           .ToHandleChecked();
-  Handle<SeqTwoByteString> seq_input = Handle<SeqTwoByteString>::cast(input);
+  Handle<SeqTwoByteString> seq_input = Cast<SeqTwoByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
   int output[4];
@@ -974,11 +973,11 @@ TEST_F(RegExpTest, MacroAssemblernativeAtStart) {
 
   Handle<String> source = factory->NewStringFromStaticChars("(^f|ob)");
   Handle<Object> code_object = m.GetCode(source);
-  Handle<Code> code = Handle<Code>::cast(code_object);
+  Handle<Code> code = Cast<Code>(code_object);
   Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
 
   Handle<String> input = factory->NewStringFromStaticChars("foobar");
-  Handle<SeqOneByteString> seq_input = Handle<SeqOneByteString>::cast(input);
+  Handle<SeqOneByteString> seq_input = Cast<SeqOneByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
   NativeRegExpMacroAssembler::Result result = Execute(
@@ -1025,11 +1024,11 @@ TEST_F(RegExpTest, MacroAssemblerNativeBackRefNoCase) {
   Handle<String> source =
       factory->NewStringFromStaticChars("^(abc)\1\1(?!\1)...(?!\1)");
   Handle<Object> code_object = m.GetCode(source);
-  Handle<Code> code = Handle<Code>::cast(code_object);
+  Handle<Code> code = Cast<Code>(code_object);
   Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
 
   Handle<String> input = factory->NewStringFromStaticChars("aBcAbCABCxYzab");
-  Handle<SeqOneByteString> seq_input = Handle<SeqOneByteString>::cast(input);
+  Handle<SeqOneByteString> seq_input = Cast<SeqOneByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
   int output[4];
@@ -1117,12 +1116,12 @@ TEST_F(RegExpTest, MacroAssemblerNativeRegisters) {
 
   Handle<String> source = factory->NewStringFromStaticChars("<loop test>");
   Handle<Object> code_object = m.GetCode(source);
-  Handle<Code> code = Handle<Code>::cast(code_object);
+  Handle<Code> code = Cast<Code>(code_object);
   Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
 
   // String long enough for test (content doesn't matter).
   Handle<String> input = factory->NewStringFromStaticChars("foofoofoofoofoo");
-  Handle<SeqOneByteString> seq_input = Handle<SeqOneByteString>::cast(input);
+  Handle<SeqOneByteString> seq_input = Cast<SeqOneByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
   int output[6];
@@ -1154,12 +1153,12 @@ TEST_F(RegExpTest, MacroAssemblerStackOverflow) {
   Handle<String> source =
       factory->NewStringFromStaticChars("<stack overflow test>");
   Handle<Object> code_object = m.GetCode(source);
-  Handle<Code> code = Handle<Code>::cast(code_object);
+  Handle<Code> code = Cast<Code>(code_object);
   Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
 
   // String long enough for test (content doesn't matter).
   Handle<String> input = factory->NewStringFromStaticChars("dummy");
-  Handle<SeqOneByteString> seq_input = Handle<SeqOneByteString>::cast(input);
+  Handle<SeqOneByteString> seq_input = Cast<SeqOneByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
   NativeRegExpMacroAssembler::Result result = Execute(
@@ -1194,12 +1193,12 @@ TEST_F(RegExpTest, MacroAssemblerNativeLotsOfRegisters) {
   Handle<String> source =
       factory->NewStringFromStaticChars("<huge register space test>");
   Handle<Object> code_object = m.GetCode(source);
-  Handle<Code> code = Handle<Code>::cast(code_object);
+  Handle<Code> code = Cast<Code>(code_object);
   Handle<JSRegExp> regexp = CreateJSRegExp(source, code);
 
   // String long enough for test (content doesn't matter).
   Handle<String> input = factory->NewStringFromStaticChars("sample text");
-  Handle<SeqOneByteString> seq_input = Handle<SeqOneByteString>::cast(input);
+  Handle<SeqOneByteString> seq_input = Cast<SeqOneByteString>(input);
   Address start_adr = seq_input->GetCharsAddress();
 
   int captures[2];
@@ -1251,7 +1250,7 @@ TEST_F(RegExpTest, MacroAssembler) {
   HandleScope scope(i_isolate());
 
   Handle<String> source = factory->NewStringFromStaticChars("^f(o)o");
-  Handle<ByteArray> array = Handle<ByteArray>::cast(m.GetCode(source));
+  Handle<ByteArray> array = Cast<ByteArray>(m.GetCode(source));
   int captures[5];
   std::memset(captures, 0, sizeof(captures));
 
@@ -1784,13 +1783,12 @@ TEST_F(RegExpTest, PeepholeNoChange) {
   Handle<String> source = factory->NewStringFromStaticChars("^foo");
 
   v8_flags.regexp_peephole_optimization = false;
-  Handle<ByteArray> array = Handle<ByteArray>::cast(orig.GetCode(source));
+  Handle<ByteArray> array = Cast<ByteArray>(orig.GetCode(source));
   int length = array->length();
   uint8_t* byte_array = array->begin();
 
   v8_flags.regexp_peephole_optimization = true;
-  Handle<ByteArray> array_optimized =
-      Handle<ByteArray>::cast(opt.GetCode(source));
+  Handle<ByteArray> array_optimized = Cast<ByteArray>(opt.GetCode(source));
   uint8_t* byte_array_optimized = array_optimized->begin();
 
   CHECK_EQ(0, memcmp(byte_array, byte_array_optimized, length));
@@ -1819,12 +1817,11 @@ TEST_F(RegExpTest, PeepholeSkipUntilChar) {
   Handle<String> source = factory->NewStringFromStaticChars("dummy");
 
   v8_flags.regexp_peephole_optimization = false;
-  Handle<ByteArray> array = Handle<ByteArray>::cast(orig.GetCode(source));
+  Handle<ByteArray> array = Cast<ByteArray>(orig.GetCode(source));
   int length = array->length();
 
   v8_flags.regexp_peephole_optimization = true;
-  Handle<ByteArray> array_optimized =
-      Handle<ByteArray>::cast(opt.GetCode(source));
+  Handle<ByteArray> array_optimized = Cast<ByteArray>(opt.GetCode(source));
   int length_optimized = array_optimized->length();
 
   int length_expected = RegExpBytecodeLength(BC_LOAD_CURRENT_CHAR) +
@@ -1872,12 +1869,11 @@ TEST_F(RegExpTest, PeepholeSkipUntilBitInTable) {
   Handle<String> source = factory->NewStringFromStaticChars("dummy");
 
   v8_flags.regexp_peephole_optimization = false;
-  Handle<ByteArray> array = Handle<ByteArray>::cast(orig.GetCode(source));
+  Handle<ByteArray> array = Cast<ByteArray>(orig.GetCode(source));
   int length = array->length();
 
   v8_flags.regexp_peephole_optimization = true;
-  Handle<ByteArray> array_optimized =
-      Handle<ByteArray>::cast(opt.GetCode(source));
+  Handle<ByteArray> array_optimized = Cast<ByteArray>(opt.GetCode(source));
   int length_optimized = array_optimized->length();
 
   int length_expected = RegExpBytecodeLength(BC_LOAD_CURRENT_CHAR) +
@@ -1919,12 +1915,11 @@ TEST_F(RegExpTest, PeepholeSkipUntilCharPosChecked) {
   Handle<String> source = factory->NewStringFromStaticChars("dummy");
 
   v8_flags.regexp_peephole_optimization = false;
-  Handle<ByteArray> array = Handle<ByteArray>::cast(orig.GetCode(source));
+  Handle<ByteArray> array = Cast<ByteArray>(orig.GetCode(source));
   int length = array->length();
 
   v8_flags.regexp_peephole_optimization = true;
-  Handle<ByteArray> array_optimized =
-      Handle<ByteArray>::cast(opt.GetCode(source));
+  Handle<ByteArray> array_optimized = Cast<ByteArray>(opt.GetCode(source));
   int length_optimized = array_optimized->length();
 
   int length_expected = RegExpBytecodeLength(BC_CHECK_CURRENT_POSITION) +
@@ -1967,12 +1962,11 @@ TEST_F(RegExpTest, PeepholeSkipUntilCharAnd) {
   Handle<String> source = factory->NewStringFromStaticChars("dummy");
 
   v8_flags.regexp_peephole_optimization = false;
-  Handle<ByteArray> array = Handle<ByteArray>::cast(orig.GetCode(source));
+  Handle<ByteArray> array = Cast<ByteArray>(orig.GetCode(source));
   int length = array->length();
 
   v8_flags.regexp_peephole_optimization = true;
-  Handle<ByteArray> array_optimized =
-      Handle<ByteArray>::cast(opt.GetCode(source));
+  Handle<ByteArray> array_optimized = Cast<ByteArray>(opt.GetCode(source));
   int length_optimized = array_optimized->length();
 
   int length_expected = RegExpBytecodeLength(BC_CHECK_CURRENT_POSITION) +
@@ -2015,12 +2009,11 @@ TEST_F(RegExpTest, PeepholeSkipUntilCharOrChar) {
   Handle<String> source = factory->NewStringFromStaticChars("dummy");
 
   v8_flags.regexp_peephole_optimization = false;
-  Handle<ByteArray> array = Handle<ByteArray>::cast(orig.GetCode(source));
+  Handle<ByteArray> array = Cast<ByteArray>(orig.GetCode(source));
   int length = array->length();
 
   v8_flags.regexp_peephole_optimization = true;
-  Handle<ByteArray> array_optimized =
-      Handle<ByteArray>::cast(opt.GetCode(source));
+  Handle<ByteArray> array_optimized = Cast<ByteArray>(opt.GetCode(source));
   int length_optimized = array_optimized->length();
 
   int length_expected = RegExpBytecodeLength(BC_LOAD_CURRENT_CHAR) +
@@ -2074,12 +2067,11 @@ TEST_F(RegExpTest, PeepholeSkipUntilGtOrNotBitInTable) {
   Handle<String> source = factory->NewStringFromStaticChars("dummy");
 
   v8_flags.regexp_peephole_optimization = false;
-  Handle<ByteArray> array = Handle<ByteArray>::cast(orig.GetCode(source));
+  Handle<ByteArray> array = Cast<ByteArray>(orig.GetCode(source));
   int length = array->length();
 
   v8_flags.regexp_peephole_optimization = true;
-  Handle<ByteArray> array_optimized =
-      Handle<ByteArray>::cast(opt.GetCode(source));
+  Handle<ByteArray> array_optimized = Cast<ByteArray>(opt.GetCode(source));
   int length_optimized = array_optimized->length();
 
   int length_expected = RegExpBytecodeLength(BC_LOAD_CURRENT_CHAR) +
@@ -2153,7 +2145,7 @@ TEST_F(RegExpTest, PeepholeLabelFixupsInside) {
   Handle<String> source = factory->NewStringFromStaticChars("dummy");
 
   v8_flags.regexp_peephole_optimization = false;
-  Handle<ByteArray> array = Handle<ByteArray>::cast(orig.GetCode(source));
+  Handle<ByteArray> array = Cast<ByteArray>(orig.GetCode(source));
 
   for (int label_idx = 0; label_idx < 3; label_idx++) {
     for (int pos_idx = 0; pos_idx < 2; pos_idx++) {
@@ -2163,8 +2155,7 @@ TEST_F(RegExpTest, PeepholeLabelFixupsInside) {
   }
 
   v8_flags.regexp_peephole_optimization = true;
-  Handle<ByteArray> array_optimized =
-      Handle<ByteArray>::cast(opt.GetCode(source));
+  Handle<ByteArray> array_optimized = Cast<ByteArray>(opt.GetCode(source));
 
   const int pos_fixups[] = {
       0,  // Position before optimization should be unchanged.
@@ -2259,7 +2250,7 @@ TEST_F(RegExpTest, PeepholeLabelFixupsComplex) {
   Handle<String> source = factory->NewStringFromStaticChars("dummy");
 
   v8_flags.regexp_peephole_optimization = false;
-  Handle<ByteArray> array = Handle<ByteArray>::cast(orig.GetCode(source));
+  Handle<ByteArray> array = Cast<ByteArray>(orig.GetCode(source));
 
   for (int label_idx = 0; label_idx < 4; label_idx++) {
     for (int pos_idx = 0; pos_idx < 3; pos_idx++) {
@@ -2269,8 +2260,7 @@ TEST_F(RegExpTest, PeepholeLabelFixupsComplex) {
   }
 
   v8_flags.regexp_peephole_optimization = true;
-  Handle<ByteArray> array_optimized =
-      Handle<ByteArray>::cast(opt.GetCode(source));
+  Handle<ByteArray> array_optimized = Cast<ByteArray>(opt.GetCode(source));
 
   const int pos_fixups[] = {
       0,    // Position before optimization should be unchanged.

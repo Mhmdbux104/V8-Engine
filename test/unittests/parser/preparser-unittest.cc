@@ -721,7 +721,7 @@ TEST_F(PreParserTest, PreParserScopeAnalysis) {
       // Compile and run the script to get a pointer to the lazy function.
       v8::Local<v8::Value> v = TryRunJS(program.begin()).ToLocalChecked();
       i::Handle<i::Object> o = v8::Utils::OpenHandle(*v);
-      i::Handle<i::JSFunction> f = i::Handle<i::JSFunction>::cast(o);
+      i::Handle<i::JSFunction> f = i::Cast<i::JSFunction>(o);
       i::Handle<i::SharedFunctionInfo> shared = i::handle(f->shared(), isolate);
 
       if (inner.bailout == Bailout::BAILOUT_IF_OUTER_SLOPPY &&

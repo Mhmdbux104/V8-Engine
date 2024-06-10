@@ -91,7 +91,7 @@ BytecodeExpectationsPrinter::GetBytecodeArrayForGlobal(
   v8::Local<v8::Function> function = v8::Local<v8::Function>::Cast(
       context->Global()->Get(context, v8_global_name).ToLocalChecked());
   i::Handle<i::JSFunction> js_function =
-      i::Handle<i::JSFunction>::cast(v8::Utils::OpenHandle(*function));
+      i::Cast<i::JSFunction>(v8::Utils::OpenHandle(*function));
 
   i::Handle<i::BytecodeArray> bytecodes = i::handle(
       js_function->shared()->GetBytecodeArray(i_isolate()), i_isolate());
@@ -103,10 +103,10 @@ i::Handle<i::BytecodeArray>
 BytecodeExpectationsPrinter::GetBytecodeArrayForModule(
     v8::Local<v8::Module> module) const {
   i::Handle<i::Module> i_module = v8::Utils::OpenHandle(*module);
-  return i::handle(SharedFunctionInfo::cast(
-                       Handle<i::SourceTextModule>::cast(i_module)->code())
-                       ->GetBytecodeArray(i_isolate()),
-                   i_isolate());
+  return i::handle(
+      SharedFunctionInfo::cast(Cast<i::SourceTextModule>(i_module)->code())
+          ->GetBytecodeArray(i_isolate()),
+      i_isolate());
 }
 
 i::Handle<i::BytecodeArray>
@@ -128,8 +128,7 @@ BytecodeExpectationsPrinter::GetBytecodeArrayOfCallee(
           .ToLocalChecked();
   i::Handle<i::Object> i_object =
       v8::Utils::OpenHandle(*script->Run(context).ToLocalChecked());
-  i::Handle<i::JSFunction> js_function =
-      i::Handle<i::JSFunction>::cast(i_object);
+  i::Handle<i::JSFunction> js_function = i::Cast<i::JSFunction>(i_object);
   CHECK(js_function->shared()->HasBytecodeArray());
   return i::handle(js_function->shared()->GetBytecodeArray(i_isolate()),
                    i_isolate());

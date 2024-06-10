@@ -76,7 +76,7 @@ static v8::Local<v8::Function> CompileFunction(LocalContext* env,
 // Is there any debug info for the function?
 static bool HasBreakInfo(v8::Local<v8::Function> fun) {
   Handle<v8::internal::JSFunction> f =
-      Handle<v8::internal::JSFunction>::cast(v8::Utils::OpenHandle(*fun));
+      Cast<v8::internal::JSFunction>(v8::Utils::OpenHandle(*fun));
   return f->shared()->HasBreakInfo(f->GetIsolate());
 }
 
@@ -86,7 +86,7 @@ static i::Handle<i::BreakPoint> SetBreakPoint(v8::Local<v8::Function> fun,
                                               int position,
                                               const char* condition = nullptr) {
   i::Handle<i::JSFunction> function =
-      i::Handle<i::JSFunction>::cast(v8::Utils::OpenHandle(*fun));
+      i::Cast<i::JSFunction>(v8::Utils::OpenHandle(*fun));
   position += function->shared()->StartPosition();
   static int break_point_index = 0;
   i::Isolate* isolate = function->GetIsolate();
@@ -1387,7 +1387,7 @@ TEST(Regress1163547) {
   // At this point, the C.prototype - which holds the "f" accessor - is in
   // dictionary mode.
   auto constructor_fun =
-      Handle<i::JSFunction>::cast(v8::Utils::OpenHandle(*constructor));
+      Cast<i::JSFunction>(v8::Utils::OpenHandle(*constructor));
   CHECK(!i::JSObject::cast(constructor_fun->prototype())->HasFastProperties());
 
   // Run with breakpoint.
@@ -4482,7 +4482,7 @@ TEST(BreakLocationIterator) {
       "}             \n"
       "f");
   Handle<i::Object> function_obj = v8::Utils::OpenHandle(*result);
-  Handle<i::JSFunction> function = Handle<i::JSFunction>::cast(function_obj);
+  Handle<i::JSFunction> function = Cast<i::JSFunction>(function_obj);
   Handle<i::SharedFunctionInfo> shared(function->shared(), i_isolate);
 
   EnableDebugger(isolate);
