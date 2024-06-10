@@ -16,6 +16,40 @@
       "message": "This is the follow-up to last week\u0027s patch where we started enforcing this limit: by passing the canonicalized index around separately, we can allow it to be bigger. PTAL.\n\nReviewer\u0027s guide: start with `wasm-objects.cc` and `canonical-types.cc`.",
       "revId": "4474ca53c8fb2e7f5ed483dbb60b08be461e3cb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1fb64b4_a5badaf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-10T16:30:49Z",
+      "side": 1,
+      "message": "Generally looking good, will take another look when the bots are green.\nOne comment so far.",
+      "revId": "4474ca53c8fb2e7f5ed483dbb60b08be461e3cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e586e8f_a5735aae",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-10T16:30:49Z",
+      "side": 1,
+      "message": "Should we have a `kUnusedCanonicalIndex` somewhere? And can we assign some invalid value to it and on the uses DCHECK that we do not get that value?",
+      "revId": "4474ca53c8fb2e7f5ed483dbb60b08be461e3cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
