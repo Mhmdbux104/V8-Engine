@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c356d39_bc7b196e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-10T13:56:35Z",
+      "side": 1,
+      "message": "ptal.\n\nOn the docs browsing story, this resolves most of the regression but not all of it. I\u0027m still looking into the remainder.",
+      "revId": "7ee1f423ff1e4baa48768e76900fecc5bf470693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
