@@ -70,6 +70,30 @@
       },
       "revId": "574a3280d2721faf0b55c2c7cab89a865c04e472",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa5cf40_c799a403",
+        "filename": "test/mjsunit/regress/wasm/regress-344014332.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-10T10:17:15Z",
+      "side": 1,
+      "message": "\"it shouldn\u0027t matter as we only care about the ArraySet offset\" --\u003e Ideally, we\u0027d like to create the biggest array possible, and check that with this array, everything works well. If the array is small, then of course ArraySet will trap, but that\u0027s not really surprising...\n\nStill, given than there is no easy to create an array of \"max size\", then it probably doesn\u0027t matter how small the array is.\n\nAlso, creating such a large array actually triggers a OOM in 32-bit DEBUG builds, so let\u0027s just create a fairly small array and not worry too much.",
+      "parentUuid": "0fd2d30a_280f3364",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 47
+      },
+      "revId": "574a3280d2721faf0b55c2c7cab89a865c04e472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
