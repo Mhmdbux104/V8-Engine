@@ -16,6 +16,115 @@
       "message": "ptal.\n\nOn the docs browsing story, this resolves most of the regression but not all of it. I\u0027m still looking into the remainder.",
       "revId": "7ee1f423ff1e4baa48768e76900fecc5bf470693",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b421049_8f0671de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-10T14:04:06Z",
+      "side": 1,
+      "message": "+Dominik for more eyes.",
+      "revId": "7ee1f423ff1e4baa48768e76900fecc5bf470693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea6e4f8_78eb0cd6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-10T14:04:06Z",
+      "side": 1,
+      "message": "I\u0027d return a `std::pair` here or maybe even a tuple-struct that has both limits as named fields.",
+      "range": {
+        "startLine": 2563,
+        "startChar": 0,
+        "endLine": 2563,
+        "endChar": 4
+      },
+      "revId": "7ee1f423ff1e4baa48768e76900fecc5bf470693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626d74f4_2403aa33",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-10T14:04:06Z",
+      "side": 1,
+      "message": "To double check: This is just copying over the existing limit computation code, right? (Looks nice!)",
+      "range": {
+        "startLine": 2563,
+        "startChar": 11,
+        "endLine": 2563,
+        "endChar": 37
+      },
+      "revId": "7ee1f423ff1e4baa48768e76900fecc5bf470693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e38e0851_bec64347",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2650,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-10T14:04:06Z",
+      "side": 1,
+      "message": "I think we should put this behind a field trial and Finch it. It may have large effects around loading and we should understand them if we move the needle.",
+      "range": {
+        "startLine": 2650,
+        "startChar": 11,
+        "endLine": 2650,
+        "endChar": 46
+      },
+      "revId": "7ee1f423ff1e4baa48768e76900fecc5bf470693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485083bd_823d9211",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2655,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-10T14:04:06Z",
+      "side": 1,
+      "message": "It would still affect the incremental markin time window, right?\n\nDoes this have an impact on your measurements?",
+      "range": {
+        "startLine": 2655,
+        "startChar": 7,
+        "endLine": 2655,
+        "endChar": 11
+      },
+      "revId": "7ee1f423ff1e4baa48768e76900fecc5bf470693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
