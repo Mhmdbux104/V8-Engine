@@ -103,6 +103,30 @@
       },
       "revId": "e6173089f9604902a93a071343fb799eb075e097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b76d8f3_aba7789c",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-10T13:24:16Z",
+      "side": 1,
+      "message": "Okay. I don\u0027t think we need this anymore and could just let it underflow. Either way is fine.",
+      "parentUuid": "a13d7020_2269fe8a",
+      "range": {
+        "startLine": 394,
+        "startChar": 34,
+        "endLine": 394,
+        "endChar": 38
+      },
+      "revId": "e6173089f9604902a93a071343fb799eb075e097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
