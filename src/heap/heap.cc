@@ -2700,8 +2700,6 @@ void Heap::MinorMarkSweep() {
 
   TRACE_GC(tracer(), GCTracer::Scope::MINOR_MS);
 
-  AlwaysAllocateScope always_allocate(this);
-
   SetGCState(MINOR_MARK_SWEEP);
   minor_mark_sweep_collector_->CollectGarbage();
   SetGCState(NOT_IN_GC);
@@ -2744,10 +2742,6 @@ void Heap::Scavenge() {
   ConcurrentMarking::PauseScope pause_js_marking(concurrent_marking());
   CppHeap::PauseConcurrentMarkingScope pause_cpp_marking(
       CppHeap::From(cpp_heap_));
-  // There are soft limits in the allocation code, designed to trigger a mark
-  // sweep collection by failing allocations. There is no sense in trying to
-  // trigger one during scavenge: scavenges allocation should always succeed.
-  AlwaysAllocateScope scope(this);
 
   // Bump-pointer allocations done during scavenge are not real allocations.
   // Pause the inline allocation steps.
