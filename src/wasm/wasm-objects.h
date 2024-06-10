@@ -589,7 +589,12 @@ class WasmTagObject
   static Handle<WasmTagObject> New(Isolate* isolate,
                                    const wasm::FunctionSig* sig,
                                    uint32_t canonical_type_index,
+<<<<<<< HEAD   (f6b618 Version 12.0.267.30)
                                    Handle<HeapObject> tag);
+=======
+                                   DirectHandle<HeapObject> tag,
+                                   Handle<HeapObject> instance);
+>>>>>>> CHANGE (89dc6e [wasm] Add missing type canonicalization for exceptions JS A)
 
   TQ_OBJECT_CONSTRUCTORS(WasmTagObject)
 };
