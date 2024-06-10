@@ -46,6 +46,30 @@
       },
       "revId": "574a3280d2721faf0b55c2c7cab89a865c04e472",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd2d30a_280f3364",
+        "filename": "test/mjsunit/regress/wasm/regress-344014332.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-10T10:03:28Z",
+      "side": 1,
+      "message": "But then, let\u0027s just decrease the length? We could set it to an arbitrary value, 1, 42, 360, whatever, it shouldn\u0027t matter as we only care about the `ArraySet` offset?",
+      "parentUuid": "fd8c025c_16f2d42c",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 47
+      },
+      "revId": "574a3280d2721faf0b55c2c7cab89a865c04e472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
