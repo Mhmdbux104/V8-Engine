@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e4e98d_9af87f21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-10T21:02:37Z",
+      "side": 1,
+      "message": "Please link the design doc as well.",
+      "revId": "3996e7d7c3a6cbbfb162f41137b11c94179830c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f572aa7a_48d6910a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-10T21:02:37Z",
+      "side": 1,
+      "message": "Looks pretty good! Mostly nits.",
+      "revId": "3996e7d7c3a6cbbfb162f41137b11c94179830c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d1fd50_4062feb7",
+        "filename": "include/v8-callbacks.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-10T21:02:37Z",
+      "side": 1,
+      "message": "`enum class`",
+      "revId": "3996e7d7c3a6cbbfb162f41137b11c94179830c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c9ffb48_0b025c7f",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-10T21:02:37Z",
+      "side": 1,
+      "message": "Existing bug, but `ImportCall(kSource, ...)` seems wrong here. `CallPrinter` is used for decompiling call expressions in error messages, so what\u0027s printed should be user readable. This should be changed to print the dynamic import forms `import(...)` or `import.source(...)`.",
+      "revId": "3996e7d7c3a6cbbfb162f41137b11c94179830c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d9d7cd_6fd0a2e3",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5879,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-10T21:02:37Z",
+      "side": 1,
+      "message": "Please prefer issue numbers for TODOs, like `TODO(42204365)`.",
+      "range": {
+        "startLine": 5879,
+        "startChar": 4,
+        "endLine": 5879,
+        "endChar": 21
+      },
+      "revId": "3996e7d7c3a6cbbfb162f41137b11c94179830c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2bccdc_ae04341b",
+        "filename": "src/objects/source-text-module.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-10T21:02:37Z",
+      "side": 1,
+      "message": "How many bits does `position` need? `phase` only needs 1 bit right now, and probably won\u0027t need more than 2 bits in the future. It\u0027d be nice to save space and put that and `position` together instead of a new `Smi` field.",
+      "revId": "3996e7d7c3a6cbbfb162f41137b11c94179830c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e87184f_ee225578",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 3983,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-10T21:02:37Z",
+      "side": 1,
+      "message": "Style nit: prefer `const bool` here.",
+      "revId": "3996e7d7c3a6cbbfb162f41137b11c94179830c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b3b48d3_29ea8432",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-10T21:02:37Z",
+      "side": 1,
+      "message": "Ditto on TODO(issue number).",
+      "revId": "3996e7d7c3a6cbbfb162f41137b11c94179830c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55d01b60_1821a697",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-10T21:02:37Z",
+      "side": 1,
+      "message": "Style nit: for `DCHECK_EQ` the constant value usually comes first.",
+      "revId": "3996e7d7c3a6cbbfb162f41137b11c94179830c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac39b9ff_4165cf0e",
+        "filename": "test/unittests/parser/parsing-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 9741,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-10T21:02:37Z",
+      "side": 1,
+      "message": "Here and below, you can use an `internal::FlagScope` here instead of manually setting the flag.",
+      "revId": "3996e7d7c3a6cbbfb162f41137b11c94179830c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
