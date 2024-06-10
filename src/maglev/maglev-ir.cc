@@ -6092,8 +6092,9 @@ DEF_STORE_TYPED_ARRAY(StoreDoubleTypedArrayElement, DoubleRegister,
 void Jump::SetValueLocationConstraints() {}
 void Jump::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   // Avoid emitting a jump to the next block.
-  if (target() != state.next_block()) {
-    __ Jump(target()->label());
+  BasicBlock* target_block = target()->RealJumpTarget();
+  if (target_block != state.next_block()) {
+    __ Jump(target_block->label());
   }
 }
 
@@ -6101,8 +6102,9 @@ void CheckpointedJump::SetValueLocationConstraints() {}
 void CheckpointedJump::GenerateCode(MaglevAssembler* masm,
                                     const ProcessingState& state) {
   // Avoid emitting a jump to the next block.
-  if (target() != state.next_block()) {
-    __ Jump(target()->label());
+  BasicBlock* target_block = target()->RealJumpTarget();
+  if (target_block != state.next_block()) {
+    __ Jump(target_block->label());
   }
 }
 
@@ -6243,8 +6245,10 @@ void BranchIfSmi::SetValueLocationConstraints() {
 }
 void BranchIfSmi::GenerateCode(MaglevAssembler* masm,
                                const ProcessingState& state) {
-  __ Branch(__ CheckSmi(ToRegister(condition_input())), if_true(), if_false(),
-            state.next_block());
+  BasicBlock* if_true_target = if_true()->RealJumpTarget();
+  BasicBlock* if_false_target = if_false()->RealJumpTarget();
+  __ Branch(__ CheckSmi(ToRegister(condition_input())), if_true_target,
+            if_false_target, state.next_block());
 }
 
 void BranchIfRootConstant::SetValueLocationConstraints() {
@@ -6253,7 +6257,9 @@ void BranchIfRootConstant::SetValueLocationConstraints() {
 void BranchIfRootConstant::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
   __ CompareRoot(ToRegister(condition_input()), root_index());
-  __ Branch(ConditionFor(Operation::kEqual), if_true(), if_false(),
+  BasicBlock* if_true_target = if_true()->RealJumpTarget();
+  BasicBlock* if_false_target = if_false()->RealJumpTarget();
+  __ Branch(ConditionFor(Operation::kEqual), if_true_target, if_false_target,
             state.next_block());
 }
 
@@ -6264,11 +6270,13 @@ void BranchIfToBooleanTrue::SetValueLocationConstraints() {
 void BranchIfToBooleanTrue::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
   // BasicBlocks are zone allocated and so safe to be casted to ZoneLabelRef.
+  BasicBlock* if_true_target = if_true()->RealJumpTarget();
+  BasicBlock* if_false_target = if_false()->RealJumpTarget();
   ZoneLabelRef true_label =
-      ZoneLabelRef::UnsafeFromLabelPointer(if_true()->label());
+      ZoneLabelRef::UnsafeFromLabelPointer(if_true_target->label());
   ZoneLabelRef false_label =
-      ZoneLabelRef::UnsafeFromLabelPointer(if_false()->label());
-  bool fallthrough_when_true = (if_true() == state.next_block());
+      ZoneLabelRef::UnsafeFromLabelPointer(if_false_target->label());
+  bool fallthrough_when_true = (if_true_target == state.next_block());
   __ ToBoolean(ToRegister(condition_input()), check_type(), true_label,
                false_label, fallthrough_when_true);
 }
@@ -6279,8 +6287,10 @@ void BranchIfInt32ToBooleanTrue::SetValueLocationConstraints() {
 }
 void BranchIfInt32ToBooleanTrue::GenerateCode(MaglevAssembler* masm,
                                               const ProcessingState& state) {
+  BasicBlock* if_true_target = if_true()->RealJumpTarget();
+  BasicBlock* if_false_target = if_false()->RealJumpTarget();
   __ CompareInt32AndBranch(ToRegister(condition_input()), 0, kNotEqual,
-                           if_true(), if_false(), state.next_block());
+                           if_true_target, if_false_target, state.next_block());
 }
 
 void BranchIfFloat64ToBooleanTrue::SetValueLocationConstraints() {
@@ -6293,9 +6303,12 @@ void BranchIfFloat64ToBooleanTrue::GenerateCode(MaglevAssembler* masm,
   DoubleRegister double_scratch = temps.AcquireDouble();
 
   __ Move(double_scratch, 0.0);
-  __ CompareFloat64AndBranch(ToDoubleRegister(condition_input()),
-                             double_scratch, kEqual, if_false(), if_true(),
-                             state.next_block(), if_false());
+  BasicBlock* if_true_target = if_true()->RealJumpTarget();
+  BasicBlock* if_false_target = if_false()->RealJumpTarget();
+
+  __ CompareFloat64AndBranch(
+      ToDoubleRegister(condition_input()), double_scratch, kEqual,
+      if_false_target, if_true_target, state.next_block(), if_false_target);
 }
 
 void BranchIfFloat64IsHole::SetValueLocationConstraints() {
@@ -6308,22 +6321,25 @@ void BranchIfFloat64IsHole::GenerateCode(MaglevAssembler* masm,
   Register scratch = temps.Acquire();
   DoubleRegister input = ToDoubleRegister(condition_input());
   // See MaglevAssembler::Branch.
-  bool fallthrough_when_true = if_true() == state.next_block();
-  bool fallthrough_when_false = if_false() == state.next_block();
+  BasicBlock* if_true_target = if_true()->RealJumpTarget();
+  BasicBlock* if_false_target = if_false()->RealJumpTarget();
+
+  bool fallthrough_when_true = if_true_target == state.next_block();
+  bool fallthrough_when_false = if_false_target == state.next_block();
   if (fallthrough_when_false) {
     if (fallthrough_when_true) {
       // If both paths are a fallthrough, do nothing.
-      DCHECK_EQ(if_true(), if_false());
+      DCHECK_EQ(if_true_target, if_false_target);
       return;
     }
     // Jump over the false block if true, otherwise fall through into it.
-    __ JumpIfHoleNan(input, scratch, if_true()->label(), Label::kFar);
+    __ JumpIfHoleNan(input, scratch, if_true_target->label(), Label::kFar);
   } else {
     // Jump to the false block if true.
-    __ JumpIfNotHoleNan(input, scratch, if_false()->label(), Label::kFar);
+    __ JumpIfNotHoleNan(input, scratch, if_false_target->label(), Label::kFar);
     // Jump to the true block if it's not the next block.
     if (!fallthrough_when_true) {
-      __ Jump(if_true()->label(), Label::kFar);
+      __ Jump(if_true_target->label(), Label::kFar);
     }
   }
 }
@@ -6355,9 +6371,12 @@ void BranchIfFloat64Compare::GenerateCode(MaglevAssembler* masm,
                                           const ProcessingState& state) {
   DoubleRegister left = ToDoubleRegister(left_input());
   DoubleRegister right = ToDoubleRegister(right_input());
+  BasicBlock* if_true_target = if_true()->RealJumpTarget();
+  BasicBlock* if_false_target = if_false()->RealJumpTarget();
+
   __ CompareFloat64AndBranch(left, right, ConditionForFloat64(operation_),
-                             if_true(), if_false(), state.next_block(),
-                             if_false());
+                             if_true_target, if_false_target,
+                             state.next_block(), if_false_target);
 }
 
 void BranchIfReferenceEqual::SetValueLocationConstraints() {
@@ -6369,7 +6388,9 @@ void BranchIfReferenceEqual::GenerateCode(MaglevAssembler* masm,
   Register left = ToRegister(left_input());
   Register right = ToRegister(right_input());
   __ CmpTagged(left, right);
-  __ Branch(kEqual, if_true(), if_false(), state.next_block());
+  BasicBlock* if_true_target = if_true()->RealJumpTarget();
+  BasicBlock* if_false_target = if_false()->RealJumpTarget();
+  __ Branch(kEqual, if_true_target, if_false_target, state.next_block());
 }
 
 void BranchIfInt32Compare::SetValueLocationConstraints() {
@@ -6380,8 +6401,10 @@ void BranchIfInt32Compare::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
   Register left = ToRegister(left_input());
   Register right = ToRegister(right_input());
-  __ CompareInt32AndBranch(left, right, ConditionFor(operation_), if_true(),
-                           if_false(), state.next_block());
+  BasicBlock* if_true_target = if_true()->RealJumpTarget();
+  BasicBlock* if_false_target = if_false()->RealJumpTarget();
+  __ CompareInt32AndBranch(left, right, ConditionFor(operation_),
+                           if_true_target, if_false_target, state.next_block());
 }
 
 void BranchIfUint32Compare::SetValueLocationConstraints() {
@@ -6392,8 +6415,11 @@ void BranchIfUint32Compare::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
   Register left = ToRegister(left_input());
   Register right = ToRegister(right_input());
+  BasicBlock* if_true_target = if_true()->RealJumpTarget();
+  BasicBlock* if_false_target = if_false()->RealJumpTarget();
+
   __ CompareInt32AndBranch(left, right, UnsignedConditionFor(operation_),
-                           if_true(), if_false(), state.next_block());
+                           if_true_target, if_false_target, state.next_block());
 }
 
 void BranchIfUndefinedOrNull::SetValueLocationConstraints() {
@@ -6402,11 +6428,14 @@ void BranchIfUndefinedOrNull::SetValueLocationConstraints() {
 void BranchIfUndefinedOrNull::GenerateCode(MaglevAssembler* masm,
                                            const ProcessingState& state) {
   Register value = ToRegister(condition_input());
-  __ JumpIfRoot(value, RootIndex::kUndefinedValue, if_true()->label());
-  __ JumpIfRoot(value, RootIndex::kNullValue, if_true()->label());
+  BasicBlock* if_true_target = if_true()->RealJumpTarget();
+  BasicBlock* if_false_target = if_false()->RealJumpTarget();
+
+  __ JumpIfRoot(value, RootIndex::kUndefinedValue, if_true_target->label());
+  __ JumpIfRoot(value, RootIndex::kNullValue, if_true_target->label());
   auto* next_block = state.next_block();
-  if (if_false() != next_block) {
-    __ Jump(if_false()->label());
+  if (if_false_target != next_block) {
+    __ Jump(if_false_target->label());
   }
 }
 
@@ -6419,15 +6448,19 @@ void BranchIfUndetectable::GenerateCode(MaglevAssembler* masm,
   Register value = ToRegister(condition_input());
   MaglevAssembler::ScratchRegisterScope temps(masm);
   Register scratch = temps.Acquire();
+  BasicBlock* if_true_target = if_true()->RealJumpTarget();
+  BasicBlock* if_false_target = if_false()->RealJumpTarget();
 
   auto* next_block = state.next_block();
-  if (next_block == if_true() || next_block != if_false()) {
-    __ JumpIfNotUndetectable(value, scratch, check_type(), if_false()->label());
-    if (next_block != if_true()) {
-      __ Jump(if_true()->label());
+  if (next_block == if_true_target || next_block != if_false_target) {
+    __ JumpIfNotUndetectable(value, scratch, check_type(),
+                             if_false_target->label());
+    if (next_block != if_true_target) {
+      __ Jump(if_true_target->label());
     }
   } else {
-    __ JumpIfUndetectable(value, scratch, check_type(), if_true()->label());
+    __ JumpIfUndetectable(value, scratch, check_type(),
+                          if_true_target->label());
   }
 }
 
@@ -6464,9 +6497,12 @@ void BranchIfTypeOf::SetValueLocationConstraints() {
 void BranchIfTypeOf::GenerateCode(MaglevAssembler* masm,
                                   const ProcessingState& state) {
   Register value = ToRegister(value_input());
-  __ TestTypeOf(value, literal_, if_true()->label(), Label::kFar,
-                if_true() == state.next_block(), if_false()->label(),
-                Label::kFar, if_false() == state.next_block());
+  BasicBlock* if_true_target = if_true()->RealJumpTarget();
+  BasicBlock* if_false_target = if_false()->RealJumpTarget();
+
+  __ TestTypeOf(value, literal_, if_true_target->label(), Label::kFar,
+                if_true_target == state.next_block(), if_false_target->label(),
+                Label::kFar, if_false_target == state.next_block());
 }
 
 void BranchIfJSReceiver::SetValueLocationConstraints() {
@@ -6475,9 +6511,12 @@ void BranchIfJSReceiver::SetValueLocationConstraints() {
 void BranchIfJSReceiver::GenerateCode(MaglevAssembler* masm,
                                       const ProcessingState& state) {
   Register value = ToRegister(condition_input());
-  __ JumpIfSmi(value, if_false()->label());
-  __ JumpIfJSAnyIsNotPrimitive(value, if_true()->label());
-  __ jmp(if_false()->label());
+  BasicBlock* if_true_target = if_true()->RealJumpTarget();
+  BasicBlock* if_false_target = if_false()->RealJumpTarget();
+
+  __ JumpIfSmi(value, if_false_target->label());
+  __ JumpIfJSAnyIsNotPrimitive(value, if_true_target->label());
+  __ jmp(if_false_target->label());
 }
 
 void Switch::SetValueLocationConstraints() {
@@ -6490,7 +6529,7 @@ void Switch::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   Register scratch = temps.Acquire();
   std::unique_ptr<Label*[]> labels = std::make_unique<Label*[]>(size());
   for (int i = 0; i < size(); i++) {
-    BasicBlock* block = (targets())[i].block_ptr();
+    BasicBlock* block = (targets())[i].block_ptr()->RealJumpTarget();
     block->set_start_block_of_switch_case(true);
     labels[i] = block->label();
   }
@@ -6501,7 +6540,12 @@ void Switch::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   __ SignExtend32To64Bits(val, val);
   __ Switch(scratch, val, value_base(), labels.get(), size());
   if (has_fallthrough()) {
-    DCHECK_EQ(fallthrough(), state.next_block());
+    // If we jump-thread the fallthrough, it's not necessarily the next block.
+    BasicBlock* fallthrough_target = fallthrough()->RealJumpTarget();
+    if (fallthrough_target != state.next_block()) {
+      DCHECK_NE(fallthrough_target, fallthrough());
+      __ Jump(fallthrough_target->label());
+    }
   } else {
     __ Trap();
   }
