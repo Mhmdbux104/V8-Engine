@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b8071ce_ad19758f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-10T12:47:56Z",
+      "side": 1,
+      "message": "PTAL, extracted out the casting changes from crrev.com/c/5607996",
+      "revId": "bf75cce3640b7dd7fc3dbac5cc370c79d58a1687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd52885_8450dc38",
+        "filename": "src/objects/casting.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-10T12:47:56Z",
+      "side": 1,
+      "message": "Discussion from previous CL:\n\n**Michael Lippautz**\nI guess this can sometimes lead to surprising effects? I think overall it\u0027s still the simplest to go from weak-\u003estrong and then only require one overload to check.\n\n**Leszek Swirski**\nI\u0027m not sure -- being able to cast a weak object to another weak object just for the purposes of type coersion feels like it should be legitimate (e.g. you have a MaybeWeak\u003cObject\u003e that you\u0027ve Smi checked, and now want to pass into a MaybeWeak\u003cHeapObject\u003e). In that case, since weakness is preserved, cleared values should be ok I think, no?",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 41
+      },
+      "revId": "bf75cce3640b7dd7fc3dbac5cc370c79d58a1687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
