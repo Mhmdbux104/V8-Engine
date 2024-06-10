@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ddbd3e_aa7ea5bf",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-10T13:35:20Z",
+      "side": 1,
+      "message": "I did get a nice `32 bit value in register is not zero-extended` assertion in liftoff prior to the switch case (because the upper half would be `0xaaaaaaaa`), not sure though why all the code for `call_ref` didn\u0027t emit any instructions that would trigger this assertion.\nHowever, without the `static_cast`, the upper half would be sign-extended, still even with negative values in the test case the assertion didn\u0027t trigger.\n\nIf there is an obvious way to cover this zero-extension, I\u0027d be happy to add it, otherwise I don\u0027t think we should spend too much time on it either (the less time we spend on these many small things, the earlier we can get to the fuzzing support that should do a much better job in ensuring all these little constraints.)",
+      "range": {
+        "startLine": 967,
+        "startChar": 26,
+        "endLine": 967,
+        "endChar": 47
+      },
+      "revId": "4e8a78e821b485c36be9ecc4d9915474f1941d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
