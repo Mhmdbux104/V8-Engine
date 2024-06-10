@@ -79,6 +79,30 @@
       },
       "revId": "e6173089f9604902a93a071343fb799eb075e097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a13d7020_2269fe8a",
+        "filename": "src/heap/heap-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-06-10T13:13:06Z",
+      "side": 1,
+      "message": "I don\u0027t think it is strictly necessary but I wanted to prevent this counter from going negative. E.g. in AllocateRawWith for the second AllocateRaw() invocation.",
+      "parentUuid": "418f3e01_037ad64f",
+      "range": {
+        "startLine": 394,
+        "startChar": 34,
+        "endLine": 394,
+        "endChar": 38
+      },
+      "revId": "e6173089f9604902a93a071343fb799eb075e097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
