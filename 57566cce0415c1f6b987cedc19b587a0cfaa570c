@@ -16,6 +16,29 @@
       "message": "I\u0027ll need a new +1 now that I added the unit test, please :)",
       "revId": "57566cce0415c1f6b987cedc19b587a0cfaa570c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c726bc_7beaf477",
+        "filename": "test/mjsunit/regress/wasm/regress-344014332.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-10T09:32:39Z",
+      "side": 1,
+      "message": "is this some obfuscation trick that it\u0027s in hex above and in decimal here?\nLet\u0027s adjust it to use hex in both places, so that it\u0027s obvious that this index is out of bounds. (I guess, the actual length in line 13 doesn\u0027t really matter and could be any arbitrary value.)\n\nEdit: Thinking about it: We store the length in line 14 and then the `array.set` does a bounds check. We could end up not even emitting the store if the optimizations decided to skip the whole store as it\u0027s known to be unreachable.\nTo make the test case more robust, let\u0027s maybe do:\n```\nbuilder.addFunction(\"main\", makeSig([kWasmI32], [kWasmAnyRef])).exportFunc()\n    .addLocals(wasmRefNullType(array), 1)\n    .addBody([\n      kExprLocalGet, 0,\n      kGCPrefix, kExprArrayNewDefault, array,\n      kExprLocalTee, 1,\n      ...wasmI32Const(0xffffffe),\n      kExprI64Const, 42,\n      kGCPrefix, kExprArraySet, array,\n      kExprLocalGet, 1,\n    ]);\n```\nand then call it with\n`instance.exports.main(0x7fffffe)` to make the length of the array dynamic / transparent to the compiler.",
+      "range": {
+        "startLine": 16,
+        "startChar": 22,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "57566cce0415c1f6b987cedc19b587a0cfaa570c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
