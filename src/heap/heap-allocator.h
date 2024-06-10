@@ -187,7 +187,7 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
   // allocation failure (which will eventually lead to garbage collection).
   // Allocation will fail for any values <=0. See `UpdateAllocationTimeout()`
   // for how the new timeout is computed.
-  int allocation_timeout_ = 0;
+  base::Optional<int> allocation_timeout_ = 0;
 
   // The configured GC interval, initialized from --gc-interval during
   // `InitializeOncePerProcess` and potentially dynamically updated by
