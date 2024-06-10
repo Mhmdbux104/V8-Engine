@@ -47,7 +47,7 @@ CAST_ACCESSOR(JSSetIterator)
 CAST_ACCESSOR(JSMapIterator)
 
 Tagged<Object> JSMapIterator::CurrentValue() {
-  Tagged<OrderedHashMap> table = OrderedHashMap::cast(this->table());
+  Tagged<OrderedHashMap> table = Cast<OrderedHashMap>(this->table());
   int index = Smi::ToInt(this->index());
   DCHECK_GE(index, 0);
   InternalIndex entry(index);

@@ -105,11 +105,6 @@ class Smi : public AllStatic {
   }
 };
 
-Tagged<Smi> Smi::cast(Tagged<Object> object) {
-  DCHECK(object.IsSmi());
-  return Tagged<Smi>(object.ptr());
-}
-
 }  // namespace internal
 }  // namespace v8
 

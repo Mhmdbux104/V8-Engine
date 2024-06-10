@@ -117,7 +117,7 @@ inline Tagged<Object> OrderedNameDictionary::ValueAt(InternalIndex entry) {
 }
 
 Tagged<Name> OrderedNameDictionary::NameAt(InternalIndex entry) {
-  return Name::cast(KeyAt(entry));
+  return Cast<Name>(KeyAt(entry));
 }
 
 // Parameter |roots| only here for compatibility with HashTable<...>::ToKey.
@@ -143,7 +143,7 @@ inline PropertyDetails OrderedNameDictionary::DetailsAt(InternalIndex entry) {
   DCHECK_LT(entry.as_int(), this->UsedCapacity());
   // TODO(gsathya): Optimize the cast away.
   return PropertyDetails(
-      Smi::cast(get(EntryToIndex(entry) + kPropertyDetailsOffset)));
+      Cast<Smi>(get(EntryToIndex(entry) + kPropertyDetailsOffset)));
 }
 
 inline void OrderedNameDictionary::DetailsAtPut(InternalIndex entry,
@@ -168,7 +168,7 @@ inline PropertyDetails SmallOrderedNameDictionary::DetailsAt(
     InternalIndex entry) {
   // TODO(gsathya): Optimize the cast away. And store this in the data table.
   return PropertyDetails(
-      Smi::cast(this->GetDataEntry(entry.as_int(), kPropertyDetailsIndex)));
+      Cast<Smi>(this->GetDataEntry(entry.as_int(), kPropertyDetailsIndex)));
 }
 
 // Set the details for entry.
@@ -213,7 +213,7 @@ void SmallOrderedHashTable<Derived>::SetDataEntry(int entry, int relative_index,
 
 template <class Derived, class TableType>
 Tagged<Object> OrderedHashTableIterator<Derived, TableType>::CurrentKey() {
-  Tagged<TableType> table = TableType::cast(this->table());
+  Tagged<TableType> table = Cast<TableType>(this->table());
   int index = Smi::ToInt(this->index());
   DCHECK_LE(0, index);
   InternalIndex entry(index);

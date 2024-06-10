@@ -326,7 +326,7 @@ SlotCallbackResult Scavenger::EvacuateShortcutCandidate(
 
   if (shortcut_strings_ &&
       object->unchecked_second() == ReadOnlyRoots(heap()).empty_string()) {
-    Tagged<HeapObject> first = HeapObject::cast(object->unchecked_first());
+    Tagged<HeapObject> first = Cast<HeapObject>(object->unchecked_first());
 
     UpdateHeapObjectReferenceSlot(slot, first);
 

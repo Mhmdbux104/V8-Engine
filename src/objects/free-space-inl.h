@@ -67,12 +67,6 @@ void FreeSpace::SetNext(const WritableFreeSpace& writable_free_space,
 #endif  // V8_EXTERNAL_CODE_SPACE
 }
 
-Tagged<FreeSpace> FreeSpace::cast(Tagged<HeapObject> o) {
-  SLOW_DCHECK((!GetHeapFromWritableObject(o)->deserialization_complete()) ||
-              IsFreeSpace(o));
-  return base::bit_cast<FreeSpace>(o);
-}
-
 Tagged<FreeSpace> FreeSpace::unchecked_cast(const Tagged<Object> o) {
   return base::bit_cast<FreeSpace>(o);
 }

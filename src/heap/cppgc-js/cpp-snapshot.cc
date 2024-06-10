@@ -387,11 +387,11 @@ void* ExtractEmbedderDataBackref(Isolate* isolate, CppHeap& cpp_heap,
 
   DirectHandle<Object> v8_object = Utils::OpenDirectHandle(*v8_value);
   if (!IsJSObject(*v8_object) ||
-      !JSObject::cast(*v8_object)->MayHaveEmbedderFields()) {
+      !Cast<JSObject>(*v8_object)->MayHaveEmbedderFields()) {
     return nullptr;
   }
 
-  Tagged<JSObject> js_object = JSObject::cast(*v8_object);
+  Tagged<JSObject> js_object = Cast<JSObject>(*v8_object);
 
   const auto maybe_info =
       WrappableInfo::From(isolate, js_object, cpp_heap.wrapper_descriptor());

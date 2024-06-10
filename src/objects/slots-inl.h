@@ -184,7 +184,7 @@ void FullHeapObjectSlot::store(Tagged<HeapObjectReference> value) const {
 Tagged<HeapObject> FullHeapObjectSlot::ToHeapObject() const {
   TData value = *location();
   DCHECK(HAS_STRONG_HEAP_OBJECT_TAG(value));
-  return HeapObject::cast(Tagged<Object>(value));
+  return Cast<HeapObject>(Tagged<Object>(value));
 }
 
 void FullHeapObjectSlot::StoreHeapObject(Tagged<HeapObject> value) const {

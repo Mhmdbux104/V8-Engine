@@ -22,7 +22,7 @@ StringSet::StringSet(Address ptr) : HashTable<StringSet, StringSetShape>(ptr) {
 
 bool StringSetShape::IsMatch(Tagged<String> key, Tagged<Object> value) {
   DCHECK(IsString(value));
-  return key->Equals(String::cast(value));
+  return key->Equals(Cast<String>(value));
 }
 
 uint32_t StringSetShape::Hash(ReadOnlyRoots roots, Tagged<String> key) {
@@ -31,7 +31,7 @@ uint32_t StringSetShape::Hash(ReadOnlyRoots roots, Tagged<String> key) {
 
 uint32_t StringSetShape::HashForObject(ReadOnlyRoots roots,
                                        Tagged<Object> object) {
-  return String::cast(object)->EnsureHash();
+  return Cast<String>(object)->EnsureHash();
 }
 
 }  // namespace internal

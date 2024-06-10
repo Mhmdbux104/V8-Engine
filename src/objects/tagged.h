@@ -775,13 +775,13 @@ class Tagged : public detail::BaseForTagged<T>::type {
   template <typename U>
   static constexpr Tagged<T> cast(Tagged<U> other) {
     static_assert(is_castable_v<T, U>);
-    return T::cast(other);
+    return Cast<T>(other);
   }
   template <typename U>
   static constexpr Tagged<T> cast(Tagged<MaybeWeak<U>> other) {
     static_assert(is_castable_v<T, U>);
     DCHECK(other.IsStrong() || other.IsSmi());
-    return T::cast(Tagged<U>(other.ptr()));
+    return Cast<T>(Tagged<U>(other.ptr()));
   }
   static V8_INLINE constexpr Tagged<T> unchecked_cast(StrongTaggedBase other) {
     // Don't check incoming type for unchecked casts, in case the object

@@ -338,7 +338,7 @@ TEST(WrapperReplacement_IndirectExport) {
 
     // Get the exported table.
     Handle<WasmTableObject> table(
-        WasmTableObject::cast(
+        Cast<WasmTableObject>(
             instance->trusted_data(isolate)->tables()->get(table_index)),
         isolate);
     // Get the Wasm function through the exported table.

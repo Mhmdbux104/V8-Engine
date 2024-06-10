@@ -266,7 +266,7 @@ void TaggedArrayBase<D, S, P>::RightTrim(Isolate* isolate, int new_capacity) {
   CHECK_GT(new_capacity, 0);  // Due to possible canonicalization.
   CHECK_LE(new_capacity, old_capacity);
   if (new_capacity == old_capacity) return;
-  isolate->heap()->RightTrimArray(D::cast(*this), new_capacity, old_capacity);
+  isolate->heap()->RightTrimArray(Cast<D>(*this), new_capacity, old_capacity);
 }
 
 // Due to right-trimming (which creates a filler object before publishing the
@@ -370,7 +370,7 @@ Handle<D> TaggedArrayBase<D, S, P>::Allocate(
 
   ReadOnlyRoots roots{isolate};
   if (DEBUG_BOOL) no_gc_out->emplace();
-  Tagged<Map> map = Map::cast(roots.object_at(S::kMapRootIndex));
+  Tagged<Map> map = Cast<Map>(roots.object_at(S::kMapRootIndex));
   DCHECK(ReadOnlyHeap::Contains(map));
 
   xs->set_map_after_allocation(map, SKIP_WRITE_BARRIER);
@@ -703,7 +703,7 @@ template <class D, class S, class P>
 inline Tagged<D> PrimitiveArrayBase<D, S, P>::FromAddressOfFirstElement(
     Address address) {
   DCHECK_TAG_ALIGNED(address);
-  return D::cast(Tagged<Object>(address - S::kHeaderSize + kHeapObjectTag));
+  return Cast<D>(Tagged<Object>(address - S::kHeaderSize + kHeapObjectTag));
 }
 
 // static
@@ -739,7 +739,7 @@ Handle<D> PrimitiveArrayBase<D, S, P>::Allocate(
 
   ReadOnlyRoots roots{isolate};
   if (DEBUG_BOOL) no_gc_out->emplace();
-  Tagged<Map> map = Map::cast(roots.object_at(S::kMapRootIndex));
+  Tagged<Map> map = Cast<Map>(roots.object_at(S::kMapRootIndex));
   DCHECK(ReadOnlyHeap::Contains(map));
 
   xs->set_map_after_allocation(map, SKIP_WRITE_BARRIER);
@@ -999,9 +999,6 @@ template <typename Base>
 FixedAddressArrayBase<Base>::FixedAddressArrayBase(Address ptr)
     : Underlying(ptr) {}
 
-template <typename Base>
-CAST_ACCESSOR(FixedAddressArrayBase<Base>)
-
 template <typename T, typename Base>
 FixedIntegerArrayBase<T, Base>::FixedIntegerArrayBase(Address ptr) : Base(ptr) {
   DCHECK_EQ(Base::length() % sizeof(T), 0);
@@ -1097,9 +1094,6 @@ Handle<PodArray<T>> PodArray<T>::New(LocalIsolate* isolate, int length,
 template <class T>
 PodArray<T>::PodArray(Address ptr) : PodArrayBase<T, ByteArray>(ptr) {}
 
-template <class T>
-CAST_ACCESSOR(PodArray<T>)
-
 // static
 template <class T>
 Handle<TrustedPodArray<T>> TrustedPodArray<T>::New(Isolate* isolate,
@@ -1123,9 +1117,6 @@ Handle<TrustedPodArray<T>> TrustedPodArray<T>::New(LocalIsolate* isolate,
 template <class T>
 TrustedPodArray<T>::TrustedPodArray(Address ptr)
     : PodArrayBase<T, TrustedByteArray>(ptr) {}
-
-template <class T>
-CAST_ACCESSOR(TrustedPodArray<T>)
 
 }  // namespace internal
 }  // namespace v8

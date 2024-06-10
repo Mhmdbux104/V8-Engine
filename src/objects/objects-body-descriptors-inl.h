@@ -256,7 +256,7 @@ template <typename ObjectVisitor>
 void BodyDescriptorBase::IterateProtectedPointer(Tagged<HeapObject> obj,
                                                  int offset, ObjectVisitor* v) {
   DCHECK(IsTrustedObject(obj));
-  Tagged<TrustedObject> host = TrustedObject::cast(obj);
+  Tagged<TrustedObject> host = Cast<TrustedObject>(obj);
   v->VisitProtectedPointer(host, host->RawProtectedPointerField(offset));
 }
 
@@ -534,14 +534,14 @@ class V8_EXPORT_PRIVATE SmallOrderedHashTable<Derived>::BodyDescriptor final
   template <typename ObjectVisitor>
   static inline void IterateBody(Tagged<Map> map, Tagged<HeapObject> obj,
                                  int object_size, ObjectVisitor* v) {
-    Tagged<Derived> table = Derived::cast(obj);
+    Tagged<Derived> table = Cast<Derived>(obj);
     int start_offset = DataTableStartOffset();
     int end_offset = table->GetBucketsStartOffset();
     IteratePointers(obj, start_offset, end_offset, v);
   }
 
   static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> obj) {
-    Tagged<Derived> table = Derived::cast(obj);
+    Tagged<Derived> table = Cast<Derived>(obj);
     return Derived::SizeFor(table->Capacity());
   }
 };
@@ -596,7 +596,7 @@ class BytecodeArray::BodyDescriptor final : public BodyDescriptorBase {
 
   static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> obj) {
     return BytecodeArray::SizeFor(
-        BytecodeArray::cast(obj)->length(kAcquireLoad));
+        Cast<BytecodeArray>(obj)->length(kAcquireLoad));
   }
 };
 
@@ -637,7 +637,7 @@ class ExternalPointerArray::BodyDescriptor final : public BodyDescriptorBase {
 
   static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> obj) {
     return ExternalPointerArray::SizeFor(
-        ExternalPointerArray::cast(obj)->length(kAcquireLoad));
+        Cast<ExternalPointerArray>(obj)->length(kAcquireLoad));
   }
 };
 
@@ -844,7 +844,7 @@ class WasmTypeInfo::BodyDescriptor final : public BodyDescriptorBase {
 
   static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> object) {
     return kSupertypesOffset +
-           WasmTypeInfo::cast(object)->supertypes_length() * kTaggedSize;
+           Cast<WasmTypeInfo>(object)->supertypes_length() * kTaggedSize;
   }
 };
 
@@ -895,14 +895,14 @@ class WasmDispatchTable::BodyDescriptor final : public BodyDescriptorBase {
   template <typename ObjectVisitor>
   static inline void IterateBody(Tagged<Map> map, Tagged<HeapObject> obj,
                                  int object_size, ObjectVisitor* v) {
-    int length = WasmDispatchTable::cast(obj)->length(kAcquireLoad);
+    int length = Cast<WasmDispatchTable>(obj)->length(kAcquireLoad);
     for (int i = 0; i < length; ++i) {
       IterateProtectedPointer(obj, OffsetOf(i) + kRefBias, v);
     }
   }
 
   static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> object) {
-    int capacity = WasmDispatchTable::cast(object)->capacity();
+    int capacity = Cast<WasmDispatchTable>(object)->capacity();
     return SizeFor(capacity);
   }
 };
@@ -981,7 +981,7 @@ class ExternalString::BodyDescriptor final : public BodyDescriptorBase {
 class CoverageInfo::BodyDescriptor final : public DataOnlyBodyDescriptor {
  public:
   static inline int SizeOf(Tagged<Map> map, Tagged<HeapObject> object) {
-    Tagged<CoverageInfo> info = CoverageInfo::cast(object);
+    Tagged<CoverageInfo> info = Cast<CoverageInfo>(object);
     return CoverageInfo::SizeFor(info->slot_count());
   }
 };
@@ -1097,7 +1097,7 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
     static_assert(Code::kInstructionStreamOffset + kTaggedSize ==
                   Code::kEndOfStrongFieldsOffset);
     v->VisitInstructionStreamPointer(
-        Code::cast(obj),
+        Cast<Code>(obj),
         obj->RawInstructionStreamField(kInstructionStreamOffset));
   }
 

@@ -90,7 +90,7 @@ Tagged<AllocationMemento> PretenuringHandler::FindAllocationMemento(
   }
 
   Tagged<AllocationMemento> memento_candidate =
-      AllocationMemento::cast(candidate);
+      Cast<AllocationMemento>(candidate);
 
   // Depending on what the memento is used for, we might need to perform
   // additional checks.

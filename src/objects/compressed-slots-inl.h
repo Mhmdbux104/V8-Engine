@@ -194,7 +194,7 @@ void CompressedHeapObjectSlot::store(Tagged<HeapObjectReference> value) const {
 Tagged<HeapObject> CompressedHeapObjectSlot::ToHeapObject() const {
   Tagged_t value = *location();
   DCHECK(HAS_STRONG_HEAP_OBJECT_TAG(value));
-  return HeapObject::cast(
+  return Cast<HeapObject>(
       Tagged<Object>(TCompressionScheme::DecompressTagged(address(), value)));
 }
 

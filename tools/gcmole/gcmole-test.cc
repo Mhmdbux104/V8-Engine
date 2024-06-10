@@ -33,7 +33,7 @@ Tagged<Object> CauseGCRaw(Tagged<Object> obj, Isolate* isolate) {
 Tagged<Managed<int>> CauseGCManaged(int i, Isolate* isolate) {
   isolate->heap()->CollectGarbage(OLD_SPACE, GarbageCollectionReason::kTesting);
 
-  return Managed<int>::cast(Smi::FromInt(i));
+  return Cast<Managed<int>>(Smi::FromInt(i));
 }
 
 void TwoArgumentsFunction(Tagged<Object> a, Tagged<Object> b) {

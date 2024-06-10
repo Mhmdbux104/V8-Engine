@@ -1433,7 +1433,7 @@ THREADED_TEST(InterceptorLoadGlobalICGlobalWithInterceptor) {
       v8::Utils::OpenHandle<Object, i::JSReceiver>(context->Global());
   CHECK(IsJSGlobalProxy(*global_proxy));
   i::Handle<i::JSGlobalObject> global(
-      i::JSGlobalObject::cast(global_proxy->map()->prototype()),
+      i::Cast<i::JSGlobalObject>(global_proxy->map()->prototype()),
       global_proxy->GetIsolate());
   CHECK(global->map()->has_named_interceptor());
 
@@ -1497,7 +1497,7 @@ THREADED_TEST(InterceptorLoadICGlobalWithInterceptor) {
       v8::Utils::OpenHandle<Object, i::JSReceiver>(context->Global());
   CHECK(IsJSGlobalProxy(*global_proxy));
   i::Handle<i::JSGlobalObject> global(
-      i::JSGlobalObject::cast(global_proxy->map()->prototype()),
+      i::Cast<i::JSGlobalObject>(global_proxy->map()->prototype()),
       global_proxy->GetIsolate());
   CHECK(global->map()->has_named_interceptor());
 

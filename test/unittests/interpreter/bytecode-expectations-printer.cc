@@ -296,17 +296,17 @@ void BytecodeExpectationsPrinter::PrintConstant(
     std::ostream* stream, i::Handle<i::Object> constant) const {
   if (IsSmi(*constant)) {
     *stream << "Smi [";
-    i::Smi::SmiPrint(i::Smi::cast(*constant), *stream);
+    i::Smi::SmiPrint(i::Cast<i::Smi>(*constant), *stream);
     *stream << "]";
   } else {
-    *stream << i::HeapObject::cast(*constant)->map()->instance_type();
+    *stream << i::Cast<i::HeapObject>(*constant)->map()->instance_type();
     if (IsHeapNumber(*constant)) {
       *stream << " [";
-      i::HeapNumber::cast(*constant)->HeapNumberShortPrint(*stream);
+      i::Cast<i::HeapNumber>(*constant)->HeapNumberShortPrint(*stream);
       *stream << "]";
     } else if (IsString(*constant)) {
       *stream << " [";
-      PrintV8String(stream, i::String::cast(*constant));
+      PrintV8String(stream, i::Cast<i::String>(*constant));
       *stream << "]";
     }
   }

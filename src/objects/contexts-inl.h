@@ -123,7 +123,7 @@ bool Context::has_extension() const {
 
 Tagged<HeapObject> Context::extension() const {
   DCHECK(scope_info()->HasContextExtensionSlot());
-  return HeapObject::cast(get(EXTENSION_INDEX));
+  return Cast<HeapObject>(get(EXTENSION_INDEX));
 }
 
 Tagged<NativeContext> Context::native_context() const {
@@ -254,7 +254,7 @@ Tagged<Map> Context::GetInitialJSArrayMap(ElementsKind kind) const {
   DisallowGarbageCollection no_gc;
   Tagged<Object> const initial_js_array_map = get(Context::ArrayMapIndex(kind));
   DCHECK(!IsUndefined(initial_js_array_map));
-  return Map::cast(initial_js_array_map);
+  return Cast<Map>(initial_js_array_map);
 }
 
 EXTERNAL_POINTER_ACCESSORS(NativeContext, microtask_queue, MicrotaskQueue*,
@@ -269,7 +269,7 @@ void NativeContext::synchronized_set_script_context_table(
 
 Tagged<ScriptContextTable> NativeContext::synchronized_script_context_table()
     const {
-  return ScriptContextTable::cast(
+  return Cast<ScriptContextTable>(
       get(SCRIPT_CONTEXT_TABLE_INDEX, kAcquireLoad));
 }
 
@@ -277,7 +277,7 @@ Tagged<Map> NativeContext::TypedArrayElementsKindToCtorMap(
     ElementsKind element_kind) const {
   int ctor_index = Context::FIRST_FIXED_TYPED_ARRAY_FUN_INDEX + element_kind -
                    ElementsKind::FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND;
-  Tagged<Map> map = Map::cast(JSFunction::cast(get(ctor_index))->initial_map());
+  Tagged<Map> map = Cast<Map>(Cast<JSFunction>(get(ctor_index))->initial_map());
   DCHECK_EQ(map->elements_kind(), element_kind);
   DCHECK(InstanceTypeChecker::IsJSTypedArray(map));
   return map;
@@ -288,7 +288,7 @@ Tagged<Map> NativeContext::TypedArrayElementsKindToRabGsabCtorMap(
   int ctor_index = Context::FIRST_RAB_GSAB_TYPED_ARRAY_MAP_INDEX +
                    element_kind -
                    ElementsKind::FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND;
-  Tagged<Map> map = Map::cast(get(ctor_index));
+  Tagged<Map> map = Cast<Map>(get(ctor_index));
   DCHECK_EQ(map->elements_kind(),
             GetCorrespondingRabGsabElementsKind(element_kind));
   DCHECK(InstanceTypeChecker::IsJSTypedArray(map));

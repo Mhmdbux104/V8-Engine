@@ -264,7 +264,7 @@ void WasmTrustedInstanceData::clear_padding() {
 
 Tagged<WasmMemoryObject> WasmTrustedInstanceData::memory_object(
     int memory_index) const {
-  return WasmMemoryObject::cast(memory_objects()->get(memory_index));
+  return Cast<WasmMemoryObject>(memory_objects()->get(memory_index));
 }
 
 uint8_t* WasmTrustedInstanceData::memory_base(int memory_index) const {
@@ -283,7 +283,7 @@ Tagged<WasmDispatchTable> WasmTrustedInstanceData::dispatch_table(
     uint32_t table_index) {
   Tagged<Object> table = dispatch_tables()->get(table_index);
   DCHECK(IsWasmDispatchTable(table));
-  return WasmDispatchTable::cast(table);
+  return Cast<WasmDispatchTable>(table);
 }
 
 bool WasmTrustedInstanceData::has_dispatch_table(uint32_t table_index) {
@@ -351,7 +351,7 @@ inline Tagged<Object> WasmDispatchTable::ref(int index) const {
   Tagged<Object> ref = ReadProtectedPointerField(OffsetOf(index) + kRefBias);
   DCHECK(IsWasmTrustedInstanceData(ref) || IsWasmApiFunctionRef(ref) ||
          ref == Smi::zero());
-  return HeapObject::cast(ref);
+  return ref;
 }
 
 inline Address WasmDispatchTable::target(int index) const {
@@ -560,7 +560,7 @@ ElementType WasmObject::FromNumber(Tagged<Object> value) {
     return static_cast<ElementType>(Smi::ToInt(value));
 
   } else if (IsHeapNumber(value)) {
-    double double_value = HeapNumber::cast(value)->value();
+    double double_value = Cast<HeapNumber>(value)->value();
     if (std::is_same<ElementType, double>::value ||
         std::is_same<ElementType, float>::value) {
       return static_cast<ElementType>(double_value);
@@ -579,7 +579,7 @@ wasm::StructType* WasmStruct::type(Tagged<Map> map) {
 
 wasm::StructType* WasmStruct::GcSafeType(Tagged<Map> map) {
   DCHECK_EQ(WASM_STRUCT_TYPE, map->instance_type());
-  Tagged<HeapObject> raw = HeapObject::cast(map->constructor_or_back_pointer());
+  Tagged<HeapObject> raw = Cast<HeapObject>(map->constructor_or_back_pointer());
   // The {WasmTypeInfo} might be in the middle of being moved, which is why we
   // can't read its map for a checked cast. But we can rely on its native type
   // pointer being intact in the old location.
@@ -630,7 +630,7 @@ wasm::ArrayType* WasmArray::type(Tagged<Map> map) {
 
 wasm::ArrayType* WasmArray::GcSafeType(Tagged<Map> map) {
   DCHECK_EQ(WASM_ARRAY_TYPE, map->instance_type());
-  Tagged<HeapObject> raw = HeapObject::cast(map->constructor_or_back_pointer());
+  Tagged<HeapObject> raw = Cast<HeapObject>(map->constructor_or_back_pointer());
   // The {WasmTypeInfo} might be in the middle of being moved, which is why we
   // can't read its map for a checked cast. But we can rely on its native type
   // pointer being intact in the old location.
