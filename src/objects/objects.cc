@@ -4635,6 +4635,23 @@ Handle<String> Script::GetScriptHash(Isolate* isolate, Handle<Script> script,
   return result;
 }
 
+Handle<SharedFunctionInfo> Script::FindSharedFunctionInfo(Isolate* isolate,
+                                                          Handle<Script> script,
+                                                          int* current_function,
+                                                          int limit) {
+  CHECK_LE(limit, script->shared_function_info_count());
+  for (; *current_function < limit; (*current_function)++) {
+    Tagged<MaybeObject> shared =
+        script->shared_function_infos()->get(*current_function);
+    Tagged<HeapObject> heap_object;
+    if (!shared.GetHeapObject(&heap_object)) continue;
+    if (IsUndefined(heap_object, isolate)) continue;
+
+    return handle(SharedFunctionInfo::cast(heap_object), isolate);
+  }
+  return {};
+}
+
 template <typename IsolateT>
 MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
     Handle<Script> script, IsolateT* isolate,

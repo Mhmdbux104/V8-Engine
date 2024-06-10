@@ -241,6 +241,10 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
       Handle<Script> script, IsolateT* isolate,
       FunctionLiteral* function_literal);
 
+  static Handle<SharedFunctionInfo> FindSharedFunctionInfo(
+      Isolate* isolate, Handle<Script> script, int* current_function,
+      int limit);
+
   // Iterate over all script objects on the heap.
   class V8_EXPORT_PRIVATE Iterator {
    public:
