@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c7eb36_3928c6ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-06-10T13:58:38Z",
+      "side": 1,
+      "message": "I\u0027ll measure some dart2wasm microbenchmarks with this very soon, cool stuff!",
+      "revId": "1e0f35d91044f234d034816510e16a1d75931a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21a034b8_89adf4b8",
@@ -83,6 +100,24 @@
       "side": 1,
       "message": "Seems to be very brittle though.\nwith `builder.appendToTable([add.index, mul.index]);` I\u0027d have to remove the `let table \u003d builder.addTable(...);` as otherwise it fails with `Error: Leb value may not be null/undefined`. Then I\u0027d need to use `kTableZero` in line 36 and the whole thing is slightly shorter but also includes more magic.\n\nAt this point I don\u0027t care enough to debug this.",
       "parentUuid": "21a034b8_89adf4b8",
+      "revId": "1e0f35d91044f234d034816510e16a1d75931a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "785284c6_e41c1e30",
+        "filename": "test/mjsunit/wasm/deopt/deopt-call-indirect.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-06-10T13:58:38Z",
+      "side": 1,
+      "message": "Fair enough, not terribly important.",
+      "parentUuid": "94f5756e_950de44d",
       "revId": "1e0f35d91044f234d034816510e16a1d75931a6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
