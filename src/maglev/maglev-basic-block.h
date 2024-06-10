@@ -166,7 +166,54 @@ class BasicBlock {
   ZonePtrList<ValueNode>& reload_hints() { return reload_hints_; }
   ZonePtrList<ValueNode>& spill_hints() { return spill_hints_; }
 
+  BasicBlock* RealJumpTarget() {
+    // If the basic block is an empty (unnecessary) block containing only an
+    // unconditional jump to the successor block, return the successor block.
+    if (!nodes_.is_empty()) {
+      return this;
+    }
+    if (HasPhisOrRegisterMerges()) {
+      return this;
+    }
+    Jump* control = control_node()->TryCast<Jump>();
+    if (!control) {
+      return this;
+    }
+    BasicBlock* target = control->target();
+    if (target->HasPhisOrRegisterMerges()) {
+      return this;
+    }
+    return target;
+  }
+
  private:
+  bool HasPhisOrRegisterMerges() const {
+    if (!has_state()) {
+      return false;
+    }
+    if (has_phi()) {
+      return true;
+    }
+    bool has_register_merge = false;
+    state()->register_state().ForEachGeneralRegister(
+        [&](Register reg, RegisterState& state) {
+          ValueNode* node;
+          RegisterMerge* merge;
+          if (LoadMergeState(state, &node, &merge)) {
+            has_register_merge = true;
+          }
+        });
+    state()->register_state().ForEachDoubleRegister(
+        [&](DoubleRegister reg, RegisterState& state) {
+          ValueNode* node;
+          RegisterMerge* merge;
+          if (LoadMergeState(state, &node, &merge)) {
+            has_register_merge = true;
+          }
+        });
+    return has_register_merge;
+  }
+
   enum : uint8_t {
     kMerge,
     kEdgeSplit,
