@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c751d7_55c1b00f",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2426,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-10T14:10:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8584120e_3ce155a8",
+      "range": {
+        "startLine": 2426,
+        "startChar": 70,
+        "endLine": 2426,
+        "endChar": 72
+      },
+      "revId": "1fe79cd6325fd749c68eee35a85d94f28163c3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87e18247_2cf29dab",
@@ -94,6 +118,30 @@
       "writtenOn": "2024-06-10T13:34:00Z",
       "side": 1,
       "message": "nit: `kJSArgcReceiverSlots` avoids the comment.",
+      "range": {
+        "startLine": 5775,
+        "startChar": 44,
+        "endLine": 5775,
+        "endChar": 60
+      },
+      "revId": "1fe79cd6325fd749c68eee35a85d94f28163c3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "393219a3_a00f1dcf",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5775,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-10T14:10:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e18247_2cf29dab",
       "range": {
         "startLine": 5775,
         "startChar": 44,
