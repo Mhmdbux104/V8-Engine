@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a918389_ca9b451c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-10T15:34:07Z",
+      "side": 1,
+      "message": "This is the follow-up to last week\u0027s patch where we started enforcing this limit: by passing the canonicalized index around separately, we can allow it to be bigger. PTAL.\n\nReviewer\u0027s guide: start with `wasm-objects.cc` and `canonical-types.cc`.",
+      "revId": "4474ca53c8fb2e7f5ed483dbb60b08be461e3cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
