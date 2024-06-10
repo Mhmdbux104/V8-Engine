@@ -960,8 +960,21 @@ FrameDescription* Deoptimizer::DoComputeWasmLiftoffFrame(
         break;  // Nothing to be done for constants in liftoff frame.
       case wasm::LiftoffVarState::kRegister:
         if (liftoff_iter->is_gp_reg()) {
-          output_frame->SetRegister(liftoff_iter->reg().gp().code(),
-                                    value.int64_value_);
+          int64_t reg_value = kZapValue;
+          switch (value.kind()) {
+            case TranslatedValue::Kind::kInt32:
+              reg_value = value.int32_value();
+              break;
+            case TranslatedValue::Kind::kTagged:
+              reg_value = value.raw_literal().ptr();
+              break;
+            case TranslatedValue::Kind::kInt64:
+              reg_value = value.int64_value();
+              break;
+            default:
+              UNIMPLEMENTED();
+          }
+          output_frame->SetRegister(liftoff_iter->reg().gp().code(), reg_value);
         } else if (liftoff_iter->is_fp_reg()) {
           // TODO(mliedtke): These cases don't cover the cases where a double
           // might be a word64 in Turboshaft due to optimizations etc.
