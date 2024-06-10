@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d77d08a_c8c4d968",
+        "filename": "test/mjsunit/regress/wasm/regress-344014332.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-10T09:57:46Z",
+      "side": 1,
+      "message": "Why can\u0027t we do this? What do you mean with \"error type depends on config\"? Do we get different errors for liftoff / turbofan?",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 47
+      },
+      "revId": "574a3280d2721faf0b55c2c7cab89a865c04e472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
