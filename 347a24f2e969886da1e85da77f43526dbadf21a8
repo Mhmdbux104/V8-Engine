@@ -33,6 +33,46 @@
       "message": "Oh wonderful, we have regression tests that check that `gc()` has proper JS semantics wrt to throw :) Will look at this tomorrow.",
       "revId": "347a24f2e969886da1e85da77f43526dbadf21a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b343e221_9a5f567b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-10T21:13:03Z",
+      "side": 1,
+      "message": "lgtm % typo, also looks like a few regression tests need updating for the new behavior.",
+      "revId": "347a24f2e969886da1e85da77f43526dbadf21a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb5e59b_c1111d5f",
+        "filename": "src/extensions/gc-extension.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-10T21:13:03Z",
+      "side": 1,
+      "message": "```suggestion\n  if (!IsString(*property)) {\n    return {};\n```\n\nTypo?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 7
+      },
+      "revId": "347a24f2e969886da1e85da77f43526dbadf21a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
