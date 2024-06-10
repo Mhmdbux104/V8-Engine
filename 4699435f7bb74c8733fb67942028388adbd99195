@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4562de_4ead14a2",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2248,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-10T10:55:27Z",
+      "side": 0,
+      "message": "Ha, nice to clean that up! 😊",
+      "range": {
+        "startLine": 2247,
+        "startChar": 2,
+        "endLine": 2248,
+        "endChar": 49
+      },
+      "revId": "4699435f7bb74c8733fb67942028388adbd99195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
