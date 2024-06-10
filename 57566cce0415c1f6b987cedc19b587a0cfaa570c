@@ -39,6 +39,30 @@
       },
       "revId": "57566cce0415c1f6b987cedc19b587a0cfaa570c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef52635_79dff08a",
+        "filename": "test/mjsunit/regress/wasm/regress-344014332.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-10T09:50:50Z",
+      "side": 1,
+      "message": "Yes good catch. I noticed this as well (indeed, the code ended on an Unreachable after a TrapIf), and I was writing a second test that would trigger the bug by using Null as an array as I was doing before, but your solution is much better :D\n\nDone!",
+      "parentUuid": "87c726bc_7beaf477",
+      "range": {
+        "startLine": 16,
+        "startChar": 22,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "57566cce0415c1f6b987cedc19b587a0cfaa570c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
