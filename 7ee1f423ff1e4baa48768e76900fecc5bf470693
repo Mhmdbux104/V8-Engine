@@ -105,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "918fc45c_8445b809",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-11T09:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cea6e4f8_78eb0cd6",
+      "range": {
+        "startLine": 2563,
+        "startChar": 0,
+        "endLine": 2563,
+        "endChar": 4
+      },
+      "revId": "7ee1f423ff1e4baa48768e76900fecc5bf470693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e38e0851_bec64347",
@@ -130,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8538b4d_7857d428",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2650,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-11T09:43:56Z",
+      "side": 1,
+      "message": "For the investigation right now it\u0027s easier to have it like this. I\u0027ll put it behind a flag before we land it.",
+      "parentUuid": "e38e0851_bec64347",
+      "range": {
+        "startLine": 2650,
+        "startChar": 11,
+        "endLine": 2650,
+        "endChar": 46
+      },
+      "revId": "7ee1f423ff1e4baa48768e76900fecc5bf470693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "485083bd_823d9211",
         "filename": "src/heap/heap.cc",
         "patchSetId": 1
@@ -141,6 +189,30 @@
       "writtenOn": "2024-06-10T14:04:06Z",
       "side": 1,
       "message": "It would still affect the incremental markin time window, right?\n\nDoes this have an impact on your measurements?",
+      "range": {
+        "startLine": 2655,
+        "startChar": 7,
+        "endLine": 2655,
+        "endChar": 11
+      },
+      "revId": "7ee1f423ff1e4baa48768e76900fecc5bf470693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebce5352_b8d49d55",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2655,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-11T09:43:56Z",
+      "side": 1,
+      "message": "The idea is that if we can still start incremental marking through a soft limit, then I didn\u0027t want to push the limits further out.\n\nI evaluated what happens if we drop this bail out, and it currently regresses the benchmark.\nHowever, it\u0027s mostly compaction duration that regresses, and that is also the remaining regression regardless of these lines. Once I fix that regression, I\u0027ll need to re-evaluate this bailout.",
+      "parentUuid": "485083bd_823d9211",
       "range": {
         "startLine": 2655,
         "startChar": 7,
