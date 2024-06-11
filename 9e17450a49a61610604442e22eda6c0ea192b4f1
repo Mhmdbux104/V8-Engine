@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b251a05_4761e59c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-11T07:38:29Z",
+      "side": 1,
+      "message": "I always wanted to do this, turns out it\u0027s really easy. PTAL.",
+      "revId": "9e17450a49a61610604442e22eda6c0ea192b4f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
