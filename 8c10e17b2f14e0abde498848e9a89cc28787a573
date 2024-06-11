@@ -68,6 +68,24 @@
       "message": "lgtm from my side",
       "revId": "8c10e17b2f14e0abde498848e9a89cc28787a573",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dcb83a5_4b772075",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-11T07:22:15Z",
+      "side": 1,
+      "message": "Yes sounds good :)",
+      "parentUuid": "15874a25_ce06a416",
+      "revId": "8c10e17b2f14e0abde498848e9a89cc28787a573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
