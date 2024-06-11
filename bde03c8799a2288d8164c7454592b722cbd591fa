@@ -177,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de2f64d2_b4bc915e",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-06-11T19:46:51Z",
+      "side": 1,
+      "message": "so there\u0027s a basic version that is more in line with what bmeurer was suggesting on the bug, and specifically opting import.meta into debug eval parsing, rather than forcing module-ness everywhere.",
+      "parentUuid": "21b60272_417733c3",
+      "revId": "bde03c8799a2288d8164c7454592b722cbd591fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a37612ee_1e585884",
         "filename": "test/cctest/test-debug.cc",
         "patchSetId": 3
