@@ -41,7 +41,7 @@ TEST(NativeContextInferrerJSFunction) {
   Handle<NativeContext> native_context = GetNativeContext(isolate, env.local());
   v8::Local<v8::Value> result = CompileRun("(function () { return 1; })");
   Handle<Object> object = Utils::OpenHandle(*result);
-  Handle<HeapObject> function = Handle<HeapObject>::cast(object);
+  Handle<HeapObject> function = Cast<HeapObject>(object);
   NativeContextInferrer inferrer;
   Address inferred_context = 0;
   CHECK(inferrer.Infer(isolate, function->map(), *function, &inferred_context));
@@ -55,7 +55,7 @@ TEST(NativeContextInferrerJSObject) {
   Handle<NativeContext> native_context = GetNativeContext(isolate, env.local());
   v8::Local<v8::Value> result = CompileRun("({a : 10})");
   Handle<Object> object = Utils::OpenHandle(*result);
-  Handle<HeapObject> function = Handle<HeapObject>::cast(object);
+  Handle<HeapObject> function = Cast<HeapObject>(object);
   NativeContextInferrer inferrer;
   Address inferred_context = 0;
   CHECK(inferrer.Infer(isolate, function->map(), *function, &inferred_context));
@@ -68,8 +68,7 @@ TEST(NativeContextStatsMerge) {
   HandleScope scope(isolate);
   Handle<NativeContext> native_context = GetNativeContext(isolate, env.local());
   v8::Local<v8::Value> result = CompileRun("({a : 10})");
-  Handle<HeapObject> object =
-      Handle<HeapObject>::cast(Utils::OpenHandle(*result));
+  Handle<HeapObject> object = Cast<HeapObject>(Utils::OpenHandle(*result));
   NativeContextStats stats1, stats2;
   stats1.IncrementSize(native_context->ptr(), object->map(), *object, 10);
   stats2.IncrementSize(native_context->ptr(), object->map(), *object, 20);

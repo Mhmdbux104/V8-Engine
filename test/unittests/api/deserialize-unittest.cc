@@ -299,7 +299,7 @@ class MergeDeserializedCodeTest : public DeserializeTest {
   static i::Tagged<i::SharedFunctionInfo> GetSharedFunctionInfo(
       Local<T> function_or_script) {
     i::Handle<i::JSFunction> i_function =
-        i::Handle<i::JSFunction>::cast(Utils::OpenHandle(*function_or_script));
+        i::Cast<i::JSFunction>(Utils::OpenHandle(*function_or_script));
     return i_function->shared();
   }
 

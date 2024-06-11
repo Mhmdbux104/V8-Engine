@@ -147,8 +147,7 @@ TEST_F(CodePagesTest, OptimizedCodeWithCodeRange) {
   RunJS(foo_str.c_str());
   v8::Local<v8::Function> local_foo = v8::Local<v8::Function>::Cast(
       context()->Global()->Get(context(), NewString("foo1")).ToLocalChecked());
-  Handle<JSFunction> foo =
-      Handle<JSFunction>::cast(v8::Utils::OpenHandle(*local_foo));
+  Handle<JSFunction> foo = Cast<JSFunction>(v8::Utils::OpenHandle(*local_foo));
 
   Tagged<Code> code = foo->code(i_isolate());
   // We don't produce optimized code when run with --no-turbofan and
@@ -191,7 +190,7 @@ TEST_F(CodePagesTest, OptimizedCodeWithCodePages) {
               ->Get(context(), NewString(foo_name))
               .ToLocalChecked());
       Handle<JSFunction> foo =
-          Handle<JSFunction>::cast(v8::Utils::OpenHandle(*local_foo));
+          Cast<JSFunction>(v8::Utils::OpenHandle(*local_foo));
 
       // If there is baseline code, check that it's only due to
       // --always-sparkplug (if this check fails, we'll have to re-think this

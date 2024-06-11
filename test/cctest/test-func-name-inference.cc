@@ -76,10 +76,9 @@ static void CheckFunctionName(v8::Local<v8::Script> script,
   CHECK_NE(0, func_pos);
 
   // Obtain SharedFunctionInfo for the function.
-  Handle<SharedFunctionInfo> shared_func_info =
-      Handle<SharedFunctionInfo>::cast(
-          isolate->debug()->FindInnermostContainingFunctionInfo(i_script,
-                                                                func_pos));
+  Handle<SharedFunctionInfo> shared_func_info = Cast<SharedFunctionInfo>(
+      isolate->debug()->FindInnermostContainingFunctionInfo(i_script,
+                                                            func_pos));
 
   // Verify inferred function name.
   std::unique_ptr<char[]> inferred_name =
