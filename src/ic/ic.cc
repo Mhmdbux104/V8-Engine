@@ -3425,7 +3425,9 @@ bool CanFastCloneObjectWithDifferentMaps(DirectHandle<Map> source_map,
            details.representation().IsSmi())) {
         return false;
       }
-      if (IsNone(target_type) ||
+      if ((IsNone(target_type) &&
+           !Map::FieldTypeIsCleared(target_details.representation(),
+                                    target_type)) ||
           (IsClass(type) && IsClass(target_type) &&
            !FieldType::Equals(type, target_type)) ||
           (IsAny(type) && IsClass(target_type))) {
