@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ada2fb_af78a360",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-06-11T05:24:49Z",
+      "side": 1,
+      "message": "PTAL, the fields were marked as V8_DEPRECATE_SOON in 12.7, and can now advance to V8_DEPRECATED in 12.8.",
+      "revId": "fde4b2785cc96a1577a7a23b55c882befb651cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
