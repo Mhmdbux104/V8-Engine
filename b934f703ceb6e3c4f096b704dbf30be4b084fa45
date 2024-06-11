@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e294973_4b6b724f",
+        "filename": "src/maglev/maglev-compilation-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-11T11:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "254859a5_d8bd5cb6",
+      "revId": "b934f703ceb6e3c4f096b704dbf30be4b084fa45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68e92289_55c3867c",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-06-11T11:02:23Z",
       "side": 1,
       "message": "nit: should there be a DCHECK that this does not contradict the override? It seems it would be wrong to request specialized compilation if we already know that generalized will be needed. But maybe it\u0027s also racy...",
+      "revId": "b934f703ceb6e3c4f096b704dbf30be4b084fa45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4799ce65_c603f841",
+        "filename": "src/maglev/maglev-compilation-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-11T11:47:39Z",
+      "side": 1,
+      "message": "True, but yea unfortunately I put the override precisely to not access the function_context_independent_compiled in the background because it\u0027s indeed racy :/",
+      "parentUuid": "68e92289_55c3867c",
       "revId": "b934f703ceb6e3c4f096b704dbf30be4b084fa45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
