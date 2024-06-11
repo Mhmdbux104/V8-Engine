@@ -8789,6 +8789,7 @@ wasm::WasmCode* CompileWasmJSFastCallWrapper(wasm::NativeModule* native_module,
 }
 
 MaybeHandle<Code> CompileWasmToJSWrapper(Isolate* isolate,
+                                         const wasm::WasmModule* module,
                                          const wasm::FunctionSig* sig,
                                          wasm::ImportCallKind kind,
                                          int expected_arity,
@@ -8833,7 +8834,7 @@ MaybeHandle<Code> CompileWasmToJSWrapper(Isolate* isolate,
         InstructionSelector::AlignmentRequirements());
     MachineGraph* mcgraph = zone->New<MachineGraph>(graph, common, machine);
 
-    WasmWrapperGraphBuilder builder(zone.get(), mcgraph, sig, nullptr,
+    WasmWrapperGraphBuilder builder(zone.get(), mcgraph, sig, module,
                                     WasmGraphBuilder::kWasmApiFunctionRefMode,
                                     nullptr, nullptr,
                                     StubCallMode::kCallBuiltinPointer,
