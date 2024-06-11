@@ -832,19 +832,19 @@ class CallSiteBuilder {
     elements_ = isolate->factory()->NewFixedArray(std::min(64, limit));
   }
 
-  bool Visit(FrameSummary const& summary) {
+  bool Visit(FrameSummary const& summary, bool is_suspended = false) {
     if (Full()) return false;
 #if V8_ENABLE_WEBASSEMBLY
     if (summary.IsWasm()) {
-      AppendWasmFrame(summary.AsWasm());
+      AppendWasmFrame(summary.AsWasm(), is_suspended);
       return true;
     }
     if (summary.IsWasmInlined()) {
-      AppendWasmInlinedFrame(summary.AsWasmInlined());
+      AppendWasmInlinedFrame(summary.AsWasmInlined(), is_suspended);
       return true;
     }
     if (summary.IsBuiltin()) {
-      AppendBuiltinFrame(summary.AsBuiltin());
+      AppendBuiltinFrame(summary.AsBuiltin(), is_suspended);
       return true;
     }
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -910,10 +910,14 @@ class CallSiteBuilder {
   }
 
 #if V8_ENABLE_WEBASSEMBLY
-  void AppendWasmFrame(FrameSummary::WasmFrameSummary const& summary) {
+  void AppendWasmFrame(FrameSummary::WasmFrameSummary const& summary,
+                       bool is_suspended) {
     if (summary.code()->kind() != wasm::WasmCode::kWasmFunction) return;
     Handle<WasmInstanceObject> instance = summary.wasm_instance();
     int flags = CallSiteInfo::kIsWasm;
+    if (is_suspended) {
+      flags |= CallSiteInfo::kIsAsync;
+    }
     if (instance->module_object()->is_asm_js()) {
       flags |= CallSiteInfo::kIsAsmJsWasm;
       if (summary.at_to_number_conversion()) {
@@ -929,21 +933,28 @@ class CallSiteBuilder {
   }
 
   void AppendWasmInlinedFrame(
-      FrameSummary::WasmInlinedFrameSummary const& summary) {
+      FrameSummary::WasmInlinedFrameSummary const& summary, bool is_suspended) {
     DirectHandle<HeapObject> code = isolate_->factory()->undefined_value();
     int flags = CallSiteInfo::kIsWasm;
+    if (is_suspended) {
+      flags |= CallSiteInfo::kIsAsync;
+    }
     AppendFrame(summary.wasm_instance(),
                 handle(Smi::FromInt(summary.function_index()), isolate_), code,
                 summary.code_offset(), flags,
                 isolate_->factory()->empty_fixed_array());
   }
 
-  void AppendBuiltinFrame(FrameSummary::BuiltinFrameSummary const& summary) {
+  void AppendBuiltinFrame(FrameSummary::BuiltinFrameSummary const& summary,
+                          bool is_suspended) {
     Builtin builtin = summary.builtin();
     DirectHandle<Code> code = isolate_->builtins()->code_handle(builtin);
     DirectHandle<Object> function(Smi::FromInt(static_cast<int>(builtin)),
                                   isolate_);
     int flags = CallSiteInfo::kIsBuiltin;
+    if (is_suspended) {
+      flags |= CallSiteInfo::kIsAsync;
+    }
     AppendFrame(summary.receiver(), function, code, summary.code_offset(),
                 flags, isolate_->factory()->empty_fixed_array());
   }
@@ -1169,6 +1180,41 @@ void CaptureAsyncStackTrace(Isolate* isolate, Handle<JSPromise> promise,
       } else {
         // Otherwise the {promise_or_capability} must be undefined here.
         CHECK(IsUndefined(*promise_or_capability, isolate));
+#if V8_ENABLE_WEBASSEMBLY
+        // Check if this is a suspended Wasm frame, add any suspended Wasm
+        // frames from the continuation, then continue by setting promise to the
+        // Wasm suspender promise.
+        Handle<WasmSuspenderObject> suspender;
+        if (TryGetWasmSuspender(isolate, reaction).ToHandle(&suspender)) {
+          Tagged<Object> current = suspender->continuation();
+          while (!IsUndefined(current)) {
+            Tagged<WasmContinuationObject> continuation =
+                WasmContinuationObject::cast(current);
+            wasm::StackMemory* stack =
+                Managed<wasm::StackMemory>::cast(continuation->stack())->raw();
+            for (StackFrameIterator it(isolate, stack); !it.done();
+                 it.Advance()) {
+              if (it.frame()->is_wasm()) {
+                std::vector<FrameSummary> functions;
+                CommonFrame::cast(it.frame())->Summarize(&functions);
+                for (auto function : functions) {
+                  builder->Visit(function, true);
+                }
+              }
+            }
+            current = continuation->parent();
+
+            // Should we loop over all of them? For some reason I'm getting the
+            // full stack from the first continuation, and the second will crash
+            // when we try to iterate through its StackIterator, so stopping
+            // here.
+            // TODO(crbug/42203654): fixme
+            break;
+          }
+          promise = handle(suspender->promise(), isolate);
+          continue;
+        }
+#endif  // V8_ENABLE_WEBASSEMBLY
         return;
       }
     }

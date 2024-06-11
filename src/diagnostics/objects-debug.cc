@@ -2414,7 +2414,6 @@ void CallSiteInfo::CallSiteInfoVerify(Isolate* isolate) {
   CHECK_IMPLIES(IsWasm(), IsWasmInstanceObject(receiver_or_instance()));
   CHECK_IMPLIES(IsWasm() || IsBuiltin(), IsSmi(function()));
   CHECK_IMPLIES(!IsWasm() && !IsBuiltin(), IsJSFunction(function()));
-  CHECK_IMPLIES(IsAsync(), !IsWasm());
   CHECK_IMPLIES(IsConstructor(), !IsWasm());
 #endif  // V8_ENABLE_WEBASSEMBLY
 }

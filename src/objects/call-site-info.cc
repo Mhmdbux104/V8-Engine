@@ -18,18 +18,30 @@ namespace internal {
 
 bool CallSiteInfo::IsPromiseAll() const {
   if (!IsAsync()) return false;
+#if V8_ENABLE_WEBASSEMBLY
+  if (IsWasm()) return false;
+  if (IsBuiltin()) return false;
+#endif  // V8_ENABLE_WEBASSEMBLY
   Tagged<JSFunction> fun = JSFunction::cast(function());
   return fun == fun->native_context()->promise_all();
 }
 
 bool CallSiteInfo::IsPromiseAllSettled() const {
   if (!IsAsync()) return false;
+#if V8_ENABLE_WEBASSEMBLY
+  if (IsWasm()) return false;
+  if (IsBuiltin()) return false;
+#endif  // V8_ENABLE_WEBASSEMBLY
   Tagged<JSFunction> fun = JSFunction::cast(function());
   return fun == fun->native_context()->promise_all_settled();
 }
 
 bool CallSiteInfo::IsPromiseAny() const {
   if (!IsAsync()) return false;
+#if V8_ENABLE_WEBASSEMBLY
+  if (IsWasm()) return false;
+  if (IsBuiltin()) return false;
+#endif  // V8_ENABLE_WEBASSEMBLY
   Tagged<JSFunction> fun = JSFunction::cast(function());
   return fun == fun->native_context()->promise_any();
 }
@@ -810,6 +822,9 @@ void SerializeJSStackFrame(Isolate* isolate, Handle<CallSiteInfo> frame,
 #if V8_ENABLE_WEBASSEMBLY
 void SerializeWasmStackFrame(Isolate* isolate, Handle<CallSiteInfo> frame,
                              IncrementalStringBuilder* builder) {
+  if (frame->IsAsync()) {
+    builder->AppendCStringLiteral("async ");
+  }
   Handle<Object> module_name = CallSiteInfo::GetWasmModuleName(frame);
   Handle<Object> function_name = CallSiteInfo::GetFunctionName(frame);
   const bool has_name = !IsNull(*module_name) || !IsNull(*function_name);
