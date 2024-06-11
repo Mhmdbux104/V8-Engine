@@ -1816,6 +1816,15 @@ void JSDisposableStack::JSDisposableStackPrint(std::ostream& os) {
   JSObjectPrintBody(os, *this);
 }
 
+void JSAsyncDisposableStack::JSAsyncDisposableStackPrint(std::ostream& os) {
+  JSObjectPrintHeader(os, *this, "JSAsyncDisposableStack");
+  os << "\n - stack: " << Brief(stack());
+  os << "\n - status (including state and length): " << status();
+  os << "\n - length: " << length();
+  os << "\n - state: " << state();
+  JSObjectPrintBody(os, *this);
+}
+
 void JSIteratorHelper::JSIteratorHelperPrintHeader(std::ostream& os,
                                                    const char* helper_name) {
   JSObjectPrintHeader(os, *this, helper_name);
