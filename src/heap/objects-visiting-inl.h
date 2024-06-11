@@ -139,6 +139,8 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(
     DCHECK(!IsTrustedObject(object) || !IsTrustedSpaceObject(object));        \
     return visitor->Visit##TypeName(                                          \
         map, ConcreteVisitor::template Cast<TypeName>(object));
+
+    JS_OBJECT_LIKE_VISITOR_IDS(CASE)
     TYPED_VISITOR_ID_LIST(CASE)
     TORQUE_VISITOR_ID_LIST(CASE)
 #undef CASE
@@ -156,6 +158,7 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(
     SBXCHECK(OutsideSandboxOrInReadonlySpace(object));                     \
     return visitor->Visit##TypeName(                                       \
         map, ConcreteVisitor::template Cast<TypeName>(object));
+
     TRUSTED_VISITOR_ID_LIST(CASE)
 #undef CASE
     case kVisitShortcutCandidate:
@@ -164,6 +167,7 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(
     case kVisitDataObject:
       return visitor->VisitDataObject(map, object);
     case kVisitJSObjectFast:
+      DCHECK(!IsTrustedObject(object) || !IsTrustedSpaceObject(object));
       return visitor->VisitJSObjectFast(
           map, ConcreteVisitor::template Cast<JSObject>(object));
     case kVisitJSApiObject:
@@ -234,6 +238,28 @@ TYPED_VISITOR_ID_LIST(VISIT)
 TORQUE_VISITOR_ID_LIST(VISIT)
 TRUSTED_VISITOR_ID_LIST(VISIT)
 #undef VISIT
+
+#define VISIT(TypeName)                                                       \
+  template <typename ResultType, typename ConcreteVisitor>                    \
+  ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit##TypeName(       \
+      Tagged<Map> map, Tagged<TypeName> object) {                             \
+    ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);           \
+    /* If you see the following DCHECK fail, then the size computation of     \
+     * BodyDescriptor doesn't match the size return via obj.Size(). This is   \
+     * problematic as the GC requires those sizes to match for accounting     \
+     * reasons. The fix likely involves adding a padding field in the object  \
+     * defintions. */                                                         \
+    DCHECK_EQ(object->SizeFromMap(map),                                       \
+              ObjectTraits<TypeName>::BodyDescriptor::SizeOf(map, object));   \
+    return visitor                                                            \
+        ->template VisitJSObjectSubclass<TypeName, TypeName::BodyDescriptor>( \
+            map, object);                                                     \
+  }
+
+JS_OBJECT_LIKE_VISITOR_IDS(VISIT)
+#undef VISIT
+
+//  return
 
 template <typename ResultType, typename ConcreteVisitor>
 ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitShortcutCandidate(

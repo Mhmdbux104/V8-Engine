@@ -542,10 +542,7 @@ template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitJSArrayBuffer(
     Tagged<Map> map, Tagged<JSArrayBuffer> object) {
   object->MarkExtension();
-  return concrete_visitor()
-      ->template VisitJSObjectSubclass<JSArrayBuffer,
-                                       JSArrayBuffer::BodyDescriptor>(map,
-                                                                      object);
+  return Base::VisitJSArrayBuffer(map, object);
 }
 
 template <typename ConcreteVisitor>

@@ -47,6 +47,8 @@ struct EphemeronMarking {
 template <typename ConcreteVisitor>
 class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
  public:
+  using Base = ConcurrentHeapVisitor<int, ConcreteVisitor>;
+
   MarkingVisitorBase(MarkingWorklists::Local* local_marking_worklists,
                      WeakObjects::Local* local_weak_objects, Heap* heap,
                      unsigned mark_compact_epoch,
