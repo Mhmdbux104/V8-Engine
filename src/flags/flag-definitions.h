@@ -3177,6 +3177,10 @@ DEFINE_IMPLICATION(perf_basic_prof, log)
 DEFINE_IMPLICATION(ll_prof, log)
 DEFINE_IMPLICATION(gdbjit, log)
 
+DEFINE_BOOL(update_allocation_limits_after_loading, false,
+            "force recomputation of allocation limites when triggering "
+            "incremental marking for the first time after loading")
+
 // Cleanup...
 #undef FLAG_FULL
 #undef FLAG_READONLY
