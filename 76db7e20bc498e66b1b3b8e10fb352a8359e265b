@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "428e6369_10bb73c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-11T14:06:08Z",
+      "side": 1,
+      "message": "PTAL. In the end I kept the dependency on the other CL because I already enable the generic wrapper here with a regression test, so the other fix is needed. But the other fix is simpler and should land quickly.",
+      "revId": "76db7e20bc498e66b1b3b8e10fb352a8359e265b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

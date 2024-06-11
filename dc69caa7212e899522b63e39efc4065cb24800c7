@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8171d9_6a431f4c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1982,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-11T14:06:08Z",
+      "side": 0,
+      "message": "We could also keep an alias from JSToWasmWrapperKey to uint32_t, let me know what you prefer.",
+      "revId": "dc69caa7212e899522b63e39efc4065cb24800c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
