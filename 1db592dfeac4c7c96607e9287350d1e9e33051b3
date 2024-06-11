@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14c972f_eac95258",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-11T11:45:47Z",
+      "side": 1,
+      "message": "some parentheses would be good :)",
+      "revId": "1db592dfeac4c7c96607e9287350d1e9e33051b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3bcf4e_d3c8d6c4",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-11T11:45:47Z",
+      "side": 1,
+      "message": "Don\u0027t you want to have a global state rather than per-array? E.g., if you have many \"small\" arrays it could still take a long time? We could have a count on the stringifier ... but I suppose we\u0027d constantly need to reread it.",
+      "revId": "1db592dfeac4c7c96607e9287350d1e9e33051b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c518680a_0fbcfb53",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-11T11:45:47Z",
+      "side": 1,
+      "message": "What about storing the `cage_base` on the stringifier?",
+      "revId": "1db592dfeac4c7c96607e9287350d1e9e33051b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
