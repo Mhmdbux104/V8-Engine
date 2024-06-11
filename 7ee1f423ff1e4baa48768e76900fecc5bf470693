@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95434c5e_e18846e8",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-11T13:01:28Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "b6b22a33_f731b5e5",
+      "range": {
+        "startLine": 2563,
+        "startChar": 11,
+        "endLine": 2563,
+        "endChar": 37
+      },
+      "revId": "7ee1f423ff1e4baa48768e76900fecc5bf470693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e38e0851_bec64347",
@@ -166,6 +190,30 @@
       "side": 1,
       "message": "For the investigation right now it\u0027s easier to have it like this. I\u0027ll put it behind a flag before we land it.",
       "parentUuid": "e38e0851_bec64347",
+      "range": {
+        "startLine": 2650,
+        "startChar": 11,
+        "endLine": 2650,
+        "endChar": 46
+      },
+      "revId": "7ee1f423ff1e4baa48768e76900fecc5bf470693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf42caf_d0423702",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2650,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-11T13:01:28Z",
+      "side": 1,
+      "message": "Done. Added a flag.",
+      "parentUuid": "d8538b4d_7857d428",
       "range": {
         "startLine": 2650,
         "startChar": 11,
@@ -237,6 +285,30 @@
       "side": 1,
       "message": "Please leave a TODO. The idea was to create uniform state and not leave behind yet another bailout.",
       "parentUuid": "ebce5352_b8d49d55",
+      "range": {
+        "startLine": 2655,
+        "startChar": 7,
+        "endLine": 2655,
+        "endChar": 11
+      },
+      "revId": "7ee1f423ff1e4baa48768e76900fecc5bf470693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce19981_a5aa51a4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2655,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-11T13:01:28Z",
+      "side": 1,
+      "message": "Done (although I think the idea was more to address the problematic edge case rather than to create uniformity)",
+      "parentUuid": "83ce8e2a_3bb7021b",
       "range": {
         "startLine": 2655,
         "startChar": 7,
