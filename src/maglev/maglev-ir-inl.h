@@ -79,45 +79,90 @@ void DeepForEachInputSingleFrameImpl(
 }
 
 template <typename Function>
-void DeepForVirtualObject(VirtualObject* vobject,
-                          InputLocation*& input_location, Function&& f) {
+void DeepForVirtualObject(const VirtualObject* vobject,
+                          InputLocation*& input_location,
+                          const VirtualObject::List& virtual_objects,
+                          Function&& f) {
   if (vobject->type() != VirtualObject::kDefault) return;
+  size_t locations_used = vobject->InputLocationSizeNeeded();
   for (uint32_t i = 0; i < vobject->slot_count(); i++) {
     ValueNode* value = vobject->get_by_index(i);
-    if (!IsConstantNode(value->opcode()) &&
-        value->opcode() != Opcode::kArgumentsElements &&
-        value->opcode() != Opcode::kArgumentsLength &&
-        value->opcode() != Opcode::kRestLength) {
-      f(value, input_location, f);
+    if (IsConstantNode(value->opcode())) {
+      // No location assigned to constants.
+      continue;
+    }
+    // Special nodes.
+    switch (value->opcode()) {
+      case Opcode::kArgumentsElements:
+      case Opcode::kArgumentsLength:
+      case Opcode::kRestLength:
+        // No location assigned to these opcodes.
+        break;
+      case Opcode::kVirtualObject:
+        UNREACHABLE();
+      case Opcode::kInlinedAllocation: {
+        InlinedAllocation* alloc = value->Cast<InlinedAllocation>();
+        // Check if it has escaped.
+        if (alloc->HasBeenAnalysed() && alloc->HasBeenElided()) {
+          VirtualObject* vobject = alloc->object();
+          // If the object is not sealed, then it is the most up-to-date
+          // version, we can just use it.
+          if (vobject->IsSealed()) {
+            vobject = VirtualObject::FindAllocatedWith(virtual_objects, alloc);
+          }
+          input_location++;  // Reserved for the inlined allocation.
+          DeepForVirtualObject(vobject, input_location, virtual_objects, f);
+          locations_used -= (vobject->InputLocationSizeNeeded() + 1);
+        } else {
+          f(value, input_location);
+          input_location += (alloc->object()->InputLocationSizeNeeded() + 1);
+          locations_used -= (alloc->object()->InputLocationSizeNeeded() + 1);
+        }
+        break;
+      }
+      default:
+        f(value, input_location);
+        input_location++;
+        locations_used--;
+        break;
     }
   }
+  DCHECK_EQ(locations_used, 0);
+}
+
+inline const VirtualObject::List& GetVirtualObjects(
+    const DeoptFrame& deopt_frame) {
+  if (deopt_frame.type() == DeoptFrame::FrameType::kInterpretedFrame) {
+    return deopt_frame.as_interpreted().frame_state()->virtual_objects();
+  }
+  DCHECK_NOT_NULL(deopt_frame.parent());
+  return GetVirtualObjects(*deopt_frame.parent());
 }
 
 template <typename Function>
-void DeepForEachInputAndDeoptObject(
+void DeepForEachInputAndVirtualObject(
     const_if_function_first_arg_not_reference<DeoptFrame, Function>& frame,
     InputLocation*& input_location, Function&& f,
     std::function<bool(interpreter::Register)> is_result_register =
         [](interpreter::Register) { return false; }) {
-  auto update_node = [&f](first_argument<Function> node,
-                          InputLocation*& input_location) {
-    auto lambda = [&f](first_argument<Function> node,
-                       InputLocation*& input_location, const auto& lambda) {
-      size_t input_locations_to_advance = 1;
-      if (const_if_function_first_arg_not_reference<InlinedAllocation,
-                                                    Function>* alloc =
-              node->template TryCast<InlinedAllocation>()) {
-        if (alloc->HasBeenAnalysed() && alloc->HasBeenElided()) {
-          input_location++;  // Reserved for the inlined allocation.
-          return DeepForVirtualObject(alloc->object(), input_location, lambda);
-        }
-        input_locations_to_advance +=
-            alloc->object()->InputLocationSizeNeeded();
+  const VirtualObject::List& virtual_objects = GetVirtualObjects(frame);
+  auto update_node = [&f, &virtual_objects](first_argument<Function> node,
+                                            InputLocation*& input_location) {
+    // Node cannot be an InlinedAllocation, since we patched to a VirtualObject
+    // snapshot.
+    DCHECK(!node->template Is<InlinedAllocation>());
+    size_t input_locations_to_advance = 1;
+    if (auto vobject = node->template TryCast<VirtualObject>()) {
+      InlinedAllocation* alloc = vobject->allocation();
+      if (alloc->HasBeenAnalysed() && alloc->HasBeenElided()) {
+        input_location++;  // Reserved for the inlined allocation.
+        return DeepForVirtualObject(vobject, input_location, virtual_objects,
+                                    f);
       }
-      f(node, input_location);
-      input_location += input_locations_to_advance;
-    };
-    lambda(node, input_location, lambda);
+      input_locations_to_advance += vobject->InputLocationSizeNeeded();
+    }
+    f(node, input_location);
+    input_location += input_locations_to_advance;
   };
   DeepForEachInputSingleFrameImpl(frame, input_location, update_node,
                                   is_result_register);
@@ -130,7 +175,7 @@ void DeepForEachInputImpl(
   if (frame.parent()) {
     DeepForEachInputImpl(*frame.parent(), input_location, f);
   }
-  DeepForEachInputAndDeoptObject(frame, input_location, f);
+  DeepForEachInputAndVirtualObject(frame, input_location, f);
 }
 
 template <typename Function>
@@ -151,10 +196,10 @@ void DeepForEachInput(const_if_function_first_arg_not_reference<
   if (top_frame.parent()) {
     DeepForEachInputImpl(*top_frame.parent(), input_location, f);
   }
-  DeepForEachInputAndDeoptObject(top_frame, input_location, f,
-                                 [deopt_info](interpreter::Register reg) {
-                                   return deopt_info->IsResultRegister(reg);
-                                 });
+  DeepForEachInputAndVirtualObject(top_frame, input_location, f,
+                                   [deopt_info](interpreter::Register reg) {
+                                     return deopt_info->IsResultRegister(reg);
+                                   });
 }
 
 }  // namespace detail

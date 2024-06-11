@@ -360,10 +360,12 @@ size_t VirtualObject::InputLocationSizeNeeded() const {
 }
 
 size_t ValueNode::GetInputLocationsArraySize() const {
+  // We allocate the space needed for the Virtual Object plus one location
+  // used if the allocation escapes.
   if (const InlinedAllocation* alloc = TryCast<InlinedAllocation>()) {
-    // We allocate the space needed for the captured object plus one location
-    // used if the InlinedAllocation escapes.
     return alloc->object()->InputLocationSizeNeeded() + 1;
+  } else if (const VirtualObject* vobj = TryCast<VirtualObject>()) {
+    return vobj->InputLocationSizeNeeded() + 1;
   }
   return 1;
 }
@@ -439,6 +441,8 @@ DeoptInfo::DeoptInfo(Zone* zone, const DeoptFrame top_frame,
       feedback_to_update_(feedback_to_update),
       input_locations_(
           zone->AllocateArray<InputLocation>(input_locations_size)) {
+  std::cout << "@" << top_frame.as_interpreted().bytecode_position()
+            << std::endl;
   // Initialise InputLocations so that they correctly don't have a next use id.
   for (size_t i = 0; i < input_locations_size; ++i) {
     new (&input_locations_[i]) InputLocation();

@@ -2156,6 +2156,7 @@ class MaglevGraphBuilder {
   void ClearCurrentAllocationBlock();
 
   inline void AddDeoptUse(ValueNode* node) {
+    if (node == nullptr) return;
     if (InlinedAllocation* alloc = node->TryCast<InlinedAllocation>()) {
       AddNonEscapingUses(alloc, 1);
       AddDeoptUse(alloc->object());

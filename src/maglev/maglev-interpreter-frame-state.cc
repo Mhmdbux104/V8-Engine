@@ -4,6 +4,7 @@
 
 #include "src/maglev/maglev-interpreter-frame-state.h"
 
+#include "src/base/logging.h"
 #include "src/handles/handles-inl.h"
 #include "src/interpreter/bytecode-register.h"
 #include "src/maglev/maglev-basic-block.h"
@@ -12,6 +13,7 @@
 #include "src/maglev/maglev-graph-builder.h"
 #include "src/maglev/maglev-graph-printer.h"
 #include "src/maglev/maglev-graph.h"
+#include "src/maglev/maglev-ir.h"
 #include "src/objects/function-kind.h"
 
 namespace v8 {
@@ -261,6 +263,9 @@ void MergePointInterpreterFrameState::Merge(
   if (v8_flags.trace_maglev_graph_building) {
     std::cout << "Merging..." << std::endl;
   }
+
+  // TODO(victorgomes): Merge virtual object lists.
+
   int i = 0;
   frame_state_.ForEachValue(compilation_unit, [&](ValueNode*& value,
                                                   interpreter::Register reg) {
@@ -335,6 +340,8 @@ void MergePointInterpreterFrameState::MergeThrow(
   if (v8_flags.trace_maglev_graph_building) {
     std::cout << "Merging into exception handler..." << std::endl;
   }
+
+  // TODO(victorgomes): Merge virtual object lists.
 
   frame_state_.ForEachParameter(
       *handler_unit, [&](ValueNode*& value, interpreter::Register reg) {
@@ -508,6 +515,14 @@ NodeType GetNodeType(compiler::JSHeapBroker* broker, LocalIsolate* isolate,
   return StaticTypeForNode(broker, isolate, node);
 }
 
+ValueNode* PatchIfVirtualObject(ValueNode* value) {
+  if (const InlinedAllocation* alloc = value->TryCast<InlinedAllocation>()) {
+    alloc->object()->Seal();
+    return alloc->object();
+  }
+  return value;
+}
+
 }  // namespace
 
 NodeType MergePointInterpreterFrameState::AlternativeType(
@@ -534,7 +549,7 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
     } else {
       DCHECK(is_exception_handler());
     }
-    return unmerged;
+    return PatchIfVirtualObject(unmerged);
   }
 
   Phi* result = merged->TryCast<Phi>();
@@ -565,6 +580,25 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
     }
 
     return result;
+  }
+
+  if (InlinedAllocation* unmerged_allocation =
+          unmerged->TryCast<InlinedAllocation>()) {
+    if (merged == unmerged_allocation->object()) {
+      return merged;
+    }
+    if (VirtualObject* merged_vobject = merged->TryCast<VirtualObject>()) {
+      // If the objects have different allocations, we are merging distinct
+      // objects, we should fallback to a phi node.
+      if (unmerged_allocation == merged_vobject->allocation()) {
+        // The objects should have already been merged into the current
+        // virtual_objects list, we can just look for its value.
+        merged =
+            frame_state_.GetVirtualObjectAllocatedWith(unmerged_allocation);
+        DCHECK_NOT_NULL(merged);
+        return merged;
+      }
+    }
   }
 
   if (merged == unmerged) {
@@ -613,6 +647,13 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
     for (int i = 0; i < predecessor_count_; i++) {
       result->initialize_input_null(i);
     }
+  }
+
+  // If merge is a VirtualObject, we should force the object to escape and patch
+  // back the inlined allocation, before adding it to the Phi.
+  if (VirtualObject* merged_vobject = merged->TryCast<VirtualObject>()) {
+    merged_vobject->allocation()->ForceEscaping();
+    merged = merged_vobject->allocation();
   }
 
   NodeType merged_type =
