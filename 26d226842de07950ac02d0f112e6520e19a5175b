@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff4d7db_97f5040e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-11T10:03:23Z",
+      "side": 1,
+      "message": "PTAL! Before we had a tag to identify rest parameters vs JSArrays. I removed the tag and use the ArgumentsElements to identify it.\nIn any case, I will (once VOs are working) change the optimization to accept any\nJSArray (this was not the case before the refactoring either).\n\nThe revert was due to breaking linux-rel, so I am running the bot here...",
+      "revId": "26d226842de07950ac02d0f112e6520e19a5175b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
