@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc23d0f8_66614369",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-11T17:33:40Z",
+      "side": 1,
+      "message": "Thanks for the review! Dependencies have landed, so landing this too.",
+      "revId": "7eabf23b04b4901436bcd58c15bd9966ce4ac72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
