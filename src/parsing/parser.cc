@@ -354,6 +354,10 @@ Expression* Parser::NewTargetExpression(int pos) {
 
 Expression* Parser::ImportMetaExpression(int pos) {
   ScopedPtrList<Expression> args(pointer_buffer());
+  if (!flags().is_module()) {
+    DCHECK(IsParsingWhileDebugging());
+    return factory()->NewCallRuntime(Runtime::kGetImportMetaObject, args, pos);
+  }
   return factory()->NewCallRuntime(Runtime::kInlineGetImportMetaObject, args,
                                    pos);
 }

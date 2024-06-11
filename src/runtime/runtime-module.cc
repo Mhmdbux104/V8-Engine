@@ -52,9 +52,14 @@ RUNTIME_FUNCTION(Runtime_GetModuleNamespace) {
 RUNTIME_FUNCTION(Runtime_GetImportMetaObject) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
-  Handle<SourceTextModule> module(isolate->context()->module(), isolate);
+  auto module = Tagged(isolate->context()->module_or_null());
+
+  if (module.is_null()) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+  Handle<SourceTextModule> handle(module, isolate);
   RETURN_RESULT_OR_FAILURE(isolate,
-                           SourceTextModule::GetImportMeta(isolate, module));
+                           SourceTextModule::GetImportMeta(isolate, handle));
 }
 
 RUNTIME_FUNCTION(Runtime_GetModuleNamespaceExport) {

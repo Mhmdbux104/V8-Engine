@@ -582,8 +582,12 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
   Tagged<JSReceiver> extension_receiver() const;
 
   // Find the module context (assuming there is one) and return the associated
-  // module object.
+  // module object, or fail a runtime assertion.
   Tagged<SourceTextModule> module() const;
+
+  // Find the module context (assuming there is one) and return the associated
+  // module object, or NULL if there is none.
+  Tagged<SourceTextModule> module_or_null() const;
 
   // Get the context where var declarations will be hoisted to, which
   // may be the context itself.
