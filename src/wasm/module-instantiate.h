@@ -133,14 +133,10 @@ V8_EXPORT_PRIVATE void CreateMapForType(
 struct WrapperCompilationInfo {
   CodeKind code_kind;
   StubCallMode stub_mode;
-  union {
-    bool is_import;
-    struct {
-      wasm::ImportCallKind import_kind;
-      int expected_arity;
-      wasm::Suspend suspend;
-    } wasm_js_info;
-  };
+  // For wasm-js wrappers (optional):
+  wasm::ImportCallKind import_kind = kDefaultImportCallKind;
+  int expected_arity = 0;
+  wasm::Suspend suspend = kNoSuspend;
 };
 
 }  // namespace wasm
