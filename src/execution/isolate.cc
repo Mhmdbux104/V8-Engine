@@ -1967,9 +1967,8 @@ Tagged<Object> Isolate::Throw(Tagged<Object> raw_exception,
   set_exception(*exception);
   PropagateExceptionToExternalTryCatch(TopExceptionHandlerType(*exception));
 
-  if (v8_flags.experimental_report_exceptions_from_callbacks) {
-    // if (v8_flags.experimental_report_exceptions_from_callbacks &&
-    //     exception_propagation_callback_) {
+  if (v8_flags.experimental_report_exceptions_from_callbacks &&
+      exception_propagation_callback_) {
     NotifyExceptionPropagationCallback();
   }
   return ReadOnlyRoots(heap()).exception();
@@ -4504,7 +4503,7 @@ inline Tagged<FunctionTemplateInfo> GetTargetFunctionTemplateInfo(
 }  // namespace
 
 void Isolate::NotifyExceptionPropagationCallback() {
-  //  DCHECK_NOT_NULL(exception_propagation_callback_);
+  DCHECK_NOT_NULL(exception_propagation_callback_);
 
   // Try to figure out whether the exception was thrown directly from an
   // Api callback and if it's the case then call the
@@ -4638,18 +4637,73 @@ void Isolate::ReportExceptionFunctionCallback(
     Handle<FunctionTemplateInfo> function, v8::ExceptionContext callback_kind) {
   DCHECK(callback_kind == v8::ExceptionContext::kConstructor ||
          callback_kind == v8::ExceptionContext::kOperation);
-  // PrintF("=== ReportExceptionFunctionCallback: \n");
-  // Print(exception());
-  // Print(*function);
+  DCHECK_NOT_NULL(exception_propagation_callback_);
+
+  Handle<Object> exception(this->exception(), this);
+  if (!IsJSReceiver(*exception)) return;
+
+  Handle<Object> maybe_message(pending_message(), this);
+
+  Handle<String> property_name =
+      IsUndefined(function->class_name(), this)
+          ? factory()->empty_string()
+          : Handle<String>(String::cast(function->class_name()), this);
+  Handle<String> interface_name =
+      IsUndefined(function->interface_name(), this)
+          ? factory()->empty_string()
+          : Handle<String>(String::cast(function->interface_name()), this);
+  ExceptionContext exception_context =
+      callback_kind == ExceptionContext::kConstructor
+          ? ExceptionContext::kConstructor
+          : static_cast<ExceptionContext>(function->exception_context());
+
+  {
+    v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(this);
+    // Ignore any exceptions thrown inside the callback and rethrow the
+    // original exception/message.
+    TryCatch try_catch(v8_isolate);
+
+    exception_propagation_callback_(v8::ExceptionPropagationMessage(
+        v8_isolate, v8::Local<v8::Object>::Cast(v8::Utils::ToLocal(exception)),
+        v8::Utils::ToLocal(interface_name), v8::Utils::ToLocal(property_name),
+        exception_context));
+
+    try_catch.Reset();
+  }
 }
 
 void Isolate::ReportExceptionPropertyCallback(
     Handle<JSReceiver> holder, Handle<Name> name,
-    v8::ExceptionContext callback_kind) {
-  // PrintF("=== ReportExceptionPropertyCallback: \n");
-  // Print(exception());
-  // Print(*name);
-  // Print(*holder);
+    ExceptionContext exception_context) {
+  DCHECK_NOT_NULL(exception_propagation_callback_);
+
+  Handle<Object> exception(this->exception(), this);
+  if (!IsJSReceiver(*exception)) return;
+
+  Handle<Object> maybe_message(pending_message(), this);
+
+  Handle<String> property_name;
+  std::ignore = Name::ToFunctionName(this, name).ToHandle(&property_name);
+  Handle<String> interface_name = JSReceiver::GetConstructorName(this, holder);
+
+  {
+    v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(this);
+    // Ignore any exceptions thrown inside the callback and rethrow the
+    // original exception/message.
+    TryCatch try_catch(v8_isolate);
+
+    exception_propagation_callback_(v8::ExceptionPropagationMessage(
+        v8_isolate, v8::Local<v8::Object>::Cast(v8::Utils::ToLocal(exception)),
+        v8::Utils::ToLocal(interface_name), v8::Utils::ToLocal(property_name),
+        exception_context));
+
+    try_catch.Reset();
+  }
+}
+
+void Isolate::SetExceptionPropagationCallback(
+    ExceptionPropagationCallback callback) {
+  exception_propagation_callback_ = callback;
 }
 
 bool Isolate::InitializeCounters() {

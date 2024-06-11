@@ -106,16 +106,16 @@ Handle<Object> FunctionCallbackArguments::CallOrConstruct(
   RCS_SCOPE(isolate, RuntimeCallCounterId::kFunctionCallback);
   v8::FunctionCallback f =
       reinterpret_cast<v8::FunctionCallback>(function->callback(isolate));
-  FunctionCallbackInfo<v8::Value> info(values_, argv_, argc_);
-  ExternalCallbackScope call_scope(isolate, FUNCTION_ADDR(f),
-                                   is_construct ? ExceptionContext::kConstructor
-                                                : ExceptionContext::kOperation,
-                                   &info);
   if (isolate->should_check_side_effects() &&
       !isolate->debug()->PerformSideEffectCheckForCallback(
           handle(function, isolate))) {
     return {};
   }
+  FunctionCallbackInfo<v8::Value> info(values_, argv_, argc_);
+  ExternalCallbackScope call_scope(isolate, FUNCTION_ADDR(f),
+                                   is_construct ? ExceptionContext::kConstructor
+                                                : ExceptionContext::kOperation,
+                                   &info);
   f(info);
   return GetReturnValue<Object>(isolate);
 }
