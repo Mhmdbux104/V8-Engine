@@ -18,6 +18,23 @@ namespace v8 {
 namespace internal {
 namespace maglev {
 
+namespace {
+
+NodeType GetNodeType(compiler::JSHeapBroker* broker, LocalIsolate* isolate,
+                     const KnownNodeAspects& aspects, ValueNode* node) {
+  // We first check the KnownNodeAspects in order to return the most precise
+  // type possible.
+  NodeType type = aspects.NodeTypeFor(node);
+  if (type != NodeType::kUnknown) {
+    return type;
+  }
+  // If this node has no NodeInfo (or not known type in its NodeInfo), we fall
+  // back to its static type.
+  return StaticTypeForNode(broker, isolate, node);
+}
+
+}  // namespace
+
 void KnownNodeAspects::Merge(const KnownNodeAspects& other, Zone* zone) {
   bool any_merged_map_is_unstable = false;
   DestructivelyIntersect(node_infos, other.node_infos,
@@ -63,6 +80,107 @@ void KnownNodeAspects::Merge(const KnownNodeAspects& other, Zone* zone) {
     }
   }
   DestructivelyIntersect(loaded_context_slots, other.loaded_context_slots);
+}
+
+namespace {
+
+template <typename T, typename Function>
+bool AspectIncludes(T as, T bs, const Function& Compare) {
+  auto a = as.begin();
+  auto b = bs.begin();
+  while (a != as.end()) {
+    if (b == bs.end()) return false;
+    while (b->first < a->first) {
+      ++b;
+      if (b == bs.end()) return false;
+    }
+    if (a->first != b->first) return false;
+    if (!Compare(a, b)) {
+      return false;
+    }
+    ++a;
+    ++b;
+  }
+  return true;
+}
+template <typename T>
+bool AspectIncludes(T as, T bs) {
+  return AspectIncludes(as, bs, [](T::iterator a, T::iterator b) -> bool {
+    return a->second == b->second;
+  });
+}
+
+}  // namespace
+
+bool KnownNodeAspects::IsIncludedIn(const KnownNodeAspects& other) const {
+  if (!AspectIncludes(node_infos, other.node_infos, [](auto a, auto b) {
+        if (!NodeTypeIs(b->second.type(), a->second.type())) {
+          if (v8_flags.trace_maglev_loop_peeling) {
+            std::cout << "KNA after lopp has incompatible node_infos type\n";
+          }
+          return false;
+        }
+        const NodeInfo& ai = a->second;
+        if (ai.possible_maps_are_known()) {
+          const NodeInfo& bi = b->second;
+          if (!bi.possible_maps_are_known()) {
+            if (v8_flags.trace_maglev_loop_peeling) {
+              std::cout << "KNA after lopp has incompatible node_infos "
+                           "possible_maps_are_known\n";
+            }
+            return false;
+          }
+          if (!bi.possible_maps().contains(ai.possible_maps())) {
+            if (v8_flags.trace_maglev_loop_peeling) {
+              std::cout << "KNA after lopp has incompatible node_infos "
+                           "possible_maps\n";
+            }
+            return false;
+          }
+        }
+        return true;
+      })) {
+    return false;
+  }
+
+  if (!AspectIncludes(
+          available_expressions, other.available_expressions,
+          [](auto a, auto b) { return a->second.node == b->second.node; })) {
+    if (v8_flags.trace_maglev_loop_peeling) {
+      std::cout << "KNA after lopp has incompatible available expressions\n";
+    }
+    return false;
+  }
+
+  if (!AspectIncludes(loaded_constant_properties,
+                      other.loaded_constant_properties)) {
+    if (v8_flags.trace_maglev_loop_peeling) {
+      std::cout
+          << "KNA after lopp has incompatible loaded_constant_properties\n";
+    }
+    return false;
+  }
+  if (!AspectIncludes(loaded_properties, other.loaded_properties)) {
+    if (v8_flags.trace_maglev_loop_peeling) {
+      std::cout << "KNA after lopp has incompatible loaded_properties\n";
+    }
+    return false;
+  }
+  if (!AspectIncludes(loaded_context_constants,
+                      other.loaded_context_constants)) {
+    if (v8_flags.trace_maglev_loop_peeling) {
+      std::cout << "KNA after lopp has incompatible loaded_context_constants\n";
+    }
+    return false;
+  }
+  if (!AspectIncludes(loaded_context_slots, other.loaded_context_slots)) {
+    if (v8_flags.trace_maglev_loop_peeling) {
+      std::cout << "KNA after lopp has incompatible loaded_context_slots\n";
+    }
+    return false;
+  }
+
+  return true;
 }
 
 // static
@@ -251,6 +369,45 @@ void MergePointInterpreterFrameState::Merge(MaglevGraphBuilder* builder,
   Merge(builder, *builder->compilation_unit(), unmerged, predecessor);
 }
 
+void MergePointInterpreterFrameState::MergeInitialOptimisticLoopState(
+    MaglevGraphBuilder* builder, InterpreterFrameState& unmerged,
+    BasicBlock* predecessor) {
+  DCHECK_GT(predecessor_count_, 1);
+  DCHECK_LT(predecessors_so_far_, predecessor_count_);
+  predecessors_[predecessors_so_far_] = predecessor;
+
+  if (known_node_aspects_ == nullptr) {
+    DCHECK(is_unmerged_loop());
+    DCHECK_EQ(predecessors_so_far_, 0);
+    known_node_aspects_ = unmerged.known_node_aspects()->CloneForLoopHeader(
+        builder->zone(), true);
+  } else {
+    known_node_aspects_->Merge(*unmerged.known_node_aspects(), builder->zone());
+  }
+
+  if (v8_flags.trace_maglev_graph_building ||
+      v8_flags.trace_maglev_loop_peeling) {
+    std::cout << "Initializing optimistic loop state... "
+              << known_node_aspects_->effect_epoch() << std::endl;
+  }
+
+  auto compilation_unit = *builder->compilation_unit();
+  int i = 0;
+  frame_state_.ForEachValue(
+      compilation_unit, [&](ValueNode*& value, interpreter::Register reg) {
+        PrintBeforeMerge(compilation_unit, value, unmerged.get(reg), reg,
+                         known_node_aspects_);
+        value = MergeValue(builder, reg, *unmerged.known_node_aspects(), value,
+                           unmerged.get(reg), &per_predecessor_alternatives_[i],
+                           true);
+        PrintAfterMerge(compilation_unit, value, known_node_aspects_);
+        ++i;
+      });
+
+  predecessors_so_far_++;
+  DCHECK_LE(predecessors_so_far_, predecessor_count_);
+}
+
 void MergePointInterpreterFrameState::Merge(
     MaglevGraphBuilder* builder, MaglevCompilationUnit& compilation_unit,
     InterpreterFrameState& unmerged, BasicBlock* predecessor) {
@@ -261,6 +418,16 @@ void MergePointInterpreterFrameState::Merge(
   if (v8_flags.trace_maglev_graph_building) {
     std::cout << "Merging..." << std::endl;
   }
+
+  if (known_node_aspects_ == nullptr) {
+    DCHECK(is_unmerged_loop());
+    DCHECK_EQ(predecessors_so_far_, 0);
+    known_node_aspects_ = unmerged.known_node_aspects()->CloneForLoopHeader(
+        builder->zone(), false);
+  } else {
+    known_node_aspects_->Merge(*unmerged.known_node_aspects(), builder->zone());
+  }
+
   int i = 0;
   frame_state_.ForEachValue(compilation_unit, [&](ValueNode*& value,
                                                   interpreter::Register reg) {
@@ -271,15 +438,6 @@ void MergePointInterpreterFrameState::Merge(
     PrintAfterMerge(compilation_unit, value, known_node_aspects_);
     ++i;
   });
-
-  if (known_node_aspects_ == nullptr) {
-    DCHECK(is_unmerged_loop());
-    DCHECK_EQ(predecessors_so_far_, 0);
-    known_node_aspects_ =
-        unmerged.known_node_aspects()->CloneForLoopHeader(builder->zone());
-  } else {
-    known_node_aspects_->Merge(*unmerged.known_node_aspects(), builder->zone());
-  }
 
   predecessors_so_far_++;
   DCHECK_LE(predecessors_so_far_, predecessor_count_);
@@ -316,6 +474,82 @@ void MergePointInterpreterFrameState::MergeLoop(
       });
   predecessors_so_far_++;
   DCHECK_EQ(predecessors_so_far_, predecessor_count_);
+}
+
+bool MergePointInterpreterFrameState::TryMergeLoop(
+    MaglevGraphBuilder* builder, InterpreterFrameState& loop_end_state,
+    const std::function<BasicBlock*()>& FinishBlock) {
+  // This should be the last predecessor we try to merge.
+  DCHECK_EQ(predecessors_so_far_, predecessor_count_ - 1);
+  DCHECK(is_unmerged_loop());
+
+  backedge_deopt_frame_ =
+      builder->zone()->New<DeoptFrame>(builder->GetLatestCheckpointedFrame());
+
+  auto& compilation_unit = *builder->compilation_unit();
+
+  DCHECK_NOT_NULL(known_node_aspects_);
+  bool compatible_state = true;
+  bool had_effects = known_node_aspects_->effect_epoch() !=
+                     loop_end_state.known_node_aspects()->effect_epoch();
+  if (had_effects) {
+    compatible_state =
+        known_node_aspects_->IsIncludedIn(*loop_end_state.known_node_aspects());
+  }
+  if (compatible_state) {
+    frame_state_.ForEachValue(
+        compilation_unit, [&](ValueNode* value, interpreter::Register reg) {
+          if (!compatible_state || !value->Is<Phi>()) return;
+          Phi* phi = value->Cast<Phi>();
+          if (!phi->is_loop_phi()) return;
+          NodeType old_type = phi->type();
+          NodeType new_type = GetNodeType(
+              builder->broker(), builder->local_isolate(),
+              *loop_end_state.known_node_aspects(), loop_end_state.get(reg));
+          if (!NodeTypeIs(new_type, old_type)) {
+            if (v8_flags.trace_maglev_loop_peeling) {
+              std::cout << "Cannot merge " << new_type << " into " << old_type
+                        << " for r" << reg.index() << "\n";
+            }
+            compatible_state = false;
+          }
+        });
+  }
+
+  if (!compatible_state) {
+    MergeDeadLoop(compilation_unit);
+    if (v8_flags.trace_maglev_graph_building ||
+        v8_flags.trace_maglev_loop_peeling) {
+      std::cout << "Merging failed, peeling loop instead... "
+                << loop_end_state.known_node_aspects()->effect_epoch()
+                << std::endl;
+    }
+    return false;
+  }
+
+  BasicBlock* loop_end_block = FinishBlock();
+  int input = predecessor_count() - 1;
+  loop_end_block->set_predecessor_id(input);
+  set_predecessor_at(input, loop_end_block);
+
+  if (v8_flags.trace_maglev_graph_building ||
+      v8_flags.trace_maglev_loop_peeling) {
+    std::cout << "Loop peeling not needed due to compatible state, merging "
+                 "loop backedge..."
+              << std::endl;
+  }
+  frame_state_.ForEachValue(
+      compilation_unit, [&](ValueNode* value, interpreter::Register reg) {
+        PrintBeforeMerge(compilation_unit, value, loop_end_state.get(reg), reg,
+                         known_node_aspects_);
+        MergeLoopValue(builder, reg, *loop_end_state.known_node_aspects(),
+                       value, loop_end_state.get(reg));
+        PrintAfterMerge(compilation_unit, value, known_node_aspects_);
+      });
+  predecessors_so_far_++;
+  DCHECK_EQ(predecessors_so_far_, predecessor_count_);
+
+  return true;
 }
 
 void MergePointInterpreterFrameState::MergeThrow(
@@ -495,19 +729,6 @@ ValueNode* EnsureTagged(const MaglevGraphBuilder* builder,
                            value, predecessor);
 }
 
-NodeType GetNodeType(compiler::JSHeapBroker* broker, LocalIsolate* isolate,
-                     const KnownNodeAspects& aspects, ValueNode* node) {
-  // We first check the KnownNodeAspects in order to return the most precise
-  // type possible.
-  NodeType type = aspects.NodeTypeFor(node);
-  if (type != NodeType::kUnknown) {
-    return type;
-  }
-  // If this node has no NodeInfo (or not known type in its NodeInfo), we fall
-  // back to its static type.
-  return StaticTypeForNode(broker, isolate, node);
-}
-
 }  // namespace
 
 NodeType MergePointInterpreterFrameState::AlternativeType(
@@ -519,7 +740,8 @@ NodeType MergePointInterpreterFrameState::AlternativeType(
 ValueNode* MergePointInterpreterFrameState::MergeValue(
     const MaglevGraphBuilder* builder, interpreter::Register owner,
     const KnownNodeAspects& unmerged_aspects, ValueNode* merged,
-    ValueNode* unmerged, Alternatives::List* per_predecessor_alternatives) {
+    ValueNode* unmerged, Alternatives::List* per_predecessor_alternatives,
+    bool optimistic_loop_phis) {
   // If the merged node is null, this is a pre-created loop header merge
   // frame will null values for anything that isn't a loop Phi.
   if (merged == nullptr) {
@@ -547,6 +769,7 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
     if (is_exception_handler()) {
       return result;
     }
+
     NodeType unmerged_type =
         GetNodeType(builder->broker(), builder->local_isolate(),
                     unmerged_aspects, unmerged);
@@ -559,6 +782,10 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
       // For loop Phis, `type` is always Unknown until the backedge has been
       // bound, so there is no point in updating it here.
       result->set_post_loop_type(unmerged_type);
+      if (optimistic_loop_phis) {
+        result->set_type(unmerged_type == NodeType::kSmi ? NodeType::kNumber
+                                                         : unmerged_type);
+      }
     } else {
       result->merge_type(unmerged_type);
       result->merge_post_loop_type(unmerged_type);
