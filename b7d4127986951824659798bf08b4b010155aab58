@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "b7d4127986951824659798bf08b4b010155aab58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f62335ab_0f96c3e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-11T09:27:43Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "b7d4127986951824659798bf08b4b010155aab58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f4c1f3a_d84196ea",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-11T09:27:43Z",
+      "side": 1,
+      "message": "Maybe `cur_new_representation` to be consistent?",
+      "range": {
+        "startLine": 1289,
+        "startChar": 43,
+        "endLine": 1289,
+        "endChar": 61
+      },
+      "revId": "b7d4127986951824659798bf08b4b010155aab58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
