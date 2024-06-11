@@ -161,6 +161,8 @@ namespace internal {
   V(JSDataViewOrRabGsabDataView)                \
   V(JSDate)                                     \
   V(JSDisposableStack)                          \
+  V(JSSyncDisposableStack)                      \
+  V(JSAsyncDisposableStack)                     \
   V(JSError)                                    \
   V(JSExternalObject)                           \
   V(JSFinalizationRegistry)                     \
