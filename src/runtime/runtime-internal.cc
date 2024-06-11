@@ -4,6 +4,7 @@
 
 #include <memory>
 
+#include "src/api/api-arguments-inl.h"
 #include "src/api/api-inl.h"
 #include "src/api/api.h"
 #include "src/builtins/builtins.h"
