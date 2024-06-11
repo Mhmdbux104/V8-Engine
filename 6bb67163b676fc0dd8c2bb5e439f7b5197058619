@@ -33,6 +33,24 @@
       "message": "Not sure if it\u0027s a bug, this line always gets formatted with extra spaces like this.",
       "revId": "6bb67163b676fc0dd8c2bb5e439f7b5197058619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aadc4fa_4c397005",
+        "filename": "src/baseline/loong64/baseline-assembler-loong64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-11T11:42:20Z",
+      "side": 1,
+      "message": "I had the same issue and worked around it by ignoring the formatter ... not ideal but ok.",
+      "parentUuid": "d7f21efb_24a151e7",
+      "revId": "6bb67163b676fc0dd8c2bb5e439f7b5197058619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
