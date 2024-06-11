@@ -51,6 +51,24 @@
       "parentUuid": "d7f21efb_24a151e7",
       "revId": "6bb67163b676fc0dd8c2bb5e439f7b5197058619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6daecfa5_6bbfbb0f",
+        "filename": "src/baseline/loong64/baseline-assembler-loong64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-06-11T12:00:54Z",
+      "side": 1,
+      "message": "Thanks! I thought the formatter is necessary before landing.",
+      "parentUuid": "0aadc4fa_4c397005",
+      "revId": "6bb67163b676fc0dd8c2bb5e439f7b5197058619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
