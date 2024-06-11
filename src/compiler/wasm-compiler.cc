@@ -8188,10 +8188,10 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     Node* target_node;
     Node* receiver_node;
     if (IsJSBoundFunction(*callable)) {
-      target = handle(
-          JSFunction::cast(
-              Handle<JSBoundFunction>::cast(callable)->bound_target_function()),
-          callable->GetIsolate());
+      target =
+          handle(JSFunction::cast(
+                     Cast<JSBoundFunction>(callable)->bound_target_function()),
+                 callable->GetIsolate());
       target_node =
           gasm_->Load(MachineType::TaggedPointer(), callable_node,
                       wasm::ObjectAccess::ToTagged(
@@ -8201,7 +8201,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
           wasm::ObjectAccess::ToTagged(JSBoundFunction::kBoundThisOffset));
     } else {
       DCHECK(IsJSFunction(*callable));
-      target = Handle<JSFunction>::cast(callable);
+      target = Cast<JSFunction>(callable);
       target_node = callable_node;
       receiver_node =
           BuildReceiverNode(callable_node, native_context, undefined_node);
@@ -8791,6 +8791,7 @@ wasm::WasmCode* CompileWasmJSFastCallWrapper(wasm::NativeModule* native_module,
 }
 
 MaybeHandle<Code> CompileWasmToJSWrapper(Isolate* isolate,
+                                         const wasm::WasmModule* module,
                                          const wasm::FunctionSig* sig,
                                          wasm::ImportCallKind kind,
                                          int expected_arity,
@@ -8811,7 +8812,7 @@ MaybeHandle<Code> CompileWasmToJSWrapper(Isolate* isolate,
                 .code_kind = CodeKind::WASM_TO_JS_FUNCTION,
                 .stub_mode = StubCallMode::kCallBuiltinPointer,
                 .wasm_js_info = {kind, expected_arity, suspend}},
-            nullptr, std::move(name_buffer), WasmAssemblerOptions());
+            module, std::move(name_buffer), WasmAssemblerOptions());
 
     // Compile the wrapper
     if (job->ExecuteJob(isolate->counters()->runtime_call_stats()) ==
@@ -8835,7 +8836,7 @@ MaybeHandle<Code> CompileWasmToJSWrapper(Isolate* isolate,
         InstructionSelector::AlignmentRequirements());
     MachineGraph* mcgraph = zone->New<MachineGraph>(graph, common, machine);
 
-    WasmWrapperGraphBuilder builder(zone.get(), mcgraph, sig, nullptr,
+    WasmWrapperGraphBuilder builder(zone.get(), mcgraph, sig, module,
                                     WasmGraphBuilder::kWasmApiFunctionRefMode,
                                     nullptr, nullptr,
                                     StubCallMode::kCallBuiltinPointer,
