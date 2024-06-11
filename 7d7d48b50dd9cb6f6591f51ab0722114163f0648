@@ -106,6 +106,24 @@
       "parentUuid": "4c5d5307_c89308e0",
       "revId": "7d7d48b50dd9cb6f6591f51ab0722114163f0648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37565ed6_6fe5ead2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-06-11T07:54:36Z",
+      "side": 1,
+      "message": "Please also add the first one (a separate flag). Sorry I wasn\u0027t very clear, but I think we need both to move forward.\n\nI haven\u0027t looked at the code yet, but the description sounds good.\nWhile introducing a runtime-flag for the new behaviour for this CL, please also add a runtime-flag for the memory threshold.\n\n\u003e I am unsure how those runtime errors should be handled. \n\nIt\u0027s OK to just raise an exception. The experimental engine is only the default if we enable it via runtime-flag (which is only used for testing), and the `/l` RegExp modifier, which I don\u0027t think we will push to be part of the standard, so will remain for testing only as well. So I don\u0027t really see a benefit of falling back to IrRegExp from experimental, given the complexity.\n\n\u003e I also implemented an optimization which does not record anything for quantifiers that do not contain capture groups.\n\nNice! 👍",
+      "parentUuid": "087b4a14_91dfa2e8",
+      "revId": "7d7d48b50dd9cb6f6591f51ab0722114163f0648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
