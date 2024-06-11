@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd760a32_18b8e1bd",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-11T14:20:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "682a0d71_b1ea9baa",
+      "range": {
+        "startLine": 74,
+        "startChar": 13,
+        "endLine": 74,
+        "endChar": 18
+      },
+      "revId": "a279706ce43fad2f9bf386fd12c49ba1c9ebe6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a98b9e7_b20ff39c",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a9c1c5_1671d303",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-11T14:20:04Z",
+      "side": 1,
+      "message": "I kept the `#define` in C++ with the default 2. This means that Bazel is unaffected.\n\nAny GN build is migrated forward and I am breaking using the define manually. I dont think we need to preserve compatibility with gn builds + setting the define manually.",
+      "parentUuid": "1a98b9e7_b20ff39c",
+      "range": {
+        "startLine": 1075,
+        "startChar": 0,
+        "endLine": 1075,
+        "endChar": 50
+      },
+      "revId": "a279706ce43fad2f9bf386fd12c49ba1c9ebe6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc9cd08c_85fa67c3",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-06-11T13:57:40Z",
       "side": 1,
       "message": "if the gn-driven define were unconditional, you could remove this (?)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "a279706ce43fad2f9bf386fd12c49ba1c9ebe6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9129ed0_2880994e",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-11T14:20:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bc9cd08c_85fa67c3",
       "range": {
         "startLine": 20,
         "startChar": 0,
