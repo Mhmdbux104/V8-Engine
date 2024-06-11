@@ -1073,6 +1073,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Note: The same Label can be used for forward and backward branches
   // but it may be bound only once.
 
+  void CrashNop(Label* l);
   void bind(Label* L);  // binds an unbound label L to the current code position
 
   // Calls
