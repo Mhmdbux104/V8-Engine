@@ -930,10 +930,14 @@ void MacroAssembler::RecordWrite(Register object, Register slot_address,
 
 void MacroAssembler::Check(Condition cc, AbortReason reason) {
   Label L;
-  j(cc, &L, Label::kNear);
-  Abort(reason);
-  // Control will not return here.
-  bind(&L);
+
+  j(NegateCondition(cc), &L, Label::kNear);
+  CrashNop(&L);
+  // Label L;
+  // j(cc, &L, Label::kNear);
+  // Abort(reason);
+  // // Control will not return here.
+  // bind(&L);
 }
 
 void MacroAssembler::CheckStackAlignment() {

@@ -577,6 +577,13 @@ void Assembler::bind_to(Label* L, int pos) {
   L->bind_to(pos);
 }
 
+void Assembler::CrashNop(Label* L) {
+  emit(0x0f);
+  emit(0x1f);
+  bind(L);
+  emit(0xcc);
+}
+
 void Assembler::bind(Label* L) { bind_to(L, pc_offset()); }
 
 void Assembler::record_farjmp_position(Label* L, int pos) {
