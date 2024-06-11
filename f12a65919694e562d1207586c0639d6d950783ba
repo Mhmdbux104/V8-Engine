@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1eb3eb_a0a5db94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-11T15:17:19Z",
+      "side": 1,
+      "message": "PTAL.\n\n(This is TS-only because porting Sandbox improvements to TF isn\u0027t worth our time at this point; TF only gets bug fixes.)",
+      "revId": "f12a65919694e562d1207586c0639d6d950783ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38523504_b59e052b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-11T15:17:19Z",
+      "side": 1,
+      "message": "The entire body of this function was pulled out from below without modifications.",
+      "range": {
+        "startLine": 229,
+        "startChar": 22,
+        "endLine": 229,
+        "endChar": 47
+      },
+      "revId": "f12a65919694e562d1207586c0639d6d950783ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
