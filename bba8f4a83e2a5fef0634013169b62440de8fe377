@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27bf2b0c_4e4e4c07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-11T17:45:48Z",
+      "side": 1,
+      "message": "lgtm w/ a question",
+      "revId": "bba8f4a83e2a5fef0634013169b62440de8fe377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f69dfe77_d3fb357c",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-11T17:45:48Z",
+      "side": 1,
+      "message": "(Nothing for this CL.)\n\nIs it fair to say that we could also rewrite this test by keeping a `Global` instead of the indirect handle to check things on the function after the stackless GC?",
+      "range": {
+        "startLine": 1448,
+        "startChar": 29,
+        "endLine": 1448,
+        "endChar": 37
+      },
+      "revId": "bba8f4a83e2a5fef0634013169b62440de8fe377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
