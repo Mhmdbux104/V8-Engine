@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77305ced_336361d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-11T14:45:01Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "1becb62a3327b11f4c0799b9d3ebb807deb048f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af4138cc_14efad55",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8426,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-11T14:45:01Z",
+      "side": 1,
+      "message": "I think we don\u0027t need this any more either.",
+      "range": {
+        "startLine": 8426,
+        "startChar": 33,
+        "endLine": 8426,
+        "endChar": 47
+      },
+      "revId": "1becb62a3327b11f4c0799b9d3ebb807deb048f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5ccf40_39477133",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-11T14:45:01Z",
+      "side": 1,
+      "message": "This should be a `WasmInternalFunction` now.",
+      "range": {
+        "startLine": 376,
+        "startChar": 8,
+        "endLine": 376,
+        "endChar": 31
+      },
+      "revId": "1becb62a3327b11f4c0799b9d3ebb807deb048f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
