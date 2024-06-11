@@ -5254,6 +5254,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/builtins/builtins-console.cc",
     "src/builtins/builtins-dataview.cc",
     "src/builtins/builtins-date.cc",
+    "src/builtins/builtins-disposable-stack-async.cc",
     "src/builtins/builtins-disposable-stack.cc",
     "src/builtins/builtins-error.cc",
     "src/builtins/builtins-function.cc",
