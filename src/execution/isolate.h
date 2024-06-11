@@ -2343,6 +2343,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // handlers and optimized code).
   IsolateData isolate_data_;
 
+ public:
+  std::chrono::steady_clock::duration generator_duration_;
+
+ private:
   // Set to true if this isolate is used as main isolate with a shared space.
   bool is_shared_space_isolate_{false};
 

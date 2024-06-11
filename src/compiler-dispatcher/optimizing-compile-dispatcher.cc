@@ -208,6 +208,22 @@ void OptimizingCompileDispatcher::InstallOptimizedFunctions() {
   }
 }
 
+void OptimizingCompileDispatcher::InstallGeneratedBuiltins() {
+  CHECK(isolate_->IsGeneratingEmbeddedBuiltins());
+  HandleScope handle_scope(isolate_);
+
+  for (;;) {
+    std::unique_ptr<TurbofanCompilationJob> job;
+    {
+      base::MutexGuard access_output_queue_(&output_queue_mutex_);
+      if (output_queue_.empty()) return;
+      job.reset(output_queue_.front());
+      output_queue_.pop();
+    }
+    CHECK_EQ(job->FinalizeJob(isolate_), CompilationJob::SUCCEEDED);
+  }
+}
+
 bool OptimizingCompileDispatcher::HasJobs() {
   DCHECK_EQ(ThreadId::Current(), isolate_->thread_id());
   return job_handle_->IsActive() || !output_queue_.empty();
@@ -248,7 +264,9 @@ OptimizingCompileDispatcher::OptimizingCompileDispatcher(Isolate* isolate)
     : isolate_(isolate),
       input_queue_(v8_flags.concurrent_recompilation_queue_length),
       recompilation_delay_(v8_flags.concurrent_recompilation_delay) {
-  if (v8_flags.concurrent_recompilation) {
+  if (v8_flags.concurrent_recompilation ||
+      (v8_flags.concurrent_builtin_generation &&
+       isolate->IsGeneratingEmbeddedBuiltins())) {
     job_handle_ = V8::GetCurrentPlatform()->PostJob(
         kTaskPriority, std::make_unique<CompileTask>(isolate, this));
   }
