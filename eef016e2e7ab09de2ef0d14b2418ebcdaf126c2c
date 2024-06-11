@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95827de5_73ca8ab4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-11T10:56:01Z",
+      "side": 1,
+      "message": "Bot fix was trivial; review comment addressed. PTAL.",
+      "revId": "eef016e2e7ab09de2ef0d14b2418ebcdaf126c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
