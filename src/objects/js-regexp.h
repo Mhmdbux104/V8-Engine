@@ -109,6 +109,7 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   static_assert(static_cast<int>(k##Camel) ==                        \
                 static_cast<int>(RegExpFlag::k##Camel));
   REGEXP_FLAG_LIST(V)
+
 #undef V
   static_assert(kFlagCount == v8::RegExp::kFlagCount);
   static_assert(kFlagCount == kRegExpFlagCount);
