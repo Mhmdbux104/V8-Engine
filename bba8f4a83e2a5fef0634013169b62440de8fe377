@@ -60,6 +60,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df3e1927_93a11c94",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-06-12T08:25:06Z",
+      "side": 1,
+      "message": "Yes. Tests with explicitly disabled CSS must not have `DirectHandle`s on the stack when GC is invoked (at least direct handles that will be accessed again after GC). In all of these tests we can use `IndirectHandle`s or `Global`s.",
+      "parentUuid": "f69dfe77_d3fb357c",
+      "range": {
+        "startLine": 1448,
+        "startChar": 29,
+        "endLine": 1448,
+        "endChar": 37
+      },
+      "revId": "bba8f4a83e2a5fef0634013169b62440de8fe377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b06a878_902cc52b",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-06-12T08:25:06Z",
+      "side": 1,
+      "message": "This one is also from https://crrev.com/c/5397922.\n\nI think the scope for disabling CSS is not needed and the only reason we have an `IndirectHandle` is the changed signature for `CreateSharedOneByteStrings`.",
+      "revId": "bba8f4a83e2a5fef0634013169b62440de8fe377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e487cf8_9d7c4f60",
         "filename": "test/cctest/test-shared-strings.cc",
         "patchSetId": 1
@@ -71,6 +112,30 @@
       "writtenOn": "2024-06-12T07:22:45Z",
       "side": 1,
       "message": "Why do we need a scope here now? Since we didn\u0027t have it before, I assume we didn\u0027t need it until now.",
+      "range": {
+        "startLine": 2337,
+        "startChar": 6,
+        "endLine": 2337,
+        "endChar": 53
+      },
+      "revId": "bba8f4a83e2a5fef0634013169b62440de8fe377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4469e33_a6b6e04a",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-06-12T08:25:06Z",
+      "side": 1,
+      "message": "I\u0027m merging part of this CL here as well: https://crrev.com/c/5397922.\nBasically, I\u0027m merging everything but the controversial test that blocked that CL.\n\n`test-shared-strings/SharedObjectRetainedByClientRememberedSet` has failed occasionally in the CSS bot.",
+      "parentUuid": "8e487cf8_9d7c4f60",
       "range": {
         "startLine": 2337,
         "startChar": 6,
