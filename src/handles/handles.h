@@ -530,8 +530,6 @@ class DirectHandle : public DirectHandleBase {
   friend class DirectHandleUnchecked<T>;
   // Casts are allowed to access location_.
   template <typename To, typename From>
-  friend inline DirectHandle<To> Cast(Handle<From> value);
-  template <typename To, typename From>
   friend inline DirectHandle<To> Cast(DirectHandle<From> value);
 
   explicit DirectHandle(no_checking_tag do_not_check)
