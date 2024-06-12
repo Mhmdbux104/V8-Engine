@@ -16,6 +16,24 @@
       "message": "Hi Igor,\n\nppc and s390 make use of a const called `kStackFrameExtraParamSlot` used in a number of spots i.e https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/ppc/builtins-ppc.cc;l\u003d3763\nOur kApiStackSpace value is also currently set to `5` instead of `4`.\n\nAfter porting this CL we are still getting many test failures due to this difference, i.e the value stored by\n```\n__ StoreU64(scratch, MemOperand(fp, FC::kFCIImplicitArgsOffset))\n```\nis being overwritten by this\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/ppc/macro-assembler-ppc.cc;l\u003d5610\n\nWould you have a suggestion on how we can adjust the new FP offsets to take this difference into account?",
       "revId": "03202a5fe0b6d3cf5134947ee2afb715fe8fac7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f900f8_4015bc60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-12T10:20:05Z",
+      "side": 1,
+      "message": "Hi Milad,\n\nGiven that we always need additional `kStackFrameExtraParamSlot + 1` slots when we go via any of the ExitFrames and given that we already allocate `kStackFrameExtraParamSlot` there I think we should just include missing +1 in stack space calculations in EnterExitFrame. This would align the `EnterExitFrame` logic with `ExitFrameStackSlotOperand` implementation.\n\nThis would also be aligned with arm/arm64 implementations of ExitFrames:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm/macro-assembler-arm.cc;l\u003d1494\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm64/macro-assembler-arm64.cc;l\u003d3065\n\nBTW, as a follow-up cleanup, I think it would be nice to give that +1 constant a dedicated name, something along the lines of `kExitFrameReturnAddressSlot`...",
+      "parentUuid": "a8bfe542_f8d2ec2d",
+      "revId": "03202a5fe0b6d3cf5134947ee2afb715fe8fac7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
