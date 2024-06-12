@@ -999,16 +999,22 @@ class GraphBuilder {
     arguments.push_back(Map(node->function()));
     arguments.push_back(Map(node->new_target()));
     arguments.push_back(__ Word32Constant(node->num_args()));
+    arguments.push_back(__ WordPtrConstant(node->feedback().index()));
+    arguments.push_back(__ HeapConstant(node->feedback().vector));
 
+    // Note that Maglev already inserted an undefined receiver in node->args().
     for (auto arg : node->args()) {
       arguments.push_back(Map(arg));
     }
 
     arguments.push_back(Map(node->context()));
 
-    SetMap(node,
-           GenerateBuiltinCall(node, Builtin::kConstruct, frame_state,
-                               base::VectorOf(arguments), node->num_args()));
+    static constexpr int kFeedbackVector = 1;
+    int stack_arg_count = node->num_args() + kFeedbackVector;
+
+    SetMap(node, GenerateBuiltinCall(node, Builtin::kConstruct_WithFeedback,
+                                     frame_state, base::VectorOf(arguments),
+                                     stack_arg_count));
 
     return maglev::ProcessResult::kContinue;
   }
