@@ -16,6 +16,69 @@
       "message": "ping Dominik",
       "revId": "4756934c4e11b39830d9f3916c22743389888cd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f85e23_ca56291b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-12T07:47:28Z",
+      "side": 1,
+      "message": "lgtm from my side",
+      "revId": "4756934c4e11b39830d9f3916c22743389888cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df73c75_f1e3a8c3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3180,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-12T07:47:28Z",
+      "side": 1,
+      "message": "Please move that into the bulk of GC flags.",
+      "range": {
+        "startLine": 3180,
+        "startChar": 0,
+        "endLine": 3180,
+        "endChar": 11
+      },
+      "revId": "4756934c4e11b39830d9f3916c22743389888cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c9d2a2_8a02bd01",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3181,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-12T07:47:28Z",
+      "side": 1,
+      "message": "We recompute it when the rail phase changes, not when IM is triggered, no?",
+      "range": {
+        "startLine": 3181,
+        "startChar": 55,
+        "endLine": 3181,
+        "endChar": 59
+      },
+      "revId": "4756934c4e11b39830d9f3916c22743389888cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
