@@ -16,6 +16,128 @@
       "message": "fixed tests... thanks for the help :)",
       "revId": "422cfdc928f7809024240029817ea2ab36383768",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9e433c_aedb62b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-12T16:52:55Z",
+      "side": 1,
+      "message": "lgtm with suggestions (tested locally, seems to work)",
+      "revId": "422cfdc928f7809024240029817ea2ab36383768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e7f00a_94e13cc7",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-12T16:52:55Z",
+      "side": 1,
+      "message": "If you take the above suggestion, this becomes:\n\n```suggestion\n    if (is_live_edit_compare \u0026\u0026 index \u003e\u003d kPositionInfoStart \u0026\u0026\n        index \u003c\u003d kPositionInfoEnd) {\n```",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5e98e616_913eaa80",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/objects/scope-info.cc",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "    if (is_live_edit_compare \u0026\u0026 index \u003e\u003d kPositionInfoStart \u0026\u0026\n"
+            }
+          ]
+        }
+      ],
+      "revId": "422cfdc928f7809024240029817ea2ab36383768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ec3b76_99ecca75",
+        "filename": "src/objects/scope-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-12T16:52:55Z",
+      "side": 1,
+      "message": "How about dropping PositionInfo from this enum list, and instead manually adding Start and End to the fields?\n\n```suggestion\n#define FOR_EACH_SCOPE_INFO_NUMERIC_FIELD(V) \\\n  V(Flags)                                   \\\n  V(ParameterCount)                          \\\n  V(ContextLocalCount)\n\n#define FIELD_ACCESSORS(name)       \\\n  inline int name() const;\n  FOR_EACH_SCOPE_INFO_NUMERIC_FIELD(FIELD_ACCESSORS)\n#undef FIELD_ACCESSORS\n\n  enum Fields {\n#define DECL_INDEX(name) k##name,\n    FOR_EACH_SCOPE_INFO_NUMERIC_FIELD(DECL_INDEX)\n#undef DECL_INDEX\n        kPositionInfoStart,\n    kPositionInfoEnd,\n    kVariablePartIndex\n  };\n```",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 4
+      },
+      "revId": "422cfdc928f7809024240029817ea2ab36383768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d45394b_085e871b",
+        "filename": "tools/debug_helper/get-object-properties.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-12T16:52:55Z",
+      "side": 1,
+      "message": "I think this type should stay `\"\"`, and the size should be 2*kTaggedSize since it represents two Smi values.",
+      "range": {
+        "startLine": 780,
+        "startChar": 0,
+        "endLine": 781,
+        "endChar": 73
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "10e3db80_ab8108fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/debug_helper/get-object-properties.cc",
+              "range": {
+                "startLine": 780,
+                "startChar": 0,
+                "endLine": 782,
+                "endChar": 0
+              },
+              "replacement": "                  \"function_character_offset\", \"\",\n                  scope_info.GetPositionInfoAddress(), 1, 2 * i::kTaggedSize,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "422cfdc928f7809024240029817ea2ab36383768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
