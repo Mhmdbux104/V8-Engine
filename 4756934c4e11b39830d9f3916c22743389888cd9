@@ -35,6 +35,74 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ecf6cb5_8d609943",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-06-12T08:04:26Z",
+      "side": 1,
+      "message": "Thanks! LGTM",
+      "revId": "4756934c4e11b39830d9f3916c22743389888cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85f55dc_8a2d2e3b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6528,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-06-12T08:04:26Z",
+      "side": 1,
+      "message": "I understand that this is unrelated to your CL but why do we need a mutex here?",
+      "revId": "4756934c4e11b39830d9f3916c22743389888cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab05749f_3f9e6f0b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6529,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-06-12T08:04:26Z",
+      "side": 1,
+      "message": "I really like that we now have a dedicated method for this. Can we move the initialization of load_start_time_ms_ into it as well?",
+      "revId": "4756934c4e11b39830d9f3916c22743389888cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06041d03_342b01f3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6534,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-06-12T08:04:26Z",
+      "side": 1,
+      "message": "What about a method e.g. `NotifyLoadingEnded()` here as well? That method could invoke `RecomputeLimitsAfterLoadingIfNeeded` and schedule the task.",
+      "revId": "4756934c4e11b39830d9f3916c22743389888cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5df73c75_f1e3a8c3",
