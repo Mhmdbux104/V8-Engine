@@ -2156,11 +2156,16 @@ class MaglevGraphBuilder {
   void ClearCurrentAllocationBlock();
 
   inline void AddDeoptUse(ValueNode* node) {
-    if (InlinedAllocation* alloc = node->TryCast<InlinedAllocation>()) {
-      AddNonEscapingUses(alloc, 1);
-      AddDeoptUse(alloc->object());
+    if (node == nullptr) return;
+    DCHECK(!node->Is<InlinedAllocation>());
+    if (VirtualObject* vobject = node->TryCast<VirtualObject>()) {
+      AddDeoptUse(vobject);
+      // Add an escaping use for the allocation.
+      AddNonEscapingUses(vobject->allocation(), 1);
+      vobject->allocation()->add_use();
+    } else {
+      node->add_use();
     }
-    node->add_use();
   }
   void AddDeoptUse(VirtualObject* alloc);
   void AddNonEscapingUses(InlinedAllocation* allocation, int use_count);

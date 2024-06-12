@@ -114,6 +114,23 @@ class FunctionContextSpecialization final : public AllStatic {
   }
 };
 
+ValueNode* ReplaceInlinedAllocationToVirtualObject(ValueNode* value) {
+  if (const InlinedAllocation* alloc = value->TryCast<InlinedAllocation>()) {
+    alloc->object()->Seal();
+    return alloc->object();
+  }
+  return value;
+}
+
+base::Vector<ValueNode*> ReplaceInlinedAllocationToVirtualObject(
+    Zone* zone, base::Vector<ValueNode* const> values) {
+  auto* new_array = zone->AllocateArray<ValueNode*>(values.size());
+  for (size_t i = 0; i < values.size(); i++) {
+    new_array[i] = ReplaceInlinedAllocationToVirtualObject(values[i]);
+  }
+  return {new_array, values.size()};
+}
+
 }  // namespace
 
 ValueNode* MaglevGraphBuilder::TryGetParentContext(ValueNode* node) {
@@ -336,7 +353,10 @@ class V8_NODISCARD MaglevGraphBuilder::DeoptFrameScope {
       : builder_(builder),
         parent_(builder->current_deopt_scope_),
         data_(DeoptFrame::BuiltinContinuationFrameData{
-            continuation, {}, builder->GetContext(), maybe_js_target}) {
+            continuation,
+            {},
+            ReplaceInlinedAllocationToVirtualObject(builder->GetContext()),
+            maybe_js_target}) {
     builder_->current_deopt_scope_ = this;
     builder_->AddDeoptUse(
         data_.get<DeoptFrame::BuiltinContinuationFrameData>().context);
@@ -350,8 +370,11 @@ class V8_NODISCARD MaglevGraphBuilder::DeoptFrameScope {
       : builder_(builder),
         parent_(builder->current_deopt_scope_),
         data_(DeoptFrame::BuiltinContinuationFrameData{
-            continuation, builder->zone()->CloneVector(parameters),
-            builder->GetContext(), maybe_js_target}) {
+            continuation,
+            ReplaceInlinedAllocationToVirtualObject(builder->zone(),
+                                                    parameters),
+            ReplaceInlinedAllocationToVirtualObject(builder->GetContext()),
+            maybe_js_target}) {
     builder_->current_deopt_scope_ = this;
     builder_->AddDeoptUse(
         data_.get<DeoptFrame::BuiltinContinuationFrameData>().context);
@@ -366,7 +389,8 @@ class V8_NODISCARD MaglevGraphBuilder::DeoptFrameScope {
         parent_(builder->current_deopt_scope_),
         data_(DeoptFrame::ConstructInvokeStubFrameData{
             *builder->compilation_unit(), builder->current_source_position_,
-            receiver, builder->GetContext()}) {
+            ReplaceInlinedAllocationToVirtualObject(receiver),
+            ReplaceInlinedAllocationToVirtualObject(builder->GetContext())}) {
     builder_->current_deopt_scope_ = this;
     builder_->AddDeoptUse(
         data_.get<DeoptFrame::ConstructInvokeStubFrameData>().receiver);
@@ -1224,10 +1248,13 @@ DeoptFrame* MaglevGraphBuilder::GetParentDeoptFrame() {
     // formal parameter and arguments count.
     if (HasMismatchedArgumentAndParameterCount()) {
       parent_deopt_frame_ = zone()->New<InlinedArgumentsDeoptFrame>(
-          *compilation_unit_, caller_bytecode_offset_, GetClosure(),
-          inlined_arguments_, parent_deopt_frame_);
+          *compilation_unit_, caller_bytecode_offset_,
+          ReplaceInlinedAllocationToVirtualObject(GetClosure()),
+          ReplaceInlinedAllocationToVirtualObject(zone(), inlined_arguments_),
+          parent_deopt_frame_);
       AddDeoptUse(GetClosure());
-      for (ValueNode* arg : inlined_arguments_) {
+      for (ValueNode* arg :
+           parent_deopt_frame_->as_inlined_arguments().arguments()) {
         AddDeoptUse(arg);
       }
     }
@@ -1244,8 +1271,9 @@ DeoptFrame MaglevGraphBuilder::GetLatestCheckpointedFrame() {
         *compilation_unit_,
         zone()->New<CompactInterpreterFrameState>(
             *compilation_unit_, GetInLiveness(), current_interpreter_frame_),
-        GetClosure(), BytecodeOffset(iterator_.current_offset()),
-        current_source_position_, GetParentDeoptFrame()));
+        ReplaceInlinedAllocationToVirtualObject(GetClosure()),
+        BytecodeOffset(iterator_.current_offset()), current_source_position_,
+        GetParentDeoptFrame()));
 
     latest_checkpointed_frame_->as_interpreted().frame_state()->ForEachValue(
         *compilation_unit_,
@@ -1314,8 +1342,9 @@ DeoptFrame MaglevGraphBuilder::GetDeoptFrameForLazyDeoptHelper(
         *compilation_unit_,
         zone()->New<CompactInterpreterFrameState>(*compilation_unit_, liveness,
                                                   current_interpreter_frame_),
-        GetClosure(), BytecodeOffset(iterator_.current_offset()),
-        current_source_position_, GetParentDeoptFrame());
+        ReplaceInlinedAllocationToVirtualObject(GetClosure()),
+        BytecodeOffset(iterator_.current_offset()), current_source_position_,
+        GetParentDeoptFrame());
     ret.frame_state()->ForEachValue(
         *compilation_unit_, [this, result_location, result_size](
                                 ValueNode* node, interpreter::Register reg) {
@@ -1376,8 +1405,9 @@ InterpretedDeoptFrame MaglevGraphBuilder::GetDeoptFrameForEntryStackCheck() {
           *compilation_unit_,
           GetInLivenessFor(graph_->is_osr() ? bailout_for_entrypoint() : 0),
           current_interpreter_frame_),
-      GetClosure(), BytecodeOffset(bailout_for_entrypoint()),
-      current_source_position_, nullptr);
+      ReplaceInlinedAllocationToVirtualObject(GetClosure()),
+      BytecodeOffset(bailout_for_entrypoint()), current_source_position_,
+      nullptr);
 
   (*entry_stack_check_frame_)
       .frame_state()
@@ -10422,11 +10452,16 @@ VirtualObject* MaglevGraphBuilder::CreateVirtualObject(
   DCHECK_GT(slot_count_including_map, 0);
   uint32_t slot_count = slot_count_including_map - 1;
   ValueNode** slots = zone()->AllocateArray<ValueNode*>(slot_count);
-  return NodeBase::New<VirtualObject>(zone(), 0, map, slot_count, slots);
+  VirtualObject* vobject =
+      NodeBase::New<VirtualObject>(zone(), 0, map, slot_count, slots);
+  current_interpreter_frame_.add_object(vobject);
+  return vobject;
 }
 
 VirtualObject* MaglevGraphBuilder::CreateHeapNumber(Float64 value) {
   // VirtualObjects are not added to the Maglev graph.
+  // We also don't need to add it the v-objects list, since HeapNumbers are
+  // immutable.
   return NodeBase::New<VirtualObject>(zone(), 0, broker()->heap_number_map(),
                                       value);
 }
@@ -10434,6 +10469,8 @@ VirtualObject* MaglevGraphBuilder::CreateHeapNumber(Float64 value) {
 VirtualObject* MaglevGraphBuilder::CreateDoubleFixedArray(
     uint32_t elements_length, compiler::FixedDoubleArrayRef elements) {
   // VirtualObjects are not added to the Maglev graph.
+  // We also don't need to add it the v-objects list, since DoubleFixedArrayRefs
+  // are immutable.
   return NodeBase::New<VirtualObject>(
       zone(), 0, broker()->fixed_double_array_map(), elements_length, elements);
 }
@@ -10666,6 +10703,7 @@ InlinedAllocation* MaglevGraphBuilder::ExtendOrReallocateCurrentAllocationBlock(
       AddNewNode<InlinedAllocation>({current_allocation_block_}, vobject);
   graph()->allocations().emplace(allocation, zone());
   current_allocation_block_->Add(allocation);
+  vobject->set_allocation(allocation);
   return allocation;
 }
 
@@ -10687,10 +10725,14 @@ void MaglevGraphBuilder::AddDeoptUse(VirtualObject* vobject) {
   if (vobject->type() != VirtualObject::kDefault) return;
   for (uint32_t i = 0; i < vobject->slot_count(); i++) {
     ValueNode* value = vobject->get_by_index(i);
-    if (!IsConstantNode(value->opcode()) &&
-        value->opcode() != Opcode::kArgumentsElements &&
-        value->opcode() != Opcode::kArgumentsLength &&
-        value->opcode() != Opcode::kRestLength) {
+    if (InlinedAllocation* nested = value->TryCast<InlinedAllocation>()) {
+      // TODO: do we need to find the correct object, or can we use the one
+      // pointed by IA?
+      AddDeoptUse(nested->object());
+    } else if (!IsConstantNode(value->opcode()) &&
+               value->opcode() != Opcode::kArgumentsElements &&
+               value->opcode() != Opcode::kArgumentsLength &&
+               value->opcode() != Opcode::kRestLength) {
       AddDeoptUse(value);
     }
   }

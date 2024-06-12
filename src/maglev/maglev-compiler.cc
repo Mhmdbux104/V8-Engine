@@ -270,7 +270,7 @@ class AnyUseMarkingProcessor {
     }
   }
 
-  void DropInputUses(Input& input) {
+  void DropInputUses(Input& input, bool keep_exception_phis = false) {
     ValueNode* input_node = input.node();
     if (input_node->properties().is_required_when_unused() &&
         !input_node->Is<ArgumentsElements>())
