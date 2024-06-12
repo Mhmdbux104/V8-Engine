@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a487c67_e7339362",
+        "filename": "src/compiler/turboshaft/pipelines.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-06-12T13:01:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e57eb842_54710da1",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 63
+      },
+      "revId": "ceae078b8dbbea1fa768a45eba8e6739371de677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6382a7f7_b8bceb41",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-06T10:42:10Z",
       "side": 1,
       "message": "Why is this defined here? Wouldn\u0027t pipelines.cc, or even its own file be better?",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 2
+      },
+      "revId": "ceae078b8dbbea1fa768a45eba8e6739371de677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e08c26_84ec2046",
+        "filename": "src/compiler/turboshaft/register-allocation-phase.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-06-12T13:01:53Z",
+      "side": 1,
+      "message": "Yeah I was just lazy to add another file. Will done.",
+      "parentUuid": "6382a7f7_b8bceb41",
       "range": {
         "startLine": 217,
         "startChar": 0,
