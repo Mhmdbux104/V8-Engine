@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df136566_73e65050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-06-12T14:14:16Z",
+      "side": 1,
+      "message": "PTAL. Need review after editing a gn file.",
+      "revId": "6705eef44f70527967a8e450871bf356e046ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1cc5eec_b4d7fca5",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-06-12T14:14:16Z",
+      "side": 1,
+      "message": "@adetaylor: Using this adds 3 extra files that in the V8 case aren\u0027t really necessary. Neither is using the static initializer and making a conditional init. We have only this one target and we know there are fuzztests in there.\n\nDoes it make sense to also provide a gn target that retains the old (just init) behavior? Maybe the overhead is too small to warrant this though...",
+      "range": {
+        "startLine": 818,
+        "startChar": 30,
+        "endLine": 818,
+        "endChar": 43
+      },
+      "revId": "6705eef44f70527967a8e450871bf356e046ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
