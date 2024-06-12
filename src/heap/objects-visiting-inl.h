@@ -5,7 +5,9 @@
 #ifndef V8_HEAP_OBJECTS_VISITING_INL_H_
 #define V8_HEAP_OBJECTS_VISITING_INL_H_
 
+#include <atomic>
 #include <optional>
+#include <type_traits>
 
 #include "src/base/logging.h"
 #include "src/heap/mark-compact.h"
@@ -14,10 +16,12 @@
 #include "src/objects/arguments.h"
 #include "src/objects/data-handler-inl.h"
 #include "src/objects/free-space-inl.h"
+#include "src/objects/internal-index.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-objects.h"
 #include "src/objects/js-weak-refs-inl.h"
 #include "src/objects/literal-objects-inl.h"
+#include "src/objects/map.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-body-descriptors-inl.h"
 #include "src/objects/objects-inl.h"
@@ -124,10 +128,28 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(
   return Visit(object->map(cage_base()), object);
 }
 
+extern std::atomic<size_t> g_visitation_histogram[kVisitorIdCount];
+extern std::atomic<size_t> g_visited_bytes[kVisitorIdCount];
+
+inline void PrintVisitations(Isolate* isolate) {
+  for (int i = 0; i < kVisitorIdCount; ++i) {
+    fprintf(stdout, "[visitation:%p] VisitorId %d %zu %zu\n", isolate, i,
+            g_visitation_histogram[i].load(std::memory_order_relaxed),
+            g_visited_bytes[i].load(std::memory_order_relaxed));
+    g_visitation_histogram[i].store(0, std::memory_order_relaxed);
+    g_visited_bytes[i].store(0, std::memory_order_relaxed);
+  }
+  fprintf(stdout, "[visitation:%p] =================================\n",
+          isolate);
+}
+
 template <typename ResultType, typename ConcreteVisitor>
 ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(
     Tagged<Map> map, Tagged<HeapObject> object) {
   ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
+  const VisitorId visitor_id = map->visitor_id();
+  g_visitation_histogram[visitor_id].fetch_add(1, std::memory_order_relaxed);
+  ResultType result;
   switch (map->visitor_id()) {
 #define CASE(TypeName)                                                        \
   case kVisit##TypeName:                                                      \
@@ -137,8 +159,10 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(
      * might see trusted objects here before they've been migrated to trusted \
      * space, hence the second condition. */                                  \
     DCHECK(!IsTrustedObject(object) || !IsTrustedSpaceObject(object));        \
-    return visitor->Visit##TypeName(                                          \
-        map, ConcreteVisitor::template Cast<TypeName>(object));
+    result = visitor->Visit##TypeName(                                        \
+        map, ConcreteVisitor::template Cast<TypeName>(object));               \
+    break;
+
     TYPED_VISITOR_ID_LIST(CASE)
     TORQUE_VISITOR_ID_LIST(CASE)
 #undef CASE
@@ -154,43 +178,42 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(
      * against that by ensuring that the object is outside of the sandbox. \
      * See also crbug.com/c/1505089. */                                    \
     SBXCHECK(OutsideSandboxOrInReadonlySpace(object));                     \
-    return visitor->Visit##TypeName(                                       \
-        map, ConcreteVisitor::template Cast<TypeName>(object));
+    result = visitor->Visit##TypeName(                                     \
+        map, ConcreteVisitor::template Cast<TypeName>(object));            \
+    break;
+
     TRUSTED_VISITOR_ID_LIST(CASE)
 #undef CASE
     case kVisitShortcutCandidate:
-      return visitor->VisitShortcutCandidate(
+      result = visitor->VisitShortcutCandidate(
           map, ConcreteVisitor::template Cast<ConsString>(object));
+      break;
     case kVisitDataObject:
-      return visitor->VisitDataObject(map, object);
+      result = visitor->VisitDataObject(map, object);
+      break;
     case kVisitJSObjectFast:
-      return visitor->VisitJSObjectFast(
+      result = visitor->VisitJSObjectFast(
           map, ConcreteVisitor::template Cast<JSObject>(object));
+      break;
     case kVisitJSApiObject:
-      return visitor->VisitJSApiObject(
+      result = visitor->VisitJSApiObject(
           map, ConcreteVisitor::template Cast<JSObject>(object));
+      break;
     case kVisitStruct:
-      return visitor->VisitStruct(map, object);
+      result = visitor->VisitStruct(map, object);
+      break;
     case kVisitFreeSpace:
-      return visitor->VisitFreeSpace(map, FreeSpace::cast(object));
+      result = visitor->VisitFreeSpace(map, FreeSpace::cast(object));
+      break;
     case kDataOnlyVisitorIdCount:
     case kVisitorIdCount:
       UNREACHABLE();
   }
-  // TODO(chromium:327992715): Remove once we have some clarity why execution
-  // can reach this point.
-  {
-    Isolate* isolate;
-    if (GetIsolateFromHeapObject(object, &isolate)) {
-      isolate->PushParamsAndDie(
-          reinterpret_cast<void*>(object.ptr()),
-          reinterpret_cast<void*>(map.ptr()),
-          reinterpret_cast<void*>(static_cast<intptr_t>(map->visitor_id())));
-    }
+  if constexpr (std::is_same_v<int, decltype(result)>) {
+    g_visited_bytes[visitor_id].fetch_add(static_cast<size_t>(result),
+                                          std::memory_order_relaxed);
   }
-  UNREACHABLE();
-  // Make the compiler happy.
-  return ResultType();
+  return result;
 }
 
 template <typename ResultType, typename ConcreteVisitor>

@@ -1180,6 +1180,10 @@ static GCType GetGCTypeFromGarbageCollector(GarbageCollector collector) {
 }
 
 void Heap::GarbageCollectionEpilogueInSafepoint(GarbageCollector collector) {
+  fprintf(stdout, "[visitation:%p] Collector: %s\n", isolate(),
+          ToString(collector));
+  PrintVisitations(isolate());
+
   if (collector == GarbageCollector::MARK_COMPACTOR) {
     memory_pressure_level_.store(MemoryPressureLevel::kNone,
                                  std::memory_order_relaxed);

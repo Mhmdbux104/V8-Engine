@@ -12,6 +12,9 @@
 namespace v8 {
 namespace internal {
 
+std::atomic<size_t> g_visitation_histogram[kVisitorIdCount] = {0};
+std::atomic<size_t> g_visited_bytes[kVisitorIdCount] = {0};
+
 // We don't record weak slots during marking or scavenges. Instead we do it
 // once when we complete mark-compact cycle.  Note that write barrier has no
 // effect if we are already in the middle of compacting mark-sweep cycle and we
