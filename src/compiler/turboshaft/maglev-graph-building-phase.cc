@@ -4094,7 +4094,7 @@ base::Optional<BailoutReason> MaglevGraphBuildingPhase::Run(PipelineData* data,
   JSHeapBroker* broker = data->broker();
   UnparkedScopeIfNeeded unparked_scope(broker);
 
-  auto compilation_info = maglev::MaglevCompilationInfo::New(
+  auto compilation_info = maglev::MaglevCompilationInfo::NewForTurboshaft(
       data->isolate(), broker, data->info()->closure(),
       data->info()->osr_offset());
 
