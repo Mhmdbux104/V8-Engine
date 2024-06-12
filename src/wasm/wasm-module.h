@@ -74,7 +74,7 @@ struct WasmFunction {
 // Static representation of a wasm global variable.
 struct WasmGlobal {
   ValueType type;           // type of the global.
-  bool mutability;          // {true} if mutable.
+  bool mutability = false;  // {true} if mutable.
   ConstantExpression init;  // the initialization expression of the global.
   union {
     // Index of imported mutable global.
@@ -83,9 +83,9 @@ struct WasmGlobal {
     // for value-typed globals, and in tagged words for reference-typed globals.
     uint32_t offset;
   };
-  bool shared;
-  bool imported;  // true if imported.
-  bool exported;  // true if exported.
+  bool shared = false;
+  bool imported = false;
+  bool exported = false;
 };
 
 // Note: An exception tag signature only uses the params portion of a function
