@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b9793c_dc069e39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-06-12T14:59:30Z",
+      "side": 1,
+      "message": "Hi Igor,\n\nThank you for your help from https://crrev.com/c/5587866. I\u0027ll continue the conversion here.\n\nThe added `+1` (-(stack_space + 1)) to ppc macro-asm does fix the problem. Interestingly s390x works fine with or without this addition. I\u0027m assuming it\u0027s due to its frame structure and how the return slot is calculated here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/s390/macro-assembler-s390.cc;l\u003d1553\n\nI\u0027m guessing it\u0027s safer to also add it to s390x since `kApiStackSpace` is also set to `5` on this platform?",
+      "revId": "e5fe6b071d7a39595aab2bc8ff9ce031546911b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
