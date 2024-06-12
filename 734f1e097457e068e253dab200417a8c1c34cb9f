@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a30a325_d3ea0a35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-12T11:09:54Z",
+      "side": 1,
+      "message": "PTAL src/maglev, Leszek! :)\n\n(and if you don\u0027t like this new kAbort, let me know: it wouldn\u0027t be much trouble to move the logic to Turboshaft and keep only kContinue and kRemove in Maglev)",
+      "revId": "734f1e097457e068e253dab200417a8c1c34cb9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
