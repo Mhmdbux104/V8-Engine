@@ -1153,7 +1153,7 @@ std::ostream& operator<<(std::ostream& os, VariableAllocationInfo var_info) {
 
 template <typename IsolateT>
 Handle<ModuleRequest> ModuleRequest::New(
-    IsolateT* isolate, DirectHandle<String> specifier,
+    IsolateT* isolate, DirectHandle<String> specifier, ModuleImportPhase phase,
     DirectHandle<FixedArray> import_attributes, int position) {
   auto result = Cast<ModuleRequest>(
       isolate->factory()->NewStruct(MODULE_REQUEST_TYPE, AllocationType::kOld));
@@ -1161,16 +1161,29 @@ Handle<ModuleRequest> ModuleRequest::New(
   Tagged<ModuleRequest> raw = *result;
   raw->set_specifier(*specifier);
   raw->set_import_attributes(*import_attributes);
-  raw->set_position(position);
+
+  DCHECK_LE(position, String::kMaxLength);
+  DCHECK_GE(position, 0);
+  raw->set_position_and_phase((position << kPhaseBitLength) |
+                              static_cast<int>(phase));
   return result;
 }
 
 template Handle<ModuleRequest> ModuleRequest::New(
-    Isolate* isolate, DirectHandle<String> specifier,
+    Isolate* isolate, DirectHandle<String> specifier, ModuleImportPhase phase,
     DirectHandle<FixedArray> import_attributes, int position);
 template Handle<ModuleRequest> ModuleRequest::New(
     LocalIsolate* isolate, DirectHandle<String> specifier,
-    DirectHandle<FixedArray> import_attributes, int position);
+    ModuleImportPhase phase, DirectHandle<FixedArray> import_attributes,
+    int position);
+
+int ModuleRequest::position() const {
+  return position_and_phase() >> kPhaseBitLength;
+}
+
+ModuleImportPhase ModuleRequest::phase() const {
+  return static_cast<ModuleImportPhase>(position_and_phase() & kPhaseBitLength);
+}
 
 template <typename IsolateT>
 Handle<SourceTextModuleInfoEntry> SourceTextModuleInfoEntry::New(
