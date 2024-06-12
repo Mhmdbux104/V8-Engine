@@ -6,6 +6,7 @@
 
 #include <atomic>
 #include <memory>
+#include <numeric>
 #include <tuple>
 
 #include "src/base/logging.h"
@@ -22,60 +23,34 @@ namespace v8 {
 namespace internal {
 
 void ArrayBufferList::Append(ArrayBufferExtension* extension) {
-  if (head_ == nullptr) {
-    DCHECK_NULL(tail_);
-    head_ = tail_ = extension;
-  } else {
-    tail_->set_next(extension);
-    tail_ = extension;
-  }
-
+  extensions_.insert(extension);
   const size_t accounting_length = extension->accounting_length();
   DCHECK_GE(bytes_ + accounting_length, bytes_);
   bytes_ += accounting_length;
-  extension->set_next(nullptr);
 }
 
 void ArrayBufferList::Append(ArrayBufferList& list) {
-  if (head_ == nullptr) {
-    DCHECK_NULL(tail_);
-    head_ = list.head_;
-    tail_ = list.tail_;
-  } else if (list.head_) {
-    DCHECK_NOT_NULL(list.tail_);
-    tail_->set_next(list.head_);
-    tail_ = list.tail_;
-  } else {
-    DCHECK_NULL(list.tail_);
-  }
-
+  extensions_.merge(list.extensions_);
   bytes_ += list.ApproximateBytes();
   list = ArrayBufferList();
 }
 
-bool ArrayBufferList::ContainsSlow(ArrayBufferExtension* extension) const {
-  for (ArrayBufferExtension* current = head_; current;
-       current = current->next()) {
-    if (current == extension) return true;
-  }
-  return false;
+bool ArrayBufferList::Contains(ArrayBufferExtension* extension) const {
+  return extensions_.contains(extension);
 }
 
 size_t ArrayBufferList::BytesSlow() const {
-  ArrayBufferExtension* current = head_;
-  size_t sum = 0;
-  while (current) {
-    sum += current->accounting_length();
-    current = current->next();
-  }
+  size_t sum = std::accumulate(extensions_.begin(), extensions_.end(), 0,
+                               [](size_t sum, ArrayBufferExtension* extension) {
+                                 return sum + extension->accounting_length();
+                               });
   DCHECK_GE(sum, ApproximateBytes());
   return sum;
 }
 
 bool ArrayBufferList::IsEmpty() const {
-  DCHECK_IMPLIES(head_, tail_);
-  DCHECK_IMPLIES(!head_, bytes_ == 0);
-  return head_ == nullptr;
+  DCHECK_IMPLIES(extensions_.empty(), bytes_ == 0);
+  return extensions_.empty();
 }
 
 class ArrayBufferSweeper::SweepingState final {
@@ -129,7 +104,9 @@ class ArrayBufferSweeper::SweepingState::SweepingJob final : public JobTask {
         type_(type),
         treat_all_young_as_promoted_(treat_all_young_as_promoted),
         trace_id_(trace_id),
-        local_sweeper_(heap_->sweeper()) {}
+        local_sweeper_(heap_->sweeper()),
+        current_type_(SweepingType::kYoung),
+        current_iterator_(young_.extensions_.begin()) {}
 
   ~SweepingJob() override = default;
 
@@ -158,6 +135,8 @@ class ArrayBufferSweeper::SweepingState::SweepingJob final : public JobTask {
   const TreatAllYoungAsPromoted treat_all_young_as_promoted_;
   const uint64_t trace_id_;
   Sweeper::LocalSweeper local_sweeper_;
+  SweepingType current_type_;
+  ArrayBufferList::ExtensionsSet::iterator current_iterator_;
 };
 
 void ArrayBufferSweeper::SweepingState::SweepingJob::Run(
@@ -301,11 +280,8 @@ void ArrayBufferSweeper::Finalize() {
 }
 
 void ArrayBufferSweeper::ReleaseAll(ArrayBufferList* list) {
-  ArrayBufferExtension* current = list->head_;
-  while (current) {
-    ArrayBufferExtension* next = current->next();
+  for (ArrayBufferExtension* current : list->extensions_) {
     FinalizeAndDelete(current);
-    current = next;
   }
   *list = ArrayBufferList();
 }
@@ -316,6 +292,9 @@ void ArrayBufferSweeper::Append(Tagged<JSArrayBuffer> object,
 
   FinishIfDone();
 
+  // `Heap::InYoungGeneration` during full GC with sticky markbits is generally
+  // inaccurate. However, a full GC will sweep both lists and promote all to
+  // old, so it doesn't matter which list initially holds the extension.
   if (Heap::InYoungGeneration(object)) {
     young_.Append(extension);
   } else {
@@ -325,8 +304,7 @@ void ArrayBufferSweeper::Append(Tagged<JSArrayBuffer> object,
   IncrementExternalMemoryCounters(bytes);
 }
 
-void ArrayBufferSweeper::Detach(Tagged<JSArrayBuffer> object,
-                                ArrayBufferExtension* extension) {
+void ArrayBufferSweeper::Detach(ArrayBufferExtension* extension) {
   // Finish sweeping here first such that the code below is guaranteed to
   // observe the same sweeping state.
   FinishIfDone();
@@ -340,7 +318,7 @@ void ArrayBufferSweeper::Detach(Tagged<JSArrayBuffer> object,
     // If concurrent sweeping isn't running at the moment, we can also adjust
     // the respective bytes in the corresponding ArrayBufferLists as they are
     // only approximate.
-    if (Heap::InYoungGeneration(object)) {
+    if (young_.Contains(extension)) {
       DCHECK_GE(young_.bytes_, bytes);
       young_.bytes_ -= bytes;
     } else {
@@ -398,8 +376,15 @@ void ArrayBufferSweeper::SweepingState::SweepingJob::Sweep(
 bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepFull(
     JobDelegate* delegate) {
   DCHECK_EQ(SweepingType::kFull, type_);
-  if (!SweepListFull(delegate, young_)) return false;
-  return SweepListFull(delegate, old_);
+  switch (current_type_) {
+    case SweepingType::kYoung:
+      if (!SweepListFull(delegate, young_)) return false;
+      current_type_ = SweepingType::kFull;
+      current_iterator_ = old_.extensions_.begin();
+      [[fallthrough]];
+    case SweepingType::kFull:
+      return SweepListFull(delegate, old_);
+  }
 }
 
 bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepListFull(
@@ -408,18 +393,16 @@ bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepListFull(
   static_assert(base::bits::IsPowerOfTwo(kYieldCheckInterval),
                 "kYieldCheckInterval must be power of 2");
 
-  ArrayBufferExtension* current = list.head_;
-
   ArrayBufferList& new_old = state_.new_old_;
   size_t freed_bytes = 0;
-  size_t surviving_bytes = 0;
   size_t swept_extensions = 0;
 
-  while (current) {
+  while (current_iterator_ != list.extensions_.end()) {
     if ((swept_extensions++ & (kYieldCheckInterval - 1)) == 0) {
       if (delegate->ShouldYield()) break;
     }
-    ArrayBufferExtension* next = current->next();
+
+    ArrayBufferExtension* current = *current_iterator_++;
 
     const size_t bytes = current->accounting_length();
     if (!current->IsMarked()) {
@@ -427,24 +410,13 @@ bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepListFull(
       if (bytes) freed_bytes += bytes;
     } else {
       current->Unmark();
-      if (bytes) surviving_bytes += bytes;
       new_old.Append(current);
     }
-
-    current = next;
   }
 
   state_.freed_bytes_ += freed_bytes;
-  DCHECK_GE(list.bytes_, freed_bytes + surviving_bytes);
 
-  if (!current) {
-    list = ArrayBufferList();
-    return true;
-  }
-
-  list.head_ = current;
-  list.bytes_ -= freed_bytes + surviving_bytes;
-  return false;
+  return current_iterator_ == list.extensions_.end();
 }
 
 bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepYoung(
@@ -454,26 +426,25 @@ bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepYoung(
                 "kYieldCheckInterval must be power of 2");
 
   DCHECK_EQ(SweepingType::kYoung, type_);
-  ArrayBufferExtension* current = young_.head_;
+  DCHECK_EQ(SweepingType::kYoung, current_type_);
 
   ArrayBufferList& new_old = state_.new_old_;
   ArrayBufferList& new_young = state_.new_young_;
   size_t freed_bytes = 0;
-  size_t surviving_bytes = 0;
   size_t swept_extensions = 0;
 
-  while (current) {
+  while (current_iterator_ != young_.extensions_.end()) {
     if ((swept_extensions++ & (kYieldCheckInterval - 1)) == 0) {
       if (delegate->ShouldYield()) break;
     }
-    ArrayBufferExtension* next = current->next();
+
+    ArrayBufferExtension* current = *current_iterator_++;
 
     const size_t bytes = current->accounting_length();
     if (!current->IsYoungMarked()) {
       FinalizeAndDelete(current);
       if (bytes) freed_bytes += bytes;
     } else {
-      if (bytes) surviving_bytes += bytes;
       if ((treat_all_young_as_promoted_ == TreatAllYoungAsPromoted::kYes) ||
           current->IsYoungPromoted()) {
         current->YoungUnmark();
@@ -483,21 +454,11 @@ bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepYoung(
         new_young.Append(current);
       }
     }
-
-    current = next;
   }
 
   state_.freed_bytes_ += freed_bytes;
-  DCHECK_GE(young_.bytes_, freed_bytes + surviving_bytes);
 
-  if (!current) {
-    young_ = ArrayBufferList();
-    return true;
-  }
-
-  young_.head_ = current;
-  young_.bytes_ -= freed_bytes + surviving_bytes;
-  return false;
+  return current_iterator_ == young_.extensions_.end();
 }
 
 uint64_t ArrayBufferSweeper::GetTraceIdForFlowEvent(

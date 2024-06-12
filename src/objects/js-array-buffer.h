@@ -230,16 +230,12 @@ class ArrayBufferExtension final
 
   void reset_backing_store() { backing_store_.reset(); }
 
-  ArrayBufferExtension* next() const { return next_; }
-  void set_next(ArrayBufferExtension* extension) { next_ = extension; }
-
  private:
   enum class GcState : uint8_t { Dead = 0, Copied, Promoted };
 
   std::atomic<bool> marked_{false};
   std::atomic<GcState> young_gc_state_{GcState::Dead};
   std::shared_ptr<BackingStore> backing_store_;
-  ArrayBufferExtension* next_ = nullptr;
   std::atomic<size_t> accounting_length_{0};
 
   GcState young_gc_state() const {

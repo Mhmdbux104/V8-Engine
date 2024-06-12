@@ -6,6 +6,7 @@
 #define V8_HEAP_ARRAY_BUFFER_SWEEPER_H_
 
 #include <memory>
+#include <unordered_set>
 
 #include "src/base/logging.h"
 #include "src/base/platform/mutex.h"
@@ -19,9 +20,9 @@ namespace internal {
 class ArrayBufferExtension;
 class Heap;
 
-// Singly linked-list of ArrayBufferExtensions that stores head and tail of the
-// list to allow for concatenation of lists.
 struct ArrayBufferList final {
+  using ExtensionsSet = std::unordered_set<ArrayBufferExtension*>;
+
   bool IsEmpty() const;
   size_t ApproximateBytes() const { return bytes_; }
   size_t BytesSlow() const;
@@ -29,11 +30,10 @@ struct ArrayBufferList final {
   void Append(ArrayBufferExtension* extension);
   void Append(ArrayBufferList& list);
 
-  V8_EXPORT_PRIVATE bool ContainsSlow(ArrayBufferExtension* extension) const;
+  V8_EXPORT_PRIVATE bool Contains(ArrayBufferExtension* extension) const;
 
  private:
-  ArrayBufferExtension* head_ = nullptr;
-  ArrayBufferExtension* tail_ = nullptr;
+  ExtensionsSet extensions_;
   // Bytes are approximate as they may be subtracted eagerly, while the
   // `ArrayBufferExtension` is still in the list. The extension will only be
   // dropped on next sweep.
@@ -59,8 +59,8 @@ class ArrayBufferSweeper final {
   // Track the given ArrayBufferExtension for the given JSArrayBuffer.
   void Append(Tagged<JSArrayBuffer> object, ArrayBufferExtension* extension);
 
-  // Detaches an ArrayBufferExtension from a JSArrayBuffer.
-  void Detach(Tagged<JSArrayBuffer> object, ArrayBufferExtension* extension);
+  // Detaches an ArrayBufferExtension.
+  void Detach(ArrayBufferExtension* extension);
 
   const ArrayBufferList& young() const { return young_; }
   const ArrayBufferList& old() const { return old_; }
