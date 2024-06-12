@@ -2583,6 +2583,10 @@ DEFINE_BOOL(default_to_experimental_regexp_engine, false,
             "run regexps with the experimental engine where possible")
 DEFINE_IMPLICATION(default_to_experimental_regexp_engine,
                    enable_experimental_regexp_engine)
+DEFINE_BOOL(enable_experimental_regexp_engine_optimizations, false,
+            "enable time optimizations for the experimental regexp engine")
+DEFINE_IMPLICATION(enable_experimental_regexp_engine_optimizations,
+                   enable_experimental_regexp_engine)
 DEFINE_BOOL(trace_experimental_regexp_engine, false,
             "trace execution of experimental regexp engine")
 
