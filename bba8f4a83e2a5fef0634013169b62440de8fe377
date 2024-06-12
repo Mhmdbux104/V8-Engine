@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a38cda_75b8c3ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-12T07:22:45Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "bba8f4a83e2a5fef0634013169b62440de8fe377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f69dfe77_d3fb357c",
@@ -36,6 +53,29 @@
         "startChar": 29,
         "endLine": 1448,
         "endChar": 37
+      },
+      "revId": "bba8f4a83e2a5fef0634013169b62440de8fe377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e487cf8_9d7c4f60",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-12T07:22:45Z",
+      "side": 1,
+      "message": "Why do we need a scope here now? Since we didn\u0027t have it before, I assume we didn\u0027t need it until now.",
+      "range": {
+        "startLine": 2337,
+        "startChar": 6,
+        "endLine": 2337,
+        "endChar": 53
       },
       "revId": "bba8f4a83e2a5fef0634013169b62440de8fe377",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
