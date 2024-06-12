@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f31bcc_ea51178d",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6528,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-12T10:50:01Z",
+      "side": 1,
+      "message": "We query the start time from allocation slow paths, so that could happen from a background thread. However, I think relaxed atomic should suffice and we don\u0027t need an actual lock.\nThe worst that can happen is that a background thread \"misses\" optimizing for load time and requests incremental marking, but the main thread will check the load time again before actually starting incremental marking and bail out.",
+      "parentUuid": "b85f55dc_8a2d2e3b",
+      "revId": "4756934c4e11b39830d9f3916c22743389888cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab05749f_3f9e6f0b",
@@ -86,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f0ce70_49f5498c",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6529,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-12T10:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab05749f_3f9e6f0b",
+      "revId": "4756934c4e11b39830d9f3916c22743389888cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06041d03_342b01f3",
@@ -99,6 +135,24 @@
       "writtenOn": "2024-06-12T08:04:26Z",
       "side": 1,
       "message": "What about a method e.g. `NotifyLoadingEnded()` here as well? That method could invoke `RecomputeLimitsAfterLoadingIfNeeded` and schedule the task.",
+      "revId": "4756934c4e11b39830d9f3916c22743389888cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e9db9ed_b143c226",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6534,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-12T10:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06041d03_342b01f3",
       "revId": "4756934c4e11b39830d9f3916c22743389888cd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +180,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec199c3_45f1b8d2",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3180,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-12T10:50:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5df73c75_f1e3a8c3",
+      "range": {
+        "startLine": 3180,
+        "startChar": 0,
+        "endLine": 3180,
+        "endChar": 11
+      },
+      "revId": "4756934c4e11b39830d9f3916c22743389888cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38c9d2a2_8a02bd01",
@@ -139,6 +217,30 @@
       "writtenOn": "2024-06-12T07:47:28Z",
       "side": 1,
       "message": "We recompute it when the rail phase changes, not when IM is triggered, no?",
+      "range": {
+        "startLine": 3181,
+        "startChar": 55,
+        "endLine": 3181,
+        "endChar": 59
+      },
+      "revId": "4756934c4e11b39830d9f3916c22743389888cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce4c0b5_445538e3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3181,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-12T10:50:01Z",
+      "side": 1,
+      "message": "We recompute it either when the rail mode changes or when IM is started, which ever is first. Unfortunately, in most cases (in benchmarks) the rail mode change is far too late and we stop optimizing for loading because the time limit or allocation limit expired, so in practice we most likely update it on IM start. I revised the flag description.",
+      "parentUuid": "38c9d2a2_8a02bd01",
       "range": {
         "startLine": 3181,
         "startChar": 55,
