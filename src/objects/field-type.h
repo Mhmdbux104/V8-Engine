@@ -23,10 +23,6 @@ class FieldType : public AllStatic {
   V8_EXPORT_PRIVATE static Tagged<FieldType> Class(Tagged<Map> map);
   V8_EXPORT_PRIVATE static Handle<FieldType> Class(DirectHandle<Map> map,
                                                    Isolate* isolate);
-  V8_EXPORT_PRIVATE static Tagged<FieldType> cast(Tagged<Object> object);
-  static constexpr Tagged<FieldType> unchecked_cast(Tagged<Object> object) {
-    return Tagged<FieldType>(object.ptr());
-  }
 
   static bool NowContains(Tagged<FieldType> type, Tagged<Object> value);
 
