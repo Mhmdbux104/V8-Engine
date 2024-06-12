@@ -6526,10 +6526,12 @@ void Isolate::SetRAILMode(RAILMode rail_mode) {
   RAILMode old_rail_mode = rail_mode_.load();
   if (old_rail_mode != PERFORMANCE_LOAD && rail_mode == PERFORMANCE_LOAD) {
     base::MutexGuard guard(&rail_mutex_);
+    heap()->NotifyLoadingStarted();
     load_start_time_ms_ = heap()->MonotonicallyIncreasingTimeInMs();
   }
   rail_mode_.store(rail_mode);
   if (old_rail_mode == PERFORMANCE_LOAD && rail_mode != PERFORMANCE_LOAD) {
+    heap()->RecomputeLimitsAfterLoadingIfNeeded();
     if (auto* job = heap()->incremental_marking()->incremental_marking_job()) {
       // The task will start incremental marking (if needed not already started)
       // and advance marking if incremental marking is active.
