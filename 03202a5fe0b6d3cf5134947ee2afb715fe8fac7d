@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8bfe542_f8d2ec2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-06-12T02:30:53Z",
+      "side": 1,
+      "message": "Hi Igor,\n\nppc and s390 make use of a const called `kStackFrameExtraParamSlot` used in a number of spots i.e https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/ppc/builtins-ppc.cc;l\u003d3763\nOur kApiStackSpace value is also currently set to `5` instead of `4`.\n\nAfter porting this CL we are still getting many test failures due to this difference, i.e the value stored by\n```\n__ StoreU64(scratch, MemOperand(fp, FC::kFCIImplicitArgsOffset))\n```\nis being overwritten by this\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/ppc/macro-assembler-ppc.cc;l\u003d5610\n\nWould you have a suggestion on how we can adjust the new FP offsets to take this difference into account?",
+      "revId": "03202a5fe0b6d3cf5134947ee2afb715fe8fac7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
