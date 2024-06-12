@@ -244,17 +244,43 @@ RUNTIME_FUNCTION(Runtime_InitializeDisposableStack) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
 
-  DirectHandle<JSDisposableStack> disposable_stack =
+  Handle<JSDisposableStack> disposable_stack =
       isolate->factory()->NewJSDisposableStack();
-  JSDisposableStack::Initialize(isolate, disposable_stack);
+  JSDisposableStack::InitializeDisposableStack(isolate, disposable_stack);
   return *disposable_stack;
+}
+
+RUNTIME_FUNCTION(Runtime_InitializeSyncDisposableStack) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+
+  Handle<JSSyncDisposableStack> disposable_stack =
+      isolate->factory()->NewJSSyncDisposableStack();
+  JSDisposableStack::InitializeDisposableStack(isolate, disposable_stack);
+  return *disposable_stack;
+}
+
+RUNTIME_FUNCTION(Runtime_InitializeAsyncDisposableStack) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+
+  Handle<JSAsyncDisposableStack> disposable_stack =
+      isolate->factory()->NewJSAsyncDisposableStack();
+  JSDisposableStack::InitializeDisposableStack(isolate, disposable_stack);
+  return *disposable_stack;
+}
+
+void AddToDisposableStack(Isolate* isolate, Handle<JSDisposableStack> stack,
+                          Handle<Object> value, Handle<Object> method,
+                          DisposeMethodCallType type, DisposeMethodHint hint) {
+  JSDisposableStack::Add(isolate, stack, value, method, type, hint);
 }
 
 RUNTIME_FUNCTION(Runtime_AddDisposableValue) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
 
-  DirectHandle<JSDisposableStack> stack = args.at<JSDisposableStack>(0);
+  Handle<JSDisposableStack> stack = args.at<JSDisposableStack>(0);
   Handle<Object> value = args.at<Object>(1);
 
   // a. If V is either null or undefined and hint is sync-dispose, return
@@ -270,8 +296,36 @@ RUNTIME_FUNCTION(Runtime_AddDisposableValue) {
 
   // Return the DisposableResource Record { [[ResourceValue]]: V, [[Hint]]:
   // hint, [[DisposeMethod]]: method }.
-  JSDisposableStack::Add(isolate, stack, value, dispose_method,
-                         DisposeMethodCallType::kValueIsReceiver);
+  AddToDisposableStack(isolate, stack, value, dispose_method,
+                       DisposeMethodCallType::kValueIsReceiver,
+                       DisposeMethodHint::kSyncDispose);
+
+  return *value;
+}
+
+RUNTIME_FUNCTION(Runtime_AddAsyncDisposableValue) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+
+  Handle<JSDisposableStack> stack = args.at<JSDisposableStack>(0);
+  Handle<Object> value = args.at<Object>(1);
+
+  // a. If V is either null or undefined and hint is sync-dispose, return
+  // unused.
+  if (IsNullOrUndefined(*value)) {
+    return *value;
+  }
+
+  Handle<Object> dispose_method;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, dispose_method,
+      JSDisposableStack::CheckValueAndGetDisposeMethod(isolate, value));
+
+  // Return the DisposableResource Record { [[ResourceValue]]: V, [[Hint]]:
+  // hint, [[DisposeMethod]]: method }.
+  AddToDisposableStack(isolate, stack, value, dispose_method,
+                       DisposeMethodCallType::kValueIsReceiver,
+                       DisposeMethodHint::kAsyncDispose);
 
   return *value;
 }
@@ -280,21 +334,32 @@ RUNTIME_FUNCTION(Runtime_DisposeDisposableStack) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
 
-  DirectHandle<JSDisposableStack> disposable_stack =
-      args.at<JSDisposableStack>(0);
-  DirectHandle<Smi> continuation_token = args.at<Smi>(1);
+  Handle<JSDisposableStack> disposable_stack = args.at<JSDisposableStack>(0);
+  Handle<Smi> continuation_token = args.at<Smi>(1);
   Handle<Object> continuation_error = args.at<Object>(2);
 
-  MAYBE_RETURN(
+  // MAYBE_RETURN(
+  //     JSDisposableStack::DisposeResources(
+  //         isolate, disposable_stack,
+  //         (*continuation_token !=
+  //          Smi::FromInt(static_cast<int>(
+  //              interpreter::TryFinallyContinuationToken::kRethrowToken)))
+  //             ? MaybeHandle<Object>()
+  //             : continuation_error),
+  //     ReadOnlyRoots(isolate).exception());
+  Handle<Object> result;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, result,
       JSDisposableStack::DisposeResources(
           isolate, disposable_stack,
           (*continuation_token !=
            Smi::FromInt(static_cast<int>(
                interpreter::TryFinallyContinuationToken::kRethrowToken)))
               ? MaybeHandle<Object>()
-              : continuation_error),
-      ReadOnlyRoots(isolate).exception());
-  return ReadOnlyRoots(isolate).undefined_value();
+              : continuation_error));
+  return *result;
+  // return ReadOnlyRoots(isolate).undefined_value(); // should return
+  // undefined_value from sync success.
 }
 
 namespace {
