@@ -3546,8 +3546,11 @@ void MarkCompactCollector::ClearWeakReferences() {
         RecordSlot(slot.first, HeapObjectSlot(location), value);
       } else {
         if (IsMap(value)) {
+          Tagged<Map> map = Map::cast(value);
           // The map is non-live.
-          ClearPotentialSimpleMapTransition(Map::cast(value));
+          ClearPotentialSimpleMapTransition(map);
+          DependentCode::DeoptimizeDependencyGroups(heap_->isolate(), map,
+                                                    DependentCode::kMapAlive);
         }
         location.store(cleared_weak_ref);
       }

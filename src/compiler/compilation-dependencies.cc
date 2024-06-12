@@ -789,6 +789,10 @@ class FieldTypeDependency final : public CompilationDependency {
     CHECK_EQ(*type_.object(),
              owner->instance_descriptors(isolate)->GetFieldType(descriptor_));
     deps->Register(owner, DependentCode::kFieldTypeGroup);
+    Handle<FieldType> maybe_class = Handle<FieldType>::cast(type_.object());
+    if (IsClass(*maybe_class)) {
+      deps->Register(FieldType::AsClass(maybe_class), DependentCode::kMapAlive);
+    }
   }
 
  private:
