@@ -16,6 +16,23 @@
       "message": "Thanks for reviewing! I\u0027ve added a test as you suggested.",
       "revId": "bf1565268ba1dcd59561e036c36d3d8f02b7ccbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47dbc42b_06f9f2ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-06-12T18:05:38Z",
+      "side": 1,
+      "message": "LGTM from my side, maybe some additional feedback from the GC folks would be welcome.",
+      "revId": "bf1565268ba1dcd59561e036c36d3d8f02b7ccbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
