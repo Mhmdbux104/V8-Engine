@@ -51,6 +51,24 @@
       "parentUuid": "ed155574_62a6ad07",
       "revId": "e5fe6b071d7a39595aab2bc8ff9ce031546911b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b67303_f177a17c",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-06-12T20:27:02Z",
+      "side": 1,
+      "message": "it\u0027s also the same on Arm with `EnforceStackAlignment();` so would the implementation not work as is?",
+      "parentUuid": "9239873a_ce334a48",
+      "revId": "e5fe6b071d7a39595aab2bc8ff9ce031546911b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
