@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42508621_bf2af98d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-12T10:28:24Z",
+      "side": 1,
+      "message": "PTAL, see commit message, not super interesting, but still potentially helpful. 😊",
+      "revId": "e420ab1897ec01302c9fde4066378ff7f42685ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
