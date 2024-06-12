@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc0a98db_7e865f35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-12T10:56:14Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "bba8f4a83e2a5fef0634013169b62440de8fe377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f69dfe77_d3fb357c",
@@ -99,6 +116,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d60c723_881e50be",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-12T10:56:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1b06a878_902cc52b",
+      "revId": "bba8f4a83e2a5fef0634013169b62440de8fe377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e487cf8_9d7c4f60",
@@ -136,6 +171,30 @@
       "side": 1,
       "message": "I\u0027m merging part of this CL here as well: https://crrev.com/c/5397922.\nBasically, I\u0027m merging everything but the controversial test that blocked that CL.\n\n`test-shared-strings/SharedObjectRetainedByClientRememberedSet` has failed occasionally in the CSS bot.",
       "parentUuid": "8e487cf8_9d7c4f60",
+      "range": {
+        "startLine": 2337,
+        "startChar": 6,
+        "endLine": 2337,
+        "endChar": 53
+      },
+      "revId": "bba8f4a83e2a5fef0634013169b62440de8fe377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0627d8ee_748b2391",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-12T10:56:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d4469e33_a6b6e04a",
       "range": {
         "startLine": 2337,
         "startChar": 6,
