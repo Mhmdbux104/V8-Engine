@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e83ace_517ad109",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-12T22:03:47Z",
+      "side": 1,
+      "message": "Yes, we need this +1 in EnterExitFrames. I agree that it worked without `+1` because of `kApiStackSpace\u003d5`.\n\nI think this new code structure makes the calculations cleaner, although currently we might still allocate more slots than necessary in other places where we generate EnterExitFrame. I\u0027m planning to do similar changes for API_ACCESSOR_EXIT and BUILTIN_EXIT frame types, so we\u0027ll get there eventually.",
+      "parentUuid": "b0b9793c_dc069e39",
+      "revId": "e5fe6b071d7a39595aab2bc8ff9ce031546911b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e1a3377_e75ce076",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-12T22:03:47Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e5fe6b071d7a39595aab2bc8ff9ce031546911b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed155574_62a6ad07",
@@ -67,6 +102,24 @@
       "side": 1,
       "message": "it\u0027s also the same on Arm with `EnforceStackAlignment();` so would the implementation not work as is?",
       "parentUuid": "9239873a_ce334a48",
+      "revId": "e5fe6b071d7a39595aab2bc8ff9ce031546911b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c25c11ab_7980d677",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-12T22:03:47Z",
+      "side": 1,
+      "message": "Please ignore my comment. I was slightly confused by the ppc assembly code and misread it.\nThis code looks good to me.",
+      "parentUuid": "40b67303_f177a17c",
       "revId": "e5fe6b071d7a39595aab2bc8ff9ce031546911b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
