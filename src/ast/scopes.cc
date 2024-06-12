@@ -13,6 +13,7 @@
 #include "src/common/message-template.h"
 #include "src/heap/local-factory-inl.h"
 #include "src/logging/runtime-call-stats-scope.h"
+#include "src/objects/function-kind.h"
 #include "src/objects/scope-info.h"
 #include "src/objects/string-inl.h"
 #include "src/objects/string-set.h"
@@ -2665,11 +2666,12 @@ void Scope::AllocateVariablesRecursively() {
 template <typename IsolateT>
 void Scope::AllocateScopeInfosRecursively(IsolateT* isolate,
                                           MaybeHandle<ScopeInfo> outer_scope) {
-  DCHECK(scope_info_.is_null());
   MaybeHandle<ScopeInfo> next_outer_scope = outer_scope;
 
   if (NeedsScopeInfo()) {
-    scope_info_ = ScopeInfo::Create(isolate, zone(), this, outer_scope);
+    if (scope_info_.is_null()) {
+      scope_info_ = ScopeInfo::Create(isolate, zone(), this, outer_scope);
+    }
     // The ScopeInfo chain should mirror the context chain, so we only link to
     // the next outer scope that needs a context.
     if (NeedsContext()) next_outer_scope = scope_info_;
@@ -2732,9 +2734,171 @@ void DeclarationScope::RecordNeedsPrivateNameContextChainRecalc() {
   }
 }
 
+namespace {
+
+class ScopeInfoRestorer {
+ public:
+  ScopeInfoRestorer(Isolate* isolate, Handle<Script> script, ParseInfo* info)
+      : isolate_(isolate),
+        script_(script),
+        current_id_(info->literal()->function_literal_id()),
+        limit_(info->max_function_literal_id() + 1) {
+    Advance();
+    if (done()) return;
+    RestoreScopeInfosRecursively(info->literal()->scope());
+  }
+
+  bool done() { return current_id_ >= limit_; }
+
+ private:
+  void RestoreScopeInfosRecursively(Scope* scope, bool linear_param = true) {
+    bool linear = linear_param;
+    if (linear) {
+      CHECK_LE(scope->start_position(), current_->StartPosition());
+    }
+
+    // Check whether the current scope matches the next SFI before descending.
+    // Parent functions lie before their nested functions.
+    bool restored_scopes = false;
+    if (current_->StartPosition() == scope->start_position()) {
+      if (current_->HasOuterScopeInfo()) {
+        restored_scopes = true;
+        ReinstallScopeInfos(scope->GetOuterScopeWithContext(),
+                            current_->GetOuterScopeInfo());
+      }
+      Advance();
+      if (done()) return;
+    }
+
+    DeclarationScope* static_initializer_scope = nullptr;
+    DeclarationScope* members_initializer_scope = nullptr;
+
+    if (scope->is_class_scope()) {
+      for (Scope* inner_scope = scope->inner_scope(); inner_scope != nullptr;
+           inner_scope = inner_scope->sibling()) {
+        if (inner_scope->is_declaration_scope()) {
+          switch (inner_scope->AsDeclarationScope()->function_kind()) {
+            case FunctionKind::kClassStaticInitializerFunction:
+              static_initializer_scope = inner_scope->AsDeclarationScope();
+              linear = false;
+              continue;
+            case FunctionKind::kClassMembersInitializerFunction:
+              members_initializer_scope = inner_scope->AsDeclarationScope();
+              linear = false;
+              continue;
+            default:
+              break;
+          }
+        }
+      }
+    }
+
+    // The scopes were sorted backwards. First reverse the scopes so they match
+    // source order.
+    scope->ReverseInnerScopes();
+
+    // Restore ScopeInfos on inner scopes that have live nested functions.
+    for (Scope* inner_scope = scope->inner_scope(); inner_scope != nullptr;
+         inner_scope = inner_scope->sibling()) {
+      if ((linear ||
+           inner_scope->start_position() <= current_->StartPosition()) &&
+          inner_scope->end_position() >= current_->EndPosition()) {
+        RestoreScopeInfosRecursively(inner_scope, linear);
+        if (done()) return;
+      }
+    }
+
+    if (static_initializer_scope) {
+      RestoreScopeInfosRecursively(
+          static_initializer_scope,
+          (members_initializer_scope != nullptr) ? false : linear_param);
+    }
+
+    if (members_initializer_scope) {
+      RestoreScopeInfosRecursively(members_initializer_scope, linear_param);
+    }
+
+    if (!scope->is_function_scope()) {
+      // Since this isn't a function scope, all inner functions must have been
+      // matched with inner function scopes.
+      CHECK_GT(current_->EndPosition(), scope->end_position());
+      return;
+    }
+
+    if (scope->AsDeclarationScope()->ShouldEagerCompile()) {
+      // Since we've eagerly compiled this function, all inner functions must
+      // have matched on parsed inner scopes (e.g., lazy compile function
+      // scopes).
+      if (linear) {
+        CHECK_GE(current_->EndPosition(), scope->end_position());
+      }
+      return;
+    }
+
+    // If we didn't find a SFI match for this function scope, look for inner
+    // functions that might have a ScopeInfo.
+    if (!restored_scopes) {
+      Scope* outer_scope = scope->GetOuterScopeWithContext();
+      if (!outer_scope->has_scope_info()) {
+        // Find a scope_info for the scope.
+        Tagged<ScopeInfo> scope_info = current_->GetOuterScopeInfo();
+        while (scope_info->StartPosition() != outer_scope->start_position()) {
+          // As long as we have outer scope infos, walk outerwards. It's
+          // possible we end up in a chain that's not attached if the function
+          // has no free variables.
+          scope_info = scope_info->OuterScopeInfo();
+        }
+        ReinstallScopeInfos(outer_scope, scope_info);
+      }
+    }
+
+    // Skip all remaining nested functions.
+    while (current_->StartPosition() < scope->end_position()) {
+      Advance();
+      if (done()) return;
+    }
+  }
+
+  void Advance() {
+    current_id_++;
+    current_ =
+        Script::FindSharedFunctionInfo(isolate_, script_, &current_id_, limit_);
+  }
+
+  void ReinstallScopeInfos(Scope* scope, Tagged<ScopeInfo> scope_info) {
+    while (true) {
+      if (scope->has_scope_info()) {
+        CHECK_EQ(*scope->scope_info(), scope_info);
+        return;
+      }
+      CHECK_EQ(scope->start_position(), scope_info->StartPosition());
+      scope->RestoreScopeInfo(handle(scope_info, isolate_));
+      scope = scope->GetOuterScopeWithContext();
+      if (scope->is_script_scope()) return;
+      scope_info = scope_info->OuterScopeInfo();
+    }
+  }
+
+  Isolate* isolate_;
+  Handle<Script> script_;
+  int current_id_;
+  const int limit_;
+  Handle<SharedFunctionInfo> current_ = {};
+};
+}  // namespace
+
+// static
+void DeclarationScope::RestoreScopeInfos(ParseInfo* info, Handle<Script> script,
+                                         Isolate* isolate) {
+  ScopeInfoRestorer restorer(isolate, script, info);
+  CHECK(restorer.done());
+}
+
 // static
 template <typename IsolateT>
-void DeclarationScope::AllocateScopeInfos(ParseInfo* info, IsolateT* isolate) {
+void DeclarationScope::AllocateScopeInfos(ParseInfo* info,
+                                          Handle<Script> script,
+                                          IsolateT* isolate) {
   DeclarationScope* scope = info->literal()->scope();
 
   // No one else should have allocated a scope info for this scope yet.
@@ -2742,13 +2906,19 @@ void DeclarationScope::AllocateScopeInfos(ParseInfo* info, IsolateT* isolate) {
 
   MaybeHandle<ScopeInfo> outer_scope;
   if (scope->outer_scope_ != nullptr) {
-    DCHECK((std::is_same<Isolate, v8::internal::Isolate>::value));
     outer_scope = scope->outer_scope_->scope_info_;
   }
 
   if (scope->needs_private_name_context_chain_recalc()) {
     scope->RecalcPrivateNameContextChain();
   }
+
+  if constexpr (std::is_same<IsolateT, Isolate>::value) {
+    if (scope->outer_scope_ != nullptr) {
+      RestoreScopeInfos(info, script, isolate);
+    }
+  }
+
   scope->AllocateScopeInfosRecursively(isolate, outer_scope);
 
   // The debugger expects all shared function infos to contain a scope info.
@@ -2768,9 +2938,9 @@ void DeclarationScope::AllocateScopeInfos(ParseInfo* info, IsolateT* isolate) {
 }
 
 template V8_EXPORT_PRIVATE void DeclarationScope::AllocateScopeInfos(
-    ParseInfo* info, Isolate* isolate);
+    ParseInfo* info, Handle<Script> script, Isolate* isolate);
 template V8_EXPORT_PRIVATE void DeclarationScope::AllocateScopeInfos(
-    ParseInfo* info, LocalIsolate* isolate);
+    ParseInfo* info, Handle<Script> script, LocalIsolate* isolate);
 
 int Scope::ContextLocalCount() const {
   if (num_heap_slots() == 0) return 0;

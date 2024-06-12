@@ -558,9 +558,11 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   // Analyze() must have been called once to create the ScopeInfo.
   Handle<ScopeInfo> scope_info() const {
-    DCHECK(!scope_info_.is_null());
+    DCHECK(has_scope_info());
     return scope_info_;
   }
+
+  bool has_scope_info() const { return !scope_info_.is_null(); }
 
   int num_var() const { return variables_.occupancy(); }
 
@@ -622,7 +624,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   Variable* LookupInScopeOrScopeInfo(const AstRawString* name, Scope* cache) {
     Variable* var = variables_.Lookup(name);
-    if (var != nullptr || scope_info_.is_null()) return var;
+    if (var != nullptr || !has_scope_info()) return var;
     return LookupInScopeInfo(name, cache);
   }
 
@@ -635,6 +637,25 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   }
 
   void ForceDynamicLookup(VariableProxy* proxy);
+
+  void RestoreScopeInfo(Handle<ScopeInfo> scope_info) {
+    DCHECK(scope_info_.is_null());
+    scope_info_ = scope_info;
+  }
+
+  void ReverseInnerScopes() {
+    if (!inner_scope_) return;
+
+    Scope* sibling = inner_scope_->sibling_;
+    inner_scope_->sibling_ = nullptr;
+
+    while (sibling) {
+      Scope* next_sibling = sibling->sibling_;
+      sibling->sibling_ = inner_scope_;
+      inner_scope_ = sibling;
+      sibling = next_sibling;
+    }
+  }
 
  protected:
   explicit Scope(Zone* zone);
@@ -722,6 +743,9 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   template <typename IsolateT>
   void AllocateScopeInfosRecursively(IsolateT* isolate,
                                      MaybeHandle<ScopeInfo> outer_scope);
+  void RestoreScopeInfosRecursively(Isolate* isolate, Handle<Script> script,
+                                    Handle<SharedFunctionInfo> next,
+                                    int* current_function, int limit);
 
   void AllocateDebuggerScopeInfos(Isolate* isolate,
                                   MaybeHandle<ScopeInfo> outer_scope);
@@ -978,8 +1002,7 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
 
   void SetScriptScopeInfo(Handle<ScopeInfo> scope_info) {
     DCHECK(is_script_scope());
-    DCHECK(scope_info_.is_null());
-    scope_info_ = scope_info;
+    RestoreScopeInfo(scope_info);
   }
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -1159,7 +1182,10 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
   // Does nothing if ScopeInfo is already allocated.
   template <typename IsolateT>
   V8_EXPORT_PRIVATE static void AllocateScopeInfos(ParseInfo* info,
+                                                   Handle<Script> script,
                                                    IsolateT* isolate);
+  static void RestoreScopeInfos(ParseInfo* info, Handle<Script> script,
+                                Isolate* isolate);
 
   // Determine if we can use lazy compilation for this scope.
   bool AllowsLazyCompilation() const;
