@@ -33,6 +33,24 @@
       "message": "Does this actually do something? If yes, then I guess we need to take `(kStackFrameExtraParamSlot + 1)` into account before aligning the `sp`. And it seems like we don\u0027t need additional +1 at line 1663.\nAnd same for s390.",
       "revId": "e5fe6b071d7a39595aab2bc8ff9ce031546911b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9239873a_ce334a48",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-06-12T16:30:28Z",
+      "side": 1,
+      "message": "yes it\u0027s emitted on both ppc and s390, ppc aligns it to 16 and s390 to 8. So we should do the `+1` in this block before the alignment rather than line 1663?",
+      "parentUuid": "ed155574_62a6ad07",
+      "revId": "e5fe6b071d7a39595aab2bc8ff9ce031546911b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
