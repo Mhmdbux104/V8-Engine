@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e939898_c7a546f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-12T11:04:54Z",
+      "side": 1,
+      "message": "`if`",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "d538eaa08d4431dd5794859d86ffefd76e8a4d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f19a890a_a6cbce3a",
@@ -14,6 +37,46 @@
       "writtenOn": "2024-06-12T08:28:52Z",
       "side": 1,
       "message": "PTAL! :)",
+      "revId": "d538eaa08d4431dd5794859d86ffefd76e8a4d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff2cdca_7135fbd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-12T11:04:54Z",
+      "side": 1,
+      "message": "LGTM with typo. If you encounter any other corner cases for deopt that might be an issue for wasm as well, feel free to add me on CC or as reviewer. 😊",
+      "revId": "d538eaa08d4431dd5794859d86ffefd76e8a4d06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7521915_78d649c6",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3380,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-12T11:04:54Z",
+      "side": 1,
+      "message": "I guess, I\u0027ll need to do the same for wasm.\nI\u0027ll do the classical thing of adding a `(D)CHECK` plus a `TODO`... 😄",
+      "range": {
+        "startLine": 3380,
+        "startChar": 8,
+        "endLine": 3380,
+        "endChar": 72
+      },
       "revId": "d538eaa08d4431dd5794859d86ffefd76e8a4d06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
