@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "000ea301_983d1c33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2024-06-12T11:34:39Z",
+      "side": 1,
+      "message": "The issue was when enabling conservative stack scanning from GN. The ToApiCheck call without isolate was not available in this case.",
+      "parentUuid": "399a946d_76ee5890",
+      "revId": "0e141525b7230bc14fa32c6f76e8407a2e100f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c19a62a_50912b4a",
