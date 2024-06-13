@@ -16,6 +16,23 @@
       "message": "PTAL! :)",
       "revId": "c83abb79a1e32c25dce7fd0a0c1b6900cc06bfca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92beaf34_ec6fbbce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-13T16:48:58Z",
+      "side": 1,
+      "message": "LGTM, thanks a lot for keeping up the work on the v\u003c\u003eification! 😊",
+      "revId": "c83abb79a1e32c25dce7fd0a0c1b6900cc06bfca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
