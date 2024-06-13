@@ -876,7 +876,7 @@ DEFINE_INT(invocation_count_for_feedback_allocation, 8,
 DEFINE_INT(invocation_count_for_maglev, 1000,
            "invocation count required for optimizing with Maglev")
 #else
-DEFINE_INT(invocation_count_for_maglev, 400,
+DEFINE_INT(invocation_count_for_maglev, 900,
            "invocation count required for optimizing with Maglev")
 #endif  // ANDROID
 DEFINE_INT(invocation_count_for_maglev_osr, 100,
