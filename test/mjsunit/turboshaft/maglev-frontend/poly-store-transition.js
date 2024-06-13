@@ -24,4 +24,6 @@ assertTrue(%HasDoubleElements(c));
 poly_store(c, 'a');
 assertTrue(%HasObjectElements(c));
 assertEquals(c[0], 'a');
-assertOptimized(poly_store);
+// Not calling `assertOptimized(poly_store)` here, because depending on GC
+// timing, `poly_store` might be deoptimized because one of the maps it (weakly)
+// holds could get freed.
