@@ -2753,6 +2753,23 @@ void InstructionSelectorT<Adapter>::VisitInt64Add(node_t node) {
   // Try to match the Add to a leaq pattern
   if (auto match = TryMatchBaseWithScaledIndexAndDisplacement64(this, node)) {
     if (g.ValueFitsIntoImmediate(match->displacement)) {
+      if constexpr (Adapter::IsTurboshaft) {
+        using namespace turboshaft;  // NOLINT(build/namespaces)
+        const WordBinopOp& binop = this->Get(node).template Cast<WordBinopOp>();
+        if (this->Get(binop.left()).template Is<LoadRootRegisterOp>()) {
+          Emit(kX64Lea | AddressingModeField::encode(kMode_Root),
+               g.DefineAsRegister(node),
+               g.TempImmediate(static_cast<int32_t>(match->displacement)));
+          return;
+        }
+      } else {
+        if (node->InputAt(0)->opcode() == IrOpcode::kLoadRootRegister) {
+          Emit(kX64Lea | AddressingModeField::encode(kMode_Root),
+               g.DefineAsRegister(node),
+               g.TempImmediate(static_cast<int32_t>(match->displacement)));
+          return;
+        }
+      }
       EmitLea(this, kX64Lea, node, match->index, match->scale, match->base,
               match->displacement, match->displacement_mode);
       return;
