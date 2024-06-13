@@ -6207,9 +6207,9 @@ Handle<JSArray> JSWeakCollection::GetEntries(
   return isolate->factory()->NewJSArrayWithElements(entries);
 }
 
-void JSDisposableStack::Initialize(
-    Isolate* isolate, DirectHandle<JSDisposableStack> disposable_stack) {
-  DirectHandle<FixedArray> array = isolate->factory()->NewFixedArray(0);
+void JSDisposableStack::InitializeDisposableStack(
+    Isolate* isolate, Handle<JSDisposableStack> disposable_stack) {
+  Handle<FixedArray> array = isolate->factory()->NewFixedArray(0);
   disposable_stack->set_stack(*array);
   disposable_stack->set_length(0);
   disposable_stack->set_state(DisposableStackState::kPending);
