@@ -10,6 +10,7 @@
 #include "src/execution/protectors.h"
 #include "src/handles/handles-inl.h"
 #include "src/objects/allocation-site-inl.h"
+#include "src/objects/field-type.h"
 #include "src/objects/internal-index.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-function-inl.h"
@@ -789,6 +790,12 @@ class FieldTypeDependency final : public CompilationDependency {
     CHECK_EQ(*type_.object(),
              owner->instance_descriptors(isolate)->GetFieldType(descriptor_));
     deps->Register(owner, DependentCode::kFieldTypeGroup);
+    Handle<FieldType> maybe_class = Cast<FieldType>(type_.object());
+    if (IsClass(*maybe_class)) {
+      Handle<Map> field_type_map = FieldType::AsClass(maybe_class);
+      DCHECK(!InAnySharedSpace(*field_type_map));
+      deps->Register(field_type_map, DependentCode::kLivenessGroup);
+    }
   }
 
  private:
