@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fdd1a67_f8b9851f",
+        "filename": "src/base/threaded-list.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-13T11:38:03Z",
+      "side": 1,
+      "message": "This is a bit sketchy, since appending will affect both lists but prepending will only affect one. I\u0027m thinking that maybe VirtualObject lists just shouldn\u0027t use this helper class if it needs this kind of shallow copy support (and you just manually walk `next` pointers)",
+      "range": {
+        "startLine": 97,
+        "startChar": 7,
+        "endLine": 97,
+        "endChar": 18
+      },
+      "revId": "8ecc7e38e9f0809a556534466adae25486e07e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
