@@ -16,6 +16,23 @@
       "message": "Hello Benedikt, would you please review this change?",
       "revId": "b702e589b2c233ea04bb0587e50b3353281d97e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f29be59_b3ca872a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-06-13T07:16:48Z",
+      "side": 1,
+      "message": "Nice! Adding Benedikt back for OWNERS stamp :)",
+      "revId": "b702e589b2c233ea04bb0587e50b3353281d97e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
