@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1375a58_14b79359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-13T14:31:24Z",
+      "side": 1,
+      "message": "nice cleanup! just a couple of comments",
+      "revId": "053f36b879cfde963fd7ed8e6ce4562fed96aff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "035bb8b1_bbd4aa74",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-13T14:31:24Z",
+      "side": 1,
+      "message": "What if `maybe_class` is a `JSStruct` or other shared `JSObject` type.",
+      "revId": "053f36b879cfde963fd7ed8e6ce4562fed96aff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8569512_2f9646e8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3552,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-13T14:31:24Z",
+      "side": 1,
+      "message": "Please add a comment about why do we skip shared maps here.",
+      "revId": "053f36b879cfde963fd7ed8e6ce4562fed96aff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
