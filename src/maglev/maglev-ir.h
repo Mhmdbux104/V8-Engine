@@ -4918,6 +4918,8 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
   using Base = FixedInputValueNodeT<0, VirtualObject>;
 
  public:
+  using List = base::ThreadedListWithUnsafeInsertions<VirtualObject>;
+
   enum Type {
     kDefault,
     kHeapNumber,
@@ -4991,7 +4993,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     return slots_.data[offset / kTaggedSize];
   }
 
-  ValueNode* get_by_index(uint32_t i) {
+  ValueNode* get_by_index(uint32_t i) const {
     DCHECK_EQ(type_, kDefault);
     return slots_.data[i];
   }
@@ -5004,6 +5006,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
   void set(uint32_t offset, ValueNode* value) {
     DCHECK_NE(offset, 0);  // Don't try to set the map through this setter.
     DCHECK_EQ(type_, kDefault);
+    DCHECK(!IsSealed());
     offset -= kTaggedSize;
     SBXCHECK_LT(offset / kTaggedSize, slot_count());
     slots_.data[offset / kTaggedSize] = value;
@@ -5015,6 +5018,24 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     for (uint32_t i = last_init_index; i < slot_count(); i++) {
       slots_.data[i] = clear_value;
     }
+  }
+
+  InlinedAllocation* allocation() const { return allocation_; }
+  void set_allocation(InlinedAllocation* allocation) {
+    allocation_ = allocation;
+  }
+
+  bool IsSealed() const { return sealed_; }
+  void Seal() { sealed_ = true; }
+
+  static VirtualObject* FindAllocatedWith(const List& virtual_objects,
+                                          InlinedAllocation* allocation) {
+    for (const VirtualObject* vo : virtual_objects) {
+      if (vo->allocation() == allocation) {
+        return const_cast<VirtualObject*>(vo);
+      }
+    }
+    return nullptr;
   }
 
  private:
@@ -5031,11 +5052,19 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
   Type type_;  // We need to cache the type. We cannot do map comparison in some
                // parts of the pipeline, because we would need to derefernece a
                // handle.
+  bool sealed_ = false;  // Object should not be modified anymore.
   union {
     Float64 number_;
     DoubleArray double_array_;
     ObjectFields slots_;
   };
+  mutable InlinedAllocation* allocation_ = nullptr;
+  VirtualObject* next_ = nullptr;
+
+  VirtualObject** next() { return &next_; }
+
+  friend List;
+  friend base::ThreadedListTraits<VirtualObject>;
 };
 
 enum class EscapeAnalysisResult {
