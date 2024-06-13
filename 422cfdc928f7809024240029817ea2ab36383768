@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd09a3a_8d6b4353",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-13T08:49:36Z",
+      "side": 1,
+      "message": "nice, thanks!",
+      "revId": "422cfdc928f7809024240029817ea2ab36383768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14e7f00a_94e13cc7",
@@ -76,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "197b971f_27ba98c4",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-13T08:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14e7f00a_94e13cc7",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "422cfdc928f7809024240029817ea2ab36383768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79ec3b76_99ecca75",
@@ -89,6 +130,30 @@
       "writtenOn": "2024-06-12T16:52:55Z",
       "side": 1,
       "message": "How about dropping PositionInfo from this enum list, and instead manually adding Start and End to the fields?\n\n```suggestion\n#define FOR_EACH_SCOPE_INFO_NUMERIC_FIELD(V) \\\n  V(Flags)                                   \\\n  V(ParameterCount)                          \\\n  V(ContextLocalCount)\n\n#define FIELD_ACCESSORS(name)       \\\n  inline int name() const;\n  FOR_EACH_SCOPE_INFO_NUMERIC_FIELD(FIELD_ACCESSORS)\n#undef FIELD_ACCESSORS\n\n  enum Fields {\n#define DECL_INDEX(name) k##name,\n    FOR_EACH_SCOPE_INFO_NUMERIC_FIELD(DECL_INDEX)\n#undef DECL_INDEX\n        kPositionInfoStart,\n    kPositionInfoEnd,\n    kVariablePartIndex\n  };\n```",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 4
+      },
+      "revId": "422cfdc928f7809024240029817ea2ab36383768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4fc50d1_9f9e8703",
+        "filename": "src/objects/scope-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-13T08:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ec3b76_99ecca75",
       "range": {
         "startLine": 282,
         "startChar": 0,
@@ -136,6 +201,30 @@
           ]
         }
       ],
+      "revId": "422cfdc928f7809024240029817ea2ab36383768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41203f75_e297f9b7",
+        "filename": "tools/debug_helper/get-object-properties.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-13T08:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d45394b_085e871b",
+      "range": {
+        "startLine": 780,
+        "startChar": 0,
+        "endLine": 781,
+        "endChar": 73
+      },
       "revId": "422cfdc928f7809024240029817ea2ab36383768",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
