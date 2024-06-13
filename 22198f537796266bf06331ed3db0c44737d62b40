@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "22198f537796266bf06331ed3db0c44737d62b40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98f2cc3c_bf844b31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-06-13T11:21:19Z",
+      "side": 1,
+      "message": "Testing needs update. You can run:\nGENERATE\u003dtrue vpython3 tools/release/roll_merge_gerrit_test.py",
+      "revId": "22198f537796266bf06331ed3db0c44737d62b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7205b192_3510307d",
+        "filename": "tools/release/roll_merge_gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-06-13T11:21:19Z",
+      "side": 1,
+      "message": "The test fails on this line currently. The test patching needs an update here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/release/roll_merge_gerrit_test.py;l\u003d41?q\u003dtools%2Frelease%2Froll_merge_gerrit_test.py\n\nto mimic the newly expected return values.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 39
+      },
+      "revId": "22198f537796266bf06331ed3db0c44737d62b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
