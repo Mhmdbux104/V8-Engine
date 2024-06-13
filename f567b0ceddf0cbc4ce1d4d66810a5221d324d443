@@ -34,6 +34,24 @@
       "parentUuid": "75ff8409_69023f1d",
       "revId": "f567b0ceddf0cbc4ce1d4d66810a5221d324d443",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "546e4ba5_9c31001a",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-13T12:54:11Z",
+      "side": 1,
+      "message": "Ah, indeed. Makes sense. Thank you!",
+      "parentUuid": "7a91128e_8ded5acd",
+      "revId": "f567b0ceddf0cbc4ce1d4d66810a5221d324d443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
