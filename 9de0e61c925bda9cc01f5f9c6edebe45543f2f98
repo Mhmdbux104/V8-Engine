@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f31b1905_4e23ece1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-06-13T12:07:24Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "9de0e61c925bda9cc01f5f9c6edebe45543f2f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "944a4387_3ea52e01",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-06-13T11:32:51Z",
       "side": 1,
       "message": "`git cl format` got a bit trigger happy here...",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 8
+      },
+      "revId": "9de0e61c925bda9cc01f5f9c6edebe45543f2f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d6223b_4b919b58",
+        "filename": "tools/release/roll_merge_gerrit_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-06-13T12:07:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "944a4387_3ea52e01",
       "range": {
         "startLine": 67,
         "startChar": 3,
