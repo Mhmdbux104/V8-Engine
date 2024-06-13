@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ff8409_69023f1d",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-13T09:21:57Z",
+      "side": 1,
+      "message": "Out of curiosity, why are there two constants which seem to represent the same thing: `kStackFrameExtraParamSlot` and `kNumRequiredStackFrameSlots`?",
+      "revId": "f567b0ceddf0cbc4ce1d4d66810a5221d324d443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
