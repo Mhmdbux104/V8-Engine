@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1539779_88d55f3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-13T11:04:04Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "ce046a8a626579b2464ce61afde0de8700aec34c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01334f55_83d83feb",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-06-13T10:49:39Z",
       "side": 1,
       "message": "Just doing `uint32_t` here to make sure overflows aren\u0027t UB. (which would\u0027ve been ensured by the `sizeof(int32_t)` previously.",
+      "range": {
+        "startLine": 286,
+        "startChar": 8,
+        "endLine": 286,
+        "endChar": 73
+      },
+      "revId": "ce046a8a626579b2464ce61afde0de8700aec34c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1390f1f3_d3e6e10a",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-13T11:04:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "01334f55_83d83feb",
       "range": {
         "startLine": 286,
         "startChar": 8,
