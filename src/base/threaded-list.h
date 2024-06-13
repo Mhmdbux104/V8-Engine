@@ -92,6 +92,14 @@ class ThreadedListBase final : public BaseClass {
     list.Clear();
   }
 
+  // This does not guaranteed that each element is owned (pointed to) by a
+  // single list.
+  void ShallowCopy(const ThreadedListBase& list) {
+    DCHECK(kSupportsUnsafeInsertion);
+    head_ = list.head_;
+    tail_ = list.head_ ? list.tail_ : &head_;
+  }
+
   void Prepend(ThreadedListBase&& list) {
     if (list.head_ == nullptr) return;
 
