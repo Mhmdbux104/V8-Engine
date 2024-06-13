@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e5513e3_158194c7",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-13T15:31:53Z",
+      "side": 1,
+      "message": "ok, so one option that I explored in the latest patchset is to simply not install field type dependencies in these cases. wdyt?",
+      "parentUuid": "e94a904c_64cac11f",
+      "revId": "053f36b879cfde963fd7ed8e6ce4562fed96aff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8569512_2f9646e8",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 14
@@ -66,6 +84,24 @@
       "writtenOn": "2024-06-13T14:31:24Z",
       "side": 1,
       "message": "Please add a comment about why do we skip shared maps here.",
+      "revId": "053f36b879cfde963fd7ed8e6ce4562fed96aff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc61457_a3172924",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3552,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-13T15:31:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8569512_2f9646e8",
       "revId": "053f36b879cfde963fd7ed8e6ce4562fed96aff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
