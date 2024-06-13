@@ -3546,8 +3546,16 @@ void MarkCompactCollector::ClearWeakReferences() {
         RecordSlot(slot.first, HeapObjectSlot(location), value);
       } else {
         if (IsMap(value)) {
+          Tagged<Map> map = Cast<Map>(value);
           // The map is non-live.
-          ClearPotentialSimpleMapTransition(Cast<Map>(value));
+          ClearPotentialSimpleMapTransition(map);
+          // Trigger liveness dependency. NB: shared maps cannot have
+          // dependencies.
+          if (!InAnySharedSpace(map) &&
+              DependentCode::MarkCodeForDeoptimization(
+                  heap_->isolate(), map, DependentCode::kLivenessGroup)) {
+            have_code_to_deoptimize_ = true;
+          }
         }
         location.store(cleared_weak_ref);
       }

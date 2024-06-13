@@ -10,6 +10,7 @@
 #include "src/execution/protectors.h"
 #include "src/handles/handles-inl.h"
 #include "src/objects/allocation-site-inl.h"
+#include "src/objects/field-type.h"
 #include "src/objects/internal-index.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-function-inl.h"
@@ -775,6 +776,12 @@ class FieldTypeDependency final : public CompilationDependency {
 
   bool IsValid(JSHeapBroker* broker) const override {
     DisallowGarbageCollection no_heap_allocation;
+    // Field type dependencies can be invalidated if the class dies. Thus, we
+    // cannot install them on shared maps.
+    if (IsHeapObject(*type_.object()) &&
+        InAnySharedSpace(Cast<HeapObject>(*type_.object()))) {
+      return false;
+    }
     if (map_.object()->is_deprecated()) return false;
     return *type_.object() == map_.object()
                                   ->instance_descriptors(broker->isolate())
@@ -789,6 +796,12 @@ class FieldTypeDependency final : public CompilationDependency {
     CHECK_EQ(*type_.object(),
              owner->instance_descriptors(isolate)->GetFieldType(descriptor_));
     deps->Register(owner, DependentCode::kFieldTypeGroup);
+    Handle<FieldType> maybe_class = Cast<FieldType>(type_.object());
+    if (IsClass(*maybe_class)) {
+      Handle<Map> field_type_map = FieldType::AsClass(maybe_class);
+      DCHECK(!InAnySharedSpace(*field_type_map));
+      deps->Register(field_type_map, DependentCode::kLivenessGroup);
+    }
   }
 
  private:
