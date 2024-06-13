@@ -3417,6 +3417,8 @@ bool CanFastCloneObjectWithDifferentMaps(DirectHandle<Map> source_map,
     // The same goes for field types.
     Tagged<FieldType> type = descriptors->GetFieldType(i);
     Tagged<FieldType> target_type = target_descriptors->GetFieldType(i);
+    DCHECK(!IsNone(type));
+    DCHECK(!IsNone(target_type));
     if (CanCacheCloneTargetMapTransition(source_map, target_map,
                                          null_proto_literal, isolate)) {
       if (!details.representation().fits_into(
@@ -3425,10 +3427,7 @@ bool CanFastCloneObjectWithDifferentMaps(DirectHandle<Map> source_map,
            details.representation().IsSmi())) {
         return false;
       }
-      if (IsNone(target_type) ||
-          (IsClass(type) && IsClass(target_type) &&
-           !FieldType::Equals(type, target_type)) ||
-          (IsAny(type) && IsClass(target_type))) {
+      if (!FieldType::NowIs(type, target_type)) {
         return false;
       }
     } else {
