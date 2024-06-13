@@ -16,6 +16,23 @@
       "message": "Hi Darius, this patch is ready for review, PTAL.",
       "revId": "d791bf913067e2495478d6da27aea1cc6a2ce19f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce431ad9_8ff949eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-13T07:36:20Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "d791bf913067e2495478d6da27aea1cc6a2ce19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
