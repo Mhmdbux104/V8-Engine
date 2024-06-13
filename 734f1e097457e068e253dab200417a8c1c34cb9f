@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2f1af66f_eb12dfd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-13T12:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0171881c_57f32303",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "734f1e097457e068e253dab200417a8c1c34cb9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6a30a325_d3ea0a35",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-12T11:15:37Z",
       "side": 1,
       "message": "maybe instead make `ProcessGraph` return an optional bailout?",
+      "range": {
+        "startLine": 4128,
+        "startChar": 54,
+        "endLine": 4128,
+        "endChar": 61
+      },
+      "revId": "734f1e097457e068e253dab200417a8c1c34cb9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "966657ff_e9123dab",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4128,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-13T12:49:11Z",
+      "side": 1,
+      "message": "I don\u0027t see a very easy way to pass the BailtouReason from the Process methods to the GraphProcessor.. I\u0027d have to make ProcessResult a struct of some kind (ideally, an algebraic datatype, but it\u0027s C++ so... maybe either a struct or something with std::variant), but it\u0027s a bit more intrusive on the Maglev side, which is a bit sad given that it\u0027s currently never used by Maglev :/\nAlternatively, I could add the BailtouReason to ProcessingState, but then it\u0027s not really better than what I currently have since we\u0027ll still have an indirection to fetch it.\n\nSo, I\u0027d suggest to keep things like that, and rethink it if we ever need to add more passes that need to bailout.",
+      "parentUuid": "f7fe516d_0e04ce60",
       "range": {
         "startLine": 4128,
         "startChar": 54,
