@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36fd095c_43aa734f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-06-13T12:18:32Z",
+      "side": 1,
+      "message": "Thanks for your attentive review! I updated the patch.",
+      "parentUuid": "654f3aed_40c1bb6d",
+      "revId": "275a9328352a1853f8d09498028e37364a45b911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a9147b8_32d13126",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-06-13T09:26:50Z",
       "side": 1,
       "message": "This comment repeats what was said a couple of lines above.",
+      "revId": "275a9328352a1853f8d09498028e37364a45b911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2179859_8700dc2b",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3132,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-06-13T12:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a9147b8_32d13126",
       "revId": "275a9328352a1853f8d09498028e37364a45b911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "041808af_1f45d137",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3134,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-06-13T12:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9fb350c_72532c21",
+      "revId": "275a9328352a1853f8d09498028e37364a45b911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbed72c2_fd0f1056",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-06-13T09:26:50Z",
       "side": 1,
       "message": "Please drop this DCHECK, there\u0027s another one a couple of lines below.",
+      "revId": "275a9328352a1853f8d09498028e37364a45b911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7070eae_ba887d11",
+        "filename": "src/builtins/mips64/builtins-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3403,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-06-13T12:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbed72c2_fd0f1056",
       "revId": "275a9328352a1853f8d09498028e37364a45b911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82048a6_de96011d",
+        "filename": "src/codegen/loong64/macro-assembler-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3891,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-06-13T12:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d52ec4b_1cfdeb83",
+      "revId": "275a9328352a1853f8d09498028e37364a45b911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e59994e_ea9b1f24",
@@ -116,6 +206,24 @@
       "writtenOn": "2024-06-13T09:26:50Z",
       "side": 1,
       "message": "This is not necessary anymore.",
+      "revId": "275a9328352a1853f8d09498028e37364a45b911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9a68024_bce48888",
+        "filename": "src/codegen/loong64/macro-assembler-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3903,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-06-13T12:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e59994e_ea9b1f24",
       "revId": "275a9328352a1853f8d09498028e37364a45b911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +251,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60e0e47_999664d2",
+        "filename": "src/codegen/loong64/macro-assembler-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3932,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-06-13T12:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88847806_69be5399",
+      "range": {
+        "startLine": 3932,
+        "startChar": 24,
+        "endLine": 3932,
+        "endChar": 41
+      },
+      "revId": "275a9328352a1853f8d09498028e37364a45b911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d777938a_32c40026",
@@ -156,6 +288,24 @@
       "writtenOn": "2024-06-13T09:26:50Z",
       "side": 1,
       "message": "There should be `if (slots_to_drop_on_return !\u003d 0) {` around this instruction.\n\nI\u0027ll fix this on arm too (you can fix it here or wait for the arm CL).",
+      "revId": "275a9328352a1853f8d09498028e37364a45b911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adff89e9_d6f970b3",
+        "filename": "src/codegen/loong64/macro-assembler-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5040,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-06-13T12:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d777938a_32c40026",
       "revId": "275a9328352a1853f8d09498028e37364a45b911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +327,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "809a9e20_8e391d7e",
+        "filename": "src/codegen/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5454,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-06-13T12:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f671921e_1fbfd247",
+      "revId": "275a9328352a1853f8d09498028e37364a45b911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca7ed2bc_6ff1d41f",
@@ -190,6 +358,24 @@
       "writtenOn": "2024-06-13T09:26:50Z",
       "side": 1,
       "message": "This is not necessary anymore.",
+      "revId": "275a9328352a1853f8d09498028e37364a45b911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c65b03_b1b40405",
+        "filename": "src/codegen/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5465,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-06-13T12:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca7ed2bc_6ff1d41f",
       "revId": "275a9328352a1853f8d09498028e37364a45b911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -217,6 +403,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc0f5f0_4e8552d8",
+        "filename": "src/codegen/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5494,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-06-13T12:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfae55fd_fd78f08f",
+      "range": {
+        "startLine": 5494,
+        "startChar": 24,
+        "endLine": 5494,
+        "endChar": 41
+      },
+      "revId": "275a9328352a1853f8d09498028e37364a45b911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a956a8c2_83a5ebbf",
@@ -230,6 +440,24 @@
       "writtenOn": "2024-06-13T09:26:50Z",
       "side": 1,
       "message": "Ditto: `if (slots_to_drop_on_return !\u003d 0) {`.",
+      "revId": "275a9328352a1853f8d09498028e37364a45b911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c342f6_4ace12d1",
+        "filename": "src/codegen/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6543,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-06-13T12:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a956a8c2_83a5ebbf",
       "revId": "275a9328352a1853f8d09498028e37364a45b911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
