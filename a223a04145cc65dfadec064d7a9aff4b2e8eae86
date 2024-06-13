@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb50259_8d3786d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-13T13:02:49Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "a223a04145cc65dfadec064d7a9aff4b2e8eae86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c220c7bb_13dc6e1c",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e34b0c51_356a67a6",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2055,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-13T13:02:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c220c7bb_13dc6e1c",
+      "range": {
+        "startLine": 2055,
+        "startChar": 2,
+        "endLine": 2055,
+        "endChar": 73
+      },
+      "revId": "a223a04145cc65dfadec064d7a9aff4b2e8eae86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca9095d1_20085860",
@@ -54,6 +95,30 @@
       "writtenOn": "2024-06-13T12:59:35Z",
       "side": 1,
       "message": "This is the actual fix.",
+      "range": {
+        "startLine": 2074,
+        "startChar": 0,
+        "endLine": 2076,
+        "endChar": 76
+      },
+      "revId": "a223a04145cc65dfadec064d7a9aff4b2e8eae86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8230294a_dc9b175d",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2076,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-13T13:02:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ca9095d1_20085860",
       "range": {
         "startLine": 2074,
         "startChar": 0,
