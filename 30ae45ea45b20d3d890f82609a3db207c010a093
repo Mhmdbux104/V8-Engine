@@ -16,6 +16,46 @@
       "message": "PTAL! :)",
       "revId": "30ae45ea45b20d3d890f82609a3db207c010a093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b49cfea_734af9ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-13T07:30:38Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "30ae45ea45b20d3d890f82609a3db207c010a093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "945c81c5_ab1aac52",
+        "filename": "src/maglev/maglev-compilation-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-13T07:30:38Z",
+      "side": 1,
+      "message": "Nit: MaglevCompilationInfo is not the frontent of TS. MaglevGraphBuiler is (or simply just Maglev).",
+      "range": {
+        "startLine": 158,
+        "startChar": 15,
+        "endLine": 158,
+        "endChar": 36
+      },
+      "revId": "30ae45ea45b20d3d890f82609a3db207c010a093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
