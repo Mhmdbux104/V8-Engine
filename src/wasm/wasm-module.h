@@ -968,6 +968,7 @@ inline int declared_function_index(const WasmModule* module, int func_index) {
 
 // Translate from function index to jump table offset.
 int JumpTableOffset(const WasmModule* module, int func_index);
+int GlobalJumpTableOffset(const WasmModule* module, int func_index);
 
 // TruncatedUserString makes it easy to output names up to a certain length, and
 // output a truncation followed by '...' if they exceed a limit.

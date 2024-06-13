@@ -2633,9 +2633,9 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           V<WordPtr> jump_table_start = LOAD_INSTANCE_FIELD(
               trusted_instance_data(shared_func), JumpTableStart,
               MemoryRepresentation::UintPtr());
-          V<WordPtr> inlined_target =
-              __ WordPtrAdd(jump_table_start,
-                            JumpTableOffset(decoder->module_, inlined_index));
+          V<WordPtr> inlined_target = __ WordPtrAdd(
+              jump_table_start,
+              GlobalJumpTableOffset(decoder->module_, inlined_index));
 
           bool is_last_feedback_case = (i == feedback_cases.size() - 1);
           if (use_deopt_slowpath && is_last_feedback_case) {
@@ -2783,9 +2783,9 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           V<WordPtr> jump_table_start = LOAD_INSTANCE_FIELD(
               trusted_instance_data(shared_func), JumpTableStart,
               MemoryRepresentation::UintPtr());
-          V<WordPtr> inlined_target =
-              __ WordPtrAdd(jump_table_start,
-                            JumpTableOffset(decoder->module_, inlined_index));
+          V<WordPtr> inlined_target = __ WordPtrAdd(
+              jump_table_start,
+              GlobalJumpTableOffset(decoder->module_, inlined_index));
 
           TSBlock* inline_block = __ NewBlock();
           bool is_last_case = (i == feedback_cases.size() - 1);

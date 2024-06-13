@@ -764,6 +764,11 @@ int JumpTableOffset(const WasmModule* module, int func_index) {
       declared_function_index(module, func_index));
 }
 
+int GlobalJumpTableOffset(const WasmModule* module, int func_index) {
+  return declared_function_index(module, func_index) *
+         WasmCodePointerTable::kEntrySize;
+}
+
 size_t GetWireBytesHash(base::Vector<const uint8_t> wire_bytes) {
   return StringHasher::HashSequentialString(
       reinterpret_cast<const char*>(wire_bytes.begin()), wire_bytes.length(),

@@ -24,6 +24,7 @@
 #include "src/codegen/safepoint-table.h"
 #include "src/codegen/source-position.h"
 #include "src/handles/handles.h"
+#include "src/sandbox/code-pointer-table.h"
 #include "src/tasks/operations-barrier.h"
 #include "src/trap-handler/trap-handler.h"
 #include "src/wasm/compilation-environment.h"
@@ -601,6 +602,10 @@ class V8_EXPORT_PRIVATE NativeModule final {
                             : kNullAddress;
   }
 
+  Address global_jump_table_start() const {
+    return GetProcessWideWasmCodePointerTable()->At(global_jump_table_start_);
+  }
+
   // Get the call target in the jump table previously looked up via
   // {FindJumpTablesForRegionLocked}.
   Address GetNearCallTargetForFunction(uint32_t func_index,
@@ -808,6 +813,12 @@ class V8_EXPORT_PRIVATE NativeModule final {
     return fast_api_return_is_bool_.get();
   }
 
+  WasmCodePointerTable::Handle GetCodePointerTableHandle(
+      uint32_t func_index) const {
+    return global_jump_table_start_ +
+           declared_function_index(module_.get(), func_index);
+  }
+
  private:
   friend class WasmCode;
   friend class WasmCodeAllocator;
@@ -917,6 +928,8 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // Lazy compile stub table, containing entries to jump to the
   // {WasmCompileLazy} builtin, passing the function index.
   WasmCode* lazy_compile_table_ = nullptr;
+
+  WasmCodePointerTable::Handle global_jump_table_start_;
 
   // The compilation state keeps track of compilation tasks for this module.
   // Note that its destructor blocks until all tasks are finished/aborted and

@@ -929,6 +929,10 @@ void MacroAssembler::RecordWrite(Register object, Register slot_address,
 }
 
 void MacroAssembler::Check(Condition cc, AbortReason reason) {
+  // Label L;
+  // j(NegateCondition(cc), &L, Label::kNear);
+  // CrashNop(&L);
+
   Label L;
   j(cc, &L, Label::kNear);
   Abort(reason);
@@ -2374,6 +2378,90 @@ void MacroAssembler::JumpIfNotSmi(Operand src, Label* on_not_smi,
                                   Label::Distance near_jump) {
   Condition smi = CheckSmi(src);
   j(NegateCondition(smi), on_not_smi, near_jump);
+}
+
+void MacroAssembler::CFICallWasm(Register reg) {
+  ExternalReference global_jump_table =
+      ExternalReference::wasm_global_jump_table_start();
+  Move(kScratchRegister, global_jump_table);
+  // cmpq(reg, kScratchRegister);
+  xorq(kScratchRegister, reg);
+  // This is probably wrong
+  testq(kScratchRegister,
+        Immediate(~static_cast<uint32_t>(
+            WasmCodePointerTable::kWasmCodePointerTableReservationMask)));
+  Condition fail_condition = Condition::not_zero;
+
+  Nop(1);
+  // cmpq(kScratchRegister, kScratchRegister);
+  // Condition fail_condition = Condition::not_equal;
+
+  // Label L;
+  Label Fail;
+  // PrintF("A PCOffset: %d\n", pc_offset()&0xf);
+  j(fail_condition, &Fail, Label::kNear);
+  // bind(&L);
+
+  // Label L;
+  // j(NegateCondition(fail_condition), &L, Label::kNear);
+  // Abort(AbortReason::kOperandIsNotACode);
+  // // Control will not return here.
+  // bind(&L);
+
+  // bind(&L);
+  // PrintF("B PCOffset: %d\n", pc_offset() & 0xf);
+  Nop(16);
+  CrashNop(&Fail);
+  // PrintF("D PCOffset: %d\n", pc_offset() & 0xf);
+  call(reg);
+}
+
+void MacroAssembler::CFICheckWasmBranch(Register reg) {
+  ExternalReference global_jump_table =
+      ExternalReference::wasm_global_jump_table_start();
+  Move(kScratchRegister, global_jump_table);
+  // cmpq(reg, kScratchRegister);
+  xorq(kScratchRegister, reg);
+  // This is probably wrong
+  testq(kScratchRegister,
+        Immediate(~static_cast<uint32_t>(
+            WasmCodePointerTable::kWasmCodePointerTableReservationMask)));
+
+  Label L;
+  j(Condition::zero, &L, Label::kNear);
+  Abort(AbortReason::kOperandIsNotACode);
+  // Control will not return here.
+  bind(&L);
+
+  // Label L;
+  // j(Condition::not_zero, &L, Label::kNear);
+  // Abort(AbortReason::kAccumulatorClobbered);
+  // // CrashNop(&L);
+  // bind(&L);
+
+  // Check(Condition::zero, AbortReason::kOperandIsNotACode);
+
+  // addq(kScratchRegister,
+  // WasmCodePointerTable::kWasmCodePointerTableReservationSize);
+
+  // ExternalReference global_jump_table_end =
+  //     ExternalReference::wasm_global_jump_table_end();
+  // cmpq(reg, ExternalReferenceAsOperand(global_jump_table_end));
+  // Check(Condition::below, AbortReason::kOperandIsNotACode);
+
+  // cmpl(reg,
+  // Immediate(static_cast<uint32_t>(GetProcessWideWasmCodePointerTable()->At(0))));
+  // Check(Condition::below, AbortReason::kOperandIsNotACode);
+  // cmpl(reg,
+  //      Immediate(static_cast<uint32_t>(GetProcessWideWasmCodePointerTable()->At(0)
+  //      +
+  //                  WasmCodePointerTable::kWasmCodePointerTableReservationSize)));
+  // Check(Condition::above_equal, AbortReason::kOperandIsNotACode);
+
+  // cmpl(Operand(reg, 0), Immediate(0xfa1e0ff3));
+  // crash(Condition::not_equal);
+  // cmpl(reg, Immediate(WasmCodePointerTable::kEntryCount));
+  // crash(Condition::above_equal);
 }
 
 void MacroAssembler::SmiAddConstant(Operand dst, Tagged<Smi> constant) {

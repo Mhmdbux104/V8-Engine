@@ -1053,6 +1053,9 @@ void NativeModule::InitializeJumpTableForLazyCompilation(
   if (!num_wasm_functions) return;
   allocation_mutex_.AssertHeld();
 
+  global_jump_table_start_ =
+      GetProcessWideWasmCodePointerTable()->Reserve(num_wasm_functions);
+
   DCHECK_NULL(lazy_compile_table_);
   lazy_compile_table_ = CreateEmptyJumpTableLocked(
       JumpTableAssembler::SizeForNumberOfLazyFunctions(num_wasm_functions),
@@ -1073,8 +1076,8 @@ void NativeModule::InitializeJumpTableForLazyCompilation(
       module_->num_imported_functions, compile_lazy_address);
 
   JumpTableAssembler::InitializeJumpsToLazyCompileTable(
-      code_space_data.jump_table->instruction_start(), num_wasm_functions,
-      lazy_compile_table_->instruction_start());
+      code_space_data.jump_table->instruction_start(), global_jump_table_start_,
+      num_wasm_functions, lazy_compile_table_->instruction_start());
 }
 
 void NativeModule::UseLazyStubLocked(uint32_t func_index) {
@@ -1534,6 +1537,9 @@ void NativeModule::UpdateCodeSize(size_t size, ExecutionTier tier,
 void NativeModule::PatchJumpTablesLocked(uint32_t slot_index, Address target) {
   allocation_mutex_.AssertHeld();
 
+  GetProcessWideWasmCodePointerTable()->UpdateEntry(
+      global_jump_table_start_ + slot_index, target);
+
   for (auto& code_space_data : code_space_data_) {
     // TODO(sroettger): need to unlock both jump tables together
     DCHECK_IMPLIES(code_space_data.jump_table, code_space_data.far_jump_table);
@@ -1609,6 +1615,11 @@ void NativeModule::AddCodeSpaceLocked(base::AddressRegion region) {
   const bool needs_far_jump_table =
       !FindJumpTablesForRegionLocked(region).is_valid();
   const bool needs_jump_table = num_wasm_functions > 0 && needs_far_jump_table;
+
+  if (is_first_code_space && num_wasm_functions > 0) {
+    // global_jump_table_start_ =
+    // GetProcessWideWasmCodePointerTable()->Reserve(num_wasm_functions);
+  }
 
   if (needs_jump_table) {
     // Allocate additional jump tables just as big as the first one.
@@ -2504,7 +2515,7 @@ NamesProvider* NativeModule::GetNamesProvider() {
 }
 
 size_t NativeModule::EstimateCurrentMemoryConsumption() const {
-  UPDATE_WHEN_CLASS_CHANGES(NativeModule, 536);
+  UPDATE_WHEN_CLASS_CHANGES(NativeModule, 536 + 8);
   size_t result = sizeof(NativeModule);
   result += module_->EstimateCurrentMemoryConsumption();
 
