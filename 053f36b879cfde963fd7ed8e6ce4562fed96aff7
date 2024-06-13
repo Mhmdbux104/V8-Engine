@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e94a904c_64cac11f",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-13T14:41:30Z",
+      "side": 1,
+      "message": "Yeah, actually I discovered this case after sending out the CL already. And indeed it can happen that a field type is a shared map. And we actually specialize to shared maps as well... So I am not sure anymore if this is even possible after all.",
+      "parentUuid": "035bb8b1_bbd4aa74",
+      "revId": "053f36b879cfde963fd7ed8e6ce4562fed96aff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8569512_2f9646e8",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 14
