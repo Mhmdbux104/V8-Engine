@@ -2134,18 +2134,6 @@ void BackgroundMergeTask::BeginMergeInBackground(
 
   DirectHandle<Script> old_script = cached_script_.ToHandleChecked();
 
-  {
-    DisallowGarbageCollection no_gc;
-    Tagged<MaybeObject> maybe_old_toplevel_sfi =
-        old_script->shared_function_infos()->get(kFunctionLiteralIdTopLevel);
-    if (maybe_old_toplevel_sfi.IsWeak()) {
-      Tagged<SharedFunctionInfo> old_toplevel_sfi = Cast<SharedFunctionInfo>(
-          maybe_old_toplevel_sfi.GetHeapObjectAssumeWeak());
-      toplevel_sfi_from_cached_script_ =
-          local_heap->NewPersistentHandle(old_toplevel_sfi);
-    }
-  }
-
   // Iterate the SFI lists on both Scripts to set up the forwarding table and
   // follow-up worklists for the main thread.
   CHECK_EQ(old_script->shared_function_infos()->length(),

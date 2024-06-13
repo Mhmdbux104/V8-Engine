@@ -65,10 +65,6 @@ class V8_EXPORT_PRIVATE BackgroundMergeTask {
 
   // Data from background thread:
 
-  // The top-level SharedFunctionInfo from the cached script, if one existed,
-  // just to keep it alive.
-  MaybeHandle<SharedFunctionInfo> toplevel_sfi_from_cached_script_;
-
   // New SharedFunctionInfos which are used because there was no corresponding
   // SharedFunctionInfo in the cached script. The main thread must:
   // 1. Check whether the cached script gained corresponding SharedFunctionInfos
