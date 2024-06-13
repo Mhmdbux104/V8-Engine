@@ -478,11 +478,17 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   Node* Int32AddWithOverflow(Node* a, Node* b) {
     return AddNode(machine()->Int32AddWithOverflow(), a, b);
   }
+  Node* Int32AddNoOverflow(Node* a, Node* b) {
+    return AddNode(machine()->Int32AddNoOverflow(), a, b);
+  }
   Node* Int32Sub(Node* a, Node* b) {
     return AddNode(machine()->Int32Sub(), a, b);
   }
   Node* Int32SubWithOverflow(Node* a, Node* b) {
     return AddNode(machine()->Int32SubWithOverflow(), a, b);
+  }
+  Node* Int32SubNoOverflow(Node* a, Node* b) {
+    return AddNode(machine()->Int32SubNoOverflow(), a, b);
   }
   Node* Int32Mul(Node* a, Node* b) {
     return AddNode(machine()->Int32Mul(), a, b);

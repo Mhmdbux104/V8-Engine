@@ -4164,6 +4164,182 @@ InstructionCode TryNarrowOpcodeSize(InstructionSelectorT<Adapter>* selector,
   return opcode;
 }
 
+void VisitCompareZero(InstructionSelectorT<TurboshaftAdapter>* selector,
+                      turboshaft::OpIndex user, turboshaft::OpIndex node,
+                      InstructionCode opcode,
+                      FlagsContinuationT<TurboshaftAdapter>* cont) {
+  using namespace turboshaft;  // NOLINT(build/namespaces)
+  X64OperandGeneratorT<TurboshaftAdapter> g(selector);
+  const Operation& op = selector->turboshaft_graph()->Get(node);
+  if (cont->IsBranch() &&
+      (cont->condition() == kNotEqual || cont->condition() == kEqual)) {
+    if (const WordBinopOp* binop = op.TryCast<WordBinopOp>()) {
+      if (selector->IsOnlyUserOfNodeInSameBlock(user, node)) {
+        const bool is64 = binop->rep == WordRepresentation::Word64();
+        switch (binop->kind) {
+          case WordBinopOp::Kind::kAdd:
+            return VisitBinop(selector, node, is64 ? kX64Add : kX64Add32, cont);
+          case WordBinopOp::Kind::kSub:
+            return VisitBinop(selector, node, is64 ? kX64Sub : kX64Sub32, cont);
+          case WordBinopOp::Kind::kBitwiseAnd:
+            return VisitBinop(selector, node, is64 ? kX64And : kX64And32, cont);
+          case WordBinopOp::Kind::kBitwiseOr:
+            return VisitBinop(selector, node, is64 ? kX64Or : kX64Or32, cont);
+          default:
+            break;
+        }
+      }
+    } else if (const ShiftOp* shift = op.TryCast<ShiftOp>()) {
+      if (selector->IsOnlyUserOfNodeInSameBlock(user, node)) {
+        const bool is64 = shift->rep == WordRepresentation::Word64();
+        switch (shift->kind) {
+          case ShiftOp::Kind::kShiftLeft:
+            if (TryVisitWordShift(selector, node, is64 ? 64 : 32,
+                                  is64 ? kX64Shl : kX64Shl32, cont)) {
+              return;
+            }
+            break;
+          case ShiftOp::Kind::kShiftRightLogical:
+            if (TryVisitWordShift(selector, node, is64 ? 64 : 32,
+                                  is64 ? kX64Shr : kX64Shr32, cont)) {
+              return;
+            }
+            break;
+          default:
+            break;
+        }
+      }
+    }
+  }
+
+  int effect_level = selector->GetEffectLevel(node, cont);
+  if (const auto load = op.TryCast<turboshaft::LoadOp>()) {
+    if (load->loaded_rep == turboshaft::MemoryRepresentation::Int8() ||
+        load->loaded_rep == turboshaft::MemoryRepresentation::Uint8()) {
+      if (opcode == kX64Cmp32) {
+        opcode = kX64Cmp8;
+      } else if (opcode == kX64Test32) {
+        opcode = kX64Test8;
+      }
+    } else if (load->loaded_rep == turboshaft::MemoryRepresentation::Int16() ||
+               load->loaded_rep == turboshaft::MemoryRepresentation::Uint16()) {
+      if (opcode == kX64Cmp32) {
+        opcode = kX64Cmp16;
+      } else if (opcode == kX64Test32) {
+        opcode = kX64Test16;
+      }
+    }
+  }
+  if (g.CanBeMemoryOperand(opcode, user, node, effect_level)) {
+    VisitCompareWithMemoryOperand(selector, opcode, node, g.TempImmediate(0),
+                                  cont);
+  } else {
+    VisitCompare(selector, opcode, g.Use(node), g.TempImmediate(0), cont);
+  }
+}
+
+// Shared routine for comparison with zero.
+void VisitCompareZero(InstructionSelectorT<TurbofanAdapter>* selector,
+                      Node* user, Node* node, InstructionCode opcode,
+                      FlagsContinuationT<TurbofanAdapter>* cont) {
+  X64OperandGeneratorT<TurbofanAdapter> g(selector);
+  if (cont->IsBranch()) {
+    if (cont->condition() == kSignedLessThanOrEqual ||
+        cont->condition() == kSignedLessThan ||
+        cont->condition() == kSignedGreaterThan ||
+        cont->condition() == kSignedGreaterThanOrEqual) {
+      switch (node->opcode()) {
+#define MAYBE_NO_OVERFLOW_FLAGS_SET_BINOP_LIST(V) \
+  V(kInt32Add, VisitBinop, kX64Add32)             \
+  V(kInt32Sub, VisitBinop, kX64Sub32)
+
+#define VISIT_NO_OVERFLOW_FLAGS_SET_BINOP(opcode, Visit, archOpcode)          \
+  case IrOpcode::opcode:                                                      \
+    if (selector->IsOnlyUserOfNodeInSameBlock(user, node) &&                  \
+        OpParameter<OverflowKind>(node->op()) == OverflowKind::kNoOverflow) { \
+      return Visit(selector, node, archOpcode, cont);                         \
+    }                                                                         \
+    break;
+        MAYBE_NO_OVERFLOW_FLAGS_SET_BINOP_LIST(
+            VISIT_NO_OVERFLOW_FLAGS_SET_BINOP)
+        default:
+          break;
+#undef VISIT_NO_OVERFLOW_FLAGS_SET_BINOP
+      }
+    }
+    if ((cont->condition() == kNotEqual || cont->condition() == kEqual)) {
+      switch (node->opcode()) {
+#define FLAGS_SET_BINOP_LIST(V)        \
+  V(kWord32And, VisitBinop, kX64And32) \
+  V(kWord32Or, VisitBinop, kX64Or32)   \
+  V(kInt64Add, VisitBinop, kX64Add)    \
+  V(kInt64Sub, VisitBinop, kX64Sub)    \
+  V(kWord64And, VisitBinop, kX64And)   \
+  V(kWord64Or, VisitBinop, kX64Or)     \
+  MAYBE_NO_OVERFLOW_FLAGS_SET_BINOP_LIST(V)
+#define FLAGS_SET_BINOP(opcode, Visit, archOpcode)           \
+  case IrOpcode::opcode:                                     \
+    if (selector->IsOnlyUserOfNodeInSameBlock(user, node)) { \
+      return Visit(selector, node, archOpcode, cont);        \
+    }                                                        \
+    break;
+        FLAGS_SET_BINOP_LIST(FLAGS_SET_BINOP)
+#undef FLAGS_SET_BINOP_LIST
+#undef FLAGS_SET_BINOP
+
+// Skip Word64Sar/Word32Sar since no instruction reduction in most cases.
+#define FLAGS_SET_SHIFT_LIST(V) \
+  V(kWord32Shl, 32, kX64Shl32)  \
+  V(kWord32Shr, 32, kX64Shr32)  \
+  V(kWord64Shl, 64, kX64Shl)    \
+  V(kWord64Shr, 64, kX64Shr)
+#define FLAGS_SET_SHIFT(opcode, bits, archOpcode)                            \
+  case IrOpcode::opcode:                                                     \
+    if (selector->IsOnlyUserOfNodeInSameBlock(user, node)) {                 \
+      if (TryVisitWordShift(selector, node, bits, archOpcode, cont)) return; \
+    }                                                                        \
+    break;
+        FLAGS_SET_SHIFT_LIST(FLAGS_SET_SHIFT)
+#undef MAYBE_NO_OVERFLOW_FLAGS_SET_BINOP_LIST
+#undef TRY_VISIT_WORD32_SHIFT
+#undef TRY_VISIT_WORD64_SHIFT
+#undef FLAGS_SET_SHIFT_LIST
+#undef FLAGS_SET_SHIFT
+        default:
+          break;
+      }
+    }
+  }
+  int effect_level = selector->GetEffectLevel(node, cont);
+  if (node->opcode() == IrOpcode::kLoad ||
+      node->opcode() == IrOpcode::kLoadImmutable) {
+    switch (LoadRepresentationOf(node->op()).representation()) {
+      case MachineRepresentation::kWord8:
+        if (opcode == kX64Cmp32) {
+          opcode = kX64Cmp8;
+        } else if (opcode == kX64Test32) {
+          opcode = kX64Test8;
+        }
+        break;
+      case MachineRepresentation::kWord16:
+        if (opcode == kX64Cmp32) {
+          opcode = kX64Cmp16;
+        } else if (opcode == kX64Test32) {
+          opcode = kX64Test16;
+        }
+        break;
+      default:
+        break;
+    }
+  }
+  if (g.CanBeMemoryOperand(opcode, user, node, effect_level)) {
+    VisitCompareWithMemoryOperand(selector, opcode, node, g.TempImmediate(0),
+                                  cont);
+  } else {
+    VisitCompare(selector, opcode, g.Use(node), g.TempImmediate(0), cont);
+  }
+}
+
 /*
 Remove unnecessary WordAnd
 For example:
@@ -4256,6 +4432,9 @@ void VisitWordCompare(InstructionSelectorT<Adapter>* selector,
 
   // Match immediates on right side of comparison.
   if (g.CanBeImmediate(right)) {
+    if (g.GetImmediateIntegerValue(right) == 0) {
+      return VisitCompareZero(selector, node, left, opcode, cont);
+    }
     if (g.CanBeMemoryOperand(opcode, node, left, effect_level)) {
       return VisitCompareWithMemoryOperand(selector, opcode, left,
                                            g.UseImmediate(right), cont);
@@ -4387,158 +4566,6 @@ void VisitWord32EqualImpl(InstructionSelectorT<Adapter>* selector,
     }
   }
   VisitWordCompare(selector, node, kX64Cmp32, cont);
-}
-
-void VisitCompareZero(InstructionSelectorT<TurboshaftAdapter>* selector,
-                      turboshaft::OpIndex user, turboshaft::OpIndex node,
-                      InstructionCode opcode,
-                      FlagsContinuationT<TurboshaftAdapter>* cont) {
-  using namespace turboshaft;  // NOLINT(build/namespaces)
-  X64OperandGeneratorT<TurboshaftAdapter> g(selector);
-  const Operation& op = selector->turboshaft_graph()->Get(node);
-  if (cont->IsBranch() &&
-      (cont->condition() == kNotEqual || cont->condition() == kEqual)) {
-    if (const WordBinopOp* binop = op.TryCast<WordBinopOp>()) {
-      if (selector->IsOnlyUserOfNodeInSameBlock(user, node)) {
-        const bool is64 = binop->rep == WordRepresentation::Word64();
-        switch (binop->kind) {
-          case WordBinopOp::Kind::kAdd:
-            return VisitBinop(selector, node, is64 ? kX64Add : kX64Add32, cont);
-          case WordBinopOp::Kind::kSub:
-            return VisitBinop(selector, node, is64 ? kX64Sub : kX64Sub32, cont);
-          case WordBinopOp::Kind::kBitwiseAnd:
-            return VisitBinop(selector, node, is64 ? kX64And : kX64And32, cont);
-          case WordBinopOp::Kind::kBitwiseOr:
-            return VisitBinop(selector, node, is64 ? kX64Or : kX64Or32, cont);
-          default:
-            break;
-        }
-      }
-    } else if (const ShiftOp* shift = op.TryCast<ShiftOp>()) {
-      if (selector->IsOnlyUserOfNodeInSameBlock(user, node)) {
-        const bool is64 = shift->rep == WordRepresentation::Word64();
-        switch (shift->kind) {
-          case ShiftOp::Kind::kShiftLeft:
-            if (TryVisitWordShift(selector, node, is64 ? 64 : 32,
-                                  is64 ? kX64Shl : kX64Shl32, cont)) {
-              return;
-            }
-            break;
-          case ShiftOp::Kind::kShiftRightLogical:
-            if (TryVisitWordShift(selector, node, is64 ? 64 : 32,
-                                  is64 ? kX64Shr : kX64Shr32, cont)) {
-              return;
-            }
-            break;
-          default:
-            break;
-        }
-      }
-    }
-  }
-
-  int effect_level = selector->GetEffectLevel(node, cont);
-  if (const auto load = op.TryCast<turboshaft::LoadOp>()) {
-    if (load->loaded_rep == turboshaft::MemoryRepresentation::Int8() ||
-        load->loaded_rep == turboshaft::MemoryRepresentation::Uint8()) {
-      if (opcode == kX64Cmp32) {
-        opcode = kX64Cmp8;
-      } else if (opcode == kX64Test32) {
-        opcode = kX64Test8;
-      }
-    } else if (load->loaded_rep == turboshaft::MemoryRepresentation::Int16() ||
-               load->loaded_rep == turboshaft::MemoryRepresentation::Uint16()) {
-      if (opcode == kX64Cmp32) {
-        opcode = kX64Cmp16;
-      } else if (opcode == kX64Test32) {
-        opcode = kX64Test16;
-      }
-    }
-  }
-  if (g.CanBeMemoryOperand(opcode, user, node, effect_level)) {
-    VisitCompareWithMemoryOperand(selector, opcode, node, g.TempImmediate(0),
-                                  cont);
-  } else {
-    VisitCompare(selector, opcode, g.Use(node), g.TempImmediate(0), cont);
-  }
-}
-
-// Shared routine for comparison with zero.
-void VisitCompareZero(InstructionSelectorT<TurbofanAdapter>* selector,
-                      Node* user, Node* node, InstructionCode opcode,
-                      FlagsContinuationT<TurbofanAdapter>* cont) {
-  X64OperandGeneratorT<TurbofanAdapter> g(selector);
-  if (cont->IsBranch() &&
-      (cont->condition() == kNotEqual || cont->condition() == kEqual)) {
-    switch (node->opcode()) {
-#define FLAGS_SET_BINOP_LIST(V)        \
-  V(kInt32Add, VisitBinop, kX64Add32)  \
-  V(kInt32Sub, VisitBinop, kX64Sub32)  \
-  V(kWord32And, VisitBinop, kX64And32) \
-  V(kWord32Or, VisitBinop, kX64Or32)   \
-  V(kInt64Add, VisitBinop, kX64Add)    \
-  V(kInt64Sub, VisitBinop, kX64Sub)    \
-  V(kWord64And, VisitBinop, kX64And)   \
-  V(kWord64Or, VisitBinop, kX64Or)
-#define FLAGS_SET_BINOP(opcode, Visit, archOpcode)           \
-  case IrOpcode::opcode:                                     \
-    if (selector->IsOnlyUserOfNodeInSameBlock(user, node)) { \
-      return Visit(selector, node, archOpcode, cont);        \
-    }                                                        \
-    break;
-      FLAGS_SET_BINOP_LIST(FLAGS_SET_BINOP)
-#undef FLAGS_SET_BINOP_LIST
-#undef FLAGS_SET_BINOP
-
-// Skip Word64Sar/Word32Sar since no instruction reduction in most cases.
-#define FLAGS_SET_SHIFT_LIST(V) \
-  V(kWord32Shl, 32, kX64Shl32)  \
-  V(kWord32Shr, 32, kX64Shr32)  \
-  V(kWord64Shl, 64, kX64Shl)    \
-  V(kWord64Shr, 64, kX64Shr)
-#define FLAGS_SET_SHIFT(opcode, bits, archOpcode)                            \
-  case IrOpcode::opcode:                                                     \
-    if (selector->IsOnlyUserOfNodeInSameBlock(user, node)) {                 \
-      if (TryVisitWordShift(selector, node, bits, archOpcode, cont)) return; \
-    }                                                                        \
-    break;
-      FLAGS_SET_SHIFT_LIST(FLAGS_SET_SHIFT)
-#undef TRY_VISIT_WORD32_SHIFT
-#undef TRY_VISIT_WORD64_SHIFT
-#undef FLAGS_SET_SHIFT_LIST
-#undef FLAGS_SET_SHIFT
-      default:
-        break;
-    }
-  }
-  int effect_level = selector->GetEffectLevel(node, cont);
-  if (node->opcode() == IrOpcode::kLoad ||
-      node->opcode() == IrOpcode::kLoadImmutable) {
-    switch (LoadRepresentationOf(node->op()).representation()) {
-      case MachineRepresentation::kWord8:
-        if (opcode == kX64Cmp32) {
-          opcode = kX64Cmp8;
-        } else if (opcode == kX64Test32) {
-          opcode = kX64Test8;
-        }
-        break;
-      case MachineRepresentation::kWord16:
-        if (opcode == kX64Cmp32) {
-          opcode = kX64Cmp16;
-        } else if (opcode == kX64Test32) {
-          opcode = kX64Test16;
-        }
-        break;
-      default:
-        break;
-    }
-  }
-  if (g.CanBeMemoryOperand(opcode, user, node, effect_level)) {
-    VisitCompareWithMemoryOperand(selector, opcode, node, g.TempImmediate(0),
-                                  cont);
-  } else {
-    VisitCompare(selector, opcode, g.Use(node), g.TempImmediate(0), cont);
-  }
 }
 
 // Shared routine for multiple float32 compare operations (inputs commuted).
