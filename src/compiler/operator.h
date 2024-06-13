@@ -55,7 +55,8 @@ class V8_EXPORT_PRIVATE Operator : public NON_EXPORTED_BASE(ZoneObject) {
 // List of all bits, for the visualizer.
 #define OPERATOR_PROPERTY_LIST(V) \
   V(Commutative)                  \
-  V(Associative) V(Idempotent) V(NoRead) V(NoWrite) V(NoThrow) V(NoDeopt)
+  V(Associative)                  \
+  V(Idempotent) V(NoRead) V(NoWrite) V(NoThrow) V(NoDeopt)
 
   using Properties = base::Flags<Property, uint8_t>;
   enum class PrintVerbosity { kVerbose, kSilent };
