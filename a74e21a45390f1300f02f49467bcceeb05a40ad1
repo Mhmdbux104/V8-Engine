@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba52082_bf1675e3",
+        "filename": "src/codegen/loong64/macro-assembler-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5028,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-13T09:26:50Z",
+      "side": 0,
+      "message": "I think you can remove this enum now.",
+      "range": {
+        "startLine": 5028,
+        "startChar": 37,
+        "endLine": 5028,
+        "endChar": 51
+      },
+      "revId": "a74e21a45390f1300f02f49467bcceeb05a40ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967df773_a6eec05a",
+        "filename": "src/codegen/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6532,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-13T09:26:50Z",
+      "side": 0,
+      "message": "I think you can remove this enum now.",
+      "range": {
+        "startLine": 6532,
+        "startChar": 37,
+        "endLine": 6532,
+        "endChar": 51
+      },
+      "revId": "a74e21a45390f1300f02f49467bcceeb05a40ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
