@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b35e0c1_1230b806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-14T12:43:03Z",
+      "side": 1,
+      "message": "Looking really interesting.  I think we have a good chance to simplify things and remove dead code (such as https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/read-only-spaces.cc;l\u003d697).  AFAICS it is a maintenance win if we can fix the `GetReadOnlyRoots` issue.\n\nSome more detailed notes:\n\n1. Consider first reworking GetReadOnlyRoots to be multi-cage compatible in a precursor refactor.\n2. I don\u0027t see much value in keeping the page remapping code implemented in\n `PointerCompressedReadOnlyArtifacts`.  Say you have 20 cages, it should\n be fine to deserialize 20 copies of the read-only data.  Granted it\u0027s a\n tradeoff but I think staying on the common path is more important than \nuntested optimizations that only work on Linux anyway.\n  - If we agree, then there is no more need for PointerCompressedReadOnlyArtifacts, so the remaining SingleCopyReadOnlyArtifacts can be folded into its parent class\n  - And IsolateGroup should have a `std::unique_ptr\u003cReadOnlyArtifacts\u003e`.  The lifetime of the group is what manages the lifetime of the ReadOnlyArtifacts; the `shared_ptr` in each isolate can become just a regular `ReadOnlyArtifacts*`.3. No more need for `ReadOnlyHeap::ReadOnlyHeap(ReadOnlyHeap*, ReadOnlySpace*)` constructor\n4. No more need for the first two `SharedReadOnlySpace` constructors https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/read-only-spaces.cc;l\u003d697-729\n5. `ReadOnlyHeap::PopulateReadOnlySpaceStatistics` should take IsolateGroup as param, to pull ReadOnlyArtifacts from the group",
+      "revId": "c5a0798c36fdfcf7464dc239d4a5b2d7ea071aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeba5725_dea64cd7",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-14T12:43:03Z",
+      "side": 1,
+      "message": "I think we should use the same locking strategy for all configurations -- either serialize them all through a static mutex here, or always use a mutex on the group.",
+      "revId": "c5a0798c36fdfcf7464dc239d4a5b2d7ea071aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3459de39_ae4d42cc",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-14T12:43:03Z",
+      "side": 1,
+      "message": "In all of this file I think we could aim to remove ifdefs -- if the artifacts are always on the group, we can always access them there.",
+      "revId": "c5a0798c36fdfcf7464dc239d4a5b2d7ea071aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09d6d2ee_7ee27717",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-14T12:43:03Z",
+      "side": 1,
+      "message": "Let\u0027s rename `SoleReadOnlyHeap` to `SharedReadOnlyHeap`; it is the sole one for its isolate group, but no longer the sole one for the process",
+      "revId": "c5a0798c36fdfcf7464dc239d4a5b2d7ea071aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301a46da_7f03d51d",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-14T12:43:03Z",
+      "side": 1,
+      "message": "I am not clear as to when you would want the RO space to not be shared.  Before, it wasn\u0027t working in multicage mode, so we had to turn it off.  Perhaps in a followup we could simply consider turning it on everywhere.",
+      "revId": "c5a0798c36fdfcf7464dc239d4a5b2d7ea071aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00fa8455_b91920a0",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-14T12:43:03Z",
+      "side": 1,
+      "message": "I think the `isolate_group()-\u003epage_allocator()` works for both cases",
+      "revId": "c5a0798c36fdfcf7464dc239d4a5b2d7ea071aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c00c4b_1f22bf09",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 13208,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-14T12:43:03Z",
+      "side": 1,
+      "message": "Needs comment.  Also for other cases",
+      "revId": "c5a0798c36fdfcf7464dc239d4a5b2d7ea071aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
