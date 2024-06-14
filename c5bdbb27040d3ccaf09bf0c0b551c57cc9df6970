@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c25d38e0_e533e188",
+        "filename": "src/heap/read-only-heap-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-14T10:37:52Z",
+      "side": 1,
+      "message": "As discussed offline, I think we can perhaps consider hanging a reference to the read-only heap on the read-only pages themselves:\n\n```\n  MemoryChunk* chunk \u003d MemoryChunk::FromHeapObject(object);\n  if (chunk-\u003eInReadOnlySpace()) {\n    return chunk-\u003eReadOnlyRoots();\n  }\n  return ReadOnlyRoots(Isolate::FromHeap(chunk-\u003eGetHeap());\n```\n\nWould avoid the need for a thread-local variable.  Probably could land such a patch first to guard against perf regressions.",
+      "revId": "c5bdbb27040d3ccaf09bf0c0b551c57cc9df6970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
