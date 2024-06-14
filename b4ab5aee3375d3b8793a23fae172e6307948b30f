@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "db6e39a7_ae128e96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-14T13:29:36Z",
+      "side": 1,
+      "message": "Optional nits:\n- the new spelling is `Bug: 344654367`\n- the `chromium:` prefix is no longer necessary as of the move to the new bug tracker\n- if you write `Fixed: 344654367` instead of `Bug:`, then some helpful bot will automatically set the bug\u0027s status to Fixed when the CL lands, saving you the trouble of doing that by hand.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "b4ab5aee3375d3b8793a23fae172e6307948b30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "14e4a715_70e28f50",
@@ -14,6 +37,23 @@
       "writtenOn": "2024-06-13T19:00:15Z",
       "side": 1,
       "message": "Hi, got a quick fix for this test crash with --prof. PTAL when you get a chance.",
+      "revId": "b4ab5aee3375d3b8793a23fae172e6307948b30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bfd4268_6aa50e05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-14T13:29:36Z",
+      "side": 1,
+      "message": "Thanks, LGTM.",
       "revId": "b4ab5aee3375d3b8793a23fae172e6307948b30f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
