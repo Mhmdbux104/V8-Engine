@@ -4275,7 +4275,7 @@ bool Evacuator::RawEvacuatePage(MutablePageMetadata* page) {
       break;
     case kPageNewToOld:
       if (chunk->IsLargePage()) {
-        auto object = LargePageMetadata::cast(page)->GetObject();
+        auto object = Cast<LargePageMetadata>(page)->GetObject();
         bool success = new_to_old_page_visitor_.Visit(object, object->Size());
         USE(success);
         DCHECK(success);
