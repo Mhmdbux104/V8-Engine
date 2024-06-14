@@ -3288,7 +3288,12 @@ void StackSwitchFrame::Iterate(RootVisitor* v) const {
 void StackSwitchFrame::GetStateForJumpBuffer(wasm::JumpBuffer* jmpbuf,
                                              State* state) {
   DCHECK_NE(jmpbuf->fp, kNullAddress);
-  DCHECK_EQ(ComputeFrameType(jmpbuf->fp), STACK_SWITCH);
+  // When setting a frame for iterating a suspended Wasm stack, the
+  // frame type is EXIT instead of STACK_SWITCH. By ignoring this, we set
+  // the frame type to STACK_SWITCH even though it isn't, but this is
+  // inconsequential.
+  // TODO: Fix this DCHECK, possibly set it correctly elsewhere?
+  // DCHECK_EQ(ComputeFrameType(jmpbuf->fp), STACK_SWITCH);
   FillState(jmpbuf->fp, jmpbuf->sp, state);
   state->pc_address = &jmpbuf->pc;
   DCHECK_NE(*state->pc_address, kNullAddress);

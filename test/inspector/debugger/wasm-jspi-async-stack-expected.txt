@@ -55,6 +55,9 @@ console: Error location: Error
     at doPause (test.js:51:34)
     at testSetTimeout (test.js:83:3)
     at async js_func (test.js:25:12)
+    at async wrappedWasm (wasm://wasm/bbce4a62:wasm-function[1]:0x4c)
+    at async threeTimes (wasm://wasm/bbce4a62:wasm-function[2]:0x55)
+    at async wrapperFunc (test.js:44:12)
 
 Debugger paused on debugger statement
 doPause (test.js:51:2)
@@ -68,6 +71,9 @@ console: Error location: Error
     at doPause (test.js:51:34)
     at testSetTimeout (test.js:83:3)
     at async js_func (test.js:25:12)
+    at async wrappedWasm (wasm://wasm/bbce4a62:wasm-function[1]:0x4c)
+    at async threeTimes (wasm://wasm/bbce4a62:wasm-function[2]:0x5b)
+    at async wrapperFunc (test.js:44:12)
 
 Debugger paused on debugger statement
 doPause (test.js:51:2)
@@ -87,6 +93,9 @@ console: Error location: Error
     at doPause (test.js:51:34)
     at testSetTimeout (test.js:83:3)
     at async js_func (test.js:25:12)
+    at async wrappedWasm (wasm://wasm/bbce4a62:wasm-function[1]:0x4c)
+    at async threeTimes (wasm://wasm/bbce4a62:wasm-function[2]:0x61)
+    at async wrapperFunc (test.js:44:12)
 
 Debugger paused on debugger statement
 doPause (test.js:51:2)
@@ -131,6 +140,14 @@ console: Error location: Error
     at doPause (test.js:51:34)
     at innerPause (test.js:92:5)
     at async js_func (test.js:25:12)
+    at async wrappedWasm (wasm://wasm/bbce4a62:wasm-function[1]:0x4c)
+    at async threeTimes (wasm://wasm/bbce4a62:wasm-function[2]:0x55)
+    at async wrapperFunc (test.js:44:12)
+    at async testDoubleNested (test.js:98:5)
+    at async js_func (test.js:25:12)
+    at async wrappedWasm (wasm://wasm/bbce4a62:wasm-function[1]:0x4c)
+    at async threeTimes (wasm://wasm/bbce4a62:wasm-function[2]:0x55)
+    at async wrapperFunc (test.js:44:12)
 
 Debugger paused on debugger statement
 doPause (test.js:51:2)
@@ -167,6 +184,14 @@ console: Error location: Error
     at doPause (test.js:51:34)
     at innerPause (test.js:92:5)
     at async js_func (test.js:25:12)
+    at async wrappedWasm (wasm://wasm/bbce4a62:wasm-function[1]:0x4c)
+    at async threeTimes (wasm://wasm/bbce4a62:wasm-function[2]:0x55)
+    at async wrapperFunc (test.js:44:12)
+    at async testDoubleNested (test.js:98:5)
+    at async js_func (test.js:25:12)
+    at async wrappedWasm (wasm://wasm/bbce4a62:wasm-function[1]:0x4c)
+    at async threeTimes (wasm://wasm/bbce4a62:wasm-function[2]:0x5b)
+    at async wrapperFunc (test.js:44:12)
 
 Debugger paused on debugger statement
 doPause (test.js:51:2)
@@ -203,6 +228,14 @@ console: Error location: Error
     at doPause (test.js:51:34)
     at innerPause (test.js:92:5)
     at async js_func (test.js:25:12)
+    at async wrappedWasm (wasm://wasm/bbce4a62:wasm-function[1]:0x4c)
+    at async threeTimes (wasm://wasm/bbce4a62:wasm-function[2]:0x55)
+    at async wrapperFunc (test.js:44:12)
+    at async testDoubleNested (test.js:98:5)
+    at async js_func (test.js:25:12)
+    at async wrappedWasm (wasm://wasm/bbce4a62:wasm-function[1]:0x4c)
+    at async threeTimes (wasm://wasm/bbce4a62:wasm-function[2]:0x61)
+    at async wrapperFunc (test.js:44:12)
 
 Debugger paused on debugger statement
 doPause (test.js:51:2)
