@@ -1303,8 +1303,7 @@ RUNTIME_FUNCTION(Runtime_WasmAllocateSuspender) {
                        isolate);
   DirectHandle<WasmContinuationObject> target =
       WasmContinuationObject::New(isolate, wasm::JumpBuffer::Inactive, parent);
-  auto target_stack =
-      Cast<Managed<wasm::StackMemory>>(target->stack())->get().get();
+  auto target_stack = reinterpret_cast<wasm::StackMemory*>(target->stack());
   isolate->wasm_stacks().push_back(target_stack);
   target_stack->set_index(isolate->wasm_stacks().size() - 1);
   for (size_t i = 0; i < isolate->wasm_stacks().size(); ++i) {

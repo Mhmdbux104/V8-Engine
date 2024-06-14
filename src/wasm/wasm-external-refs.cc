@@ -12,8 +12,10 @@
 #include "src/base/ieee754.h"
 #include "src/base/safe_conversions.h"
 #include "src/common/assert-scope.h"
+#include "src/roots/roots-inl.h"
 #include "src/roots/roots.h"
 #include "src/utils/memcopy.h"
+#include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-objects-inl.h"
 
 #if defined(ADDRESS_SANITIZER) || defined(MEMORY_SANITIZER) || \
@@ -655,6 +657,29 @@ double flat_string_to_f64(Address string_address) {
 void sync_stack_limit(Isolate* isolate) {
   DisallowGarbageCollection no_gc;
 
+  isolate->SyncStackLimit();
+}
+
+void return_switch(Isolate* isolate, Address raw_continuation) {
+  DisallowGarbageCollection no_gc;
+
+  Tagged<WasmContinuationObject> continuation =
+      Tagged<WasmContinuationObject>::cast(Tagged<Object>{raw_continuation});
+  auto* wasm_engine = wasm::GetWasmEngine();
+  wasm::StackMemory* stack =
+      reinterpret_cast<StackMemory*>(continuation->stack());
+  size_t index = stack->index();
+  // We can only return from a stack that was still in the global list.
+  DCHECK_LT(index, isolate->wasm_stacks().size());
+  if (index != isolate->wasm_stacks().size() - 1) {
+    std::swap(isolate->wasm_stacks()[index], isolate->wasm_stacks().back());
+    isolate->wasm_stacks()[index]->set_index(index);
+  }
+  isolate->wasm_stacks().pop_back();
+  for (size_t i = 0; i < isolate->wasm_stacks().size(); ++i) {
+    SLOW_DCHECK(isolate->wasm_stacks()[i]->index() == i);
+  }
+  wasm_engine->stack_pool().Add(stack);
   isolate->SyncStackLimit();
 }
 
