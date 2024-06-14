@@ -70,6 +70,24 @@
       "parentUuid": "c8318fb6_a0dadca4",
       "revId": "a9d47793d94b63ecf95f7bc8215000b03b1690f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f2ed82c_6b22f573",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4125,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-14T10:04:39Z",
+      "side": 1,
+      "message": "I just adapted the condition to only acquire the extra lock on Turbofan compilations. On Liftoff compilations it\u0027s fine to just assume that the installed code object is still liftoff.\n\nIn the worst case we might allow another top tier compilation even though we already have a turbofan object installed. This race would also only happen if liftoff installed the code first, then got halted until turbofan compilation finished and installed the turbofan object and ran `OnFinishedUnits` and only afterwards liftoff reached the `OnfinishedUnits`.\nThis is very unlikely given the different compile times for liftoff and turbofan and these kinds of races already exist prior to deopts.\n\nDoes this reduce your concerns about this CL? Do you feel that\u0027s good enough to merge this now and revisit later?",
+      "parentUuid": "67da8f72_cdddbf9e",
+      "revId": "a9d47793d94b63ecf95f7bc8215000b03b1690f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
