@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58c00c4d_dbb5bff5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-14T10:35:20Z",
+      "side": 1,
+      "message": "The correct issue number is: https://crbug.com/339064932.",
+      "revId": "11f8ae2875307189937a1a67b419cda1d69c272a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
