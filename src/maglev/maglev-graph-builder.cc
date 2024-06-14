@@ -11357,14 +11357,33 @@ void MaglevGraphBuilder::VisitJumpLoop() {
         {GetClosure()}, loop_offset, feedback_slot,
         BytecodeOffset(iterator_.current_offset()), compilation_unit_);
   }
-  BasicBlock* block =
-      FinishBlock<JumpLoop>({}, jump_targets_[target].block_ptr());
+  BasicBlock* header = jump_targets_[target].block_ptr();
+  BasicBlock* block = FinishBlock<JumpLoop>({}, header);
 
   merge_states_[target]->MergeLoop(this, current_interpreter_frame_, block);
   block->set_predecessor_id(merge_states_[target]->predecessor_count() - 1);
   if (loop_headers_to_peel_.Contains(target)) {
     allow_loop_peeling_ = true;
   }
+
+  // The LoopInfo that we keep in the MergePointInterpreterFrameState of the
+  // header is used to record more precise use hints for Phis. Once we have
+  // finished processing the loop, we can clear it. It's important to clear for
+  // 2 reasons:
+  //
+  //  - Phi::RecordUseReprHint checks if a use is inside the loop by checking if
+  //    the LoopInfo of the loop Phi "Contains" the current bytecode offset, but
+  //    this will be wrong if the Phi is in a function that was inlined (because
+  //    the LoopInfo contains the first and last bytecode offset of the loop in
+  //    its own function).
+  //
+  //  - LoopInfo is obtained from the {header_to_info_} member of
+  //    BytecodeAnalysis, except that the BytecodeAnalysis is a member of the
+  //    MaglevGraphBuilder, and thus gets destructed when the MaglevGraphBuilder
+  //    created for inlining is destructed. LoopInfo would then become a stale
+  //    pointer.
+  DCHECK(header->has_state());
+  header->state()->ClearLoopInfo();
 }
 void MaglevGraphBuilder::VisitJump() {
   BasicBlock* block =
