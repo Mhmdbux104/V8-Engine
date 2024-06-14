@@ -156,7 +156,7 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
         SLOW_DCHECK(IsHeapObject(target));
         MemoryChunk* chunk = MemoryChunk::FromHeapObject(host);
         MutablePageMetadata* page =
-            MutablePageMetadata::cast(chunk->Metadata());
+            Cast<MutablePageMetadata>(chunk->Metadata());
 
         // Sweeper is stopped during scavenge, so we can directly
         // insert into its remembered set here.
@@ -179,14 +179,14 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
       // that the host page is not in young generation, which does not hold
       // for pending large pages.
       MemoryChunk* chunk = MemoryChunk::FromHeapObject(host);
-      MutablePageMetadata* page = MutablePageMetadata::cast(chunk->Metadata());
+      MutablePageMetadata* page = Cast<MutablePageMetadata>(chunk->Metadata());
       RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(
           page, chunk->Offset(slot.address()));
     }
 
     if (InWritableSharedSpace(target)) {
       MemoryChunk* chunk = MemoryChunk::FromHeapObject(host);
-      MutablePageMetadata* page = MutablePageMetadata::cast(chunk->Metadata());
+      MutablePageMetadata* page = Cast<MutablePageMetadata>(chunk->Metadata());
       RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
           page, chunk->Offset(slot.address()));
     }
@@ -629,7 +629,7 @@ void ScavengerCollector::HandleSurvivingNewLargeObjects() {
     if (is_compacting && marking_state->IsMarked(object) &&
         MarkCompactCollector::IsOnEvacuationCandidate(map)) {
       MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
-      MutablePageMetadata* page = MutablePageMetadata::cast(chunk->Metadata());
+      MutablePageMetadata* page = Cast<MutablePageMetadata>(chunk->Metadata());
       RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(
           page, chunk->Offset(object->map_slot().address()));
     }

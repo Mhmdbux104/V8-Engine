@@ -1024,7 +1024,7 @@ class MarkCompactCollector::SharedHeapObjectVisitor final
     DCHECK(InWritableSharedSpace(heap_object));
     MemoryChunk* host_chunk = MemoryChunk::FromHeapObject(host);
     MutablePageMetadata* host_page_metadata =
-        MutablePageMetadata::cast(host_chunk->Metadata());
+        Cast<MutablePageMetadata>(host_chunk->Metadata());
     DCHECK(Heap::InYoungGeneration(host));
     // Temporarily record new-to-shared slots in the old-to-shared remembered
     // set so we don't need to iterate the page again later for updating the
@@ -1286,7 +1286,7 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
       MemoryChunk* host_chunk = MemoryChunk::FromHeapObject(host);
       if (Heap::InYoungGeneration(value)) {
         MutablePageMetadata* host_metadata =
-            MutablePageMetadata::cast(host_chunk->Metadata());
+            Cast<MutablePageMetadata>(host_chunk->Metadata());
         DCHECK_IMPLIES(value_chunk->IsToPage(),
                        v8_flags.minor_ms || value_chunk->IsLargePage());
         DCHECK(host_metadata->SweepingDone());
@@ -1294,7 +1294,7 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
             host_metadata, host_chunk->Offset(slot));
       } else if (value_chunk->IsEvacuationCandidate()) {
         MutablePageMetadata* host_metadata =
-            MutablePageMetadata::cast(host_chunk->Metadata());
+            Cast<MutablePageMetadata>(host_chunk->Metadata());
         if (value_chunk->IsFlagSet(MemoryChunk::IS_EXECUTABLE)) {
           RememberedSet<OLD_TO_CODE>::Insert<AccessMode::NON_ATOMIC>(
               host_metadata, host_chunk->Offset(slot));
@@ -1314,7 +1314,7 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
       } else if (value_chunk->InWritableSharedSpace() &&
                  !InWritableSharedSpace(host)) {
         MutablePageMetadata* host_metadata =
-            MutablePageMetadata::cast(host_chunk->Metadata());
+            Cast<MutablePageMetadata>(host_chunk->Metadata());
         RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::NON_ATOMIC>(
             host_metadata, host_chunk->Offset(slot));
       }
@@ -3670,7 +3670,7 @@ MarkCompactCollector::ProcessRelocInfo(Tagged<InstructionStream> host,
 
   MemoryChunk* const source_chunk = MemoryChunk::FromHeapObject(host);
   MutablePageMetadata* const source_page_metadata =
-      MutablePageMetadata::cast(source_chunk->Metadata());
+      Cast<MutablePageMetadata>(source_chunk->Metadata());
   const uintptr_t offset = source_chunk->Offset(addr);
   DCHECK_LT(offset, static_cast<uintptr_t>(TypedSlotSet::kMaxOffset));
   result.page_metadata = source_page_metadata;
@@ -4269,18 +4269,18 @@ bool Evacuator::RawEvacuatePage(MutablePageMetadata* page) {
 #if DEBUG
       new_space_visitor_.DisableAbortEvacuationAtAddress(page);
 #endif  // DEBUG
-      LiveObjectVisitor::VisitMarkedObjectsNoFail(PageMetadata::cast(page),
+      LiveObjectVisitor::VisitMarkedObjectsNoFail(Cast<PageMetadata>(page),
                                                   &new_space_visitor_);
       page->ClearLiveness();
       break;
     case kPageNewToOld:
       if (chunk->IsLargePage()) {
-        auto object = LargePageMetadata::cast(page)->GetObject();
+        auto object = Cast<LargePageMetadata>(page)->GetObject();
         bool success = new_to_old_page_visitor_.Visit(object, object->Size());
         USE(success);
         DCHECK(success);
       } else {
-        LiveObjectVisitor::VisitMarkedObjectsNoFail(PageMetadata::cast(page),
+        LiveObjectVisitor::VisitMarkedObjectsNoFail(Cast<PageMetadata>(page),
                                                     &new_to_old_page_visitor_);
       }
       new_to_old_page_visitor_.account_moved_bytes(page->live_bytes());
@@ -4291,7 +4291,7 @@ bool Evacuator::RawEvacuatePage(MutablePageMetadata* page) {
 #endif  // DEBUG
       Tagged<HeapObject> failed_object;
       if (LiveObjectVisitor::VisitMarkedObjects(
-              PageMetadata::cast(page), &old_space_visitor_, &failed_object)) {
+              Cast<PageMetadata>(page), &old_space_visitor_, &failed_object)) {
         page->ClearLiveness();
       } else {
         // Aborted compaction page. Actual processing happens on the main

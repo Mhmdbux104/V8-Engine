@@ -57,7 +57,7 @@ Tagged<AllocationMemento> PretenuringHandler::FindAllocationMemento(
   }
 
   MemoryChunk* object_chunk = MemoryChunk::FromAddress(object_address);
-  PageMetadata* object_page = PageMetadata::cast(object_chunk->Metadata());
+  PageMetadata* object_page = Cast<PageMetadata>(object_chunk->Metadata());
   // If the page is being swept, treat it as if the memento was already swept
   // and bail out.
   if (mode != FindMementoMode::kForGC && !object_page->SweepingDone())

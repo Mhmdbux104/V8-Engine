@@ -56,7 +56,7 @@ void MarkCompactCollector::RecordSlot(MemoryChunk* source_chunk,
   MemoryChunk* target_chunk = MemoryChunk::FromHeapObject(target);
   if (target_chunk->IsEvacuationCandidate()) {
     MutablePageMetadata* source_page =
-        MutablePageMetadata::cast(source_chunk->Metadata());
+        Cast<MutablePageMetadata>(source_chunk->Metadata());
     if (target_chunk->IsFlagSet(MemoryChunk::IS_EXECUTABLE)) {
       RememberedSet<OLD_TO_CODE>::Insert<AccessMode::ATOMIC>(
           source_page, source_chunk->Offset(slot.address()));

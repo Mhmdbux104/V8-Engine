@@ -6179,8 +6179,9 @@ TEST(YoungGenerationLargeObjectAllocationScavenge) {
   DirectHandle<FixedArray> array_small =
       isolate->factory()->NewFixedArray(200000);
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(*array_small);
-  CHECK_EQ(NEW_LO_SPACE,
-           MutablePageMetadata::cast(chunk->Metadata())->owner_identity());
+  CHECK_EQ(
+      NEW_LO_SPACE,
+      CheckedCast<MutablePageMetadata>(chunk->Metadata())->owner_identity());
   CHECK(chunk->IsFlagSet(MemoryChunk::LARGE_PAGE));
   CHECK(chunk->IsFlagSet(MemoryChunk::TO_PAGE));
 
@@ -6192,8 +6193,9 @@ TEST(YoungGenerationLargeObjectAllocationScavenge) {
   // After the first young generation GC array_small will be in the old
   // generation large object space.
   chunk = MemoryChunk::FromHeapObject(*array_small);
-  CHECK_EQ(LO_SPACE,
-           MutablePageMetadata::cast(chunk->Metadata())->owner_identity());
+  CHECK_EQ(
+      LO_SPACE,
+      CheckedCast<MutablePageMetadata>(chunk->Metadata())->owner_identity());
   CHECK(!chunk->InYoungGeneration());
 
   heap::InvokeMemoryReducingMajorGCs(heap);
@@ -6211,8 +6213,9 @@ TEST(YoungGenerationLargeObjectAllocationMarkCompact) {
   DirectHandle<FixedArray> array_small =
       isolate->factory()->NewFixedArray(200000);
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(*array_small);
-  CHECK_EQ(NEW_LO_SPACE,
-           MutablePageMetadata::cast(chunk->Metadata())->owner_identity());
+  CHECK_EQ(
+      NEW_LO_SPACE,
+      CheckedCast<MutablePageMetadata>(chunk->Metadata())->owner_identity());
   CHECK(chunk->IsFlagSet(MemoryChunk::LARGE_PAGE));
   CHECK(chunk->IsFlagSet(MemoryChunk::TO_PAGE));
 
@@ -6224,8 +6227,9 @@ TEST(YoungGenerationLargeObjectAllocationMarkCompact) {
   // After the first full GC array_small will be in the old generation
   // large object space.
   chunk = MemoryChunk::FromHeapObject(*array_small);
-  CHECK_EQ(LO_SPACE,
-           MutablePageMetadata::cast(chunk->Metadata())->owner_identity());
+  CHECK_EQ(
+      LO_SPACE,
+      CheckedCast<MutablePageMetadata>(chunk->Metadata())->owner_identity());
   CHECK(!chunk->InYoungGeneration());
 
   heap::InvokeMemoryReducingMajorGCs(heap);
@@ -6245,8 +6249,8 @@ TEST(YoungGenerationLargeObjectAllocationReleaseScavenger) {
       DirectHandle<FixedArray> array_small =
           isolate->factory()->NewFixedArray(20000);
       MemoryChunk* chunk = MemoryChunk::FromHeapObject(*array_small);
-      CHECK_EQ(NEW_LO_SPACE,
-               MutablePageMetadata::cast(chunk->Metadata())->owner_identity());
+      CHECK_EQ(NEW_LO_SPACE, CheckedCast<MutablePageMetadata>(chunk->Metadata())
+                                 ->owner_identity());
       CHECK(chunk->IsFlagSet(MemoryChunk::TO_PAGE));
     }
   }
@@ -6271,25 +6275,24 @@ TEST(UncommitUnusedLargeObjectMemory) {
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(*array);
   CHECK_IMPLIES(
       !v8_flags.enable_third_party_heap,
-      MutablePageMetadata::cast(chunk->Metadata())->owner_identity() ==
+      CheckedCast<MutablePageMetadata>(chunk->Metadata())->owner_identity() ==
           LO_SPACE);
 
   intptr_t size_before = array->Size();
   size_t committed_memory_before =
-      MutablePageMetadata::cast(chunk->Metadata())->CommittedPhysicalMemory();
+      CheckedCast<MutablePageMetadata>(chunk->Metadata())
+          ->CommittedPhysicalMemory();
 
   array->RightTrim(isolate, 1);
   CHECK(array->Size() < size_before);
 
   heap::InvokeMajorGC(heap);
-  CHECK(
-      MutablePageMetadata::cast(chunk->Metadata())->CommittedPhysicalMemory() <
-      committed_memory_before);
+  CHECK(CheckedCast<MutablePageMetadata>(chunk->Metadata())
+            ->CommittedPhysicalMemory() < committed_memory_before);
   size_t shrinked_size = RoundUp(
       (array->address() - chunk->address()) + array->Size(), CommitPageSize());
-  CHECK_EQ(
-      shrinked_size,
-      MutablePageMetadata::cast(chunk->Metadata())->CommittedPhysicalMemory());
+  CHECK_EQ(shrinked_size, CheckedCast<MutablePageMetadata>(chunk->Metadata())
+                              ->CommittedPhysicalMemory());
 }
 
 template <RememberedSetType direction>

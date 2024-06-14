@@ -5,7 +5,9 @@
 #ifndef V8_HEAP_LARGE_PAGE_METADATA_H_
 #define V8_HEAP_LARGE_PAGE_METADATA_H_
 
+#include "src/heap/memory-chunk-metadata.h"
 #include "src/heap/mutable-page-metadata.h"
+#include "src/utils/casting.h"
 
 namespace v8 {
 namespace internal {
@@ -16,15 +18,6 @@ class LargePageMetadata : public MutablePageMetadata {
   // to old remembered set. Note that this limit is higher than what assembler
   // already imposes on x64 and ia32 architectures.
   static constexpr int kMaxCodePageSize = 512 * MB;
-
-  static LargePageMetadata* cast(MutablePageMetadata* metadata) {
-    DCHECK_IMPLIES(metadata, metadata->Chunk()->IsLargePage());
-    return static_cast<LargePageMetadata*>(metadata);
-  }
-
-  static LargePageMetadata* cast(MemoryChunkMetadata* metadata) {
-    return cast(MutablePageMetadata::cast(metadata));
-  }
 
   V8_INLINE static LargePageMetadata* FromHeapObject(Tagged<HeapObject> o);
 
@@ -39,7 +32,7 @@ class LargePageMetadata : public MutablePageMetadata {
   }
 
   LargePageMetadata* next_page() {
-    return LargePageMetadata::cast(list_node_.next());
+    return Cast<LargePageMetadata>(list_node_.next());
   }
   const LargePageMetadata* next_page() const {
     return static_cast<const LargePageMetadata*>(list_node_.next());
@@ -49,6 +42,16 @@ class LargePageMetadata : public MutablePageMetadata {
 
  private:
   friend class MemoryAllocator;
+};
+
+template <>
+struct CastTraits<LargePageMetadata> {
+  static inline bool AllowFrom(const MutablePageMetadata& meta) {
+    return meta.Chunk()->IsLargePage();
+  }
+  static inline bool AllowFrom(const MemoryChunkMetadata& meta) {
+    return Is<MutablePageMetadata>(meta) && meta.Chunk()->IsLargePage();
+  }
 };
 
 }  // namespace internal

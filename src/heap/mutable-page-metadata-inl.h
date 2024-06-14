@@ -14,12 +14,12 @@ namespace internal {
 
 // static
 MutablePageMetadata* MutablePageMetadata::FromAddress(Address a) {
-  return cast(MemoryChunkMetadata::FromAddress(a));
+  return Cast<MutablePageMetadata>(MemoryChunkMetadata::FromAddress(a));
 }
 
 // static
 MutablePageMetadata* MutablePageMetadata::FromHeapObject(Tagged<HeapObject> o) {
-  return cast(MemoryChunkMetadata::FromHeapObject(o));
+  return Cast<MutablePageMetadata>(MemoryChunkMetadata::FromHeapObject(o));
 }
 
 void MutablePageMetadata::IncrementExternalBackingStoreBytes(

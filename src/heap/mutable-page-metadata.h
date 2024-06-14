@@ -62,16 +62,6 @@ class MutablePageMetadata : public MemoryChunkMetadata {
   // Only works if the object is in the first kPageSize of the MemoryChunk.
   V8_INLINE static MutablePageMetadata* FromHeapObject(Tagged<HeapObject> o);
 
-  static MutablePageMetadata* cast(MemoryChunkMetadata* metadata) {
-    SLOW_DCHECK(!metadata || !metadata->Chunk()->InReadOnlySpace());
-    return static_cast<MutablePageMetadata*>(metadata);
-  }
-
-  static const MutablePageMetadata* cast(const MemoryChunkMetadata* metadata) {
-    SLOW_DCHECK(!metadata->Chunk()->InReadOnlySpace());
-    return static_cast<const MutablePageMetadata*>(metadata);
-  }
-
   size_t buckets() const { return SlotSet::BucketsForSize(size()); }
 
   V8_INLINE void SetOldGenerationPageFlags(MarkingMode marking_mode);
@@ -344,6 +334,13 @@ class MutablePageMetadata : public MemoryChunkMetadata {
   template <RememberedSetType>
   friend class RememberedSet;
   friend class YoungGenerationMarkingState;
+};
+
+template <>
+struct CastTraits<MutablePageMetadata> {
+  static inline bool AllowFrom(const MemoryChunkMetadata& meta) {
+    return !meta.Chunk()->InReadOnlySpace();
+  }
 };
 
 }  // namespace internal

@@ -35,7 +35,7 @@ PageMetadata* SemiSpace::InitializePage(MutablePageMetadata* mutable_page) {
   MemoryChunk* chunk = mutable_page->Chunk();
   chunk->SetFlagNonExecutable(in_to_space ? MemoryChunk::TO_PAGE
                                           : MemoryChunk::FROM_PAGE);
-  PageMetadata* page = PageMetadata::cast(mutable_page);
+  PageMetadata* page = Cast<PageMetadata>(mutable_page);
   page->list_node().Initialize();
   if (v8_flags.minor_ms) {
     page->ClearLiveness();
@@ -879,7 +879,7 @@ PageMetadata* PagedSpaceForNewSpace::InitializePage(
     MutablePageMetadata* mutable_page_metadata) {
   DCHECK_EQ(identity(), NEW_SPACE);
   MemoryChunk* chunk = mutable_page_metadata->Chunk();
-  PageMetadata* page = PageMetadata::cast(mutable_page_metadata);
+  PageMetadata* page = Cast<PageMetadata>(mutable_page_metadata);
   DCHECK_EQ(
       MemoryChunkLayout::AllocatableMemoryInMemoryChunk(page->owner_identity()),
       page->area_size());

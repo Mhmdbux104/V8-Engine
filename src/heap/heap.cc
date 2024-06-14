@@ -944,7 +944,7 @@ class Heap::AllocationTrackerForDebugging final
     Address object_address = object.address();
     MemoryChunk* memory_chunk = MemoryChunk::FromAddress(object_address);
     AllocationSpace allocation_space =
-        MutablePageMetadata::cast(memory_chunk->Metadata())->owner_identity();
+        Cast<MutablePageMetadata>(memory_chunk->Metadata())->owner_identity();
 
     static_assert(kSpaceTagSize + kPageSizeBits <= 32);
     uint32_t value =
@@ -2541,13 +2541,13 @@ void Heap::EnsureSweepingCompletedForObject(Tagged<HeapObject> object) {
   if (chunk->InReadOnlySpace()) return;
 
   MutablePageMetadata* mutable_page =
-      MutablePageMetadata::cast(chunk->Metadata());
+      Cast<MutablePageMetadata>(chunk->Metadata());
   if (mutable_page->SweepingDone()) return;
 
   // SweepingDone() is always true for large pages.
   DCHECK(!chunk->IsLargePage());
 
-  PageMetadata* page = PageMetadata::cast(mutable_page);
+  PageMetadata* page = Cast<PageMetadata>(mutable_page);
   sweeper()->EnsurePageIsSwept(page);
 }
 
@@ -3307,7 +3307,7 @@ void VerifyNoNeedToClearSlots(Address start, Address end) {
   if (chunk->InReadOnlySpace()) return;
   if (!v8_flags.sticky_mark_bits && chunk->InYoungGeneration()) return;
   MutablePageMetadata* mutable_page =
-      MutablePageMetadata::cast(chunk->Metadata());
+      Cast<MutablePageMetadata>(chunk->Metadata());
   BaseSpace* space = mutable_page->owner();
   space->heap()->VerifySlotRangeHasNoRecordedSlots(start, end);
 }
@@ -6466,7 +6466,7 @@ void Heap::ClearRecordedSlot(Tagged<HeapObject> object, ObjectSlot slot) {
   DCHECK(!IsLargeObject(object));
   MemoryChunk* chunk = MemoryChunk::FromAddress(slot.address());
   if (!chunk->InYoungGeneration()) {
-    PageMetadata* page = PageMetadata::cast(chunk->Metadata());
+    PageMetadata* page = Cast<PageMetadata>(chunk->Metadata());
     DCHECK_EQ(page->owner_identity(), OLD_SPACE);
 
     // We only need to remove that slot when sweeping is still in progress.
@@ -6515,7 +6515,7 @@ void Heap::ClearRecordedSlotRange(Address start, Address end) {
 #else
   if (true) {
 #endif
-    PageMetadata* page = PageMetadata::cast(chunk->Metadata());
+    PageMetadata* page = Cast<PageMetadata>(chunk->Metadata());
     // This method will be invoked on objects in shared space for
     // internalization and string forwarding during GC.
     DCHECK(page->owner_identity() == OLD_SPACE ||
@@ -7250,7 +7250,7 @@ void Heap::CombinedGenerationalAndSharedEphemeronBarrierSlow(
 void Heap::GenerationalBarrierSlow(Tagged<HeapObject> object, Address slot,
                                    Tagged<HeapObject> value) {
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
-  MutablePageMetadata* metadata = MutablePageMetadata::cast(chunk->Metadata());
+  MutablePageMetadata* metadata = Cast<MutablePageMetadata>(chunk->Metadata());
   if (LocalHeap::Current() == nullptr) {
     RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(
         metadata, chunk->Offset(slot));
@@ -7264,7 +7264,7 @@ void Heap::SharedHeapBarrierSlow(Tagged<HeapObject> object, Address slot) {
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
   DCHECK(!chunk->InWritableSharedSpace());
   RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
-      MutablePageMetadata::cast(chunk->Metadata()), chunk->Offset(slot));
+      Cast<MutablePageMetadata>(chunk->Metadata()), chunk->Offset(slot));
 }
 
 void Heap::RecordEphemeronKeyWrite(Tagged<EphemeronHashTable> table,
@@ -7310,7 +7310,7 @@ void Heap::WriteBarrierForRangeImpl(MemoryChunk* source_chunk,
 
   MarkCompactCollector* collector = this->mark_compact_collector();
   MutablePageMetadata* source_page_metadata =
-      MutablePageMetadata::cast(source_chunk->Metadata());
+      Cast<MutablePageMetadata>(source_chunk->Metadata());
 
   for (TSlot slot = start_slot; slot < end_slot; ++slot) {
     // If we *only* need the generational or shared WB, we can skip objects

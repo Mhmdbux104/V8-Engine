@@ -933,8 +933,7 @@ UNINITIALIZED_TEST(PromotionScavengeOldToShared) {
     old_object->set(0, *one_byte_seq);
     ObjectSlot slot = old_object->RawFieldOfFirstElement();
     CHECK(RememberedSet<OLD_TO_NEW>::Contains(
-        MutablePageMetadata::cast(
-            MutablePageMetadata::cast(old_object_chunk->Metadata())),
+        CheckedCast<MutablePageMetadata>(old_object_chunk->Metadata()),
         slot.address()));
 
     for (int i = 0; i < 2; i++) {
@@ -948,7 +947,7 @@ UNINITIALIZED_TEST(PromotionScavengeOldToShared) {
     // Since the GC promoted that string into shared heap, it also needs to
     // create an OLD_TO_SHARED slot.
     CHECK(RememberedSet<OLD_TO_SHARED>::Contains(
-        MutablePageMetadata::cast(old_object_chunk->Metadata()),
+        CheckedCast<MutablePageMetadata>(old_object_chunk->Metadata()),
         slot.address()));
   }
 }
@@ -987,7 +986,7 @@ UNINITIALIZED_TEST(PromotionMarkCompactNewToShared) {
     old_object->set(0, *one_byte_seq);
     ObjectSlot slot = old_object->RawFieldOfFirstElement();
     CHECK(RememberedSet<OLD_TO_NEW>::Contains(
-        MutablePageMetadata::cast(old_object_chunk->Metadata()),
+        CheckedCast<MutablePageMetadata>(old_object_chunk->Metadata()),
         slot.address()));
 
     {
@@ -1004,7 +1003,7 @@ UNINITIALIZED_TEST(PromotionMarkCompactNewToShared) {
     // Since the GC promoted that string into shared heap, it also needs to
     // create an OLD_TO_SHARED slot.
     CHECK(RememberedSet<OLD_TO_SHARED>::Contains(
-        MutablePageMetadata::cast(old_object_chunk->Metadata()),
+        CheckedCast<MutablePageMetadata>(old_object_chunk->Metadata()),
         slot.address()));
   }
 }
@@ -1055,7 +1054,7 @@ UNINITIALIZED_TEST(PromotionMarkCompactOldToShared) {
     old_object->set(0, *one_byte_seq);
     ObjectSlot slot = old_object->RawFieldOfFirstElement();
     CHECK(!RememberedSet<OLD_TO_NEW>::Contains(
-        MutablePageMetadata::cast(old_object_chunk->Metadata()),
+        CheckedCast<MutablePageMetadata>(old_object_chunk->Metadata()),
         slot.address()));
 
     heap::ForceEvacuationCandidate(PageMetadata::FromHeapObject(*one_byte_seq));
@@ -1073,7 +1072,7 @@ UNINITIALIZED_TEST(PromotionMarkCompactOldToShared) {
     // Since the GC promoted that string into shared heap, it also needs to
     // create an OLD_TO_SHARED slot.
     CHECK(RememberedSet<OLD_TO_SHARED>::Contains(
-        MutablePageMetadata::cast(old_object_chunk->Metadata()),
+        CheckedCast<MutablePageMetadata>(old_object_chunk->Metadata()),
         slot.address()));
   }
 }

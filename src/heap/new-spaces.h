@@ -137,10 +137,10 @@ class SemiSpace final : public Space {
   size_t Available() const final { UNREACHABLE(); }
 
   PageMetadata* first_page() final {
-    return PageMetadata::cast(memory_chunk_list_.front());
+    return Cast<PageMetadata>(memory_chunk_list_.front());
   }
   PageMetadata* last_page() final {
-    return PageMetadata::cast(memory_chunk_list_.back());
+    return Cast<PageMetadata>(memory_chunk_list_.back());
   }
 
   const PageMetadata* first_page() const final {

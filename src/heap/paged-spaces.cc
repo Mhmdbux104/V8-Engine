@@ -77,7 +77,7 @@ PagedSpaceBase::PagedSpaceBase(Heap* heap, AllocationSpace space,
 PageMetadata* PagedSpaceBase::InitializePage(
     MutablePageMetadata* mutable_page_metadata) {
   MemoryChunk* chunk = mutable_page_metadata->Chunk();
-  PageMetadata* page = PageMetadata::cast(mutable_page_metadata);
+  PageMetadata* page = Cast<PageMetadata>(mutable_page_metadata);
   DCHECK_EQ(
       MemoryChunkLayout::AllocatableMemoryInMemoryChunk(page->owner_identity()),
       page->area_size());

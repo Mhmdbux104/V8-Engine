@@ -9,6 +9,7 @@
 #include "src/heap/free-list.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/spaces.h"
+#include "src/utils/casting.h"
 
 namespace v8 {
 namespace internal {
@@ -31,15 +32,6 @@ class PageMetadata : public MutablePageMetadata {
   // in fact in a page.
   V8_INLINE static PageMetadata* FromAddress(Address addr);
   V8_INLINE static PageMetadata* FromHeapObject(Tagged<HeapObject> o);
-
-  static PageMetadata* cast(MemoryChunkMetadata* metadata) {
-    return cast(MutablePageMetadata::cast(metadata));
-  }
-
-  static PageMetadata* cast(MutablePageMetadata* metadata) {
-    DCHECK_IMPLIES(metadata, !metadata->Chunk()->IsLargePage());
-    return static_cast<PageMetadata*>(metadata);
-  }
 
   // Returns the page containing the address provided. The address can
   // potentially point righter after the page. To be also safe for tagged values
@@ -133,6 +125,16 @@ static_assert(sizeof(MutablePageMetadata) <=
               MemoryChunkLayout::kMutablePageMetadataSize);
 static_assert(sizeof(PageMetadata) <=
               MemoryChunkLayout::kMutablePageMetadataSize);
+
+template <>
+struct CastTraits<PageMetadata> {
+  static inline bool AllowFrom(const MutablePageMetadata& meta) {
+    return !meta.Chunk()->IsLargePage();
+  }
+  static inline bool AllowFrom(const MemoryChunkMetadata& meta) {
+    return Is<MutablePageMetadata>(meta) && !meta.Chunk()->IsLargePage();
+  }
+};
 
 }  // namespace internal
 
