@@ -1890,7 +1890,7 @@ void WasmEngine::PotentiallyFinishCurrentGC() {
 }
 
 size_t WasmEngine::EstimateCurrentMemoryConsumption() const {
-  UPDATE_WHEN_CLASS_CHANGES(WasmEngine, 720);
+  UPDATE_WHEN_CLASS_CHANGES(WasmEngine, 752);
   UPDATE_WHEN_CLASS_CHANGES(IsolateInfo, 192);
   UPDATE_WHEN_CLASS_CHANGES(NativeModuleInfo, 144);
   UPDATE_WHEN_CLASS_CHANGES(CurrentGCInfo, 96);
@@ -1926,6 +1926,7 @@ size_t WasmEngine::EstimateCurrentMemoryConsumption() const {
       result += ContentSize(current_gc_info_->outstanding_isolates);
       result += ContentSize(current_gc_info_->dead_code);
     }
+    result += sizeof(stack_pool_) + stack_pool_.Size();
   }
   if (v8_flags.trace_wasm_offheap_memory) {
     PrintF("WasmEngine: %zu\n", result);
