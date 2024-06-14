@@ -4468,25 +4468,47 @@ void VisitCompareZero(InstructionSelectorT<TurbofanAdapter>* selector,
                       Node* user, Node* node, InstructionCode opcode,
                       FlagsContinuationT<TurbofanAdapter>* cont) {
   X64OperandGeneratorT<TurbofanAdapter> g(selector);
-  if (cont->IsBranch() &&
-      (cont->condition() == kNotEqual || cont->condition() == kEqual)) {
-    switch (node->opcode()) {
+  if (cont->IsBranch()) {
+    if (cont->condition() == kSignedLessThanOrEqual ||
+        cont->condition() == kSignedLessThan ||
+        cont->condition() == kSignedGreaterThan ||
+        cont->condition() == kSignedGreaterThanOrEqual) {
+      switch (node->opcode()) {
+#define MAYBE_NO_OVERFLOW_FLAGS_SET_BINOP_LIST(V) \
+  V(kInt32Add, VisitBinop, kX64Add32)             \
+  V(kInt32Sub, VisitBinop, kX64Sub32)
+
+#define VISIT_NO_OVERFLOW_FLAGS_SET_BINOP(opcode, Visit, archOpcode)          \
+  case IrOpcode::opcode:                                                      \
+    if (selector->IsOnlyUserOfNodeInSameBlock(user, node) &&                  \
+        OpParameter<OverflowKind>(node->op()) == OverflowKind::kNoOverflow) { \
+      return Visit(selector, node, archOpcode, cont);                         \
+    }                                                                         \
+    break;
+        MAYBE_NO_OVERFLOW_FLAGS_SET_BINOP_LIST(
+            VISIT_NO_OVERFLOW_FLAGS_SET_BINOP)
+        default:
+          break;
+#undef VISIT_NO_OVERFLOW_FLAGS_SET_BINOP
+      }
+    }
+    if ((cont->condition() == kNotEqual || cont->condition() == kEqual)) {
+      switch (node->opcode()) {
 #define FLAGS_SET_BINOP_LIST(V)        \
-  V(kInt32Add, VisitBinop, kX64Add32)  \
-  V(kInt32Sub, VisitBinop, kX64Sub32)  \
   V(kWord32And, VisitBinop, kX64And32) \
   V(kWord32Or, VisitBinop, kX64Or32)   \
   V(kInt64Add, VisitBinop, kX64Add)    \
   V(kInt64Sub, VisitBinop, kX64Sub)    \
   V(kWord64And, VisitBinop, kX64And)   \
-  V(kWord64Or, VisitBinop, kX64Or)
+  V(kWord64Or, VisitBinop, kX64Or)     \
+  MAYBE_NO_OVERFLOW_FLAGS_SET_BINOP_LIST(V)
 #define FLAGS_SET_BINOP(opcode, Visit, archOpcode)           \
   case IrOpcode::opcode:                                     \
     if (selector->IsOnlyUserOfNodeInSameBlock(user, node)) { \
       return Visit(selector, node, archOpcode, cont);        \
     }                                                        \
     break;
-      FLAGS_SET_BINOP_LIST(FLAGS_SET_BINOP)
+        FLAGS_SET_BINOP_LIST(FLAGS_SET_BINOP)
 #undef FLAGS_SET_BINOP_LIST
 #undef FLAGS_SET_BINOP
 
@@ -4502,13 +4524,15 @@ void VisitCompareZero(InstructionSelectorT<TurbofanAdapter>* selector,
       if (TryVisitWordShift(selector, node, bits, archOpcode, cont)) return; \
     }                                                                        \
     break;
-      FLAGS_SET_SHIFT_LIST(FLAGS_SET_SHIFT)
+        FLAGS_SET_SHIFT_LIST(FLAGS_SET_SHIFT)
+#undef MAYBE_NO_OVERFLOW_FLAGS_SET_BINOP_LIST
 #undef TRY_VISIT_WORD32_SHIFT
 #undef TRY_VISIT_WORD64_SHIFT
 #undef FLAGS_SET_SHIFT_LIST
 #undef FLAGS_SET_SHIFT
-      default:
-        break;
+        default:
+          break;
+      }
     }
   }
   int effect_level = selector->GetEffectLevel(node, cont);
@@ -4781,9 +4805,22 @@ void InstructionSelectorT<TurbofanAdapter>::VisitWordCompareZero(
       case IrOpcode::kInt32LessThan:
         cont->OverwriteAndNegateIfEqual(kSignedLessThan);
         return VisitWordCompare(this, value, kX64Cmp32, cont);
-      case IrOpcode::kInt32LessThanOrEqual:
+      case IrOpcode::kInt32LessThanOrEqual: {
+        X64OperandGeneratorT<TurbofanAdapter> g(this);
+        auto left = value->InputAt(0);
+        auto right = value->InputAt(1);
+
         cont->OverwriteAndNegateIfEqual(kSignedLessThanOrEqual);
+        if (!g.CanBeImmediate(right) && g.CanBeImmediate(left)) {
+          if (!this->IsCommutative(value)) cont->Commute();
+          std::swap(left, right);
+        }
+        if (g.CanBeImmediate(right) && g.GetImmediateIntegerValue(right) == 0 &&
+            cont->IsBranch()) {
+          return VisitCompareZero(this, value, left, kX64Cmp32, cont);
+        }
         return VisitWordCompare(this, value, kX64Cmp32, cont);
+      }
       case IrOpcode::kUint32LessThan:
         cont->OverwriteAndNegateIfEqual(kUnsignedLessThan);
         return VisitWordCompare(this, value, kX64Cmp32, cont);
