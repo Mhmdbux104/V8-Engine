@@ -16,6 +16,23 @@
       "message": "Hi Jakob, please take a look at this. Thanks!",
       "revId": "627e609c77ad83602c342b729feea16ba93444b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d56c743_8320dbac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-14T13:33:49Z",
+      "side": 1,
+      "message": "Hi Yang, nice to hear from you! LGTM.\n\n(The test could do with 80-col formatting and 2024 as the copyright year, but I won\u0027t make you upload a new patch set for that.)",
+      "revId": "627e609c77ad83602c342b729feea16ba93444b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
