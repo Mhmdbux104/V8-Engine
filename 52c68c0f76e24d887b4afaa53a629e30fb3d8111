@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31bb1da8_463b6217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-06-14T19:29:10Z",
+      "side": 1,
+      "message": "revert is in https://chromium-review.googlesource.com/c/v8/v8/+/5630182 -- I guess I can submit this myself? not sure :(",
+      "revId": "52c68c0f76e24d887b4afaa53a629e30fb3d8111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
