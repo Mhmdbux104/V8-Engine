@@ -33,6 +33,24 @@
       "message": "Clearly the bots don\u0027t like this approach.\n\nThe original bug that the first patch addressed only said that `--prof` isn\u0027t working for this test. Maybe it\u0027s okay to just live with that? I\u0027m not aware of this test having failed on the waterfall before.",
       "revId": "be1314cef7f989d3da34b7fc7be29114256870f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be279f3b_35330d90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-06-14T16:44:01Z",
+      "side": 1,
+      "message": "I mean, the test is a race, so it\u0027s probably going to flake at some point right? But yeah, maybe reverting the test fix is better",
+      "parentUuid": "3d3af120_efe4c8b1",
+      "revId": "be1314cef7f989d3da34b7fc7be29114256870f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
