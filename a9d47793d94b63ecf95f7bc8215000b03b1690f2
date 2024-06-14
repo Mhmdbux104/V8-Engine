@@ -88,6 +88,24 @@
       "parentUuid": "67da8f72_cdddbf9e",
       "revId": "a9d47793d94b63ecf95f7bc8215000b03b1690f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11814527_019f8419",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4125,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-14T10:15:38Z",
+      "side": 1,
+      "message": "Yes, thanks, I think that\u0027s good enough for now. We should still keep in mind that we should eventually revisit this whole design, but that can wait.",
+      "parentUuid": "4f2ed82c_6b22f573",
+      "revId": "a9d47793d94b63ecf95f7bc8215000b03b1690f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
