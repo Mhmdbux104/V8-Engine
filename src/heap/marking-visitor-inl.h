@@ -277,18 +277,9 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitTrustedPointerTableEntry(
 // ===========================================================================
 
 template <typename ConcreteVisitor>
-int MarkingVisitorBase<ConcreteVisitor>::VisitBytecodeArray(
-    Tagged<Map> map, Tagged<BytecodeArray> object) {
-  int size = BytecodeArray::BodyDescriptor::SizeOf(map, object);
-  this->VisitMapPointer(object);
-  BytecodeArray::BodyDescriptor::IterateBody(map, object, size, this);
-  return size;
-}
-
-template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitJSFunction(
     Tagged<Map> map, Tagged<JSFunction> js_function) {
-  int size = concrete_visitor()->VisitJSObjectSubclass(map, js_function);
+  const int size = Base::VisitJSFunction(map, js_function);
   if (ShouldFlushBaselineCode(js_function)) {
     DCHECK(IsBaselineCodeFlushingEnabled(code_flush_mode_));
     local_weak_objects_->baseline_flushing_candidates_local.Push(js_function);
@@ -527,43 +518,14 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitFixedArray(
 }
 
 // ===========================================================================
-// Objects participating in embedder tracing =================================
+// Custom visitation =========================================================
 // ===========================================================================
-
-template <typename ConcreteVisitor>
-int MarkingVisitorBase<ConcreteVisitor>::VisitJSApiObject(
-    Tagged<Map> map, Tagged<JSObject> object) {
-  return concrete_visitor()
-      ->template VisitJSObjectSubclass<
-          JSObject, JSAPIObjectWithEmbedderSlots::BodyDescriptor>(map, object);
-}
 
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitJSArrayBuffer(
     Tagged<Map> map, Tagged<JSArrayBuffer> object) {
   object->MarkExtension();
-  return concrete_visitor()
-      ->template VisitJSObjectSubclass<JSArrayBuffer,
-                                       JSArrayBuffer::BodyDescriptor>(map,
-                                                                      object);
-}
-
-template <typename ConcreteVisitor>
-int MarkingVisitorBase<ConcreteVisitor>::VisitJSDataViewOrRabGsabDataView(
-    Tagged<Map> map, Tagged<JSDataViewOrRabGsabDataView> object) {
-  return concrete_visitor()
-      ->template VisitJSObjectSubclass<
-          JSDataViewOrRabGsabDataView,
-          JSDataViewOrRabGsabDataView::BodyDescriptor>(map, object);
-}
-
-template <typename ConcreteVisitor>
-int MarkingVisitorBase<ConcreteVisitor>::VisitJSTypedArray(
-    Tagged<Map> map, Tagged<JSTypedArray> object) {
-  return concrete_visitor()
-      ->template VisitJSObjectSubclass<JSTypedArray,
-                                       JSTypedArray::BodyDescriptor>(map,
-                                                                     object);
+  return Base::VisitJSArrayBuffer(map, object);
 }
 
 // ===========================================================================
@@ -625,8 +587,10 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitJSWeakRef(
     Tagged<Map> map, Tagged<JSWeakRef> weak_ref) {
-  int size = concrete_visitor()->VisitJSObjectSubclass(map, weak_ref);
-  if (size == 0) return 0;
+  const int size = Base::VisitJSWeakRef(map, weak_ref);
+  if (size == 0) {
+    return 0;
+  }
   if (IsHeapObject(weak_ref->target())) {
     Tagged<HeapObject> target = Cast<HeapObject>(weak_ref->target());
     SynchronizePageAccess(target);
@@ -634,13 +598,13 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitJSWeakRef(
                                                                target);
     if (InReadOnlySpace(target) ||
         concrete_visitor()->marking_state()->IsMarked(target)) {
-      // Record the slot inside the JSWeakRef, since the
-      // VisitJSObjectSubclass above didn't visit it.
+      // Record the slot inside the JSWeakRef, since the VisitJSWeakRef above
+      // didn't visit it.
       ObjectSlot slot = weak_ref->RawField(JSWeakRef::kTargetOffset);
       concrete_visitor()->RecordSlot(weak_ref, slot, target);
     } else {
-      // JSWeakRef points to a potentially dead object. We have to process
-      // them when we know the liveness of the whole transitive closure.
+      // JSWeakRef points to a potentially dead object. We have to process them
+      // when we know the liveness of the whole transitive closure.
       local_weak_objects_->js_weak_refs_local.Push(weak_ref);
     }
   }
@@ -796,25 +760,18 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorsForMap(
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitMap(Tagged<Map> meta_map,
                                                   Tagged<Map> map) {
-  this->VisitMapPointer(map);
-  int size = Map::BodyDescriptor::SizeOf(meta_map, map);
   VisitDescriptorsForMap(map);
-
   // Mark the pointer fields of the Map. If there is a transitions array, it has
   // been marked already, so it is fine that one of these fields contains a
   // pointer to it.
-  Map::BodyDescriptor::IterateBody(meta_map, map, size, this);
-  return size;
+  return Base::VisitMap(meta_map, map);
 }
 
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitTransitionArray(
     Tagged<Map> map, Tagged<TransitionArray> array) {
-  this->VisitMapPointer(array);
-  int size = TransitionArray::BodyDescriptor::SizeOf(map, array);
-  TransitionArray::BodyDescriptor::IterateBody(map, array, size, this);
   local_weak_objects_->transition_arrays_local.Push(array);
-  return size;
+  return Base::VisitTransitionArray(map, array);
 }
 
 template <typename ConcreteVisitor>
