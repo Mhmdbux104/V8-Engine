@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8473aa_65b96fc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-06-14T05:55:44Z",
+      "side": 1,
+      "message": "I\u0027m fine with landing the tests upfront.\n\nIs the catch prediction the only thing thats not 100% correct yet or is there also something missing from the async stack traces?",
+      "revId": "9d36185735bb38a81c0a0f7696b413b4b1291019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "593b6158_f1246197",
+        "filename": "test/inspector/debugger/wasm-jspi-async-stack.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-06-14T05:55:44Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "9d36185735bb38a81c0a0f7696b413b4b1291019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15662873_b4846502",
+        "filename": "test/inspector/debugger/wasm-jspi-async-stack.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-06-14T05:55:44Z",
+      "side": 1,
+      "message": "nit: `const`/`let` in new code here the other occurrences.",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 5
+      },
+      "revId": "9d36185735bb38a81c0a0f7696b413b4b1291019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
