@@ -2140,15 +2140,12 @@ TEST(CheckIntlSegmentIteratorTerminateExecutionInterrupt) {
   class WorkerThread : public v8::base::Thread {
    public:
     WorkerThread(v8::base::Mutex& m, v8::base::ConditionVariable& cv)
-        : Thread(v8::base::Thread::Options("WorkerThread")), m_(m), cv_(cv) {}
+        : Thread(v8::base::Thread::Options("WorkerThread")), m_(m), cv_(cv) {
+      v8::Isolate::CreateParams create_params;
+      create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+      isolate = v8::Isolate::New(create_params);
+    }
     void Run() override {
-      {
-        v8::base::MutexGuard guard(&m_);
-        v8::Isolate::CreateParams create_params;
-        create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
-        isolate = v8::Isolate::New(create_params);
-        cv_.NotifyOne();
-      }
       {
         v8::Isolate::Scope isolate_scope(isolate);
         v8::HandleScope handle_scope(isolate);
@@ -2163,7 +2160,7 @@ TEST(CheckIntlSegmentIteratorTerminateExecutionInterrupt) {
         v8::TryCatch try_catch(isolate);
         auto result = CompileRun(
             context.local(),
-            "const kSize = 4 * 1024 * 1024;\n"
+            "const kSize = 8 * 1024 * 1024;\n"
             "const baseText = 'Super big, super bad, itty bitty teeny weeny "
             "mellow yellow stringy wingy. ';\n"
             "let text = baseText.repeat(((kSize / baseText.length) + 1) | 0);\n"
@@ -2181,8 +2178,6 @@ TEST(CheckIntlSegmentIteratorTerminateExecutionInterrupt) {
       v8::base::MutexGuard guard(&m_);
       cv_.NotifyOne();
     }
-
-    bool IsInitialized() const { return isolate != nullptr; }
 
    private:
     static WorkerThread* Unwrap(Local<Value> value) {
@@ -2202,11 +2197,6 @@ TEST(CheckIntlSegmentIteratorTerminateExecutionInterrupt) {
   v8::base::ConditionVariable cv;
   WorkerThread worker_thread(m, cv);
   CHECK(worker_thread.Start());
-  {
-    v8::base::MutexGuard guard(&m);
-    cv.Wait(&m);
-    DCHECK(worker_thread.IsInitialized());
-  }
   {
     v8::base::MutexGuard guard(&m);
     cv.Wait(&m);
