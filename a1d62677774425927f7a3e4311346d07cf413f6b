@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7cd2c3_fb820fdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2024-06-14T13:40:30Z",
+      "side": 1,
+      "message": "You are right of course 😊\nLuckily I can edit right in Gerrit.\nThanks for the review!",
+      "revId": "a1d62677774425927f7a3e4311346d07cf413f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
