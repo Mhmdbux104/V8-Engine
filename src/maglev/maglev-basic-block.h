@@ -198,6 +198,9 @@ class BasicBlock {
     return current;
   }
 
+  bool is_deferred() const { return deferred_; }
+  void set_deferred(bool deferred) { deferred_ = deferred; }
+
  private:
   bool HasPhisOrRegisterMerges() const {
     if (!has_state()) {
@@ -255,6 +258,7 @@ class BasicBlock {
   // phi tagging nodes that come out of this basic block.
   MaybeSnapshot snapshot_;
   BasicBlock* real_jump_target_cache_ = nullptr;
+  bool deferred_ = false;
 };
 
 inline base::SmallVector<BasicBlock*, 2> BasicBlock::successors() const {
