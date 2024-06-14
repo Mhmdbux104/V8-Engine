@@ -16,6 +16,23 @@
       "message": "Another try with this Might be good to revert the older one first. worst case maybe we just get rid of the test, I don\u0027t think there\u0027s a non-racey way to do this",
       "revId": "be1314cef7f989d3da34b7fc7be29114256870f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3af120_efe4c8b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-14T16:38:18Z",
+      "side": 1,
+      "message": "Clearly the bots don\u0027t like this approach.\n\nThe original bug that the first patch addressed only said that `--prof` isn\u0027t working for this test. Maybe it\u0027s okay to just live with that? I\u0027m not aware of this test having failed on the waterfall before.",
+      "revId": "be1314cef7f989d3da34b7fc7be29114256870f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
