@@ -9,6 +9,7 @@
 #include "src/common/ptr-compr-inl.h"
 #include "src/execution/isolate.h"
 #include "src/heap/code-range.h"
+#include "src/heap/read-only-heap.h"
 #include "src/heap/trusted-range.h"
 #include "src/sandbox/sandbox.h"
 #include "src/utils/memcopy.h"
@@ -102,6 +103,10 @@ void IsolateGroup::InitializeOncePerProcess() {
 #endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
 }
 
+Address IsolateGroup::read_only_heap_addr() {
+  return reinterpret_cast<Address>(&shared_ro_heap_);
+}
+
 // static
 IsolateGroup* IsolateGroup::New() {
   IsolateGroup* group = new IsolateGroup;
@@ -144,8 +149,9 @@ void IsolateGroup::ReleaseGlobal() {
     code_range->Free();
   }
 
-  IsolateGroup *group = GetProcessWideIsolateGroup();
+  IsolateGroup* group = GetProcessWideIsolateGroup();
   CHECK_EQ(group->reference_count_.load(), 1);
+  CHECK(!group->has_shared_space_isolate());
   group->page_allocator_ = nullptr;
   group->trusted_pointer_compression_cage_ = nullptr;
   group->pointer_compression_cage_ = nullptr;

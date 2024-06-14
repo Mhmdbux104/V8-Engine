@@ -7,7 +7,9 @@
 
 #include <memory>
 
+#include "src/base/lazy-instance.h"
 #include "src/base/page-allocator.h"
+#include "src/base/platform/mutex.h"
 #include "src/common/globals.h"
 #include "src/flags/flags.h"
 #include "src/utils/allocation.h"
@@ -20,6 +22,10 @@ class LeakyObject;
 }  // namespace base
 
 namespace internal {
+
+class Isolate;
+class ReadOnlyArtifacts;
+class SoleReadOnlyHeap;
 
 // An IsolateGroup allows an API user to control which isolates get allocated
 // together in a shared pointer cage.
@@ -91,6 +97,43 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
     return GetTrustedPtrComprCage()->base();
   }
 
+  bool has_shared_space_isolate() const {
+    return shared_space_isolate_ != nullptr;
+  }
+
+  Isolate* shared_space_isolate() const {
+    DCHECK(has_shared_space_isolate());
+    return shared_space_isolate_;
+  }
+
+  void init_shared_space_isolate(Isolate* isolate) {
+    DCHECK(!has_shared_space_isolate());
+    shared_space_isolate_ = isolate;
+  }
+
+  void ClearSharedSpaceIsolate() {
+    // Can only clear shared space isolate when no other isolates are live; the
+    // only reference to the group is from the shared space isolate.
+    CHECK_EQ(1, reference_count_.load());
+    DCHECK(has_shared_space_isolate());
+    shared_space_isolate_ = nullptr;
+  }
+
+  Address read_only_heap_addr();
+
+  base::LazyMutex& read_only_heap_creation_mutex() {
+    return read_only_heap_creation_mutex_;
+  }
+
+  SoleReadOnlyHeap* shared_ro_heap() { return shared_ro_heap_; }
+
+  void set_shared_ro_heap(SoleReadOnlyHeap* heap) { shared_ro_heap_ = heap; }
+
+  base::LazyInstance<std::weak_ptr<ReadOnlyArtifacts>>::type&
+  read_only_artifacts() {
+    return read_only_artifacts_;
+  }
+
  private:
   friend class ::v8::base::LeakyObject<IsolateGroup>;
   static IsolateGroup* GetProcessWideIsolateGroup();
@@ -109,6 +152,13 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   VirtualMemoryCage* trusted_pointer_compression_cage_ = nullptr;
   VirtualMemoryCage* pointer_compression_cage_ = nullptr;
   VirtualMemoryCage reservation_;
+
+  // Mutex used to ensure that ReadOnlyArtifacts creation is only done once.
+  base::LazyMutex read_only_heap_creation_mutex_ = LAZY_MUTEX_INITIALIZER;
+  base::LazyInstance<std::weak_ptr<ReadOnlyArtifacts>>::type
+      read_only_artifacts_ = LAZY_INSTANCE_INITIALIZER;
+  SoleReadOnlyHeap* shared_ro_heap_ = nullptr;
+  Isolate* shared_space_isolate_ = nullptr;
 };
 
 }  // namespace internal

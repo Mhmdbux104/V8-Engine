@@ -12,7 +12,7 @@
 #include "test/unittests/test-utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
-#if V8_CAN_CREATE_SHARED_HEAP_BOOL
+#if V8_CAN_CREATE_SHARED_HEAP_BOOL && !COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
 
 namespace v8 {
 namespace internal {
@@ -531,6 +531,9 @@ class ConcurrentThread final : public ParkingThread {
   void Run() override {
     IsolateWrapper isolate_wrapper(kNoCounters);
     i_client_isolate_ = isolate_wrapper.i_isolate();
+#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+    PtrComprCageAccessScope ptr_cage_access_scope(i_client_isolate_);
+#endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
 
     // Allocate the state on the stack, so that handles, direct handles or raw
     // pointers are stack-allocated.
