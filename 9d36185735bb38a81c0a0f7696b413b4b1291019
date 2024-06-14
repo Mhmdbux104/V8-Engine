@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f35b17a_9c1a39cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-06-14T09:33:55Z",
+      "side": 1,
+      "message": "Async stack traces are also cut short, and in the setTimeout case looping unnecessarily. The correct stacks should all contain wrapperFunc.",
+      "parentUuid": "ec8473aa_65b96fc4",
+      "revId": "9d36185735bb38a81c0a0f7696b413b4b1291019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "593b6158_f1246197",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c542683_d318dd3b",
+        "filename": "test/inspector/debugger/wasm-jspi-async-stack.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-06-14T09:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "593b6158_f1246197",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "9d36185735bb38a81c0a0f7696b413b4b1291019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15662873_b4846502",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-06-14T05:55:44Z",
       "side": 1,
       "message": "nit: `const`/`let` in new code here the other occurrences.",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 5
+      },
+      "revId": "9d36185735bb38a81c0a0f7696b413b4b1291019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ead8f4_5be1e8de",
+        "filename": "test/inspector/debugger/wasm-jspi-async-stack.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-06-14T09:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15662873_b4846502",
       "range": {
         "startLine": 15,
         "startChar": 2,
