@@ -88,11 +88,9 @@ class ReadOnlyHeap {
   CodePointerTable::Space* code_pointer_space() { return &code_pointer_space_; }
 #endif
 
-  // Returns whether the ReadOnlySpace will actually be shared taking into
-  // account whether shared memory is available with pointer compression.
   static constexpr bool IsReadOnlySpaceShared() {
-    return V8_SHARED_RO_HEAP_BOOL &&
-           (!COMPRESS_POINTERS_BOOL || COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL);
+    // TODO(dbezhetskov): inline me.
+    return V8_SHARED_RO_HEAP_BOOL;
   }
 
   virtual void InitializeIsolateRoots(Isolate* isolate) {}

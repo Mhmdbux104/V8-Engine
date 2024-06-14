@@ -97,12 +97,9 @@ ReadOnlyHeap* SingleCopyReadOnlyArtifacts::GetReadOnlyHeapForIsolate(
 void SingleCopyReadOnlyArtifacts::Initialize(
     Isolate* isolate, std::vector<ReadOnlyPageMetadata*>&& pages,
     const AllocationStats& stats) {
-  // Do not use the platform page allocator when sharing a pointer compression
-  // cage, as the Isolate's page allocator is a BoundedPageAllocator tied to the
-  // shared cage.
   page_allocator_ = COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL
                         ? isolate->page_allocator()
-                        : GetPlatformPageAllocator();
+                        : isolate->isolate_group()->page_allocator();
   pages_ = std::move(pages);
   set_accounting_stats(stats);
   set_shared_read_only_space(
@@ -310,9 +307,7 @@ void ReadOnlySpace::DetachPagesAndAddToArtifacts(
   // Unless using multiple pointer compression cages, ReadOnlySpace pages are
   // directly shared between all heaps and so must be unregistered from their
   // originating allocator.
-  Seal(COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
-           ? SealMode::kDetachFromHeap
-           : SealMode::kDetachFromHeapAndUnregisterMemory);
+  Seal(SealMode::kDetachFromHeapAndUnregisterMemory);
   artifacts->Initialize(heap->isolate(), std::move(pages_), accounting_stats_);
 }
 
@@ -735,7 +730,6 @@ SharedReadOnlySpace::SharedReadOnlySpace(Heap* heap,
   // pointer compression is off, or there is only ever one compressed pointer
   // cage.
   DCHECK(V8_SHARED_RO_HEAP_BOOL);
-  DCHECK(!COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL);
   accounting_stats_ = artifacts->accounting_stats();
   pages_ = artifacts->pages();
 }
