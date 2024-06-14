@@ -16,6 +16,7 @@
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/read-only-spaces.h"
 #include "src/heap/third-party/heap-api.h"
+#include "src/init/isolate-group.h"
 #include "src/objects/heap-object-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/smi.h"
@@ -25,6 +26,7 @@
 namespace v8 {
 namespace internal {
 
+#if !COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
 namespace {
 // Mutex used to ensure that ReadOnlyArtifacts creation is only done once.
 base::LazyMutex read_only_heap_creation_mutex_ = LAZY_MUTEX_INITIALIZER;
@@ -35,18 +37,8 @@ base::LazyMutex read_only_heap_creation_mutex_ = LAZY_MUTEX_INITIALIZER;
 // remain.
 base::LazyInstance<std::weak_ptr<ReadOnlyArtifacts>>::type
     read_only_artifacts_ = LAZY_INSTANCE_INITIALIZER;
-
-std::shared_ptr<ReadOnlyArtifacts> InitializeSharedReadOnlyArtifacts() {
-  std::shared_ptr<ReadOnlyArtifacts> artifacts;
-  if (COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL) {
-    artifacts = std::make_shared<PointerCompressedReadOnlyArtifacts>();
-  } else {
-    artifacts = std::make_shared<SingleCopyReadOnlyArtifacts>();
-  }
-  *read_only_artifacts_.Pointer() = artifacts;
-  return artifacts;
-}
 }  // namespace
+#endif  // !COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
 
 ReadOnlyHeap::~ReadOnlyHeap() {
 #ifdef V8_ENABLE_SANDBOX
@@ -76,11 +68,23 @@ void ReadOnlyHeap::SetUp(Isolate* isolate,
     ReadOnlyHeap* ro_heap;
     if (read_only_snapshot_data != nullptr) {
       bool read_only_heap_created = false;
+#if COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
+      auto* group = isolate->isolate_group();
+      base::MutexGuard guard(group->read_only_heap_creation_mutex().Pointer());
+      std::shared_ptr<ReadOnlyArtifacts> artifacts =
+          group->read_only_artifacts().Get().lock();
+#else
       base::MutexGuard guard(read_only_heap_creation_mutex_.Pointer());
       std::shared_ptr<ReadOnlyArtifacts> artifacts =
           read_only_artifacts_.Get().lock();
+#endif  // COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
       if (!artifacts) {
-        artifacts = InitializeSharedReadOnlyArtifacts();
+        artifacts = std::make_shared<SingleCopyReadOnlyArtifacts>();
+#if COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
+        *group->read_only_artifacts().Pointer() = artifacts;
+#else
+        *read_only_artifacts_.Pointer() = artifacts;
+#endif  // COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
         artifacts->InitializeChecksum(read_only_snapshot_data);
         ro_heap = CreateInitialHeapForBootstrapping(isolate, artifacts);
         ro_heap->DeserializeIntoIsolate(isolate, read_only_snapshot_data,
@@ -106,10 +110,21 @@ void ReadOnlyHeap::SetUp(Isolate* isolate,
       // This path should only be taken in mksnapshot, should only be run once
       // before tearing down the Isolate that holds this ReadOnlyArtifacts and
       // is not thread-safe.
+#if COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
+      std::shared_ptr<ReadOnlyArtifacts> artifacts =
+          isolate->isolate_group()->read_only_artifacts().Get().lock();
+#else
       std::shared_ptr<ReadOnlyArtifacts> artifacts =
           read_only_artifacts_.Get().lock();
+#endif  // COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
       CHECK(!artifacts);
-      artifacts = InitializeSharedReadOnlyArtifacts();
+      artifacts = std::make_shared<SingleCopyReadOnlyArtifacts>();
+
+#if COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
+      *isolate->isolate_group()->read_only_artifacts().Pointer() = artifacts;
+#else
+      *read_only_artifacts_.Pointer() = artifacts;
+#endif  // COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
 
       ro_heap = CreateInitialHeapForBootstrapping(isolate, artifacts);
 
@@ -191,16 +206,16 @@ ReadOnlyHeap* ReadOnlyHeap::CreateInitialHeapForBootstrapping(
 
   std::unique_ptr<ReadOnlyHeap> ro_heap;
   auto* ro_space = new ReadOnlySpace(isolate->heap());
-  if (COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL) {
-    ro_heap.reset(new ReadOnlyHeap(ro_space));
-  } else {
-    std::unique_ptr<SoleReadOnlyHeap> sole_ro_heap(
-        new SoleReadOnlyHeap(ro_space));
-    // The global shared ReadOnlyHeap is used with shared cage and if pointer
-    // compression is disabled.
-    SoleReadOnlyHeap::shared_ro_heap_ = sole_ro_heap.get();
-    ro_heap = std::move(sole_ro_heap);
-  }
+  std::unique_ptr<SoleReadOnlyHeap> sole_ro_heap(
+      new SoleReadOnlyHeap(ro_space));
+#if COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
+  isolate->isolate_group()->set_shared_ro_heap(sole_ro_heap.get());
+#else
+  // The global shared ReadOnlyHeap is used with shared cage and if pointer
+  // compression is disabled.
+  SoleReadOnlyHeap::shared_ro_heap_ = sole_ro_heap.get();
+#endif  // COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
+  ro_heap = std::move(sole_ro_heap);
   artifacts->set_read_only_heap(std::move(ro_heap));
   isolate->SetUpFromReadOnlyArtifacts(artifacts, artifacts->read_only_heap());
   return artifacts->read_only_heap();
@@ -224,8 +239,13 @@ void ReadOnlyHeap::InitFromIsolate(Isolate* isolate) {
   DCHECK(roots_init_complete_);
   read_only_space_->ShrinkPages();
   if (IsReadOnlySpaceShared()) {
+#if COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
+    std::shared_ptr<ReadOnlyArtifacts> artifacts(
+        *isolate->isolate_group()->read_only_artifacts().Pointer());
+#else
     std::shared_ptr<ReadOnlyArtifacts> artifacts(
         *read_only_artifacts_.Pointer());
+#endif  // COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
 
     read_only_space()->DetachPagesAndAddToArtifacts(artifacts);
     artifacts->ReinstallReadOnlySpace(isolate);
@@ -263,8 +283,13 @@ void ReadOnlyHeap::PopulateReadOnlySpaceStatistics(
   statistics->read_only_space_used_size_ = 0;
   statistics->read_only_space_physical_size_ = 0;
   if (IsReadOnlySpaceShared()) {
+#if COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
+    std::shared_ptr<ReadOnlyArtifacts> artifacts =
+        Isolate::Current()->isolate_group()->read_only_artifacts().Get().lock();
+#else
     std::shared_ptr<ReadOnlyArtifacts> artifacts =
         read_only_artifacts_.Get().lock();
+#endif  // COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL
     if (artifacts) {
       auto* ro_space = artifacts->shared_read_only_space();
       statistics->read_only_space_size_ = ro_space->CommittedMemory();
