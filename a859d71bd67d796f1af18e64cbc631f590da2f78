@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d34f91_f7fc9fdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Thanks for the comments !\n\nI have a question about running the tests locally. When I run the default test suite (`tools/dev/gm.py x64.release.check`), I get one failing test for localization (`test/intl/general/case-mapping.js:149`), on this CL and the main branch. Furthermore, when running the experimental suite (`tools/dev/gm.py x64.release.check --variants\u003dexperimental_regexp`), many regexp tests are failing on both versions:\n- `cctest/test-regexp/InterruptAndTransitionSubjectFromTwoByteToOneByte`\n- `cctest/test-regexp/InterruptAndInvokeMajorGC`\n- `cctest/test-regexp/InterruptAndIterateStack`\n- `cctest/test-regexp/InterruptAndMakeSubjectTwoByteExternal`\n- `cctest/test-serialize/CustomSnapshotDataBlobWithIrregexpCodeKeepCode`\n- `cctest/test-serialize/CustomSnapshotDataBlobWithIrregexpCodeClearCode`\n\nAlso, this suite stops after 66%, perhaps because of the number of failures.\n\nIs this an issue with how I run the tests or even my environment, or should those tests be ignored ?",
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e89a35c9_d183d60e",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-06-13T14:25:14Z",
       "side": 1,
       "message": "nit: As suggested please rename the flag to be more specific.",
+      "range": {
+        "startLine": 2586,
+        "startChar": 12,
+        "endLine": 2586,
+        "endChar": 59
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7602e012_ca64829c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2586,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e89a35c9_d183d60e",
       "range": {
         "startLine": 2586,
         "startChar": 12,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b6bd770_68c6d194",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28056671_b266d98b",
+      "range": {
+        "startLine": 583,
+        "startChar": 36,
+        "endLine": 583,
+        "endChar": 55
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "745b7a2e_6adabaed",
@@ -77,6 +142,30 @@
       "writtenOn": "2024-06-13T14:25:14Z",
       "side": 1,
       "message": "nit: I think the code is easier to read/understand if the flag is used directly whenever it\u0027s needed instead of introducing a new variable (especially a member variable).",
+      "range": {
+        "startLine": 589,
+        "startChar": 8,
+        "endLine": 589,
+        "endChar": 19
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "411f932d_4ae94255",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "745b7a2e_6adabaed",
       "range": {
         "startLine": 589,
         "startChar": 8,
@@ -110,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2704b5d9_886b3482",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcc7a2ec_788d6747",
+      "range": {
+        "startLine": 1082,
+        "startChar": 2,
+        "endLine": 1082,
+        "endChar": 9
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32641b5c_c636892c",
@@ -133,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a8dc442_73900a13",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32641b5c_c636892c",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 9
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28eb2f13_409be1c7",
@@ -146,6 +283,30 @@
       "writtenOn": "2024-06-13T14:25:14Z",
       "side": 1,
       "message": "Please introduce a flag (`flag-definitions.h`) for this value.",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 43
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d1ed4ad_b1105259",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28eb2f13_409be1c7",
       "range": {
         "startLine": 27,
         "startChar": 34,
@@ -181,6 +342,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7a81eb6_4253457f",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Do you find it ok like that ? \n```Whenever it reaches a quantifier or a capture group, ...```",
+      "parentUuid": "b5f816bb_4eea72c4",
+      "range": {
+        "startLine": 106,
+        "startChar": 16,
+        "endLine": 106,
+        "endChar": 17
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6eca61b_438606d6",
         "filename": "src/regexp/experimental/experimental-interpreter.cc",
         "patchSetId": 11
@@ -192,6 +377,30 @@
       "writtenOn": "2024-06-13T14:25:14Z",
       "side": 1,
       "message": "same as in compiler: I\u0027d prefer using the flag directly instead of a new variable.",
+      "range": {
+        "startLine": 304,
+        "startChar": 8,
+        "endLine": 304,
+        "endChar": 19
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b4daea_4d8e2f77",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6eca61b_438606d6",
       "range": {
         "startLine": 304,
         "startChar": 8,
@@ -225,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83235d3f_bc4a5c97",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44630fb2_43b1a52a",
+      "range": {
+        "startLine": 321,
+        "startChar": 8,
+        "endLine": 321,
+        "endChar": 19
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8b01b8f_b079b593",
@@ -238,6 +471,30 @@
       "writtenOn": "2024-06-13T14:25:14Z",
       "side": 1,
       "message": "Only needed if the flag is set.\nIn fact there are many checks here that are only needed if the flag is set, can you group them all together into a single `if (v8_flags.\u003cwhatever_the_name_ends_up_to_be\u003e) { ... }`?",
+      "range": {
+        "startLine": 347,
+        "startChar": 4,
+        "endLine": 347,
+        "endChar": 34
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab69417c_77d10516",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "If I understand correctly your comment, I think we need to distinguish two cases: the actions to do if and only if the flag is enabled (e.g. computing `memory_consumption_per_thread_`), and the conditions that can only be true if it is enabled (e.g. the presence of `FILTER_*` instructions). I\u0027ve wrapped the former in additional if statements and the latter using `DCHECK`. Is it what you had in mind ?",
+      "parentUuid": "f8b01b8f_b079b593",
       "range": {
         "startLine": 347,
         "startChar": 4,
@@ -340,6 +597,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a966a6ab_0b22a012",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "846342d3_e5bbcb27",
+      "range": {
+        "startLine": 680,
+        "startChar": 10,
+        "endLine": 681,
+        "endChar": 74
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b823a031_15ed2c62",
@@ -353,6 +634,30 @@
       "writtenOn": "2024-06-13T14:25:14Z",
       "side": 1,
       "message": "`Approximate`?",
+      "range": {
+        "startLine": 810,
+        "startChar": 9,
+        "endLine": 810,
+        "endChar": 20
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9892820_29b8150b",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b823a031_15ed2c62",
       "range": {
         "startLine": 810,
         "startChar": 9,
@@ -386,6 +691,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3afefbad_d90f83c4",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01e1cd06_acb8d5f8",
+      "range": {
+        "startLine": 815,
+        "startChar": 57,
+        "endLine": 815,
+        "endChar": 61
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa53dc38_202308cb",
@@ -399,6 +728,30 @@
       "writtenOn": "2024-06-13T14:25:14Z",
       "side": 1,
       "message": "Can be removed (or `DCHECK`d) with my above suggestion.",
+      "range": {
+        "startLine": 818,
+        "startChar": 4,
+        "endLine": 820,
+        "endChar": 5
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7b39d8_1e40cb50",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa53dc38_202308cb",
       "range": {
         "startLine": 818,
         "startChar": 4,
@@ -432,6 +785,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a44ad0c7_ff16e8de",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d5dde39_6f56e3ea",
+      "range": {
+        "startLine": 836,
+        "startChar": 25,
+        "endLine": 836,
+        "endChar": 48
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24b97e0a_260f37eb",
@@ -445,6 +822,30 @@
       "writtenOn": "2024-06-13T14:25:14Z",
       "side": 1,
       "message": "nit: Please `DCHECK` the flag is set.",
+      "range": {
+        "startLine": 840,
+        "startChar": 25,
+        "endLine": 840,
+        "endChar": 45
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "868a9ed8_a0b78782",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24b97e0a_260f37eb",
       "range": {
         "startLine": 840,
         "startChar": 25,
@@ -480,6 +881,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db234da0_c988d1c1",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "It would indeed make more sense, but it makes the code much less readable in my opinion, especially without the `use_clocks_` attribute to shorten the name of the flag.\n\nThus, I created two functions `NewEmptyThread()` and `NewUninitializedThread()` to modularize it. What do you think ?",
+      "parentUuid": "ac249058_f62cfccc",
+      "range": {
+        "startLine": 862,
+        "startChar": 9,
+        "endLine": 862,
+        "endChar": 20
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ba7ca24_571634a8",
         "filename": "src/regexp/experimental/experimental-interpreter.cc",
         "patchSetId": 11
@@ -491,6 +916,30 @@
       "writtenOn": "2024-06-13T14:25:14Z",
       "side": 1,
       "message": "`std::optional\u003c...\u003e`",
+      "range": {
+        "startLine": 1029,
+        "startChar": 2,
+        "endLine": 1030,
+        "endChar": 66
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3be14a6_7e451b8e",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-15T00:31:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ba7ca24_571634a8",
       "range": {
         "startLine": 1029,
         "startChar": 2,
