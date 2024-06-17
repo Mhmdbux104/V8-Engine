@@ -34,6 +34,24 @@
       "parentUuid": "57cbffab_3e236f20",
       "revId": "074d4e9b6f6919c76a58c5e38b756af08ae0f38a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb98f65_9bfda5d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-06-17T21:52:47Z",
+      "side": 1,
+      "message": "This version does pass a round of 1m stress iterations, so it\u0027s probably fine",
+      "parentUuid": "441af94f_89b39e42",
+      "revId": "074d4e9b6f6919c76a58c5e38b756af08ae0f38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
