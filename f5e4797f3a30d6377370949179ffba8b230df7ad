@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c2da4e0_76bd3299",
+        "filename": "src/compiler/turboshaft/define-assembler-macros.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-06-17T07:15:32Z",
+      "side": 1,
+      "message": "Do you know, is this the correct flag?",
+      "range": {
+        "startLine": 56,
+        "startChar": 22,
+        "endLine": 56,
+        "endChar": 38
+      },
+      "revId": "f5e4797f3a30d6377370949179ffba8b230df7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
