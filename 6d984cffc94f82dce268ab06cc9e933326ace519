@@ -16,6 +16,24 @@
       "message": "Besides changing the order, bailing out for `size \u003d\u003d 0` does not happen anymore.\nI presume this is correct.",
       "revId": "6d984cffc94f82dce268ab06cc9e933326ace519",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79db2c6_b89acd39",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-17T14:17:23Z",
+      "side": 0,
+      "message": "The function always returned a size and there\u0027s no JS object for which it is 0. It\u0027s 0 in a few rare cases. At the top of my head, it can be 0 for descriptor arrays when we try to process a range that\u0027s already marked.",
+      "parentUuid": "b5900853_5cc3b030",
+      "revId": "6d984cffc94f82dce268ab06cc9e933326ace519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

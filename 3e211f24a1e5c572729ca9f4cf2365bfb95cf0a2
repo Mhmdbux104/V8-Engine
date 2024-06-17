@@ -50,6 +50,24 @@
       "message": "Here and below, I presume that changing the order of visitation (the call to the base function is moved from the beginning to the end of the method) is not important.",
       "revId": "3e211f24a1e5c572729ca9f4cf2365bfb95cf0a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9bd4b19_d456f050",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-17T14:17:23Z",
+      "side": 1,
+      "message": "Yeah, the base call doesn\u0027t handle any of the slots relevant in here (as they have their own custom weakness).",
+      "parentUuid": "060f47cc_6d99cf42",
+      "revId": "3e211f24a1e5c572729ca9f4cf2365bfb95cf0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
