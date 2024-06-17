@@ -31,7 +31,9 @@ void DependentCode::DeoptimizeDependencyGroups(Isolate* isolate,
                                                Tagged<ObjectT> object,
                                                DependencyGroups groups) {
   // Shared objects are designed to never invalidate code.
-  DCHECK(!InAnySharedSpace(object) && !InReadOnlySpace(object));
+  DCHECK_IMPLIES(InAnySharedSpace(object),
+                 groups == DependentCode::kWeakRefLivenessGroup);
+  DCHECK(!InReadOnlySpace(object));
   object->dependent_code()->DeoptimizeDependencyGroups(isolate, groups);
 }
 
@@ -41,7 +43,9 @@ bool DependentCode::MarkCodeForDeoptimization(Isolate* isolate,
                                               Tagged<ObjectT> object,
                                               DependencyGroups groups) {
   // Shared objects are designed to never invalidate code.
-  DCHECK(!InAnySharedSpace(object) && !InReadOnlySpace(object));
+  DCHECK_IMPLIES(InAnySharedSpace(object),
+                 groups == DependentCode::kWeakRefLivenessGroup);
+  DCHECK(!InReadOnlySpace(object));
   return object->dependent_code()->MarkCodeForDeoptimization(isolate, groups);
 }
 
