@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0946d033_577dee12",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-06-17T15:00:11Z",
+      "side": 1,
+      "message": "I think not all of these will be used. E.g. we only have a coverage builder on linux. Not sure about the other checkout conditions. Let\u0027s maybe check what our builders set in infra/config to slim this down.\n\nI assume the current auto-roller config would allow to slim this down? It\u0027s not too bad to have more entries, but they\u0027d all get auto-rolled and spam the CL descriptions of the rolls a bit.",
+      "range": {
+        "startLine": 413,
+        "startChar": 43,
+        "endLine": 413,
+        "endChar": 72
+      },
+      "revId": "81d011962d4a6d41879847aec94a2bea1f3aefad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
