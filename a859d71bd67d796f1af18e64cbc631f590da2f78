@@ -594,6 +594,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f3053f4_5474fbdc",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-17T15:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fc35fcc_b761af8a",
+      "range": {
+        "startLine": 559,
+        "startChar": 26,
+        "endLine": 559,
+        "endChar": 78
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77e501cb_ff9a69c9",
@@ -617,6 +641,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a663906b_325247da",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-17T15:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77e501cb_ff9a69c9",
+      "range": {
+        "startLine": 566,
+        "startChar": 28,
+        "endLine": 566,
+        "endChar": 51
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58175a02_8f29f07d",
@@ -630,6 +678,30 @@
       "writtenOn": "2024-06-13T14:25:14Z",
       "side": 1,
       "message": "again, only needed if flag is set.",
+      "range": {
+        "startLine": 648,
+        "startChar": 33,
+        "endLine": 648,
+        "endChar": 69
+      },
+      "revId": "a859d71bd67d796f1af18e64cbc631f590da2f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a4ede8_f47591d8",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1592783
+      },
+      "writtenOn": "2024-06-17T15:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58175a02_8f29f07d",
       "range": {
         "startLine": 648,
         "startChar": 33,
