@@ -120,7 +120,8 @@ class PropertyCallbackArguments final
       DirectHandle<InterceptorInfo> interceptor, Handle<Name> name);
   inline Handle<JSAny> CallNamedDescriptor(Handle<InterceptorInfo> interceptor,
                                            Handle<Name> name);
-  inline Handle<JSObject> CallNamedEnumerator(
+  // Returns JSArray-like object with property names or undefined.
+  inline Handle<JSObjectOrUndefined> CallNamedEnumerator(
       Handle<InterceptorInfo> interceptor);
 
   // -------------------------------------------------------------------------
@@ -139,7 +140,8 @@ class PropertyCallbackArguments final
                                            uint32_t index);
   inline Handle<JSAny> CallIndexedDescriptor(
       Handle<InterceptorInfo> interceptor, uint32_t index);
-  inline Handle<JSObject> CallIndexedEnumerator(
+  // Returns JSArray-like object with property names or undefined.
+  inline Handle<JSObjectOrUndefined> CallIndexedEnumerator(
       Handle<InterceptorInfo> interceptor);
 
   // Accept potential JavaScript side effects that might occur during life
@@ -151,15 +153,8 @@ class PropertyCallbackArguments final
   }
 
  private:
-  /*
-   * The following Call functions wrap the calling of all callbacks to handle
-   * calling either the old or the new style callbacks depending on which one
-   * has been registered.
-   * For old callbacks which return an empty handle, the ReturnValue is checked
-   * and used if it's been set to anything inside the callback.
-   * New style callbacks always use the return value.
-   */
-  inline Handle<JSObject> CallPropertyEnumerator(
+  // Returns JSArray-like object with property names or undefined.
+  inline Handle<JSObjectOrUndefined> CallPropertyEnumerator(
       Handle<InterceptorInfo> interceptor);
 
   inline Tagged<JSObject> holder() const;
