@@ -5700,8 +5700,93 @@ void MaglevGraphBuilder::VisitGetKeyedProperty() {
 }
 
 void MaglevGraphBuilder::VisitGetEnumeratedKeyedProperty() {
-  // TODO(v8:14245): Implement this bytecode in Maglev/Turbofan.
-  UNREACHABLE();
+  // UNREACHABLE();
+  // GetEnumeratedKeyedProperty <object> <enum_index> <cache_type> <slot>
+  ValueNode* object = LoadRegisterTagged(0);
+  FeedbackSlot slot = GetSlotOperand(3);
+  compiler::FeedbackSource feedback_source{feedback(), slot};
+
+  const compiler::ProcessedFeedback& processed_feedback =
+      broker()->GetFeedbackForPropertyAccess(
+          feedback_source, compiler::AccessMode::kLoad, base::nullopt);
+
+  if (current_for_in_state.index != nullptr &&
+      current_for_in_state.enum_cache_indices != nullptr &&
+      current_for_in_state.key == current_interpreter_frame_.accumulator()) {
+    // A keyed load with enum cache indices would not touch the keyed load's ic,
+    // so when the feedback state is kInsufficient, it is possible that the
+    // bytecode is not ever reached or it is always a load by enum cache
+    // indices.
+    if (processed_feedback.kind() ==
+        compiler::ProcessedFeedback::kInsufficient) {
+      if (current_for_in_state.receiver == object) {
+        if (current_for_in_state.receiver_needs_map_check) {
+          auto* receiver_map =
+              AddNewNode<LoadTaggedField>({object}, HeapObject::kMapOffset);
+          AddNewNode<CheckDynamicValue>(
+              {receiver_map, current_for_in_state.cache_type});
+          current_for_in_state.receiver_needs_map_check = false;
+        }
+      } else {
+        BuildCheckHeapObject(object);
+        auto* receiver_map =
+            AddNewNode<LoadTaggedField>({object}, HeapObject::kMapOffset);
+        AddNewNode<CheckDynamicValue>(
+            {receiver_map, current_for_in_state.cache_type});
+      }
+      // TODO(leszeks): Cache the field index per iteration.
+      auto* field_index = AddNewNode<LoadFixedArrayElement>(
+          {current_for_in_state.enum_cache_indices,
+           current_for_in_state.index});
+      SetAccumulator(
+          AddNewNode<LoadTaggedFieldByFieldIndex>({object, field_index}));
+      return;
+    }
+  }
+
+  auto build_generic_access = [this, object, &feedback_source]() {
+    ValueNode* context = GetContext();
+    ValueNode* key = GetAccumulatorTagged();
+    return AddNewNode<GetKeyedGeneric>({context, object, key}, feedback_source);
+  };
+
+  switch (processed_feedback.kind()) {
+    case compiler::ProcessedFeedback::kInsufficient:
+      RETURN_VOID_ON_ABORT(EmitUnconditionalDeopt(
+          DeoptimizeReason::kInsufficientTypeFeedbackForGenericKeyedAccess));
+
+    case compiler::ProcessedFeedback::kElementAccess: {
+      // Get the accumulator without conversion. TryBuildElementAccess
+      // will try to pick the best representation.
+      ValueNode* index = current_interpreter_frame_.accumulator();
+      ReduceResult result = TryBuildElementAccess(
+          object, index, processed_feedback.AsElementAccess(), feedback_source,
+          build_generic_access);
+      PROCESS_AND_RETURN_IF_DONE(result, SetAccumulator);
+      break;
+    }
+
+    case compiler::ProcessedFeedback::kNamedAccess: {
+      ValueNode* key = GetAccumulatorTagged();
+      compiler::NameRef name = processed_feedback.AsNamedAccess().name();
+      RETURN_VOID_IF_ABORT(BuildCheckValue(key, name));
+
+      ReduceResult result = TryReuseKnownPropertyLoad(object, name);
+      PROCESS_AND_RETURN_IF_DONE(result, SetAccumulator);
+
+      result = TryBuildNamedAccess(
+          object, object, processed_feedback.AsNamedAccess(), feedback_source,
+          compiler::AccessMode::kLoad);
+      PROCESS_AND_RETURN_IF_DONE(result, SetAccumulator);
+      break;
+    }
+
+    default:
+      break;
+  }
+
+  // Create a generic load in the fallthrough.
+  SetAccumulator(build_generic_access());
 }
 
 void MaglevGraphBuilder::VisitLdaModuleVariable() {
