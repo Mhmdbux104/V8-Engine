@@ -39,6 +39,29 @@
       },
       "revId": "859e05a20ab3ffc289deaf80d55e73fe21e40813",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e1d0c18_f79e5545",
+        "filename": "test/mjsunit/wasm/array-copy-errors.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-17T12:13:54Z",
+      "side": 1,
+      "message": "Note that I just went with the easier option (changing liftoff). I don\u0027t really care which of the traps is produced.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 56
+      },
+      "revId": "859e05a20ab3ffc289deaf80d55e73fe21e40813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
