@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed2641b_89994bf9",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2589,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-06-17T10:11:07Z",
+      "side": 1,
+      "message": "please specify the unit.",
+      "range": {
+        "startLine": 2589,
+        "startChar": 24,
+        "endLine": 2589,
+        "endChar": 77
+      },
+      "revId": "7ee19582f5ee99462fac28969f681a156d54ab4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "554f94b9_f8551c17",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2592,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-06-17T10:11:07Z",
+      "side": 1,
+      "message": "leftover? Should just be removed.",
+      "range": {
+        "startLine": 2590,
+        "startChar": 0,
+        "endLine": 2592,
+        "endChar": 52
+      },
+      "revId": "7ee19582f5ee99462fac28969f681a156d54ab4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8639ccef_ab6a9fc0",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-06-17T10:11:07Z",
+      "side": 1,
+      "message": "This seems to be an unintentional change?",
+      "range": {
+        "startLine": 948,
+        "startChar": 8,
+        "endLine": 949,
+        "endChar": 39
+      },
+      "revId": "7ee19582f5ee99462fac28969f681a156d54ab4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
