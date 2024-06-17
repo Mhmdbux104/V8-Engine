@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5900853_5cc3b030",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-06-17T13:44:10Z",
+      "side": 0,
+      "message": "Besides changing the order, bailing out for `size \u003d\u003d 0` does not happen anymore.\nI presume this is correct.",
+      "revId": "6d984cffc94f82dce268ab06cc9e933326ace519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

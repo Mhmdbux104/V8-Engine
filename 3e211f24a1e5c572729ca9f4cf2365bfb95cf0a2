@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "3e211f24a1e5c572729ca9f4cf2365bfb95cf0a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a67bb5c1_caad8a92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-06-17T13:44:10Z",
+      "side": 1,
+      "message": "LGTM, with a couple of remarks.",
+      "revId": "3e211f24a1e5c572729ca9f4cf2365bfb95cf0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "060f47cc_6d99cf42",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-06-17T13:44:10Z",
+      "side": 1,
+      "message": "Here and below, I presume that changing the order of visitation (the call to the base function is moved from the beginning to the end of the method) is not important.",
+      "revId": "3e211f24a1e5c572729ca9f4cf2365bfb95cf0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
