@@ -89,6 +89,11 @@ class EmbedderDataSlot
 
   static constexpr int kRequiredPtrAlignment = kSmiTagSize;
 
+  V8_INLINE bool GetAndClearExternalPointerForSerialization(
+      ExternalPointer_t* out_ptr, const DisallowGarbageCollection& no_gc);
+  V8_INLINE void RestoreExternalPointerAfterSerialization(
+      ExternalPointer_t value, const DisallowGarbageCollection& no_gc);
+
   EmbedderDataSlot() : SlotBase(kNullAddress) {}
   V8_INLINE EmbedderDataSlot(Tagged<EmbedderDataArray> array, int entry_index);
   V8_INLINE EmbedderDataSlot(Tagged<JSObject> object, int embedder_field_index);

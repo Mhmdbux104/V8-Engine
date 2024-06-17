@@ -191,6 +191,51 @@ void EmbedderDataSlot::gc_safe_store(Isolate* isolate, Address value) {
 #endif
 }
 
+bool EmbedderDataSlot::GetAndClearExternalPointerForSerialization(
+    ExternalPointer_t* out_ptr, const DisallowGarbageCollection& no_gc) {
+  Address field_addr = address() + kExternalPointerOffset;
+#ifdef V8_ENABLE_SANDBOX
+  auto* location = reinterpret_cast<ExternalPointer_t*>(field_addr);
+  ExternalPointerHandle handle = base::AsAtomic32::Relaxed_Load(location);
+  if (handle == kNullExternalPointerHandle) return false;
+  base::AsAtomic32::Relaxed_Store(location, kNullExternalPointerHandle);
+  *out_ptr = handle;
+#else   // !V8_ENABLE_SANDBOX
+  // TODO(ishell, v8:8875): When pointer compression is enabled 8-byte size
+  // fields (external pointers, doubles and BigInt data) are only kTaggedSize
+  // aligned so we have to use unaligned pointer friendly way of accessing
+  // them in order to avoid undefined behavior in C++ code.
+  // TODO(337580006): Just access via *location once the EPT is used for all
+  // pointer-compression builds.
+  auto raw_value = base::ReadUnalignedValue<ExternalPointer_t>(field_addr);
+  if (raw_value == kNullExternalPointer) return false;
+  if (!HAS_SMI_TAG(raw_value)) return false;
+  WriteUnalignedValue(field_addr, kNullExternalPointer);
+  *out_ptr = raw_value;
+#endif  // !V8_ENABLE_SANDBOX
+  DCHECK_EQ(ReadUnalignedValue<ExternalPointer_t>(field_addr),
+            kNullExternalPointer);
+  return true;
+}
+
+void EmbedderDataSlot::RestoreExternalPointerAfterSerialization(
+    ExternalPointer_t ptr, const DisallowGarbageCollection& no_gc) {
+  // TODO(337580006): Just access via *location once the EPT is used for all
+  // pointer-compression builds.
+  Address field_addr = address() + kExternalPointerOffset;
+  DCHECK_NE(ptr, kNullExternalPointer);
+  DCHECK_EQ(ReadUnalignedValue<ExternalPointer_t>(field_addr),
+            kNullExternalPointer);
+#ifdef V8_ENABLE_SANDBOX
+  // Release store, as needed for lazily initialized slots.
+  auto* location = reinterpret_cast<ExternalPointer_t*>(field_addr);
+  base::AsAtomic32::Release_Store(location, ptr);
+#else   // !V8_COMPRESS_POINTERS
+  DCHECK(HAS_SMI_TAG(ptr));
+  WriteUnalignedValue(field_addr, ptr);
+#endif  // !V8_COMPRESS_POINTERS
+}
+
 }  // namespace internal
 }  // namespace v8
 
