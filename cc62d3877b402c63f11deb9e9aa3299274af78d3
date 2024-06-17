@@ -739,6 +739,30 @@
       },
       "revId": "cc62d3877b402c63f11deb9e9aa3299274af78d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a15d5d_46381447",
+        "filename": "src/snapshot/embedded/embedded-file-writer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-06-17T12:19:58Z",
+      "side": 1,
+      "message": "Thanks Leszek. I\u0027ve now removed the `b` for all platforms in Patchset 16.",
+      "parentUuid": "d7798496_5f32237f",
+      "range": {
+        "startLine": 99,
+        "startChar": 37,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "cc62d3877b402c63f11deb9e9aa3299274af78d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
