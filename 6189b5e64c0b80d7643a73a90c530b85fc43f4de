@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74497e3b_5a106ddb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-17T08:27:49Z",
+      "side": 1,
+      "message": "You mean `index \u003e\u003d max_memory_size` (or the next power of two of that), right?",
+      "revId": "6189b5e64c0b80d7643a73a90c530b85fc43f4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ac05ca_e59367ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-17T08:27:49Z",
+      "side": 1,
+      "message": "LGTM, thanks, the new code indeed looks more like what I expected to be implemented after the last performance numbers.",
+      "revId": "6189b5e64c0b80d7643a73a90c530b85fc43f4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
