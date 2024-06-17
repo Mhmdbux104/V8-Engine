@@ -22,6 +22,30 @@
       },
       "revId": "81d011962d4a6d41879847aec94a2bea1f3aefad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99803768_b6e69c9a",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-06-17T15:09:15Z",
+      "side": 1,
+      "message": "For now, I copied all conditional checks from chromium/src which could theoretically be set to true in v8 at the same time as well.\n\nLet\u0027s discuss offline which strategy we want to apply here.",
+      "parentUuid": "0946d033_577dee12",
+      "range": {
+        "startLine": 413,
+        "startChar": 43,
+        "endLine": 413,
+        "endChar": 72
+      },
+      "revId": "81d011962d4a6d41879847aec94a2bea1f3aefad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
