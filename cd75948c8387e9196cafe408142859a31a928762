@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae0376e1_5a7d36fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-17T14:37:12Z",
+      "side": 1,
+      "message": "After some more offline discussion we concluded that this is not just a refactoring. Currently we do have field-type transitions from cleared None back to Class, to re-learn a new field-type. However, it might be worth the try to remove that case for added robustness and following simplifications. (I updated the commit message accordingly).\n\nSecond, support for shared maps seems theoretically possible, since each isolate with dependencies could trigger deoptimization independently. However it would still be a bigger change, because we are not allowed to point from shared objects to not-shared. Thus I cannot have the dependent_code array on a shared map.\n\nIn summary the limitations of this cleanup are:\n1. We remove the case where field types re-learn a class after that class is collected.\n2. We cannot support shared maps as field types for optimizations.\n\nGiven the new information it\u0027s also clear that the clone ic actually needs this (or a similar) CL. Because otherwise it can happen that the target map of a clone IC changes after the IC has been initialized.\n\nThe alternative approach here to solve the issue with the clone ic would be to add a flag on the descriptor array in case any property was cleared, which I can check in the clone ic. This would allow us to not have any of the previously mentioned limitations, but is yet another brittle thing on top...",
+      "revId": "cd75948c8387e9196cafe408142859a31a928762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
