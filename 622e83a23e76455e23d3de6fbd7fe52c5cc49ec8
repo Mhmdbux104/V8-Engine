@@ -39,6 +39,30 @@
       },
       "revId": "622e83a23e76455e23d3de6fbd7fe52c5cc49ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2476f776_331ffb30",
+        "filename": "test/mjsunit/wasm/array-copy-errors.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-17T12:30:41Z",
+      "side": 1,
+      "message": "Copy paste error, line 41 should have the out of bounds value. (I probably should\u0027ve always used the same index independently if the array is null or not...)",
+      "parentUuid": "1660b072_00be2ba6",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 59
+      },
+      "revId": "622e83a23e76455e23d3de6fbd7fe52c5cc49ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
