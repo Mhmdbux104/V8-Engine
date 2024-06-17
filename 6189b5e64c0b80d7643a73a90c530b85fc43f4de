@@ -33,6 +33,23 @@
       "message": "LGTM, thanks, the new code indeed looks more like what I expected to be implemented after the last performance numbers.",
       "revId": "6189b5e64c0b80d7643a73a90c530b85fc43f4de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d61064_e50a358f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-06-17T08:36:25Z",
+      "side": 1,
+      "message": "I tested scimark2.1 with different bounds checking assembly sequences, with TurboShaft and with the old IR, on x64 and arm64.\nThese are the results:\n```\n\t                TurboFan x64\t     Turboshaft x64\n\t                Comp.\tFFT\t     Comp.\tFFT\nCmp + branch\t     811\t 946\t      842\t1085\nCmp + cmove\t      896\t1329\t      890\t1281\nShr + branch\t     801\t 934\t      850\t1099\nShr + cmove\t      869\t1210\t      852\t1134\nCmp + trap\t       892\t1278\t      877\t1183\nShr + trap\t       850\t1093\t      895\t1325\nOld bounds checking  839\t1292\t      832\t1199\n\n\t                TurboFan arm64(M1)  Turboshaft arm64(M1)\n\t                Comp.\tFFT\t    Comp.\tFFT\nCmp + branch\t     912\t1242\t     929\t1324\nCmp + cmove\t      952\t1413\t     965\t1492\nShr + branch\t     899\t1177\t     919\t1274\nShr + cmove\t      989\t1579\t     950\t1426\nCmp + trap\t       997\t1635\t    1003\t1629\nShr + branch\t     983\t1532\t     979\t1528\nOld bounds checking 1017\t1730\t    1011\t1704\n```\nWhat we have now (Cmp + branch) is indeed quite slow, in very large Wasm functions that do a lot of reads and writes. In particular the performance is quite bad in the `FFT` benchmark.\n\nIt looks like that directly trapping when `index \u003e\u003d memory_guards_size` is the best option overall.",
+      "revId": "6189b5e64c0b80d7643a73a90c530b85fc43f4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
