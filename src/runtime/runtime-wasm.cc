@@ -538,10 +538,10 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
 
   const wasm::WasmModule* module = nullptr;
   DirectHandle<WasmInstanceObject> instance_object;
-  if (!IsUndefined(ref->instance())) {
+  if (ref->has_instance_data()) {
     instance_object = Handle<WasmInstanceObject>(
-        Cast<WasmInstanceObject>(ref->instance()), isolate);
-    module = instance_object->trusted_data(isolate)->module();
+        ref->instance_data()->instance_object(), isolate);
+    module = instance_object->module();
   }
   if (IsWasmFuncRef(*origin)) {
     // The tierup for `WasmInternalFunction is special, as there may not be an
