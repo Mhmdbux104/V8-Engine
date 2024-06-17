@@ -2142,13 +2142,9 @@ TEST(CheckIntlSegmentIteratorTerminateExecutionInterrupt) {
     WorkerThread(v8::base::Mutex& m, v8::base::ConditionVariable& cv)
         : Thread(v8::base::Thread::Options("WorkerThread")), m_(m), cv_(cv) {}
     void Run() override {
-      {
-        v8::base::MutexGuard guard(&m_);
-        v8::Isolate::CreateParams create_params;
-        create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
-        isolate = v8::Isolate::New(create_params);
-        cv_.NotifyOne();
-      }
+      v8::Isolate::CreateParams create_params;
+      create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
+      isolate = v8::Isolate::New(create_params);
       {
         v8::Isolate::Scope isolate_scope(isolate);
         v8::HandleScope handle_scope(isolate);
@@ -2182,7 +2178,7 @@ TEST(CheckIntlSegmentIteratorTerminateExecutionInterrupt) {
       cv_.NotifyOne();
     }
 
-    bool IsInitialized() const { return isolate != nullptr; }
+    bool DidEnterLoop() const { return did_enter_loop_; }
 
    private:
     static WorkerThread* Unwrap(Local<Value> value) {
@@ -2192,8 +2188,10 @@ TEST(CheckIntlSegmentIteratorTerminateExecutionInterrupt) {
     static void NotifyCallback(
         const v8::FunctionCallbackInfo<v8::Value>& args) {
       auto self = Unwrap(args.Data());
+      self->did_enter_loop_ = true;
       self->NotifyCV();
     }
+    bool did_enter_loop_{false};
     v8::Isolate* isolate{nullptr};
     v8::base::Mutex& m_;
     v8::base::ConditionVariable& cv_;
@@ -2202,12 +2200,7 @@ TEST(CheckIntlSegmentIteratorTerminateExecutionInterrupt) {
   v8::base::ConditionVariable cv;
   WorkerThread worker_thread(m, cv);
   CHECK(worker_thread.Start());
-  {
-    v8::base::MutexGuard guard(&m);
-    cv.Wait(&m);
-    DCHECK(worker_thread.IsInitialized());
-  }
-  {
+  while (!worker_thread.DidEnterLoop()) {
     v8::base::MutexGuard guard(&m);
     cv.Wait(&m);
   }
