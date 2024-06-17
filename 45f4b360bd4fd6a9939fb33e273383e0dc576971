@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "402edd9d_f8fbc875",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-17T14:13:02Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL. It should probably be OK to zero out these stack slots as well, removing the special handling completely (the fixed if true branch), still there is some advantage in doing so as it\u0027s close to the non-deopt case.",
+      "revId": "45f4b360bd4fd6a9939fb33e273383e0dc576971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
