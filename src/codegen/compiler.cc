@@ -864,25 +864,23 @@ bool IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs(
         finalize_unoptimized_compilation_data_list,
     DeferredFinalizationJobDataList*
         jobs_to_retry_finalization_on_main_thread) {
-  DeclarationScope::AllocateScopeInfos(parse_info, isolate);
+  DeclarationScope::AllocateScopeInfos(parse_info, script, isolate);
 
   std::vector<FunctionLiteral*> functions_to_compile;
   functions_to_compile.push_back(parse_info->literal());
 
   bool compilation_succeeded = true;
-  bool is_first = true;
   while (!functions_to_compile.empty()) {
     FunctionLiteral* literal = functions_to_compile.back();
     functions_to_compile.pop_back();
     Handle<SharedFunctionInfo> shared_info;
-    if (is_first) {
+    if (literal == parse_info->literal()) {
       // We get the first SharedFunctionInfo directly as outer_shared_info
       // rather than with Compiler::GetSharedFunctionInfo, to support
       // placeholder SharedFunctionInfos that aren't on the script's SFI list.
       DCHECK_EQ(literal->function_literal_id(),
                 outer_shared_info->function_literal_id());
       shared_info = outer_shared_info;
-      is_first = false;
     } else {
       // The bytecode compiler will already have created the SFI while compiling
       // the outer function. Fetch the SFI from the table rather than trying to
@@ -2027,27 +2025,46 @@ class ConstantPoolPointerForwarder {
                                         LocalHeap* local_heap)
       : cage_base_(cage_base), local_heap_(local_heap) {}
 
-  void AddBytecodeArray(Tagged<BytecodeArray> bytecode_array) {
+  void AddBytecodeArray(int function_literal_id,
+                        Tagged<BytecodeArray> bytecode_array) {
     CHECK(IsBytecodeArray(bytecode_array));
-    bytecode_arrays_to_update_.push_back(handle(bytecode_array, local_heap_));
+    if (bytecode_arrays_to_update_.find(function_literal_id) ==
+        bytecode_arrays_to_update_.end()) {
+      bytecode_arrays_to_update_[function_literal_id] =
+          handle(bytecode_array, local_heap_);
+    }
   }
 
-  void Forward(Tagged<SharedFunctionInfo> from, Tagged<SharedFunctionInfo> to) {
-    forwarding_table_[from->function_literal_id()] = handle(to, local_heap_);
+  void AddSharedFunctionInfo(Tagged<SharedFunctionInfo> sfi) {
+    shared_function_infos_to_update_[sfi->function_literal_id()] =
+        handle(sfi, local_heap_);
+  }
+
+  bool AlreadyHandlesScopeInfo(Tagged<ScopeInfo> scope_info) {
+    return scope_infos_to_update_.find(scope_info->StartPosition()) !=
+           scope_infos_to_update_.end();
+  }
+  void AddScopeInfoToUpdate(Tagged<ScopeInfo> scope_info) {
+    DCHECK(!AlreadyHandlesScopeInfo(scope_info));
+    scope_infos_to_update_[scope_info->StartPosition()] =
+        handle(scope_info, local_heap_);
   }
 
   // Runs the update after the setup functions above specified the work to do.
   void IterateAndForwardPointers() {
     DCHECK(HasAnythingToForward());
-    for (DirectHandle<BytecodeArray> bytecode_array :
+    for (std::pair<int, DirectHandle<BytecodeArray>> entry :
          bytecode_arrays_to_update_) {
       local_heap_->Safepoint();
       DisallowGarbageCollection no_gc;
-      IterateConstantPool(bytecode_array->constant_pool());
+      IterateConstantPool(entry.second->constant_pool());
     }
   }
 
-  bool HasAnythingToForward() const { return !forwarding_table_.empty(); }
+  bool HasAnythingToForward() const {
+    return !shared_function_infos_to_update_.empty() ||
+           !scope_infos_to_update_.empty();
+  }
 
  private:
   template <typename TArray>
@@ -2061,9 +2078,19 @@ class ConstantPoolPointerForwarder {
       // fine here.
       IterateConstantPoolNestedArray(Cast<FixedArray>(heap_obj));
     } else if (IsSharedFunctionInfo(heap_obj, cage_base_)) {
-      auto it = forwarding_table_.find(
+      auto it = shared_function_infos_to_update_.find(
           Cast<SharedFunctionInfo>(heap_obj)->function_literal_id());
-      if (it != forwarding_table_.end()) {
+      if (it != shared_function_infos_to_update_.end()) {
+        constant_pool->set(i, *it->second);
+      }
+    } else if (IsScopeInfo(heap_obj, cage_base_)) {
+      Tagged<ScopeInfo> scope_info = Cast<ScopeInfo>(heap_obj);
+      auto it = scope_infos_to_update_.find(scope_info->StartPosition());
+      if (it != scope_infos_to_update_.end()) {
+        Tagged<ScopeInfo> replacement = *it->second;
+        CHECK_EQ(replacement->EndPosition(), scope_info->EndPosition());
+        CHECK_EQ(replacement->scope_type(), scope_info->scope_type());
+        CHECK_EQ(replacement->ContextLength(), scope_info->ContextLength());
         constant_pool->set(i, *it->second);
       }
     }
@@ -2083,12 +2110,14 @@ class ConstantPoolPointerForwarder {
 
   PtrComprCageBase cage_base_;
   LocalHeap* local_heap_;
-  std::vector<Handle<BytecodeArray>> bytecode_arrays_to_update_;
+  std::unordered_map<int, Handle<BytecodeArray>> bytecode_arrays_to_update_;
 
   // If any SharedFunctionInfo is found in constant pools with a function
   // literal ID matching one of these keys, then that entry should be updated
   // to point to the corresponding value.
-  std::unordered_map<int, Handle<SharedFunctionInfo>> forwarding_table_;
+  std::unordered_map<int, Handle<SharedFunctionInfo>>
+      shared_function_infos_to_update_;
+  std::unordered_map<int, Handle<ScopeInfo>> scope_infos_to_update_;
 };
 
 void BackgroundMergeTask::SetUpOnMainThread(Isolate* isolate,
@@ -2130,6 +2159,76 @@ void BackgroundMergeTask::SetUpOnMainThread(
   cached_script_ = persistent_handles_->NewHandle(*cached_script);
 }
 
+namespace {
+template <typename IsolateT>
+bool ReuseScopeInfo(IsolateT* isolate, ConstantPoolPointerForwarder* forwarder,
+                    Handle<Script> old_script, Handle<Script> new_script,
+                    Tagged<ScopeInfo> scope_info, int* function_literal_id) {
+  if (forwarder->AlreadyHandlesScopeInfo(scope_info)) return false;
+  Tagged<WeakFixedArray> infos = new_script->shared_function_infos();
+
+  Tagged<MaybeObject> maybe_sfi;
+  Tagged<SharedFunctionInfo> sfi;
+  for (int current = *function_literal_id; current >= 0; --current) {
+    maybe_sfi = infos->get(current);
+    if (maybe_sfi.IsCleared()) continue;
+    sfi = Cast<SharedFunctionInfo>(maybe_sfi.GetHeapObjectAssumeWeak());
+    // If we find a function that contains the scope info, either it's a lazy
+    // compiled function that directly or indirectly contains it, or it's an
+    // eagerly compiled function that directly contains it.
+    if (sfi->StartPosition() <= scope_info->StartPosition() &&
+        sfi->EndPosition() >= scope_info->StartPosition()) {
+      break;
+    }
+    if (scope_info->StartPosition() < sfi->StartPosition() &&
+        scope_info->EndPosition() > sfi->StartPosition()) {
+      // Since we've found an SFI with an outer context, the SFI itself must
+      // have an outer scope info.
+      CHECK(sfi->HasOuterScopeInfo());
+      Tagged<ScopeInfo> outer_scope_info = sfi->GetOuterScopeInfo();
+      if (outer_scope_info != scope_info &&
+          outer_scope_info->StartPosition() == scope_info->StartPosition() &&
+          outer_scope_info->EndPosition() == scope_info->EndPosition()) {
+        // Replace  the outer scope info if it matches.
+        CHECK_EQ(scope_info->EndPosition(), scope_info->EndPosition());
+        CHECK_EQ(scope_info->scope_type(), scope_info->scope_type());
+        CHECK_EQ(scope_info->ContextLength(), scope_info->ContextLength());
+        if (sfi->is_compiled()) {
+          sfi->scope_info()->set_outer_scope_info(scope_info);
+        } else {
+          sfi->set_raw_outer_scope_info_or_feedback_metadata(scope_info);
+        }
+      }
+    }
+  }
+  if (sfi->HasBytecodeArray() && old_script->shared_function_infos()->get(
+                                     sfi->function_literal_id()) != maybe_sfi) {
+    forwarder->AddScopeInfoToUpdate(scope_info);
+    forwarder->AddBytecodeArray(sfi->function_literal_id(),
+                                sfi->GetBytecodeArray(isolate));
+  }
+  return true;
+}
+
+template <typename IsolateT>
+void ReuseOuterScopeInfos(IsolateT* isolate,
+                          ConstantPoolPointerForwarder* forwarder,
+                          Handle<Script> old_script, Handle<Script> new_script,
+                          Tagged<SharedFunctionInfo> old_sfi) {
+  if (!old_sfi->HasOuterScopeInfo()) return;
+  Tagged<ScopeInfo> info = old_sfi->GetOuterScopeInfo();
+  int function_literal_id = old_sfi->function_literal_id();
+  while (true) {
+    if (!ReuseScopeInfo(isolate, forwarder, old_script, new_script, info,
+                        &function_literal_id)) {
+      break;
+    }
+    if (!info->HasOuterScopeInfo()) break;
+    info = info->OuterScopeInfo();
+  }
+}
+}  // namespace
+
 void BackgroundMergeTask::BeginMergeInBackground(
     LocalIsolate* isolate, DirectHandle<Script> new_script) {
   DCHECK_EQ(state_, kPendingBackgroundWork);
@@ -2161,17 +2260,18 @@ void BackgroundMergeTask::BeginMergeInBackground(
     DisallowGarbageCollection no_gc;
     Tagged<MaybeObject> maybe_new_sfi =
         new_script->shared_function_infos()->get(i);
+    Tagged<MaybeObject> maybe_old_sfi =
+        old_script->shared_function_infos()->get(i);
     if (maybe_new_sfi.IsWeak()) {
       Tagged<SharedFunctionInfo> new_sfi =
           Cast<SharedFunctionInfo>(maybe_new_sfi.GetHeapObjectAssumeWeak());
-      Tagged<MaybeObject> maybe_old_sfi =
-          old_script->shared_function_infos()->get(i);
+      bool new_bytecode = false;
       if (maybe_old_sfi.IsWeak()) {
         // The old script and the new script both have SharedFunctionInfos for
         // this function literal.
         Tagged<SharedFunctionInfo> old_sfi =
             Cast<SharedFunctionInfo>(maybe_old_sfi.GetHeapObjectAssumeWeak());
-        forwarder.Forward(new_sfi, old_sfi);
+        forwarder.AddSharedFunctionInfo(old_sfi);
         if (new_sfi->HasBytecodeArray()) {
           if (old_sfi->HasBytecodeArray()) {
             // Reset the old SFI's bytecode age so that it won't likely get
@@ -2184,7 +2284,7 @@ void BackgroundMergeTask::BeginMergeInBackground(
             new_compiled_data_for_cached_sfis_.push_back(
                 {local_heap->NewPersistentHandle(old_sfi),
                  local_heap->NewPersistentHandle(new_sfi)});
-            forwarder.AddBytecodeArray(new_sfi->GetBytecodeArray(isolate));
+            new_bytecode = true;
           }
         }
       } else {
@@ -2193,10 +2293,20 @@ void BackgroundMergeTask::BeginMergeInBackground(
         DCHECK_EQ(i, new_sfi->function_literal_id());
         new_sfi->set_script(*old_script, kReleaseStore);
         used_new_sfis_.push_back(local_heap->NewPersistentHandle(new_sfi));
-        if (new_sfi->HasBytecodeArray()) {
-          forwarder.AddBytecodeArray(new_sfi->GetBytecodeArray(isolate));
-        }
+        new_bytecode = new_sfi->HasBytecodeArray();
       }
+      if (new_bytecode) {
+        forwarder.AddBytecodeArray(new_sfi->function_literal_id(),
+                                   new_sfi->GetBytecodeArray(isolate));
+      }
+    }
+    if (maybe_old_sfi.IsWeak()) {
+      Tagged<SharedFunctionInfo> old_sfi =
+          Cast<SharedFunctionInfo>(maybe_old_sfi.GetHeapObjectAssumeWeak());
+      new_script->shared_function_infos()->set(old_sfi->function_literal_id(),
+                                               MakeWeak(old_sfi));
+      ReuseOuterScopeInfos(isolate, &forwarder, old_script, new_script,
+                           old_sfi);
     }
   }
 
@@ -2208,7 +2318,6 @@ void BackgroundMergeTask::BeginMergeInBackground(
 
   state_ = kPendingForegroundWork;
 }
-
 Handle<SharedFunctionInfo> BackgroundMergeTask::CompleteMergeInForeground(
     Isolate* isolate, DirectHandle<Script> new_script) {
   DCHECK_EQ(state_, kPendingForegroundWork);
@@ -2235,22 +2344,27 @@ Handle<SharedFunctionInfo> BackgroundMergeTask::CompleteMergeInForeground(
                                              isolate);
     }
   }
-  for (DirectHandle<SharedFunctionInfo> new_sfi : used_new_sfis_) {
-    DisallowGarbageCollection no_gc;
-    DCHECK_GE(new_sfi->function_literal_id(), 0);
+  for (int i = 0; i < old_script->shared_function_infos()->length(); ++i) {
     Tagged<MaybeObject> maybe_old_sfi =
-        old_script->shared_function_infos()->get(
-            new_sfi->function_literal_id());
+        old_script->shared_function_infos()->get(i);
+    if (new_script->shared_function_infos()->get(i) == maybe_old_sfi) continue;
+    DisallowGarbageCollection no_gc;
     if (maybe_old_sfi.IsWeak()) {
       // The old script's SFI didn't exist during the background work, but
       // does now. This means a re-merge is necessary so that any pointers to
       // the new script's SFI are updated to point to the old script's SFI.
       Tagged<SharedFunctionInfo> old_sfi =
           Cast<SharedFunctionInfo>(maybe_old_sfi.GetHeapObjectAssumeWeak());
-      forwarder.Forward(*new_sfi, old_sfi);
+      forwarder.AddSharedFunctionInfo(old_sfi);
+      ReuseOuterScopeInfos(isolate, &forwarder, old_script, new_script,
+                           old_sfi);
     } else {
+      Tagged<SharedFunctionInfo> new_sfi =
+          Cast<SharedFunctionInfo>(new_script->shared_function_infos()
+                                       ->get(i)
+                                       .GetHeapObjectAssumeWeak());
       old_script->shared_function_infos()->set(new_sfi->function_literal_id(),
-                                               MakeWeak(*new_sfi));
+                                               MakeWeak(new_sfi));
     }
   }
 
@@ -2260,12 +2374,14 @@ Handle<SharedFunctionInfo> BackgroundMergeTask::CompleteMergeInForeground(
   if (forwarder.HasAnythingToForward()) {
     for (DirectHandle<SharedFunctionInfo> new_sfi : used_new_sfis_) {
       if (new_sfi->HasBytecodeArray(isolate)) {
-        forwarder.AddBytecodeArray(new_sfi->GetBytecodeArray(isolate));
+        forwarder.AddBytecodeArray(new_sfi->function_literal_id(),
+                                   new_sfi->GetBytecodeArray(isolate));
       }
     }
     for (const auto& new_compiled_data : new_compiled_data_for_cached_sfis_) {
       if (new_compiled_data.cached_sfi->HasBytecodeArray(isolate)) {
         forwarder.AddBytecodeArray(
+            new_compiled_data.cached_sfi->function_literal_id(),
             new_compiled_data.cached_sfi->GetBytecodeArray(isolate));
       }
     }
