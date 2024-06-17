@@ -31,6 +31,7 @@
 #include "src/logging/log.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/debug-objects.h"
+#include "src/objects/js-disposable-stack.h"
 #include "src/objects/objects.h"
 #include "src/objects/smi.h"
 #include "src/objects/template-objects.h"
@@ -1719,6 +1720,11 @@ void BytecodeGenerator::GenerateBytecodeBodyWithoutImplicitFinalReturn() {
       closure_scope()->has_using_declaration()) {
     BuildDisposeScope(
         [&]() { GenerateBytecodeBodyWithoutImplicitFinalReturnOrDispose(); });
+  } else if (v8_flags.js_explicit_resource_management &&
+             closure_scope() != nullptr &&
+             closure_scope()->has_await_using_declaration()) {
+    BuildAsyncDisposeScope(
+        [&]() { GenerateBytecodeBodyWithoutImplicitFinalReturnOrDispose(); });
   } else {
     GenerateBytecodeBodyWithoutImplicitFinalReturnOrDispose();
   }
@@ -1839,6 +1845,11 @@ void BytecodeGenerator::VisitBlockMaybeDispose(Block* stmt) {
   if (v8_flags.js_explicit_resource_management && stmt->scope() != nullptr &&
       stmt->scope()->has_using_declaration()) {
     BuildDisposeScope([&]() { VisitBlockDeclarationsAndStatements(stmt); });
+  } else if (v8_flags.js_explicit_resource_management &&
+             stmt->scope() != nullptr &&
+             stmt->scope()->has_await_using_declaration()) {
+    BuildAsyncDisposeScope(
+        [&]() { VisitBlockDeclarationsAndStatements(stmt); });
   } else {
     VisitBlockDeclarationsAndStatements(stmt);
   }
@@ -2634,6 +2645,30 @@ void BytecodeGenerator::BuildDisposeScope(WrappedFunc wrapped_func) {
             .MoveRegister(body_continuation_result, args[2]);
 
         builder()->CallRuntime(Runtime::kDisposeDisposableStack, args);
+      },
+      catch_prediction());
+}
+
+template <typename WrappedFunc>
+void BytecodeGenerator::BuildAsyncDisposeScope(WrappedFunc wrapped_func) {
+  RegisterAllocationScope allocation_scope(this);
+  DisposablesStackScope disposables_stack_scope(this);
+  // set_catch_prediction(HandlerTable::ASYNC_AWAIT);
+
+  BuildTryFinally(
+      // Try block
+      [&]() { wrapped_func(); },
+      // Finally block
+      [&](Register body_continuation_token, Register body_continuation_result) {
+        RegisterList args = register_allocator()->NewRegisterList(3);
+        builder()
+            ->MoveRegister(current_disposables_stack_, args[0])
+            .MoveRegister(body_continuation_token, args[1])
+            .MoveRegister(body_continuation_result, args[2]);
+
+        builder()->CallRuntime(Runtime::kDisposeDisposableStack, args);
+        BuildAwait();
+        execution_control()->AsyncReturnAccumulator(kNoSourcePosition);
       },
       catch_prediction());
 }
@@ -4339,7 +4374,8 @@ void BytecodeGenerator::BuildVariableAssignment(
         builder()->LoadAccumulatorWithRegister(value_temp);
       }
 
-      if ((mode != VariableMode::kConst && mode != VariableMode::kUsing) ||
+      if ((mode != VariableMode::kConst && mode != VariableMode::kUsing &&
+           mode != VariableMode::kAwaitUsing) ||
           op == Token::kInit) {
         if (op == Token::kInit &&
             variable->HasHoleCheckUseInSameClosureScope()) {
@@ -4353,6 +4389,13 @@ void BytecodeGenerator::BuildVariableAssignment(
               ->MoveRegister(current_disposables_stack_, args[0])
               .StoreAccumulatorInRegister(args[1])
               .CallRuntime(Runtime::kAddDisposableValue, args);
+        }
+        if (op == Token::kInit && mode == VariableMode::kAwaitUsing) {
+          RegisterList args = register_allocator()->NewRegisterList(2);
+          builder()
+              ->MoveRegister(current_disposables_stack_, args[0])
+              .StoreAccumulatorInRegister(args[1])
+              .CallRuntime(Runtime::kAddAsyncDisposableValue, args);
         }
         builder()->StoreAccumulatorInRegister(destination);
       } else if (variable->throw_on_const_assignment(language_mode()) &&
