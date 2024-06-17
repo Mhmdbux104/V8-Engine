@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52444d84_58aa13d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-17T12:24:37Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "622e83a23e76455e23d3de6fbd7fe52c5cc49ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1660b072_00be2ba6",
+        "filename": "test/mjsunit/wasm/array-copy-errors.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-17T12:24:37Z",
+      "side": 1,
+      "message": "From the test name, I thought the target index was supposed to be in-bounds?",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 59
+      },
+      "revId": "622e83a23e76455e23d3de6fbd7fe52c5cc49ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
