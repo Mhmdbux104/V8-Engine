@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83c17d2_0b861e41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-17T08:43:10Z",
+      "side": 1,
+      "message": "This is not ready for landing, since changed version doesn\u0027t have the builtins PGO profiles prepared...",
+      "revId": "e6b95e0227d762e8af8f91d155ec7bb08b4435b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae60d7b0_7872e7e6",
+        "filename": "include/v8-version.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-17T08:43:10Z",
+      "side": 1,
+      "message": "This change is necessary to ensure that broken parsing data create by V8 version without the fix will not be reused by V8 version with the fix.\nThere are no bots that automatically update versions in chromium/XXXX branches.",
+      "revId": "e6b95e0227d762e8af8f91d155ec7bb08b4435b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
