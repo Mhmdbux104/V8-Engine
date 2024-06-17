@@ -4613,7 +4613,10 @@ MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
       IsUndefined(heap_object, isolate)) {
     return MaybeHandle<SharedFunctionInfo>();
   }
-  return handle(Cast<SharedFunctionInfo>(heap_object), isolate);
+  Tagged<SharedFunctionInfo> result = Cast<SharedFunctionInfo>(heap_object);
+  CHECK_EQ(function_literal->start_position(), result->StartPosition());
+  CHECK_EQ(function_literal->end_position(), result->EndPosition());
+  return handle(result, isolate);
 }
 template MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
     DirectHandle<Script> script, Isolate* isolate,
