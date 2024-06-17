@@ -16,6 +16,24 @@
       "message": "LGTM, with a suggestion for improvement, see below.\n\nIt took me a while to understand why this fixes/changes anything, but I think I understand the root cause of the flakiness now: `base::ConditionVariable` doesn\u0027t have a built-in queue for notifications, so if `NotifyOne` is called before `Wait`, the notification is lost and the main thread waits forever (because no second notification will come).\nSo while this patch mostly addresses that, it leaves the (very unlikely) possibility of the following sequence of events:\n\nmain: `worker_thread_.DidEnterLoop()` returns `false`\nmain: decision is made to enter `while`-loop\nworker: `did_enter_loop_ \u003d true;`  // too late for main thread to see\nworker: `cv_.NotifyOne();`  // no one waiting yet, notification is lost\nmain: `cv.Wait(\u0026m);` waits forever\n\nso I think the way to make it fully robust is to move both the updating and the reading of `did_enter_loop_` under the protection of a `MutexGuard`, in such a way that it makes the latter atomic with the decision to wait. For the updating, you can easily accomplish that by moving line 2191 to 2178; for the reading I think it would have to be:\n```\n  {\n    v8::base::MutexGuard(\u0026m);\n    if (!worker_thread.DidEnterLoop()) {\n      cv.Wait(\u0026m);\n    }\n  }\n```\nAnd I don\u0027t think we need a `while`-loop because only one notification is ever sent.\nDoes that match your analysis, or am I misunderstanding something?",
       "revId": "074d4e9b6f6919c76a58c5e38b756af08ae0f38a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "441af94f_89b39e42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-06-17T20:56:48Z",
+      "side": 1,
+      "message": "I think the idea is that it\u0027s possible for the main thread to wake before the notify is actually received,so the loop will try again if that does happen, but yeah I\u0027ll give it a go.",
+      "parentUuid": "57cbffab_3e236f20",
+      "revId": "074d4e9b6f6919c76a58c5e38b756af08ae0f38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
