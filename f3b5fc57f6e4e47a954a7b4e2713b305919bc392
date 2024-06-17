@@ -16,6 +16,40 @@
       "message": "Adam, PTAL",
       "revId": "f3b5fc57f6e4e47a954a7b4e2713b305919bc392",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "106de912_30f3f9e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-06-17T22:20:33Z",
+      "side": 1,
+      "message": "lgtm\n\nI\u0027m not entirely convinced that the memory savings we\u0027re getting from this counter-resetting behavior are worthwhile, and in the long run I think it might make more sense to get rid of resetting and use a wider int type for the counter. But I\u0027m fine with landing this for now given that it\u0027s an incremental improvement over what we have today.",
+      "revId": "f3b5fc57f6e4e47a954a7b4e2713b305919bc392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d6974a_015bd09f",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1684,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-06-17T22:20:33Z",
+      "side": 1,
+      "message": "I wish there was some way to ensure that we didn\u0027t double-call this. But I don\u0027t see a way of managing it.",
+      "revId": "f3b5fc57f6e4e47a954a7b4e2713b305919bc392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
