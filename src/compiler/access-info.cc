@@ -451,21 +451,6 @@ PropertyAccessInfo AccessInfoFactory::ComputeDataFieldAccessInfo(
         dependencies()->FieldRepresentationDependencyOffTheRecord(
             map, field_owner_map, descriptor, details_representation));
   } else if (details_representation.IsHeapObject()) {
-    if (IsNone(*descriptors_field_type)) {
-      switch (access_mode) {
-        case AccessMode::kStore:
-        case AccessMode::kStoreInLiteral:
-        case AccessMode::kDefine:
-          // Store is not safe if the field type was cleared.
-          return Invalid();
-        case AccessMode::kLoad:
-        case AccessMode::kHas:
-          break;
-      }
-
-      // The field type was cleared by the GC, so we don't know anything
-      // about the contents now.
-    }
     unrecorded_dependencies.push_back(
         dependencies()->FieldRepresentationDependencyOffTheRecord(
             map, field_owner_map, descriptor, details_representation));
@@ -1149,21 +1134,17 @@ PropertyAccessInfo AccessInfoFactory::LookupTransition(
         TryMakeRef<Object>(broker(), descriptors_field_type);
     if (!descriptors_field_type_ref.has_value()) return Invalid();
 
-    if (IsNone(*descriptors_field_type)) {
-      // Store is not safe if the field type was cleared.
-      return Invalid();
-    }
     unrecorded_dependencies.push_back(
         dependencies()->FieldRepresentationDependencyOffTheRecord(
             transition_map, transition_map, number, details_representation));
     if (IsClass(*descriptors_field_type)) {
+      OptionalMapRef maybe_field_map =
+          TryMakeRef(broker(), FieldType::AsClass(*descriptors_field_type));
       unrecorded_dependencies.push_back(
           dependencies()->FieldTypeDependencyOffTheRecord(
               transition_map, transition_map, number,
               *descriptors_field_type_ref));
       // Remember the field map, and try to infer a useful type.
-      OptionalMapRef maybe_field_map =
-          TryMakeRef(broker(), FieldType::AsClass(*descriptors_field_type));
       if (!maybe_field_map.has_value()) return Invalid();
       field_type = Type::For(maybe_field_map.value(), broker());
       field_map = maybe_field_map;

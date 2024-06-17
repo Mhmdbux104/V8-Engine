@@ -3546,8 +3546,18 @@ void MarkCompactCollector::ClearWeakReferences() {
         RecordSlot(slot.first, HeapObjectSlot(location), value);
       } else {
         if (IsMap(value)) {
+          Tagged<Map> map = Cast<Map>(value);
           // The map is non-live.
-          ClearPotentialSimpleMapTransition(Cast<Map>(value));
+          ClearPotentialSimpleMapTransition(map);
+          if (DependentCode::MarkCodeForDeoptimization(
+                  heap_->isolate(), map,
+                  DependentCode::kWeakRefLivenessGroup)) {
+            // This is done per reference and not e.g. in
+            // ClearFullMapTransitions to ensure that shared maps trigger
+            // deoptimization in each client isolate holding weak references to
+            // them.
+            have_code_to_deoptimize_ = true;
+          }
         }
         location.store(cleared_weak_ref);
       }

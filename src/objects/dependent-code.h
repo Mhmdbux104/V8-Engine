@@ -61,6 +61,10 @@ class DependentCode : public WeakArrayList {
     // Group of code objects that depends on a const-tracked let variable in
     // a ScriptContext not being changed.
     kConstTrackingLetChangedGroup = 1 << 9,
+    // Code objects which depend on a weak reference to this object, which is
+    // not embedded in the code object. For example field types. Can be set
+    // on shared maps and will be triggered for each isolate independently.
+    kWeakRefLivenessGroup = 1 << 10,
     // IMPORTANT: The last bit must fit into a Smi, i.e. into 31 bits.
   };
   using DependencyGroups = base::Flags<DependencyGroup, uint32_t>;
