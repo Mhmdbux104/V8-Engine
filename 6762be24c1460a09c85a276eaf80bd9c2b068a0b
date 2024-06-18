@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "6762be24c1460a09c85a276eaf80bd9c2b068a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c836b341_a7e82840",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-18T09:41:18Z",
+      "side": 1,
+      "message": "Can we do `if (!page) FatalProcessOutOfMemory(\"ReadOnly allocation failure\");` instead? (Like we do for other OOMs, e.g. [1])\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;drc\u003d83a589f85feb4448ceeed34c73617f06272ee798;l\u003d1663",
+      "range": {
+        "startLine": 763,
+        "startChar": 2,
+        "endLine": 763,
+        "endChar": 16
+      },
+      "revId": "6762be24c1460a09c85a276eaf80bd9c2b068a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
