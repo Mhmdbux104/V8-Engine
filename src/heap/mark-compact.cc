@@ -445,6 +445,10 @@ void MarkCompactCollector::CollectGarbage() {
   VerifyMarking();
   heap_->memory_measurement()->FinishProcessing(native_context_stats_);
 
+  if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap_)) {
+    cpp_heap->FinishMarkingAndProcessWeakness();
+  }
+
   Sweep();
   Evacuate();
   Finish();
