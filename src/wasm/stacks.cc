@@ -6,13 +6,14 @@
 
 #include "src/base/platform/platform.h"
 #include "src/execution/simulator.h"
+#include "src/wasm/wasm-engine.h"
 
 namespace v8::internal::wasm {
 
 // static
 StackMemory* StackMemory::GetCurrentStackView(Isolate* isolate) {
   base::Vector<uint8_t> view = SimulatorStack::GetCurrentStackView(isolate);
-  return new StackMemory(isolate, view.begin(), view.size());
+  return new StackMemory(view.begin(), view.size());
 }
 
 StackMemory::~StackMemory() {
@@ -23,18 +24,9 @@ StackMemory::~StackMemory() {
   if (owned_ && !allocator->DecommitPages(limit_, size_)) {
     V8::FatalProcessOutOfMemory(nullptr, "Decommit stack memory");
   }
-  DCHECK_LT(index_, isolate_->wasm_stacks().size());
-  if (index_ != isolate_->wasm_stacks().size() - 1) {
-    std::swap(isolate_->wasm_stacks()[index_], isolate_->wasm_stacks().back());
-    isolate_->wasm_stacks()[index_]->set_index(index_);
-  }
-  isolate_->wasm_stacks().pop_back();
-  for (size_t i = 0; i < isolate_->wasm_stacks().size(); ++i) {
-    SLOW_DCHECK(isolate_->wasm_stacks()[i]->index() == i);
-  }
 }
 
-StackMemory::StackMemory(Isolate* isolate) : isolate_(isolate), owned_(true) {
+StackMemory::StackMemory() : owned_(true) {
   static std::atomic<int> next_id(1);
   id_ = next_id.fetch_add(1);
   PageAllocator* allocator = GetPlatformPageAllocator();
@@ -50,10 +42,51 @@ StackMemory::StackMemory(Isolate* isolate) : isolate_(isolate), owned_(true) {
   }
 }
 
+void Initialize() {}
+
 // Overload to represent a view of the libc stack.
-StackMemory::StackMemory(Isolate* isolate, uint8_t* limit, size_t size)
-    : isolate_(isolate), limit_(limit), size_(size), owned_(false) {
+StackMemory::StackMemory(uint8_t* limit, size_t size)
+    : limit_(limit), size_(size), owned_(false) {
   id_ = 0;
+}
+
+StackMemory* StackPool::GetOrAllocate() {
+  StackMemory* stack;
+  if (freelist_.empty()) {
+    stack = StackMemory::New();
+  } else {
+    stack = freelist_.back();
+    freelist_.pop_back();
+    size_ -= stack->size_;
+  }
+  return stack;
+}
+
+void StackPool::Add(StackMemory* stack) {
+  if (size_ + stack->size_ > kMaxSize) {
+    delete stack;
+    return;
+  }
+  freelist_.push_back(stack);
+  size_ += stack->size_;
+}
+
+void StackPool::CollectFinishedStacks() {
+  for (StackMemory* stack : freelist_) {
+    delete stack;
+  }
+  freelist_.clear();
+}
+
+size_t StackPool::Size() const {
+  size_t size = 0;
+  for (auto* stack : freelist_) {
+    // Only the central stack does not own its memory, and it is never added to
+    // the pool.
+    DCHECK(stack->owned_);
+    size += stack->size_;
+  }
+  return size;
 }
 
 }  // namespace v8::internal::wasm
