@@ -25,7 +25,7 @@ OBJECT_CONSTRUCTORS_IMPL(Code, ExposedTrustedObject)
 OBJECT_CONSTRUCTORS_IMPL(GcSafeCode, HeapObject)
 
 Tagged<Code> GcSafeCode::UnsafeCastToCode() const {
-  return UncheckedCast<Code>(*this);
+  return UncheckedCast<Code>(this);
 }
 
 #define GCSAFE_CODE_FWD_ACCESSOR(ReturnType, Name) \

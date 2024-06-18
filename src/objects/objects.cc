@@ -1883,20 +1883,20 @@ int HeapObject::SizeFromMap(Tagged<Map> map) const {
   InstanceType instance_type = map->instance_type();
   if (base::IsInRange(instance_type, FIRST_FIXED_ARRAY_TYPE,
                       LAST_FIXED_ARRAY_TYPE)) {
-    return UncheckedCast<FixedArray>(*this)->AllocatedSize();
+    return UncheckedCast<FixedArray>(this)->AllocatedSize();
   }
 #define CASE(TypeCamelCase, TYPE_UPPER_CASE)                     \
   if (instance_type == TYPE_UPPER_CASE##_TYPE) {                 \
-    return UncheckedCast<TypeCamelCase>(*this)->AllocatedSize(); \
+    return UncheckedCast<TypeCamelCase>(this)->AllocatedSize(); \
   }
   SIMPLE_HEAP_OBJECT_LIST2(CASE)
 #undef CASE
   if (instance_type == SLOPPY_ARGUMENTS_ELEMENTS_TYPE) {
-    return UncheckedCast<SloppyArgumentsElements>(*this)->AllocatedSize();
+    return UncheckedCast<SloppyArgumentsElements>(this)->AllocatedSize();
   }
   if (base::IsInRange(instance_type, FIRST_CONTEXT_TYPE, LAST_CONTEXT_TYPE)) {
     if (instance_type == NATIVE_CONTEXT_TYPE) return NativeContext::kSize;
-    return Context::SizeFor(UncheckedCast<Context>(*this)->length());
+    return Context::SizeFor(UncheckedCast<Context>(this)->length());
   }
   if (instance_type == SEQ_ONE_BYTE_STRING_TYPE ||
       instance_type == INTERNALIZED_ONE_BYTE_STRING_TYPE ||
@@ -1904,18 +1904,18 @@ int HeapObject::SizeFromMap(Tagged<Map> map) const {
     // Strings may get concurrently truncated, hence we have to access its
     // length synchronized.
     return SeqOneByteString::SizeFor(
-        UncheckedCast<SeqOneByteString>(*this)->length(kAcquireLoad));
+        UncheckedCast<SeqOneByteString>(this)->length(kAcquireLoad));
   }
   if (instance_type == BYTECODE_ARRAY_TYPE) {
     return BytecodeArray::SizeFor(
-        UncheckedCast<BytecodeArray>(*this)->length(kAcquireLoad));
+        UncheckedCast<BytecodeArray>(this)->length(kAcquireLoad));
   }
   if (instance_type == EXTERNAL_POINTER_ARRAY_TYPE) {
     return ExternalPointerArray::SizeFor(
-        UncheckedCast<ExternalPointerArray>(*this)->length(kAcquireLoad));
+        UncheckedCast<ExternalPointerArray>(this)->length(kAcquireLoad));
   }
   if (instance_type == FREE_SPACE_TYPE) {
-    return UncheckedCast<FreeSpace>(*this)->size(kRelaxedLoad);
+    return UncheckedCast<FreeSpace>(this)->size(kRelaxedLoad);
   }
   if (instance_type == SEQ_TWO_BYTE_STRING_TYPE ||
       instance_type == INTERNALIZED_TWO_BYTE_STRING_TYPE ||
@@ -1923,107 +1923,107 @@ int HeapObject::SizeFromMap(Tagged<Map> map) const {
     // Strings may get concurrently truncated, hence we have to access its
     // length synchronized.
     return SeqTwoByteString::SizeFor(
-        UncheckedCast<SeqTwoByteString>(*this)->length(kAcquireLoad));
+        UncheckedCast<SeqTwoByteString>(this)->length(kAcquireLoad));
   }
   if (instance_type == FIXED_DOUBLE_ARRAY_TYPE) {
-    return UncheckedCast<FixedDoubleArray>(*this)->AllocatedSize();
+    return UncheckedCast<FixedDoubleArray>(this)->AllocatedSize();
   }
   if (instance_type == TRUSTED_FIXED_ARRAY_TYPE) {
-    return UncheckedCast<TrustedFixedArray>(*this)->AllocatedSize();
+    return UncheckedCast<TrustedFixedArray>(this)->AllocatedSize();
   }
   if (instance_type == PROTECTED_FIXED_ARRAY_TYPE) {
-    return UncheckedCast<ProtectedFixedArray>(*this)->AllocatedSize();
+    return UncheckedCast<ProtectedFixedArray>(this)->AllocatedSize();
   }
   if (instance_type == TRUSTED_WEAK_FIXED_ARRAY_TYPE) {
-    return UncheckedCast<TrustedWeakFixedArray>(*this)->AllocatedSize();
+    return UncheckedCast<TrustedWeakFixedArray>(this)->AllocatedSize();
   }
   if (instance_type == TRUSTED_BYTE_ARRAY_TYPE) {
-    return UncheckedCast<TrustedByteArray>(*this)->AllocatedSize();
+    return UncheckedCast<TrustedByteArray>(this)->AllocatedSize();
   }
   if (instance_type == FEEDBACK_METADATA_TYPE) {
     return FeedbackMetadata::SizeFor(
-        UncheckedCast<FeedbackMetadata>(*this)->slot_count(kAcquireLoad));
+        UncheckedCast<FeedbackMetadata>(this)->slot_count(kAcquireLoad));
   }
   if (base::IsInRange(instance_type, FIRST_DESCRIPTOR_ARRAY_TYPE,
                       LAST_DESCRIPTOR_ARRAY_TYPE)) {
     return DescriptorArray::SizeFor(
-        UncheckedCast<DescriptorArray>(*this)->number_of_all_descriptors());
+        UncheckedCast<DescriptorArray>(this)->number_of_all_descriptors());
   }
   if (base::IsInRange(instance_type, FIRST_WEAK_FIXED_ARRAY_TYPE,
                       LAST_WEAK_FIXED_ARRAY_TYPE)) {
-    return UncheckedCast<WeakFixedArray>(*this)->AllocatedSize();
+    return UncheckedCast<WeakFixedArray>(this)->AllocatedSize();
   }
   if (instance_type == WEAK_ARRAY_LIST_TYPE) {
     return WeakArrayList::SizeForCapacity(
-        UncheckedCast<WeakArrayList>(*this)->capacity());
+        UncheckedCast<WeakArrayList>(this)->capacity());
   }
   if (instance_type == SMALL_ORDERED_HASH_SET_TYPE) {
     return SmallOrderedHashSet::SizeFor(
-        UncheckedCast<SmallOrderedHashSet>(*this)->Capacity());
+        UncheckedCast<SmallOrderedHashSet>(this)->Capacity());
   }
   if (instance_type == SMALL_ORDERED_HASH_MAP_TYPE) {
     return SmallOrderedHashMap::SizeFor(
-        UncheckedCast<SmallOrderedHashMap>(*this)->Capacity());
+        UncheckedCast<SmallOrderedHashMap>(this)->Capacity());
   }
   if (instance_type == SMALL_ORDERED_NAME_DICTIONARY_TYPE) {
     return SmallOrderedNameDictionary::SizeFor(
-        UncheckedCast<SmallOrderedNameDictionary>(*this)->Capacity());
+        UncheckedCast<SmallOrderedNameDictionary>(this)->Capacity());
   }
   if (instance_type == SWISS_NAME_DICTIONARY_TYPE) {
     return SwissNameDictionary::SizeFor(
-        UncheckedCast<SwissNameDictionary>(*this)->Capacity());
+        UncheckedCast<SwissNameDictionary>(this)->Capacity());
   }
   if (instance_type == PROPERTY_ARRAY_TYPE) {
     return PropertyArray::SizeFor(
-        UncheckedCast<PropertyArray>(*this)->length(kAcquireLoad));
+        UncheckedCast<PropertyArray>(this)->length(kAcquireLoad));
   }
   if (instance_type == FEEDBACK_VECTOR_TYPE) {
     return FeedbackVector::SizeFor(
-        UncheckedCast<FeedbackVector>(*this)->length());
+        UncheckedCast<FeedbackVector>(this)->length());
   }
   if (instance_type == BIGINT_TYPE) {
-    return BigInt::SizeFor(UncheckedCast<BigInt>(*this)->length());
+    return BigInt::SizeFor(UncheckedCast<BigInt>(this)->length());
   }
   if (instance_type == PREPARSE_DATA_TYPE) {
-    Tagged<PreparseData> data = UncheckedCast<PreparseData>(*this);
+    Tagged<PreparseData> data = UncheckedCast<PreparseData>(this);
     return PreparseData::SizeFor(data->data_length(), data->children_length());
   }
 #define MAKE_TORQUE_SIZE_FOR(TYPE, TypeName)                \
   if (instance_type == TYPE) {                              \
-    return UncheckedCast<TypeName>(*this)->AllocatedSize(); \
+    return UncheckedCast<TypeName>(this)->AllocatedSize(); \
   }
   TORQUE_INSTANCE_TYPE_TO_BODY_DESCRIPTOR_LIST(MAKE_TORQUE_SIZE_FOR)
 #undef MAKE_TORQUE_SIZE_FOR
 
   if (instance_type == INSTRUCTION_STREAM_TYPE) {
-    return UncheckedCast<InstructionStream>(*this)->Size();
+    return UncheckedCast<InstructionStream>(this)->Size();
   }
   if (instance_type == COVERAGE_INFO_TYPE) {
     return CoverageInfo::SizeFor(
-        UncheckedCast<CoverageInfo>(*this)->slot_count());
+        UncheckedCast<CoverageInfo>(this)->slot_count());
   }
 #if V8_ENABLE_WEBASSEMBLY
   if (instance_type == WASM_TYPE_INFO_TYPE) {
     return WasmTypeInfo::SizeFor(
-        UncheckedCast<WasmTypeInfo>(*this)->supertypes_length());
+        UncheckedCast<WasmTypeInfo>(this)->supertypes_length());
   }
   if (instance_type == WASM_STRUCT_TYPE) {
     return WasmStruct::GcSafeSize(map);
   }
   if (instance_type == WASM_ARRAY_TYPE) {
-    return WasmArray::SizeFor(map, UncheckedCast<WasmArray>(*this)->length());
+    return WasmArray::SizeFor(map, UncheckedCast<WasmArray>(this)->length());
   }
   if (instance_type == WASM_NULL_TYPE) {
     return WasmNull::kSize;
   }
   if (instance_type == WASM_DISPATCH_TABLE_TYPE) {
     return WasmDispatchTable::SizeFor(
-        UncheckedCast<WasmDispatchTable>(*this)->capacity());
+        UncheckedCast<WasmDispatchTable>(this)->capacity());
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
   DCHECK_EQ(instance_type, EMBEDDER_DATA_ARRAY_TYPE);
   return EmbedderDataArray::SizeFor(
-      UncheckedCast<EmbedderDataArray>(*this)->length());
+      UncheckedCast<EmbedderDataArray>(this)->length());
 }
 
 bool HeapObject::NeedsRehashing(PtrComprCageBase cage_base) const {
@@ -2042,9 +2042,9 @@ bool HeapObject::NeedsRehashing(InstanceType instance_type) const {
   switch (instance_type) {
     case DESCRIPTOR_ARRAY_TYPE:
     case STRONG_DESCRIPTOR_ARRAY_TYPE:
-      return Cast<DescriptorArray>(*this)->number_of_descriptors() > 1;
+      return Cast<DescriptorArray>(this)->number_of_descriptors() > 1;
     case TRANSITION_ARRAY_TYPE:
-      return Cast<TransitionArray>(*this)->number_of_entries() > 1;
+      return Cast<TransitionArray>(this)->number_of_entries() > 1;
     case ORDERED_HASH_MAP_TYPE:
     case ORDERED_HASH_SET_TYPE:
       return false;  // We'll rehash from the JSMap or JSSet referencing them.
@@ -2092,11 +2092,11 @@ bool HeapObject::CanBeRehashed(PtrComprCageBase cage_base) const {
     case TRANSITION_ARRAY_TYPE:
       return true;
     case SMALL_ORDERED_HASH_MAP_TYPE:
-      return Cast<SmallOrderedHashMap>(*this)->NumberOfElements() == 0;
+      return Cast<SmallOrderedHashMap>(this)->NumberOfElements() == 0;
     case SMALL_ORDERED_HASH_SET_TYPE:
-      return Cast<SmallOrderedHashMap>(*this)->NumberOfElements() == 0;
+      return Cast<SmallOrderedHashMap>(this)->NumberOfElements() == 0;
     case SMALL_ORDERED_NAME_DICTIONARY_TYPE:
-      return Cast<SmallOrderedNameDictionary>(*this)->NumberOfElements() == 0;
+      return Cast<SmallOrderedNameDictionary>(this)->NumberOfElements() == 0;
     default:
       return false;
   }
@@ -2106,62 +2106,62 @@ template <typename IsolateT>
 void HeapObject::RehashBasedOnMap(IsolateT* isolate) {
   switch (map(isolate)->instance_type()) {
     case HASH_TABLE_TYPE:
-      Cast<ObjectHashTable>(*this)->Rehash(isolate);
+      Cast<ObjectHashTable>(this)->Rehash(isolate);
       break;
     case NAME_DICTIONARY_TYPE:
-      Cast<NameDictionary>(*this)->Rehash(isolate);
+      Cast<NameDictionary>(this)->Rehash(isolate);
       break;
     case NAME_TO_INDEX_HASH_TABLE_TYPE:
-      Cast<NameToIndexHashTable>(*this)->Rehash(isolate);
+      Cast<NameToIndexHashTable>(this)->Rehash(isolate);
       break;
     case REGISTERED_SYMBOL_TABLE_TYPE:
-      Cast<RegisteredSymbolTable>(*this)->Rehash(isolate);
+      Cast<RegisteredSymbolTable>(this)->Rehash(isolate);
       break;
     case SWISS_NAME_DICTIONARY_TYPE:
-      Cast<SwissNameDictionary>(*this)->Rehash(isolate);
+      Cast<SwissNameDictionary>(this)->Rehash(isolate);
       break;
     case GLOBAL_DICTIONARY_TYPE:
-      Cast<GlobalDictionary>(*this)->Rehash(isolate);
+      Cast<GlobalDictionary>(this)->Rehash(isolate);
       break;
     case NUMBER_DICTIONARY_TYPE:
-      Cast<NumberDictionary>(*this)->Rehash(isolate);
+      Cast<NumberDictionary>(this)->Rehash(isolate);
       break;
     case SIMPLE_NUMBER_DICTIONARY_TYPE:
-      Cast<SimpleNumberDictionary>(*this)->Rehash(isolate);
+      Cast<SimpleNumberDictionary>(this)->Rehash(isolate);
       break;
     case DESCRIPTOR_ARRAY_TYPE:
     case STRONG_DESCRIPTOR_ARRAY_TYPE:
-      DCHECK_LE(1, Cast<DescriptorArray>(*this)->number_of_descriptors());
-      Cast<DescriptorArray>(*this)->Sort();
+      DCHECK_LE(1, Cast<DescriptorArray>(this)->number_of_descriptors());
+      Cast<DescriptorArray>(this)->Sort();
       break;
     case TRANSITION_ARRAY_TYPE:
-      Cast<TransitionArray>(*this)->Sort();
+      Cast<TransitionArray>(this)->Sort();
       break;
     case SMALL_ORDERED_HASH_MAP_TYPE:
-      DCHECK_EQ(0, Cast<SmallOrderedHashMap>(*this)->NumberOfElements());
+      DCHECK_EQ(0, Cast<SmallOrderedHashMap>(this)->NumberOfElements());
       break;
     case SMALL_ORDERED_HASH_SET_TYPE:
-      DCHECK_EQ(0, Cast<SmallOrderedHashSet>(*this)->NumberOfElements());
+      DCHECK_EQ(0, Cast<SmallOrderedHashSet>(this)->NumberOfElements());
       break;
     case ORDERED_HASH_MAP_TYPE:
     case ORDERED_HASH_SET_TYPE:
       UNREACHABLE();  // We'll rehash from the JSMap or JSSet referencing them.
     case JS_MAP_TYPE: {
-      Cast<JSMap>(*this)->Rehash(isolate->AsIsolate());
+      Cast<JSMap>(this)->Rehash(isolate->AsIsolate());
       break;
     }
     case JS_SET_TYPE: {
-      Cast<JSSet>(*this)->Rehash(isolate->AsIsolate());
+      Cast<JSSet>(this)->Rehash(isolate->AsIsolate());
       break;
     }
     case SMALL_ORDERED_NAME_DICTIONARY_TYPE:
-      DCHECK_EQ(0, Cast<SmallOrderedNameDictionary>(*this)->NumberOfElements());
+      DCHECK_EQ(0, Cast<SmallOrderedNameDictionary>(this)->NumberOfElements());
       break;
     case INTERNALIZED_ONE_BYTE_STRING_TYPE:
     case INTERNALIZED_TWO_BYTE_STRING_TYPE:
       // Rare case, rehash read-only space strings before they are sealed.
       DCHECK(ReadOnlyHeap::Contains(*this));
-      Cast<String>(*this)->EnsureHash();
+      Cast<String>(this)->EnsureHash();
       break;
     default:
       // TODO(ishell): remove once b/326043780 is no longer an issue.
@@ -5775,7 +5775,7 @@ Handle<FixedArray> BaseNameDictionary<Derived, Shape>::IterationIndices(
 template <typename Derived, typename Shape>
 Tagged<Object> Dictionary<Derived, Shape>::SlowReverseLookup(
     Tagged<Object> value) {
-  Tagged<Derived> dictionary = Cast<Derived>(*this);
+  Tagged<Derived> dictionary = Cast<Derived>(this);
   ReadOnlyRoots roots = dictionary->GetReadOnlyRoots();
   for (InternalIndex i : dictionary->IterateEntries()) {
     Tagged<Object> k;

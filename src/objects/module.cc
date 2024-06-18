@@ -84,7 +84,7 @@ void Module::RecordError(Isolate* isolate, Tagged<Object> error) {
   if (IsSourceTextModule(*this)) {
     // Revert to minmal SFI in case we have already been instantiating or
     // evaluating.
-    auto self = Cast<SourceTextModule>(*this);
+    auto self = Cast<SourceTextModule>(this);
     self->set_code(self->GetSharedFunctionInfo());
   }
   SetStatusInternal(*this, Module::kErrored);
@@ -449,7 +449,7 @@ bool Module::IsGraphAsync(Isolate* isolate) const {
 
   // Only SourceTextModules may be async.
   if (!IsSourceTextModule(*this)) return false;
-  Tagged<SourceTextModule> root = Cast<SourceTextModule>(*this);
+  Tagged<SourceTextModule> root = Cast<SourceTextModule>(this);
 
   Zone zone(isolate->allocator(), ZONE_NAME);
   const size_t bucket_count = 2;

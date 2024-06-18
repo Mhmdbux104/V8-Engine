@@ -105,13 +105,13 @@ Tagged<Object> Dictionary<Derived, Shape>::ValueAtCompareAndSwap(
 
 template <typename Derived, typename Shape>
 PropertyDetails Dictionary<Derived, Shape>::DetailsAt(InternalIndex entry) {
-  return Shape::DetailsAt(Cast<Derived>(*this), entry);
+  return Shape::DetailsAt(Cast<Derived>(this), entry);
 }
 
 template <typename Derived, typename Shape>
 void Dictionary<Derived, Shape>::DetailsAtPut(InternalIndex entry,
                                               PropertyDetails value) {
-  Shape::DetailsAtPut(Cast<Derived>(*this), entry, value);
+  Shape::DetailsAtPut(Cast<Derived>(this), entry, value);
 }
 
 template <typename Derived, typename Shape>
@@ -185,7 +185,7 @@ template <typename Derived, typename Shape>
 void Dictionary<Derived, Shape>::ClearEntry(InternalIndex entry) {
   Tagged<Object> the_hole = this->GetReadOnlyRoots().the_hole_value();
   PropertyDetails details = PropertyDetails::Empty();
-  Cast<Derived>(*this)->SetEntry(entry, the_hole, the_hole, details);
+  Cast<Derived>(this)->SetEntry(entry, the_hole, the_hole, details);
 }
 
 template <typename Derived, typename Shape>
@@ -398,8 +398,7 @@ PropertyDetails GlobalDictionaryShape::DetailsAt(Tagged<Dictionary> dict,
 }
 
 template <typename Dictionary>
-void GlobalDictionaryShape::DetailsAtPut(Tagged<Dictionary> dict,
-                                         InternalIndex entry,
+void GlobalDictionaryShape::DetailsAtPut(Dictionary* dict, InternalIndex entry,
                                          PropertyDetails value) {
   DCHECK(entry.is_found());
   dict->CellAt(entry)->UpdatePropertyDetailsExceptCellType(value);

@@ -44,6 +44,10 @@ template <typename T, typename U>
 inline bool Is(Tagged<U> value) {
   return CastTraits<T>::AllowFrom(value);
 }
+template <typename T, typename U>
+inline bool Is(const U* value) {
+  return CastTraits<T>::AllowFrom(value);
+}
 
 // Only initialise the SourceLocation in debug mode.
 #ifdef DEBUG
@@ -62,9 +66,18 @@ inline Tagged<To> Cast(Tagged<From> value, const v8::SourceLocation& loc =
   return UncheckedCast<To>(value);
 }
 template <typename To, typename From>
-inline Tagged<To> Cast(const From& value, const v8::SourceLocation& loc =
-                                              INIT_SOURCE_LOCATION_IN_DEBUG) {
-  return Cast<To>(Tagged(value), loc);
+inline const To* Cast(const From* value, const v8::SourceLocation& loc =
+                                             INIT_SOURCE_LOCATION_IN_DEBUG) {
+  DCHECK_WITH_MSG_AND_LOC(Is<To>(value),
+                          V8_PRETTY_FUNCTION_VALUE_OR("Cast type check"), loc);
+  return static_cast<const To*>(value);
+}
+template <typename To, typename From>
+inline To* Cast(From* value,
+                const v8::SourceLocation& loc = INIT_SOURCE_LOCATION_IN_DEBUG) {
+  DCHECK_WITH_MSG_AND_LOC(Is<To>(value),
+                          V8_PRETTY_FUNCTION_VALUE_OR("Cast type check"), loc);
+  return static_cast<To*>(value);
 }
 template <typename To, typename From>
 inline Handle<To> Cast(Handle<From> value, const v8::SourceLocation& loc =

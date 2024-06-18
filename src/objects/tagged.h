@@ -442,6 +442,10 @@ class Tagged<HeapObject> : public StrongTaggedBase {
   // NOLINTNEXTLINE
   V8_INLINE Tagged(const HeapObjectLayout* ptr)
       : Tagged(reinterpret_cast<Address>(ptr) + kHeapObjectTag) {}
+  template <typename U = HeapObject>
+  // NOLINTNEXTLINE
+  V8_INLINE Tagged(const HeapObject* ptr)
+      : Tagged(static_cast<const U*>(ptr) -> ptr()) {}
 
   // Implicit conversion for subclasses.
   template <SubtypeOf<This> U>
@@ -663,6 +667,11 @@ class Tagged : public detail::BaseForTagged<T>::type {
   V8_INLINE Tagged(const T* ptr)
     requires CppLayoutHeapClass<U>
       : Tagged(reinterpret_cast<Address>(ptr) + kHeapObjectTag) {}
+  // NOLINTNEXTLINE
+  template <typename U = T>
+  V8_INLINE Tagged(const T* ptr)
+    requires LegacyHeapClass<U>
+      : Tagged(ptr -> ptr()) {}
 
   // Implicit conversion for subclasses.
   template <SubtypeOf<This> U>

@@ -278,7 +278,7 @@ class V8_EXPORT_PRIVATE GlobalDictionaryShape : public BaseNameDictionaryShape {
                                           InternalIndex entry);
 
   template <typename Dictionary>
-  static inline void DetailsAtPut(Tagged<Dictionary> dict, InternalIndex entry,
+  static inline void DetailsAtPut(Dictionary* dict, InternalIndex entry,
                                   PropertyDetails value);
 
   static inline Tagged<Object> Unwrap(Tagged<Object> key);

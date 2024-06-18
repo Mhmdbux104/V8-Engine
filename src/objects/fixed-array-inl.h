@@ -266,7 +266,7 @@ void TaggedArrayBase<D, S, P>::RightTrim(Isolate* isolate, int new_capacity) {
   CHECK_GT(new_capacity, 0);  // Due to possible canonicalization.
   CHECK_LE(new_capacity, old_capacity);
   if (new_capacity == old_capacity) return;
-  isolate->heap()->RightTrimArray(Cast<D>(*this), new_capacity, old_capacity);
+  isolate->heap()->RightTrimArray(Cast<D>(this), new_capacity, old_capacity);
 }
 
 // Due to right-trimming (which creates a filler object before publishing the

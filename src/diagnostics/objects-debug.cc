@@ -201,17 +201,17 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
     STRING_TYPE_LIST(STRING_TYPE_CASE)
 #undef STRING_TYPE_CASE
     if (IsConsString(*this, cage_base)) {
-      Cast<ConsString>(*this)->ConsStringVerify(isolate);
+      Cast<ConsString>(this)->ConsStringVerify(isolate);
     } else if (IsSlicedString(*this, cage_base)) {
-      Cast<SlicedString>(*this)->SlicedStringVerify(isolate);
+      Cast<SlicedString>(this)->SlicedStringVerify(isolate);
     } else if (IsThinString(*this, cage_base)) {
-      Cast<ThinString>(*this)->ThinStringVerify(isolate);
+      Cast<ThinString>(this)->ThinStringVerify(isolate);
     } else if (IsSeqString(*this, cage_base)) {
-      Cast<SeqString>(*this)->SeqStringVerify(isolate);
+      Cast<SeqString>(this)->SeqStringVerify(isolate);
     } else if (IsExternalString(*this, cage_base)) {
-      Cast<ExternalString>(*this)->ExternalStringVerify(isolate);
+      Cast<ExternalString>(this)->ExternalStringVerify(isolate);
     } else {
-      Cast<String>(*this)->StringVerify(isolate);
+      Cast<String>(this)->StringVerify(isolate);
     }
     break;
     // FixedArray types
@@ -226,7 +226,7 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
     case NUMBER_DICTIONARY_TYPE:
     case SIMPLE_NUMBER_DICTIONARY_TYPE:
     case EPHEMERON_HASH_TABLE_TYPE:
-      Cast<FixedArray>(*this)->FixedArrayVerify(isolate);
+      Cast<FixedArray>(this)->FixedArrayVerify(isolate);
       break;
     case AWAIT_CONTEXT_TYPE:
     case BLOCK_CONTEXT_TYPE:
@@ -237,20 +237,20 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
     case MODULE_CONTEXT_TYPE:
     case SCRIPT_CONTEXT_TYPE:
     case WITH_CONTEXT_TYPE:
-      Cast<Context>(*this)->ContextVerify(isolate);
+      Cast<Context>(this)->ContextVerify(isolate);
       break;
     case NATIVE_CONTEXT_TYPE:
-      Cast<NativeContext>(*this)->NativeContextVerify(isolate);
+      Cast<NativeContext>(this)->NativeContextVerify(isolate);
       break;
     case FEEDBACK_METADATA_TYPE:
-      Cast<FeedbackMetadata>(*this)->FeedbackMetadataVerify(isolate);
+      Cast<FeedbackMetadata>(this)->FeedbackMetadataVerify(isolate);
       break;
     case TRANSITION_ARRAY_TYPE:
-      Cast<TransitionArray>(*this)->TransitionArrayVerify(isolate);
+      Cast<TransitionArray>(this)->TransitionArrayVerify(isolate);
       break;
 
     case INSTRUCTION_STREAM_TYPE:
-      Cast<InstructionStream>(*this)->InstructionStreamVerify(isolate);
+      Cast<InstructionStream>(this)->InstructionStreamVerify(isolate);
       break;
     case JS_API_OBJECT_TYPE:
     case JS_ARRAY_ITERATOR_PROTOTYPE_TYPE:
@@ -266,44 +266,44 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
     case JS_SPECIAL_API_OBJECT_TYPE:
     case JS_STRING_ITERATOR_PROTOTYPE_TYPE:
     case JS_TYPED_ARRAY_PROTOTYPE_TYPE:
-      Cast<JSObject>(*this)->JSObjectVerify(isolate);
+      Cast<JSObject>(this)->JSObjectVerify(isolate);
       break;
 #if V8_ENABLE_WEBASSEMBLY
     case WASM_TRUSTED_INSTANCE_DATA_TYPE:
-      Cast<WasmTrustedInstanceData>(*this)->WasmTrustedInstanceDataVerify(
+      Cast<WasmTrustedInstanceData>(this)->WasmTrustedInstanceDataVerify(
           isolate);
       break;
     case WASM_DISPATCH_TABLE_TYPE:
-      Cast<WasmDispatchTable>(*this)->WasmDispatchTableVerify(isolate);
+      Cast<WasmDispatchTable>(this)->WasmDispatchTableVerify(isolate);
       break;
     case WASM_VALUE_OBJECT_TYPE:
-      Cast<WasmValueObject>(*this)->WasmValueObjectVerify(isolate);
+      Cast<WasmValueObject>(this)->WasmValueObjectVerify(isolate);
       break;
     case WASM_EXCEPTION_PACKAGE_TYPE:
-      Cast<WasmExceptionPackage>(*this)->WasmExceptionPackageVerify(isolate);
+      Cast<WasmExceptionPackage>(this)->WasmExceptionPackageVerify(isolate);
       break;
 #endif  // V8_ENABLE_WEBASSEMBLY
     case JS_SET_KEY_VALUE_ITERATOR_TYPE:
     case JS_SET_VALUE_ITERATOR_TYPE:
-      Cast<JSSetIterator>(*this)->JSSetIteratorVerify(isolate);
+      Cast<JSSetIterator>(this)->JSSetIteratorVerify(isolate);
       break;
     case JS_MAP_KEY_ITERATOR_TYPE:
     case JS_MAP_KEY_VALUE_ITERATOR_TYPE:
     case JS_MAP_VALUE_ITERATOR_TYPE:
-      Cast<JSMapIterator>(*this)->JSMapIteratorVerify(isolate);
+      Cast<JSMapIterator>(this)->JSMapIteratorVerify(isolate);
       break;
     case FILLER_TYPE:
       break;
     case CODE_TYPE:
-      Cast<Code>(*this)->CodeVerify(isolate);
+      Cast<Code>(this)->CodeVerify(isolate);
       break;
     case CODE_WRAPPER_TYPE:
-      Cast<CodeWrapper>(*this)->CodeWrapperVerify(isolate);
+      Cast<CodeWrapper>(this)->CodeWrapperVerify(isolate);
       break;
 
 #define MAKE_TORQUE_CASE(Name, TYPE)          \
   case TYPE:                                  \
-    Cast<Name>(*this)->Name##Verify(isolate); \
+    Cast<Name>(this)->Name##Verify(isolate); \
     break;
       // Every class that has its fields defined in a .tq file and corresponds
       // to exactly one InstanceType value is included in the following list.
@@ -312,19 +312,19 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
 #undef MAKE_TORQUE_CASE
 
     case ALLOCATION_SITE_TYPE:
-      Cast<AllocationSite>(*this)->AllocationSiteVerify(isolate);
+      Cast<AllocationSite>(this)->AllocationSiteVerify(isolate);
       break;
 
     case LOAD_HANDLER_TYPE:
-      Cast<LoadHandler>(*this)->LoadHandlerVerify(isolate);
+      Cast<LoadHandler>(this)->LoadHandlerVerify(isolate);
       break;
 
     case STORE_HANDLER_TYPE:
-      Cast<StoreHandler>(*this)->StoreHandlerVerify(isolate);
+      Cast<StoreHandler>(this)->StoreHandlerVerify(isolate);
       break;
 
     case BIG_INT_BASE_TYPE:
-      Cast<BigIntBase>(*this)->BigIntBaseVerify(isolate);
+      Cast<BigIntBase>(this)->BigIntBaseVerify(isolate);
       break;
 
     case JS_CLASS_CONSTRUCTOR_TYPE:
@@ -335,7 +335,7 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
   case TYPE##_TYPED_ARRAY_CONSTRUCTOR_TYPE:
       TYPED_ARRAYS(TYPED_ARRAY_CONSTRUCTORS_SWITCH)
 #undef TYPED_ARRAY_CONSTRUCTORS_SWITCH
-      Cast<JSFunction>(*this)->JSFunctionVerify(isolate);
+      Cast<JSFunction>(this)->JSFunctionVerify(isolate);
       break;
     case JS_LAST_DUMMY_API_OBJECT_TYPE:
       UNREACHABLE();
@@ -2380,7 +2380,7 @@ void Script::ScriptVerify(Isolate* isolate) {
 }
 
 void NormalizedMapCache::NormalizedMapCacheVerify(Isolate* isolate) {
-  Cast<WeakFixedArray>(*this)->WeakFixedArrayVerify(isolate);
+  Cast<WeakFixedArray>(this)->WeakFixedArrayVerify(isolate);
   if (v8_flags.enable_slow_asserts) {
     for (int i = 0; i < length(); i++) {
       Tagged<MaybeObject> e = WeakFixedArray::get(i);
@@ -2502,7 +2502,7 @@ void JSObject::IncrementSpillStatistics(Isolate* isolate,
     info->number_of_fast_unused_fields_ += map()->UnusedPropertyFields();
   } else if (IsJSGlobalObject(*this)) {
     Tagged<GlobalDictionary> dict =
-        Cast<JSGlobalObject>(*this)->global_dictionary(kAcquireLoad);
+        Cast<JSGlobalObject>(this)->global_dictionary(kAcquireLoad);
     info->number_of_slow_used_properties_ += dict->NumberOfElements();
     info->number_of_slow_unused_properties_ +=
         dict->Capacity() - dict->NumberOfElements();
