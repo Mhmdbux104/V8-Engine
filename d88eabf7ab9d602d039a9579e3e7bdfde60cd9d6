@@ -190,6 +190,30 @@
       },
       "revId": "d88eabf7ab9d602d039a9579e3e7bdfde60cd9d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6369c85_013ab8dc",
+        "filename": "test/cctest/compiler/test-baseline-batch-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-06-18T14:23:05Z",
+      "side": 1,
+      "message": "Fair enough, I\u0027ve removed the test case. Kind of a shame though :(",
+      "parentUuid": "46bc659b_3e1fde63",
+      "range": {
+        "startLine": 94,
+        "startChar": 19,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "d88eabf7ab9d602d039a9579e3e7bdfde60cd9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
