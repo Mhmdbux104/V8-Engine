@@ -45,6 +45,15 @@ class V8_EXPORT_PRIVATE MarkerBase {
     kSteele,
   };
 
+  enum class CrossThreadRootMarking {
+    // Automatically marks cross thread roots at the start of the atomic pause.
+    kAutomatic,
+    // Rely on manual calls to mark the cross thread roots sometime during the
+    // atomic pause. This allows for minimizing the time window for which a
+    // process global mutex must be acquired.
+    kManual,
+  };
+
   // Pauses concurrent marking if running while this scope is active.
   class PauseConcurrentMarkingScope final {
    public:
@@ -70,7 +79,8 @@ class V8_EXPORT_PRIVATE MarkerBase {
   // - stops incremental/concurrent marking;
   // - flushes back any in-construction worklists if needed;
   // - Updates the MarkingConfig if the stack state has changed;
-  void EnterAtomicPause(StackState);
+  void EnterAtomicPause(
+      StackState, CrossThreadRootMarking = CrossThreadRootMarking::kAutomatic);
 
   // Re-enable concurrent marking assuming it isn't enabled yet in GC cycle.
   void ReEnableConcurrentMarking();
@@ -98,6 +108,8 @@ class V8_EXPORT_PRIVATE MarkerBase {
   // - ProcessWeakness()
   // - LeaveAtomicPause()
   void FinishMarking(StackState);
+
+  void MarkCrossThreadRoots();
 
   void ProcessWeakness();
 
@@ -150,9 +162,9 @@ class V8_EXPORT_PRIVATE MarkerBase {
   bool ProcessWorklistsWithDeadline(size_t marked_bytes_deadline,
                                     v8::base::TimeTicks time_deadline);
 
-  void VisitRoots(StackState);
-
-  bool VisitCrossThreadPersistentsIfNeeded();
+  void VisitRoots(StackState,
+                  CrossThreadRootMarking = CrossThreadRootMarking::kAutomatic);
+  void VisitCrossThreadRoots();
 
   void MarkNotFullyConstructedObjects();
 

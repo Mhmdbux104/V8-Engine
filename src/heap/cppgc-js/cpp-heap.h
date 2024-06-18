@@ -148,6 +148,7 @@ class V8_EXPORT_PRIVATE CppHeap final
   void FinishMarkingAndStartSweeping();
   void EnterFinalPause(cppgc::EmbedderStackState stack_state);
   bool FinishConcurrentMarkingIfNeeded();
+  void MarkCrossThreadRoots();
 
   // This method is used to re-enable concurrent marking when the isolate is
   // moved into the foreground. This method expects that concurrent marking was
