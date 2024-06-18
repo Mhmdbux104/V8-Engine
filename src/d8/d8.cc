@@ -3776,6 +3776,32 @@ MaybeLocal<Context> Shell::CreateEvaluationContext(Isolate* isolate) {
     context->Global()->Set(context, name, console).FromJust();
   }
 
+  {
+    Local<Object> d8 =
+        context->Global()
+            ->Get(context, v8::String::NewFromUtf8Literal(isolate, "d8"))
+            .ToLocalChecked()
+            .As<Object>();
+    {
+      Local<String> name = v8::String::NewFromUtf8Literal(
+          isolate, "getContinuationPreservedEmbedderData");
+      d8->Set(context, name,
+              context->GetExtrasBindingObject()
+                  ->Get(context, name)
+                  .ToLocalChecked())
+          .FromJust();
+    }
+    {
+      Local<String> name = v8::String::NewFromUtf8Literal(
+          isolate, "setContinuationPreservedEmbedderData");
+      d8->Set(context, name,
+              context->GetExtrasBindingObject()
+                  ->Get(context, name)
+                  .ToLocalChecked())
+          .FromJust();
+    }
+  }
+
   return handle_scope.Escape(context);
 }
 
