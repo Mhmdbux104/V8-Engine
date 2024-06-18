@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca9aba1_a2de4643",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-18T11:26:12Z",
+      "side": 1,
+      "message": "PTAL, fingers crossed for GCC working (otherwise I guess we have to wait until GCC support has ended)",
+      "revId": "78d8aa3bf5582ca0c9f961e51ee6b637c3da3b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
