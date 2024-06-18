@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "ad3233754ba726337a4844f1324202881b5529a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f63aa0ac_a56fc11f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-18T08:53:37Z",
+      "side": 1,
+      "message": "I was also considering introducing a `TableIndexImmediate`, but then I saw that in [this CL](https://crrev.com/c/2928498) we actually merged them. \nI don\u0027t have a strong preference, so I am fine with having both.\n\nHowever, if we want to do the distinction, we should change the parameters of the table instructions in Turboshaft and Liftoff too from `IndexImmediate` to `TableIndexImmediate`.",
+      "revId": "ad3233754ba726337a4844f1324202881b5529a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acba8727_63413241",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2000,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-18T08:53:37Z",
+      "side": 1,
+      "message": "nit: put ` around IndexImmediate?",
+      "range": {
+        "startLine": 2000,
+        "startChar": 55,
+        "endLine": 2000,
+        "endChar": 69
+      },
+      "revId": "ad3233754ba726337a4844f1324202881b5529a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
