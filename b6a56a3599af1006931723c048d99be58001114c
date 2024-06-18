@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "189ff1a4_096acbae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-18T12:02:02Z",
+      "side": 1,
+      "message": "Nit: \"so\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 67,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "b6a56a3599af1006931723c048d99be58001114c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eae02638_b2825a63",
@@ -14,6 +37,23 @@
       "writtenOn": "2024-06-18T12:00:50Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "b6a56a3599af1006931723c048d99be58001114c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "037397b5_c6b2e083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-18T12:02:02Z",
+      "side": 1,
+      "message": "LGTM",
       "revId": "b6a56a3599af1006931723c048d99be58001114c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
