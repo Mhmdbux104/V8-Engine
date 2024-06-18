@@ -123,6 +123,24 @@
       "parentUuid": "8ebc9d10_2e7790a9",
       "revId": "b0405237933b87d79005a3918ae6ed07ed7e4d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254242c0_aa8e8268",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-18T19:15:40Z",
+      "side": 1,
+      "message": "Wait actually no, this just works as expected. Once uint32 overflows uint30, it\u0027ll overflow uint30 2 more times until it itself overflows. Wraparound just works as expected.",
+      "parentUuid": "35ced9c3_6ba844c6",
+      "revId": "b0405237933b87d79005a3918ae6ed07ed7e4d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
