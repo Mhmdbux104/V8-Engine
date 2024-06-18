@@ -51,6 +51,24 @@
       "parentUuid": "7213dd52_162967f0",
       "revId": "b0405237933b87d79005a3918ae6ed07ed7e4d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "528f470c_22180c7e",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-06-18T18:49:22Z",
+      "side": 1,
+      "message": "I think I prefer (unsigned!) overflow to crashing. But now I hit a bit of C++ I\u0027m not familiar with: can we make the Isolate counter\u0027s bit-width the same as the storage in the SourceTextModule (and continue to get nice unsigned overflow behavior)?",
+      "parentUuid": "283a5391_f3d033c6",
+      "revId": "b0405237933b87d79005a3918ae6ed07ed7e4d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
