@@ -85,6 +85,90 @@
       "message": "I\u0027m mixing comments with https://chromium-review.googlesource.com/c/v8/v8/+/5051400, sorry :_(",
       "revId": "ec9bfd92b355e3eed8fc9e7b2eaf5047a85d81e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f71d0a9f_eeeed4b7",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2024-06-18T07:19:39Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure V8 doesn\u0027t like to bundle std::regex.\n\nYou could use a V8 regex, like this: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/inspector/v8-debugger-agent-impl.cc;l\u003d585;drc\u003d90cac1911508d3d682a67c97aa62483eb712f69a;bpv\u003d1;bpt\u003d1",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "384c5866_c246938d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/debug/debug-coverage.cc",
+              "range": {
+                "startLine": 7,
+                "startChar": 0,
+                "endLine": 8,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cstring\u003e\n"
+            },
+            {
+              "path": "src/debug/debug-coverage.cc",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "#include \"src/utils/utils.h\"\n"
+            },
+            {
+              "path": "src/debug/debug-coverage.cc",
+              "range": {
+                "startLine": 649,
+                "startChar": 0,
+                "endLine": 652,
+                "endChar": 0
+              },
+              "replacement": "      bool match \u003d String::cast(script-\u003ename())\n                       -\u003eIsOneByteEqualTo(v8_flags.coverage_file_filter);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ec9bfd92b355e3eed8fc9e7b2eaf5047a85d81e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e296d760_4c883c95",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2813,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2024-06-18T07:19:39Z",
+      "side": 1,
+      "message": "This is not a great API design. V8 flags are for internal configuration, testing, and experimentation.\n\nIf you want to do it the clean way, you should consider extending the Chrome DevTools protocol method to specify the filter.\n\nBut that begs the question of what you want to achieve with this change. In the issue, I summarized that there are three ways to do it:\na) selectively instrument\nb) selectively collect\nc) post-process\n\nIt seems like (c) is the status quo. Please elaborate at least in the issue (even better: a design doc) why you need (b).",
+      "range": {
+        "startLine": 2813,
+        "startChar": 14,
+        "endLine": 2813,
+        "endChar": 34
+      },
+      "revId": "ec9bfd92b355e3eed8fc9e7b2eaf5047a85d81e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
