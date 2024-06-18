@@ -1670,8 +1670,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return id;
   }
 
-  // https://github.com/tc39/proposal-top-level-await/pull/159
-  // TODO(syg): Update to actual spec link once merged.
+  // ES#sec-async-module-execution-fulfilled
+  // step 10
   //
   // According to the spec, modules that depend on async modules (i.e. modules
   // with top-level await) must be evaluated in order in which their
@@ -1680,11 +1680,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // [[AsyncEvaluating]] to true grabs the next ordinal.
   unsigned NextModuleAsyncEvaluatingOrdinal() {
     unsigned ordinal = next_module_async_evaluating_ordinal_++;
+    // For simplicity, instead of trying to reset the ordinal, V8 crashes if
+    // more than 2^30-1 modules that have top-level await or modules that depend
+    // on top-level await are loaded during an isolate's lifetime.
     CHECK_LT(ordinal, kMaxModuleAsyncEvaluatingOrdinal);
     return ordinal;
   }
-
-  inline void DidFinishModuleAsyncEvaluation(unsigned ordinal);
 
   void AddCallCompletedCallback(CallCompletedCallback callback);
   void RemoveCallCompletedCallback(CallCompletedCallback callback);
