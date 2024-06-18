@@ -1878,14 +1878,8 @@ class WasmDecoder : public Decoder {
 
   bool Validate(const uint8_t* pc, MemoryIndexImmediate& imm) {
     size_t num_memories = module_->memories.size();
-    if (!VALIDATE(this->enabled_.has_multi_memory() ||
-                  (imm.index == 0 && imm.length == 1))) {
-      DecodeError(pc,
-                  "expected a single 0 byte for the memory index, found %u "
-                  "encoded in %u bytes; pass --experimental-wasm-multi-memory "
-                  "to enable multi-memory support",
-                  imm.index, imm.length);
-      return false;
+    if (imm.index > 0 || imm.length > 1) {
+      this->detected_->Add(kFeature_multi_memory);
     }
 
     if (!VALIDATE(imm.index < num_memories)) {
