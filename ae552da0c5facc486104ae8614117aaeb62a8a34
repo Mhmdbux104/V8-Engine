@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "075436b1_5d8fe9b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-18T09:35:47Z",
+      "side": 1,
+      "message": "Merging to 12.6, PTAL. No changes from the original CL except some minor merge conflicts around DirectHandle.",
+      "revId": "ae552da0c5facc486104ae8614117aaeb62a8a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
