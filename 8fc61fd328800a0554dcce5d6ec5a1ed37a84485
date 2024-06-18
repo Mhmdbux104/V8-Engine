@@ -39,6 +39,30 @@
       },
       "revId": "8fc61fd328800a0554dcce5d6ec5a1ed37a84485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f8d4f4_b6903f23",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-18T11:46:16Z",
+      "side": 1,
+      "message": "Currently no, but in a follow-up CLs I\u0027ll add a flag describing what kind of callback we are calling (this is necessary for ExceptionState removal).",
+      "parentUuid": "5d6a1be3_90e2a2a1",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 49
+      },
+      "revId": "8fc61fd328800a0554dcce5d6ec5a1ed37a84485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
