@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1332fceb_721bdff5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-06-18T15:01:35Z",
+      "side": 1,
+      "message": "PTAL (likely this is missing out on something... but for the sake of jetstream this shoudl be good enough)",
+      "revId": "d042e66815ef4164f177b7a0e04674a1e2e7399b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
