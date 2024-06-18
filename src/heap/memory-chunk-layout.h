@@ -73,6 +73,7 @@ class V8_EXPORT_PRIVATE MemoryChunkLayout {
     FIELD(Heap*, Heap),
     FIELD(Address, AreaStart),
     FIELD(Address, Owner),
+    FIELD(Address, ROHeap),
     // MutablePageMetadata fields:
     FIELD(SlotSet* [kNumSets], SlotSet),
     FIELD(TypedSlotsSet* [kNumSets], TypedSlotSet),
