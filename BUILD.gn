@@ -7727,6 +7727,10 @@ template("v8_fuzzer") {
   }
 }
 
+v8_fuzzer("example_fuzzer") {
+  sources = [ "test/fuzzer/example-fuzzer.cc" ]
+}
+
 v8_fuzzer("json_fuzzer") {
   sources = [ "test/fuzzer/json.cc" ]
 }
