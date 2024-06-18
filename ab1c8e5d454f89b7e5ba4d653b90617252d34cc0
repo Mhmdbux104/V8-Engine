@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d094bca2_7345785f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-06-18T08:36:03Z",
+      "side": 1,
+      "message": "PTAL. This is the follow-up CL of https://chromium-review.googlesource.com/c/v8/v8/+/4750231\n\nPinpoint test shows +0.4% to Speedometer2 (+3.8% to React-Redux) when Maglev and Turbofan are enabled. I didn\u0027t see the same improvement to Speedometer3, but there is a ~10% reduction of the builtin call count to KeyedLoadIC_Megamorphic.\nhttps://pinpoint-dot-chromeperf.appspot.com/job/1295ab87410000",
+      "revId": "ab1c8e5d454f89b7e5ba4d653b90617252d34cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
