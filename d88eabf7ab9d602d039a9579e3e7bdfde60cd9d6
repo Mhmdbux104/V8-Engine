@@ -214,6 +214,30 @@
       },
       "revId": "d88eabf7ab9d602d039a9579e3e7bdfde60cd9d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "892f93dc_0b2cd036",
+        "filename": "test/cctest/compiler/test-baseline-batch-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-18T14:57:44Z",
+      "side": 1,
+      "message": "yeah I agree, it\u0027s a shame but I think we put enough effort into trying to make it work to be able to cut losses here.",
+      "parentUuid": "c6369c85_013ab8dc",
+      "range": {
+        "startLine": 94,
+        "startChar": 19,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "d88eabf7ab9d602d039a9579e3e7bdfde60cd9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
