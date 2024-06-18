@@ -22,6 +22,7 @@ class Heap;
 class MemoryChunkMetadata;
 class ReadOnlyPageMetadata;
 class PageMetadata;
+class SharedReadOnlyHeap;
 class LargePageMetadata;
 class CodeStubAssembler;
 class ExternalReference;
@@ -305,6 +306,8 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
 #else
   bool IsTrusted() const { return IsFlagSet(IS_TRUSTED); }
 #endif
+
+  SharedReadOnlyHeap* ro_heap();
 
   static intptr_t GetAlignmentForAllocation() { return kAlignment; }
   // The macro and code stub assemblers need access to the alignment mask to
