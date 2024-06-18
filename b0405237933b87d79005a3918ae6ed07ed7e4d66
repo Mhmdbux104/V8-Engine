@@ -16,6 +16,23 @@
       "message": "Went with the suggestion of removing the reset. 2^30-1 modules ought to be enough for anyone during an isolate\u0027s runtime.",
       "revId": "b0405237933b87d79005a3918ae6ed07ed7e4d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7213dd52_162967f0",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-06-18T18:33:54Z",
+      "side": 1,
+      "message": "What if we just let this overflow? Then we\u0027d get incorrect module loading behavior but not crashing. I think that might be a better fallback, especially since it\u0027s not avoidable for very-long-running Isolates. Thoughts?",
+      "revId": "b0405237933b87d79005a3918ae6ed07ed7e4d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
