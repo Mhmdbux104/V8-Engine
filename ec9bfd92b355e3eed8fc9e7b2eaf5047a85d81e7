@@ -33,6 +33,23 @@
       "message": "I think we need to align on the design for this. I\u0027m adding a comment in the crbug.",
       "revId": "ec9bfd92b355e3eed8fc9e7b2eaf5047a85d81e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "347fda88_eb62b2b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2024-06-18T03:56:51Z",
+      "side": 1,
+      "message": "I came back into this one. After a couple nites dealing with this. I believe that `coverage_enabled` is not exactly doing that much in the coverage.\n\nBy running a simple search, it is not doing anything from the \"script\" instrumentation point of view, except for the call counting (as required in design doc goals -yes, I read them-).\n\nSee: https://source.chromium.org/search?q\u003dcoverage_enabled\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F\n\nThe coverage code seems to iterate over all the scripts in the isolate.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/debug/debug-coverage.cc;l\u003d635?q\u003dscriptIt%5C(isolate%5C);\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F\n\nThat\u0027s why I decided to discard from the report side at the end.\n\nI changed my fork to disable code and block coverage by setting the flag always as false. And that is how I came into the conclusion that the only \"instrumentation\" over those flags are for block coverage, but they will still being reported as the collector is iterating all scripts in isolate.\n\nI\u0027m gonna send another change proposing a mix between discarding at the end of the report and avoid using regex and use something like maglev does.",
+      "revId": "ec9bfd92b355e3eed8fc9e7b2eaf5047a85d81e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
