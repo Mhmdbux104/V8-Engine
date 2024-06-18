@@ -38,7 +38,8 @@ class BytecodeOffsetTableBuilder {
   }
 
   template <typename IsolateT>
-  Handle<TrustedByteArray> ToBytecodeOffsetTable(IsolateT* isolate);
+  V8_EXPORT_PRIVATE MaybeHandle<TrustedByteArray> ToBytecodeOffsetTable(
+      IsolateT* isolate);
 
   void Reserve(size_t size) { bytes_.reserve(size); }
 
@@ -46,6 +47,10 @@ class BytecodeOffsetTableBuilder {
   size_t previous_pc_ = 0;
   std::vector<uint8_t> bytes_;
 };
+
+extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+    MaybeHandle<TrustedByteArray> BytecodeOffsetTableBuilder::
+        ToBytecodeOffsetTable(LocalIsolate* isolate);
 
 class BaselineCompiler {
  public:
