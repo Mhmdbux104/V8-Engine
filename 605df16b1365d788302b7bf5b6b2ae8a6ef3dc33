@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee853d30_ad9421bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-06-18T08:44:37Z",
+      "side": 1,
+      "message": "Thank you!\nJust one little final comment.\nPlease also let me know if this is ready to submit afterwards.",
+      "revId": "605df16b1365d788302b7bf5b6b2ae8a6ef3dc33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd79d0b9_fed680d5",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2588,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-06-18T08:44:37Z",
+      "side": 1,
+      "message": "Could you change this to `MB` for ease of use?\nThere is a constant `MB` you can then use in the interpreter (i.e. `approx \u003c v8_flags.experimental_regexp_engine_capture_group_opt_max_memory_usage * MB`",
+      "range": {
+        "startLine": 2588,
+        "startChar": 14,
+        "endLine": 2588,
+        "endChar": 75
+      },
+      "revId": "605df16b1365d788302b7bf5b6b2ae8a6ef3dc33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
