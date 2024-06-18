@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2320ec0_cc2fdefe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-18T10:40:01Z",
+      "side": 1,
+      "message": "PTAL\nAddressing the [last comment on the submitted CL](https://chromium-review.googlesource.com/c/v8/v8/+/5580811/comment/5ac37317_9e76ba09/).\nThis should not collide with your changes.",
+      "revId": "d40988fc9fbf13a20ac3ef516e0f3f4132ca5100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
