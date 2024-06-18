@@ -2891,7 +2891,7 @@ Node* WasmGraphBuilder::BuildImportCall(
                         WasmDispatchTable::kRefBias))));
 
   Node* target = gasm_->LoadFromObject(
-      MachineType::Pointer(), dispatch_table,
+      MachineType::IndirectPointer(), dispatch_table,
       gasm_->IntAdd(dispatch_table_entry_offset,
                     gasm_->IntPtrConstant(wasm::ObjectAccess::ToTagged(
                         WasmDispatchTable::kEntriesOffset +
@@ -3072,7 +3072,7 @@ Node* WasmGraphBuilder::BuildIndirectCall(uint32_t table_index,
                     gasm_->IntPtrConstant(WasmDispatchTable::kRefBias)));
 
   Node* target = gasm_->LoadFromObject(
-      MachineType::Pointer(), dispatch_table,
+      MachineType::IndirectPointer(), dispatch_table,
       gasm_->IntAdd(dispatch_table_entry_offset,
                     gasm_->IntPtrConstant(WasmDispatchTable::kTargetBias)));
   args[0] = target;
@@ -3093,7 +3093,7 @@ Node* WasmGraphBuilder::BuildLoadCallTargetFromExportedFunctionData(
       function_data, wasm::ObjectAccess::ToTagged(
                          WasmExportedFunctionData::kProtectedInternalOffset));
   return gasm_->LoadFromObject(
-      MachineType::Pointer(), internal,
+      MachineType::IndirectPointer(), internal,
       wasm::ObjectAccess::ToTagged(WasmInternalFunction::kCallTargetOffset));
 }
 

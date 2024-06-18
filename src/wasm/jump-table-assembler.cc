@@ -30,7 +30,8 @@ void JumpTableAssembler::GenerateLazyCompileTable(
 }
 
 void JumpTableAssembler::InitializeJumpsToLazyCompileTable(
-    Address base, uint32_t num_slots, Address lazy_compile_table_start) {
+    Address base, uint32_t global_table_base, uint32_t num_slots,
+    Address lazy_compile_table_start) {
   uint32_t jump_table_size = SizeForNumberOfSlots(num_slots);
   WritableJitAllocation jit_allocation = ThreadIsolation::LookupJitAllocation(
       base, RoundUp<kCodeAlignment>(jump_table_size),
@@ -47,6 +48,9 @@ void JumpTableAssembler::InitializeJumpsToLazyCompileTable(
     Address target =
         lazy_compile_table_start +
         JumpTableAssembler::LazyCompileSlotIndexToOffset(slot_index);
+
+    GetProcessWideWasmCodePointerTable()->UpdateEntry(
+        global_table_base + slot_index, target);
 
     int offset_before_emit = jtasm.pc_offset();
     // This function initializes the first jump table with jumps to the lazy
