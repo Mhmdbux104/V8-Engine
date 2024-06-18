@@ -16,6 +16,23 @@
       "message": "PTAL\nAddressing the [last comment on the submitted CL](https://chromium-review.googlesource.com/c/v8/v8/+/5580811/comment/5ac37317_9e76ba09/).\nThis should not collide with your changes.",
       "revId": "d40988fc9fbf13a20ac3ef516e0f3f4132ca5100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "377e36d1_0b13304c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-18T10:43:10Z",
+      "side": 1,
+      "message": "Thanks! LGTM.",
+      "revId": "d40988fc9fbf13a20ac3ef516e0f3f4132ca5100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
