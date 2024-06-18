@@ -150,6 +150,8 @@ bool MemoryChunk::IsTrusted() const {
   return is_trusted;
 }
 
+SoleReadOnlyHeap* MemoryChunk::ro_heap() { return metadata_->ro_heap(); }
+
 size_t MemoryChunk::Offset(Address addr) const {
   DCHECK_GE(addr, Metadata()->area_start());
   DCHECK_LE(addr, address() + Metadata()->size());

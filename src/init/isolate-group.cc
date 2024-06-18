@@ -9,6 +9,7 @@
 #include "src/common/ptr-compr-inl.h"
 #include "src/execution/isolate.h"
 #include "src/heap/code-range.h"
+#include "src/heap/read-only-heap.h"
 #include "src/heap/trusted-range.h"
 #include "src/sandbox/sandbox.h"
 #include "src/utils/memcopy.h"
@@ -49,20 +50,21 @@ struct PtrComprCageReservationParams
 };
 #endif  // V8_COMPRESS_POINTERS
 
-#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+#if COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL || !COMPRESS_POINTERS_BOOL
 // static
 IsolateGroup* IsolateGroup::GetProcessWideIsolateGroup() {
   static ::v8::base::LeakyObject<IsolateGroup> global_isolate_group_;
   return global_isolate_group_.get();
 }
-#endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+#endif  // COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL || !COMPRESS_POINTERS_BOOL
 
 // static
 void IsolateGroup::InitializeOncePerProcess() {
-#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
-  IsolateGroup *group = GetProcessWideIsolateGroup();
+#if COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL || !COMPRESS_POINTERS_BOOL
+  IsolateGroup* group = GetProcessWideIsolateGroup();
   DCHECK(!group->reservation_.IsReserved());
 
+#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
   PtrComprCageReservationParams params;
   base::AddressRegion existing_reservation;
 #ifdef V8_ENABLE_SANDBOX
@@ -100,6 +102,18 @@ void IsolateGroup::InitializeOncePerProcess() {
   group->trusted_pointer_compression_cage_ = &group->reservation_;
 #endif  // V8_ENABLE_SANDBOX
 #endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+
+#if !COMPRESS_POINTERS_BOOL
+  group->pointer_compression_cage_ = &group->reservation_;
+  group->trusted_pointer_compression_cage_ = &group->reservation_;
+  group->page_allocator_ = GetPlatformPageAllocator();
+#endif  // !COMPRESS_POINTERS_BOOL
+
+#endif  // COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL || !COMPRESS_POINTERS_BOOL
+}
+
+Address IsolateGroup::read_only_heap_addr() {
+  return reinterpret_cast<Address>(&shared_ro_heap_);
 }
 
 // static
@@ -130,27 +144,28 @@ IsolateGroup* IsolateGroup::New() {
 
 // static
 IsolateGroup* IsolateGroup::AcquireGlobal() {
-#if defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE)
+#if COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL || !COMPRESS_POINTERS_BOOL
   return GetProcessWideIsolateGroup()->Acquire();
 #else
   return nullptr;
-#endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+#endif  // COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL || !COMPRESS_POINTERS_BOOL
 }
 
 // static
 void IsolateGroup::ReleaseGlobal() {
-#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+#if COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL || !COMPRESS_POINTERS_BOOL
   if (CodeRange* code_range = CodeRange::GetProcessWideCodeRange()) {
     code_range->Free();
   }
 
-  IsolateGroup *group = GetProcessWideIsolateGroup();
+  IsolateGroup* group = GetProcessWideIsolateGroup();
   CHECK_EQ(group->reference_count_.load(), 1);
+  CHECK(!group->has_shared_space_isolate());
   group->page_allocator_ = nullptr;
   group->trusted_pointer_compression_cage_ = nullptr;
   group->pointer_compression_cage_ = nullptr;
   group->reservation_.Free();
-#endif  // V8_COMPRESS_POINTERS_IN_SHARED_CAGE
+#endif  // COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL || !COMPRESS_POINTERS_BOOL
 }
 
 }  // namespace internal
