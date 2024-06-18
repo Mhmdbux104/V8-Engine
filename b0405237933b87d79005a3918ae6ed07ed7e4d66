@@ -33,6 +33,24 @@
       "message": "What if we just let this overflow? Then we\u0027d get incorrect module loading behavior but not crashing. I think that might be a better fallback, especially since it\u0027s not avoidable for very-long-running Isolates. Thoughts?",
       "revId": "b0405237933b87d79005a3918ae6ed07ed7e4d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "283a5391_f3d033c6",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-18T18:37:10Z",
+      "side": 1,
+      "message": "Yep, also fine with me. Thinking it through, hard crashing forces the user to restart the browser. Incorrect behavior will be more mysterious to debug but I feel like it\u0027s ingrained in people\u0027s minds that if things go wonky and you haven\u0027t closed your browser window in a month, you\u0027re going to try to restart it anyway.",
+      "parentUuid": "7213dd52_162967f0",
+      "revId": "b0405237933b87d79005a3918ae6ed07ed7e4d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
