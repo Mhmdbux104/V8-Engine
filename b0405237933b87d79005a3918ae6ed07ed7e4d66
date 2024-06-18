@@ -105,6 +105,24 @@
       "parentUuid": "cf8f44bc_4501e026",
       "revId": "b0405237933b87d79005a3918ae6ed07ed7e4d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35ced9c3_6ba844c6",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-18T19:13:29Z",
+      "side": 1,
+      "message": "Yeah, you\u0027d get two wraparound points: one when uint32 overflows uint30, and another when uint32 itself overflows. But that\u0027s... fine? Like once you go past the first overflow point it\u0027s already incorrect. What\u0027s another wraparound?",
+      "parentUuid": "8ebc9d10_2e7790a9",
+      "revId": "b0405237933b87d79005a3918ae6ed07ed7e4d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
