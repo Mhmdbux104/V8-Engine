@@ -816,6 +816,14 @@ bool CppHeap::ShouldFinalizeIncrementalMarking() const {
   return !incremental_marking_supported() || IsTracingDone();
 }
 
+void CppHeap::MarkCrossThreadRoots() {
+  if (!TracingInitialized()) {
+    return;
+  }
+  DCHECK(in_atomic_pause_);
+  marker_->To<UnifiedHeapMarker>().MarkCrossThreadRoots();
+}
+
 void CppHeap::EnterFinalPause(cppgc::EmbedderStackState stack_state) {
   CHECK(!IsGCForbidden());
   // Enter atomic pause even if tracing is not initialized. This is needed to
@@ -832,7 +840,9 @@ void CppHeap::EnterFinalPause(cppgc::EmbedderStackState stack_state) {
             heap, *GetV8MarkingWorklists(isolate_, *collection_type_),
             *collection_type_));
   }
-  marker.EnterAtomicPause(stack_state);
+  marker.EnterAtomicPause(
+      stack_state,
+      cppgc::internal::MarkerBase::CrossThreadRootMarking::kManual);
   compactor_.CancelIfShouldNotCompact(MarkingType::kAtomic, stack_state);
 }
 
