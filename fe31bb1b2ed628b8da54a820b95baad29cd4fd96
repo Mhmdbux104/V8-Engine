@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d642c8f_2342e5e9",
+        "filename": "test/mjsunit/wasm/multi-memory64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-18T10:30:13Z",
+      "side": 1,
+      "message": "The TestModuleBuilder unfortunately does not support multiple memories yet. I left a TODO to fix this, and I\u0027ll start working on this.",
+      "parentUuid": "f7f81b70_f6f9d5a1",
+      "revId": "fe31bb1b2ed628b8da54a820b95baad29cd4fd96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7eca8dc_677f5f92",
@@ -119,6 +137,30 @@
           ]
         }
       ],
+      "revId": "fe31bb1b2ed628b8da54a820b95baad29cd4fd96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc6bbf77_b7e688ad",
+        "filename": "test/mjsunit/wasm/multi-memory64.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-18T10:30:13Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d7eca8dc_677f5f92",
+      "range": {
+        "startLine": 141,
+        "startChar": 7,
+        "endLine": 141,
+        "endChar": 8
+      },
       "revId": "fe31bb1b2ed628b8da54a820b95baad29cd4fd96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
