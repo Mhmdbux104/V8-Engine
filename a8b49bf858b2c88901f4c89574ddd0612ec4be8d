@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e38c254_7412ad70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-18T09:38:03Z",
+      "side": 1,
+      "message": "Merging to 12.7, PTAL. No changes from the original CL.",
+      "revId": "a8b49bf858b2c88901f4c89574ddd0612ec4be8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
