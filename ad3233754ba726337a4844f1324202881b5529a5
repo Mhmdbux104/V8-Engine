@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2a46710_634dbb01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-18T10:44:12Z",
+      "side": 1,
+      "message": "Aha, I didn\u0027t even remember this back and forth. After switching more places to actually use `TableIndexImmediate` (thanks for the reminder!) it\u0027s now pretty obvious that this is a good thing to have, so I hope we won\u0027t switch back again :)",
+      "parentUuid": "f63aa0ac_a56fc11f",
+      "revId": "ad3233754ba726337a4844f1324202881b5529a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acba8727_63413241",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-06-18T08:53:37Z",
       "side": 1,
       "message": "nit: put ` around IndexImmediate?",
+      "range": {
+        "startLine": 2000,
+        "startChar": 55,
+        "endLine": 2000,
+        "endChar": 69
+      },
+      "revId": "ad3233754ba726337a4844f1324202881b5529a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a14ac88_afc58b21",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2000,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-18T10:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acba8727_63413241",
       "range": {
         "startLine": 2000,
         "startChar": 55,
