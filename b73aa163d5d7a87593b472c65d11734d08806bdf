@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "b73aa163d5d7a87593b472c65d11734d08806bdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e236368_e5f792de",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2707,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-18T08:00:26Z",
+      "side": 1,
+      "message": "how about avoiding this check of the actual feedback, by making the `current_speculation_feedback_` initialisation (in `SaveCallSpeculationScope`) only set it if `processed_feedback.AsCall().speculation_mode() \u003d\u003d SpeculationMode::kAllowSpeculation`, and making it invalid otherwise?",
+      "range": {
+        "startLine": 2703,
+        "startChar": 0,
+        "endLine": 2707,
+        "endChar": 46
+      },
+      "revId": "b73aa163d5d7a87593b472c65d11734d08806bdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
