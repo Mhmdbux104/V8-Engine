@@ -16,6 +16,24 @@
       "message": "Seems like there was an issue with the merge",
       "revId": "0f811f88c6528925f40166ef5013e8f65a5aebda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a902ee_e9d0388a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-18T14:38:38Z",
+      "side": 1,
+      "message": "Indeed. Seems like my local branch had a wrong upstream set. This should be fixed in PS4. Please take another look.",
+      "parentUuid": "8183d703_ef6a3edf",
+      "revId": "0f811f88c6528925f40166ef5013e8f65a5aebda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
