@@ -23,6 +23,13 @@ class Object;
 class TaggedIndex;
 class Smi;
 
+template <class T>
+concept LegacyHeapClass = std::is_base_of_v<HeapObject, T>;
+template <class T>
+concept CppLayoutHeapClass = std::is_base_of_v<HeapObjectLayout, T>;
+template <class T>
+concept AnyHeapClass = LegacyHeapClass<T> || CppLayoutHeapClass<T>;
+
 // Tagged<T> represents an uncompressed V8 tagged pointer.
 //
 // The tagged pointer is a pointer-sized value with a tag in the LSB. The value
@@ -110,15 +117,18 @@ using WeakTaggedBase = TaggedImpl<HeapObjectReferenceType::WEAK, Address>;
 // `is_subtype<Derived, Base>::value` is true when Derived is a subtype of Base
 // according to our object hierarchy. In particular, Smi is considered a
 // subtype of Object.
-template <typename Derived, typename Base, typename Enabled = void>
+template <typename Derived, typename Base>
 struct is_subtype;
 template <typename Derived, typename Base>
 static constexpr bool is_subtype_v = is_subtype<Derived, Base>::value;
 
+template <typename Derived, typename Base>
+concept SubtypeOf = is_subtype_v<Derived, Base>;
+
 namespace detail {
-template <typename Derived, typename Base, typename Enabled = void>
+template <typename Derived, typename Base>
 struct is_simple_subtype;
-template <typename Derived, typename Base, typename Enabled = void>
+template <typename Derived, typename Base>
 struct is_complex_subtype;
 }  // namespace detail
 
@@ -126,7 +136,7 @@ struct is_complex_subtype;
 // is_complex_subtype. This is to prevent instantiating the is_complex_subtype
 // template when is_simple_subtype, to avoid trying std::is_base_of. This allows
 // subtype checks to pass, for simple subtypes, with forward declarations.
-template <typename Derived, typename Base, typename Enabled>
+template <typename Derived, typename Base>
 struct is_subtype
     : public std::disjunction<detail::is_simple_subtype<Derived, Base>,
                               detail::is_complex_subtype<Derived, Base>> {};
@@ -151,7 +161,7 @@ namespace detail {
 // require object definitions (in particular, we don't need to known anything
 // about C++ base classes). False, in this case, doesn't mean "not a subtype",
 // it just means "not a _simple_ subtype".
-template <typename Derived, typename Base, typename Enabled>
+template <typename Derived, typename Base>
 struct is_simple_subtype : public std::false_type {};
 template <typename Derived, typename Base>
 static constexpr bool is_simple_subtype_v =
@@ -224,24 +234,19 @@ DEF_FIXED_ARRAY_SUBTYPE(ArrayList)
 //
 // This doesn't check the simple cases, so should not be used directly, but
 // only via is_subtype.
-template <typename Derived, typename Base, typename Enabled>
+template <typename Derived, typename Base>
 struct is_complex_subtype : public std::is_base_of<Base, Derived> {};
 template <typename Derived, typename Base>
 static constexpr bool is_complex_subtype_v =
     is_complex_subtype<Derived, Base>::value;
 
 template <typename Derived>
-struct is_complex_subtype<
-    Derived, Object,
-    std::enable_if_t<std::conjunction_v<std::negation<is_union<Derived>>,
-                                        is_subtype<Derived, HeapObject>>>>
-    : public std::true_type {};
+  requires(!is_union_v<Derived> && AnyHeapClass<Derived>)
+struct is_complex_subtype<Derived, Object> : public std::true_type {};
+
 template <typename Derived>
-struct is_complex_subtype<Derived, HeapObject,
-                          std::enable_if_t<std::disjunction_v<
-                              std::is_base_of<HeapObject, Derived>,
-                              std::is_base_of<HeapObjectLayout, Derived>>>>
-    : public std::true_type {};
+  requires(!is_union_v<Derived> && AnyHeapClass<Derived>)
+struct is_complex_subtype<Derived, HeapObject> : public std::true_type {};
 
 template <typename Derived, typename... BaseTs>
 struct is_complex_subtype<Derived, Union<BaseTs...>>
@@ -253,9 +258,8 @@ template <typename... DerivedTs, typename... BaseTs>
 struct is_complex_subtype<Union<DerivedTs...>, Union<BaseTs...>>
     : public std::conjunction<is_subtype<DerivedTs, Union<BaseTs...>>...> {};
 template <typename Derived, typename Base>
-struct is_complex_subtype<
-    Derived, MaybeWeak<Base>,
-    std::enable_if_t<!is_union_v<Derived> && !is_maybe_weak_v<Derived>>>
+  requires(!is_union_v<Derived> && !is_maybe_weak_v<Derived>)
+struct is_complex_subtype<Derived, MaybeWeak<Base>>
     : public is_subtype<Derived, Base> {};
 template <typename Derived, typename Base>
 struct is_complex_subtype<MaybeWeak<Derived>, MaybeWeak<Base>>
@@ -426,6 +430,7 @@ class Tagged<TaggedIndex> : public StrongTaggedBase {
 // HeapObjects
 template <>
 class Tagged<HeapObject> : public StrongTaggedBase {
+  using This = HeapObject;
   using Base = StrongTaggedBase;
 
  public:
@@ -439,15 +444,13 @@ class Tagged<HeapObject> : public StrongTaggedBase {
       : Tagged(reinterpret_cast<Address>(ptr) + kHeapObjectTag) {}
 
   // Implicit conversion for subclasses.
-  template <typename U,
-            typename = std::enable_if_t<is_subtype_v<U, HeapObject>>>
+  template <SubtypeOf<This> U>
   V8_INLINE constexpr Tagged& operator=(Tagged<U> other) {
     return *this = Tagged(other);
   }
 
   // Implicit conversion for subclasses.
-  template <typename U,
-            typename = std::enable_if_t<is_subtype_v<U, HeapObject>>>
+  template <SubtypeOf<This> U>
   // NOLINTNEXTLINE
   V8_INLINE constexpr Tagged(Tagged<U> other) : Base(other) {}
 
@@ -465,13 +468,12 @@ class Tagged<HeapObject> : public StrongTaggedBase {
 
   // Implicit conversions and explicit casts to/from raw pointers
   // TODO(leszeks): Remove once we're using Tagged everywhere.
-  template <typename U,
-            typename = std::enable_if_t<is_subtype_v<U, HeapObject>>>
+  template <SubtypeOf<This> U>
   // NOLINTNEXTLINE
   constexpr Tagged(U raw) : Base(raw.ptr()) {
     static_assert(kTaggedCanConvertToRawObjects);
   }
-  template <typename U>
+  template <SubtypeOf<This> U>
   static constexpr Tagged<HeapObject> cast(U other) {
     static_assert(kTaggedCanConvertToRawObjects);
     return Cast<HeapObject>(Tagged<U>(other));
@@ -543,6 +545,7 @@ class Tagged<MaybeWeak<Object>> : public WeakTaggedBase {
 // between all HeapObjects
 template <>
 class Tagged<MaybeWeak<HeapObject>> : public WeakTaggedBase {
+  using This = MaybeWeak<HeapObject>;
   using Base = WeakTaggedBase;
 
  public:
@@ -556,20 +559,17 @@ class Tagged<MaybeWeak<HeapObject>> : public WeakTaggedBase {
       : Tagged(reinterpret_cast<Address>(ptr) + kHeapObjectTag) {}
 
   // Implicit conversion for subclasses.
-  template <typename U,
-            typename = std::enable_if_t<is_subtype_v<U, MaybeWeak<HeapObject>>>>
+  template <SubtypeOf<This> U>
   V8_INLINE constexpr Tagged& operator=(Tagged<U> other) {
     return *this = Tagged(other);
   }
 
   // Implicit conversion for subclasses.
-  template <typename U,
-            typename = std::enable_if_t<is_subtype_v<U, MaybeWeak<HeapObject>>>>
+  template <SubtypeOf<This> U>
   // NOLINTNEXTLINE
   V8_INLINE constexpr Tagged(Tagged<U> other) : Base(other.ptr()) {}
 
-  template <typename U,
-            typename = std::enable_if_t<is_subtype_v<U, MaybeWeak<HeapObject>>>>
+  template <SubtypeOf<This> U>
   V8_INLINE explicit constexpr Tagged(Tagged<U> other,
                                       HeapObjectReferenceType type)
       : Base(type == HeapObjectReferenceType::WEAK ? MakeWeak(other)
@@ -610,20 +610,20 @@ class Tagged<Union<Ts...>> : public detail::BaseForTagged<Union<Ts...>>::type {
   V8_INLINE constexpr Tagged() = default;
 
   // Implicit conversion for subclasses.
-  template <typename U, typename = std::enable_if_t<is_subtype_v<U, This>>>
+  template <SubtypeOf<This> U>
   V8_INLINE constexpr Tagged& operator=(Tagged<U> other) {
     *this = Tagged(other);
     return *this;
   }
 
   // Implicit conversion for subclasses.
-  template <typename U, typename = std::enable_if_t<is_subtype_v<U, This>>>
+  template <SubtypeOf<This> U>
   // NOLINTNEXTLINE
   V8_INLINE constexpr Tagged(Tagged<U> other) : Base(other.ptr()) {}
 
   // Implicit conversions and explicit casts to/from raw pointers
   // TODO(leszeks): Remove once we're using Tagged everywhere.
-  template <typename U, typename = std::enable_if_t<is_subtype_v<U, This>>>
+  template <SubtypeOf<This> U>
   // NOLINTNEXTLINE
   V8_INLINE constexpr Tagged(U raw) : Base(raw.ptr()) {
     static_assert(kTaggedCanConvertToRawObjects);
@@ -650,6 +650,7 @@ class Tagged<Union<Ts...>> : public detail::BaseForTagged<Union<Ts...>>::type {
 // all other Tagged<T> are definitely pointers and not Smis.
 template <typename T>
 class Tagged : public detail::BaseForTagged<T>::type {
+  using This = T;
   using Base = typename detail::BaseForTagged<T>::type;
 
  public:
@@ -660,47 +661,46 @@ class Tagged : public detail::BaseForTagged<T>::type {
   // TODO(leszeks): Consider making this an explicit conversion.
   // NOLINTNEXTLINE
   V8_INLINE Tagged(const T* ptr)
-      : Tagged(reinterpret_cast<Address>(ptr) + kHeapObjectTag) {
-    static_assert(std::is_base_of_v<HeapObjectLayout, U>);
-  }
+    requires CppLayoutHeapClass<U>
+      : Tagged(reinterpret_cast<Address>(ptr) + kHeapObjectTag) {}
 
   // Implicit conversion for subclasses.
-  template <typename U, typename = std::enable_if_t<is_subtype_v<U, T>>>
+  template <SubtypeOf<This> U>
   V8_INLINE constexpr Tagged& operator=(Tagged<U> other) {
     *this = Tagged(other);
     return *this;
   }
 
   // Implicit conversion for subclasses.
-  template <typename U, typename = std::enable_if_t<is_subtype_v<U, T>>>
+  template <SubtypeOf<This> U>
   // NOLINTNEXTLINE
   V8_INLINE constexpr Tagged(Tagged<U> other) : Base(other) {}
 
-  template <typename U = T,
-            typename = std::enable_if_t<std::is_base_of_v<HeapObjectLayout, U>>>
-  V8_INLINE T& operator*() const {
+  V8_INLINE T& operator*() const
+    requires CppLayoutHeapClass<T>
+  {
     return *ToRawPtr();
   }
-  template <typename U = T,
-            typename = std::enable_if_t<std::is_base_of_v<HeapObjectLayout, U>>>
-  V8_INLINE T* operator->() const {
+  V8_INLINE T* operator->() const
+    requires CppLayoutHeapClass<T>
+  {
     return ToRawPtr();
   }
 
-  template <typename U = T, typename = std::enable_if_t<
-                                !std::is_base_of_v<HeapObjectLayout, U>>>
-  V8_INLINE constexpr T operator*() const {
+  V8_INLINE constexpr T operator*() const
+    requires LegacyHeapClass<T>
+  {
     return ToRawPtr();
   }
-  template <typename U = T, typename = std::enable_if_t<
-                                !std::is_base_of_v<HeapObjectLayout, U>>>
-  V8_INLINE constexpr detail::TaggedOperatorArrowRef<T> operator->() const {
+  V8_INLINE constexpr detail::TaggedOperatorArrowRef<T> operator->() const
+    requires LegacyHeapClass<T>
+  {
     return detail::TaggedOperatorArrowRef<T>{ToRawPtr()};
   }
 
   // Implicit conversions and explicit casts to/from raw pointers
   // TODO(leszeks): Remove once we're using Tagged everywhere.
-  template <typename U, typename = std::enable_if_t<is_subtype_v<U, T>>>
+  template <SubtypeOf<This> U>
   // NOLINTNEXTLINE
   V8_INLINE constexpr Tagged(U raw) : Base(raw.ptr()) {
     static_assert(kTaggedCanConvertToRawObjects);
@@ -730,18 +730,18 @@ class Tagged : public detail::BaseForTagged<T>::type {
 
   V8_INLINE constexpr explicit Tagged(Address ptr) : Base(ptr) {}
 
-  template <typename U = T,
-            typename = std::enable_if_t<std::is_base_of_v<HeapObjectLayout, U>>>
-  V8_INLINE T* ToRawPtr() const {
+  V8_INLINE T* ToRawPtr() const
+    requires CppLayoutHeapClass<T>
+  {
     // Check whether T is taggable on raw ptr access rather than top-level, to
     // allow forward declarations.
     static_assert(is_taggable_v<T>);
     return reinterpret_cast<T*>(this->ptr() - kHeapObjectTag);
   }
 
-  template <typename U = T, typename = std::enable_if_t<
-                                !std::is_base_of_v<HeapObjectLayout, U>>>
-  V8_INLINE constexpr T ToRawPtr() const {
+  V8_INLINE constexpr T ToRawPtr() const
+    requires LegacyHeapClass<T>
+  {
     // Check whether T is taggable on raw ptr access rather than top-level, to
     // allow forward declarations.
     static_assert(is_taggable_v<T>);
@@ -764,6 +764,7 @@ class Tagged<ClearedWeakValue> : public WeakTaggedBase {
 // all other Tagged<T> are definitely pointers and not Smis.
 template <typename T>
 class Tagged<MaybeWeak<T>> : public detail::BaseForTagged<MaybeWeak<T>>::type {
+  using This = MaybeWeak<T>;
   using Base = typename detail::BaseForTagged<MaybeWeak<T>>::type;
 
  public:
@@ -774,19 +775,18 @@ class Tagged<MaybeWeak<T>> : public detail::BaseForTagged<MaybeWeak<T>>::type {
   // TODO(leszeks): Consider making this an explicit conversion.
   // NOLINTNEXTLINE
   V8_INLINE Tagged(const T* ptr)
-      : Tagged(reinterpret_cast<Address>(ptr) + kHeapObjectTag) {
-    static_assert(std::is_base_of_v<HeapObjectLayout, U>);
-  }
+    requires CppLayoutHeapClass<U>
+      : Tagged(reinterpret_cast<Address>(ptr) + kHeapObjectTag) {}
 
   // Implicit conversion for subclasses.
-  template <typename U, typename = std::enable_if_t<is_subtype_v<U, T>>>
+  template <SubtypeOf<This> U>
   V8_INLINE constexpr Tagged& operator=(Tagged<U> other) {
     *this = Tagged(other);
     return *this;
   }
 
   // Implicit conversion for subclasses.
-  template <typename U, typename = std::enable_if_t<is_subtype_v<U, T>>>
+  template <SubtypeOf<This> U>
   // NOLINTNEXTLINE
   V8_INLINE constexpr Tagged(Tagged<U> other) : Base(other) {}
 
@@ -858,15 +858,8 @@ namespace std {
 
 // Template specialize std::common_type to always return Object when compared
 // against a subtype of Object.
-//
-// This is an incomplete specialization for objects and common_type, but
-// sufficient for existing use-cases. A proper specialization would need to be
-// conditionally enabled via `requires`, which is C++20, or with `enable_if`,
-// which would require a custom common_type implementation.
-template <class T>
+template <i::SubtypeOf<i::Object> T>
 struct common_type<T, i::Object> {
-  static_assert(i::is_subtype_v<T, i::Object>,
-                "common_type with Object is only partially specialized.");
   using type = i::Object;
 };
 
