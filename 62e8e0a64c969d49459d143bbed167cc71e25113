@@ -16,6 +16,52 @@
       "message": "ptal",
       "revId": "62e8e0a64c969d49459d143bbed167cc71e25113",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418c17c9_cc3a3b19",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-18T21:46:43Z",
+      "side": 1,
+      "message": "Why check this twice (here and line 405 above)?",
+      "range": {
+        "startLine": 408,
+        "startChar": 8,
+        "endLine": 408,
+        "endChar": 57
+      },
+      "revId": "62e8e0a64c969d49459d143bbed167cc71e25113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac6d7715_6a58006e",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-18T21:46:43Z",
+      "side": 1,
+      "message": "I\u0027m not sure I see the value in this enum. I think it would the code would be simpler if we just explicitly call `MarkCrossThreadRoots` from the one location that actually uses `kAutomatic`.",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "62e8e0a64c969d49459d143bbed167cc71e25113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
