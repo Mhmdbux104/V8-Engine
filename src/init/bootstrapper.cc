@@ -736,14 +736,15 @@ void InstallToStringTag(Isolate* isolate, Handle<JSObject> holder,
 // collections) with user defined iterators.
 template <size_t N>
 Handle<Map> CreateLiteralObjectMapFromCache(
-    Isolate* isolate, const std::array<Handle<Name>, N>& properties) {
+    Isolate* isolate, const std::array<Handle<Name>, N>& properties,
+    TransitionFlag flag) {
   Factory* factory = isolate->factory();
   DirectHandle<NativeContext> native_context = isolate->native_context();
   Handle<Map> map = factory->ObjectLiteralMapFromCache(native_context, N);
   for (Handle<Name> name : properties) {
     map = Map::CopyWithField(isolate, map, name, FieldType::Any(isolate), NONE,
                              PropertyConstness::kConst,
-                             Representation::Tagged(), INSERT_TRANSITION)
+                             Representation::Tagged(), flag)
               .ToHandleChecked();
   }
   return map;
@@ -4612,7 +4613,8 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
   {  // -- I t e r a t o r R e s u l t
     std::array<Handle<Name>, 2> fields{factory->value_string(),
                                        factory->done_string()};
-    DirectHandle<Map> map = CreateLiteralObjectMapFromCache(isolate(), fields);
+    DirectHandle<Map> map =
+        CreateLiteralObjectMapFromCache(isolate(), fields, INSERT_TRANSITION);
     native_context()->set_iterator_result_map(*map);
   }
 
@@ -5559,7 +5561,7 @@ void Genesis::InitializeGlobal_js_promise_withresolvers() {
                                      factory->resolve_string(),
                                      factory->reject_string()};
   DirectHandle<Map> result_map =
-      CreateLiteralObjectMapFromCache(isolate(), fields);
+      CreateLiteralObjectMapFromCache(isolate(), fields, OMIT_TRANSITION);
   native_context()->set_promise_withresolvers_result_map(*result_map);
 
   Handle<JSFunction> promise_fun =
