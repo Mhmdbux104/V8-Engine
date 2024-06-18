@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b230ebfe_1fae7380",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2024-06-18T11:28:38Z",
+      "side": 1,
+      "message": "LGTM.\nThe failures are fixed by https://chromium-review.googlesource.com/c/v8/v8/+/5638131.",
+      "revId": "4394960c0be3dffa2e7c1166dc1b082680910e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
