@@ -16,6 +16,23 @@
       "message": "LGTM.",
       "revId": "039c759ba012129f3f6ce32fec3407783e2c630e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef3cb4ca_0d0b5216",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2024-06-18T11:27:03Z",
+      "side": 1,
+      "message": "The failures will be fixed in later CL https://chromium-review.googlesource.com/c/v8/v8/+/5638131.",
+      "revId": "039c759ba012129f3f6ce32fec3407783e2c630e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
