@@ -69,6 +69,24 @@
       "parentUuid": "283a5391_f3d033c6",
       "revId": "b0405237933b87d79005a3918ae6ed07ed7e4d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8f44bc_4501e026",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-18T18:55:52Z",
+      "side": 1,
+      "message": "Allowing this `unsigned` to \"overflow\" uint30 will result in `DCHECK`s when setting the `base::BitField`. On release builds I think it just works. So uint30 max is `0x3fffffff`, and the next value that would overflow is `0x40000000`. When setting the bitfield, we do `0x40000000 \u003c\u003c kShift`, which shifts off the 1 bit and we end up overflowing to 0.",
+      "parentUuid": "528f470c_22180c7e",
+      "revId": "b0405237933b87d79005a3918ae6ed07ed7e4d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
