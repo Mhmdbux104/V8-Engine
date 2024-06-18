@@ -87,6 +87,24 @@
       "parentUuid": "528f470c_22180c7e",
       "revId": "b0405237933b87d79005a3918ae6ed07ed7e4d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ebc9d10_2e7790a9",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-06-18T19:02:05Z",
+      "side": 1,
+      "message": "Ah, I see, so with this approach it will just be broken beyond this point (for another 3B modules anyway!). That\u0027s why I\u0027d prefer matching the widths up; then at least it\u0027d only be broken for a module tree that happens to span the overflow.\n\nBut maybe it\u0027s all academic?",
+      "parentUuid": "cf8f44bc_4501e026",
+      "revId": "b0405237933b87d79005a3918ae6ed07ed7e4d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
