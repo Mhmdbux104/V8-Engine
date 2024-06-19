@@ -158,6 +158,30 @@
       },
       "revId": "62e8e0a64c969d49459d143bbed167cc71e25113",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a3d0ed_13a987ba",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-19T09:57:24Z",
+      "side": 1,
+      "message": "I disagree and I think the enum is more noise the value, but it\u0027s not worth the time to argue over it.",
+      "parentUuid": "63465bb6_d428c643",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "62e8e0a64c969d49459d143bbed167cc71e25113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
