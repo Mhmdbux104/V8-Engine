@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e238e1b_24bc505c",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-19T13:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48aeb4a3_2c810e80",
+      "revId": "391cad51acaa1fcfe482afc221ec56eb9353174a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1ddf639_512a6850",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-06-19T13:37:19Z",
       "side": 1,
       "message": "As discussed, this is not spec\u0027ed yet, but we should just do the same as for memory and call this \"index\" with the values \"i32\" and \"i64\".",
+      "revId": "391cad51acaa1fcfe482afc221ec56eb9353174a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50e90d8_378280ef",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-19T13:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1ddf639_512a6850",
       "revId": "391cad51acaa1fcfe482afc221ec56eb9353174a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -112,6 +148,24 @@
       "writtenOn": "2024-06-19T13:37:19Z",
       "side": 1,
       "message": "Let\u0027s also check the value of the \"index\" property here then (and in the other tests below).",
+      "revId": "391cad51acaa1fcfe482afc221ec56eb9353174a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ceb68c_56c054b6",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-19T13:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94753842_e2388ce4",
       "revId": "391cad51acaa1fcfe482afc221ec56eb9353174a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
