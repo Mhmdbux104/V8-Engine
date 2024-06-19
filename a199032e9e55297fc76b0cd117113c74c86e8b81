@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "a199032e9e55297fc76b0cd117113c74c86e8b81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c4dd9f_51e6d52a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-19T15:40:51Z",
+      "side": 1,
+      "message": "Nice, thanks! LGTM, just one question for me to learn.",
+      "revId": "a199032e9e55297fc76b0cd117113c74c86e8b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1632f96_7f0e6e3b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1985,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-19T15:40:51Z",
+      "side": 1,
+      "message": "Just a question: When should we use this and what is it for?",
+      "range": {
+        "startLine": 1985,
+        "startChar": 4,
+        "endLine": 1985,
+        "endChar": 13
+      },
+      "revId": "a199032e9e55297fc76b0cd117113c74c86e8b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
