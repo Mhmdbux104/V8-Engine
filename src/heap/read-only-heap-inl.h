@@ -14,28 +14,30 @@ namespace internal {
 
 // static
 ReadOnlyRoots ReadOnlyHeap::EarlyGetReadOnlyRoots(Tagged<HeapObject> object) {
-#ifdef V8_SHARED_RO_HEAP
-  auto* shared_ro_heap = SoleReadOnlyHeap::shared_ro_heap_;
-  if (shared_ro_heap && shared_ro_heap->roots_init_complete()) {
-    return ReadOnlyRoots(shared_ro_heap->read_only_roots_);
+  auto* chunk = MemoryChunk::FromHeapObject(object);
+  if (V8_SHARED_RO_HEAP_BOOL && chunk->InReadOnlySpace()) {
+    SharedReadOnlyHeap* shared_ro_heap = chunk->Metadata()->shared_ro_heap();
+    if (shared_ro_heap && shared_ro_heap->roots_init_complete()) {
+      return ReadOnlyRoots(shared_ro_heap->read_only_roots_);
+    }
+    return ReadOnlyRoots(GetHeapFromWritableObject(object));
+  } else {
+    return GetReadOnlyRoots(object);
   }
-  return ReadOnlyRoots(GetHeapFromWritableObject(object));
-#else
-  return GetReadOnlyRoots(object);
-#endif  // V8_SHARED_RO_HEAP
 }
 
 // static
 ReadOnlyRoots ReadOnlyHeap::GetReadOnlyRoots(Tagged<HeapObject> object) {
-#ifdef V8_SHARED_RO_HEAP
-  auto* shared_ro_heap = SoleReadOnlyHeap::shared_ro_heap_;
-  // If this check fails in code that runs during initialization use
-  // EarlyGetReadOnlyRoots instead.
-  DCHECK(shared_ro_heap && shared_ro_heap->roots_init_complete());
-  return ReadOnlyRoots(shared_ro_heap->read_only_roots_);
-#else
-  return ReadOnlyRoots(GetHeapFromWritableObject(object));
-#endif  // V8_SHARED_RO_HEAP
+  auto* chunk = MemoryChunk::FromHeapObject(object);
+  if (V8_SHARED_RO_HEAP_BOOL && chunk->InReadOnlySpace()) {
+    SharedReadOnlyHeap* shared_ro_heap = chunk->Metadata()->shared_ro_heap();
+    // If this check fails in code that runs during initialization use
+    // EarlyGetReadOnlyRoots instead.
+    DCHECK(shared_ro_heap && shared_ro_heap->roots_init_complete());
+    return ReadOnlyRoots(shared_ro_heap->read_only_roots_);
+  } else {
+    return ReadOnlyRoots(GetHeapFromWritableObject(object));
+  }
 }
 
 }  // namespace internal
