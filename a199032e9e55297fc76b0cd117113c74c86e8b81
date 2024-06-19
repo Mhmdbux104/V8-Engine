@@ -56,6 +56,30 @@
       },
       "revId": "a199032e9e55297fc76b0cd117113c74c86e8b81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa8a30ad_7c2f3e01",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1985,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-19T15:57:34Z",
+      "side": 1,
+      "message": "This adds an assumption that the compiler is free to use to optimize code. In this case this was added to avoid OOB checks when accessing the `tables` vector (in the context of \"libc++ hardening\", see https://crbug.com/1358853 for background).\nThe access below already avoids any OOB check by using the `data()` accessor instead of `operator[]`, but the assumption also propagates into callers where we previously had calls to `operator[]`.\n\nAll that said, I don\u0027t know if this assumption here still helps anything, especially now that we store the table pointer in the immediate and don\u0027t need to reload it from the vector, but it *mostly* also doesn\u0027t hurt to keep it. There is a weird issue that the clang inliner takes assumptions into account when computing the size of a function, so actually adding an assumption can *prevent* inlining if we are unlucky. So overall I am a bit undecided if we should remove it or not :) \n\nLet\u0027s maybe just keep it for now, because that\u0027s the easiest option.",
+      "parentUuid": "d1632f96_7f0e6e3b",
+      "range": {
+        "startLine": 1985,
+        "startChar": 4,
+        "endLine": 1985,
+        "endChar": 13
+      },
+      "revId": "a199032e9e55297fc76b0cd117113c74c86e8b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
