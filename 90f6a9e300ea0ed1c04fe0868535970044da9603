@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efa27bb2_192c6043",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4133,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-06-19T11:37:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d1ce632_b4dc4e47",
+      "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4caa05b4_f296d74e",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-06-19T08:51:08Z",
       "side": 1,
       "message": "Nit: suggest to rename member to shared_read_only_heap_ and the accessor\n also; calling it just ro_heap could imply it returns a ReadOnlyHeap*.  Needs a comment here.  When can it be null?",
+      "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c85823_0890311e",
+        "filename": "src/heap/memory-chunk-metadata.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-06-19T11:37:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4caa05b4_f296d74e",
       "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23ac46a_e40e7158",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-06-19T11:37:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e05235b7_0b738f62",
+      "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a90a40c9_dd4ba39f",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-06-19T08:51:08Z",
       "side": 1,
       "message": "I think this comment is out of date; remove these two lines?",
+      "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7598a0_a7b118a0",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-06-19T11:37:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a90a40c9_dd4ba39f",
       "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cebf9c16_b209fff8",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-06-19T11:37:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c13ce0e9_3a715d48",
+      "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79aaa722_1057ad29",
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "362a478f_67eaf777",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-06-19T11:37:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79aaa722_1057ad29",
+      "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af36ee79_38dfcd51",
@@ -133,6 +241,24 @@
       "writtenOn": "2024-06-19T08:51:08Z",
       "side": 1,
       "message": "I think the style is to use the _BOOL vars only as expressions, not in #if; dunno tho.  I would say, consider `#ifndef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES`.",
+      "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a61735d2_b104fe70",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-06-19T11:37:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af36ee79_38dfcd51",
       "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
