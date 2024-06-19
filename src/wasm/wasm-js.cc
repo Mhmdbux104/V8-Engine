@@ -1376,10 +1376,22 @@ void WebAssemblyTableImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
     return;
   }
 
+  // Parse the 'is_table64' property of the descriptor.
+  v8::Local<v8::Value> value;
+  if (!descriptor->Get(context, v8_str(isolate, "is_table64"))
+           .ToLocal(&value)) {
+    DCHECK(i_isolate->has_exception());
+    return;
+  }
+
+  auto is_table64 = value->BooleanValue(isolate) ? i::WasmTableFlag::kTable64
+                                                 : i::WasmTableFlag::kTable32;
+
   i::Handle<i::WasmTableObject> table_obj = i::WasmTableObject::New(
       i_isolate, i::Handle<i::WasmInstanceObject>(), type,
       static_cast<uint32_t>(initial), has_maximum,
-      static_cast<uint32_t>(maximum), DefaultReferenceValue(i_isolate, type));
+      static_cast<uint32_t>(maximum), DefaultReferenceValue(i_isolate, type),
+      is_table64);
 
   // The infrastructure for `new Foo` calls allocates an object, which is
   // available here as {info.This()}. We're going to discard this object
@@ -2676,7 +2688,8 @@ void WebAssemblyTableType(const v8::FunctionCallbackInfo<v8::Value>& info) {
     max_size.emplace(static_cast<uint32_t>(max_size64));
   }
   auto type = i::wasm::GetTypeForTable(i_isolate, table->type(),
-                                       table->current_length(), max_size);
+                                       table->current_length(), max_size,
+                                       table->is_table64());
   info.GetReturnValue().Set(Utils::ToLocal(type));
 }
 
