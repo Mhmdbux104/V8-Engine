@@ -16,6 +16,24 @@
       "message": "PTAL\n\nHi Clemens, why does C++14 exist in bazel?\n\n```\nERROR: /b/s/w/ir/cache/builder/v8/BUILD.bazel:4180:11: Compiling src/wasm/wasm-disassembler.cc failed: (Exit 1): clang failed: error executing CppCompile command (from target //:v8_libshared_noicu) \n  (cd /home/chrome-bot/.cache/bazel/_bazel_chrome-bot/9cd16b8843838518a3881106d32ba46e/sandbox/linux-sandbox/1140/execroot/_main \u0026\u0026 \\\n  exec env - \\\n    CC\u003d/b/s/w/ir/cache/builder/v8/third_party/llvm-build/Release+Asserts/bin/clang \\\n    CXX\u003d/b/s/w/ir/cache/builder/v8/third_party/llvm-build/Release+Asserts/bin/clang++ \\\n    PATH\u003d/b/s/w/ir/cache/builder/v8/third_party/llvm-build/Release+Asserts/bin:/b/s/w/ir/cache/builder/v8/third_party/depot_tools:/b/s/w/ir/bbagent_utility_packages:/b/s/w/ir/bbagent_utility_packages/bin:/b/s/w/ir/cipd_bin_packages:/b/s/w/ir/cipd_bin_packages/bin:/b/s/w/ir/cipd_bin_packages/cpython3:/b/s/w/ir/cipd_bin_packages/cpython3/bin:/b/s/w/ir/cache/cipd_client:/b/s/w/ir/cache/cipd_client/bin:/b/s/cipd_cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin \\\n    PWD\u003d/proc/self/cwd \\\n  /b/s/w/ir/cache/builder/v8/third_party/llvm-build/Release+Asserts/bin/clang -U_FORTIFY_SOURCE -fstack-protector -Wall -Wthread-safety -Wself-assign -Wunused-but-set-parameter -Wno-free-nonheap-object -fcolor-diagnostics -fno-omit-frame-pointer \u0027-std\u003dc++14\u0027 -MD -MF bazel-out/k8-fastbuild/bin/_objs/v8_libshared_noicu/wasm-disassembler.pic.d \u0027-frandom-seed\u003dbazel-out/k8-fastbuild/bin/_objs/v8_libshared_noicu/wasm-disassembler.pic.o\u0027 -fPIC \u0027-DV8_TYPED_ARRAY_MAX_SIZE_IN_HEAP\u003d64\u0027 -DV8_DEPRECATION_WARNINGS -DV8_IMMINENT_DEPRECATION_WARNINGS -DV8_ENABLE_LAZY_SOURCE_POSITIONS -DV8_ENABLE_TURBOFAN -DV8_ENABLE_WEBASSEMBLY -DGOOGLE3 -DV8_ADVANCED_BIGINT_ALGORITHMS -DV8_CONCURRENT_MARKING -DV8_ENABLE_SPARKPLUG -DV8_ENABLE_EXTENSIBLE_RO_SNAPSHOT -DV8_TARGET_ARCH_X64 -DV8_HAVE_TARGET_OS -DV8_TARGET_OS_LINUX -DV8_COMPRESS_POINTERS -DV8_31BIT_SMIS_ON_64BIT_ARCH -DV8_COMPRESS_POINTERS_IN_SHARED_CAGE -DV8_SHARED_RO_HEAP -DV8_SHORT_BUILTIN_CALLS -DV8_EXTERNAL_CODE_SPACE -DV8_ENABLE_MAGLEV -iquote . -iquote bazel-out/k8-fastbuild/bin -iquote external/com_google_absl -iquote bazel-out/k8-fastbuild/bin/external/com_google_absl -Ibazel-out/k8-fastbuild/bin/_virtual_includes/noicu/generated_torque_definitions_headers -isystem noicu -isystem bazel-out/k8-fastbuild/bin/noicu -isystem include -isystem bazel-out/k8-fastbuild/bin/include -isystem third_party/fp16/src/include -isystem bazel-out/k8-fastbuild/bin/third_party/fp16/src/include -Wno-implicit-fallthrough -fPIC -fno-strict-aliasing -Werror -Wextra -Wno-unneeded-internal-declaration -Wno-unknown-warning-option -Wno-cast-function-type-mismatch -Wno-bitwise-instead-of-logical -Wno-builtin-assume-aligned-alignment -Wno-unused-parameter -Wno-implicit-int-float-conversion -Wno-deprecated-copy -Wno-non-virtual-dtor -isystem . -Wno-invalid-offsetof -Wno-deprecated-this-capture \u0027-std\u003dc++20\u0027 -no-canonical-prefixes -Wno-builtin-macro-redefined \u0027-D__DATE__\u003d\"redacted\"\u0027 \u0027-D__TIMESTAMP__\u003d\"redacted\"\u0027 \u0027-D__TIME__\u003d\"redacted\"\u0027 -c src/wasm/wasm-disassembler.cc -o bazel-out/k8-fastbuild/bin/_objs/v8_libshared_noicu/wasm-disassembler.pic.o)\n# Configuration: e1ee26c567652d42eeb5a665bc14a8404e6131cdbbe95056fec24a8e8edd4861\n# Execution platform: @@local_config_platform//:host\n\nUse --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging\nsrc/wasm/wasm-disassembler.cc:7:10: fatal error: \u0027format\u0027 file not found\n    7 | #include \u003cformat\u003e\n      |          ^~~~~~~~\n1 error generated.\n```",
       "revId": "2494814cf82b84d1fc2622873149956410564395",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625051dd_a810dac9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2024-06-19T14:46:33Z",
+      "side": 1,
+      "message": "https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8744693957570147473/+/u/Bazel_build/stdout?format\u003draw\n\nIn the meantime, it looks like I need to deal with errors in gcc again lol",
+      "parentUuid": "76e74779_e54f296f",
+      "revId": "2494814cf82b84d1fc2622873149956410564395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
