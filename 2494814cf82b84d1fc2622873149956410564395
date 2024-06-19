@@ -87,6 +87,24 @@
       "parentUuid": "671d8730_c1f23c5b",
       "revId": "2494814cf82b84d1fc2622873149956410564395",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fca01d0_a360a089",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-19T15:29:43Z",
+      "side": 1,
+      "message": "If we need both implementations anyway then I would prefer to just keep the old implementation, and switch over once we do not support GCC any more. Otherwise we might accidentally get different output depending on the compiler used, which would be tricky to debug if it\u0027s externally reported.",
+      "parentUuid": "3562d613_cbbd57f2",
+      "revId": "2494814cf82b84d1fc2622873149956410564395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
