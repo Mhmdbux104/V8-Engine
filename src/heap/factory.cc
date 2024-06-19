@@ -1711,7 +1711,7 @@ Handle<WasmInternalFunction> Factory::NewWasmInternalFunction(
   internal->init_self_indirect_pointer(isolate());
   {
     DisallowGarbageCollection no_gc;
-    internal->set_call_target(kNullAddress);
+    internal->set_call_target(WasmCodePointerTable::kInvalidHandle);
     DCHECK(IsWasmTrustedInstanceData(*ref) || IsWasmApiFunctionRef(*ref));
     internal->set_ref(*ref);
 #if V8_ENABLE_SANDBOX
@@ -1825,7 +1825,8 @@ Handle<WasmCapiFunctionData> Factory::NewWasmCapiFunctionData(
       NewWasmInternalFunction(ref, -1, signature_hash);
   DirectHandle<WasmFuncRef> func_ref = NewWasmFuncRef(internal, rtt);
   WasmApiFunctionRef::SetFuncRefAsCallOrigin(ref, func_ref);
-  internal->set_call_target(call_target);
+  internal->set_call_target(
+      GetProcessWideWasmCodePointerTable()->Wrap(call_target));
   Tagged<Map> map = *wasm_capi_function_data_map();
   Tagged<WasmCapiFunctionData> result =
       Cast<WasmCapiFunctionData>(AllocateRawWithImmortalMap(

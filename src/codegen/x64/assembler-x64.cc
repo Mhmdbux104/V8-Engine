@@ -577,6 +577,28 @@ void Assembler::bind_to(Label* L, int pos) {
   L->bind_to(pos);
 }
 
+void Assembler::CrashNop(Label* L) {
+  //\x0F\x1F\x84\x00\x00\x00\x00\x00
+  emit(0x0f);
+  emit(0x1f);
+  // emit(0x84);
+  // emit(0x00);
+  // emit(0x00);
+  // emit(0x00);
+  // emit(0x00);
+  // PrintF("C PCOffset: %d\n", pc_offset()&0xf);
+  bind(L);
+  emit(0xcc);
+}
+
+// void Assembler::CrashNop(Label* L) {
+//   emit(0x0f);
+//   emit(0x1f);
+//   emit(0x40);
+//   bind(L);
+//   emit(0xcc);
+// }
+
 void Assembler::bind(Label* L) { bind_to(L, pc_offset()); }
 
 void Assembler::record_farjmp_position(Label* L, int pos) {
@@ -1217,6 +1239,19 @@ void Assembler::cmovl(Condition cc, Register dst, Operand src) {
   emit(0x0F);
   emit(0x40 + cc);
   emit_operand(dst, src);
+}
+
+void Assembler::crash(Condition cc) {
+  cmovq(cc, rsp, rax);
+  // emit(0x48);
+  // emit(0x0f);
+  // emit(0x45);
+  // emit(0x24);
+  // emit(0x25);
+  // emit(0x00);
+  // emit(0x00);
+  // emit(0x00);
+  // emit(0x00);
 }
 
 void Assembler::cmpb_al(Immediate imm8) {

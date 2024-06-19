@@ -191,7 +191,7 @@ V<BigInt> WasmGraphBuilderBase::BuildChangeInt64ToBigInt(
       __ Call(target, {low_word, high_word}, ts_call_descriptor));
 }
 
-std::pair<V<WordPtr>, V<HeapObject>>
+std::pair<V<Word32>, V<HeapObject>>
 WasmGraphBuilderBase::BuildImportedFunctionTargetAndRef(
     ConstOrV<Word32> func_index,
     V<WasmTrustedInstanceData> trusted_instance_data) {
@@ -201,9 +201,9 @@ WasmGraphBuilderBase::BuildImportedFunctionTargetAndRef(
   // optimization would optimize this to the same result.
   if (func_index.is_constant()) {
     int offset = WasmDispatchTable::OffsetOf(func_index.constant_value());
-    V<WordPtr> target = __ Load(dispatch_table, LoadOp::Kind::TaggedBase(),
-                                MemoryRepresentation::UintPtr(),
-                                offset + WasmDispatchTable::kTargetBias);
+    V<Word32> target = __ Load(dispatch_table, LoadOp::Kind::TaggedBase(),
+                               MemoryRepresentation::IndirectPointer(),
+                               offset + WasmDispatchTable::kTargetBias);
     V<ExposedTrustedObject> ref = V<ExposedTrustedObject>::Cast(
         __ LoadProtectedPointerField(dispatch_table, LoadOp::Kind::TaggedBase(),
                                      offset + WasmDispatchTable::kRefBias));
@@ -213,9 +213,9 @@ WasmGraphBuilderBase::BuildImportedFunctionTargetAndRef(
   V<WordPtr> dispatch_table_entry_offset =
       __ WordPtrMul(__ ChangeUint32ToUintPtr(func_index.value()),
                     WasmDispatchTable::kEntrySize);
-  V<WordPtr> target = __ Load(
+  V<Word32> target = __ Load(
       dispatch_table, dispatch_table_entry_offset, LoadOp::Kind::TaggedBase(),
-      MemoryRepresentation::UintPtr(),
+      MemoryRepresentation::IndirectPointer(),
       WasmDispatchTable::kEntriesOffset + WasmDispatchTable::kTargetBias);
   V<ExposedTrustedObject> ref =
       V<ExposedTrustedObject>::Cast(__ LoadProtectedPointerField(
@@ -225,7 +225,7 @@ WasmGraphBuilderBase::BuildImportedFunctionTargetAndRef(
   return {target, ref};
 }
 
-std::pair<V<WordPtr>, V<ExposedTrustedObject>>
+std::pair<V<Word32>, V<ExposedTrustedObject>>
 WasmGraphBuilderBase::BuildFunctionTargetAndRef(
     V<WasmInternalFunction> internal_function, uint64_t expected_sig_hash) {
   V<ExposedTrustedObject> ref =
@@ -247,9 +247,9 @@ WasmGraphBuilderBase::BuildFunctionTargetAndRef(
   }
 #endif
 
-  V<WordPtr> target = __ Load(internal_function, LoadOp::Kind::TaggedBase(),
-                              MemoryRepresentation::UintPtr(),
-                              WasmInternalFunction::kCallTargetOffset);
+  V<Word32> target = __ Load(internal_function, LoadOp::Kind::TaggedBase(),
+                             MemoryRepresentation::IndirectPointer(),
+                             WasmInternalFunction::kCallTargetOffset);
 
   return {target, ref};
 }
@@ -2550,172 +2550,187 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   void CallIndirect(FullDecoder* decoder, const Value& index,
                     const CallIndirectImmediate& imm, const Value args[],
                     Value returns[]) {
-    if (v8_flags.experimental_wasm_inlining_call_indirect) {
-      feedback_slot_++;
+    // if (v8_flags.experimental_wasm_inlining_call_indirect) {
+    //   feedback_slot_++;
 
-      if (should_inline(decoder, feedback_slot_,
-                        std::numeric_limits<int>::max())) {
-        const WasmTable* table = &decoder->module_->tables[imm.table_imm.index];
-        V<WordPtr> index_wordptr =
-            TableIndexToUintPtrOrOOBTrap(table->is_table64, index.op);
-        // We are only interested in the target here for comparison against
-        // the inlined call target below.
-        // In particular, we don't need a dynamic type or null check: If the
-        // actual call target (at runtime) is equal to the inlined call target,
-        // we know already from the static check on the inlinee (see below) that
-        // the inlined code has the right signature.
-        constexpr bool kNeedsTypeOrNullCheck = false;
-        auto [target, _ref] = BuildIndirectCallTargetAndRef(
-            decoder, index_wordptr, imm, kNeedsTypeOrNullCheck);
+    // if (should_inline(decoder, feedback_slot_,
+    //                   std::numeric_limits<int>::max())) {
+    //   const WasmTable* table =
+    //   &decoder->module_->tables[imm.table_imm.index]; V<WordPtr>
+    //   index_wordptr =
+    //       TableIndexToUintPtrOrOOBTrap(table->is_table64, index.op);
+    // We are only interested in the target here for comparison against
+    // the inlined call target below.
+    // In particular, we don't need a dynamic type or null check: If the
+    // actual call target (at runtime) is equal to the inlined call target,
+    // we know already from the static check on the inlinee (see below) that
+    // the inlined code has the right signature.
+    // constexpr bool kNeedsTypeOrNullCheck = false;
+    // auto [target, _ref] = BuildIndirectCallTargetAndRef(
+    //     decoder, index_wordptr, imm, kNeedsTypeOrNullCheck);
 
-        size_t return_count = imm.sig->return_count();
-        base::Vector<InliningTree*> feedback_cases =
-            inlining_decisions_->function_calls()[feedback_slot_];
-        std::vector<base::SmallVector<OpIndex, 2>> case_returns(return_count);
-        // The slow path is the non-inlined generic `call_indirect`,
-        // or a deopt node if that is enabled.
-        constexpr int kSlowpathCase = 1;
-        base::SmallVector<TSBlock*, wasm::kMaxPolymorphism + kSlowpathCase>
-            case_blocks;
-        for (size_t i = 0; i < feedback_cases.size() + kSlowpathCase; i++) {
-          case_blocks.push_back(__ NewBlock());
-        }
-        TSBlock* merge = __ NewBlock();
-        // For the control flow between the case blocks, we don't use the usual
-        // NewBlockWithPhis / SetupControlFlowEdge / BindBlockAndGeneratePhis
-        // helpers, because we don't need all their functionality. Instead, we
-        // inline trimmed-down copies of them, doing only what we need, which is
-        // handling the mutable fields cached on the InstanceCache.
-        uint32_t cached_fields = instance_cache_.num_mutable_fields();
-        BlockPhis merge_phis(decoder->zone_, instance_cache_);
-        InstanceCache::Snapshot saved_cache = instance_cache_.SaveState();
-        __ Goto(case_blocks[0]);
+    //     size_t return_count = imm.sig->return_count();
+    //     base::Vector<InliningTree*> feedback_cases =
+    //         inlining_decisions_->function_calls()[feedback_slot_];
+    //     std::vector<base::SmallVector<OpIndex, 2>>
+    //     case_returns(return_count);
+    //     // The slow path is the non-inlined generic `call_indirect`,
+    //     // or a deopt node if that is enabled.
+    //     constexpr int kSlowpathCase = 1;
+    //     base::SmallVector<TSBlock*, wasm::kMaxPolymorphism + kSlowpathCase>
+    //         case_blocks;
+    //     for (size_t i = 0; i < feedback_cases.size() + kSlowpathCase; i++) {
+    //       case_blocks.push_back(__ NewBlock());
+    //     }
+    //     TSBlock* merge = __ NewBlock();
+    //     // For the control flow between the case blocks, we don't use the
+    //     usual
+    //     // NewBlockWithPhis / SetupControlFlowEdge / BindBlockAndGeneratePhis
+    //     // helpers, because we don't need all their functionality. Instead,
+    //     we
+    //     // inline trimmed-down copies of them, doing only what we need, which
+    //     is
+    //     // handling the mutable fields cached on the InstanceCache.
+    //     uint32_t cached_fields = instance_cache_.num_mutable_fields();
+    //     BlockPhis merge_phis(decoder->zone_, instance_cache_);
+    //     InstanceCache::Snapshot saved_cache = instance_cache_.SaveState();
+    //     __ Goto(case_blocks[0]);
 
-        bool use_deopt_slowpath = v8_flags.wasm_deopt;
-        for (size_t i = 0; i < feedback_cases.size(); i++) {
-          __ Bind(case_blocks[i]);
-          InliningTree* tree = feedback_cases[i];
-          if (!tree || !tree->is_inlined()) {
-            // Fall through to the next case.
-            __ Goto(case_blocks[i + 1]);
-            // Do not use the deopt slowpath if we decided to not inline (at
-            // least) one call target.
-            // Otherwise, this could lead to a deopt loop.
-            // TODO(42204618): In case of only one known target it might make
-            // sense to still emit a `DeoptIfNot` and have a direct call for the
-            // non-inlined known call target. Evaluate the performance
-            // characteristics of this.
-            use_deopt_slowpath = false;
-            continue;
-          }
-          uint32_t inlined_index = tree->function_index();
-          // Ensure that we only inline if the inlinee's signature is compatible
-          // with the call_indirect. In other words, perform the type check that
-          // would normally be done dynamically (see above
-          // `BuildIndirectCallTargetAndRef`) statically on the inlined target.
-          // This can fail, e.g., because the mapping of feedback back to
-          // function indices may produce spurious targets, or because the
-          // feedback in the JS heap has been corrupted by a vulnerability.
-          if (!InlineTargetIsTypeCompatible(
-                  decoder->module_, imm.sig,
-                  decoder->module_->functions[inlined_index].sig)) {
-            __ Goto(case_blocks[i + 1]);
-            continue;
-          }
+    //     bool use_deopt_slowpath = v8_flags.wasm_deopt;
+    //     for (size_t i = 0; i < feedback_cases.size(); i++) {
+    //       __ Bind(case_blocks[i]);
+    //       InliningTree* tree = feedback_cases[i];
+    //       if (!tree || !tree->is_inlined()) {
+    //         // Fall through to the next case.
+    //         __ Goto(case_blocks[i + 1]);
+    //         // Do not use the deopt slowpath if we decided to not inline (at
+    //         // least) one call target.
+    //         // Otherwise, this could lead to a deopt loop.
+    //         // TODO(42204618): In case of only one known target it might make
+    //         // sense to still emit a `DeoptIfNot` and have a direct call for
+    //         the
+    //         // non-inlined known call target. Evaluate the performance
+    //         // characteristics of this.
+    //         use_deopt_slowpath = false;
+    //         continue;
+    //       }
+    //       uint32_t inlined_index = tree->function_index();
+    //       // Ensure that we only inline if the inlinee's signature is
+    //       compatible
+    //       // with the call_indirect. In other words, perform the type check
+    //       that
+    //       // would normally be done dynamically (see above
+    //       // `BuildIndirectCallTargetAndRef`) statically on the inlined
+    //       target.
+    //       // This can fail, e.g., because the mapping of feedback back to
+    //       // function indices may produce spurious targets, or because the
+    //       // feedback in the JS heap has been corrupted by a vulnerability.
+    //       if (!InlineTargetIsTypeCompatible(
+    //               decoder->module_, imm.sig,
+    //               decoder->module_->functions[inlined_index].sig)) {
+    //         __ Goto(case_blocks[i + 1]);
+    //         continue;
+    //       }
 
-          // TODO(335082212,dlehmann): We could avoid the following load by
-          // baking the inlined call target as a constant into the instruction
-          // stream and comparing against that constant instead. This would
-          // require a new relocation type since `RelocInfo::WASM_CALL` applies
-          // a delta in `AddCodeWithCodeSpace`, but we want the absolute address
-          // patched in. Something like:
-          // V<WordPtr> inlined_target = __ RelocatableConstant(
-          //     inlined_index, RelocInfo::WASM_CALL_TARGET);
-          bool shared_func =
-              decoder->module_->function_is_shared(inlined_index);
-          V<WordPtr> jump_table_start = LOAD_INSTANCE_FIELD(
-              trusted_instance_data(shared_func), JumpTableStart,
-              MemoryRepresentation::UintPtr());
-          V<WordPtr> inlined_target =
-              __ WordPtrAdd(jump_table_start,
-                            JumpTableOffset(decoder->module_, inlined_index));
+    //       // TODO(335082212,dlehmann): We could avoid the following load by
+    //       // baking the inlined call target as a constant into the
+    //       instruction
+    //       // stream and comparing against that constant instead. This would
+    //       // require a new relocation type since `RelocInfo::WASM_CALL`
+    //       applies
+    //       // a delta in `AddCodeWithCodeSpace`, but we want the absolute
+    //       address
+    //       // patched in. Something like:
+    //       // V<WordPtr> inlined_target = __ RelocatableConstant(
+    //       //     inlined_index, RelocInfo::WASM_CALL_TARGET);
+    //       bool shared_func =
+    //           decoder->module_->function_is_shared(inlined_index);
+    //       V<WordPtr> jump_table_start = LOAD_INSTANCE_FIELD(
+    //           trusted_instance_data(shared_func), JumpTableStart,
+    //           MemoryRepresentation::UintPtr());
+    //       V<WordPtr> inlined_target = __ WordPtrAdd(
+    //           jump_table_start,
+    //           GlobalJumpTableOffset(decoder->module_, inlined_index));
 
-          bool is_last_feedback_case = (i == feedback_cases.size() - 1);
-          if (use_deopt_slowpath && is_last_feedback_case) {
-            const FunctionSig* sig =
-                decoder->module_->functions[inlined_index].sig;
-            V<FrameState> frame_state =
-                CreateFrameState(decoder, sig, &index, args);
-            DeoptIfNot(decoder, __ WordPtrEqual(target, inlined_target),
-                       frame_state);
-          } else {
-            TSBlock* inline_block = __ NewBlock();
-            BranchHint hint =
-                is_last_feedback_case ? BranchHint::kTrue : BranchHint::kNone;
-            __ Branch({__ WordPtrEqual(target, inlined_target), hint},
-                      inline_block, case_blocks[i + 1]);
-            __ Bind(inline_block);
-          }
+    // bool is_last_feedback_case = (i == feedback_cases.size() - 1);
+    // if (use_deopt_slowpath && is_last_feedback_case) {
+    //   const FunctionSig* sig =
+    //       decoder->module_->functions[inlined_index].sig;
+    //   V<FrameState> frame_state =
+    //       CreateFrameState(decoder, sig, &index, args);
+    //   DeoptIfNot(decoder, __ WordPtrEqual(target, inlined_target), sig,
+    //              args, frame_state);
+    // } else {
+    //   TSBlock* inline_block = __ NewBlock();
+    //   BranchHint hint =
+    //       is_last_feedback_case ? BranchHint::kTrue : BranchHint::kNone;
+    //   __ Branch({__ WordPtrEqual(target, inlined_target), hint},
+    //             inline_block, case_blocks[i + 1]);
+    //   __ Bind(inline_block);
+    // }
 
-          instance_cache_.RestoreFromSnapshot(saved_cache);
-          SmallZoneVector<Value, 4> direct_returns(return_count,
-                                                   decoder->zone_);
-          if (v8_flags.trace_wasm_inlining) {
-            PrintF(
-                "[function %d%s: Speculatively inlining call_indirect #%d, "
-                "case #%zu, to function %d]\n",
-                func_index_, mode_ == kRegular ? "" : " (inlined)",
-                feedback_slot_, i, inlined_index);
-          }
-          InlineWasmCall(decoder, inlined_index, imm.sig,
-                         static_cast<uint32_t>(i), false, args,
-                         direct_returns.data());
-          if (did_bailout()) return;
+    //       instance_cache_.RestoreFromSnapshot(saved_cache);
+    //       SmallZoneVector<Value, 4> direct_returns(return_count,
+    //                                                decoder->zone_);
+    //       if (v8_flags.trace_wasm_inlining) {
+    //         PrintF(
+    //             "[function %d%s: Speculatively inlining call_indirect #%d, "
+    //             "case #%zu, to function %d]\n",
+    //             func_index_, mode_ == kRegular ? "" : " (inlined)",
+    //             feedback_slot_, i, inlined_index);
+    //       }
+    //       InlineWasmCall(decoder, inlined_index, imm.sig,
+    //                      static_cast<uint32_t>(i), false, args,
+    //                      direct_returns.data());
+    //       if (did_bailout()) return;
 
-          if (__ current_block() != nullptr) {
-            // Only add phi inputs and a Goto to {merge} if the current_block is
-            // not nullptr. If the current_block is nullptr, it means that the
-            // inlined body unconditionally exits early (likely an unconditional
-            // trap or throw).
-            for (size_t ret = 0; ret < direct_returns.size(); ret++) {
-              case_returns[ret].push_back(direct_returns[ret].op);
-            }
-            merge_phis.AddPhiInputs(instance_cache_);
-            __ Goto(merge);
-          }
-        }
+    //       if (__ current_block() != nullptr) {
+    //         // Only add phi inputs and a Goto to {merge} if the current_block
+    //         is
+    //         // not nullptr. If the current_block is nullptr, it means that
+    //         the
+    //         // inlined body unconditionally exits early (likely an
+    //         unconditional
+    //         // trap or throw).
+    //         for (size_t ret = 0; ret < direct_returns.size(); ret++) {
+    //           case_returns[ret].push_back(direct_returns[ret].op);
+    //         }
+    //         merge_phis.AddPhiInputs(instance_cache_);
+    //         __ Goto(merge);
+    //       }
+    //     }
 
-        if (!use_deopt_slowpath) {
-          TSBlock* no_inline_block = case_blocks.back();
-          __ Bind(no_inline_block);
-          instance_cache_.RestoreFromSnapshot(saved_cache);
-          auto [target, ref] =
-              BuildIndirectCallTargetAndRef(decoder, index_wordptr, imm);
-          SmallZoneVector<Value, 4> indirect_returns(return_count,
-                                                     decoder->zone_);
-          BuildWasmCall(decoder, imm.sig, target, ref, args,
-                        indirect_returns.data());
-          for (size_t ret = 0; ret < indirect_returns.size(); ret++) {
-            case_returns[ret].push_back(indirect_returns[ret].op);
-          }
-          merge_phis.AddPhiInputs(instance_cache_);
-          __ Goto(merge);
-        }
+    // if (!use_deopt_slowpath) {
+    //   TSBlock* no_inline_block = case_blocks.back();
+    //   __ Bind(no_inline_block);
+    //   instance_cache_.RestoreFromSnapshot(saved_cache);
+    //   auto [target, ref] =
+    //       BuildIndirectCallTargetAndRef(decoder, index.op, imm);
+    //   SmallZoneVector<Value, 4> indirect_returns(return_count,
+    //                                              decoder->zone_);
+    //   BuildWasmCall(decoder, imm.sig, target, ref, args,
+    //                 indirect_returns.data());
+    //   for (size_t ret = 0; ret < indirect_returns.size(); ret++) {
+    //     case_returns[ret].push_back(indirect_returns[ret].op);
+    //   }
+    //   merge_phis.AddPhiInputs(instance_cache_);
+    //   __ Goto(merge);
+    // }
 
-        __ Bind(merge);
-        for (size_t i = 0; i < case_returns.size(); i++) {
-          returns[i].op = __ Phi(base::VectorOf(case_returns[i]),
-                                 RepresentationFor(imm.sig->GetReturn(i)));
-        }
-        for (uint32_t i = 0; i < cached_fields; i++) {
-          OpIndex phi =
-              MaybePhi(merge_phis.phi_inputs(i), merge_phis.phi_type(i));
-          instance_cache_.set_mutable_field_value(i, phi);
-        }
+    //     __ Bind(merge);
+    //     for (size_t i = 0; i < case_returns.size(); i++) {
+    //       returns[i].op = __ Phi(base::VectorOf(case_returns[i]),
+    //                              RepresentationFor(imm.sig->GetReturn(i)));
+    //     }
+    //     for (uint32_t i = 0; i < cached_fields; i++) {
+    //       OpIndex phi =
+    //           MaybePhi(merge_phis.phi_inputs(i), merge_phis.phi_type(i));
+    //       instance_cache_.set_mutable_field_value(i, phi);
+    //     }
 
-        return;
-      }  // should_inline
-    }    // if inlining_enabled
+    //     return;
+    //   }  // should_inline
+    // }    // if inlining_enabled
 
     // Didn't inline.
     const WasmTable* table = &decoder->module_->tables[imm.table_imm.index];
@@ -2729,100 +2744,105 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   void ReturnCallIndirect(FullDecoder* decoder, const Value& index,
                           const CallIndirectImmediate& imm,
                           const Value args[]) {
-    if (v8_flags.experimental_wasm_inlining_call_indirect) {
-      feedback_slot_++;
+    // if (v8_flags.experimental_wasm_inlining_call_indirect) {
+    //   feedback_slot_++;
 
-      if (should_inline(decoder, feedback_slot_,
-                        std::numeric_limits<int>::max())) {
-        const WasmTable* table = &decoder->module_->tables[imm.table_imm.index];
-        V<WordPtr> index_wordptr =
-            TableIndexToUintPtrOrOOBTrap(table->is_table64, index.op);
-        // We are only interested in the target here for comparison against
-        // the inlined call target below.
-        // In particular, we don't need a dynamic type or null check: If the
-        // actual call target (at runtime) is equal to the inlined call target,
-        // we know already from the static check on the inlinee (see below) that
-        // the inlined code has the right signature.
-        constexpr bool kNeedsTypeOrNullCheck = false;
-        auto [target, _ref] = BuildIndirectCallTargetAndRef(
-            decoder, index_wordptr, imm, kNeedsTypeOrNullCheck);
+    // if (should_inline(decoder, feedback_slot_,
+    //                   std::numeric_limits<int>::max())) {
+    //   // We are only interested in the target here for comparison against
+    //   // the inlined call target below.
+    //   // In particular, we don't need a dynamic type or null check: If the
+    //   // actual call target (at runtime) is equal to the inlined call target,
+    //   // we know already from the static check on the inlinee (see below)
+    //   that
+    //   // the inlined code has the right signature.
+    //   constexpr bool kNeedsTypeOrNullCheck = false;
+    //   auto [target, _ref] = BuildIndirectCallTargetAndRef(
+    //       decoder, index.op, imm, kNeedsTypeOrNullCheck);
 
-        base::Vector<InliningTree*> feedback_cases =
-            inlining_decisions_->function_calls()[feedback_slot_];
-        constexpr int kSlowpathCase = 1;
-        base::SmallVector<TSBlock*, wasm::kMaxPolymorphism + kSlowpathCase>
-            case_blocks;
-        for (size_t i = 0; i < feedback_cases.size() + kSlowpathCase; i++) {
-          case_blocks.push_back(__ NewBlock());
-        }
-        __ Goto(case_blocks[0]);
+    //     base::Vector<InliningTree*> feedback_cases =
+    //         inlining_decisions_->function_calls()[feedback_slot_];
+    //     constexpr int kSlowpathCase = 1;
+    //     base::SmallVector<TSBlock*, wasm::kMaxPolymorphism + kSlowpathCase>
+    //         case_blocks;
+    //     for (size_t i = 0; i < feedback_cases.size() + kSlowpathCase; i++) {
+    //       case_blocks.push_back(__ NewBlock());
+    //     }
+    //     __ Goto(case_blocks[0]);
 
-        for (size_t i = 0; i < feedback_cases.size(); i++) {
-          __ Bind(case_blocks[i]);
-          InliningTree* tree = feedback_cases[i];
-          if (!tree || !tree->is_inlined()) {
-            // Fall through to the next case.
-            __ Goto(case_blocks[i + 1]);
-            continue;
-          }
-          uint32_t inlined_index = tree->function_index();
-          // Ensure that we only inline if the inlinee's signature is compatible
-          // with the call_indirect. In other words, perform the type check that
-          // would normally be done dynamically (see above
-          // `BuildIndirectCallTargetAndRef`) statically on the inlined target.
-          // This can fail, e.g., because the mapping of feedback back to
-          // function indices may produce spurious targets, or because the
-          // feedback in the JS heap has been corrupted by a vulnerability.
-          if (!InlineTargetIsTypeCompatible(
-                  decoder->module_, imm.sig,
-                  decoder->module_->functions[inlined_index].sig)) {
-            __ Goto(case_blocks[i + 1]);
-            continue;
-          }
+    //     for (size_t i = 0; i < feedback_cases.size(); i++) {
+    //       __ Bind(case_blocks[i]);
+    //       InliningTree* tree = feedback_cases[i];
+    //       if (!tree || !tree->is_inlined()) {
+    //         // Fall through to the next case.
+    //         __ Goto(case_blocks[i + 1]);
+    //         continue;
+    //       }
+    //       uint32_t inlined_index = tree->function_index();
+    //       // Ensure that we only inline if the inlinee's signature is
+    //       compatible
+    //       // with the call_indirect. In other words, perform the type check
+    //       that
+    //       // would normally be done dynamically (see above
+    //       // `BuildIndirectCallTargetAndRef`) statically on the inlined
+    //       target.
+    //       // This can fail, e.g., because the mapping of feedback back to
+    //       // function indices may produce spurious targets, or because the
+    //       // feedback in the JS heap has been corrupted by a vulnerability.
+    //       if (!InlineTargetIsTypeCompatible(
+    //               decoder->module_, imm.sig,
+    //               decoder->module_->functions[inlined_index].sig)) {
+    //         __ Goto(case_blocks[i + 1]);
+    //         continue;
+    //       }
 
-          // TODO(335082212,dlehmann): We could avoid the following load by
-          // baking the inlined call target as a constant into the instruction
-          // stream and comparing against that constant instead. This would
-          // require a new relocation type since `RelocInfo::WASM_CALL` applies
-          // a delta in `AddCodeWithCodeSpace`, but we want the absolute address
-          // patched in. Something like:
-          // V<WordPtr> inlined_target = __ RelocatableConstant(
-          //     inlined_index, RelocInfo::WASM_CALL_TARGET);
-          bool shared_func =
-              decoder->module_->function_is_shared(inlined_index);
-          V<WordPtr> jump_table_start = LOAD_INSTANCE_FIELD(
-              trusted_instance_data(shared_func), JumpTableStart,
-              MemoryRepresentation::UintPtr());
-          V<WordPtr> inlined_target =
-              __ WordPtrAdd(jump_table_start,
-                            JumpTableOffset(decoder->module_, inlined_index));
+    //       // TODO(335082212,dlehmann): We could avoid the following load by
+    //       // baking the inlined call target as a constant into the
+    //       instruction
+    //       // stream and comparing against that constant instead. This would
+    //       // require a new relocation type since `RelocInfo::WASM_CALL`
+    //       applies
+    //       // a delta in `AddCodeWithCodeSpace`, but we want the absolute
+    //       address
+    //       // patched in. Something like:
+    //       // V<WordPtr> inlined_target = __ RelocatableConstant(
+    //       //     inlined_index, RelocInfo::WASM_CALL_TARGET);
+    //       bool shared_func =
+    //           decoder->module_->function_is_shared(inlined_index);
+    //       V<WordPtr> jump_table_start = LOAD_INSTANCE_FIELD(
+    //           trusted_instance_data(shared_func), JumpTableStart,
+    //           MemoryRepresentation::UintPtr());
+    //       V<WordPtr> inlined_target = __ WordPtrAdd(
+    //           jump_table_start,
+    //           GlobalJumpTableOffset(decoder->module_, inlined_index));
 
-          TSBlock* inline_block = __ NewBlock();
-          bool is_last_case = (i == feedback_cases.size() - 1);
-          BranchHint hint =
-              is_last_case ? BranchHint::kTrue : BranchHint::kNone;
-          __ Branch({__ WordPtrEqual(target, inlined_target), hint},
-                    inline_block, case_blocks[i + 1]);
-          __ Bind(inline_block);
-          if (v8_flags.trace_wasm_inlining) {
-            PrintF(
-                "[function %d%s: Speculatively inlining return_call_indirect "
-                "#%d, case #%zu, to function %d]\n",
-                func_index_, mode_ == kRegular ? "" : " (inlined)",
-                feedback_slot_, i, inlined_index);
-          }
-          InlineWasmCall(decoder, inlined_index, imm.sig,
-                         static_cast<uint32_t>(i), true, args, nullptr);
-          if (did_bailout()) return;
+    //       TSBlock* inline_block = __ NewBlock();
+    //       bool is_last_case = (i == feedback_cases.size() - 1);
+    //       BranchHint hint =
+    //           is_last_case ? BranchHint::kTrue : BranchHint::kNone;
+    //       __ Branch({__ WordPtrEqual(target, inlined_target), hint},
+    //                 inline_block, case_blocks[i + 1]);
+    //       __ Bind(inline_block);
+    //       if (v8_flags.trace_wasm_inlining) {
+    //         PrintF(
+    //             "[function %d%s: Speculatively inlining return_call_indirect
+    //             "
+    //             "#%d, case #%zu, to function %d]\n",
+    //             func_index_, mode_ == kRegular ? "" : " (inlined)",
+    //             feedback_slot_, i, inlined_index);
+    //       }
+    //       InlineWasmCall(decoder, inlined_index, imm.sig,
+    //                      static_cast<uint32_t>(i), true, args, nullptr);
+    //       if (did_bailout()) return;
 
-          // An inlined tail call should still terminate execution.
-          DCHECK_NULL(__ current_block());
-        }
+    //       // An inlined tail call should still terminate execution.
+    //       DCHECK_NULL(__ current_block());
+    //     }
 
-        TSBlock* no_inline_block = case_blocks.back();
-        __ Bind(no_inline_block);
-      }  // should_inline
-    }    // if inlining_enabled
+    //     TSBlock* no_inline_block = case_blocks.back();
+    //     __ Bind(no_inline_block);
+    //   }  // should_inline
+    // }    // if inlining_enabled
 
     // Didn't inline.
     const WasmTable* table = &decoder->module_->tables[imm.table_imm.index];
@@ -6986,7 +7006,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   }
 
  private:
-  std::pair<V<WordPtr>, V<HeapObject>> BuildImportedFunctionTargetAndRef(
+  std::pair<V<Word32>, V<HeapObject>> BuildImportedFunctionTargetAndRef(
       FullDecoder* decoder, uint32_t function_index) {
     uint32_t sig_index = decoder->module_->functions[function_index].sig_index;
     bool shared = decoder->module_->types[sig_index].is_shared;
@@ -6996,7 +7016,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
   // Returns the call target and the ref (WasmTrustedInstanceData or
   // WasmApiFunctionRef) for an indirect call.
-  std::pair<V<WordPtr>, V<ExposedTrustedObject>> BuildIndirectCallTargetAndRef(
+  std::pair<V<Word32>, V<ExposedTrustedObject>> BuildIndirectCallTargetAndRef(
       FullDecoder* decoder, V<WordPtr> index_wordptr, CallIndirectImmediate imm,
       bool needs_type_or_null_check = true) {
     uint32_t table_index = imm.table_imm.index;
@@ -7132,9 +7152,10 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     }
 
     /* Step 4: Extract ref and target. */
-    V<WordPtr> target = __ Load(
-        dispatch_table, dispatch_table_entry_offset, LoadOp::Kind::TaggedBase(),
-        MemoryRepresentation::UintPtr(), WasmDispatchTable::kTargetBias);
+    V<Word32> target = __ Load(dispatch_table, dispatch_table_entry_offset,
+                               LoadOp::Kind::TaggedBase(),
+                               MemoryRepresentation::IndirectPointer(),
+                               WasmDispatchTable::kTargetBias);
     V<ExposedTrustedObject> ref =
         V<ExposedTrustedObject>::Cast(__ LoadProtectedPointerField(
             dispatch_table, dispatch_table_entry_offset,
@@ -7145,7 +7166,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
   // Load the call target and ref (WasmTrustedInstanceData or
   // WasmApiFunctionRef) from a function reference.
-  std::pair<V<WordPtr>, V<ExposedTrustedObject>>
+  std::pair<V<Word32>, V<ExposedTrustedObject>>
   BuildFunctionReferenceTargetAndRef(V<WasmFuncRef> func_ref, ValueType type,
                                      uint64_t expected_sig_hash) {
     if (type.is_nullable() &&
@@ -7175,8 +7196,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   }
 
   void BuildWasmCall(FullDecoder* decoder, const FunctionSig* sig,
-                     V<WordPtr> callee, V<HeapObject> ref, const Value args[],
-                     Value returns[],
+                     V<compiler::turboshaft::CallTarget> callee,
+                     V<HeapObject> ref, const Value args[], Value returns[],
                      CheckForException check_for_exception =
                          CheckForException::kCatchInThisFrame) {
     const TSCallDescriptor* descriptor = TSCallDescriptor::Create(
@@ -7210,8 +7231,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
  private:
   void BuildWasmMaybeReturnCall(FullDecoder* decoder, const FunctionSig* sig,
-                                V<WordPtr> callee, V<HeapObject> ref,
-                                const Value args[]) {
+                                V<compiler::turboshaft::CallTarget> callee,
+                                V<HeapObject> ref, const Value args[]) {
     if (mode_ == kRegular || mode_ == kInlinedTailCall) {
       const TSCallDescriptor* descriptor = TSCallDescriptor::Create(
           compiler::GetWasmCallDescriptor(__ graph_zone(), sig),
@@ -7316,7 +7337,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     }
   }
 
-  OpIndex CallAndMaybeCatchException(FullDecoder* decoder, V<WordPtr> callee,
+  OpIndex CallAndMaybeCatchException(FullDecoder* decoder,
+                                     V<compiler::turboshaft::CallTarget> callee,
                                      base::Vector<const OpIndex> args,
                                      const TSCallDescriptor* descriptor,
                                      CheckForException check_for_exception,
