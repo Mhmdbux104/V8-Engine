@@ -3546,8 +3546,29 @@ void MarkCompactCollector::ClearWeakReferences() {
         RecordSlot(slot.first, HeapObjectSlot(location), value);
       } else {
         if (IsMap(value)) {
+          Tagged<Map> map = Cast<Map>(value);
           // The map is non-live.
-          ClearPotentialSimpleMapTransition(Cast<Map>(value));
+          ClearPotentialSimpleMapTransition(map);
+          // In case we optimized code to this field type we should now discard
+          // it such that we can safely override the field type.
+          // NB: shared maps cannot have dependencies.
+          if (IsDescriptorArray(slot.first)) {
+            if (!InAnySharedSpace(map) &&
+                DependentCode::MarkCodeForDeoptimization(
+                    heap_->isolate(), map,
+                    DependentCode::kPrototypeCheckGroup)) {
+              have_code_to_deoptimize_ = true;
+            }
+            // In case the map was stable we can be sure that this map has no
+            // instances anymore. We can thus re-learn a new field type without
+            // the danger of invalidating existing objects map.
+            if (map->is_stable()) {
+              location.store(FieldType::None());
+            } else {
+              location.store(FieldType::Any());
+            }
+            continue;
+          }
         }
         location.store(cleared_weak_ref);
       }
