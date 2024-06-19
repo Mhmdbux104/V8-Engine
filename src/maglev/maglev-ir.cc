@@ -1618,7 +1618,8 @@ void JumpToFailIfNotHeapNumberOrOddball(
         if (v8_flags.debug_code) {
           __ CompareObjectTypeRange(value, InstanceType::HEAP_NUMBER_TYPE,
                                     InstanceType::ODDBALL_TYPE);
-          __ Assert(kUnsignedLessThanEqual, AbortReason::kUnexpectedValue);
+          __ Assert(to_condition(kUnsignedLessThanEqual),
+                    AbortReason::kUnexpectedValue);
         }
       }
       break;
@@ -2604,7 +2605,7 @@ void LoadSignedIntDataViewElement::GenerateCode(MaglevAssembler* masm,
   __ AssertNotSmi(object);
   if (v8_flags.debug_code) {
     __ CompareObjectTypeAndAssert(object, JS_DATA_VIEW_TYPE,
-                                  kUnsignedGreaterThanEqual,
+                                  to_condition(kUnsignedGreaterThanEqual),
                                   AbortReason::kUnexpectedValue);
   }
 

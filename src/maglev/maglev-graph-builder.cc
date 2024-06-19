@@ -96,6 +96,8 @@ bool IsSupported(CpuOperation op) {
     defined(V8_TARGET_ARCH_RISCV32) || defined(V8_TARGET_ARCH_LOONG64) || \
     defined(V8_TARGET_ARCH_MIPS64)
       return true;
+#elif defined(V8_TARGET_ARCH_S390X)
+      return true;
 #else
 #error "V8 does not support this architecture."
 #endif

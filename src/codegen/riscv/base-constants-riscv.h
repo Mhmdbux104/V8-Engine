@@ -473,6 +473,8 @@ enum Condition : int {  // Any value < 0 is considered no_condition.
   kNotZero = not_equal,
 };
 
+inline Condition to_condition(Condition cond) { return cond; }
+
 // Returns the equivalent of !cc.
 inline Condition NegateCondition(Condition cc) {
   DCHECK(cc != cc_always);
