@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d447cb39_62c23332",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-19T12:33:43Z",
+      "side": 1,
+      "message": "Thanks, LGTM. Ideally we would add a one-line comment saying why we restrict the check to clang. But not super important, if you don\u0027t want to modify it again.",
+      "revId": "15ca22ee0a64c520c105765bd826a87373702081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
