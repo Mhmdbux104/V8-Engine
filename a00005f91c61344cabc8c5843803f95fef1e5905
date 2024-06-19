@@ -34,6 +34,24 @@
       "parentUuid": "9368d13c_b039a45b",
       "revId": "a00005f91c61344cabc8c5843803f95fef1e5905",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f010dca6_97608eac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2024-06-19T18:12:58Z",
+      "side": 1,
+      "message": "It\u0027s also worth mentioning that unless AsyncContext changes significantly it\u0027s not likely to deprecate AsyncLocalStorage. It has several limitations which I\u0027ve brought up and so far have seen limited interest in resolving so it\u0027s likely AsyncLocalStorage will continue to exist and we will need this interface to be performant. Both Deno and Cloudflare would be in the same position for the purpose of enabling tracing.",
+      "parentUuid": "dbbc6579_29c607bb",
+      "revId": "a00005f91c61344cabc8c5843803f95fef1e5905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
