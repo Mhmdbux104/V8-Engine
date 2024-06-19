@@ -19,6 +19,8 @@
 #include "src/maglev/arm64/maglev-assembler-arm64-inl.h"
 #elif V8_TARGET_ARCH_X64
 #include "src/maglev/x64/maglev-assembler-x64-inl.h"
+#elif V8_TARGET_ARCH_S390X
+#include "src/maglev/s390/maglev-assembler-s390-inl.h"
 #else
 #error "Maglev does not supported this architecture."
 #endif
@@ -884,7 +886,7 @@ inline void MaglevAssembler::StringLength(Register result, Register string) {
     LoadMap(scratch, string);
     CompareInstanceTypeRange(scratch, scratch, FIRST_STRING_TYPE,
                              LAST_STRING_TYPE);
-    Check(kUnsignedLessThanEqual, AbortReason::kUnexpectedValue);
+    Check(to_condition(kUnsignedLessThanEqual), AbortReason::kUnexpectedValue);
   }
   LoadSignedField(result, FieldMemOperand(string, offsetof(String, length_)),
                   sizeof(int32_t));

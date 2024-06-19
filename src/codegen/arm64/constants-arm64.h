@@ -339,6 +339,8 @@ enum Condition : int {
   kNotZero = ne,
 };
 
+inline Condition to_condition(Condition cond) { return cond; }
+
 inline Condition NegateCondition(Condition cond) {
   // Conditions al and nv behave identically, as "always true". They can't be
   // inverted, because there is no never condition.
