@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d8f831_15328e60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-19T13:18:19Z",
+      "side": 1,
+      "message": "Could you please take a look?",
+      "revId": "391cad51acaa1fcfe482afc221ec56eb9353174a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b2570ff_2d16ee43",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-19T13:18:19Z",
+      "side": 1,
+      "message": "I don\u0027t know where to place it. For memory it was in the backing-store.",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 24
+      },
+      "revId": "391cad51acaa1fcfe482afc221ec56eb9353174a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
