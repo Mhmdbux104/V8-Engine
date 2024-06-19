@@ -80,6 +80,30 @@
       },
       "revId": "a199032e9e55297fc76b0cd117113c74c86e8b81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f0771e_ab3ecb7e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1985,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-19T17:16:20Z",
+      "side": 1,
+      "message": "Thinking about this a bit more during dinner, I think we should actually remove it if it most likely does not serve any purpose any more. I did that now.",
+      "parentUuid": "aa8a30ad_7c2f3e01",
+      "range": {
+        "startLine": 1985,
+        "startChar": 4,
+        "endLine": 1985,
+        "endChar": 13
+      },
+      "revId": "a199032e9e55297fc76b0cd117113c74c86e8b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
