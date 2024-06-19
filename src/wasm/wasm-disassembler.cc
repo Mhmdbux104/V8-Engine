@@ -4,7 +4,11 @@
 
 #include "src/wasm/wasm-disassembler.h"
 
+#ifdef __GNUC__
 #include <iomanip>
+#else
+#include <format>
+#endif
 
 #include "src/debug/debug-interface.h"
 #include "src/numbers/conversions.h"
@@ -565,12 +569,16 @@ class ImmediatesPrinter {
         owner_->PrintHexNumber(out_, payload);
       }
     } else {
+// TODO(Ho Cheung): GCC tryjobs cannot handle `std::format`, so `ifdef` blocks
+// are temporarily introduced and will be removed after V8 no longer officially
+// supports GCC.
+#ifdef __GNUC__
       std::ostringstream o;
-      // TODO(dlehmann): Change to `std::format` (C++20) or to `std::to_chars`
-      // (C++17) once available, so that `0.1` isn't printed as `0.100000001`
-      // any more.
       o << std::setprecision(std::numeric_limits<float>::max_digits10) << f;
       out_ << " " << o.str();
+#else
+      out_ << " " << std::format("{:.9g}", f);
+#endif
     }
   }
 
