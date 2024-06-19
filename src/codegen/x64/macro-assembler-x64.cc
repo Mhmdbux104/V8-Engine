@@ -929,6 +929,10 @@ void MacroAssembler::RecordWrite(Register object, Register slot_address,
 }
 
 void MacroAssembler::Check(Condition cc, AbortReason reason) {
+  // Label L;
+  // j(NegateCondition(cc), &L, Label::kNear);
+  // CrashNop(&L);
+
   Label L;
   j(cc, &L, Label::kNear);
   Abort(reason);
@@ -2374,6 +2378,27 @@ void MacroAssembler::JumpIfNotSmi(Operand src, Label* on_not_smi,
                                   Label::Distance near_jump) {
   Condition smi = CheckSmi(src);
   j(NegateCondition(smi), on_not_smi, near_jump);
+}
+
+void MacroAssembler::CFICallWasm(Register reg, bool tail_call) {
+  ExternalReference global_jump_table =
+      ExternalReference::wasm_global_jump_table_start();
+  Move(kScratchRegister, global_jump_table);
+  shll(reg, Immediate(4));
+  cmpq(reg,
+       Immediate(WasmCodePointerTable::kWasmCodePointerTableReservationSize));
+  Condition fail_condition = Condition::above_equal;
+
+  Label Fail;
+  j(fail_condition, &Fail, Label::kNear);
+
+  CrashNop(&Fail);
+  addq(reg, kScratchRegister);
+  if (tail_call) {
+    jmp(reg);
+  } else {
+    call(reg);
+  }
 }
 
 void MacroAssembler::SmiAddConstant(Operand dst, Tagged<Smi> constant) {

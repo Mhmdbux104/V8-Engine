@@ -197,6 +197,38 @@ static_assert(sizeof(CodePointerTable) == CodePointerTable::kSize);
 
 V8_EXPORT_PRIVATE CodePointerTable* GetProcessWideCodePointerTable();
 
+enum class Builtin;
+
+class V8_EXPORT_PRIVATE WasmCodePointerTable {
+ public:
+  typedef uint32_t Handle;
+  static const Handle kInvalidHandle = -1;
+  static constexpr size_t kEntrySize = 16;
+  static constexpr size_t kWasmCodePointerTableReservationSize = 128 * MB;
+  static constexpr size_t kWasmCodePointerTableReservationMask =
+      (kWasmCodePointerTableReservationSize - 1) & ~(kEntrySize - 1);
+  static constexpr size_t kEntryCount =
+      kWasmCodePointerTableReservationSize / kEntrySize;
+  void Initialize();
+  // Handle CreateEntry(Address address);
+  Handle Reserve(uint32_t count);
+  void UpdateEntry(Handle handle, Address address);
+  Address At(Handle handle);
+  Handle Wrap(Address address);
+  static Handle BuiltinHandle(Builtin builtin, Isolate* isolate);
+  bool Contains(Address address);
+
+  static constexpr Handle kWasmToOnHeapWasmToJsTrampoline = 0;
+  static constexpr Handle kWasmToJsWrapperInvalidSig = 1;
+  static constexpr Handle kWasmToJsWrapperAsm = 2;
+
+ private:
+  void* base_ = nullptr;
+  std::atomic<Handle> next_handle_ = 0;
+};
+
+V8_EXPORT_PRIVATE WasmCodePointerTable* GetProcessWideWasmCodePointerTable();
+
 }  // namespace internal
 }  // namespace v8
 
