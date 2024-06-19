@@ -3015,7 +3015,7 @@ class LiftoffCompiler {
   }
 
   void TableGet(FullDecoder* decoder, const Value&, Value*,
-                const IndexImmediate& imm) {
+                const TableIndexImmediate& imm) {
     Register index_high_word = no_reg;
     LiftoffRegList pinned;
     VarState table_index{kI32, static_cast<int>(imm.index), 0};
@@ -3025,7 +3025,7 @@ class LiftoffCompiler {
     // Trap if any bit in the high word was set.
     CheckHighWordEmptyForTableType(decoder, index_high_word, &pinned);
 
-    ValueType type = env_->module->tables[imm.index].type;
+    ValueType type = imm.table->type;
     bool is_funcref = IsSubtypeOf(type, kWasmFuncRef, env_->module);
     auto stub =
         is_funcref ? Builtin::kWasmTableGetFuncRef : Builtin::kWasmTableGet;
@@ -3039,7 +3039,7 @@ class LiftoffCompiler {
   }
 
   void TableSet(FullDecoder* decoder, const Value&, const Value&,
-                const IndexImmediate& imm) {
+                const TableIndexImmediate& imm) {
     Register index_high_word = no_reg;
     LiftoffRegList pinned;
     VarState table_index{kI32, static_cast<int>(imm.index), 0};
@@ -3052,8 +3052,7 @@ class LiftoffCompiler {
     CheckHighWordEmptyForTableType(decoder, index_high_word, &pinned);
     VarState extract_shared_part{kI32, 0, 0};
 
-    ValueType type = env_->module->tables[imm.index].type;
-    bool is_funcref = IsSubtypeOf(type, kWasmFuncRef, env_->module);
+    bool is_funcref = IsSubtypeOf(imm.table->type, kWasmFuncRef, env_->module);
     auto stub =
         is_funcref ? Builtin::kWasmTableSetFuncRef : Builtin::kWasmTableSet;
 
@@ -5766,17 +5765,17 @@ class LiftoffCompiler {
   // the ORed combination of all high words.
   VarState PopIndexToVarState(Register* high_word, LiftoffRegList* pinned) {
     VarState slot = __ PopVarState();
-    const bool is_mem64 = slot.kind() == kI64;
+    const bool is_64bit_value = slot.kind() == kI64;
     // For memory32 on a 32-bit system or memory64 on a 64-bit system, there is
     // nothing to do.
-    if (Is64() == is_mem64) {
+    if (Is64() == is_64bit_value) {
       if (slot.is_reg()) pinned->set(slot.reg());
       return slot;
     }
 
     // For memory32 on 64-bit hosts, zero-extend.
-    if (Is64()) {
-      DCHECK(!is_mem64);  // Handled above.
+    if constexpr (Is64()) {
+      DCHECK(!is_64bit_value);  // Handled above.
       LiftoffRegister reg = __ LoadToModifiableRegister(slot, *pinned);
       __ emit_u32_to_uintptr(reg.gp(), reg.gp());
       pinned->set(reg);
@@ -5786,8 +5785,7 @@ class LiftoffCompiler {
     // For memory64 on 32-bit systems, combine all high words for a zero-check
     // and only use the low words afterwards. This keeps the register pressure
     // managable.
-    DCHECK(is_mem64);  // Other cases are handled above.
-    DCHECK(!Is64());
+    DCHECK(is_64bit_value && !Is64());  // Other cases are handled above.
     LiftoffRegister reg = __ LoadToRegister(slot, *pinned);
     pinned->set(reg.low());
     if (*high_word == no_reg) {
@@ -5874,13 +5872,19 @@ class LiftoffCompiler {
     return {kIntPtrKind, reg.low(), 0};
   }
 
+  // The following functions are to be used inside a DCHECK. They always return
+  // true and will fail internally on a detected inconsistency.
 #ifdef DEBUG
   // Checks that the top-of-stack value matches the declared memory (64-bit or
-  // 32-bit). To be used inside a DCHECK. Always returns true though, will fail
-  // internally on a detected inconsistency.
+  // 32-bit).
   bool MatchingMemTypeOnTopOfStack(const WasmMemory* memory) {
+    return MatchingIndexTypeOnTopOfStack(memory->is_memory64);
+  }
+
+  // Checks that the top-of-stack value matches the expected bitness.
+  bool MatchingIndexTypeOnTopOfStack(bool expect_64bit_value) {
     DCHECK_LT(0, __ cache_state()->stack_height());
-    ValueKind expected_kind = memory->is_memory64 ? kI64 : kI32;
+    ValueKind expected_kind = expect_64bit_value ? kI64 : kI32;
     DCHECK_EQ(expected_kind, __ cache_state()->stack_state.back().kind());
     return true;
   }
@@ -5966,11 +5970,12 @@ class LiftoffCompiler {
     FUZZER_HEAVY_INSTRUCTION;
     Register mem_offsets_high_word = no_reg;
     LiftoffRegList pinned;
-    DCHECK_EQ(imm.memory_dst.memory->is_memory64,
-              imm.memory_src.memory->is_memory64);
-    DCHECK(MatchingMemTypeOnTopOfStack(imm.memory_dst.memory));
+
+    // The type of {size} is the min of {src} and {dst} (where {kI32 < kI64}).
+    DCHECK(MatchingIndexTypeOnTopOfStack(imm.memory_dst.memory->is_memory64 &&
+                                         imm.memory_src.memory->is_memory64));
     VarState size = PopIndexToVarState(&mem_offsets_high_word, &pinned);
-    DCHECK(MatchingMemTypeOnTopOfStack(imm.memory_dst.memory));
+    DCHECK(MatchingMemTypeOnTopOfStack(imm.memory_src.memory));
     VarState src = PopIndexToVarState(&mem_offsets_high_word, &pinned);
     DCHECK(MatchingMemTypeOnTopOfStack(imm.memory_dst.memory));
     VarState dst = PopIndexToVarState(&mem_offsets_high_word, &pinned);
@@ -5986,7 +5991,8 @@ class LiftoffCompiler {
     // the state before popping any values (for a better debugging experience).
     Label* trap_label =
         AddOutOfLineTrap(decoder, Builtin::kThrowWasmTrapMemOutOfBounds);
-    if (mem_offsets_high_word != no_reg) {
+    DCHECK_IMPLIES(Is64(), mem_offsets_high_word == no_reg);
+    if (!Is64() && mem_offsets_high_word != no_reg) {
       // If any high word has bits set, jump to the OOB trap.
       FREEZE_STATE(trapping);
       __ emit_cond_jump(kNotZero, trap_label, kI32, mem_offsets_high_word,
@@ -6145,8 +6151,8 @@ class LiftoffCompiler {
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
   }
 
-  void TableGrow(FullDecoder* decoder, const IndexImmediate& imm, const Value&,
-                 const Value&, Value* result) {
+  void TableGrow(FullDecoder* decoder, const TableIndexImmediate& imm,
+                 const Value&, const Value&, Value* result) {
     FUZZER_HEAVY_INSTRUCTION;
     LiftoffRegList pinned;
 
@@ -6168,8 +6174,7 @@ class LiftoffCompiler {
 
     RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
     __ SmiToInt32(kReturnRegister0);
-    const WasmTable& wasm_table = decoder->module_->tables[imm.index];
-    if (wasm_table.is_table64) {
+    if (imm.table->is_table64) {
       LiftoffRegister result64 = LiftoffRegister(kReturnRegister0);
       if (kNeedI64RegPair) {
         result64 = LiftoffRegister::ForPair(kReturnRegister0, kReturnRegister1);
@@ -6182,7 +6187,7 @@ class LiftoffCompiler {
     }
   }
 
-  void TableSize(FullDecoder* decoder, const IndexImmediate& imm, Value*) {
+  void TableSize(FullDecoder* decoder, const TableIndexImmediate& imm, Value*) {
     // We have to look up instance->tables[table_index].length.
 
     LiftoffRegList pinned;
@@ -6205,8 +6210,7 @@ class LiftoffCompiler {
 
     __ SmiUntag(result);
 
-    const WasmTable& wasm_table = decoder->module_->tables[imm.index];
-    if (wasm_table.is_table64) {
+    if (imm.table->is_table64) {
       LiftoffRegister result64 = LiftoffRegister(result);
       if (kNeedI64RegPair) {
         result64 = LiftoffRegister::ForPair(
@@ -6220,8 +6224,8 @@ class LiftoffCompiler {
     }
   }
 
-  void TableFill(FullDecoder* decoder, const IndexImmediate& imm, const Value&,
-                 const Value&, const Value&) {
+  void TableFill(FullDecoder* decoder, const TableIndexImmediate& imm,
+                 const Value&, const Value&, const Value&) {
     FUZZER_HEAVY_INSTRUCTION;
     Register high_words = no_reg;
     LiftoffRegList pinned;
