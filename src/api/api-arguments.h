@@ -82,6 +82,7 @@ class PropertyCallbackArguments final
   static constexpr int kHolderIndex = T::kHolderIndex;
   static constexpr int kIsolateIndex = T::kIsolateIndex;
   static constexpr int kShouldThrowOnErrorIndex = T::kShouldThrowOnErrorIndex;
+  static constexpr int kPropertyNameIndex = T::kPropertyNameIndex;
 
   PropertyCallbackArguments(Isolate* isolate, Tagged<Object> data,
                             Tagged<Object> self, Tagged<JSObject> holder,
