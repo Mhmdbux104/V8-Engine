@@ -5691,6 +5691,10 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
 
     impl()->RecordBlockSourceRange(body, end_pos);
     body->set_scope(scope()->FinalizeBlockScope());
+
+    if (scope()->has_await_using_declaration()) {
+      function_state_->AddSuspend();
+    }
   }
 
   body->InitializeStatements(statements, zone());
