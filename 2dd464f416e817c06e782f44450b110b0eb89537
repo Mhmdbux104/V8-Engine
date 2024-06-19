@@ -33,6 +33,24 @@
       "message": "Looks like the standard library used by the gcc bot does not consider `std::find` to be `constexpr`. You could wrap it in a `#ifdef __clang__` block.",
       "revId": "2dd464f416e817c06e782f44450b110b0eb89537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12ed3b0_9175a35e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2024-06-19T12:26:14Z",
+      "side": 1,
+      "message": "The code has been modified as required, please review it again, thank you!",
+      "parentUuid": "3f516438_9529d70c",
+      "revId": "2dd464f416e817c06e782f44450b110b0eb89537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
