@@ -16,6 +16,24 @@
       "message": "We got a similar request in https://chromium-review.googlesource.com/c/v8/v8/+/4809882 -- we\u0027re more keen on getting something like this in \"propertly\" via AsyncContext rather than a new API for a feature that AsyncContext will deprecate.",
       "revId": "a00005f91c61344cabc8c5843803f95fef1e5905",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbbc6579_29c607bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-06-19T16:32:40Z",
+      "side": 1,
+      "message": "It would be very appreciated if we could use this for now, and switch to AsyncContext once it is stable which, being a stage 2 proposal, is not happening in a determinate amount of time. We\u0027d be happy to maintain this feature ourselves until then, and deprecate it when it is no longer needed.",
+      "parentUuid": "9368d13c_b039a45b",
+      "revId": "a00005f91c61344cabc8c5843803f95fef1e5905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
