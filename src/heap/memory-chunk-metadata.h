@@ -24,6 +24,7 @@ namespace v8 {
 namespace internal {
 
 class BaseSpace;
+class SharedReadOnlyHeap;
 
 class MemoryChunkMetadata {
  public:
@@ -70,6 +71,11 @@ class MemoryChunkMetadata {
   // Gets the chunk's owner or null if the space has been detached.
   BaseSpace* owner() const { return owner_; }
   void set_owner(BaseSpace* space) { owner_ = space; }
+
+  SharedReadOnlyHeap* shared_ro_heap() const { return shared_ro_heap_; }
+  void set_shared_ro_heap(SharedReadOnlyHeap* shared_ro_heap) {
+    shared_ro_heap_ = shared_ro_heap;
+  }
 
   bool InSharedSpace() const;
   bool InTrustedSpace() const;
@@ -152,6 +158,9 @@ class MemoryChunkMetadata {
 
   // The space owning this memory chunk.
   std::atomic<BaseSpace*> owner_;
+
+  // Initialized only for ReadOnlyPageMetadata otherwise it is null.
+  SharedReadOnlyHeap* shared_ro_heap_ = nullptr;
 
 #ifdef THREAD_SANITIZER
   // Perform a dummy acquire load to tell TSAN that there is no data race in
