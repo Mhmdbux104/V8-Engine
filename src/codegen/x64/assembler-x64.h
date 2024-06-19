@@ -725,6 +725,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void cmovq(Condition cc, Register dst, Operand src);
   void cmovl(Condition cc, Register dst, Register src);
   void cmovl(Condition cc, Register dst, Operand src);
+  void crash(Condition cc);
 
   void cmpb(Register dst, Immediate src) {
     immediate_arithmetic_op_8(0x7, dst, src);
@@ -1073,6 +1074,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Note: The same Label can be used for forward and backward branches
   // but it may be bound only once.
 
+  void CrashNop(Label* l);
   void bind(Label* L);  // binds an unbound label L to the current code position
 
   // Calls

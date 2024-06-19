@@ -129,6 +129,8 @@ inline RecordWriteMode WriteBarrierKindToRecordWriteMode(
   V(ArchCallCodeObject)                                                    \
   V(ArchCallJSFunction)                                                    \
   IF_WASM(V, ArchCallWasmFunction)                                         \
+  IF_WASM(V, ArchCallWasmCapi)                                             \
+  IF_WASM(V, ArchCallWasmImportWrapper)                                    \
   V(ArchCallBuiltinPointer)                                                \
   /* Update IsCallWithDescriptorFlags if further Call opcodes are added */ \
                                                                            \

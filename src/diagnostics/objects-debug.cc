@@ -2286,7 +2286,8 @@ void WasmDispatchTable::WasmDispatchTableVerify(Isolate* isolate) {
     Object::VerifyPointer(isolate, call_ref);
     CHECK(IsWasmTrustedInstanceData(call_ref) ||
           IsWasmApiFunctionRef(call_ref) || call_ref == Smi::zero());
-    CHECK_EQ(ref(i) == Smi::zero(), target(i) == kNullAddress);
+    CHECK_EQ(ref(i) == Smi::zero(),
+             target(i) == WasmCodePointerTable::kInvalidHandle);
   }
 }
 

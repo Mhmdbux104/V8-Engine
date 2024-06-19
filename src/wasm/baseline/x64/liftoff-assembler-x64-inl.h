@@ -4376,7 +4376,8 @@ void LiftoffAssembler::CallIndirect(const ValueKindSig* sig,
     popq(kScratchRegister);
     target = kScratchRegister;
   }
-  call(target);
+  CFICallWasm(target);
+  // call(target);
 }
 
 void LiftoffAssembler::TailCallIndirect(Register target) {
@@ -4384,7 +4385,7 @@ void LiftoffAssembler::TailCallIndirect(Register target) {
     popq(kScratchRegister);
     target = kScratchRegister;
   }
-  jmp(target);
+  CFICallWasm(target, true);
 }
 
 void LiftoffAssembler::CallBuiltin(Builtin builtin) {
@@ -4403,6 +4404,7 @@ void LiftoffAssembler::DeallocateStackSlot(uint32_t size) {
 }
 
 void LiftoffAssembler::MaybeOSR() {
+  CodeEntry();
   cmpq(liftoff::kOSRTargetSlot, Immediate(0));
   j(not_equal, static_cast<Address>(Builtin::kWasmOnStackReplace),
     RelocInfo::WASM_STUB_CALL);

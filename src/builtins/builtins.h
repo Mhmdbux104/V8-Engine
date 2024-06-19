@@ -10,6 +10,7 @@
 #include "src/common/globals.h"
 #include "src/objects/type-hints.h"
 #include "src/sandbox/code-entrypoint-tag.h"
+#include "src/sandbox/code-pointer-table.h"
 
 namespace v8 {
 namespace internal {
@@ -194,6 +195,9 @@ class Builtins {
   // Loads the builtin's entry (start of instruction stream) from the isolate's
   // builtin_entry_table, initialized earlier via {InitializeIsolateDataTables}.
   static inline Address EntryOf(Builtin builtin, Isolate* isolate);
+
+  static inline WasmCodePointerTable::Handle WasmHandleOf(Builtin builtin,
+                                                          Isolate* isolate);
 
   V8_EXPORT_PRIVATE static Kind KindOf(Builtin builtin);
   static const char* KindNameOf(Builtin builtin);
