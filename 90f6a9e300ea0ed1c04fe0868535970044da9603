@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c238a9_b70235f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-19T08:51:08Z",
+      "side": 1,
+      "message": "Overall looking good to me.  @ishell we should be explicit that this removes some code that can use linux/android remapping tricks to avoid per-cage copies of the roheap, but AFAIU this code never ran and this configuration is not well-tested.  I think for the time being, deserializing one copy of the roheap per group will be OK.",
+      "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d1ce632_b4dc4e47",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4133,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-19T08:51:08Z",
+      "side": 1,
+      "message": "I would think this one should run in all configurations.  This sort of code path can be run when testing process-wide boot / tear-down.  WDYT?",
+      "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4caa05b4_f296d74e",
+        "filename": "src/heap/memory-chunk-metadata.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-19T08:51:08Z",
+      "side": 1,
+      "message": "Nit: suggest to rename member to shared_read_only_heap_ and the accessor\n also; calling it just ro_heap could imply it returns a ReadOnlyHeap*.  Needs a comment here.  When can it be null?",
+      "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05235b7_0b738f62",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-19T08:51:08Z",
+      "side": 1,
+      "message": "Nit: this is not a pure accessor so can\u0027t be named like a variable with snake_case; https://google.github.io/styleguide/cppguide.html#Function_Names.  Suggest to avoid the question and rely on users to call a method on MemoryChunk::Metadata() :)",
+      "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90a40c9_dd4ba39f",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-19T08:51:08Z",
+      "side": 1,
+      "message": "I think this comment is out of date; remove these two lines?",
+      "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c13ce0e9_3a715d48",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-19T08:51:08Z",
+      "side": 1,
+      "message": "Followup: consider taking IsolateGroup* explicitly as a param.  In then end users will need to sum rospace stats across all isolategroups they create.",
+      "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79aaa722_1057ad29",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-19T08:51:08Z",
+      "side": 1,
+      "message": "Nit: maybe `#ifndef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES` ?",
+      "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af36ee79_38dfcd51",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-19T08:51:08Z",
+      "side": 1,
+      "message": "I think the style is to use the _BOOL vars only as expressions, not in #if; dunno tho.  I would say, consider `#ifndef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES`.",
+      "revId": "90f6a9e300ea0ed1c04fe0868535970044da9603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
