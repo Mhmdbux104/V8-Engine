@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a670ab6b_cb27e451",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2024-06-19T16:24:40Z",
+      "side": 1,
+      "message": "Hello Victor, would you please take a look at non-s390 maglev changes? Thanks.",
+      "revId": "e588dc3275e8b8e72e5e9aa6ca7e34838304adb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
