@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48aeb4a3_2c810e80",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-19T13:37:19Z",
+      "side": 1,
+      "message": "This should actually be \"index\", with the allowed values \"i32\" and \"i64\". See https://github.com/WebAssembly/memory64/pull/64. You should be able to copy what we do in `WebAssemblyMemoryImpl`.",
+      "revId": "391cad51acaa1fcfe482afc221ec56eb9353174a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ddf639_512a6850",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-19T13:37:19Z",
+      "side": 1,
+      "message": "As discussed, this is not spec\u0027ed yet, but we should just do the same as for memory and call this \"index\" with the values \"i32\" and \"i64\".",
+      "revId": "391cad51acaa1fcfe482afc221ec56eb9353174a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b2570ff_2d16ee43",
         "filename": "src/wasm/wasm-objects.h",
         "patchSetId": 2
@@ -37,6 +71,47 @@
         "endLine": 62,
         "endChar": 24
       },
+      "revId": "391cad51acaa1fcfe482afc221ec56eb9353174a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24fefb26_d78407fa",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-19T13:37:19Z",
+      "side": 1,
+      "message": "I guess this location is fine.",
+      "parentUuid": "0b2570ff_2d16ee43",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 24
+      },
+      "revId": "391cad51acaa1fcfe482afc221ec56eb9353174a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94753842_e2388ce4",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-19T13:37:19Z",
+      "side": 1,
+      "message": "Let\u0027s also check the value of the \"index\" property here then (and in the other tests below).",
       "revId": "391cad51acaa1fcfe482afc221ec56eb9353174a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
