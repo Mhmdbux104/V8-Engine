@@ -134,6 +134,30 @@
       },
       "revId": "62e8e0a64c969d49459d143bbed167cc71e25113",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63465bb6_d428c643",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-19T09:47:28Z",
+      "side": 1,
+      "message": "It\u0027s essentially about putting the call into `FinishMarking()` indeed.\n\nI think the API here for the marker is nicer and better guided than with an extra call.",
+      "parentUuid": "cb07c76e_4a7d1312",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "62e8e0a64c969d49459d143bbed167cc71e25113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
