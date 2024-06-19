@@ -131,6 +131,7 @@ Handle<Object> PropertyCallbackArguments::CallNamedQuery(
   DCHECK_NAME_COMPATIBLE(interceptor, name);
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kNamedQueryCallback);
+  slot_at(T::kPropertyKeyIndex).store(*name);
   NamedPropertyQueryCallback f =
       ToCData<NamedPropertyQueryCallback>(interceptor->query());
   PREPARE_CALLBACK_INFO_INTERCEPTOR(isolate, f, v8::Integer, interceptor);
@@ -147,6 +148,7 @@ Handle<JSAny> PropertyCallbackArguments::CallNamedGetter(
   DCHECK_NAME_COMPATIBLE(interceptor, name);
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kNamedGetterCallback);
+  slot_at(T::kPropertyKeyIndex).store(*name);
   NamedPropertyGetterCallback f =
       ToCData<NamedPropertyGetterCallback>(interceptor->getter());
   PREPARE_CALLBACK_INFO_INTERCEPTOR(isolate, f, v8::Value, interceptor);
@@ -160,6 +162,7 @@ Handle<JSAny> PropertyCallbackArguments::CallNamedDescriptor(
   DCHECK_NAME_COMPATIBLE(interceptor, name);
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kNamedDescriptorCallback);
+  slot_at(T::kPropertyKeyIndex).store(*name);
   NamedPropertyDescriptorCallback f =
       ToCData<NamedPropertyDescriptorCallback>(interceptor->descriptor());
   PREPARE_CALLBACK_INFO_INTERCEPTOR(isolate, f, v8::Value, interceptor);
@@ -175,6 +178,7 @@ Handle<Object> PropertyCallbackArguments::CallNamedSetter(
   DCHECK_NAME_COMPATIBLE(interceptor, name);
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kNamedSetterCallback);
+  slot_at(T::kPropertyKeyIndex).store(*name);
   NamedPropertySetterCallback f =
       ToCData<NamedPropertySetterCallback>(interceptor->setter());
   Handle<InterceptorInfo> has_side_effects;
@@ -193,6 +197,7 @@ Handle<Object> PropertyCallbackArguments::CallNamedDefiner(
   DCHECK_NAME_COMPATIBLE(interceptor, name);
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kNamedDefinerCallback);
+  slot_at(T::kPropertyKeyIndex).store(*name);
   NamedPropertyDefinerCallback f =
       ToCData<NamedPropertyDefinerCallback>(interceptor->definer());
   Handle<InterceptorInfo> has_side_effects;
@@ -210,6 +215,7 @@ Handle<Object> PropertyCallbackArguments::CallNamedDeleter(
   DCHECK_NAME_COMPATIBLE(interceptor, name);
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kNamedDeleterCallback);
+  slot_at(T::kPropertyKeyIndex).store(*name);
   // The constructor sets the return value to undefined, while this callback
   // must return v8::Boolean.
   slot_at(kReturnValueIndex).store(ReadOnlyRoots(isolate).false_value());
@@ -238,6 +244,7 @@ Handle<Object> PropertyCallbackArguments::CallIndexedQuery(
   DCHECK(!interceptor->is_named());
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kIndexedQueryCallback);
+  slot_at(T::kPropertyKeyIndex).store(Smi::FromInt(index));
   IndexedPropertyQueryCallbackV2 f =
       ToCData<IndexedPropertyQueryCallbackV2>(interceptor->query());
   PREPARE_CALLBACK_INFO_INTERCEPTOR(isolate, f, v8::Integer, interceptor);
@@ -254,6 +261,7 @@ Handle<JSAny> PropertyCallbackArguments::CallIndexedGetter(
   DCHECK(!interceptor->is_named());
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kNamedGetterCallback);
+  slot_at(T::kPropertyKeyIndex).store(Smi::FromInt(index));
   IndexedPropertyGetterCallbackV2 f =
       ToCData<IndexedPropertyGetterCallbackV2>(interceptor->getter());
   PREPARE_CALLBACK_INFO_INTERCEPTOR(isolate, f, v8::Value, interceptor);
@@ -267,6 +275,7 @@ Handle<JSAny> PropertyCallbackArguments::CallIndexedDescriptor(
   DCHECK(!interceptor->is_named());
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kIndexedDescriptorCallback);
+  slot_at(T::kPropertyKeyIndex).store(Smi::FromInt(index));
   IndexedPropertyDescriptorCallbackV2 f =
       ToCData<IndexedPropertyDescriptorCallbackV2>(interceptor->descriptor());
   PREPARE_CALLBACK_INFO_INTERCEPTOR(isolate, f, v8::Value, interceptor);
@@ -282,6 +291,7 @@ Handle<Object> PropertyCallbackArguments::CallIndexedSetter(
   DCHECK(!interceptor->is_named());
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kIndexedSetterCallback);
+  slot_at(T::kPropertyKeyIndex).store(Smi::FromInt(index));
   IndexedPropertySetterCallbackV2 f =
       ToCData<IndexedPropertySetterCallbackV2>(interceptor->setter());
   Handle<InterceptorInfo> has_side_effects;
@@ -300,6 +310,7 @@ Handle<Object> PropertyCallbackArguments::CallIndexedDefiner(
   DCHECK(!interceptor->is_named());
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kIndexedDefinerCallback);
+  slot_at(T::kPropertyKeyIndex).store(Smi::FromInt(index));
   IndexedPropertyDefinerCallbackV2 f =
       ToCData<IndexedPropertyDefinerCallbackV2>(interceptor->definer());
   Handle<InterceptorInfo> has_side_effects;
@@ -316,6 +327,7 @@ Handle<Object> PropertyCallbackArguments::CallIndexedDeleter(
   DCHECK(!interceptor->is_named());
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kIndexedDeleterCallback);
+  slot_at(T::kPropertyKeyIndex).store(Smi::FromInt(index));
   // The constructor sets the return value to undefined, while this callback
   // must return v8::Boolean.
   slot_at(kReturnValueIndex).store(ReadOnlyRoots(isolate).false_value());
@@ -358,6 +370,7 @@ Handle<JSAny> PropertyCallbackArguments::CallAccessorGetter(
   // the callback is allowed to have side effects.
   AcceptSideEffects();
 
+  slot_at(T::kPropertyKeyIndex).store(*name);
   AccessorNameGetterCallback f =
       reinterpret_cast<AccessorNameGetterCallback>(info->getter(isolate));
   PREPARE_CALLBACK_INFO_ACCESSOR(isolate, f, v8::Value, info,
@@ -375,6 +388,7 @@ bool PropertyCallbackArguments::CallAccessorSetter(
   // the callback is allowed to have side effects.
   AcceptSideEffects();
 
+  slot_at(T::kPropertyKeyIndex).store(*name);
   // The actual type of setter callback is either
   // v8::AccessorNameSetterCallback or
   // i::Accesors::AccessorNameBooleanSetterCallback, depending on whether the
