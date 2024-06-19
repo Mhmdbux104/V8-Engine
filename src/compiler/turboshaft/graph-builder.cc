@@ -2397,6 +2397,19 @@ OpIndex GraphBuilder::Process(
       return __ Word32PairBinop(left_low, left_high, right_low, right_high,
                                 kind);
     }
+    case IrOpcode::kGetContinuationPreservedEmbedderData:
+      return __ BitcastWordPtrToTagged(__ Load(
+          __ ExternalConstant(
+              ExternalReference::continuation_preserved_embedder_data(isolate)),
+          LoadOp::Kind::RawAligned(), MemoryRepresentation::UintPtr()));
+    case IrOpcode::kSetContinuationPreservedEmbedderData:
+      __ Store(
+          __ ExternalConstant(
+              ExternalReference::continuation_preserved_embedder_data(isolate)),
+          __ BitcastTaggedToWordPtr(Map(node->InputAt(0))),
+          StoreOp::Kind::RawAligned(), MemoryRepresentation::UintPtr(),
+          WriteBarrierKind::kNoWriteBarrier);
+      return OpIndex::Invalid();
 
     default:
       std::cerr << "unsupported node type: " << *node->op() << "\n";
