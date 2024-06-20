@@ -1,0 +1,74 @@
+// Copyright 2024 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_HEAP_BASE_CACHED_UNORDERED_MAP_H_
+#define V8_HEAP_BASE_CACHED_UNORDERED_MAP_H_
+
+#include <unordered_map>
+
+namespace heap::base {
+
+// A cached map that speeds up `operator[]` if used in LRU fashion.
+template <typename Key, typename Value, typename Hash = std::hash<Key>>
+class CachedUnorderedMap final {
+  using MapT = std::unordered_map<Key, Value, Hash>;
+
+ public:
+  MapT::mapped_type& operator[](const MapT::key_type& key) {
+    // nullptr value is used to indicate absence of a last key.
+    DCHECK_NOT_NULL(key);
+
+    if (key == last_key_) {
+      return *last_mapped_;
+    }
+
+    const auto it = map_.try_emplace(key, Value()).first;
+    last_key_ = key;
+    last_mapped_ = &it->second;
+    return it->second;
+  }
+
+  MapT::size_type erase(const MapT::key_type& key) {
+    if (key == last_key_) {
+      last_key_ = nullptr;
+      last_mapped_ = nullptr;
+    }
+    return map_.erase(key);
+  }
+
+  // No iterator is cached in this class so an actual find() has to be executed
+  // everytime.
+  MapT::iterator find(const MapT::key_type& key) { return map_.find(key); }
+
+  MapT::iterator begin() { return map_.begin(); }
+  MapT::iterator end() { return map_.end(); }
+  MapT::const_iterator begin() const { return map_.begin(); }
+  MapT::const_iterator end() const { return map_.begin(); }
+
+  void clear() {
+    last_key_ = nullptr;
+    last_mapped_ = nullptr;
+    map_.clear();
+  }
+
+  bool empty() const { return map_.empty(); }
+
+  MapT Take() {
+    last_key_ = nullptr;
+    last_mapped_ = nullptr;
+
+    MapT tmp(std::move(map_));
+    map_.clear();
+    return tmp;
+  }
+
+ private:
+  MapT::key_type last_key_ = nullptr;
+  MapT::mapped_type* last_mapped_ = nullptr;
+  MapT map_;
+};
+
+}  // namespace heap::base
+
+#endif  // V8_HEAP_BASE_CACHED_UNORDERED_MAP_H_
