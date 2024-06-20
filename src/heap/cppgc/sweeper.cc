@@ -4,6 +4,7 @@
 
 #include "src/heap/cppgc/sweeper.h"
 
+#include <algorithm>
 #include <atomic>
 #include <cstdint>
 #include <memory>
@@ -568,7 +569,10 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
     }
   }
 
-  void SweepPage(BasePage& page) { Traverse(page); }
+  void SweepPage(BasePage& page) {
+    page.ResetMarkedBytes();
+    Traverse(page);
+  }
 
   // Returns true if out of work. This implies that sweeping is done only if
   // `sweeping_mode` is kAll.
@@ -794,6 +798,11 @@ class PrepareForSweepVisitor final
  private:
   void ExtractPages(BaseSpace& space) {
     BaseSpace::Pages space_pages = space.RemoveAllPages();
+    std::sort(space_pages.begin(), space_pages.end(),
+              [](const BasePage* a, const BasePage* b) {
+                return a->marked_bytes() < b->marked_bytes();
+              });
+    // Insert pages starting with the page that has the least marked bytes.
     (*states_)[space.index()]->unswept_pages.Insert(space_pages.begin(),
                                                     space_pages.end());
   }
@@ -852,7 +861,6 @@ class Sweeper::SweeperImpl final {
       // The discarded counter will be recomputed.
       heap_.heap()->stats_collector()->ResetDiscardedMemory();
     }
-
     PrepareForSweepVisitor(&prioritized_space_states_, &space_states_,
                            config.compactable_space_handling)
         .Run(heap_);
