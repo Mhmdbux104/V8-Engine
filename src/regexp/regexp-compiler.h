@@ -537,6 +537,8 @@ class RegExpCompiler {
   inline bool one_byte() { return one_byte_; }
   inline bool optimize() { return optimize_; }
   inline void set_optimize(bool value) { optimize_ = value; }
+  inline bool emit_quick_check() { return emit_quick_check_; }
+  inline void set_emit_quick_check(bool value) { emit_quick_check_ = value; }
   inline bool limiting_recursion() { return limiting_recursion_; }
   inline void set_limiting_recursion(bool value) {
     limiting_recursion_ = value;
@@ -581,6 +583,7 @@ class RegExpCompiler {
   bool limiting_recursion_;
   int to_node_overflow_check_ticks_ = 0;
   bool optimize_;
+  bool emit_quick_check_;
   bool read_backward_;
   int current_expansion_factor_;
   FrequencyCollator frequency_collator_;
