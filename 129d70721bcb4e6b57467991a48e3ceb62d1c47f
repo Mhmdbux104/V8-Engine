@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f6b2d4_ed89825c",
+        "filename": "include/v8-function-callback.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-20T16:53:41Z",
+      "side": 1,
+      "message": "Yes, I think we can make it an enum in a follow-up CL.",
+      "parentUuid": "a4475be4_796c9ce9",
+      "revId": "129d70721bcb4e6b57467991a48e3ceb62d1c47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb730292_224b092e",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-06-20T15:17:54Z",
       "side": 1,
       "message": "would be nice to have the key as an optional argument here instead of setting it later. in case it\u0027s not possible yet add a todo.",
+      "revId": "129d70721bcb4e6b57467991a48e3ceb62d1c47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "914e28c8_ad6b7b67",
+        "filename": "src/api/api-arguments.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-20T16:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb730292_224b092e",
       "revId": "129d70721bcb4e6b57467991a48e3ceb62d1c47f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb282bf4_7a7b18a3",
+        "filename": "src/api/api-arguments.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-20T16:53:41Z",
+      "side": 1,
+      "message": "What I meant here is that `v8::PropertyCallbackInfo\u003cT\u003e` doesn\u0027t provide an accessor for property name yet (once everything sticks we can add one but now it\u0027s too early).\nSo this class is a friend of `v8::PropertyCallbackInfo\u003cT\u003e` and allows to read data directly from the `v8::PropertyCallbackInfo\u003cT\u003e` object.\n\nThere\u0027s a similar accessor at line 227.",
+      "parentUuid": "01efccb0_11b9ec48",
+      "revId": "129d70721bcb4e6b57467991a48e3ceb62d1c47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60bbb938_2964a1a1",
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c6510e_95814bf6",
+        "filename": "src/api/api-arguments.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-20T16:53:41Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep this simple for now - just read the slot and leave interpretation of the data to the caller.",
+      "parentUuid": "60bbb938_2964a1a1",
+      "revId": "129d70721bcb4e6b57467991a48e3ceb62d1c47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "815b4915_ee048bd8",
@@ -116,6 +188,24 @@
       "writtenOn": "2024-06-20T15:17:54Z",
       "side": 1,
       "message": "*PropertyCallbackInfo (since you removed the `using PCI \u003d ...` above).\n\nsame for all the other archs",
+      "revId": "129d70721bcb4e6b57467991a48e3ceb62d1c47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca11d99_708f39ec",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4561,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-20T16:53:41Z",
+      "side": 1,
+      "message": "I\u0027ve introduced definition of PCI in the comment above instead, seems to be nicer this way.",
+      "parentUuid": "815b4915_ee048bd8",
       "revId": "129d70721bcb4e6b57467991a48e3ceb62d1c47f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
