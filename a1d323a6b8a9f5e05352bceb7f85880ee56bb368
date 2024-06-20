@@ -16,6 +16,91 @@
       "message": "some style comments and questions for now.",
       "revId": "a1d323a6b8a9f5e05352bceb7f85880ee56bb368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4edba6e0_c80cbf49",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4488,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-20T15:38:48Z",
+      "side": 1,
+      "message": "to be pedantic `kDontThrow \u003d\u003d Smi::zero().value()` but I guess then we can\u0027t static_assert it. ok to leave like this.",
+      "revId": "a1d323a6b8a9f5e05352bceb7f85880ee56bb368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac43e365_bd81188a",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4504,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-20T15:38:48Z",
+      "side": 1,
+      "message": "```suggestion\n                     callback, scratch));\n```",
+      "revId": "a1d323a6b8a9f5e05352bceb7f85880ee56bb368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f02f6c_1e0cbce4",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5001,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-20T15:38:48Z",
+      "side": 1,
+      "message": "```suggestion\n                     callback, scratch));\n```",
+      "revId": "a1d323a6b8a9f5e05352bceb7f85880ee56bb368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "121e0cd8_17f650ce",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4681,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-20T15:38:48Z",
+      "side": 1,
+      "message": "this check is already included in the above AreAliased check",
+      "revId": "a1d323a6b8a9f5e05352bceb7f85880ee56bb368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef87b51_4c37d1c0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4604,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-20T15:38:48Z",
+      "side": 1,
+      "message": "```suggestion\n                     callback, scratch));\n```",
+      "revId": "a1d323a6b8a9f5e05352bceb7f85880ee56bb368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
