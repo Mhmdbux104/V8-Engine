@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1dfafc_78ca7cf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-20T10:30:39Z",
+      "side": 1,
+      "message": "Cool, thanks! LGTM",
+      "revId": "ea7c732ca5e8c9214acc298915370286cca1f9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41b8804e_3022f4fe",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-06-20T08:55:43Z",
       "side": 1,
       "message": "I think I missed something. Isn\u0027t this bad if we have a 64-bit value and we are on a 32-bit platform? Shouldn\u0027t we do the path below to set the high word?",
+      "range": {
+        "startLine": 5779,
+        "startChar": 7,
+        "endLine": 5779,
+        "endChar": 74
+      },
+      "revId": "ea7c732ca5e8c9214acc298915370286cca1f9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b049486_b6cc1d53",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5779,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-20T10:30:39Z",
+      "side": 1,
+      "message": "As discussed offline: if the slot is a const, then it fits into 32 bits (see [I64Const documentation](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/baseline/liftoff-compiler.cc;l\u003d2685?q\u003dI64const%20liftoff-compi))",
+      "parentUuid": "41b8804e_3022f4fe",
       "range": {
         "startLine": 5779,
         "startChar": 7,
