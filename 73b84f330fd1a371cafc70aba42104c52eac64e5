@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b531ab26_f52bffc9",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-20T23:36:04Z",
+      "side": 1,
+      "message": "Should go into the `#ifdef V8_INTL_SUPPORT` section below.",
+      "revId": "73b84f330fd1a371cafc70aba42104c52eac64e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
