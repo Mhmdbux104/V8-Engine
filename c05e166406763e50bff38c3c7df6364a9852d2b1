@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab629fc_a61b8054",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-20T13:08:03Z",
+      "side": 1,
+      "message": "looks good modulo comments",
+      "revId": "c05e166406763e50bff38c3c7df6364a9852d2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65cb94a9_409b53db",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-20T13:08:03Z",
+      "side": 1,
+      "message": "In case the field type is None, this line would still be executed and segfault.",
+      "range": {
+        "startLine": 1697,
+        "startChar": 30,
+        "endLine": 1697,
+        "endChar": 72
+      },
+      "revId": "c05e166406763e50bff38c3c7df6364a9852d2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d48068c1_303c40f4",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-20T13:08:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "c05e166406763e50bff38c3c7df6364a9852d2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
