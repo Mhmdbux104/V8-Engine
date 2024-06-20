@@ -2503,6 +2503,13 @@ void MacroAssembler::Move(Register dst, ExternalReference ext) {
     IndirectLoadExternalReference(dst, ext);
     return;
   }
+  if (root_array_available_ && options().enable_root_relative_access) {
+    if (IsAddressableThroughRootRegister(isolate(), ext)) {
+      intptr_t delta = RootRegisterOffsetForExternalReference(isolate(), ext);
+      leaq(dst, Operand(kRootRegister, static_cast<int32_t>(delta)));
+      return;
+    }
+  }
   movq(dst, Immediate64(ext.address(), RelocInfo::EXTERNAL_REFERENCE));
 }
 

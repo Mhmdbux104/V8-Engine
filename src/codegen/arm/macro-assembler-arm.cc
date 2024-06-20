@@ -518,6 +518,14 @@ void MacroAssembler::Move(Register dst, ExternalReference reference) {
     IndirectLoadExternalReference(dst, reference);
     return;
   }
+  if (root_array_available_ && options().enable_root_relative_access) {
+    if (IsAddressableThroughRootRegister(isolate(), reference)) {
+      intptr_t delta =
+          RootRegisterOffsetForExternalReference(isolate(), reference);
+      add(dst, kRootRegister, Operand(static_cast<int32_t>(delta)));
+      return;
+    }
+  }
   mov(dst, Operand(reference));
 }
 

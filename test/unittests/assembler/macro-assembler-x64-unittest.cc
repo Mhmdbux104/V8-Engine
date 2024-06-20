@@ -627,6 +627,8 @@ TEST_F(MacroAssemblerX64Test, OperandOffset) {
   MacroAssembler* masm = &assembler;
   Label exit;
 
+  __ set_root_array_available(false);
+
   EntryCode(masm);
   __ pushq(r13);
   __ pushq(r14);
