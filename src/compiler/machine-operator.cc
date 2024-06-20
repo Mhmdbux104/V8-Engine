@@ -310,6 +310,17 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   }
 }
 
+size_t hash_value(OverflowKind kind) { return static_cast<size_t>(kind); }
+
+std::ostream& operator<<(std::ostream& os, OverflowKind kind) {
+  switch (kind) {
+    case OverflowKind::kNormal:
+      return os << "kNormal";
+    case OverflowKind::kNoOverflow:
+      return os << "kNoOverflow";
+  }
+}
+
 // The format is:
 // V(Name, properties, value_input_count, control_input_count, output_count)
 #define PURE_BINARY_OP_LIST_32(V)                                           \
@@ -320,8 +331,6 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(Word32Shr, Operator::kNoProperties, 2, 0, 1)                            \
   V(Word32Ror, Operator::kNoProperties, 2, 0, 1)                            \
   V(Word32Equal, Operator::kCommutative, 2, 0, 1)                           \
-  V(Int32Add, Operator::kAssociative | Operator::kCommutative, 2, 0, 1)     \
-  V(Int32Sub, Operator::kNoProperties, 2, 0, 1)                             \
   V(Int32Mul, Operator::kAssociative | Operator::kCommutative, 2, 0, 1)     \
   V(Int32MulHigh, Operator::kAssociative | Operator::kCommutative, 2, 0, 1) \
   V(Int32Div, Operator::kNoProperties, 2, 1, 1)                             \
@@ -1132,6 +1141,41 @@ struct MachineOperatorGlobalCache {
   };                                                                           \
   Name##Operator k##Name;
   MACHINE_PURE_OP_LIST(PURE)
+
+  struct NormalInt32AddOperator final : public Operator1<OverflowKind> {
+    NormalInt32AddOperator()
+        : Operator1<OverflowKind>(
+              IrOpcode::kInt32Add,
+              Operator::kPure | Operator::kAssociative | Operator::kCommutative,
+              "Int32Add", 2, 0, 0, 1, 0, 0, OverflowKind::kNormal) {}
+  };
+  NormalInt32AddOperator kNormalInt32Add;
+
+  struct NoOverflowInt32AddOperator final : public Operator1<OverflowKind> {
+    NoOverflowInt32AddOperator()
+        : Operator1<OverflowKind>(
+              IrOpcode::kInt32Add,
+              Operator::kPure | Operator::kAssociative | Operator::kCommutative,
+              "Int32Add", 2, 0, 0, 1, 0, 0, OverflowKind::kNoOverflow) {}
+  };
+  NoOverflowInt32AddOperator kNoOverflowInt32Add;
+
+  struct NormalInt32SubOperator final : public Operator1<OverflowKind> {
+    NormalInt32SubOperator()
+        : Operator1<OverflowKind>(IrOpcode::kInt32Sub, Operator::kPure,
+                                  "Int32Sub", 2, 0, 0, 1, 0, 0,
+                                  OverflowKind::kNormal) {}
+  };
+  NormalInt32SubOperator kNormalInt32Sub;
+
+  struct NoOverflowInt32SubOperator final : public Operator1<OverflowKind> {
+    NoOverflowInt32SubOperator()
+        : Operator1<OverflowKind>(IrOpcode::kInt32Sub, Operator::kPure,
+                                  "Int32Sub", 2, 0, 0, 1, 0, 0,
+                                  OverflowKind::kNoOverflow) {}
+  };
+  NoOverflowInt32SubOperator kNoOverflowInt32Sub;
+
   struct NormalWord32SarOperator final : public Operator1<ShiftKind> {
     NormalWord32SarOperator()
         : Operator1<ShiftKind>(IrOpcode::kWord32Sar, Operator::kPure,
@@ -1823,6 +1867,24 @@ const Operator* MachineOperatorBuilder::UnalignedStore(
   const Operator* MachineOperatorBuilder::Name() { return &cache_.k##Name; }
 MACHINE_PURE_OP_LIST(PURE)
 #undef PURE
+
+const Operator* MachineOperatorBuilder::Int32Add(OverflowKind kind) {
+  switch (kind) {
+    case OverflowKind::kNormal:
+      return &cache_.kNormalInt32Add;
+    case OverflowKind::kNoOverflow:
+      return &cache_.kNoOverflowInt32Add;
+  }
+}
+
+const Operator* MachineOperatorBuilder::Int32Sub(OverflowKind kind) {
+  switch (kind) {
+    case OverflowKind::kNormal:
+      return &cache_.kNormalInt32Sub;
+    case OverflowKind::kNoOverflow:
+      return &cache_.kNoOverflowInt32Sub;
+  }
+}
 
 const Operator* MachineOperatorBuilder::Word32Sar(ShiftKind kind) {
   switch (kind) {

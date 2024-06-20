@@ -367,6 +367,10 @@ enum class TruncateKind { kArchitectureDefault, kSetOverflowToMin };
 std::ostream& operator<<(std::ostream& os, TruncateKind kind);
 size_t hash_value(TruncateKind kind);
 
+enum class OverflowKind { kNormal, kNoOverflow };
+std::ostream& operator<<(std::ostream& os, OverflowKind kind);
+size_t hash_value(OverflowKind kind);
+
 // Interface for building machine-level operators. These operators are
 // machine-level but machine-independent and thus define a language suitable
 // for generating code to run on architectures such as ia32, x64, arm, etc.
@@ -566,9 +570,17 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* Word32PairShr();
   const Operator* Word32PairSar();
 
-  const Operator* Int32Add();
+  const Operator* Int32Add(OverflowKind kind);
+  const Operator* Int32Add() { return Int32Add(OverflowKind::kNormal); }
+  const Operator* Int32AddNoOverflow() {
+    return Int32Add(OverflowKind::kNoOverflow);
+  }
   const Operator* Int32AddWithOverflow();
-  const Operator* Int32Sub();
+  const Operator* Int32Sub(OverflowKind kind);
+  const Operator* Int32Sub() { return Int32Sub(OverflowKind::kNormal); }
+  const Operator* Int32SubNoOverflow() {
+    return Int32Sub(OverflowKind::kNoOverflow);
+  }
   const Operator* Int32SubWithOverflow();
   const Operator* Int32Mul();
   const Operator* Int32MulWithOverflow();
