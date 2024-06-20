@@ -122,6 +122,8 @@ enum Condition : int {
   kNotZero = ne,
 };
 
+inline Condition to_condition(Condition cond) { return cond; }
+
 inline Condition NegateCondition(Condition cond) {
   DCHECK(cond != al);
   return static_cast<Condition>(cond ^ ne);
