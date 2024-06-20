@@ -104,6 +104,30 @@
       },
       "revId": "a199032e9e55297fc76b0cd117113c74c86e8b81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e229183_b3b8414e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1985,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-20T10:42:23Z",
+      "side": 1,
+      "message": "Thanks for explaining!",
+      "parentUuid": "63f0771e_ab3ecb7e",
+      "range": {
+        "startLine": 1985,
+        "startChar": 4,
+        "endLine": 1985,
+        "endChar": 13
+      },
+      "revId": "a199032e9e55297fc76b0cd117113c74c86e8b81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
