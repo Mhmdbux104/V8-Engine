@@ -16,6 +16,46 @@
       "message": "ok, thank you all for the group effort. really appreciated! I think we are ready now. so ptal.",
       "revId": "a0e697de3a14a9ad5a6345d2335ef923d9d3dd2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d6a985e_34a3f190",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-20T10:08:24Z",
+      "side": 1,
+      "message": "Dominik is out",
+      "revId": "a0e697de3a14a9ad5a6345d2335ef923d9d3dd2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd78ba8c_fffe87ec",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3584,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-20T10:08:24Z",
+      "side": 1,
+      "message": "We don\u0027t clear the weakref here because `SpecialClearMapSlot()` did clear it by storing a new field type?",
+      "range": {
+        "startLine": 3584,
+        "startChar": 10,
+        "endLine": 3584,
+        "endChar": 18
+      },
+      "revId": "a0e697de3a14a9ad5a6345d2335ef923d9d3dd2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
