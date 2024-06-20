@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525de910_b0b94889",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-20T10:33:10Z",
+      "side": 0,
+      "message": "Here and below. Given that `None` field type stays, I don\u0027t think we can remove this code.",
+      "revId": "1c39cf534c138126e61e98724e809c67cb9e8b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
