@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12b75de7_00e5fd01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-20T09:26:12Z",
+      "side": 1,
+      "message": "Darius, PTAL turboshaft (question for you in the comments)\nNico, PTAL torque change",
+      "revId": "f454da2e7501cc71be0e4231ef2d3c56f92e2eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b39ae54_06ce99db",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-20T09:26:12Z",
+      "side": 1,
+      "message": "can you make these conditional on `V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA` (probably by creating a conditional `SIMPLIFIED_CPED_OP_LIST` or similar)",
+      "range": {
+        "startLine": 468,
+        "startChar": 4,
+        "endLine": 468,
+        "endChar": 40
+      },
+      "revId": "f454da2e7501cc71be0e4231ef2d3c56f92e2eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd6a3d0_5a6ebbc4",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2401,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-20T09:26:12Z",
+      "side": 1,
+      "message": "I think we\u0027ve had load elimination safety issues with BitcastWordToTagged+Load -- Darius, PTAL.",
+      "range": {
+        "startLine": 2401,
+        "startChar": 16,
+        "endLine": 2401,
+        "endChar": 38
+      },
+      "revId": "f454da2e7501cc71be0e4231ef2d3c56f92e2eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f43e68_2297a5ad",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3805,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-20T09:26:12Z",
+      "side": 1,
+      "message": "what is this for?",
+      "range": {
+        "startLine": 3805,
+        "startChar": 20,
+        "endLine": 3805,
+        "endChar": 59
+      },
+      "revId": "f454da2e7501cc71be0e4231ef2d3c56f92e2eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d08f10c4_96a10f1e",
+        "filename": "test/mjsunit/extras-continuation-preserved-embedder-data.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-20T09:26:12Z",
+      "side": 1,
+      "message": "can you add asserts here that these are optimized (and stay optimized)?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 10
+      },
+      "revId": "f454da2e7501cc71be0e4231ef2d3c56f92e2eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
