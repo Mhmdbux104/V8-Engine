@@ -2398,6 +2398,22 @@ OpIndex GraphBuilder::Process(
                                 kind);
     }
 
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+    case IrOpcode::kGetContinuationPreservedEmbedderData:
+      return __ BitcastWordPtrToTagged(__ Load(
+          __ ExternalConstant(
+              ExternalReference::continuation_preserved_embedder_data(isolate)),
+          LoadOp::Kind::RawAligned(), MemoryRepresentation::UintPtr()));
+    case IrOpcode::kSetContinuationPreservedEmbedderData:
+      __ Store(
+          __ ExternalConstant(
+              ExternalReference::continuation_preserved_embedder_data(isolate)),
+          __ BitcastTaggedToWordPtr(Map(node->InputAt(0))),
+          StoreOp::Kind::RawAligned(), MemoryRepresentation::UintPtr(),
+          WriteBarrierKind::kNoWriteBarrier);
+      return OpIndex::Invalid();
+#endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+
     default:
       std::cerr << "unsupported node type: " << *node->op() << "\n";
       node->Print(std::cerr);
