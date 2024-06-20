@@ -16,6 +16,46 @@
       "message": "how about doing this and then i\u0027ll look into empty blocks as a follow up?",
       "revId": "50d01d53e0d6c971cdc7377ba55da703c6803998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4b998b_a0b760f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-20T11:30:03Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "50d01d53e0d6c971cdc7377ba55da703c6803998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b279368b_22c06f87",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-20T11:30:03Z",
+      "side": 1,
+      "message": "Nit: What about checking if it is a loop resumable header? Or DCHECK one of them.",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 5
+      },
+      "revId": "50d01d53e0d6c971cdc7377ba55da703c6803998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
