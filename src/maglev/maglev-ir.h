@@ -4926,22 +4926,28 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     kFixedDoubleArray,
   };
 
-  explicit VirtualObject(uint64_t bitfield, compiler::MapRef map,
+  explicit VirtualObject(uint64_t bitfield, compiler::MapRef map, int id,
                          uint32_t slot_count, ValueNode** slots)
       : Base(bitfield),
         map_(map),
+        id_(id),
         type_(kDefault),
         slots_({slot_count, slots}) {}
 
-  explicit VirtualObject(uint64_t bitfield, compiler::MapRef map,
+  explicit VirtualObject(uint64_t bitfield, compiler::MapRef map, int id,
                          Float64 number)
-      : Base(bitfield), map_(map), type_(kHeapNumber), number_(number) {}
+      : Base(bitfield),
+        map_(map),
+        id_(id),
+        type_(kHeapNumber),
+        number_(number) {}
 
-  explicit VirtualObject(uint64_t bitfield, compiler::MapRef map,
+  explicit VirtualObject(uint64_t bitfield, compiler::MapRef map, int id,
                          uint32_t length,
                          compiler::FixedDoubleArrayRef elements)
       : Base(bitfield),
         map_(map),
+        id_(id),
         type_(kFixedDoubleArray),
         double_array_({length, elements}) {}
 
@@ -4953,6 +4959,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
 
   compiler::MapRef map() const { return map_; }
   Type type() const { return type_; }
+  uint32_t id() const { return id_; }
 
   size_t size() const {
     switch (type_) {
@@ -5039,6 +5046,7 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
   };
 
   compiler::MapRef map_;
+  const int id_;
   Type type_;  // We need to cache the type. We cannot do map comparison in some
                // parts of the pipeline, because we would need to derefernece a
                // handle.
@@ -5095,8 +5103,28 @@ class VirtualObject::List {
     return nullptr;
   }
 
+  // It iterates both list in reverse other of ids until a common point.
+  template <typename Function>
+  VirtualObject* IterateWithList(const VirtualObject::List& other_list,
+                                 Function&& f) const {
+    VirtualObject* current = head_;
+    VirtualObject* other = other_list.head_;
+    while (current != nullptr && other != nullptr && current != other) {
+      DCHECK_NE(current->id(), other->id());
+      f(current, other);
+      if (current->id() > other->id()) {
+        current = current->next_;
+      } else {
+        other = other->next_;
+      }
+    }
+    return current;
+  }
+
   Iterator begin() const { return Iterator(head_); }
   Iterator end() const { return Iterator(nullptr); }
+
+  bool is_empty() const { return head_ == nullptr; }
 
  private:
   VirtualObject* head_;
@@ -5175,6 +5203,11 @@ class InlinedAllocation : public FixedInputValueNodeT<1, InlinedAllocation> {
   }
   bool HasBeenAnalysed() const {
     return escape_analysis_result_ != EscapeAnalysisResult::kUnknown;
+  }
+
+  void UpdateObject(VirtualObject* object) {
+    DCHECK_EQ(this, object->allocation());
+    object_ = object;
   }
 
  private:
@@ -7170,18 +7203,25 @@ class StoreFloat64 : public FixedInputNodeT<2, StoreFloat64> {
   const int offset_;
 };
 
-enum class InitializingOrTransitioning : bool { kNo, kYes };
+enum class StoreTaggedMode : uint8_t {
+  kDefault,
+  kInitializing,
+  kTransitioning
+};
+inline bool IsInitializingOrTransitioning(StoreTaggedMode mode) {
+  return mode == StoreTaggedMode::kInitializing ||
+         mode == StoreTaggedMode::kTransitioning;
+}
 
 class StoreTaggedFieldNoWriteBarrier
     : public FixedInputNodeT<2, StoreTaggedFieldNoWriteBarrier> {
   using Base = FixedInputNodeT<2, StoreTaggedFieldNoWriteBarrier>;
 
  public:
-  explicit StoreTaggedFieldNoWriteBarrier(
-      uint64_t bitfield, int offset,
-      InitializingOrTransitioning initializing_or_transitioning)
+  explicit StoreTaggedFieldNoWriteBarrier(uint64_t bitfield, int offset,
+                                          StoreTaggedMode store_mode)
       : Base(bitfield | InitializingOrTransitioningField::encode(
-                            initializing_or_transitioning)),
+                            IsInitializingOrTransitioning(store_mode))),
         offset_(offset) {}
 
   // StoreTaggedFieldNoWriteBarrier never does a Deferred Call. However,
@@ -7196,7 +7236,7 @@ class StoreTaggedFieldNoWriteBarrier
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
   int offset() const { return offset_; }
-  InitializingOrTransitioning initializing_or_transitioning() const {
+  bool initializing_or_transitioning() const {
     return InitializingOrTransitioningField::decode(bitfield());
   }
 
@@ -7221,8 +7261,7 @@ class StoreTaggedFieldNoWriteBarrier
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
  private:
-  using InitializingOrTransitioningField =
-      NextBitField<InitializingOrTransitioning, 1>;
+  using InitializingOrTransitioningField = NextBitField<bool, 1>;
 
   const int offset_;
 };
@@ -7272,11 +7311,10 @@ class StoreTaggedFieldWithWriteBarrier
   using Base = FixedInputNodeT<2, StoreTaggedFieldWithWriteBarrier>;
 
  public:
-  explicit StoreTaggedFieldWithWriteBarrier(
-      uint64_t bitfield, int offset,
-      InitializingOrTransitioning initializing_or_transitioning)
+  explicit StoreTaggedFieldWithWriteBarrier(uint64_t bitfield, int offset,
+                                            StoreTaggedMode store_mode)
       : Base(bitfield | InitializingOrTransitioningField::encode(
-                            initializing_or_transitioning)),
+                            IsInitializingOrTransitioning(store_mode))),
         offset_(offset) {}
 
   static constexpr OpProperties kProperties =
@@ -7285,7 +7323,7 @@ class StoreTaggedFieldWithWriteBarrier
       ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
   int offset() const { return offset_; }
-  InitializingOrTransitioning initializing_or_transitioning() const {
+  bool initializing_or_transitioning() const {
     return InitializingOrTransitioningField::decode(bitfield());
   }
 
@@ -7307,8 +7345,7 @@ class StoreTaggedFieldWithWriteBarrier
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
  private:
-  using InitializingOrTransitioningField =
-      NextBitField<InitializingOrTransitioning, 1>;
+  using InitializingOrTransitioningField = NextBitField<bool, 1>;
 
   const int offset_;
 };
