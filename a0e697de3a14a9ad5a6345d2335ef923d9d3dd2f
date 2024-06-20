@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe78982_95f0721a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-20T10:02:42Z",
+      "side": 1,
+      "message": "ok, thank you all for the group effort. really appreciated! I think we are ready now. so ptal.",
+      "revId": "a0e697de3a14a9ad5a6345d2335ef923d9d3dd2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
