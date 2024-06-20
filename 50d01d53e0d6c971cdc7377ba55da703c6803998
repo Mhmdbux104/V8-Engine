@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f16b267_9183f2d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-20T11:13:02Z",
+      "side": 1,
+      "message": "how about doing this and then i\u0027ll look into empty blocks as a follow up?",
+      "revId": "50d01d53e0d6c971cdc7377ba55da703c6803998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
