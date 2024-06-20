@@ -16,6 +16,23 @@
       "message": "Leszek, PTAL @ include\nOli, PTAL @ all",
       "revId": "129d70721bcb4e6b57467991a48e3ceb62d1c47f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abdf1b2_de67c8f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-20T14:00:09Z",
+      "side": 1,
+      "message": "include lgtm",
+      "revId": "129d70721bcb4e6b57467991a48e3ceb62d1c47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
