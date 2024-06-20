@@ -796,7 +796,6 @@ StackFrame::Type SafeStackFrameType(StackFrame::Type candidate) {
     case StackFrame::TURBOFAN_STUB_WITH_CONTEXT:
 #if V8_ENABLE_WEBASSEMBLY
     case StackFrame::C_WASM_ENTRY:
-    case StackFrame::WASM_TO_JS_FUNCTION:
 #endif  // V8_ENABLE_WEBASSEMBLY
       return StackFrame::NATIVE;
   }
@@ -872,7 +871,7 @@ StackFrame::Type StackFrameIterator::ComputeStackFrameType(
     case CodeKind::C_WASM_ENTRY:
       return StackFrame::C_WASM_ENTRY;
     case CodeKind::WASM_TO_JS_FUNCTION:
-      return StackFrame::WASM_TO_JS_FUNCTION;
+      return StackFrame::WASM_TO_JS;
     case CodeKind::WASM_FUNCTION:
     case CodeKind::WASM_TO_CAPI_FUNCTION:
       // These never appear as on-heap Code objects.
@@ -1530,10 +1529,30 @@ void WasmFrame::Iterate(RootVisitor* v) const {
   //
   // (*) Only if compiled by Liftoff and with --experimental-wasm-inlining.
 
-  auto pair =
-      wasm::GetWasmCodeManager()->LookupCodeAndSafepoint(isolate(), pc());
-  wasm::WasmCode* wasm_code = pair.first;
-  SafepointEntry safepoint_entry = pair.second;
+  auto* wasm_code = wasm::GetWasmCodeManager()->LookupCode(isolate(), pc());
+  int num_stack_slots;
+  int num_tagged_parameter_slots;
+  int first_tagged_parameter_slot;
+  SafepointEntry safepoint_entry;
+  if (wasm_code != nullptr) {
+    // In most cases we have a WasmCode*.
+    auto pair =
+        wasm::GetWasmCodeManager()->LookupCodeAndSafepoint(isolate(), pc());
+    num_stack_slots = wasm_code->stack_slots();
+    num_tagged_parameter_slots = wasm_code->num_tagged_parameter_slots();
+    first_tagged_parameter_slot = wasm_code->first_tagged_parameter_slot();
+    safepoint_entry = pair.second;
+  } else {
+    // For wasm-to-js wrappers compiled with CompileWasmImportCallWrapper(), we
+    // have a Code object instead (e.g. for WasmFuncRef wrapper tier-up).
+    InnerPointerToCodeCache::InnerPointerToCodeCacheEntry* entry =
+        isolate()->inner_pointer_to_code_cache()->GetCacheEntry(pc());
+    Tagged<GcSafeCode> code = *entry->code;
+    num_stack_slots = code->stack_slots();
+    num_tagged_parameter_slots = code->wasm_js_tagged_parameter_count();
+    first_tagged_parameter_slot = code->wasm_js_first_tagged_parameter();
+    safepoint_entry = GetSafepointEntryFromCodeCache(isolate(), pc(), entry);
+  }
 
   intptr_t marker =
       Memory<intptr_t>(fp() + CommonFrameConstants::kContextOrFrameTypeOffset);
@@ -1549,12 +1568,13 @@ void WasmFrame::Iterate(RootVisitor* v) const {
                 "WasmExitFrame has one slot more than WasmFrame");
 
   int frame_header_size = WasmFrameConstants::kFixedFrameSizeFromFp;
-  if (wasm_code->is_liftoff() && wasm_code->frame_has_feedback_slot()) {
+  if (wasm_code && wasm_code->is_liftoff() &&
+      wasm_code->frame_has_feedback_slot()) {
     // Frame has Wasm feedback slot.
     frame_header_size += kSystemPointerSize;
   }
   int spill_slot_space =
-      wasm_code->stack_slots() * kSystemPointerSize -
+      num_stack_slots * kSystemPointerSize -
       (frame_header_size + StandardFrameConstants::kFixedFrameSizeAboveFp);
   // Fixed frame slots.
   FullObjectSlot frame_header_base(&Memory<Address>(fp() - frame_header_size));
@@ -1574,8 +1594,8 @@ void WasmFrame::Iterate(RootVisitor* v) const {
 
   // Visit the rest of the parameters if they are tagged.
   bool has_tagged_outgoing_params =
-      wasm_code->kind() != wasm::WasmCode::kWasmFunction &&
-      wasm_code->kind() != wasm::WasmCode::kWasmToCapiWrapper;
+      !wasm_code || (wasm_code->kind() != wasm::WasmCode::kWasmFunction &&
+                     wasm_code->kind() != wasm::WasmCode::kWasmToCapiWrapper);
   if (has_tagged_outgoing_params) {
     v->VisitRootPointers(Root::kStackRoots, nullptr, parameters_base,
                          parameters_limit);
@@ -1583,7 +1603,7 @@ void WasmFrame::Iterate(RootVisitor* v) const {
 
   // Visit pointer spill slots and locals.
   if (safepoint_entry.is_initialized()) {
-    DCHECK_GE((wasm_code->stack_slots() + kBitsPerByte) / kBitsPerByte,
+    DCHECK_GE((num_stack_slots + kBitsPerByte) / kBitsPerByte,
               safepoint_entry.tagged_slots().size());
     VisitSpillSlots(isolate(), v, spill_space_end,
                     safepoint_entry.tagged_slots());
@@ -1593,11 +1613,11 @@ void WasmFrame::Iterate(RootVisitor* v) const {
   // frame. Conceptionally these parameters belong to the parent frame. However,
   // the exact count is only known by this frame (in the presence of tail calls,
   // this information cannot be derived from the call site).
-  if (wasm_code->num_tagged_parameter_slots() > 0) {
+  if (num_tagged_parameter_slots > 0) {
     FullObjectSlot tagged_parameter_base(&Memory<Address>(caller_sp()));
-    tagged_parameter_base += wasm_code->first_tagged_parameter_slot();
+    tagged_parameter_base += first_tagged_parameter_slot;
     FullObjectSlot tagged_parameter_limit =
-        tagged_parameter_base + wasm_code->num_tagged_parameter_slots();
+        tagged_parameter_base + num_tagged_parameter_slots;
 
     v->VisitRootPointers(Root::kStackRoots, nullptr, tagged_parameter_base,
                          tagged_parameter_limit);

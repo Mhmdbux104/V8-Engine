@@ -45,6 +45,8 @@ GCSAFE_CODE_FWD_ACCESSOR(bool, has_tagged_outgoing_params)
 GCSAFE_CODE_FWD_ACCESSOR(bool, marked_for_deoptimization)
 GCSAFE_CODE_FWD_ACCESSOR(Tagged<Object>, raw_instruction_stream)
 GCSAFE_CODE_FWD_ACCESSOR(int, stack_slots)
+GCSAFE_CODE_FWD_ACCESSOR(uint16_t, wasm_js_tagged_parameter_count)
+GCSAFE_CODE_FWD_ACCESSOR(uint16_t, wasm_js_first_tagged_parameter)
 GCSAFE_CODE_FWD_ACCESSOR(Address, constant_pool)
 GCSAFE_CODE_FWD_ACCESSOR(Address, safepoint_table_address)
 #undef GCSAFE_CODE_FWD_ACCESSOR
@@ -89,6 +91,10 @@ INT_ACCESSORS(Code, handler_table_offset, kHandlerTableOffsetOffset)
 INT_ACCESSORS(Code, code_comments_offset, kCodeCommentsOffsetOffset)
 INT32_ACCESSORS(Code, unwinding_info_offset, kUnwindingInfoOffsetOffset)
 UINT16_ACCESSORS(Code, parameter_count, kParameterCountOffset)
+UINT16_ACCESSORS(Code, wasm_js_tagged_parameter_count,
+                 kWasmJSTaggedParameterCountOffset)
+UINT16_ACCESSORS(Code, wasm_js_first_tagged_parameter,
+                 kWasmJSFirstTaggedParameterOffset)
 inline uint16_t Code::parameter_count_without_receiver() const {
   return parameter_count() - 1;
 }
