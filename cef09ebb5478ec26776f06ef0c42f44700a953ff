@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f6feb9a_bd93bb22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-20T09:23:18Z",
+      "side": 1,
+      "message": "This looks like an awesome improvement!",
+      "revId": "cef09ebb5478ec26776f06ef0c42f44700a953ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "191a7c19_56785789",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3552,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-20T09:23:18Z",
+      "side": 1,
+      "message": "What bout moving this to `ClearPotentialFieldType` or similar?",
+      "revId": "cef09ebb5478ec26776f06ef0c42f44700a953ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab77b79f_36c84f00",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3565,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-20T09:23:18Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this:\n\n- either optimized code depended on the field type. In that case it will also depend on the type being stable. There are 2 options:\n  * the type is still stable. We\u0027ll clear it to FieldType::None below because there are no instances (otherwise the map would still be live). Once a new instance appears, the field type will be updated from None to potentially a new stable map. That can at that point deoptimize code that depends on the FieldType, because it\u0027s changing.\n  * the field type isn\u0027t stable anymore. Hence optimized code has already been deoptimized.\n- or it didn\u0027t actually depend on the knowledge of the type. In which case we don\u0027t care what happens to it.\n\nThis is good, bcecause it\u0027s not actaully always safe to deoptimize the topmost from from GC. Deoptimization moves to the place where a field type is initialized (None-\u003esomething else), which is guaranteed to be in a point that\u0027s safe for deoptimization.",
+      "revId": "cef09ebb5478ec26776f06ef0c42f44700a953ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
