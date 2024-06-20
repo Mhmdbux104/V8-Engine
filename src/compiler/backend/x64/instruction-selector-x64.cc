@@ -1021,6 +1021,7 @@ ArchOpcode GetLoadOpcode(LoadRepresentation load_rep) {
       opcode = load_rep.IsSigned() ? kX64Movsxwl : kX64Movzxwl;
       break;
     case MachineRepresentation::kWord32:
+    case MachineRepresentation::kIndirectPointer:
       opcode = kX64Movl;
       break;
     case MachineRepresentation::kCompressedPointer:  // Fall through.
@@ -1062,7 +1063,6 @@ ArchOpcode GetLoadOpcode(LoadRepresentation load_rep) {
       break;
     case MachineRepresentation::kNone:     // Fall through.
     case MachineRepresentation::kMapWord:  // Fall through.
-    case MachineRepresentation::kIndirectPointer:  // Fall through.
       UNREACHABLE();
   }
   return opcode;

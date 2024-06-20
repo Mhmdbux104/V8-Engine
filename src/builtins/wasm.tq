@@ -684,7 +684,7 @@ macro UpdateCallRefOrIndirectIC(
 // This is the return type of "CallRefIC" and "CallIndirectIC". The type is not
 // used anywhere else; Liftoff uses the two returned values directly.
 struct TargetAndRef {
-  target: RawPtr;
+  target: uint32;
   ref: WasmTrustedInstanceData|WasmApiFunctionRef;
 }
 
@@ -706,15 +706,15 @@ builtin CallRefIC(
   return TargetAndRef{target: internal.call_target, ref: internal.ref};
 }
 
-builtin CallIndirectIC(
-    vector: FixedArray, vectorIndex: int32, target: RawPtr,
-    ref: WasmTrustedInstanceData|WasmApiFunctionRef): TargetAndRef {
-  const truncatedTarget = SmiTag(Signed(Unsigned(target) & kSmiMaxValue));
-  UpdateCallRefOrIndirectIC(
-      vector, Convert<intptr>(vectorIndex), truncatedTarget);
+// builtin CallIndirectIC(
+//     vector: FixedArray, vectorIndex: int32, target: IndirectPointer,
+//     ref: WasmTrustedInstanceData|WasmApiFunctionRef): TargetAndRef {
+//   const truncatedTarget = SmiTag(Signed(Unsigned(target) & kSmiMaxValue));
+//   UpdateCallRefOrIndirectIC(
+//       vector, Convert<intptr>(vectorIndex), truncatedTarget);
 
-  return TargetAndRef{target: target, ref: ref};
-}
+//   return TargetAndRef{target: target, ref: ref};
+// }
 
 extern macro TryHasOwnProperty(HeapObject, Map, InstanceType, Name): never
     labels Found, NotFound, Bailout;
