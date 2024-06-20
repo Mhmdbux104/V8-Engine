@@ -3546,8 +3546,45 @@ void MarkCompactCollector::ClearWeakReferences() {
         RecordSlot(slot.first, HeapObjectSlot(location), value);
       } else {
         if (IsMap(value)) {
+          Tagged<Map> map = Cast<Map>(value);
           // The map is non-live.
-          ClearPotentialSimpleMapTransition(Cast<Map>(value));
+          ClearPotentialSimpleMapTransition(map);
+          // Special handling for clearing field type entries.
+          // TODO(olivf): This whole special handling of field-type clearing
+          // could be replaced by eagerly triggering field type dependencies and
+          // generalizing field types, as soon as a field-type map becomes
+          // unstable.
+          if (IsDescriptorArray(slot.first)) {
+            // In case we optimized code to this field type we should now
+            // discard it such that we can safely override the field type. This
+            // is needed because some optimizations use the field type without
+            // explicitly mentioning it. For instance `a.b.c == 1` could be
+            // optimized away leaving only a field type dependency, which never
+            // triggers if the field type dies.
+            if (!InAnySharedSpace(map) &&
+                DependentCode::MarkCodeForDeoptimization(
+                    heap_->isolate(), map,
+                    DependentCode::kPrototypeCheckGroup)) {
+              have_code_to_deoptimize_ = true;
+            }
+            // We want to distinguish two cases:
+            // 1. There are no instances of the descripter owner's map left.
+            // 2. The field type is not up-to-date because the store element
+            //    migrated away to a different map.
+            // In case (1) it makes sense to clear the field type such that we
+            // can learn a new one should we ever start creating instances
+            // again.
+            // In case (2) we must not re-learn a new field type. Doing so could
+            // lead us to learning a field type that is not consistent with
+            // still existing objects's content. To conservatively identify case
+            // (1) we check the stability of the dead map.
+            if (map->is_stable()) {
+              location.store(FieldType::None());
+            } else {
+              location.store(FieldType::Any());
+            }
+            continue;
+          }
         }
         location.store(cleared_weak_ref);
       }
