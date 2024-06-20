@@ -944,14 +944,6 @@ class Sweeper::SweeperImpl final {
       return false;
     }
 
-    // Latency critical sweeping if we are not using max time delta. In this
-    // case we should bail out if we are not close to the heap limit.
-    if (config_.sweeping_strategy == SweepingStrategy::kMinimizeMutatorInterference &&
-        !max_duration.IsMax() &&
-        (heap_limit_percent_ < kMaxHeapPercentageForNoSweeping)) {
-      return false;
-    }
-
     SpaceState& space_state = *space_states_[space->index()];
 
     // Bail out if there's no pages to be processed for the space at this
