@@ -87,6 +87,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f360b6_a8ca1270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2024-06-20T05:32:21Z",
+      "side": 1,
+      "message": "Thanks for taking the time looking at this.",
+      "revId": "ec9bfd92b355e3eed8fc9e7b2eaf5047a85d81e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f71d0a9f_eeeed4b7",
@@ -161,6 +178,30 @@
       "writtenOn": "2024-06-18T07:19:39Z",
       "side": 1,
       "message": "This is not a great API design. V8 flags are for internal configuration, testing, and experimentation.\n\nIf you want to do it the clean way, you should consider extending the Chrome DevTools protocol method to specify the filter.\n\nBut that begs the question of what you want to achieve with this change. In the issue, I summarized that there are three ways to do it:\na) selectively instrument\nb) selectively collect\nc) post-process\n\nIt seems like (c) is the status quo. Please elaborate at least in the issue (even better: a design doc) why you need (b).",
+      "range": {
+        "startLine": 2813,
+        "startChar": 14,
+        "endLine": 2813,
+        "endChar": 34
+      },
+      "revId": "ec9bfd92b355e3eed8fc9e7b2eaf5047a85d81e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2b6338_ba00584e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2813,
+      "author": {
+        "id": 1555292
+      },
+      "writtenOn": "2024-06-20T05:32:21Z",
+      "side": 1,
+      "message": "Acknowledged.\n\nSo, let me clarify my next steps. This CL will be accommodated in a way that the V8 code prefers (improving the file name matching) and will also support protocol, not just embedders via flags. And I Will a spec for this. Including usage in protocol and embedders, sounds good to you?",
+      "parentUuid": "e296d760_4c883c95",
       "range": {
         "startLine": 2813,
         "startChar": 14,
