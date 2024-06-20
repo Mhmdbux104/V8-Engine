@@ -9200,7 +9200,7 @@ AssemblerOptions WasmAssemblerOptions() {
   return AssemblerOptions{
       // Relocation info required to serialize {WasmCode} for proper functions.
       .record_reloc_info_for_serialization = true,
-      .enable_root_relative_access = false,
+      .enable_root_relative_access = true,
 #ifdef USE_SIMULATOR
       .enable_simulator_code = true,
 #endif
@@ -9212,7 +9212,7 @@ AssemblerOptions WasmStubAssemblerOptions() {
   return AssemblerOptions{
       // Relocation info not necessary because stubs are not serialized.
       .record_reloc_info_for_serialization = false,
-      .enable_root_relative_access = false,
+      .enable_root_relative_access = true,
 #ifdef USE_SIMULATOR
       .enable_simulator_code = true,
 #endif

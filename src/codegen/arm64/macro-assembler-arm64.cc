@@ -373,6 +373,22 @@ void MacroAssembler::Mov(const Register& rd, uint64_t imm) {
   }
 }
 
+void MacroAssembler::Mov(const Register& rd, ExternalReference reference) {
+  if (root_array_available_ && options().enable_root_relative_access) {
+    if (IsAddressableThroughRootRegister(isolate(), reference)) {
+      intptr_t delta =
+          RootRegisterOffsetForExternalReference(isolate(), reference);
+      if (delta >= 0) {
+        add(rd, kRootRegister, Operand(static_cast<int32_t>(delta)));
+      } else {
+        sub(rd, kRootRegister, Operand(static_cast<int32_t>(-delta)));
+      }
+      return;
+    }
+  }
+  Mov(rd, Operand(reference));
+}
+
 void MacroAssembler::Mov(const Register& rd, const Operand& operand,
                          DiscardMoveMode discard_mode) {
   DCHECK(allow_macro_instructions());
