@@ -253,7 +253,8 @@ struct V8_EXPORT_PRIVATE AssemblerOptions {
 
   bool is_wasm = false;
 
-  static AssemblerOptions Default(Isolate* isolate);
+  static AssemblerOptions Default(Isolate* isolate,
+                                  bool allow_root_relative_access = true);
 };
 
 class AssemblerBuffer {

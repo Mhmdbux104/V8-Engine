@@ -304,6 +304,14 @@ void MacroAssembler::LoadAddress(Register destination,
     IndirectLoadExternalReference(destination, source);
     return;
   }
+  if (root_array_available_ && options().enable_root_relative_access) {
+    if (IsAddressableThroughRootRegister(isolate(), source)) {
+      intptr_t delta =
+          RootRegisterOffsetForExternalReference(isolate(), source);
+      lea(destination, Operand(kRootRegister, static_cast<int32_t>(delta)));
+      return;
+    }
+  }
   mov(destination, Immediate(source));
 }
 

@@ -537,6 +537,7 @@ TEST_F(MacroAssemblerX64Test, EmbeddedObj) {
                            buffer->CreateView());
 
   MacroAssembler* masm = &assembler;
+  __ set_root_array_available(false);
   EntryCode(masm);
   Label exit;
   Handle<HeapObject> old_array = isolate->factory()->NewFixedArray(2000);
@@ -626,6 +627,8 @@ TEST_F(MacroAssemblerX64Test, OperandOffset) {
 
   MacroAssembler* masm = &assembler;
   Label exit;
+
+  __ set_root_array_available(false);
 
   EntryCode(masm);
   __ pushq(r13);
