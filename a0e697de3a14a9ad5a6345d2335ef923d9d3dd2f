@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "17075873_2df5ad81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-20T12:52:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c90c3acf_ce3aea7a",
+      "revId": "a0e697de3a14a9ad5a6345d2335ef923d9d3dd2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "efe78982_95f0721a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 25
@@ -82,6 +100,30 @@
       "writtenOn": "2024-06-20T10:08:24Z",
       "side": 1,
       "message": "We don\u0027t clear the weakref here because `SpecialClearMapSlot()` did clear it by storing a new field type?",
+      "range": {
+        "startLine": 3584,
+        "startChar": 10,
+        "endLine": 3584,
+        "endChar": 18
+      },
+      "revId": "a0e697de3a14a9ad5a6345d2335ef923d9d3dd2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c37197_7674bf92",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3584,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-20T12:52:00Z",
+      "side": 1,
+      "message": "yes. it\u0027s not super pretty but seems the most efficient.",
+      "parentUuid": "cd78ba8c_fffe87ec",
       "range": {
         "startLine": 3584,
         "startChar": 10,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "963bbcf6_9df35818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-20T12:52:00Z",
+      "side": 1,
+      "message": "Addressed the comments. My newly added validation caught a bug in the accessor-assembler.cc (line 2223) that failed to check against None. While I was there I also made the field type checks more efficient.",
+      "revId": "99afa37f0ec482c195bc7da71b6eaf62e39841d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
