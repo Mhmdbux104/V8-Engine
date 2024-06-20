@@ -70,6 +70,24 @@
       "parentUuid": "f010dca6_97608eac",
       "revId": "a00005f91c61344cabc8c5843803f95fef1e5905",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1514136d_add7f49e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2024-06-20T15:29:41Z",
+      "side": 1,
+      "message": "Yes, I have already brought this up with them. They unfortunately seem to only care about the React context flow style though. They told me to submit a separate proposal for a different context management system, which would mean a solution for that would likely be many years away...",
+      "parentUuid": "e1377ab8_8e9339d3",
+      "revId": "a00005f91c61344cabc8c5843803f95fef1e5905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
