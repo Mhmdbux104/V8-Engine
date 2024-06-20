@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "337035d0_2ac73d53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-06-20T07:26:34Z",
+      "side": 1,
+      "message": "PTAL. Maybe similar reasons as for https://crrev.com/c/5189472. I\u0027d leave it as a clean-up Friday task to look into these...",
+      "revId": "6bc9bb490a7b12b5f2bea23a6496c25f8d94f048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
