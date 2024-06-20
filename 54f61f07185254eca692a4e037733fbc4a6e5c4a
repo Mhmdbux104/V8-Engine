@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "54f61f07185254eca692a4e037733fbc4a6e5c4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc249af_9dfd2ce8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-20T14:32:42Z",
+      "side": 1,
+      "message": "Thanks, one nit, otherwise LGTM",
+      "revId": "54f61f07185254eca692a4e037733fbc4a6e5c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8e5512_0204b22f",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5459,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-20T14:32:42Z",
+      "side": 1,
+      "message": "nit: I guess this should be removed?",
+      "range": {
+        "startLine": 5459,
+        "startChar": 0,
+        "endLine": 5459,
+        "endChar": 33
+      },
+      "revId": "54f61f07185254eca692a4e037733fbc4a6e5c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
