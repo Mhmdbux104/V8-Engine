@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0524d48_d1ab6abb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-20T13:53:29Z",
+      "side": 1,
+      "message": "lgtm with last nit!",
+      "revId": "32bc0d102ffba1844a5ab1118879f5b6ab1f4a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65518ffe_6953d648",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-20T13:53:29Z",
+      "side": 1,
+      "message": "`static_assert` might be better for tracking relevant places than a runtime check.",
+      "range": {
+        "startLine": 457,
+        "startChar": 6,
+        "endLine": 457,
+        "endChar": 12
+      },
+      "revId": "32bc0d102ffba1844a5ab1118879f5b6ab1f4a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9460c2c6_3ea0cc2c",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-20T13:53:29Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "32bc0d102ffba1844a5ab1118879f5b6ab1f4a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
