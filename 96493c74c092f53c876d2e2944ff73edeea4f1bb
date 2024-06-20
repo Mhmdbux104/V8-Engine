@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92614a29_9508925e",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2457,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-06-20T02:51:09Z",
+      "side": 1,
+      "message": "Hi Darius,\n\nThis fails on big endian with pointer compression enabled as we load the wrong half, i.e `kFixedFrameSizeAboveFp - kSystemPointerSize + 4` works. How would you recommend us patching it?",
+      "revId": "96493c74c092f53c876d2e2944ff73edeea4f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
