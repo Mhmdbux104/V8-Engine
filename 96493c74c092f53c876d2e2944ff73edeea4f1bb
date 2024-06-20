@@ -34,6 +34,24 @@
       "parentUuid": "92614a29_9508925e",
       "revId": "96493c74c092f53c876d2e2944ff73edeea4f1bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f912aeda_7655b722",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2457,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-06-20T08:16:18Z",
+      "side": 1,
+      "message": "There is `V8_TARGET_BIG_ENDIAN`",
+      "parentUuid": "56c3046a_359e9b35",
+      "revId": "96493c74c092f53c876d2e2944ff73edeea4f1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
