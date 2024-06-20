@@ -82,6 +82,7 @@ class PropertyCallbackArguments final
   static constexpr int kHolderIndex = T::kHolderIndex;
   static constexpr int kIsolateIndex = T::kIsolateIndex;
   static constexpr int kShouldThrowOnErrorIndex = T::kShouldThrowOnErrorIndex;
+  static constexpr int kPropertyKeyIndex = T::kPropertyKeyIndex;
 
   PropertyCallbackArguments(Isolate* isolate, Tagged<Object> data,
                             Tagged<Object> self, Tagged<JSObject> holder,
@@ -155,6 +156,17 @@ class PropertyCallbackArguments final
 #endif  // DEBUG
   }
 
+  // Unofficial way of getting property key from v8::PropertyCallbackInfo<T>.
+  template <typename T>
+  static Tagged<Object> GetPropertyKey(const PropertyCallbackInfo<T>& info) {
+    return Tagged<Object>(info.args_[kPropertyKeyIndex]);
+  }
+  template <typename T>
+  static Handle<Object> GetPropertyKeyHandle(
+      const PropertyCallbackInfo<T>& info) {
+    return Handle<Object>(&info.args_[kPropertyKeyIndex]);
+  }
+
  private:
   // Returns JSArray-like object with property names or undefined.
   inline Handle<JSObjectOrUndefined> CallPropertyEnumerator(
@@ -212,7 +224,8 @@ class FunctionCallbackArguments
    * and used if it's been set to anything inside the callback.
    * New style callbacks always use the return value.
    */
-  inline Handle<Object> Call(Tagged<FunctionTemplateInfo> function);
+  inline Handle<Object> CallOrConstruct(Tagged<FunctionTemplateInfo> function,
+                                        bool is_construct);
 
   // Unofficial way of getting target FunctionTemplateInfo from
   // v8::FunctionCallbackInfo<T>.
