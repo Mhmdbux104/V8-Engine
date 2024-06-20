@@ -56,6 +56,30 @@
       },
       "revId": "54f61f07185254eca692a4e037733fbc4a6e5c4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd04203c_0c0f3fe7",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5459,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-20T16:05:49Z",
+      "side": 1,
+      "message": "Ah, yes. Done.",
+      "parentUuid": "1d8e5512_0204b22f",
+      "range": {
+        "startLine": 5459,
+        "startChar": 0,
+        "endLine": 5459,
+        "endChar": 33
+      },
+      "revId": "54f61f07185254eca692a4e037733fbc4a6e5c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
