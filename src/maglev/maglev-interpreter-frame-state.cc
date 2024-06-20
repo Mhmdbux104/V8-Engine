@@ -14,7 +14,9 @@
 #include "src/maglev/maglev-graph-printer.h"
 #include "src/maglev/maglev-graph.h"
 #include "src/maglev/maglev-ir-inl.h"
+#include "src/maglev/maglev-ir.h"
 #include "src/objects/function-kind.h"
+#include "src/zone/zone-containers.h"
 
 namespace v8 {
 namespace internal {
@@ -198,16 +200,18 @@ MergePointInterpreterFrameState::MergePointInterpreterFrameState(
                     frame_state_.size(info))) {}
 
 namespace {
-void PrintVirtualObjects(const MaglevCompilationUnit& compilation_unit,
+void PrintVirtualObjects(const char* message,
+                         const MaglevCompilationUnit& compilation_unit,
                          const VirtualObject::List& from_ifs,
                          const VirtualObject::List& from_mfs) {
   if (!v8_flags.trace_maglev_graph_building) return;
-  std::cout << "VOs (Interpreter Frame State): ";
+  std::cout << message << std::endl;
+  std::cout << "  VOs (Interpreter Frame State): ";
   for (const VirtualObject* vo : from_ifs) {
     std::cout << PrintNodeLabel(compilation_unit.graph_labeller(), vo) << "; ";
   }
   std::cout << std::endl;
-  std::cout << "VOs (Merge Frame State): ";
+  std::cout << "  VOs (Merge Frame State): ";
   for (const VirtualObject* vo : from_mfs) {
     std::cout << PrintNodeLabel(compilation_unit.graph_labeller(), vo) << "; ";
   }
@@ -270,6 +274,88 @@ void MergePointInterpreterFrameState::Merge(MaglevGraphBuilder* builder,
   Merge(builder, *builder->compilation_unit(), unmerged, predecessor);
 }
 
+void MergePointInterpreterFrameState::MergeVirtualObject(
+    MaglevGraphBuilder* builder, InterpreterFrameState& unmerged_ifs,
+    VirtualObject* merged, VirtualObject* unmerged) {
+  // Currently, the graph builder will never change the VO map.
+  DCHECK(unmerged->map().equals(merged->map()));
+  DCHECK_EQ(merged->slot_count(), unmerged->slot_count());
+  VirtualObject* result = builder->CreateVirtualObjectForMerge(
+      unmerged->map(), unmerged->slot_count());
+  for (uint32_t i = 0; i < merged->slot_count(); i++) {
+    // If a nested allocation doenn't point to the same object in both lists,
+    // then we currently give up merging them and escape the allocation.
+    if (InlinedAllocation* nested = unmerged->TryCast<InlinedAllocation>()) {
+      VirtualObject* nested_merged =
+          frame_state_.virtual_objects().FindAllocatedWith(nested);
+      if (nested_merged) {
+        VirtualObject* nested_unmerged =
+            unmerged_ifs.virtual_objects().FindAllocatedWith(nested);
+        if (nested_merged == nested_unmerged) {
+          result->set_by_index(i, nested_merged);
+          continue;
+        }
+      }
+      // We should escape this object and abort the merge! The {result} object
+      // was created and it is in the list, but it does not point to any inlined
+      // allocation.
+      unmerged->allocation()->ForceEscaping();
+      return;
+    }
+    result->set_by_index(
+        i, MergeVirtualObjectValue(builder, *unmerged_ifs.known_node_aspects(),
+                                   merged->get_by_index(i),
+                                   unmerged->get_by_index(i)));
+  }
+  result->set_allocation(unmerged->allocation());
+  unmerged->allocation()->UpdateObject(result);
+  frame_state_.virtual_objects().Add(result);
+}
+
+void MergePointInterpreterFrameState::MergeVirtualObjects(
+    MaglevGraphBuilder* builder, InterpreterFrameState& unmerged_ifs) {
+  if (unmerged_ifs.virtual_objects().is_empty()) return;
+  if (frame_state_.virtual_objects().is_empty()) return;
+
+  SmallZoneMap<InlinedAllocation*, VirtualObject*, 10> unmerged_map(
+      builder->zone());
+  SmallZoneMap<InlinedAllocation*, VirtualObject*, 10> merged_map(
+      builder->zone());
+
+  // We iterate both list in reversed order of ids collecting the umerged
+  // objects into the map, until we find a common virtual object.
+  VirtualObject* common = frame_state_.virtual_objects().IterateWithList(
+      unmerged_ifs.virtual_objects(),
+      [&](VirtualObject* merged, VirtualObject* unmerged) {
+        // If we have a version in the map, it should be the most up-to-date,
+        // since the list is in reverse order.
+        VirtualObject* vo = unmerged->id() > merged->id() ? unmerged : merged;
+        auto& map = unmerged->id() > merged->id() ? unmerged_map : merged_map;
+        if (map.find(vo->allocation()) == map.end()) {
+          map[vo->allocation()] = vo;
+        }
+      });
+
+  // Be sure to save the common object in the merged_map if we haven't seen this
+  // allocation yet.
+  if (common) {
+    if (unmerged_map.find(common->allocation()) == unmerged_map.end()) {
+      unmerged_map[common->allocation()] = common;
+    }
+    if (merged_map.find(common->allocation()) == merged_map.end()) {
+      merged_map[common->allocation()] = common;
+    }
+  }
+
+  // Walk the merged map (values from the merged state) and merge values.
+  for (auto [_, merged] : merged_map) {
+    auto it = unmerged_map.find(merged->allocation());
+    if (it != unmerged_map.end()) {
+      MergeVirtualObject(builder, unmerged_ifs, merged, it->second);
+    }
+  }
+}
+
 void MergePointInterpreterFrameState::Merge(
     MaglevGraphBuilder* builder, MaglevCompilationUnit& compilation_unit,
     InterpreterFrameState& unmerged, BasicBlock* predecessor) {
@@ -289,11 +375,14 @@ void MergePointInterpreterFrameState::Merge(
     frame_state_.set_virtual_objects(unmerged.virtual_objects());
   } else {
     known_node_aspects_->Merge(*unmerged.known_node_aspects(), builder->zone());
+    PrintVirtualObjects("VOs before merge:", compilation_unit,
+                        unmerged.virtual_objects(),
+                        frame_state_.virtual_objects());
+    MergeVirtualObjects(builder, unmerged);
+    PrintVirtualObjects("VOs after merge:", compilation_unit,
+                        unmerged.virtual_objects(),
+                        frame_state_.virtual_objects());
   }
-
-  // TODO(victorgomes): Merge virtual objects.
-  PrintVirtualObjects(compilation_unit, unmerged.virtual_objects(),
-                      frame_state_.virtual_objects());
 
   int i = 0;
   frame_state_.ForEachValue(compilation_unit, [&](ValueNode*& value,
@@ -730,6 +819,59 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
   phis_.Add(result);
   return result;
 }
+
+ValueNode* MergePointInterpreterFrameState::MergeVirtualObjectValue(
+    const MaglevGraphBuilder* builder, const KnownNodeAspects& unmerged_aspects,
+    ValueNode* merged, ValueNode* unmerged) {
+  DCHECK_NOT_NULL(merged);
+  DCHECK_NOT_NULL(unmerged);
+
+  Phi* result = merged->TryCast<Phi>();
+  if (result != nullptr && result->merge_state() == this) {
+    NodeType unmerged_type =
+        GetNodeType(builder->broker(), builder->local_isolate(),
+                    unmerged_aspects, unmerged);
+    unmerged = EnsureTagged(builder, unmerged_aspects, unmerged,
+                            predecessors_[predecessors_so_far_]);
+    result->set_input(predecessors_so_far_, unmerged);
+    DCHECK_GT(predecessors_so_far_, 0);
+    result->merge_type(unmerged_type);
+    result->merge_post_loop_type(
+        unmerged_type);  // TODO: do I need to set this?
+    return result;
+  }
+
+  if (merged == unmerged) {
+    return merged;
+  }
+
+  result = Node::New<Phi>(builder->zone(), predecessor_count_, this,
+                          interpreter::Register::invalid_value());
+  if (v8_flags.trace_maglev_graph_building) {
+    for (int i = 0; i < predecessor_count_; i++) {
+      result->initialize_input_null(i);
+    }
+  }
+
+  // We must have seen the same value so far.
+  for (int i = 0; i < predecessors_so_far_; i++) {
+    result->set_input(i, merged);
+  }
+
+  NodeType merged_type =
+      StaticTypeForNode(builder->broker(), builder->local_isolate(), merged);
+  NodeType unmerged_type = GetNodeType(
+      builder->broker(), builder->local_isolate(), unmerged_aspects, unmerged);
+  unmerged = EnsureTagged(builder, unmerged_aspects, unmerged,
+                          predecessors_[predecessors_so_far_]);
+  result->set_input(predecessors_so_far_, unmerged);
+
+  result->set_type(IntersectType(merged_type, unmerged_type));
+
+  phis_.Add(result);
+  return result;
+}
+
 void MergePointInterpreterFrameState::MergeLoopValue(
     MaglevGraphBuilder* builder, interpreter::Register owner,
     const KnownNodeAspects& unmerged_aspects, ValueNode* merged,
