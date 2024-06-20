@@ -11,6 +11,7 @@ namespace v8::internal {
 
 using namespace compiler::turboshaft;
 
+#if 0
 V<Boolean> TurboshaftBuiltinAssembler::TrueConstant() {
   DCHECK(RootsTable::IsImmortalImmovable(RootIndex::kTrueValue));
   Handle<Object> root = isolate()->root_handle(RootIndex::kTrueValue);
@@ -21,6 +22,7 @@ V<Boolean> TurboshaftBuiltinAssembler::FalseConstant() {
   Handle<Object> root = isolate()->root_handle(RootIndex::kFalseValue);
   return V<Boolean>::Cast(__ HeapConstant(Cast<HeapObject>(root)));
 }
+#endif
 
 }  // namespace v8::internal
 

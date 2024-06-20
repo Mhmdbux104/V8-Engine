@@ -401,6 +401,7 @@ void StringBuiltinsAssembler::StringEqual_Loop(
   Goto(if_equal);
 }
 
+// NOTE: Migrated to `StringBuiltinsAssembler::StringFromSingleCodePoint(codepoint, UnicodeEncoding::UTF16)`.
 TNode<String> StringBuiltinsAssembler::StringFromSingleUTF16EncodedCodePoint(
     TNode<Int32T> codepoint) {
   TVARIABLE(String, var_result, EmptyStringConstant());
@@ -935,6 +936,8 @@ TF_BUILTIN(StringGreaterThanOrEqual, StringBuiltinsAssembler) {
                                      StringComparison::kGreaterThanOrEqual);
 }
 
+#ifndef V8_ENABLE_EXPERIMENTAL_TSA_BUILTINS
+// LINT.IfChange
 TF_BUILTIN(StringFromCodePointAt, StringBuiltinsAssembler) {
   auto receiver = Parameter<String>(Descriptor::kReceiver);
   auto position = UncheckedParameter<IntPtrT>(Descriptor::kPosition);
@@ -948,6 +951,8 @@ TF_BUILTIN(StringFromCodePointAt, StringBuiltinsAssembler) {
   TNode<String> result = StringFromSingleUTF16EncodedCodePoint(code);
   Return(result);
 }
+// LINT.ThenChange()
+#endif  // V8_ENABLE_EXPERIMENTAL_TSA_BUILTINS
 
 // -----------------------------------------------------------------------------
 // ES6 section 21.1 String Objects
