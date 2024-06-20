@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af2d2649_2a645153",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-20T14:54:27Z",
+      "side": 1,
+      "message": "Had to skip a test that tests that the disabled optimization is enabled. Need a fresh LGTM.",
+      "revId": "1b567dd8be49739dd0e349355ce660a30a769583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
