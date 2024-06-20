@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "ea7c732ca5e8c9214acc298915370286cca1f9a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b8804e_3022f4fe",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5779,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-20T08:55:43Z",
+      "side": 1,
+      "message": "I think I missed something. Isn\u0027t this bad if we have a 64-bit value and we are on a 32-bit platform? Shouldn\u0027t we do the path below to set the high word?",
+      "range": {
+        "startLine": 5779,
+        "startChar": 7,
+        "endLine": 5779,
+        "endChar": 74
+      },
+      "revId": "ea7c732ca5e8c9214acc298915370286cca1f9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
