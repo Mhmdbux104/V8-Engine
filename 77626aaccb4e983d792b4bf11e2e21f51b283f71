@@ -16,6 +16,24 @@
       "message": "ptal. I don\u0027t really have strong feelings about introducing it as a CHECK vs DCHECK; but I suppose it\u0027s cheap enough and adds some runtime verification which may not be bad?",
       "revId": "77626aaccb4e983d792b4bf11e2e21f51b283f71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0edf34b_83e3a02c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-20T09:44:15Z",
+      "side": 1,
+      "message": "yeah agreed that it\u0027s cheap enough.",
+      "parentUuid": "2261e3fa_bab305e3",
+      "revId": "77626aaccb4e983d792b4bf11e2e21f51b283f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
