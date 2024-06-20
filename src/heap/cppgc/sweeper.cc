@@ -4,6 +4,7 @@
 
 #include "src/heap/cppgc/sweeper.h"
 
+#include <algorithm>
 #include <atomic>
 #include <cstdint>
 #include <memory>
@@ -568,7 +569,10 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
     }
   }
 
-  void SweepPage(BasePage& page) { Traverse(page); }
+  void SweepPage(BasePage& page) {
+    page.ResetMarkedBytes();
+    Traverse(page);
+  }
 
   // Returns true if out of work. This implies that sweeping is done only if
   // `sweeping_mode` is kAll.
@@ -754,10 +758,12 @@ class PrepareForSweepVisitor final
 
  public:
   PrepareForSweepVisitor(SpaceStates* prioritized_states, SpaceStateMap* states,
-                         CompactableSpaceHandling compactable_space_handling)
+                         CompactableSpaceHandling compactable_space_handling,
+                         FreeMemoryHandling free_memory_handling)
       : prioritized_states_(prioritized_states),
         states_(states),
-        compactable_space_handling_(compactable_space_handling) {
+        compactable_space_handling_(compactable_space_handling),
+        free_memory_handling_(free_memory_handling) {
     DCHECK_NOT_NULL(states);
   }
 
@@ -794,8 +800,24 @@ class PrepareForSweepVisitor final
  private:
   void ExtractPages(BaseSpace& space) {
     BaseSpace::Pages space_pages = space.RemoveAllPages();
-    (*states_)[space.index()]->unswept_pages.Insert(space_pages.begin(),
-                                                    space_pages.end());
+    std::sort(space_pages.begin(), space_pages.end(),
+              [](const BasePage* a, const BasePage* b) {
+                return a->marked_bytes() > b->marked_bytes();
+              });
+    // Empty pages are at the back.
+    while (!space_pages.empty() && space_pages.back()->marked_bytes() == 0) {
+      auto* empty_page = space_pages.back();
+      space_pages.pop_back();
+      if (empty_page->is_large()) {
+        LargePage::Destroy(LargePage::From(empty_page));
+      } else {
+        NormalPage::Destroy(NormalPage::From(empty_page),
+                            free_memory_handling_);
+      }
+    }
+    // Insert pages starting with the page that has the least marked bytes.
+    (*states_)[space.index()]->unswept_pages.Insert(space_pages.rbegin(),
+                                                    space_pages.rend());
   }
 
   void CreatePrioritizedSpacesMapping(RawHeap& raw_heap) {
@@ -816,6 +838,7 @@ class PrepareForSweepVisitor final
   SpaceStates* const prioritized_states_;
   SpaceStateMap* const states_;
   CompactableSpaceHandling compactable_space_handling_;
+  FreeMemoryHandling free_memory_handling_;
 };
 
 }  // namespace
@@ -852,9 +875,9 @@ class Sweeper::SweeperImpl final {
       // The discarded counter will be recomputed.
       heap_.heap()->stats_collector()->ResetDiscardedMemory();
     }
-
     PrepareForSweepVisitor(&prioritized_space_states_, &space_states_,
-                           config.compactable_space_handling)
+                           config.compactable_space_handling,
+                           config.free_memory_handling)
         .Run(heap_);
 
     if (config.sweeping_type >= SweepingConfig::SweepingType::kIncremental) {
