@@ -56,6 +56,30 @@
       },
       "revId": "50d01d53e0d6c971cdc7377ba55da703c6803998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd650154_a79e09c3",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-20T12:23:45Z",
+      "side": 1,
+      "message": "Added DCHECK(state()-\u003eis_resumable_loop()); in the if block.\n\nI guess we can still jump thread into loop resumable headers (if they don\u0027t require register merging).",
+      "parentUuid": "b279368b_22c06f87",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 5
+      },
+      "revId": "50d01d53e0d6c971cdc7377ba55da703c6803998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
