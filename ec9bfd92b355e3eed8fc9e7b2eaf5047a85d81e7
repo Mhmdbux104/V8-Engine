@@ -210,6 +210,30 @@
       },
       "revId": "ec9bfd92b355e3eed8fc9e7b2eaf5047a85d81e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da6d4f1b_53948531",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2813,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2024-06-20T07:00:35Z",
+      "side": 1,
+      "message": "Can you please also comment on the objective of this change? The current approach does not reduce the instrumentation overhead and just reduces the amount of data that needs to be serialized.\n\nI would also prefer not to expose this via V8 flags at all.",
+      "parentUuid": "6f2b6338_ba00584e",
+      "range": {
+        "startLine": 2813,
+        "startChar": 14,
+        "endLine": 2813,
+        "endChar": 34
+      },
+      "revId": "ec9bfd92b355e3eed8fc9e7b2eaf5047a85d81e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
