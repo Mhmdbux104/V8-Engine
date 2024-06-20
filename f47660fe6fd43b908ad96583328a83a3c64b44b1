@@ -16,6 +16,92 @@
       "message": "still need it?",
       "revId": "f47660fe6fd43b908ad96583328a83a3c64b44b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b034bd_7944da4b",
+        "filename": "src/codegen/s390/constants-s390.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-20T07:41:32Z",
+      "side": 1,
+      "message": "I am struggling to understand the semantics of this function.\n\nAre you setting unsigned comparison flags to signed comparison ones?\n\nWhen should I use to_condition in Maglev code? Every time I use an unsigned comparison? Why don\u0027t we massage this conversion automatically in the macro assembler?",
+      "range": {
+        "startLine": 127,
+        "startChar": 17,
+        "endLine": 127,
+        "endChar": 29
+      },
+      "revId": "f47660fe6fd43b908ad96583328a83a3c64b44b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a96c37b_6181f6bc",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-20T07:41:32Z",
+      "side": 1,
+      "message": "Nit: If not possible to massage Unsigned flags to signed ones in Check, what about a CheckUnsigned?",
+      "range": {
+        "startLine": 889,
+        "startChar": 4,
+        "endLine": 889,
+        "endChar": 9
+      },
+      "revId": "f47660fe6fd43b908ad96583328a83a3c64b44b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d6012d_79985bb0",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-20T07:41:32Z",
+      "side": 1,
+      "message": "Why is this not done in Code::CodePrint?",
+      "range": {
+        "startLine": 767,
+        "startChar": 0,
+        "endLine": 771,
+        "endChar": 53
+      },
+      "revId": "f47660fe6fd43b908ad96583328a83a3c64b44b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a37ed8e_5a8a471c",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-20T07:41:32Z",
+      "side": 1,
+      "message": "Similarly: AssertUnsigned",
+      "revId": "f47660fe6fd43b908ad96583328a83a3c64b44b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
