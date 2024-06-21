@@ -56,6 +56,30 @@
       },
       "revId": "f7e6006ab5087d87ee260ba199f4df249e8e2fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b900cb5a_d299a6c0",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-21T14:12:11Z",
+      "side": 1,
+      "message": "I see, or should we change CodePrint to print the relevant values with the new accessors?",
+      "parentUuid": "f415ea5e_c110c28b",
+      "range": {
+        "startLine": 425,
+        "startChar": 2,
+        "endLine": 425,
+        "endChar": 61
+      },
+      "revId": "f7e6006ab5087d87ee260ba199f4df249e8e2fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
