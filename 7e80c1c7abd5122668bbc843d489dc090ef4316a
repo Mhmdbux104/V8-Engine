@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf3a47f_ed29f9f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-21T13:15:09Z",
+      "side": 1,
+      "message": "I cleaned up the loop checks and added a global stack limit check to prevent C stack overflow. ptal.",
+      "revId": "7e80c1c7abd5122668bbc843d489dc090ef4316a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

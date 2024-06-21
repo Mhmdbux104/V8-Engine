@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e19b7fba_0107c02f",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-21T13:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b14c972f_eac95258",
+      "revId": "1db592dfeac4c7c96607e9287350d1e9e33051b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e3bcf4e_d3c8d6c4",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "335639f7_98c0d309",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-21T13:15:09Z",
+      "side": 1,
+      "message": "right, so the problematic case would be where we have like a fractal structure, where each element is an array with kInterruptLength-1 elements.\n\nAdding a counter in the loop kills performance. I tried something else now, where we add a counter for skipped checks and then do a stack check when we skipped too many checks since all elements were small arrays or objects.",
+      "parentUuid": "7e3bcf4e_d3c8d6c4",
+      "revId": "1db592dfeac4c7c96607e9287350d1e9e33051b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c518680a_0fbcfb53",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-06-11T11:45:47Z",
       "side": 1,
       "message": "What about storing the `cage_base` on the stringifier?",
+      "revId": "1db592dfeac4c7c96607e9287350d1e9e33051b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "223603ec_ad506077",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-21T13:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c518680a_0fbcfb53",
       "revId": "1db592dfeac4c7c96607e9287350d1e9e33051b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
