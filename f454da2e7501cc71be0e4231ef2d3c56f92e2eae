@@ -154,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "faed60eb_84a0effb",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3805,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-21T07:31:49Z",
+      "side": 1,
+      "message": "ah ok -- maybe rename to something like `getContinuationPreservedEmbedderDataViaDirectAPICall` or similar, just to make it a bit more clear. Maybe even `getContinuationPreservedEmbedderDataViaAPIForTesting`?",
+      "parentUuid": "23869ae9_2b6cb497",
+      "range": {
+        "startLine": 3805,
+        "startChar": 20,
+        "endLine": 3805,
+        "endChar": 59
+      },
+      "revId": "f454da2e7501cc71be0e4231ef2d3c56f92e2eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d08f10c4_96a10f1e",
         "filename": "test/mjsunit/extras-continuation-preserved-embedder-data.js",
         "patchSetId": 7
