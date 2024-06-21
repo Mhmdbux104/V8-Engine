@@ -35,6 +35,7 @@
 #include "src/handles/global-handles-inl.h"
 #include "src/handles/handles.h"
 #include "src/interpreter/bytecode-register.h"
+#include "src/maglev/maglev-basic-block.h"
 #include "src/maglev/maglev-compilation-info.h"
 #include "src/maglev/maglev-graph-builder.h"
 #include "src/maglev/maglev-graph-labeller.h"
@@ -45,6 +46,7 @@
 #include "src/objects/heap-object.h"
 #include "src/objects/js-array-buffer.h"
 #include "src/objects/objects.h"
+#include "src/zone/zone-containers.h"
 
 namespace v8::internal::compiler::turboshaft {
 
@@ -100,11 +102,9 @@ class BlockOriginTrackingReducer : public Next {
   void SetMaglevInputBlock(const maglev::BasicBlock* block) {
     maglev_input_block_ = block;
   }
-#ifdef DEBUG
   const maglev::BasicBlock* maglev_input_block() const {
     return maglev_input_block_;
   }
-#endif
   void Bind(Block* block) {
     Next::Bind(block);
     // The 1st block we bind doesn't exist in Maglev and is meant to hold
@@ -127,6 +127,174 @@ class BlockOriginTrackingReducer : public Next {
       __ phase_zone()};
 };
 
+class GeneratorAnalyzer {
+
+ public:
+  explicit GeneratorAnalyzer(Zone* phase_zone)
+      : block_ids_(phase_zone),
+        non_loop_blocks_(phase_zone),
+        block_to_header_(phase_zone),
+        visit_queue_(phase_zone) {}
+
+  void Analyze(maglev::Graph* graph) {
+    SetBlocksId(graph);
+
+    // for each loop header
+    //   for each block reachable from the backedge
+    //     mark as "in a loop"
+    for (const maglev::BasicBlock* block : base::Reversed(graph->blocks())) {
+      if (block->is_loop()) {
+        FindLoopBody(block);
+      }
+    }
+
+    std::cout << "Loop bodies found:\n";
+    for (maglev::BasicBlock* block : graph->blocks()) {
+      if (block_to_header_.contains(block)) {
+        std::cout << "Block " << block_ids_[block]
+                  << ": header=" << block_ids_[block_to_header_[block]] << "\n";
+      } else {
+        std::cout << "Block " << block_ids_[block] << ": no header\n";
+      }
+    }
+    std::cout << "\n";
+
+    SetInitialBlocksToNonLoop(graph->blocks()[0]);
+
+    // for each destination of the initial switch
+    //   if it's marked as "in a loop"
+    //     mark as need to go to the header instead
+ }
+
+ const maglev::BasicBlock* GetLoopHeader(const maglev::BasicBlock* node) {
+  if (block_to_header_.contains(node)) {
+    return block_to_header_[node];
+  }
+  return nullptr;
+ }
+
+ // TODO: only for debuging, remove this function
+ int GetBlockId(const maglev::BasicBlock* block) { return block_ids_[block]; }
+
+private:
+ void SetBlocksId(maglev::Graph* graph) {
+   // TODO: do this during Maglev graph building instead?
+   uint32_t next_id = 0;
+   for (const maglev::BasicBlock* block : graph->blocks()) {
+     block_ids_[block] = ++next_id;
+   }
+  }
+
+  void FindLoopBody(const maglev::BasicBlock* header) {
+    // TODO: maybe we should go forward from the loop header somehow...
+    using namespace maglev;
+    visit_queue_.clear();
+
+    const BasicBlock* backedge_block =
+        header->predecessor_at(header->predecessor_count() - 1);
+    visit_queue_.push_back(backedge_block);
+
+    while (!visit_queue_.empty()) {
+      const BasicBlock* curr = visit_queue_.back();
+      visit_queue_.pop_back();
+      if (curr == header) continue;
+      if (block_ids_[curr] < block_ids_[header]) continue;
+
+      if (block_to_header_.contains(curr)) {
+        const BasicBlock* curr_parent = block_to_header_[curr];
+        if (curr_parent == header) {
+          // If {curr}'s parent is already marked as being {header}, then we've
+          // already visited {curr}.
+          continue;
+        } else {
+          // If {curr}'s parent is not {header}, then {curr} is part of an inner
+          // loop. We should continue the search on the loop header: the
+          // predecessors of {curr} will all be in this inner loop.
+
+          // TODO: that's probably not true because of jumps inside loops
+          // because of generators. Probably not a very big deal either though,
+          // since those only ever link to the begining of the graph.
+
+          visit_queue_.push_back(curr_parent);
+          continue;
+        }
+      }
+
+      if (block_to_header_.contains(curr)) continue;
+      block_to_header_[curr] = header;
+
+      if (curr->is_loop()) {
+        // Skipping the backedge of inner loops since we don't want to visit
+        // inner loops now (they should already have been visited).
+        constexpr int kSkipBackedge = 1;
+        for (int i = 0; i < curr->predecessor_count() - kSkipBackedge; i++) {
+          visit_queue_.push_back(curr->predecessor_at(i));
+        }
+      } else if (curr->is_merge_block()) {
+        for (int i = 0; i < curr->predecessor_count(); i++) {
+          visit_queue_.push_back(curr->predecessor_at(i));
+        }
+      } else {
+        const BasicBlock* pred = curr->predecessor();
+        if (pred != nullptr) {
+          visit_queue_.push_back(pred);
+        }
+      }
+    }
+  }
+
+  void SetInitialBlocksToNonLoop(const maglev::BasicBlock* start) {
+    using namespace maglev;
+    visit_queue_.clear();
+
+    visit_queue_.push_back(start);
+    while (!visit_queue_.empty()) {
+      const BasicBlock* curr = visit_queue_.back();
+      visit_queue_.pop_back();
+
+      if (curr->is_loop()) continue;
+      
+      if (curr->is_merge_block()) {
+        // Merge blocks are only marked as non-loop if all of their predecessors
+        // are marked as non-loop.
+        bool should_continue = false;
+        for (int i = 0; i < curr->predecessor_count(); i++) {
+          if (!non_loop_blocks_.contains(curr->predecessor_at(i))) {
+            should_continue = true;
+            break;
+          }
+        }
+        if (should_continue) continue;
+      }
+
+      std::cout << "Block " << block_ids_[curr] << " not in loop\n";
+
+      non_loop_blocks_.insert(curr);
+      block_to_header_.erase(curr);
+      for (const BasicBlock* succ : curr->successors()) {
+        visit_queue_.push_back(succ);
+      }
+    }
+  }
+
+  ZoneAbslFlatHashMap<const maglev::BasicBlock*, uint32_t> block_ids_;
+
+  // A set of all of the blocks that are definitely not in any loops because
+  // they are reachable from the start of the graph without going through a loop
+  // header (and all have a single predecessor, except for the initial generator
+  // Branch/Switch).
+  ZoneAbslFlatHashSet<const maglev::BasicBlock*> non_loop_blocks_;
+
+  // Map from blocks inside loops to the header of said loops.
+  ZoneAbslFlatHashMap<const maglev::BasicBlock*, const maglev::BasicBlock*>
+      block_to_header_;
+
+  // {visit_queue_} is used in FindLoopBody to store nodes that still need to be
+  // visited. It is a instance variable in order to reuse its memory more
+  // efficiently.
+  ZoneVector<const maglev::BasicBlock*> visit_queue_;
+};
+
 #define GET_FRAME_STATE_MAYBE_ABORT(name, deopt_info)                       \
   V<FrameState> name;                                                       \
   {                                                                         \
@@ -137,6 +305,87 @@ class BlockOriginTrackingReducer : public Next {
     }                                                                       \
     name = _maybe_frame_state.value();                                      \
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// THE CURRENT PROBLEM: we visit the loop header before we've visited the
+// switch blocks that bypass the loop header. This means that when visiting the
+// loop header, it looks like nothing is going to bypass it.
+//
+// SUGGESTED FIX: during the analysis, record exactly which nodes bypass loop
+// headers, so that we can preallocate the required before-loop-header block and
+// Phis.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 class GraphBuilder {
  public:
@@ -156,6 +405,9 @@ class GraphBuilder {
         block_mapping_(temp_zone),
         regs_to_vars_(temp_zone),
         loop_single_edge_predecessors_(temp_zone),
+        generator_analyzer_(temp_zone),
+        header_switches_(temp_zone),
+        loop_predecessors_for_generators_(temp_zone),
         bailout_(bailout) {}
 
   void PreProcessGraph(maglev::Graph* graph) {
@@ -170,6 +422,7 @@ class GraphBuilder {
     if (maglev_compilation_unit_->bytecode()
             .incoming_new_target_or_generator_register()
             .is_valid()) {
+      generator_analyzer_.Analyze(graph);
       // The Maglev graph might contain a RegisterInput for
       // kJavaScriptCallNewTargetRegister later in the graph, which in
       // Turboshaft is represented as a Parameter. We create this Parameter
@@ -179,6 +432,17 @@ class GraphBuilder {
           maglev_compilation_unit_->parameter_count());
       new_target_param_ = __ Parameter(
           new_target_index, RegisterRepresentation::Tagged(), "%new.target");
+
+      unused_object_input_ = __ SmiConstant(0);
+      unused_word32_input_ = __ Word32Constant(0);
+      unused_float64_input_ = __ Float64Constant(0);
+
+      header_switch_input_ =
+          __ NewLoopInvariantVariable(RegisterRepresentation::Word32());
+      loop_default_generator_value_ = __ Word32Constant(kDefaultSwitchVarValue);
+
+      // TODO: refine this based on the analysis.
+      maybe_has_resumable_loops_ = true;
     }
 
     // Maglev nodes often don't have the NativeContext as input, but instead
@@ -193,6 +457,12 @@ class GraphBuilder {
   void PostProcessGraph(maglev::Graph* graph) {}
 
   void PreProcessBasicBlock(maglev::BasicBlock* maglev_block) {
+    // TODO: if it's a loop header for a resumable loop, and it has no
+    // predecessors, then we might need to insert a fake predecessor. Or maybe
+    // not? Not sure. Motivating example:
+    //
+    //    function*f() { o.x; while (true) { yield 1 }}
+
     // Note that it's important to call SetMaglevInputBlock before calling Bind,
     // so that BlockOriginTrackingReducer::Bind records the correct predecessor
     // for the current block.
@@ -213,7 +483,9 @@ class GraphBuilder {
 #endif
 
     if (maglev_block->is_loop() &&
-        MapContains(loop_single_edge_predecessors_, maglev_block)) {
+        loop_single_edge_predecessors_.contains(maglev_block)) {
+      std::cout << "About to start loop "
+                << generator_analyzer_.GetBlockId(maglev_block) << "\n";
       EmitLoopSinglePredecessorBlock(maglev_block);
     }
 
@@ -230,6 +502,7 @@ class GraphBuilder {
       // apply to loops, since loops always have 2 predecessors in Turboshaft,
       // and in both Turboshaft and Maglev, the backedge is always the last
       // predecessors, so we never need to reorder phi inputs.
+      EmitLoopGeneratorSwitchIfNeeded(maglev_block);
       return;
     } else if (maglev_block->is_exception_handler_block()) {
       // We need to emit the CatchBlockBegin at the begining of this block. Note
@@ -287,29 +560,103 @@ class GraphBuilder {
     }
   }
 
-  void EmitLoopSinglePredecessorBlock(maglev::BasicBlock* block) {
-    DCHECK(block->is_loop());
-    DCHECK(MapContains(loop_single_edge_predecessors_, block));
-    Block* loop_pred = loop_single_edge_predecessors_[block];
+  void EmitLoopSinglePredecessorBlock(maglev::BasicBlock* loop_header) {
+    DCHECK(loop_header->is_loop());
+   
+    bool has_special_generator_handling = false;
+    V<Word32> switch_var_first_input;
+    if (loop_predecessors_for_generators_.contains(loop_header)) {
+      std::cout << "This is a loop that has inner things\n";
+      Block* pred_for_generator =
+          loop_predecessors_for_generators_[loop_header];
+      __ Bind(pred_for_generator);
+      switch_var_first_input = __ GetVariable(header_switch_input_);
+      DCHECK(switch_var_first_input.valid());
+
+      BuildJump(loop_header);
+      has_special_generator_handling = true;
+    } else {
+      std::cout << "All good, nothing bypasses the header\n";
+    }
+
+    DCHECK(loop_single_edge_predecessors_.contains(loop_header));
+    Block* loop_pred = loop_single_edge_predecessors_[loop_header];
     __ Bind(loop_pred);
 
     // Now we need to emit Phis (one per loop phi in {block}, which should
     // contain the same input except for the backedge).
     loop_phis_first_input_.clear();
     loop_phis_first_input_index_ = 0;
-    for (maglev::Phi* phi : *block->phis()) {
+    for (maglev::Phi* phi : *loop_header->phis()) {
       base::SmallVector<OpIndex, 16> inputs;
       constexpr int kSkipBackedge = 1;
       for (int i = 0; i < phi->input_count() - kSkipBackedge; i++) {
         inputs.push_back(Map(phi->input(i)));
+      }
+      if (has_special_generator_handling) {
+        // Adding an input to the Phis to account for the additional
+        // generator-related predecessor.
+        switch (phi->value_representation()) {
+          case maglev::ValueRepresentation::kTagged:
+            inputs.push_back(unused_object_input_);
+            break;
+          case maglev::ValueRepresentation::kInt32:
+          case maglev::ValueRepresentation::kUint32:
+            inputs.push_back(unused_word32_input_);
+            break;
+          case maglev::ValueRepresentation::kFloat64:
+          case maglev::ValueRepresentation::kHoleyFloat64:
+            inputs.push_back(unused_float64_input_);
+            break;
+          case maglev::ValueRepresentation::kIntPtr:
+            // Maglev doesn't have IntPtr Phis.
+            UNREACHABLE();
+        }
       }
       loop_phis_first_input_.push_back(
           __ Phi(base::VectorOf(inputs),
                  RegisterRepresentationFor(phi->value_representation())));
     }
 
+    if (has_special_generator_handling) {
+      base::SmallVector<OpIndex, 16> inputs;
+      DCHECK(loop_default_generator_value_.valid());
+      for (int i = 0; i < loop_pred->PredecessorCount(); i++) {
+        inputs.push_back(loop_default_generator_value_);
+      }
+      DCHECK(switch_var_first_input.valid());
+      inputs.push_back(switch_var_first_input);
+
+      __ SetVariable(
+          header_switch_input_,
+          __ Phi(base::VectorOf(inputs), RegisterRepresentation::Word32()));
+    }
+
     // Actually jumping to the loop.
-    __ Goto(Map(block));
+    __ Goto(Map(loop_header));
+  }
+
+  void EmitLoopGeneratorSwitchIfNeeded(maglev::BasicBlock* loop_header) {
+    if (!header_switches_.contains(loop_header)) return;
+
+    ZoneVector<std::pair<int, const maglev::BasicBlock*>>* maglev_cases =
+        header_switches_[loop_header];
+
+    V<Word32> switch_cond = __ Phi(
+        {__ GetVariable(header_switch_input_), loop_default_generator_value_},
+        RegisterRepresentation::Word32());
+
+    base::SmallVector<SwitchOp::Case, 16> cases;
+    for (std::pair<int, const maglev::BasicBlock*> maglev_case : *maglev_cases) {
+      cases.push_back(
+          {maglev_case.first, Map(maglev_case.second), BranchHint::kNone});
+    }
+
+    Block* loop_header_remaining = __ NewBlock();
+    __ Switch(switch_cond, base::VectorOf(cases), loop_header_remaining,
+              BranchHint::kNone);
+
+    __ Bind(loop_header_remaining);
   }
 
   maglev::ProcessResult Process(maglev::Constant* node,
@@ -444,7 +791,7 @@ class GraphBuilder {
                   static_cast<size_t>(state.block()->phis()->LengthForTest()));
         DCHECK_GE(loop_phis_first_input_index_, 0);
         DCHECK_LT(loop_phis_first_input_index_, loop_phis_first_input_.size());
-        DCHECK(MapContains(loop_single_edge_predecessors_, state.block()));
+        DCHECK(loop_single_edge_predecessors_.contains(state.block()));
         DCHECK_EQ(loop_single_edge_predecessors_[state.block()],
                   __ current_block()->LastPredecessor());
         first_phi_input = loop_phis_first_input_[loop_phis_first_input_index_];
@@ -2175,20 +2522,71 @@ class GraphBuilder {
     return maglev::ProcessResult::kContinue;
   }
 
-  void BuildJump(maglev::BasicBlock* target) {
+  Block* BeforeLoopHeaderDestination(
+      const maglev::BasicBlock* target_header,
+      ZoneUnorderedMap<const maglev::BasicBlock*, Block*> new_predecessor_map) {
+    DCHECK(target_header->is_loop());
+
+    auto it = loop_single_edge_predecessors_.find(target_header);
+    if (it != loop_single_edge_predecessors_.end()) {
+      return it->second;
+    } else {
+      Block* loop_only_pred = __ NewBlock();
+      loop_single_edge_predecessors_[target_header] = loop_only_pred;
+      return loop_only_pred;
+    }
+  }
+
+  void BuildJump(const maglev::BasicBlock* target) {
+    std::cout << "BuildJump to block " << generator_analyzer_.GetBlockId(target) << "\n";
+    if (const maglev::BasicBlock* target_header =
+            generator_analyzer_.GetLoopHeader(target)) {
+      std::cout << "It has a header: " << generator_analyzer_.GetBlockId(target_header) << "\n";
+      if (generator_analyzer_.GetLoopHeader(__ maglev_input_block()) !=
+          target_header) {
+        std::cout << "And it's not the current loop header\n";
+        // This is a jump that goes in the middle of a loop, which is allowed in
+        // Maglev but not in Turboshaft.
+        // Instead, we'll jump to {target_header} (the loop header of the
+        // target), and we'll record in {header_switches_} that this loop header
+        // needs to end on a switch that goes to {destination}.
+
+        ZoneVector<std::pair<int,const maglev::BasicBlock*>>* header_switch_cases;
+        auto it = header_switches_.find(target_header);
+        if (it != header_switches_.end()) {
+          header_switch_cases = it->second;
+        } else {
+          header_switch_cases =
+              temp_zone()->New<ZoneVector<std::pair<int,const maglev::BasicBlock*>>>(
+                  temp_zone());
+          header_switches_.emplace(target_header, header_switch_cases);
+        }
+
+        int this_index = static_cast<int>(header_switch_cases->size());
+
+        __ SetVariable(header_switch_input_,  __ Word32Constant(this_index));
+        header_switch_cases->push_back({this_index,target});
+
+        __ Goto(BeforeLoopHeaderDestination(target_header,
+                                            loop_predecessors_for_generators_));
+
+        return;
+      } else {
+        std::cout << "It's fine, we're already in a loop\n";
+      }
+    } else {
+      std::cout << "Destination is not in a loop\n";
+    }
+
     Block* destination = Map(target);
-    if (target->is_loop() && target->predecessor_count() > 2) {
+    if (target->is_loop() &&
+        (target->predecessor_count() > 2 || maybe_has_resumable_loops_)) {
       // This loop has multiple forward edge in Maglev, so we'll create an extra
       // block in Turboshaft that will be the only predecessor.
-      auto it = loop_single_edge_predecessors_.find(target);
-      if (it != loop_single_edge_predecessors_.end()) {
-        destination = it->second;
-      } else {
-        Block* loop_only_pred = __ NewBlock();
-        loop_single_edge_predecessors_[target] = loop_only_pred;
-        destination = loop_only_pred;
-      }
+      destination =
+          BeforeLoopHeaderDestination(target, loop_single_edge_predecessors_);
     }
+
     __ Goto(destination);
   }
   maglev::ProcessResult Process(maglev::Jump* node,
@@ -3228,6 +3626,34 @@ class GraphBuilder {
     return maglev::ProcessResult::kContinue;
   }
 
+  maglev::ProcessResult Process(maglev::GeneratorStore* node,
+                                const maglev::ProcessingState& state) {
+    base::SmallVector<OpIndex, 32> parameters_and_registers;
+    int num_parameters_and_registers = node->num_parameters_and_registers();
+    for (int i = 0; i < num_parameters_and_registers; i++) {
+      parameters_and_registers.push_back(
+          Map(node->parameters_and_registers(i)));
+    }
+    __ GeneratorStore(Map(node->context_input()), Map(node->generator_input()),
+                      parameters_and_registers, num_parameters_and_registers,
+                      node->suspend_id(), node->bytecode_offset());
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::GeneratorRestoreRegister* node,
+                                const maglev::ProcessingState& state) {
+    V<FixedArray> array = Map(node->array_input());
+    V<Object> result =
+        __ LoadTaggedField(array, FixedArray::OffsetOfElementAt(node->index()));
+    __ Store(array, Map(node->stale_input()), StoreOp::Kind::TaggedBase(),
+             MemoryRepresentation::TaggedSigned(),
+             WriteBarrierKind::kNoWriteBarrier,
+             FixedArray::OffsetOfElementAt(node->index()));
+
+    SetMap(node, result);
+
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::Abort* node,
                                 const maglev::ProcessingState&) {
     __ RuntimeAbort(node->reason());
@@ -4006,7 +4432,8 @@ class GraphBuilder {
   // {loop_single_edge_predecessors_}), and jumps to the loop will instead go to
   // this additional block, which will become the only forward predecessor of
   // the loop.
-  ZoneUnorderedMap<maglev::BasicBlock*, Block*> loop_single_edge_predecessors_;
+  ZoneUnorderedMap<const maglev::BasicBlock*, Block*>
+      loop_single_edge_predecessors_;
   // When we create an additional loop predecessor for loops that have multiple
   // forward predecessors, we store the newly created phis in
   // {loop_phis_first_input_}, so that we can then use them as the first input
@@ -4024,6 +4451,20 @@ class GraphBuilder {
   // return values, we set {second_return_value_} to the 2nd projection, and
   // then use it when translating GetSecondReturnedValue.
   V<Object> second_return_value_ = V<Object>::Invalid();
+
+  GeneratorAnalyzer generator_analyzer_;
+  static constexpr int kDefaultSwitchVarValue = -1;
+  ZoneAbslFlatHashMap<const maglev::BasicBlock*,
+                      ZoneVector<std::pair<int,const maglev::BasicBlock*>>*>
+      header_switches_;
+  ZoneUnorderedMap<const maglev::BasicBlock*, Block*>
+      loop_predecessors_for_generators_;
+  V<Object> unused_object_input_ = V<Object>::Invalid();
+  V<Word32> unused_word32_input_ = V<Word32>::Invalid();
+  V<Float64> unused_float64_input_ = V<Float64>::Invalid();
+  Variable header_switch_input_;
+  V<Word32> loop_default_generator_value_ = V<Word32>::Invalid();
+  bool maybe_has_resumable_loops_ = false;
 
   V<NativeContext> native_context_ = V<NativeContext>::Invalid();
   V<Object> new_target_param_ = V<Object>::Invalid();
