@@ -16,6 +16,121 @@
       "message": "PTAL. This is the follow-up CL of https://chromium-review.googlesource.com/c/v8/v8/+/4750231\n\nPinpoint test shows +0.4% to Speedometer2 (+3.8% to React-Redux) when Maglev and Turbofan are enabled. I didn\u0027t see the same improvement to Speedometer3, but there is a ~10% reduction of the builtin call count to KeyedLoadIC_Megamorphic.\nhttps://pinpoint-dot-chromeperf.appspot.com/job/1295ab87410000",
       "revId": "ab1c8e5d454f89b7e5ba4d653b90617252d34cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "680c23f1_c70d7c51",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2585,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-21T09:09:39Z",
+      "side": 1,
+      "message": "can you add a second ASCII art diagram documenting the new optimisation?",
+      "range": {
+        "startLine": 2585,
+        "startChar": 5,
+        "endLine": 2585,
+        "endChar": 13
+      },
+      "revId": "ab1c8e5d454f89b7e5ba4d653b90617252d34cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "603a1c6b_0a76cd16",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-21T09:09:39Z",
+      "side": 1,
+      "message": "It\u0027s a bit weird to do speculation based on _no_ feedback -- maybe the TryEnumeratedKeyedLoad path in the builtin should update the feedback to some sentinel value on success?",
+      "range": {
+        "startLine": 2636,
+        "startChar": 43,
+        "endLine": 2637,
+        "endChar": 69
+      },
+      "revId": "ab1c8e5d454f89b7e5ba4d653b90617252d34cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ecf8f0d_8cf7159c",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2647,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-21T09:09:39Z",
+      "side": 1,
+      "message": "it\u0027s weird enough to be doing optimisations on insufficient feedback -- can you rename this bool to something more descriptive? e.g. \"speculating_object_is_receiver\" or similar.",
+      "range": {
+        "startLine": 2647,
+        "startChar": 4,
+        "endLine": 2647,
+        "endChar": 28
+      },
+      "revId": "ab1c8e5d454f89b7e5ba4d653b90617252d34cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d2d8573_c3c92467",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2651,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-21T09:09:39Z",
+      "side": 1,
+      "message": "update this comment to include the speculated receiver case",
+      "range": {
+        "startLine": 2650,
+        "startChar": 0,
+        "endLine": 2651,
+        "endChar": 56
+      },
+      "revId": "ab1c8e5d454f89b7e5ba4d653b90617252d34cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df92f4d_8c7ff52c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5727,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-21T09:09:39Z",
+      "side": 1,
+      "message": "please share this code with `VisitGetKeyedProperty`, and structure it more similarly to the turbofan version (i.e. have something like `current_for_in_state.receiver_needs_map_check || speculating_receiver_map_matches`)",
+      "range": {
+        "startLine": 5727,
+        "startChar": 6,
+        "endLine": 5727,
+        "endChar": 8
+      },
+      "revId": "ab1c8e5d454f89b7e5ba4d653b90617252d34cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
