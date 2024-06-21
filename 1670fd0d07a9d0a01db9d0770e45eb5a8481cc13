@@ -16,6 +16,24 @@
       "message": "Can we instead add a DCHECK somewhere that we do not accidentally allocate a table which is above the limit? Maybe directly in `WasmTableObject::New`?",
       "revId": "1670fd0d07a9d0a01db9d0770e45eb5a8481cc13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e83d195_502fa35c",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-21T15:33:56Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "31587fc0_da9bd7ab",
+      "revId": "1670fd0d07a9d0a01db9d0770e45eb5a8481cc13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
