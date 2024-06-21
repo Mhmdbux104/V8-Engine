@@ -2184,9 +2184,42 @@ CompilationJob::Status FinalizeWrapperCompilation(
                                        Handle<AbstractCode>::cast(code),
                                        info->GetDebugName().get()));
     }
+    // Set the wasm-to-js specific code fields needed to scan the incoming stack
+    // parameters.
+    if (code->kind() == CodeKind::WASM_TO_JS_FUNCTION) {
+      code->set_wasm_js_tagged_parameter_count(
+          call_descriptor->GetTaggedParameterSlots() & 0xffff);
+      code->set_wasm_js_first_tagged_parameter(
+          call_descriptor->GetTaggedParameterSlots() >> 16);
+    }
     return CompilationJob::SUCCEEDED;
   }
+<<<<<<< HEAD   (b6739b Version 12.6.228.22)
   return CompilationJob::FAILED;
+=======
+  DCHECK_NULL(turboshaft_data->depedencies());
+  info->SetCode(code);
+#ifdef ENABLE_DISASSEMBLER
+  if (v8_flags.print_wasm_code) {
+    CodeTracer::StreamScope tracing_scope(isolate->GetCodeTracer());
+    code->Disassemble(info->GetDebugName().get(), tracing_scope.stream(),
+                      isolate);
+  }
+#endif
+
+  if (isolate->IsLoggingCodeCreation()) {
+    PROFILE(isolate, CodeCreateEvent(LogEventListener::CodeTag::kStub,
+                                     Cast<AbstractCode>(code),
+                                     info->GetDebugName().get()));
+  }
+  if (code->kind() == CodeKind::WASM_TO_JS_FUNCTION) {
+    code->set_wasm_js_tagged_parameter_count(
+        call_descriptor->GetTaggedParameterSlots() & 0xffff);
+    code->set_wasm_js_first_tagged_parameter(
+        call_descriptor->GetTaggedParameterSlots() >> 16);
+  }
+  return CompilationJob::SUCCEEDED;
+>>>>>>> CHANGE (901377 [wasm] Fix scanning of wasm-to-js params)
 }
 }  // namespace
 
