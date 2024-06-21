@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "122aa488_5b689692",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4827,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-21T15:34:43Z",
+      "side": 0,
+      "message": "It wasn\u0027t trivial to make this whole section work and now it\u0027s obsolete. 😢\nOn the bright side, this should make it much easier to adapt the builtin for the other architectures once I get to do that. 😊",
+      "range": {
+        "startLine": 4827,
+        "startChar": 4,
+        "endLine": 4827,
+        "endChar": 25
+      },
+      "revId": "38af280c59988e615eefbc7e5f34d634619704a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
