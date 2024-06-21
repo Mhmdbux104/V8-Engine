@@ -105,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d787ee_196f5cda",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2401,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-06-21T17:11:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbd6a3d0_5a6ebbc4",
+      "range": {
+        "startLine": 2401,
+        "startChar": 16,
+        "endLine": 2401,
+        "endChar": 38
+      },
+      "revId": "f454da2e7501cc71be0e4231ef2d3c56f92e2eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4f43e68_2297a5ad",
@@ -166,6 +190,30 @@
       "side": 1,
       "message": "ah ok -- maybe rename to something like `getContinuationPreservedEmbedderDataViaDirectAPICall` or similar, just to make it a bit more clear. Maybe even `getContinuationPreservedEmbedderDataViaAPIForTesting`?",
       "parentUuid": "23869ae9_2b6cb497",
+      "range": {
+        "startLine": 3805,
+        "startChar": 20,
+        "endLine": 3805,
+        "endChar": 59
+      },
+      "revId": "f454da2e7501cc71be0e4231ef2d3c56f92e2eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "979e47f5_ea858bbc",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3805,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-06-21T17:11:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faed60eb_84a0effb",
       "range": {
         "startLine": 3805,
         "startChar": 20,
