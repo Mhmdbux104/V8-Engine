@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8adc7ae_8af09d56",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-21T13:55:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37e10d62_11cdcd8f",
+      "range": {
+        "startLine": 1732,
+        "startChar": 2,
+        "endLine": 1733,
+        "endChar": 18
+      },
+      "revId": "a0d6b9aab3de3f526760665f2990087c0e8f5f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "372e417f_a85a7ee4",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-21T12:01:34Z",
       "side": 1,
       "message": "I\u0027m not thrilled about increasing the size of every `Code` object just for the relatively niche use case of optimized Wasm wrappers. Would it be possible to reuse the space of one of these fields? I\u0027d guess that they\u0027re all otherwise unused for Wasm wrappers. (You could enrich the accessors with a `DCHECK_EQ(kind(), WASM_TO_JS_FUNCTION)`, and `_NE` in the other case.)",
+      "range": {
+        "startLine": 384,
+        "startChar": 2,
+        "endLine": 386,
+        "endChar": 40
+      },
+      "revId": "a0d6b9aab3de3f526760665f2990087c0e8f5f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe575ca_b8631b3a",
+        "filename": "src/objects/code.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-21T13:55:24Z",
+      "side": 1,
+      "message": "Very good idea, done.",
+      "parentUuid": "372e417f_a85a7ee4",
       "range": {
         "startLine": 384,
         "startChar": 2,
