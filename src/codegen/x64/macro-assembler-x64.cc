@@ -61,7 +61,8 @@ void MacroAssembler::CodeEntry() {
 void MacroAssembler::Load(Register destination, ExternalReference source) {
   if (root_array_available_ && options().enable_root_relative_access) {
     intptr_t delta = RootRegisterOffsetForExternalReference(isolate(), source);
-    if (is_int32(delta)) {
+    if (is_int32(delta) &&
+        IsAddressableThroughRootRegister(isolate(), source)) {
       movq(destination, Operand(kRootRegister, static_cast<int32_t>(delta)));
       return;
     }
@@ -78,7 +79,8 @@ void MacroAssembler::Store(ExternalReference destination, Register source) {
   if (root_array_available_ && options().enable_root_relative_access) {
     intptr_t delta =
         RootRegisterOffsetForExternalReference(isolate(), destination);
-    if (is_int32(delta)) {
+    if (is_int32(delta) &&
+        IsAddressableThroughRootRegister(isolate(), destination)) {
       movq(Operand(kRootRegister, static_cast<int32_t>(delta)), source);
       return;
     }
@@ -122,7 +124,8 @@ void MacroAssembler::LoadAddress(Register destination,
                                  ExternalReference source) {
   if (root_array_available_ && options().enable_root_relative_access) {
     intptr_t delta = RootRegisterOffsetForExternalReference(isolate(), source);
-    if (is_int32(delta)) {
+    if (is_int32(delta) &&
+        IsAddressableThroughRootRegister(isolate(), source)) {
       leaq(destination, Operand(kRootRegister, static_cast<int32_t>(delta)));
       return;
     }
@@ -143,7 +146,8 @@ Operand MacroAssembler::ExternalReferenceAsOperand(ExternalReference reference,
   if (root_array_available_ && options().enable_root_relative_access) {
     int64_t delta =
         RootRegisterOffsetForExternalReference(isolate(), reference);
-    if (is_int32(delta)) {
+    if (is_int32(delta) &&
+        IsAddressableThroughRootRegister(isolate(), reference)) {
       return Operand(kRootRegister, static_cast<int32_t>(delta));
     }
   }
@@ -2502,6 +2506,13 @@ void MacroAssembler::Move(Register dst, ExternalReference ext) {
   if (root_array_available_ && options().isolate_independent_code) {
     IndirectLoadExternalReference(dst, ext);
     return;
+  }
+  if (root_array_available_ && options().enable_root_relative_access) {
+    if (IsAddressableThroughRootRegister(isolate(), ext)) {
+      intptr_t delta = RootRegisterOffsetForExternalReference(isolate(), ext);
+      leaq(dst, Operand(kRootRegister, static_cast<int32_t>(delta)));
+      return;
+    }
   }
   movq(dst, Immediate64(ext.address(), RelocInfo::EXTERNAL_REFERENCE));
 }
