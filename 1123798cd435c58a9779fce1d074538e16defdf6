@@ -33,6 +33,24 @@
       "message": "LGTM, please note that you review+1ed your own CL (assuming you wanted to trigger the CQ?)",
       "revId": "1123798cd435c58a9779fce1d074538e16defdf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "501c28c0_81404385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-21T10:44:22Z",
+      "side": 1,
+      "message": "Not sure what I wanted, CQ dry run already ran...\nRemoving my CR+1 in any case :)",
+      "parentUuid": "7cf87c36_21cbe217",
+      "revId": "1123798cd435c58a9779fce1d074538e16defdf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
