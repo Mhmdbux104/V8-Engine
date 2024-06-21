@@ -482,7 +482,12 @@ size_t Isolate::HashIsolateForEmbeddedBlob() {
                   Code::kCodeCommentsOffsetOffset);
     static_assert(Code::kCodeCommentsOffsetOffsetEnd + 1 ==
                   Code::kParameterCountOffset);
-    static_assert(Code::kParameterCountOffsetEnd + 1 == Code::kBuiltinIdOffset);
+    static_assert(Code::kParameterCountOffsetEnd + 1 ==
+                  Code::kWasmJSTaggedParameterCountOffset);
+    static_assert(Code::kWasmJSTaggedParameterCountOffsetEnd + 1 ==
+                  Code::kWasmJSFirstTaggedParameterOffset);
+    static_assert(Code::kWasmJSFirstTaggedParameterOffsetEnd + 1 ==
+                  Code::kBuiltinIdOffset);
     static_assert(Code::kBuiltinIdOffsetEnd + 1 == Code::kUnalignedSize);
     static constexpr int kStartOffset = Code::kFlagsOffset;
 
