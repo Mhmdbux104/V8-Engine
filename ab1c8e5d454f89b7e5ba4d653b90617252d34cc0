@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f2bdae6_52b28ebf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-06-21T09:52:14Z",
+      "side": 1,
+      "message": "Thanks for the comments!",
+      "revId": "ab1c8e5d454f89b7e5ba4d653b90617252d34cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "680c23f1_c70d7c51",
@@ -54,6 +71,30 @@
       "writtenOn": "2024-06-21T09:09:39Z",
       "side": 1,
       "message": "It\u0027s a bit weird to do speculation based on _no_ feedback -- maybe the TryEnumeratedKeyedLoad path in the builtin should update the feedback to some sentinel value on success?",
+      "range": {
+        "startLine": 2636,
+        "startChar": 43,
+        "endLine": 2637,
+        "endChar": 69
+      },
+      "revId": "ab1c8e5d454f89b7e5ba4d653b90617252d34cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516383d8_e748914b",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-06-21T09:52:14Z",
+      "side": 1,
+      "message": "Maybe we can initialize the IC by `uninitialized_or_use_enum_cache`? Otherwise we need to check the IC state every time it successfully uses the enum cache indices.",
+      "parentUuid": "603a1c6b_0a76cd16",
       "range": {
         "startLine": 2636,
         "startChar": 43,
