@@ -4350,6 +4350,16 @@ class TurboshaftAssemblerOpInterface
                      RegisterRepresentation::Tagged());
   }
 
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+  OpIndex GetContinuationPreservedEmbedderData() {
+    return ReduceIfReachableGetContinuationPreservedEmbedderData();
+  }
+
+  OpIndex SetContinuationPreservedEmbedderData(OpIndex data) {
+    return ReduceIfReachableSetContinuationPreservedEmbedderData(data);
+  }
+#endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+
   OpIndex LoadStackPointer() { return ReduceIfReachableLoadStackPointer(); }
 
   void SetStackPointer(V<WordPtr> value) {
