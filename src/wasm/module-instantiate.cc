@@ -1242,7 +1242,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
       if (table.initial_size > v8_flags.wasm_max_table_size) {
         thrower_->RangeError(
             "initial table size (%u elements) is larger than implementation "
-            "limit (%u elements)",
+            "limit (%u elements) EVEV",
             table.initial_size, v8_flags.wasm_max_table_size.value());
         return {};
       }

@@ -660,3 +660,8 @@ function InstantiatingWorkerCode() {
           'cannot import memory32 as memory64',
       worker.getMessage());
 })();
+
+(function TestJSMemoryOOBInitialSize() {
+  print(arguments.callee.name);
+  let memory = new WebAssembly.Memory({initial: max_num_pages + 1});
+})

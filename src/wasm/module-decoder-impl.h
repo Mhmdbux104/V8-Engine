@@ -758,6 +758,7 @@ class ModuleDecoderImpl : public Decoder {
           if (table->shared) module_->has_shared_part = true;
           // TODO(evih): Limit the size of the tables to
           // v8_flags.wasm_max_table_size.
+          //
           consume_resizable_limits(
               "element count", "elements", std::numeric_limits<uint32_t>::max(),
               &table->initial_size, table->has_maximum_size,
@@ -912,12 +913,10 @@ class ModuleDecoderImpl : public Decoder {
 
       consume_table_flags("table elements", table);
       if (table->shared) module_->has_shared_part = true;
-      // TODO(evih): Limit the size of the tables to
-      // v8_flags.wasm_max_table_size.
       consume_resizable_limits(
-          "table elements", "elements", std::numeric_limits<uint32_t>::max(),
+          "table elements", "elements", v8_flags.wasm_max_table_size,
           &table->initial_size, table->has_maximum_size,
-          std::numeric_limits<uint32_t>::max(), &table->maximum_size,
+          v8_flags.wasm_max_table_size, &table->maximum_size,
           table->is_table64 ? k64BitLimits : k32BitLimits);
 
       if (has_initializer) {
