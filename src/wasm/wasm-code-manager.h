@@ -24,6 +24,7 @@
 #include "src/codegen/safepoint-table.h"
 #include "src/codegen/source-position.h"
 #include "src/handles/handles.h"
+#include "src/sandbox/code-pointer-table.h"
 #include "src/tasks/operations-barrier.h"
 #include "src/trap-handler/trap-handler.h"
 #include "src/wasm/compilation-environment.h"
@@ -181,6 +182,9 @@ class V8_EXPORT_PRIVATE WasmCode final {
   }
 
   int index() const { return index_; }
+  WasmCodePointerTable::Handle indirect_pointer() const {
+    return indirect_pointer_;
+  }
   // Anonymous functions are functions that don't carry an index.
   bool IsAnonymous() const { return index_ == kAnonymousFuncIndex; }
   Kind kind() const { return KindField::decode(flags_); }
@@ -330,35 +334,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
            base::Vector<const uint8_t> inlining_positions,
            base::Vector<const uint8_t> deopt_data, Kind kind,
            ExecutionTier tier, ForDebugging for_debugging,
-           bool frame_has_feedback_slot = false)
-      : native_module_(native_module),
-        instructions_(instructions.begin()),
-        meta_data_(ConcatenateBytes({protected_instructions_data, reloc_info,
-                                     source_position_table, inlining_positions,
-                                     deopt_data})),
-        instructions_size_(instructions.length()),
-        reloc_info_size_(reloc_info.length()),
-        source_positions_size_(source_position_table.length()),
-        inlining_positions_size_(inlining_positions.length()),
-        deopt_data_size_(deopt_data.length()),
-        protected_instructions_size_(protected_instructions_data.length()),
-        index_(index),
-        constant_pool_offset_(constant_pool_offset),
-        stack_slots_(stack_slots),
-        ool_spills_(ool_spills),
-        tagged_parameter_slots_(tagged_parameter_slots),
-        safepoint_table_offset_(safepoint_table_offset),
-        handler_table_offset_(handler_table_offset),
-        code_comments_offset_(code_comments_offset),
-        unpadded_binary_size_(unpadded_binary_size),
-        flags_(KindField::encode(kind) | ExecutionTierField::encode(tier) |
-               ForDebuggingField::encode(for_debugging) |
-               FrameHasFeedbackSlotField::encode(frame_has_feedback_slot)) {
-    DCHECK_LE(safepoint_table_offset, unpadded_binary_size);
-    DCHECK_LE(handler_table_offset, unpadded_binary_size);
-    DCHECK_LE(code_comments_offset, unpadded_binary_size);
-    DCHECK_LE(constant_pool_offset, unpadded_binary_size);
-  }
+           bool frame_has_feedback_slot = false);
 
   std::unique_ptr<const uint8_t[]> ConcatenateBytes(
       std::initializer_list<base::Vector<const uint8_t>>);
@@ -400,6 +376,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
   const int deopt_data_size_;
   const int protected_instructions_size_;
   const int index_;  // The wasm function-index within the module.
+  const WasmCodePointerTable::Handle indirect_pointer_;
   const int constant_pool_offset_;
   const int stack_slots_;
   const int ool_spills_;
@@ -599,6 +576,10 @@ class V8_EXPORT_PRIVATE NativeModule final {
   Address jump_table_start() const {
     return main_jump_table_ ? main_jump_table_->instruction_start()
                             : kNullAddress;
+  }
+
+  Address global_jump_table_start() const {
+    return GetProcessWideWasmCodePointerTable()->At(global_jump_table_start_);
   }
 
   // Get the call target in the jump table previously looked up via
@@ -808,6 +789,12 @@ class V8_EXPORT_PRIVATE NativeModule final {
     return fast_api_return_is_bool_.get();
   }
 
+  WasmCodePointerTable::Handle GetCodePointerTableHandle(
+      uint32_t func_index) const {
+    return global_jump_table_start_ +
+           declared_function_index(module_.get(), func_index);
+  }
+
  private:
   friend class WasmCode;
   friend class WasmCodeAllocator;
@@ -917,6 +904,8 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // Lazy compile stub table, containing entries to jump to the
   // {WasmCompileLazy} builtin, passing the function index.
   WasmCode* lazy_compile_table_ = nullptr;
+
+  WasmCodePointerTable::Handle global_jump_table_start_;
 
   // The compilation state keeps track of compilation tasks for this module.
   // Note that its destructor blocks until all tasks are finished/aborted and

@@ -63,12 +63,58 @@ namespace wasm {
 
 using trap_handler::ProtectedInstructionData;
 
+WasmCode::WasmCode(NativeModule* native_module, int index,
+                   base::Vector<uint8_t> instructions, int stack_slots,
+                   int ool_spills, uint32_t tagged_parameter_slots,
+                   int safepoint_table_offset, int handler_table_offset,
+                   int constant_pool_offset, int code_comments_offset,
+                   int unpadded_binary_size,
+                   base::Vector<const uint8_t> protected_instructions_data,
+                   base::Vector<const uint8_t> reloc_info,
+                   base::Vector<const uint8_t> source_position_table,
+                   base::Vector<const uint8_t> inlining_positions,
+                   base::Vector<const uint8_t> deopt_data, Kind kind,
+                   ExecutionTier tier, ForDebugging for_debugging,
+                   bool frame_has_feedback_slot)
+    : native_module_(native_module),
+      instructions_(instructions.begin()),
+      meta_data_(ConcatenateBytes({protected_instructions_data, reloc_info,
+                                   source_position_table, inlining_positions,
+                                   deopt_data})),
+      instructions_size_(instructions.length()),
+      reloc_info_size_(reloc_info.length()),
+      source_positions_size_(source_position_table.length()),
+      inlining_positions_size_(inlining_positions.length()),
+      deopt_data_size_(deopt_data.length()),
+      protected_instructions_size_(protected_instructions_data.length()),
+      index_(index),
+      indirect_pointer_(
+          IsAnonymous()
+              ? GetProcessWideWasmCodePointerTable()->Wrap(instruction_start())
+              : native_module->GetCodePointerTableHandle(index)),
+      constant_pool_offset_(constant_pool_offset),
+      stack_slots_(stack_slots),
+      ool_spills_(ool_spills),
+      tagged_parameter_slots_(tagged_parameter_slots),
+      safepoint_table_offset_(safepoint_table_offset),
+      handler_table_offset_(handler_table_offset),
+      code_comments_offset_(code_comments_offset),
+      unpadded_binary_size_(unpadded_binary_size),
+      flags_(KindField::encode(kind) | ExecutionTierField::encode(tier) |
+             ForDebuggingField::encode(for_debugging) |
+             FrameHasFeedbackSlotField::encode(frame_has_feedback_slot)) {
+  DCHECK_LE(safepoint_table_offset, unpadded_binary_size);
+  DCHECK_LE(handler_table_offset, unpadded_binary_size);
+  DCHECK_LE(code_comments_offset, unpadded_binary_size);
+  DCHECK_LE(constant_pool_offset, unpadded_binary_size);
+}
+
 // Check that {WasmCode} objects are sufficiently small. We create many of them,
 // often for rather small functions.
 // Increase the limit if needed, but first check if the size increase is
 // justified.
 #ifndef V8_GC_MOLE
-static_assert(sizeof(WasmCode) <= 96);
+static_assert(sizeof(WasmCode) <= 104);
 #endif
 
 base::AddressRegion DisjointAllocationPool::Merge(
@@ -576,7 +622,7 @@ std::tuple<int, bool, SourcePosition> WasmCode::GetInliningPosition(
 }
 
 size_t WasmCode::EstimateCurrentMemoryConsumption() const {
-  UPDATE_WHEN_CLASS_CHANGES(WasmCode, 96);
+  UPDATE_WHEN_CLASS_CHANGES(WasmCode, 104);
   size_t result = sizeof(WasmCode);
   // For meta_data_.
   result += protected_instructions_size_ + reloc_info_size_ +
@@ -1053,6 +1099,9 @@ void NativeModule::InitializeJumpTableForLazyCompilation(
   if (!num_wasm_functions) return;
   allocation_mutex_.AssertHeld();
 
+  global_jump_table_start_ =
+      GetProcessWideWasmCodePointerTable()->Reserve(num_wasm_functions);
+
   DCHECK_NULL(lazy_compile_table_);
   lazy_compile_table_ = CreateEmptyJumpTableLocked(
       JumpTableAssembler::SizeForNumberOfLazyFunctions(num_wasm_functions),
@@ -1073,8 +1122,8 @@ void NativeModule::InitializeJumpTableForLazyCompilation(
       module_->num_imported_functions, compile_lazy_address);
 
   JumpTableAssembler::InitializeJumpsToLazyCompileTable(
-      code_space_data.jump_table->instruction_start(), num_wasm_functions,
-      lazy_compile_table_->instruction_start());
+      code_space_data.jump_table->instruction_start(), global_jump_table_start_,
+      num_wasm_functions, lazy_compile_table_->instruction_start());
 }
 
 void NativeModule::UseLazyStubLocked(uint32_t func_index) {
@@ -1534,6 +1583,9 @@ void NativeModule::UpdateCodeSize(size_t size, ExecutionTier tier,
 void NativeModule::PatchJumpTablesLocked(uint32_t slot_index, Address target) {
   allocation_mutex_.AssertHeld();
 
+  GetProcessWideWasmCodePointerTable()->UpdateEntry(
+      global_jump_table_start_ + slot_index, target);
+
   for (auto& code_space_data : code_space_data_) {
     // TODO(sroettger): need to unlock both jump tables together
     DCHECK_IMPLIES(code_space_data.jump_table, code_space_data.far_jump_table);
@@ -1609,6 +1661,11 @@ void NativeModule::AddCodeSpaceLocked(base::AddressRegion region) {
   const bool needs_far_jump_table =
       !FindJumpTablesForRegionLocked(region).is_valid();
   const bool needs_jump_table = num_wasm_functions > 0 && needs_far_jump_table;
+
+  if (is_first_code_space && num_wasm_functions > 0) {
+    // global_jump_table_start_ =
+    // GetProcessWideWasmCodePointerTable()->Reserve(num_wasm_functions);
+  }
 
   if (needs_jump_table) {
     // Allocate additional jump tables just as big as the first one.
@@ -2504,7 +2561,7 @@ NamesProvider* NativeModule::GetNamesProvider() {
 }
 
 size_t NativeModule::EstimateCurrentMemoryConsumption() const {
-  UPDATE_WHEN_CLASS_CHANGES(NativeModule, 536);
+  UPDATE_WHEN_CLASS_CHANGES(NativeModule, 536 + 8);
   size_t result = sizeof(NativeModule);
   result += module_->EstimateCurrentMemoryConsumption();
 

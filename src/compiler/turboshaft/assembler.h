@@ -2826,6 +2826,7 @@ class TurboshaftAssemblerOpInterface
     return ReduceIfReachableCall(callee, frame_state, arguments, descriptor,
                                  effects);
   }
+
   template <typename R = AnyOrNone>
   V<R> Call(V<CallTarget> callee, std::initializer_list<OpIndex> arguments,
             const TSCallDescriptor* descriptor,

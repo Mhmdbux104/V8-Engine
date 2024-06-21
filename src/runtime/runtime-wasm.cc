@@ -569,8 +569,8 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
     DirectHandle<WasmInternalFunction> internal_function{
         Cast<WasmFuncRef>(*origin)->internal(isolate), isolate};
     ref->set_code(*wasm_to_js_wrapper_code);
-    internal_function->set_call_target(
-        Builtins::EntryOf(Builtin::kWasmToOnHeapWasmToJsTrampoline, isolate));
+    internal_function->set_call_target(WasmCodePointerTable::BuiltinHandle(
+        Builtin::kWasmToOnHeapWasmToJsTrampoline, isolate));
     return ReadOnlyRoots(isolate).undefined_value();
   }
 
@@ -663,7 +663,7 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
   if (WasmApiFunctionRef::CallOriginIsImportIndex(origin)) {
     int func_index = WasmApiFunctionRef::CallOriginAsIndex(origin);
     ImportedFunctionEntry entry(trusted_data, func_index);
-    entry.set_target(wasm_code->instruction_start());
+    entry.set_target(wasm_code->indirect_pointer());
   } else {
     // Indirect function table index.
     int entry_index = WasmApiFunctionRef::CallOriginAsIndex(origin);
@@ -674,7 +674,7 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
       Tagged<WasmDispatchTable> table =
           trusted_data->dispatch_table(table_index);
       if (entry_index < table->length() && table->ref(entry_index) == *ref) {
-        table->SetTarget(entry_index, wasm_code->instruction_start());
+        table->SetTarget(entry_index, wasm_code->indirect_pointer());
         // {ref} is used in at most one table.
         break;
       }

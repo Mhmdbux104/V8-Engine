@@ -8071,10 +8071,10 @@ class LiftoffCompiler {
             ObjectAccess::ToTagged(WasmDispatchTable::OffsetOf(imm.index) +
                                    WasmDispatchTable::kRefBias));
 
-        __ LoadFullPointer(
-            target, dispatch_table,
-            ObjectAccess::ToTagged(WasmDispatchTable::OffsetOf(imm.index) +
-                                   WasmDispatchTable::kTargetBias));
+        __ Load(LiftoffRegister(target), dispatch_table, no_reg,
+                ObjectAccess::ToTagged(WasmDispatchTable::OffsetOf(imm.index) +
+                                       WasmDispatchTable::kTargetBias),
+                LoadType::kI32Load);
       }
 
       __ PrepareCall(&sig, call_descriptor, &target, imported_function_ref);
@@ -8392,7 +8392,7 @@ class LiftoffCompiler {
             dispatch_table_offset + WasmDispatchTable::kRefBias);
         __ Load(LiftoffRegister(target), dispatch_table_base.gp_reg(), no_reg,
                 dispatch_table_offset + WasmDispatchTable::kTargetBias,
-                LoadType::ForValueKind(kIntPtrKind));
+                LoadType::ForValueKind(kI32));
       }
 
       if (v8_flags.experimental_wasm_inlining_call_indirect) {

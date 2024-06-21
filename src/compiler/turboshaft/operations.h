@@ -3810,7 +3810,7 @@ struct CallOp : OperationT<CallOp> {
         descriptor->descriptor->IsBuiltinPointerCall()) {
       storage[i++] = MaybeRegisterRepresentation::Tagged();
     } else {
-      storage[i++] = MaybeRegisterRepresentation::WordPtr();
+      storage[i++] = MaybeRegisterRepresentation::None();
     }
     if (HasFrameState()) {
       storage[i++] = MaybeRegisterRepresentation::None();

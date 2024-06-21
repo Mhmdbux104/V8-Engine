@@ -578,6 +578,7 @@ class LocationOperand : public InstructionOperand {
       case MachineRepresentation::kCompressed:
       case MachineRepresentation::kProtectedPointer:
       case MachineRepresentation::kSandboxedPointer:
+      case MachineRepresentation::kIndirectPointer:
         return true;
       case MachineRepresentation::kBit:
       case MachineRepresentation::kWord8:
@@ -585,7 +586,6 @@ class LocationOperand : public InstructionOperand {
       case MachineRepresentation::kNone:
         return false;
       case MachineRepresentation::kMapWord:
-      case MachineRepresentation::kIndirectPointer:
         UNREACHABLE();
     }
   }

@@ -352,9 +352,9 @@ inline Tagged<Object> WasmDispatchTable::ref(int index) const {
   return ref;
 }
 
-inline Address WasmDispatchTable::target(int index) const {
+inline WasmCodePointerTable::Handle WasmDispatchTable::target(int index) const {
   DCHECK_LT(index, length());
-  return ReadField<Address>(OffsetOf(index) + kTargetBias);
+  return ReadField<WasmCodePointerTable::Handle>(OffsetOf(index) + kTargetBias);
 }
 
 inline int WasmDispatchTable::sig(int index) const {

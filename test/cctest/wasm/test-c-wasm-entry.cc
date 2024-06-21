@@ -58,10 +58,9 @@ class CWasmEntryArgTester {
   void CheckCall(Args... args) {
     CWasmArgumentsPacker packer(CWasmArgumentsPacker::TotalSize(sig_));
     WriteToBuffer(&packer, args...);
-    Address wasm_call_target = wasm_code_->instruction_start();
     DirectHandle<Object> object_ref = runner_.builder().instance_object();
-    Execution::CallWasm(isolate_, c_wasm_entry_, wasm_call_target, object_ref,
-                        packer.argv());
+    Execution::CallWasm(isolate_, c_wasm_entry_, wasm_code_->indirect_pointer(),
+                        object_ref, packer.argv());
     CHECK(!isolate_->has_exception());
     packer.Reset();
 

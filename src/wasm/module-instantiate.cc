@@ -1960,7 +1960,8 @@ bool InstanceBuilder::ProcessImportedFunction(
       // The imported function is a Wasm function from another instance.
       auto imported_function = Cast<WasmExportedFunction>(js_receiver);
       // The import reference is the instance object itself.
-      Address imported_target = imported_function->GetWasmCallTarget();
+      WasmCodePointerTable::Handle imported_target =
+          imported_function->GetWasmCallTarget();
       imported_entry.SetWasmToWasm(imported_function->instance_data(),
                                    imported_target);
       break;
@@ -2042,7 +2043,7 @@ bool InstanceBuilder::ProcessImportedFunction(
         DCHECK(kind >= ImportCallKind::kFirstMathIntrinsic &&
                kind <= ImportCallKind::kLastMathIntrinsic);
         imported_entry.SetWasmToWasm(*trusted_instance_data,
-                                     wasm_code->instruction_start());
+                                     wasm_code->indirect_pointer());
       }
       break;
     }

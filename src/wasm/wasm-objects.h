@@ -75,11 +75,11 @@ class V8_EXPORT_PRIVATE FunctionTargetAndRef {
                        int target_func_index);
   // The "ref" will be a WasmTrustedInstanceData or a WasmApiFunctionRef.
   Handle<ExposedTrustedObject> ref() { return ref_; }
-  Address call_target() { return call_target_; }
+  WasmCodePointerTable::Handle call_target() { return call_target_; }
 
  private:
   Handle<ExposedTrustedObject> ref_;
-  Address call_target_;
+  WasmCodePointerTable::Handle call_target_;
 };
 
 namespace wasm {
@@ -114,13 +114,13 @@ class ImportedFunctionEntry {
 
   // Initialize this entry as a Wasm to Wasm call.
   void SetWasmToWasm(Tagged<WasmTrustedInstanceData> target_instance_data,
-                     Address call_target);
+                     WasmCodePointerTable::Handle call_target);
 
   Tagged<JSReceiver> callable();
   Tagged<Object> maybe_callable();
   Tagged<Object> object_ref();
-  Address target();
-  void set_target(Address new_target);
+  WasmCodePointerTable::Handle target();
+  void set_target(WasmCodePointerTable::Handle new_target);
 
  private:
   Handle<WasmTrustedInstanceData> const instance_data_;
@@ -522,7 +522,7 @@ class V8_EXPORT_PRIVATE WasmTrustedInstanceData : public ExposedTrustedObject {
   static Handle<WasmTrustedInstanceData> New(Isolate*,
                                              DirectHandle<WasmModuleObject>);
 
-  Address GetCallTarget(uint32_t func_index);
+  WasmCodePointerTable::Handle GetCallTarget(uint32_t func_index);
 
   inline Tagged<WasmDispatchTable> dispatch_table(uint32_t table_index);
   inline bool has_dispatch_table(uint32_t table_index);
@@ -682,12 +682,13 @@ class WasmDispatchTable : public TrustedObject {
   // {ref} will be a WasmApiFunctionRef, a WasmInstanceObject, or Smi::zero()
   // (if the entry was cleared).
   inline Tagged<Object> ref(int index) const;
-  inline Address target(int index) const;
+  inline WasmCodePointerTable::Handle target(int index) const;
   inline int sig(int index) const;
 
   // Set an entry for indirect calls.
   // {ref} has to be a WasmApiFunctionRef, a WasmInstanceObject, or Smi::zero().
-  void V8_EXPORT_PRIVATE Set(int index, Tagged<Object> ref, Address call_target,
+  void V8_EXPORT_PRIVATE Set(int index, Tagged<Object> ref,
+                             WasmCodePointerTable::Handle call_target,
                              int sig_id);
 
   // Set an entry for an import. We check signatures statically there, so the
@@ -695,10 +696,10 @@ class WasmDispatchTable : public TrustedObject {
   // {ref} has to be a WasmApiFunctionRef or a WasmInstanceObject.
   void V8_EXPORT_PRIVATE SetForImport(int index,
                                       Tagged<ExposedTrustedObject> ref,
-                                      Address call_target);
+                                      WasmCodePointerTable::Handle call_target);
 
   void Clear(int index);
-  void SetTarget(int index, Address call_target);
+  void SetTarget(int index, WasmCodePointerTable::Handle call_target);
 
   static V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT Handle<WasmDispatchTable> New(
       Isolate* isolate, int length);
@@ -777,7 +778,7 @@ class WasmExportedFunction : public JSFunction {
       DirectHandle<WasmInternalFunction> internal_function, int arity,
       DirectHandle<Code> export_wrapper);
 
-  Address GetWasmCallTarget();
+  WasmCodePointerTable::Handle GetWasmCallTarget();
 
   V8_EXPORT_PRIVATE const wasm::FunctionSig* sig();
 

@@ -119,7 +119,8 @@ class V8_EXPORT_PRIVATE JumpTableAssembler : public MacroAssembler {
   // Initializes the jump table starting at {base} with jumps to the lazy
   // compile table starting at {lazy_compile_table_start}.
   static void InitializeJumpsToLazyCompileTable(
-      Address base, uint32_t num_slots, Address lazy_compile_table_start);
+      Address base, uint32_t global_table_base, uint32_t num_slots,
+      Address lazy_compile_table_start);
 
   static void GenerateFarJumpTable(Address base, Address* stub_targets,
                                    int num_runtime_slots,

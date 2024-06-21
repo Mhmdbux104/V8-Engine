@@ -481,7 +481,8 @@ void WasmTableObject::UpdateDispatchTables(
                 isolate)
           // For wasm functions, just pass the target instance data.
           : target_instance_data;
-  Address call_target = target_instance_data->GetCallTarget(func->func_index);
+  WasmCodePointerTable::Handle call_target =
+      target_instance_data->GetCallTarget(func->func_index);
 
   const WasmModule* target_module = target_instance_data->module();
   uint32_t canonical_sig_id =
@@ -575,7 +576,8 @@ void WasmTableObject::UpdateDispatchTables(
     }
     Tagged<HeapObject> ref =
         capi_function->shared()->wasm_capi_function_data()->internal()->ref();
-    Address call_target = wasm_code->instruction_start();
+    WasmCodePointerTable::Handle call_target =
+        native_module->GetCodePointerTableHandle(wasm_code->index());
     trusted_instance_data->dispatch_table(table_index)
         ->Set(entry_index, ref, call_target, canonical_type_index);
   }
@@ -1027,18 +1029,20 @@ void ImportedFunctionEntry::SetWasmToJs(Isolate* isolate,
                                         DirectHandle<JSReceiver> callable,
                                         wasm::Suspend suspend,
                                         const wasm::FunctionSig* sig) {
-  Address wrapper_entry;
+  WasmCodePointerTable::Handle wrapper_entry;
   if (wasm::IsJSCompatibleSignature(sig)) {
     DCHECK(
         UseGenericWasmToJSWrapper(wasm::kDefaultImportCallKind, sig, suspend));
-    wrapper_entry = Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate);
+    wrapper_entry = WasmCodePointerTable::BuiltinHandle(
+        Builtin::kWasmToJsWrapperAsm, isolate);
   } else {
-    wrapper_entry =
-        Builtins::EntryOf(Builtin::kWasmToJsWrapperInvalidSig, isolate);
+    wrapper_entry = WasmCodePointerTable::BuiltinHandle(
+        Builtin::kWasmToJsWrapperInvalidSig, isolate);
   }
   TRACE_IFT("Import callable 0x%" PRIxPTR "[%d] = {callable=0x%" PRIxPTR
             ", target=0x%" PRIxPTR "}\n",
-            instance_data_->ptr(), index_, callable->ptr(), wrapper_entry);
+            instance_data_->ptr(), index_, callable->ptr(),
+            GetProcessWideWasmCodePointerTable()->At(wrapper_entry));
   DirectHandle<WasmApiFunctionRef> ref =
       isolate->factory()->NewWasmApiFunctionRef(
           callable, suspend, instance_data_,
@@ -1071,15 +1075,16 @@ void ImportedFunctionEntry::SetWasmToJs(
   Tagged<WasmDispatchTable> dispatch_table =
       instance_data_->dispatch_table_for_imports();
   dispatch_table->SetForImport(index_, *ref,
-                               wasm_to_js_wrapper->instruction_start());
+                               wasm_to_js_wrapper->indirect_pointer());
 }
 
 void ImportedFunctionEntry::SetWasmToWasm(
-    Tagged<WasmTrustedInstanceData> target_instance_data, Address call_target) {
+    Tagged<WasmTrustedInstanceData> target_instance_data,
+    WasmCodePointerTable::Handle call_target) {
   TRACE_IFT("Import Wasm 0x%" PRIxPTR "[%d] = {instance_data=0x%" PRIxPTR
             ", target=0x%" PRIxPTR "}\n",
             instance_data_->ptr(), index_, target_instance_data.ptr(),
-            call_target);
+            GetProcessWideWasmCodePointerTable()->At(call_target));
   DisallowGarbageCollection no_gc;
   Tagged<WasmDispatchTable> dispatch_table =
       instance_data_->dispatch_table_for_imports();
@@ -1102,11 +1107,12 @@ Tagged<Object> ImportedFunctionEntry::object_ref() {
   return instance_data_->dispatch_table_for_imports()->ref(index_);
 }
 
-Address ImportedFunctionEntry::target() {
+WasmCodePointerTable::Handle ImportedFunctionEntry::target() {
   return instance_data_->dispatch_table_for_imports()->target(index_);
 }
 
-void ImportedFunctionEntry::set_target(Address new_target) {
+void ImportedFunctionEntry::set_target(
+    WasmCodePointerTable::Handle new_target) {
   return instance_data_->dispatch_table_for_imports()->SetTarget(index_,
                                                                  new_target);
 }
@@ -1320,14 +1326,20 @@ void WasmTrustedInstanceData::InitDataSegmentArrays(
   }
 }
 
-Address WasmTrustedInstanceData::GetCallTarget(uint32_t func_index) {
+WasmCodePointerTable::Handle WasmTrustedInstanceData::GetCallTarget(
+    uint32_t func_index) {
   wasm::NativeModule* native_module = this->native_module();
   SBXCHECK_LT(func_index, native_module->num_functions());
   if (func_index < native_module->num_imported_functions()) {
     return dispatch_table_for_imports()->target(func_index);
   }
-  return jump_table_start() +
-         JumpTableOffset(native_module->module(), func_index);
+  // return jump_table_start() +
+  //       JumpTableOffset(native_module->module(), func_index);
+  // return jump_table_start() +
+  //        GlobalJumpTableOffset(native_module->module(), func_index);
+  // return
+  // GetProcessWideWasmCodePointerTable()->At(native_module->GetCodePointerTableHandle(func_index));
+  return native_module->GetCodePointerTableHandle(func_index);
 }
 
 // static
@@ -1483,21 +1495,22 @@ Handle<WasmFuncRef> WasmTrustedInstanceData::GetOrCreateFuncRef(
   if (setup_new_ref_with_generic_wrapper) {
     auto wafr = Cast<WasmApiFunctionRef>(ref);
     const wasm::FunctionSig* sig = module->signature(sig_index);
-    Address wrapper_entry;
+    Builtin wrapper_builtin;
     if (wasm::IsJSCompatibleSignature(sig)) {
       DCHECK(UseGenericWasmToJSWrapper(wasm::kDefaultImportCallKind, sig,
                                        wasm::Suspend::kNoSuspend));
       WasmApiFunctionRef::SetFuncRefAsCallOrigin(wafr, func_ref);
-      wrapper_entry = Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate);
+      wrapper_builtin = Builtin::kWasmToJsWrapperAsm;
     } else {
-      wrapper_entry =
-          Builtins::EntryOf(Builtin::kWasmToJsWrapperInvalidSig, isolate);
+      wrapper_builtin = Builtin::kWasmToJsWrapperInvalidSig;
     }
     // Wrapper code does not move, so we store the call target directly in the
     // internal function.
-    internal_function->set_call_target(wrapper_entry);
+    internal_function->set_call_target(
+        WasmCodePointerTable::BuiltinHandle(wrapper_builtin, isolate));
   } else {
     internal_function->set_call_target(
+
         trusted_instance_data->GetCallTarget(function_index));
   }
 
@@ -1678,11 +1691,12 @@ void WasmTrustedInstanceData::ImportWasmJSFunctionIntoTable(
   wasm::WasmImportWrapperCache* cache = native_module->import_wrapper_cache();
   wasm::WasmCode* wasm_code =
       cache->MaybeGet(kind, canonical_sig_index, expected_arity, suspend);
-  Address call_target;
+  WasmCodePointerTable::Handle call_target;
   if (wasm_code) {
-    call_target = wasm_code->instruction_start();
+    call_target = wasm_code->indirect_pointer();
   } else if (UseGenericWasmToJSWrapper(kind, sig, resolved.suspend())) {
-    call_target = Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate);
+    call_target = WasmCodePointerTable::BuiltinHandle(
+        Builtin::kWasmToJsWrapperAsm, isolate);
   } else {
     wasm::CompilationEnv env = wasm::CompilationEnv::ForModule(native_module);
     wasm::WasmCompilationResult result = compiler::CompileWasmImportCallWrapper(
@@ -1705,7 +1719,7 @@ void WasmTrustedInstanceData::ImportWasmJSFunctionIntoTable(
     wasm::WasmImportWrapperCache::CacheKey key(kind, canonical_sig_index,
                                                expected_arity, suspend);
     cache_scope[key] = wasm_code;
-    call_target = wasm_code->instruction_start();
+    call_target = wasm_code->indirect_pointer();
   }
 
   // Update the dispatch table.
@@ -1869,36 +1883,38 @@ const wasm::FunctionSig* WasmCapiFunction::GetSignature(Zone* zone) const {
       zone, function_data->serialized_signature());
 }
 
-void WasmDispatchTable::Set(int index, Tagged<Object> ref, Address call_target,
+void WasmDispatchTable::Set(int index, Tagged<Object> ref,
+                            WasmCodePointerTable::Handle call_target,
                             int sig_id) {
   if (ref == Smi::zero()) {
-    DCHECK_EQ(kNullAddress, call_target);
+    DCHECK_EQ(WasmCodePointerTable::kInvalidHandle, call_target);
     Clear(index);
     return;
   }
 
   SBXCHECK_LT(index, length());
   DCHECK(IsWasmApiFunctionRef(ref) || IsWasmTrustedInstanceData(ref));
-  DCHECK_EQ(ref == Smi::zero(), call_target == kNullAddress);
+  DCHECK_EQ(ref == Smi::zero(),
+            call_target == WasmCodePointerTable::kInvalidHandle);
   const int offset = OffsetOf(index);
   WriteProtectedPointerField(offset + kRefBias, Cast<TrustedObject>(ref));
   CONDITIONAL_WRITE_BARRIER(*this, offset + kRefBias, ref,
                             UPDATE_WRITE_BARRIER);
-  WriteField<Address>(offset + kTargetBias, call_target);
+  WriteField<WasmCodePointerTable::Handle>(offset + kTargetBias, call_target);
   WriteField<int>(offset + kSigBias, sig_id);
 }
 
 void WasmDispatchTable::SetForImport(int index,
                                      Tagged<ExposedTrustedObject> ref,
-                                     Address call_target) {
+                                     WasmCodePointerTable::Handle call_target) {
   SBXCHECK_LT(index, length());
   DCHECK(IsWasmApiFunctionRef(ref) || IsWasmTrustedInstanceData(ref));
-  DCHECK_NE(kNullAddress, call_target);
+  DCHECK_NE(WasmCodePointerTable::kInvalidHandle, call_target);
   const int offset = OffsetOf(index);
   WriteProtectedPointerField(offset + kRefBias, Cast<TrustedObject>(ref));
   CONDITIONAL_WRITE_BARRIER(*this, offset + kRefBias, ref,
                             UPDATE_WRITE_BARRIER);
-  WriteField<Address>(offset + kTargetBias, call_target);
+  WriteField<WasmCodePointerTable::Handle>(offset + kTargetBias, call_target);
   // Leave the signature untouched, it is unused for imports.
   DCHECK_EQ(-1, ReadField<int>(offset + kSigBias));
 }
@@ -1907,14 +1923,16 @@ void WasmDispatchTable::Clear(int index) {
   SBXCHECK_LT(index, length());
   const int offset = OffsetOf(index);
   ClearProtectedPointerField(offset + kRefBias);
-  WriteField<Address>(offset + kTargetBias, kNullAddress);
+  WriteField<WasmCodePointerTable::Handle>(
+      offset + kTargetBias, WasmCodePointerTable::kInvalidHandle);
   WriteField<int>(offset + kSigBias, -1);
 }
 
-void WasmDispatchTable::SetTarget(int index, Address call_target) {
+void WasmDispatchTable::SetTarget(int index,
+                                  WasmCodePointerTable::Handle call_target) {
   SBXCHECK_LT(index, length());
   const int offset = OffsetOf(index) + kTargetBias;
-  WriteField<Address>(offset, call_target);
+  WriteField<WasmCodePointerTable::Handle>(offset, call_target);
 }
 
 // static
@@ -2335,7 +2353,7 @@ Handle<WasmExportedFunction> WasmExportedFunction::New(
   return Cast<WasmExportedFunction>(js_function);
 }
 
-Address WasmExportedFunction::GetWasmCallTarget() {
+WasmCodePointerTable::Handle WasmExportedFunction::GetWasmCallTarget() {
   return instance_data()->GetCallTarget(function_index());
 }
 
@@ -2438,16 +2456,16 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
 
   // Now set the call_target or code object for calls from Wasm.
   if (WasmExportedFunction::IsWasmExportedFunction(*callable)) {
-    Address call_target =
+    WasmCodePointerTable::Handle call_target =
         Cast<WasmExportedFunction>(*callable)->GetWasmCallTarget();
     internal_function->set_call_target(call_target);
   } else if (!wasm::IsJSCompatibleSignature(sig)) {
-    internal_function->set_call_target(
-        Builtins::EntryOf(Builtin::kWasmToJsWrapperInvalidSig, isolate));
+    internal_function->set_call_target(WasmCodePointerTable::BuiltinHandle(
+        Builtin::kWasmToJsWrapperInvalidSig, isolate));
   } else if (UseGenericWasmToJSWrapper(wasm::kDefaultImportCallKind, sig,
                                        suspend)) {
-    internal_function->set_call_target(
-        Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate));
+    internal_function->set_call_target(WasmCodePointerTable::BuiltinHandle(
+        Builtin::kWasmToJsWrapperAsm, isolate));
   } else {
     int suspender_count = suspend == wasm::kSuspendWithSuspender ? 1 : 0;
     int expected_arity = parameter_count - suspender_count;
@@ -2463,8 +2481,8 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
     // TODO(wasm): Think about caching and sharing the wasm-to-JS wrappers per
     // signature instead of compiling a new one for every instantiation.
     if (UseGenericWasmToJSWrapper(kind, sig, suspend)) {
-      internal_function->set_call_target(
-          Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate));
+      internal_function->set_call_target(WasmCodePointerTable::BuiltinHandle(
+          Builtin::kWasmToJsWrapperAsm, isolate));
     } else {
       // The Code object can be moved during compaction, so do not store a
       // call_target directly but load the target from the code object at
@@ -2476,8 +2494,8 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
       DirectHandle<WasmApiFunctionRef> api_function_ref{
           Cast<WasmApiFunctionRef>(internal_function->ref()), isolate};
       api_function_ref->set_code(*wrapper_code);
-      internal_function->set_call_target(
-          Builtins::EntryOf(Builtin::kWasmToOnHeapWasmToJsTrampoline, isolate));
+      internal_function->set_call_target(WasmCodePointerTable::BuiltinHandle(
+          Builtin::kWasmToOnHeapWasmToJsTrampoline, isolate));
     }
   }
 

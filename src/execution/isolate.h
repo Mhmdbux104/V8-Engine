@@ -1248,6 +1248,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   V8_INLINE Address* builtin_tier0_table() {
     return isolate_data_.builtin_tier0_table();
   }
+  WasmCodePointerTable::Handle wasm_builtin_handle() {
+    return wasm_builtin_handle_;
+  }
+  void set_wasm_builtin_handle(WasmCodePointerTable::Handle handle) {
+    wasm_builtin_handle_ = handle;
+  }
 
   bool IsBuiltinTableHandleLocation(Address* handle_location);
 
@@ -2393,6 +2399,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   bigint::Processor* bigint_processor_ = nullptr;
   RuntimeState runtime_state_;
   Builtins builtins_;
+  WasmCodePointerTable::Handle wasm_builtin_handle_ =
+      WasmCodePointerTable::kInvalidHandle;
   SetupIsolateDelegate* setup_delegate_ = nullptr;
 #if defined(DEBUG) || defined(VERIFY_HEAP)
   std::atomic<int> num_active_deserializers_;
