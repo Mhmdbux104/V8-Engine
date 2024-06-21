@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48308535_56e8b1d6",
+        "filename": "test/mjsunit/regress/regress-347863970.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-21T14:38:56Z",
+      "side": 1,
+      "message": "Interestingly, the result seems to always be `[iterationCount - 1, 1]` without the revert (https://crrev.com/c/5644884) which indicates that the bug only manifests in the peeled loop (assuming that loop peeling happens).",
+      "range": {
+        "startLine": 27,
+        "startChar": 14,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "a32588a6c453b616eb4501a1376927806cf5751d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
