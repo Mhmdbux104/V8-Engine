@@ -5160,6 +5160,9 @@ void ParserBase<Impl>::ParseAsyncFunctionBody(Scope* scope,
   impl()->RewriteAsyncFunctionBody(
       body, block, factory()->NewUndefinedLiteral(kNoSourcePosition));
   scope->set_end_position(end_position());
+  if (scope->has_await_using_declaration()) {
+    function_state_->AddSuspend();
+  }
 }
 
 template <typename Impl>
@@ -5691,6 +5694,10 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
 
     impl()->RecordBlockSourceRange(body, end_pos);
     body->set_scope(scope()->FinalizeBlockScope());
+
+    if (scope()->has_await_using_declaration()) {
+      function_state_->AddSuspend();
+    }
   }
 
   body->InitializeStatements(statements, zone());
@@ -6187,6 +6194,10 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseSwitchStatement(
     scope()->set_end_position(end_pos);
     impl()->RecordSwitchStatementSourceRange(switch_statement, end_pos);
     Scope* switch_scope = scope()->FinalizeBlockScope();
+    if (scope()->has_await_using_declaration()) {  // Maybe not if non of the
+                                                   // labels are called.
+      function_state_->AddSuspend();
+    }
     if (switch_scope != nullptr) {
       return impl()->RewriteSwitchStatement(switch_statement, switch_scope);
     }

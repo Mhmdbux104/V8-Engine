@@ -3216,6 +3216,26 @@ Handle<JSDisposableStack> Factory::NewJSDisposableStack() {
   return disposable_stack;
 }
 
+Handle<JSSyncDisposableStack> Factory::NewJSSyncDisposableStack() {
+  DirectHandle<NativeContext> native_context = isolate()->native_context();
+  DirectHandle<Map> map(native_context->js_sync_disposable_stack_map(),
+                        isolate());
+  Handle<JSSyncDisposableStack> disposable_stack(
+      Cast<JSSyncDisposableStack>(NewJSObjectFromMap(map)));
+  disposable_stack->set_status(0);
+  return disposable_stack;
+}
+
+Handle<JSAsyncDisposableStack> Factory::NewJSAsyncDisposableStack() {
+  DirectHandle<NativeContext> native_context = isolate()->native_context();
+  DirectHandle<Map> map(native_context->js_async_disposable_stack_map(),
+                        isolate());
+  Handle<JSAsyncDisposableStack> disposable_stack(
+      Cast<JSAsyncDisposableStack>(NewJSObjectFromMap(map)));
+  disposable_stack->set_status(0);
+  return disposable_stack;
+}
+
 Handle<SourceTextModule> Factory::NewSourceTextModule(
     DirectHandle<SharedFunctionInfo> sfi) {
   DirectHandle<SourceTextModuleInfo> module_info(
