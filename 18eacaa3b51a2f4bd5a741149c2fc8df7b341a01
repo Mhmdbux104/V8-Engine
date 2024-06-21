@@ -16,6 +16,52 @@
       "message": "PTAL!",
       "revId": "18eacaa3b51a2f4bd5a741149c2fc8df7b341a01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ec3dbe1_7071deda",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-21T09:44:24Z",
+      "side": 1,
+      "message": "In Maglev: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d3441-3451;drc\u003d06a08d2ad4077b44843312e62c31f43f33c3edc0",
+      "range": {
+        "startLine": 1381,
+        "startChar": 0,
+        "endLine": 1394,
+        "endChar": 3
+      },
+      "revId": "18eacaa3b51a2f4bd5a741149c2fc8df7b341a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a4133c6_972f6086",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-21T09:44:24Z",
+      "side": 1,
+      "message": "In Maglev: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-ir.cc;l\u003d4028-4039;drc\u003d06a08d2ad4077b44843312e62c31f43f33c3edc0",
+      "range": {
+        "startLine": 1396,
+        "startChar": 0,
+        "endLine": 1410,
+        "endChar": 3
+      },
+      "revId": "18eacaa3b51a2f4bd5a741149c2fc8df7b341a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
