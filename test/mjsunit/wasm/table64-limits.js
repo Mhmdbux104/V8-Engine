@@ -1,0 +1,47 @@
+// Copyright 2024 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Flags: --experimental-wasm-memory64
+
+d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
+
+const max_size = 10000000
+const oob_size = max_size + 1;
+;
+const err_msg = `WebAssembly.Module(): initial table elements size \
+(${oob_size} elements) is larger than implementation limit \
+(10000000 elements) @+13`;
+
+(function TestTable64OOBInitialSize() {
+  print(arguments.callee.name);
+  const builder = new WasmModuleBuilder();
+  builder.addTable64(kWasmAnyFunc, oob_size).exportAs('table').index;
+
+  assertThrows(
+      () => builder.instantiate().exports, WebAssembly.CompileError, err_msg);
+})();
+
+(function TestTable64OOBMaxSize() {
+  print(arguments.callee.name);
+  const builder = new WasmModuleBuilder();
+  // We should not throw an error if the declared maximum size is oob.
+  builder.addTable64(kWasmAnyFunc, 1, oob_size).exportAs('table').index;
+  builder.instantiate().exports;
+})();
+
+(function TestJSTable64OOBInitialSize() {
+  print(arguments.callee.name);
+  assertThrows(
+      () => new WebAssembly.Table(
+          {element: 'anyfunc', initial: oob_size, maximum: 1, index: 'i64'}),
+      RangeError, /above the upper bound/);
+})();
+
+(function TestJSTable64OOBGrowSize() {
+  print(arguments.callee.name);
+  let table = new WebAssembly.Table(
+      {initial: 1, maximum: oob_size + 10, element: 'anyfunc', index: 'i64'});
+  assertThrows(
+      () => table.grow(oob_size - 1), RangeError, /failed to grow table/);
+})();
