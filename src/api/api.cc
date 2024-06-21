@@ -11764,7 +11764,8 @@ void InvokeAccessorGetterCallback(
       }
     }
   }
-  ExternalCallbackScope call_scope(i_isolate, FUNCTION_ADDR(getter));
+  ExternalCallbackScope call_scope(i_isolate, FUNCTION_ADDR(getter),
+                                   v8::ExceptionContext::kAttributeGet, &info);
   getter(property, info);
 }
 
@@ -11812,7 +11813,11 @@ inline void InvokeFunctionCallback(
       UNREACHABLE();
   }
 
-  ExternalCallbackScope call_scope(i_isolate, FUNCTION_ADDR(callback));
+  ExternalCallbackScope call_scope(i_isolate, FUNCTION_ADDR(callback),
+                                   info.IsConstructCall()
+                                       ? v8::ExceptionContext::kConstructor
+                                       : v8::ExceptionContext::kOperation,
+                                   &info);
   callback(info);
 }
 }  // namespace
