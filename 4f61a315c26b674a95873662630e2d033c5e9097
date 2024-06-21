@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "270a5cfc_f079d3db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-06-21T17:18:13Z",
+      "side": 1,
+      "message": "Hello Michael. Are other reviewers required for this CL? I tried adding, but found that your name was included as owner in every updated file in this CL. Please let me what\u0027s needed in order to move this CL forward.",
+      "revId": "4f61a315c26b674a95873662630e2d033c5e9097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
