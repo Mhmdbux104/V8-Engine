@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "5c213231722b9ab2adc07a9db618e968d7288322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c5b03e_9b97ba68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-21T13:24:56Z",
+      "side": 1,
+      "message": "What\u0027s the delta? I see things interleaved here in the PS.",
+      "revId": "5c213231722b9ab2adc07a9db618e968d7288322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
