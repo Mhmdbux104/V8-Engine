@@ -3243,6 +3243,24 @@ class MachineLoweringReducer : public Next {
     }
   }
 
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+  OpIndex REDUCE(GetContinuationPreservedEmbedderData)() {
+    return __ BitcastWordPtrToTagged(__ Load(
+        __ ExternalConstant(
+            ExternalReference::continuation_preserved_embedder_data(isolate_)),
+        LoadOp::Kind::RawAligned(), MemoryRepresentation::UintPtr()));
+  }
+
+  OpIndex REDUCE(SetContinuationPreservedEmbedderData)(V<Object> data) {
+    __ Store(
+        __ ExternalConstant(
+            ExternalReference::continuation_preserved_embedder_data(isolate_)),
+        __ BitcastTaggedToWordPtr(data), StoreOp::Kind::RawAligned(),
+        MemoryRepresentation::UintPtr(), WriteBarrierKind::kNoWriteBarrier);
+    return OpIndex::Invalid();
+  }
+#endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+
  private:
   V<Word32> BuildUint32Mod(V<Word32> left, V<Word32> right) {
     Label<Word32> done(this);
