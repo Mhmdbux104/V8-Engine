@@ -1426,6 +1426,10 @@ class FeedbackMaker {
 
   void FinalizeCall() {
     if (cache_usage_ == 0) {
+      if (v8_flags.trace_wasm_inlining) {
+        PrintF("[function %d: call #%zu not inlineable (cache_usage_ == 0)]\n",
+               func_index_, result_.size());
+      }
       result_.emplace_back();
     } else if (cache_usage_ == 1) {
       if (v8_flags.trace_wasm_inlining) {

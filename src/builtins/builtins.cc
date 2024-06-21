@@ -6,6 +6,7 @@
 
 #include "src/api/api-inl.h"
 #include "src/builtins/builtins-descriptors.h"
+#include "src/builtins/builtins-inl.h"
 #include "src/builtins/data-view-ops.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/callable.h"
@@ -367,6 +368,22 @@ void Builtins::InitializeIsolateDataTables(Isolate* isolate) {
         isolate_data->builtin_entry_table()[ii];
     isolate_data->builtin_tier0_table()[ii] = isolate_data->builtin_table()[ii];
   }
+
+  auto wasm_code_pointer_table = GetProcessWideWasmCodePointerTable();
+  WasmCodePointerTable::Handle wasm_builtins_handle =
+      wasm_code_pointer_table->Reserve(3);
+  isolate->set_wasm_builtin_handle(wasm_builtins_handle);
+
+  wasm_code_pointer_table->UpdateEntry(
+      wasm_builtins_handle +
+          WasmCodePointerTable::kWasmToOnHeapWasmToJsTrampoline,
+      EntryOf(Builtin::kWasmToOnHeapWasmToJsTrampoline, isolate));
+  wasm_code_pointer_table->UpdateEntry(
+      wasm_builtins_handle + WasmCodePointerTable::kWasmToJsWrapperInvalidSig,
+      EntryOf(Builtin::kWasmToJsWrapperInvalidSig, isolate));
+  wasm_code_pointer_table->UpdateEntry(
+      wasm_builtins_handle + WasmCodePointerTable::kWasmToJsWrapperAsm,
+      EntryOf(Builtin::kWasmToJsWrapperAsm, isolate));
 }
 
 // static

@@ -534,7 +534,7 @@ using StringOrNull = UnionOf<String, Null>;
 
 using NonBigIntPrimitive = UnionOf<Symbol, PlainPrimitive>;
 using Primitive = UnionOf<BigInt, NonBigIntPrimitive>;
-using CallTarget = UntaggedUnion<WordPtr, Code>;
+using CallTarget = UntaggedUnion<WordPtr, Code, Word32>;
 using AnyOrNone = UntaggedUnion<Any, None>;
 
 #if V8_ENABLE_WEBASSEMBLY

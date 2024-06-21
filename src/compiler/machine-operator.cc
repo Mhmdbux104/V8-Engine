@@ -898,6 +898,7 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(CompressedPointer)       \
   V(ProtectedPointer)        \
   V(SandboxedPointer)        \
+  V(IndirectPointer)         \
   V(AnyCompressed)           \
   V(Simd256)
 

@@ -191,7 +191,7 @@ V<BigInt> WasmGraphBuilderBase::BuildChangeInt64ToBigInt(
       __ Call(target, {low_word, high_word}, ts_call_descriptor));
 }
 
-std::pair<V<WordPtr>, V<HeapObject>>
+std::pair<V<Word32>, V<HeapObject>>
 WasmGraphBuilderBase::BuildImportedFunctionTargetAndRef(
     ConstOrV<Word32> func_index,
     V<WasmTrustedInstanceData> trusted_instance_data) {
@@ -201,9 +201,9 @@ WasmGraphBuilderBase::BuildImportedFunctionTargetAndRef(
   // optimization would optimize this to the same result.
   if (func_index.is_constant()) {
     int offset = WasmDispatchTable::OffsetOf(func_index.constant_value());
-    V<WordPtr> target = __ Load(dispatch_table, LoadOp::Kind::TaggedBase(),
-                                MemoryRepresentation::UintPtr(),
-                                offset + WasmDispatchTable::kTargetBias);
+    V<Word32> target = __ Load(dispatch_table, LoadOp::Kind::TaggedBase(),
+                               MemoryRepresentation::IndirectPointer(),
+                               offset + WasmDispatchTable::kTargetBias);
     V<ExposedTrustedObject> ref = V<ExposedTrustedObject>::Cast(
         __ LoadProtectedPointerField(dispatch_table, LoadOp::Kind::TaggedBase(),
                                      offset + WasmDispatchTable::kRefBias));
@@ -213,9 +213,9 @@ WasmGraphBuilderBase::BuildImportedFunctionTargetAndRef(
   V<WordPtr> dispatch_table_entry_offset =
       __ WordPtrMul(__ ChangeUint32ToUintPtr(func_index.value()),
                     WasmDispatchTable::kEntrySize);
-  V<WordPtr> target = __ Load(
+  V<Word32> target = __ Load(
       dispatch_table, dispatch_table_entry_offset, LoadOp::Kind::TaggedBase(),
-      MemoryRepresentation::UintPtr(),
+      MemoryRepresentation::IndirectPointer(),
       WasmDispatchTable::kEntriesOffset + WasmDispatchTable::kTargetBias);
   V<ExposedTrustedObject> ref =
       V<ExposedTrustedObject>::Cast(__ LoadProtectedPointerField(
@@ -225,7 +225,7 @@ WasmGraphBuilderBase::BuildImportedFunctionTargetAndRef(
   return {target, ref};
 }
 
-std::pair<V<WordPtr>, V<ExposedTrustedObject>>
+std::pair<V<Word32>, V<ExposedTrustedObject>>
 WasmGraphBuilderBase::BuildFunctionTargetAndRef(
     V<WasmInternalFunction> internal_function, uint64_t expected_sig_hash) {
   V<ExposedTrustedObject> ref =
@@ -247,9 +247,9 @@ WasmGraphBuilderBase::BuildFunctionTargetAndRef(
   }
 #endif
 
-  V<WordPtr> target = __ Load(internal_function, LoadOp::Kind::TaggedBase(),
-                              MemoryRepresentation::UintPtr(),
-                              WasmInternalFunction::kCallTargetOffset);
+  V<Word32> target = __ Load(internal_function, LoadOp::Kind::TaggedBase(),
+                             MemoryRepresentation::IndirectPointer(),
+                             WasmInternalFunction::kCallTargetOffset);
 
   return {target, ref};
 }
@@ -2565,7 +2565,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         // we know already from the static check on the inlinee (see below) that
         // the inlined code has the right signature.
         constexpr bool kNeedsTypeOrNullCheck = false;
-        auto [target, _ref] = BuildIndirectCallTargetAndRef(
+        auto [target_handle, _ref] = BuildIndirectCallTargetAndRef(
             decoder, index_wordptr, imm, kNeedsTypeOrNullCheck);
 
         size_t return_count = imm.sig->return_count();
@@ -2641,6 +2641,11 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                             JumpTableOffset(decoder->module_, inlined_index));
 
           bool is_last_feedback_case = (i == feedback_cases.size() - 1);
+          // V<WordPtr> target = GetProcessWideWasmCodePointerTable()->foo;
+          V<WordPtr> target = __ LoadOffHeap(
+              __ ExternalConstant(
+                  ExternalReference::wasm_global_jump_table_start()),
+              target_handle, 0, MemoryRepresentation::UintPtr());
           if (use_deopt_slowpath && is_last_feedback_case) {
             const FunctionSig* sig =
                 decoder->module_->functions[inlined_index].sig;
@@ -2744,7 +2749,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         // we know already from the static check on the inlinee (see below) that
         // the inlined code has the right signature.
         constexpr bool kNeedsTypeOrNullCheck = false;
-        auto [target, _ref] = BuildIndirectCallTargetAndRef(
+        auto [target_handle, _ref] = BuildIndirectCallTargetAndRef(
             decoder, index_wordptr, imm, kNeedsTypeOrNullCheck);
 
         base::Vector<InliningTree*> feedback_cases =
@@ -2801,6 +2806,10 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           bool is_last_case = (i == feedback_cases.size() - 1);
           BranchHint hint =
               is_last_case ? BranchHint::kTrue : BranchHint::kNone;
+          V<WordPtr> target = __ LoadOffHeap(
+              __ ExternalConstant(
+                  ExternalReference::wasm_global_jump_table_start()),
+              target_handle, 0, MemoryRepresentation::UintPtr());
           __ Branch({__ WordPtrEqual(target, inlined_target), hint},
                     inline_block, case_blocks[i + 1]);
           __ Bind(inline_block);
@@ -6986,7 +6995,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   }
 
  private:
-  std::pair<V<WordPtr>, V<HeapObject>> BuildImportedFunctionTargetAndRef(
+  std::pair<V<Word32>, V<HeapObject>> BuildImportedFunctionTargetAndRef(
       FullDecoder* decoder, uint32_t function_index) {
     uint32_t sig_index = decoder->module_->functions[function_index].sig_index;
     bool shared = decoder->module_->types[sig_index].is_shared;
@@ -6996,7 +7005,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
   // Returns the call target and the ref (WasmTrustedInstanceData or
   // WasmApiFunctionRef) for an indirect call.
-  std::pair<V<WordPtr>, V<ExposedTrustedObject>> BuildIndirectCallTargetAndRef(
+  std::pair<V<Word32>, V<ExposedTrustedObject>> BuildIndirectCallTargetAndRef(
       FullDecoder* decoder, V<WordPtr> index_wordptr, CallIndirectImmediate imm,
       bool needs_type_or_null_check = true) {
     uint32_t table_index = imm.table_imm.index;
@@ -7132,9 +7141,10 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     }
 
     /* Step 4: Extract ref and target. */
-    V<WordPtr> target = __ Load(
-        dispatch_table, dispatch_table_entry_offset, LoadOp::Kind::TaggedBase(),
-        MemoryRepresentation::UintPtr(), WasmDispatchTable::kTargetBias);
+    V<Word32> target = __ Load(dispatch_table, dispatch_table_entry_offset,
+                               LoadOp::Kind::TaggedBase(),
+                               MemoryRepresentation::IndirectPointer(),
+                               WasmDispatchTable::kTargetBias);
     V<ExposedTrustedObject> ref =
         V<ExposedTrustedObject>::Cast(__ LoadProtectedPointerField(
             dispatch_table, dispatch_table_entry_offset,
@@ -7145,7 +7155,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
   // Load the call target and ref (WasmTrustedInstanceData or
   // WasmApiFunctionRef) from a function reference.
-  std::pair<V<WordPtr>, V<ExposedTrustedObject>>
+  std::pair<V<Word32>, V<ExposedTrustedObject>>
   BuildFunctionReferenceTargetAndRef(V<WasmFuncRef> func_ref, ValueType type,
                                      uint64_t expected_sig_hash) {
     if (type.is_nullable() &&
@@ -7175,8 +7185,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   }
 
   void BuildWasmCall(FullDecoder* decoder, const FunctionSig* sig,
-                     V<WordPtr> callee, V<HeapObject> ref, const Value args[],
-                     Value returns[],
+                     V<compiler::turboshaft::CallTarget> callee,
+                     V<HeapObject> ref, const Value args[], Value returns[],
                      CheckForException check_for_exception =
                          CheckForException::kCatchInThisFrame) {
     const TSCallDescriptor* descriptor = TSCallDescriptor::Create(
@@ -7210,8 +7220,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
  private:
   void BuildWasmMaybeReturnCall(FullDecoder* decoder, const FunctionSig* sig,
-                                V<WordPtr> callee, V<HeapObject> ref,
-                                const Value args[]) {
+                                V<compiler::turboshaft::CallTarget> callee,
+                                V<HeapObject> ref, const Value args[]) {
     if (mode_ == kRegular || mode_ == kInlinedTailCall) {
       const TSCallDescriptor* descriptor = TSCallDescriptor::Create(
           compiler::GetWasmCallDescriptor(__ graph_zone(), sig),
@@ -7316,7 +7326,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     }
   }
 
-  OpIndex CallAndMaybeCatchException(FullDecoder* decoder, V<WordPtr> callee,
+  OpIndex CallAndMaybeCatchException(FullDecoder* decoder,
+                                     V<compiler::turboshaft::CallTarget> callee,
                                      base::Vector<const OpIndex> args,
                                      const TSCallDescriptor* descriptor,
                                      CheckForException check_for_exception,
