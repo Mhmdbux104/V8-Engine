@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e3b2a8_13e60335",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-21T15:45:37Z",
+      "side": 1,
+      "message": "LGTM, thanks!\n\n+CC Sam FYI.",
+      "revId": "cd443fc1ea66e32a772a7c4c84f8141e415e26e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
