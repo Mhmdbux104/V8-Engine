@@ -16,6 +16,40 @@
       "message": "Could you take a look, please?",
       "revId": "9e9af8620b17050ba584eca3e1a0c85f498ee6c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "375673fd_cdbb7071",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-21T12:47:37Z",
+      "side": 1,
+      "message": "Maybe add \"We will instead fail when growing at runtime.\".",
+      "revId": "9e9af8620b17050ba584eca3e1a0c85f498ee6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "065243d9_98581b3b",
+        "filename": "test/mjsunit/wasm/table64-limits.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-21T12:47:37Z",
+      "side": 1,
+      "message": "You could add a second test which tests growing from Wasm instead of via the JS API.",
+      "revId": "9e9af8620b17050ba584eca3e1a0c85f498ee6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

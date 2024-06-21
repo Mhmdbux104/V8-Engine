@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31587fc0_da9bd7ab",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-21T12:47:37Z",
+      "side": 0,
+      "message": "Can we instead add a DCHECK somewhere that we do not accidentally allocate a table which is above the limit? Maybe directly in `WasmTableObject::New`?",
+      "revId": "1670fd0d07a9d0a01db9d0770e45eb5a8481cc13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
