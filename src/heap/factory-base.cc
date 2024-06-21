@@ -97,6 +97,10 @@ Handle<Code> FactoryBase<Impl>::NewCode(const NewCodeOptions& options) {
   code->set_code_comments_offset(options.code_comments_offset);
   code->set_unwinding_info_offset(options.unwinding_info_offset);
   code->set_parameter_count(options.parameter_count);
+  // The fields are set by the wrapper compilation job if needed, just
+  // initialize them here to satisfy msan.
+  code->set_wasm_js_tagged_parameter_count(0);
+  code->set_wasm_js_first_tagged_parameter(0);
 
   // Set bytecode/interpreter data or deoptimization data.
   if (CodeKindUsesBytecodeOrInterpreterData(options.kind)) {
