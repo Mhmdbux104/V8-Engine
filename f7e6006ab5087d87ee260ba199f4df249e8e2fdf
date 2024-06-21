@@ -16,6 +16,46 @@
       "message": "Thanks, comments addressed, PTAL",
       "revId": "f7e6006ab5087d87ee260ba199f4df249e8e2fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3d27b1_33338739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-21T14:05:48Z",
+      "side": 1,
+      "message": "LGTM with comment.",
+      "revId": "f7e6006ab5087d87ee260ba199f4df249e8e2fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f415ea5e_c110c28b",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-21T14:05:48Z",
+      "side": 1,
+      "message": "I suspect you\u0027ll have to relax this to make `Code::CodePrint` happy. Or switch to `kOsrOffsetOffset`, which doesn\u0027t have checks 😊",
+      "range": {
+        "startLine": 425,
+        "startChar": 2,
+        "endLine": 425,
+        "endChar": 61
+      },
+      "revId": "f7e6006ab5087d87ee260ba199f4df249e8e2fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
