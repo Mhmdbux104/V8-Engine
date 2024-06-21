@@ -49,9 +49,61 @@ class JsonStringifier {
   V8_WARN_UNUSED_RESULT MaybeHandle<Object> ApplyReplacerFunction(
       Handle<Object> value, Handle<Object> key, Handle<Object> initial_holder);
 
+  // Require an interrupt after kInterruptLength elements of an array.
+  constexpr static uint32_t kInterruptLength = 4000;
+
+  class FastArrayStackLimitCheck {
+   public:
+    // How many small objects can be processed without checking the stack limit
+    // globally. In the worst case of fractually nested small objects we will
+    // have kSmallArrayInterruptSkippedLength recursive calls to Serialize_.
+    constexpr static uint32_t kSmallArrayInterruptSkippedLength = 400;
+
+    FastArrayStackLimitCheck(Isolate* isolate, uint32_t length)
+        : isolate_(isolate),
+          interrupt_check_(isolate_),
+          stack_guard_(isolate->stack_guard()),
+          skip_(length < kInterruptLength) {}
+
+    inline bool InterruptRequested(JsonStringifier* that) {
+#ifdef DEBUG
+      checked_main_interrupt_ = true;
+#endif  // DEBUG
+      if (!skip_) return false;
+      that->skipped_interrupt_count_++;
+      if (that->skipped_interrupt_count_ == kSmallArrayInterruptSkippedLength) {
+        that->skipped_interrupt_count_ = 0;
+        return interrupt_check_.InterruptRequested() &&
+               IsException(stack_guard_->HandleInterrupts(), isolate_);
+      }
+      return false;
+    }
+
+    inline bool InterruptRequested(int pos) {
+      if (!skip_ && (pos % kInterruptLength == 0) &&
+          interrupt_check_.InterruptRequested() &&
+          IsException(stack_guard_->HandleInterrupts(), isolate_)) {
+        return true;
+      }
+      return false;
+    }
+
+   private:
+    Isolate* isolate_;
+    StackLimitCheck interrupt_check_;
+    StackGuard* stack_guard_;
+    const bool skip_;
+#ifdef DEBUG
+    bool checked_main_interrupt_ = false;
+
+   public:
+    ~FastArrayStackLimitCheck() { DCHECK(checked_main_interrupt_); }
+#endif  // DEBUG
+  };
+
   // Entry point to serialize the object.
   V8_INLINE Result SerializeObject(Handle<Object> obj) {
-    return Serialize_<false>(obj, false, factory()->empty_string());
+    return Serialize_<false>(obj, false, Handle<String>());
   }
 
   // Serialize an array element.
@@ -191,9 +243,17 @@ class JsonStringifier {
 
   template <bool deferred_string_key>
   Result Serialize_(Handle<Object> object, bool comma, Handle<Object> key);
+  template <bool deferred_string_key>
+  Result SerializeSlow_(Handle<Object> object, bool comma, Handle<Object> key);
 
   V8_INLINE void SerializeDeferredKey(bool deferred_comma,
                                       Handle<Object> deferred_key);
+  void SerializeDeferredKeySlow(bool deferred_comma,
+                                Handle<Object> deferred_key);
+
+  template <bool deferred_string_key>
+  V8_INLINE Result SerializeOddball(Handle<Oddball> object, bool comma,
+                                    Handle<Object> key);
 
   Result SerializeSmi(Tagged<Smi> object);
 
@@ -208,6 +268,8 @@ class JsonStringifier {
   V8_INLINE Result SerializeJSArray(Handle<JSArray> object, Handle<Object> key);
   V8_INLINE Result SerializeJSObject(Handle<JSObject> object,
                                      Handle<Object> key);
+  V8_INLINE Result SerializeJSObjectFast(Handle<JSObject> object,
+                                         Handle<Object> key);
 
   Result SerializeJSProxy(Handle<JSProxy> object, Handle<Object> key);
   Result SerializeJSReceiverSlow(Handle<JSReceiver> object);
@@ -373,6 +435,7 @@ class JsonStringifier {
   V8_NOINLINE void ChangeEncoding();
 
   Isolate* isolate_;
+  PtrComprCageBase cage_base_;
   String::Encoding encoding_;
   Handle<FixedArray> property_list_;
   Handle<JSReceiver> replacer_function_;
@@ -386,6 +449,12 @@ class JsonStringifier {
   int stack_nesting_level_;
   bool overflowed_;
   bool need_stack_;
+
+  // How many interrupts were skipped because trivial arrays were smaller than
+  // kInterruptLength.
+  uint32_t skipped_interrupt_count_ = 0;
+
+  uintptr_t fast_serialize_stack_limit_;
 
   using KeyObject = std::pair<Handle<Object>, Handle<Object>>;
   std::vector<KeyObject> stack_;
@@ -448,6 +517,7 @@ const bool JsonStringifier::JsonDoNotEscapeFlagTable[] = {
 
 JsonStringifier::JsonStringifier(Isolate* isolate)
     : isolate_(isolate),
+      cage_base_(isolate),
       encoding_(String::ONE_BYTE_ENCODING),
       gap_(nullptr),
       two_byte_ptr_(nullptr),
@@ -457,6 +527,9 @@ JsonStringifier::JsonStringifier(Isolate* isolate)
       stack_nesting_level_(0),
       overflowed_(false),
       need_stack_(false),
+      fast_serialize_stack_limit_(
+          isolate->stack_guard()->climit() -
+          (FastArrayStackLimitCheck::kSmallArrayInterruptSkippedLength * 1024)),
       stack_(),
       key_cache_(isolate) {
   one_byte_ptr_ = one_byte_array_;
@@ -604,7 +677,11 @@ MaybeHandle<Object> JsonStringifier::ApplyToJsonFunction(Handle<Object> object,
   if (!IsCallable(*fun)) return object;
 
   // Call toJSON function.
-  if (IsSmi(*key)) key = factory()->NumberToString(key);
+  if (key.is_null()) {
+    key = factory()->empty_string();
+  } else if (IsSmi(*key)) {
+    key = factory()->NumberToString(key);
+  }
   Handle<Object> argv[] = {key};
   ASSIGN_RETURN_ON_EXCEPTION(isolate_, object,
                              Execution::Call(isolate_, fun, object, 1, argv));
@@ -614,7 +691,11 @@ MaybeHandle<Object> JsonStringifier::ApplyToJsonFunction(Handle<Object> object,
 MaybeHandle<Object> JsonStringifier::ApplyReplacerFunction(
     Handle<Object> value, Handle<Object> key, Handle<Object> initial_holder) {
   HandleScope scope(isolate_);
-  if (IsSmi(*key)) key = factory()->NumberToString(key);
+  if (key.is_null()) {
+    key = factory()->empty_string();
+  } else if (IsSmi(*key)) {
+    key = factory()->NumberToString(key);
+  }
   Handle<Object> argv[] = {key, value};
   Handle<JSReceiver> holder = CurrentHolder(value, initial_holder);
   ASSIGN_RETURN_ON_EXCEPTION(
@@ -653,6 +734,9 @@ JsonStringifier::Result JsonStringifier::StackPush(Handle<Object> object,
     return EXCEPTION;
   }
 
+  if (key.is_null()) {
+    key = factory()->empty_string();
+  }
   {
     DisallowGarbageCollection no_gc;
     Tagged<Object> raw_obj = *object;
@@ -803,10 +887,109 @@ bool MayHaveInterestingProperties(Isolate* isolate, Tagged<JSReceiver> object) {
   return false;
 }
 
+namespace {
+V8_INLINE bool CanFastSerializeJSObject(PtrComprCageBase cage_base,
+                                        Tagged<JSObject> raw_object,
+                                        Isolate* isolate) {
+  DisallowGarbageCollection no_gc;
+  if (IsCustomElementsReceiverMap(raw_object->map(cage_base))) return false;
+  if (!raw_object->HasFastProperties(cage_base)) return false;
+  auto roots = ReadOnlyRoots(isolate);
+  auto elements = raw_object->elements(cage_base);
+  return elements == roots.empty_fixed_array() ||
+         elements == roots.empty_slow_element_dictionary();
+}
+}  // namespace
+
+template <bool deferred_string_key>
+JsonStringifier::Result JsonStringifier::SerializeOddball(
+    Handle<Oddball> oddball, bool comma, Handle<Object> key) {
+  switch (oddball->kind()) {
+    case Oddball::kFalse:
+      if constexpr (deferred_string_key) SerializeDeferredKey(comma, key);
+      AppendCStringLiteral("false");
+      return SUCCESS;
+    case Oddball::kTrue:
+      if constexpr (deferred_string_key) SerializeDeferredKey(comma, key);
+      AppendCStringLiteral("true");
+      return SUCCESS;
+    case Oddball::kNull:
+      if constexpr (deferred_string_key) SerializeDeferredKey(comma, key);
+      AppendCStringLiteral("null");
+      return SUCCESS;
+    default:
+      return UNCHANGED;
+  }
+}
+
 template <bool deferred_string_key>
 JsonStringifier::Result JsonStringifier::Serialize_(Handle<Object> object,
                                                     bool comma,
                                                     Handle<Object> key) {
+  if (V8_LIKELY(replacer_function_.is_null() &&
+                GetCurrentStackPosition() < fast_serialize_stack_limit_)) {
+    if (IsSmi(*object)) {
+      if constexpr (deferred_string_key) SerializeDeferredKey(comma, key);
+      return SerializeSmi(Cast<Smi>(*object));
+    }
+    InstanceType instance_type =
+        Cast<HeapObject>(*object)->map(isolate_)->instance_type();
+    switch (instance_type) {
+      case HEAP_NUMBER_TYPE:
+        if constexpr (deferred_string_key) SerializeDeferredKey(comma, key);
+        return SerializeHeapNumber(Cast<HeapNumber>(object));
+      case ODDBALL_TYPE:
+        return SerializeOddball<deferred_string_key>(Cast<Oddball>(object),
+                                                     comma, key);
+      case JS_ARRAY_TYPE:
+        if (!MayHaveInterestingProperties(isolate_,
+                                          Cast<JSReceiver>(*object))) {
+          if constexpr (deferred_string_key) SerializeDeferredKey(comma, key);
+          return SerializeJSArray(Cast<JSArray>(object), key);
+        }
+        break;
+      case HOLE_TYPE:
+        UNREACHABLE();
+      case SYMBOL_TYPE:
+#if V8_ENABLE_WEBASSEMBLY
+      case WASM_STRUCT_TYPE:
+      case WASM_ARRAY_TYPE:
+#endif
+        return UNCHANGED;
+      case JS_PRIMITIVE_WRAPPER_TYPE:
+      case JS_RAW_JSON_TYPE:
+      case BIGINT_TYPE:
+        break;
+      default:
+        if (InstanceTypeChecker::IsString(instance_type)) {
+          if constexpr (deferred_string_key) SerializeDeferredKey(comma, key);
+          SerializeString<false>(Cast<String>(object));
+          return SUCCESS;
+        }
+        CHECK(IsJSReceiver(*object));
+        auto receiver_object = Cast<JSReceiver>(object);
+        if (!InstanceTypeChecker::IsJSProxy(instance_type) &&
+            !MayHaveInterestingProperties(isolate_, *receiver_object)) {
+          if (IsCallable(Cast<HeapObject>(*object), isolate_)) return UNCHANGED;
+          if (property_list_.is_null() &&
+              CanFastSerializeJSObject(isolate_,
+                                       Tagged<JSObject>::cast(*receiver_object),
+                                       isolate_)) {
+            if constexpr (deferred_string_key) SerializeDeferredKey(comma, key);
+            return SerializeJSObjectFast(Cast<JSObject>(object), key);
+          }
+        }
+        break;
+    }
+  }
+
+  return SerializeSlow_<deferred_string_key>(object, comma, key);
+}
+
+template <bool deferred_string_key>
+JsonStringifier::Result JsonStringifier::SerializeSlow_(Handle<Object> object,
+                                                        bool comma,
+                                                        Handle<Object> key) {
   StackLimitCheck interrupt_check(isolate_);
   if (interrupt_check.InterruptRequested() &&
       IsException(isolate_->stack_guard()->HandleInterrupts(), isolate_)) {
@@ -814,10 +997,9 @@ JsonStringifier::Result JsonStringifier::Serialize_(Handle<Object> object,
   }
 
   Handle<Object> initial_value = object;
-  PtrComprCageBase cage_base(isolate_);
   if (!IsSmi(*object)) {
     InstanceType instance_type =
-        Cast<HeapObject>(*object)->map(cage_base)->instance_type();
+        Cast<HeapObject>(*object)->map(cage_base_)->instance_type();
     if ((InstanceTypeChecker::IsJSReceiver(instance_type) &&
          MayHaveInterestingProperties(isolate_, Cast<JSReceiver>(*object))) ||
         InstanceTypeChecker::IsBigInt(instance_type)) {
@@ -838,51 +1020,37 @@ JsonStringifier::Result JsonStringifier::Serialize_(Handle<Object> object,
   }
 
   if (IsSmi(*object)) {
-    if (deferred_string_key) SerializeDeferredKey(comma, key);
+    if constexpr (deferred_string_key) SerializeDeferredKey(comma, key);
     return SerializeSmi(Cast<Smi>(*object));
   }
 
   InstanceType instance_type =
-      Cast<HeapObject>(*object)->map(cage_base)->instance_type();
+      Cast<HeapObject>(*object)->map(cage_base_)->instance_type();
   switch (instance_type) {
     case HEAP_NUMBER_TYPE:
-      if (deferred_string_key) SerializeDeferredKey(comma, key);
+      if constexpr (deferred_string_key) SerializeDeferredKey(comma, key);
       return SerializeHeapNumber(Cast<HeapNumber>(object));
     case BIGINT_TYPE:
       isolate_->Throw(
           *factory()->NewTypeError(MessageTemplate::kBigIntSerializeJSON));
       return EXCEPTION;
     case ODDBALL_TYPE:
-      switch (Cast<Oddball>(*object)->kind()) {
-        case Oddball::kFalse:
-          if (deferred_string_key) SerializeDeferredKey(comma, key);
-          AppendCStringLiteral("false");
-          return SUCCESS;
-        case Oddball::kTrue:
-          if (deferred_string_key) SerializeDeferredKey(comma, key);
-          AppendCStringLiteral("true");
-          return SUCCESS;
-        case Oddball::kNull:
-          if (deferred_string_key) SerializeDeferredKey(comma, key);
-          AppendCStringLiteral("null");
-          return SUCCESS;
-        default:
-          return UNCHANGED;
-      }
+      return SerializeOddball<deferred_string_key>(Cast<Oddball>(object), comma,
+                                                   key);
     case JS_ARRAY_TYPE:
-      if (deferred_string_key) SerializeDeferredKey(comma, key);
+      if constexpr (deferred_string_key) SerializeDeferredKey(comma, key);
       return SerializeJSArray(Cast<JSArray>(object), key);
     case JS_PRIMITIVE_WRAPPER_TYPE:
       if (!need_stack_) {
         need_stack_ = true;
         return NEED_STACK;
       }
-      if (deferred_string_key) SerializeDeferredKey(comma, key);
+      if constexpr (deferred_string_key) SerializeDeferredKey(comma, key);
       return SerializeJSPrimitiveWrapper(Cast<JSPrimitiveWrapper>(object), key);
     case SYMBOL_TYPE:
       return UNCHANGED;
     case JS_RAW_JSON_TYPE:
-      if (deferred_string_key) SerializeDeferredKey(comma, key);
+      if constexpr (deferred_string_key) SerializeDeferredKey(comma, key);
       {
         Handle<JSRawJson> raw_json_obj = Cast<JSRawJson>(object);
         Handle<String> raw_json;
@@ -915,7 +1083,7 @@ JsonStringifier::Result JsonStringifier::Serialize_(Handle<Object> object,
 #endif
     default:
       if (InstanceTypeChecker::IsString(instance_type)) {
-        if (deferred_string_key) SerializeDeferredKey(comma, key);
+        if constexpr (deferred_string_key) SerializeDeferredKey(comma, key);
         SerializeString<false>(Cast<String>(object));
         return SUCCESS;
       } else {
@@ -923,9 +1091,9 @@ JsonStringifier::Result JsonStringifier::Serialize_(Handle<Object> object,
         // If we ever leak an internal object that is not a JSReceiver it could
         // end up here and lead to a type confusion.
         CHECK(IsJSReceiver(*object));
-        if (IsCallable(Cast<HeapObject>(*object), cage_base)) return UNCHANGED;
+        if (IsCallable(Cast<HeapObject>(*object), cage_base_)) return UNCHANGED;
         // Go to slow path for global proxy and objects requiring access checks.
-        if (deferred_string_key) SerializeDeferredKey(comma, key);
+        if constexpr (deferred_string_key) SerializeDeferredKey(comma, key);
         if (InstanceTypeChecker::IsJSProxy(instance_type)) {
           return SerializeJSProxy(Cast<JSProxy>(object), key);
         }
@@ -1070,7 +1238,6 @@ JsonStringifier::Result JsonStringifier::SerializeFixedArrayWithInterruptCheck(
                                            FixedDoubleArray, FixedArray>::type;
 
   StackLimitCheck interrupt_check(isolate_);
-  constexpr uint32_t kInterruptLength = 4000;
   uint32_t limit = std::min(length, kInterruptLength);
   constexpr uint32_t kMaxAllowedFastPackedLength =
       std::numeric_limits<uint32_t>::max() - kInterruptLength;
@@ -1116,6 +1283,8 @@ JsonStringifier::SerializeFixedArrayWithPossibleTransitions(
   DirectHandle<Object> old_length(array->length(), isolate_);
   constexpr bool is_holey = IsHoleyElementsKind(kind);
   bool should_check_treat_hole_as_undefined = true;
+  FastArrayStackLimitCheck interrupt_check(isolate_, length);
+  if (interrupt_check.InterruptRequested(this)) return EXCEPTION;
   for (uint32_t i = 0; i < length; i++) {
     if (array->length() != *old_length || kind != array->GetElementsKind()) {
       // Array was modified during SerializeElement.
@@ -1146,6 +1315,7 @@ JsonStringifier::SerializeFixedArrayWithPossibleTransitions(
       if constexpr (is_holey) {
         should_check_treat_hole_as_undefined = true;
       }
+      if (interrupt_check.InterruptRequested(i)) return EXCEPTION;
     }
   }
   return SUCCESS;
@@ -1188,6 +1358,8 @@ JsonStringifier::Result JsonStringifier::SerializeArrayLikeSlow(
     return EXCEPTION;
   }
   HandleScope handle_scope(isolate_);
+  FastArrayStackLimitCheck interrupt_check(isolate_, length);
+  if (interrupt_check.InterruptRequested(this)) return EXCEPTION;
   for (uint32_t i = start; i < length; i++) {
     Separator(i == 0);
     Handle<Object> element;
@@ -1206,31 +1378,17 @@ JsonStringifier::Result JsonStringifier::SerializeArrayLikeSlow(
     } else {
       return result;
     }
+    if (interrupt_check.InterruptRequested(i)) return EXCEPTION;
   }
   return SUCCESS;
 }
 
-namespace {
-V8_INLINE bool CanFastSerializeJSObject(PtrComprCageBase cage_base,
-                                        Tagged<JSObject> raw_object,
-                                        Isolate* isolate) {
-  DisallowGarbageCollection no_gc;
-  if (IsCustomElementsReceiverMap(raw_object->map(cage_base))) return false;
-  if (!raw_object->HasFastProperties(cage_base)) return false;
-  auto roots = ReadOnlyRoots(isolate);
-  auto elements = raw_object->elements(cage_base);
-  return elements == roots.empty_fixed_array() ||
-         elements == roots.empty_slow_element_dictionary();
-}
-}  // namespace
-
 JsonStringifier::Result JsonStringifier::SerializeJSObject(
     Handle<JSObject> object, Handle<Object> key) {
-  PtrComprCageBase cage_base(isolate_);
   HandleScope handle_scope(isolate_);
 
   if (!property_list_.is_null() ||
-      !CanFastSerializeJSObject(cage_base, *object, isolate_)) {
+      !CanFastSerializeJSObject(cage_base_, *object, isolate_)) {
     if (!need_stack_) {
       need_stack_ = true;
       return NEED_STACK;
@@ -1243,38 +1401,47 @@ JsonStringifier::Result JsonStringifier::SerializeJSObject(
     return SUCCESS;
   }
 
+  return SerializeJSObjectFast(object, key);
+}
+
+JsonStringifier::Result JsonStringifier::SerializeJSObjectFast(
+    Handle<JSObject> object, Handle<Object> key) {
   DCHECK(!IsJSGlobalProxy(*object));
   DCHECK(!object->HasIndexedInterceptor());
   DCHECK(!object->HasNamedInterceptor());
 
-  DirectHandle<Map> map(object->map(cage_base), isolate_);
+  DirectHandle<Map> map(object->map(cage_base_), isolate_);
   if (map->NumberOfOwnDescriptors() == 0) {
     AppendCStringLiteral("{}");
     return SUCCESS;
   }
 
+  HandleScope handle_scope(isolate_);
   Result stack_push = StackPush(object, key);
   if (stack_push != SUCCESS) return stack_push;
   AppendCharacter('{');
   Indent();
   bool comma = false;
+  uint32_t length = map->NumberOfOwnDescriptors();
+  FastArrayStackLimitCheck interrupt_check(isolate_, length);
+  if (interrupt_check.InterruptRequested(this)) return EXCEPTION;
   for (InternalIndex i : map->IterateOwnDescriptors()) {
     Handle<String> key_name;
     PropertyDetails details = PropertyDetails::Empty();
     {
       DisallowGarbageCollection no_gc;
       Tagged<DescriptorArray> descriptors =
-          map->instance_descriptors(cage_base);
+          map->instance_descriptors(cage_base_);
       Tagged<Name> name = descriptors->GetKey(i);
       // TODO(rossberg): Should this throw?
-      if (!IsString(name, cage_base)) continue;
+      if (!IsString(name, cage_base_)) continue;
       key_name = handle(Cast<String>(name), isolate_);
       details = descriptors->GetDetails(i);
     }
     if (details.IsDontEnum()) continue;
     Handle<Object> property;
     if (details.location() == PropertyLocation::kField &&
-        *map == object->map(cage_base)) {
+        *map == object->map(cage_base_)) {
       DCHECK_EQ(PropertyKind::kData, details.kind());
       FieldIndex field_index = FieldIndex::ForDetails(*map, details);
       if (replacer_function_.is_null()) {
@@ -1299,6 +1466,7 @@ JsonStringifier::Result JsonStringifier::SerializeJSObject(
     Result result = SerializeProperty(property, comma, key_name);
     if (!comma && result == SUCCESS) comma = true;
     if (result == EXCEPTION || result == NEED_STACK) return result;
+    if (interrupt_check.InterruptRequested(i.as_int())) return EXCEPTION;
   }
   Unindent();
   if (comma) NewLine();
@@ -1318,6 +1486,9 @@ JsonStringifier::Result JsonStringifier::SerializeJSReceiverSlow(
                                 GetKeysConversion::kConvertToString),
         EXCEPTION);
   }
+  FastArrayStackLimitCheck interrupt_check(isolate_, contents->length());
+  if (interrupt_check.InterruptRequested(this)) return EXCEPTION;
+
   AppendCharacter('{');
   Indent();
   bool comma = false;
@@ -1330,6 +1501,7 @@ JsonStringifier::Result JsonStringifier::SerializeJSReceiverSlow(
     Result result = SerializeProperty(property, comma, key);
     if (!comma && result == SUCCESS) comma = true;
     if (result == EXCEPTION || result == NEED_STACK) return result;
+    if (interrupt_check.InterruptRequested(i)) return EXCEPTION;
   }
   Unindent();
   if (comma) NewLine();
@@ -1588,25 +1760,33 @@ void JsonStringifier::Separator(bool first) {
 void JsonStringifier::SerializeDeferredKey(bool deferred_comma,
                                            Handle<Object> deferred_key) {
   Separator(!deferred_comma);
-  Handle<String> string_key = Cast<String>(deferred_key);
-  bool wrote_simple = false;
-  {
+
+  if (deferred_key.is_null()) {
+    AppendCString("\"\":");
+  } else {
     DisallowGarbageCollection no_gc;
-    wrote_simple =
+    Handle<String> string_key = Cast<String>(deferred_key);
+    bool wrote_simple =
         encoding_ == String::ONE_BYTE_ENCODING
             ? TrySerializeSimplePropertyKey<uint8_t>(*string_key, no_gc)
             : TrySerializeSimplePropertyKey<base::uc16>(*string_key, no_gc);
-  }
 
-  if (!wrote_simple) {
-    bool required_escaping = SerializeString<false>(string_key);
-    if (!required_escaping) {
-      key_cache_.TryInsert(*string_key);
+    if (!wrote_simple) {
+      SerializeDeferredKeySlow(deferred_comma, deferred_key);
     }
-    AppendCharacter(':');
   }
 
   if (gap_ != nullptr) AppendCharacter(' ');
+}
+
+void JsonStringifier::SerializeDeferredKeySlow(bool deferred_comma,
+                                               Handle<Object> deferred_key) {
+  Handle<String> string_key = Cast<String>(deferred_key);
+  bool required_escaping = SerializeString<false>(string_key);
+  if (!required_escaping) {
+    key_cache_.TryInsert(*string_key);
+  }
+  AppendCharacter(':');
 }
 
 template <bool raw_json>
