@@ -131,6 +131,8 @@ class Code : public ExposedTrustedObject {
   // BytecodeArray is available from which it can be copied.
   DECL_PRIMITIVE_ACCESSORS(parameter_count, uint16_t)
   inline uint16_t parameter_count_without_receiver() const;
+  DECL_PRIMITIVE_ACCESSORS(wasm_js_tagged_parameter_count, uint16_t)
+  DECL_PRIMITIVE_ACCESSORS(wasm_js_first_tagged_parameter, uint16_t)
 
   // Whether this type of Code uses deoptimization data, in which case the
   // deoptimization_data field will be populated.
@@ -389,6 +391,10 @@ class Code : public ExposedTrustedObject {
   /* is ever needed for other purposes, it would probably be possible to */    \
   /* obtain the parameter count from the BytecodeArray instead. */             \
   V(kParameterCountOffset, kUInt16Size)                                        \
+  /* The two following fields are used to scan the incoming tagged */          \
+  /* parameters of an optimized wasm-to-js wrapper */                          \
+  V(kWasmJSTaggedParameterCountOffset, kUInt16Size)                            \
+  V(kWasmJSFirstTaggedParameterOffset, kUInt16Size)                            \
   /* TODO(jgruber): 12 bits would suffice, steal from here if needed. */       \
   V(kBuiltinIdOffset, kInt16Size)                                              \
   V(kUnalignedSize, OBJECT_POINTER_PADDING(kUnalignedSize))                    \
@@ -513,6 +519,8 @@ class GcSafeCode : public HeapObject {
   inline bool CanDeoptAt(Isolate* isolate, Address pc) const;
   inline Tagged<Object> raw_instruction_stream(
       PtrComprCageBase code_cage_base) const;
+  inline uint16_t wasm_js_tagged_parameter_count() const;
+  inline uint16_t wasm_js_first_tagged_parameter() const;
 
  private:
   OBJECT_CONSTRUCTORS(GcSafeCode, HeapObject);
