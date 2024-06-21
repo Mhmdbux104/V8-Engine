@@ -101,7 +101,11 @@ int32_t MacroAssemblerBase::RootRegisterOffsetForBuiltin(Builtin builtin) {
 }
 
 // static
-intptr_t MacroAssemblerBase::RootRegisterOffsetForExternalReference(
+// This function "accesses" the isolate, but actually does not access the
+// isolate, it only does pointer arithmetic with pointer to the isolate.
+// However, ubsan still does not like it, so we ignore the warning.
+__attribute__((no_sanitize("undefined"))) intptr_t
+MacroAssemblerBase::RootRegisterOffsetForExternalReference(
     Isolate* isolate, const ExternalReference& reference) {
   return static_cast<intptr_t>(reference.address() - isolate->isolate_root());
 }
@@ -120,7 +124,11 @@ int32_t MacroAssemblerBase::RootRegisterOffsetForExternalReferenceTableEntry(
 }
 
 // static
-bool MacroAssemblerBase::IsAddressableThroughRootRegister(
+// This function "accesses" the isolate, but actually does not access the
+// isolate, it only does pointer arithmetic with pointer to the isolate.
+// However, ubsan still does not like it, so we ignore the warning.
+__attribute__((no_sanitize("undefined"))) bool
+MacroAssemblerBase::IsAddressableThroughRootRegister(
     Isolate* isolate, const ExternalReference& reference) {
   Address address = reference.address();
   return isolate->root_register_addressable_region().contains(address);

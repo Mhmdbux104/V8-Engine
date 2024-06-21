@@ -1259,7 +1259,7 @@ void VisitStoreCommon(InstructionSelectorT<Adapter>* selector,
       // Release and non-atomic stores emit MOV.
       // https://www.cl.cam.ac.uk/~pes20/cpp/cpp0xmappings.html
       InstructionOperand val;
-      if (g.CanBeImmediate(value)) {
+      if (!g.IsExternalConstant(value) && g.CanBeImmediate(value)) {
         val = g.UseImmediate(value);
       } else if (!atomic_order && (rep == MachineRepresentation::kWord8 ||
                                    rep == MachineRepresentation::kBit)) {
