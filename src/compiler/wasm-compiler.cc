@@ -8954,7 +8954,9 @@ Handle<Code> CompileCWasmEntry(Isolate* isolate, const wasm::FunctionSig* sig,
   std::unique_ptr<TurbofanCompilationJob> job(
       Pipeline::NewWasmHeapStubCompilationJob(
           isolate, incoming, std::move(zone), graph, CodeKind::C_WASM_ENTRY,
-          std::move(name_buffer), AssemblerOptions::Default(isolate)));
+          std::move(name_buffer),
+          AssemblerOptions::Default(isolate,
+                                    !incoming->InitializeRootRegister())));
 
   CHECK_NE(job->ExecuteJob(isolate->counters()->runtime_call_stats(), nullptr),
            CompilationJob::FAILED);
@@ -9200,7 +9202,7 @@ AssemblerOptions WasmAssemblerOptions() {
   return AssemblerOptions{
       // Relocation info required to serialize {WasmCode} for proper functions.
       .record_reloc_info_for_serialization = true,
-      .enable_root_relative_access = false,
+      .enable_root_relative_access = true,
 #ifdef USE_SIMULATOR
       .enable_simulator_code = true,
 #endif

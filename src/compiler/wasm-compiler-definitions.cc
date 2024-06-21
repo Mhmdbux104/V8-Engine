@@ -80,6 +80,7 @@ CallDescriptor* GetWasmCallDescriptor(Zone* zone, const wasm::FunctionSig* fsig,
   CallDescriptor::Flags flags = need_frame_state
                                     ? CallDescriptor::kNeedsFrameState
                                     : CallDescriptor::kNoFlags;
+  flags |= CallDescriptor::kCanUseRoots;
   return zone->New<CallDescriptor>(       // --
       descriptor_kind,                    // kind
       kWasmEntrypointTag,                 // tag

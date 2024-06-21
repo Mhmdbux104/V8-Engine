@@ -127,6 +127,7 @@ MemOperand MacroAssembler::ExternalReferenceAsOperand(
     int64_t offset =
         RootRegisterOffsetForExternalReference(isolate(), reference);
     if (is_int32(offset)) {
+      CHECK(IsAddressableThroughRootRegister(isolate(), reference));
       return MemOperand(kRootRegister, static_cast<int32_t>(offset));
     }
   }
@@ -517,6 +518,14 @@ void MacroAssembler::Move(Register dst, ExternalReference reference) {
   if (root_array_available_ && options().isolate_independent_code) {
     IndirectLoadExternalReference(dst, reference);
     return;
+  }
+  if (root_array_available_ && options().enable_root_relative_access) {
+    if (IsAddressableThroughRootRegister(isolate(), reference)) {
+      intptr_t delta =
+          RootRegisterOffsetForExternalReference(isolate(), reference);
+      add(dst, kRootRegister, Operand(static_cast<int32_t>(delta)));
+      return;
+    }
   }
   mov(dst, Operand(reference));
 }

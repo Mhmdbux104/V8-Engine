@@ -208,7 +208,8 @@ void MacroAssembler::PushArray(Register array, Register size, Register scratch,
 
 Operand MacroAssembler::ExternalReferenceAsOperand(ExternalReference reference,
                                                    Register scratch) {
-  if (root_array_available() && options().enable_root_relative_access) {
+  if (root_array_available() && options().enable_root_relative_access &&
+      IsAddressableThroughRootRegister(isolate(), reference)) {
     intptr_t delta =
         RootRegisterOffsetForExternalReference(isolate(), reference);
     return Operand(kRootRegister, delta);
@@ -303,6 +304,14 @@ void MacroAssembler::LoadAddress(Register destination,
   if (root_array_available() && options().isolate_independent_code) {
     IndirectLoadExternalReference(destination, source);
     return;
+  }
+  if (root_array_available_ && options().enable_root_relative_access) {
+    if (IsAddressableThroughRootRegister(isolate(), source)) {
+      intptr_t delta =
+          RootRegisterOffsetForExternalReference(isolate(), source);
+      lea(destination, Operand(kRootRegister, static_cast<int32_t>(delta)));
+      return;
+    }
   }
   mov(destination, Immediate(source));
 }
