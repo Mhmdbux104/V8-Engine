@@ -3779,14 +3779,35 @@ RUNTIME_FUNCTION(Runtime_StorePropertyWithInterceptor) {
         interceptor_holder->GetNamedInterceptor(), isolate);
 
     DCHECK(!interceptor->non_masking());
-    PropertyCallbackArguments arguments(isolate, interceptor->data(), *receiver,
-                                        *receiver, Just(kDontThrow));
+    // TODO(ishell, 348688196): why is it known that it shouldn't throw?
+    Maybe<ShouldThrow> should_throw = Just(kDontThrow);
+    PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
+                                   *receiver, should_throw);
 
-    Handle<Object> result = arguments.CallNamedSetter(interceptor, name, value);
-    RETURN_FAILURE_IF_EXCEPTION_DETECTOR(isolate, arguments);
-    if (!result.is_null()) return *value;
-    // If the interceptor didn't handle the request, then there must be no
-    // side effects.
+    std::optional<bool> result = args.CallNamedSetter(interceptor, name, value);
+
+    if (auto operation_result = result) {
+      // Intercepted.
+      args.AcceptSideEffects();
+      // TODO(ishell, 348688196): ensure callbacks comply with this and
+      // enable the check.
+      if ((false) && DEBUG_BOOL && !*operation_result) {
+        DCHECK_WITH_MSG(isolate->has_exception() ||
+                            GetShouldThrow(isolate, should_throw) == kDontThrow,
+                        "Setter interceptor callback hasn't thrown an "
+                        "exception on failure as it was requested.");
+      }
+      RETURN_FAILURE_IF_EXCEPTION(isolate);
+      // Stores initiated by StoreICs don't care about the exact result of the
+      // store operation returned by the callback as long as it doesn't
+      // throw an exception.
+      std::ignore = operation_result;
+      return *value;
+
+    } else {
+      // Not intercepted, there must be no side effects including exceptions.
+      DCHECK(!isolate->has_exception());
+    }
   }
 
   LookupIterator it(isolate, receiver, name, receiver);
