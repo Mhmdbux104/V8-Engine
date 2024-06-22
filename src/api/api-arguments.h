@@ -114,14 +114,18 @@ class PropertyCallbackArguments final
                                        Handle<Name> name);
   inline Handle<JSAny> CallNamedGetter(Handle<InterceptorInfo> interceptor,
                                        Handle<Name> name);
-  inline Handle<Object> CallNamedSetter(
+
+  // Returns empty optional if the request was not intercepted, otherwise
+  // the bool value indicates whether the operation succeeded or not.
+  inline std::optional<bool> CallNamedSetter(
       DirectHandle<InterceptorInfo> interceptor, Handle<Name> name,
       Handle<Object> value);
-  inline Handle<Object> CallNamedDefiner(
+  inline std::optional<bool> CallNamedDefiner(
       DirectHandle<InterceptorInfo> interceptor, Handle<Name> name,
       const v8::PropertyDescriptor& desc);
-  inline Handle<Object> CallNamedDeleter(
+  inline std::optional<bool> CallNamedDeleter(
       DirectHandle<InterceptorInfo> interceptor, Handle<Name> name);
+
   inline Handle<JSAny> CallNamedDescriptor(Handle<InterceptorInfo> interceptor,
                                            Handle<Name> name);
   // Returns JSArray-like object with property names or undefined.
@@ -134,14 +138,18 @@ class PropertyCallbackArguments final
                                          uint32_t index);
   inline Handle<JSAny> CallIndexedGetter(Handle<InterceptorInfo> interceptor,
                                          uint32_t index);
-  inline Handle<Object> CallIndexedSetter(
+
+  // Returns empty optional if the request was not intercepted, otherwise
+  // the bool value indicates whether the operation succeeded or not.
+  inline std::optional<bool> CallIndexedSetter(
       DirectHandle<InterceptorInfo> interceptor, uint32_t index,
       Handle<Object> value);
-  inline Handle<Object> CallIndexedDefiner(
+  inline std::optional<bool> CallIndexedDefiner(
       DirectHandle<InterceptorInfo> interceptor, uint32_t index,
       const v8::PropertyDescriptor& desc);
-  inline Handle<Object> CallIndexedDeleter(Handle<InterceptorInfo> interceptor,
-                                           uint32_t index);
+  inline std::optional<bool> CallIndexedDeleter(
+      Handle<InterceptorInfo> interceptor, uint32_t index);
+
   inline Handle<JSAny> CallIndexedDescriptor(
       Handle<InterceptorInfo> interceptor, uint32_t index);
   // Returns JSArray-like object with property names or undefined.

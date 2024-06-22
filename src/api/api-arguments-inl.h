@@ -189,13 +189,16 @@ Handle<JSAny> PropertyCallbackArguments::CallNamedDescriptor(
   return GetReturnValueNoHoleCheck<JSAny>(isolate);
 }
 
-// TODO(ishell): just return v8::Intercepted.
-Handle<Object> PropertyCallbackArguments::CallNamedSetter(
+std::optional<bool> PropertyCallbackArguments::CallNamedSetter(
     DirectHandle<InterceptorInfo> interceptor, Handle<Name> name,
     Handle<Object> value) {
   DCHECK_NAME_COMPATIBLE(interceptor, name);
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kNamedSetterCallback);
+  // The constructor sets the return value to undefined, while this callback
+  // must return v8::Boolean.
+  // TODO(ishell, 328104148): avoid double initalization of this slot.
+  slot_at(kReturnValueIndex).store(ReadOnlyRoots(isolate).true_value());
   // TODO(ishell, 328104148): avoid double initalization of this slot.
   slot_at(T::kPropertyKeyIndex).store(*name);
   NamedPropertySetterCallback f =
@@ -206,17 +209,20 @@ Handle<Object> PropertyCallbackArguments::CallNamedSetter(
   v8::Intercepted intercepted =
       f(v8::Utils::ToLocal(name), v8::Utils::ToLocal(value), callback_info);
   if (intercepted == v8::Intercepted::kNo) return {};
-  // Non-empty handle indicates that the request was intercepted.
-  return isolate->factory()->undefined_value();
+  Handle<Boolean> result = GetReturnValueNoHoleCheck<Boolean>(isolate);
+  return {IsTrue(*result, isolate)};
 }
 
-// TODO(ishell): just return v8::Intercepted.
-Handle<Object> PropertyCallbackArguments::CallNamedDefiner(
+std::optional<bool> PropertyCallbackArguments::CallNamedDefiner(
     DirectHandle<InterceptorInfo> interceptor, Handle<Name> name,
     const v8::PropertyDescriptor& desc) {
   DCHECK_NAME_COMPATIBLE(interceptor, name);
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kNamedDefinerCallback);
+  // The constructor sets the return value to undefined, while this callback
+  // must return v8::Boolean.
+  // TODO(ishell, 328104148): avoid double initalization of this slot.
+  slot_at(kReturnValueIndex).store(ReadOnlyRoots(isolate).true_value());
   // TODO(ishell, 328104148): avoid double initalization of this slot.
   slot_at(T::kPropertyKeyIndex).store(*name);
   NamedPropertyDefinerCallback f =
@@ -227,12 +233,11 @@ Handle<Object> PropertyCallbackArguments::CallNamedDefiner(
   v8::Intercepted intercepted =
       f(v8::Utils::ToLocal(name), desc, callback_info);
   if (intercepted == v8::Intercepted::kNo) return {};
-  // Non-empty handle indicates that the request was intercepted.
-  return isolate->factory()->undefined_value();
+  Handle<Boolean> result = GetReturnValueNoHoleCheck<Boolean>(isolate);
+  return {IsTrue(*result, isolate)};
 }
 
-// TODO(ishell): return Handle<Boolean>
-Handle<Object> PropertyCallbackArguments::CallNamedDeleter(
+std::optional<bool> PropertyCallbackArguments::CallNamedDeleter(
     DirectHandle<InterceptorInfo> interceptor, Handle<Name> name) {
   DCHECK_NAME_COMPATIBLE(interceptor, name);
   Isolate* isolate = this->isolate();
@@ -241,7 +246,8 @@ Handle<Object> PropertyCallbackArguments::CallNamedDeleter(
   slot_at(T::kPropertyKeyIndex).store(*name);
   // The constructor sets the return value to undefined, while this callback
   // must return v8::Boolean.
-  slot_at(kReturnValueIndex).store(ReadOnlyRoots(isolate).false_value());
+  // TODO(ishell, 328104148): avoid double initalization of this slot.
+  slot_at(kReturnValueIndex).store(ReadOnlyRoots(isolate).true_value());
   NamedPropertyDeleterCallback f =
       ToCData<NamedPropertyDeleterCallback>(interceptor->deleter());
   Handle<InterceptorInfo> has_side_effects;
@@ -249,7 +255,8 @@ Handle<Object> PropertyCallbackArguments::CallNamedDeleter(
                                     ExceptionContext::kNamedDeleter);
   v8::Intercepted intercepted = f(v8::Utils::ToLocal(name), callback_info);
   if (intercepted == v8::Intercepted::kNo) return {};
-  return GetReturnValue<Object>(isolate);
+  Handle<Boolean> result = GetReturnValueNoHoleCheck<Boolean>(isolate);
+  return {IsTrue(*result, isolate)};
 }
 
 // -------------------------------------------------------------------------
@@ -308,13 +315,16 @@ Handle<JSAny> PropertyCallbackArguments::CallIndexedDescriptor(
   return GetReturnValueNoHoleCheck<JSAny>(isolate);
 }
 
-// TODO(ishell): just return v8::Intercepted.
-Handle<Object> PropertyCallbackArguments::CallIndexedSetter(
+std::optional<bool> PropertyCallbackArguments::CallIndexedSetter(
     DirectHandle<InterceptorInfo> interceptor, uint32_t index,
     Handle<Object> value) {
   DCHECK(!interceptor->is_named());
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kIndexedSetterCallback);
+  // The constructor sets the return value to undefined, while this callback
+  // must return v8::Boolean.
+  // TODO(ishell, 328104148): avoid double initalization of this slot.
+  slot_at(kReturnValueIndex).store(ReadOnlyRoots(isolate).true_value());
   IndexedPropertySetterCallbackV2 f =
       ToCData<IndexedPropertySetterCallbackV2>(interceptor->setter());
   Handle<InterceptorInfo> has_side_effects;
@@ -323,17 +333,20 @@ Handle<Object> PropertyCallbackArguments::CallIndexedSetter(
   v8::Intercepted intercepted =
       f(index, v8::Utils::ToLocal(value), callback_info);
   if (intercepted == v8::Intercepted::kNo) return {};
-  // Non-empty handle indicates that the request was intercepted.
-  return isolate->factory()->undefined_value();
+  Handle<Boolean> result = GetReturnValueNoHoleCheck<Boolean>(isolate);
+  return {IsTrue(*result, isolate)};
 }
 
-// TODO(ishell): just return v8::Intercepted.
-Handle<Object> PropertyCallbackArguments::CallIndexedDefiner(
+std::optional<bool> PropertyCallbackArguments::CallIndexedDefiner(
     DirectHandle<InterceptorInfo> interceptor, uint32_t index,
     const v8::PropertyDescriptor& desc) {
   DCHECK(!interceptor->is_named());
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kIndexedDefinerCallback);
+  // The constructor sets the return value to undefined, while this callback
+  // must return v8::Boolean.
+  // TODO(ishell, 328104148): avoid double initalization of this slot.
+  slot_at(kReturnValueIndex).store(ReadOnlyRoots(isolate).true_value());
   IndexedPropertyDefinerCallbackV2 f =
       ToCData<IndexedPropertyDefinerCallbackV2>(interceptor->definer());
   Handle<InterceptorInfo> has_side_effects;
@@ -341,26 +354,27 @@ Handle<Object> PropertyCallbackArguments::CallIndexedDefiner(
                                     ExceptionContext::kIndexedDefiner);
   v8::Intercepted intercepted = f(index, desc, callback_info);
   if (intercepted == v8::Intercepted::kNo) return {};
-  // Non-empty handle indicates that the request was intercepted.
-  return isolate->factory()->undefined_value();
+  Handle<Boolean> result = GetReturnValueNoHoleCheck<Boolean>(isolate);
+  return {IsTrue(*result, isolate)};
 }
 
-// TODO(ishell): return Handle<Boolean>
-Handle<Object> PropertyCallbackArguments::CallIndexedDeleter(
+std::optional<bool> PropertyCallbackArguments::CallIndexedDeleter(
     Handle<InterceptorInfo> interceptor, uint32_t index) {
   DCHECK(!interceptor->is_named());
   Isolate* isolate = this->isolate();
   RCS_SCOPE(isolate, RuntimeCallCounterId::kIndexedDeleterCallback);
   // The constructor sets the return value to undefined, while this callback
   // must return v8::Boolean.
-  slot_at(kReturnValueIndex).store(ReadOnlyRoots(isolate).false_value());
+  // TODO(ishell, 328104148): avoid double initalization of this slot.
+  slot_at(kReturnValueIndex).store(ReadOnlyRoots(isolate).true_value());
   IndexedPropertyDeleterCallbackV2 f =
       ToCData<IndexedPropertyDeleterCallbackV2>(interceptor->deleter());
   PREPARE_CALLBACK_INFO_INTERCEPTOR(isolate, f, v8::Boolean, interceptor,
                                     ExceptionContext::kIndexedDeleter);
   v8::Intercepted intercepted = f(index, callback_info);
   if (intercepted == v8::Intercepted::kNo) return {};
-  return GetReturnValueNoHoleCheck<Object>(isolate);
+  Handle<Boolean> result = GetReturnValueNoHoleCheck<Boolean>(isolate);
+  return {IsTrue(*result, isolate)};
 }
 
 Handle<JSObjectOrUndefined> PropertyCallbackArguments::CallPropertyEnumerator(
