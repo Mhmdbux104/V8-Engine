@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6d8654_164ab04b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-06-24T17:48:10Z",
+      "side": 1,
+      "message": "Hi Leszek,\n\nThis round of dead code elimination is a bit less rich than I hoped, just odds-n-ends.\n\nPlease feel free to push back if it feels like I\u0027m just \"poking holes\" in utility classes (e.g. the GetReceiver() method). Hard for me to say without deep familiarity in this space...though generally it seems good to avoid actual dead code sitting around, since there\u0027s no guarantee it\u0027s still be correct if someone starts calling it.\n\nThanks in advance for the review!",
+      "revId": "15e6c2d29264dc4e13be87252d0452c06b766363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
