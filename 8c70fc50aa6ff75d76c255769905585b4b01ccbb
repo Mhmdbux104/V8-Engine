@@ -50,6 +50,24 @@
       "message": "Any particular reason for checking the `map` directly instead of using `JSObject::IsExtensible`? In terms of future proofing these objects will never become global proxies, but I\u0027m not sure about the access check thing. I guess that will also never happen?",
       "revId": "8c70fc50aa6ff75d76c255769905585b4b01ccbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c074bcd_a22694ed",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3625,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-06-24T18:42:27Z",
+      "side": 1,
+      "message": "Yeah I don\u0027t think the other cases in JSObject::IsExtensible are things we need to worry about. But if we did it\u0027s even more confusing, since IsExtensible returns `true` for access-checked objects that aren\u0027t available.\n\nI\u0027d like to stick with this if it\u0027s OK with you to match the other analogous check in InstallConditionalFeatures.",
+      "parentUuid": "1186165a_e171b7fb",
+      "revId": "8c70fc50aa6ff75d76c255769905585b4b01ccbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
