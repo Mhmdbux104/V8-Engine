@@ -22,6 +22,30 @@
       },
       "revId": "38af280c59988e615eefbc7e5f34d634619704a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a7e1d9_bf439d57",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4827,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-24T09:17:38Z",
+      "side": 0,
+      "message": "Ack. Deleted handwritten assembly is best handwritten assembly.",
+      "parentUuid": "122aa488_5b689692",
+      "range": {
+        "startLine": 4827,
+        "startChar": 4,
+        "endLine": 4827,
+        "endChar": 25
+      },
+      "revId": "38af280c59988e615eefbc7e5f34d634619704a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
