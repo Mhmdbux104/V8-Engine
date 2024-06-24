@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de5573e0_634ced93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-24T11:12:32Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "31f70a7e2826d30671c15bd1220c4ac2f86e4dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bffcc4e_9bad0709",
+        "filename": "src/api/api-arguments-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-24T11:12:32Z",
+      "side": 1,
+      "message": "This change is ok because our internal setters were forced to set the return value in any case while for the embedders the empty handle was treated as \"success\".",
+      "revId": "31f70a7e2826d30671c15bd1220c4ac2f86e4dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

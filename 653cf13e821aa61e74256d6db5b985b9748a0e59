@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab594039_aec04909",
+        "filename": "test/cctest/test-api-interceptors.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-24T11:12:32Z",
+      "side": 0,
+      "message": "I just moved this setter up closer to `CheckThisIndexedPropertySetter`.",
+      "revId": "653cf13e821aa61e74256d6db5b985b9748a0e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
