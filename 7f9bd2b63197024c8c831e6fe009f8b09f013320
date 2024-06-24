@@ -34,6 +34,24 @@
       "parentUuid": "5b31b312_2687768b",
       "revId": "7f9bd2b63197024c8c831e6fe009f8b09f013320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8441ffac_0a1817dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-24T11:49:24Z",
+      "side": 1,
+      "message": "Hmm, I see, thanks. I will abandon this change. I will submit only the other CL with the tables.",
+      "parentUuid": "a12776bd_9a46c314",
+      "revId": "7f9bd2b63197024c8c831e6fe009f8b09f013320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
