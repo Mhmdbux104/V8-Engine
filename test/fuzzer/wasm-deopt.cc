@@ -65,11 +65,7 @@ std::vector<ExecutionResult> PerformReferenceRun(
 
   auto arguments = base::OwnedVector<Handle<Object>>::New(1);
 
-  for (const std::string& callee_name : callees) {
-    Handle<WasmExportedFunction> callee =
-        testing::GetExportedFunction(isolate, instance, callee_name.c_str())
-            .ToHandleChecked();
-
+  for (uint32_t i = 0; i < callees.size(); ++i) {
     struct OomCallbackData {
       Isolate* isolate;
       bool heap_limit_reached{false};
@@ -88,7 +84,7 @@ std::vector<ExecutionResult> PerformReferenceRun(
     isolate->heap()->AddNearHeapLimitCallback(heap_limit_callback,
                                               &oom_callback_data);
 
-    arguments[0] = callee;
+    arguments[0] = handle(Smi::FromInt(i), isolate);
     std::unique_ptr<const char[]> exception;
     int32_t result = testing::CallWasmFunctionForTesting(
         isolate, instance, "main", arguments.as_vector(), &exception);
@@ -185,6 +181,14 @@ void FuzzIt(base::Vector<const uint8_t> data) {
     GenerateTestCase(i_isolate, wire_bytes, valid);
   }
 
+  ErrorThrower thrower(i_isolate, "WasmFuzzerSyncCompile");
+  MaybeHandle<WasmModuleObject> compiled = GetWasmEngine()->SyncCompile(
+      i_isolate, enabled_features, compile_imports, &thrower, wire_bytes);
+  if (!valid) {
+    FATAL("Generated module should validate, but got: %s\n",
+          thrower.error_msg());
+  }
+
   std::vector<ExecutionResult> reference_results = PerformReferenceRun(
       callees, wire_bytes, compile_imports, enabled_features, valid, i_isolate);
 
@@ -194,9 +198,6 @@ void FuzzIt(base::Vector<const uint8_t> data) {
     return;
   }
 
-  ErrorThrower thrower(i_isolate, "WasmFuzzerSyncCompile");
-  MaybeHandle<WasmModuleObject> compiled = GetWasmEngine()->SyncCompile(
-      i_isolate, enabled_features, compile_imports, &thrower, wire_bytes);
   Handle<WasmModuleObject> module_object = compiled.ToHandleChecked();
   Handle<WasmInstanceObject> instance =
       GetWasmEngine()
@@ -216,12 +217,9 @@ void FuzzIt(base::Vector<const uint8_t> data) {
   }
 
   size_t num_callees = reference_results.size();
-  for (size_t i = 0; i < num_callees; ++i) {
+  for (uint32_t i = 0; i < num_callees; ++i) {
     auto arguments = base::OwnedVector<Handle<Object>>::New(1);
-    Handle<WasmExportedFunction> callee =
-        testing::GetExportedFunction(i_isolate, instance, callees[i].c_str())
-            .ToHandleChecked();
-    arguments[0] = callee;
+    arguments[0] = handle(Smi::FromInt(i), i_isolate);
     std::unique_ptr<const char[]> exception;
     int32_t result_value = testing::CallWasmFunctionForTesting(
         i_isolate, instance, "main", arguments.as_vector(), &exception);
