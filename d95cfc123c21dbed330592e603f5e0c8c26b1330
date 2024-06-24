@@ -16,6 +16,23 @@
       "message": "Matthias: PTAL.\n\nClemens: FYI. This is how easy the fix turned out to be.",
       "revId": "d95cfc123c21dbed330592e603f5e0c8c26b1330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0eaf7e2_71a2f816",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-24T18:15:10Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d95cfc123c21dbed330592e603f5e0c8c26b1330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
