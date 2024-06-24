@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5d927f_b1a50a34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-24T23:58:03Z",
+      "side": 1,
+      "message": "Nico, this is not 100% done but we\u0027re both touching setup-builtins currently and I wanted to get your thoughts so I don\u0027t step on your toes too much.",
+      "revId": "bacb91ac1c6249fc6d346b01d1b4bcbd0313d4be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
