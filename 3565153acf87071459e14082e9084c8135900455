@@ -33,6 +33,46 @@
       "message": "Gentle ping",
       "revId": "3565153acf87071459e14082e9084c8135900455",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4ea765_abb260e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-24T12:19:02Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "3565153acf87071459e14082e9084c8135900455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7166ec02_765cf80c",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-24T12:19:02Z",
+      "side": 1,
+      "message": "IIUC you only need one direction of the swap, right? So this could be:\n`isolate_-\u003ewasm_stacks()[index_] \u003d isolate_-\u003ewasm_stacks().back();`",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 79
+      },
+      "revId": "3565153acf87071459e14082e9084c8135900455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
