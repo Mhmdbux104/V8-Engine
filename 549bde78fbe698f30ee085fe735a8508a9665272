@@ -16,6 +16,161 @@
       "message": "PTAL",
       "revId": "549bde78fbe698f30ee085fe735a8508a9665272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c69e3593_c34baadf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-24T17:07:55Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "549bde78fbe698f30ee085fe735a8508a9665272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "338b5041_1c738150",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-24T17:07:55Z",
+      "side": 1,
+      "message": "This looks unnecessary.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "549bde78fbe698f30ee085fe735a8508a9665272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf02e0f_6a23bccd",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-24T17:07:55Z",
+      "side": 1,
+      "message": "It\u0027s probably a good idea to also overwrite `stack`\u0027s entire memory with a recognizable zap value at this point, at least `#if DEBUG`, we could also consider doing it unconditionally as a security safeguard. Ideally, define a new zap value that\u0027s only used here (see e.g. `kZapValue` in `globals.h` for precedent), to make it recognizable if it ever shows up in debugging sessions or crash reports.",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "549bde78fbe698f30ee085fe735a8508a9665272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c925d25_8aafcc10",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-24T17:07:55Z",
+      "side": 1,
+      "message": "Why not simply `return size_;`? Seems we\u0027re keeping track of it anyway.",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "549bde78fbe698f30ee085fe735a8508a9665272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "129f31ef_969efd24",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-24T17:07:55Z",
+      "side": 1,
+      "message": "Since `stack_pool_` is a nested object, this is included in `sizeof(WasmEngine)`, so it\u0027s not necessary to add it manually here again.",
+      "range": {
+        "startLine": 1934,
+        "startChar": 14,
+        "endLine": 1934,
+        "endChar": 35
+      },
+      "revId": "549bde78fbe698f30ee085fe735a8508a9665272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d733e66e_b20b5cf3",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-24T17:07:55Z",
+      "side": 1,
+      "message": "nit: don\u0027t need `roots.h` when you have `roots-inl.h`.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "549bde78fbe698f30ee085fe735a8508a9665272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5f857f_59a57644",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-06-24T17:07:55Z",
+      "side": 1,
+      "message": "nit: `Cast\u003cWasmContinuationObject\u003e`?",
+      "range": {
+        "startLine": 668,
+        "startChar": 6,
+        "endLine": 668,
+        "endChar": 42
+      },
+      "revId": "549bde78fbe698f30ee085fe735a8508a9665272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
