@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1cd47ff_27d7afd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-24T11:00:15Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "efa548f8e48cf4be76efd04dcbe0082340ab307f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cc987cf_7f19d6ee",
+        "filename": "src/api/api-arguments-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-24T11:00:15Z",
+      "side": 1,
+      "message": "This change of default value is ok given that historically the embedders were forced to set the return value to something in order to indicate that the request was intercepted.",
+      "revId": "efa548f8e48cf4be76efd04dcbe0082340ab307f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e3eba0_def44418",
+        "filename": "src/api/api-arguments-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-24T11:00:15Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "efa548f8e48cf4be76efd04dcbe0082340ab307f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
