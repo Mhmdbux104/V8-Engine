@@ -33,6 +33,23 @@
       "message": "Thanks, lgtm!",
       "revId": "5dc34b2311d639752d810965dc473599dc41abe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0552397e_b22cd52a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-06-24T16:31:52Z",
+      "side": 1,
+      "message": "thanks everyone :)",
+      "revId": "5dc34b2311d639752d810965dc473599dc41abe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
