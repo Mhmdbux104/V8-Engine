@@ -73,6 +73,30 @@
       },
       "revId": "3565153acf87071459e14082e9084c8135900455",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58148c5b_49fae2b1",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-24T12:34:56Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "7166ec02_765cf80c",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 79
+      },
+      "revId": "3565153acf87071459e14082e9084c8135900455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
