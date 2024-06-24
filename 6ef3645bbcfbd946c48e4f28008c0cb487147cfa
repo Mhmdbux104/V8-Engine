@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab83d35e_c54e772b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-06-24T14:31:09Z",
+      "side": 1,
+      "message": "ptal.\n\nand I was already celebrating how quiet the fuzzers are...",
+      "revId": "6ef3645bbcfbd946c48e4f28008c0cb487147cfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
