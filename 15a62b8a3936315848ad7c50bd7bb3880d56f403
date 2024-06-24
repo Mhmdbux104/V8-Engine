@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf62560_13383956",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-24T10:26:37Z",
+      "side": 1,
+      "message": "Thanks! Quick question: I will add the same tests from table64-limits to table-limits, so it\u0027s not tested only for table64. Does it sound ok to you?",
+      "revId": "15a62b8a3936315848ad7c50bd7bb3880d56f403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
