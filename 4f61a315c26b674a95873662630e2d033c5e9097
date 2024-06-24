@@ -16,6 +16,69 @@
       "message": "Hello Michael. Are other reviewers required for this CL? I tried adding, but found that your name was included as owner in every updated file in this CL. Please let me what\u0027s needed in order to move this CL forward.",
       "revId": "4f61a315c26b674a95873662630e2d033c5e9097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd2217e_ee1c8ab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-24T10:25:17Z",
+      "side": 1,
+      "message": "The CL overall lgtm. \n\nI have two remaining questions on the snapshot stuff. Leszek there is the better owner though, so if he is fine, we can move ahead and land this.",
+      "revId": "4f61a315c26b674a95873662630e2d033c5e9097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b5cadf_2838290f",
+        "filename": "src/snapshot/embedded/embedded-file-writer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-24T10:25:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this prevent us from putting `WriteDirectiveOrSeparator()` behind !zos?",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 27
+      },
+      "revId": "4f61a315c26b674a95873662630e2d033c5e9097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72dabb43_970790f8",
+        "filename": "src/snapshot/embedded/embedded-file-writer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-24T10:25:17Z",
+      "side": 1,
+      "message": "I wonder if we should make this a virtual somehwere to allow specialization?",
+      "range": {
+        "startLine": 218,
+        "startChar": 25,
+        "endLine": 218,
+        "endChar": 60
+      },
+      "revId": "4f61a315c26b674a95873662630e2d033c5e9097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
