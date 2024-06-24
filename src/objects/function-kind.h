@@ -158,6 +158,10 @@ inline bool IsClassMembersInitializerFunction(FunctionKind kind) {
                          FunctionKind::kClassStaticInitializerFunction);
 }
 
+inline bool IsClassStaticInitializerFunction(FunctionKind kind) {
+  return kind == FunctionKind::kClassStaticInitializerFunction;
+}
+
 inline bool IsConstructable(FunctionKind kind) {
   return base::IsInRange(kind, FunctionKind::kNormalFunction,
                          FunctionKind::kDerivedConstructor);
