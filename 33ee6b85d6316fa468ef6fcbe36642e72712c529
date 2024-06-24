@@ -33,6 +33,24 @@
       "message": "This comment is outdated. And same for s390.",
       "revId": "33ee6b85d6316fa468ef6fcbe36642e72712c529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88fa462c_ecdb8a18",
+        "filename": "src/builtins/ppc/builtins-ppc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3499,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-06-24T12:03:38Z",
+      "side": 1,
+      "message": "I will actually update this in a followup cl on both platforms.",
+      "parentUuid": "f8e78013_d3401631",
+      "revId": "33ee6b85d6316fa468ef6fcbe36642e72712c529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
