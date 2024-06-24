@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b03549a_80f41304",
+        "filename": "src/snapshot/embedded/embedded-file-writer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-06-24T15:21:50Z",
+      "side": 1,
+      "message": "This call is not used on z/OS (it\u0027s guarded above by `#if V8_TARGET_ARCH_IA32 || V8_TARGET_ARCH_X64`). However, I\u0027ve now removed the guard for WriteDirectiveOrSeparator() and WriteLineEndIfNeeded().",
+      "parentUuid": "69b5cadf_2838290f",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 27
+      },
+      "revId": "4f61a315c26b674a95873662630e2d033c5e9097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72dabb43_970790f8",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-06-24T10:25:17Z",
       "side": 1,
       "message": "I wonder if we should make this a virtual somehwere to allow specialization?",
+      "range": {
+        "startLine": 218,
+        "startChar": 25,
+        "endLine": 218,
+        "endChar": 60
+      },
+      "revId": "4f61a315c26b674a95873662630e2d033c5e9097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34add0bc_ffd6fe67",
+        "filename": "src/snapshot/embedded/embedded-file-writer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-06-24T15:21:50Z",
+      "side": 1,
+      "message": "@leszeks@chromium.org please advise.",
+      "parentUuid": "72dabb43_970790f8",
       "range": {
         "startLine": 218,
         "startChar": 25,
