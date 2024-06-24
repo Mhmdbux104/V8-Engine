@@ -6032,6 +6032,25 @@ bool v8::String::IsExternalOneByte() const {
   return false;
 }
 
+Local<v8::String> v8::String::ToInternalizedString(Isolate* v8_isolate) {
+  auto* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  auto str = Utils::OpenDirectHandle(this);
+  if (i::StringShape(*str).IsInternalized()) {
+    return Utils::ToLocal(str, isolate);
+  }
+  i::DisallowGarbageCollection no_gc;
+  if (str->IsOneByteRepresentation()) {
+    base::Vector<const uint8_t> char_vector =
+        str->GetCharVector<uint8_t>(no_gc);
+    return Utils::ToLocal(isolate->factory()->InternalizeString(char_vector),
+                          isolate);
+  }
+  base::Vector<const base::uc16> char_vector =
+      str->GetCharVector<base::uc16>(no_gc);
+  return Utils::ToLocal(isolate->factory()->InternalizeString(char_vector),
+                        isolate);
+}
+
 void v8::String::VerifyExternalStringResource(
     v8::String::ExternalStringResource* value) const {
   i::DisallowGarbageCollection no_gc;
