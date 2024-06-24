@@ -1509,9 +1509,9 @@ void WebAssemblyMemoryImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
   // Parse the 'maximum' property of the descriptor.
   int64_t maximum = i::WasmMemoryObject::kNoMaximum;
-  if (!GetOptionalIntegerProperty(isolate, &thrower, context, descriptor,
-                                  v8_str(isolate, "maximum"), nullptr, &maximum,
-                                  initial, max_supported_pages)) {
+  if (!GetOptionalIntegerProperty(
+          isolate, &thrower, context, descriptor, v8_str(isolate, "maximum"),
+          nullptr, &maximum, initial, std::numeric_limits<uint32_t>::max())) {
     DCHECK(i_isolate->has_exception() || thrower.error());
     return;
   }

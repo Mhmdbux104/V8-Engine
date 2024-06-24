@@ -9,6 +9,7 @@
 #include "src/base/atomicops.h"
 #include "src/codegen/compiler.h"
 #include "src/compiler/wasm-compiler.h"
+#include "src/flags/flags.h"
 #include "src/logging/counters-scopes.h"
 #include "src/logging/metrics.h"
 #include "src/numbers/conversions-inl.h"
@@ -1077,6 +1078,18 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   // Set up the memory buffers and memory objects and attach them to the
   // instance.
   //--------------------------------------------------------------------------
+  // Throw a runtime error if the initial size of a memory size is oob.
+  for (const WasmMemory& memory : module_->memories) {
+    uint32_t max_pages =
+        memory.is_memory64 ? kSpecMaxMemory64Pages : kSpecMaxMemory32Pages;
+    if (memory.initial_pages > max_pages) {
+      thrower_->RangeError(
+          "initial memory size (%u pages) is larger than implementation limit "
+          "(%u pages)",
+          memory.initial_pages, max_pages);
+    }
+  }
+
   if (is_asmjs_module(module_)) {
     CHECK_EQ(1, module_->memories.size());
     Handle<JSArrayBuffer> buffer;

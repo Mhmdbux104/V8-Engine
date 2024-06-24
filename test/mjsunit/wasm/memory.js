@@ -8,7 +8,8 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
 
 // Basic tests.
 
-var outOfUint32RangeValue = 1e12;
+const outOfUint32RangeValue = 1e12;
+const max_num_pages = 65536;
 
 function assertMemoryIsValid(memory) {
   assertSame(WebAssembly.Memory.prototype, memory.__proto__);
@@ -95,4 +96,91 @@ function assertMemoryIsValid(memory) {
   assertTrue(10*kPageSize == memory.buffer.byteLength);
   assertMemoryIsValid(memory);
   assertThrows(() => memory.grow(21));
+})();
+
+(function TestMemoryOOBInitialSize() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  builder.addMemory(max_num_pages + 1);
+
+  assertTrue(WebAssembly.validate(builder.toBuffer()));
+  assertThrows(
+      () => builder.instantiate(), RangeError,
+      'WebAssembly.Instance(): initial memory size (65537 pages) is larger ' +
+          'than implementation limit (65536 pages)');
+})();
+
+(function TestJSMemoryOOBInitialSize() {
+  print(arguments.callee.name);
+  assertThrows(
+      () => new WebAssembly.Memory({initial: max_num_pages + 1, index: 'i32'}),
+      RangeError, /above the upper bound/);
+})();
+
+(function TestMemoryOOBDeclaredMaximum() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  builder.addMemory(1, max_num_pages + 1);
+
+  // Note that we should not throw an error if the declared maximum amount of
+  // pages is oob. We will instead fail when growing at runtime.
+  assertTrue(WebAssembly.validate(builder.toBuffer()));
+  builder.instantiate();
+})();
+
+(function TestJSMemoryOOBDeclaredMaximum() {
+  print(arguments.callee.name);
+  // Note that we should not throw an error if the declared maximum amount of
+  // pages is oob. We will instead fail when growing at runtime.
+  let mem = new WebAssembly.Memory(
+      {initial: 1, maximum: max_num_pages + 1, index: 'i32'});
+})();
+
+function exportMemoryGrow(builder, memory) {
+  builder.addFunction('grow', makeSig([kWasmI32], [kWasmI32]))
+      .addBody([
+        kExprLocalGet, 0,    // local.get 0
+        kExprMemoryGrow, 0,  // memory.grow 0
+      ])
+      .exportFunc();
+}
+
+(function TestMemoryGrowOOB() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  let mem = builder.addMemory(1);
+
+  exportMemoryGrow(builder, mem);
+  let exports = builder.instantiate().exports;
+  assertEquals(-1, exports.grow(max_num_pages));
+})();
+
+(function TestJSMemoryGrowOOB() {
+  print(arguments.callee.name);
+  let mem = new WebAssembly.Memory({initial: 1, index: 'i32'});
+  assertThrows(
+      () => mem.grow(max_num_pages), RangeError,
+      /Unable to grow instance memory/);
+})();
+
+(function TestMemoryGrowOOBMaxSize() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  let mem = builder.addMemory(1, max_num_pages + 1, false);
+
+  exportMemoryGrow(builder, mem);
+  // We should not throw an error if the declared maximum amount of pages is
+  // oob.
+  assertTrue(WebAssembly.validate(builder.toBuffer()));
+  let exports = builder.instantiate().exports;
+  assertEquals(-1, exports.grow(max_num_pages));
+})();
+
+(function TestJSMemoryGrowOOBMaxSize() {
+  print(arguments.callee.name);
+  let mem = new WebAssembly.Memory(
+      {initial: 1, maximum: max_num_pages + 1, index: 'i32'});
+  assertThrows(
+      () => mem.grow(max_num_pages), RangeError,
+      /Unable to grow instance memory/);
 })();

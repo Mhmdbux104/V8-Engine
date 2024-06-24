@@ -147,11 +147,18 @@ function allowOOM(fn) {
   let builder = new WasmModuleBuilder();
   builder.addMemory64(max_num_pages + 1);
 
-  assertFalse(WebAssembly.validate(builder.toBuffer()));
+  assertTrue(WebAssembly.validate(builder.toBuffer()));
   assertThrows(
-      () => builder.toModule(), WebAssembly.CompileError,
-      'WebAssembly.Module(): initial memory size (262145 pages) is larger ' +
-          'than implementation limit (262144 pages) @+12');
+      () => builder.instantiate(), RangeError,
+      'WebAssembly.Instance(): initial memory size (262145 pages) is larger ' +
+          'than implementation limit (262144 pages)');
+})();
+
+(function TestJSTooBigDeclaredIntitial() {
+  print(arguments.callee.name);
+  assertThrows(
+      () => new WebAssembly.Memory({initial: max_num_pages + 1, index: 'i64'}),
+      RangeError, /above the upper bound/);
 })();
 
 (function TestTooBigDeclaredMaximum() {
@@ -159,11 +166,18 @@ function allowOOM(fn) {
   let builder = new WasmModuleBuilder();
   builder.addMemory64(1, max_num_pages + 1);
 
-  assertFalse(WebAssembly.validate(builder.toBuffer()));
-  assertThrows(
-      () => builder.toModule(), WebAssembly.CompileError,
-      'WebAssembly.Module(): maximum memory size (262145 pages) is larger ' +
-          'than implementation limit (262144 pages) @+13');
+  // Note that we should not throw an error if the declared maximum amount of
+  // pages is oob. We will instead fail when growing at runtime.
+  assertTrue(WebAssembly.validate(builder.toBuffer()));
+  builder.instantiate();
+})();
+
+(function TestJSTooBigDeclaredMaximum() {
+  print(arguments.callee.name);
+  // Note that we should not throw an error if the declared maximum amount of
+  // pages is oob. We will instead fail when growing at runtime.
+  let mem = new WebAssembly.Memory(
+      {initial: 1, maximum: max_num_pages + 1, index: 'i64'});
 })();
 
 (function TestGrow64() {
@@ -189,6 +203,58 @@ function allowOOM(fn) {
   assertEquals(-1n, instance.exports.grow(1n << 63n));
   assertEquals(-1n, instance.exports.grow(7n));  // Above the maximum of 10.
   assertEquals(4n, instance.exports.grow(6n));   // Just at the maximum of 10.
+})();
+
+(function TestGrow64OOB() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  builder.addMemory64(1);
+
+  builder.addFunction('grow', makeSig([kWasmI64], [kWasmI64]))
+      .addBody([
+        kExprLocalGet, 0,    // local.get 0
+        kExprMemoryGrow, 0,  // memory.grow 0
+      ])
+      .exportFunc();
+
+  let instance = builder.instantiate();
+
+  assertEquals(-1n, instance.exports.grow(BigInt(max_num_pages)));
+})();
+
+(function TestJSGrow64OOB() {
+  print(arguments.callee.name);
+  let mem = new WebAssembly.Memory({initial: 1, index: 'i64'});
+  assertThrows(
+      () => mem.grow(max_num_pages), RangeError,
+      /Unable to grow instance memory/);
+})();
+
+(function TestGrow64OOBMaxSize() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  builder.addMemory64(1, max_num_pages + 1, false);
+  builder.addFunction('grow', makeSig([kWasmI64], [kWasmI64]))
+      .addBody([
+        kExprLocalGet, 0,    // local.get 0
+        kExprMemoryGrow, 0,  // memory.grow 0
+      ])
+      .exportFunc();
+
+  // We should not throw an error if the declared maximum amount of pages is
+  // oob.
+  assertTrue(WebAssembly.validate(builder.toBuffer()));
+  let instance = builder.instantiate();
+  assertEquals(-1n, instance.exports.grow(BigInt(max_num_pages)));
+})();
+
+(function TestJSGrow64OOBMaxSize() {
+  print(arguments.callee.name);
+  let mem = new WebAssembly.Memory(
+      {initial: 1, maximum: max_num_pages + 1, index: 'i64'});
+  assertThrows(
+      () => mem.grow(max_num_pages), RangeError,
+      /Unable to grow instance memory/);
 })();
 
 (function TestGrow64_ToMemory() {

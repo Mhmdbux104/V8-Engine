@@ -761,7 +761,7 @@ class ModuleDecoderImpl : public Decoder {
           consume_resizable_limits(
               "element count", "elements", v8_flags.wasm_max_table_size,
               &table->initial_size, table->has_maximum_size,
-              std::numeric_limits<uint32_t>::max(), &table->maximum_size,
+              &table->maximum_size,
               table->is_table64 ? k64BitLimits : k32BitLimits);
           break;
         }
@@ -789,12 +789,10 @@ class ModuleDecoderImpl : public Decoder {
           external_memory->index = mem_index;
 
           consume_memory_flags(external_memory);
-          uint32_t max_pages = external_memory->is_memory64
-                                   ? kSpecMaxMemory64Pages
-                                   : kSpecMaxMemory32Pages;
           consume_resizable_limits(
-              "memory", "pages", max_pages, &external_memory->initial_pages,
-              external_memory->has_maximum_pages, max_pages,
+              "memory", "pages", std::numeric_limits<uint32_t>::max(),
+              &external_memory->initial_pages,
+              external_memory->has_maximum_pages,
               &external_memory->maximum_pages,
               external_memory->is_memory64 ? k64BitLimits : k32BitLimits);
           break;
@@ -916,8 +914,7 @@ class ModuleDecoderImpl : public Decoder {
       // oob. We will instead fail when growing at runtime.
       consume_resizable_limits(
           "table elements", "elements", v8_flags.wasm_max_table_size,
-          &table->initial_size, table->has_maximum_size,
-          std::numeric_limits<uint32_t>::max(), &table->maximum_size,
+          &table->initial_size, table->has_maximum_size, &table->maximum_size,
           table->is_table64 ? k64BitLimits : k32BitLimits);
 
       if (has_initializer) {
@@ -959,11 +956,10 @@ class ModuleDecoderImpl : public Decoder {
       memory->index = static_cast<uint32_t>(imported_memories + i);
       if (tracer_) tracer_->MemoryOffset(pc_offset());
       consume_memory_flags(memory);
-      uint32_t max_pages =
-          memory->is_memory64 ? kSpecMaxMemory64Pages : kSpecMaxMemory32Pages;
       consume_resizable_limits(
-          "memory", "pages", max_pages, &memory->initial_pages,
-          memory->has_maximum_pages, max_pages, &memory->maximum_pages,
+          "memory", "pages", std::numeric_limits<uint32_t>::max(),
+          &memory->initial_pages, memory->has_maximum_pages,
+          &memory->maximum_pages,
           memory->is_memory64 ? k64BitLimits : k32BitLimits);
     }
     UpdateComputedMemoryInformation();
@@ -2001,8 +1997,8 @@ class ModuleDecoderImpl : public Decoder {
   enum ResizableLimitsType : bool { k32BitLimits, k64BitLimits };
   void consume_resizable_limits(const char* name, const char* units,
                                 uint32_t max_initial, uint32_t* initial,
-                                bool has_maximum, uint32_t max_maximum,
-                                uint32_t* maximum, ResizableLimitsType type) {
+                                bool has_maximum, uint32_t* maximum,
+                                ResizableLimitsType type) {
     const uint8_t* pos = pc();
     // Note that even if we read the values as 64-bit value, all V8 limits are
     // still within uint32_t range.
@@ -2025,6 +2021,7 @@ class ModuleDecoderImpl : public Decoder {
       uint64_t maximum_64 = type == k64BitLimits
                                 ? consume_u64v("maximum size", tracer_)
                                 : consume_u32v("maximum size", tracer_);
+      uint32_t max_maximum = std::numeric_limits<uint32_t>::max();
       if (maximum_64 > max_maximum) {
         errorf(pos,
                "maximum %s size (%" PRIu64

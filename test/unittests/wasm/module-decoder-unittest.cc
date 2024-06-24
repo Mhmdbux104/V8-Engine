@@ -4,6 +4,8 @@
 
 #include "src/wasm/module-decoder.h"
 
+#include <cstdint>
+
 #include "src/wasm/branch-hint-map.h"
 #include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-features.h"
@@ -1440,15 +1442,18 @@ TEST_F(WasmModuleVerifyTest, DataWithoutMemory) {
 }
 
 TEST_F(WasmModuleVerifyTest, MaxMaximumMemorySize) {
+  const uint32_t max_num_pages = 65536;
   {
-    const uint8_t data[] = {
-        SECTION(Memory, ENTRY_COUNT(1), kWithMaximum, 0, U32V_3(65536))};
+    const uint8_t data[] = {SECTION(Memory, ENTRY_COUNT(1), kWithMaximum, 0,
+                                    U32V_3(max_num_pages))};
     EXPECT_VERIFIES(data);
   }
   {
-    const uint8_t data[] = {
-        SECTION(Memory, ENTRY_COUNT(1), kWithMaximum, 0, U32V_3(65537))};
-    EXPECT_FAILURE(data);
+    // Note that we should not throw an error if the declared maximum amount of
+    // pages is oob. We will instead fail when growing at runtime.
+    const uint8_t data[] = {SECTION(Memory, ENTRY_COUNT(1), kWithMaximum, 0,
+                                    U32V_3(max_num_pages + 1))};
+    EXPECT_VERIFIES(data);
   }
 }
 

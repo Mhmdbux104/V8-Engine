@@ -445,9 +445,9 @@ assertThrows(
 assertThrows(
     () => new Memory({initial: Math.pow(2, 32)}), TypeError,
     /must be in the unsigned long range/);
-assertThrows(
-    () => new Memory({initial: 1, maximum: Math.pow(2, 32) / Math.pow(2, 14)}),
-    RangeError, /is above the upper bound/);
+assertTrue(
+    new Memory({initial: 1, maximum: Math.pow(2, 32) / Math.pow(2, 14)})
+        instanceof Memory);
 assertThrows(
     () => new Memory({initial: 2, maximum: 1}), RangeError,
     /is below the lower bound/);
