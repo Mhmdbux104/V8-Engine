@@ -16,6 +16,24 @@
       "message": "@clemensb@chromium.org: PTAL. This fixes the issue. I\u0027m not 100% convinced that `--liftoff-only` is enough to get rid of the timeouts. The random module generation generates struct hierarchies that require huge amounts of instructions to instantiate a single struct of a given type (when the type uses multiple non-nullable references to other structs which themselves can also have multiple non-nullable references to other structs etc.)\n\nIn functions we can always do `ref.null $x; ref.as_non_null;` but that doesn\u0027t work for initializer expressions.",
       "revId": "13034d8343217079dc03758185e2b671dd5c2e7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0efa515_61564621",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-24T10:16:37Z",
+      "side": 1,
+      "message": "Ack, thanks for the background. This should at least fix the DCHECK error, for getting rid of all timeouts we might need some follow-up work.",
+      "parentUuid": "b0dde9d6_1ef997ef",
+      "revId": "13034d8343217079dc03758185e2b671dd5c2e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
