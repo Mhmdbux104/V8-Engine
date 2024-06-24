@@ -588,8 +588,11 @@ void SharedFunctionInfo::SetScopeInfo(Tagged<ScopeInfo> scope_info,
   }
   DCHECK(IsString(name) || name == kNoSharedNameSentinel);
   // Only set the function name for function scopes.
-  scope_info->SetFunctionName(name);
-  if (HasInferredName() && inferred_name()->length() != 0) {
+  if (scope_info->FunctionName() != name) {
+    scope_info->SetFunctionName(name);
+  }
+  if (HasInferredName() && inferred_name()->length() != 0 &&
+      scope_info->InferredFunctionName() != inferred_name()) {
     scope_info->SetInferredFunctionName(inferred_name());
   }
   set_name_or_scope_info(scope_info, kReleaseStore, mode);
