@@ -86,6 +86,24 @@
       "parentUuid": "065243d9_98581b3b",
       "revId": "9e9af8620b17050ba584eca3e1a0c85f498ee6c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91f8e98_e0ced5af",
+        "filename": "test/mjsunit/wasm/table64-limits.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-24T10:10:50Z",
+      "side": 1,
+      "message": "Returning `-1` is the right thing to do at runtime. The user program can then handle this.\nWhile we would technically be allowed to fail with a `RangeError`, we want to fail gracefully (by returning `-1`) whenever possible.",
+      "parentUuid": "24a360ef_f10cd89f",
+      "revId": "9e9af8620b17050ba584eca3e1a0c85f498ee6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
