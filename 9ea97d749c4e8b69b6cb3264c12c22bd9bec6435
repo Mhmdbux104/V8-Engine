@@ -34,6 +34,24 @@
       "parentUuid": "4fa5b19f_2aadbc30",
       "revId": "9ea97d749c4e8b69b6cb3264c12c22bd9bec6435",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0056ed2_b3fdb4af",
+        "filename": "src/builtins/ppc/builtins-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4006,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-06-24T11:28:33Z",
+      "side": 0,
+      "message": "Thanks for confirming.\n\nThe only unchanged remaining usage of it would be https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/ppc/builtins-ppc.cc;l\u003d3509, I believe I will need to change `arg_stack_space` to 0 as we reserve that space now in EnterExitFrame.",
+      "parentUuid": "486f93f7_bb348f34",
+      "revId": "9ea97d749c4e8b69b6cb3264c12c22bd9bec6435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

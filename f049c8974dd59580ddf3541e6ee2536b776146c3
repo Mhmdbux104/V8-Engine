@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "554d7e5a_73d8ef7f",
+        "filename": "src/builtins/ppc/builtins-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3974,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-06-24T11:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efab0695_902aaf44",
+      "range": {
+        "startLine": 3974,
+        "startChar": 60,
+        "endLine": 3974,
+        "endChar": 65
+      },
+      "revId": "f049c8974dd59580ddf3541e6ee2536b776146c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c477ccf_872ba7bd",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-06-24T09:06:30Z",
       "side": 1,
       "message": "Please add a comment `  // should_throw_on_error -\u003e kDontThrow, name` to be uniform with all the other platforms.",
+      "revId": "f049c8974dd59580ddf3541e6ee2536b776146c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7b6f293_78bab924",
+        "filename": "src/builtins/s390/builtins-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3862,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-06-24T11:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c477ccf_872ba7bd",
       "revId": "f049c8974dd59580ddf3541e6ee2536b776146c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
