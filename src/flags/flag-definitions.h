@@ -1313,7 +1313,7 @@ DEFINE_BOOL(
     warn_about_builtin_profile_data, false,
     "flag for mksnapshot, emit warnings when applying builtin profile data")
 DEFINE_STRING(
-    dump_builtins_hashes_to_file, nullptr,
+    dump_builtins_hashes_to_file, "builtins-hashes.txt",  // nullptr,
     "flag for mksnapshot, dump CSA builtins graph hashes to this file")
 
 DEFINE_BOOL(turbo_verify_allocation, DEBUG_BOOL,

@@ -5,22 +5,26 @@
 #ifndef V8_CODEGEN_TURBOSHAFT_BUILTIN_ASSEMBLER_H_
 #define V8_CODEGEN_TURBOSHAFT_BUILTIN_ASSEMBLER_H_
 
+#include "src/codegen/heap-object-list.h"
 #include "src/compiler/turboshaft/assembler.h"
 #include "src/compiler/turboshaft/define-assembler-macros.inc"
+#include "src/compiler/turboshaft/index.h"
 
-namespace v8::internal {
+namespace v8::internal::compiler::turboshaft {
 
-class TurboshaftBuiltinAssembler : public compiler::turboshaft::TSAssembler<> {
+#if 0
+template <template <typename> typename... Reducers>
+class TurboshaftBuiltinAssembler : public TSAssembler<Reducers...> {
  public:
-  // TODO(nicohartmann): Find a solution for the namespace problem.
-  using PipelineData = compiler::turboshaft::PipelineData;
-  using Word32 = compiler::turboshaft::Word32;
-  template <typename T>
-  using V = compiler::turboshaft::V<T>;
+  using base = TSAssembler<Reducers...>;
+  using ReducerList = typename base::ReducerList;
+  Assembler<ReducerList>& Asm() {
+    return *static_cast<Assembler<ReducerList>*>(this);
+  }
 
-  TurboshaftBuiltinAssembler(PipelineData* data, Isolate* isolate,
-                             compiler::turboshaft::Graph& graph, Zone* zone)
-      : TSAssembler(data, graph, graph, zone), isolate_(isolate) {}
+  TurboshaftBuiltinAssembler(PipelineData* data, Isolate* isolate, Graph& graph,
+                             Zone* zone)
+      : base(data, graph, graph, zone), isolate_(isolate) {}
 
   // TODO(nicohartmann): Could move the following into the assembler.
   template <typename BitField>
@@ -39,16 +43,19 @@ class TurboshaftBuiltinAssembler : public compiler::turboshaft::TSAssembler<> {
     }
   }
 
+#if 0
   V<Boolean> TrueConstant();
   V<Boolean> FalseConstant();
+#endif
 
   Isolate* isolate() { return isolate_; }
 
  private:
   Isolate* isolate_;
 };
+#endif
 
-}  // namespace v8::internal
+}  // namespace v8::internal::compiler::turboshaft
 
 #include "src/compiler/turboshaft/undef-assembler-macros.inc"
 
