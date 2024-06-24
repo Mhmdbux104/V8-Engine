@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6fa849f_cdc9c195",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-24T17:31:55Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "c7014132cd0344c54fe40f3023d8676456e16080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbb79cd_fca8f441",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-24T17:31:55Z",
+      "side": 1,
+      "message": "(Moved the list to the header file to have it close to the other important lists here.)",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 44
+      },
+      "revId": "c7014132cd0344c54fe40f3023d8676456e16080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
