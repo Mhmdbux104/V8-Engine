@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62f91a8e_a4f7d6d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-24T10:47:56Z",
+      "side": 1,
+      "message": "Can you check whether this has a measurable impact on maglev compile time?",
+      "revId": "95ca76d886894e654697daee79ed192b2bec7ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130444d7_7c401587",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-24T10:47:56Z",
+      "side": 1,
+      "message": "how about:\n```\nif (vobject-\u003eIsSealed()) {\n  vobject \u003d virtual_objects.FindAllocatedWith(vobject-\u003eallocation());\n}\nBuildDeoptFrameSingleValue(vobject, input_location, virtual_objects);\n```",
+      "range": {
+        "startLine": 1416,
+        "startChar": 8,
+        "endLine": 1416,
+        "endChar": 33
+      },
+      "revId": "95ca76d886894e654697daee79ed192b2bec7ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e603b21_e6475d05",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-24T10:47:56Z",
+      "side": 1,
+      "message": "nit: `ReplaceInlinedAllocationWithVirtualObject`",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 50
+      },
+      "revId": "95ca76d886894e654697daee79ed192b2bec7ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe5d99f_a3665a12",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 10478,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-24T10:47:56Z",
+      "side": 1,
+      "message": "citation needed -- are you sure we won\u0027t use `CreateHeapNumber` for mutable heap numbers on double-representation object fields?",
+      "range": {
+        "startLine": 10477,
+        "startChar": 54,
+        "endLine": 10478,
+        "endChar": 14
+      },
+      "revId": "95ca76d886894e654697daee79ed192b2bec7ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65311051_291062c4",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-24T10:47:56Z",
+      "side": 1,
+      "message": "what happens currently, one is clobbered?",
+      "range": {
+        "startLine": 380,
+        "startChar": 24,
+        "endLine": 380,
+        "endChar": 51
+      },
+      "revId": "95ca76d886894e654697daee79ed192b2bec7ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24793af4_ef196a01",
+        "filename": "src/maglev/maglev-ir-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-24T10:47:56Z",
+      "side": 1,
+      "message": "is there a property you can DCHECK on these nodes (e.g. that they\u0027re nodes with real values or something)? Maybe there should be a concept of placeholder nodes that we could check? This is in case we add more in the future.",
+      "range": {
+        "startLine": 114,
+        "startChar": 6,
+        "endLine": 114,
+        "endChar": 13
+      },
+      "revId": "95ca76d886894e654697daee79ed192b2bec7ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d2e7fb2_c3b04425",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 5028,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-24T10:47:56Z",
+      "side": 1,
+      "message": "please document Sealing a bit more (and I\u0027m not sure about this name, given that there\u0027s a JS concept called \"sealed\" --- maybe \"snapshotted\" or similar?)",
+      "range": {
+        "startLine": 5028,
+        "startChar": 7,
+        "endLine": 5028,
+        "endChar": 15
+      },
+      "revId": "95ca76d886894e654697daee79ed192b2bec7ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c52099_b76dcc55",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 5095,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-24T10:47:56Z",
+      "side": 1,
+      "message": "can this ever happen?",
+      "range": {
+        "startLine": 5095,
+        "startChar": 4,
+        "endLine": 5095,
+        "endChar": 19
+      },
+      "revId": "95ca76d886894e654697daee79ed192b2bec7ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
