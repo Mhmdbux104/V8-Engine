@@ -16,6 +16,24 @@
       "message": "Hey Clemens,\nCould you take a look please? We fail only on `wasm-spec-tests/tests/proposals/multi-memory/memory.js:105: Error: Wasm validation failure expected`",
       "revId": "7f9bd2b63197024c8c831e6fe009f8b09f013320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a12776bd_9a46c314",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-24T11:17:21Z",
+      "side": 1,
+      "message": "I checked, and it\u0027s this test: https://github.com/WebAssembly/spec/blob/main/test/core/memory.wast#L55\n\nLooking further, I found this validation rule for memory types: https://webassembly.github.io/spec/core/valid/types.html#memory-types\n\nSo indeed the maximum number of pages you can specify is 2^16 (corresponding to 4GiB of memory).\nFor tables, that limit is 2^32-1, see https://webassembly.github.io/spec/core/valid/types.html#table-types.\n\nIf those limits are exceeded, that must indeed be a validation error.\n\nFor memory64, those limits are not updated yet (see https://webassembly.github.io/memory64/core/valid/types.html#memory-types). So I guess there\u0027s nothing for us to do currently?",
+      "parentUuid": "5b31b312_2687768b",
+      "revId": "7f9bd2b63197024c8c831e6fe009f8b09f013320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
