@@ -16,6 +16,24 @@
       "message": "I can\u0027t reproduce the CI failure locally, are you sure it was caused by this commit?",
       "revId": "3695dcca968a26627ab1c40e3e8399dfe91f6cb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f67a035_b6a14f4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-24T18:46:37Z",
+      "side": 1,
+      "message": "The bot failed with it then passed without it, so signs point to yes.",
+      "parentUuid": "04df8f3a_71b9aa82",
+      "revId": "3695dcca968a26627ab1c40e3e8399dfe91f6cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
