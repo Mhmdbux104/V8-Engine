@@ -119,7 +119,6 @@ class Committee final {
   V(Code)                            \
   V(CodeWrapper)                     \
   V(InterceptorInfo)                 \
-  V(ScopeInfo)                       \
   V(SharedFunctionInfo)              \
   V(Symbol)
   // TODO(jgruber): Don't forget to extend ReadOnlyPromotionImpl::Verify when
@@ -156,7 +155,6 @@ class Committee final {
     return IsPromoCandidateCode(isolate, o->code(isolate));
   }
   DEF_PROMO_CANDIDATE(InterceptorInfo)
-  DEF_PROMO_CANDIDATE(ScopeInfo)
   static bool IsPromoCandidateSharedFunctionInfo(Isolate* isolate,
                                                  Tagged<SharedFunctionInfo> o) {
     // Only internal SFIs are guaranteed to remain immutable.
