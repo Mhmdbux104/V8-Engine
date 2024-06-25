@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "192fc49f_ddbcc45d",
+        "filename": "src/objects/source-text-module.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-06-25T23:23:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf5cb2c1_e0900b28",
+      "revId": "3eea850a2e210f9f1b249aa7e9016f32f60c25ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21703432_35f9c8c0",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-06-24T20:23:49Z",
       "side": 1,
       "message": "There\u0027s actually support in Torque for encoding things into a `Smi` more formally. Grep around for `SmiTagged`, see e.g. `SourceTextModuleFlags` in `source-text-module.tq`. Torque will then also generate specializations of `base::BitField` for you to use from C++ instead of manual shifting.",
+      "revId": "3eea850a2e210f9f1b249aa7e9016f32f60c25ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6a7f67_bd719012",
+        "filename": "src/objects/source-text-module.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-06-25T23:23:13Z",
+      "side": 1,
+      "message": "Yes, I was in a wrong impression about bit field that it is only about bit flags. Thanks for the suggestion, updated!",
+      "parentUuid": "21703432_35f9c8c0",
       "revId": "3eea850a2e210f9f1b249aa7e9016f32f60c25ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
