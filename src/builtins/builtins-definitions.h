@@ -168,7 +168,7 @@ namespace internal {
   ASM(ResumeGeneratorTrampoline, ResumeGenerator)                              \
                                                                                \
   /* String helpers */                                                         \
-  TFC(StringFromCodePointAt, StringAtAsString)                                 \
+  TSC(StringFromCodePointAt, StringAtAsString)                                 \
   TFC(StringEqual, StringEqual)                                                \
   TFC(StringGreaterThan, CompareNoContext)                                     \
   TFC(StringGreaterThanOrEqual, CompareNoContext)                              \
