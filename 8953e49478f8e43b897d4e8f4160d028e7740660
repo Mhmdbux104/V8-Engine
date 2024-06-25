@@ -22,6 +22,30 @@
       },
       "revId": "8953e49478f8e43b897d4e8f4160d028e7740660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c695e80a_72ca5a68",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-25T09:47:58Z",
+      "side": 1,
+      "message": "This implication always existed, it was just hardcoded in v8.cc and didn\u0027t have the warning for contradictions. Are you sure --trace-turbo worked with fuzzer repros and concurrent compilation before? It sounds to me like it would just silently disable --trace-turbo.\nCan you e,g, remove the fuzzing flag from the repro?",
+      "parentUuid": "fab017cd_9a8c2db6",
+      "range": {
+        "startLine": 1184,
+        "startChar": 0,
+        "endLine": 1185,
+        "endChar": 44
+      },
+      "revId": "8953e49478f8e43b897d4e8f4160d028e7740660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
