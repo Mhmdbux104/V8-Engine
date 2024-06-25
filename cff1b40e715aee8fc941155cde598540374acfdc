@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f392e812_2fe2371b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-06-25T08:33:33Z",
+      "side": 1,
+      "message": "Hi! I\u0027ve been on holiday, but I will try to take a look this week.",
+      "revId": "cff1b40e715aee8fc941155cde598540374acfdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
