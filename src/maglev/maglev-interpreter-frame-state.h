@@ -282,8 +282,9 @@ struct KnownNodeAspects {
   // invalidated in the loop body, and similarly stable maps will have
   // dependencies installed. Unstable maps however might be invalidated by
   // calls, and we don't know about these until it's too late.
-  KnownNodeAspects* CloneForLoopHeader(Zone* zone) const {
+  KnownNodeAspects* CloneForLoopHeader(Zone* zone, bool optimistic) const {
     KnownNodeAspects* clone = zone->New<KnownNodeAspects>(zone);
+    clone->effect_epoch_ = effect_epoch_;
     if (!any_map_for_any_node_is_unstable) {
       clone->node_infos = node_infos;
 #ifdef DEBUG
@@ -291,6 +292,10 @@ struct KnownNodeAspects {
         DCHECK(!it.second.any_map_is_unstable());
       }
 #endif
+    } else if (optimistic) {
+      clone->node_infos = node_infos;
+      clone->any_map_for_any_node_is_unstable =
+          any_map_for_any_node_is_unstable;
     } else {
       for (const auto& it : node_infos) {
         clone->node_infos.emplace(it.first,
@@ -302,8 +307,9 @@ struct KnownNodeAspects {
 
     // To account for the back-jump we must not allow effects to be reshuffled
     // across loop headers.
-    // TODO(olivf): Only do this if the loop contains write effects.
-    clone->effect_epoch_++;
+    if (!optimistic) {
+      clone->effect_epoch_++;
+    }
     return clone;
   }
 
@@ -367,6 +373,7 @@ struct KnownNodeAspects {
   }
 
   void Merge(const KnownNodeAspects& other, Zone* zone);
+  bool IsIncludedIn(const KnownNodeAspects& other) const;
 
   // TODO(leszeks): Store these more efficiently than with std::map -- in
   // particular, clear out entries that are no longer reachable, perhaps also
@@ -506,7 +513,8 @@ class InterpreterFrameState {
                               VirtualObject::List()) {}
 
   inline void CopyFrom(const MaglevCompilationUnit& info,
-                       MergePointInterpreterFrameState& state);
+                       MergePointInterpreterFrameState& state,
+                       bool preserve_kna, Zone* zone);
 
   void set_accumulator(ValueNode* value) {
     // Conversions should be stored in known_node_aspects/NodeInfo.
@@ -797,6 +805,9 @@ class MergePointInterpreterFrameState {
   void Merge(MaglevGraphBuilder* graph_builder,
              MaglevCompilationUnit& compilation_unit,
              InterpreterFrameState& unmerged, BasicBlock* predecessor);
+  void MergeInitialOptimisticLoopState(MaglevGraphBuilder* graph_builder,
+                                       InterpreterFrameState& unmerged,
+                                       BasicBlock* predecessor);
 
   // Merges an unmerged framestate with a possibly merged framestate into |this|
   // framestate.
@@ -807,6 +818,11 @@ class MergePointInterpreterFrameState {
                  MaglevCompilationUnit& compilation_unit,
                  InterpreterFrameState& loop_end_state,
                  BasicBlock* loop_end_block);
+  // Merges a frame-state that might not be mergable, in which case we need to
+  // re-compile the loop again.
+  bool TryMergeLoop(MaglevGraphBuilder* graph_builder,
+                    InterpreterFrameState& loop_end_state,
+                    const std::function<BasicBlock*()>& FinishBlock);
 
   // Merges an unmerged framestate into a possibly merged framestate at the
   // start of the target catchblock.
@@ -846,6 +862,10 @@ class MergePointInterpreterFrameState {
   KnownNodeAspects* TakeKnownNodeAspects() {
     DCHECK_NOT_NULL(known_node_aspects_);
     return std::exchange(known_node_aspects_, nullptr);
+  }
+
+  KnownNodeAspects* CloneKnownNodeAspects(Zone* zone) {
+    return known_node_aspects_->Clone(zone);
   }
 
   const CompactInterpreterFrameState& frame_state() const {
@@ -977,7 +997,8 @@ class MergePointInterpreterFrameState {
                         interpreter::Register owner,
                         const KnownNodeAspects& unmerged_aspects,
                         ValueNode* merged, ValueNode* unmerged,
-                        Alternatives::List* per_predecessor_alternatives);
+                        Alternatives::List* per_predecessor_alternatives,
+                        bool optimist_loop_phis = false);
 
   void ReducePhiPredecessorCount(interpreter::Register owner, ValueNode* merged,
                                  unsigned num = 1);
@@ -1031,7 +1052,10 @@ class MergePointInterpreterFrameState {
 };
 
 void InterpreterFrameState::CopyFrom(const MaglevCompilationUnit& info,
-                                     MergePointInterpreterFrameState& state) {
+                                     MergePointInterpreterFrameState& state,
+                                     bool preserve_kna = false,
+                                     Zone* zone = nullptr) {
+  DCHECK_IMPLIES(preserve_kna, zone);
   state.frame_state().ForEachValue(
       info, [&](ValueNode* value, interpreter::Register reg) {
         // Patch the allocation back.
@@ -1043,7 +1067,11 @@ void InterpreterFrameState::CopyFrom(const MaglevCompilationUnit& info,
       });
   // Move "what we know" across without copying -- we can safely mutate it
   // now, as we won't be entering this merge point again.
-  known_node_aspects_ = state.TakeKnownNodeAspects();
+  if (preserve_kna) {
+    known_node_aspects_ = state.CloneKnownNodeAspects(zone);
+  } else {
+    known_node_aspects_ = state.TakeKnownNodeAspects();
+  }
   virtual_objects_ = state.frame_state().virtual_objects();
 }
 
