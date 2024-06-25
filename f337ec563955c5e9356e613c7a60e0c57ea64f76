@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba07ab8_dc824310",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-25T12:27:24Z",
+      "side": 1,
+      "message": "Dominik is out",
+      "revId": "f337ec563955c5e9356e613c7a60e0c57ea64f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77cf2ad5_8de15624",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-25T12:27:24Z",
+      "side": 1,
+      "message": "This method is in the fast path of dispatch for trusted objects. The whole visitation tries really hard to avoid any unnecessary reads and improvements there still result in improved scoring on competitive benchmarks. \n\nThere\u0027s no point in optimizing away e.g. Map loads for the visitor when we jump through 3 other memory locations here.\n\nWhat\u0027s the reasoning in being sandbox-safe here? If we get it wrong, we corrupt memory within the sandbox?",
+      "range": {
+        "startLine": 371,
+        "startChar": 5,
+        "endLine": 371,
+        "endChar": 36
+      },
+      "revId": "f337ec563955c5e9356e613c7a60e0c57ea64f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
