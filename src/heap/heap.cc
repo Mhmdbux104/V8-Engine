@@ -4271,6 +4271,7 @@ void Heap::EagerlyFreeExternalMemoryAndWasmCode() {
     isolate_->counters()->wasm_flushed_liftoff_code_size_bytes()->AddSample(
         liftoff_codesize);
   }
+  wasm::GetWasmEngine()->stack_pool().CollectFinishedStacks();
 #endif  // V8_ENABLE_WEBASSEMBLY
   CompleteArrayBufferSweeping(this);
 }
