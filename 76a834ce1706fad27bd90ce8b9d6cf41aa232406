@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb49fb4_a60d35f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-25T23:36:56Z",
+      "side": 1,
+      "message": "lgtm % using enum",
+      "revId": "76a834ce1706fad27bd90ce8b9d6cf41aa232406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeb49ee9_9b7d3214",
+        "filename": "src/objects/source-text-module.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-25T23:36:56Z",
+      "side": 1,
+      "message": "You can manually define the accessor for `phase` to use the enum `ModuleImportPhase`. For example, see the following:\n\nhttps://chromium.googlesource.com/v8/v8/+/24b72dfc9dbca6296986ace11f366675b77e8056/builders/experiments.star#214\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-list-format.h;l\u003d72-73;drc\u003dd21aee08749417ec18b10b7ff748fb77c0f6cbed\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-list-format-inl.h;l\u003d29-38;drc\u003dcc5be7150eef183a1b9a6716d42a396ab7c59733",
+      "revId": "76a834ce1706fad27bd90ce8b9d6cf41aa232406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
