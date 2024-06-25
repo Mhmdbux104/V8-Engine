@@ -16,6 +16,46 @@
       "message": "@evih@chromium.org: PTAL 😊",
       "revId": "2fc67f9543b5ae9fdd0a11f7368318de46505b64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a368bf_13edc319",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-25T14:31:44Z",
+      "side": 1,
+      "message": "Very cool fuzzer, thanks! \nJust one tiny suggestions you could add if you like.",
+      "revId": "2fc67f9543b5ae9fdd0a11f7368318de46505b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9323d6a9_9ddce019",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4410,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-25T14:31:44Z",
+      "side": 1,
+      "message": "Suggestion: I would prefer adding a comment here (+ to EmitCallAndReturnValues):\n`We can do tail calls only if the return types match.`",
+      "range": {
+        "startLine": 4410,
+        "startChar": 2,
+        "endLine": 4410,
+        "endChar": 65
+      },
+      "revId": "2fc67f9543b5ae9fdd0a11f7368318de46505b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
