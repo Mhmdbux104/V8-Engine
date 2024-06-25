@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf1bd77_0776fc11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-25T13:23:59Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f337ec563955c5e9356e613c7a60e0c57ea64f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77cf2ad5_8de15624",
@@ -103,6 +120,30 @@
       "side": 1,
       "message": "Thinking about this more, this probably shouldn\u0027t make a difference.\nThe SandboxSafeInReadOnlySpace will already only ever get executed for Code objects for builtins. All other trusted objects will already pass the `!InsideSandbox` check.\nSo I don\u0027t think there should be a perf regression from this change.",
       "parentUuid": "f6191126_3d013dac",
+      "range": {
+        "startLine": 371,
+        "startChar": 5,
+        "endLine": 371,
+        "endChar": 36
+      },
+      "revId": "f337ec563955c5e9356e613c7a60e0c57ea64f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a69a88_766e724a",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-25T13:23:59Z",
+      "side": 1,
+      "message": "Indeed, short-cutting ftw. Thanks for thinking this through!",
+      "parentUuid": "1a407a06_f34544d6",
       "range": {
         "startLine": 371,
         "startChar": 5,
