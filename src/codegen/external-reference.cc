@@ -207,6 +207,34 @@ constexpr struct alignas(16) {
 
 // Implementation of ExternalReference
 
+bool ExternalReference::IsIsolateDataId() const {
+  return (raw_ > 0 &&
+          raw_ <= static_cast<Address>(IsolateDataId::kLastIsolateDataId));
+}
+
+Address ExternalReference::address() const {
+  // When this CHECK triggers, then `absolute_address()` should be used instead.
+  CHECK(!IsIsolateDataId());
+  return raw_;
+}
+
+intptr_t ExternalReference::offset_from_isolate_root(Isolate* isolate) const {
+  if (IsIsolateDataId()) {
+    return IsolateData::GetOffsetFromIsolateDataId(
+        static_cast<IsolateDataId>(raw_));
+  } else {
+    return static_cast<intptr_t>(raw_ - isolate->isolate_root());
+  }
+}
+
+Address ExternalReference::absolute_address(Isolate* isolate) const {
+  if (IsIsolateDataId()) {
+    return isolate->isolate_root() + offset_from_isolate_root(isolate);
+  } else {
+    return raw_;
+  }
+}
+
 static ExternalReference::Type BuiltinCallTypeForResultSize(int result_size) {
   switch (result_size) {
     case 1:
@@ -251,6 +279,10 @@ ExternalReference ExternalReference::Create(Address address, Type type) {
 
 ExternalReference ExternalReference::isolate_address(Isolate* isolate) {
   return ExternalReference(isolate);
+}
+
+ExternalReference ExternalReference::isolate_address() {
+  return ExternalReference(IsolateDataId::kIsolateAddress);
 }
 
 ExternalReference ExternalReference::builtins_table(Isolate* isolate) {

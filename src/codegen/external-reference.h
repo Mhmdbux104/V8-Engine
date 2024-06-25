@@ -19,9 +19,13 @@ class Isolate;
 class PageMetadata;
 class SCTableReference;
 class StatsCounter;
+enum class IsolateDataId : int;
 
 //------------------------------------------------------------------------------
 // External references
+
+#define EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_DATA_ID(V) \
+  V(isolate_address, "isolate")
 
 #define EXTERNAL_REFERENCE_LIST_WITH_ISOLATE(V)                                \
   V(isolate_address, "isolate")                                                \
@@ -513,7 +517,7 @@ class ExternalReference {
   static V8_EXPORT_PRIVATE ExternalReference
   address_of_pending_message(LocalIsolate* local_isolate);
 
-  ExternalReference() : address_(kNullAddress) {}
+  ExternalReference() : raw_(kNullAddress) {}
   static ExternalReference Create(const SCTableReference& table_ref);
   static ExternalReference Create(StatsCounter* counter);
   static V8_EXPORT_PRIVATE ExternalReference Create(ApiFunction* ptr,
@@ -541,6 +545,7 @@ class ExternalReference {
 #define DECL_EXTERNAL_REFERENCE(name, desc) \
   V8_EXPORT_PRIVATE static ExternalReference name();
   EXTERNAL_REFERENCE_LIST(DECL_EXTERNAL_REFERENCE)
+  EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_DATA_ID(DECL_EXTERNAL_REFERENCE)
 #undef DECL_EXTERNAL_REFERENCE
 
 #define DECL_EXTERNAL_REFERENCE(name, desc) \
@@ -558,7 +563,20 @@ class ExternalReference {
 
   static ExternalReference invoke_function_callback(CallApiCallbackMode mode);
 
-  Address address() const { return address_; }
+  bool IsIsolateDataId() const;
+
+  Address raw() const { return raw_; }
+
+  // Returns the raw value of the ExternalReference as an address. Can only be
+  // used when the ExternalReference stores an absolute address and not an
+  // IsolateDataId.
+  Address address() const;
+
+  intptr_t offset_from_isolate_root(Isolate* isolate) const;
+
+  // Returns an absolute address, no matter if the ExternalReference is actually
+  // an absolute address or just an IsolateDataId.
+  Address absolute_address(Isolate* isolate) const;
 
   // Creates a redirection trampoline for given C function and signature for
   // simulated builds.
@@ -572,12 +590,15 @@ class ExternalReference {
   static Address UnwrapRedirection(Address redirection_trampoline);
 
  private:
-  explicit ExternalReference(Address address) : address_(address) {}
+  explicit ExternalReference(Address address) : raw_(address) {}
 
   explicit ExternalReference(void* address)
-      : address_(reinterpret_cast<Address>(address)) {}
+      : raw_(reinterpret_cast<Address>(address)) {}
 
-  Address address_;
+  explicit ExternalReference(IsolateDataId id)
+      : raw_(static_cast<Address>(id)) {}
+
+  Address raw_;
 };
 ASSERT_TRIVIALLY_COPYABLE(ExternalReference);
 

@@ -208,7 +208,8 @@ void MacroAssembler::PushArray(Register array, Register size, Register scratch,
 
 Operand MacroAssembler::ExternalReferenceAsOperand(ExternalReference reference,
                                                    Register scratch) {
-  if (root_array_available() && options().enable_root_relative_access) {
+  if (root_array_available() && options().enable_root_relative_access &&
+      IsAddressableThroughRootRegister(isolate(), reference)) {
     intptr_t delta =
         RootRegisterOffsetForExternalReference(isolate(), reference);
     return Operand(kRootRegister, delta);
@@ -304,7 +305,15 @@ void MacroAssembler::LoadAddress(Register destination,
     IndirectLoadExternalReference(destination, source);
     return;
   }
-  mov(destination, Immediate(source));
+  if (root_array_available_ && options().enable_root_relative_access) {
+    if (IsAddressableThroughRootRegister(isolate(), source)) {
+      intptr_t delta =
+          RootRegisterOffsetForExternalReference(isolate(), source);
+      lea(destination, Operand(kRootRegister, static_cast<int32_t>(delta)));
+      return;
+    }
+  }
+  mov(destination, Immediate(source, isolate()));
 }
 
 int MacroAssembler::RequiredStackSizeForCallerSaved(SaveFPRegsMode fp_mode,
@@ -2382,7 +2391,7 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, bool with_profiling,
     // Save the return value in a callee-save register.
     Register saved_result = prev_limit_reg;
     __ mov(saved_result, return_value);
-    __ Move(scratch, Immediate(ER::isolate_address(isolate)));
+    __ Move(scratch, Immediate(ER::isolate_address()));
     __ mov(Operand(esp, 0), scratch);
     __ Move(scratch, Immediate(ER::delete_handle_scope_extensions()));
     __ call(scratch);
