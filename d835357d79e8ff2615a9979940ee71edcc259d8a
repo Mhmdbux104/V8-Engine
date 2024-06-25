@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61cc9c5_b1e3ddc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-06-25T11:54:45Z",
+      "side": 1,
+      "message": "Nice! Looks good with one nit",
+      "revId": "d835357d79e8ff2615a9979940ee71edcc259d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e380679b_6464baa6",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-06-25T11:54:45Z",
+      "side": 1,
+      "message": "Nit: maybe add a small comment here that `ChunkAddress` in this case will simply return `metadata_address - 16`, which will be the chunk start address iff the chunk is a read-only chunk.",
+      "revId": "d835357d79e8ff2615a9979940ee71edcc259d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
