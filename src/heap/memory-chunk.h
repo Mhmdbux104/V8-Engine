@@ -244,6 +244,12 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   V8_INLINE bool InReadOnlySpace() const { return IsFlagSet(READ_ONLY_HEAP); }
 #endif
 
+#ifdef V8_ENABLE_SANDBOX
+  // A variant of InReadOnlySpace that doesn't rely on in-sandbox memory for the
+  // check.
+  bool SandboxSafeInReadOnlySpace() const;
+#endif
+
   V8_INLINE bool InCodeSpace() const { return IsFlagSet(IS_EXECUTABLE); }
 
   V8_INLINE bool InTrustedSpace() const { return IsFlagSet(IS_TRUSTED); }
