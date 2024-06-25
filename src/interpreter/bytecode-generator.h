@@ -448,6 +448,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
                        TryFinallyStatement* stmt_for_coverage = nullptr);
   template <typename WrappedFunc>
   void BuildDisposeScope(WrappedFunc wrapped_func);
+  template <typename WrappedFunc>
+  void BuildAsyncDisposeScope(WrappedFunc wrapped_func);
 
   template <typename ExpressionFunc>
   void BuildOptionalChain(ExpressionFunc expression_func);
