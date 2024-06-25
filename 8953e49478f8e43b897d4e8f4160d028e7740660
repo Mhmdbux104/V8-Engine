@@ -70,6 +70,30 @@
       },
       "revId": "8953e49478f8e43b897d4e8f4160d028e7740660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e89a480_972215c4",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-25T09:58:49Z",
+      "side": 1,
+      "message": "Just out of curiosity, can you check what would have happened with your repro before this CL landed? I believe --trace-turbo would still not work (disabled by the hardcoded implication in v8.cc) but I may be wrong.",
+      "parentUuid": "f028361d_3245bf92",
+      "range": {
+        "startLine": 1184,
+        "startChar": 0,
+        "endLine": 1185,
+        "endChar": 44
+      },
+      "revId": "8953e49478f8e43b897d4e8f4160d028e7740660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
