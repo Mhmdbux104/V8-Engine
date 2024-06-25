@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b499db13_e03977a3",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2673,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-25T06:33:26Z",
+      "side": 1,
+      "message": "Default (derived) constructors have the exact same position as classes, but don\u0027t require contexts. This currently filters them, but it would be nicer to have a better solution so we could also reuse function scope infos otherwise.",
+      "revId": "6155d989bc9a4897639bcf53133171731fdeb31d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
