@@ -274,6 +274,9 @@ class MaglevGraphBuilder {
     }
   }
 
+  VirtualObject* CreateVirtualObjectForMerge(compiler::MapRef map,
+                                             uint32_t slot_count);
+
   SmiConstant* GetSmiConstant(int constant) const {
     DCHECK(Smi::IsValid(constant));
     auto it = graph_->smi().find(constant);
@@ -1967,9 +1970,12 @@ class MaglevGraphBuilder {
   ValueNode* BuildTestUndetectable(ValueNode* value);
   void BuildToNumberOrToNumeric(Object::Conversion mode);
 
+  bool CanLoadFieldFromAllocation(ValueNode* object, int offset);
   bool CanElideWriteBarrier(ValueNode* object, ValueNode* value);
   void BuildInitializeStoreTaggedField(InlinedAllocation* alloc,
                                        ValueNode* value, int offset);
+  bool TryBuildStoreTaggedFieldToAllocation(ValueNode* object, ValueNode* value,
+                                            int offset);
   ValueNode* BuildLoadTaggedField(ValueNode* object, int offset);
   void BuildStoreTaggedField(ValueNode* object, ValueNode* value, int offset,
                              StoreTaggedMode store_mode);
@@ -2019,6 +2025,7 @@ class MaglevGraphBuilder {
       compiler::PropertyAccessInfo const& access_info, ValueNode* receiver,
       ValueNode* value);
 
+  ValueNode* BuildLoadFixedArrayLength(ValueNode* fixed_array);
   ValueNode* BuildLoadJSArrayLength(ValueNode* js_array,
                                     NodeType length_type = NodeType::kSmi);
   ValueNode* BuildLoadElements(ValueNode* object);
@@ -2126,6 +2133,7 @@ class MaglevGraphBuilder {
       ValueNode* object, ValueNode* callable,
       compiler::FeedbackSource feedback_source);
 
+  VirtualObject* DeepCopyVirtualObject(VirtualObject* vobj);
   VirtualObject* CreateVirtualObject(compiler::MapRef map,
                                      uint32_t slot_count_including_map);
   VirtualObject* CreateHeapNumber(Float64 value);
@@ -2583,7 +2591,7 @@ class MaglevGraphBuilder {
     return bytecode().length();
   }
 
-  int NewObjectId() { return graph_->NewObjectId(); }
+  uint32_t NewObjectId() { return graph_->NewObjectId(); }
 
   LocalIsolate* const local_isolate_;
   MaglevCompilationUnit* const compilation_unit_;

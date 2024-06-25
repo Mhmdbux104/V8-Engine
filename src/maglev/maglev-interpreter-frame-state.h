@@ -716,6 +716,7 @@ class CompactInterpreterFrameState {
   const VirtualObject::List& virtual_objects() const {
     return virtual_objects_;
   }
+  VirtualObject::List& virtual_objects() { return virtual_objects_; }
   void set_virtual_objects(const VirtualObject::List& vos) {
     virtual_objects_ = vos;
   }
@@ -978,6 +979,17 @@ class MergePointInterpreterFrameState {
                         const KnownNodeAspects& unmerged_aspects,
                         ValueNode* merged, ValueNode* unmerged,
                         Alternatives::List* per_predecessor_alternatives);
+
+  void MergeVirtualObjects(MaglevGraphBuilder* builder,
+                           InterpreterFrameState& unmerged);
+
+  void MergeVirtualObject(MaglevGraphBuilder* builder,
+                          InterpreterFrameState& unmerged_ifs,
+                          VirtualObject* merged, VirtualObject* unmerged);
+
+  ValueNode* MergeVirtualObjectValue(const MaglevGraphBuilder* graph_builder,
+                                     const KnownNodeAspects& unmerged_aspects,
+                                     ValueNode* merged, ValueNode* unmerged);
 
   void ReducePhiPredecessorCount(interpreter::Register owner, ValueNode* merged,
                                  unsigned num = 1);
