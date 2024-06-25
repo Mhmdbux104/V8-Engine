@@ -97,6 +97,24 @@
       "message": "I think ideally, trusted objects would have read-only maps *in trusted space*, but that\u0027s probably somewhat tricky to build and not super important at the moment...",
       "revId": "c7014132cd0344c54fe40f3023d8676456e16080",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f9db90b_9a585e38",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-25T07:11:38Z",
+      "side": 1,
+      "message": "Yeah, I think we can easily adjust the macros then to also have a fast path for those while also providing the necessary checking that we encounter them in the right place.",
+      "parentUuid": "e27df406_70d526d9",
+      "revId": "c7014132cd0344c54fe40f3023d8676456e16080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
