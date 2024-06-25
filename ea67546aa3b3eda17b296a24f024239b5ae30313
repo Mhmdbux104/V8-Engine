@@ -16,6 +16,23 @@
       "message": "@evih@chromium.org: See PS#2 for the delta vs. the original CL. :/",
       "revId": "ea67546aa3b3eda17b296a24f024239b5ae30313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b33bc94_7d67bfa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-25T18:16:07Z",
+      "side": 1,
+      "message": "Thanks! LGTM\nOtherwise: yeah, sounds like we should just not include them in the official build, I wonder what the reason was in the beginning.",
+      "revId": "ea67546aa3b3eda17b296a24f024239b5ae30313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
