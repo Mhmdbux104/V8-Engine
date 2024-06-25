@@ -431,6 +431,9 @@ declare_args() {
 
   # Use sticky mark-bits for separating object generations.
   v8_enable_sticky_mark_bits = false
+
+  # Use the experimental TSA-based definition for some builtins.
+  v8_enable_experimental_tsa_builtins = false
 }
 
 # Derived defaults.
@@ -1291,6 +1294,9 @@ config("features") {
   }
   if (v8_enable_sticky_mark_bits) {
     defines += [ "V8_ENABLE_STICKY_MARK_BITS" ]
+  }
+  if (v8_enable_experimental_tsa_builtins) {
+    defines += [ "V8_ENABLE_EXPERIMENTAL_TSA_BUILTINS" ]
   }
 }
 
@@ -2889,6 +2895,7 @@ v8_source_set("v8_initializers") {
     "src/builtins/builtins-sharedarraybuffer-gen.cc",
     "src/builtins/builtins-string-gen.cc",
     "src/builtins/builtins-string-gen.h",
+    "src/builtins/builtins-string-tsa.cc",
     "src/builtins/builtins-temporal-gen.cc",
     "src/builtins/builtins-typed-array-gen.cc",
     "src/builtins/builtins-typed-array-gen.h",
@@ -2902,8 +2909,7 @@ v8_source_set("v8_initializers") {
     "src/codegen/code-stub-assembler-inl.h",
     "src/codegen/code-stub-assembler.cc",
     "src/codegen/code-stub-assembler.h",
-    "src/codegen/turboshaft-builtin-assembler.cc",
-    "src/codegen/turboshaft-builtin-assembler.h",
+    "src/codegen/turboshaft-builtins-assembler-inl.h",
     "src/heap/setup-heap-internal.cc",
     "src/ic/accessor-assembler.cc",
     "src/ic/accessor-assembler.h",
@@ -3443,6 +3449,7 @@ v8_header_set("v8_internal_headers") {
     "src/compiler/turboshaft/explicit-truncation-reducer.h",
     "src/compiler/turboshaft/fast-api-call-lowering-reducer.h",
     "src/compiler/turboshaft/fast-hash.h",
+    "src/compiler/turboshaft/field-access.h",
     "src/compiler/turboshaft/graph-builder.h",
     "src/compiler/turboshaft/graph-visualizer.h",
     "src/compiler/turboshaft/graph.h",
@@ -5127,6 +5134,7 @@ v8_source_set("v8_turboshaft") {
     "src/compiler/turboshaft/debug-feature-lowering-phase.cc",
     "src/compiler/turboshaft/decompression-optimization-phase.cc",
     "src/compiler/turboshaft/decompression-optimization.cc",
+    "src/compiler/turboshaft/field-access.cc",
     "src/compiler/turboshaft/graph-builder.cc",
     "src/compiler/turboshaft/graph-visualizer.cc",
     "src/compiler/turboshaft/graph.cc",
