@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dff4405_c38cce50",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-25T15:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "338b5041_1c738150",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "549bde78fbe698f30ee085fe735a8508a9665272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcf02e0f_6a23bccd",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-06-24T17:07:55Z",
       "side": 1,
       "message": "It\u0027s probably a good idea to also overwrite `stack`\u0027s entire memory with a recognizable zap value at this point, at least `#if DEBUG`, we could also consider doing it unconditionally as a security safeguard. Ideally, define a new zap value that\u0027s only used here (see e.g. `kZapValue` in `globals.h` for precedent), to make it recognizable if it ever shows up in debugging sessions or crash reports.",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "549bde78fbe698f30ee085fe735a8508a9665272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6191fb51_815c19e1",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-25T15:47:58Z",
+      "side": 1,
+      "message": "Done. And this actually revealed an existing bug: the `GCScanSlotCount` stack slot was not cleared when we call the target wasm function (and would be filled with the zap value now).\nThis slot is still used for stack switching when we push the promise before calling the promise fulfill/reject builtin. I think we should clean that up and use a named spill slot instead so that we can get rid of this `GCScanSlotCount` logic completely, but I would rather do that in a separate change.",
+      "parentUuid": "fcf02e0f_6a23bccd",
       "range": {
         "startLine": 70,
         "startChar": 12,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d75d4e51_a71910e4",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-25T15:47:58Z",
+      "side": 1,
+      "message": "Done. Also added the size of the vector itself for completeness.",
+      "parentUuid": "5c925d25_8aafcc10",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "549bde78fbe698f30ee085fe735a8508a9665272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "129f31ef_969efd24",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-06-24T17:07:55Z",
       "side": 1,
       "message": "Since `stack_pool_` is a nested object, this is included in `sizeof(WasmEngine)`, so it\u0027s not necessary to add it manually here again.",
+      "range": {
+        "startLine": 1934,
+        "startChar": 14,
+        "endLine": 1934,
+        "endChar": 35
+      },
+      "revId": "549bde78fbe698f30ee085fe735a8508a9665272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6989513c_6c1f45d4",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-25T15:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "129f31ef_969efd24",
       "range": {
         "startLine": 1934,
         "startChar": 14,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c48f3c_e2251c44",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-25T15:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d733e66e_b20b5cf3",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "549bde78fbe698f30ee085fe735a8508a9665272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f5f857f_59a57644",
@@ -163,6 +283,30 @@
       "writtenOn": "2024-06-24T17:07:55Z",
       "side": 1,
       "message": "nit: `Cast\u003cWasmContinuationObject\u003e`?",
+      "range": {
+        "startLine": 668,
+        "startChar": 6,
+        "endLine": 668,
+        "endChar": 42
+      },
+      "revId": "549bde78fbe698f30ee085fe735a8508a9665272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b0f0198_91adaab8",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-25T15:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f5f857f_59a57644",
       "range": {
         "startLine": 668,
         "startChar": 6,
