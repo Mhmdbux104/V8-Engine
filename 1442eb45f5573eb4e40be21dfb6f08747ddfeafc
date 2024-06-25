@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0094cc12_55953962",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-25T17:13:11Z",
+      "side": 1,
+      "message": "What about just `InternalizeString`?",
+      "revId": "1442eb45f5573eb4e40be21dfb6f08747ddfeafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11820442_e103fb28",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6038,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-25T17:13:11Z",
+      "side": 1,
+      "message": "None of this code should be necessary. You can simply use https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/factory-inl.h;drc\u003dcc5be7150eef183a1b9a6716d42a396ab7c59733;l\u003d38",
+      "revId": "1442eb45f5573eb4e40be21dfb6f08747ddfeafc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
