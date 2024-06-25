@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed33c3e_333334c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-25T06:45:10Z",
+      "side": 1,
+      "message": "I will look into whether there\u0027s a better bottleneck. For the bugfix I am leaning on the same pattern as the other calls (right before `Traverse()`).",
+      "revId": "56b63a412592b4333ae581520b7881a09dd29448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
