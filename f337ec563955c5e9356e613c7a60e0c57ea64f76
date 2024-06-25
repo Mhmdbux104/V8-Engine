@@ -63,6 +63,30 @@
       },
       "revId": "f337ec563955c5e9356e613c7a60e0c57ea64f76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6191126_3d013dac",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-25T12:59:17Z",
+      "side": 1,
+      "message": "\u003e crbug.com/40945680 has an example how this can go wrong.\n\u003e \n\u003e I chatted with saelo@ about it and the only reason we\u0027re checking for the InReadOnlySpace here is because code objects can live in the ROSpace.\n\u003e \n\u003e The new plan is to only call this for Code objects and all other trusted objects only need the `InsideSandbox()` check.\n\nThanks, I think this is a good tradeoff.\n\nDo you want to land this together in this CL, or as a follow up improvement?",
+      "parentUuid": "b57e0be3_9eff64ac",
+      "range": {
+        "startLine": 371,
+        "startChar": 5,
+        "endLine": 371,
+        "endChar": 36
+      },
+      "revId": "f337ec563955c5e9356e613c7a60e0c57ea64f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
