@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fab017cd_9a8c2db6",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-25T09:38:15Z",
+      "side": 1,
+      "message": "Is there an alternative to handle this? Right now I need to remove this when investigating fuzzer bugs, so I can run `--trace-turbo` (as the fuzzer sets the fuzzing flag) which is rather inconvenient...\nWasm compilation does not read the heap from the background compilation, so if background compilation prevents using `trace_turbo`, that should be limited to JS.",
+      "range": {
+        "startLine": 1184,
+        "startChar": 0,
+        "endLine": 1185,
+        "endChar": 44
+      },
+      "revId": "8953e49478f8e43b897d4e8f4160d028e7740660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
