@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2c9074_fda33f8f",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-06-25T13:12:38Z",
+      "side": 1,
+      "message": "For far I allow this external reference to be created with an ID and with an isolate parameter. That\u0027s just for easier porting, eventually the one with the isolate parameter should be removed.",
+      "revId": "82db8a0568401204be4358c5780e8440b796baee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "185cdcca_a3e7ab01",
+        "filename": "src/codegen/ia32/assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-06-25T13:12:38Z",
+      "side": 1,
+      "message": "It\u0027s unclear what should be saved in the `Immediate` here, the ID or the absolute address. I tried both, but was not successful.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 62
+      },
+      "revId": "82db8a0568401204be4358c5780e8440b796baee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fbd5b79_e10f13bd",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-06-25T13:12:38Z",
+      "side": 1,
+      "message": "I started with a single `ExternalReference`, others could be added eventually.",
+      "revId": "82db8a0568401204be4358c5780e8440b796baee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
