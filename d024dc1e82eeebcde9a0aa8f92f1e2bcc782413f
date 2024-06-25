@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c9fe14_fa3e3895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-25T07:37:07Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "d024dc1e82eeebcde9a0aa8f92f1e2bcc782413f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5af1eb3c_37f8af1f",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "- All the GC visitors have now unconditionally `CanEncounterFillerOrFreeSpace() \u003d\u003d false`.\n- During `mksnapshot` the static roots are off.\n\nI don\u0027t think the GC visitors need this anymore but I left it behind because it\u0027s really part of the generic visitation mechanism.\n\nSerialization unfortuantely doesn\u0027t yet use these visitors but uses regular dispatch on body descriptors. My goal is to eventually get rid of the other dispatch mechanism and always use the faster visitor here. That requires a few helpers for adaptation though.\n\nDoes this explanation make sense? Feel free to ping.",
       "parentUuid": "5af1eb3c_37f8af1f",
+      "range": {
+        "startLine": 216,
+        "startChar": 20,
+        "endLine": 216,
+        "endChar": 43
+      },
+      "revId": "d024dc1e82eeebcde9a0aa8f92f1e2bcc782413f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c1c9ca_b0bab626",
+        "filename": "src/heap/objects-visiting-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-25T07:37:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0271c2f5_98038375",
       "range": {
         "startLine": 216,
         "startChar": 20,
