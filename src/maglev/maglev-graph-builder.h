@@ -1970,12 +1970,13 @@ class MaglevGraphBuilder {
   bool CanElideWriteBarrier(ValueNode* object, ValueNode* value);
   void BuildInitializeStoreTaggedField(InlinedAllocation* alloc,
                                        ValueNode* value, int offset);
+  ValueNode* BuildLoadTaggedField(ValueNode* object, int offset);
   void BuildStoreTaggedField(
       ValueNode* object, ValueNode* value, int offset,
-      InitializingOrTransitioning initializing_or_transitioning);
+      StoreTaggedMode store_mode = StoreTaggedMode::kDefault);
   void BuildStoreTaggedFieldNoWriteBarrier(
       ValueNode* object, ValueNode* value, int offset,
-      InitializingOrTransitioning initializing_or_transitioning);
+      StoreTaggedMode store_mode = StoreTaggedMode::kDefault);
   void BuildStoreFixedArrayElement(ValueNode* elements, ValueNode* index,
                                    ValueNode* value);
 
