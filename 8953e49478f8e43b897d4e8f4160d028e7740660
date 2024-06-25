@@ -46,6 +46,30 @@
       },
       "revId": "8953e49478f8e43b897d4e8f4160d028e7740660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f028361d_3245bf92",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-25T09:53:21Z",
+      "side": 1,
+      "message": "\u003e Can you e,g, remove the fuzzing flag from the repro?\n\nHm, I thought that didn\u0027t work but right now if I add `--no-fuzzing` it seems to stop complaining. I thought disabling it wouldn\u0027t work as the fuzzer sets it but apparently that solves the issue?\nThanks a lot, in that case sorry for the disturbance, I didn\u0027t know there was an easy solution. 😊",
+      "parentUuid": "c695e80a_72ca5a68",
+      "range": {
+        "startLine": 1184,
+        "startChar": 0,
+        "endLine": 1185,
+        "endChar": 44
+      },
+      "revId": "8953e49478f8e43b897d4e8f4160d028e7740660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
