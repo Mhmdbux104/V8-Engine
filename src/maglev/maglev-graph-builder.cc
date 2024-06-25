@@ -1040,12 +1040,6 @@ void MaglevGraphBuilder::BuildMergeStates() {
   for (; offset_and_info != end; ++offset_and_info) {
     int offset = offset_and_info->first;
     const compiler::LoopInfo& loop_info = offset_and_info->second;
-    if (loop_headers_to_peel_.Contains(offset)) {
-      // Peeled loops are treated like normal merges at first. We will construct
-      // the proper loop header merge state when reaching the `JumpLoop` of the
-      // peeled iteration.
-      continue;
-    }
     const compiler::BytecodeLivenessState* liveness = GetInLivenessFor(offset);
     DCHECK_NULL(merge_states_[offset]);
     if (v8_flags.trace_maglev_graph_building) {
@@ -6402,7 +6396,7 @@ ReduceResult MaglevGraphBuilder::BuildInlined(ValueNode* context,
       return ReduceResult::DoneWithAbort();
     }
 
-    ProcessMergePoint(inline_exit_offset());
+    ProcessMergePoint(inline_exit_offset(), /*preserve_kna*/ false);
     StartNewBlock(inline_exit_offset(), /*predecessor*/ nullptr);
   }
 
@@ -11288,22 +11282,47 @@ void MaglevGraphBuilder::VisitCreateRestParameter() {
       BuildCallRuntime(Runtime::kNewRestParameter, {GetClosure()}).value());
 }
 
-void MaglevGraphBuilder::PeelLoop() {
-  DCHECK(!in_peeled_iteration_);
+bool MaglevGraphBuilder::PeelLoop() {
   int loop_header = iterator_.current_offset();
   DCHECK(loop_headers_to_peel_.Contains(loop_header));
-  in_peeled_iteration_ = true;
+  DCHECK(!in_peeled_iteration_);
+  in_peeled_iteration_ =
+      v8_flags.maglev_loop_speeling ? v8_flags.maglev_loop_speeling : 1;
   any_peeled_loop_ = true;
   allow_loop_peeling_ = false;
+  while (in_peeled_iteration_) {
+    PeelLoopIteration();
+  }
+  return loop_header == iterator_.current_offset();
+}
+
+void MaglevGraphBuilder::PeelLoopIteration() {
+  DCHECK(in_peeled_iteration_);
+  int loop_header = iterator_.current_offset();
+
   VirtualObject::List virtual_objects_backup =
       current_interpreter_frame_.virtual_objects();
+
+  DCHECK(loop_headers_to_peel_.Contains(loop_header));
   while (iterator_.current_bytecode() != interpreter::Bytecode::kJumpLoop) {
     local_isolate_->heap()->Safepoint();
     VisitSingleBytecode();
     iterator_.Advance();
   }
-  VisitSingleBytecode();
-  in_peeled_iteration_ = false;
+
+  VisitSingleBytecode();  // VisitJumpLoop
+
+  // In case the peeled iteration was mergable (see TryMergeLoop) or the
+  // JumpLoop was dead, we are done.
+  if (!current_block_) {
+    decremented_predecessor_offsets_.clear();
+    KillPeeledLoopTargets(in_peeled_iteration_);
+    in_peeled_iteration_ = 0;
+    allow_loop_peeling_ = true;
+    return;
+  }
+
+  in_peeled_iteration_--;
 
   // After processing the peeled iteration and reaching the `JumpLoop`, we
   // re-process the loop body. For this, we need to reset the graph building
@@ -11336,8 +11355,6 @@ void MaglevGraphBuilder::PeelLoop() {
             merge_state->exception_handler_was_used(),
             merge_state->catch_block_context_register(), graph_);
       } else {
-        // We only peel innermost loops.
-        DCHECK(!merge_state->is_loop());
         merge_state = nullptr;
       }
     }
@@ -11397,23 +11414,34 @@ void MaglevGraphBuilder::VisitJumpLoop() {
     AddNewNode<HandleNoHeapWritesInterrupt>({});
   }
 
-  if (in_peeled_iteration_) {
-    // We have reached the end of the peeled iteration.
-    return;
-  }
-
   if (ShouldEmitOsrInterruptBudgetChecks()) {
     AddNewNode<TryOnStackReplacement>(
         {GetClosure()}, loop_offset, feedback_slot,
         BytecodeOffset(iterator_.current_offset()), compilation_unit_);
   }
-  BasicBlock* block =
-      FinishBlock<JumpLoop>({}, jump_targets_[target].block_ptr());
 
-  merge_states_[target]->MergeLoop(this, current_interpreter_frame_, block);
-  block->set_predecessor_id(merge_states_[target]->predecessor_count() - 1);
-  if (loop_headers_to_peel_.Contains(target)) {
-    allow_loop_peeling_ = true;
+  bool is_peeled_loop = loop_headers_to_peel_.Contains(target);
+  auto FinishLoopBlock = [&]() {
+    return FinishBlock<JumpLoop>({}, jump_targets_[target].block_ptr());
+  };
+  if (is_peeled_loop && in_peeled_iteration_) {
+    if (v8_flags.maglev_loop_speeling && in_peeled_iteration_ == 1) {
+      // Let's see if we can finish this loop without peeling it.
+      merge_states_[target]->TryMergeLoop(this, current_interpreter_frame_,
+                                          FinishLoopBlock);
+    } else {
+      // TODO(olivf): Without loop_speeling we could try to not allocate this
+      // merge block in the first place. Otoh, this is more consistent.
+      merge_states_[target]->MergeDeadLoop(*compilation_unit());
+    }
+  } else {
+    BasicBlock* block = FinishLoopBlock();
+    merge_states_[target]->MergeLoop(this, current_interpreter_frame_, block);
+    block->set_predecessor_id(merge_states_[target]->predecessor_count() - 1);
+    if (is_peeled_loop) {
+      DCHECK(!in_peeled_iteration_);
+      allow_loop_peeling_ = true;
+    }
   }
 }
 void MaglevGraphBuilder::VisitJump() {
@@ -11454,15 +11482,10 @@ void MaglevGraphBuilder::MergeIntoFrameState(BasicBlock* predecessor,
                                              int target) {
   PrintVirtualObjects();
   if (merge_states_[target] == nullptr) {
-    DCHECK(!bytecode_analysis().IsLoopHeader(target) ||
-           loop_headers_to_peel_.Contains(target));
-    bool jumping_to_peeled_iteration = bytecode_analysis().IsLoopHeader(target);
+    DCHECK(!bytecode_analysis().IsLoopHeader(target));
+    DCHECK(!loop_headers_to_peel_.Contains(target));
     const compiler::BytecodeLivenessState* liveness = GetInLivenessFor(target);
     int num_of_predecessors = NumPredecessors(target);
-    if (jumping_to_peeled_iteration) {
-      // The peeled iteration is missing the backedge.
-      num_of_predecessors--;
-    }
     // If there's no target frame state, allocate a new one.
     merge_states_[target] = MergePointInterpreterFrameState::New(
         *compilation_unit_, current_interpreter_frame_, target,
