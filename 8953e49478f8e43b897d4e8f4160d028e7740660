@@ -94,6 +94,30 @@
       },
       "revId": "8953e49478f8e43b897d4e8f4160d028e7740660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a792e7_bcd61e44",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-25T13:46:51Z",
+      "side": 1,
+      "message": "I checked out the parent commit of this one and it turns out the behavior doesn\u0027t seem to change at all with your CL. So I might be misremembering things and then saw the git blame \"4 weeks ago\" on that implication and assumed \"oh no, somebody broke it!\" 😊",
+      "parentUuid": "3e89a480_972215c4",
+      "range": {
+        "startLine": 1184,
+        "startChar": 0,
+        "endLine": 1185,
+        "endChar": 44
+      },
+      "revId": "8953e49478f8e43b897d4e8f4160d028e7740660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
