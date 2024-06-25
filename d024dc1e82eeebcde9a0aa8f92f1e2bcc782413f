@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af1eb3c_37f8af1f",
+        "filename": "src/heap/objects-visiting-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-25T07:27:31Z",
+      "side": 1,
+      "message": "`mksnapshot` is the reason we still need this call, even though the free space map (and the filler map above) reside in read only space, right?\nNot for this CL: I wonder if we could have a build flag enabled only for `mksnapshot` that let\u0027s us completely eliminate this calls.",
+      "range": {
+        "startLine": 216,
+        "startChar": 20,
+        "endLine": 216,
+        "endChar": 43
+      },
+      "revId": "d024dc1e82eeebcde9a0aa8f92f1e2bcc782413f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
