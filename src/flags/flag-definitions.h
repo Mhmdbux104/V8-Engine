@@ -1244,7 +1244,7 @@ DEFINE_INT(max_inlined_bytecode_size_absolute, 4600,
 DEFINE_FLOAT(
     reserve_inline_budget_scale_factor, 1.2,
     "scale factor of bytecode size used to calculate the inlining budget")
-DEFINE_INT(max_inlined_bytecode_size_small, 27,
+DEFINE_INT(max_inlined_bytecode_size_small, 110,
            "maximum size of bytecode considered for small function inlining")
 DEFINE_INT(max_optimized_bytecode_size, 60 * KB,
            "maximum bytecode size to "
