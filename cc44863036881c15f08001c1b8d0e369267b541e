@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2663abb9_9152802f",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-06-26T13:45:03Z",
+      "side": 1,
+      "message": "We discussed the two approaches, either fixing the bits in the atomic pause or during sweeping (and adjust the liveness checks for weak handling). The former is simpler, so we decided to go with that unless we see a regression.",
+      "parentUuid": "f05ee030_dc8fcab3",
+      "range": {
+        "startLine": 382,
+        "startChar": 2,
+        "endLine": 382,
+        "endChar": 36
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1b8265d_823e9bfb",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 13
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-26T11:59:27Z",
       "side": 1,
       "message": "I think we should account for the whole page as live bytes when we allocate the page. Otherwise our marking schedule might think that we\u0027re falling behind and tell us to do more work on the main thread.",
+      "range": {
+        "startLine": 906,
+        "startChar": 51,
+        "endLine": 906,
+        "endChar": 77
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d96d776_254c0b92",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-06-26T13:45:03Z",
+      "side": 1,
+      "message": "I also thought about it, since this is different from what we have with the current lab-based black allocation. I\u0027ll try to switch.",
+      "parentUuid": "e1b8265d_823e9bfb",
       "range": {
         "startLine": 906,
         "startChar": 51,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec828563_8cbb2e02",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-06-26T13:45:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8cd4e3df_631337c6",
+      "range": {
+        "startLine": 171,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 27
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "446ec361_e0ede7b5",
@@ -116,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61279104_4f0af41d",
+        "filename": "test/cctest/heap/test-concurrent-allocation.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-06-26T13:45:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "446ec361_e0ede7b5",
+      "range": {
+        "startLine": 420,
+        "startChar": 7,
+        "endLine": 420,
+        "endChar": 11
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa11d66b_d6a46243",
@@ -129,6 +225,30 @@
       "writtenOn": "2024-06-26T11:59:27Z",
       "side": 1,
       "message": "Let\u0027s rephrase since we no longer use colors (here and above, line 6124)",
+      "range": {
+        "startLine": 6151,
+        "startChar": 51,
+        "endLine": 6151,
+        "endChar": 71
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f9a1cc_0fe0fcf2",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 6151,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-06-26T13:45:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa11d66b_d6a46243",
       "range": {
         "startLine": 6151,
         "startChar": 51,
