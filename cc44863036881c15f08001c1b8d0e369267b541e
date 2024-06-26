@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05ee030_dc8fcab3",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-26T11:59:27Z",
+      "side": 1,
+      "message": "Why do you fix up the mark bits here?\nIn previous discussions (and in the design doc) it was stated that the bitmap would be fixed during sweeping. That makes sense to me since we anyway need to iterate all live objects during sweeping. I think fixing up during sweeping is preferable.",
+      "range": {
+        "startLine": 382,
+        "startChar": 2,
+        "endLine": 382,
+        "endChar": 36
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b8265d_823e9bfb",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-26T11:59:27Z",
+      "side": 1,
+      "message": "I think we should account for the whole page as live bytes when we allocate the page. Otherwise our marking schedule might think that we\u0027re falling behind and tell us to do more work on the main thread.",
+      "range": {
+        "startLine": 906,
+        "startChar": 51,
+        "endLine": 906,
+        "endChar": 77
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86eaefc8_134dcef8",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-26T11:59:27Z",
+      "side": 1,
+      "message": "This will account everything in the free list as wasted memory, which counts as \"consumed\" memory against the allocation limit. I suspect this may make us overshoot the allocation limit by a large margin, and thus force finalize the GC prematurely on the next LAB allocation.",
+      "range": {
+        "startLine": 264,
+        "startChar": 14,
+        "endLine": 264,
+        "endChar": 27
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd4e3df_631337c6",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-26T11:59:27Z",
+      "side": 1,
+      "message": "I think we should use `MarkingHelper::ShouldMarkObject` for these checks instead of checking `InBlackAllocatedPage` directly. We should maintain `ShouldMarkObject` as a bottleneck as much as possible.",
+      "range": {
+        "startLine": 171,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 27
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446ec361_e0ede7b5",
+        "filename": "test/cctest/heap/test-concurrent-allocation.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-26T11:59:27Z",
+      "side": 1,
+      "message": "Please add a tracking bug or an owner.",
+      "range": {
+        "startLine": 420,
+        "startChar": 7,
+        "endLine": 420,
+        "endChar": 11
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa11d66b_d6a46243",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 6151,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-26T11:59:27Z",
+      "side": 1,
+      "message": "Let\u0027s rephrase since we no longer use colors (here and above, line 6124)",
+      "range": {
+        "startLine": 6151,
+        "startChar": 51,
+        "endLine": 6151,
+        "endChar": 71
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
