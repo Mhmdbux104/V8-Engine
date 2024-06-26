@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72cdf605_dcafeeef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-26T14:08:28Z",
+      "side": 1,
+      "message": "Nice, these are great fixes! Some comments, otherwise LGTM.",
+      "revId": "03ad96c81d09e907ce8238b1bca1f68eeccf7a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

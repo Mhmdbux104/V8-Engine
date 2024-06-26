@@ -16,6 +16,57 @@
       "message": "Could you please take a look?",
       "revId": "2d85ece6512f61dd2392279fd6e7f83365468d4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7aa928a_2c2fc960",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-26T14:08:28Z",
+      "side": 1,
+      "message": "Hm, not sure if we should include the `EstimateCurrentMemoryConsumption()` in this histogram. Other histograms that measure \"code size\" do only take the actual instruction size into account (see e.g. `NativeModule::SampleCodeSize()`. So if we want to relate those histograms to each other we should be consistent.\n\nI\u0027d vote for dropping this for now, and potentially fix this in a follow-up CL by taking the \"non-instruction code size\" into account everywhere (either in the same histogram, or in a new one).",
+      "revId": "2d85ece6512f61dd2392279fd6e7f83365468d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df53e841_a3f2f18f",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-26T14:08:28Z",
+      "side": 1,
+      "message": "Why is this not called `FlushLiftoffCode`?",
+      "revId": "2d85ece6512f61dd2392279fd6e7f83365468d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db252eb4_3b7b993d",
+        "filename": "test/mjsunit/wasm/code-flushing.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-26T14:08:28Z",
+      "side": 1,
+      "message": "Why don\u0027t we call each function again after flushing, tier up one function, then flushing again? It might be worth testing that functions can still be called and tiered up after flushing, also in the multi-isolate test.",
+      "revId": "2d85ece6512f61dd2392279fd6e7f83365468d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
