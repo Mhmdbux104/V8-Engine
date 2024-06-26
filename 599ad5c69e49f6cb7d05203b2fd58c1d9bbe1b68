@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d6f9472_184297c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-26T13:11:06Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "599ad5c69e49f6cb7d05203b2fd58c1d9bbe1b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e04f14_a4789d06",
+        "filename": "test/mjsunit/compiler/fast-api-calls-wasm.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-26T13:11:06Z",
+      "side": 1,
+      "message": "You could pass the expected error type and error message to `assertThrows`.",
+      "revId": "599ad5c69e49f6cb7d05203b2fd58c1d9bbe1b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
