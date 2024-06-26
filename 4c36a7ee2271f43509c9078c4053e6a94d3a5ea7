@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ed5d16_16527cba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-06-26T07:37:15Z",
+      "side": 1,
+      "message": "PTAL, clusterfuzz found a DCHECK. I don\u0027t think there are that many CDP clients that set WASM breakpoints in the first place, moreover ones that don\u0027t pass 0 as a line.",
+      "revId": "4c36a7ee2271f43509c9078c4053e6a94d3a5ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
