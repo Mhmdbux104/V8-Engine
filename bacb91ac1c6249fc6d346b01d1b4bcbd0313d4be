@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff58324e_a70ef6bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-06-26T07:43:22Z",
+      "side": 1,
+      "message": "Hey,I\u0027m indeed changing a lot in builtin compilation currently (in particular adding a new pipeline for builtins defined directly in terms of the Turboshaft Assembler rather than CodeStubAssembler). Merging might cause some conflicts and your changes could require some follow up work on my side. Please let me know when this CL is ready for review or when you land some other change that impacts builtin compilation. Thanks for the heads up!",
+      "parentUuid": "ff5d927f_b1a50a34",
+      "revId": "bacb91ac1c6249fc6d346b01d1b4bcbd0313d4be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc8a3414_132517a8",
