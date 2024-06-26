@@ -151,6 +151,30 @@
       },
       "revId": "4f61a315c26b674a95873662630e2d033c5e9097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b861f4f_8ff4c17f",
+        "filename": "src/snapshot/embedded/embedded-file-writer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-06-26T18:30:24Z",
+      "side": 1,
+      "message": "Thanks Leszek. With Michael\u0027s code review approval, I\u0027ll go ahead and resolve this item.",
+      "parentUuid": "597c1869_ebb1f467",
+      "range": {
+        "startLine": 218,
+        "startChar": 25,
+        "endLine": 218,
+        "endChar": 60
+      },
+      "revId": "4f61a315c26b674a95873662630e2d033c5e9097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
