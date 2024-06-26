@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e81865a_24174ae0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-26T14:03:30Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL 😊",
+      "revId": "8797e6d7588f197153810f819a17f2de4b22b3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94810f0e_178f096d",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-26T14:03:30Z",
+      "side": 1,
+      "message": "In line 429 we expect that we don\u0027t have a context and then we set it in line 430. Assuming that there isn\u0027t anything fundamentally flawed with calling `AllocateFeedbackVector` more than once, it makes sense to unsetting the context again.",
+      "range": {
+        "startLine": 441,
+        "startChar": 2,
+        "endLine": 441,
+        "endChar": 42
+      },
+      "revId": "8797e6d7588f197153810f819a17f2de4b22b3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab092384_2bdb561c",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-26T14:03:30Z",
+      "side": 1,
+      "message": "In theory we could handlify this, but the allocation in line 490 only happens if this is a smi and on top we never access this value again, so I think it\u0027s totally fine to use `Tagged` here (same for `vector_or_smi`).",
+      "range": {
+        "startLine": 485,
+        "startChar": 23,
+        "endLine": 485,
+        "endChar": 29
+      },
+      "revId": "8797e6d7588f197153810f819a17f2de4b22b3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63691a5b_04ca6cea",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-26T14:03:30Z",
+      "side": 1,
+      "message": "I almost forgot this case...",
+      "range": {
+        "startLine": 488,
+        "startChar": 45,
+        "endLine": 488,
+        "endChar": 71
+      },
+      "revId": "8797e6d7588f197153810f819a17f2de4b22b3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
