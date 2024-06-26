@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "ffe700baca61f6f66d177eed29980652d27538d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4b79ec_fe9f43f7",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-26T06:43:21Z",
+      "side": 1,
+      "message": "This is a good change but should be refactored into a different patch.  Would you mind rebasing on top of https://chromium-review.googlesource.com/c/v8/v8/+/5654091 ?",
+      "revId": "ffe700baca61f6f66d177eed29980652d27538d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
