@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbb4fa5_10c9fe88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-26T12:06:26Z",
+      "side": 1,
+      "message": "PTAL, merging to 12.6 with small merge conflicts resolved in PS2",
+      "revId": "e5ecc5f87399f70dceffb842ed10909cc07d978c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
