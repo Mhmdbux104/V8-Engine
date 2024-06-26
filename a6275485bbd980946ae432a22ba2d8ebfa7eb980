@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d3dbe69_724aeb69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-06-26T09:19:37Z",
+      "side": 1,
+      "message": "Thanks! LGTM with one suggestion",
+      "revId": "a6275485bbd980946ae432a22ba2d8ebfa7eb980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d9be34_e53d8868",
+        "filename": "test/mjsunit/sandbox/wasm-table-sigcheck.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-06-26T09:19:37Z",
+      "side": 1,
+      "message": "It\u0027s not pretty, but we have a very rudimentary mechanism to avoid hardcoding these: \nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/testing.cc;l\u003d822 and then it\u0027s used like here: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/sandbox/regress/regress-crbug-335810507.js\n\nIf you feel like it, you could migrate this test to use that API instead, but it\u0027s fine either way since the constant name is descriptive.",
+      "revId": "a6275485bbd980946ae432a22ba2d8ebfa7eb980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
