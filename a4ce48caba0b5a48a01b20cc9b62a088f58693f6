@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd1a5a4_b34f8b5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-06-26T14:35:20Z",
+      "side": 1,
+      "message": "Jakob, PTAL again, I added some non trivial changes after your last comments.\nOmer, PTAL at src/heap for ownership (one-line change).",
+      "revId": "a4ce48caba0b5a48a01b20cc9b62a088f58693f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
