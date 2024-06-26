@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "580d409252ac00bf1eec2a0c9d349d89cb78adc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d18146_3b853679",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-06-26T11:49:13Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "580d409252ac00bf1eec2a0c9d349d89cb78adc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e463a8_113ff140",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-06-26T11:49:13Z",
+      "side": 1,
+      "message": "nit: result",
+      "range": {
+        "startLine": 374,
+        "startChar": 46,
+        "endLine": 374,
+        "endChar": 53
+      },
+      "revId": "580d409252ac00bf1eec2a0c9d349d89cb78adc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
