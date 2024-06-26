@@ -73,6 +73,24 @@
       "message": "Nit: maybe introducing a `parameter_count_without_receiver()` into BytecodeArray would be a bit nicer? Both ways are fine though",
       "revId": "16152196b71c7d32cfbf665711ffd574c4bba3f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7ae010_930b88b8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6325,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-26T14:14:54Z",
+      "side": 1,
+      "message": "Actually, can\u0027t we do `compilation_unit-\u003eparameter_count() - 1` instead?",
+      "parentUuid": "cef8d817_e7707c63",
+      "revId": "16152196b71c7d32cfbf665711ffd574c4bba3f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
