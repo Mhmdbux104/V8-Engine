@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10c074f4_a33295eb",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-26T13:39:41Z",
+      "side": 1,
+      "message": "Given that the empty string is a static ro root this doesn\u0027t really seem helpful to me... I\u0027d prefer to test this separately either way.",
+      "revId": "9ac53e0705d79adca0c8498a973af88a14d28270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
