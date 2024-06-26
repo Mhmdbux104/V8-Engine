@@ -74,6 +74,30 @@
       ],
       "revId": "f2ff1a92f4c0b084ddddc618137ec784e406baf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a206741_4c1d4d8a",
+        "filename": "test/fuzzer/wasm-deopt.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-26T10:22:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54148083_9afbc6ae",
+      "range": {
+        "startLine": 198,
+        "startChar": 73,
+        "endLine": 198,
+        "endChar": 74
+      },
+      "revId": "f2ff1a92f4c0b084ddddc618137ec784e406baf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
