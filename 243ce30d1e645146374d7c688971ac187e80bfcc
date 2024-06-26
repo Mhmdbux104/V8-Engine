@@ -16,6 +16,24 @@
       "message": "I think it was a good idea trying to do this in Torque but - with the increased complexity of walking the stack - this wasn\u0027t really feasible any more and so I moved everything into the runtime function.",
       "revId": "243ce30d1e645146374d7c688971ac187e80bfcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a02b89_a04db7ab",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-06-26T15:16:07Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "f9a1d1f0_5ce96508",
+      "revId": "243ce30d1e645146374d7c688971ac187e80bfcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
