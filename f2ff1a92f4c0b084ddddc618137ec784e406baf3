@@ -16,6 +16,64 @@
       "message": "@evih@chromium.org: PTAL",
       "revId": "f2ff1a92f4c0b084ddddc618137ec784e406baf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ced30ad_0c83c1e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-26T10:18:20Z",
+      "side": 1,
+      "message": "Thanks, good to know that this doesn\u0027t add it to the corpus! LGTM",
+      "revId": "f2ff1a92f4c0b084ddddc618137ec784e406baf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54148083_9afbc6ae",
+        "filename": "test/fuzzer/wasm-deopt.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-26T10:18:20Z",
+      "side": 1,
+      "message": "nit suggestions: should we add here something like `Return -1 to not add this case to the corpus.`?",
+      "range": {
+        "startLine": 198,
+        "startChar": 73,
+        "endLine": 198,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cef13a6b_79247bba",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/fuzzer/wasm-deopt.cc",
+              "range": {
+                "startLine": 198,
+                "startChar": 0,
+                "endLine": 199,
+                "endChar": 0
+              },
+              "replacement": "    // in even compiling it (as this fuzzer focusses on executing deopts). Return\n    // -1 to not add this case to the corpus.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f2ff1a92f4c0b084ddddc618137ec784e406baf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
