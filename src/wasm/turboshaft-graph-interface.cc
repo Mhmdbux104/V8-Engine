@@ -2588,7 +2588,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         InstanceCache::Snapshot saved_cache = instance_cache_.SaveState();
         __ Goto(case_blocks[0]);
 
-        bool use_deopt_slowpath = v8_flags.wasm_deopt;
+        bool use_deopt_slowpath = deopts_enabled_;
         for (size_t i = 0; i < feedback_cases.size(); i++) {
           __ Bind(case_blocks[i]);
           InliningTree* tree = feedback_cases[i];
@@ -2873,7 +2873,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       InstanceCache::Snapshot saved_cache = instance_cache_.SaveState();
       __ Goto(case_blocks[0]);
 
-      bool use_deopt_slowpath = v8_flags.wasm_deopt;
+      bool use_deopt_slowpath = deopts_enabled_;
       for (size_t i = 0; i < feedback_cases.size(); i++) {
         __ Bind(case_blocks[i]);
         InliningTree* tree = feedback_cases[i];
@@ -5677,11 +5677,15 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         BytecodeOffset(decoder->pc_offset()),
         compiler::OutputFrameStateCombine::Ignore(), function_info);
 
-    // TODO(mliedtke): If there are too many inputs, we cannot create a
-    // FrameState. In this case we probably shouldn't emit a deopt node in the
-    // first place, probably much earlier than thousands of inputs.
-    CHECK_LT(builder.Inputs().size(),
-             std::numeric_limits<decltype(Operation::input_count)>::max());
+    if (builder.Inputs().size() >=
+        std::numeric_limits<decltype(Operation::input_count)>::max()) {
+      // If there are too many inputs, we cannot create a valid FrameState.
+      // For simplicity reasons disable deopts completely for the rest of the
+      // function. (Note that this is an exceptional case that should not be
+      // relevant for any real-world application.)
+      deopts_enabled_ = false;
+      return OpIndex::Invalid();
+    }
 
     return __ FrameState(
         builder.Inputs(), builder.inlined(),
@@ -5690,7 +5694,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
   void DeoptIfNot(FullDecoder* decoder, OpIndex deopt_condition,
                   V<FrameState> frame_state) {
-    CHECK(v8_flags.wasm_deopt);
+    CHECK(deopts_enabled_);
     __ DeoptimizeIfNot(deopt_condition, frame_state,
                        DeoptimizeReason::kWrongCallTarget,
                        compiler::FeedbackSource());
@@ -7928,7 +7932,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     }
 
     OptionalV<FrameState> frame_state;
-    if (v8_flags.wasm_deopt) {
+    if (deopts_enabled_) {
       frame_state = is_tail_call
                         ? parent_frame_state_
                         : CreateFrameState(decoder, sig, /*funcref*/ nullptr,
@@ -8206,6 +8210,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   SourcePosition parent_position_;
   bool is_inlined_tail_call_ = false;
 
+  bool deopts_enabled_ = v8_flags.wasm_deopt;
   OptionalV<FrameState> parent_frame_state_;
 };
 
