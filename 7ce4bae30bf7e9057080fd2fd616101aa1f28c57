@@ -50,6 +50,24 @@
       "message": "nit: I would propose to make the `LimitsByteType` a template argument instead. There are quite a few differences depending on the type below, so having two separate instantiations of this function would avoid a few dynamic checks.",
       "revId": "7ce4bae30bf7e9057080fd2fd616101aa1f28c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4f96b0_e66f4343",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-26T14:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79cb8905_7b27ae09",
+      "revId": "7ce4bae30bf7e9057080fd2fd616101aa1f28c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
