@@ -4794,6 +4794,15 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(
     std::ostream& os,
     TruncateJSPrimitiveToUntaggedOp::InputAssumptions input_assumptions);
 
+template <>
+struct MultiSwitch<TruncateJSPrimitiveToUntaggedOp::UntaggedKind> {
+  static constexpr uint64_t max_value = 3;
+  static constexpr uint64_t encode(
+      TruncateJSPrimitiveToUntaggedOp::UntaggedKind value) {
+    return static_cast<uint64_t>(value);
+  }
+};
+
 struct TruncateJSPrimitiveToUntaggedOrDeoptOp
     : FixedArityOperationT<2, TruncateJSPrimitiveToUntaggedOrDeoptOp> {
   enum class UntaggedKind : uint8_t {

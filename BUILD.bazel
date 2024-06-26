@@ -3286,6 +3286,7 @@ filegroup(
         "src/compiler/turboshaft/simplified-lowering-phase.cc",
         "src/compiler/turboshaft/simplified-lowering-phase.h",
         "src/compiler/turboshaft/simplified-lowering-reducer.h",
+        "src/compiler/turboshaft/simplified-optimization-reducer.h",
         "src/compiler/turboshaft/simplify-tf-loops.cc",
         "src/compiler/turboshaft/simplify-tf-loops.h",
         "src/compiler/turboshaft/snapshot-table.h",
