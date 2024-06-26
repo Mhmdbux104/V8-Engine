@@ -16,6 +16,23 @@
       "message": "Hi Michael, would you please review this change? Thanks again for pointing out this problem in the other CL.",
       "revId": "44876a4803efe17f28c52861635435f50725ee05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae0de24c_c9193b80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-26T14:13:29Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "44876a4803efe17f28c52861635435f50725ee05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
