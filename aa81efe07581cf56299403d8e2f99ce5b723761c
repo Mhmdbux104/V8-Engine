@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ea70b9_c2b3acb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-26T07:05:03Z",
+      "side": 1,
+      "message": "PTAL. This is the last cleanup CL I had in my mind.",
+      "revId": "aa81efe07581cf56299403d8e2f99ce5b723761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
