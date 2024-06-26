@@ -8,6 +8,7 @@
 
   let cleanup_call_count = 0;
   let cleanup = function (holdings) {
+    print(holdings);
     ++cleanup_call_count;
   }
 
