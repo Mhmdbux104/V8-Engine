@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "947bf55e_210a70b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-06-26T17:26:23Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "69ae654fb183b595b997ce52f1528bb06b196350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9643903c_62c34129",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-06-26T16:34:19Z",
       "side": 1,
       "message": "Can you add `file:../../INFRA_OWNERS` as well?",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "69ae654fb183b595b997ce52f1528bb06b196350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "850d5b1f_64489c80",
+        "filename": "third_party/highway/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-06-26T17:26:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9643903c_62c34129",
       "range": {
         "startLine": 1,
         "startChar": 9,
