@@ -26,10 +26,178 @@
 #include "src/strings/string-hasher.h"
 #include "src/utils/boxed-float.h"
 
+#if defined(__ARM_NEON__) || defined(__ARM_NEON)
+#include "third_party/highway/src/hwy/highway.h"
+#define VECTORIZE_SCANNING 1
+#else
+#define VECTORIZE_SCANNING 0
+#endif
+
 namespace v8 {
 namespace internal {
 
 namespace {
+
+#if VECTORIZE_SCANNING
+// The byte that shall never match any symbol. Using 0xff for it is okay since
+// we only want to match ASCII chars (<=128).
+constexpr uint8_t kNeverMatchedChar = 0xff;
+// The result of the TryMatch function (see below). Contains the index inside
+// the vector (the lane) and the found character.
+struct MatchedCharacter {
+  bool Matched() const { return found_character != kNeverMatchedChar; }
+
+  size_t index_in_vector = 0;
+  uint8_t found_character = kNeverMatchedChar;
+};
+
+// Tries to match the characters for the single vector. If matched, returns the
+// first matched character in the vector.
+template <typename D, typename VectorT>
+  requires(sizeof(hwy::HWY_NAMESPACE::TFromD<D>) == 1)
+HWY_ATTR V8_INLINE MatchedCharacter TryMatch(D tag, VectorT input,
+                                             VectorT low_nibble_table,
+                                             VectorT low_nib_and_mask) {
+  namespace hw = hwy::HWY_NAMESPACE;
+
+  // Get the low nibbles.
+  const auto nib_lo = input & low_nib_and_mask;
+  // Lookup the values in the table using the nibbles as offsets into the table.
+  const auto shuf_lo = hw::TableLookupBytes(low_nibble_table, nib_lo);
+  // The values in the tables correspond to the interesting symbols. Just
+  // compare them with the input vector.
+  const auto result = shuf_lo == input;
+  // Find the interesting symbol.
+  if (const intptr_t index = hw::FindFirstTrue(tag, result); index != -1) {
+    return {static_cast<size_t>(index), hw::ExtractLane(input, index)};
+  }
+
+  return {};
+}
+
+// Scans the 1-byte string and returns the first matched character (1-byte) or
+// kNeverMatchedChar otherwise.
+template <typename T, typename VectorT>
+  requires(sizeof(T) == 1)
+HWY_ATTR V8_INLINE uint8_t SimdAdvanceAndLookup(const T*& start, const T* end,
+                                                VectorT low_nibble_table) {
+  namespace hw = hwy::HWY_NAMESPACE;
+  DCHECK_GE(static_cast<size_t>(end - start), kVectorizationThreshold);
+
+  hw::FixedTag<uint8_t, 16> tag;
+  static constexpr auto stride = hw::MaxLanes(tag);
+
+  const auto low_nib_and_mask = hw::Set(tag, 0xf);
+
+  // The main scanning loop.
+  for (; start + (stride - 1) < end; start += stride) {
+    const auto input = hw::LoadU(tag, reinterpret_cast<const uint8_t*>(start));
+    if (const auto result =
+            TryMatch(tag, input, low_nibble_table, low_nib_and_mask);
+        result.Matched()) {
+      start = reinterpret_cast<const T*>(start + result.index_in_vector);
+      return result.found_character;
+    };
+  }
+
+  // Scan the last stride.
+  if (start < end) {
+    const auto input =
+        hw::LoadU(tag, reinterpret_cast<const uint8_t*>(end - stride));
+    if (const auto result =
+            TryMatch(tag, input, low_nibble_table, low_nib_and_mask);
+        result.Matched()) {
+      start = end - stride + result.index_in_vector;
+      return result.found_character;
+    }
+    start = end;
+  }
+
+  return kNeverMatchedChar;
+}
+
+// This overload for 2-bytes strings uses the interleaved load to check the
+// lower bytes of the string. We don't use the gather instruction, since it's
+// not available on NEON (as opposed to SVE) and is emulated in Highway.
+template <typename T, typename VectorT>
+  requires(sizeof(T) == 2)
+HWY_ATTR V8_INLINE uint8_t SimdAdvanceAndLookup(const T*& start, const T* end,
+                                                VectorT low_nibble_table) {
+  namespace hw = hwy::HWY_NAMESPACE;
+  DCHECK_GE(static_cast<size_t>(end - start), kVectorizationThreshold);
+
+  hw::FixedTag<uint8_t, 16> tag;
+  static constexpr auto stride = hw::MaxLanes(tag);
+
+  const auto low_nib_and_mask = hw::Set(tag, 0xf);
+
+  // The main scanning loop.
+  while (start + (stride - 1) < end) {
+    VectorT dummy_upper;
+    VectorT input;
+    hw::LoadInterleaved2(tag, reinterpret_cast<const uint8_t*>(start), input,
+                         dummy_upper);
+    if (const auto result =
+            TryMatch(tag, input, low_nibble_table, low_nib_and_mask);
+        result.Matched()) {
+      const auto index = result.index_in_vector;
+      // Check if the upper byte is zero.
+      if (*(start + index) >> 8 == 0) {
+        start = reinterpret_cast<const T*>(start + index);
+        return result.found_character;
+      }
+
+      start += index + 1;
+      continue;
+    }
+
+    // Otherwise, continue scanning.
+    start += stride;
+  }
+
+  // Scan the last stride.
+  if (start < end) {
+    VectorT dummy_upper;
+    VectorT input;
+    hw::LoadInterleaved2(tag, reinterpret_cast<const uint8_t*>(end - stride),
+                         input, dummy_upper);
+    for (auto result = TryMatch(tag, input, low_nibble_table, low_nib_and_mask);
+         result.Matched();
+         result = TryMatch(tag, input, low_nibble_table, low_nib_and_mask)) {
+      const auto index = result.index_in_vector;
+      // Check if the upper byte is zero.
+      if (*(end - stride + index) >> 8 == 0) {
+        start = reinterpret_cast<const T*>(end - stride + index);
+        return result.found_character;
+      }
+
+      // Otherwise, set the corresponding lane to kNeverMatchedChar to never
+      // match it again and continue.
+      input = hw::InsertLane(input, index, kNeverMatchedChar);
+    }
+    start = end;
+  }
+
+  return kNeverMatchedChar;
+}
+
+template <typename Char>
+void SkipWhitespacesVectorized(const Char*& begin, const Char* end) {
+  namespace hw = hwy::HWY_NAMESPACE;
+  hw::FixedTag<uint8_t, 16> tag;
+  // ASCII representation of interesting symbols:
+  // ' ' : 0010 0000
+  // '\t': 0000 1001
+  // '\r': 0000 1101
+  // '\n': 0000 1010
+  // The lower nibbles represent offsets into the |low_nibble_table|. The
+  // values in the table are the corresponding characters.
+  const auto low_nibble_table = hw::Dup128VecFromValues(
+      tag, ' ', 0, 0, 0, 0, 0, 0, 0, 0, '\t', '\n', 0, 0, '\r', 0, 0);
+  SimdAdvanceAndLookup(begin, end, low_nibble_table);
+}
+
+#endif  // VECTORIZE_SCANNING
 
 constexpr JsonToken GetOneCharJsonToken(uint8_t c) {
   // clang-format off
@@ -559,6 +727,18 @@ JsonToken GetTokenForCharacter(Char c) {
 
 template <typename Char>
 void JsonParser<Char>::SkipWhitespace() {
+#if VECTORIZE_SCANNING
+  if (std::distance(cursor_, end_) >= 16) {
+    SkipWhitespacesVectorized(cursor_, end_);
+    if (cursor_ != end_) {
+      next_ = GetTokenForCharacter(*cursor_);
+    } else {
+      next_ = JsonToken::EOS;
+    }
+    return;
+  }
+#endif  // VECTORIZE_SCANNING
+
   JsonToken local_next = JsonToken::EOS;
 
   cursor_ = std::find_if(cursor_, end_, [&](Char c) {
