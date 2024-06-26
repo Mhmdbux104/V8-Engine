@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc54c3c5_e38f3480",
+        "filename": "src/heap/weak-object-worklists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-26T18:18:07Z",
+      "side": 1,
+      "message": "`heap_object`",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "34f0bd3d5419eff2f42e5907d117a9c9e2669cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142591d2_6fd69325",
+        "filename": "src/heap/weak-object-worklists.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-26T18:18:07Z",
+      "side": 1,
+      "message": "`heap_object`",
+      "range": {
+        "startLine": 35,
+        "startChar": 21,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "34f0bd3d5419eff2f42e5907d117a9c9e2669cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
