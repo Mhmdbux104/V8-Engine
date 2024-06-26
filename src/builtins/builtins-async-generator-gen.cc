@@ -410,7 +410,7 @@ TF_BUILTIN(AsyncGeneratorResumeNext, AsyncGeneratorBuiltinsAssembler) {
   const auto generator =
       Parameter<JSAsyncGeneratorObject>(Descriptor::kGenerator);
   const auto context = Parameter<Context>(Descriptor::kContext);
-
+  Print("Location 1\n");
   // The penultimate step of proposal-async-iteration/#sec-asyncgeneratorresolve
   // and proposal-async-iteration/#sec-asyncgeneratorreject both recursively
   // invoke AsyncGeneratorResumeNext() again.
@@ -425,22 +425,23 @@ TF_BUILTIN(AsyncGeneratorResumeNext, AsyncGeneratorBuiltinsAssembler) {
   Label start(this, {&var_state, &var_next});
   Goto(&start);
   BIND(&start);
-
+  Print("Location 2\n");
   CSA_DCHECK(this, IsGeneratorNotExecuting(generator));
-
+  Print("Location 3\n");
   // Stop resuming if suspended for Await.
   ReturnIf(IsGeneratorAwaiting(generator), UndefinedConstant());
-
+  Print("Location 4\n");
   // Stop resuming if request queue is empty.
   ReturnIf(IsUndefined(var_next.value()), UndefinedConstant());
-
+  Print("Location 5\n");
   const TNode<AsyncGeneratorRequest> next = CAST(var_next.value());
   const TNode<Smi> resume_type = LoadResumeTypeFromAsyncGeneratorRequest(next);
-
+  Print("Location 6\n");
   Label if_abrupt(this), if_normal(this), resume_generator(this);
   Branch(IsAbruptResumeType(resume_type), &if_abrupt, &if_normal);
   BIND(&if_abrupt);
   {
+    Print("Location 7\n");
     Label settle_promise(this), if_return(this), if_throw(this);
     GotoIfNot(IsGeneratorStateSuspendedAtStart(var_state.value()),
               &settle_promise);
@@ -473,6 +474,7 @@ TF_BUILTIN(AsyncGeneratorResumeNext, AsyncGeneratorBuiltinsAssembler) {
 
   BIND(&if_normal);
   {
+    Print("Location 8\n");
     GotoIfNot(IsGeneratorStateClosed(var_state.value()), &resume_generator);
     CallBuiltin(Builtin::kAsyncGeneratorResolve, context, generator,
                 UndefinedConstant(), TrueConstant());
@@ -483,6 +485,7 @@ TF_BUILTIN(AsyncGeneratorResumeNext, AsyncGeneratorBuiltinsAssembler) {
 
   BIND(&resume_generator);
   {
+    Print("Location 9\n");
     // Remember the {resume_type} for the {generator}.
     StoreObjectFieldNoWriteBarrier(
         generator, JSGeneratorObject::kResumeModeOffset, resume_type);
