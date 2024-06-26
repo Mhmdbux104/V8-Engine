@@ -82,7 +82,12 @@ template <typename ResultType, typename ConcreteVisitor>
 ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(
     Tagged<Map> map, Tagged<HeapObject> object) {
   ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
-  switch (map->visitor_id()) {
+  const auto visitor_id = map->visitor_id();
+  if (V8_LIKELY(visitor_id == VisitorId::kVisitJSObjectFast)) {
+    return visitor->VisitJSObjectFast(
+        map, ConcreteVisitor::template Cast<JSObject>(object));
+  }
+  switch (visitor_id) {
 #define CASE(TypeName)                                                        \
   case kVisit##TypeName:                                                      \
     /* If this DCHECK fails, it means that the object type wasn't added       \
