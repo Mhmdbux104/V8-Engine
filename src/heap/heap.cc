@@ -4262,12 +4262,10 @@ void Heap::MemoryPressureNotification(MemoryPressureLevel level,
 }
 
 void Heap::EagerlyFreeExternalMemoryAndWasmCode() {
-  // Flush all Liftoff code.
 #if V8_ENABLE_WEBASSEMBLY
   if (v8_flags.flush_liftoff_code) {
-    wasm::GetWasmEngine()->FlushCode();
-    int liftoff_codesize =
-        static_cast<int>(wasm::GetWasmEngine()->GetLiftoffCodeSize());
+    // Flush Liftoff code and record the flushed code size.
+    int liftoff_codesize = static_cast<int>(wasm::GetWasmEngine()->FlushCode());
     isolate_->counters()->wasm_flushed_liftoff_code_size_bytes()->AddSample(
         liftoff_codesize);
   }
