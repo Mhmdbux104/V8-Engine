@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22fb4baa_90912008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-26T09:29:21Z",
+      "side": 1,
+      "message": "@clemensb@chromium.org: PTAL. Note that the chromium-side changes need to land first. 😊",
+      "revId": "446717720eb71f47657cae928fac12d9cb61dbf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
