@@ -105,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daebde7d_1affa6fb",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-26T09:28:05Z",
+      "side": 1,
+      "message": "I see your point -- let\u0027s leave it as is, the comment here is good.",
+      "parentUuid": "516383d8_e748914b",
+      "range": {
+        "startLine": 2636,
+        "startChar": 43,
+        "endLine": 2637,
+        "endChar": 69
+      },
+      "revId": "ab1c8e5d454f89b7e5ba4d653b90617252d34cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ecf8f0d_8cf7159c",
