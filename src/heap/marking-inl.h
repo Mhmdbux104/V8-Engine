@@ -365,6 +365,11 @@ std::optional<MarkingHelper::WorklistTarget> MarkingHelper::ShouldMarkObject(
   if (flags & MemoryChunk::READ_ONLY_HEAP) {
     return {};
   }
+  if (V8_UNLIKELY(flags & MemoryChunk::BLACK_ALLOCATED)) {
+    DCHECK_IMPLIES(!v8_flags.sticky_mark_bits,
+                   !(flags & MemoryChunk::kIsInYoungGenerationMask));
+    return {};
+  }
   if (V8_LIKELY(!(flags & MemoryChunk::IN_WRITABLE_SHARED_SPACE))) {
     return {MarkingHelper::WorklistTarget::kRegular};
   }

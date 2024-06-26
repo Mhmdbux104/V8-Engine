@@ -407,13 +407,17 @@ UNINITIALIZED_TEST(ConcurrentBlackAllocation) {
     for (int i = 0; i < kNumIterations * kObjectsAllocatedPerIteration; i++) {
       Address address = objects[i];
       Tagged<HeapObject> object = HeapObject::FromAddress(address);
-
+      CHECK(heap->marking_state()->IsUnmarked(object));
       if (i < kWhiteIterations * kObjectsAllocatedPerIteration) {
-        CHECK(heap->marking_state()->IsUnmarked(object));
+        CHECK(!PageMetadata::FromHeapObject(object)->Chunk()->IsFlagSet(
+            MemoryChunk::BLACK_ALLOCATED));
       } else {
-        CHECK(heap->marking_state()->IsMarked(object));
+        CHECK(PageMetadata::FromHeapObject(object)->Chunk()->IsFlagSet(
+            MemoryChunk::BLACK_ALLOCATED));
       }
     }
+
+    // TODO: Finish incremental marking and check the mark bits.
   }
   isolate->Dispose();
 }

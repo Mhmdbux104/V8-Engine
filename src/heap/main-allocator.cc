@@ -258,23 +258,10 @@ void MainAllocator::MakeLinearAllocationAreaIterable() {
   }
 }
 
-void MainAllocator::MarkLinearAllocationAreaBlack() {
-  DCHECK(IsBlackAllocationEnabled());
-  Address current_top = top();
-  Address current_limit = limit();
-  if (current_top != kNullAddress && current_top != current_limit) {
-    PageMetadata::FromAllocationAreaAddress(current_top)
-        ->CreateBlackArea(current_top, current_limit);
-  }
-}
-
-void MainAllocator::UnmarkLinearAllocationArea() {
-  Address current_top = top();
-  Address current_limit = limit();
-  if (current_top != kNullAddress && current_top != current_limit) {
-    PageMetadata::FromAllocationAreaAddress(current_top)
-        ->DestroyBlackArea(current_top, current_limit);
-  }
+void MainAllocator::FreeLinearAllocationAreaAndFreeList() {
+  FreeLinearAllocationArea();
+  PagedSpaceBase* main_space = space_heap()->paged_space(identity());
+  main_space->ResetFreeList();
 }
 
 void MainAllocator::MoveOriginalTopForward() {
@@ -768,12 +755,6 @@ void PagedSpaceAllocatorPolicy::SetLinearAllocationArea(Address top,
                                                         Address limit,
                                                         Address end) {
   allocator_->ResetLab(top, limit, end);
-  if (top != kNullAddress && top != limit) {
-    PageMetadata* page = PageMetadata::FromAllocationAreaAddress(top);
-    if (allocator_->IsBlackAllocationEnabled()) {
-      page->CreateBlackArea(top, limit);
-    }
-  }
 }
 
 bool PagedSpaceAllocatorPolicy::TryAllocationFromFreeList(
@@ -882,11 +863,6 @@ void PagedSpaceAllocatorPolicy::FreeLinearAllocationAreaUnsynchronized() {
                  current_max_limit == current_limit);
 
   allocator_->AdvanceAllocationObservers();
-
-  if (current_top != current_limit && allocator_->IsBlackAllocationEnabled()) {
-    PageMetadata::FromAddress(current_top)
-        ->DestroyBlackArea(current_top, current_limit);
-  }
 
   allocator_->ResetLab(kNullAddress, kNullAddress, kNullAddress);
   DCHECK_GE(current_limit, current_top);

@@ -227,8 +227,7 @@ class MainAllocator {
 
   V8_EXPORT_PRIVATE void MakeLinearAllocationAreaIterable();
 
-  void MarkLinearAllocationAreaBlack();
-  void UnmarkLinearAllocationArea();
+  V8_EXPORT_PRIVATE void FreeLinearAllocationAreaAndFreeList();
 
   V8_EXPORT_PRIVATE Address AlignTopForTesting(AllocationAlignment alignment,
                                                int offset);
