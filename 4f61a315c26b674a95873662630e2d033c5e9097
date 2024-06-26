@@ -127,6 +127,30 @@
       },
       "revId": "4f61a315c26b674a95873662630e2d033c5e9097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597c1869_ebb1f467",
+        "filename": "src/snapshot/embedded/embedded-file-writer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-26T10:56:57Z",
+      "side": 1,
+      "message": "I think this is ok as-is, since it\u0027s a bit of a one-off. A cleaner version would move the whole implementation into `PlatformEmbeddedFileWriter`, since that\u0027s where the platform specific stuff lives, but I won\u0027t block on it.",
+      "parentUuid": "34add0bc_ffd6fe67",
+      "range": {
+        "startLine": 218,
+        "startChar": 25,
+        "endLine": 218,
+        "endChar": 60
+      },
+      "revId": "4f61a315c26b674a95873662630e2d033c5e9097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
