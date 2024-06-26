@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbad0896_cc54a434",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-06-26T09:03:11Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "16152196b71c7d32cfbf665711ffd574c4bba3f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef8d817_e7707c63",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6325,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-06-26T09:03:11Z",
+      "side": 1,
+      "message": "Nit: maybe introducing a `parameter_count_without_receiver()` into BytecodeArray would be a bit nicer? Both ways are fine though",
+      "revId": "16152196b71c7d32cfbf665711ffd574c4bba3f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
