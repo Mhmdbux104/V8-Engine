@@ -55,6 +55,8 @@ class V8_BASE_EXPORT MemoryProtectionKey {
   // platform and initialize global data structures.
   static bool InitializeMemoryProtectionKeySupport();
 
+  static int AllocateKey();
+
   // Associates a memory protection {key} with the given {region}.
   // If {key} is {kNoMemoryProtectionKey} this behaves like "plain"
   // {SetPermissions()} and associates the default key to the region. That is,

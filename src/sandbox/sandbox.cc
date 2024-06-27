@@ -141,6 +141,14 @@ void Sandbox::Initialize(v8::VirtualAddressSpace* vas) {
   trap_handler::SetV8SandboxBaseAndSize(base(), size());
 #endif  // V8_ENABLE_WEBASSEMBLY && V8_TRAP_HANDLER_SUPPORTED
 
+#if V8_PKU_PROTECT_SANDBOX
+  pkey_ = base::MemoryProtectionKey::AllocateKey();
+  if (pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey) {
+    base::MemoryProtectionKey::SetPermissionsAndKey(
+        {base(), size()}, v8::PageAllocator::Permission::kNoAccess, pkey_);
+  }
+#endif
+
   DCHECK(initialized_);
 }
 
@@ -193,6 +201,46 @@ bool Sandbox::Initialize(v8::VirtualAddressSpace* vas, size_t size,
   DCHECK(!is_partially_reserved());
   return true;
 }
+
+#if V8_PKU_PROTECT_SANDBOX
+
+Sandbox::BlockAccessScope Sandbox::BlockAccess() {
+  return BlockAccessScope(pkey_);
+}
+
+Sandbox::BlockAccessScope::BlockAccessScope(int pkey) : pkey_(pkey) {
+  if (pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey) {
+    base::MemoryProtectionKey::SetPermissionsForKey(
+        pkey_, base::MemoryProtectionKey::Permission::kDisableAccess);
+  }
+}
+
+Sandbox::BlockAccessScope::~BlockAccessScope() {
+  if (pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey) {
+    base::MemoryProtectionKey::SetPermissionsForKey(
+        pkey_, base::MemoryProtectionKey::Permission::kNoRestrictions);
+  }
+}
+
+void Sandbox::SetDefaultPermissionsForSignalHandler() const {
+  if (pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey) {
+    base::MemoryProtectionKey::SetPermissionsForKey(
+        pkey_, base::MemoryProtectionKey::Permission::kNoRestrictions);
+  }
+}
+
+void Sandbox::NotifyReadOnlyPage(Address addr, size_t size,
+                                 PageAllocator::Permission perm) const {
+  if (pkey_ != base::MemoryProtectionKey::kNoMemoryProtectionKey) {
+    base::MemoryProtectionKey::SetPermissionsAndKey(
+        {addr, size}, perm, base::MemoryProtectionKey::kDefaultProtectionKey);
+  }
+}
+
+#else
+
+Sandbox::BlockAccessScope Sandbox::BlockAccess() { return BlockAccessScope(); }
+#endif
 
 bool Sandbox::InitializeAsPartiallyReservedSandbox(v8::VirtualAddressSpace* vas,
                                                    size_t size,

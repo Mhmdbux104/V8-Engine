@@ -69,10 +69,30 @@ namespace v8::platform {
 
 DefaultThreadIsolatedAllocator::DefaultThreadIsolatedAllocator()
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
-    : pkey_(PkeyAlloc())
-#endif
+    : pkey_(PkeyAlloc()) {
+  SetDefaultPkeyAccess();
+}
+#else
 {
 }
+#endif
+
+#if V8_HAS_PKU_JIT_WRITE_PROTECT
+
+namespace {
+void Wrpkru(uint32_t pkru) {
+  asm volatile(".byte 0x0f,0x01,0xef\n" : : "a"(pkru), "c"(0), "d"(0));
+}
+}  // namespace
+
+void DefaultThreadIsolatedAllocator::SetDefaultPkeyAccess() const {
+  static constexpr uint32_t kBitsPerPkey = 2;
+  uint32_t pkru = 0;
+  uint32_t disable_write = static_cast<uint32_t>(PKEY_DISABLE_WRITE)
+                           << (static_cast<uint32_t>(pkey_) * kBitsPerPkey);
+  Wrpkru(pkru | disable_write);
+}
+#endif
 
 DefaultThreadIsolatedAllocator::~DefaultThreadIsolatedAllocator() {
 #if V8_HAS_PKU_JIT_WRITE_PROTECT

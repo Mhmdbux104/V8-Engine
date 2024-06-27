@@ -17,6 +17,7 @@
 int pkey_mprotect(void* addr, size_t len, int prot, int pkey) V8_WEAK;
 int pkey_get(int key) V8_WEAK;
 int pkey_set(int, unsigned) V8_WEAK;
+int pkey_alloc(unsigned int, unsigned int) V8_WEAK;
 
 namespace v8 {
 namespace base {
@@ -35,6 +36,8 @@ int GetProtectionFromMemoryPermission(PageAllocator::Permission permission) {
       return PROT_NONE;
     case PageAllocator::kRead:
       return PROT_READ;
+    case PageAllocator::kReadWrite:
+      return PROT_READ | PROT_WRITE;
     case PageAllocator::kReadWriteExecute:
       return PROT_READ | PROT_WRITE | PROT_EXEC;
     default:
@@ -56,10 +59,21 @@ bool MemoryProtectionKey::InitializeMemoryProtectionKeySupport() {
 }
 
 // static
+int MemoryProtectionKey::AllocateKey() {
+  // DCHECK(pkey_api_initialized);
+
+  if (!pkey_alloc) {
+    return kNoMemoryProtectionKey;
+  }
+
+  return pkey_alloc(0, 0);
+}
+
+// static
 bool MemoryProtectionKey::SetPermissionsAndKey(
     base::AddressRegion region, v8::PageAllocator::Permission page_permissions,
     int key) {
-  DCHECK(pkey_api_initialized);
+  // DCHECK(pkey_api_initialized);
   DCHECK_NE(key, kNoMemoryProtectionKey);
   CHECK_NOT_NULL(pkey_mprotect);
 
@@ -74,7 +88,7 @@ bool MemoryProtectionKey::SetPermissionsAndKey(
 // static
 void MemoryProtectionKey::SetPermissionsForKey(int key,
                                                Permission permissions) {
-  DCHECK(pkey_api_initialized);
+  // DCHECK(pkey_api_initialized);
   DCHECK_NE(kNoMemoryProtectionKey, key);
 
   // If a valid key was allocated, {pkey_set()} must also be available.

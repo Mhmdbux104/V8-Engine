@@ -12,6 +12,10 @@
 #include "src/common/globals.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"  // nogncheck
 
+#if V8_PKU_PROTECT_SANDBOX
+#include "src/base/platform/memory-protection-key.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -198,6 +202,26 @@ class V8_EXPORT_PRIVATE Sandbox {
   Address end_address() const { return reinterpret_cast<Address>(&end_); }
   Address size_address() const { return reinterpret_cast<Address>(&size_); }
 
+  class BlockAccessScope {
+   public:
+#if V8_PKU_PROTECT_SANDBOX
+    explicit BlockAccessScope(int pkey);
+    ~BlockAccessScope();
+
+   private:
+    int pkey_;
+#else
+    BlockAccessScope() = default;
+#endif
+  };
+
+  BlockAccessScope BlockAccess();
+#if V8_PKU_PROTECT_SANDBOX
+  void SetDefaultPermissionsForSignalHandler() const;
+  void NotifyReadOnlyPage(Address addr, size_t size,
+                          PageAllocator::Permission perm) const;
+#endif
+
  private:
   // The SequentialUnmapperTest calls the private Initialize method to create a
   // sandbox without guard regions, which would consume too much memory.
@@ -252,6 +276,10 @@ class V8_EXPORT_PRIVATE Sandbox {
 
   // Constant objects inside this sandbox.
   SandboxedPointerConstants constants_;
+
+#if V8_PKU_PROTECT_SANDBOX
+  int pkey_ = base::MemoryProtectionKey::kNoMemoryProtectionKey;
+#endif
 };
 
 V8_EXPORT_PRIVATE Sandbox* GetProcessWideSandbox();
@@ -283,5 +311,48 @@ V8_INLINE void* EmptyBackingStoreBuffer() {
 
 }  // namespace internal
 }  // namespace v8
+
+// When the sandbox is enabled, a SBXCHECK behaves exactly like a CHECK, but
+// indicates that the check is required for the sandbox, i.e. prevents a
+// sandbox bypass. When the sandbox is off, it becomes a DCHECK.
+//
+// As an example, consider a scenario where an in-sandbox object stores an
+// index into an out-of-sandbox array (or a similar data structure). While
+// under normal circumstances it can be guaranteed that the index will always
+// be in bounds, with the sandbox attacker model, we have to assume that the
+// in-sandbox object can be corrupted by an attacker and so the access can go
+// out-of-bounds. In that case, a SBXCHECK can be used to both prevent memory
+// corruption outside of the sandbox and document that there is a
+// security-critical invariant that may be violated when an attacker can
+// corrupt memory inside the sandbox, but otherwise holds true.
+#ifdef V8_ENABLE_SANDBOX
+
+#define SBXCHECK(condition)                                     \
+  do {                                                          \
+    auto block_access = GetProcessWideSandbox()->BlockAccess(); \
+    CHECK(condition);                                           \
+  } while (false)
+
+#define SBXCHECK_WRAPPED(CONDITION, lhs, rhs)                   \
+  do {                                                          \
+    auto block_access = GetProcessWideSandbox()->BlockAccess(); \
+    CHECK_##CONDITION(lhs, rhs);                                \
+  } while (false)
+
+#define SBXCHECK_EQ(lhs, rhs) SBXCHECK_WRAPPED(EQ, lhs, rhs)
+#define SBXCHECK_NE(lhs, rhs) SBXCHECK_WRAPPED(NE, lhs, rhs)
+#define SBXCHECK_GT(lhs, rhs) SBXCHECK_WRAPPED(GT, lhs, rhs)
+#define SBXCHECK_GE(lhs, rhs) SBXCHECK_WRAPPED(GE, lhs, rhs)
+#define SBXCHECK_LT(lhs, rhs) SBXCHECK_WRAPPED(LT, lhs, rhs)
+#define SBXCHECK_LE(lhs, rhs) SBXCHECK_WRAPPED(LE, lhs, rhs)
+#else
+#define SBXCHECK(condition) DCHECK(condition)
+#define SBXCHECK_EQ(lhs, rhs) DCHECK_EQ(lhs, rhs)
+#define SBXCHECK_NE(lhs, rhs) DCHECK_NE(lhs, rhs)
+#define SBXCHECK_GT(lhs, rhs) DCHECK_GT(lhs, rhs)
+#define SBXCHECK_GE(lhs, rhs) DCHECK_GE(lhs, rhs)
+#define SBXCHECK_LT(lhs, rhs) DCHECK_LT(lhs, rhs)
+#define SBXCHECK_LE(lhs, rhs) DCHECK_LE(lhs, rhs)
+#endif
 
 #endif  // V8_SANDBOX_SANDBOX_H_
