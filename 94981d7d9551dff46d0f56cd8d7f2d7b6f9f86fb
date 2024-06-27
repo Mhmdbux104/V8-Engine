@@ -51,6 +51,24 @@
       "parentUuid": "141c5c3b_00180c08",
       "revId": "94981d7d9551dff46d0f56cd8d7f2d7b6f9f86fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a4dd995_9c9e7706",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-06-27T14:05:37Z",
+      "side": 1,
+      "message": "I guess you can abandon this CL",
+      "parentUuid": "e654d3f1_f8767924",
+      "revId": "94981d7d9551dff46d0f56cd8d7f2d7b6f9f86fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
