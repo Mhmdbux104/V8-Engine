@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db9042f_0f61f426",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-06-27T23:55:21Z",
+      "side": 1,
+      "message": "Re the 2 try jobs that failed:\n\n- v8_linux64_bazel failed with `\u0027src/snapshot/embedded/platform-embedded-file-writer-zos.h\u0027 file not found` - even though headers in the `#include`s before it are from the same directory, and all other platforms built successfully.\n\n- node_ci_linux64_rel `wasi/test-wasi-not-started` seems to be a known failure, as reported in https://issues.chromium.org/issues/349860793.\n\n@mlippautz@chromium.org can you please help resolve.",
+      "revId": "2282dcad90b01a1296c0f61be6bacccd538a0dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
