@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59bae609_7f89e80b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-27T08:33:26Z",
+      "side": 1,
+      "message": "Let\u0027s not revert right now, since it seems that it could be due to the UseContextSnapshot finch trial",
+      "revId": "bd7f9a890ea8ca3c2a095a78b1807fdd16836f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
