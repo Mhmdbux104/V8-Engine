@@ -22,6 +22,7 @@
 #include "src/logging/log.h"
 #include "src/logging/runtime-call-stats-scope.h"
 #include "src/objects/function-kind.h"
+#include "src/objects/tagged-impl.h"
 #include "src/parsing/expression-scope.h"
 #include "src/parsing/func-name-inferrer.h"
 #include "src/parsing/parse-info.h"
@@ -1088,14 +1089,14 @@ class ParserBase {
            IsAwaitAsIdentifierDisallowed(function_state_->kind());
   }
   bool is_using_allowed() const {
-    // UsingDeclaration is a Syntax Error if the goal symbol is Script and
-    // UsingDeclaration is not contained, either directly or indirectly, within
-    // a Block, CaseBlock, ForStatement, ForInOfStatement, FunctionBody,
-    // GeneratorBody, AsyncGeneratorBody, AsyncFunctionBody,
-    // ClassStaticBlockBody, or ClassBody.
-    // Unless the current scope's ScopeType is ScriptScope, the current position
-    // is directly or indirectly within one of the productions listed above
-    // since they open a new scope.
+    // UsingDeclaration and AwaitUsingDeclaration are Syntax Errors if the goal
+    // symbol is Script. UsingDeclaration and AwaitUsingDeclaration are not
+    // contained, either directly or indirectly, within a Block, CaseBlock,
+    // ForStatement, ForInOfStatement, FunctionBody, GeneratorBody,
+    // AsyncGeneratorBody, AsyncFunctionBody, ClassStaticBlockBody, or
+    // ClassBody. Unless the current scope's ScopeType is ScriptScope, the
+    // current position is directly or indirectly within one of the productions
+    // listed above since they open a new scope.
     return scope()->scope_type() != SCRIPT_SCOPE;
   }
   bool IfNextUsingKeyword(Token::Value token_after_using) {
@@ -5160,6 +5161,9 @@ void ParserBase<Impl>::ParseAsyncFunctionBody(Scope* scope,
   impl()->RewriteAsyncFunctionBody(
       body, block, factory()->NewUndefinedLiteral(kNoSourcePosition));
   scope->set_end_position(end_position());
+  if (scope->has_await_using_declaration()) {
+    function_state_->AddSuspend();
+  }
 }
 
 template <typename Impl>
@@ -5478,6 +5482,10 @@ void ParserBase<Impl>::ParseStatementList(StatementListT* body,
     if (stat->IsEmptyStatement()) continue;
     body->Add(stat);
   }
+
+  if (scope()->has_await_using_declaration()) {
+    function_state_->AddSuspend();
+  }
 }
 
 template <typename Impl>
@@ -5691,6 +5699,10 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
 
     impl()->RecordBlockSourceRange(body, end_pos);
     body->set_scope(scope()->FinalizeBlockScope());
+
+    if (scope()->has_await_using_declaration()) {
+      function_state_->AddSuspend();
+    }
   }
 
   body->InitializeStatements(statements, zone());
@@ -6187,6 +6199,9 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseSwitchStatement(
     scope()->set_end_position(end_pos);
     impl()->RecordSwitchStatementSourceRange(switch_statement, end_pos);
     Scope* switch_scope = scope()->FinalizeBlockScope();
+    if (scope()->has_await_using_declaration()) {
+      function_state_->AddSuspend();
+    }
     if (switch_scope != nullptr) {
       return impl()->RewriteSwitchStatement(switch_statement, switch_scope);
     }
