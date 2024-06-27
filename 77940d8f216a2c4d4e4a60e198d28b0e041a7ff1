@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de45845_48b40c71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-06-27T11:25:05Z",
+      "side": 1,
+      "message": "Nice! LGTM with two nits",
+      "revId": "77940d8f216a2c4d4e4a60e198d28b0e041a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca260d7_e14321df",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-06-27T11:25:05Z",
+      "side": 1,
+      "message": "Nit: can you add a short comment why this is useful?",
+      "revId": "77940d8f216a2c4d4e4a60e198d28b0e041a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c314372_0a478074",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-06-27T11:25:05Z",
+      "side": 1,
+      "message": "Nit: maybe add \"See also crbug.com/326700497 for more details.\" to add some more context?",
+      "revId": "77940d8f216a2c4d4e4a60e198d28b0e041a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
