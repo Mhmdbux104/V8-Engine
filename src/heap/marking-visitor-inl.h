@@ -80,9 +80,10 @@ void MarkingVisitorBase<ConcreteVisitor>::ProcessStrongHeapObject(
 
 // static
 template <typename ConcreteVisitor>
-constexpr bool MarkingVisitorBase<ConcreteVisitor>::IsTrivialWeakReferenceValue(
+V8_INLINE constexpr bool
+MarkingVisitorBase<ConcreteVisitor>::IsTrivialWeakReferenceValue(
     Tagged<HeapObject> heap_object) {
-  return InReadOnlySpace(heap_object) || !IsMap(heap_object);
+  return !IsMap(heap_object);
 }
 
 // class template arguments
