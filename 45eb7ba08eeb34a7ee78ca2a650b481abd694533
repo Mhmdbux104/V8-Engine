@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9bf46aa_eb4039fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-06-27T17:02:54Z",
+      "side": 1,
+      "message": "Hi Shu, I have rebased this CL and addressed the conflicts. Would you mind taking a look at this? Thank you!",
+      "revId": "45eb7ba08eeb34a7ee78ca2a650b481abd694533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
