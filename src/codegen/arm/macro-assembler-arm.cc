@@ -518,7 +518,17 @@ void MacroAssembler::Move(Register dst, ExternalReference reference) {
     IndirectLoadExternalReference(dst, reference);
     return;
   }
-  mov(dst, Operand(reference));
+  if (root_array_available_ && options().enable_root_relative_access) {
+    if (IsAddressableThroughRootRegister(isolate(), reference)) {
+      intptr_t delta =
+          RootRegisterOffsetForExternalReference(isolate(), reference);
+      add(dst, kRootRegister, Operand(static_cast<int32_t>(delta)));
+      return;
+    }
+  }
+
+  mov(dst, Operand(reference.absolute_address(isolate()),
+                   RelocInfo::EXTERNAL_REFERENCE));
 }
 
 void MacroAssembler::Move(Register dst, Register src, Condition cond) {
@@ -3256,7 +3266,7 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, bool with_profiling,
     Register saved_result = prev_limit_reg;
     __ mov(saved_result, return_value);
     __ PrepareCallCFunction(1);
-    __ Move(kCArgRegs[0], ER::isolate_address(isolate));
+    __ Move(kCArgRegs[0], ER::isolate_address());
     __ CallCFunction(ER::delete_handle_scope_extensions(), 1);
     __ mov(return_value, saved_result);
     __ jmp(&leave_exit_frame);

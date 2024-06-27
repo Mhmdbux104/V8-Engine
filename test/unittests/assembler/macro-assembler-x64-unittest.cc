@@ -195,7 +195,8 @@ TEST_F(MacroAssemblerX64Test, SmiMove) {
   Isolate* isolate = i_isolate();
   HandleScope handles(isolate);
   auto buffer = AllocateAssemblerBuffer();
-  MacroAssembler assembler(isolate, v8::internal::CodeObjectRequired::kYes,
+  MacroAssembler assembler(isolate, AssemblerOptions(isolate, false),
+                           v8::internal::CodeObjectRequired::kYes,
                            buffer->CreateView());
   MacroAssembler* masm = &assembler;  // Create a pointer for the __ macro.
   EntryCode(masm);
@@ -290,7 +291,8 @@ TEST_F(MacroAssemblerX64Test, SmiCompare) {
   Isolate* isolate = i_isolate();
   HandleScope handles(isolate);
   auto buffer = AllocateAssemblerBuffer(2 * Assembler::kDefaultBufferSize);
-  MacroAssembler assembler(isolate, v8::internal::CodeObjectRequired::kYes,
+  MacroAssembler assembler(isolate, AssemblerOptions(isolate, false),
+                           v8::internal::CodeObjectRequired::kYes,
                            buffer->CreateView());
 
   MacroAssembler* masm = &assembler;
@@ -335,7 +337,8 @@ TEST_F(MacroAssemblerX64Test, SmiTag) {
   Isolate* isolate = i_isolate();
   HandleScope handles(isolate);
   auto buffer = AllocateAssemblerBuffer();
-  MacroAssembler assembler(isolate, v8::internal::CodeObjectRequired::kYes,
+  MacroAssembler assembler(isolate, AssemblerOptions(isolate, false),
+                           v8::internal::CodeObjectRequired::kYes,
                            buffer->CreateView());
 
   MacroAssembler* masm = &assembler;
@@ -432,7 +435,8 @@ TEST_F(MacroAssemblerX64Test, SmiCheck) {
   Isolate* isolate = i_isolate();
   HandleScope handles(isolate);
   auto buffer = AllocateAssemblerBuffer();
-  MacroAssembler assembler(isolate, v8::internal::CodeObjectRequired::kYes,
+  MacroAssembler assembler(isolate, AssemblerOptions(isolate, false),
+                           v8::internal::CodeObjectRequired::kYes,
                            buffer->CreateView());
 
   MacroAssembler* masm = &assembler;
@@ -533,7 +537,8 @@ TEST_F(MacroAssemblerX64Test, EmbeddedObj) {
   Isolate* isolate = i_isolate();
   HandleScope handles(isolate);
   auto buffer = AllocateAssemblerBuffer();
-  MacroAssembler assembler(isolate, v8::internal::CodeObjectRequired::kYes,
+  MacroAssembler assembler(isolate, AssemblerOptions(isolate, false),
+                           v8::internal::CodeObjectRequired::kYes,
                            buffer->CreateView());
 
   MacroAssembler* masm = &assembler;
@@ -585,7 +590,8 @@ TEST_F(MacroAssemblerX64Test, SmiIndex) {
   Isolate* isolate = i_isolate();
   HandleScope handles(isolate);
   auto buffer = AllocateAssemblerBuffer(2 * Assembler::kDefaultBufferSize);
-  MacroAssembler assembler(isolate, v8::internal::CodeObjectRequired::kYes,
+  MacroAssembler assembler(isolate, AssemblerOptions(isolate, false),
+                           v8::internal::CodeObjectRequired::kYes,
                            buffer->CreateView());
 
   MacroAssembler* masm = &assembler;
@@ -621,7 +627,8 @@ TEST_F(MacroAssemblerX64Test, OperandOffset) {
   Isolate* isolate = i_isolate();
   HandleScope handles(isolate);
   auto buffer = AllocateAssemblerBuffer();
-  MacroAssembler assembler(isolate, v8::internal::CodeObjectRequired::kYes,
+  MacroAssembler assembler(isolate, AssemblerOptions(isolate, false),
+                           v8::internal::CodeObjectRequired::kYes,
                            buffer->CreateView());
 
   MacroAssembler* masm = &assembler;
@@ -1162,7 +1169,8 @@ TEST_F(MacroAssemblerX64Test, SIMDMacros) {
   Isolate* isolate = i_isolate();
   HandleScope handles(isolate);
   auto buffer = AllocateAssemblerBuffer();
-  MacroAssembler assembler(isolate, v8::internal::CodeObjectRequired::kYes,
+  MacroAssembler assembler(isolate, AssemblerOptions(isolate, false),
+                           v8::internal::CodeObjectRequired::kYes,
                            buffer->CreateView());
 
   MacroAssembler* masm = &assembler;
