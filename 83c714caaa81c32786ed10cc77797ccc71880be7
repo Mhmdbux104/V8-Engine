@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9552a7_10ed15d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-06-27T11:21:10Z",
+      "side": 1,
+      "message": "I thought I had changed this in [the previous CL](https://crrev.com/c/5648710) but the change was probably reverted when I switched to a previous patchset. Sorry about that.\n\nIf we want to keep the method `IsTrivialWeakReferenceValue` as an abstraction, we can use patchset 1 here.",
+      "revId": "83c714caaa81c32786ed10cc77797ccc71880be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
