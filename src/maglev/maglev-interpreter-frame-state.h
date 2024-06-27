@@ -304,6 +304,11 @@ struct KnownNodeAspects {
     // across loop headers.
     // TODO(olivf): Only do this if the loop contains write effects.
     clone->effect_epoch_++;
+    for (const auto& e : clone->available_expressions) {
+      if (e.second.effect_epoch >= clone->effect_epoch_) {
+        clone->available_expressions.emplace(e);
+      }
+    }
     return clone;
   }
 
