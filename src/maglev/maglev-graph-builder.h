@@ -252,7 +252,8 @@ class MaglevGraphBuilder {
                                         ValueNode* new_target = nullptr);
   void BuildMergeStates();
   BasicBlock* EndPrologue();
-  void PeelLoop();
+  bool PeelLoop();
+  void PeelLoopIteration();
 
   void OsrAnalyzePrequel();
 
@@ -268,7 +269,13 @@ class MaglevGraphBuilder {
       local_isolate_->heap()->Safepoint();
       if (V8_UNLIKELY(
               loop_headers_to_peel_.Contains(iterator_.current_offset()))) {
-        PeelLoop();
+        if (!PeelLoop()) {
+          DCHECK_EQ(iterator_.current_bytecode(),
+                    interpreter::Bytecode::kJumpLoop);
+          continue;
+        }
+        // If peeling was performed, we must now fall-through to visit the
+        // loop header without the above `if` going into PeelLoop again.
       }
       VisitSingleBytecode();
     }
@@ -528,10 +535,11 @@ class MaglevGraphBuilder {
     }
   }
 
-  void ProcessMergePoint(int offset) {
+  void ProcessMergePoint(int offset, bool preserve_kna) {
     // First copy the merge state to be the current state.
     MergePointInterpreterFrameState& merge_state = *merge_states_[offset];
-    current_interpreter_frame_.CopyFrom(*compilation_unit_, merge_state);
+    current_interpreter_frame_.CopyFrom(*compilation_unit_, merge_state,
+                                        preserve_kna, zone());
 
     ProcessMergePointPredecessors(merge_state, jump_targets_[offset]);
   }
@@ -608,6 +616,36 @@ class MaglevGraphBuilder {
     return ReduceResult::DoneWithAbort();
   }
 
+  void KillPeeledLoopTargets(int peelings) {
+    DCHECK_EQ(iterator_.current_bytecode(), interpreter::Bytecode::kJumpLoop);
+    int target = iterator_.GetJumpTargetOffset();
+    // Since we ended up not peeling we must kill all the doubly accounted
+    // jumps out of the loop.
+    interpreter::BytecodeArrayIterator iterator(bytecode().object());
+    for (iterator.SetOffset(target);
+         iterator.current_offset() < iterator_.current_offset();
+         iterator.Advance()) {
+      interpreter::Bytecode bc = iterator.current_bytecode();
+      DCHECK_NE(bc, interpreter::Bytecode::kJumpLoop);
+      int kill = -1;
+      if (interpreter::Bytecodes::IsJump(bc) &&
+          iterator.GetJumpTargetOffset() > iterator_.current_offset()) {
+        kill = iterator.GetJumpTargetOffset();
+      } else if (is_inline() && interpreter::Bytecodes::Returns(bc)) {
+        kill = inline_exit_offset();
+      }
+      if (kill != -1) {
+        if (!merge_states_[kill]) {
+          predecessors_[kill] -= peelings;
+        } else {
+          for (int i = 0; i < peelings; ++i) {
+            merge_states_[kill]->MergeDead(*compilation_unit_);
+          }
+        }
+      }
+    }
+  }
+
   void MarkBytecodeDead() {
     DCHECK_NULL(current_block_);
     if (v8_flags.trace_maglev_graph_building) {
@@ -631,9 +669,7 @@ class MaglevGraphBuilder {
     } else if (bytecode == interpreter::Bytecode::kJumpLoop) {
       // JumpLoop merges into its loop header, which has to be treated
       // specially by the merge.
-      if (!in_peeled_iteration_) {
-        MergeDeadLoopIntoFrameState(iterator_.GetJumpTargetOffset());
-      }
+      MergeDeadLoopIntoFrameState(iterator_.GetJumpTargetOffset());
     } else if (interpreter::Bytecodes::IsSwitch(bytecode)) {
       // Switches merge into their targets, and into the fallthrough.
       for (auto offset : iterator_.GetJumpTableTargetOffsets()) {
@@ -700,12 +736,21 @@ class MaglevGraphBuilder {
         } else {
           predecessor = FinishBlock<Jump>({}, &jump_targets_[offset]);
         }
-        merge_state->Merge(this, current_interpreter_frame_, predecessor);
+        if (in_peeled_iteration_ && loop_headers_to_peel_.Contains(offset)) {
+          merge_state->MergeInitialOptimisticLoopState(
+              this, current_interpreter_frame_, predecessor);
+        } else {
+          merge_state->Merge(this, current_interpreter_frame_, predecessor);
+        }
       }
       if (v8_flags.trace_maglev_graph_building) {
         auto detail = merge_state->is_exception_handler() ? "exception handler"
-                      : merge_state->is_loop()            ? "loop header"
-                                                          : "merge";
+                      : merge_state->is_loop()
+                          ? ((in_peeled_iteration_ &&
+                              loop_headers_to_peel_.Contains(offset))
+                                 ? "optimisic maybe loop header"
+                                 : "loop header")
+                          : "merge";
         std::cout << "== New block (" << detail << ") at "
                   << compilation_unit()->shared_function_info().object()
                   << "==" << std::endl;
@@ -730,7 +775,9 @@ class MaglevGraphBuilder {
         MarkBytecodeDead();
         return;
       } else {
-        ProcessMergePoint(offset);
+        ProcessMergePoint(offset, loop_headers_to_peel_.Contains(
+                                      iterator_.current_offset()) &&
+                                      in_peeled_iteration_);
       }
 
       // We pass nullptr for the `predecessor` argument of StartNewBlock because
@@ -862,6 +909,8 @@ class MaglevGraphBuilder {
         "Instruction participating in CSE needs options() returning "
         "a tuple matching the constructor arguments");
 
+    static constexpr uint32_t kMaxEpoch = std::numeric_limits<uint32_t>::max();
+
     uint32_t value_number;
     {
       size_t tmp_value_number = base::hash_value(op);
@@ -890,6 +939,9 @@ class MaglevGraphBuilder {
       const bool epoch_check =
           !Node::needs_epoch_check(op) ||
           known_node_aspects().effect_epoch() <= exists->second.effect_epoch;
+      DCHECK_IMPLIES(
+          exists->second.effect_epoch != kMaxEpoch,
+          exists->second.effect_epoch <= known_node_aspects().effect_epoch());
       if (sanity_check && epoch_check) {
         if (static_cast<NodeT*>(candidate)->options() ==
             std::tuple{std::forward<Args>(args)...}) {
@@ -2461,6 +2513,8 @@ class MaglevGraphBuilder {
     MemsetUint32(predecessors_, 0, entrypoint_);
     MemsetUint32(predecessors_ + entrypoint_, 1, array_length - entrypoint_);
 
+    const int max_peelings =
+        v8_flags.maglev_loop_speeling ? v8_flags.maglev_loop_speeling : 1;
     // We count jumps from peeled loops to outside of the loop twice.
     bool is_loop_peeling_iteration = false;
     base::Optional<int> peeled_loop_end;
@@ -2474,9 +2528,10 @@ class MaglevGraphBuilder {
             bytecode_analysis().GetLoopInfoFor(iterator.current_offset());
         // Generators use irreducible control flow, which makes loop peeling too
         // complicated.
+        int size = loop_info.loop_end() - loop_info.loop_start();
         if (loop_info.innermost() && !loop_info.resumable() &&
-            (loop_info.loop_end() - loop_info.loop_start()) <
-                v8_flags.maglev_loop_peeling_max_size &&
+            iterator.next_offset() < loop_info.loop_end() &&
+            size < v8_flags.maglev_loop_peeling_max_size &&
             (!v8_flags.maglev_loop_peeling_only_trivial ||
              loop_info.trivial())) {
           DCHECK(!is_loop_peeling_iteration);
@@ -2508,7 +2563,7 @@ class MaglevGraphBuilder {
             iterator.GetJumpTargetOffset() >= *peeled_loop_end) {
           // Jumps from within the peeled loop to outside need to be counted
           // twice, once for the peeled and once for the regular loop body.
-          predecessors_[iterator.GetJumpTargetOffset()]++;
+          predecessors_[iterator.GetJumpTargetOffset()] += max_peelings;
         }
         if (!interpreter::Bytecodes::IsConditionalJump(bytecode)) {
           predecessors_[iterator.next_offset()]--;
@@ -2524,7 +2579,7 @@ class MaglevGraphBuilder {
         if (is_inline() && interpreter::Bytecodes::Returns(bytecode)) {
           predecessors_[array_length - 1]++;
           if (is_loop_peeling_iteration) {
-            predecessors_[array_length - 1]++;
+            predecessors_[array_length - 1] += max_peelings;
           }
         }
       }
@@ -2601,7 +2656,7 @@ class MaglevGraphBuilder {
   SourcePositionTableIterator source_position_iterator_;
   uint32_t* predecessors_;
 
-  bool in_peeled_iteration_ = false;
+  int in_peeled_iteration_ = 0;
   bool any_peeled_loop_ = false;
   bool allow_loop_peeling_;
 
