@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5429d85_3ac4ea51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-06-27T08:20:31Z",
+      "side": 1,
+      "message": "Marja, can you please do an owner review of d8/*\nJakob, can you please do an owner review of execution/*",
+      "revId": "599ad5c69e49f6cb7d05203b2fd58c1d9bbe1b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4e04f14_a4789d06",
