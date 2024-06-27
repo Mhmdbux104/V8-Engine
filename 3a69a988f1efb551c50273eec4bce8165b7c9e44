@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6888218_add25ad5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-27T13:00:12Z",
+      "side": 1,
+      "message": "Thanks, LGTM with one nit.",
+      "revId": "3a69a988f1efb551c50273eec4bce8165b7c9e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "802b0b2b_178a6612",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-27T13:00:12Z",
+      "side": 1,
+      "message": "nit (sorry, missed this before): This comment is not true any more.",
+      "range": {
+        "startLine": 739,
+        "startChar": 5,
+        "endLine": 739,
+        "endChar": 53
+      },
+      "revId": "3a69a988f1efb551c50273eec4bce8165b7c9e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

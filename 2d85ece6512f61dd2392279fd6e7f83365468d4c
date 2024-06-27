@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b332f29_eb5c0320",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-27T13:00:12Z",
+      "side": 1,
+      "message": "If `RemoveCompiledCode()` returns both separately, then that sounds fine. We should try not to mix those two, to avoid confusion. Typically \"code size\" meant \"instruction size\" so far, so let\u0027s try to stick to that.",
+      "parentUuid": "0bfd1eb8_5f1738ab",
+      "revId": "2d85ece6512f61dd2392279fd6e7f83365468d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df53e841_a3f2f18f",
