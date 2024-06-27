@@ -273,8 +273,10 @@ class CodeAssemblerParameterizedLabel;
   V(IntPtrMulWithOverflow, PAIR_TYPE(IntPtrT, BoolT), IntPtrT, IntPtrT) \
   V(Int32Add, Word32T, Word32T, Word32T)                                \
   V(Int32AddWithOverflow, PAIR_TYPE(Int32T, BoolT), Int32T, Int32T)     \
+  V(Int32AddNoOverflow, Word32T, Word32T, Word32T)                      \
   V(Int32Sub, Word32T, Word32T, Word32T)                                \
   V(Int32SubWithOverflow, PAIR_TYPE(Int32T, BoolT), Int32T, Int32T)     \
+  V(Int32SubNoOverflow, Word32T, Word32T, Word32T)                      \
   V(Int32Mul, Word32T, Word32T, Word32T)                                \
   V(Int32MulWithOverflow, PAIR_TYPE(Int32T, BoolT), Int32T, Int32T)     \
   V(Int32Div, Int32T, Int32T, Int32T)                                   \
@@ -1086,6 +1088,11 @@ class V8_EXPORT_PRIVATE CodeAssembler {
                            static_cast<TNode<Word32T>>(right)));
   }
 
+  TNode<Int32T> Int32AddNoOverflow(TNode<Int32T> left, TNode<Int32T> right) {
+    return Signed(Int32AddNoOverflow(static_cast<TNode<Word32T>>(left),
+                                     static_cast<TNode<Word32T>>(right)));
+  }
+
   TNode<Uint32T> Uint32Add(TNode<Uint32T> left, TNode<Uint32T> right) {
     return Unsigned(Int32Add(static_cast<TNode<Word32T>>(left),
                              static_cast<TNode<Word32T>>(right)));
@@ -1099,6 +1106,11 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   TNode<Int32T> Int32Sub(TNode<Int32T> left, TNode<Int32T> right) {
     return Signed(Int32Sub(static_cast<TNode<Word32T>>(left),
                            static_cast<TNode<Word32T>>(right)));
+  }
+
+  TNode<Int32T> Int32SubNoOverflow(TNode<Int32T> left, TNode<Int32T> right) {
+    return Signed(Int32SubNoOverflow(static_cast<TNode<Word32T>>(left),
+                                     static_cast<TNode<Word32T>>(right)));
   }
 
   TNode<Int32T> Int32Mul(TNode<Int32T> left, TNode<Int32T> right) {
