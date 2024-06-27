@@ -33,6 +33,29 @@
       "message": "Still LGTM.",
       "revId": "a4ce48caba0b5a48a01b20cc9b62a088f58693f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576ff8dd_83a3c41f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4274,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-27T09:46:31Z",
+      "side": 1,
+      "message": "I wonder if this is the right place for this call. V8\u0027s page pool for example is cleared in [1] on every memory-reducing GC. Should we treat the stack pool similarly?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;drc\u003d223da57578cbef9fbf9230df7bb339c35e237601;l\u003d1270",
+      "range": {
+        "startLine": 4274,
+        "startChar": 38,
+        "endLine": 4274,
+        "endChar": 59
+      },
+      "revId": "a4ce48caba0b5a48a01b20cc9b62a088f58693f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
