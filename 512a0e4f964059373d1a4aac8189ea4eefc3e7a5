@@ -39,6 +39,30 @@
       },
       "revId": "512a0e4f964059373d1a4aac8189ea4eefc3e7a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c0e6a3_15368643",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-27T17:01:02Z",
+      "side": 1,
+      "message": "JSReceiver sgtm, yeah.",
+      "parentUuid": "f6fa67e2_1d319afe",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "512a0e4f964059373d1a4aac8189ea4eefc3e7a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
