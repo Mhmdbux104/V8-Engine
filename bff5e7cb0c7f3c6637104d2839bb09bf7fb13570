@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe49e19_1ce5a470",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5450,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-27T12:09:54Z",
+      "side": 1,
+      "message": "Ack; not doing it here since we can do that beyond the funcs I\u0027m editing / adding here.",
+      "parentUuid": "48f578c1_c56b420b",
+      "range": {
+        "startLine": 5450,
+        "startChar": 0,
+        "endLine": 5450,
+        "endChar": 37
+      },
+      "revId": "bff5e7cb0c7f3c6637104d2839bb09bf7fb13570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37f4a67c_a2532cb1",
@@ -94,6 +118,30 @@
       "writtenOn": "2024-06-27T07:57:27Z",
       "side": 1,
       "message": "I see it is because of that. What about changing TryBuildPropertySetterCall instead? It shouldn\u0027t return anything.\nMaybe instead of:\n\n```\nreturn ReduceCallForConstant(constant.AsJSFunction(), args);\n```\n\nWe write:\n\n```\nRETURN_IF_ABORT(ReduceCallForConstant(constant.AsJSFunction(), args));\nReduceResult::Done();\n```",
+      "range": {
+        "startLine": 5531,
+        "startChar": 8,
+        "endLine": 5531,
+        "endChar": 52
+      },
+      "revId": "bff5e7cb0c7f3c6637104d2839bb09bf7fb13570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f227463_9f64805d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5531,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-27T12:09:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37f4a67c_a2532cb1",
       "range": {
         "startLine": 5531,
         "startChar": 8,
@@ -127,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "054f904c_ecabce4d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5800,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-27T12:09:54Z",
+      "side": 1,
+      "message": "As discussed offline, I kept this and removed the other one.",
+      "parentUuid": "df901e73_baf91770",
+      "range": {
+        "startLine": 5800,
+        "startChar": 7,
+        "endLine": 5800,
+        "endChar": 27
+      },
+      "revId": "bff5e7cb0c7f3c6637104d2839bb09bf7fb13570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ccdf1c2_fee2bd34",
@@ -140,6 +212,30 @@
       "writtenOn": "2024-06-27T07:57:27Z",
       "side": 1,
       "message": "Nit: To differentiate from the other one, maybe build_generic_named_access?",
+      "range": {
+        "startLine": 5830,
+        "startChar": 11,
+        "endLine": 5830,
+        "endChar": 31
+      },
+      "revId": "bff5e7cb0c7f3c6637104d2839bb09bf7fb13570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "619f00c3_d03211fc",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5830,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-06-27T12:09:54Z",
+      "side": 1,
+      "message": "Removed this one, always using the other one",
+      "parentUuid": "9ccdf1c2_fee2bd34",
       "range": {
         "startLine": 5830,
         "startChar": 11,
