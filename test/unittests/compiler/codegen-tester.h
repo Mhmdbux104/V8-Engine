@@ -84,7 +84,9 @@ class RawMachineAssemblerTester : public CallHelper<ReturnType>,
       OptimizedCompilationInfo info(base::ArrayVector("testing"), zone_, kind_);
       code_ = Pipeline::GenerateCodeForTesting(
           &info, isolate_, call_descriptor(), graph(),
-          AssemblerOptions::Default(isolate_), schedule);
+          AssemblerOptions::Default(
+              isolate_, !call_descriptor()->InitializeRootRegister()),
+          schedule);
     }
     return code_.ToHandleChecked()->instruction_start();
   }
