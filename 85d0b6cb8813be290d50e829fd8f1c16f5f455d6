@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae441fd_bf407059",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-27T18:45:42Z",
+      "side": 1,
+      "message": "Didn\u0027t think it\u0027s that simple 😊\n\nWhat\u0027s left is that we overwrite an existing handle with the null handle, so we transition backwards to not having a handle here.",
+      "revId": "85d0b6cb8813be290d50e829fd8f1c16f5f455d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
