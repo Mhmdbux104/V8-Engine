@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "512a0e4f964059373d1a4aac8189ea4eefc3e7a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6fa67e2_1d319afe",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-06-27T11:17:39Z",
+      "side": 1,
+      "message": "JSAny might be too loose here, JSReceiver could be enough -- wdyt?",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "512a0e4f964059373d1a4aac8189ea4eefc3e7a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
