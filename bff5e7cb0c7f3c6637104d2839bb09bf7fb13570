@@ -16,6 +16,115 @@
       "message": "ptal",
       "revId": "bff5e7cb0c7f3c6637104d2839bb09bf7fb13570",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f265513_82a49e74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-27T07:57:27Z",
+      "side": 1,
+      "message": "Neat! Pretty clean. LGTM % nits.",
+      "revId": "bff5e7cb0c7f3c6637104d2839bb09bf7fb13570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "035119d2_42b0ebc6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4527,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-27T07:57:27Z",
+      "side": 1,
+      "message": "Why?\nEDIT: I saw the reason later. See suggestion below.",
+      "range": {
+        "startLine": 4525,
+        "startChar": 0,
+        "endLine": 4527,
+        "endChar": 7
+      },
+      "revId": "bff5e7cb0c7f3c6637104d2839bb09bf7fb13570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f4a67c_a2532cb1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5531,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-27T07:57:27Z",
+      "side": 1,
+      "message": "I see it is because of that. What about changing TryBuildPropertySetterCall instead? It shouldn\u0027t return anything.\nMaybe instead of:\n\n```\nreturn ReduceCallForConstant(constant.AsJSFunction(), args);\n```\n\nWe write:\n\n```\nRETURN_IF_ABORT(ReduceCallForConstant(constant.AsJSFunction(), args));\nReduceResult::Done();\n```",
+      "range": {
+        "startLine": 5531,
+        "startChar": 8,
+        "endLine": 5531,
+        "endChar": 52
+      },
+      "revId": "bff5e7cb0c7f3c6637104d2839bb09bf7fb13570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df901e73_baf91770",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5800,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-27T07:57:27Z",
+      "side": 1,
+      "message": "Nit: move this inside the element access case and maybe rename to build_generic_element_access",
+      "range": {
+        "startLine": 5800,
+        "startChar": 7,
+        "endLine": 5800,
+        "endChar": 27
+      },
+      "revId": "bff5e7cb0c7f3c6637104d2839bb09bf7fb13570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ccdf1c2_fee2bd34",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5830,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-27T07:57:27Z",
+      "side": 1,
+      "message": "Nit: To differentiate from the other one, maybe build_generic_named_access?",
+      "range": {
+        "startLine": 5830,
+        "startChar": 11,
+        "endLine": 5830,
+        "endChar": 31
+      },
+      "revId": "bff5e7cb0c7f3c6637104d2839bb09bf7fb13570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
