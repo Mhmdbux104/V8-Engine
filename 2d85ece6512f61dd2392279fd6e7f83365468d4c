@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0bfd1eb8_5f1738ab",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-27T12:38:47Z",
+      "side": 1,
+      "message": "I removed the `EstimateCurrentMemoryConsumption` from here and from `NativeModule::SumLiftoffCodeSizeForTesting()`.\n\nIn a next CL:\n- I will add two new histograms, one for NativeModule::SampleCodeSize() and one for the code flushing.\n- `RemoveCompiledCode()` will return the code size + meta data\n- `SumLiftoffCodeSizeForTesting()` will return only the code size, we\u0027ll use it for testing and for the other histogram for flushing where we record the code size without the metadata. \nDoes it sound ok to you?",
+      "parentUuid": "c7aa928a_2c2fc960",
+      "revId": "2d85ece6512f61dd2392279fd6e7f83365468d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df53e841_a3f2f18f",
         "filename": "src/wasm/wasm-engine.h",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2024-06-26T14:08:28Z",
       "side": 1,
       "message": "Why is this not called `FlushLiftoffCode`?",
+      "revId": "2d85ece6512f61dd2392279fd6e7f83365468d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "674a62b2_e652afaa",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-27T12:38:47Z",
+      "side": 1,
+      "message": "Done (I just didn\u0027t think of renaming it.)",
+      "parentUuid": "df53e841_a3f2f18f",
       "revId": "2d85ece6512f61dd2392279fd6e7f83365468d4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2024-06-26T14:08:28Z",
       "side": 1,
       "message": "Why don\u0027t we call each function again after flushing, tier up one function, then flushing again? It might be worth testing that functions can still be called and tiered up after flushing, also in the multi-isolate test.",
+      "revId": "2d85ece6512f61dd2392279fd6e7f83365468d4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "775a9347_96c49d28",
+        "filename": "test/mjsunit/wasm/code-flushing.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-06-27T12:38:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db252eb4_3b7b993d",
       "revId": "2d85ece6512f61dd2392279fd6e7f83365468d4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
