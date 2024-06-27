@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c34de6_d2088b4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-27T12:25:23Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "e6f7463c6350d02cf6689067e0ae35bbccae0235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c238a712_b0f78ad7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-27T12:25:23Z",
+      "side": 1,
+      "message": "nit: You\u0027re releasing the stacks, not collecting them.",
+      "range": {
+        "startLine": 1272,
+        "startChar": 42,
+        "endLine": 1272,
+        "endChar": 49
+      },
+      "revId": "e6f7463c6350d02cf6689067e0ae35bbccae0235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
