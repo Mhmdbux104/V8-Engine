@@ -33,6 +33,24 @@
       "message": "Is this right for `undetectable`? If so, add a comment (otherwise fix :))",
       "revId": "d3a4acc3644cba58e3bd458eaabd359f7b5159d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b173e663_329157b6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11730,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-06-27T09:45:21Z",
+      "side": 1,
+      "message": "Ah never mind. It\u0027s really just checking roots. SGTM.",
+      "parentUuid": "5580255b_d6f5e72a",
+      "revId": "d3a4acc3644cba58e3bd458eaabd359f7b5159d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
