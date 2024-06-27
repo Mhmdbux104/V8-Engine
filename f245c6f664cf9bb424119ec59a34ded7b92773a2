@@ -50,6 +50,24 @@
       "message": "Re failure with Tryjob  v8/try/v8_linux_noi18n_compile_dbg, changing the format to the suggested `%.16llx` results in a warning when compiled with clang on z/OS, as well as clang on x86:\n```\nclang version 13.0.0 (https://github.com/llvm/llvm-project/ 24c8eaec9467b2aaf70b0db33a4e4dd415139a50)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\n\n../../src/snapshot/embedded/platform-embedded-file-writer-zos.cc:128:34: warning: format specifies type \u0027unsigned long long\u0027 but the argument has type \u0027uint64_t\u0027 (aka \u0027unsigned long\u0027) [-Wformat]\n  return fprintf(fp_, \"%.16llx\", value);\n                       ~~~~~~~   ^~~~~\n                       %.16lx\n```\nfyi @mlippautz@chromium.org",
       "revId": "f245c6f664cf9bb424119ec59a34ded7b92773a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c257dbd_1cb4aa3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-06-27T18:40:58Z",
+      "side": 1,
+      "message": "Issue resolved in patch set 19. Please review.",
+      "parentUuid": "5f74afd8_8f9e5680",
+      "revId": "f245c6f664cf9bb424119ec59a34ded7b92773a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
