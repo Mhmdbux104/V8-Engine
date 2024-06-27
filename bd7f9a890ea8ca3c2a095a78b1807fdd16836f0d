@@ -16,6 +16,23 @@
       "message": "Let\u0027s not revert right now, since it seems that it could be due to the UseContextSnapshot finch trial",
       "revId": "bd7f9a890ea8ca3c2a095a78b1807fdd16836f0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b503b5ba_a636fe50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-27T08:57:58Z",
+      "side": 1,
+      "message": "Nevermind, we\u0027re going ahead with the revert, as we suspect that this CL might be causing the crashes in https://ci.chromium.org/ui/p/chrome/builders/ci/orderfile-clankium (like we suspected in https://crbug.com/347223361).",
+      "revId": "bd7f9a890ea8ca3c2a095a78b1807fdd16836f0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
