@@ -50,6 +50,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b55d2990_27744914",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-27T12:17:30Z",
+      "side": 1,
+      "message": "Do you have any recent performance measurements?\nI see 3 on the CL from 3 weeks ago, but these were with MinorMS. We should measure with Scavenger, and maybe also check some browsing stories.",
+      "parentUuid": "2663abb9_9152802f",
+      "range": {
+        "startLine": 382,
+        "startChar": 2,
+        "endLine": 382,
+        "endChar": 36
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5cff455_5aadd92e",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-06-27T12:17:30Z",
+      "side": 1,
+      "message": "Please add a scope to this method so that we can see it in traces/metrics if it becomes too large.",
+      "range": {
+        "startLine": 898,
+        "startChar": 25,
+        "endLine": 898,
+        "endChar": 59
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1b8265d_823e9bfb",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 13
