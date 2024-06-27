@@ -1099,15 +1099,17 @@ Handle<WasmModuleObject> WasmEngine::ImportNativeModule(
   return module_object;
 }
 
-size_t WasmEngine::FlushLiftoffCode() {
+std::pair<int, int> WasmEngine::FlushLiftoffCode() {
   WasmCodeRefScope ref_scope;
   base::MutexGuard guard(&mutex_);
-  size_t codesize_liftoff = 0;
+  std::pair<size_t, size_t> removed_code_metadata_size;
   for (auto& [native_module, info] : native_modules_) {
-    codesize_liftoff += native_module->RemoveCompiledCode(
+    std::pair<size_t, size_t> removed = native_module->RemoveCompiledCode(
         NativeModule::RemoveFilter::kRemoveLiftoffCode);
+    removed_code_metadata_size.first += static_cast<int>(removed.first);
+    removed_code_metadata_size.second += static_cast<int>(removed.second);
   }
-  return codesize_liftoff;
+  return removed_code_metadata_size;
 }
 
 size_t WasmEngine::GetLiftoffCodeSizeForTesting() {
