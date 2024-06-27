@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd087c37_001747bf",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-06-27T11:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ca260d7_e14321df",
+      "revId": "77940d8f216a2c4d4e4a60e198d28b0e041a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c314372_0a478074",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-06-27T11:25:05Z",
       "side": 1,
       "message": "Nit: maybe add \"See also crbug.com/326700497 for more details.\" to add some more context?",
+      "revId": "77940d8f216a2c4d4e4a60e198d28b0e041a7ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b2cd46_14baf226",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-06-27T11:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c314372_0a478074",
       "revId": "77940d8f216a2c4d4e4a60e198d28b0e041a7ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
