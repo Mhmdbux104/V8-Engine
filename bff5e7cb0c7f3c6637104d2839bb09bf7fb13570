@@ -60,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48f578c1_c56b420b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5450,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-06-27T07:59:59Z",
+      "side": 1,
+      "message": "Follow up cleanup if you want: We could set this as templated argument here and in TryBuildNamedAccess. So any is_any_store test becomes a constexpr if.",
+      "range": {
+        "startLine": 5450,
+        "startChar": 0,
+        "endLine": 5450,
+        "endChar": 37
+      },
+      "revId": "bff5e7cb0c7f3c6637104d2839bb09bf7fb13570",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f4a67c_a2532cb1",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 4
