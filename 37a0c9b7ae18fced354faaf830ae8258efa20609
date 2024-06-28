@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "082c48d7_8b27585e",
+        "filename": "test/cctest/compiler/turboshaft-test-compare-combine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-28T14:24:13Z",
+      "side": 1,
+      "message": "What happened to the `kUnbalanced` tests that we had prior to this change?",
+      "range": {
+        "startLine": 578,
+        "startChar": 31,
+        "endLine": 578,
+        "endChar": 40
+      },
+      "revId": "37a0c9b7ae18fced354faaf830ae8258efa20609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
