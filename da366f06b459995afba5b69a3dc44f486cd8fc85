@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7392d668_a1fef33e",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-28T12:08:41Z",
+      "side": 1,
+      "message": "Ah right, definitely. This used to be inlined in the caller and I couldn\u0027t early return (and didn\u0027t though of base::all_of :D). Done!",
+      "parentUuid": "17fcac02_e97e176e",
+      "range": {
+        "startLine": 1163,
+        "startChar": 6,
+        "endLine": 1170,
+        "endChar": 7
+      },
+      "revId": "da366f06b459995afba5b69a3dc44f486cd8fc85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec9f959c_ac4624a6",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-06-28T10:00:52Z",
       "side": 1,
       "message": "I would expect a function with that name to also match `Smi`s. Can we find a better name?",
+      "range": {
+        "startLine": 111,
+        "startChar": 7,
+        "endLine": 111,
+        "endChar": 26
+      },
+      "revId": "da366f06b459995afba5b69a3dc44f486cd8fc85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a6f857_c6a60fa1",
+        "filename": "src/compiler/turboshaft/operation-matcher.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-28T12:08:41Z",
+      "side": 1,
+      "message": "True. I renamed it to `MatchHeapConstant` ;)",
+      "parentUuid": "ec9f959c_ac4624a6",
       "range": {
         "startLine": 111,
         "startChar": 7,
