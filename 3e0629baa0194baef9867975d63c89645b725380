@@ -67,6 +67,24 @@
       "message": "Wait, on second thought, there is a call of `DumpAndResetStats` in `api.cc` that needs to additionally call `DumpAndResetBuiltinsProfileData`.\n\nPerhaps a `DumpAndResetStatsAndBuiltinsProfileData` convenience function and leave this split to be private to `Isolate`?",
       "revId": "3e0629baa0194baef9867975d63c89645b725380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3ad2de4_c417e930",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5690,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-06-28T21:57:28Z",
+      "side": 1,
+      "message": "Interesting point! I think I might have been wrong in the first place to add this BasicBlockProfiler logic into DumpAndResetStats. The Blink flag which causes a call to that API function is named \"dump-blink-runtime-call-stats\", indicating that the intent was for runtime call stats, not profile data for builtins. I expect that nobody ever noticed the problem because capturing runtime call stats on a slow instrumented build wouldn\u0027t make much sense, but I think it\u0027s probably a cleaner behavior to have the public API function not dump any data about builtins. Does that seem reasonable?",
+      "parentUuid": "b3c58171_8debb353",
+      "revId": "3e0629baa0194baef9867975d63c89645b725380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
