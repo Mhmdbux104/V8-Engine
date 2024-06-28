@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a1405314_966d331e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-28T11:51:13Z",
+      "side": 1,
+      "message": "I added the bug to the CL description as it may have an effect.",
+      "parentUuid": "49e51684_5af98317",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 45
+      },
+      "revId": "85d0b6cb8813be290d50e829fd8f1c16f5f455d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9ae441fd_bf407059",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
