@@ -1357,18 +1357,17 @@ void CodeGenerator::AddTranslationForOperand(Instruction* instr,
       translations_.StoreStackSlot(LocationOperand::cast(op)->index());
     }
   } else if (op->IsFPStackSlot()) {
-    switch (type.representation()) {
-      case MachineRepresentation::kFloat64:
-        translations_.StoreDoubleStackSlot(LocationOperand::cast(op)->index());
-        break;
-      case MachineRepresentation::kFloat32:
-        translations_.StoreFloatStackSlot(LocationOperand::cast(op)->index());
-        break;
-      case MachineRepresentation::kSimd128:
-        translations_.StoreSimd128StackSlot(LocationOperand::cast(op)->index());
-        break;
-      default:
-        UNREACHABLE();
+    if (type == MachineType::Float32()) {
+      translations_.StoreFloatStackSlot(LocationOperand::cast(op)->index());
+    } else if (type == MachineType::Float64()) {
+      translations_.StoreDoubleStackSlot(LocationOperand::cast(op)->index());
+    } else if (type == MachineType::HoleyFloat64()) {
+      translations_.StoreHoleyDoubleStackSlot(
+          LocationOperand::cast(op)->index());
+    } else if (type == MachineType::Simd128()) {
+      translations_.StoreSimd128StackSlot(LocationOperand::cast(op)->index());
+    } else {
+      UNREACHABLE();
     }
   } else if (op->IsRegister()) {
     InstructionOperandConverter converter(this, instr);
@@ -1397,18 +1396,16 @@ void CodeGenerator::AddTranslationForOperand(Instruction* instr,
     }
   } else if (op->IsFPRegister()) {
     InstructionOperandConverter converter(this, instr);
-    switch (type.representation()) {
-      case MachineRepresentation::kFloat32:
-        translations_.StoreFloatRegister(converter.ToFloatRegister(op));
-        break;
-      case MachineRepresentation::kFloat64:
-        translations_.StoreDoubleRegister(converter.ToDoubleRegister(op));
-        break;
-      case MachineRepresentation::kSimd128:
-        translations_.StoreSimd128Register(converter.ToSimd128Register(op));
-        break;
-      default:
-        UNREACHABLE();
+    if (type == MachineType::Float32()) {
+      translations_.StoreFloatRegister(converter.ToFloatRegister(op));
+    } else if (type == MachineType::Float64()) {
+      translations_.StoreDoubleRegister(converter.ToDoubleRegister(op));
+    } else if (type == MachineType::HoleyFloat64()) {
+      translations_.StoreHoleyDoubleRegister(converter.ToDoubleRegister(op));
+    } else if (type == MachineType::Simd128()) {
+      translations_.StoreSimd128Register(converter.ToSimd128Register(op));
+    } else {
+      UNREACHABLE();
     }
   } else {
     CHECK(op->IsImmediate());
@@ -1514,6 +1511,7 @@ void CodeGenerator::AddTranslationForOperand(Instruction* instr,
       case Constant::kFloat64:
         DCHECK(type.representation() == MachineRepresentation::kFloat64 ||
                type.representation() == MachineRepresentation::kTagged);
+        DCHECK_NE(type, MachineType::HoleyFloat64());
         literal = DeoptimizationLiteral(constant.ToFloat64().value());
         break;
       case Constant::kHeapObject:
