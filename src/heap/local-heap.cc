@@ -364,7 +364,7 @@ void LocalHeap::SleepInSafepoint() {
 
     heap_->safepoint()->WaitInSafepoint();
 
-    base::Optional<IgnoreLocalGCRequests> ignore_gc_requests;
+    std::optional<IgnoreLocalGCRequests> ignore_gc_requests;
     if (is_main_thread()) ignore_gc_requests.emplace(heap());
     Unpark();
   });

@@ -64,7 +64,7 @@ class V8_NODISCARD UnparkedScopeIfOnBackground {
   }
 
  private:
-  base::Optional<UnparkedScope> scope_;
+  std::optional<UnparkedScope> scope_;
 };
 
 // Scope that automatically parks the thread while blocking on the given

@@ -49,8 +49,6 @@ class DeadlineChecker final {
   size_t count_ = 0;
 };
 
-using v8::base::Optional;
-
 enum class MutatorThreadSweepingMode {
   kOnlyFinalizers,
   kAll,
@@ -187,7 +185,7 @@ class ThreadSafeStack {
     is_empty_.store(false, std::memory_order_relaxed);
   }
 
-  Optional<T> Pop() {
+  std::optional<T> Pop() {
     v8::base::LockGuard<v8::base::Mutex> lock(&mutex_);
     if (vector_.empty()) {
       is_empty_.store(true, std::memory_order_relaxed);
@@ -1008,7 +1006,7 @@ class Sweeper::SweeperImpl final {
     if (is_sweeping_on_mutator_thread_) return false;
 
     {
-      v8::base::Optional<StatsCollector::EnabledScope> stats_scope;
+      std::optional<StatsCollector::EnabledScope> stats_scope;
       if (config_.sweeping_type != SweepingConfig::SweepingType::kAtomic) {
         stats_scope.emplace(stats_collector_,
                             StatsCollector::kIncrementalSweep);

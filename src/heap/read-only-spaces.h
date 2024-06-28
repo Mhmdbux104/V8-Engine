@@ -156,7 +156,7 @@ class ReadOnlyArtifacts {
 #ifdef DEBUG
   // The checksum of the blob the read-only heap was deserialized from, if
   // any.
-  base::Optional<uint32_t> read_only_blob_checksum_;
+  std::optional<uint32_t> read_only_blob_checksum_;
 #endif  // DEBUG
 };
 

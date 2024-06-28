@@ -57,7 +57,7 @@ void YoungGenerationRootMarkingVisitor::VisitPointersImpl(Root root,
 
 template <typename Visitor>
 bool YoungGenerationRememberedSetsMarkingWorklist::ProcessNextItem(
-    Visitor* visitor, base::Optional<size_t>& index) {
+    Visitor* visitor, std::optional<size_t>& index) {
   if (remaining_remembered_sets_marking_items_.load(
           std::memory_order_relaxed) == 0) {
     return false;
