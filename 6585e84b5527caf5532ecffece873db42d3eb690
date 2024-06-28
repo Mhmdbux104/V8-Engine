@@ -69,6 +69,24 @@
       "parentUuid": "646418c4_21ff2af9",
       "revId": "6585e84b5527caf5532ecffece873db42d3eb690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761911c4_20f80290",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-06-28T15:15:10Z",
+      "side": 1,
+      "message": "Thanks for the feedback!\n\nYes,\"kEliminatable\" is decidedly wrong, need to understand how to allow that optimization without changing the operator properties.\n\nAbout TurboFan, there is a thing I am not understanding: I am running my tests with `--turboshaft --turboshaft-wasm` and I do see a Turboshaft IR with `--trace-turbo` and Turbolizer,  but it is also using a `Turbofan` adapter, not a `TurboshaftAdapter`, not sure why?!",
+      "parentUuid": "1142e794_2306a3e2",
+      "revId": "6585e84b5527caf5532ecffece873db42d3eb690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
