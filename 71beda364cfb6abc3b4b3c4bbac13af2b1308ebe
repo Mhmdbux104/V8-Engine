@@ -16,6 +16,46 @@
       "message": "Michael, PTAL. This is part 1 about Managed\u0027s in general. Part 2 about Wasm is the next CL.",
       "revId": "71beda364cfb6abc3b4b3c4bbac13af2b1308ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "353830d1_5e5627d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-28T15:49:25Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "71beda364cfb6abc3b4b3c4bbac13af2b1308ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0a8c61_61dd8d8e",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-28T15:49:25Z",
+      "side": 1,
+      "message": "I personally would\u0027ve have just extracted the size here (starting from default 0) and handled the rest in the case below. \n\nKeep however you like though.",
+      "range": {
+        "startLine": 994,
+        "startChar": 15,
+        "endLine": 994,
+        "endChar": 19
+      },
+      "revId": "71beda364cfb6abc3b4b3c4bbac13af2b1308ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
