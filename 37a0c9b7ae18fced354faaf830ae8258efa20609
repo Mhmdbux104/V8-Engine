@@ -22,6 +22,30 @@
       },
       "revId": "37a0c9b7ae18fced354faaf830ae8258efa20609",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c6eab4_16720ba8",
+        "filename": "test/cctest/compiler/turboshaft-test-compare-combine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-06-28T14:31:16Z",
+      "side": 1,
+      "message": "With only one logic node, kUnbalanced would produce the same graph as kBalanced.",
+      "parentUuid": "082c48d7_8b27585e",
+      "range": {
+        "startLine": 578,
+        "startChar": 31,
+        "endLine": 578,
+        "endChar": 40
+      },
+      "revId": "37a0c9b7ae18fced354faaf830ae8258efa20609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
