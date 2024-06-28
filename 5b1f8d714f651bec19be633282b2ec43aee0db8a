@@ -50,6 +50,42 @@
       "message": "Nit: do we need to initialize these two cages without pointer compression? Can we get away with `nullptr`?",
       "revId": "5b1f8d714f651bec19be633282b2ec43aee0db8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e529ed38_a549f5dc",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-28T06:51:19Z",
+      "side": 1,
+      "message": "Humm, I think probably we should",
+      "parentUuid": "0966324a_a41b9cae",
+      "revId": "5b1f8d714f651bec19be633282b2ec43aee0db8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8cc4b3_68f090d5",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-28T06:51:19Z",
+      "side": 1,
+      "message": "Hum, good question.  I just checked and they do need to be initialized because a variety of code will call IsolateGroup::GetPtrComprCageBase which gets the base of the cage which in this case is nullptr.  But, that is pretty gross; would be better to ifdef out those fields entirely if !V8_COMPRESS_POINTERS.  I propose to do that in a followup, wdyt?",
+      "parentUuid": "0966324a_a41b9cae",
+      "revId": "5b1f8d714f651bec19be633282b2ec43aee0db8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
