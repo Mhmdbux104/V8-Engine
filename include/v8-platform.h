@@ -651,6 +651,8 @@ class ThreadIsolatedAllocator {
    * are restored.
    */
   static void SetDefaultPermissionsForSignalHandler();
+
+  V8_EXPORT static void InitializeBeforeThreadCreation();
 };
 
 // Opaque type representing a handle to a shared memory region.

@@ -32,7 +32,7 @@ class V8_PLATFORM_EXPORT DefaultThreadIsolatedAllocator
 
  private:
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
-  const int pkey_;
+  const int pkey_ = -1;
 #endif
 };
 
