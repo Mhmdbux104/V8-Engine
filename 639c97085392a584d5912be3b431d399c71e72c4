@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f250dfd_eceeb823",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-28T11:25:58Z",
+      "side": 1,
+      "message": "Apologies for the bother here :/",
+      "revId": "639c97085392a584d5912be3b431d399c71e72c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7e13036_555d9ee1",
@@ -100,6 +117,24 @@
       "writtenOn": "2024-06-28T11:09:28Z",
       "side": 1,
       "message": "Np! I mean in other places too ))",
+      "parentUuid": "420927bd_a3282b2a",
+      "revId": "639c97085392a584d5912be3b431d399c71e72c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f922934e_a81213fc",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-28T11:25:58Z",
+      "side": 1,
+      "message": "@ishell Looking again -- prior to https://chromium-review.googlesource.com/c/v8/v8/+/5654091, there is a single process-wide isolate group in one case, shared-cage pointer compression.  After that patch, there is a single process-wide isolate group in two cases:\n\n 1. No pointer compression.\n 2. Shared-cage pointer compression.\n\nI.e. the isolate group is not just about the cage, but also a place to hang resources that would need to be allocated per-cage if pointer compression is enabled.  I think the `#ifndef` is technically correct here but I agree it\u0027s hard to read :/  Should we switch back to something like this?\n\n```\n#if !defined(V8_COMPRESS_POINTERS) || defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE)\n```",
       "parentUuid": "420927bd_a3282b2a",
       "revId": "639c97085392a584d5912be3b431d399c71e72c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
