@@ -87,6 +87,24 @@
       "parentUuid": "1142e794_2306a3e2",
       "revId": "6585e84b5527caf5532ecffece873db42d3eb690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f608fa7f_5ea04631",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-28T15:18:29Z",
+      "side": 1,
+      "message": "Please use `--turboshaft-future` (or manually enable `--turboshaft-wasm-instruction-selection-staged`). The variant you\u0027re running converts the Turboshaft graph back to Turbofan for instruction selection. This is required for platforms that didn\u0027t migrate yet to Turbofan but for all official platforms we do not plan to use this variant for anything and only roll-out the \"full turboshaft\" pipeline.",
+      "parentUuid": "761911c4_20f80290",
+      "revId": "6585e84b5527caf5532ecffece873db42d3eb690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
