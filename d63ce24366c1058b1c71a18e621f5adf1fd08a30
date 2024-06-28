@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "13742809_73a11fb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "How about calling it `IsolateFieldId`?",
+      "range": {
+        "startLine": 15,
+        "startChar": 39,
+        "endLine": 15,
+        "endChar": 52
+      },
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "515cd243_d643100b",
@@ -14,6 +37,325 @@
       "writtenOn": "2024-06-28T10:44:50Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c239e6_13ab3e93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "nice! some comments and suggestions",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "159d698e_89b146b3",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4234,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "Interesting... Sometimes we push `isolate` pointer this way! While you are here, please make it use one approach or another everywhere for uniformity.",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff36d2c5_ce21b53f",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "Maybe something like `EXTERNAL_REFERENCE_LIST_ISOLATE_FIELDS`?",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 52
+      },
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a3e929_7321f1f9",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "If you add a `CamelCase` variant you\u0027ll be able to generate the constants definitions and the ToString implementation from this list.",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "856c0ff8_b837bbf4",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "Please add a comment that isolate can be nullptr for `EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_DATA_ID` and is only necessary temporarily until we migrate the references from `EXTERNAL_REFERENCE_LIST_WITH_ISOLATE` to the new machinery.",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa47f05_acff929d",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "Here and below: please add a DCHECK that it does not overlap with `IsolateDataId` range.",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56b2caf_779d0d1c",
+        "filename": "src/codegen/ia32/assembler-ia32.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "Could you please double check that this constructor is really necessary?\n \nI think it would be cleaner to avoid generating reloc info for \n``` \n mov(Operand(esp, ...), Immediate(ExternalRef::isolate_address()));\n```\nand split it into two instructions: `LoadAddress + mov` as we do it on other architectures.",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87be2edf_d5f41e44",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "Here and in other similar places: it would be nice to cleanup the structure:\n```\nif (root_array_available()) {\n  if (reference.IsIsolateData()) {\n    ...\n    return Operand(kRootRegister, offset);\n  }\n  if ((options().enable_root_relative_access || \n       options().isolate_independent_code) \u0026\u0026\n      IsAddressableThroughRootRegister(isolate(), reference)) {\n    ...\n    return Operand(kRootRegister, offset);\n  }\n  if (options().isolate_independent_code) {\n    // Otherwise, do a memory load from the external reference table.\n    ...\n    return Operand(scratch, 0);\n  }\n}\n\n```",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430af736_b2ccb91b",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "It seems you are addressing this TODO.",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34313252_d3be535b",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "I think we should put this block before `isolate_independent_code` otherwise `lea` will not be generated.",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d6aef3_c5fef256",
+        "filename": "src/codegen/macro-assembler-base.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "I have a feeling that we should never need to encode IsolateDataId references as raw addresses... So maybe it\u0027s worth adding a `DCHECK(!IsIsolateDataId())` into the function?",
+      "range": {
+        "startLine": 116,
+        "startChar": 21,
+        "endLine": 116,
+        "endChar": 56
+      },
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fdf23ad_5cd670c0",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "`uint8_t`?",
+      "range": {
+        "startLine": 113,
+        "startChar": 27,
+        "endLine": 113,
+        "endChar": 30
+      },
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a08824c2_d6112c0d",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "We might want to start with `kUnknown \u003d 0,` and use the `EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_DATA_ID` list to generate the constant names.",
+      "range": {
+        "startLine": 114,
+        "startChar": 20,
+        "endLine": 114,
+        "endChar": 21
+      },
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a214af7b_bd227e34",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "```\ncase IsolateDataId::kUnknown:\n  UNREACHABLE();\n```",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c85880b_4f0e130a",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "It would be nice to use `EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_DATA_ID` to generate this switch.",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7936228d_d08b4d06",
+        "filename": "src/regexp/ia32/regexp-macro-assembler-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "Indeed, `mov(Operand(..), Immediate(ExternalReference, ..))` is confusing.\n\nHow do we configure this macro assembler? Is roots register available here?",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb342ba2_7170d276",
+        "filename": "src/regexp/ia32/regexp-macro-assembler-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 1,
+      "message": "Why it was fine to not use this version at line 544 but necessary here?",
+      "range": {
+        "startLine": 1049,
+        "startChar": 57,
+        "endLine": 1049,
+        "endChar": 68
+      },
       "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

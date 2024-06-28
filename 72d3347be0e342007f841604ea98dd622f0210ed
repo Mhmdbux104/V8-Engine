@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611c3200_8e39da78",
+        "filename": "src/regexp/arm/regexp-macro-assembler-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T19:43:03Z",
+      "side": 0,
+      "message": "BTW, is the old variant still allowed? What would it do for an `IsolataDataId`-like reference? Can it be accidentally misused?",
+      "range": {
+        "startLine": 489,
+        "startChar": 13,
+        "endLine": 489,
+        "endChar": 66
+      },
+      "revId": "72d3347be0e342007f841604ea98dd622f0210ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
