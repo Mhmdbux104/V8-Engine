@@ -16,6 +16,23 @@
       "message": "PTAL, thanks for the help!",
       "revId": "d0bd5ffbbd41f32d79f972574dade0581e4fa284",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34201eb4_54970b4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-28T12:58:17Z",
+      "side": 1,
+      "message": "LGTM, and please remove the now-redundant code in `WasmAssemblerOptions` and `WasmStubAssemblerOptions`.",
+      "revId": "d0bd5ffbbd41f32d79f972574dade0581e4fa284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
