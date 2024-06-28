@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "14f4bbc9_912360b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-28T08:55:30Z",
+      "side": 1,
+      "message": "I think this was causing a compaction bug in case the \"undefined handle\" was a valid handle because we created more host objects pointing to the same entry.\n\nThe CL should fix this.",
+      "parentUuid": "5fa7ed04_54b016bf",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 45
+      },
+      "revId": "85d0b6cb8813be290d50e829fd8f1c16f5f455d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9ae441fd_bf407059",
