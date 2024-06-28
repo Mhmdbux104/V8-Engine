@@ -16,6 +16,69 @@
       "message": "PTAL! :)",
       "revId": "da366f06b459995afba5b69a3dc44f486cd8fc85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f44030f_9d8e5b6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-06-28T10:00:52Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "da366f06b459995afba5b69a3dc44f486cd8fc85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17fcac02_e97e176e",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-06-28T10:00:52Z",
+      "side": 1,
+      "message": "Alternative:\n`return false;` inside the branch and then `return true;` after the loop.\nOr even:\n`return base::all_of(phi-\u003einputs(), [depth](input) { return TryMatchHeapObject(input, depth + 1); });` instead of the entire loop.",
+      "range": {
+        "startLine": 1163,
+        "startChar": 6,
+        "endLine": 1170,
+        "endChar": 7
+      },
+      "revId": "da366f06b459995afba5b69a3dc44f486cd8fc85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec9f959c_ac4624a6",
+        "filename": "src/compiler/turboshaft/operation-matcher.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-06-28T10:00:52Z",
+      "side": 1,
+      "message": "I would expect a function with that name to also match `Smi`s. Can we find a better name?",
+      "range": {
+        "startLine": 111,
+        "startChar": 7,
+        "endLine": 111,
+        "endChar": 26
+      },
+      "revId": "da366f06b459995afba5b69a3dc44f486cd8fc85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
