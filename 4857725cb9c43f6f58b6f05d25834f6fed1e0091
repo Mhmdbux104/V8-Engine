@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "289d1af5_ee5d9119",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-06-28T10:31:30Z",
+      "side": 1,
+      "message": "PTAL. This is the first failing DEPS roll. Want to get that one repaired first before looking if other problems have accumulated later.",
+      "revId": "4857725cb9c43f6f58b6f05d25834f6fed1e0091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e82c00b4_1b4d18fe",
+        "filename": "tools/memory/sanitizer/escalate_sanitizer_warnings.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-06-28T10:31:30Z",
+      "side": 1,
+      "message": "Left this TODO here and adapted the copyright header. Otherwise this is the same as:\nhttps://crsrc.org/c/tools/memory/sanitizer/escalate_sanitizer_warnings.py",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "4857725cb9c43f6f58b6f05d25834f6fed1e0091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
