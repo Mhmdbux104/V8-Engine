@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d170d180_67cd9284",
+        "filename": "src/codegen/ia32/assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-06-28T10:44:50Z",
+      "side": 1,
+      "message": "I was able to resolve this issue.",
+      "parentUuid": "185cdcca_a3e7ab01",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 62
+      },
+      "revId": "82db8a0568401204be4358c5780e8440b796baee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fbd5b79_e10f13bd",
