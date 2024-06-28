@@ -104,6 +104,24 @@
       "parentUuid": "e529ed38_a549f5dc",
       "revId": "5b1f8d714f651bec19be633282b2ec43aee0db8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c9c209_e498094c",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T08:39:35Z",
+      "side": 1,
+      "message": "Follow-up cleanup SGTM.",
+      "parentUuid": "6cfee550_dce43c76",
+      "revId": "5b1f8d714f651bec19be633282b2ec43aee0db8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
