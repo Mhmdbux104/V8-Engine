@@ -51,6 +51,24 @@
       "parentUuid": "03ddca2a_794b0e6c",
       "revId": "6585e84b5527caf5532ecffece873db42d3eb690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1142e794_2306a3e2",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-06-28T15:07:02Z",
+      "side": 1,
+      "message": "Marking ProtectedLoad as kEliminatable doesn\u0027t seem related to allowing ProtectedLoad to be merged into subsequent float ops.\n\nThe rest of the CL should be enough to allow this optimization.\n\n(also, do we really care about TurboFAN at this point? We should be only a few weeks away from migrating to TurboSHAFT)",
+      "parentUuid": "646418c4_21ff2af9",
+      "revId": "6585e84b5527caf5532ecffece873db42d3eb690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
