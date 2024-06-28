@@ -85,6 +85,24 @@
       "parentUuid": "b3c58171_8debb353",
       "revId": "3e0629baa0194baef9867975d63c89645b725380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2be85c2b_4e711579",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5690,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T22:28:41Z",
+      "side": 1,
+      "message": "That seems reasonable that `DumpAndResetStats` should only be about runtime stats, like RCS and other counters.\n\nI don\u0027t know anything the expected use of builtin profiling data. It sounds like you\u0027re saying the ability to reset that shouldn\u0027t be exposed to API at all? That sounds fine to me.",
+      "parentUuid": "a3ad2de4_c417e930",
+      "revId": "3e0629baa0194baef9867975d63c89645b725380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
