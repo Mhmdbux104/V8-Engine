@@ -176,6 +176,18 @@ Tagged<SourceTextModule> Context::module() const {
   return Cast<SourceTextModule>(current->extension());
 }
 
+Tagged<SourceTextModule> Context::module_or_null() const {
+  Tagged<Context> current = *this;
+  while (!current->IsModuleContext()) {
+    Tagged<Object> prev = current->unchecked_previous();
+    if (!Context::IsBootstrappingOrValidParentContext(prev, current)) {
+      return Tagged<SourceTextModule>();
+    }
+    current = Cast<Context>(prev);
+  }
+  return Cast<SourceTextModule>(current->extension());
+}
+
 Tagged<JSGlobalObject> Context::global_object() const {
   return Cast<JSGlobalObject>(native_context()->extension());
 }
