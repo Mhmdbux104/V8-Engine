@@ -50,6 +50,23 @@
       "message": "Wait, on second thought...",
       "revId": "3e0629baa0194baef9867975d63c89645b725380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c58171_8debb353",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5690,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T18:15:36Z",
+      "side": 1,
+      "message": "Wait, on second thought, there is a call of `DumpAndResetStats` in `api.cc` that needs to additionally call `DumpAndResetBuiltinsProfileData`.\n\nPerhaps a `DumpAndResetStatsAndBuiltinsProfileData` convenience function and leave this split to be private to `Isolate`?",
+      "revId": "3e0629baa0194baef9867975d63c89645b725380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
