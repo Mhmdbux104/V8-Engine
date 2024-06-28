@@ -16,6 +16,41 @@
       "message": "Re the 2 try jobs that failed:\n\n- v8_linux64_bazel failed with `\u0027src/snapshot/embedded/platform-embedded-file-writer-zos.h\u0027 file not found` - even though headers in the `#include`s before it are from the same directory, and all other platforms built successfully.\n\n- node_ci_linux64_rel `wasi/test-wasi-not-started` seems to be a known failure, as reported in https://issues.chromium.org/issues/349860793.\n\n@mlippautz@chromium.org can you please help resolve.",
       "revId": "2282dcad90b01a1296c0f61be6bacccd538a0dee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd885ea_f273a65c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-28T06:49:48Z",
+      "side": 1,
+      "message": "\u003e Re the 2 try jobs that failed:\n\u003e \n\u003e - v8_linux64_bazel failed with `\u0027src/snapshot/embedded/platform-embedded-file-writer-zos.h\u0027 file not found` - even though headers in the `#include`s before it are from the same directory, and all other platforms built successfully.\n\u003e \n\nCan you add the file to `BUILD.bazel` similar to how the `aix` file is in there? I don\u0027t think this would build but it\u0027s enough to get through the build system.\n\n\u003e - node_ci_linux64_rel `wasi/test-wasi-not-started` seems to be a known failure, as reported in https://issues.chromium.org/issues/349860793.\n\u003e \n\nThis one will likely resolve itself as it\u0027s unrelated.",
+      "parentUuid": "3db9042f_0f61f426",
+      "revId": "2282dcad90b01a1296c0f61be6bacccd538a0dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23374fbe_6c5fd33c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-06-28T06:49:48Z",
+      "side": 1,
+      "message": "Changes lgtm but there\u0027s also a bazel buildfile that requires adjusting. Not sure",
+      "revId": "2282dcad90b01a1296c0f61be6bacccd538a0dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
