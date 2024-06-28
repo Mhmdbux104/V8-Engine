@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e9cdd2_6cbc82ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-28T15:37:33Z",
+      "side": 1,
+      "message": "Michael, PTAL. This is part 1 about Managed\u0027s in general. Part 2 about Wasm is the next CL.",
+      "revId": "71beda364cfb6abc3b4b3c4bbac13af2b1308ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
