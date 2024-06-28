@@ -33,6 +33,23 @@
       "message": "FYI the node failure is unrelated, see https://issues.chromium.org/u/1/issues/349860793",
       "revId": "75445319e960762bc4c212c4b7c1741019f38925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a959b834_735b3e86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-06-28T07:33:38Z",
+      "side": 1,
+      "message": "Thanks for the fix and for providing additional tests!",
+      "revId": "75445319e960762bc4c212c4b7c1741019f38925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
