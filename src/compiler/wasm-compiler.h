@@ -913,6 +913,7 @@ V8_EXPORT_PRIVATE const wasm::FunctionSig* GetI32Sig(
 
 AssemblerOptions WasmAssemblerOptions();
 AssemblerOptions WasmStubAssemblerOptions();
+AssemblerOptions WasmStubAssemblerOptionsWithRootAccess();
 
 Signature<MachineRepresentation>* CreateMachineSignature(
     Zone* zone, const wasm::FunctionSig* sig, wasm::CallOrigin origin);

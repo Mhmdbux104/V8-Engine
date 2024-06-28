@@ -386,7 +386,7 @@ void RegExpMacroAssemblerX64::CheckNotBackReferenceIgnoreCase(
     // Set byte_length.
     __ movq(kCArgRegs[2], rbx);
     // Isolate.
-    __ LoadAddress(kCArgRegs[3], ExternalReference::isolate_address(isolate()));
+    __ LoadAddress(kCArgRegs[3], ExternalReference::isolate_address());
 
     {
       AllowExternalCallThatCantCauseGC scope(&masm_);
@@ -558,7 +558,7 @@ void RegExpMacroAssemblerX64::CallIsCharacterInRangeArray(
 
   __ Move(kCArgRegs[0], current_character());
   __ Move(kCArgRegs[1], GetOrAddRangeArray(ranges));
-  __ LoadAddress(kCArgRegs[2], ExternalReference::isolate_address(isolate()));
+  __ LoadAddress(kCArgRegs[2], ExternalReference::isolate_address());
 
   {
     // We have a frame (set up in GetCode), but the assembler doesn't know.
@@ -1104,7 +1104,7 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
 
     static constexpr int kNumArguments = 1;
     __ PrepareCallCFunction(kNumArguments);
-    __ LoadAddress(kCArgRegs[0], ExternalReference::isolate_address(isolate()));
+    __ LoadAddress(kCArgRegs[0], ExternalReference::isolate_address());
 
     ExternalReference grow_stack = ExternalReference::re_grow_stack();
     CallCFunctionFromIrregexpCode(grow_stack, kNumArguments);

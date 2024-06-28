@@ -346,7 +346,7 @@ void RegExpMacroAssemblerIA32::CheckNotBackReferenceIgnoreCase(
 
     // Set isolate.
     __ mov(Operand(esp, 3 * kSystemPointerSize),
-           Immediate(ExternalReference::isolate_address(isolate())));
+           Immediate(ExternalReference::isolate_address()));
     // Set byte_length.
     __ mov(Operand(esp, 2 * kSystemPointerSize), ebx);
     // Set byte_offset2.
@@ -541,7 +541,7 @@ void RegExpMacroAssemblerIA32::CallIsCharacterInRangeArray(
   __ mov(Operand(esp, 0 * kSystemPointerSize), current_character());
   __ mov(Operand(esp, 1 * kSystemPointerSize), GetOrAddRangeArray(ranges));
   __ mov(Operand(esp, 2 * kSystemPointerSize),
-         Immediate(ExternalReference::isolate_address(isolate())));
+         Immediate(ExternalReference::isolate_address()));
 
   {
     // We have a frame (set up in GetCode), but the assembler doesn't know.
@@ -1046,7 +1046,7 @@ Handle<HeapObject> RegExpMacroAssemblerIA32::GetCode(Handle<String> source) {
     static const int kNumArguments = 1;
     __ PrepareCallCFunction(kNumArguments, ebx);
     __ mov(Operand(esp, 0 * kSystemPointerSize),
-           Immediate(ExternalReference::isolate_address(isolate())));
+           Immediate(ExternalReference::isolate_address(), isolate()));
     CallCFunctionFromIrregexpCode(ExternalReference::re_grow_stack(),
                                   kNumArguments);
     // If return nullptr, we have failed to grow the stack, and

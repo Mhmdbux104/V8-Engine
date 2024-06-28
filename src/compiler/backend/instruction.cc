@@ -625,8 +625,15 @@ std::ostream& operator<<(std::ostream& os, const Constant& constant) {
       return os << constant.ToFloat32() << "f";
     case Constant::kFloat64:
       return os << constant.ToFloat64().value();
-    case Constant::kExternalReference:
-      return os << constant.ToExternalReference().address();
+    case Constant::kExternalReference: {
+      ExternalReference ref = constant.ToExternalReference();
+      if (ref.IsIsolateDataId()) {
+        return os << ref.raw() << "<"
+                  << IsolateData::GetNameOfIsolateDataId(
+                         static_cast<IsolateDataId>(ref.raw()));
+      }
+      return os << constant.ToExternalReference().raw();
+    }
     case Constant::kHeapObject:  // Fall through.
     case Constant::kCompressedHeapObject:
       return os << Brief(*constant.ToHeapObject());
