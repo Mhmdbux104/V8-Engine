@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8948da7_73824a82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-06-28T14:44:34Z",
+      "side": 1,
+      "message": "Hmmm, looks like my downstream release setup is different to the CI... Manually running regress-347961785.js does fail locally though.",
+      "revId": "37a0c9b7ae18fced354faaf830ae8258efa20609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "082c48d7_8b27585e",
         "filename": "test/cctest/compiler/turboshaft-test-compare-combine.cc",
         "patchSetId": 1
