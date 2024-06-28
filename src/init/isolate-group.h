@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "src/base/once.h"
 #include "src/base/page-allocator.h"
 #include "src/common/globals.h"
 #include "src/flags/flags.h"
@@ -23,7 +24,9 @@ namespace internal {
 
 #ifdef V8_ENABLE_SANDBOX
 class Sandbox;
+class MemoryChunk;
 #endif
+class CodeRange;
 
 // An IsolateGroup allows an API user to control which isolates get allocated
 // together in a shared pointer cage.
@@ -96,6 +99,9 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   }
 #endif  // V8_COMPRESS_POINTERS
 
+  CodeRange* EnsureCodeRange(size_t requested_size);
+  CodeRange* GetCodeRange() const { return code_range_.get(); }
+
  private:
   friend class ::v8::base::LeakyObject<IsolateGroup>;
 #ifndef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
@@ -104,6 +110,11 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   // that group.
   static IsolateGroup* GetProcessWideIsolateGroup();
 #endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+
+  friend class PoolTest;
+#ifdef V8_ENABLE_SANDBOX
+  friend class MemoryChunk;
+#endif
 
   IsolateGroup() {}
   ~IsolateGroup() { DCHECK_EQ(reference_count_.load(), 0); }
@@ -128,6 +139,9 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   VirtualMemoryCage* pointer_compression_cage_ = nullptr;
   VirtualMemoryCage reservation_;
 #endif  // V8_COMPRESS_POINTERS
+
+  ::v8::base::OnceType init_code_range_ = V8_ONCE_INIT;
+  std::unique_ptr<CodeRange> code_range_;
 };
 
 }  // namespace internal

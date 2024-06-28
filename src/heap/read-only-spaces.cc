@@ -280,7 +280,8 @@ ReadOnlySpace::ReadOnlySpace(Heap* heap)
       top_(kNullAddress),
       limit_(kNullAddress),
       capacity_(0),
-      area_size_(MemoryChunkLayout::AllocatableMemoryInMemoryChunk(RO_SPACE)) {}
+      area_size_(MemoryChunkLayout::AllocatableMemoryInMemoryChunk(RO_SPACE)),
+      isolate_group_(heap->isolate()->isolate_group()) {}
 
 // Needs to be defined in the cc file to force the vtable to be emitted in
 // component builds.

@@ -37,6 +37,10 @@
 namespace v8 {
 namespace internal {
 
+IsolateGroup* Space::GetIsolateGroup() const {
+  return heap()->isolate()->isolate_group();
+}
+
 SpaceWithLinearArea::SpaceWithLinearArea(Heap* heap, AllocationSpace id,
                                          std::unique_ptr<FreeList> free_list)
     : Space(heap, id, std::move(free_list)) {}

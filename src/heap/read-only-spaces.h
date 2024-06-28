@@ -22,6 +22,7 @@
 namespace v8 {
 namespace internal {
 
+class IsolateGroup;
 class MemoryAllocator;
 class ReadOnlyHeap;
 class SnapshotByteSource;
@@ -253,6 +254,8 @@ class ReadOnlySpace : public BaseSpace {
   size_t Size() const override { return accounting_stats_.Size(); }
   V8_EXPORT_PRIVATE size_t CommittedPhysicalMemory() const override;
 
+  IsolateGroup* GetIsolateGroup() const override { return isolate_group_; }
+
   const std::vector<ReadOnlyPageMetadata*>& pages() const { return pages_; }
   Address top() const { return top_; }
   Address limit() const { return limit_; }
@@ -318,6 +321,7 @@ class ReadOnlySpace : public BaseSpace {
 
   size_t capacity_;
   const size_t area_size_;
+  IsolateGroup* isolate_group_;
 
   friend class Heap;
   friend class ReadOnlyHeapImageDeserializer;

@@ -16,6 +16,7 @@ namespace v8 {
 namespace internal {
 
 class Heap;
+class IsolateGroup;
 
 // ----------------------------------------------------------------------------
 // BaseSpace is the abstract superclass for all allocation spaces.
@@ -39,6 +40,8 @@ class V8_EXPORT_PRIVATE BaseSpace : public Malloced {
 
   // Approximate amount of physical memory committed for this space.
   virtual size_t CommittedPhysicalMemory() const = 0;
+
+  virtual IsolateGroup* GetIsolateGroup() const = 0;
 
   // Returns allocated size.
   virtual size_t Size() const = 0;

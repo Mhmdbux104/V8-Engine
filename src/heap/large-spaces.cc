@@ -210,7 +210,6 @@ void LargeObjectSpace::RemovePage(LargePageMetadata* page) {
   AccountUncommitted(page->size());
   page_count_--;
   memory_chunk_list_.Remove(page);
-  page->set_owner(nullptr);
   ForAll<ExternalBackingStoreType>(
       [this, page](ExternalBackingStoreType type, int index) {
         DecrementExternalBackingStoreBytes(

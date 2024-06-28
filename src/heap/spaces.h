@@ -77,6 +77,8 @@ class V8_EXPORT_PRIVATE Space : public BaseSpace {
   Space(const Space&) = delete;
   Space& operator=(const Space&) = delete;
 
+  IsolateGroup* GetIsolateGroup() const override;
+
   // Returns size of objects. Can differ from the allocated size
   // (e.g. see OldLargeObjectSpace).
   virtual size_t SizeOfObjects() const { return Size(); }
