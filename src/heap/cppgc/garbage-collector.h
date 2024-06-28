@@ -34,7 +34,7 @@ class GarbageCollector {
   virtual void clear_overridden_stack_state() = 0;
 
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
-  virtual v8::base::Optional<int> UpdateAllocationTimeout() = 0;
+  virtual v8::std::optional<int> UpdateAllocationTimeout() = 0;
 #endif  // V8_ENABLE_ALLOCATION_TIMEOUT
 };
 

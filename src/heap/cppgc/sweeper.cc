@@ -49,7 +49,7 @@ class DeadlineChecker final {
   size_t count_ = 0;
 };
 
-using v8::base::Optional;
+using v8::std::optional;
 
 enum class MutatorThreadSweepingMode {
   kOnlyFinalizers,
@@ -1008,7 +1008,7 @@ class Sweeper::SweeperImpl final {
     if (is_sweeping_on_mutator_thread_) return false;
 
     {
-      v8::base::Optional<StatsCollector::EnabledScope> stats_scope;
+      v8::std::optional<StatsCollector::EnabledScope> stats_scope;
       if (config_.sweeping_type != SweepingConfig::SweepingType::kAtomic) {
         stats_scope.emplace(stats_collector_,
                             StatsCollector::kIncrementalSweep);

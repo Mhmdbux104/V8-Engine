@@ -104,7 +104,7 @@ class V8_EXPORT_PRIVATE ObjectAllocator final : public cppgc::AllocationHandle {
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
   // Specifies how many allocations should be performed until triggering a
   // garbage collection.
-  v8::base::Optional<int> allocation_timeout_;
+  v8::std::optional<int> allocation_timeout_;
 #endif  // V8_ENABLE_ALLOCATION_TIMEOUT
 };
 

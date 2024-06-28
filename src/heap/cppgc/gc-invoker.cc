@@ -34,7 +34,7 @@ class GCInvoker::GCInvokerImpl final : public GarbageCollector {
     collector_->clear_overridden_stack_state();
   }
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
-  v8::base::Optional<int> UpdateAllocationTimeout() final {
+  v8::std::optional<int> UpdateAllocationTimeout() final {
     return v8::base::nullopt;
   }
 #endif  // V8_ENABLE_ALLOCATION_TIMEOUT
@@ -164,7 +164,7 @@ void GCInvoker::clear_overridden_stack_state() {
 }
 
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
-v8::base::Optional<int> GCInvoker::UpdateAllocationTimeout() {
+v8::std::optional<int> GCInvoker::UpdateAllocationTimeout() {
   return impl_->UpdateAllocationTimeout();
 }
 #endif  // V8_ENABLE_ALLOCATION_TIMEOUT

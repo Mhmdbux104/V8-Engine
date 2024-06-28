@@ -41,7 +41,7 @@ class V8_EXPORT_PRIVATE GCInvoker final : public GarbageCollector {
   void set_override_stack_state(EmbedderStackState state) final;
   void clear_overridden_stack_state() final;
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
-  v8::base::Optional<int> UpdateAllocationTimeout() final;
+  v8::std::optional<int> UpdateAllocationTimeout() final;
 #endif  // V8_ENABLE_ALLOCATION_TIMEOUT
 
  private:
