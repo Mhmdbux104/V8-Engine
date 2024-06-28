@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec182216_a9af4f0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-28T14:07:14Z",
+      "side": 1,
+      "message": "Hi, this one is simple in its idea (make it so that in multi-cage configurations we can make isolates in a cage share a code space), but it has the gnarly aspect of needing to go from MemoryChunk to IsolateGroup to look up the metatable index for a chunk.",
+      "revId": "decb1b149ba10160de785b596e96781bc700c25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
