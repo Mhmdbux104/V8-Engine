@@ -22,6 +22,54 @@
       },
       "revId": "37382ee1b92e9390a505fc15cc607e5361e8ac5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2106c9a4_af7fcb3b",
+        "filename": "DEPS",
+        "patchSetId": 21
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-06-28T23:34:11Z",
+      "side": 1,
+      "message": "The github.com/ibmruntimes/zoslib repo exists for the specified commit: https://github.com/ibmruntimes/zoslib/commit/3accd08b136344128beb3f594e8ab3eb30accc56\n\nIs the format here incorrect?",
+      "parentUuid": "84870a71_56c72e7b",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 130
+      },
+      "revId": "37382ee1b92e9390a505fc15cc607e5361e8ac5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2464ea_f44ee88f",
+        "filename": "DEPS",
+        "patchSetId": 21
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-06-28T23:34:11Z",
+      "side": 1,
+      "message": "It seems it got squashed out during the PR merge. The correct commit is https://github.com/ibmruntimes/zoslib/commit/1e68de6e37efced3738a88536fccb6bbfe2d70b2.\n\nShould I upload a fix here (in a merged CL)? Or open another CL to correct the commit in DEPS?",
+      "parentUuid": "84870a71_56c72e7b",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 130
+      },
+      "revId": "37382ee1b92e9390a505fc15cc607e5361e8ac5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
