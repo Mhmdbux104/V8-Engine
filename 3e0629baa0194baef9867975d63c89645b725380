@@ -103,6 +103,24 @@
       "parentUuid": "a3ad2de4_c417e930",
       "revId": "3e0629baa0194baef9867975d63c89645b725380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52db5565_7a92584f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5690,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-06-28T22:58:24Z",
+      "side": 1,
+      "message": "Right, I think we don\u0027t need an API function to dump and reset the builtin profiling data.",
+      "parentUuid": "2be85c2b_4e711579",
+      "revId": "3e0629baa0194baef9867975d63c89645b725380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
