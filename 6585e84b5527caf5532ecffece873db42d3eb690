@@ -105,6 +105,24 @@
       "parentUuid": "761911c4_20f80290",
       "revId": "6585e84b5527caf5532ecffece873db42d3eb690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e85b81_c3815960",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-06-28T15:23:02Z",
+      "side": 1,
+      "message": "Very good to know, thanks!",
+      "parentUuid": "f608fa7f_5ea04631",
+      "revId": "6585e84b5527caf5532ecffece873db42d3eb690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
