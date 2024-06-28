@@ -33,6 +33,24 @@
       "message": "I am not sure about this \"kEliminatable\". We should not fully remove the load if it is unused. Matthias, is there a better attribute we can use?",
       "revId": "6585e84b5527caf5532ecffece873db42d3eb690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "646418c4_21ff2af9",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-06-28T14:46:39Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure how this CL is supposed to work:\nWe have a load and a bin op and want to fold that into one instruction, correct?\nBut if the load is protected, we don\u0027t mark it as eliminatable (prior to this change), so this optimization doesn\u0027t work?\n\nI agree, that we cannot mark this as `kEliminatable` because if there isn\u0027t a binop that uses it, we\u0027d just remove the whole load.\n\nAlso, we might have patterns like:\n```\nx : load\ny : trapIfNull(w)\nz : floatbinop(x, x)\n```\n\nIn this case, if the load is oob, it needs to trap before we check whether `w` is null. So just because there isn\u0027t any other usage of the load doesn\u0027t mean we can just eliminate it / delay it to the float bin op.\n\nTypically handling this is done via the instruction selector in combination with `CanCover` (which also tracks side effects).\n\n@dmercadier@chromium.org: Do you have a proposal how this can be solved in the ISel without making the load eliminatable (which it isn\u0027t because it can trap)?",
+      "parentUuid": "03ddca2a_794b0e6c",
+      "revId": "6585e84b5527caf5532ecffece873db42d3eb690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
