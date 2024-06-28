@@ -48,11 +48,11 @@ class EvacuationAllocator {
   Heap* const heap_;
   NewSpace* const new_space_;
   CompactionSpaceCollection compaction_spaces_;
-  base::Optional<MainAllocator> new_space_allocator_;
-  base::Optional<MainAllocator> old_space_allocator_;
-  base::Optional<MainAllocator> code_space_allocator_;
-  base::Optional<MainAllocator> shared_space_allocator_;
-  base::Optional<MainAllocator> trusted_space_allocator_;
+  std::optional<MainAllocator> new_space_allocator_;
+  std::optional<MainAllocator> old_space_allocator_;
+  std::optional<MainAllocator> code_space_allocator_;
+  std::optional<MainAllocator> shared_space_allocator_;
+  std::optional<MainAllocator> trusted_space_allocator_;
 };
 
 }  // namespace internal

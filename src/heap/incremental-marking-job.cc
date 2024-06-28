@@ -153,9 +153,9 @@ void IncrementalMarkingJob::Task::RunInternal() {
   }
 }
 
-base::Optional<base::TimeDelta> IncrementalMarkingJob::CurrentTimeToTask()
+std::optional<base::TimeDelta> IncrementalMarkingJob::CurrentTimeToTask()
     const {
-  base::Optional<base::TimeDelta> current_time_to_task;
+  std::optional<base::TimeDelta> current_time_to_task;
   if (pending_task_.has_value()) {
     const auto now = base::TimeTicks::Now();
     if (pending_task_.value() == TaskType::kNormal) {
@@ -173,7 +173,7 @@ base::Optional<base::TimeDelta> IncrementalMarkingJob::CurrentTimeToTask()
   return current_time_to_task;
 }
 
-base::Optional<v8::base::TimeDelta> IncrementalMarkingJob::AverageTimeToTask()
+std::optional<v8::base::TimeDelta> IncrementalMarkingJob::AverageTimeToTask()
     const {
   return heap_->tracer()->AverageTimeToIncrementalMarkingTask();
 }

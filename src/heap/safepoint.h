@@ -224,8 +224,8 @@ class V8_NODISCARD SafepointScope {
                                             SafepointKind kind);
 
  private:
-  base::Optional<IsolateSafepointScope> isolate_safepoint_;
-  base::Optional<GlobalSafepointScope> global_safepoint_;
+  std::optional<IsolateSafepointScope> isolate_safepoint_;
+  std::optional<GlobalSafepointScope> global_safepoint_;
 };
 
 }  // namespace internal

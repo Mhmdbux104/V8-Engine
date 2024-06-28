@@ -1019,7 +1019,7 @@ void Sweeper::RawSweep(PageMetadata* p,
 
   // Phase 1: Prepare the page for sweeping.
 
-  base::Optional<ActiveSystemPages> active_system_pages_after_sweeping;
+  std::optional<ActiveSystemPages> active_system_pages_after_sweeping;
   if (should_reduce_memory) {
     // Only decrement counter when we discard unused system pages.
     active_system_pages_after_sweeping = ActiveSystemPages();

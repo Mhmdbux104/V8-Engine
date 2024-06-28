@@ -23,7 +23,7 @@ class V8_EXPORT_PRIVATE IndexGenerator {
   IndexGenerator(const IndexGenerator&) = delete;
   IndexGenerator& operator=(const IndexGenerator&) = delete;
 
-  base::Optional<size_t> GetNext();
+  std::optional<size_t> GetNext();
 
  private:
   base::Mutex lock_;
