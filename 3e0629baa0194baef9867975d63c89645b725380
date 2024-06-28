@@ -16,6 +16,23 @@
       "message": "Hello Shu-yu, would you please review this change? Thanks!",
       "revId": "3e0629baa0194baef9867975d63c89645b725380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ae3b69_8a230e56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T18:12:20Z",
+      "side": 1,
+      "message": "Thanks for fixing this, lgtm.",
+      "revId": "3e0629baa0194baef9867975d63c89645b725380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
