@@ -16,6 +16,23 @@
       "message": "er, sorry, meant to set cq+, not cr+",
       "revId": "2b942aeb81abf9920720613ba4994f2a55c518a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f247d4e_8df4dce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T14:33:54Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2b942aeb81abf9920720613ba4994f2a55c518a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
