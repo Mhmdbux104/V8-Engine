@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fa7ed04_54b016bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-06-28T08:43:41Z",
+      "side": 1,
+      "message": "So I guess this may be a follow-up thing to address? Do we want to DCHECK for now in ReinitializeJSGlobalProxy that the handles are all the null handle?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 45
+      },
+      "revId": "85d0b6cb8813be290d50e829fd8f1c16f5f455d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9ae441fd_bf407059",
@@ -14,6 +37,23 @@
       "writtenOn": "2024-06-27T18:45:42Z",
       "side": 1,
       "message": "Didn\u0027t think it\u0027s that simple 😊\n\nWhat\u0027s left is that we overwrite an existing handle with the null handle, so we transition backwards to not having a handle here.",
+      "revId": "85d0b6cb8813be290d50e829fd8f1c16f5f455d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b612b1d3_0dd14457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-06-28T08:43:41Z",
+      "side": 1,
+      "message": "Wohoo!",
       "revId": "85d0b6cb8813be290d50e829fd8f1c16f5f455d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
