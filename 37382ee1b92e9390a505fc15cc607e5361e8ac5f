@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84870a71_56c72e7b",
+        "filename": "DEPS",
+        "patchSetId": 21
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-06-28T18:32:03Z",
+      "side": 1,
+      "message": "This does not exist yet, does it? This currently breaks our auto roller which verifies all entries.",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 130
+      },
+      "revId": "37382ee1b92e9390a505fc15cc607e5361e8ac5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
