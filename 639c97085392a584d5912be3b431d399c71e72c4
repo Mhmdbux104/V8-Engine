@@ -138,6 +138,24 @@
       "parentUuid": "420927bd_a3282b2a",
       "revId": "639c97085392a584d5912be3b431d399c71e72c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "374cfc3c_29e165aa",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-28T11:30:46Z",
+      "side": 1,
+      "message": "Incidentally to put this in context I have a followup patch that will remove a number of these defines, changing to always have a default isolate group; only in the multi-cage configuration will you be able to make more groups.  The commit message:\n\nI can post this a little later, currently playing rebase catch-up.\n\n```\n    [isolate-groups] Default isolate group always exists\n    \n    While it\u0027s true that with multiple cages, there is no one IsolateGroup\n    is distinguished from others, the V8 API pushes us towards treating one\n    group as default, for example via\n    v8::ArrayBuffer::Allocator::NewDefaultAllocator.  Having to code around\n    the possible lack of a default isolate group unnecessarily pushed\n    build-configuration concerns to users of unrelated APIs.  So, for\n    simplicity, let\u0027s always have a default group.\n    \n    Bug: 42204573\n```",
+      "parentUuid": "f922934e_a81213fc",
+      "revId": "639c97085392a584d5912be3b431d399c71e72c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
