@@ -3498,6 +3498,12 @@ void VisitFloatBinop(InstructionSelectorT<Adapter>* selector,
           g.GetEffectiveAddressMemoryOperand(right, inputs, &input_count);
       avx_opcode |= AddressingModeField::encode(addressing_mode);
       sse_opcode |= AddressingModeField::encode(addressing_mode);
+      if (g.IsProtectedLoad(right)) {
+        avx_opcode |=
+            AccessModeField::encode(kMemoryAccessProtectedMemOutOfBounds);
+        sse_opcode |=
+            AccessModeField::encode(kMemoryAccessProtectedMemOutOfBounds);
+      }
     } else {
       inputs[input_count++] = g.UseRegister(left);
       inputs[input_count++] = g.Use(right);

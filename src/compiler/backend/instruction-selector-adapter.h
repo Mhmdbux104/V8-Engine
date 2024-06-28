@@ -553,7 +553,11 @@ struct TurbofanAdapter {
   }
   bool IsLoadOrLoadImmutable(node_t node) const {
     return node->opcode() == IrOpcode::kLoad ||
-           node->opcode() == IrOpcode::kLoadImmutable;
+           node->opcode() == IrOpcode::kLoadImmutable ||
+           node->opcode() == IrOpcode::kProtectedLoad;
+  }
+  bool IsProtectedLoad(node_t node) const {
+    return node->opcode() == IrOpcode::kProtectedLoad;
   }
 
   int value_input_count(node_t node) const {
@@ -1247,6 +1251,7 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
   bool IsLoadOrLoadImmutable(node_t node) const {
     return graph_->Get(node).opcode == turboshaft::Opcode::kLoad;
   }
+  bool IsProtectedLoad(node_t node) const { UNREACHABLE(); }
 
   int value_input_count(node_t node) const {
     return graph_->Get(node).input_count;

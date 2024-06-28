@@ -1255,9 +1255,8 @@ struct MachineOperatorGlobalCache {
       : public Operator1<LoadRepresentation> {                                 \
     ProtectedLoad##Type##Operator()                                            \
         : Operator1<LoadRepresentation>(                                       \
-              IrOpcode::kProtectedLoad,                                        \
-              Operator::kNoDeopt | Operator::kNoThrow, "ProtectedLoad", 2, 1,  \
-              1, 1, 1, 0, MachineType::Type()) {}                              \
+              IrOpcode::kProtectedLoad, Operator::kEliminatable,               \
+              "ProtectedLoad", 2, 1, 1, 1, 1, 0, MachineType::Type()) {}       \
   };                                                                           \
   struct LoadTrapOnNull##Type##Operator final                                  \
       : public Operator1<LoadRepresentation> {                                 \
