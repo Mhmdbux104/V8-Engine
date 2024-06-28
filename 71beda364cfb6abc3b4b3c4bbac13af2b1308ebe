@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd423be_67494247",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-28T15:54:36Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "71beda364cfb6abc3b4b3c4bbac13af2b1308ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed0a8c61_61dd8d8e",
@@ -48,6 +65,30 @@
       "writtenOn": "2024-06-28T15:49:25Z",
       "side": 1,
       "message": "I personally would\u0027ve have just extracted the size here (starting from default 0) and handled the rest in the case below. \n\nKeep however you like though.",
+      "range": {
+        "startLine": 994,
+        "startChar": 15,
+        "endLine": 994,
+        "endChar": 19
+      },
+      "revId": "71beda364cfb6abc3b4b3c4bbac13af2b1308ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3afaf002_1a8945de",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-28T15:54:36Z",
+      "side": 1,
+      "message": "Another little tweak we can do here is using `wasm::NativeModule` instead of `WasmNativeModule` for the managed name. Maybe for other tags we want to use similar custom names, so I think the current design leaves us more options there.",
+      "parentUuid": "ed0a8c61_61dd8d8e",
       "range": {
         "startLine": 994,
         "startChar": 15,
