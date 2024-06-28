@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9735a9a4_82516d92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 41
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "\"to the bytecode generator\"",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d338f6_7d0f9880",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 41
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "Format nit: line too long for commit message",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c722c2_9c237e3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 41
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "Please also add a comment that async generators is known to be broken currently and is left as a TODO.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "460baaa4_be8c7970",
@@ -14,6 +65,603 @@
       "writtenOn": "2024-06-27T16:26:53Z",
       "side": 1,
       "message": "This CL is ready for review, thanks!",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd199212_4f34bde9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "s",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54123c95_622d9534",
+        "filename": "BUILD.bazel",
+        "patchSetId": 41
+      },
+      "lineNbr": 1284,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "Would be more consistent to name this `builtins-async-disposable-stack.cc`.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dccfd079_ee04d0b3",
+        "filename": "src/builtins/builtins-disposable-stack-async.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "I don\u0027t understand how this is supposed to work. The `kError` slot starts out with the hole. That doesn\u0027t become an empty `MaybeHandle\u003cObject\u003e`, that\u0027ll become a `Handle\u003cObject\u003e` that contains the hole. So how are you detecting the base case of there being no error?",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de423a1_280bb7b6",
+        "filename": "src/builtins/builtins-disposable-stack-async.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "Please copy paste the spec steps from https://tc39.es/proposal-explicit-resource-management/#sec-getdisposemethod here.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49107fbe_ad573721",
+        "filename": "src/builtins/builtins-disposable-stack-async.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "`result.is_null()` will always be false here, since `result.ToHandle()` returns true when it\u0027s non-null. If it\u0027s null, the you should be rejecting the promise with the value that\u0027s thrown.\n\nFor an example for how to catch the exception and reject a promise, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/source-text-module.cc;l\u003d774-783;drc\u003d788eae0187bda2dd5bfce3997b2649b770659803\n\nIf you\u0027d like to leave correct rejection handling to a follow-up CL, it\u0027s better to have `UNIMPLEMENTED()` or `DCHECK` failures instead of incorrect code.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f5cdb5_9c7a6fc4",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "Eh, probably don\u0027t need to print the encoded value here and above.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537612d9_70ae33dd",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 3210,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "With all three of `JSDisposableStack`, `JSSyncDisposableStack`, and `JSAsyncDisposableStack`, it\u0027d be clearer to name the base one `JSDisposableStackBase` or something.",
+      "range": {
+        "startLine": 3210,
+        "startChar": 7,
+        "endLine": 3210,
+        "endChar": 24
+      },
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff415bd_c091341c",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 5835,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "Not sure you need a prototype for the base `DisposableStack` anymore, since instances of it will only be used internally. See if anything goes wrong if you just don\u0027t set it.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2528a97_1e3dd6ee",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 5854,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "You don\u0027t need to manually create and stash this map on the `NativeContext`, since this the user-exposed constructor and isn\u0027t used internally, unlike the base constructor. Instead, you should pass the right `InstanceType` to `InstallFunction` below, and then use `GetDerivedMap` inside the constructor to get the map.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebdd323a_e53a0c3f",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 5858,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "This should be `JS_SYNC_DISPOSABLE_STACK_TYPE` and `JSSyncDisposableStack::kHeaderSize`.",
+      "range": {
+        "startLine": 5858,
+        "startChar": 60,
+        "endLine": 5858,
+        "endChar": 74
+      },
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de815c43_4c564642",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 5860,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "There needs to be an `InstallWithIntrinsicDefaultProto` call here as well for the type. See the spec link in the comment above that method for why it\u0027s needed. It\u0027s a JS quirk.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2734c404_74ac4fcf",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "This if-else will incorrectly generate `BuildDisposeScope` if there\u0027s a scope with both `using` and `await using`. See comment below in `BuildAsyncDisposeScope`.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a193a5_446f096e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 2656,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "This would also need to be conditional only if there\u0027s `await using`.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914cae9f_af255a8f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "```suggestion\n        if (has_await_using) BuildAwait();\n```\n\nI don\u0027t think you need both `BuildAsyncDisposeScope` and `BuildDisposeScope` and both `Runtime::kDisposeDisposableStack` and `Runtime::kDisposeAsyncDisposableStack`. Since a scope can have both `has_using_declaration() \u003d\u003d true \u0026\u0026 has_await_using_declaration() \u003d\u003d true`, you can pass in whether the scope has `await using`, and generate the await conditionally.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efcd309e_3405c928",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 4393,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "`else if`?",
+      "range": {
+        "startLine": 4393,
+        "startChar": 8,
+        "endLine": 4393,
+        "endChar": 10
+      },
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded28992_1e74c4a5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 4393,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "All three cases share `op \u003d\u003d Token::kInit` as the first condition. Would read nicer to nest the cases under an outer `if (op \u003d\u003d Token::kInit)`.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea4ce314_cf403016",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "Do you need these?",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4e3cb6_fecdd622",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "Per above: I don\u0027t think you need these.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4529e921_ea31c079",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "While creating an actual closure here is correct, I think you can avoid the allocation altogether. This async-from-sync adapter closure never escapes to user code AFAICT, so you could implement this as another per-resource state. That way, during disposal itself you\u0027d know whether a resource is: sync, async, or async-from-sync, and avoid the allocation.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc0bc0ce_4c0687ba",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "Would be good to copy the other spec steps as well.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f7d478_41af4e80",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "This is the same confusion as above about error handling. `result.is_null()` is always false if `result.ToHandle()` returned true. You should be catching the exception and passing that for the error case.\n\nPlease add tests for these error cases to test that the correct exceptions are being passed to the rejections.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3b5c41_a8612851",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "Unfortunately these have to be `JSReceiver` instead of `JSPromise` because of species construction. See the bug Leszek fixed recently: https://chromium-review.googlesource.com/c/v8/v8/+/5660446",
+      "range": {
+        "startLine": 44,
+        "startChar": 21,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d212f111_6d1d70b7",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "Same for `JSReceiver` here.",
+      "range": {
+        "startLine": 84,
+        "startChar": 14,
+        "endLine": 84,
+        "endChar": 23
+      },
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca9e06c7_be3aa599",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "I\u0027m confused by this method. Is this supposed to be the generic DisposeResources that can handle a mix of sync and async resources, or is this supposed to be `AsyncDisposableStack.disposeAsync`?\n\nI think you should implement the generic DisposeResources that `SyncDisposableStack.dispose` and `AsyncDisposableStack.disposeAsync` call out to, instead of the two copies.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e2ea18_239b570f",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "Are you planning to implement the `await` coalescing normative change that got consensus in a follow-up CL? If so, please add a TODO.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31893d38_cca94de5",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "It seems simpler to structure this if-else chain the following way:\n\n```\nif (call_type \u003d\u003d kValueIsReceiver) {\n  result \u003d Call(...);\n} else {\n  DCHECK_EQ(kValueIsArgument, call_type);\n  result \u003d Call(...);\n}\n\nif (hint \u003d\u003d kAsyncDispose) {\n  return AwaitPoint(...);\n}\n```",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e0c61c_63fba763",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "When is this promise returned? Since all resources are async, wouldn\u0027t this have returned from L132 or L140 above?",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c125bc44_c5b27f3a",
+        "filename": "src/objects/js-disposable-stack.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "These type names are too generic since they\u0027re inside `namespace internal`. Please prefix with `Dispose` or something similar.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c49443_ae7179bc",
+        "filename": "src/objects/js-disposable-stack.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "`kStackContextLength` reads weird, maybe just `kLength` and change the enum to an `enum class`?",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b809bf_931ce8df",
+        "filename": "src/objects/js-disposable-stack.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "`kMethodContextLength` reads weird, maybe just `kLength` and change the enum to an `enum class`?",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26599a71_1972a7a8",
+        "filename": "src/objects/js-disposable-stack.tq",
+        "patchSetId": 41
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "From above: I\u0027m proposing that this enum be expanded to 3 states: `kSyncDispose`, `kAsyncDispose`, and `kAsyncFromSyncDispose` so you can avoid allocating the adapter closure.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a2228a_6f651f15",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 5165,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "Please add a comment for why only a single suspend point is needed.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22498793_0f644dc3",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-06-28T20:55:23Z",
+      "side": 1,
+      "message": "What are these two runtime functions for? Also odd that they\u0027re called `Initialize` but do an allocation.",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
