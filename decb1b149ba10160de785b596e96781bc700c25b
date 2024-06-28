@@ -16,6 +16,137 @@
       "message": "Hi, this one is simple in its idea (make it so that in multi-cage configurations we can make isolates in a cage share a code space), but it has the gnarly aspect of needing to go from MemoryChunk to IsolateGroup to look up the metatable index for a chunk.",
       "revId": "decb1b149ba10160de785b596e96781bc700c25b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25b236a_defabae9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T21:09:35Z",
+      "side": 1,
+      "message": "some nits and suggestions",
+      "revId": "decb1b149ba10160de785b596e96781bc700c25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02e3652a_c3115a4e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5619,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T21:09:35Z",
+      "side": 1,
+      "message": "Please update this comment.",
+      "revId": "decb1b149ba10160de785b596e96781bc700c25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6572a996_0a333b28",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2288,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T21:09:35Z",
+      "side": 1,
+      "message": "kPlatformRequiresCodeRange is true.",
+      "range": {
+        "startLine": 2288,
+        "startChar": 50,
+        "endLine": 2288,
+        "endChar": 68
+      },
+      "revId": "decb1b149ba10160de785b596e96781bc700c25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec29d006_d797dd9e",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T21:09:35Z",
+      "side": 1,
+      "message": "Given that we have to switch `XxxCompressionScheme::base()` when we enter a different Isolate, I wonder, wouldn\u0027t it be nicer to implement  `Code/TrustedRange::current()` the same way as `XxxCompressionScheme::base()`?",
+      "revId": "decb1b149ba10160de785b596e96781bc700c25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48d1ea76_2f74f17e",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T21:09:35Z",
+      "side": 1,
+      "message": "Duplicate of line 124.",
+      "revId": "decb1b149ba10160de785b596e96781bc700c25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f6d937c_cecaff8f",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T21:09:35Z",
+      "side": 1,
+      "message": "With `CodeRange::current()` approach this would hopefully become unnecessary.",
+      "revId": "decb1b149ba10160de785b596e96781bc700c25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb230227_15727391",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-06-28T21:09:35Z",
+      "side": 1,
+      "message": "Nit: just `base::OnceType` please.",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 8
+      },
+      "revId": "decb1b149ba10160de785b596e96781bc700c25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
