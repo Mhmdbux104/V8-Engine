@@ -16,6 +16,23 @@
       "message": "NFC followup to https://chromium-review.googlesource.com/c/v8/v8/+/5654091.\n\nThe pointer-compression cage base is a funny thing, sometimes the codebase wants to pretend it\u0027s null when pointer-compression is disabled, sometimes PtrCompressionCageBase which has no value, sometimes ifdef\u0027d out.  This patch mostly takes the latter approach and updates direct users to apply ifdefs.  If a different approach is more appropriate, happy to adapt.",
       "revId": "639c97085392a584d5912be3b431d399c71e72c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c16bce7_bdee39d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-28T10:08:08Z",
+      "side": 1,
+      "message": "+leszek for the snapshot part.",
+      "revId": "639c97085392a584d5912be3b431d399c71e72c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
