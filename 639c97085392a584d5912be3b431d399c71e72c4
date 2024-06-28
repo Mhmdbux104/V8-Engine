@@ -67,6 +67,24 @@
       "message": "Could you please consider returning back to where we were before the previous CL:\nuse `#ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE` instead of `#ifndef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES` because the former implies `#ifdef V8_COMPRESS_POINTERS` while the latter does not.\n\nIt\u0027s much easier to reason about the former.",
       "revId": "639c97085392a584d5912be3b431d399c71e72c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "420927bd_a3282b2a",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-06-28T11:06:27Z",
+      "side": 1,
+      "message": "Good catch and apologies for letting this one slip in.",
+      "parentUuid": "f7e13036_555d9ee1",
+      "revId": "639c97085392a584d5912be3b431d399c71e72c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
