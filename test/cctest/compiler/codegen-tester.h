@@ -85,7 +85,9 @@ class RawMachineAssemblerTester : public HandleAndZoneScope,
                                     kind_);
       code_ = Pipeline::GenerateCodeForTesting(
           &info, main_isolate(), call_descriptor(), graph(),
-          AssemblerOptions::Default(main_isolate()), schedule);
+          AssemblerOptions::Default(
+              main_isolate(), !call_descriptor()->InitializeRootRegister()),
+          schedule);
     }
     return code_.ToHandleChecked()->instruction_start();
   }

@@ -110,6 +110,11 @@ class Isolate;
 #define ISOLATE_DATA_FIELDS_SANDBOX(V)
 #endif  // V8_ENABLE_SANDBOX
 
+enum class IsolateDataId : int {
+  kIsolateAddress = 1,
+  kLastIsolateDataId = kIsolateAddress,
+};
+
 // This class contains a collection of data accessible from both C++ runtime
 // and compiled code (including builtins, interpreter bytecode handlers and
 // optimized code). The compiled code accesses the isolate data fields
@@ -233,6 +238,20 @@ class IsolateData final {
   THREAD_LOCAL_TOP_MEMBER_OFFSET(is_on_central_stack_flag)
   THREAD_LOCAL_TOP_MEMBER_OFFSET(context)
 #undef THREAD_LOCAL_TOP_MEMBER_OFFSET
+
+  static constexpr intptr_t GetOffsetFromIsolateDataId(IsolateDataId id) {
+    switch (id) {
+      case IsolateDataId::kIsolateAddress:
+        return -kIsolateRootBias;
+    }
+  }
+
+  static constexpr const char* GetNameOfIsolateDataId(IsolateDataId id) {
+    switch (id) {
+      case IsolateDataId::kIsolateAddress:
+        return "IsolateAddress";
+    }
+  }
 
  private:
   // Static layout definition.

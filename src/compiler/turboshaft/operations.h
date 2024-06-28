@@ -2619,7 +2619,7 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
       case Kind::kNumber:
         return fast_hash_combine(opcode, kind, storage.float64);
       case Kind::kExternal:
-        return fast_hash_combine(opcode, kind, storage.external.address());
+        return fast_hash_combine(opcode, kind, storage.external.raw());
       case Kind::kHeapObject:
       case Kind::kCompressedHeapObject:
         return fast_hash_combine(opcode, kind, storage.handle.address());
@@ -2655,7 +2655,7 @@ struct ConstantOp : FixedArityOperationT<0, ConstantOp> {
         return base::bit_cast<uint64_t>(storage.float64) ==
                base::bit_cast<uint64_t>(other.storage.float64);
       case Kind::kExternal:
-        return storage.external.address() == other.storage.external.address();
+        return storage.external.raw() == other.storage.external.raw();
       case Kind::kHeapObject:
       case Kind::kCompressedHeapObject:
         return storage.handle.address() == other.storage.handle.address();

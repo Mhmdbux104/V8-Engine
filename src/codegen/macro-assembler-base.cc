@@ -103,7 +103,7 @@ int32_t MacroAssemblerBase::RootRegisterOffsetForBuiltin(Builtin builtin) {
 // static
 intptr_t MacroAssemblerBase::RootRegisterOffsetForExternalReference(
     Isolate* isolate, const ExternalReference& reference) {
-  return static_cast<intptr_t>(reference.address() - isolate->isolate_root());
+  return reference.offset_from_isolate_root(isolate);
 }
 
 // static
@@ -112,7 +112,8 @@ int32_t MacroAssemblerBase::RootRegisterOffsetForExternalReferenceTableEntry(
   // Encode as an index into the external reference table stored on the
   // isolate.
   ExternalReferenceEncoder encoder(isolate);
-  ExternalReferenceEncoder::Value v = encoder.Encode(reference.address());
+  ExternalReferenceEncoder::Value v =
+      encoder.Encode(reference.absolute_address(isolate));
   CHECK(!v.is_from_api());
 
   return IsolateData::external_reference_table_offset() +
@@ -122,6 +123,7 @@ int32_t MacroAssemblerBase::RootRegisterOffsetForExternalReferenceTableEntry(
 // static
 bool MacroAssemblerBase::IsAddressableThroughRootRegister(
     Isolate* isolate, const ExternalReference& reference) {
+  if (reference.IsIsolateDataId()) return true;
   Address address = reference.address();
   return isolate->root_register_addressable_region().contains(address);
 }

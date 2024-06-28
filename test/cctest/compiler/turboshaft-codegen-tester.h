@@ -39,7 +39,7 @@ class DataHolder {
         zone_stats_(isolate->allocator()),
         ts_pipeline_data_(&zone_stats_, turboshaft::TurboshaftPipelineKind::kJS,
                           isolate, info_, kNoSourcePosition,
-                          AssemblerOptions::Default(isolate)),
+                          AssemblerOptions::Default(isolate, false)),
         descriptor_(Linkage::GetSimplifiedCDescriptor(
             zone, CSignature::New(zone, return_type, p...),
             CallDescriptor::kInitializeRootRegister)) {
