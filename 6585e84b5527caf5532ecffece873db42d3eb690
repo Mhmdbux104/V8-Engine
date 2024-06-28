@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e34deb7_104fcc21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-28T14:21:09Z",
+      "side": 1,
+      "message": "Matthias, can you review this? I am not sure what exactly \"eliminatable\" implies, maybe too much?",
+      "revId": "6585e84b5527caf5532ecffece873db42d3eb690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ddca2a_794b0e6c",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-06-28T14:21:09Z",
+      "side": 1,
+      "message": "I am not sure about this \"kEliminatable\". We should not fully remove the load if it is unused. Matthias, is there a better attribute we can use?",
+      "revId": "6585e84b5527caf5532ecffece873db42d3eb690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
