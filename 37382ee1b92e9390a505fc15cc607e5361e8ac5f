@@ -94,6 +94,30 @@
       },
       "revId": "37382ee1b92e9390a505fc15cc607e5361e8ac5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5361450_81089440",
+        "filename": "DEPS",
+        "patchSetId": 21
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2024-06-29T15:29:46Z",
+      "side": 1,
+      "message": "Hi @mlippautz@chromium.org, I\u0027ve uploaded https://chromium-review.googlesource.com/c/v8/v8/+/5668493 that updates the commit hash to a valid one.",
+      "parentUuid": "aca4d88d_186d9992",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 130
+      },
+      "revId": "37382ee1b92e9390a505fc15cc607e5361e8ac5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
