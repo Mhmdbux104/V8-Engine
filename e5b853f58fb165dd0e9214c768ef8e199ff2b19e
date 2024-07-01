@@ -16,6 +16,23 @@
       "message": "PTAL, PS1 is the original change, PS2 is the fix.",
       "revId": "e5b853f58fb165dd0e9214c768ef8e199ff2b19e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd4dcfc_a6d6abad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-07-01T09:42:56Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e5b853f58fb165dd0e9214c768ef8e199ff2b19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
