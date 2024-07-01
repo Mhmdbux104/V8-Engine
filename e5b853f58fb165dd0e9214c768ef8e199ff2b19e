@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "355ef985_c905593e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-07-01T08:21:50Z",
+      "side": 1,
+      "message": "PTAL, PS1 is the original change, PS2 is the fix.",
+      "revId": "e5b853f58fb165dd0e9214c768ef8e199ff2b19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
