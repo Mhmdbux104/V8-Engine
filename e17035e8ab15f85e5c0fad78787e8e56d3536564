@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "e17035e8ab15f85e5c0fad78787e8e56d3536564",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf9a2aa_3cb8d0ff",
+        "filename": "src/execution/microtask-queue.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-01T13:07:35Z",
+      "side": 1,
+      "message": "Given that we typically only call this once, I\u0027d just always copy the entire vector. It doesn\u0027t even need to be a std::vector, but could just be a flat array with the length... That avoids the shrink-to-fit etc calls.",
+      "revId": "e17035e8ab15f85e5c0fad78787e8e56d3536564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
