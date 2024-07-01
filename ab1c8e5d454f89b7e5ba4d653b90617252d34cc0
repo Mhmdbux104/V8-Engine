@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92126ae_48a22472",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2585,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-07-01T10:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "680c23f1_c70d7c51",
+      "range": {
+        "startLine": 2585,
+        "startChar": 5,
+        "endLine": 2585,
+        "endChar": 13
+      },
+      "revId": "ab1c8e5d454f89b7e5ba4d653b90617252d34cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "603a1c6b_0a76cd16",
@@ -152,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59abf6ee_42c65466",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2647,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-07-01T10:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ecf8f0d_8cf7159c",
+      "range": {
+        "startLine": 2647,
+        "startChar": 4,
+        "endLine": 2647,
+        "endChar": 28
+      },
+      "revId": "ab1c8e5d454f89b7e5ba4d653b90617252d34cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d2d8573_c3c92467",
@@ -175,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "740c94b6_064dbfa7",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2651,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-07-01T10:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d2d8573_c3c92467",
+      "range": {
+        "startLine": 2650,
+        "startChar": 0,
+        "endLine": 2651,
+        "endChar": 56
+      },
+      "revId": "ab1c8e5d454f89b7e5ba4d653b90617252d34cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1df92f4d_8c7ff52c",
@@ -188,6 +260,30 @@
       "writtenOn": "2024-06-21T09:09:39Z",
       "side": 1,
       "message": "please share this code with `VisitGetKeyedProperty`, and structure it more similarly to the turbofan version (i.e. have something like `current_for_in_state.receiver_needs_map_check || speculating_receiver_map_matches`)",
+      "range": {
+        "startLine": 5727,
+        "startChar": 6,
+        "endLine": 5727,
+        "endChar": 8
+      },
+      "revId": "ab1c8e5d454f89b7e5ba4d653b90617252d34cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38971c90_82f9afae",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5727,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-07-01T10:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1df92f4d_8c7ff52c",
       "range": {
         "startLine": 5727,
         "startChar": 6,
