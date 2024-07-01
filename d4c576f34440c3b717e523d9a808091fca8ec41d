@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e56e21c_abdb9183",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-07-01T12:48:28Z",
+      "side": 1,
+      "message": "I think it\u0027s nicer in general to keep the ifdefs inside the sbx hardware support class.",
+      "parentUuid": "24642618_d040a3dd",
+      "revId": "d4c576f34440c3b717e523d9a808091fca8ec41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e27c26af_a1c6b56a",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50ef1bc_261d785f",
+        "filename": "src/sandbox/hardware-support.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-07-01T12:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e27c26af_a1c6b56a",
+      "revId": "d4c576f34440c3b717e523d9a808091fca8ec41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3cda4bd_7c619c33",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-07-01T11:26:46Z",
       "side": 1,
       "message": "Does it make sense to have this behind `V8_ENABLE_SANDBOX` or would that add unnecessary friction (#ifdefs into various callers)?",
+      "revId": "d4c576f34440c3b717e523d9a808091fca8ec41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d6200d_56980981",
+        "filename": "src/sandbox/hardware-support.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-07-01T12:48:28Z",
+      "side": 1,
+      "message": "I think it\u0027s nicer to have the ifdefs inside the hardware support function exactly so that we don\u0027t have to clobber the code everywhere with ifdefs.",
+      "parentUuid": "f3cda4bd_7c619c33",
       "revId": "d4c576f34440c3b717e523d9a808091fca8ec41d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
