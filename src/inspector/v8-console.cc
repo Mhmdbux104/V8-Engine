@@ -12,6 +12,7 @@
 #include "src/base/lazy-instance.h"
 #include "src/base/macros.h"
 #include "src/debug/debug-interface.h"
+#include "src/debug/interface-types.h"
 #include "src/inspector/injected-script.h"
 #include "src/inspector/inspected-context.h"
 #include "src/inspector/string-util.h"
@@ -464,10 +465,29 @@ void V8Console::TimeEnd(const v8::debug::ConsoleCallArguments& info,
   timeEndFunction(info, consoleContext, false, m_inspector);
 }
 
-void V8Console::TimeStamp(const v8::debug::ConsoleCallArguments& info,
-                          const v8::debug::ConsoleContext& consoleContext) {
+namespace {
+
+class TimeStampArgsProxy : public V8InspectorClient::ConsoleTimeStampArgs {
+ public:
+  explicit TimeStampArgsProxy(const v8::debug::ConsoleCallArguments& info)
+      : info_(info) {}
+  ~TimeStampArgsProxy() = default;
+  int Length() const override { return info_.Length(); }
+  v8::Local<v8::Value> At(int index) const override { return info_[index]; }
+
+ private:
+  const v8::debug::ConsoleCallArguments& info_;
+};
+
+}  // namespace
+
+void V8Console::TimeStamp(const v8::debug::ConsoleCallArguments& info) {
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.inspector"),
                "V8Console::TimeStamp");
+  m_inspector->client()->consoleTimeStamp(TimeStampArgsProxy(info));
+
+  // TODO(andoli): Delete this block after client has been updated to
+  // implement above's API.
   ConsoleHelper helper(info, consoleContext, m_inspector);
   String16 title = helper.firstArgToString(String16());
   m_inspector->client()->consoleTimeStamp(toStringView(title));

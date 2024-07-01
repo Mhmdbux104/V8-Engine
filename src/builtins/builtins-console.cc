@@ -7,7 +7,6 @@
 #include "src/api/api-inl.h"
 #include "src/builtins/builtins-utils-inl.h"
 #include "src/builtins/builtins.h"
-#include "src/debug/interface-types.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
 #include "src/objects/objects-inl.h"
@@ -217,7 +216,9 @@ BUILTIN(ConsoleTimeEnd) {
 
 BUILTIN(ConsoleTimeStamp) {
   LogTimerEvent(isolate, args, v8::LogEventStatus::kStamp);
-  ConsoleCall(isolate, args, &debug::ConsoleDelegate::TimeStamp);
+  HandleScope scope(isolate);
+  debug::ConsoleCallArguments wrapper(isolate, args);
+  isolate->console_delegate()->TimeStamp(wrapper);
   RETURN_FAILURE_IF_EXCEPTION(isolate);
   return ReadOnlyRoots(isolate).undefined_value();
 }
