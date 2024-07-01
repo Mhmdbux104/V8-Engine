@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7ad7a7e0_905fd58a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-07-01T10:54:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e29a30d_2352d129",
+      "revId": "d96913b706773663dfbc874f82945beb7bbc77a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2f4d3275_cc52c46d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a40210e_efbd2f7e",
+        "filename": "src/common/globals.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-07-01T10:54:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a38675a_2973bf3f",
+      "revId": "d96913b706773663dfbc874f82945beb7bbc77a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df7f76a0_89162451",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-07-01T09:01:18Z",
       "side": 1,
       "message": "... and then here we could just call something like `SandboxHardwareSupport::TryEnable(base(), size())` or so?",
+      "revId": "d96913b706773663dfbc874f82945beb7bbc77a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5415e1_5ac03bfb",
+        "filename": "src/sandbox/sandbox.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-07-01T10:54:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df7f76a0_89162451",
       "revId": "d96913b706773663dfbc874f82945beb7bbc77a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
