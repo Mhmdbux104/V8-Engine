@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be14bfa_b485dc70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-01T14:45:06Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "33730bcadda1af6a31936f3c96326c771b45c4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd32543_01826220",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-01T14:45:06Z",
+      "side": 1,
+      "message": "We also need concurrent compilation version for this one (that\u0027s going to be the `BUILD_TFC` version where the builtin is directly defined in Turboshaft; that\u0027s what I\u0027m currently working on). But I can take care of that, I think.",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 10
+      },
+      "revId": "33730bcadda1af6a31936f3c96326c771b45c4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd28838_5ea4943a",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-01T14:45:06Z",
+      "side": 1,
+      "message": "nit: Why not `while(!output_queue_.empty()) { ... }`?",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 10
+      },
+      "revId": "33730bcadda1af6a31936f3c96326c771b45c4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
