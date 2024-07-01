@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5996e4ec_e218a2e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-01T13:55:10Z",
+      "side": 1,
+      "message": "PTAL, as discussed. I\u0027m on the fence about the hacks needed to avoid exposing the internal assert scope via the api headers...",
+      "revId": "ff3337fea4a548b7e58e9a631a4cc47b6c468b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ad162b_74756c53",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-01T13:55:10Z",
+      "side": 1,
+      "message": "not sure how I feel about this code...",
+      "range": {
+        "startLine": 611,
+        "startChar": 4,
+        "endLine": 614,
+        "endChar": 62
+      },
+      "revId": "ff3337fea4a548b7e58e9a631a4cc47b6c468b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
