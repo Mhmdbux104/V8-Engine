@@ -16,6 +16,46 @@
       "message": "PTAL, non-trivial reland (changes in https://chromium-review.googlesource.com/c/v8/v8/+/5666586/1..2)",
       "revId": "4a0166c2c8a27fba7b9437a8e598cc8703cd8e1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efbe8bf7_3c0264a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-01T14:41:58Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "4a0166c2c8a27fba7b9437a8e598cc8703cd8e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3943d11_9f24afea",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5137,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-01T14:41:58Z",
+      "side": 1,
+      "message": "Typo: `it`.",
+      "range": {
+        "startLine": 5137,
+        "startChar": 62,
+        "endLine": 5137,
+        "endChar": 64
+      },
+      "revId": "4a0166c2c8a27fba7b9437a8e598cc8703cd8e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
