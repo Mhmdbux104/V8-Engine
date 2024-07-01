@@ -10,6 +10,7 @@
 #include "src/api/api-inl.h"
 #include "src/base/logging.h"
 #include "src/base/optional.h"
+#include "src/base/platform/mutex.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/objects/microtask-inl.h"
@@ -243,29 +244,40 @@ void MicrotaskQueue::IterateMicrotasks(RootVisitor* visitor) {
 
 void MicrotaskQueue::AddMicrotasksCompletedCallback(
     MicrotasksCompletedCallbackWithData callback, void* data) {
+  CHECK(!in_completed_iteration_);
+
   CallbackWithData callback_with_data(callback, data);
-  auto pos =
+  const auto pos =
       std::find(microtasks_completed_callbacks_.begin(),
                 microtasks_completed_callbacks_.end(), callback_with_data);
-  if (pos != microtasks_completed_callbacks_.end()) return;
+  if (pos != microtasks_completed_callbacks_.end()) {
+    return;
+  }
   microtasks_completed_callbacks_.push_back(callback_with_data);
+  microtasks_completed_callbacks_.shrink_to_fit();
 }
 
 void MicrotaskQueue::RemoveMicrotasksCompletedCallback(
     MicrotasksCompletedCallbackWithData callback, void* data) {
+  CHECK(!in_completed_iteration_);
+
   CallbackWithData callback_with_data(callback, data);
-  auto pos =
+  const auto pos =
       std::find(microtasks_completed_callbacks_.begin(),
                 microtasks_completed_callbacks_.end(), callback_with_data);
-  if (pos == microtasks_completed_callbacks_.end()) return;
+  if (pos == microtasks_completed_callbacks_.end()) {
+    return;
+  }
   microtasks_completed_callbacks_.erase(pos);
+  microtasks_completed_callbacks_.shrink_to_fit();
 }
 
 void MicrotaskQueue::OnCompleted(Isolate* isolate) const {
-  std::vector<CallbackWithData> callbacks(microtasks_completed_callbacks_);
-  for (auto& callback : callbacks) {
+  in_completed_iteration_ = true;
+  for (auto& callback : microtasks_completed_callbacks_) {
     callback.first(reinterpret_cast<v8::Isolate*>(isolate), callback.second);
   }
+  in_completed_iteration_ = false;
 }
 
 Tagged<Microtask> MicrotaskQueue::get(intptr_t index) const {
