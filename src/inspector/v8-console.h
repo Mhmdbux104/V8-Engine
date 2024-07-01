@@ -123,8 +123,7 @@ class V8Console : public v8::debug::ConsoleDelegate {
                const v8::debug::ConsoleContext& consoleContext) override;
   void TimeEnd(const v8::debug::ConsoleCallArguments&,
                const v8::debug::ConsoleContext& consoleContext) override;
-  void TimeStamp(const v8::debug::ConsoleCallArguments&,
-                 const v8::debug::ConsoleContext& consoleContext) override;
+  void TimeStamp(const v8::debug::ConsoleCallArguments&) override;
 
   template <void (V8Console::*func)(const v8::FunctionCallbackInfo<v8::Value>&)>
   static void call(const v8::FunctionCallbackInfo<v8::Value>& info) {

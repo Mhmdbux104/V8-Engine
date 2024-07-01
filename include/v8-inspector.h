@@ -300,6 +300,13 @@ class V8_EXPORT V8InspectorClient {
   virtual void consoleTime(const StringView& title) {}
   virtual void consoleTimeEnd(const StringView& title) {}
   virtual void consoleTimeStamp(const StringView& title) {}
+  class V8_EXPORT ConsoleTimeStampArgs {
+   public:
+    virtual ~ConsoleTimeStampArgs() = default;
+    virtual int Length() const = 0;
+    virtual v8::Local<v8::Value> At(int index) const = 0;
+  };
+  virtual void consoleTimeStamp(const ConsoleTimeStampArgs& args) {}
   virtual void consoleClear(int contextGroupId) {}
   virtual double currentTimeMS() { return 0; }
   typedef void (*TimerCallback)(void*);

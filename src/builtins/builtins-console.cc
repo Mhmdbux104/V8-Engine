@@ -217,7 +217,9 @@ BUILTIN(ConsoleTimeEnd) {
 
 BUILTIN(ConsoleTimeStamp) {
   LogTimerEvent(isolate, args, v8::LogEventStatus::kStamp);
-  ConsoleCall(isolate, args, &debug::ConsoleDelegate::TimeStamp);
+  HandleScope scope(isolate);
+  debug::ConsoleCallArguments wrapper(isolate, args);
+  isolate->console_delegate()->TimeStamp(wrapper);
   RETURN_FAILURE_IF_EXCEPTION(isolate);
   return ReadOnlyRoots(isolate).undefined_value();
 }
