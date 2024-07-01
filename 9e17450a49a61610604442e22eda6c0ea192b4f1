@@ -50,6 +50,24 @@
       "message": "Oops sorry, seems I missed this after coming back from OOO. Thanks for the detailed explanation, LGTM!\nIf we\u0027re ever worried about negative OOB accesses into ArrayBuffers or WasmMemories, we could consider allocating a single 2-4GB guard region after the V8 heap (at the start of the sandbox). Everything after that should be ArrayBuffer contents, and so shouldn\u0027t contain any data structures that an attacker could corrupt.",
       "revId": "9e17450a49a61610604442e22eda6c0ea192b4f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "756e78bc_36ee3106",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-01T08:34:50Z",
+      "side": 1,
+      "message": "Ack, thanks.",
+      "parentUuid": "6564ae0d_f8dcba1b",
+      "revId": "9e17450a49a61610604442e22eda6c0ea192b4f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
