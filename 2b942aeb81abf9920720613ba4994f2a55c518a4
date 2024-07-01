@@ -16,6 +16,24 @@
       "message": "Why is this necessary?",
       "revId": "2b942aeb81abf9920720613ba4994f2a55c518a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5925357_ad8fecc0",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-07-01T09:48:21Z",
+      "side": 0,
+      "message": "Ah yes I meant to write a note about this.  When there is a large code object, and the object is reclaimed, we will end up trying to clear the association between chunk index and the `MemoryChunkMetaData`, via [ClearMetadataPointer](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/memory-chunk.cc;l\u003d55?q\u003dclearmetadatapointer\u0026sq\u003d).  For pointers into the CodeRange, we need to get the specific CodeRange associated with that pointer-cage / sandbox / isolate-group.  Clearing out the owner here prevents that from happening.  I append a backtrace to this note.\n\nI think clearing the owner here has no correctness implication, otherwise `PagedSpaceBase::RemovePage` would also set the owner to null, which it does not.\n\n```#0  0x000055555b1c1b1c in v8::internal::MemoryChunk::MetadataTableIndex (chunk_address\u003d93826697134080, metadata\u003d0x55555f5c34a0) at ../../src/heap/memory-chunk.cc:78\n#1  0x000055555b1c1cd8 in v8::internal::MemoryChunk::ClearMetadataPointer (metadata\u003d0x55555f5c34a0) at ../../src/heap/memory-chunk.cc:57\n#2  0x000055555b1c1739 in v8::internal::MemoryChunkMetadata::~MemoryChunkMetadata (this\u003d0x55555f5c34a0) at ../../src/heap/memory-chunk-metadata.cc:33\n#3  0x000055555b1bbbd9 in v8::internal::MutablePageMetadata::~MutablePageMetadata (this\u003d0x55555f5c34a0) at ../../src/heap/mutable-page-metadata.h:30\n#4  0x000055555b1bbb85 in v8::internal::LargePageMetadata::~LargePageMetadata (this\u003d0x55555f5c34a0) at ../../src/heap/large-page-metadata.h:13\n#5  0x000055555b1b78f7 in v8::internal::(anonymous namespace)::DeleteMemoryChunk (metadata\u003d0x55555f5c34a0) at ../../src/heap/memory-allocator.cc:36\n#6  0x000055555b1b8db7 in v8::internal::MemoryAllocator::PerformFreeMemory (this\u003d0x55555f4a9640, chunk_metadata\u003d0x55555f5c34a0) at ../../src/heap/memory-allocator.cc:371\n#7  0x000055555b1b8e40 in v8::internal::MemoryAllocator::Free (this\u003d0x55555f4a9640, mode\u003dv8::internal::MemoryAllocator::FreeMode::kImmediately, chunk_metadata\u003d0x55555f5c34a0) at ../../src/heap/memory-allocator.cc:382\n#8  0x000055555b116aa7 in v8::internal::MarkCompactCollector::SweepLargeSpace (this\u003d0x55555f4a9ac0, space\u003d0x55555f4b9e50) at ../../src/heap/mark-compact.cc:5679\n```",
+      "parentUuid": "c20d265a_270cd351",
+      "revId": "2b942aeb81abf9920720613ba4994f2a55c518a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
