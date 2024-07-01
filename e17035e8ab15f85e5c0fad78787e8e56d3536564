@@ -33,6 +33,24 @@
       "message": "Given that we typically only call this once, I\u0027d just always copy the entire vector. It doesn\u0027t even need to be a std::vector, but could just be a flat array with the length... That avoids the shrink-to-fit etc calls.",
       "revId": "e17035e8ab15f85e5c0fad78787e8e56d3536564",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afdb7b0_2513b6c4",
+        "filename": "src/execution/microtask-queue.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-01T16:09:06Z",
+      "side": 1,
+      "message": "- I reworked this now to keep a regular and a cow vector.\n- There\u0027s no more `mutable`.\n- Always COW has the disadvantage that the iteration needs to check a bit more. I am now setting a bool and check only after iteration.\n- There\u0027s no need to keep capacity tight as the iteration will only go till `size()`.",
+      "parentUuid": "acf9a2aa_3cb8d0ff",
+      "revId": "e17035e8ab15f85e5c0fad78787e8e56d3536564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
