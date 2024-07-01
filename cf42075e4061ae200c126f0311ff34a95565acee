@@ -68,6 +68,24 @@
       "parentUuid": "8101a81b_45d23c63",
       "revId": "cf42075e4061ae200c126f0311ff34a95565acee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d6a88d9_16687fc5",
+        "filename": "test/cctest/heap/test-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-01T11:26:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "789816ec_c05746cf",
+      "revId": "cf42075e4061ae200c126f0311ff34a95565acee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

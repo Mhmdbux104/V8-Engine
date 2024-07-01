@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19204288_a3523bb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-01T11:26:38Z",
+      "side": 1,
+      "message": "lgtm with last nit",
+      "revId": "de6b41e48d8ef6f744a3afc732376270c1ffa213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b7adb68_cb769acd",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-01T11:26:38Z",
+      "side": 1,
+      "message": "Please `return current_;` to make it easier for readers.",
+      "range": {
+        "startLine": 24,
+        "startChar": 59,
+        "endLine": 24,
+        "endChar": 68
+      },
+      "revId": "de6b41e48d8ef6f744a3afc732376270c1ffa213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92318e4c_71b7ec77",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-01T11:26:38Z",
+      "side": 1,
+      "message": "Ditto: `current_ \u003d group;`.",
+      "revId": "de6b41e48d8ef6f744a3afc732376270c1ffa213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
