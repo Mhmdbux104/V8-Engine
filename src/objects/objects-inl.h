@@ -267,6 +267,8 @@ struct CastTraits<FieldType> {
 template <typename T>
 struct CastTraits<Managed<T>> : public CastTraits<Foreign> {};
 template <typename T>
+struct CastTraits<TrustedManaged<T>> : public CastTraits<TrustedForeign> {};
+template <typename T>
 struct CastTraits<PodArray<T>> : public CastTraits<ByteArray> {};
 template <typename T>
 struct CastTraits<TrustedPodArray<T>> : public CastTraits<TrustedByteArray> {};
