@@ -107,28 +107,9 @@ class Managed : public Foreign {
   // Get a reference to the shared pointer to the C++ object.
   V8_INLINE const std::shared_ptr<CppType>& get() { return *GetSharedPtrPtr(); }
 
-  // Allocate a new {CppType} and wrap it in a {Managed<CppType>}.
-  template <typename... Args>
-  static Handle<Managed<CppType>> Allocate(Isolate* isolate,
-                                           size_t estimated_size,
-                                           Args&&... args);
-
-  // Create a {Managed<CppType>} from an existing raw {CppType*}. The returned
-  // object will now own the memory pointed to by {CppType}.
-  static Handle<Managed<CppType>> FromRawPtr(Isolate* isolate,
-                                             size_t estimated_size,
-                                             CppType* ptr);
-
-  // Create a {Managed<CppType>} from an existing {std::unique_ptr<CppType>}.
-  // The returned object will now own the memory pointed to by {CppType}, and
-  // the unique pointer will be released.
-  static Handle<Managed<CppType>> FromUniquePtr(
-      Isolate* isolate, size_t estimated_size,
-      std::unique_ptr<CppType> unique_ptr,
-      AllocationType allocation_type = AllocationType::kYoung);
-
-  // Create a {Managed<CppType>} from an existing {std::shared_ptr<CppType>}.
-  static Handle<Managed<CppType>> FromSharedPtr(
+  // Create a {Managed>} from an existing {std::shared_ptr} or {std::unique_ptr}
+  // (which will automatically convert to a {std::shared_ptr}).
+  static Handle<Managed<CppType>> From(
       Isolate* isolate, size_t estimated_size,
       std::shared_ptr<CppType> shared_ptr,
       AllocationType allocation_type = AllocationType::kYoung);
