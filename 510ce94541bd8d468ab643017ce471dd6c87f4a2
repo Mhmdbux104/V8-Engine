@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04447bf_b81999dc",
+        "filename": "src/common/globals.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-01T11:26:46Z",
+      "side": 1,
+      "message": "Nit: maybe leave a TODO that these could probably be decoupled (I guess they could?)?",
+      "revId": "510ce94541bd8d468ab643017ce471dd6c87f4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f4a2206_91bce2e7",
+        "filename": "src/sandbox/hardware-support.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-01T11:26:46Z",
+      "side": 1,
+      "message": "Nit: were -\u003e are?",
+      "revId": "510ce94541bd8d468ab643017ce471dd6c87f4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7d1a87_cd68e5be",
+        "filename": "src/sandbox/hardware-support.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-01T11:26:46Z",
+      "side": 1,
+      "message": "I guess not only read access but any access?",
+      "range": {
+        "startLine": 18,
+        "startChar": 21,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "510ce94541bd8d468ab643017ce471dd6c87f4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

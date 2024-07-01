@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da8c120_3a9758f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-01T11:26:46Z",
+      "side": 1,
+      "message": "Just a few more nits, overall LGTM!",
+      "revId": "d4c576f34440c3b717e523d9a808091fca8ec41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24642618_d040a3dd",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-01T11:26:46Z",
+      "side": 1,
+      "message": "Should these be gated behind a compile-time flag? E.g. `V8_ENABLE_SANDBOX` or `V8_ENABLE_SANDBOX_HARDWARE_SUPPORT`?",
+      "revId": "d4c576f34440c3b717e523d9a808091fca8ec41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e27c26af_a1c6b56a",
+        "filename": "src/sandbox/hardware-support.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-01T11:26:46Z",
+      "side": 1,
+      "message": "Nit: maybe it\u0027s a little more intuitive to start with the non-negated case first, i.e. `#if V8_ENABLE_SANDBOX_HARDWARE_SUPPORT`? No strong feelings though",
+      "revId": "d4c576f34440c3b717e523d9a808091fca8ec41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3cda4bd_7c619c33",
+        "filename": "src/sandbox/hardware-support.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-01T11:26:46Z",
+      "side": 1,
+      "message": "Does it make sense to have this behind `V8_ENABLE_SANDBOX` or would that add unnecessary friction (#ifdefs into various callers)?",
+      "revId": "d4c576f34440c3b717e523d9a808091fca8ec41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
