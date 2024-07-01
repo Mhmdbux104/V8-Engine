@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9bbeed_c1a4b7da",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-01T18:59:10Z",
+      "side": 1,
+      "message": "I\u0027ll prepare a follow-up CL to minimize the churn in this one. Should be fairly straightforward.",
+      "parentUuid": "0dd32543_01826220",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 10
+      },
+      "revId": "33730bcadda1af6a31936f3c96326c771b45c4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebd28838_5ea4943a",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-01T14:45:06Z",
       "side": 1,
       "message": "nit: Why not `while(!output_queue_.empty()) { ... }`?",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 10
+      },
+      "revId": "33730bcadda1af6a31936f3c96326c771b45c4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf9d698e_01885170",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-01T18:59:10Z",
+      "side": 1,
+      "message": "Good point. :)",
+      "parentUuid": "ebd28838_5ea4943a",
       "range": {
         "startLine": 233,
         "startChar": 2,
