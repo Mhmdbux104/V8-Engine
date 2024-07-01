@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7a3ef7_15ca10b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-01T13:27:32Z",
+      "side": 1,
+      "message": "PTAL, non-trivial reland (changes in https://chromium-review.googlesource.com/c/v8/v8/+/5666586/1..2)",
+      "revId": "4a0166c2c8a27fba7b9437a8e598cc8703cd8e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
