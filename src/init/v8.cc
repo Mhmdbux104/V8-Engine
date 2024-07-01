@@ -25,6 +25,7 @@
 #include "src/objects/elements.h"
 #include "src/objects/objects-inl.h"
 #include "src/profiler/heap-profiler.h"
+#include "src/sandbox/hardware-support.h"
 #include "src/sandbox/sandbox.h"
 #include "src/sandbox/testing.h"
 #include "src/snapshot/snapshot.h"
@@ -319,6 +320,12 @@ void ThreadIsolatedAllocator::SetDefaultPermissionsForSignalHandler() {
 #if V8_HAS_PKU_JIT_WRITE_PROTECT
   internal::RwxMemoryWriteScope::SetDefaultPermissionsForSignalHandler();
 #endif
+  internal::SandboxHardwareSupport::SetDefaultPermissionsForSignalHandler();
+}
+
+// static
+void ThreadIsolatedAllocator::InitializeBeforeThreadCreation() {
+  internal::SandboxHardwareSupport::InitializeBeforeThreadCreation();
 }
 
 }  // namespace v8
