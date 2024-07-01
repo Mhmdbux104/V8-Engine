@@ -390,9 +390,10 @@ void Sweeper::LocalSweeper::ParallelSweepPage(PageMetadata* page,
     const FreeSpaceTreatmentMode free_space_treatment_mode =
         heap::ShouldZapGarbage() ? FreeSpaceTreatmentMode::kZapFreeSpace
                                  : FreeSpaceTreatmentMode::kIgnoreFreeSpace;
+    DCHECK(!sweeper_->minor_sweeping_state_.should_reduce_memory());
     sweeper_->RawSweep(
         page, free_space_treatment_mode, sweeping_mode,
-        v8_flags.minor_ms
+        identity == NEW_SPACE
             ? false
             : sweeper_->major_sweeping_state_.should_reduce_memory());
     sweeper_->AddSweptPage(page, identity);
@@ -908,7 +909,9 @@ V8_INLINE size_t Sweeper::FreeAndProcessFreedMemory(
   }
   freed_bytes = reinterpret_cast<PagedSpaceBase*>(space)->FreeDuringSweep(
       free_start, size);
+#if !V8_OS_WIN
   if (should_reduce_memory) page->DiscardUnusedMemory(free_start, size);
+#endif  // !V8_OS_WIN
 
   if (v8_flags.sticky_mark_bits) {
     // Clear the bitmap, since fillers or slack may still be marked from black
