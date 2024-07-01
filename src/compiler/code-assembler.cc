@@ -20,6 +20,7 @@
 #include "src/compiler/pipeline.h"
 #include "src/compiler/raw-machine-assembler.h"
 #include "src/compiler/schedule.h"
+#include "src/compiler/turboshaft/wasm-turboshaft-compiler.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/factory-inl.h"
 #include "src/numbers/conversions-inl.h"
@@ -205,6 +206,21 @@ void CodeAssembler::CompileCode(Isolate* isolate,
                              isolate->main_thread_local_isolate()));
     CHECK_EQ(CompilationJob::SUCCEEDED, job->FinalizeJob(isolate));
   }
+}
+
+// static
+void CodeAssembler::CompileCode(
+    Isolate* isolate,
+    std::unique_ptr<turboshaft::TurboshaftCompilationJob> job) {
+  DCHECK_EQ(CodeKind::BUILTIN, job->compilation_info()->code_kind());
+
+  // TODO(nicohartmann): Support TurboshaftCompilationJob in
+  // OptimizingCompileDispatcher.
+  CHECK_EQ(CompilationJob::SUCCEEDED, job->PrepareJob(isolate));
+  CHECK_EQ(CompilationJob::SUCCEEDED,
+           job->ExecuteJob(isolate->counters()->runtime_call_stats(),
+                           isolate->main_thread_local_isolate()));
+  CHECK_EQ(CompilationJob::SUCCEEDED, job->FinalizeJob(isolate));
 }
 
 bool CodeAssembler::Is64() const { return raw_assembler()->machine()->Is64(); }

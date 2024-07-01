@@ -2813,12 +2813,12 @@ class CodeAssemblerCompilationJob final : public TurbofanCompilationJob {
   CodeAssemblerCompilationJob& operator=(const CodeAssemblerCompilationJob&) =
       delete;
 
- protected:
   static bool ShouldOptimizeJumps(Isolate* isolate) {
     return isolate->serializer_enabled() && v8_flags.turbo_rewrite_far_jumps &&
            !v8_flags.turbo_profiling && !v8_flags.dump_builtins_hashes_to_file;
   }
 
+ protected:
   Status PrepareJobImpl(Isolate* isolate) final;
   Status ExecuteJobImpl(RuntimeCallStats* stats,
                         LocalIsolate* local_isolate) final;
@@ -3108,6 +3108,140 @@ Pipeline::NewCSLinkageCodeStubBuiltinCompilationJob(
       CodeKind::BUILTIN, name, profile_data);
 }
 
+class CodeAssemblerTurboshaftCompilationJob final
+    : public turboshaft::TurboshaftCompilationJob {
+ public:
+  using TurboshaftAssemblerGenerator = Pipeline::TurboshaftAssemblerGenerator;
+  using CodeAssemblerInstaller = Pipeline::CodeAssemblerInstaller;
+
+  template <typename GetCallDescriptor>
+  CodeAssemblerTurboshaftCompilationJob(
+      Isolate* isolate, Builtin builtin, TurboshaftAssemblerGenerator generator,
+      CodeAssemblerInstaller installer,
+      const AssemblerOptions& assembler_options,
+      GetCallDescriptor get_call_descriptor, const char* name,
+      const ProfileDataFromFile* profile_data);
+
+  CodeAssemblerTurboshaftCompilationJob(
+      const CodeAssemblerTurboshaftCompilationJob&) = delete;
+  CodeAssemblerTurboshaftCompilationJob& operator=(
+      const CodeAssemblerTurboshaftCompilationJob&) = delete;
+
+ protected:
+  Status PrepareJobImpl(Isolate* isolate) final;
+  Status ExecuteJobImpl(RuntimeCallStats* stats,
+                        LocalIsolate* local_isolate) final;
+  Status FinalizeJobImpl(Isolate* isolate) final;
+
+ private:
+  static constexpr char kBuiltinCompilationZoneName[] =
+      "builtin-compilation-zone";
+
+  TurboshaftAssemblerGenerator generator_;
+  CodeAssemblerInstaller installer_;
+  const ProfileDataFromFile* profile_data_;
+  int initial_graph_hash_ = 0;
+
+  ZoneStats zone_stats_;
+  turboshaft::ZoneWithName<kBuiltinCompilationZoneName> zone_;
+  OptimizedCompilationInfo compilation_info_;
+  CallDescriptor* call_descriptor_;
+  const char* debug_name_;
+
+  turboshaft::PipelineData data_;
+
+  // Conditionally allocated, depending on flags.
+  std::unique_ptr<JumpOptimizationInfo> jump_opt_;
+  std::unique_ptr<TurbofanPipelineStatistics> pipeline_statistics_;
+};
+
+template <typename GetCallDescriptor>
+CodeAssemblerTurboshaftCompilationJob::CodeAssemblerTurboshaftCompilationJob(
+    Isolate* isolate, Builtin builtin, TurboshaftAssemblerGenerator generator,
+    CodeAssemblerInstaller installer, const AssemblerOptions& assembler_options,
+    GetCallDescriptor get_call_descriptor, const char* name,
+    const ProfileDataFromFile* profile_data)
+    : TurboshaftCompilationJob(&compilation_info_, State::kReadyToPrepare),
+      generator_(generator),
+      installer_(installer),
+      profile_data_(profile_data),
+      zone_stats_(isolate->allocator()),
+      zone_(&zone_stats_, kBuiltinCompilationZoneName),
+      compilation_info_(base::CStrVector(name), zone_, CodeKind::BUILTIN,
+                        builtin),
+      call_descriptor_(get_call_descriptor(zone_.get())),
+      debug_name_(name),
+      data_(&zone_stats_, turboshaft::TurboshaftPipelineKind::kTSABuiltin,
+            isolate, &compilation_info_, kNoSourcePosition, assembler_options),
+      jump_opt_(CodeAssemblerCompilationJob::ShouldOptimizeJumps(isolate)
+                    ? new JumpOptimizationInfo()
+                    : nullptr) {}
+
+PipelineCompilationJob::Status
+CodeAssemblerTurboshaftCompilationJob::PrepareJobImpl(Isolate* isolate) {
+  using namespace compiler::turboshaft;
+
+  constexpr char kTempZoneName[] = "temp-zone";
+
+  data_.InitializeGraphComponent(nullptr);
+  ZoneWithName<kTempZoneName> temp_zone(&zone_stats_, kTempZoneName);
+  generator_(&data_, isolate, data_.graph(), temp_zone);
+
+  pipeline_statistics_.reset(CreatePipelineStatistics(
+      Handle<Script>::null(), data_.info(), isolate, &zone_stats_));
+
+  // TODO(nicohartmann): Trace initial graph (if requested).
+
+  // Validate pgo profile.
+  const int initial_graph_hash_ = ComputeInitialGraphHash(
+      compilation_info_.builtin(), profile_data_, &data_.graph());
+  profile_data_ =
+      ValidateProfileData(profile_data_, initial_graph_hash_, debug_name_);
+
+  return SUCCEEDED;
+}
+
+PipelineCompilationJob::Status
+CodeAssemblerTurboshaftCompilationJob::ExecuteJobImpl(
+    RuntimeCallStats* stats, LocalIsolate* local_isolate) {
+  PipelineJobScope scope(&data_, stats);
+  turboshaft::BuiltinPipeline turboshaft_pipeline(&data_);
+  turboshaft_pipeline.OptimizeBuiltin();
+  Linkage linkage(call_descriptor_);
+  CHECK(turboshaft_pipeline.GenerateCode(&linkage, {}, jump_opt_.get(),
+                                         profile_data_, initial_graph_hash_));
+  return SUCCEEDED;
+}
+
+PipelineCompilationJob::Status
+CodeAssemblerTurboshaftCompilationJob::FinalizeJobImpl(Isolate* isolate) {
+  RCS_SCOPE(isolate, RuntimeCallCounterId::kOptimizeFinalizePipelineJob);
+  PipelineJobScope scope(&data_, isolate->counters()->runtime_call_stats());
+  turboshaft::Pipeline turboshaft_pipeline(&data_);
+  installer_(turboshaft_pipeline.FinalizeCode().ToHandleChecked());
+  return SUCCEEDED;
+}
+
+// static
+std::unique_ptr<turboshaft::TurboshaftCompilationJob>
+Pipeline::NewCSLinkageCodeStubBuiltinTurboshaftCompilationJob(
+    Isolate* isolate, Builtin builtin, TurboshaftAssemblerGenerator generator,
+    CodeAssemblerInstaller installer, const AssemblerOptions& assembler_options,
+    CallDescriptors::Key interface_descriptor, const char* name,
+    const ProfileDataFromFile* profile_data) {
+  return std::make_unique<CodeAssemblerTurboshaftCompilationJob>(
+      isolate, builtin, generator, installer, assembler_options,
+      [interface_descriptor](Zone* zone) {
+        CallInterfaceDescriptor descriptor(interface_descriptor);
+        // Ensure descriptor is already initialized.
+        DCHECK_LE(0, descriptor.GetRegisterParameterCount());
+        return Linkage::GetStubCallDescriptor(
+            zone, descriptor, descriptor.GetStackParameterCount(),
+            CallDescriptor::kNoFlags, Operator::kNoProperties);
+      },
+      name, profile_data);
+}
+
 // static
 std::unique_ptr<TurbofanCompilationJob>
 Pipeline::NewJSLinkageCodeStubBuiltinCompilationJob(
@@ -3269,45 +3403,6 @@ MaybeHandle<Code> Pipeline::GenerateCodeForCodeStub(
       return second_pipeline.FinalizeCode();
     }
   }
-}
-
-MaybeHandle<Code> Pipeline::GenerateCodeForTurboshaftBuiltin(
-    turboshaft::PipelineData* turboshaft_data, CallDescriptor* call_descriptor,
-    Builtin builtin, const char* debug_name,
-    const ProfileDataFromFile* profile_data) {
-  DCHECK_EQ(builtin, turboshaft_data->info()->builtin());
-  Isolate* isolate = turboshaft_data->isolate();
-
-  // Initialize JumpOptimizationInfo if required.
-  JumpOptimizationInfo jump_opt;
-  bool should_optimize_jumps =
-      isolate->serializer_enabled() && v8_flags.turbo_rewrite_far_jumps &&
-      !v8_flags.turbo_profiling && !v8_flags.dump_builtins_hashes_to_file;
-  JumpOptimizationInfo* jump_optimization_info =
-      should_optimize_jumps ? &jump_opt : nullptr;
-
-  PipelineJobScope scope(turboshaft_data,
-                         isolate->counters()->runtime_call_stats());
-  RCS_SCOPE(isolate, RuntimeCallCounterId::kOptimizeCode);
-
-  std::unique_ptr<TurbofanPipelineStatistics> pipeline_statistics(
-      CreatePipelineStatistics(Handle<Script>::null(), turboshaft_data->info(),
-                               isolate, turboshaft_data->zone_stats()));
-
-  // TODO(nicohartmann): Trace initial graph (if requested).
-
-  // Validate pgo profile.
-  const int initial_graph_hash =
-      ComputeInitialGraphHash(builtin, profile_data, &turboshaft_data->graph());
-  profile_data =
-      ValidateProfileData(profile_data, initial_graph_hash, debug_name);
-
-  turboshaft::BuiltinPipeline turboshaft_pipeline(turboshaft_data);
-  turboshaft_pipeline.OptimizeBuiltin();
-  Linkage linkage(call_descriptor);
-  CHECK(turboshaft_pipeline.GenerateCode(&linkage, {}, jump_optimization_info,
-                                         profile_data, initial_graph_hash));
-  return turboshaft_pipeline.FinalizeCode();
 }
 
 #if V8_ENABLE_WEBASSEMBLY

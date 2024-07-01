@@ -16,7 +16,7 @@
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 #include "src/compiler/code-assembler.h"
 #include "src/compiler/pipeline.h"
-#include "src/compiler/turboshaft/phase.h"
+#include "src/compiler/turboshaft/wasm-turboshaft-compiler.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/heap-inl.h"
@@ -95,8 +95,7 @@ AssemblerOptions BuiltinAssemblerOptions(Isolate* isolate, Builtin builtin) {
 
 using MacroAssemblerGenerator = void (*)(MacroAssembler*);
 using TurboshaftAssemblerGenerator =
-    void (*)(compiler::turboshaft::PipelineData*, Isolate*,
-             compiler::turboshaft::Graph&, Zone*);
+    compiler::Pipeline::TurboshaftAssemblerGenerator;
 using CodeAssemblerGenerator = compiler::Pipeline::CodeAssemblerGenerator;
 using CodeAssemblerInstaller = compiler::Pipeline::CodeAssemblerInstaller;
 
@@ -204,43 +203,16 @@ void CompileJSLinkageCodeStubBuiltin(Isolate* isolate, Builtin builtin,
   compiler::CodeAssembler::CompileCode(isolate, std::move(job));
 }
 
-inline constexpr char kTempZoneName[] = "temp-zone";
-inline constexpr char kBuiltinCompilationZoneName[] =
-    "builtin-compilation-zone";
-
-// Builder for builtins implemented in Turboshaft with CallStub linkage.
-V8_NOINLINE Tagged<Code> BuildWithTurboshaftAssemblerCS(
+void CompileCSLinkageCodeStubBuiltinWithTurboshaft(
     Isolate* isolate, Builtin builtin, TurboshaftAssemblerGenerator generator,
-    CallDescriptors::Key interface_descriptor, const char* name) {
-  HandleScope scope(isolate);
-  using namespace compiler::turboshaft;  // NOLINT(build/namespaces)
-
-  compiler::ZoneStats zone_stats(isolate->allocator());
-  ZoneWithName<kBuiltinCompilationZoneName> zone(&zone_stats,
-                                                 kBuiltinCompilationZoneName);
-  OptimizedCompilationInfo info(base::CStrVector(name), zone, CodeKind::BUILTIN,
-                                builtin);
-
-  PipelineData data(&zone_stats, TurboshaftPipelineKind::kTSABuiltin, isolate,
-                    &info, kNoSourcePosition,
-                    BuiltinAssemblerOptions(isolate, builtin));
-  data.InitializeGraphComponent(nullptr);
-  ZoneWithName<kTempZoneName> temp_zone(&zone_stats, kTempZoneName);
-  generator(&data, isolate, data.graph(), temp_zone);
-
-  CallInterfaceDescriptor descriptor(interface_descriptor);
-  DCHECK_LE(0, descriptor.GetRegisterParameterCount());
-  compiler::CallDescriptor* call_descriptor =
-      compiler::Linkage::GetStubCallDescriptor(
-          zone, descriptor, descriptor.GetStackParameterCount(),
-          compiler::CallDescriptor::kNoFlags,
-          compiler::Operator::kNoProperties);
-
-  Handle<Code> code = compiler::Pipeline::GenerateCodeForTurboshaftBuiltin(
-                          &data, call_descriptor, builtin, name,
-                          ProfileDataFromFile::TryRead(name))
-                          .ToHandleChecked();
-  return *code;
+    CodeAssemblerInstaller installer, CallDescriptors::Key interface_descriptor,
+    const char* name) {
+  std::unique_ptr<compiler::turboshaft::TurboshaftCompilationJob> job(
+      compiler::Pipeline::NewCSLinkageCodeStubBuiltinTurboshaftCompilationJob(
+          isolate, builtin, generator, installer,
+          BuiltinAssemblerOptions(isolate, builtin), interface_descriptor, name,
+          ProfileDataFromFile::TryRead(name)));
+  compiler::CodeAssembler::CompileCode(isolate, std::move(job));
 }
 
 // Builder for builtins implemented in TurboFan with CallStub linkage.
@@ -251,7 +223,7 @@ void CompileCSLinkageCodeStubBuiltin(Isolate* isolate, Builtin builtin,
                                      const char* name) {
   // TODO(nicohartmann): Remove this once `BuildWithTurboshaftAssemblerCS` has
   // an actual use.
-  USE(&BuildWithTurboshaftAssemblerCS);
+  USE(&CompileCSLinkageCodeStubBuiltinWithTurboshaft);
   std::unique_ptr<TurbofanCompilationJob> job(
       compiler::Pipeline::NewCSLinkageCodeStubBuiltinCompilationJob(
           isolate, builtin, generator, installer,
@@ -387,11 +359,13 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
 
 #define BUILD_TSC(Name, InterfaceDescriptor)                      \
   /* Return size is from the provided CallInterfaceDescriptor. */ \
-  code = BuildWithTurboshaftAssemblerCS(                          \
+  CompileCSLinkageCodeStubBuiltinWithTurboshaft(                  \
       isolate, Builtin::k##Name, &Builtins::Generate_##Name,      \
-      CallDescriptors::InterfaceDescriptor, #Name);               \
-  AddBuiltin(builtins, Builtin::k##Name, code);                   \
-  index++;
+      [builtins, &index](Handle<Code> code) {                     \
+        AddBuiltin(builtins, Builtin::k##Name, *code);            \
+        index++;                                                  \
+      },                                                          \
+      CallDescriptors::InterfaceDescriptor, #Name);
 
 #define BUILD_TFC(Name, InterfaceDescriptor)                      \
   /* Return size is from the provided CallInterfaceDescriptor. */ \
