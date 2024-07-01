@@ -5456,11 +5456,9 @@ ReduceResult MaglevGraphBuilder::TryBuildPolymorphicPropertyAccess(
   for (int i = 0; i < access_info_count; i++) {
     compiler::PropertyAccessInfo const& access_info = access_infos[i];
     DCHECK(!access_info.IsInvalid());
-    // TODO(victorgomes): Support map migration.
     for (compiler::MapRef map : access_info.lookup_start_object_maps()) {
-      if (map.is_migration_target()) {
-        return ReduceResult::Fail();
-      }
+      // TODO(victorgomes): Support map migration.
+      DCHECK(!map.is_deprecated());
       if (map.IsHeapNumberMap()) {
         GetOrCreateInfoFor(lookup_start_object);
         base::SmallVector<compiler::MapRef, 1> known_maps = {map};
