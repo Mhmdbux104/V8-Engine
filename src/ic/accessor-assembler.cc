@@ -142,7 +142,8 @@ void AccessorAssembler::HandlePolymorphicCase(
     Goto(if_handler);
 
     BIND(&loop_next);
-    var_index = Int32Sub(var_index.value(), Int32Constant(kEntrySize));
+    var_index =
+        Int32SubNoOverflow(var_index.value(), Int32Constant(kEntrySize));
     Branch(Int32GreaterThanOrEqual(var_index.value(), Int32Constant(0)), &loop,
            if_miss);
   }
