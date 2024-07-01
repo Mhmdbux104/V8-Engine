@@ -16,6 +16,40 @@
       "message": "Thanks for review, PTAL :)",
       "revId": "cf42075e4061ae200c126f0311ff34a95565acee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c32b899d_8d814cb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-01T10:22:37Z",
+      "side": 1,
+      "message": "looks good!",
+      "revId": "cf42075e4061ae200c126f0311ff34a95565acee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8101a81b_45d23c63",
+        "filename": "test/cctest/heap/test-spaces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-01T10:22:37Z",
+      "side": 1,
+      "message": "I\u0027m afraid this might fail to compile on Windows in component mode where it\u0027s not allowed to reference a thread_local defined in a different component. I think we need to use the same approach as for the `thread_local base_` value, see  `V8HeapCompressionSchemeImpl\u003cCage\u003e::base()`.",
+      "revId": "cf42075e4061ae200c126f0311ff34a95565acee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
