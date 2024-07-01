@@ -10,6 +10,7 @@
 #include "src/api/api-inl.h"
 #include "src/base/logging.h"
 #include "src/base/optional.h"
+#include "src/base/platform/mutex.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/objects/microtask-inl.h"
@@ -243,6 +244,8 @@ void MicrotaskQueue::IterateMicrotasks(RootVisitor* visitor) {
 
 void MicrotaskQueue::AddMicrotasksCompletedCallback(
     MicrotasksCompletedCallbackWithData callback, void* data) {
+  base::MutexGuard lock(&microtasks_completed_callbacks_mutex_);
+
   CallbackWithData callback_with_data(callback, data);
   auto pos =
       std::find(microtasks_completed_callbacks_.begin(),
@@ -253,6 +256,8 @@ void MicrotaskQueue::AddMicrotasksCompletedCallback(
 
 void MicrotaskQueue::RemoveMicrotasksCompletedCallback(
     MicrotasksCompletedCallbackWithData callback, void* data) {
+  base::MutexGuard lock(&microtasks_completed_callbacks_mutex_);
+
   CallbackWithData callback_with_data(callback, data);
   auto pos =
       std::find(microtasks_completed_callbacks_.begin(),
@@ -262,8 +267,9 @@ void MicrotaskQueue::RemoveMicrotasksCompletedCallback(
 }
 
 void MicrotaskQueue::OnCompleted(Isolate* isolate) const {
-  std::vector<CallbackWithData> callbacks(microtasks_completed_callbacks_);
-  for (auto& callback : callbacks) {
+  base::MutexGuard lock(&microtasks_completed_callbacks_mutex_);
+
+  for (auto& callback : microtasks_completed_callbacks_) {
     callback.first(reinterpret_cast<v8::Isolate*>(isolate), callback.second);
   }
 }
