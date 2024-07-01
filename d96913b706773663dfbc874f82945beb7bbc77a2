@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e29a30d_2352d129",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-01T09:01:18Z",
+      "side": 1,
+      "message": "You can also link to crbug.com/350324877 now, and maybe mention in the description that it can be used for hardware sandboxing experiments :)",
+      "revId": "d96913b706773663dfbc874f82945beb7bbc77a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4d3275_cc52c46d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-01T09:01:18Z",
+      "side": 1,
+      "message": "Nice, thanks! This should be useful for many things, not just the SBXCHECK scopes :)",
+      "revId": "d96913b706773663dfbc874f82945beb7bbc77a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a38675a_2973bf3f",
+        "filename": "src/common/globals.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-01T09:01:18Z",
+      "side": 1,
+      "message": "How about a more generic name like `V8_ENABLE_SANDBOX_HARDWARE_SUPPORT`? I guess we might want to do the same with Arm overlays once they become available, for example?",
+      "revId": "d96913b706773663dfbc874f82945beb7bbc77a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df7f76a0_89162451",
+        "filename": "src/sandbox/sandbox.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-01T09:01:18Z",
+      "side": 1,
+      "message": "... and then here we could just call something like `SandboxHardwareSupport::TryEnable(base(), size())` or so?",
+      "revId": "d96913b706773663dfbc874f82945beb7bbc77a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16933cdf_9a5e25a7",
+        "filename": "src/sandbox/sandbox.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-01T09:01:18Z",
+      "side": 1,
+      "message": "I think it would be nice to move this logic into a new file, for example src/sandbox/hardware-support.h or just src/sandbox/hardware.h and then into a new (allstatic?) class `SandboxHardwareSupport` or so? I think that will make a a bit clearer that the hardware support is optional and bundle it in one place.",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 6
+      },
+      "revId": "d96913b706773663dfbc874f82945beb7bbc77a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
