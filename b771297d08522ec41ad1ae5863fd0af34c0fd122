@@ -16,6 +16,29 @@
       "message": "Thanks!  PTAL @mlippautz when you have a chance.",
       "revId": "b771297d08522ec41ad1ae5863fd0af34c0fd122",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "312766bb_c43218ce",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5621,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-01T15:18:09Z",
+      "side": 1,
+      "message": "I guess we don\u0027t have the invariant that an Isolate is always part of a group? Wouldn\u0027t that be nicer in general to not have this branch everyhwere?",
+      "range": {
+        "startLine": 5621,
+        "startChar": 23,
+        "endLine": 5621,
+        "endChar": 30
+      },
+      "revId": "b771297d08522ec41ad1ae5863fd0af34c0fd122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
