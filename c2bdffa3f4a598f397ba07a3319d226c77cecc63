@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad08d4ed_ab3a732b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-01T08:39:00Z",
+      "side": 1,
+      "message": "PTAL\n\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20predictable/11393/infra\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20predictable/11388/infra",
+      "revId": "c2bdffa3f4a598f397ba07a3319d226c77cecc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
