@@ -111,5 +111,10 @@ template class PerThreadAssertScope<GC_MOLE, false>;
 template class PerThreadAssertScope<POSITION_INFO_SLOW_ASSERT, false>;
 template class PerThreadAssertScope<POSITION_INFO_SLOW_ASSERT, true>;
 
+static_assert(Internals::kDisallowGarbageCollectionAlign ==
+              alignof(DisallowGarbageCollection));
+static_assert(Internals::kDisallowGarbageCollectionSize ==
+              sizeof(DisallowGarbageCollection));
+
 }  // namespace internal
 }  // namespace v8

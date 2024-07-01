@@ -919,6 +919,17 @@ class Internals {
   static const int kIsolateRootsOffset =
       kContinuationPreservedEmbedderDataOffset + kApiSystemPointerSize;
 
+// Assert scopes
+#ifdef DEBUG
+  static const int kDisallowGarbageCollectionAlign =
+      alignof(std::optional<uint32_t>);
+  static const int kDisallowGarbageCollectionSize =
+      2 * sizeof(std::optional<uint32_t>);
+#else
+  static const int kDisallowGarbageCollectionAlign = 1;
+  static const int kDisallowGarbageCollectionSize = 1;
+#endif
+
 #if V8_STATIC_ROOTS_BOOL
 
 // These constants are copied from static-roots.h and guarded by static asserts.
