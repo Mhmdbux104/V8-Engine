@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0df0e7e_c55472ee",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-01T09:28:12Z",
+      "side": 1,
+      "message": "Not really. `kFirstManagedResourceTag` has the same value as the first actual tag. We want to include this value, but not use the name of the marker, but the name of the first tag.",
+      "parentUuid": "e94dedbe_0863f1ab",
+      "range": {
+        "startLine": 988,
+        "startChar": 12,
+        "endLine": 988,
+        "endChar": 14
+      },
+      "revId": "71beda364cfb6abc3b4b3c4bbac13af2b1308ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed0a8c61_61dd8d8e",
@@ -129,6 +153,30 @@
       "side": 1,
       "message": "Another little tweak we can do here is using `wasm::NativeModule` instead of `WasmNativeModule` for the managed name. Maybe for other tags we want to use similar custom names, so I think the current design leaves us more options there.",
       "parentUuid": "ed0a8c61_61dd8d8e",
+      "range": {
+        "startLine": 994,
+        "startChar": 15,
+        "endLine": 994,
+        "endChar": 19
+      },
+      "revId": "71beda364cfb6abc3b4b3c4bbac13af2b1308ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63738b90_67607393",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-01T09:28:12Z",
+      "side": 1,
+      "message": "Resolving this and leaving the code as-is for now.",
+      "parentUuid": "3afaf002_1a8945de",
       "range": {
         "startLine": 994,
         "startChar": 15,
