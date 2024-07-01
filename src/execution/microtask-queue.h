@@ -13,6 +13,7 @@
 #include "include/v8-internal.h"  // For Address.
 #include "include/v8-microtask-queue.h"
 #include "src/base/macros.h"
+#include "src/base/platform/mutex.h"
 
 namespace v8 {
 namespace internal {
@@ -148,9 +149,15 @@ class V8_EXPORT_PRIVATE MicrotaskQueue final : public v8::MicrotaskQueue {
   v8::MicrotasksPolicy microtasks_policy_ = v8::MicrotasksPolicy::kAuto;
 
   bool is_running_microtasks_ = false;
+
   using CallbackWithData =
       std::pair<MicrotasksCompletedCallbackWithData, void*>;
-  std::vector<CallbackWithData> microtasks_completed_callbacks_;
+  mutable std::vector<CallbackWithData> microtasks_completed_callbacks_;
+  // Pointer used for modifications the the completed callback set. Using COW
+  // semantics with nullptr signaling the first write.
+  mutable std::vector<CallbackWithData>*
+      microtasks_completed_callbacks_for_modification_ =
+          &microtasks_completed_callbacks_;
 };
 
 }  // namespace internal

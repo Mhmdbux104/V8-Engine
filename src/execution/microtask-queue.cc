@@ -10,6 +10,7 @@
 #include "src/api/api-inl.h"
 #include "src/base/logging.h"
 #include "src/base/optional.h"
+#include "src/base/platform/mutex.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/objects/microtask-inl.h"
@@ -243,29 +244,61 @@ void MicrotaskQueue::IterateMicrotasks(RootVisitor* visitor) {
 
 void MicrotaskQueue::AddMicrotasksCompletedCallback(
     MicrotasksCompletedCallbackWithData callback, void* data) {
+  if (microtasks_completed_callbacks_for_modification_ == nullptr) {
+    // COW case: copy the original completed callbacks.
+    microtasks_completed_callbacks_for_modification_ =
+        new std::vector<CallbackWithData>(microtasks_completed_callbacks_);
+  }
+
   CallbackWithData callback_with_data(callback, data);
-  auto pos =
-      std::find(microtasks_completed_callbacks_.begin(),
-                microtasks_completed_callbacks_.end(), callback_with_data);
-  if (pos != microtasks_completed_callbacks_.end()) return;
-  microtasks_completed_callbacks_.push_back(callback_with_data);
+  const auto pos =
+      std::find(microtasks_completed_callbacks_for_modification_->begin(),
+                microtasks_completed_callbacks_for_modification_->end(),
+                callback_with_data);
+  if (pos != microtasks_completed_callbacks_for_modification_->end()) {
+    return;
+  }
+  microtasks_completed_callbacks_for_modification_->push_back(
+      callback_with_data);
+  // Shrink to exact size as insertion is considered a rare event.
+  microtasks_completed_callbacks_for_modification_->shrink_to_fit();
 }
 
 void MicrotaskQueue::RemoveMicrotasksCompletedCallback(
     MicrotasksCompletedCallbackWithData callback, void* data) {
+  if (microtasks_completed_callbacks_for_modification_ == nullptr) {
+    // COW case: copy the original completed callbacks.
+    microtasks_completed_callbacks_for_modification_ =
+        new std::vector<CallbackWithData>(microtasks_completed_callbacks_);
+  }
+
   CallbackWithData callback_with_data(callback, data);
-  auto pos =
-      std::find(microtasks_completed_callbacks_.begin(),
-                microtasks_completed_callbacks_.end(), callback_with_data);
-  if (pos == microtasks_completed_callbacks_.end()) return;
-  microtasks_completed_callbacks_.erase(pos);
+  const auto pos =
+      std::find(microtasks_completed_callbacks_for_modification_->begin(),
+                microtasks_completed_callbacks_for_modification_->end(),
+                callback_with_data);
+  if (pos == microtasks_completed_callbacks_for_modification_->end()) {
+    return;
+  }
+  microtasks_completed_callbacks_for_modification_->erase(pos);
+  // Shrink to exact size as removal is considered a rare event.
+  microtasks_completed_callbacks_for_modification_->shrink_to_fit();
 }
 
 void MicrotaskQueue::OnCompleted(Isolate* isolate) const {
-  std::vector<CallbackWithData> callbacks(microtasks_completed_callbacks_);
-  for (auto& callback : callbacks) {
+  // Enter COW scope.
+  microtasks_completed_callbacks_for_modification_ = nullptr;
+  for (auto& callback : microtasks_completed_callbacks_) {
     callback.first(reinterpret_cast<v8::Isolate*>(isolate), callback.second);
   }
+  // Leave COW scope and resolve data if necessary.
+  if (microtasks_completed_callbacks_for_modification_ != nullptr) {
+    microtasks_completed_callbacks_ =
+        std::move(*microtasks_completed_callbacks_for_modification_);
+    delete microtasks_completed_callbacks_for_modification_;
+  }
+  microtasks_completed_callbacks_for_modification_ =
+      &microtasks_completed_callbacks_;
 }
 
 Tagged<Microtask> MicrotaskQueue::get(intptr_t index) const {
