@@ -1054,6 +1054,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26f7c284_d23e768b",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-02T21:02:03Z",
+      "side": 1,
+      "message": "I would generalize the return type to `MaybeHandle\u003cObject\u003e`. In the all sync case, it would either throw (an empty `MaybeHandle`) or return a handle of `undefined`. In the async case, it\u0027d return a promise.",
+      "parentUuid": "5faace00_f17d3f63",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31893d38_cca94de5",
         "filename": "src/objects/js-disposable-stack.cc",
         "patchSetId": 41

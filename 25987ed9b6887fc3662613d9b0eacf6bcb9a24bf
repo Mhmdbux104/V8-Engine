@@ -16,6 +16,131 @@
       "message": "Thanks for the review Shu.",
       "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e10f91e_db929374",
+        "filename": "src/builtins/builtins-disposable-stack.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-02T21:02:03Z",
+      "side": 1,
+      "message": "You don\u0027t need to do the derived map thing here and should directly construct a `DisposableStack` using the original `DisposableStack` constructor in the current native context. The \"OrdinaryCreateFromConstructor(%DisposableStack%, ...)\" call hardcodes the built-in `DisposableStack` constructor, essentially.",
+      "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e82f901_b736cd33",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-02T21:02:03Z",
+      "side": 1,
+      "message": "I think the `(closure_scope()-\u003ehas_using_declaration || closure_scope()-\u003ehas_await_using_declaration())` got lost. Could also make a convenience method `has_any_using_declaration()`.",
+      "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287d6d7d_d8dbdd00",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-02T21:02:03Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f46782_5b7e2f0c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-02T21:02:03Z",
+      "side": 1,
+      "message": "Looks like you can move the `RegisterList` stuff out as well.",
+      "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7010b1d2_83e1ad3c",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 44
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-02T21:02:03Z",
+      "side": 1,
+      "message": "```suggestion\n  FunctionState* AddOneSuspendPointIfBlockContainsAwaitUsing(\n```",
+      "range": {
+        "startLine": 1123,
+        "startChar": 17,
+        "endLine": 1123,
+        "endChar": 65
+      },
+      "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1e46f64_78d63e3c",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/async-call-dispose-methods.js",
+        "patchSetId": 44
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-02T21:02:03Z",
+      "side": 1,
+      "message": "An async function always returns a Promise, so you\u0027d need to `await` calling `TestUsingInFunctionBody`.",
+      "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c71fc9d0_6e76b422",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/async-call-dispose-methods.js",
+        "patchSetId": 44
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-02T21:02:03Z",
+      "side": 1,
+      "message": "Please add tests that:\n\n- test that the result of the `Symbol.asyncDispose` method is itself awaited.\n- have a mix of `using` and `await using` in the same block.",
+      "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
