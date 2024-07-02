@@ -16,6 +16,145 @@
       "message": "ptal",
       "revId": "e0c498ea21189b1d4f8bd4793b623ee6cd3169bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52dfdd6e_a97b5a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-02T11:46:12Z",
+      "side": 1,
+      "message": "LGTM % some nits",
+      "revId": "e0c498ea21189b1d4f8bd4793b623ee6cd3169bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b68f7ee_b5a8defd",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-02T11:46:12Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL(edge_split_block_register_state_);",
+      "fixSuggestions": [
+        {
+          "fixId": "d9c5594b_834cf6e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-basic-block.h",
+              "range": {
+                "startLine": 79,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "    DCHECK_NOT_NULL(edge_split_block_register_state_);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e0c498ea21189b1d4f8bd4793b623ee6cd3169bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b503ed9c_6a03426a",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-02T11:46:12Z",
+      "side": 1,
+      "message": "Is this possible? Shouldn\u0027t the first block always be the \"prologue\" block?\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-graph-builder.h;drc\u003db0b102b6582fe1fca4a5eb6b156f198113674ec7;l\u003d199\nMaybe we can DCHECK?",
+      "range": {
+        "startLine": 742,
+        "startChar": 4,
+        "endLine": 748,
+        "endChar": 5
+      },
+      "revId": "e0c498ea21189b1d4f8bd4793b623ee6cd3169bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9fd29ca_c05b4095",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-02T11:46:12Z",
+      "side": 1,
+      "message": "Nit: add return to finish iteration.",
+      "range": {
+        "startLine": 1071,
+        "startChar": 11,
+        "endLine": 1071,
+        "endChar": 33
+      },
+      "revId": "e0c498ea21189b1d4f8bd4793b623ee6cd3169bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d42f391c_696356b6",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-02T11:46:12Z",
+      "side": 1,
+      "message": "Nit: same thing.",
+      "range": {
+        "startLine": 1090,
+        "startChar": 3,
+        "endLine": 1090,
+        "endChar": 33
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "60cf8ee4_4fc16cac",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-code-generator.cc",
+              "range": {
+                "startLine": 1088,
+                "startChar": 0,
+                "endLine": 1093,
+                "endChar": 0
+              },
+              "replacement": "        successor-\u003eForEachPredecessor(\n            [\u0026should_defer](BasicBlock* predecessor) { should_defer \u003d false; });\n        predecessor-\u003eForEachSuccessor(\n            [\u0026should_defer](BasicBlock* successor) { should_defer \u003d false; });\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e0c498ea21189b1d4f8bd4793b623ee6cd3169bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
