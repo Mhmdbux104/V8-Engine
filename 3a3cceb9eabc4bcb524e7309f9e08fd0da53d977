@@ -34,6 +34,23 @@
       "parentUuid": "b2ee183b_6443b0fe",
       "revId": "3a3cceb9eabc4bcb524e7309f9e08fd0da53d977",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7b0215_68496432",
+        "filename": "src/heap/read-only-spaces.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-02T14:59:48Z",
+      "side": 0,
+      "message": "Nice cleanup!",
+      "revId": "3a3cceb9eabc4bcb524e7309f9e08fd0da53d977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

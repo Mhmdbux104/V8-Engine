@@ -18,6 +18,120 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d712fe2_ee03f6c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-02T14:59:48Z",
+      "side": 1,
+      "message": "nice cleanup! some comments and suggestions",
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7da4c53_8db82c36",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4371,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-02T14:59:48Z",
+      "side": 1,
+      "message": "Should we do `IsolateGroup::set_current(nullptr);` here?",
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f4e3a7_83dd96c5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4474,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-02T14:59:48Z",
+      "side": 1,
+      "message": "It seems like we should guard this call and `isolate_count_` modifications by `read_only_heap_creation_mutex`. \n\nBTW, we should probably introduce `ReadOnlyHeap::TearDown` and call it from `Isolate::Deinit` for symmetry.",
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc5cbfa_3c71fec8",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-02T14:59:48Z",
+      "side": 1,
+      "message": "Here and below: please don\u0027t use `auto`.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 8
+      },
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3dab12_c60f735b",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-02T14:59:48Z",
+      "side": 1,
+      "message": "`IsolateGroup::current()` would be nicer.",
+      "range": {
+        "startLine": 217,
+        "startChar": 8,
+        "endLine": 217,
+        "endChar": 43
+      },
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e5b3a7_63393b24",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-02T14:59:48Z",
+      "side": 1,
+      "message": "Once we support shared RO space everywhere I guess we\u0027d want to make it the default mode and remove the `v8_enable_shared_ro_heap` GN flag.",
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8911de8_9230806e",
@@ -37,6 +151,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31bccd84_6b84e905",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-02T14:59:48Z",
+      "side": 1,
+      "message": "This comment seems outdated.",
+      "range": {
+        "startLine": 153,
+        "startChar": 5,
+        "endLine": 153,
+        "endChar": 52
+      },
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc2df95b_1adb85b3",
         "filename": "src/init/isolate-group.cc",
         "patchSetId": 18
@@ -48,6 +185,23 @@
       "writtenOn": "2024-07-02T13:50:06Z",
       "side": 1,
       "message": "Can remove this comment",
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92899c8c_1d1fd1fd",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 18
+      },
+      "lineNbr": 1366,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-02T14:59:48Z",
+      "side": 1,
+      "message": "Please wrap the lines at 80 chars.\n\nBTW, it might be useful to have a multi-cage mode that enforces all isolates to be allocated in one isolate group.",
       "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
