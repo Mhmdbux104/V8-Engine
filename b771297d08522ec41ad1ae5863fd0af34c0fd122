@@ -63,6 +63,30 @@
       },
       "revId": "b771297d08522ec41ad1ae5863fd0af34c0fd122",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b616579a_8f1fc2ff",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5621,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-02T07:05:34Z",
+      "side": 1,
+      "message": "Why is it worse if each non-pointer-compressed Isolate had it\u0027s own group? \n\nI think it\u0027s all uniform if resources (including the cages) are owned by Isolate groups. \n\nI think we should strive for uniformity here as Isolate groups should never be in the fast path anyhwere.",
+      "parentUuid": "586cd725_78483ed2",
+      "range": {
+        "startLine": 5621,
+        "startChar": 23,
+        "endLine": 5621,
+        "endChar": 30
+      },
+      "revId": "b771297d08522ec41ad1ae5863fd0af34c0fd122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
