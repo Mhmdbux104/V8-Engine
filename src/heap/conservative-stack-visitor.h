@@ -29,7 +29,8 @@ class V8_EXPORT_PRIVATE ConservativeStackVisitor
   // we are interested in. For MARK_COMPACTOR all heap objects are considered,
   // whereas for young generation collectors we only consider objects in the
   // young generation.
-  Address FindBasePtr(Address maybe_inner_ptr) const;
+  Address FindBasePtr(Address maybe_inner_ptr,
+                      PtrComprCageBase cage_base) const;
 
   static ConservativeStackVisitor ForTesting(Isolate* isolate,
                                              GarbageCollector collector) {
@@ -39,10 +40,14 @@ class V8_EXPORT_PRIVATE ConservativeStackVisitor
  private:
   ConservativeStackVisitor(Isolate* isolate, GarbageCollector collector);
 
-  template <bool is_known_to_be_in_cage>
   void VisitConservativelyIfPointer(Address address);
+  void VisitConservativelyIfPointer(Address address,
+                                    PtrComprCageBase cage_base);
 
   const PtrComprCageBase cage_base_;
+#ifdef V8_EXTERNAL_CODE_SPACE
+  const PtrComprCageBase code_cage_base_;
+#endif
   RootVisitor* const delegate_;
   MemoryAllocator* const allocator_;
   const GarbageCollector collector_;
