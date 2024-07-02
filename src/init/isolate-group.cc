@@ -9,6 +9,7 @@
 #include "src/common/ptr-compr-inl.h"
 #include "src/execution/isolate.h"
 #include "src/heap/code-range.h"
+#include "src/heap/read-only-spaces.h"
 #include "src/heap/trusted-range.h"
 #include "src/sandbox/sandbox.h"
 #include "src/utils/memcopy.h"
@@ -69,7 +70,10 @@ IsolateGroup* IsolateGroup::GetProcessWideIsolateGroup() {
 #endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
 
 IsolateGroup::IsolateGroup() {}
-IsolateGroup::~IsolateGroup() { DCHECK_EQ(reference_count_.load(), 0); }
+IsolateGroup::~IsolateGroup() {
+  DCHECK_EQ(reference_count_.load(), 0);
+  DCHECK_EQ(isolate_count_.load(), 0);
+}
 
 #ifdef V8_ENABLE_SANDBOX
 void IsolateGroup::Initialize(Sandbox* sandbox) {
@@ -163,6 +167,26 @@ CodeRange* IsolateGroup::EnsureCodeRange(size_t requested_size) {
   return code_range_.get();
 }
 
+void IsolateGroup::ClearSharedSpaceIsolate() {
+  // Can only clear shared space isolate when no other isolates are live, in
+  // which case we will have one reference from the default group, and one from
+  // the shared-space isolate.
+  DCHECK_EQ(0, IsolateCount());
+  DCHECK(has_shared_space_isolate());
+  shared_space_isolate_ = nullptr;
+}
+
+void IsolateGroup::ClearReadOnlyArtifacts() {
+  DCHECK_EQ(0, IsolateCount());
+  read_only_artifacts_.reset();
+}
+
+ReadOnlyArtifacts* IsolateGroup::InitializeReadOnlyArtifacts() {
+  DCHECK(!read_only_artifacts_);
+  read_only_artifacts_ = std::make_unique<ReadOnlyArtifacts>();
+  return read_only_artifacts_.get();
+}
+
 // static
 IsolateGroup* IsolateGroup::New() {
   IsolateGroup* group = new IsolateGroup;
@@ -194,6 +218,7 @@ void IsolateGroup::ReleaseGlobal() {
 #ifndef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
   IsolateGroup *group = GetProcessWideIsolateGroup();
   CHECK_EQ(group->reference_count_.load(), 1);
+  CHECK(!group->has_shared_space_isolate());
   group->page_allocator_ = nullptr;
 #ifdef V8_COMPRESS_POINTERS
   group->trusted_pointer_compression_cage_ = nullptr;
