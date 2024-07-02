@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6d649a_05fc8c3a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-02T10:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c374d0e_bdea2bd3",
+      "range": {
+        "startLine": 1258,
+        "startChar": 8,
+        "endLine": 1258,
+        "endChar": 38
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4711e50_f5d5296b",
@@ -81,6 +105,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de15b3c8_6b1fe7a7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-02T10:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4711e50_f5d5296b",
+      "range": {
+        "startLine": 1268,
+        "startChar": 8,
+        "endLine": 1268,
+        "endChar": 38
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16aeda6_40942b9f",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-02T10:43:17Z",
+      "side": 1,
+      "message": "FYI: this will be fixed (by avoiding to read from the `WasmModuleObject` in a follow-up.",
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7a453e9_f8aecacc",
@@ -94,6 +159,30 @@
       "writtenOn": "2024-07-02T10:06:45Z",
       "side": 1,
       "message": "You probably meant to drop this?",
+      "range": {
+        "startLine": 446,
+        "startChar": 2,
+        "endLine": 446,
+        "endChar": 44
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf58293f_dcd10c9e",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-02T10:43:17Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "e7a453e9_f8aecacc",
       "range": {
         "startLine": 446,
         "startChar": 2,
@@ -127,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb40ee8_78a0ffd1",
+        "filename": "test/mjsunit/sandbox/wasm-manipulated-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-02T10:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5682f088_ab0b16f5",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87d1de60_859e105f",
@@ -140,6 +253,30 @@
       "writtenOn": "2024-07-02T10:06:45Z",
       "side": 1,
       "message": "unused",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "847bdf61_a84833e1",
+        "filename": "test/mjsunit/sandbox/wasm-manipulated-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-02T10:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87d1de60_859e105f",
       "range": {
         "startLine": 12,
         "startChar": 6,
@@ -173,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc36afe_60028cf0",
+        "filename": "test/mjsunit/sandbox/wasm-manipulated-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-02T10:43:17Z",
+      "side": 1,
+      "message": "Ack, done. I should have spent a bit more time on making this more readable before sending it out, sorry for that.",
+      "parentUuid": "b9c03451_fa307f42",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb2d1ce7_b702cf9d",
@@ -186,6 +347,30 @@
       "writtenOn": "2024-07-02T10:06:45Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 40,
+        "startChar": 57,
+        "endLine": 40,
+        "endChar": 59
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a855bd9_3cafabcb",
+        "filename": "test/mjsunit/sandbox/wasm-manipulated-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-02T10:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb2d1ce7_b702cf9d",
       "range": {
         "startLine": 40,
         "startChar": 57,
@@ -219,6 +404,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a20853_f2c9b69c",
+        "filename": "test/mjsunit/sandbox/wasm-manipulated-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-02T10:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ad97333_1846d888",
+      "range": {
+        "startLine": 44,
+        "startChar": 46,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "196d0d2f_51b91e6f",
@@ -242,6 +451,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57826398_899e2074",
+        "filename": "test/mjsunit/sandbox/wasm-manipulated-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-02T10:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "196d0d2f_51b91e6f",
+      "range": {
+        "startLine": 49,
+        "startChar": 63,
+        "endLine": 49,
+        "endChar": 65
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "213f6dbd_41161378",
@@ -255,6 +488,30 @@
       "writtenOn": "2024-07-02T10:06:45Z",
       "side": 1,
       "message": "Is there a particular reason for this wrapper? If you just deleted this line and lines 70/71, wouldn\u0027t the test continue to work just as well?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 44
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f210b42_316196c8",
+        "filename": "test/mjsunit/sandbox/wasm-manipulated-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-02T10:43:17Z",
+      "side": 1,
+      "message": "Ah, no, this was needed in an earlier version, but not any more. I removed it.",
+      "parentUuid": "213f6dbd_41161378",
       "range": {
         "startLine": 60,
         "startChar": 0,
