@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e03e374_0cbdac68",
+        "filename": "test/mjsunit/d8/d8-worker-onmessage-ping-pong.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-02T06:09:31Z",
+      "side": 1,
+      "message": "nit: Is this maybe a leftover from debugging or do you want to keep it?",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "ac3021f6bf2fcdfe639091751fec952add905891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
