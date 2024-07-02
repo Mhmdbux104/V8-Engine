@@ -12,6 +12,7 @@
 #include "src/codegen/interface-descriptors-inl.h"
 #include "src/codegen/machine-type.h"
 #include "src/codegen/macro-assembler-inl.h"
+#include "src/codegen/register-configuration.h"
 #include "src/compiler/access-builder.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/logging/counters.h"
@@ -8511,6 +8512,12 @@ class LiftoffCompiler {
   }
 
   void EmitDeoptPoint(FullDecoder* decoder) {
+    // Liftoff may not use more registers than what are consiered allocatable
+    // registers (as the deoptimizer will not handle non-allocatable registers).
+    DCHECK_LE(
+        kLiftoffAssemblerFpCacheRegs.Count(),
+        RegisterConfiguration::Default()->num_allocatable_simd128_registers());
+
     LiftoffAssembler::CacheState initial_state(zone_);
     initial_state.Split(*__ cache_state());
     // TODO(mliedtke): The deopt point should be in out-of-line-code.
