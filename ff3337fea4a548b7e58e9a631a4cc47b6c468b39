@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94b4bad4_7b768ee3",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-02T15:00:08Z",
+      "side": 1,
+      "message": "this is good enough, I don\u0027t want to malloc here.",
+      "parentUuid": "189879c9_2ace966c",
+      "range": {
+        "startLine": 611,
+        "startChar": 4,
+        "endLine": 614,
+        "endChar": 62
+      },
+      "revId": "ff3337fea4a548b7e58e9a631a4cc47b6c468b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bc2ab48_7aeb3fd9",
@@ -95,6 +119,30 @@
       "writtenOn": "2024-07-02T07:26:21Z",
       "side": 1,
       "message": "I wonder if we should introduce a `CHECK`ed scope here. I think coverage would be pretty good if we put the counterpart in slow-path allocations + GC itself.",
+      "range": {
+        "startLine": 10790,
+        "startChar": 34,
+        "endLine": 10790,
+        "endChar": 59
+      },
+      "revId": "ff3337fea4a548b7e58e9a631a4cc47b6c468b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c87d42_fcfbd3d0",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10790,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-02T15:00:08Z",
+      "side": 1,
+      "message": "Done, PTAL again.",
+      "parentUuid": "1bc2ab48_7aeb3fd9",
       "range": {
         "startLine": 10790,
         "startChar": 34,
