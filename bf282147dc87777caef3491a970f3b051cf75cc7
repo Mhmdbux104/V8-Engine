@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9635db71_d861e44e",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-02T10:26:04Z",
+      "side": 1,
+      "message": "Ack, removed here and above in the `Managed`. I\u0027ll leave it in the `OBJECT_CONSTRUCTORS` macro to avoid touching another file.",
+      "parentUuid": "ff9ed1b6_185d8aa1",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 10
+      },
+      "revId": "bf282147dc87777caef3491a970f3b051cf75cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc58b5b7_e433cb9d",
@@ -88,6 +112,30 @@
       "writtenOn": "2024-07-02T09:42:44Z",
       "side": 1,
       "message": "nit: matching closing `)` is missing",
+      "range": {
+        "startLine": 153,
+        "startChar": 23,
+        "endLine": 153,
+        "endChar": 24
+      },
+      "revId": "bf282147dc87777caef3491a970f3b051cf75cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4132f36d_8a1aebf9",
+        "filename": "src/objects/managed.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-02T10:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc58b5b7_e433cb9d",
       "range": {
         "startLine": 153,
         "startChar": 23,
