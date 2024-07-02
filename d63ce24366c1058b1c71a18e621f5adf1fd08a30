@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d6335686_b85abc17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13742809_73a11fb1",
+      "range": {
+        "startLine": 15,
+        "startChar": 39,
+        "endLine": 15,
+        "endChar": 52
+      },
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "515cd243_d643100b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21bc4644_ce1a666a",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4234,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "The two methods are different, this method here uses a scratch register, the other method does not use a scratch register but pushes the isolate address on the stack instead, and then pop the value into the destination.",
+      "parentUuid": "159d698e_89b146b3",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff36d2c5_ce21b53f",
@@ -88,6 +130,30 @@
       "writtenOn": "2024-06-28T19:43:03Z",
       "side": 1,
       "message": "Maybe something like `EXTERNAL_REFERENCE_LIST_ISOLATE_FIELDS`?",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 52
+      },
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a008f8d_9615b3ff",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff36d2c5_ce21b53f",
       "range": {
         "startLine": 27,
         "startChar": 8,
@@ -115,6 +181,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c8043e_98dadac7",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98a3e929_7321f1f9",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "856c0ff8_b837bbf4",
@@ -128,6 +212,24 @@
       "writtenOn": "2024-06-28T19:43:03Z",
       "side": 1,
       "message": "Please add a comment that isolate can be nullptr for `EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_DATA_ID` and is only necessary temporarily until we migrate the references from `EXTERNAL_REFERENCE_LIST_WITH_ISOLATE` to the new machinery.",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d009bf_8b3f8123",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "856c0ff8_b837bbf4",
       "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +251,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2daaa819_a800ac4d",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "7fa47f05_acff929d",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c56b2caf_779d0d1c",
@@ -162,6 +282,24 @@
       "writtenOn": "2024-06-28T19:43:03Z",
       "side": 1,
       "message": "Could you please double check that this constructor is really necessary?\n \nI think it would be cleaner to avoid generating reloc info for \n``` \n mov(Operand(esp, ...), Immediate(ExternalRef::isolate_address()));\n```\nand split it into two instructions: `LoadAddress + mov` as we do it on other architectures.",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0e6ee2_62cab463",
+        "filename": "src/codegen/ia32/assembler-ia32.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "Done. Actually I use `ExternalReference::isolate_address(isolate())` where `root_array_available()` is not true.",
+      "parentUuid": "c56b2caf_779d0d1c",
       "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -183,6 +321,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a323a7d5_ab1e69f0",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87be2edf_d5f41e44",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "430af736_b2ccb91b",
@@ -196,6 +352,24 @@
       "writtenOn": "2024-06-28T19:43:03Z",
       "side": 1,
       "message": "It seems you are addressing this TODO.",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d22182e_a0f337a2",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "430af736_b2ccb91b",
       "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -217,6 +391,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c3c99bd_45c4d1b3",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34313252_d3be535b",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85d6aef3_c5fef256",
@@ -230,6 +422,30 @@
       "writtenOn": "2024-06-28T19:43:03Z",
       "side": 1,
       "message": "I have a feeling that we should never need to encode IsolateDataId references as raw addresses... So maybe it\u0027s worth adding a `DCHECK(!IsIsolateDataId())` into the function?",
+      "range": {
+        "startLine": 116,
+        "startChar": 21,
+        "endLine": 116,
+        "endChar": 56
+      },
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e56add_050d4406",
+        "filename": "src/codegen/macro-assembler-base.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85d6aef3_c5fef256",
       "range": {
         "startLine": 116,
         "startChar": 21,
@@ -263,6 +479,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "817691d8_2d24e2b8",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fdf23ad_5cd670c0",
+      "range": {
+        "startLine": 113,
+        "startChar": 27,
+        "endLine": 113,
+        "endChar": 30
+      },
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a08824c2_d6112c0d",
@@ -276,6 +516,30 @@
       "writtenOn": "2024-06-28T19:43:03Z",
       "side": 1,
       "message": "We might want to start with `kUnknown \u003d 0,` and use the `EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_DATA_ID` list to generate the constant names.",
+      "range": {
+        "startLine": 114,
+        "startChar": 20,
+        "endLine": 114,
+        "endChar": 21
+      },
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb66e14e_91a21c28",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a08824c2_d6112c0d",
       "range": {
         "startLine": 114,
         "startChar": 20,
@@ -303,6 +567,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fbee7c7_1b7028cc",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a214af7b_bd227e34",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c85880b_4f0e130a",
@@ -316,6 +598,24 @@
       "writtenOn": "2024-06-28T19:43:03Z",
       "side": 1,
       "message": "It would be nice to use `EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_DATA_ID` to generate this switch.",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a80436f_a2440097",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c85880b_4f0e130a",
       "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -337,6 +637,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3f8ca7_23b43a81",
+        "filename": "src/regexp/ia32/regexp-macro-assembler-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "The root register seems to be available, the root array is not. I admit, I just copied the check for the root array without knowing why it is needed. But as far as I can tell, we don\u0027t need the root array, so I just removed the check for it in the macro assembler, and now the code is cleaner here.",
+      "parentUuid": "7936228d_d08b4d06",
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb342ba2_7170d276",
@@ -350,6 +668,30 @@
       "writtenOn": "2024-06-28T19:43:03Z",
       "side": 1,
       "message": "Why it was fine to not use this version at line 544 but necessary here?",
+      "range": {
+        "startLine": 1049,
+        "startChar": 57,
+        "endLine": 1049,
+        "endChar": 68
+      },
+      "revId": "d63ce24366c1058b1c71a18e621f5adf1fd08a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a0c38a_b079361b",
+        "filename": "src/regexp/ia32/regexp-macro-assembler-ia32.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-02T15:48:33Z",
+      "side": 1,
+      "message": "The code in line 544 pushed a dead parameter, i.e. a parameter that was not used by the target function. I created a [cleanup CL](https://chromium-review.googlesource.com/c/v8/v8/+/5668522) to remove that parameter.",
+      "parentUuid": "eb342ba2_7170d276",
       "range": {
         "startLine": 1049,
         "startChar": 57,
