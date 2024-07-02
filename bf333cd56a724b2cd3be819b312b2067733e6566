@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2dd5f9_1e5d870c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-07-02T13:54:42Z",
+      "side": 1,
+      "message": "ptal.\n\nThis CL doesn\u0027t fix the regressions in blink_perf.* but I think it still makes sense. Specifically, we shouldn\u0027t be re-enabling the `update_allocation_limits_after_loading_` flag from Scavenger cycles.",
+      "revId": "bf333cd56a724b2cd3be819b312b2067733e6566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
