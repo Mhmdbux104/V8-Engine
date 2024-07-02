@@ -608,11 +608,11 @@ void Isolate::Iterate(RootVisitor* v, ThreadLocalTop* thread) {
 #if V8_ENABLE_WEBASSEMBLY
   wasm::WasmCodeRefScope wasm_code_ref_scope;
 
-  for (wasm::StackMemory* stack : wasm_stacks_) {
+  for (const std::unique_ptr<wasm::StackMemory>& stack : wasm_stacks_) {
     if (stack->IsActive()) {
       continue;
     }
-    for (StackFrameIterator it(this, stack); !it.done(); it.Advance()) {
+    for (StackFrameIterator it(this, stack.get()); !it.done(); it.Advance()) {
       it.frame()->Iterate(v);
     }
   }
@@ -3604,7 +3604,7 @@ void Isolate::SyncStackLimit() {
   auto continuation =
       Cast<WasmContinuationObject>(root(RootIndex::kActiveContinuation));
   wasm::StackMemory* stack =
-      Cast<Managed<wasm::StackMemory>>(continuation->stack())->raw();
+      reinterpret_cast<wasm::StackMemory*>(continuation->stack());
   if (v8_flags.trace_wasm_stack_switching) {
     PrintF("Switch to stack #%d\n", stack->id());
   }
@@ -3616,11 +3616,8 @@ void Isolate::SyncStackLimit() {
 void Isolate::UpdateCentralStackInfo() {
   Tagged<Object> current = root(RootIndex::kActiveContinuation);
   DCHECK(!IsUndefined(current));
-  wasm::StackMemory* wasm_stack =
-      Cast<Managed<wasm::StackMemory>>(
-          Cast<WasmContinuationObject>(current)->stack())
-          ->get()
-          .get();
+  wasm::StackMemory* wasm_stack = reinterpret_cast<wasm::StackMemory*>(
+      Cast<WasmContinuationObject>(current)->stack());
   current = Cast<WasmContinuationObject>(current)->parent();
   thread_local_top()->is_on_central_stack_flag_ =
       IsOnCentralStack(wasm_stack->jmpbuf()->sp);
@@ -3630,8 +3627,7 @@ void Isolate::UpdateCentralStackInfo() {
   // may contain cpp heap pointers.
   while (!IsUndefined(current)) {
     auto cont = Cast<WasmContinuationObject>(current);
-    auto* wasm_stack =
-        Cast<Managed<wasm::StackMemory>>(cont->stack())->get().get();
+    auto* wasm_stack = reinterpret_cast<wasm::StackMemory*>(cont->stack());
     // On x64 and arm64 we don't need to record the stack segments for
     // conservative stack scanning. We switch to the central stack for foreign
     // calls, so secondary stacks only contain wasm frames which use the precise
@@ -3909,8 +3905,7 @@ v8::PageAllocator* Isolate::page_allocator() const {
 }
 
 Isolate::Isolate(IsolateGroup* isolate_group)
-    : isolate_data_(this, isolate_group->GetPtrComprCageBase(),
-                    isolate_group->GetTrustedPtrComprCageBase()),
+    : isolate_data_(this, isolate_group),
       isolate_group_(isolate_group),
       id_(isolate_counter.fetch_add(1, std::memory_order_relaxed)),
       allocator_(new TracingAccountingAllocator(this)),
@@ -4217,6 +4212,7 @@ void Isolate::Deinit() {
 
   // Tear down data that requires the shared heap before detaching.
   heap_.TearDownWithSharedHeap();
+  DumpAndResetBuiltinsProfileData();
 
   // Detach from the shared heap isolate and then unlock the mutex.
   if (has_shared_space() && !is_shared_space_isolate()) {
@@ -4825,8 +4821,8 @@ void Isolate::InitializeIsShortBuiltinCallsEnabled() {
 #endif  // defined(V8_OS_ANDROID)
     // Additionally, enable if there is already a process-wide CodeRange that
     // has re-embedded builtins.
-    if (COMPRESS_POINTERS_IN_SHARED_CAGE_BOOL) {
-      CodeRange* code_range = CodeRange::GetProcessWideCodeRange();
+    if (COMPRESS_POINTERS_BOOL) {
+      CodeRange* code_range = isolate_group()->GetCodeRange();
       if (code_range && code_range->embedded_blob_code_copy() != nullptr) {
         is_short_builtin_calls_enabled_ = true;
       }
@@ -4984,10 +4980,12 @@ class BigIntPlatform : public bigint::Platform {
 };
 }  // namespace
 
+#ifdef V8_COMPRESS_POINTERS
 VirtualMemoryCage* Isolate::GetPtrComprCodeCageForTesting() {
   return V8_EXTERNAL_CODE_SPACE_BOOL ? heap_.code_range()
                                      : isolate_group_->GetPtrComprCage();
 }
+#endif  // V8_COMPRESS_POINTERS
 
 void Isolate::VerifyStaticRoots() {
 #if V8_STATIC_ROOTS_BOOL
@@ -5687,6 +5685,9 @@ void Isolate::DumpAndResetStats() {
     counters()->runtime_call_stats()->Reset();
   }
 #endif  // V8_RUNTIME_CALL_STATS
+}
+
+void Isolate::DumpAndResetBuiltinsProfileData() {
   if (BasicBlockProfiler::Get()->HasData(this)) {
     if (v8_flags.turbo_profiling_output) {
       FILE* f = std::fopen(v8_flags.turbo_profiling_output, "w");
@@ -6065,9 +6066,8 @@ void Isolate::FireCallCompletedCallbackInternal(
 #ifdef V8_ENABLE_WEBASSEMBLY
 void Isolate::WasmInitJSPIFeature() {
   if (IsUndefined(root(RootIndex::kActiveContinuation))) {
-    std::unique_ptr<wasm::StackMemory> stack(
-        wasm::StackMemory::GetCurrentStackView(this));
-    this->wasm_stacks().push_back(stack.get());
+    wasm::StackMemory* stack(wasm::StackMemory::GetCurrentStackView(this));
+    this->wasm_stacks().emplace_back(stack);
     stack->set_index(0);
     if (v8_flags.trace_wasm_stack_switching) {
       PrintF("Set up native stack object (limit: %p, base: %p)\n",
@@ -6075,8 +6075,7 @@ void Isolate::WasmInitJSPIFeature() {
     }
     HandleScope scope(this);
     DirectHandle<WasmContinuationObject> continuation =
-        WasmContinuationObject::New(this, std::move(stack),
-                                    wasm::JumpBuffer::Active,
+        WasmContinuationObject::New(this, stack, wasm::JumpBuffer::Active,
                                     AllocationType::kOld);
     heap()
         ->roots_table()

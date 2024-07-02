@@ -91,6 +91,7 @@ enum Suspend : int;
 enum Promise : int;
 class ValueType;
 using FunctionSig = Signature<ValueType>;
+class StackMemory;
 }  // namespace wasm
 #endif
 
@@ -722,7 +723,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       Address type_address, Handle<Map> opt_parent,
       DirectHandle<WasmInstanceObject> opt_instance, uint32_t type_index);
   Handle<WasmInternalFunction> NewWasmInternalFunction(
-      DirectHandle<ExposedTrustedObject> ref, int function_index,
+      DirectHandle<TrustedObject> ref, int function_index,
       uintptr_t signature_hash);
   Handle<WasmFuncRef> NewWasmFuncRef(
       DirectHandle<WasmInternalFunction> internal_function,
@@ -778,8 +779,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       uint32_t segment_index, uint32_t start_offset, uint32_t length,
       DirectHandle<Map> map);
   Handle<WasmContinuationObject> NewWasmContinuationObject(
-      Address jmpbuf, DirectHandle<Foreign> managed_stack,
-      DirectHandle<HeapObject> parent,
+      Address jmpbuf, wasm::StackMemory* stack, DirectHandle<HeapObject> parent,
       AllocationType allocation = AllocationType::kYoung);
 
   Handle<SharedFunctionInfo> NewSharedFunctionInfoForWasmExportedFunction(

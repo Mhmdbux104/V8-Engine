@@ -22,6 +22,7 @@
 #include "src/wasm/module-instantiate.h"
 #include "src/wasm/serialized-signature-inl.h"
 #include "src/wasm/signature-hashing.h"
+#include "src/wasm/stacks.h"
 #include "src/wasm/value-type.h"
 #include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-engine.h"
@@ -73,7 +74,7 @@ Handle<WasmModuleObject> WasmModuleObject::New(
     size_t memory_estimate =
         native_module->committed_code_space() +
         wasm::WasmCodeManager::EstimateNativeModuleMetaDataSize(module);
-    managed_native_module = Managed<wasm::NativeModule>::FromSharedPtr(
+    managed_native_module = Managed<wasm::NativeModule>::From(
         isolate, memory_estimate, std::move(native_module));
   }
   Handle<WasmModuleObject> module_object = Cast<WasmModuleObject>(
@@ -469,12 +470,12 @@ void WasmTableObject::UpdateDispatchTables(
   DirectHandle<FixedArray> uses(table->uses(), isolate);
   DCHECK_EQ(0, uses->length() % TableUses::kNumElements);
 
-  DirectHandle<ExposedTrustedObject> call_ref =
+  DirectHandle<TrustedObject> call_ref =
       func->imported
           // The function in the target instance was imported. Use its imports
           // table to look up the ref.
           ? direct_handle(
-                Cast<ExposedTrustedObject>(
+                Cast<TrustedObject>(
                     target_instance_data->dispatch_table_for_imports()->ref(
                         func->func_index)),
                 isolate)
@@ -1016,7 +1017,7 @@ FunctionTargetAndRef::FunctionTargetAndRef(
           target_instance_data->module()->num_imported_functions)) {
     // The function in the target instance was imported. Load the ref from the
     // dispatch table for imports.
-    ref_ = handle(Cast<ExposedTrustedObject>(
+    ref_ = handle(Cast<TrustedObject>(
                       target_instance_data->dispatch_table_for_imports()->ref(
                           target_func_index)),
                   isolate);
@@ -1442,17 +1443,36 @@ Handle<WasmFuncRef> WasmTrustedInstanceData::GetOrCreateFuncRef(
   }
 
   const WasmModule* module = trusted_instance_data->module();
-  DirectHandle<ExposedTrustedObject> ref =
-      function_index >= static_cast<int>(module->num_imported_functions)
-          ? trusted_instance_data
-          : direct_handle(
-                Cast<ExposedTrustedObject>(
+  bool is_import =
+      function_index < static_cast<int>(module->num_imported_functions);
+  uint32_t sig_index = module->functions[function_index].sig_index;
+  const wasm::FunctionSig* sig = module->signature(sig_index);
+  DirectHandle<TrustedObject> ref =
+      is_import
+          ? direct_handle(
+                Cast<TrustedObject>(
                     trusted_instance_data->dispatch_table_for_imports()->ref(
                         function_index)),
-                isolate);
+                isolate)
+          : trusted_instance_data;
 
-  bool setup_new_ref_with_generic_wrapper =
-      v8_flags.wasm_to_js_generic_wrapper && IsWasmApiFunctionRef(*ref);
+  bool setup_new_ref_with_generic_wrapper = false;
+  if (v8_flags.wasm_generic_wrapper && IsWasmApiFunctionRef(*ref)) {
+    // Only set up the generic wrapper if it is compatible with the import call
+    // kind, which we compute below.
+    auto wafr = Cast<WasmApiFunctionRef>(ref);
+    const wasm::WellKnownImportsList& preknown_imports =
+        module->type_feedback.well_known_imports;
+    uint32_t canonical_type_index =
+        module->isorecursive_canonical_type_ids[sig_index];
+    auto callable =
+        handle<JSReceiver>(Cast<JSReceiver>(wafr->callable()), isolate);
+    wasm::WasmImportData resolved(
+        handle(*trusted_instance_data, isolate), function_index, callable, sig,
+        canonical_type_index, preknown_imports.get(function_index));
+    setup_new_ref_with_generic_wrapper =
+        UseGenericWasmToJSWrapper(resolved.kind(), sig, resolved.suspend());
+  }
 
   if (setup_new_ref_with_generic_wrapper) {
     auto wafr = Cast<WasmApiFunctionRef>(ref);
@@ -1463,7 +1483,6 @@ Handle<WasmFuncRef> WasmTrustedInstanceData::GetOrCreateFuncRef(
         direct_handle(wafr->sig(), isolate));
   }
 
-  int sig_index = module->functions[function_index].sig_index;
   // TODO(14034): Create funcref RTTs lazily?
   DirectHandle<Map> rtt{
       Cast<Map>(trusted_instance_data->managed_object_maps()->get(sig_index)),
@@ -1529,7 +1548,7 @@ Handle<JSFunction> WasmInternalFunction::GetOrCreateExternal(
   //   refers to the imported instance.
   // It cannot be a JS/C API function as for those, the external function is set
   // at creation.
-  DirectHandle<ExposedTrustedObject> ref{internal->ref(), isolate};
+  DirectHandle<TrustedObject> ref{internal->ref(), isolate};
   DirectHandle<WasmTrustedInstanceData> instance_data =
       IsWasmTrustedInstanceData(*ref)
           ? Cast<WasmTrustedInstanceData>(ref)
@@ -1895,8 +1914,7 @@ void WasmDispatchTable::Set(int index, Tagged<Object> ref, Address call_target,
   WriteField<int>(offset + kSigBias, sig_id);
 }
 
-void WasmDispatchTable::SetForImport(int index,
-                                     Tagged<ExposedTrustedObject> ref,
+void WasmDispatchTable::SetForImport(int index, Tagged<TrustedObject> ref,
                                      Address call_target) {
   SBXCHECK_LT(index, length());
   DCHECK(IsWasmApiFunctionRef(ref) || IsWasmTrustedInstanceData(ref));
@@ -2055,7 +2073,7 @@ void DecodeI64ExceptionValue(DirectHandle<FixedArray> encoded_values,
 
 // static
 Handle<WasmContinuationObject> WasmContinuationObject::New(
-    Isolate* isolate, std::unique_ptr<wasm::StackMemory> stack,
+    Isolate* isolate, wasm::StackMemory* stack,
     wasm::JumpBuffer::StackState state, DirectHandle<HeapObject> parent,
     AllocationType allocation_type) {
   stack->jmpbuf()->stack_limit = stack->jslimit();
@@ -2063,14 +2081,9 @@ Handle<WasmContinuationObject> WasmContinuationObject::New(
   stack->jmpbuf()->fp = kNullAddress;
   stack->jmpbuf()->state = state;
   wasm::JumpBuffer* jmpbuf = stack->jmpbuf();
-  size_t external_size = stack->owned_size();
-  DirectHandle<Foreign> managed_stack =
-      Managed<wasm::StackMemory>::FromUniquePtr(
-          isolate, external_size, std::move(stack), allocation_type);
   Handle<WasmContinuationObject> result =
       isolate->factory()->NewWasmContinuationObject(
-          reinterpret_cast<Address>(jmpbuf), managed_stack, parent,
-          allocation_type);
+          reinterpret_cast<Address>(jmpbuf), stack, parent, allocation_type);
   return result;
 }
 
@@ -2096,20 +2109,10 @@ bool UseGenericWasmToJSWrapper(wasm::ImportCallKind kind,
 
 // static
 Handle<WasmContinuationObject> WasmContinuationObject::New(
-    Isolate* isolate, std::unique_ptr<wasm::StackMemory> stack,
+    Isolate* isolate, wasm::StackMemory* stack,
     wasm::JumpBuffer::StackState state, AllocationType allocation_type) {
   auto parent = ReadOnlyRoots(isolate).undefined_value();
-  return New(isolate, std::move(stack), state, handle(parent, isolate),
-             allocation_type);
-}
-
-// static
-Handle<WasmContinuationObject> WasmContinuationObject::New(
-    Isolate* isolate, wasm::JumpBuffer::StackState state,
-    DirectHandle<WasmContinuationObject> parent) {
-  auto stack =
-      std::unique_ptr<wasm::StackMemory>(wasm::StackMemory::New(isolate));
-  return New(isolate, std::move(stack), state, parent);
+  return New(isolate, stack, state, handle(parent, isolate), allocation_type);
 }
 
 // static
@@ -2568,8 +2571,8 @@ Handle<AsmWasmData> AsmWasmData::New(
           module, kUsesLiftoff, wasm::kNoDynamicTiering) +
       wasm::WasmCodeManager::EstimateNativeModuleMetaDataSize(module);
   DirectHandle<Managed<wasm::NativeModule>> managed_native_module =
-      Managed<wasm::NativeModule>::FromSharedPtr(isolate, memory_estimate,
-                                                 std::move(native_module));
+      Managed<wasm::NativeModule>::From(isolate, memory_estimate,
+                                        std::move(native_module));
   auto result = Cast<AsmWasmData>(
       isolate->factory()->NewStruct(ASM_WASM_DATA_TYPE, AllocationType::kOld));
   result->set_managed_native_module(*managed_native_module);

@@ -70,8 +70,7 @@ MachineType MachineTypeFor(maglev::ValueRepresentation repr) {
     case maglev::ValueRepresentation::kFloat64:
       return MachineType::Float64();
     case maglev::ValueRepresentation::kHoleyFloat64:
-      // TODO(dmercadier): is this correct?
-      return MachineType::Float64();
+      return MachineType::HoleyFloat64();
   }
 }
 
@@ -143,6 +142,17 @@ class BlockOriginTrackingReducer : public Next {
     name = _maybe_frame_state.value();                                      \
   }
 
+// Turboshaft's MachineOptimizationReducer will sometimes detect that the
+// condition for a DeoptimizeIf is always true, and replace it with an
+// unconditional Deoptimize. When this happens, the assembler doesn't emit
+// anything until the next reachable block is bound, which can lead to some
+// Variable or OpIndex being Invalid, which can break some assumptions. To avoid
+// this, the RETURN_IF_UNREACHABLE macro can be used to early-return.
+#define RETURN_IF_UNREACHABLE()                 \
+  if (__ generating_unreachable_operations()) { \
+    return maglev::ProcessResult::kContinue;    \
+  }
+
 class GraphBuilder {
  public:
   using AssemblerT =
@@ -196,7 +206,20 @@ class GraphBuilder {
         __ HeapConstant(broker_->target_native_context().object());
   }
 
-  void PostProcessGraph(maglev::Graph* graph) {}
+  void PostProcessGraph(maglev::Graph* graph) {
+    // It can happen that some Maglev loops don't actually loop (the backedge
+    // isn't actually reachable). We can't know this when emitting the header in
+    // Turboshaft, which means that we still emit the header, but then we never
+    // come around to calling FixLoopPhis on it. So, once we've generated the
+    // whole Turboshaft graph, we go over all loop headers, and if some turn out
+    // to not be headers, we turn them into regular merge blocks (and patch
+    // their PendingLoopPhis).
+    for (Block& block : __ output_graph().blocks()) {
+      if (block.IsLoop() && block.PredecessorCount() == 1) {
+        __ output_graph().TurnLoopIntoMerge(&block);
+      }
+    }
+  }
 
   void PreProcessBasicBlock(maglev::BasicBlock* maglev_block) {
     // Note that it's important to call SetMaglevInputBlock before calling Bind,
@@ -317,7 +340,11 @@ class GraphBuilder {
   //     {block}.
   void StartExceptionBlock(maglev::BasicBlock* maglev_catch_handler) {
     Block* turboshaft_catch_handler = Map(maglev_catch_handler);
-    DCHECK_GT(turboshaft_catch_handler->PredecessorCount(), 0);
+    if (turboshaft_catch_handler->PredecessorCount() == 0) {
+      // Some Assembler optimizations made this catch handler not be actually
+      // reachable.
+      return;
+    }
     if (turboshaft_catch_handler->PredecessorCount() == 1) {
       StartSinglePredecessorExceptionBlock(maglev_catch_handler,
                                            turboshaft_catch_handler);
@@ -895,7 +922,8 @@ class GraphBuilder {
 
     OptionalV<FrameState> frame_state = OptionalV<FrameState>::Nullopt();
     if (call_descriptor->NeedsFrameState()) {
-      frame_state = BuildFrameState(node->lazy_deopt_info());
+      GET_FRAME_STATE_MAYBE_ABORT(frame_state_value, node->lazy_deopt_info());
+      frame_state = frame_state_value;
     }
 
     LazyDeoptOnThrow lazy_deopt_on_throw = ShouldLazyDeoptOnThrow(node);
@@ -1844,6 +1872,7 @@ class GraphBuilder {
         __ Uint32LessThan(length, JSArray::kInitialMaxFastElementArray),
         frame_state, DeoptimizeReason::kGreaterThanMaxFastElementArray,
         node->eager_deopt_info()->feedback_to_update());
+    RETURN_IF_UNREACHABLE();
 
     SetMap(node,
            __ NewArray(__ ChangeUint32ToUintPtr(length),
@@ -3022,13 +3051,13 @@ class GraphBuilder {
   }
   maglev::ProcessResult Process(maglev::Float64ToHeapNumberForField* node,
                                 const maglev::ProcessingState& state) {
-    SetMap(node,
-           __ ConvertUntaggedToJSPrimitive(
-               Map(node->input()),
-               ConvertUntaggedToJSPrimitiveOp::JSPrimitiveKind::kHeapNumber,
-               RegisterRepresentation::Float64(),
-               ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kSigned,
-               CheckForMinusZeroMode::kCheckForMinusZero));
+    // We don't use ConvertUntaggedToJSPrimitive but instead the lower level
+    // AllocateHeapNumberWithValue helper, because ConvertUntaggedToJSPrimitive
+    // can be GVNed, which we don't want for Float64ToHeapNumberForField, since
+    // it creates a mutable HeapNumber, that will then be owned by an object
+    // field.
+    SetMap(node, __ AllocateHeapNumberWithValue(Map(node->input()),
+                                                isolate_->factory()));
     return maglev::ProcessResult::kContinue;
   }
 
@@ -3119,6 +3148,7 @@ class GraphBuilder {
       __ DeoptimizeIfNot(__ Uint64LessThanOrEqual(
                              result, std::numeric_limits<uint32_t>::max()),
                          frame_state, DeoptimizeReason::kNotInt32, feedback);
+      RETURN_IF_UNREACHABLE();
     }
     SetMap(node, Is64() ? __ TruncateWord64ToWord32(result) : result);
     return maglev::ProcessResult::kContinue;
@@ -3325,6 +3355,7 @@ class GraphBuilder {
       result = Float64ToUint8Clamped(
           __ LoadField<Float64>(value, AccessBuilder::ForHeapNumberValue()));
     }
+    RETURN_IF_UNREACHABLE();
     SetMap(node, result);
     return maglev::ProcessResult::kContinue;
   }

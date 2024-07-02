@@ -394,7 +394,7 @@ PROTECTED_POINTER_ACCESSORS(WasmApiFunctionRef, instance_data,
 // WasmInternalFunction
 
 // {ref} will be a WasmTrustedInstanceData or a WasmApiFunctionRef.
-PROTECTED_POINTER_ACCESSORS(WasmInternalFunction, ref, ExposedTrustedObject,
+PROTECTED_POINTER_ACCESSORS(WasmInternalFunction, ref, TrustedObject,
                             kProtectedRefOffset)
 
 // WasmFuncRef
@@ -701,6 +701,9 @@ TRUSTED_POINTER_ACCESSORS(WasmTagObject, trusted_data, WasmTrustedInstanceData,
 
 EXTERNAL_POINTER_ACCESSORS(WasmContinuationObject, jmpbuf, Address,
                            kJmpbufOffset, kWasmContinuationJmpbufTag)
+
+EXTERNAL_POINTER_ACCESSORS(WasmContinuationObject, stack, Address, kStackOffset,
+                           kWasmStackMemoryTag)
 
 #include "src/objects/object-macros-undef.h"
 
