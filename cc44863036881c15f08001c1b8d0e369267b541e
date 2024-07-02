@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "605b8d8e_a5474c24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-02T08:37:04Z",
+      "side": 1,
+      "message": "Can you confirm that this is perf neutral (or better) somewhere?",
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9fcd2f7_612dfca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-02T08:37:04Z",
+      "side": 1,
+      "message": "Generally looks good. Only few comments.",
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f05ee030_dc8fcab3",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 13
@@ -144,6 +178,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51926aa0_97e9d20a",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-02T08:37:04Z",
+      "side": 1,
+      "message": "We generally account the LAB as live because it\u0027s already given out to consumers and they can use it without triggering an interrupt.\n\nI don\u0027t see why we would account unused memory as live.",
+      "parentUuid": "7d96d776_254c0b92",
+      "range": {
+        "startLine": 906,
+        "startChar": 51,
+        "endLine": 906,
+        "endChar": 77
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86eaefc8_134dcef8",
         "filename": "src/heap/main-allocator.cc",
         "patchSetId": 13
@@ -160,6 +218,52 @@
         "startChar": 14,
         "endLine": 264,
         "endChar": 27
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b845288_f43da2f0",
+        "filename": "src/heap/main-allocator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-02T08:37:04Z",
+      "side": 1,
+      "message": "Here and everyhwere the name is used: `FreeLinearAllocationAreaAndResetFreeList()`. \n\nI had a hard time thinking about what \"Freeing the free list\" means.",
+      "range": {
+        "startLine": 230,
+        "startChar": 52,
+        "endLine": 230,
+        "endChar": 53
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e5a67b_91c53385",
+        "filename": "src/heap/marking-barrier-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-02T08:37:04Z",
+      "side": 1,
+      "message": "Same here: `MarkingHelper::LivenessMode()` sould tell you whether you need this. \n\nAt the same time: Shouldn\u0027t we have called `ShouldMarkObject()` at least once when we are here?",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 28
       },
       "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -207,6 +311,76 @@
         "startChar": 7,
         "endLine": 171,
         "endChar": 27
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b891b98_77f95e37",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-02T08:37:04Z",
+      "side": 1,
+      "message": "Wouldn\u0027t `MarkingHelper::LivenessMode()` work here? I introdued this for this purpose.",
+      "parentUuid": "ec828563_8cbb2e02",
+      "range": {
+        "startLine": 171,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 27
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43a07b3_1a4faf2c",
+        "filename": "src/heap/mutable-page-metadata.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-02T08:37:04Z",
+      "side": 1,
+      "message": "Why not move the block in the `OldGenerationPageFlags()`?",
+      "range": {
+        "startLine": 72,
+        "startChar": 21,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff1670d_719b5579",
+        "filename": "src/heap/mutable-page-metadata.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-02T08:37:04Z",
+      "side": 1,
+      "message": "I think it\u0027s time to get rid of this and assume that incremental marking implies black allocation.",
+      "range": {
+        "startLine": 73,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 51
       },
       "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
