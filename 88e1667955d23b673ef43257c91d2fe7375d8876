@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cca372b0_f5d2aa87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-07-02T08:51:12Z",
+      "side": 1,
+      "message": "Thanks, noted! I added an explanation.",
+      "parentUuid": "377f18d8_74ad03b1",
+      "revId": "88e1667955d23b673ef43257c91d2fe7375d8876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9525ee02_1c80963c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
