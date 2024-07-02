@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca85a4c9_73df2748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2024-07-02T09:51:27Z",
+      "side": 1,
+      "message": "Hey Simon, can you take a look please? Thanks! 🙏",
+      "revId": "bd5bdd963a72e37fa1572f882fe919164045b0d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
