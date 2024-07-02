@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f04f29_5768714d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-02T07:26:21Z",
+      "side": 1,
+      "message": "Thanks, I think we can relax the requirement in future with better GC support.",
+      "revId": "ff3337fea4a548b7e58e9a631a4cc47b6c468b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7ad162b_74756c53",
@@ -36,6 +53,53 @@
         "startChar": 4,
         "endLine": 614,
         "endChar": 62
+      },
+      "revId": "ff3337fea4a548b7e58e9a631a4cc47b6c468b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "189879c9_2ace966c",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-02T07:26:21Z",
+      "side": 1,
+      "message": "Maybe I got used to it but I don\u0027t think it\u0027s too bad. Alternatively you could allocate the scope itself and just keep a `void*` here.",
+      "parentUuid": "d7ad162b_74756c53",
+      "range": {
+        "startLine": 611,
+        "startChar": 4,
+        "endLine": 614,
+        "endChar": 62
+      },
+      "revId": "ff3337fea4a548b7e58e9a631a4cc47b6c468b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc2ab48_7aeb3fd9",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10790,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-02T07:26:21Z",
+      "side": 1,
+      "message": "I wonder if we should introduce a `CHECK`ed scope here. I think coverage would be pretty good if we put the counterpart in slow-path allocations + GC itself.",
+      "range": {
+        "startLine": 10790,
+        "startChar": 34,
+        "endLine": 10790,
+        "endChar": 59
       },
       "revId": "ff3337fea4a548b7e58e9a631a4cc47b6c468b39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
