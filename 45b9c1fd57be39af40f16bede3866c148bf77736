@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9081e245_9fd645be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-02T11:49:49Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "45b9c1fd57be39af40f16bede3866c148bf77736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3e0499_50a025b0",
+        "filename": "src/d8/d8-console.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-02T11:49:49Z",
+      "side": 1,
+      "message": "should this actually be initialised to `Now`? There\u0027s a tiny semantic difference now between `console.timeEnd()` and `console.timeEnd(\"foo\")` when there\u0027s no corresponding `console.time` call.",
+      "range": {
+        "startLine": 80,
+        "startChar": 21,
+        "endLine": 80,
+        "endChar": 43
+      },
+      "revId": "45b9c1fd57be39af40f16bede3866c148bf77736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87e24d6_52fe2a41",
+        "filename": "src/d8/d8-console.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-02T11:49:49Z",
+      "side": 1,
+      "message": "can you document the difference between this and `origin`?",
+      "range": {
+        "startLine": 56,
+        "startChar": 18,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "45b9c1fd57be39af40f16bede3866c148bf77736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
