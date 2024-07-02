@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "189e2cee_7cf84cc6",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-07-02T10:41:39Z",
+      "side": 0,
+      "message": "just to confirm, this is dead code since `timelinePrefix` is always `false` and there is no call-site where it was `true`?",
+      "range": {
+        "startLine": 402,
+        "startChar": 3,
+        "endLine": 402,
+        "endChar": 73
+      },
+      "revId": "42d90aad5e3c0826043a51b96f107a605e7b4b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
