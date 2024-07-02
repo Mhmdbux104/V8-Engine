@@ -114,7 +114,8 @@ class Isolate;
 enum class IsolateFieldId : uint8_t {
   kUnknown = 0,
   kIsolateAddress = 1,
-  kLastIsolateFieldId = kIsolateAddress,
+  kBuiltinsTable,
+  kLastIsolateFieldId = kBuiltinsTable,
 };
 
 // This class contains a collection of data accessible from both C++ runtime
@@ -250,6 +251,8 @@ class IsolateData final {
         UNREACHABLE();
       case IsolateFieldId::kIsolateAddress:
         return -kIsolateRootBias;
+      case IsolateFieldId::kBuiltinsTable:
+        return IsolateData::builtin_table_offset();
     }
   }
 
