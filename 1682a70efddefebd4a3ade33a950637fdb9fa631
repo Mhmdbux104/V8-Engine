@@ -69,6 +69,24 @@
       "parentUuid": "942b7585_301f7cca",
       "revId": "1682a70efddefebd4a3ade33a950637fdb9fa631",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed15613c_d3d4aa55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-07-02T12:44:08Z",
+      "side": 1,
+      "message": "**Proper** reland is on the way https://crrev.com/c/5671345",
+      "parentUuid": "3c7378dd_b6aa5b33",
+      "revId": "1682a70efddefebd4a3ade33a950637fdb9fa631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
