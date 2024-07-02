@@ -16,6 +16,190 @@
       "message": "PTAL!",
       "revId": "6e27a77779557598294be127953b2ce6efd8906a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f42a4cb1_2d043711",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4085,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-02T08:47:38Z",
+      "side": 1,
+      "message": "Is this needed? Won\u0027t we already consider allocations escaping when in loops? If yes, please add a comment.",
+      "range": {
+        "startLine": 4083,
+        "startChar": 0,
+        "endLine": 4085,
+        "endChar": 3
+      },
+      "revId": "6e27a77779557598294be127953b2ce6efd8906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2477ae8_e75de3bb",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-02T08:47:38Z",
+      "side": 1,
+      "message": "Bit weird to have this here, should we mark contexts as unconditionally escaping? Either way, please expand the TODO to explain why it\u0027s not currently supported (in case someone else wants to do the TODO in the future)",
+      "range": {
+        "startLine": 4088,
+        "startChar": 0,
+        "endLine": 4089,
+        "endChar": 60
+      },
+      "revId": "6e27a77779557598294be127953b2ce6efd8906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c6f3f7f_f47d09ac",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4146,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-02T08:47:38Z",
+      "side": 1,
+      "message": "why does `TryBuildStoreTaggedFieldToAllocation` return a `bool` if it\u0027s not checked here?",
+      "range": {
+        "startLine": 4146,
+        "startChar": 4,
+        "endLine": 4146,
+        "endChar": 40
+      },
+      "revId": "6e27a77779557598294be127953b2ce6efd8906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e0b15e_4b11a2e0",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4385,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-02T08:47:38Z",
+      "side": 1,
+      "message": "this is a conversion node, should it be added as an alternative rather than return it here? Otherwise, change the function to `...AsInt32` or similar.",
+      "range": {
+        "startLine": 4385,
+        "startChar": 22,
+        "endLine": 4385,
+        "endChar": 36
+      },
+      "revId": "6e27a77779557598294be127953b2ce6efd8906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e178471e_55bafc9f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4387,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-02T08:47:38Z",
+      "side": 1,
+      "message": "DCHECK that it\u0027s int32 here",
+      "range": {
+        "startLine": 4387,
+        "startChar": 9,
+        "endLine": 4387,
+        "endChar": 15
+      },
+      "revId": "6e27a77779557598294be127953b2ce6efd8906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02adf19d_7ebcce80",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-02T08:47:38Z",
+      "side": 1,
+      "message": "this is kind of a weird visitor, since it doesn\u0027t really visit both arguments but instead picks between them. How about instead having a visitor which iterates both lists, finding in each list entries which aren\u0027t in the other list, and calls a callback with `(VirtualObject* vo, VirtualObject::List* which_list)`?",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 78
+      },
+      "revId": "6e27a77779557598294be127953b2ce6efd8906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35779c39_feb950c6",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5125,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-02T08:47:38Z",
+      "side": 1,
+      "message": "maybe cleaner to make this a static method with two arguments, since it\u0027s symmetric between the two input lists. The naming could be better, maybe \"WalkUntilCommon\" or something like that? Or, honestly, given that it\u0027s kind of a weird walk and very specific to its one use case, maybe a general helper here is more confusing than helpful and you should inline it into the caller.",
+      "range": {
+        "startLine": 5125,
+        "startChar": 17,
+        "endLine": 5125,
+        "endChar": 32
+      },
+      "revId": "6e27a77779557598294be127953b2ce6efd8906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "028e15b7_4e21f5f6",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5138,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-02T08:47:38Z",
+      "side": 1,
+      "message": "this might be a non-common value if we reached `other \u003d\u003d nullptr`. Should it be `if (other \u003d\u003d current) { return current; } else { return nullptr }`?",
+      "range": {
+        "startLine": 5138,
+        "startChar": 11,
+        "endLine": 5138,
+        "endChar": 18
+      },
+      "revId": "6e27a77779557598294be127953b2ce6efd8906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
