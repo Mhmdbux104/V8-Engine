@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "685c9b42_85ad145b",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5331,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-02T13:09:08Z",
+      "side": 1,
+      "message": "Any input appreciated, I couldn\u0027t find anything but it doesn\u0027t sound like what I\u0027m generating is very efficient...",
+      "revId": "171c324a5b63035017d7d14a4ec1782b1b42a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94184e09_57de1206",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-02T13:09:08Z",
+      "side": 1,
+      "message": "I don\u0027t know what\u0027s broken here, it only appears if there is at least one s128 spill slot and there are many simd registers available, so the generated code and the deopt info is quite large in those cases. 😞\nAnyways, that\u0027s why I decided to split this out of the first CL.",
+      "range": {
+        "startLine": 2067,
+        "startChar": 52,
+        "endLine": 2067,
+        "endChar": 56
+      },
+      "revId": "171c324a5b63035017d7d14a4ec1782b1b42a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
