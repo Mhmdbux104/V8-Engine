@@ -2990,6 +2990,14 @@ void MarkCompactCollector::ClearNonLiveReferences() {
   }
 #endif  // V8_ENABLE_SANDBOX
 
+#ifdef V8_ENABLE_SANDBOX
+  {
+    TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_SWEEP_LEAPTIERING_TABLE);
+    GetProcessWideLeaptieringTable()->Sweep(heap_->leaptiering_table_space(),
+                                            isolate->counters());
+  }
+#endif  // V8_ENABLE_SANDBOX
+
   {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_CLEAR_JOIN_JOB);
     clear_string_table_job_handle->Join();

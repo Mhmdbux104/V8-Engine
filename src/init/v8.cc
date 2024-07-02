@@ -199,6 +199,7 @@ void V8::Initialize() {
   CHECK_EQ(kSandboxSize, GetProcessWideSandbox()->size());
 
   GetProcessWideCodePointerTable()->Initialize();
+  GetProcessWideLeaptieringTable()->Initialize();
 
   // Enable sandbox testing mode if requested.
   //

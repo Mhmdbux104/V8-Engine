@@ -1,0 +1,166 @@
+// Copyright 2024 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_SANDBOX_LEAPTIERING_TABLE_H_
+#define V8_SANDBOX_LEAPTIERING_TABLE_H_
+
+#include "include/v8config.h"
+#include "src/base/atomicops.h"
+#include "src/base/memory.h"
+#include "src/base/platform/mutex.h"
+#include "src/common/globals.h"
+#include "src/sandbox/code-entrypoint-tag.h"
+#include "src/sandbox/external-entity-table.h"
+
+#ifdef V8_ENABLE_SANDBOX
+
+namespace v8 {
+namespace internal {
+
+class Isolate;
+class Counters;
+
+/**
+ * The entries of a LeaptieringTable.
+ *
+ * An entry in the leaptiering table contains all information to call a
+ * JavaScript function in a sandbox-safe way: the entrypoint and the parameter
+ * count (~= the signature of the function). The entrypoint will always point
+ * to the current tier, thereby enabling seamless tiering.
+ */
+struct LeaptieringEntry {
+  // We write-protect the LeaptieringTable on platforms that support it for
+  // forward-edge CFI.
+  static constexpr bool IsWriteProtected = true;
+
+  // Make this a leaptiering entry.
+  inline void MakeLeaptieringEntry(Address code, Address entrypoint,
+                                   uint16_t parameter_count,
+                                   bool mark_as_alive);
+
+  // Make this entry a freelist entry, containing the index of the next entry
+  // on the freelist.
+  inline void MakeFreelistEntry(uint32_t next_entry_index);
+
+  // Returns true if this entry is a freelist entry.
+  inline bool IsFreelistEntry() const;
+
+  // Get the index of the next entry on the freelist. This method may be
+  // called even when the entry is not a freelist entry. However, the result
+  // is only valid if this is a freelist entry. This behaviour is required
+  // for efficient entry allocation, see TryAllocateEntryFromFreelist.
+  inline uint32_t GetNextFreelistEntryIndex() const;
+
+  // Mark this entry as alive during garbage collection.
+  inline void Mark();
+
+  // Unmark this entry during sweeping.
+  inline void Unmark();
+
+  // Test whether this entry is currently marked as alive.
+  inline bool IsMarked() const;
+
+ private:
+  friend class LeaptieringTable;
+
+  // Freelist entries contain the index of the next free entry in their lower 32
+  // bits and are tagged with this tag.
+  static constexpr Address kFreeEntryTag = 0xffff000000000000ull;
+
+  // The marking bit is stored in the code_ field, see below.
+  static constexpr Address kMarkingBit = 1;
+
+  std::atomic<Address> object_;
+  std::atomic<Address> entrypoint_;
+};
+
+/**
+ * Leaptiering table.
+ *
+ * The leaptiering table achieves two central goals:
+ *
+ * 1. It provides fine-grained forward-edge CFI for JavaScript function calls.
+ * Both in the context of the V8 Sandbox and for process-wide CFI. For the
+ * sandbox, this requires keeping the table outside of the sandbox and storing
+ * both the function entrypoints and the function's parameter count in it. That
+ * way, it is guaranteed that every JSFunction call (1) lands at a valid
+ * JavaScript entrypoint, and (2) uses the correct signature (~= parameter
+ * count). For process-wide CFI, this table is write-protected using for
+ * example Intel PKEYs. That way, even an attacker with an arbitrary write
+ * primitive cannot execute arbitrary code via JavaScript functions.
+ *
+ * 2. It speeds up tiering. Previously, tier-up and down was often done lazily:
+ * a function's prologue would read some flags from memory to determine if it
+ * should tier up or down. With the leaptiering table, a group of related
+ * JSFunctions (roughly those sharing the same SFI) share one leaptiering
+ * entry. When the functions should tier up or down, only the entry needs to be
+ * updated to point to the new code. Runtime checks are no longer required.
+ */
+class V8_EXPORT_PRIVATE LeaptieringTable
+    : public ExternalEntityTable<LeaptieringEntry,
+                                 kLeaptieringTableReservationSize> {
+ public:
+  // Size of a LeaptieringTable, for layout computation in IsolateData.
+  static int constexpr kSize = 2 * kSystemPointerSize;
+  static_assert(kMaxLeaptieringEntries == kMaxCapacity);
+
+  LeaptieringTable() = default;
+  LeaptieringTable(const LeaptieringTable&) = delete;
+  LeaptieringTable& operator=(const LeaptieringTable&) = delete;
+
+  // The Spaces used by a LeaptieringTable.
+  using Space =
+      ExternalEntityTable<LeaptieringEntry, kLeaptieringTableReservationSize>::
+          SpaceWithBlackAllocationSupport;
+
+  // Allocates a new entry in the table and initialize it.
+  //
+  // This method is atomic and can be called from background threads.
+  inline LeaptieringHandle AllocateAndInitializeEntry(Space* space,
+                                                      Address code,
+                                                      Address entrypoint,
+                                                      uint16_t parameter_count);
+
+  // Marks the specified entry as alive.
+  //
+  // This method is atomic and can be called from background threads.
+  inline void Mark(Space* space, LeaptieringHandle handle);
+
+  // Frees all unmarked entries in the given space.
+  //
+  // This method must only be called while mutator threads are stopped as it is
+  // not safe to allocate table entries while a space is being swept.
+  //
+  // Returns the number of live entries after sweeping.
+  uint32_t Sweep(Space* space, Counters* counters);
+
+  // Iterate over all active entries in the given space.
+  //
+  // The callback function will be invoked once for every entry that is
+  // currently in use, i.e. has been allocated and not yet freed, and will
+  // receive the handle of that entry.
+  // TODO(saelo): does it also need to get the referenced object pointer?
+  template <typename Callback>
+  void IterateActiveEntriesIn(Space* space, Callback callback);
+
+  // The base address of this table, for use in JIT compilers.
+  Address base_address() const { return base(); }
+
+  void Initialize();
+
+ private:
+  inline uint32_t HandleToIndex(LeaptieringHandle handle) const;
+  inline LeaptieringHandle IndexToHandle(uint32_t index) const;
+};
+
+static_assert(sizeof(LeaptieringTable) == LeaptieringTable::kSize);
+
+V8_EXPORT_PRIVATE LeaptieringTable* GetProcessWideLeaptieringTable();
+
+}  // namespace internal
+}  // namespace v8
+
+#endif  // V8_ENABLE_SANDBOX
+
+#endif  // V8_SANDBOX_LEAPTIERING_TABLE_H_
