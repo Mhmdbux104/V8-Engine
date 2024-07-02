@@ -39,6 +39,30 @@
       },
       "revId": "b771297d08522ec41ad1ae5863fd0af34c0fd122",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "586cd725_78483ed2",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5621,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-07-02T06:53:27Z",
+      "side": 1,
+      "message": "Each isolate is part of a group, yes.  This branch is unfortunately but I think it would be worse overall if each non-pointer-compressed isolate had its own group.  The configuration table goes like this:\n\n  - Pointer compression enabled: Each pointer compression cage has an associated isolate group, to which each isolate in the cage belongs.  In the shared-cage configuration, that means there is just one global isolate group; in multi-cage, making a new isolate group makes a new cage.  Resources associated with the cage are owned by the corresponding isolate group: the cage VMA itself, the code range, in a future patch the shared read-only heap, the shared-space isolate, the external reference table, etc.\n\n  - Pointer compression disabled: Isolate groups are something of a useless concept?  However for uniformity, isolate groups are still a good place to hang resources needed by isolates that would be cage-specific if e.g. the sandbox were enabled.\n\nYou could instead make a different choice, to have one isolate group per non-pointer-compressed isolate, and then it could hold the CodeRange as you note here.  But then you miss a concept for resources that are process-wide without pointer compression but cage-specific in multi-cage configurations.",
+      "parentUuid": "312766bb_c43218ce",
+      "range": {
+        "startLine": 5621,
+        "startChar": 23,
+        "endLine": 5621,
+        "endChar": 30
+      },
+      "revId": "b771297d08522ec41ad1ae5863fd0af34c0fd122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
