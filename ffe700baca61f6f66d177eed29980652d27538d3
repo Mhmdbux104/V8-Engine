@@ -33,6 +33,24 @@
       "message": "This is a good change but should be refactored into a different patch.  Would you mind rebasing on top of https://chromium-review.googlesource.com/c/v8/v8/+/5654091 ?",
       "revId": "ffe700baca61f6f66d177eed29980652d27538d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3e4f4d_8d86c063",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-07-02T12:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d4b79ec_fe9f43f7",
+      "revId": "ffe700baca61f6f66d177eed29980652d27538d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
