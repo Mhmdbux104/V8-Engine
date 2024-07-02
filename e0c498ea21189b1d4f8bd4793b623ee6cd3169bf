@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe4baa5_4956ceb5",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-07-02T12:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b68f7ee_b5a8defd",
+      "revId": "e0c498ea21189b1d4f8bd4793b623ee6cd3169bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b503ed9c_6a03426a",
@@ -93,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26efb179_1008cf17",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-07-02T12:32:54Z",
+      "side": 1,
+      "message": "Yes, the comment explains when it happens, expanded it to mention that we defer predecessors so it\u0027s a bit clearer.",
+      "parentUuid": "b503ed9c_6a03426a",
+      "range": {
+        "startLine": 742,
+        "startChar": 4,
+        "endLine": 748,
+        "endChar": 5
+      },
+      "revId": "e0c498ea21189b1d4f8bd4793b623ee6cd3169bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9fd29ca_c05b4095",
@@ -106,6 +148,30 @@
       "writtenOn": "2024-07-02T11:46:12Z",
       "side": 1,
       "message": "Nit: add return to finish iteration.",
+      "range": {
+        "startLine": 1071,
+        "startChar": 11,
+        "endLine": 1071,
+        "endChar": 33
+      },
+      "revId": "e0c498ea21189b1d4f8bd4793b623ee6cd3169bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f33155_47c1783c",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-07-02T12:32:54Z",
+      "side": 1,
+      "message": "As discussed, this is a lambda and it\u0027s overkill to add a mechanism for signalling back that we should terminate the iteration, since the number of predecessors / successors is typically low.",
+      "parentUuid": "a9fd29ca_c05b4095",
       "range": {
         "startLine": 1071,
         "startChar": 11,
@@ -153,6 +219,30 @@
           ]
         }
       ],
+      "revId": "e0c498ea21189b1d4f8bd4793b623ee6cd3169bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8336af_2c2a9cd1",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-07-02T12:32:54Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "d42f391c_696356b6",
+      "range": {
+        "startLine": 1090,
+        "startChar": 3,
+        "endLine": 1090,
+        "endChar": 33
+      },
       "revId": "e0c498ea21189b1d4f8bd4793b623ee6cd3169bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
