@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f5c991_5510d0b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-07-02T13:50:06Z",
+      "side": 1,
+      "message": "LGTM, for what that is worth, though I worked with Dmitry on this patch.  Posted a couple small comments that I noticed while doing a final review.\n\nFor other reviewers, a note, there was some vestigial code to support a shared rospace with multiple pointer cages using memory-mapping trickery, if the platform supported such trickery, but it was not enabled or tested; that comprises the bulk of the removals in this patch.  Strictly speaking this represents increased memory consumption for the multicage case, relative to a hypothetical case in which memory remapping worked, because the read-only heap gets deserialized once per isolate group / pointer cage.  However we think the maintainability tradeoff is worth it and in our multicage use-cases we can use lower-level deduplication techniques.",
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8911de8_9230806e",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-07-02T13:50:06Z",
+      "side": 1,
+      "message": "Consider merging SharedReadOnlyHeap into ReadOnlyHeap.",
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc2df95b_1adb85b3",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-07-02T13:50:06Z",
+      "side": 1,
+      "message": "Can remove this comment",
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
