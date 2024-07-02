@@ -2927,6 +2927,11 @@ MaybeHandle<Code> Pipeline::GenerateCodeForTurboshaftBuiltin(
   DCHECK_EQ(builtin, turboshaft_data->info()->builtin());
   Isolate* isolate = turboshaft_data->isolate();
 
+#ifdef DEBUG
+  std::cout << "=== Generating Builtin '" << debug_name
+            << "' with Turboshaft ===" << std::endl;
+#endif
+
   // Initialize JumpOptimizationInfo if required.
   JumpOptimizationInfo jump_opt;
   bool should_optimize_jumps =

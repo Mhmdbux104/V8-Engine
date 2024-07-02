@@ -49,6 +49,7 @@
 #include "src/objects/fixed-array.h"
 #include "src/objects/heap-number.h"
 #include "src/objects/oddball.h"
+#include "src/objects/property-cell.h"
 #include "src/objects/scope-info.h"
 #include "src/objects/swiss-name-dictionary.h"
 #include "src/objects/tagged.h"
@@ -1087,6 +1088,63 @@ class GenericAssemblerOpInterface : public Next {
   void ControlFlowHelper_EndLoop(L& label) {
     static_assert(L::is_loop);
     label.EndLoop(Asm());
+  }
+
+  template <typename It>
+  std::tuple<bool, LoopLabel<typename It::iterator_type>, Label<>,
+             V<typename It::iterator_type>, V<typename It::value_type>>
+  ControlFlowHelper_Foreach(const It& iterable) {
+    LoopLabel<typename It::iterator_type> loop_header(this);
+    Label<> loop_exit(this);
+
+    V<typename It::iterator_type> begin = iterable.Begin(Asm());
+
+    ControlFlowHelper_Goto(loop_header, {begin});
+
+    auto [bound, current_iterator] = loop_header.BindLoop(Asm());
+    V<Word32> is_end = iterable.IsEnd(Asm(), current_iterator);
+    ControlFlowHelper_GotoIf(is_end, loop_exit, {});
+
+    V<typename It::value_type> current_value =
+        iterable.Dereference(Asm(), current_iterator);
+
+    return std::make_tuple(bound, std::move(loop_header), std::move(loop_exit),
+                           current_iterator, current_value);
+  }
+
+  //   template <typename It>
+  //   std::tuple<bool, LoopLabel<typename It::value_type>, Label<>>
+  //   ControlFlowHelper_ForEachLoop(It& iterable) {
+  //     LoopLabel<typename It::value_type> loop_header(this);
+  //     Label<> loop_exit(this);
+  //
+  //     auto begin_state = iterable.Begin();
+  //     ControlFlowHelper_GotoIf(iterable.IsEnd(begin_state), loop_exit);
+  //
+  //     ControlFlowHelper_Goto(loop_header, {iterable.GetValue(begin_state)});
+  //
+  //     auto [bound, current_value] = loop_header.BindLoop(Asm());
+  //     // V<Word32> cond = cond_builder();
+  //     // ControlFlowHelper_GotoIfNot(cond, loop_exit, {});
+  //
+  //     return std::make_tuple(bound, current_value, std::move(loop_header),
+  //                            std::move(loop_exit));
+  //   }
+  //
+  //   template <typename It>
+  //   void ControlFlowHelper_EndForEachLoop(It& iterable) {
+  //     UNIMPLEMENTED();
+  //   }
+
+  template <typename It>
+  void ControlFlowHelper_EndForeachLoop(
+      const It& iterable, LoopLabel<typename It::iterator_type>& header_label,
+      Label<>& exit_label, V<typename It::iterator_type> current_iterator) {
+    V<typename It::iterator_type> next_iterator =
+        iterable.Next(Asm(), current_iterator);
+    ControlFlowHelper_Goto(header_label, {next_iterator});
+    ControlFlowHelper_EndLoop(header_label);
+    ControlFlowHelper_Bind(exit_label);
   }
 
   std::tuple<bool, LoopLabel<>, Label<>> ControlFlowHelper_While(
@@ -2664,6 +2722,12 @@ class TurboshaftAssemblerOpInterface
   }
 
   template <typename Class, typename T>
+  void StoreElement(V<Class> object, const ElementAccessTS<Class, T>& access,
+                    ConstOrV<WordPtr> index, V<T> value) {
+    StoreElement(object, access, index, value, access.is_array_buffer_load);
+  }
+
+  template <typename Class, typename T>
   void InitializeElement(Uninitialized<Class>& object,
                          const ElementAccessTS<Class, T>& access,
                          ConstOrV<WordPtr> index, V<T> value) {
@@ -4183,6 +4247,7 @@ class TurboshaftAssemblerOpInterface
     const TurboshaftPipelineKind kind = __ data() -> pipeline_kind();          \
     if (V8_UNLIKELY(kind == TurboshaftPipelineKind::kCSA ||                    \
                     kind == TurboshaftPipelineKind::kTSABuiltin)) {            \
+      DCHECK(RootsTable::IsImmortalImmovable(RootIndex::k##rootIndexName));    \
       return V<RemoveTagged<                                                   \
           decltype(std::declval<ReadOnlyRoots>().rootAccessorName())>::type>:: \
           Cast(__ LoadRoot(RootIndex::k##rootIndexName));                      \
@@ -4196,6 +4261,37 @@ class TurboshaftAssemblerOpInterface
   }
   HEAP_IMMUTABLE_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_ACCESSOR)
 #undef HEAP_CONSTANT_ACCESSOR
+
+#define HEAP_CONSTANT_ACCESSOR(rootIndexName, rootAccessorName, name)       \
+  V<RemoveTagged<decltype(std::declval<Heap>().rootAccessorName())>::type>  \
+      name##Constant() {                                                    \
+    const TurboshaftPipelineKind kind = __ data() -> pipeline_kind();       \
+    if (V8_UNLIKELY(kind == TurboshaftPipelineKind::kCSA ||                 \
+                    kind == TurboshaftPipelineKind::kTSABuiltin)) {         \
+      DCHECK(RootsTable::IsImmortalImmovable(RootIndex::k##rootIndexName)); \
+      return V<                                                             \
+          RemoveTagged<decltype(std::declval<Heap>().rootAccessorName())>:: \
+              type>::Cast(__ LoadRoot(RootIndex::k##rootIndexName));        \
+    } else {                                                                \
+      Isolate* isolate = __ data() -> isolate();                            \
+      DCHECK_NOT_NULL(isolate);                                             \
+      Factory* factory = isolate->factory();                                \
+      DCHECK_NOT_NULL(factory);                                             \
+      return __ HeapConstant(factory->rootAccessorName());                  \
+    }                                                                       \
+  }
+  HEAP_MUTABLE_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_ACCESSOR)
+#undef HEAP_CONSTANT_ACCESSOR
+
+#define HEAP_CONSTANT_TEST(rootIndexName, rootAccessorName, name) \
+  V<Word32> Is##name(V<Object> value) {                           \
+    return TaggedEqual(value, name##Constant());                  \
+  }                                                               \
+  V<Word32> IsNot##name(V<Object> value) {                        \
+    return TaggedNotEqual(value, name##Constant());               \
+  }
+  HEAP_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_TEST)
+#undef HEAP_CONSTANT_TEST
 
 #ifdef V8_ENABLE_WEBASSEMBLY
   V<Any> GlobalGet(V<WasmTrustedInstanceData> trusted_instance_data,

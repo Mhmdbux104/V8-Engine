@@ -1089,6 +1089,12 @@ namespace compiler {
 class AccessBuilder;
 }
 
+namespace detail {
+
+template <typename Accumulator, typename... InputTypes>
+struct FlattenUnionHelper;
+}
+
 // Number is either a Smi or a HeapNumber.
 using Number = Union<Smi, HeapNumber>;
 // Numeric is either a Number or a BigInt.
@@ -1100,6 +1106,10 @@ using JSPrimitive =
 // or a FixedArray.
 using JSAny = Union<Smi, HeapNumber, BigInt, String, Symbol, Boolean, Null,
                     Undefined, JSReceiver>;
+using JSAnyNotNumeric =
+    Union<String, Symbol, Boolean, Null, Undefined, JSReceiver>;
+using JSAnyNotNumber =
+    Union<BigInt, String, Symbol, Boolean, Null, Undefined, JSReceiver>;
 using JSCallable =
     Union<JSBoundFunction, JSFunction, JSObject, JSProxy, JSWrappedFunction>;
 using MaybeObject = MaybeWeak<Object>;

@@ -189,6 +189,52 @@ Tagged<Code> BuildAdaptor(Isolate* isolate, Builtin builtin,
   return *code;
 }
 
+inline constexpr char kTempZoneName[] = "temp-zone";
+inline constexpr char kBuiltinCompilationZoneName[] =
+    "builtin-compilation-zone";
+
+Tagged<Code> BuildWithTurboshaftAssemblerImpl(
+    Isolate* isolate, Builtin builtin, TurboshaftAssemblerGenerator generator,
+    std::function<compiler::CallDescriptor*(Zone*)> call_descriptor_builder,
+    const char* name) {
+  HandleScope scope(isolate);
+  using namespace compiler::turboshaft;  // NOLINT(build/namespaces)
+
+  compiler::ZoneStats zone_stats(isolate->allocator());
+  ZoneWithName<kBuiltinCompilationZoneName> zone(&zone_stats,
+                                                 kBuiltinCompilationZoneName);
+  OptimizedCompilationInfo info(base::CStrVector(name), zone, CodeKind::BUILTIN,
+                                builtin);
+
+  PipelineData data(&zone_stats, TurboshaftPipelineKind::kTSABuiltin, isolate,
+                    &info, kNoSourcePosition,
+                    BuiltinAssemblerOptions(isolate, builtin));
+  data.InitializeGraphComponent(nullptr);
+  ZoneWithName<kTempZoneName> temp_zone(&zone_stats, kTempZoneName);
+  generator(&data, isolate, data.graph(), temp_zone);
+
+  compiler::CallDescriptor* call_descriptor = call_descriptor_builder(zone);
+
+  Handle<Code> code = compiler::Pipeline::GenerateCodeForTurboshaftBuiltin(
+                          &data, call_descriptor, builtin, name,
+                          ProfileDataFromFile::TryRead(name))
+                          .ToHandleChecked();
+  return *code;
+}
+
+// Builder for builtins implemented in Turboshaft with JS linkage.
+V8_NOINLINE Tagged<Code> BuildWithTurboshaftAssemblerJS(
+    Isolate* isolate, Builtin builtin, TurboshaftAssemblerGenerator generator,
+    int argc, const char* name) {
+  return BuildWithTurboshaftAssemblerImpl(
+      isolate, builtin, generator,
+      [argc](Zone* zone) {
+        return compiler::Linkage::GetJSCallDescriptor(
+            zone, false, argc, compiler::CallDescriptor::kCanUseRoots);
+      },
+      name);
+}
+
 // Builder for builtins implemented in TurboFan with JS linkage.
 V8_NOINLINE Tagged<Code> BuildWithCodeStubAssemblerJS(
     Isolate* isolate, Builtin builtin, CodeAssemblerGenerator generator,
@@ -205,14 +251,11 @@ V8_NOINLINE Tagged<Code> BuildWithCodeStubAssemblerJS(
   return *code;
 }
 
-inline constexpr char kTempZoneName[] = "temp-zone";
-inline constexpr char kBuiltinCompilationZoneName[] =
-    "builtin-compilation-zone";
-
 // Builder for builtins implemented in Turboshaft with CallStub linkage.
 V8_NOINLINE Tagged<Code> BuildWithTurboshaftAssemblerCS(
     Isolate* isolate, Builtin builtin, TurboshaftAssemblerGenerator generator,
     CallDescriptors::Key interface_descriptor, const char* name) {
+#if 0
   HandleScope scope(isolate);
   using namespace compiler::turboshaft;  // NOLINT(build/namespaces)
 
@@ -242,6 +285,19 @@ V8_NOINLINE Tagged<Code> BuildWithTurboshaftAssemblerCS(
                           ProfileDataFromFile::TryRead(name))
                           .ToHandleChecked();
   return *code;
+#endif
+
+  return BuildWithTurboshaftAssemblerImpl(
+      isolate, builtin, generator,
+      [interface_descriptor](Zone* zone) {
+        CallInterfaceDescriptor descriptor(interface_descriptor);
+        DCHECK_LE(0, descriptor.GetRegisterParameterCount());
+        return compiler::Linkage::GetStubCallDescriptor(
+            zone, descriptor, descriptor.GetStackParameterCount(),
+            compiler::CallDescriptor::kNoFlags,
+            compiler::Operator::kNoProperties);
+      },
+      name);
 }
 
 // Builder for builtins implemented in TurboFan with CallStub linkage.
@@ -379,6 +435,12 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   AddBuiltin(builtins, Builtin::k##Name, code);              \
   index++;
 
+#define BUILD_TSJ(Name, Argc, ...)                                         \
+  code = BuildWithTurboshaftAssemblerJS(                                   \
+      isolate, Builtin::k##Name, &Builtins::Generate_##Name, Argc, #Name); \
+  AddBuiltin(builtins, Builtin::k##Name, code);                            \
+  index++;
+
 #define BUILD_TFJ(Name, Argc, ...)                                         \
   code = BuildWithCodeStubAssemblerJS(                                     \
       isolate, Builtin::k##Name, &Builtins::Generate_##Name, Argc, #Name); \
@@ -429,10 +491,11 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   AddBuiltin(builtins, Builtin::k##Name, code);                     \
   index++;
 
-  BUILTIN_LIST(BUILD_CPP, BUILD_TFJ, BUILD_TSC, BUILD_TFC, BUILD_TFS, BUILD_TFH,
-               BUILD_BCH, BUILD_ASM);
+  BUILTIN_LIST(BUILD_CPP, BUILD_TSJ, BUILD_TFJ, BUILD_TSC, BUILD_TFC, BUILD_TFS,
+               BUILD_TFH, BUILD_BCH, BUILD_ASM);
 
 #undef BUILD_CPP
+#undef BUILD_TSJ
 #undef BUILD_TFJ
 #undef BUILD_TSC
 #undef BUILD_TFC
