@@ -2424,7 +2424,8 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
   ResumeConcurrentThreadsInClients(std::move(paused_clients));
 
   RecomputeLimits(collector, atomic_pause_end_time);
-  if (ShouldOptimizeForLoadTime()) {
+  if ((collector == GarbageCollector::MARK_COMPACTOR) &&
+      ShouldOptimizeForLoadTime()) {
     update_allocation_limits_after_loading_ = true;
   }
 
