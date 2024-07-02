@@ -10,6 +10,9 @@ session.setupScriptMap();
 
 var builder = new WasmModuleBuilder();
 
+var imported_ignored_function_idx =
+    builder.addImport('ignored_module', 'ignored', kSig_v_v)
+
 var func_a_idx =
     builder.addFunction('wasm_A', kSig_v_i).addBody([kExprNop, kExprNop]).index;
 
@@ -26,6 +29,7 @@ var func_b = builder.addFunction('wasm_B', kSig_v_i)
           kExprLocalSet, 0,               // decrease <param0>
           ...wasmI32Const(1024),          // some longer i32 const (2 byte imm)
           kExprCallFunction, func_a_idx,  // -
+          kExprCallFunction, imported_ignored_function_idx,
           kExprBr, 1,                     // continue
           kExprEnd,                       // -
         kExprEnd,                         // break
@@ -42,7 +46,7 @@ let fact = builder.addFunction('fact', kSig_i_i)
       kExprLocalGet, 0,
       kExprI32Const, 1,
       kExprI32Sub,
-      kExprCallFunction, 2,
+      kExprCallFunction, 3,
       kExprLocalGet, 0,
       kExprI32Mul,                   //   return fact(<param0> - 1) * <param0>
     kExprElse,                       // else
@@ -54,6 +58,26 @@ let fact = builder.addFunction('fact', kSig_i_i)
 
 var module_bytes = builder.toArray();
 
+var not_ignored_module = new WasmModuleBuilder();
+not_ignored_module
+    .addFunction('not_ignored', kSig_v_v)
+    .addBody([kExprNop, kExprNop])
+    .exportAs('not_ignored')
+
+var not_ingored_module_bytes = not_ignored_module.toArray();
+
+var ignored_module = new WasmModuleBuilder();
+
+var imported_not_ignored_function_idx =
+  ignored_module.addImport('not_ignored_module', 'not_ignored', kSig_v_v)
+
+ignored_module
+    .addFunction('ignored', kSig_v_v)
+    .addBody([kExprNop, kExprCallFunction, imported_not_ignored_function_idx])
+    .exportAs('ignored')
+
+var ingored_module_bytes = ignored_module.toArray();
+
 InspectorTest.runAsyncTestSuite([
   async function test() {
     for (const action of ['stepInto', 'stepOver', 'stepOut', 'resume'])
@@ -62,10 +86,26 @@ InspectorTest.runAsyncTestSuite([
     await Protocol.Runtime.enable();
     await Protocol.Debugger.enable();
     InspectorTest.log('Setting up global instance variable.');
-    WasmInspectorTest.instantiate(module_bytes);
-    const [, {params: wasmScript}] = await Protocol.Debugger.onceScriptParsed(2);
+
+
+    WasmInspectorTest.instantiate(not_ingored_module_bytes, 'not_ignored_module');
+    const [, {params: notIgnoredModuleScript}] = await Protocol.Debugger.onceScriptParsed(2);
+
+    InspectorTest.log('Got wasm script: ' + notIgnoredModuleScript.url);
+
+    WasmInspectorTest.instantiate(ingored_module_bytes, 'ignored_module', '{not_ignored_module: not_ignored_module.exports}');
+    const [, {params: ignoredModuleScript}] = await Protocol.Debugger.onceScriptParsed(2);
+
+    InspectorTest.log('Got wasm script: ' + ignoredModuleScript.url);
+
+    WasmInspectorTest.instantiate(module_bytes, 'instance', '{ignored_module: ignored_module.exports}');
+    const [, {params: wasmScript}] = await Protocol.Debugger.onceScriptParsed(2)
 
     InspectorTest.log('Got wasm script: ' + wasmScript.url);
+
+    await Protocol.Debugger.setBlackboxPatterns({patterns: [ignoredModuleScript.url]})
+
+    InspectorTest.log('Blackbox wasm script: ' + ignoredModuleScript.url);
 
     // Set the breakpoint on a non-breakable position. This should resolve to the
     // next instruction.
@@ -84,13 +124,17 @@ InspectorTest.runAsyncTestSuite([
     await waitForPauseAndStep('stepOut');   // out of wasm_A
     await waitForPauseAndStep('stepOut');   // out of wasm_B, stop on breakpoint
     await waitForPauseAndStep('stepOver');  // over call
+    await waitForPauseAndStep('stepInto');  // into call to ignored
+    await waitForPauseAndStep('stepOver');  // over not_ignored nop
+    await waitForPauseAndStep('stepOut');   // out of not_ignored
     await waitForPauseAndStep('stepInto');  // == stepOver br
     await waitForPauseAndStep('resume');    // to next breakpoint (3rd iteration)
     await waitForPauseAndStep('stepInto');  // into wasm_A
     await waitForPauseAndStep('stepOut');   // out to wasm_B
-    // Now step 10 times, until we are in wasm_A again.
-    for (let i = 0; i < 10; ++i) await waitForPauseAndStep('stepInto');
-    // 3 more times, back to wasm_B.
+    await waitForPauseAndStep('stepOver');  // over to ignored
+    // Now step 10 times, until we are in wasm_A and in ignore again.
+    for (let i = 0; i < 13; ++i) await waitForPauseAndStep('stepInto');
+    // // 3 more times, back to wasm_B.
     for (let i = 0; i < 3; ++i) await waitForPauseAndStep('stepInto');
     // Then just resume.
     await waitForPauseAndStep('resume');
@@ -105,6 +149,7 @@ InspectorTest.runAsyncTestSuite([
     bpmsg = await Protocol.Debugger.setBreakpoint({
       location: {scriptId: wasmScript.scriptId, lineNumber: 0, columnNumber: offset}
     });
+
     actualLocation = bpmsg.result.actualLocation;
     InspectorTest.logMessage(actualLocation);
     Protocol.Runtime.evaluate({ expression: 'instance.exports.fact(4)' });

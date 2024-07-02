@@ -1059,11 +1059,13 @@ bool ExecuteWasmDebugBreaks(
   }
 
   if (debug_info->IsStepping(frame)) {
-    debug_info->ClearStepping(isolate);
-    StepAction step_action = isolate->debug()->last_step_action();
-    isolate->debug()->ClearStepping();
-    isolate->debug()->OnDebugBreak(isolate->factory()->empty_fixed_array(),
-                                   step_action);
+    if (!debug_info->IsFrameBlackboxed(frame)) {
+      debug_info->ClearStepping(isolate);
+      StepAction step_action = isolate->debug()->last_step_action();
+      isolate->debug()->ClearStepping();
+      isolate->debug()->OnDebugBreak(isolate->factory()->empty_fixed_array(),
+                                     step_action);
+    }
     return true;
   }
 
