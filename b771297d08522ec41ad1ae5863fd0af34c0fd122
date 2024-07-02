@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "881c07be_85cbe48f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-02T07:30:10Z",
+      "side": 1,
+      "message": "lgtm, thanks for spelling out the trade off. I don\u0027t have a good suggestion now but it\u0027s definitely something we should think about.",
+      "revId": "b771297d08522ec41ad1ae5863fd0af34c0fd122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "312766bb_c43218ce",
@@ -103,6 +120,30 @@
       "side": 1,
       "message": "Right.  The problem is that in the non-pointer-compressed case, there are two kinds of resources you could choose to associate with isolate groups:\n\n - Process-wide resources which become per-cage with pointer compression: e.g. the shared RO heap\n - Per-isolate resources which become per-cage with pointer compression: from what I can tell this is just the CodeRange\n\nI think you have to choose between which of these two kinds of resource are owned by an isolate group.  For a configuration without pointer compression, in the first case you want to have a single isolate group for all isolates.  In the latter you want one group per isolate.  I think there are more of the process-wide kind of resource than per-isolate resources.\n\nDoes this make more sense?  Perhaps I am missing something.  (Thanks for the close read btw.)",
       "parentUuid": "b616579a_8f1fc2ff",
+      "range": {
+        "startLine": 5621,
+        "startChar": 23,
+        "endLine": 5621,
+        "endChar": 30
+      },
+      "revId": "b771297d08522ec41ad1ae5863fd0af34c0fd122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5adde60a_471b2ca3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5621,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-02T07:30:10Z",
+      "side": 1,
+      "message": "Thanks for spelling this out in such detail. I think I got it.\n\nIndeed, I would have assumed that we want 1:1 between Isolate/Group and keep process-wide separate. It\u0027s unfortunate that there\u0027s more resources process-wide so that we cannot get intuitive coupling here.",
+      "parentUuid": "ea55afa7_f22684f9",
       "range": {
         "startLine": 5621,
         "startChar": 23,
