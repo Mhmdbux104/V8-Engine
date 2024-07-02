@@ -2001,7 +2001,9 @@ void Heap::StartIncrementalMarking(GCFlags gc_flags,
   std::vector<Isolate*> paused_clients =
       PauseConcurrentThreadsInClients(collector);
 
-  RecomputeLimitsAfterLoadingIfNeeded();
+  if (collector == GarbageCollector::MARK_COMPACTOR) {
+    RecomputeLimitsAfterLoadingIfNeeded();
+  }
 
   // Now that sweeping is completed, we can start the next full GC cycle.
   tracer()->StartCycle(collector, gc_reason, nullptr,
@@ -2424,7 +2426,8 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
   ResumeConcurrentThreadsInClients(std::move(paused_clients));
 
   RecomputeLimits(collector, atomic_pause_end_time);
-  if (ShouldOptimizeForLoadTime()) {
+  if ((collector == GarbageCollector::MARK_COMPACTOR) &&
+      ShouldOptimizeForLoadTime()) {
     update_allocation_limits_after_loading_ = true;
   }
 
