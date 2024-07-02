@@ -33,6 +33,24 @@
       "message": "Hm, somehow PS5 (which landed) did *only* include the latest fix, not the original change :/",
       "revId": "1682a70efddefebd4a3ade33a950637fdb9fa631",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "942b7585_301f7cca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-07-02T12:10:17Z",
+      "side": 1,
+      "message": "Oh, I wonder how this happened. I clicked on gerrit on the Reland button on the original change, this generated the commit message automatically. The commit message seems correct (points to the original CL).\nThen I made a new branch and patched it:\n`git new-branch ..`\n`git cl patch \u003cnumber-of-the-reland\u003e`\nWhat did I miss?",
+      "parentUuid": "6a3ded74_f51a1f31",
+      "revId": "1682a70efddefebd4a3ade33a950637fdb9fa631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
