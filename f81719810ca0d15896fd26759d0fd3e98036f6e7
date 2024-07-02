@@ -16,6 +16,253 @@
       "message": "PTAL",
       "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddfc98ae_ebd48004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-02T10:06:45Z",
+      "side": 1,
+      "message": "LGTM with minor comments. Nice!",
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c374d0e_bdea2bd3",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-02T10:06:45Z",
+      "side": 1,
+      "message": "`native_module`",
+      "range": {
+        "startLine": 1258,
+        "startChar": 8,
+        "endLine": 1258,
+        "endChar": 38
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4711e50_f5d5296b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-02T10:06:45Z",
+      "side": 1,
+      "message": "`native_module`",
+      "range": {
+        "startLine": 1268,
+        "startChar": 8,
+        "endLine": 1268,
+        "endChar": 38
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7a453e9_f8aecacc",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-02T10:06:45Z",
+      "side": 1,
+      "message": "You probably meant to drop this?",
+      "range": {
+        "startLine": 446,
+        "startChar": 2,
+        "endLine": 446,
+        "endChar": 44
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5682f088_ab0b16f5",
+        "filename": "test/mjsunit/sandbox/wasm-manipulated-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-02T10:06:45Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d1de60_859e105f",
+        "filename": "test/mjsunit/sandbox/wasm-manipulated-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-02T10:06:45Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c03451_fa307f42",
+        "filename": "test/mjsunit/sandbox/wasm-manipulated-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-02T10:06:45Z",
+      "side": 1,
+      "message": "Please introduce a named constant for this, e.g. `const kWasmInstanceObjectModuleOffset \u003d 16`. When we change object layouts in the future (e.g. adding or removing fields), that makes it much simpler to figure out how to update these tests to remain meaningful.\n\n(We could almost consider introducing a runtime function `%CppOffsetOf(class_name, field_name)` that boils down to `factory-\u003eNewNumber(offsetof(class_name, field_name))`, but for now that\u0027s probably over-engineering it.)",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb2d1ce7_b702cf9d",
+        "filename": "test/mjsunit/sandbox/wasm-manipulated-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-02T10:06:45Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 40,
+        "startChar": 57,
+        "endLine": 40,
+        "endChar": 59
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad97333_1846d888",
+        "filename": "test/mjsunit/sandbox/wasm-manipulated-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-02T10:06:45Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 44,
+        "startChar": 46,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "196d0d2f_51b91e6f",
+        "filename": "test/mjsunit/sandbox/wasm-manipulated-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-02T10:06:45Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 49,
+        "startChar": 63,
+        "endLine": 49,
+        "endChar": 65
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "213f6dbd_41161378",
+        "filename": "test/mjsunit/sandbox/wasm-manipulated-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-02T10:06:45Z",
+      "side": 1,
+      "message": "Is there a particular reason for this wrapper? If you just deleted this line and lines 70/71, wouldn\u0027t the test continue to work just as well?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 44
+      },
+      "revId": "f81719810ca0d15896fd26759d0fd3e98036f6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
