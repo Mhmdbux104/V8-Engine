@@ -176,6 +176,30 @@
       },
       "revId": "b771297d08522ec41ad1ae5863fd0af34c0fd122",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a543704_a5c833e0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5621,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-02T11:00:49Z",
+      "side": 1,
+      "message": "I\u0027m leaning towards letting the IsolateGroup own resources that can be shared between Isolates: shared RO heap and shared RW heap and CodeRange (in case external code space is enabled). At the same time shareability of the RO heap cross-group becomes an implementation detail of the IsolateGroup and RO heap. \n\nTheoretically, such an approach might be useful even for non-pointer-compressed case for more fine grained control between which Isolates are allowed to share data (only those which belong to the same group).",
+      "parentUuid": "08e43d1e_89ebf086",
+      "range": {
+        "startLine": 5621,
+        "startChar": 23,
+        "endLine": 5621,
+        "endChar": 30
+      },
+      "revId": "b771297d08522ec41ad1ae5863fd0af34c0fd122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
