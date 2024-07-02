@@ -22,6 +22,30 @@
       },
       "revId": "ac3021f6bf2fcdfe639091751fec952add905891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd7ad5c8_60505eda",
+        "filename": "test/mjsunit/d8/d8-worker-onmessage-ping-pong.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-02T10:10:15Z",
+      "side": 1,
+      "message": "Initially it was, but then I decided to keep it because it helped me differentiate between this test passing because nothing ran, vs because it ran successfully.",
+      "parentUuid": "0e03e374_0cbdac68",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "ac3021f6bf2fcdfe639091751fec952add905891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
