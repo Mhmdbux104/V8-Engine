@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa109f50_b3b30633",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 41
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9735a9a4_82516d92",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36d338f6_7d0f9880",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c12d08ee_7f7ca01d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 41
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36d338f6_7d0f9880",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99c722c2_9c237e3b",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-06-28T20:55:23Z",
       "side": 1,
       "message": "Please also add a comment that async generators is known to be broken currently and is left as a TODO.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e53829c_d6418370",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 41
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99c722c2_9c237e3b",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e83248a_a00bad45",
+        "filename": "BUILD.bazel",
+        "patchSetId": 41
+      },
+      "lineNbr": 1284,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54123c95_622d9534",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dccfd079_ee04d0b3",
@@ -122,6 +194,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cc73ba4_22b5e721",
+        "filename": "src/builtins/builtins-disposable-stack-async.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "In `js-disposable-stack.cc`, where we prepare the context for promise_then, the following code is used:\n\n```\nif (maybe_error.ToHandle(\u0026existing_error)) {\n    async_disposable_stack_context-\u003eset(\n        AsyncDisposableStackContextSlots::kError, *existing_error);\n  } else {\n    async_disposable_stack_context-\u003eset(\n        AsyncDisposableStackContextSlots::kError,\n        ReadOnlyRoots(isolate).the_hole_value());\n  }\n```\nIn this code, I was trying to save existing code in `kError` if there is any and pass the hole if there is no existing error. Is this what you are asking about?",
+      "parentUuid": "dccfd079_ee04d0b3",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7de423a1_280bb7b6",
         "filename": "src/builtins/builtins-disposable-stack-async.cc",
         "patchSetId": 41
@@ -133,6 +223,24 @@
       "writtenOn": "2024-06-28T20:55:23Z",
       "side": 1,
       "message": "Please copy paste the spec steps from https://tc39.es/proposal-explicit-resource-management/#sec-getdisposemethod here.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5dc77a_e453e308",
+        "filename": "src/builtins/builtins-disposable-stack-async.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7de423a1_280bb7b6",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +268,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12248b78_29a5df86",
+        "filename": "src/builtins/builtins-disposable-stack-async.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Yes. Let\u0027s complete the rejection handling in the follow-up CL as we planned. I changed this part to UNIMPLEMENTED().",
+      "parentUuid": "49107fbe_ad573721",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4f5cdb5_9c7a6fc4",
@@ -173,6 +305,24 @@
       "writtenOn": "2024-06-28T20:55:23Z",
       "side": 1,
       "message": "Eh, probably don\u0027t need to print the encoded value here and above.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf070f3d_bb7762d7",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4f5cdb5_9c7a6fc4",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -200,6 +350,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "128fee91_6195216c",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 3210,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "537612d9_70ae33dd",
+      "range": {
+        "startLine": 3210,
+        "startChar": 7,
+        "endLine": 3210,
+        "endChar": 24
+      },
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fff415bd_c091341c",
@@ -217,6 +391,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde60f35_edff7372",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 5835,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "That\u0027s a good point. Just removed it.",
+      "parentUuid": "fff415bd_c091341c",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2528a97_1e3dd6ee",
@@ -230,6 +422,24 @@
       "writtenOn": "2024-06-28T20:55:23Z",
       "side": 1,
       "message": "You don\u0027t need to manually create and stash this map on the `NativeContext`, since this the user-exposed constructor and isn\u0027t used internally, unlike the base constructor. Instead, you should pass the right `InstanceType` to `InstallFunction` below, and then use `GetDerivedMap` inside the constructor to get the map.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f166879c_c6f70c03",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 5854,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2528a97_1e3dd6ee",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -257,6 +467,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55828f9_c36497d8",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 5858,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebdd323a_e53a0c3f",
+      "range": {
+        "startLine": 5858,
+        "startChar": 60,
+        "endLine": 5858,
+        "endChar": 74
+      },
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de815c43_4c564642",
@@ -270,6 +504,24 @@
       "writtenOn": "2024-06-28T20:55:23Z",
       "side": 1,
       "message": "There needs to be an `InstallWithIntrinsicDefaultProto` call here as well for the type. See the spec link in the comment above that method for why it\u0027s needed. It\u0027s a JS quirk.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4482e0d5_4595ade6",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 5860,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de815c43_4c564642",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -291,6 +543,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "823b989a_c4fd9457",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2734c404_74ac4fcf",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34a193a5_446f096e",
@@ -308,6 +578,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5502ad63_69c00f8c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 2656,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34a193a5_446f096e",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "914cae9f_af255a8f",
@@ -321,6 +609,24 @@
       "writtenOn": "2024-06-28T20:55:23Z",
       "side": 1,
       "message": "```suggestion\n        if (has_await_using) BuildAwait();\n```\n\nI don\u0027t think you need both `BuildAsyncDisposeScope` and `BuildDisposeScope` and both `Runtime::kDisposeDisposableStack` and `Runtime::kDisposeAsyncDisposableStack`. Since a scope can have both `has_using_declaration() \u003d\u003d true \u0026\u0026 has_await_using_declaration() \u003d\u003d true`, you can pass in whether the scope has `await using`, and generate the await conditionally.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83404f67_4162fb15",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "I agree with the first part but not quite sure about the runtime functions. I explained in more details on your comment on `js-disposable-stack.cc`.",
+      "parentUuid": "914cae9f_af255a8f",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -365,6 +671,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bdc459f_63a3739c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 4393,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "I agree. Done",
+      "parentUuid": "ded28992_1e74c4a5",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf612f0_77937660",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 4393,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "That\u0027s right. Thanks for catching this. Done.",
+      "parentUuid": "efcd309e_3405c928",
+      "range": {
+        "startLine": 4393,
+        "startChar": 8,
+        "endLine": 4393,
+        "endChar": 10
+      },
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea4ce314_cf403016",
@@ -378,6 +726,24 @@
       "writtenOn": "2024-06-28T20:55:23Z",
       "side": 1,
       "message": "Do you need these?",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31c8e6f_93ea4b25",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "I used them in bootsrtapper.cc: \n```\nnative_context()-\u003eset_initial_sync_disposable_stack_prototype(\n      *sync_disposable_stack_prototype);\n```",
+      "parentUuid": "ea4ce314_cf403016",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -399,6 +765,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1978f5a9_ded4053f",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Previously, I used them in bootsrtapper.cc. After applying your comments, I don\u0027t need them anymore. So I removed them.",
+      "parentUuid": "2e4e3cb6_fecdd622",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4529e921_ea31c079",
@@ -412,6 +796,24 @@
       "writtenOn": "2024-06-28T20:55:23Z",
       "side": 1,
       "message": "While creating an actual closure here is correct, I think you can avoid the allocation altogether. This async-from-sync adapter closure never escapes to user code AFAICT, so you could implement this as another per-resource state. That way, during disposal itself you\u0027d know whether a resource is: sync, async, or async-from-sync, and avoid the allocation.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f21d550c_65bcfcf0",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Responded in the related comment.",
+      "parentUuid": "4529e921_ea31c079",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -435,6 +837,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "681ab9b5_c26d83fd",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "From what part of the spec?",
+      "parentUuid": "fc0bc0ce_4c0687ba",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79f7d478_41af4e80",
         "filename": "src/objects/js-disposable-stack.cc",
         "patchSetId": 41
@@ -446,6 +866,24 @@
       "writtenOn": "2024-06-28T20:55:23Z",
       "side": 1,
       "message": "This is the same confusion as above about error handling. `result.is_null()` is always false if `result.ToHandle()` returned true. You should be catching the exception and passing that for the error case.\n\nPlease add tests for these error cases to test that the correct exceptions are being passed to the rejections.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a305d99_1f4eee03",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "I will complete the exception handling in a follow up CL. Here, I will add UNIMPLEMENTED() same as the other place.",
+      "parentUuid": "79f7d478_41af4e80",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -473,6 +911,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "348a27b6_4028af32",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd3b5c41_a8612851",
+      "range": {
+        "startLine": 44,
+        "startChar": 21,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d212f111_6d1d70b7",
@@ -486,6 +948,30 @@
       "writtenOn": "2024-06-28T20:55:23Z",
       "side": 1,
       "message": "Same for `JSReceiver` here.",
+      "range": {
+        "startLine": 84,
+        "startChar": 14,
+        "endLine": 84,
+        "endChar": 23
+      },
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5416680c_2edd56cc",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d212f111_6d1d70b7",
       "range": {
         "startLine": 84,
         "startChar": 14,
@@ -530,6 +1016,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "882720fa_b862a903",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Yeah. Thanks for the reminder for adding a TODO on that.",
+      "parentUuid": "80e2ea18_239b570f",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5faace00_f17d3f63",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "This method, `DisposeAsyncResources` can handle a mix of sync and async resources. Even if we have just one async method, we will call this method . So that covers having all async resources as well. The next method, `DisposeResources` can handle all sync resources case. The reason I have two copies is the return type for each method. In case of a mix of sync and async and all async resources, the return type is a promise, but in case of all sync resources, the return value is `Maybe\u003cbool\u003e`. Does that makes sense?",
+      "parentUuid": "ca9e06c7_be3aa599",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31893d38_cca94de5",
@@ -543,6 +1065,24 @@
       "writtenOn": "2024-06-28T20:55:23Z",
       "side": 1,
       "message": "It seems simpler to structure this if-else chain the following way:\n\n```\nif (call_type \u003d\u003d kValueIsReceiver) {\n  result \u003d Call(...);\n} else {\n  DCHECK_EQ(kValueIsArgument, call_type);\n  result \u003d Call(...);\n}\n\nif (hint \u003d\u003d kAsyncDispose) {\n  return AwaitPoint(...);\n}\n```",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "925d8c02_03d8a7fd",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "That makes sense. Done",
+      "parentUuid": "31893d38_cca94de5",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -566,6 +1106,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc80ea81_916d4d44",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "I think we need this here, because we may have a mix of `sync` and `async` disposals. In that case, we need to have a returned promise at the end.",
+      "parentUuid": "83e0c61c_63fba763",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c125bc44_c5b27f3a",
         "filename": "src/objects/js-disposable-stack.h",
         "patchSetId": 41
@@ -577,6 +1135,24 @@
       "writtenOn": "2024-06-28T20:55:23Z",
       "side": 1,
       "message": "These type names are too generic since they\u0027re inside `namespace internal`. Please prefix with `Dispose` or something similar.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d10c730_8caa777d",
+        "filename": "src/objects/js-disposable-stack.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c125bc44_c5b27f3a",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -598,6 +1174,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d8a952_d2c52e3a",
+        "filename": "src/objects/js-disposable-stack.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6c49443_ae7179bc",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0b809bf_931ce8df",
@@ -611,6 +1205,24 @@
       "writtenOn": "2024-06-28T20:55:23Z",
       "side": 1,
       "message": "`kMethodContextLength` reads weird, maybe just `kLength` and change the enum to an `enum class`?",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e56e28c3_8345907f",
+        "filename": "src/objects/js-disposable-stack.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0b809bf_931ce8df",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -634,6 +1246,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0524d60_ca82548c",
+        "filename": "src/objects/js-disposable-stack.tq",
+        "patchSetId": 41
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "I am not sure if it a good idea. `KAsyncFromSyncDispose` is a subset of `KAsyncDiispose` and we do not know if that is the hint in bytecode generator when we call the runtime add method. Then in `Runtime_AddAsyncDisposableValue`, we need to get the method and (maybe) update the hint (that means adding a new method and call it to see if the hint is async but the dispose method is sync?). What will be the advantage of adding this hint to allocate closure?",
+      "parentUuid": "26599a71_1972a7a8",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85a2228a_6f651f15",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 41
@@ -645,6 +1275,24 @@
       "writtenOn": "2024-06-28T20:55:23Z",
       "side": 1,
       "message": "Please add a comment for why only a single suspend point is needed.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75eb1e7a_6faed2e9",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 5165,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85a2228a_6f651f15",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -662,6 +1310,24 @@
       "writtenOn": "2024-06-28T20:55:23Z",
       "side": 1,
       "message": "What are these two runtime functions for? Also odd that they\u0027re called `Initialize` but do an allocation.",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd34e3ab_1ce90ce1",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-02T18:54:05Z",
+      "side": 1,
+      "message": "I added them at some point to use in their developer exposed builtins but ended up not using them. I forgot to remove them. Thanks for the catch.",
+      "parentUuid": "22498793_0f644dc3",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
