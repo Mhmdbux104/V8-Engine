@@ -250,6 +250,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90454392_6c72e101",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-07-02T09:03:39Z",
+      "side": 1,
+      "message": "I double checked the code now and you\u0027re right. I forgot that we don\u0027t account the page as allocated, and we only increase the allocation bytes when we allocate a lab. In that case, there\u0027s no reason to count the whole page as marked. Only the LABs need to be counted as marked.",
+      "parentUuid": "9bdb2cba_47fa2549",
+      "range": {
+        "startLine": 906,
+        "startChar": 51,
+        "endLine": 906,
+        "endChar": 77
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86eaefc8_134dcef8",
         "filename": "src/heap/main-allocator.cc",
         "patchSetId": 13
