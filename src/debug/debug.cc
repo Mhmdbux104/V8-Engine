@@ -2637,6 +2637,14 @@ debug::Location GetDebugLocation(Handle<Script> script, int source_position) {
 }
 }  // namespace
 
+bool Debug::IsFunctionBlackboxed(DirectHandle<Script> script, const int start,
+                                 const int end) {
+  debug::Location start_location = GetDebugLocation(script, start);
+  debug::Location end_location = GetDebugLocation(script, end);
+  return debug_delegate_->IsFunctionBlackboxed(
+      ToApiHandle<debug::Script>(script), start_location, end_location);
+}
+
 bool Debug::IsBlackboxed(DirectHandle<SharedFunctionInfo> shared) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   if (!debug_delegate_) return !shared->IsSubjectToDebugging();
@@ -2652,12 +2660,10 @@ bool Debug::IsBlackboxed(DirectHandle<SharedFunctionInfo> shared) {
       DCHECK(IsScript(shared->script()));
       Handle<Script> script(Cast<Script>(shared->script()), isolate_);
       DCHECK(script->IsUserJavaScript());
-      debug::Location start = GetDebugLocation(script, shared->StartPosition());
-      debug::Location end = GetDebugLocation(script, shared->EndPosition());
       {
         RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebuggerCallback);
-        is_blackboxed = debug_delegate_->IsFunctionBlackboxed(
-            ToApiHandle<debug::Script>(script), start, end);
+        is_blackboxed = this->IsFunctionBlackboxed(
+            script, shared->StartPosition(), shared->EndPosition());
       }
     }
     debug_info->set_debug_is_blackboxed(is_blackboxed);
