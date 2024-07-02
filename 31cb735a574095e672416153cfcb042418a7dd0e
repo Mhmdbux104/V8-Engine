@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ce3242_f4467f54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-07-02T14:07:42Z",
+      "side": 1,
+      "message": "Thank you! \nSeems like all tsan bots I added passed (Patchset 3 checks), so should not cause issues.",
+      "revId": "31cb735a574095e672416153cfcb042418a7dd0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
