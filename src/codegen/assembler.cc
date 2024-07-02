@@ -50,14 +50,15 @@
 namespace v8 {
 namespace internal {
 
-AssemblerOptions AssemblerOptions::Default(Isolate* isolate) {
+AssemblerOptions AssemblerOptions::Default(Isolate* isolate,
+                                           bool allow_root_relative_access) {
   AssemblerOptions options;
   const bool serializer = isolate->serializer_enabled();
   const bool generating_embedded_builtin =
       isolate->IsGeneratingEmbeddedBuiltins();
   options.record_reloc_info_for_serialization = serializer;
   options.enable_root_relative_access =
-      !serializer && !generating_embedded_builtin;
+      allow_root_relative_access && !serializer && !generating_embedded_builtin;
 #ifdef USE_SIMULATOR
   // Even though the simulator is enabled, we may still need to generate code
   // that may need to run on both the simulator and real hardware. For example,

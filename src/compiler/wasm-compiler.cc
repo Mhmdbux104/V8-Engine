@@ -8809,7 +8809,7 @@ wasm::WasmCode* CompileWasmJSFastCallWrapper(wasm::NativeModule* native_module,
   const char* debug_name = "WasmJSFastApiCall";
   wasm::WasmCompilationResult result = Pipeline::GenerateCodeForWasmNativeStub(
       call_descriptor, mcgraph, CodeKind::WASM_TO_JS_FUNCTION, debug_name,
-      WasmStubAssemblerOptions(), source_positions);
+      WasmStubAssemblerOptionsWithRootAccess(), source_positions);
   {
     std::unique_ptr<wasm::WasmCode> wasm_code = native_module->AddCode(
         wasm::kAnonymousFuncIndex, result.code_desc, result.frame_slot_count,
@@ -8945,7 +8945,9 @@ Handle<Code> CompileCWasmEntry(Isolate* isolate, const wasm::FunctionSig* sig,
   std::unique_ptr<TurbofanCompilationJob> job(
       Pipeline::NewWasmHeapStubCompilationJob(
           isolate, incoming, std::move(zone), graph, CodeKind::C_WASM_ENTRY,
-          std::move(name_buffer), AssemblerOptions::Default(isolate)));
+          std::move(name_buffer),
+          AssemblerOptions::Default(isolate,
+                                    !incoming->InitializeRootRegister())));
 
   CHECK_NE(job->ExecuteJob(isolate->counters()->runtime_call_stats(), nullptr),
            CompilationJob::FAILED);
@@ -9200,6 +9202,18 @@ AssemblerOptions WasmAssemblerOptions() {
 }
 
 AssemblerOptions WasmStubAssemblerOptions() {
+  return AssemblerOptions{
+      // Relocation info not necessary because stubs are not serialized.
+      .record_reloc_info_for_serialization = false,
+      .enable_root_relative_access = false,
+#ifdef USE_SIMULATOR
+      .enable_simulator_code = true,
+#endif
+      .is_wasm = true,
+  };
+}
+
+AssemblerOptions WasmStubAssemblerOptionsWithRootAccess() {
   return AssemblerOptions{
       // Relocation info not necessary because stubs are not serialized.
       .record_reloc_info_for_serialization = false,
