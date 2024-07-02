@@ -75,9 +75,10 @@ class StringOutputStream : public v8::OutputStream {
 };
 }  // anonymous namespace
 
-D8Console::D8Console(Isolate* isolate) : isolate_(isolate) {
-  default_timer_ = base::TimeTicks::Now();
-}
+D8Console::D8Console(Isolate* isolate)
+    : isolate_(isolate),
+      default_timer_(base::TimeTicks::Now()),
+      origin_(default_timer_) {}
 
 D8Console::~D8Console() { DCHECK_NULL(profiler_); }
 
@@ -174,6 +175,29 @@ void D8Console::Time(const debug::ConsoleCallArguments& args,
   }
 }
 
+void D8Console::TimeLog(const debug::ConsoleCallArguments& args,
+                        const v8::debug::ConsoleContext&) {
+  if (i::v8_flags.correctness_fuzzer_suppressions) return;
+  base::TimeDelta delta;
+  if (args.Length() == 0) {
+    delta = base::TimeTicks::Now() - default_timer_;
+    printf("console.timeLog: default, %f\n", delta.InMillisecondsF());
+  } else {
+    base::TimeTicks now = base::TimeTicks::Now();
+    Local<Value> arg = args[0];
+    Local<String> label;
+    v8::TryCatch try_catch(isolate_);
+    if (!arg->ToString(isolate_->GetCurrentContext()).ToLocal(&label)) return;
+    v8::String::Utf8Value utf8(isolate_, label);
+    std::string string(*utf8);
+    auto find = timers_.find(string);
+    if (find != timers_.end()) {
+      delta = now - find->second;
+    }
+    printf("console.timeLog: %s, %f\n", *utf8, delta.InMillisecondsF());
+  }
+}
+
 void D8Console::TimeEnd(const debug::ConsoleCallArguments& args,
                         const v8::debug::ConsoleContext&) {
   if (i::v8_flags.correctness_fuzzer_suppressions) return;
@@ -201,7 +225,7 @@ void D8Console::TimeEnd(const debug::ConsoleCallArguments& args,
 void D8Console::TimeStamp(const debug::ConsoleCallArguments& args,
                           const v8::debug::ConsoleContext&) {
   if (i::v8_flags.correctness_fuzzer_suppressions) return;
-  base::TimeDelta delta = base::TimeTicks::Now() - default_timer_;
+  base::TimeDelta delta = base::TimeTicks::Now() - origin_;
   if (args.Length() == 0) {
     printf("console.timeStamp: default, %f\n", delta.InMillisecondsF());
   } else {
