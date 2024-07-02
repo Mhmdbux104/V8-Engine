@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0928eae_ebd62720",
+        "filename": "src/d8/d8-console.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-02T12:01:12Z",
+      "side": 1,
+      "message": "I think that sounds reasonable, if we\u0027re already matching behaviour. We already support exceptions in ToString, afaict.",
+      "parentUuid": "6a835261_de352ae8",
+      "range": {
+        "startLine": 80,
+        "startChar": 21,
+        "endLine": 80,
+        "endChar": 43
+      },
+      "revId": "45b9c1fd57be39af40f16bede3866c148bf77736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d87e24d6_52fe2a41",
         "filename": "src/d8/d8-console.h",
         "patchSetId": 2
