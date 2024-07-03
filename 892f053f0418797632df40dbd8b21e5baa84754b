@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa199c7_b7e2b94f",
+        "filename": "test/mjsunit/compiler/fast-api-calls-throw.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-03T15:30:15Z",
+      "side": 1,
+      "message": "Hi Andreas,\n\nThis check fails on ppc in about 1 in 6k runs were exception comes from `slow` callback instead, this is the output error:\n```\nError: Exception from slow callback\\n\n```\n\nIs this expected? if not then would you know what could possibly cause this?",
+      "revId": "892f053f0418797632df40dbd8b21e5baa84754b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
