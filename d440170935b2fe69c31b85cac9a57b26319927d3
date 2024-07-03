@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e1f362_590b5585",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-03T15:17:47Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "d440170935b2fe69c31b85cac9a57b26319927d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa15075_ad24d4da",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3638,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-03T15:17:47Z",
+      "side": 1,
+      "message": "Lets add a comment here saying that while RO values are generally filtered, we may have overriden a non-RO value with an RO value.",
+      "range": {
+        "startLine": 3638,
+        "startChar": 10,
+        "endLine": 3638,
+        "endChar": 25
+      },
+      "revId": "d440170935b2fe69c31b85cac9a57b26319927d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
