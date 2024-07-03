@@ -1741,22 +1741,14 @@ MaybeHandle<String> ValueDeserializer::ReadTwoByteString(
   return string;
 }
 
-bool ValueDeserializer::ReadExpectedString(DirectHandle<String> expected) {
+bool ValueDeserializer::ReadExpectedString(SerializationTag tag,
+                                           uint32_t byte_length,
+                                           DirectHandle<String> expected) {
   DisallowGarbageCollection no_gc;
   // In the case of failure, the position in the stream is reset.
   const uint8_t* original_position = position_;
 
-  SerializationTag tag;
-  uint32_t byte_length;
   base::Vector<const uint8_t> bytes;
-  if (!ReadTag().To(&tag) || !ReadVarint<uint32_t>().To(&byte_length)) {
-    return {};
-  }
-  // Length is also checked in ReadRawBytes.
-#ifdef V8_VALUE_DESERIALIZER_HARD_FAIL
-  CHECK_LE(byte_length,
-           static_cast<uint32_t>(std::numeric_limits<int32_t>::max()));
-#endif  // V8_VALUE_DESERIALIZER_HARD_FAIL
   if (!ReadRawBytes(byte_length).To(&bytes)) {
     position_ = original_position;
     return false;
@@ -2500,6 +2492,17 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
         return Just(static_cast<uint32_t>(properties.size()));
       }
 
+      const uint8_t* start_position = position_;
+      uint32_t byte_length;
+      if (!ReadTag().To(&tag) || !ReadVarint<uint32_t>().To(&byte_length)) {
+        return Nothing<uint32_t>();
+      }
+      // Length is also checked in ReadRawBytes.
+#ifdef V8_VALUE_DESERIALIZER_HARD_FAIL
+      CHECK_LE(byte_length,
+               static_cast<uint32_t>(std::numeric_limits<int32_t>::max()));
+#endif  // V8_VALUE_DESERIALIZER_HARD_FAIL
+
       // Determine the key to be used and the target map to transition to, if
       // possible. Transitioning may abort if the key is not a string, or if no
       // transition was found.
@@ -2508,14 +2511,16 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
       Handle<String> expected_key;
       {
         TransitionsAccessor transitions(isolate_, *map);
-        expected_key = transitions.ExpectedTransitionKey();
+        expected_key = transitions.ExpectedTransitionKey(byte_length);
         if (!expected_key.is_null()) {
-          target = transitions.ExpectedTransitionTarget();
+          target = transitions.ExpectedTransitionTarget(byte_length);
         }
       }
-      if (!expected_key.is_null() && ReadExpectedString(expected_key)) {
+      if (!expected_key.is_null() &&
+          ReadExpectedString(tag, byte_length, expected_key)) {
         key = expected_key;
       } else {
+        position_ = start_position;
         if (!ReadObject().ToHandle(&key) || !IsValidObjectKey(*key, isolate_)) {
           return Nothing<uint32_t>();
         }
