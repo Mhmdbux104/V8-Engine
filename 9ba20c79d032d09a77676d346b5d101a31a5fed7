@@ -204,6 +204,24 @@
       "message": "Please wrap the lines at 80 chars.\n\nBTW, it might be useful to have a multi-cage mode that enforces all isolates to be allocated in one isolate group.",
       "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7edb0aa_83d81b67",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 18
+      },
+      "lineNbr": 1366,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-07-03T07:29:36Z",
+      "side": 1,
+      "message": "On this last comment -- I have a WIP that does this, https://chromium-review.googlesource.com/c/v8/v8/+/5670366?usp\u003ddashboard.  Actually it changes so that unless the user specifies an isolate group, all isolates go in the default group.  I realized though that it causes the real multi-cage use case to be untested.  So like you say, it might makes sense to have two multi-cage configurations for testing purposes: one which is maximally multicage and one which puts everything in one isolate.\n\nFrom the multi-cage POV it would be best if we could remove the V8_COMPRESS_POINTERS_IN_SHARED_CAGE configuration entirely; whether isolates all go in one cage or not would be a run-time property.  But, perhaps this has an overhead.  I think we will be able to see the impact when we manage to get to multiple sandboxes (in about 6 patches or so, we think).",
+      "parentUuid": "92899c8c_1d1fd1fd",
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
