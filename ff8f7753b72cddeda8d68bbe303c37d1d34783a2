@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "788b2361_c0e64180",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T15:13:36Z",
+      "side": 1,
+      "message": "lgtm with a comment",
+      "revId": "ff8f7753b72cddeda8d68bbe303c37d1d34783a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8432d7c4_ebac9b1f",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T15:13:36Z",
+      "side": 1,
+      "message": "No, not `done`. We can go to the next argument. However, given that we don\u0027t loop over incoming arguments the only option is indeed to go to `slow_path`.",
+      "range": {
+        "startLine": 420,
+        "startChar": 39,
+        "endLine": 420,
+        "endChar": 43
+      },
+      "revId": "ff8f7753b72cddeda8d68bbe303c37d1d34783a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
