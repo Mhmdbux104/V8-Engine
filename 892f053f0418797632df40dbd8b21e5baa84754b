@@ -70,6 +70,24 @@
       "parentUuid": "46cf5dd7_9b166328",
       "revId": "892f053f0418797632df40dbd8b21e5baa84754b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f1af25_60cc2bb2",
+        "filename": "test/mjsunit/compiler/fast-api-calls-throw.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-03T18:27:51Z",
+      "side": 1,
+      "message": "Thank you for the details,\n\nI don\u0027t think `--isolate` is being used, these are the flags which are passed from the top of this file:\n```\nout/ppc64.release/d8 --test test/mjsunit/mjsunit.js test/mjsunit/compiler/fast-api-calls-throw.js --random-seed\u003d135421590 --nohard-abort --testing-d8-test-runner --stress-incremental-marking --turbo-fast-api-calls --expose-fast-api --allow-natives-syntax --turbofan --turboshaft --no-always-turbofan --deopt-every-n-times\u003d0 --turboshaft-wasm --no-liftoff --wasm-fast-api --wasm-lazy-compilation\n```\nSo if the scenario you explained happens and a regular API gets called then how can we deal with it in this test?",
+      "parentUuid": "2722152d_751a0197",
+      "revId": "892f053f0418797632df40dbd8b21e5baa84754b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
