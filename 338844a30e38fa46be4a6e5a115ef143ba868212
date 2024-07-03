@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd6aa2a_fe9cab43",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-07-03T16:05:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "65dc9aa1_b7050683",
+      "revId": "338844a30e38fa46be4a6e5a115ef143ba868212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e2cf09e_91e76c14",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-07-03T13:42:51Z",
       "side": 1,
       "message": "Can you move this to a helper method?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "338844a30e38fa46be4a6e5a115ef143ba868212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edef6d6e_02f16fa9",
+        "filename": "test/unittests/heap/conservative-stack-visitor-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-07-03T16:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e2cf09e_91e76c14",
       "range": {
         "startLine": 33,
         "startChar": 0,
