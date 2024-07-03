@@ -506,6 +506,22 @@ class IndirectPointerSlot
 #endif  // V8_ENABLE_SANDBOX
 };
 
+// An LeaptieringHandleSlot instance describes a 32-bit field ("slot")
+// containing an LeaptieringHandle, i.e. an index referencing an entry in the
+// leaptiering table.
+class LeaptieringHandleSlot
+    : public SlotBase<LeaptieringHandleSlot, LeaptieringHandle,
+                      kTaggedSize /* slot alignment */> {
+ public:
+  LeaptieringHandleSlot() : SlotBase(kNullAddress) {}
+  explicit LeaptieringHandleSlot(Address ptr) : SlotBase(ptr) {}
+
+  inline LeaptieringHandle Relaxed_LoadHandle() const;
+  inline LeaptieringHandle Acquire_LoadHandle() const;
+  inline void Relaxed_StoreHandle(LeaptieringHandle handle) const;
+  inline void Release_StoreHandle(LeaptieringHandle handle) const;
+};
+
 class WritableJitAllocation;
 
 template <typename SlotT>

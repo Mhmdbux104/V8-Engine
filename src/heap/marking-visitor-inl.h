@@ -25,6 +25,7 @@
 #include "src/objects/smi.h"
 #include "src/objects/string.h"
 #include "src/sandbox/external-pointer-inl.h"
+#include "src/sandbox/leaptiering-table-inl.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -280,6 +281,17 @@ template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitTrustedPointerTableEntry(
     Tagged<HeapObject> host, IndirectPointerSlot slot) {
   concrete_visitor()->MarkPointerTableEntry(host, slot);
+}
+
+template <typename ConcreteVisitor>
+void MarkingVisitorBase<ConcreteVisitor>::VisitLeaptieringEntry(
+    Tagged<HeapObject> host, LeaptieringHandleSlot slot) {
+#ifdef V8_ENABLE_SANDBOX
+  LeaptieringTable* table = GetProcessWideLeaptieringTable();
+  LeaptieringTable::Space* space = heap_->leaptiering_table_space();
+  LeaptieringHandle handle = slot.Relaxed_LoadHandle();
+  table->Mark(space, handle);
+#endif  // V8_ENABLE_SANDBOX
 }
 
 // ===========================================================================

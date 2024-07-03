@@ -129,6 +129,8 @@ class ReferenceSummarizerMarkingVisitor
                             ExternalPointerSlot slot) override {}
   void VisitCppHeapPointer(Tagged<HeapObject> host,
                            CppHeapPointerSlot slot) override {}
+  void VisitLeaptieringEntry(Tagged<HeapObject> host,
+                             LeaptieringHandleSlot slot) override {}
 
  private:
   ReferenceSummarizerMarkingState* marking_state_;
