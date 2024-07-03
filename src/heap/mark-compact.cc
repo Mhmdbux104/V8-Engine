@@ -3635,9 +3635,8 @@ void MarkCompactCollector::ClearTrivialWeakReferences() {
     MaybeObjectSlot location(slot.slot);
     if ((*location).GetHeapObjectIfWeak(&value)) {
       DCHECK(!IsCell(value));
-      DCHECK(!InReadOnlySpace(value));
-      DCHECK(!IsMap(value));
-      if (non_atomic_marking_state_->IsMarked(value)) {
+      if (InReadOnlySpace(value) ||
+          non_atomic_marking_state_->IsMarked(value)) {
         // The value of the weak reference is alive.
         RecordSlot(slot.heap_object, HeapObjectSlot(location), value);
       } else {
@@ -3661,14 +3660,13 @@ void MarkCompactCollector::ClearNonTrivialWeakReferences() {
     MaybeObjectSlot location(slot.slot);
     if ((*location).GetHeapObjectIfWeak(&value)) {
       DCHECK(!IsCell(value));
-      DCHECK(!InReadOnlySpace(value));
-      DCHECK(IsMap(value));
-      if (non_atomic_marking_state_->IsMarked(value)) {
+      if (InReadOnlySpace(value) ||
+          non_atomic_marking_state_->IsMarked(value)) {
         // The value of the weak reference is alive.
         RecordSlot(slot.heap_object, HeapObjectSlot(location), value);
       } else {
-        // The map is non-live.
-        if (V8_LIKELY(!SpecialClearMapSlot(slot.heap_object, Cast<Map>(value),
+        if (V8_LIKELY(!IsMap(value) ||
+                      !SpecialClearMapSlot(slot.heap_object, Cast<Map>(value),
                                            location))) {
           location.store(cleared_weak_ref);
         }
