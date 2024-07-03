@@ -21,9 +21,21 @@ namespace compiler {
   } while (false)
 
 namespace {
-bool IsSmall(int const size) {
-  return size <= v8_flags.max_inlined_bytecode_size_small;
+bool ShouldGreedyInline(int const size) {
+  return size <= v8_flags.max_inlined_bytecode_size_greedy_inline;
 }
+bool BytecodeShouldCountTowardsBudget(int const bytecode_size) {
+  return bytecode_size > v8_flags.max_inlined_bytecode_size_free_inline;
+}
+bool NodeCountShouldCountTowardsBudget(size_t const node_count) {
+  return node_count >
+         static_cast<size_t>(v8_flags.max_inlined_node_count_free_inline);
+}
+// bool ShouldCountTowardsBudget(int const bytecode_size, int const node_count)
+// {
+//   return BytecodeShouldCountTowardsBudget(bytecode_size) &&
+//          NodeCountShouldCountTowardsBudget(node_count);
+// }
 
 bool CanConsiderForInlining(JSHeapBroker* broker,
                             FeedbackCellRef feedback_cell) {
@@ -162,10 +174,6 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   DCHECK_EQ(mode(), kJSOnly);
   if (!IrOpcode::IsInlineeOpcode(node->opcode())) return NoChange();
 
-  if (total_inlined_bytecode_size_ >= max_inlined_bytecode_size_absolute_) {
-    return NoChange();
-  }
-
   // Check if we already saw that {node} before, and if so, just skip it.
   if (seen_.find(node->id()) != seen_.end()) return NoChange();
 
@@ -180,8 +188,9 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     return NoChange();
   }
 
-  bool can_inline_candidate = false, candidate_is_small = true;
+  bool can_inline_candidate = false, should_greedy_inline = true;
   candidate.total_size = 0;
+  candidate.non_inlined_size = 0;
   FrameState frame_state{NodeProperties::GetFrameStateInput(node)};
   FrameStateInfo const& frame_info = frame_state.frame_state_info();
   Handle<SharedFunctionInfo> frame_shared_info;
@@ -223,6 +232,7 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     if (candidate.can_inline_function[i]) {
       can_inline_candidate = true;
       BytecodeArrayRef bytecode = candidate.bytecode[i].value();
+      candidate.non_inlined_size += bytecode.length();
       candidate.total_size += bytecode.length();
       unsigned inlined_bytecode_size = 0;
       if (OptionalJSFunctionRef function = candidate.functions[i]) {
@@ -231,8 +241,9 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
           candidate.total_size += inlined_bytecode_size;
         }
       }
-      candidate_is_small = candidate_is_small &&
-                           IsSmall(bytecode.length() + inlined_bytecode_size);
+      should_greedy_inline =
+          should_greedy_inline &&
+          ShouldGreedyInline(bytecode.length() + inlined_bytecode_size);
     }
   }
   if (!can_inline_candidate) return NoChange();
@@ -264,10 +275,15 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
 
   // Forcibly inline small functions here. In the case of polymorphic inlining
   // candidate_is_small is set only when all functions are small.
-  if (candidate_is_small) {
-    TRACE("Inlining small function(s) at call site #"
+  if (should_greedy_inline) {
+    TRACE("Greedily inlining small function(s) at call site #"
           << node->id() << ":" << node->op()->mnemonic());
     return InlineCandidate(candidate, true);
+  }
+
+  if (BytecodeShouldCountTowardsBudget(candidate.non_inlined_size) &&
+      total_inlined_bytecode_size_ >= max_inlined_bytecode_size_absolute_) {
+    return NoChange();
   }
 
   // In the general case we remember the candidate for later.
@@ -289,8 +305,14 @@ void JSInliningHeuristic::Finalize() {
     candidates_.erase(i);
 
     // Ignore this candidate if it's no longer valid.
-    if (!IrOpcode::IsInlineeOpcode(candidate.node->opcode())) continue;
-    if (candidate.node->IsDead()) continue;
+    if (!IrOpcode::IsInlineeOpcode(candidate.node->opcode())) {
+      TRACE("    Skipping not InlineeOpcode");
+      continue;
+    }
+    if (candidate.node->IsDead()) {
+      TRACE("    Skipping Dead candidate\n");
+      continue;
+    }
 
     // Make sure we have some extra budget left, so that any small functions
     // exposed by this function would be given a chance to inline.
@@ -298,15 +320,20 @@ void JSInliningHeuristic::Finalize() {
         candidate.total_size * v8_flags.reserve_inline_budget_scale_factor;
     int total_size =
         total_inlined_bytecode_size_ + static_cast<int>(size_of_candidate);
-    if (total_size > max_inlined_bytecode_size_cumulative_) {
+    if (BytecodeShouldCountTowardsBudget(candidate.non_inlined_size) &&
+        total_size > max_inlined_bytecode_size_cumulative_) {
       info_->set_could_not_inline_all_candidates();
       // Try if any smaller functions are available to inline.
+      TRACE("    Skipping because of size too large: total_size="
+            << candidate.total_size);
       continue;
     }
 
     Reduction const reduction = InlineCandidate(candidate, false);
     if (reduction.Changed()) return;
   }
+
+  TRACE("Final size: " << graph()->NodeCount());
 }
 
 namespace {
@@ -708,9 +735,18 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
   DCHECK_NE(node->opcode(), IrOpcode::kJSWasmCall);
 #endif  // V8_ENABLE_WEBASSEMBLY
   if (num_calls == 1) {
+    size_t node_count_before = graph()->NodeCount();
     Reduction const reduction = inliner_.ReduceJSCall(node);
-    if (reduction.Changed()) {
+    size_t node_count_after = graph()->NodeCount();
+    size_t added = node_count_after - node_count_before;
+    TRACE("> NodeCount before=" << node_count_before << " after="
+                                << node_count_after << " ==> added=" << added);
+    if (reduction.Changed() && NodeCountShouldCountTowardsBudget(added)) {
+      TRACE("> Increasing bytecode size by "
+            << candidate.bytecode[0].value().length());
       total_inlined_bytecode_size_ += candidate.bytecode[0].value().length();
+    } else {
+      TRACE("> Small enough, not increasing bytecode size");
     }
     return reduction;
   }
@@ -815,7 +851,8 @@ void JSInliningHeuristic::PrintCandidates() {
   for (const Candidate& candidate : candidates_) {
     os << "- candidate: " << candidate.node->op()->mnemonic() << " node #"
        << candidate.node->id() << " with frequency " << candidate.frequency
-       << ", " << candidate.num_functions << " target(s):" << std::endl;
+       << ", " << "total_size=" << candidate.total_size << ", "
+       << candidate.num_functions << " target(s):" << std::endl;
     for (int i = 0; i < candidate.num_functions; ++i) {
       SharedFunctionInfoRef shared =
           candidate.functions[i].has_value()
