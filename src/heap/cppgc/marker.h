@@ -177,6 +177,8 @@ class V8_EXPORT_PRIVATE MarkerBase {
 
   void HandleNotFullyConstructedObjects();
 
+  virtual void IncrementalMarkingOutOfWorkOnAllocation() = 0;
+
   HeapBase& heap_;
   MarkingConfig config_ = MarkingConfig::Default();
 
@@ -209,6 +211,8 @@ class V8_EXPORT_PRIVATE Marker final : public MarkerBase {
   heap::base::StackVisitor& stack_visitor() final {
     return conservative_marking_visitor_;
   }
+
+  void IncrementalMarkingOutOfWorkOnAllocation() final;
 
  private:
   MutatorMarkingVisitor marking_visitor_;

@@ -560,8 +560,7 @@ void MarkerBase::AdvanceMarkingOnAllocation() {
   StatsCollector::EnabledScope nested_scope(heap().stats_collector(),
                                             StatsCollector::kMarkOnAllocation);
   if (AdvanceMarkingWithLimits()) {
-    // Schedule another incremental task for finalizing without a stack.
-    ScheduleIncrementalMarkingTask();
+    IncrementalMarkingOutOfWorkOnAllocation();
   }
 }
 
@@ -792,6 +791,11 @@ Marker::Marker(HeapBase& heap, cppgc::Platform* platform, MarkingConfig config)
                                     marking_visitor_) {
   concurrent_marker_ = std::make_unique<ConcurrentMarker>(
       heap_, marking_worklists_, *schedule_, platform_);
+}
+
+void Marker::IncrementalMarkingOutOfWorkOnAllocation() {
+  // Schedule another incremental task for finalizing without a stack.
+  ScheduleIncrementalMarkingTask();
 }
 
 }  // namespace internal

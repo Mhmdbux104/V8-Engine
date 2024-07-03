@@ -254,13 +254,13 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
 
   using HeapHandle::is_incremental_marking_in_progress;
 
+  // Used to finalize a GC if supported.
+  virtual void FinalizeIncrementalGarbageCollectionIfNeeded(
+      cppgc::Heap::StackState) = 0;
+
  protected:
   static std::unique_ptr<PageBackend> InitializePageBackend(
       PageAllocator& allocator);
-
-  // Used by the incremental scheduler to finalize a GC if supported.
-  virtual void FinalizeIncrementalGarbageCollectionIfNeeded(
-      cppgc::Heap::StackState) = 0;
 
   virtual bool IsGCAllowed() const;
 

@@ -288,6 +288,11 @@ class UnifiedHeapMarker final : public cppgc::internal::MarkerBase {
     return conservative_marking_visitor_;
   }
 
+  void IncrementalMarkingOutOfWorkOnAllocation() final {
+    heap().FinalizeIncrementalGarbageCollectionIfNeeded(
+        StackState::kMayContainHeapPointers);
+  }
+
  protected:
   cppgc::Visitor& visitor() final { return *marking_visitor_; }
   ::heap::base::StackVisitor& stack_visitor() final {
@@ -1296,6 +1301,14 @@ bool CppHeap::IsGCForbidden() const {
   return (isolate_ && isolate_->InFastCCall() &&
           !v8_flags.allow_allocation_in_fast_api_call) ||
          HeapBase::IsGCForbidden();
+}
+
+void CppHeap::FinalizeIncrementalGarbageCollectionIfNeeded(
+    cppgc::Heap::StackState stack_state) {
+  DCHECK_NOT_NULL(isolate());
+  marking_done_ = true;
+  isolate()->heap()->incremental_marking()->EmbedderRequestGCFinalization(
+      stack_state);
 }
 
 }  // namespace internal

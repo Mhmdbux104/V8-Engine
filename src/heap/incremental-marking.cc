@@ -739,6 +739,37 @@ bool IncrementalMarking::IsAheadOfSchedule() const {
   return true;
 }
 
+void IncrementalMarking::RequestGCFinalization() {
+  DCHECK(IsMajorMarking());
+  DCHECK(IsMajorMarkingComplete());
+
+  // Bail out when an AlwaysAllocateScope is active as the assumption is
+  // that there's no GC being triggered. Check this condition at last
+  // position to allow a completion task to be scheduled.
+  if (!ShouldWaitForTask() && !heap()->always_allocate()) {
+    // When completion task isn't run soon enough, fall back to stack guard
+    // to force completion.
+    major_collection_requested_via_stack_guard_ = true;
+    isolate()->stack_guard()->RequestGC();
+  }
+}
+
+void IncrementalMarking::EmbedderRequestGCFinalization(StackState stack_state) {
+  DCHECK(IsMajorMarking());
+
+  if (!IsMajorMarkingComplete()) return;
+
+  switch (stack_state) {
+    case StackState::kMayContainHeapPointers:
+      RequestGCFinalization();
+      break;
+    case StackState::kNoHeapPointers:
+      heap()->FinalizeIncrementalMarkingAtomically(
+          GarbageCollectionReason::kExternalFinalize);
+      break;
+  }
+}
+
 void IncrementalMarking::AdvanceOnAllocation() {
   DCHECK_EQ(heap_->gc_state(), Heap::NOT_IN_GC);
   DCHECK(v8_flags.incremental_marking);
@@ -747,15 +778,8 @@ void IncrementalMarking::AdvanceOnAllocation() {
   const size_t max_bytes_to_process = GetScheduledBytes(StepOrigin::kV8);
   Step(GetMaxDuration(StepOrigin::kV8), max_bytes_to_process, StepOrigin::kV8);
 
-  // Bail out when an AlwaysAllocateScope is active as the assumption is that
-  // there's no GC being triggered. Check this condition at last position to
-  // allow a completion task to be scheduled.
-  if (IsMajorMarkingComplete() && !ShouldWaitForTask() &&
-      !heap()->always_allocate()) {
-    // When completion task isn't run soon enough, fall back to stack guard to
-    // force completion.
-    major_collection_requested_via_stack_guard_ = true;
-    isolate()->stack_guard()->RequestGC();
+  if (IsMajorMarkingComplete()) {
+    RequestGCFinalization();
   }
 }
 
