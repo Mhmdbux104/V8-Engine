@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c5b186_7b172e75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-03T17:03:33Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "bcd5a9bdfaae82e122a879b2b8fe45d29eac806e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b5870b0_0b08fb9a",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-03T17:03:33Z",
+      "side": 1,
+      "message": "As an alternative to this map, we could store the raw `FunctionSig*` pointer on each `WasmJSFunctionData`. Let me know if you would prefer that. The map approach is more memory efficient if we assume that there are \"many\" functions and \"few\" signatures, but I don\u0027t know how often that assumption holds.",
+      "range": {
+        "startLine": 184,
+        "startChar": 2,
+        "endLine": 184,
+        "endChar": 67
+      },
+      "revId": "bcd5a9bdfaae82e122a879b2b8fe45d29eac806e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1cde4f_510e9e78",
+        "filename": "test/mjsunit/sandbox/wasm-table-import.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-03T17:03:33Z",
+      "side": 1,
+      "message": "Forgot to add this in my previous CL.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 54
+      },
+      "revId": "bcd5a9bdfaae82e122a879b2b8fe45d29eac806e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
