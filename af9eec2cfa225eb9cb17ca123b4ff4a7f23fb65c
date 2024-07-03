@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d91bf1ab_ed3f4eec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-03T10:50:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feebe610_87c99503",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "af9eec2cfa225eb9cb17ca123b4ff4a7f23fb65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0b6aafa5_45562dc0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-03T09:49:33Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "af9eec2cfa225eb9cb17ca123b4ff4a7f23fb65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df62a946_7564d45d",
+        "filename": "src/common/assert-scope.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-03T10:50:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07fdf52c_3efbc377",
       "range": {
         "startLine": 47,
         "startChar": 3,
