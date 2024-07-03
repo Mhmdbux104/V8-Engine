@@ -16,6 +16,23 @@
       "message": "This patch may be a bad idea, because it makes it so that even in multi-cage configurations, we default to allocating isolates in the same cage if the isolate group is not explicitly supplied, and we haven\u0027t landed an isolate groups API patch yet so users can\u0027t create isolate groups.  I feel like it\u0027s the right approach though: allocating a whole cage (and possibly sandbox) per isolate by default does not sound like good API to me; if the user cares, they should explicitly declare IsolateGroups.",
       "revId": "8bbc8edac09be29bffc18a71ffb0fe4e4652a18b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36e7ec4_33ffd3a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T11:34:54Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8bbc8edac09be29bffc18a71ffb0fe4e4652a18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
