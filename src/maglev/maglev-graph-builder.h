@@ -544,6 +544,9 @@ class MaglevGraphBuilder {
     // cached directly on the builder instead of on the merge states.
     ResetBuilderCachedState();
 
+    CHECK_EQ(merge_state.predecessors_so_far(),
+             merge_state.predecessor_count() - (merge_state.is_loop() ? 1 : 0));
+
     if (merge_state.predecessor_count() == 1) return;
 
     // Set up edge-split.
