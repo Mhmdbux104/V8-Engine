@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae2f9b6f_aef4b65b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-07-03T22:01:05Z",
+      "side": 1,
+      "message": "+1, I recommend announcing this before submitting.",
+      "parentUuid": "cffa8183_9d06f843",
+      "revId": "4ea9d9242927024d2f707cf3f8d2f10e0b05dc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ee90fbba_6e3ad6e7",
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "Btw, chromium directly uses cria/project-chromium-committers, while we use the gerrit group, which I think just includes the cria group. Should we also use our cria group directly?\n\nI also don\u0027t know if the syntax uploaderin:v8-committers works for the gerrit group in the same way?",
       "parentUuid": "ee90fbba_6e3ad6e7",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 14
+      },
+      "revId": "4ea9d9242927024d2f707cf3f8d2f10e0b05dc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d07efd_5e461ab5",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-07-03T22:01:05Z",
+      "side": 1,
+      "message": "Yes, please reference the cria group directly throughout this file.\n\n`uploaderin:` should work the same way regardless.",
+      "parentUuid": "32eac07b_d361df65",
       "range": {
         "startLine": 155,
         "startChar": 1,
