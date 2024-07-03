@@ -48,6 +48,7 @@
 #include "src/roots/roots.h"
 #include "src/sandbox/code-pointer-table.h"
 #include "src/sandbox/external-pointer-table.h"
+#include "src/sandbox/leaptiering-table.h"
 #include "src/sandbox/trusted-pointer-table.h"
 #include "src/utils/allocation.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"  // nogncheck
@@ -811,6 +812,10 @@ class Heap final {
   }
 
   CodePointerTable::Space* code_pointer_space() { return &code_pointer_space_; }
+
+  LeaptieringTable::Space* leaptiering_table_space() {
+    return &leaptiering_table_space_;
+  }
 
   ExternalBufferTable::Space* external_buffer_space() {
     return &external_buffer_space_;
@@ -2184,6 +2189,9 @@ class Heap final {
 
   // The space in the process-wide code pointer table managed by this heap.
   CodePointerTable::Space code_pointer_space_;
+
+  // The space in the process-wide leaptiering table managed by this heap.
+  LeaptieringTable::Space leaptiering_table_space_;
 
   // The space in the ExternalBufferTable containing entries owned by objects
   // in this heap.
