@@ -33,8 +33,10 @@
 #endif
 
 #include "src/base/memory.h"
+#include "src/base/overflowing-math.h"
 #include "src/utils/utils.h"
 #include "src/wasm/wasm-external-refs.h"
+#include "third_party/fp16/src/include/fp16.h"
 
 namespace v8::internal::wasm {
 
@@ -282,6 +284,16 @@ void float64_to_uint64_sat_wrapper(Address data) {
   WriteUnalignedValue<uint64_t>(data, 0);
 }
 
+void float16_to_float32_wrapper(Address data) {
+  WriteUnalignedValue<float>(
+      data, fp16_ieee_to_fp32_value(ReadUnalignedValue<uint16_t>(data)));
+}
+
+void float32_to_float16_wrapper(Address data) {
+  WriteUnalignedValue<uint16_t>(
+      data, fp16_ieee_from_fp32_value(ReadUnalignedValue<float>(data)));
+}
+
 int32_t int64_div_wrapper(Address data) {
   int64_t dividend = ReadUnalignedValue<int64_t>(data);
   int64_t divisor = ReadUnalignedValue<int64_t>(data + sizeof(dividend));
@@ -394,6 +406,210 @@ void f32x4_trunc_wrapper(Address data) {
 
 void f32x4_nearest_int_wrapper(Address data) {
   simd_float_round_wrapper<float, &nearbyintf>(data);
+}
+
+void f16x8_splat_wrapper(Address data) {
+  const uint16_t value =
+      fp16_ieee_from_fp32_value(ReadUnalignedValue<float>(data));
+  constexpr int n = kSimd128Size / sizeof(uint16_t);
+  for (int i = 0; i < n; i++) {
+    WriteUnalignedValue<uint16_t>(data + (i * sizeof(uint16_t)), value);
+  }
+}
+
+#define UN_OP_LIST(V) \
+  V(abs, std::abs)    \
+  V(neg, -)           \
+  V(sqrt, std::sqrt)  \
+  V(ceil, ceilf)      \
+  V(floor, floorf)    \
+  V(trunc, truncf)    \
+  V(nearest_int, nearbyintf)
+
+#define F16_UN_OP(OpName, COp)                                         \
+  uint16_t OpName##F16(uint16_t a) {                                   \
+    return fp16_ieee_from_fp32_value(COp(fp16_ieee_to_fp32_value(a))); \
+  }                                                                    \
+  void f16x8_##OpName##_wrapper(Address data) {                        \
+    simd_float_round_wrapper<uint16_t, &OpName##F16>(data);            \
+  }
+
+UN_OP_LIST(F16_UN_OP)
+
+#undef F16_UN_OP
+#undef UN_OP_LIST
+
+float Add(float a, float b) { return a + b; }
+float Sub(float a, float b) { return a - b; }
+float Mul(float a, float b) { return a * b; }
+
+#define BIN_OP_LIST(V) \
+  V(add, Add)          \
+  V(sub, Sub)          \
+  V(mul, Mul)          \
+  V(div, base::Divide) \
+  V(min, JSMin)        \
+  V(max, JSMax)        \
+  V(pmin, std::min)    \
+  V(pmax, std::max)
+
+#define F16_BIN_OP(OpName, COp)                                            \
+  uint16_t OpName##F16(uint16_t a, uint16_t b) {                           \
+    return fp16_ieee_from_fp32_value(                                      \
+        COp(fp16_ieee_to_fp32_value(a), fp16_ieee_to_fp32_value(b)));      \
+  }                                                                        \
+  void f16x8_##OpName##_wrapper(Address data) {                            \
+    constexpr int n = kSimd128Size / sizeof(uint16_t);                     \
+    for (int i = 0; i < n; i++) {                                          \
+      uint16_t lhs =                                                       \
+          ReadUnalignedValue<uint16_t>(data + (i * sizeof(uint16_t)));     \
+      uint16_t rhs = ReadUnalignedValue<uint16_t>(data + kSimd128Size +    \
+                                                  (i * sizeof(uint16_t))); \
+      uint16_t value = OpName##F16(lhs, rhs);                              \
+      WriteUnalignedValue<uint16_t>(data + (i * sizeof(uint16_t)), value); \
+    }                                                                      \
+  }
+
+BIN_OP_LIST(F16_BIN_OP)
+
+#undef F16_BIN_OP
+#undef BIN_OP_LIST
+
+#define CMP_OP_LIST(V) \
+  V(eq, ==)            \
+  V(ne, !=)            \
+  V(lt, <)             \
+  V(le, <=)
+
+#define CMP_OP(OpName, COp)                                                \
+  int16_t OpName(uint16_t a, uint16_t b) {                                 \
+    float lhs = fp16_ieee_to_fp32_value(a);                                \
+    float rhs = fp16_ieee_to_fp32_value(b);                                \
+    return lhs COp rhs ? -1 : 0;                                           \
+  }                                                                        \
+  void f16x8_##OpName##_wrapper(Address data) {                            \
+    constexpr int n = kSimd128Size / sizeof(uint16_t);                     \
+    for (int i = 0; i < n; i++) {                                          \
+      uint16_t lhs =                                                       \
+          ReadUnalignedValue<uint16_t>(data + (i * sizeof(uint16_t)));     \
+      uint16_t rhs = ReadUnalignedValue<uint16_t>(data + kSimd128Size +    \
+                                                  (i * sizeof(uint16_t))); \
+      int16_t value = OpName(lhs, rhs);                                    \
+      WriteUnalignedValue<int16_t>(data + (i * sizeof(int16_t)), value);   \
+    }                                                                      \
+  }
+
+CMP_OP_LIST(CMP_OP)
+
+#undef CMP_OP
+#undef CMP_OP_LIST
+
+template <typename T, typename R, R (*float_un_op)(T)>
+void simd_float_un_wrapper(Address data) {
+  constexpr int n = kSimd128Size / sizeof(T);
+  for (int i = 0; i < n; i++) {
+    T input = ReadUnalignedValue<T>(data + (i * sizeof(T)));
+    R value = float_un_op(input);
+    WriteUnalignedValue<R>(data + (i * sizeof(T)), value);
+  }
+}
+
+int16_t ConvertToIntS(uint16_t val) {
+  float f32 = fp16_ieee_to_fp32_value(val);
+  if (std::isinf(f32)) {
+    return static_cast<int16_t>(std::signbit(f32) ? kMinInt16 : kMaxInt16);
+  }
+  if (std::isnan(f32)) return 0;
+  int int_val = static_cast<int>(f32);
+  if (int_val > kMaxInt16) return static_cast<int16_t>(kMaxInt16);
+  if (int_val < kMinInt16) return static_cast<int16_t>(kMinInt16);
+  return int_val;
+}
+
+uint16_t ConvertToIntU(uint16_t val) {
+  float f32 = fp16_ieee_to_fp32_value(val);
+  if (std::isinf(f32)) {
+    return static_cast<uint16_t>(std::signbit(f32) ? 0 : kMaxUInt16);
+  }
+  if (std::isnan(f32)) return 0;
+  int int_val = static_cast<int>(f32);
+  if (int_val > kMaxUInt16) return static_cast<uint16_t>(kMaxUInt16);
+  if (int_val < 0) return 0;
+  return static_cast<uint16_t>(f32);
+}
+
+void i16x8_sconvert_f16x8_wrapper(Address data) {
+  simd_float_un_wrapper<uint16_t, int16_t, &ConvertToIntS>(data);
+}
+
+void i16x8_uconvert_f16x8_wrapper(Address data) {
+  simd_float_un_wrapper<uint16_t, uint16_t, &ConvertToIntU>(data);
+}
+
+uint16_t ConvertToF16S(int16_t val) { return fp16_ieee_from_fp32_value(val); }
+
+void f16x8_sconvert_i16x8_wrapper(Address data) {
+  simd_float_un_wrapper<int16_t, uint16_t, &ConvertToF16S>(data);
+}
+
+uint16_t ConvertToF16U(uint16_t val) { return fp16_ieee_from_fp32_value(val); }
+
+void f16x8_uconvert_i16x8_wrapper(Address data) {
+  simd_float_un_wrapper<uint16_t, uint16_t, &ConvertToF16U>(data);
+}
+
+void f32x4_promote_low_f16x8_wrapper(Address data) {
+  // Result is stored in the same buffer, so read all values to local
+  // stack variables first.
+  uint16_t a = ReadUnalignedValue<uint16_t>(data);
+  uint16_t b = ReadUnalignedValue<uint16_t>(data + sizeof(uint16_t));
+  uint16_t c = ReadUnalignedValue<uint16_t>(data + 2 * sizeof(uint16_t));
+  uint16_t d = ReadUnalignedValue<uint16_t>(data + 3 * sizeof(uint16_t));
+
+  WriteUnalignedValue<float>(data, fp16_ieee_to_fp32_value(a));
+  WriteUnalignedValue<float>(data + sizeof(float), fp16_ieee_to_fp32_value(b));
+  WriteUnalignedValue<float>(data + (2 * sizeof(float)),
+                             fp16_ieee_to_fp32_value(c));
+  WriteUnalignedValue<float>(data + (3 * sizeof(float)),
+                             fp16_ieee_to_fp32_value(d));
+}
+
+void f16x8_demote_f32x4_zero_wrapper(Address data) {
+  for (int i = 0; i < 4; i++) {
+    float input = ReadUnalignedValue<float>(data + (i * sizeof(float)));
+    WriteUnalignedValue<uint16_t>(data + (i * sizeof(uint16_t)),
+                                  fp16_ieee_from_fp32_value(input));
+  }
+  for (int i = 4; i < 8; i++) {
+    WriteUnalignedValue<uint16_t>(data + (i * sizeof(uint16_t)), 0);
+  }
+}
+
+template <float (*float_fma_op)(float, float, float)>
+void simd_float16_fma_wrapper(Address data) {
+  constexpr int n = kSimd128Size / sizeof(uint16_t);
+  for (int i = 0; i < n; i++) {
+    Address offset = data + i * sizeof(uint16_t);
+    uint16_t a = ReadUnalignedValue<uint16_t>(offset);
+    uint16_t b = ReadUnalignedValue<uint16_t>(offset + kSimd128Size);
+    uint16_t c = ReadUnalignedValue<uint16_t>(offset + 2 * kSimd128Size);
+    float value =
+        float_fma_op(fp16_ieee_to_fp32_value(a), fp16_ieee_to_fp32_value(b),
+                     fp16_ieee_to_fp32_value(c));
+    WriteUnalignedValue<uint16_t>(offset, fp16_ieee_from_fp32_value(value));
+  }
+}
+
+float Qfma(float a, float b, float c) { return a * b + c; }
+
+void f16x8_qfma_wrapper(Address data) {
+  return simd_float16_fma_wrapper<&Qfma>(data);
+}
+
+float Qfms(float a, float b, float c) { return -(a * b) + c; }
+
+void f16x8_qfms_wrapper(Address data) {
+  return simd_float16_fma_wrapper<&Qfms>(data);
 }
 
 namespace {
@@ -592,7 +808,8 @@ void array_fill_wrapper(Address raw_array, uint32_t index, uint32_t length,
       base[0] = base[1] = static_cast<int32_t>(initial_value);
       break;
     }
-    case kI16: {
+    case kI16:
+    case kF16: {
       int16_t* base = reinterpret_cast<int16_t*>(initial_element_address);
       base[0] = base[1] = base[2] = base[3] =
           static_cast<int16_t>(initial_value);
