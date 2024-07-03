@@ -889,6 +889,7 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
           !compilation_unit->is_osr() &&
           (is_inline() ? parent_->allow_loop_peeling_
                        : v8_flags.maglev_loop_peeling)),
+      peeled_loop_effects_(zone()),
       decremented_predecessor_offsets_(zone()),
       loop_headers_to_peel_(bytecode().length(), zone()),
       call_frequency_(call_frequency),
@@ -2753,11 +2754,13 @@ void MaglevGraphBuilder::StoreAndCacheContextSlot(ValueNode* context,
               << "]: " << PrintNode(graph_labeller(), value) << std::endl;
   }
   known_node_aspects().UpdateMayHaveAliasingContexts(context);
+  KnownNodeAspects::LoadedContextSlots& loaded_context_slots =
+      known_node_aspects().loaded_context_slots;
   if (known_node_aspects().may_have_aliasing_contexts ==
       KnownNodeAspects::ContextSlotLoadsAlias::Yes) {
     compiler::OptionalScopeInfoRef scope_info =
         graph()->TryGetScopeInfo(context, broker());
-    for (auto& cache : known_node_aspects().loaded_context_slots) {
+    for (auto& cache : loaded_context_slots) {
       if (std::get<int>(cache.first) == offset &&
           std::get<ValueNode*>(cache.first) != context) {
         if (ContextMayAlias(std::get<ValueNode*>(cache.first), scope_info) &&
@@ -2771,11 +2774,26 @@ void MaglevGraphBuilder::StoreAndCacheContextSlot(ValueNode* context,
                       << std::endl;
           }
           cache.second = nullptr;
+          if (WithinAnEffectRecordingPeelingIteration()) {
+            GetCurrentPeeledLoopEffects().context_slot_written.insert(
+                cache.first);
+          }
         }
       }
     }
   }
-  known_node_aspects().loaded_context_slots[{context, offset}] = value;
+  KnownNodeAspects::LoadedContextSlotsKey key{context, offset};
+  if (WithinAnEffectRecordingPeelingIteration()) {
+    auto updated = loaded_context_slots.emplace(key, value);
+    if (updated.second) {
+      GetCurrentPeeledLoopEffects().context_slot_written.insert(key);
+    } else if (updated.first->second != value) {
+      updated.first->second = value;
+      GetCurrentPeeledLoopEffects().context_slot_written.insert(key);
+    }
+  } else {
+    loaded_context_slots[key] = value;
+  }
 }
 
 void MaglevGraphBuilder::BuildLoadContextSlot(
@@ -5606,6 +5624,9 @@ void MaglevGraphBuilder::RecordKnownProperty(
       loaded_properties.try_emplace(key, zone()).first->second;
 
   if (!is_const && IsAnyStore(access_mode)) {
+    if (WithinAnEffectRecordingPeelingIteration()) {
+      GetCurrentPeeledLoopEffects().keys_cleared.insert(key);
+    }
     // We don't do any aliasing analysis, so stores clobber all other cached
     // loads of a property with that key. We only need to do this for
     // non-constant properties, since constant properties are known not to
@@ -5650,7 +5671,18 @@ void MaglevGraphBuilder::RecordKnownProperty(
               << PrintNode(graph_labeller(), value) << std::endl;
   }
 
-  props_for_key[lookup_start_object] = value;
+  if (IsAnyStore(access_mode) && !is_const &&
+      WithinAnEffectRecordingPeelingIteration()) {
+    auto updated = props_for_key.emplace(lookup_start_object, value);
+    if (updated.second) {
+      GetCurrentPeeledLoopEffects().objects_written.insert(lookup_start_object);
+    } else if (updated.first->second != value) {
+      updated.first->second = value;
+      GetCurrentPeeledLoopEffects().objects_written.insert(lookup_start_object);
+    }
+  } else {
+    props_for_key[lookup_start_object] = value;
+  }
 }
 
 ReduceResult MaglevGraphBuilder::TryReuseKnownPropertyLoad(
@@ -6498,7 +6530,7 @@ ReduceResult MaglevGraphBuilder::BuildInlined(ValueNode* context,
       return ReduceResult::DoneWithAbort();
     }
 
-    ProcessMergePoint(inline_exit_offset());
+    ProcessMergePoint(inline_exit_offset(), /*preserve_kna*/ false);
     StartNewBlock(inline_exit_offset(), /*predecessor*/ nullptr);
   }
 
@@ -11372,22 +11404,52 @@ void MaglevGraphBuilder::VisitCreateRestParameter() {
       BuildCallRuntime(Runtime::kNewRestParameter, {GetClosure()}).value());
 }
 
-void MaglevGraphBuilder::PeelLoop() {
-  DCHECK(!in_peeled_iteration_);
+bool MaglevGraphBuilder::PeelLoop() {
   int loop_header = iterator_.current_offset();
   DCHECK(loop_headers_to_peel_.Contains(loop_header));
-  in_peeled_iteration_ = true;
+  DCHECK(!in_peeled_iteration_);
+  in_peeled_iteration_ = v8_flags.maglev_optimistic_peeled_loops ? 2 : 1;
   any_peeled_loop_ = true;
   allow_loop_peeling_ = false;
-  VirtualObject::List virtual_objects_backup =
-      current_interpreter_frame_.virtual_objects();
+
+  if (v8_flags.trace_maglev_graph_building) {
+    std::cout << "  * Begin loop peeling...." << std::endl;
+  }
+
+  while (in_peeled_iteration_) {
+    PeelLoopIteration();
+  }
+  return loop_header == iterator_.current_offset();
+}
+
+void MaglevGraphBuilder::PeelLoopIteration() {
+  DCHECK(in_peeled_iteration_);
+  int loop_header = iterator_.current_offset();
+
+  DCHECK(loop_headers_to_peel_.Contains(loop_header));
+  if (in_effect_recording_peeling_iteration()) {
+    peeled_loop_effects_.Clear();
+  }
+
   while (iterator_.current_bytecode() != interpreter::Bytecode::kJumpLoop) {
     local_isolate_->heap()->Safepoint();
     VisitSingleBytecode();
     iterator_.Advance();
   }
-  VisitSingleBytecode();
-  in_peeled_iteration_ = false;
+
+  VisitSingleBytecode();  // VisitJumpLoop
+
+  // In case the peeled iteration was mergable (see TryMergeLoop) or the
+  // JumpLoop was dead, we are done.
+  if (!current_block_) {
+    decremented_predecessor_offsets_.clear();
+    KillPeeledLoopTargets(in_peeled_iteration_);
+    in_peeled_iteration_ = 0;
+    allow_loop_peeling_ = true;
+    return;
+  }
+
+  in_peeled_iteration_--;
 
   // After processing the peeled iteration and reaching the `JumpLoop`, we
   // re-process the loop body. For this, we need to reset the graph building
@@ -11429,8 +11491,8 @@ void MaglevGraphBuilder::PeelLoop() {
   }
 
   if (current_block_) {
-    // After resetting, the new loop header always has exactly 2 predecessors:
-    // the two copies of `JumpLoop`.
+    // After resetting, the actual loop header always has exactly 2
+    // predecessors: the two copies of `JumpLoop`.
     merge_states_[loop_header] = MergePointInterpreterFrameState::NewForLoop(
         current_interpreter_frame_, *compilation_unit_, loop_header, 2,
         GetInLivenessFor(loop_header),
@@ -11438,12 +11500,15 @@ void MaglevGraphBuilder::PeelLoop() {
         /* has_been_peeled */ true);
 
     BasicBlock* block = FinishBlock<Jump>({}, &jump_targets_[loop_header]);
-    MergeIntoFrameState(block, loop_header);
-    merge_states_[loop_header]->set_virtual_objects(virtual_objects_backup);
+    DCHECK_EQ(in_peeled_iteration_, v8_flags.maglev_optimistic_peeled_loops);
+    merge_states_[loop_header]->InitializeLoop(
+        this, *compilation_unit_, current_interpreter_frame_, block,
+        v8_flags.maglev_optimistic_peeled_loops, &peeled_loop_effects_);
   } else {
     merge_states_[loop_header] = nullptr;
     predecessors_[loop_header] = 0;
   }
+  DCHECK_NE(iterator_.current_offset(), loop_header);
   iterator_.SetOffset(loop_header);
 }
 
@@ -11481,23 +11546,32 @@ void MaglevGraphBuilder::VisitJumpLoop() {
     AddNewNode<HandleNoHeapWritesInterrupt>({});
   }
 
-  if (in_peeled_iteration_) {
-    // We have reached the end of the peeled iteration.
-    return;
-  }
-
   if (ShouldEmitOsrInterruptBudgetChecks()) {
     AddNewNode<TryOnStackReplacement>(
         {GetClosure()}, loop_offset, feedback_slot,
         BytecodeOffset(iterator_.current_offset()), compilation_unit_);
   }
-  BasicBlock* block =
-      FinishBlock<JumpLoop>({}, jump_targets_[target].block_ptr());
 
-  merge_states_[target]->MergeLoop(this, current_interpreter_frame_, block);
-  block->set_predecessor_id(merge_states_[target]->predecessor_count() - 1);
-  if (loop_headers_to_peel_.Contains(target)) {
-    allow_loop_peeling_ = true;
+  bool is_peeled_loop = loop_headers_to_peel_.Contains(target);
+  auto FinishLoopBlock = [&]() {
+    return FinishBlock<JumpLoop>({}, jump_targets_[target].block_ptr());
+  };
+  if (is_peeled_loop && in_peeled_iteration_) {
+    if (in_optimistic_peeling_iteration()) {
+      // Let's see if we can finish this loop without peeling it.
+      if (!merge_states_[target]->TryMergeLoop(this, current_interpreter_frame_,
+                                               FinishLoopBlock)) {
+        merge_states_[target]->MergeDeadLoop(*compilation_unit());
+      }
+    }
+  } else {
+    BasicBlock* block = FinishLoopBlock();
+    merge_states_[target]->MergeLoop(this, current_interpreter_frame_, block);
+    block->set_predecessor_id(merge_states_[target]->predecessor_count() - 1);
+    if (is_peeled_loop) {
+      DCHECK(!in_peeled_iteration_);
+      allow_loop_peeling_ = true;
+    }
   }
 }
 void MaglevGraphBuilder::VisitJump() {
@@ -11540,8 +11614,8 @@ void MaglevGraphBuilder::MergeIntoFrameState(BasicBlock* predecessor,
   if (merge_states_[target] == nullptr) {
     DCHECK(!bytecode_analysis().IsLoopHeader(target) ||
            loop_headers_to_peel_.Contains(target));
-    bool jumping_to_peeled_iteration = bytecode_analysis().IsLoopHeader(target);
     const compiler::BytecodeLivenessState* liveness = GetInLivenessFor(target);
+    bool jumping_to_peeled_iteration = bytecode_analysis().IsLoopHeader(target);
     int num_of_predecessors = NumPredecessors(target);
     if (jumping_to_peeled_iteration) {
       // The peeled iteration is missing the backedge.
