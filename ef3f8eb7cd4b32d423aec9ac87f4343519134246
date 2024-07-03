@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038c2276_649e3af0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-07-03T17:17:47Z",
+      "side": 1,
+      "message": "Hi Camillo, I made sure that this CL is not a cherry pick CL. Could you take a quick look at it to see if it still looks good 😊 Thanks!",
+      "revId": "ef3f8eb7cd4b32d423aec9ac87f4343519134246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
