@@ -33,6 +33,23 @@
       "message": "ptal. I debugged some persistent \"Failed to reserve virtual memory for CodeRange\" errors on a downstream unofficial chrome build and this seems like the most likely culprit.",
       "revId": "017002c174fc9e2ab4d468978089f8a4f7b768f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6329be0b_a00adf80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-07-03T15:50:27Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "017002c174fc9e2ab4d468978089f8a4f7b768f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
