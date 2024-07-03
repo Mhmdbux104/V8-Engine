@@ -2063,12 +2063,6 @@
   # architectures, yet.
   'wasm/deopt/*': [SKIP],
 }],
-['arch == arm64', {
-  # TODO(mliedtke): Not quite working, yet.
-  'wasm/deopt/deopt-many-params-many-locals-s128': [SKIP],
-}],
-
-
 
 ##############################################################################
 # Skip failing tests in google3
