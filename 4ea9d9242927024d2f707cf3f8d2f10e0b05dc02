@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "490d4660_a42ee8f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-07-03T11:11:39Z",
+      "side": 1,
+      "message": "Joey, could you submit this after Michael\u0027s review?",
+      "revId": "4ea9d9242927024d2f707cf3f8d2f10e0b05dc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee90fbba_6e3ad6e7",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-07-03T11:11:39Z",
+      "side": 1,
+      "message": "Adapted from [chromium](https://chromium.googlesource.com/chromium/src/+/cd8c22a6c94467c2e5c4889abcddf9afce521f7d/project.config#226).",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 14
+      },
+      "revId": "4ea9d9242927024d2f707cf3f8d2f10e0b05dc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
