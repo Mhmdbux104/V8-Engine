@@ -311,6 +311,17 @@ TEST_F(ConcurrentSweeperTest, DestroyLargePageOnMainThread) {
   EXPECT_FALSE(PageInBackend(page));
 }
 
+namespace {
+bool MarkHeader(HeapObjectHeader& header) {
+  if (header.TryMarkAtomic()) {
+    BasePage::FromPayload(&header)->IncrementMarkedBytes(
+        header.AllocatedSize());
+    return true;
+  }
+  return false;
+}
+}  // namespace
+
 TEST_F(ConcurrentSweeperTest, IncrementalSweeping) {
   testing::TestPlatform::DisableBackgroundTasksScope disable_concurrent_sweeper(
       &GetPlatform());
@@ -331,8 +342,8 @@ TEST_F(ConcurrentSweeperTest, IncrementalSweeping) {
       HeapObjectHeader::FromObject(marked_normal_object);
   auto& marked_large_header = HeapObjectHeader::FromObject(marked_large_object);
 
-  marked_normal_header.TryMarkAtomic();
-  marked_large_header.TryMarkAtomic();
+  MarkHeader(marked_normal_header);
+  MarkHeader(marked_large_header);
 
   StartSweeping();
 
