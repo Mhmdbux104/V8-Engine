@@ -16,6 +16,23 @@
       "message": "As discussed offline. PTAL.",
       "revId": "f899aab6d2fc8adacfb1bc0dc95fe03bceba1db7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67dc4d32_e3f8153a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-03T18:01:42Z",
+      "side": 1,
+      "message": "We talked about a test for indirect calls. Do you think such a test is not necessary anymore?",
+      "revId": "f899aab6d2fc8adacfb1bc0dc95fe03bceba1db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
