@@ -22,6 +22,7 @@
 #include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
 #include "src/objects/primitive-heap-object.h"
+#include "src/sandbox/wasm-code-pointer-table.h"
 #include "src/utils/ostreams.h"
 #include "src/wasm/function-compiler.h"
 #include "src/wasm/module-compiler.h"
@@ -1682,16 +1683,16 @@ void ReportLiveCodeFromFrameForGC(
   if (frame->type() != StackFrame::WASM) return;
   live_wasm_code.insert(WasmFrame::cast(frame)->wasm_code());
 #if V8_TARGET_ARCH_X64
-    if (WasmFrame::cast(frame)->wasm_code()->for_debugging()) {
-      Address osr_target = base::Memory<Address>(WasmFrame::cast(frame)->fp() -
-                                                 kOSRTargetOffset);
-      if (osr_target) {
-        WasmCode* osr_code =
-            GetWasmCodeManager()->LookupCode(isolate, osr_target);
-        DCHECK_NOT_NULL(osr_code);
-        live_wasm_code.insert(osr_code);
-      }
+  if (WasmFrame::cast(frame)->wasm_code()->for_debugging()) {
+    Address osr_target =
+        base::Memory<Address>(WasmFrame::cast(frame)->fp() - kOSRTargetOffset);
+    if (osr_target) {
+      WasmCode* osr_code =
+          GetWasmCodeManager()->LookupCode(isolate, osr_target);
+      DCHECK_NOT_NULL(osr_code);
+      live_wasm_code.insert(osr_code);
     }
+  }
 #endif
 }
 }  // namespace
@@ -1975,6 +1976,7 @@ GlobalWasmState* global_wasm_state = nullptr;
 void WasmEngine::InitializeOncePerProcess() {
   DCHECK_NULL(global_wasm_state);
   global_wasm_state = new GlobalWasmState();
+  GetProcessWideWasmCodePointerTable()->Initialize();
 }
 
 // static

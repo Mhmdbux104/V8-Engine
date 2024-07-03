@@ -66,6 +66,7 @@ void JumpTableAssembler::InitializeJumpsToLazyCompileTable(
     // disassembler.
     jtasm.NopBytes(kJumpTableSlotSize - written_bytes);
   }
+
   FlushInstructionCache(base, jump_table_size);
 }
 

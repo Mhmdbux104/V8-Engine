@@ -24,6 +24,7 @@
 #include "src/codegen/safepoint-table.h"
 #include "src/codegen/source-position.h"
 #include "src/handles/handles.h"
+#include "src/sandbox/wasm-code-pointer-table.h"
 #include "src/tasks/operations-barrier.h"
 #include "src/trap-handler/trap-handler.h"
 #include "src/wasm/compilation-environment.h"
@@ -320,10 +321,12 @@ class V8_EXPORT_PRIVATE WasmCode final {
   friend class NativeModule;
 
   WasmCode(NativeModule* native_module, int index,
-           base::Vector<uint8_t> instructions, int stack_slots, int ool_spills,
-           uint32_t tagged_parameter_slots, int safepoint_table_offset,
-           int handler_table_offset, int constant_pool_offset,
-           int code_comments_offset, int unpadded_binary_size,
+           base::Vector<uint8_t> instructions,
+           WasmCodePointerTable::Handle code_pointer_handle, int stack_slots,
+           int ool_spills, uint32_t tagged_parameter_slots,
+           int safepoint_table_offset, int handler_table_offset,
+           int constant_pool_offset, int code_comments_offset,
+           int unpadded_binary_size,
            base::Vector<const uint8_t> protected_instructions_data,
            base::Vector<const uint8_t> reloc_info,
            base::Vector<const uint8_t> source_position_table,
@@ -333,6 +336,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
            bool frame_has_feedback_slot = false)
       : native_module_(native_module),
         instructions_(instructions.begin()),
+        code_pointer_handle_(code_pointer_handle),
         meta_data_(ConcatenateBytes({protected_instructions_data, reloc_info,
                                      source_position_table, inlining_positions,
                                      deopt_data})),
@@ -354,6 +358,8 @@ class V8_EXPORT_PRIVATE WasmCode final {
         flags_(KindField::encode(kind) | ExecutionTierField::encode(tier) |
                ForDebuggingField::encode(for_debugging) |
                FrameHasFeedbackSlotField::encode(frame_has_feedback_slot)) {
+    DCHECK_IMPLIES(!IsAnonymous(),
+                   code_pointer_handle != WasmCodePointerTable::kInvalidHandle);
     DCHECK_LE(safepoint_table_offset, unpadded_binary_size);
     DCHECK_LE(handler_table_offset, unpadded_binary_size);
     DCHECK_LE(code_comments_offset, unpadded_binary_size);
@@ -386,6 +392,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
 
   NativeModule* const native_module_ = nullptr;
   uint8_t* const instructions_;
+  const WasmCodePointerTable::Handle code_pointer_handle_;
   // {meta_data_} contains several byte vectors concatenated into one:
   //  - protected instructions data of size {protected_instructions_size_}
   //  - relocation info of size {reloc_info_size_}
@@ -574,6 +581,9 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // Allocates and initializes the {lazy_compile_table_} and initializes the
   // first jump table with jumps to the {lazy_compile_table_}.
   void InitializeJumpTableForLazyCompilation(uint32_t num_wasm_functions);
+
+  void InitializeCodePointerTableHandles(uint32_t num_wasm_functions);
+  void FreeCodePointerTableHandles();
 
   // Use {UseLazyStubLocked} to setup lazy compilation per function. It will use
   // the existing {WasmCode::kWasmCompileLazy} runtime stub and populate the
@@ -809,6 +819,8 @@ class V8_EXPORT_PRIVATE NativeModule final {
     return fast_api_return_is_bool_.get();
   }
 
+  WasmCodePointerTable::Handle GetCodePointerHandle(int index) const;
+
  private:
   friend class WasmCode;
   friend class WasmCodeAllocator;
@@ -956,6 +968,8 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // {WasmModule::num_declared_functions}, i.e. there are no entries for
   // imported functions.
   std::unique_ptr<WasmCode*[]> code_table_;
+
+  std::vector<WasmCodePointerTable::Handle> code_pointer_handles_;
 
   // Data (especially jump table) per code space.
   std::vector<CodeSpaceData> code_space_data_;
