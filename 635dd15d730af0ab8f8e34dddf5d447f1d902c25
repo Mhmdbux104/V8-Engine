@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f29a03_7c817d22",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4532,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-03T14:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26b2311b_78225f29",
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a5c8e88_677becbb",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-07-03T13:29:02Z",
       "side": 1,
       "message": "intptr_t",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 13
+      },
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bc9808e_e21e8a09",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-03T14:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a5c8e88_677becbb",
       "range": {
         "startLine": 133,
         "startChar": 6,
@@ -77,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c87896d_ed02664c",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-03T14:04:45Z",
+      "side": 1,
+      "message": "Are you sure that this should be a `CHECK`? The external reference and the isolate could be more than 2GB apart, and that would be okay. We shouldn\u0027t use the root register in that case though, I guess.",
+      "parentUuid": "2bc73c57_aa31bf9f",
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4baae2a6_a7aa08dd",
         "filename": "src/codegen/external-reference.cc",
         "patchSetId": 15
@@ -88,6 +148,30 @@
       "writtenOn": "2024-07-03T13:29:02Z",
       "side": 1,
       "message": "We can probably make it shorter: `GetOffset(IsolateFieldId field_id)`.",
+      "range": {
+        "startLine": 226,
+        "startChar": 22,
+        "endLine": 226,
+        "endChar": 49
+      },
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc40479_a526c6a6",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-03T14:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4baae2a6_a7aa08dd",
       "range": {
         "startLine": 226,
         "startChar": 22,
@@ -121,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f894063c_0e2b040f",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-03T14:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "855ce7b9_7bd7ccee",
+      "range": {
+        "startLine": 1836,
+        "startChar": 10,
+        "endLine": 1836,
+        "endChar": 13
+      },
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3142e581_4d414fb0",
@@ -134,6 +242,30 @@
       "writtenOn": "2024-07-03T13:29:02Z",
       "side": 1,
       "message": "`offset_from_root_register` might be a better name.\nWe are not expecting big values here, it could return just `int32_t` value and this would avoid the need to cast.",
+      "range": {
+        "startLine": 579,
+        "startChar": 11,
+        "endLine": 579,
+        "endChar": 35
+      },
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aefc4372_8cee47cf",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-03T14:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3142e581_4d414fb0",
       "range": {
         "startLine": 579,
         "startChar": 11,
@@ -161,6 +293,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f21cf6b5_8effc764",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-03T14:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ab5a4ff_827a5279",
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e91a0911_54cfc230",
@@ -178,6 +328,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2944c463_d35c6585",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-03T14:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e91a0911_54cfc230",
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f53c8f51_8ac3b557",
@@ -191,6 +359,30 @@
       "writtenOn": "2024-07-03T13:29:02Z",
       "side": 1,
       "message": "This could be defined as via `EXTERNAL_REFERENCE_LIST_ISOLATE_FIELDS` and `+1`, see how `kBuiltinCount` is defined.\n\nIf we do this then adding items to the list would not require updating this definition.",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ac1527_843cf58d",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-03T14:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f53c8f51_8ac3b557",
       "range": {
         "startLine": 117,
         "startChar": 2,
