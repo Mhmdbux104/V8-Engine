@@ -25,7 +25,13 @@ namespace v8::internal::compiler::turboshaft {
 namespace detail {
 template <typename T>
 struct lazy_false : std::false_type {};
+template <bool>
+struct lazy_bool : std::false_type {};
+template <>
+struct lazy_bool<true> : std::true_type {};
 }  // namespace detail
+template <bool B>
+constexpr bool lazy_bool_v = detail::lazy_bool<B>::value;
 
 // Operations are stored in possibly muliple sequential storage slots.
 using OperationStorageSlot = std::aligned_storage_t<8, 8>;

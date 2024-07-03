@@ -1180,12 +1180,27 @@ void InstructionSelectorT<Adapter>::VisitStackSlot(node_t node) {
        sequence()->AddImmediate(Constant(slot)), 0, nullptr);
 }
 
-template <typename Adapter>
-void InstructionSelectorT<Adapter>::VisitAbortCSADcheck(node_t node) {
-  X64OperandGeneratorT<Adapter> g(this);
+template <>
+void InstructionSelectorT<TurbofanAdapter>::VisitAbortCSADcheck(node_t node) {
+  X64OperandGeneratorT<TurbofanAdapter> g(this);
   DCHECK_EQ(this->value_input_count(node), 1);
   Emit(kArchAbortCSADcheck, g.NoOutput(),
        g.UseFixed(this->input_at(node, 0), rdx));
+}
+
+template <>
+void InstructionSelectorT<TurboshaftAdapter>::VisitAbortCSADcheck(node_t node) {
+  using namespace turboshaft;  // NOLINT(build/namespaces)
+  X64OperandGeneratorT<TurboshaftAdapter> g(this);
+  const AbortCSADcheckOp& op = this->Get(node).Cast<AbortCSADcheckOp>();
+  using ptrsize_int_t =
+      std::conditional<kSystemPointerSize == 8, int64_t, int32_t>::type;
+  int vreg = sequence()->NextVirtualRegister();
+  sequence()->AddConstant(vreg, Constant{reinterpret_cast<ptrsize_int_t>(
+                                    static_cast<const char*>(op.message))});
+  Emit(
+      kArchAbortCSADcheck, g.NoOutput(),
+      UnallocatedOperand(UnallocatedOperand::FIXED_REGISTER, rdx.code(), vreg));
 }
 
 #ifdef V8_ENABLE_WEBASSEMBLY
