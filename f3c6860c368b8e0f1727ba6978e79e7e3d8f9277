@@ -22,6 +22,53 @@
       },
       "revId": "f3c6860c368b8e0f1727ba6978e79e7e3d8f9277",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1e021a_70a83a15",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-03T15:18:27Z",
+      "side": 0,
+      "message": "The refs/heads/playground and refs/heads/playground-merge we should probably also just delete before removing these ACLs.\n\nThe other refs we should probably keep as they are some intern or research projects.",
+      "parentUuid": "bafd7392_93953adb",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 32
+      },
+      "revId": "f3c6860c368b8e0f1727ba6978e79e7e3d8f9277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa1265e_90706a1d",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-03T15:18:27Z",
+      "side": 0,
+      "message": "The ignore/foo refs are still in use. We occasionally use them to clean up (merge in) our old branches. Chrome has a similar feature I think. How would we do that in the future? Get the access back on demand? Or keep push access but for a new AoD group?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 30
+      },
+      "revId": "f3c6860c368b8e0f1727ba6978e79e7e3d8f9277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
