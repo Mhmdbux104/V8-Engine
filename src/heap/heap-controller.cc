@@ -161,14 +161,13 @@ size_t MemoryController<Trait>::CalculateAllocationLimit(
         "[%s] Limit: old size: %zu KB, new limit: %zu KB (%.1f)\n",
         Trait::kName, current_size / KB, result / KB, factor);
   }
+  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                perfetto::StaticString(Trait::kName), result);
   return result;
 }
 
 template class V8_EXPORT_PRIVATE MemoryController<V8HeapTrait>;
 template class V8_EXPORT_PRIVATE MemoryController<GlobalMemoryTrait>;
-
-const char* V8HeapTrait::kName = "HeapController";
-const char* GlobalMemoryTrait::kName = "GlobalMemoryController";
 
 }  // namespace internal
 }  // namespace v8
