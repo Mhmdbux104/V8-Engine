@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b6d25d_a96bdde4",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-03T09:47:08Z",
+      "side": 1,
+      "message": "maybe split this into two checks, so that we also see whether it\u0027s loops or non-loops that fail.",
+      "range": {
+        "startLine": 548,
+        "startChar": 60,
+        "endLine": 548,
+        "endChar": 67
+      },
+      "revId": "58e1ec0faff3c1d9ac5032c2518f41fe9142f449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3281fc73_99fb86fa",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-03T09:47:08Z",
+      "side": 1,
+      "message": "not sure about including this here, I think we had some code accessing predecessors during graph building (it may be gone by now, but I don\u0027t want the CHECK part of the CL to get reverted along with this if we\u0027re wrong).",
+      "range": {
+        "startLine": 883,
+        "startChar": 4,
+        "endLine": 883,
+        "endChar": 13
+      },
+      "revId": "58e1ec0faff3c1d9ac5032c2518f41fe9142f449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
