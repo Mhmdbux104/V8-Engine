@@ -50,6 +50,69 @@
       "message": "Ok, fixing other architectures now... :/",
       "revId": "ea29205daf98d93bb2bb38a43fb44531ea23c9af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40005503_bbced22d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-03T15:43:31Z",
+      "side": 1,
+      "message": "`src/compiler` LGTM with two small comments.\nThis CL sounds like a great improvement for call_indirect! 🎉",
+      "revId": "ea29205daf98d93bb2bb38a43fb44531ea23c9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d09d8b4_4efb939b",
+        "filename": "src/compiler/backend/instruction-selector-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-03T15:43:31Z",
+      "side": 1,
+      "message": "As there have been some bugs in the past where type ids would overflow into ranges that are reserved for generic types (like `funcref`), do I understand it correctly that, as we pass in a `uint64_t` but cast to `int32_t`, all values that would be negative in `int32_t` representation would trigger a `CHECK` and therefore these can\u0027t accidentally overflow to generic types which are negative?",
+      "range": {
+        "startLine": 428,
+        "startChar": 35,
+        "endLine": 428,
+        "endChar": 42
+      },
+      "revId": "ea29205daf98d93bb2bb38a43fb44531ea23c9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e3b35b_fbded23b",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2560,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-03T15:43:31Z",
+      "side": 1,
+      "message": "We could consider adding the kRelocatableWasmCanonicalSignatureId here as well for consistency.",
+      "range": {
+        "startLine": 2560,
+        "startChar": 6,
+        "endLine": 2560,
+        "endChar": 25
+      },
+      "revId": "ea29205daf98d93bb2bb38a43fb44531ea23c9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
