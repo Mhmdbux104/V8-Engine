@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65dc9aa1_b7050683",
+        "filename": "src/common/ptr-compr-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-07-03T13:25:47Z",
+      "side": 1,
+      "message": "This code needs to be duplicated (it is practically the same as `V8HeapCompressionSchemeImpl::ProcessIntermediatePointers`) because it needs to call the right `DecompressTagged` method, which currently ignores the cage base. It will be cleaned up when these two classes are refactored (see related [TODO comment](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/common/ptr-compr.h;drc\u003d3fbaa6f30d7cbfcc7b2b29ac3e29e013247f01da;l\u003d109)).",
+      "revId": "338844a30e38fa46be4a6e5a115ef143ba868212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
