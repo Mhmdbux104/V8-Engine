@@ -22,6 +22,30 @@
       },
       "revId": "23d7fc1c1d5cd055e53e56441d5d2fd5e11568d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84e0e40_f4dcb840",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1551842
+      },
+      "writtenOn": "2024-07-03T11:14:29Z",
+      "side": 1,
+      "message": "Hm good point, I think we would be able to use it although I think this provides some extra value:\nChrome is already huge (lots of edges) and as such having some more fine grained control, e.g. only turning on DCHECKs without all the verification, would be nice?",
+      "parentUuid": "e1608405_076bf87c",
+      "range": {
+        "startLine": 443,
+        "startChar": 29,
+        "endLine": 443,
+        "endChar": 57
+      },
+      "revId": "23d7fc1c1d5cd055e53e56441d5d2fd5e11568d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
