@@ -871,35 +871,8 @@ void Parser::ParseFunction(Isolate* isolate, ParseInfo* info,
   int start_position = shared_info->StartPosition();
   int end_position = shared_info->EndPosition();
 
-  MaybeHandle<ScopeInfo> deserialize_start_scope = maybe_outer_scope_info;
-  bool needs_script_scope_finalization = false;
-  // If the function is a class member initializer and there isn't a
-  // scope mismatch, we will only deserialize up to the outer scope of
-  // the class scope, and regenerate the class scope during reparsing.
-  if (IsClassMembersInitializerFunction(flags().function_kind()) &&
-      shared_info->HasOuterScopeInfo() &&
-      maybe_outer_scope_info.ToHandleChecked()->scope_type() == CLASS_SCOPE &&
-      maybe_outer_scope_info.ToHandleChecked()->EndPosition() == end_position) {
-    DirectHandle<ScopeInfo> outer_scope_info =
-        maybe_outer_scope_info.ToHandleChecked();
-    if (outer_scope_info->HasOuterScopeInfo()) {
-      deserialize_start_scope =
-          handle(outer_scope_info->OuterScopeInfo(), isolate);
-    } else {
-      // If the class scope doesn't have an outer scope to deserialize, we need
-      // to finalize the script scope without using
-      // Scope::DeserializeScopeChain().
-      deserialize_start_scope = MaybeHandle<ScopeInfo>();
-      needs_script_scope_finalization = true;
-    }
-  }
-
-  DeserializeScopeChain(isolate, info, deserialize_start_scope,
+  DeserializeScopeChain(isolate, info, maybe_outer_scope_info,
                         Scope::DeserializationMode::kIncludingVariables);
-  if (needs_script_scope_finalization) {
-    DCHECK_EQ(original_scope_, info->script_scope());
-    Scope::SetScriptScopeInfo(isolate, info->script_scope());
-  }
   DCHECK_EQ(factory()->zone(), info->zone());
 
   DirectHandle<Script> script(Cast<Script>(shared_info->script()), isolate);
@@ -1090,6 +1063,7 @@ FunctionLiteral* Parser::ParseClassForMemberInitialization(
   FunctionState function_state(&function_state_, &scope_, nearest_decl_scope);
   // We will reindex the function literals later.
   ResetFunctionLiteralId();
+  SkipFunctionLiterals(initializer_id - 1);
 
   // We preparse the class members that are not fields with initializers
   // in order to collect the function literal ids.
@@ -1098,11 +1072,10 @@ FunctionLiteral* Parser::ParseClassForMemberInitialization(
   ExpressionParsingScope no_expression_scope(impl());
 
   // Reparse the whole class body to build member initializer functions.
-  Expression* expr;
+  FunctionLiteral* initializer;
   {
     bool is_anonymous = IsEmptyIdentifier(class_name);
-    ClassScope* class_scope = NewClassScope(original_scope_, is_anonymous);
-    BlockState block_state(&scope_, class_scope);
+    BlockState block_state(&scope_, original_scope_);
     RaiseLanguageMode(LanguageMode::kStrict);
 
     BlockState object_literal_scope_state(&object_literal_scope_, nullptr);
@@ -1131,40 +1104,26 @@ FunctionLiteral* Parser::ParseClassForMemberInitialization(
 
     // Class initializers don't care about position of the class token.
     int class_token_pos = kNoSourcePosition;
-    expr = ParseClassLiteralBody(class_scope, class_info, class_name,
-                                 class_token_pos);
+    // Create a class scope so that ParseClassLiteralBody doens't need to care
+    // that we're reparsing.
+    // TODO(verwaest): We could creating this scope, and running
+    // FinalizeReparsedScopeClass below, if we'd look up private names directly
+    // in the scope info.
+    ParseClassLiteralBody(class_info, class_name, class_token_pos, Token::kEos);
+    if (initalizer_kind == FunctionKind::kClassMembersInitializerFunction) {
+      DCHECK_EQ(class_info.instance_members_function_id, initializer_id);
+      initializer = CreateInstanceMembersInitializer(class_name, &class_info);
+    } else {
+      DCHECK_EQ(class_info.static_elements_function_id, initializer_id);
+      initializer = CreateStaticElementsInitializer(class_name, &class_info);
+    }
   }
 
   if (has_error()) return nullptr;
 
-  DCHECK(expr->IsClassLiteral());
   DCHECK(IsClassMembersInitializerFunction(initalizer_kind));
-  ClassLiteral* literal = expr->AsClassLiteral();
-  FunctionLiteral* initializer =
-      initalizer_kind == FunctionKind::kClassMembersInitializerFunction
-          ? literal->instance_members_initializer_function()
-          : literal->static_initializer();
-
-  // Reindex so that the function literal ids match.
-  AstFunctionLiteralIdReindexer reindexer(
-      stack_limit_, initializer_id - initializer->function_literal_id());
-  reindexer.Reindex(expr);
 
   no_expression_scope.ValidateExpression();
-
-  // If the class scope was not optimized away, we know that it allocated
-  // some variables and we need to fix up the allocation info for them.
-  bool needs_allocation_fixup =
-      !maybe_class_scope_info.is_null() &&
-      maybe_class_scope_info.ToHandleChecked()->scope_type() == CLASS_SCOPE &&
-      maybe_class_scope_info.ToHandleChecked()->EndPosition() ==
-          initializer_end_pos;
-
-  ClassScope* reparsed_scope = literal->scope();
-  reparsed_scope->FinalizeReparsedClassScope(isolate, maybe_class_scope_info,
-                                             ast_value_factory(),
-                                             needs_allocation_fixup);
-  original_scope_ = reparsed_scope;
 
   DCHECK_EQ(initializer->kind(), initalizer_kind);
   DCHECK_EQ(initializer->function_literal_id(), initializer_id);
@@ -3181,8 +3140,14 @@ Variable* Parser::CreatePrivateNameVariable(ClassScope* scope,
   int end = end_position();
   bool was_added = false;
   DCHECK(IsImmutableLexicalOrPrivateVariableMode(mode));
+  if (scope->already_resolved()) {
+    was_added = true;
+    ast_value_factory()->Internalize(Isolate::Current());
+  }
   Variable* var =
-      scope->DeclarePrivateName(name, mode, is_static_flag, &was_added);
+      scope->already_resolved()
+          ? scope->LookupPrivateNameInScopeInfo(name)
+          : scope->DeclarePrivateName(name, mode, is_static_flag, &was_added);
   if (!was_added) {
     Scanner::Location loc(begin, end);
     ReportMessageAt(loc, MessageTemplate::kVarRedeclaration, var->raw_name());
@@ -3205,9 +3170,14 @@ void Parser::DeclarePublicClassField(ClassScope* scope,
   if (is_computed_name) {
     // We create a synthetic variable name here so that scope
     // analysis doesn't dedupe the vars.
-    Variable* computed_name_var =
-        CreateSyntheticContextVariable(ClassFieldVariableName(
-            ast_value_factory(), class_info->computed_field_count));
+    const AstRawString* name = ClassFieldVariableName(
+        ast_value_factory(), class_info->computed_field_count);
+    if (scope->already_resolved()) {
+      ast_value_factory()->Internalize(Isolate::Current());
+    }
+    Variable* computed_name_var = scope->already_resolved()
+                                      ? scope->LookupInScopeInfo(name, scope)
+                                      : CreateSyntheticContextVariable(name);
     property->set_computed_name_var(computed_name_var);
     class_info->public_members->Add(property, zone());
   }
@@ -3288,6 +3258,24 @@ FunctionLiteral* Parser::CreateInitializerFunction(
   return result;
 }
 
+FunctionLiteral* Parser::CreateStaticElementsInitializer(
+    const AstRawString* name, ClassInfo* class_info) {
+  return CreateInitializerFunction(
+      name, class_info->static_elements_scope,
+      class_info->static_elements_function_id,
+      factory()->NewInitializeClassStaticElementsStatement(
+          class_info->static_elements, kNoSourcePosition));
+}
+
+FunctionLiteral* Parser::CreateInstanceMembersInitializer(
+    const AstRawString* name, ClassInfo* class_info) {
+  return CreateInitializerFunction(
+      name, class_info->instance_members_scope,
+      class_info->instance_members_function_id,
+      factory()->NewInitializeClassMembersStatement(class_info->instance_fields,
+                                                    kNoSourcePosition));
+}
+
 // This method generates a ClassLiteral AST node.
 // It uses the following fields of class_info:
 //   - constructor (if missing, it updates it with a default constructor)
@@ -3297,14 +3285,14 @@ FunctionLiteral* Parser::CreateInitializerFunction(
 //   - has_static_computed_names
 Expression* Parser::RewriteClassLiteral(ClassScope* block_scope,
                                         const AstRawString* name,
-                                        ClassInfo* class_info, int pos,
-                                        int end_pos) {
+                                        ClassInfo* class_info, int pos) {
   DCHECK_NOT_NULL(block_scope);
   DCHECK_EQ(block_scope->scope_type(), CLASS_SCOPE);
   DCHECK_EQ(block_scope->language_mode(), LanguageMode::kStrict);
 
   bool has_extends = class_info->extends != nullptr;
   bool has_default_constructor = class_info->constructor == nullptr;
+  int end_pos = block_scope->end_position();
   if (has_default_constructor) {
     class_info->constructor =
         DefaultConstructor(name, has_extends, pos, end_pos);
@@ -3317,20 +3305,13 @@ Expression* Parser::RewriteClassLiteral(ClassScope* block_scope,
 
   FunctionLiteral* static_initializer = nullptr;
   if (class_info->has_static_elements()) {
-    static_initializer = CreateInitializerFunction(
-        name, class_info->static_elements_scope,
-        class_info->static_elements_function_id,
-        factory()->NewInitializeClassStaticElementsStatement(
-            class_info->static_elements, kNoSourcePosition));
+    static_initializer = CreateStaticElementsInitializer(name, class_info);
   }
 
   FunctionLiteral* instance_members_initializer_function = nullptr;
   if (class_info->has_instance_members()) {
-    instance_members_initializer_function = CreateInitializerFunction(
-        name, class_info->instance_members_scope,
-        class_info->instance_members_function_id,
-        factory()->NewInitializeClassMembersStatement(
-            class_info->instance_fields, kNoSourcePosition));
+    instance_members_initializer_function =
+        CreateInstanceMembersInitializer(name, class_info);
     class_info->constructor->set_requires_instance_members_initializer(true);
     class_info->constructor->add_expected_properties(
         class_info->instance_fields->length());
