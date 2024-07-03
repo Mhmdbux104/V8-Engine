@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab01d1f2_57568bab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-07-03T20:47:31Z",
+      "side": 1,
+      "message": "I added guards for V8_USE_PERFETTO, since TRACE_COUNTER is in perfetto SDK only.\nNot sure if it\u0027s worth providing a no-op fallback in tracing/ for these sporadic calls.",
+      "revId": "a6dcafd7f7ae3b84ee6bdd80c16e79d4b7b52643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
