@@ -612,21 +612,25 @@ class ParserBase {
       return instance_members_scope != nullptr;
     }
 
-    DeclarationScope* EnsureStaticElementsScope(ParserBase* parser) {
+    DeclarationScope* EnsureStaticElementsScope(ParserBase* parser,
+                                                int beg_pos) {
       if (!has_static_elements()) {
         static_elements_scope = parser->NewFunctionScope(
             FunctionKind::kClassStaticInitializerFunction);
         static_elements_scope->SetLanguageMode(LanguageMode::kStrict);
+        static_elements_scope->set_start_position(beg_pos);
         static_elements_function_id = parser->GetNextFunctionLiteralId();
       }
       return static_elements_scope;
     }
 
-    DeclarationScope* EnsureInstanceMembersScope(ParserBase* parser) {
+    DeclarationScope* EnsureInstanceMembersScope(ParserBase* parser,
+                                                 int beg_pos) {
       if (!has_instance_members()) {
         instance_members_scope = parser->NewFunctionScope(
             FunctionKind::kClassMembersInitializerFunction);
         instance_members_scope->SetLanguageMode(LanguageMode::kStrict);
+        instance_members_scope->set_start_position(beg_pos);
         instance_members_function_id = parser->GetNextFunctionLiteralId();
       }
       return instance_members_scope;
@@ -1322,9 +1326,9 @@ class ParserBase {
                                 Scanner::Location class_name_location,
                                 bool name_is_strict_reserved,
                                 int class_token_pos);
-  ExpressionT ParseClassLiteralBody(ClassScope* class_scope,
-                                    ClassInfo& class_info, IdentifierT name,
-                                    int class_token_pos);
+  void ParseClassLiteralBody(ClassScope* class_scope, ClassInfo& class_info,
+                             IdentifierT name, int class_token_pos,
+                             Token::Value end_token);
 
   ExpressionT ParseTemplateLiteral(ExpressionT tag, int start, bool tagged);
   ExpressionT ParseSuperExpression();
@@ -2507,7 +2511,7 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
   DCHECK_EQ(prop_info->position, PropertyPosition::kClassLiteral);
 
   Token::Value name_token = peek();
-  int property_beg_pos = scanner()->peek_location().beg_pos;
+  int property_beg_pos = peek_position();
   int name_token_position = property_beg_pos;
   ExpressionT name_expression;
   if (name_token == Token::kStatic) {
@@ -2659,16 +2663,19 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseMemberInitializer(
     ClassInfo* class_info, int beg_pos, bool is_static) {
   FunctionParsingScope body_parsing_scope(impl());
   DeclarationScope* initializer_scope =
-      is_static ? class_info->EnsureStaticElementsScope(this)
-                : class_info->EnsureInstanceMembersScope(this);
+      is_static ? class_info->EnsureStaticElementsScope(this, beg_pos)
+                : class_info->EnsureInstanceMembersScope(this, beg_pos);
 
   if (Check(Token::kAssign)) {
     FunctionState initializer_state(&function_state_, &scope_,
                                     initializer_scope);
 
     AcceptINScope scope(this, true);
-    return ParseAssignmentExpression();
+    auto result = ParseAssignmentExpression();
+    initializer_scope->set_end_position(end_position());
+    return result;
   }
+  initializer_scope->set_end_position(end_position());
   return factory()->NewUndefinedLiteral(kNoSourcePosition);
 }
 
@@ -2678,7 +2685,7 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseClassStaticBlock(
   Consume(Token::kStatic);
 
   DeclarationScope* initializer_scope =
-      class_info->EnsureStaticElementsScope(this);
+      class_info->EnsureStaticElementsScope(this, position());
 
   FunctionState initializer_state(&function_state_, &scope_, initializer_scope);
   FunctionParsingScope body_parsing_scope(impl());
@@ -2690,6 +2697,7 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseClassStaticBlock(
   DeclarationScope* static_block_var_scope = NewVarblockScope();
   BlockT static_block = ParseBlock(nullptr, static_block_var_scope);
   CheckConflictingVarDeclarations(static_block_var_scope);
+  initializer_scope->set_end_position(end_position());
   return static_block;
 }
 
@@ -5039,19 +5047,57 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteral(
     class_info.extends = ParseLeftHandSideExpression();
     scope.ValidateExpression();
   }
-  return ParseClassLiteralBody(class_scope, class_info, name, class_token_pos);
+
+  Expect(Token::kLeftBrace);
+
+  ParseClassLiteralBody(class_scope, class_info, name, class_token_pos,
+                        Token::kRightBrace);
+
+  VariableProxy* unresolvable = class_scope->ResolvePrivateNamesPartially();
+  if (unresolvable != nullptr) {
+    impl()->ReportMessageAt(Scanner::Location(unresolvable->position(),
+                                              unresolvable->position() + 1),
+                            MessageTemplate::kInvalidPrivateFieldResolution,
+                            unresolvable->raw_name());
+    return impl()->FailureExpression();
+  }
+
+  if (class_info.requires_brand) {
+    class_scope->DeclareBrandVariable(
+        ast_value_factory(), IsStaticFlag::kNotStatic, kNoSourcePosition);
+  }
+
+  if (class_scope->needs_home_object()) {
+    class_info.home_object_variable =
+        class_scope->DeclareHomeObjectVariable(ast_value_factory());
+    class_info.static_home_object_variable =
+        class_scope->DeclareStaticHomeObjectVariable(ast_value_factory());
+  }
+
+  bool should_save_class_variable_index =
+      class_scope->should_save_class_variable_index();
+  if (!class_info.is_anonymous || should_save_class_variable_index) {
+    impl()->DeclareClassVariable(class_scope, name, &class_info,
+                                 class_token_pos);
+    if (should_save_class_variable_index) {
+      class_scope->class_variable()->set_is_used();
+      class_scope->class_variable()->ForceContextAllocation();
+    }
+  }
+
+  return impl()->RewriteClassLiteral(class_scope, name, &class_info,
+                                     class_token_pos);
 }
 
 template <typename Impl>
-typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteralBody(
-    ClassScope* class_scope, ClassInfo& class_info, IdentifierT name,
-    int class_token_pos) {
+void ParserBase<Impl>::ParseClassLiteralBody(ClassScope* class_scope,
+                                             ClassInfo& class_info,
+                                             IdentifierT name,
+                                             int class_token_pos,
+                                             Token::Value end_token) {
   bool has_extends = !impl()->IsNull(class_info.extends);
 
-  Expect(Token::kLeftBrace);
-  int start_pos = position();
-
-  while (peek() != Token::kRightBrace) {
+  while (peek() != end_token) {
     if (Check(Token::kSemicolon)) continue;
 
     // Either we're parsing a `static { }` initialization block or a property.
@@ -5071,7 +5117,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteralBody(
     ClassLiteralPropertyT property =
         ParseClassPropertyDefinition(&class_info, &prop_info, has_extends);
 
-    if (has_error()) return impl()->FailureExpression();
+    if (has_error()) return;
 
     ClassLiteralProperty::Kind property_kind =
         ClassPropertyKindFor(prop_info.kind);
@@ -5116,56 +5162,8 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteralBody(
     impl()->InferFunctionName();
   }
 
-  Expect(Token::kRightBrace);
-  int end_pos = end_position();
-  class_scope->set_end_position(end_pos);
-  if (class_info.has_static_elements()) {
-    // Use the positions of the class body for the static initializer
-    // function so that we can reparse it later.
-    class_info.static_elements_scope->set_start_position(start_pos);
-    class_info.static_elements_scope->set_end_position(end_pos);
-  }
-  if (class_info.has_instance_members()) {
-    // Use the positions of the class body for the instance initializer
-    // function so that we can reparse it later.
-    class_info.instance_members_scope->set_start_position(start_pos);
-    class_info.instance_members_scope->set_end_position(end_pos);
-  }
-
-  VariableProxy* unresolvable = class_scope->ResolvePrivateNamesPartially();
-  if (unresolvable != nullptr) {
-    impl()->ReportMessageAt(Scanner::Location(unresolvable->position(),
-                                              unresolvable->position() + 1),
-                            MessageTemplate::kInvalidPrivateFieldResolution,
-                            unresolvable->raw_name());
-    return impl()->FailureExpression();
-  }
-
-  if (class_info.requires_brand) {
-    class_scope->DeclareBrandVariable(
-        ast_value_factory(), IsStaticFlag::kNotStatic, kNoSourcePosition);
-  }
-
-  if (class_scope->needs_home_object()) {
-    class_info.home_object_variable =
-        class_scope->DeclareHomeObjectVariable(ast_value_factory());
-    class_info.static_home_object_variable =
-        class_scope->DeclareStaticHomeObjectVariable(ast_value_factory());
-  }
-
-  bool should_save_class_variable_index =
-      class_scope->should_save_class_variable_index();
-  if (!class_info.is_anonymous || should_save_class_variable_index) {
-    impl()->DeclareClassVariable(class_scope, name, &class_info,
-                                 class_token_pos);
-    if (should_save_class_variable_index) {
-      class_scope->class_variable()->set_is_used();
-      class_scope->class_variable()->ForceContextAllocation();
-    }
-  }
-
-  return impl()->RewriteClassLiteral(class_scope, name, &class_info,
-                                     class_token_pos, end_pos);
+  Expect(end_token);
+  class_scope->set_end_position(end_position());
 }
 
 template <typename Impl>
