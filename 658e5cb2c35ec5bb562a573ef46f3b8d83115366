@@ -1,0 +1,203 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e19022c_95cee2af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T11:25:31Z",
+      "side": 1,
+      "message": "You can reference the prototype CL here.",
+      "revId": "658e5cb2c35ec5bb562a573ef46f3b8d83115366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6acbe8c7_1f7c9c39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T11:25:31Z",
+      "side": 1,
+      "message": "looks good, just some comments and suggestions",
+      "revId": "658e5cb2c35ec5bb562a573ef46f3b8d83115366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f48b4dba_0b5e57f4",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T11:25:31Z",
+      "side": 1,
+      "message": "Please add `GotoIfForceSlowPath(\u0026slow_path);`, this is useful for correctness testing.",
+      "revId": "658e5cb2c35ec5bb562a573ef46f3b8d83115366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5f0845_99b21d89",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T11:25:31Z",
+      "side": 1,
+      "message": "We can just skip this argument and go on instead of bailing out.",
+      "revId": "658e5cb2c35ec5bb562a573ef46f3b8d83115366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3235b56c_3bf40e06",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T11:25:31Z",
+      "side": 1,
+      "message": "Idea for a follow-up CL: I think we can shortcut it here too. Various primitive wrappers don\u0027t have own enumerable properties, they might only have elements (strings and arguments). So we can either skip over or jump to the slow case and avoid unnecessary allocations.",
+      "revId": "658e5cb2c35ec5bb562a573ef46f3b8d83115366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdda6ce4_2dd2b7a1",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T11:25:31Z",
+      "side": 1,
+      "message": "Please move this check up before the Word32Or. This should reduce register pressure a bit.",
+      "revId": "658e5cb2c35ec5bb562a573ef46f3b8d83115366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c6ddd2e_8f4eb953",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T11:25:31Z",
+      "side": 1,
+      "message": "Please consider moving cheaper checks up to let it bailout earlier.",
+      "revId": "658e5cb2c35ec5bb562a573ef46f3b8d83115366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "590cdf49_bfe9a63d",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T11:25:31Z",
+      "side": 1,
+      "message": "This could be combined with extensibility bit check. This should also reduce register pressure a bit.",
+      "revId": "658e5cb2c35ec5bb562a573ef46f3b8d83115366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ed37a6_435cdf81",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T11:25:31Z",
+      "side": 1,
+      "message": "nit: `xx_inst_size` looks slightly better.",
+      "range": {
+        "startLine": 469,
+        "startChar": 22,
+        "endLine": 469,
+        "endChar": 29
+      },
+      "revId": "658e5cb2c35ec5bb562a573ef46f3b8d83115366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48949c6_6d1da731",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T11:25:31Z",
+      "side": 1,
+      "message": "BTW, if we are supposed to call a runtime on the fast path anyway, we could have just done everything there without going back and forth through the runtime boundary.\n\nGiven how narrow the fast path is, I\u0027d suggest to consider this approach.",
+      "revId": "658e5cb2c35ec5bb562a573ef46f3b8d83115366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "034b701d_d9e72c1b",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T11:25:31Z",
+      "side": 1,
+      "message": "Maybe `CSA_DCHECK`?",
+      "range": {
+        "startLine": 483,
+        "startChar": 4,
+        "endLine": 483,
+        "endChar": 13
+      },
+      "revId": "658e5cb2c35ec5bb562a573ef46f3b8d83115366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
