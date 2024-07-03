@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c83b95_637720f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-03T14:57:40Z",
+      "side": 1,
+      "message": "So trybots are generally good to check if a patch reproduces a problem. E.g. we can use this to test the reland of syg\u0027s reverted CL.\n\nBut we\u0027d also need CI bots that will in the future block the lkgr. Could e.g. the exiting builders like \"Linux64 PGO instrumentation - builder\" be scheduled in CI directly? Though their console might be confusing as it shows also lots of builds from other branches. So maybe we need new builders just for the sake of having them run on a different branch and shown on a different console.",
+      "revId": "0c819dbbc8b884044bfef303067f417b3b9c14c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
