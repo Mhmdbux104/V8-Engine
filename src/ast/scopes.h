@@ -412,9 +412,6 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     return num_heap_slots() > 0;
   }
 
-#ifdef DEBUG
-  bool IsReparsedMemberInitializerScope() const;
-#endif
   // Use Scope::ForEach for depth first traversal of scopes.
   // Before:
   // void Scope::VisitRecursively() {
@@ -555,7 +552,6 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   Scope* GetOuterScopeWithContext();
 
   bool HasThisReference() const;
-
   // Analyze() must have been called once to create the ScopeInfo.
   Handle<ScopeInfo> scope_info() const {
     DCHECK(!scope_info_.is_null());
@@ -1415,6 +1411,10 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
   // local variables of this scope.
   Variable* DeclarePrivateName(const AstRawString* name, VariableMode mode,
                                IsStaticFlag is_static_flag, bool* was_added);
+  Variable* RedeclareSyntheticContextVariable(const AstRawString* name);
+
+  void FinalizeReparsedClassScope(Isolate* isolate,
+                                  AstValueFactory* ast_value_factory);
 
   // Try resolving all unresolved private names found in the current scope.
   // Called from DeclarationScope::AllocateVariables() when reparsing a
@@ -1488,18 +1488,6 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
     should_save_class_variable_index_ = true;
   }
 
-  // Finalize the reparsed class scope, called when reparsing the
-  // class scope for the initializer member function.
-  // If the reparsed scope declares any variable that needs allocation
-  // fixup using the scope info, needs_allocation_fixup is true.
-  void FinalizeReparsedClassScope(Isolate* isolate,
-                                  MaybeHandle<ScopeInfo> maybe_class_scope_info,
-                                  AstValueFactory* ast_value_factory,
-                                  bool needs_allocation_fixup);
-#ifdef DEBUG
-  bool is_reparsed_class_scope() const { return is_reparsed_class_scope_; }
-#endif
-
  private:
   friend class Scope;
   friend class PrivateNameScopeIterator;
@@ -1540,15 +1528,13 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
   Variable* class_variable_ = nullptr;
   // These are only maintained when the scope is parsed, not when the
   // scope is deserialized.
-  bool has_static_private_methods_ = false;
-  bool has_explicit_static_private_methods_access_ = false;
-  bool is_anonymous_class_ = false;
+  bool has_static_private_methods_ : 1 = false;
+  bool has_explicit_static_private_methods_access_ : 1 = false;
+  bool is_anonymous_class_ : 1 = false;
   // This is only maintained during reparsing, restored from the
   // preparsed data.
-  bool should_save_class_variable_index_ = false;
-#ifdef DEBUG
-  bool is_reparsed_class_scope_ = false;
-#endif
+  bool should_save_class_variable_index_ : 1 = false;
+  bool reparsed_scope_needs_finalization_ : 1 = false;
 };
 
 // Iterate over the private name scope chain. The iteration proceeds from the
