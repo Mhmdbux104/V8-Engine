@@ -39,6 +39,30 @@
       },
       "revId": "d440170935b2fe69c31b85cac9a57b26319927d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2968f9fd_8d0b07be",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3638,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-07-03T15:28:07Z",
+      "side": 1,
+      "message": "Done. I also reversed the order of the conditions, as `IsReadOnlySpace(value)` is very unlikely here.",
+      "parentUuid": "3aa15075_ad24d4da",
+      "range": {
+        "startLine": 3638,
+        "startChar": 10,
+        "endLine": 3638,
+        "endChar": 25
+      },
+      "revId": "d440170935b2fe69c31b85cac9a57b26319927d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
