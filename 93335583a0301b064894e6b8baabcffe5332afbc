@@ -16,6 +16,87 @@
       "message": "Leszek, can you take a look please? I figured a much simpler approach will work here, that doesn\u0027t require new instance types.",
       "revId": "93335583a0301b064894e6b8baabcffe5332afbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4204806_b7b3f484",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-03T13:15:27Z",
+      "side": 1,
+      "message": "Very elegant solution, thanks. Just some nits, lgtm otherwise.",
+      "revId": "93335583a0301b064894e6b8baabcffe5332afbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e24de67b_f3d72496",
+        "filename": "src/builtins/builtins-console.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-03T13:15:27Z",
+      "side": 1,
+      "message": "let\u0027s make this a CHECK, since it\u0027ll be less common and is security-wobbly.",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 163,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e97e8c20_51aa1972",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/builtins/builtins-console.cc",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": "    CHECK_EQ(CONSOLE_CONTEXT_SLOTS, context-\u003elength());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "93335583a0301b064894e6b8baabcffe5332afbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e112721_13384ed6",
+        "filename": "src/builtins/builtins-console.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-03T13:15:27Z",
+      "side": 1,
+      "message": "should you do this after ToString, in case that fails?",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 51
+      },
+      "revId": "93335583a0301b064894e6b8baabcffe5332afbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
