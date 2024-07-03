@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1608405_076bf87c",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-03T11:08:08Z",
+      "side": 1,
+      "message": "So essentially v8_enable_debugging_features was meant to be something like this already. We set this to true, e.g. on an otherwise release Chrome here:\nhttps://ci.chromium.org/ui/p/v8/builders/luci.v8.ci/V8%20Blink%20Linux%20Debug\n\nWe did that to get a v8-only debug signal early in Chrome builds, and keep them otherwise rather fast and noise free.\n\nI see that v8_enable_debugging_features enables a few more checks below than v8_dcheck_always_on. Could we just use v8_enable_debugging_features for fuzzing Chrome release instead or should these other checks be off?",
+      "range": {
+        "startLine": 443,
+        "startChar": 29,
+        "endLine": 443,
+        "endChar": 57
+      },
+      "revId": "23d7fc1c1d5cd055e53e56441d5d2fd5e11568d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
