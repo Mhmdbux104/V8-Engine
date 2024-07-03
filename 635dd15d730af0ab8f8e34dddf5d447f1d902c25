@@ -171,6 +171,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1816e6ca_eaa33edc",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T17:37:59Z",
+      "side": 1,
+      "message": "Ok, let\u0027s keep the old code as is and clean it up later.",
+      "parentUuid": "92d5738c_d972468e",
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4baae2a6_a7aa08dd",
@@ -397,6 +415,24 @@
       "side": 1,
       "message": "The `if (IsAddressableThroughRootRegister(isolate(), source)) {` machinery is actually already part of `IndirectLoadExternalReference` call. I don\u0027t think inlining that code is should be part of this CL, if it\u0027s even useful.",
       "parentUuid": "a60d5615_2e56b3bb",
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ac9d99_8eac1887",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T17:37:59Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "74d55b19_db5083ef",
       "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
