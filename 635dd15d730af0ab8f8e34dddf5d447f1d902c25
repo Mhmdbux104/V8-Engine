@@ -155,6 +155,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92d5738c_d972468e",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-03T17:26:49Z",
+      "side": 1,
+      "message": "But line 143 is different, because line 143 is after an `IsAddressableThroughRootRegister`, and after that the offset is guaranteed to be smaller. However, here we don\u0027t an `IsAddressableThroughRootRegister`. We could add `IsAddressableThroughRootRegister` here as well, but isn\u0027t the purpose of `enable_root_relative_access` to allow to use the root register also for `ExternalReferences` outside the `IsolateData`. Btw, I looked at other `ExternalReferences` now, and not all of them are in the `IsolateData`, some are in the isolate. With `IsAddressableThroughRootRegister`, these would currently not use the root register anymore.",
+      "parentUuid": "21fe5d58_fb688473",
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4baae2a6_a7aa08dd",
         "filename": "src/codegen/external-reference.cc",
         "patchSetId": 15
@@ -361,6 +379,24 @@
       "side": 1,
       "message": "I meant to do the same what we do in other places, see lines 220-234.",
       "parentUuid": "501e2260_e0ccf02e",
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74d55b19_db5083ef",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-03T17:26:49Z",
+      "side": 1,
+      "message": "The `if (IsAddressableThroughRootRegister(isolate(), source)) {` machinery is actually already part of `IndirectLoadExternalReference` call. I don\u0027t think inlining that code is should be part of this CL, if it\u0027s even useful.",
+      "parentUuid": "a60d5615_2e56b3bb",
       "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
