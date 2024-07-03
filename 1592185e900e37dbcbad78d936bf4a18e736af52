@@ -16,6 +16,74 @@
       "message": "Could you please review this patch?",
       "revId": "1592185e900e37dbcbad78d936bf4a18e736af52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206dc395_018e0ddf",
+        "filename": "src/objects/transitions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-03T08:52:49Z",
+      "side": 1,
+      "message": "I don\u0027t really understand what\u0027s going on here? Does this get cast to `bool concurrent_access`?",
+      "revId": "1592185e900e37dbcbad78d936bf4a18e736af52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "650143b3_82390402",
+        "filename": "src/objects/transitions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-03T08:52:49Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "1592185e900e37dbcbad78d936bf4a18e736af52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a09f6b_87159aee",
+        "filename": "src/objects/transitions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-03T08:52:49Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this additional filter here... we\u0027re going to check it again later anyway. It just slightly slows down the hit-case.",
+      "revId": "1592185e900e37dbcbad78d936bf4a18e736af52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34d20a9_870d9f60",
+        "filename": "src/objects/transitions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-03T08:52:49Z",
+      "side": 1,
+      "message": "This will currently simply stop at the first string with the same length, which still introduces another cliff. Also this will force a full linear search through a possible large transition array. Can you please cap this linear search at 8 entries (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/fixed-array-inl.h;l\u003d592;drc\u003db0b102b6582fe1fca4a5eb6b156f198113674ec7;bpv\u003d1;bpt\u003d1), and compare the string contents directly insteady of just the length? This should have any negative impact on your benchmark.",
+      "revId": "1592185e900e37dbcbad78d936bf4a18e736af52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
