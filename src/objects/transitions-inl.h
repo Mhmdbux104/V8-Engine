@@ -226,7 +226,8 @@ TransitionsAccessor::TransitionsAccessor(Isolate* isolate, Tagged<Map> map,
       map_(map),
       raw_transitions_(map->raw_transitions(isolate_, kAcquireLoad)),
       encoding_(GetEncoding(isolate_, raw_transitions_)),
-      concurrent_access_(concurrent_access) {
+      concurrent_access_(concurrent_access),
+      expected_entry_(0) {
   DCHECK_IMPLIES(encoding_ == kMigrationTarget, map_->is_deprecated());
 }
 
@@ -274,8 +275,10 @@ TransitionsAccessor::Encoding TransitionsAccessor::GetEncoding(
 MaybeHandle<Map> TransitionsAccessor::SearchTransition(
     Isolate* isolate, DirectHandle<Map> map, Tagged<Name> name,
     PropertyKind kind, PropertyAttributes attributes) {
-  Tagged<Map> result = TransitionsAccessor(isolate, *map)
-                           .SearchTransition(name, kind, attributes);
+  Tagged<Map> result =
+      TransitionsAccessor(isolate, *map,
+                          IsString(name) ? Cast<String>(name)->length() : 0)
+          .SearchTransition(name, kind, attributes);
   if (result.is_null()) return MaybeHandle<Map>();
   return MaybeHandle<Map>(result, isolate);
 }
@@ -283,7 +286,7 @@ MaybeHandle<Map> TransitionsAccessor::SearchTransition(
 // static
 std::optional<Handle<Map>> TransitionsAccessor::SearchSpecial(
     Isolate* isolate, DirectHandle<Map> map, Tagged<Symbol> name) {
-  if (auto result = TransitionsAccessor(isolate, *map).SearchSpecial(name)) {
+  if (auto result = TransitionsAccessor(isolate, *map, 0).SearchSpecial(name)) {
     return handle(*result, isolate);
   }
   return {};
@@ -357,33 +360,49 @@ void TransitionArray::SetNumberOfTransitions(int number_of_transitions) {
                       Smi::FromInt(number_of_transitions));
 }
 
-Handle<String> TransitionsAccessor::ExpectedTransitionKey() {
+Handle<String> TransitionsAccessor::ExpectedTransitionKey(int key_length) {
   DisallowGarbageCollection no_gc;
   switch (encoding()) {
     case kPrototypeInfo:
     case kUninitialized:
     case kMigrationTarget:
-    case kFullTransitionArray:
       return Handle<String>::null();
     case kWeakRef: {
       Tagged<Map> target =
           Cast<Map>(raw_transitions_.GetHeapObjectAssumeWeak());
       PropertyDetails details = GetSimpleTargetDetails(target);
-      if (details.location() != PropertyLocation::kField)
+      if (details.location() != PropertyLocation::kField) {
         return Handle<String>::null();
+      }
       DCHECK_EQ(PropertyKind::kData, details.kind());
       if (details.attributes() != NONE) return Handle<String>::null();
       Tagged<Name> name = GetSimpleTransitionKey(target);
-      if (!IsString(name)) return Handle<String>::null();
+      if (!IsString(name) || Cast<String>(name)->length() != key_length) {
+        return Handle<String>::null();
+      }
       return handle(Cast<String>(name), isolate_);
+    }
+    case kFullTransitionArray: {
+      Tagged<TransitionArray> array =
+          Cast<TransitionArray>(raw_transitions_.GetHeapObjectAssumeStrong());
+      for (int entries = array->number_of_entries(), i = entries - 1; i >= 0;
+           i--) {
+        Tagged<Name> name = array->GetKey(InternalIndex(i));
+        if (!IsString(name) || Cast<String>(name)->length() != key_length) {
+          continue;
+        }
+        expected_entry_ = i;
+        return handle(Cast<String>(name), isolate_);
+      }
+      return Handle<String>::null();
     }
   }
   UNREACHABLE();
 }
 
-Handle<Map> TransitionsAccessor::ExpectedTransitionTarget() {
-  DCHECK(!ExpectedTransitionKey().is_null());
-  return handle(GetTarget(0), isolate_);
+Handle<Map> TransitionsAccessor::ExpectedTransitionTarget(int key_length) {
+  DCHECK(!ExpectedTransitionKey(key_length).is_null());
+  return handle(GetTarget(expected_entry_), isolate_);
 }
 
 template <typename Callback, typename ProtoCallback, bool with_key>

@@ -778,6 +778,7 @@ class JSDataObjectBuilder {
     for (; !it.Done(); it.Advance()) {
       Handle<String> property_key;
       if (!TryAddFastPropertyForValue(
+              it.GetKeyLength(),
               [&](Handle<String> expected_key) {
                 return property_key = it.GetKey(expected_key);
               },
@@ -813,14 +814,16 @@ class JSDataObjectBuilder {
   }
 
   template <typename GetKeyFunction, typename GetValueFunction>
-  V8_INLINE bool TryAddFastPropertyForValue(GetKeyFunction&& get_key,
+  V8_INLINE bool TryAddFastPropertyForValue(int key_length,
+                                            GetKeyFunction&& get_key,
                                             GetValueFunction&& get_value) {
     // The fast path is only valid as long as we haven't allocated an object
     // yet.
     DCHECK(object_.is_null());
 
     Handle<String> key;
-    bool existing_map_found = TryFastTransitionToPropertyKey(get_key, &key);
+    bool existing_map_found =
+        TryFastTransitionToPropertyKey(key_length, get_key, &key);
     // Unconditionally get the value after getting the transition result.
     DirectHandle<Object> value = get_value();
     if (existing_map_found) {
@@ -982,7 +985,8 @@ class JSDataObjectBuilder {
 
  private:
   template <typename GetKeyFunction>
-  V8_INLINE bool TryFastTransitionToPropertyKey(GetKeyFunction&& get_key,
+  V8_INLINE bool TryFastTransitionToPropertyKey(int key_length,
+                                                GetKeyFunction&& get_key,
                                                 Handle<String>* key_out) {
     Handle<String> expected_key;
     Handle<Map> target_map;
@@ -997,12 +1001,11 @@ class JSDataObjectBuilder {
       target_map = expected_final_map_;
     } else {
       TransitionsAccessor transitions(isolate_, *map_);
-      expected_key = transitions.ExpectedTransitionKey();
+      expected_key = transitions.ExpectedTransitionKey(key_length);
       if (!expected_key.is_null()) {
         // Directly read out the target while reading out the key, otherwise it
         // might die if `get_key` can allocate.
-        target_map =
-            TransitionsAccessor(isolate_, *map_).ExpectedTransitionTarget();
+        target_map = transitions.ExpectedTransitionTarget(key_length);
       }
     }
 
@@ -1245,6 +1248,8 @@ class JsonParser<Char>::NamedPropertyIterator {
     DCHECK_LE(it_, end_);
     return it_ == end_;
   }
+
+  int GetKeyLength() { return it_->string.length(); }
 
   Handle<String> GetKey(Handle<String> expected_key_hint) {
     return parser_.MakeString(it_->string, expected_key_hint);

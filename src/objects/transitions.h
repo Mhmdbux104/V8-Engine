@@ -99,8 +99,8 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
                            const ForEachTransitionCallback& callback,
                            DisallowGarbageCollection* no_gc);
 
-  inline Handle<String> ExpectedTransitionKey();
-  inline Handle<Map> ExpectedTransitionTarget();
+  inline Handle<String> ExpectedTransitionKey(int key_length);
+  inline Handle<Map> ExpectedTransitionTarget(int key_length);
 
   enum class IterationMode {
     kDefault,
@@ -272,6 +272,7 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
   Tagged<MaybeObject> raw_transitions_;
   Encoding encoding_;
   bool concurrent_access_;
+  int expected_entry_;
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(TransitionsAccessor);
 };
