@@ -109,6 +109,7 @@ class V8_EXPORT_PRIVATE GCTracer {
     constexpr V8_INLINE IncrementalInfos& operator+=(base::TimeDelta delta);
 
     base::TimeDelta duration;
+    base::TimeDelta thread_duration;
     base::TimeDelta longest_step;
     int steps = 0;
   };
