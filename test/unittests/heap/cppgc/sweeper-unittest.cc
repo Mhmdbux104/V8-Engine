@@ -62,6 +62,8 @@ class SweeperTest : public testing::TestWithHeap {
   void MarkObject(void* payload) {
     HeapObjectHeader& header = HeapObjectHeader::FromObject(payload);
     header.TryMarkAtomic();
+    BasePage::FromPayload(&header)->IncrementMarkedBytes(
+        header.AllocatedSize());
   }
 
   PageBackend* GetBackend() { return Heap::From(GetHeap())->page_backend(); }

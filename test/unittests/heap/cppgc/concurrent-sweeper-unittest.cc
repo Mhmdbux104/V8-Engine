@@ -62,6 +62,15 @@ class NonFinalizable : public GarbageCollected<NonFinalizable<Size>> {
 using NormalNonFinalizable = NonFinalizable<32>;
 using LargeNonFinalizable = NonFinalizable<kLargeObjectSizeThreshold * 2>;
 
+bool MarkHeader(HeapObjectHeader& header) {
+  if (header.TryMarkAtomic()) {
+    BasePage::FromPayload(&header)->IncrementMarkedBytes(
+        header.AllocatedSize());
+    return true;
+  }
+  return false;
+}
+
 }  // namespace
 
 class ConcurrentSweeperTest : public testing::TestWithHeap {
@@ -146,7 +155,7 @@ TEST_F(ConcurrentSweeperTest, BackgroundSweepOfNormalPage) {
 
   auto* unmarked_object = MakeGarbageCollected<GCedType>(GetAllocationHandle());
   auto* marked_object = MakeGarbageCollected<GCedType>(GetAllocationHandle());
-  HeapObjectHeader::FromObject(marked_object).TryMarkAtomic();
+  MarkHeader(HeapObjectHeader::FromObject(marked_object));
 
   auto* page = BasePage::FromPayload(unmarked_object);
   auto& space = page->space();
@@ -331,8 +340,8 @@ TEST_F(ConcurrentSweeperTest, IncrementalSweeping) {
       HeapObjectHeader::FromObject(marked_normal_object);
   auto& marked_large_header = HeapObjectHeader::FromObject(marked_large_object);
 
-  marked_normal_header.TryMarkAtomic();
-  marked_large_header.TryMarkAtomic();
+  MarkHeader(marked_normal_header);
+  MarkHeader(marked_large_header);
 
   StartSweeping();
 
