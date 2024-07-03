@@ -52,6 +52,24 @@
       "parentUuid": "93644520_ce5c8e8f",
       "revId": "892f053f0418797632df40dbd8b21e5baa84754b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2722152d_751a0197",
+        "filename": "test/mjsunit/compiler/fast-api-calls-throw.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-03T18:13:40Z",
+      "side": 1,
+      "message": "Are you talking about an isolate test, i.e. a test with an `--isolate` flag? In that case I would recommend to disable this test for isolate tests in mjsunit.status.\n\nI wrote the explanation below before I had the idea above. I thought it would be sad to delete it.\n\nThis test checks if an API function (`fast_c_api.throw_no_fallback`) can be called from WebAssembly with the V8 fast API, and if an exception thrown by the API function can be caught in WebAssembly. If the exception is `Exception from fast callback`, then the fast API was used, otherwise the regular API call was used.\n\nThere is not really timing involved in whether WebAssembly uses the fast API. If the signature matches, then the fast API is used. What could make a difference would be if the same WebAssembly module gets instantiated twice with different functions. It would actually be enough if two WebAssembly modules get compiled twice and then instantiated, because WebAssembly modules get cached. If the instantiation thinks that two different functions got imported, it would not do a fast API call but a regular API call.",
+      "parentUuid": "46cf5dd7_9b166328",
+      "revId": "892f053f0418797632df40dbd8b21e5baa84754b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
