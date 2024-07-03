@@ -313,6 +313,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "501e2260_e0ccf02e",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-03T14:27:16Z",
+      "side": 1,
+      "message": "I had to revert this change, because it makes mksnapshot fail on ia32, see https://ci.chromium.org/ui/p/v8/builders/try/v8_linux_rel/b8743426895096786545/overview",
+      "parentUuid": "f21cf6b5_8effc764",
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e91a0911_54cfc230",
         "filename": "src/execution/isolate-data.h",
         "patchSetId": 15
