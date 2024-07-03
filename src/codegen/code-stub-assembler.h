@@ -2406,6 +2406,14 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       AllocationFlags flags = AllocationFlag::kNone,
       base::Optional<TNode<Map>> fixed_array_map = base::nullopt);
 
+  template <typename Function>
+  TNode<Object> FastCloneJSObject(TNode<HeapObject> source,
+                                  TNode<IntPtrT> inobject_properties_start,
+                                  TNode<IntPtrT> inobject_properties_size,
+                                  bool target_has_same_offsets,
+                                  TNode<Map> target_map,
+                                  const Function& materialize_target);
+
   TNode<NativeContext> GetCreationContextFromMap(TNode<Map> map,
                                                  Label* if_bailout);
   TNode<NativeContext> GetCreationContext(TNode<JSReceiver> receiver,
