@@ -1,0 +1,204 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f138ca_4c6624c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T13:29:02Z",
+      "side": 1,
+      "message": "looks good, just nits",
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b2311b_78225f29",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4532,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T13:29:02Z",
+      "side": 1,
+      "message": "Please add a `TODO(ishell): consider using LoadAddress+push approach here.`",
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a5c8e88_677becbb",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T13:29:02Z",
+      "side": 1,
+      "message": "intptr_t",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 13
+      },
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bc73c57_aa31bf9f",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T13:29:02Z",
+      "side": 1,
+      "message": "CHECK(is_int32(offset));",
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4baae2a6_a7aa08dd",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T13:29:02Z",
+      "side": 1,
+      "message": "We can probably make it shorter: `GetOffset(IsolateFieldId field_id)`.",
+      "range": {
+        "startLine": 226,
+        "startChar": 22,
+        "endLine": 226,
+        "endChar": 49
+      },
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855ce7b9_7bd7ccee",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T13:29:02Z",
+      "side": 1,
+      "message": "Please append a closing one at the end.",
+      "range": {
+        "startLine": 1836,
+        "startChar": 10,
+        "endLine": 1836,
+        "endChar": 13
+      },
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3142e581_4d414fb0",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T13:29:02Z",
+      "side": 1,
+      "message": "`offset_from_root_register` might be a better name.\nWe are not expecting big values here, it could return just `int32_t` value and this would avoid the need to cast.",
+      "range": {
+        "startLine": 579,
+        "startChar": 11,
+        "endLine": 579,
+        "endChar": 35
+      },
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab5a4ff_827a5279",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T13:29:02Z",
+      "side": 1,
+      "message": "Please don\u0027t remove the `if (IsAddressableThroughRootRegister(isolate(), source)) {` machinery. I think we are still interested in using it until all \"well known\" external references are migrated to the IsolateFieldId machinery.",
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91a0911_54cfc230",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T13:29:02Z",
+      "side": 1,
+      "message": "Please use `EXTERNAL_REFERENCE_LIST_ISOLATE_FIELDS` to generate the enum.",
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f53c8f51_8ac3b557",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-03T13:29:02Z",
+      "side": 1,
+      "message": "This could be defined as via `EXTERNAL_REFERENCE_LIST_ISOLATE_FIELDS` and `+1`, see how `kBuiltinCount` is defined.\n\nIf we do this then adding items to the list would not require updating this definition.",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "635dd15d730af0ab8f8e34dddf5d447f1d902c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
