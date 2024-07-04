@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4a1f11b_aa827c7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-04T13:33:18Z",
+      "side": 1,
+      "message": "so I found 3 more issues, maybe you want to look at it again...\n1. Object.assign should only clone to maps starting from the empty object literal. Otherwise we pollute the cache for the clone ic which always clones from empty object literal.\n2. The clone IC can shrink objects. Object assign can\u0027t because we already have a target object with a given size. So we have to exclude that.\n3. We cannot go into the fastcase if the target object is in old space as we would miss write barriers.",
+      "revId": "e09fb189fa1c5c0f45e91bc2742adc551640d872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

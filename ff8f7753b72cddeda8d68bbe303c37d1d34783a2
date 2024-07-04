@@ -39,6 +39,30 @@
       },
       "revId": "ff8f7753b72cddeda8d68bbe303c37d1d34783a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "749c6a8e_1a5ab859",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-04T13:33:18Z",
+      "side": 1,
+      "message": "actually we do support multiple args in the fast case. just need to jump to done_fast_path.",
+      "parentUuid": "8432d7c4_ebac9b1f",
+      "range": {
+        "startLine": 420,
+        "startChar": 39,
+        "endLine": 420,
+        "endChar": 43
+      },
+      "revId": "ff8f7753b72cddeda8d68bbe303c37d1d34783a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
