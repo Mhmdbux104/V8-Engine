@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3be4f8_a8ad4e87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-04T12:09:44Z",
+      "side": 1,
+      "message": "btw, let\u0027s land this in the late emea afternoon, in case something doesn\u0027t work out and requires a git admin.",
+      "revId": "1b98d03d12ee05ca3147d538c91136660e0dc20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
