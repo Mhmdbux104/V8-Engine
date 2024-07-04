@@ -1788,6 +1788,7 @@ auto Func::call(const Val args[], Val results[]) const -> own<Trap> {
       DCHECK(IsWasmInstanceObject(*object_ref));
     }
   } else {
+    CHECK(instance_data->has_instance_object());
     object_ref = handle(instance_data->instance_object(), isolate);
   }
 
