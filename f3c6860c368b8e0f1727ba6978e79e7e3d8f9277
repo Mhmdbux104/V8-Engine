@@ -93,6 +93,30 @@
       },
       "revId": "f3c6860c368b8e0f1727ba6978e79e7e3d8f9277",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7deb6349_4f652845",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-04T08:24:13Z",
+      "side": 0,
+      "message": "That\u0027d be https://crbug.com/42203715#comment7",
+      "parentUuid": "b09d8eca_c4965d48",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 30
+      },
+      "revId": "f3c6860c368b8e0f1727ba6978e79e7e3d8f9277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

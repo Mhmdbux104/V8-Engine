@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "efae3d20_285e4ec8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-04T08:24:13Z",
+      "side": 1,
+      "message": "Joey, I saw you handled all the coms before for various repositories, e.g. http://g/chrome-code-review-wg/kVHOjAwDb7I/zs9ayxMJAgAJ?utm_medium\u003demail\u0026utm_source\u003dfooter\n\nWill you also do it for the ongoing changes? I guess the wording of the coms is slightly different here, e.g. two-committer review and not two-Googler...",
+      "parentUuid": "ae2f9b6f_aef4b65b",
+      "revId": "4ea9d9242927024d2f707cf3f8d2f10e0b05dc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ee90fbba_6e3ad6e7",
