@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef9efbf_de78a0a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-04T09:58:04Z",
+      "side": 1,
+      "message": "@dmercadier@chromium.org: PTAL. 😊",
+      "revId": "44d65564a8614b5bea9b355cd224d61e546cffc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7281386e_55a85555",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-04T09:58:04Z",
+      "side": 1,
+      "message": "Note that the reproducer doesn\u0027t crash for turboshaft ISel. Still, it covers this line for 1 of the constant inputs, so at least it provides some coverage for the code (I can see the constant having the correct value in the immediate with `--trace-turbo`, the test case doesn\u0027t use these values however.",
+      "revId": "44d65564a8614b5bea9b355cd224d61e546cffc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
