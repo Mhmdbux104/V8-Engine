@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4cb5eb_5aaa5d34",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-04T12:59:38Z",
+      "side": 1,
+      "message": "Even when pointer compression is disabled, Smis should fit in 32 bits, no?",
+      "range": {
+        "startLine": 1446,
+        "startChar": 17,
+        "endLine": 1446,
+        "endChar": 47
+      },
+      "revId": "ca4e9b1fe85d21362e21b58fc3972710e6d2e7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
