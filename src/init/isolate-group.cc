@@ -195,13 +195,14 @@ void IsolateGroup::ReleaseGlobal() {
   IsolateGroup *group = GetProcessWideIsolateGroup();
   CHECK_EQ(group->reference_count_.load(), 1);
   group->page_allocator_ = nullptr;
+  group->code_range_.reset();
+  group->init_code_range_ = base::ONCE_STATE_UNINITIALIZED;
 #ifdef V8_COMPRESS_POINTERS
   group->trusted_pointer_compression_cage_ = nullptr;
   group->pointer_compression_cage_ = nullptr;
   DCHECK(group->reservation_.IsReserved());
   group->reservation_.Free();
 #endif  // V8_COMPRESS_POINTERS
-  group->code_range_.reset();
 #endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
 }
 
