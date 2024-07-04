@@ -204,6 +204,16 @@ Address Builtins::EntryOf(Builtin builtin, Isolate* isolate) {
   return isolate->builtin_entry_table()[Builtins::ToInt(builtin)];
 }
 
+#ifdef V8_ENABLE_WEBASSEMBLY
+// static
+template <Builtin builtin>
+WasmCodePointerTable::Handle Builtins::WasmBuiltinHandleOf(Isolate* isolate) {
+  return isolate
+      ->wasm_builtin_code_handles()[WasmIndirectlyCallableBuiltinToIndex(
+          builtin)];
+}
+#endif
+
 // static
 constexpr bool Builtins::IsJSEntryVariant(Builtin builtin) {
   switch (builtin) {
