@@ -73,6 +73,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f890a3d2_ecb72719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-07-04T08:48:15Z",
+      "side": 1,
+      "message": "Oops – already sent out. CC\u0027d Joey.",
+      "parentUuid": "efae3d20_285e4ec8",
+      "revId": "4ea9d9242927024d2f707cf3f8d2f10e0b05dc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ee90fbba_6e3ad6e7",
         "filename": "project.config",
         "patchSetId": 2
@@ -132,6 +150,30 @@
       "side": 1,
       "message": "Yes, please reference the cria group directly throughout this file.\n\n`uploaderin:` should work the same way regardless.",
       "parentUuid": "32eac07b_d361df65",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 14
+      },
+      "revId": "4ea9d9242927024d2f707cf3f8d2f10e0b05dc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4420fc17_be9146f5",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-07-04T08:48:15Z",
+      "side": 1,
+      "message": "This raises an error when uploading the CL:\n\n```\ngit cl upload --target_branch\u003drefs/meta/config --bypass-hooks\n[...]\nremote: Resolving deltas: 100% (2/2)\nremote: Waiting for private key checker: 1/1 objects left\nremote: Processing changes: refs: 1, done    \nremote: ERROR: commit 7b72c62: Invalid project configuration:\nremote: ERROR: commit 7b72c62:   project.config: group \"cria/project-v8-committers\" not in groups\n```\n\nThe same error pops up when editing the file via gerrit directly. I assume the group needs to be registered first. Though, I am not able to find cria/project-chromium-committers nor our groups (like cria/project-v8-lts-maintainers) in https://chromium-review.googlesource.com/admin/groups, but it might just be hidden for me?",
+      "parentUuid": "c1d07efd_5e461ab5",
       "range": {
         "startLine": 155,
         "startChar": 1,

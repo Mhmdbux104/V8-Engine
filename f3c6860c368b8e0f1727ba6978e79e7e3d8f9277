@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab2720e5_57680d83",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-07-04T08:48:15Z",
+      "side": 0,
+      "message": "Deleted – I guess in the future this requires filing a git admin ticket?",
+      "parentUuid": "2e1e021a_70a83a15",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 32
+      },
+      "revId": "f3c6860c368b8e0f1727ba6978e79e7e3d8f9277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baa1265e_90706a1d",
@@ -108,6 +132,30 @@
       "writtenOn": "2024-07-04T08:24:13Z",
       "side": 0,
       "message": "That\u0027d be https://crbug.com/42203715#comment7",
+      "parentUuid": "b09d8eca_c4965d48",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 30
+      },
+      "revId": "f3c6860c368b8e0f1727ba6978e79e7e3d8f9277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fdd5f76_907882e5",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-07-04T08:48:15Z",
+      "side": 0,
+      "message": "I added the ACLs back for now.",
       "parentUuid": "b09d8eca_c4965d48",
       "range": {
         "startLine": 120,
