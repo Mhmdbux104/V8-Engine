@@ -61,6 +61,11 @@ CodePointerTable::Space* IsolateForSandbox::GetCodePointerTableSpaceFor(
              : isolate_->heap()->code_pointer_space();
 }
 
+LeaptieringTable::Space* IsolateForSandbox::GetLeaptieringSpaceFor(
+    Address owning_slot) {
+  return isolate_->heap()->leaptiering_table_space();
+}
+
 TrustedPointerTable& IsolateForSandbox::GetTrustedPointerTable() {
   return isolate_->trusted_pointer_table();
 }

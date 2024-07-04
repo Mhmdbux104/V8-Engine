@@ -37,6 +37,11 @@ class FeedbackCell : public TorqueGeneratedFeedbackCell<FeedbackCell, Struct> {
 
   inline void clear_interrupt_budget();
 
+  inline void initialize_leaptiering_entry(IsolateForSandbox isolate,
+                                           uint16_t parameter_count);
+  inline void clear_leaptiering_slot();
+  inline LeaptieringHandle leaptiering_handle();
+
   inline void clear_padding();
   inline void reset_feedback_vector(
       base::Optional<
@@ -49,8 +54,7 @@ class FeedbackCell : public TorqueGeneratedFeedbackCell<FeedbackCell, Struct> {
   // creation by updating the map.
   inline void IncrementClosureCount(Isolate* isolate);
 
-  using BodyDescriptor =
-      FixedBodyDescriptor<kValueOffset, kInterruptBudgetOffset, kAlignedSize>;
+  class BodyDescriptor;
 
   TQ_OBJECT_CONSTRUCTORS(FeedbackCell)
 };
