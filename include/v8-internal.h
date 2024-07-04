@@ -782,6 +782,27 @@ constexpr bool kAllCodeObjectsLiveInTrustedSpace =
     kRuntimeGeneratedCodeObjectsLiveInTrustedSpace &&
     kBuiltinCodeObjectsLiveInTrustedSpace;
 
+//
+// Leaptiering Table.
+//
+// A LeaptieringHandle represents a 32-bit index into a leaptiering table.
+using LeaptieringHandle = uint32_t;
+
+// The size of the virtual memory reservation for the leaptiering table.
+// As with the other tables, a maximum table size in combination with shifted
+// indices allows omitting bounds checks.
+constexpr size_t kLeaptieringTableReservationSize = 128 * MB;
+constexpr uint32_t kLeaptieringHandleShift = 9;
+
+// The maximum number of entries in a leaptiering table.
+constexpr int kLeaptieringTableEntrySize = 16;
+constexpr int kLeaptieringTableEntrySizeLog2 = 4;
+constexpr size_t kMaxLeaptieringEntries =
+    kLeaptieringTableReservationSize / kLeaptieringTableEntrySize;
+static_assert((1 << (32 - kCodePointerHandleShift)) == kMaxCodePointers,
+              "kLeaptieringTableReservationSize and "
+              "kLeaptieringEntryHandleShift don't match");
+
 // {obj} must be the raw tagged pointer representation of a HeapObject
 // that's guaranteed to never be in ReadOnlySpace.
 V8_EXPORT internal::Isolate* IsolateFromNeverReadOnlySpaceObject(Address obj);
