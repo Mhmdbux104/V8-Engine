@@ -788,6 +788,8 @@ constexpr bool kAllCodeObjectsLiveInTrustedSpace =
 // A LeaptieringHandle represents a 32-bit index into a leaptiering table.
 using LeaptieringHandle = uint32_t;
 
+constexpr LeaptieringHandle kNullLeaptieringHandle = 0;
+
 // The size of the virtual memory reservation for the leaptiering table.
 // As with the other tables, a maximum table size in combination with shifted
 // indices allows omitting bounds checks.
