@@ -10,6 +10,7 @@
 #include "src/common/globals.h"
 #include "src/objects/type-hints.h"
 #include "src/sandbox/code-entrypoint-tag.h"
+#include "src/sandbox/wasm-code-pointer-table.h"
 
 namespace v8 {
 namespace internal {
@@ -106,6 +107,23 @@ class Builtins {
       kLastBytecodeHandlerPlusOne == kBuiltinCount;
   static_assert(kBytecodeHandlersAreSortedLast);
 
+#ifdef V8_ENABLE_WEBASSEMBLY
+  static constexpr Builtin kWasmIndirectlyCallableBuiltins[] = {
+      Builtin::kWasmToOnHeapWasmToJsTrampoline,
+      Builtin::kWasmToJsWrapperInvalidSig, Builtin::kWasmToJsWrapperAsm};
+  static constexpr size_t kNumWasmIndirectlyCallableBuiltins =
+      arraysize(kWasmIndirectlyCallableBuiltins);
+  // TODO(sroettger): this can be consteval but g++ complains for some reason.
+  static constexpr size_t WasmIndirectlyCallableBuiltinToIndex(
+      Builtin builtin) {
+    const Builtin* element_pointer =
+        std::find(std::begin(kWasmIndirectlyCallableBuiltins),
+                  std::end(kWasmIndirectlyCallableBuiltins), builtin);
+    return (element_pointer - kWasmIndirectlyCallableBuiltins) /
+           sizeof(Builtin);
+  }
+#endif
+
   static constexpr bool IsBuiltinId(Builtin builtin) {
     return builtin != Builtin::kNoBuiltinId;
   }
@@ -199,6 +217,12 @@ class Builtins {
   // Loads the builtin's entry (start of instruction stream) from the isolate's
   // builtin_entry_table, initialized earlier via {InitializeIsolateDataTables}.
   static inline Address EntryOf(Builtin builtin, Isolate* isolate);
+
+#ifdef V8_ENABLE_WEBASSEMBLY
+  template <Builtin builtin>
+  static inline WasmCodePointerTable::Handle WasmBuiltinHandleOf(
+      Isolate* isolate);
+#endif
 
   V8_EXPORT_PRIVATE static Kind KindOf(Builtin builtin);
   static const char* KindNameOf(Builtin builtin);
