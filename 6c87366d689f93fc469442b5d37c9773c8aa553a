@@ -16,6 +16,64 @@
       "message": "ptal, I think I broke the sticky young gen prototype with the marked bytes counter",
       "revId": "6c87366d689f93fc469442b5d37c9773c8aa553a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4cf334_c3e5a77f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-07-04T17:50:04Z",
+      "side": 1,
+      "message": "lgtm, thanks for fixing eager freeing with young-gen.",
+      "revId": "6c87366d689f93fc469442b5d37c9773c8aa553a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91261ab_5fb815b5",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-07-04T17:50:04Z",
+      "side": 1,
+      "message": "thanks for adding the comment",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "863475bd_8ae1b0bf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/heap/cppgc/sweeper.cc",
+              "range": {
+                "startLine": 402,
+                "startChar": 0,
+                "endLine": 404,
+                "endChar": 0
+              },
+              "replacement": "  // Empty pages are not added to the free list directly here. The free list\n  // will be either added later on or the page is destroyed.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6c87366d689f93fc469442b5d37c9773c8aa553a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
