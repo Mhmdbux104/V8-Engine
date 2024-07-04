@@ -47,6 +47,7 @@
 #include "src/sandbox/external-buffer-table.h"
 #include "src/sandbox/external-pointer-table.h"
 #include "src/sandbox/trusted-pointer-table.h"
+#include "src/sandbox/wasm-code-pointer-table.h"
 #include "src/utils/allocation.h"
 
 #ifdef DEBUG
@@ -189,7 +190,7 @@ class Recorder;
 namespace wasm {
 class WasmCodeLookupCache;
 class WasmOrphanedGlobalHandle;
-}
+}  // namespace wasm
 
 namespace detail {
 class WaiterQueueNode;
@@ -1293,11 +1294,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   }
 
   constexpr static uint32_t context_offset() {
-    return static_cast<uint32_t>(
-        OFFSET_OF(Isolate, isolate_data_) +
-        OFFSET_OF(IsolateData, thread_local_top_) +
-        OFFSET_OF(ThreadLocalTop, context_) -
-        isolate_root_bias());
+    return static_cast<uint32_t>(OFFSET_OF(Isolate, isolate_data_) +
+                                 OFFSET_OF(IsolateData, thread_local_top_) +
+                                 OFFSET_OF(ThreadLocalTop, context_) -
+                                 isolate_root_bias());
   }
 
   static uint32_t error_message_param_offset() {
@@ -1341,6 +1341,9 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   }
   wasm::WasmOrphanedGlobalHandle* NewWasmOrphanedGlobalHandle();
   wasm::StackPool& stack_pool() { return stack_pool_; }
+  const WasmCodePointerTable::Handle* wasm_builtin_code_handles() const {
+    return wasm_builtin_code_handles_;
+  }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   GlobalHandles* global_handles() const { return global_handles_; }
@@ -2715,6 +2718,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   std::vector<std::unique_ptr<wasm::StackMemory>> wasm_stacks_;
   wasm::WasmOrphanedGlobalHandle* wasm_orphaned_handle_ = nullptr;
   wasm::StackPool stack_pool_;
+  WasmCodePointerTable::Handle
+      wasm_builtin_code_handles_[Builtins::kNumWasmIndirectlyCallableBuiltins];
 #endif
 
   // Enables the host application to provide a mechanism for recording a
