@@ -56,6 +56,30 @@
       },
       "revId": "a28e06397d5ec804c4ad4384fd3c4f5a1a33a52d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce20752_661c4a5e",
+        "filename": "src/codegen/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2493,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-07-04T13:02:47Z",
+      "side": 1,
+      "message": "Thanks for your information!\n\nThe test \u0027regress-347914831.js\u0027 that is introduced in https://chromium-review.googlesource.com/c/v8/v8/+/5648042 failed on MIPS64 platform due to the canonicalization.\n\nThis change doesn\u0027t cause new failures, I think the canonicalization is not needed at all.",
+      "parentUuid": "2f3b517c_1b5a2f49",
+      "range": {
+        "startLine": 2493,
+        "startChar": 21,
+        "endLine": 2493,
+        "endChar": 32
+      },
+      "revId": "a28e06397d5ec804c4ad4384fd3c4f5a1a33a52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
