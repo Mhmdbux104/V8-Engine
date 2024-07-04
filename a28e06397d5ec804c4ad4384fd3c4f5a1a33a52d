@@ -16,6 +16,46 @@
       "message": "PTAL, thanks!",
       "revId": "a28e06397d5ec804c4ad4384fd3c4f5a1a33a52d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd175f02_fecca02e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-04T12:45:10Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "a28e06397d5ec804c4ad4384fd3c4f5a1a33a52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f3b517c_1b5a2f49",
+        "filename": "src/codegen/mips64/macro-assembler-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2493,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-04T12:45:10Z",
+      "side": 1,
+      "message": "Is there a test case that fails due to canonicalization? The wasm spec does not guarantee that specific NaN bit representations are preserved on operations like fceil, fnearest, ffloor or ftrunc. That being said, it also doesn\u0027t specify canonicalization, so I\u0027d assume that the behavior would be spec-compliant both before and after this change if `RoundDouble` is only used in operations like the ones listed above.\n\nSee e.g. https://webassembly.github.io/spec/core/exec/numerics.html#op-fceil .",
+      "range": {
+        "startLine": 2493,
+        "startChar": 21,
+        "endLine": 2493,
+        "endChar": 32
+      },
+      "revId": "a28e06397d5ec804c4ad4384fd3c4f5a1a33a52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
