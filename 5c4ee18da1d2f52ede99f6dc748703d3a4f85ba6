@@ -16,6 +16,24 @@
       "message": "Thanks, you can land this with No-Try",
       "revId": "5c4ee18da1d2f52ede99f6dc748703d3a4f85ba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c61f8f2_dbd0fb81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-07-04T12:48:52Z",
+      "side": 1,
+      "message": "Seems like the standard recipe requires at least a single test: http://ci.chromium.org/b/8743341341454503553",
+      "parentUuid": "0caf4d0a_57b3f0ea",
+      "revId": "5c4ee18da1d2f52ede99f6dc748703d3a4f85ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
