@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9d55e6_43b843ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-07-04T10:39:53Z",
+      "side": 1,
+      "message": "See https://chromium-review.googlesource.com/c/v8/v8/+/5666698/comments/42297201_300d0406.  But now that I think of it, I guess I should also explicitly clear the code range in the IsolateGroup destructor, so that it runs before the reservation\u0027s destructor.  Annoying!",
+      "revId": "619fc0da9f4d41c9d38860e3e0dda3e937285a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
