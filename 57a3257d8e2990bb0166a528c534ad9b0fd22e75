@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ce686c_0125f450",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-07-04T12:37:23Z",
+      "side": 1,
+      "message": "Thanks – adding the config in https://crrev.com/c/5678766.",
+      "revId": "57a3257d8e2990bb0166a528c534ad9b0fd22e75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

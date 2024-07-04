@@ -63,6 +63,30 @@
       },
       "revId": "0c819dbbc8b884044bfef303067f417b3b9c14c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a96e802b_6ccf7627",
+        "filename": "builders/try.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-07-04T12:37:23Z",
+      "side": 1,
+      "message": "Renamed and added.",
+      "parentUuid": "d6147da5_bbeb5f0a",
+      "range": {
+        "startLine": 329,
+        "startChar": 12,
+        "endLine": 329,
+        "endChar": 26
+      },
+      "revId": "0c819dbbc8b884044bfef303067f417b3b9c14c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
