@@ -9,6 +9,7 @@
 #include "src/sandbox/cppheap-pointer-table.h"
 #include "src/sandbox/external-buffer-table.h"
 #include "src/sandbox/external-pointer-table.h"
+#include "src/sandbox/leaptiering-table.h"
 #include "src/sandbox/trusted-pointer-table.h"
 
 namespace v8 {
@@ -36,6 +37,8 @@ class V8_EXPORT_PRIVATE IsolateForSandbox final {
 
   inline CodePointerTable::Space* GetCodePointerTableSpaceFor(
       Address owning_slot);
+
+  inline LeaptieringTable::Space* GetLeaptieringSpaceFor(Address owning_slot);
 
   inline TrustedPointerTable& GetTrustedPointerTable();
   inline TrustedPointerTable::Space* GetTrustedPointerTableSpace();

@@ -622,6 +622,9 @@ void Deserializer<IsolateT>::PostProcessNewObject(DirectHandle<Map> map,
                                                        nullptr);
   } else if (InstanceTypeChecker::IsScript(instance_type)) {
     LogScriptEvents(Cast<Script>(*obj));
+  } else if (InstanceTypeChecker::IsFeedbackCell(instance_type)) {
+    // TODO(saelo): instead do this when creating the snapshot?
+    Cast<FeedbackCell>(raw_obj)->clear_leaptiering_slot();
   }
 }
 
