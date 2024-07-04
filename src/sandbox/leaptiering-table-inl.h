@@ -135,6 +135,9 @@ LeaptieringHandle LeaptieringTable::AllocateAndInitializeEntry(
 
 void LeaptieringTable::Mark(Space* space, LeaptieringHandle handle) {
   DCHECK(space->BelongsTo(this));
+  // The null entry is immortal and immutable, so no need to mark it as alive.
+  if (handle == kNullLeaptieringHandle) return;
+
   uint32_t index = HandleToIndex(handle);
   DCHECK(space->Contains(index));
 
