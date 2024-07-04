@@ -3720,20 +3720,11 @@ RUNTIME_FUNCTION(Runtime_ObjectAssignTryFastcase) {
   // `SetCloneTargetMap` with the clone IC.
   DCHECK_EQ(*target_map, *isolate->factory()->ObjectLiteralMapFromCache(
                              isolate->native_context(), 0));
+  // The fastcase should not call the runtime if the target is already cached.
+  DCHECK(!GetCloneTargetMap(isolate, source_map));
 #endif  // DEBUG
 
   ReadOnlyRoots roots(isolate);
-  {
-    std::optional<Tagged<Map>> maybe_clone_target =
-        GetCloneTargetMap(isolate, source_map);
-    if (V8_LIKELY(maybe_clone_target)) {
-      if (maybe_clone_target->is_null()) {
-        return roots.undefined_value();
-      } else if (!(*maybe_clone_target)->is_deprecated()) {
-        return *maybe_clone_target;
-      }
-    }
-  }
 
   FastCloneObjectMode clone_mode =
       GetCloneModeForMap(source_map, false, isolate);
