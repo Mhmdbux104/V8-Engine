@@ -182,6 +182,30 @@
       },
       "revId": "4ea9d9242927024d2f707cf3f8d2f10e0b05dc02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "563d692a_f2642886",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2024-07-04T10:15:57Z",
+      "side": 1,
+      "message": "You need to add it to the groups file, which if you change the group via the UI should happen automatically (looks like you figured it out).\n\nCRIA groups don\u0027t show up in https://chromium-review.googlesource.com/admin/groups because they\u0027re not native Gerrit groups. Same as how mdb/ groups don\u0027t show up.",
+      "parentUuid": "4420fc17_be9146f5",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 14
+      },
+      "revId": "4ea9d9242927024d2f707cf3f8d2f10e0b05dc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
