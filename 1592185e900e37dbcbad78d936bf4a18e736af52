@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05446a62_5c092bb9",
+        "filename": "src/objects/transitions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-07-04T07:16:46Z",
+      "side": 1,
+      "message": "I\u0027m very sorry, it\u0027s unneeded. I tried transfer key length via constructor function and forgot to remove this change.",
+      "parentUuid": "206dc395_018e0ddf",
+      "revId": "1592185e900e37dbcbad78d936bf4a18e736af52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "650143b3_82390402",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-07-03T08:52:49Z",
       "side": 1,
       "message": "same here",
+      "revId": "1592185e900e37dbcbad78d936bf4a18e736af52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd0c6b0_4ba7fb2d",
+        "filename": "src/objects/transitions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-07-04T07:16:46Z",
+      "side": 1,
+      "message": "Same situation as last comment.",
+      "parentUuid": "650143b3_82390402",
       "revId": "1592185e900e37dbcbad78d936bf4a18e736af52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66072f55_85f27d0e",
+        "filename": "src/objects/transitions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-07-04T07:16:46Z",
+      "side": 1,
+      "message": "I removed this additional filter.",
+      "parentUuid": "e8a09f6b_87159aee",
+      "revId": "1592185e900e37dbcbad78d936bf4a18e736af52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d34d20a9_870d9f60",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-07-03T08:52:49Z",
       "side": 1,
       "message": "This will currently simply stop at the first string with the same length, which still introduces another cliff. Also this will force a full linear search through a possible large transition array. Can you please cap this linear search at 8 entries (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/fixed-array-inl.h;l\u003d592;drc\u003db0b102b6582fe1fca4a5eb6b156f198113674ec7;bpv\u003d1;bpt\u003d1), and compare the string contents directly insteady of just the length? This should have any negative impact on your benchmark.",
+      "revId": "1592185e900e37dbcbad78d936bf4a18e736af52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "902ede64_c8c5dfb0",
+        "filename": "src/objects/transitions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-07-04T07:16:46Z",
+      "side": 1,
+      "message": "I capped this linear search at 8 entries.\nComparing the string contents is expensive, the callers of ExpectedTransitionKey pay the expensive cost after getting expected key. Should we pay the expensive cost in ExpectedTransitionKey either?",
+      "parentUuid": "d34d20a9_870d9f60",
       "revId": "1592185e900e37dbcbad78d936bf4a18e736af52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
