@@ -16,6 +16,24 @@
       "message": "FWIW, there are heaps of unrelated changes in this CL now. It might be better to do the cleanup stuff in a separate CL first, so that you have a clean CL that only turns on two-committer approval (e.g. in case you need to roll something back).",
       "revId": "3ab2e920e2e5c495f81fd785a702746756b27be0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf9045f3_7c244a9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-07-04T12:04:51Z",
+      "side": 1,
+      "message": "Sgtm – I just added the policy change and continue with some refactoring in a follow-up. Please submit if the change looks good to you.",
+      "parentUuid": "0c329b95_dc3fe39e",
+      "revId": "3ab2e920e2e5c495f81fd785a702746756b27be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
