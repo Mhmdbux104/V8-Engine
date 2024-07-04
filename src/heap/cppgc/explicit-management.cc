@@ -51,6 +51,17 @@ void ExplicitManagementImpl::FreeUnreferencedObject(HeapHandle& heap_handle,
     // If this object was registered as remembered, remove it. Do that before
     // the page gets destroyed.
     heap_base.remembered_set().InvalidateRememberedSourceObject(header);
+    if (header.IsMarked()) {
+      const size_t old_marked_bytes = base_page->marked_bytes();
+      const size_t marked_bytes_for_object =
+          header.IsLargeObject<AccessMode::kNonAtomic>()
+              ? reinterpret_cast<const LargePage*>(
+                    BasePage::FromPayload(&header))
+                    ->PayloadSize()
+              : header.AllocatedSize<AccessMode::kNonAtomic>();
+      DCHECK_GE(old_marked_bytes, marked_bytes_for_object);
+      base_page->ResetMarkedBytes(old_marked_bytes - marked_bytes_for_object);
+    }
   }
 #endif  // defined(CPPGC_YOUNG_GENERATION)
 
