@@ -25,9 +25,9 @@ namespace {
 // so that other callsites like this one can use it.
 // Set fulfill/reject handlers for a JSPromise object.
 MaybeHandle<JSPromise> PerformPromiseThen(
-    Isolate* isolate, Handle<JSPromise> promise,
-    Handle<JSFunction> fulfill_handler,
+    Isolate* isolate, Handle<JSPromise> promise, Handle<Object> fulfill_handler,
     MaybeHandle<JSFunction> reject_handler = MaybeHandle<JSFunction>()) {
+  DCHECK(IsCallable(*fulfill_handler));
   Handle<Object> reject_handler_handle = isolate->factory()->undefined_value();
   MaybeLocal<Promise> local_then_promise;
   if (!reject_handler.is_null()) {
@@ -818,8 +818,7 @@ MaybeHandle<JSPromise> JSAtomicsMutex::LockOrEnqueuePromise(
   Handle<JSPromise> waiting_for_callback_promise;
   ASSIGN_RETURN_ON_EXCEPTION(
       requester, waiting_for_callback_promise,
-      PerformPromiseThen(requester, internal_locked_promise,
-                         Cast<JSFunction>(callback)));
+      PerformPromiseThen(requester, internal_locked_promise, callback));
   Handle<JSPromise> unlocked_promise = requester->factory()->NewJSPromise();
   // Set the async unlock handlers here so we can throw without any additional
   // cleanup if the inner `promise_then` call fails. Keep a reference to
