@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9deece8d_e1f57579",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-05T10:11:10Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL.\n@clemensb@chromium.org: Adding you as extra reviewer to share your opinion on the size increase (see comment in `wasm-module.cc`). 😊",
+      "revId": "ab071570b6253f4f16f3ad3e010548f53d489f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9412ab1_c1ce81e7",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-05T10:11:10Z",
+      "side": 1,
+      "message": "As this is once per function, not once per function instantiation, I guess, the worst cases would be ~100k functions * 8 Bytes \u003d ~1MB?\n(Assuming that we don\u0027t have modules where more than 100k functions are used, any functions that are not called should not matter as we shouldn\u0027t create `FunctionTypeFeedback` for them afaik.\n\nIf this is a concern, we could downgrade `int tierup_priority` to `uint16_t tierup_priority` to make it fit in the existing size but I\u0027m not sure if this could cause overflows on the priority. When the priority overflows, we\u0027d then start counting from zero again increasing the frequency with which we enqueue the function for background compilation...\n\nAlternatively, we could say that any deopts \u003e 256 are anyways as bad as it can get, and limit our counter to 1 Byte and merge it as\n```\nuint32_t tierup_priority: 24 \u003d 0;\nuint8_t deopts_executed \u003d 0;\n```",
+      "range": {
+        "startLine": 715,
+        "startChar": 50,
+        "endLine": 715,
+        "endChar": 52
+      },
+      "revId": "ab071570b6253f4f16f3ad3e010548f53d489f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
