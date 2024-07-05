@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df17e90_72a6119b",
+        "filename": "test/inspector/debugger/wasm-stepping-expected.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-07-05T09:16:11Z",
+      "side": 1,
+      "message": "Optional: It would be nice if this message contained the name of the function so the effects of steps in/out would be clearer.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 43
+      },
+      "revId": "d83841c2524175e07acd080c16f66847e9d753ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0592995c_f4c59d54",
+        "filename": "test/inspector/debugger/wasm-stepping.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-07-05T09:16:11Z",
+      "side": 1,
+      "message": "Nit: ignored",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "d83841c2524175e07acd080c16f66847e9d753ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cac95ef_363e61b6",
+        "filename": "test/inspector/debugger/wasm-stepping.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-07-05T09:16:11Z",
+      "side": 1,
+      "message": "It would also be good to have a test case with a module that uses setBlackboxedRanges to have an ignored function and an unignored function.",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 48
+      },
+      "revId": "d83841c2524175e07acd080c16f66847e9d753ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
