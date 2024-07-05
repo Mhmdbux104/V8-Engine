@@ -88,6 +88,24 @@
       "parentUuid": "2722152d_751a0197",
       "revId": "892f053f0418797632df40dbd8b21e5baa84754b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d79cc9a_81f60cd2",
+        "filename": "test/mjsunit/compiler/fast-api-calls-throw.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-05T17:08:38Z",
+      "side": 1,
+      "message": "Seems like this line is returning `false` intermittently which causes`kGeneric` to be returned instead of `kFastAPICall`:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-code-manager.h;l\u003d796\n\nChanging it to `compare_exchange_strong` does seem to fix it.",
+      "parentUuid": "36f1af25_60cc2bb2",
+      "revId": "892f053f0418797632df40dbd8b21e5baa84754b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
