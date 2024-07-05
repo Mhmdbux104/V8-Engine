@@ -39,6 +39,30 @@
       },
       "revId": "ab071570b6253f4f16f3ad3e010548f53d489f5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bf4ccce_6f660ff3",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-05T12:59:40Z",
+      "side": 1,
+      "message": "As much as I would like to optimize our memory consumption here, I would say let\u0027s postpone this. I think we will have to optimize our overall meta-data memory consumption anyway, and the feedback storage will be part of that.\n\nWhat we *could* do already now is storing the deopt counts separately from the feedback, in a sparse map. As we don\u0027t expect too many deopts, that should reduce the memory consumption overall.\n\nBut I am also fine with postponing this until we get UMA data on metadata sizes and then make it an actual project to reduce that size (see https://crbug.com/349610478).",
+      "parentUuid": "f9412ab1_c1ce81e7",
+      "range": {
+        "startLine": 715,
+        "startChar": 50,
+        "endLine": 715,
+        "endChar": 52
+      },
+      "revId": "ab071570b6253f4f16f3ad3e010548f53d489f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
