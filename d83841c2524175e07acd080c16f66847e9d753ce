@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "863c78b7_1fc871bc",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-05T13:55:31Z",
+      "side": 1,
+      "message": "Not sure about the intended semantics here: If it\u0027s blackboxed, should we really return `true` but not do anything, or should this instead be `if (IsStepping(frame) \u0026\u0026 !IsFrameBlackboxed(frame))`, so we just ignore it for stepping but still process breakpoints, and potentially return `false`?",
+      "revId": "d83841c2524175e07acd080c16f66847e9d753ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6df17e90_72a6119b",
         "filename": "test/inspector/debugger/wasm-stepping-expected.txt",
         "patchSetId": 3
@@ -20,6 +37,23 @@
         "endLine": 15,
         "endChar": 43
       },
+      "revId": "d83841c2524175e07acd080c16f66847e9d753ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc0045be_6ad78d38",
+        "filename": "test/inspector/debugger/wasm-stepping.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-05T13:55:31Z",
+      "side": 1,
+      "message": "Same typo as below.",
       "revId": "d83841c2524175e07acd080c16f66847e9d753ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +100,23 @@
         "endLine": 106,
         "endChar": 48
       },
+      "revId": "d83841c2524175e07acd080c16f66847e9d753ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01496596_c7c439e7",
+        "filename": "test/inspector/debugger/wasm-stepping.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-05T13:55:31Z",
+      "side": 1,
+      "message": "nit: double `// // `.",
       "revId": "d83841c2524175e07acd080c16f66847e9d753ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
