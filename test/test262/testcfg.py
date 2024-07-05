@@ -67,6 +67,7 @@ FEATURE_FLAGS = {
     'explicit-resource-management': '--js_explicit_resource_management',
     'decorators': '--js-decorators',
     'promise-try': '--js-promise-try',
+    'source-phase-imports': '--js-source-phase-imports',
 }
 
 SKIPPED_FEATURES = set([])
