@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d9b8eef_c6e4c43d",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-05T15:47:56Z",
+      "side": 1,
+      "message": "I appreciate that the AI understood what \"accidental Danish\" means. Døne.",
+      "parentUuid": "20b9e0f6_35ee780c",
+      "range": {
+        "startLine": 249,
+        "startChar": 68,
+        "endLine": 249,
+        "endChar": 69
+      },
+      "revId": "84cd5c04a062dac894adadd40f00a1e12c6e02d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54e27ab6_5b99e9ed",
@@ -89,6 +113,30 @@
       "writtenOn": "2024-07-05T14:55:35Z",
       "side": 1,
       "message": "This include (added by vscode?) is missing the path. I thought we have a presubmit for catching these but apparently not (or it\u0027s not working).",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "84cd5c04a062dac894adadd40f00a1e12c6e02d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2a7d9f_272f6f2f",
+        "filename": "test/cctest/test-api-array-buffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-05T15:47:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54e27ab6_5b99e9ed",
       "range": {
         "startLine": 14,
         "startChar": 13,
