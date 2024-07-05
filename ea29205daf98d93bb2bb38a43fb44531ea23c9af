@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c892865b_59446543",
+        "filename": "src/compiler/backend/instruction-selector-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-05T15:08:19Z",
+      "side": 1,
+      "message": "Yes, that should be checked by the `checked_cast`.",
+      "parentUuid": "3d09d8b4_4efb939b",
+      "range": {
+        "startLine": 428,
+        "startChar": 35,
+        "endLine": 428,
+        "endChar": 42
+      },
+      "revId": "ea29205daf98d93bb2bb38a43fb44531ea23c9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44e3b35b_fbded23b",
@@ -105,6 +129,30 @@
       "writtenOn": "2024-07-03T15:43:31Z",
       "side": 1,
       "message": "We could consider adding the kRelocatableWasmCanonicalSignatureId here as well for consistency.",
+      "range": {
+        "startLine": 2560,
+        "startChar": 6,
+        "endLine": 2560,
+        "endChar": 25
+      },
+      "revId": "ea29205daf98d93bb2bb38a43fb44531ea23c9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a2a076_4782f5e6",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2560,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-05T15:08:19Z",
+      "side": 1,
+      "message": "It shouldn\u0027t make a difference because all canonical signature ID are positive 32-bit integers. But I can also add it, shouldn\u0027t matter.",
+      "parentUuid": "44e3b35b_fbded23b",
       "range": {
         "startLine": 2560,
         "startChar": 6,
@@ -138,6 +186,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f23f75eb_1111ead8",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7053,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-05T15:08:19Z",
+      "side": 1,
+      "message": "Yes, signatures are a special kind of types. As this is the implementation of `call_indirect`, we are only dealing with signatures here, so using the term `signature` wherever possible makes sense here. As discussed offline, setting this as resolved.",
+      "parentUuid": "6d9d3392_fbbdcf7a",
+      "range": {
+        "startLine": 7053,
+        "startChar": 24,
+        "endLine": 7053,
+        "endChar": 55
+      },
+      "revId": "ea29205daf98d93bb2bb38a43fb44531ea23c9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07ae2cbe_5ef0f6d0",
@@ -161,6 +233,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa16755_b3f7d00c",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-05T15:08:19Z",
+      "side": 1,
+      "message": "In generated code which is ready for execution this will always be a canonical signature ID. We only replace it with a module-local one in the serialization format. This is equivalent to `wasm_call_address` and `wasm_stub_call_address` containing a \"tag\" in the serialized format instead of an actual address.\n\nI think it makes sense to stick to the current naming and use the semantics of the value in executed code. It will have a slightly different meaning in serialized code, but that\u0027s always the exception. It\u0027s more important to have proper naming and displaying in `--print-code` etc.",
+      "parentUuid": "07ae2cbe_5ef0f6d0",
+      "range": {
+        "startLine": 929,
+        "startChar": 53,
+        "endLine": 929,
+        "endChar": 74
+      },
+      "revId": "ea29205daf98d93bb2bb38a43fb44531ea23c9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f5dd436_d2201a61",
@@ -174,6 +270,30 @@
       "writtenOn": "2024-07-05T08:57:21Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 590,
+        "startChar": 49,
+        "endLine": 590,
+        "endChar": 53
+      },
+      "revId": "ea29205daf98d93bb2bb38a43fb44531ea23c9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51b03636_cb80823f",
+        "filename": "test/cctest/wasm/test-wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-05T15:08:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f5dd436_d2201a61",
       "range": {
         "startLine": 590,
         "startChar": 49,

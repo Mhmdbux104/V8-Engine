@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "811ebf48_884f8bbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-05T15:08:19Z",
+      "side": 1,
+      "message": "This is now rebased on an arm64 fix (https://crrev.com/c/5679963), but looks like it\u0027s not enough yet. I\u0027ll look into the remaining failures in ~10 days when I am back at work.",
+      "revId": "bc694d66b53048e1f40e2a9f3cc6092a10e548b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
