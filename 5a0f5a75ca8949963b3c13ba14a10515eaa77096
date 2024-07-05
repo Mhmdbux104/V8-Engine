@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d7fc56_e1f70e1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T09:07:44Z",
+      "side": 1,
+      "message": "First round...",
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4a474a3_a9c6ee1e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 11381,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T09:07:44Z",
+      "side": 1,
+      "message": "Since this is not a boolean anymore, let\u0027s do\nDCHECK_EQ(in_peeled_iteration, 0);",
+      "range": {
+        "startLine": 11381,
+        "startChar": 10,
+        "endLine": 11381,
+        "endChar": 30
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd1fbebb_d3c69506",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 11390,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T09:07:44Z",
+      "side": 1,
+      "message": "in_peeled_iteration_ \u003e 0",
+      "range": {
+        "startLine": 11390,
+        "startChar": 9,
+        "endLine": 11390,
+        "endChar": 29
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f13619f_1edb3766",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 11397,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T09:07:44Z",
+      "side": 1,
+      "message": "DCHECK_GT",
+      "range": {
+        "startLine": 11397,
+        "startChar": 9,
+        "endLine": 11397,
+        "endChar": 29
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "496c0cca_ad4ead2c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 11410,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T09:07:44Z",
+      "side": 1,
+      "message": "mergeable",
+      "range": {
+        "startLine": 11410,
+        "startChar": 38,
+        "endLine": 11410,
+        "endChar": 46
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19cd93e8_05f0434e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 11471,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T09:07:44Z",
+      "side": 1,
+      "message": "in_peeled_iteration_ \u003d\u003d 1",
+      "range": {
+        "startLine": 11471,
+        "startChar": 19,
+        "endLine": 11471,
+        "endChar": 39
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b14aca_5348bd07",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 11478,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T09:07:44Z",
+      "side": 1,
+      "message": "Can this happen? First time we visit the loop we succeed with current_block_ !\u003d nullptr. Otherwise we would have returned in line 11417.",
+      "range": {
+        "startLine": 11477,
+        "startChar": 0,
+        "endLine": 11478,
+        "endChar": 35
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41b85d1_9e235716",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 11533,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T09:07:44Z",
+      "side": 1,
+      "message": "Do we always keep the loop if we manage to merge?",
+      "range": {
+        "startLine": 11533,
+        "startChar": 2,
+        "endLine": 11533,
+        "endChar": 66
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9eef85_29a5a001",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T09:07:44Z",
+      "side": 1,
+      "message": "Suggestion, would be easier to follow the code if:\n```\nif (V8_UNLIKELY(\n              loop_headers_to_peel_.Contains(iterator_.current_offset()))) {\n  PeelLoop(mode); // Either speculative (if enabled) or normal.\n  if (/* predicate if we need to peel again */) {\n    PeelLoop(kNormalPeel);\n  }\n}\nVisitSingleBytecode();",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 7
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19a00695_d7aca58d",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 2710,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T09:07:44Z",
+      "side": 1,
+      "message": "Nit: the name suggests a boolean (and its use in the code as well). Maybe we want something like in_peeled_iteration_count.\n\nOr we could go more verbose:\n```\nenum class {\n  kNoPeel,\n  kDefaultPeel,\n  kSpeculativePeel,\n}\n```",
+      "range": {
+        "startLine": 2710,
+        "startChar": 6,
+        "endLine": 2710,
+        "endChar": 26
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49531f75_71ba26d7",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 2719,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T09:07:44Z",
+      "side": 1,
+      "message": "This is a bit confusing... Don\u0027t we set in_peeled_iteration_\u003d2 in the beginning of PeelLoop? In\u0027st the first peel the speculative one? Shouldn\u0027t the speculative peel in_peeled_iteration_ \u003d\u003d 2?",
+      "range": {
+        "startLine": 2719,
+        "startChar": 0,
+        "endLine": 2719,
+        "endChar": 80
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b8daae_94806764",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T09:07:44Z",
+      "side": 1,
+      "message": "It is not super clear what this is doing. Can you add a comment of how/when one should use this helper?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 1
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4415eda_6f843b7f",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T09:07:44Z",
+      "side": 1,
+      "message": "What\u0027s that? Why not use the correct type? If we don\u0027t know yet, why is it safe to use Number or String?",
+      "range": {
+        "startLine": 865,
+        "startChar": 25,
+        "endLine": 868,
+        "endChar": 44
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
