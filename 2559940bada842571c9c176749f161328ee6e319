@@ -16,6 +16,46 @@
       "message": "This CL got reworked completely, after a refactoring of `ExternalReference`. Please take a look.",
       "revId": "2559940bada842571c9c176749f161328ee6e319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c27ea5a_7158dc1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-07-05T13:16:01Z",
+      "side": 1,
+      "message": "LGTM with a nit",
+      "revId": "2559940bada842571c9c176749f161328ee6e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f88fa5_05f2b438",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2078,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-07-05T13:16:01Z",
+      "side": 1,
+      "message": "Stale comment? The new code seems self-explanatory.",
+      "range": {
+        "startLine": 2073,
+        "startChar": 0,
+        "endLine": 2078,
+        "endChar": 0
+      },
+      "revId": "2559940bada842571c9c176749f161328ee6e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
