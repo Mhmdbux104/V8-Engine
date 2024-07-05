@@ -113,6 +113,75 @@
       },
       "revId": "ea29205daf98d93bb2bb38a43fb44531ea23c9af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9d3392_fbbdcf7a",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7053,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-07-05T08:57:21Z",
+      "side": 1,
+      "message": "We use signature and type interchangeably in this case, right? (Maybe with signature being a bit more associated to functions, i.e., always a type of the form `[t*] -\u003e [t*]`?). Is it worth making it a bit more consistent, i.e. always using `...type_ids`?",
+      "range": {
+        "startLine": 7053,
+        "startChar": 24,
+        "endLine": 7053,
+        "endChar": 55
+      },
+      "revId": "ea29205daf98d93bb2bb38a43fb44531ea23c9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ae2cbe_5ef0f6d0",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-07-05T08:57:21Z",
+      "side": 1,
+      "message": "Very minor clarity nit: Do I understand correctly, that `wasm_canonical_sig_id` is a generic accessor, i.e., the same code for module-local and canonical signature IDs? If yes, what about renaming that to `wasm_canonical_or_local_sig_id` or `wasm_sig_id` or `wasm_relocatable_sig_id`?",
+      "range": {
+        "startLine": 929,
+        "startChar": 53,
+        "endLine": 929,
+        "endChar": 74
+      },
+      "revId": "ea29205daf98d93bb2bb38a43fb44531ea23c9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f5dd436_d2201a61",
+        "filename": "test/cctest/wasm/test-wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-07-05T08:57:21Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 590,
+        "startChar": 49,
+        "endLine": 590,
+        "endChar": 53
+      },
+      "revId": "ea29205daf98d93bb2bb38a43fb44531ea23c9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
