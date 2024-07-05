@@ -16,6 +16,24 @@
       "message": "Can\u0027t we look at the scope_info chain instead and ensure that there\u0027s an outer module scope before adding a generic import statement that fails if we can\u0027t find a module? We should be able to see at compile time that we\u0027re in the right context.",
       "revId": "4b1b324bf82c3cc11837ce544188c3dda24a3765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c0e03c3_fbfdfbe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-07-05T16:33:16Z",
+      "side": 1,
+      "message": "Yes, this is probably doable (I\u0027m not sure the outer scope info is visible during bytecode generation, but maybe it is now?)",
+      "parentUuid": "ae0c6b1e_d70a046a",
+      "revId": "4b1b324bf82c3cc11837ce544188c3dda24a3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
