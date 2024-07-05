@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95dc89ea_e5f1459e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-05T13:32:32Z",
+      "side": 1,
+      "message": "Thanks, LGTM!\n\nBtw: Please resolve comments and hit reply after you uploaded a PS. Otherwise reviewers won\u0027t be notified that it\u0027s their turn. I just saw this by chance now.",
+      "revId": "7f98d788154b7b6445854ca050a2bf5aa59a5d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
