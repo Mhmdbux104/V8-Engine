@@ -1229,6 +1229,8 @@ void Deoptimizer::DoComputeOutputFramesWasmImpl() {
         iter->second.needs_reprocessing_after_deopt = true;
       }
     }
+    isolate()->counters()->wasm_deopts_per_function()->AddSample(
+        ++feedback.feedback_for_function[code->index()].deopts_executed);
   }
 
   // Reset tiering budget of the function that triggered the deopt.
