@@ -46,6 +46,7 @@ in_category(
     ),
     multibranch_builder(
         name = "V8 Android Arm - verify deterministic - debug",
+        triggered_by_gitiles = True,
         dimensions = {"os": "Ubuntu-22.04", "cpu": "x86-64"},
         properties = {"builder_group": "client.v8.ports", "target_arch": "arm", "target_platform": "android", "default_targets": ["verify_deterministic_mksnapshot"]},
         use_remoteexec = RECLIENT.DEFAULT,
