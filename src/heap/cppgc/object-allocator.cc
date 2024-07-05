@@ -158,10 +158,8 @@ void* ObjectAllocator::OutOfLineAllocateImpl(NormalPageSpace& space,
       if (!result) {
 #if defined(CPPGC_CAGED_HEAP)
         const std::string suffix =
-            CagedHeap::Instance().page_allocator().ran_out_of_reservation()
-                ? "Ran out of cage reservation."
-                : "";
-        oom_handler_("Oilpan: Large allocation." + suffix);
+            CagedHeap::Instance().page_allocator().GetLastAllocationStatus();
+        oom_handler_("Oilpan: Large allocation. " + suffix);
 #else
         oom_handler_("Oilpan: Large allocation.");
 #endif
@@ -186,10 +184,8 @@ void* ObjectAllocator::OutOfLineAllocateImpl(NormalPageSpace& space,
     if (!TryRefillLinearAllocationBuffer(space, request_size)) {
 #if defined(CPPGC_CAGED_HEAP)
       const std::string suffix =
-          CagedHeap::Instance().page_allocator().ran_out_of_reservation()
-              ? "Ran out of cage reservation."
-              : "";
-      oom_handler_("Oilpan: Normal allocation." + suffix);
+          CagedHeap::Instance().page_allocator().GetLastAllocationStatus();
+      oom_handler_("Oilpan: Normal allocation. " + suffix);
 #else
       oom_handler_("Oilpan: Normal allocation.");
 #endif
