@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b490fe0_1dd8ffc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-05T11:01:53Z",
+      "side": 1,
+      "message": "Patrick, PTAL overall\nMichi, PTAL body descriptor \u0026 visitation changes (JSDate becomes a special JSObject)",
+      "revId": "2d8537ed6028b17dd9bae4f4722e9f91752fcd4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
