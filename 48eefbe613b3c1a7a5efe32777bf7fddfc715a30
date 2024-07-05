@@ -51,6 +51,24 @@
       "parentUuid": "1d09e415_8d3308bb",
       "revId": "48eefbe613b3c1a7a5efe32777bf7fddfc715a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038704d3_8e974ad2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-05T14:48:19Z",
+      "side": 1,
+      "message": "Ah, yes, either I was confused or Gerrit showed an old state. Everything is looking good in PS6 :)",
+      "parentUuid": "5e2b5b09_583147ba",
+      "revId": "48eefbe613b3c1a7a5efe32777bf7fddfc715a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
