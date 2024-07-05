@@ -75,7 +75,7 @@ class WasmDebugBreakFrameConstants : public TypedFrameConstants {
   static constexpr RegList kPushedGpRegs = {eax, ecx, edx, esi, edi};
 
   // Omit xmm7, which is the kScratchDoubleReg.
-  static constexpr DoubleRegList kPushedFpRegs = {xmm0, xmm1, xmm2, xmm3,
+  static constexpr DoubleRegList kPushedFpRegs = {xmm1, xmm2, xmm3,
                                                   xmm4, xmm5, xmm6};
 
   static constexpr int kNumPushedGpRegisters = kPushedGpRegs.Count();
