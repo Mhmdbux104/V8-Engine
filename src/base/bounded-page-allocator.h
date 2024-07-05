@@ -59,10 +59,17 @@ class V8_BASE_EXPORT BoundedPageAllocator : public v8::PageAllocator {
  public:
   using Address = uintptr_t;
 
+  // Construct a BoundedPageAllocator instance.
+  // |page_allocator| is the backing allocator (usually system),
+  // |start| points to the lower bound of the region,
+  // |allocate_page_size| is the minimal granularity of allocation,
+  // |soft_limit| fails an allocation if the allocated size grows over it. If 0,
+  // retreats to the original |size|.
   BoundedPageAllocator(v8::PageAllocator* page_allocator, Address start,
                        size_t size, size_t allocate_page_size,
                        PageInitializationMode page_initialization_mode,
-                       PageFreeingMode page_freeing_mode);
+                       PageFreeingMode page_freeing_mode,
+                       size_t soft_limit = 0);
   BoundedPageAllocator(const BoundedPageAllocator&) = delete;
   BoundedPageAllocator& operator=(const BoundedPageAllocator&) = delete;
   ~BoundedPageAllocator() override = default;
@@ -110,9 +117,17 @@ class V8_BASE_EXPORT BoundedPageAllocator : public v8::PageAllocator {
 
   bool DecommitPages(void* address, size_t size) override;
 
-  bool ran_out_of_reservation() const { return ran_out_of_reservation_; }
+  const char* GetLastAllocationStatus() const;
 
  private:
+  enum class AllocationStatus {
+    kSuccess,
+    kFailedToCommit,
+    kRanOutOfReservation,
+    kReachedSoftLimit,
+    kHintedAddressTakenOrNotFound,
+  };
+
   v8::base::Mutex mutex_;
   const size_t allocate_page_size_;
   const size_t commit_page_size_;
@@ -120,7 +135,9 @@ class V8_BASE_EXPORT BoundedPageAllocator : public v8::PageAllocator {
   v8::base::RegionAllocator region_allocator_;
   const PageInitializationMode page_initialization_mode_;
   const PageFreeingMode page_freeing_mode_;
-  bool ran_out_of_reservation_ = false;
+
+  AllocationStatus allocation_status_ = AllocationStatus::kSuccess;
+  const size_t soft_limit_ = 0;
 };
 
 }  // namespace base

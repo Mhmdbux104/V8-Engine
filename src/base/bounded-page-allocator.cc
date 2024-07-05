@@ -10,13 +10,14 @@ namespace base {
 BoundedPageAllocator::BoundedPageAllocator(
     v8::PageAllocator* page_allocator, Address start, size_t size,
     size_t allocate_page_size, PageInitializationMode page_initialization_mode,
-    PageFreeingMode page_freeing_mode)
+    PageFreeingMode page_freeing_mode, size_t soft_limit)
     : allocate_page_size_(allocate_page_size),
       commit_page_size_(page_allocator->CommitPageSize()),
       page_allocator_(page_allocator),
       region_allocator_(start, size, allocate_page_size_),
       page_initialization_mode_(page_initialization_mode),
-      page_freeing_mode_(page_freeing_mode) {
+      page_freeing_mode_(page_freeing_mode),
+      soft_limit_(soft_limit ? soft_limit : size) {
   DCHECK_NOT_NULL(page_allocator);
   DCHECK(IsAligned(allocate_page_size, page_allocator->AllocatePageSize()));
   DCHECK(IsAligned(allocate_page_size_, commit_page_size_));
@@ -34,6 +35,11 @@ void* BoundedPageAllocator::AllocatePages(void* hint, size_t size,
   MutexGuard guard(&mutex_);
   DCHECK(IsAligned(alignment, region_allocator_.page_size()));
   DCHECK(IsAligned(alignment, allocate_page_size_));
+
+  if ((size + region_allocator_.allocated_size()) > soft_limit_) {
+    allocation_status_ = AllocationStatus::kReachedSoftLimit;
+    return nullptr;
+  }
 
   Address address = RegionAllocator::kAllocationFailure;
 
@@ -55,7 +61,7 @@ void* BoundedPageAllocator::AllocatePages(void* hint, size_t size,
   }
 
   if (address == RegionAllocator::kAllocationFailure) {
-    ran_out_of_reservation_ = true;
+    allocation_status_ = AllocationStatus::kRanOutOfReservation;
     return nullptr;
   }
 
@@ -64,21 +70,25 @@ void* BoundedPageAllocator::AllocatePages(void* hint, size_t size,
   // state.
   if (access == PageAllocator::kNoAccess ||
       access == PageAllocator::kNoAccessWillJitLater) {
+    allocation_status_ = AllocationStatus::kSuccess;
     return ptr;
   }
 
   if (page_initialization_mode_ == PageInitializationMode::kRecommitOnly) {
     if (page_allocator_->RecommitPages(ptr, size, access)) {
+      allocation_status_ = AllocationStatus::kSuccess;
       return ptr;
     }
   } else {
     if (page_allocator_->SetPermissions(ptr, size, access)) {
+      allocation_status_ = AllocationStatus::kSuccess;
       return ptr;
     }
   }
 
   // This most likely means that we ran out of memory.
   CHECK_EQ(region_allocator_.FreeRegion(address), size);
+  allocation_status_ = AllocationStatus::kFailedToCommit;
   return nullptr;
 }
 
@@ -89,10 +99,16 @@ bool BoundedPageAllocator::AllocatePagesAt(Address address, size_t size,
 
   {
     MutexGuard guard(&mutex_);
+
+    if ((size + region_allocator_.allocated_size()) > soft_limit_) {
+      allocation_status_ = AllocationStatus::kReachedSoftLimit;
+      return false;
+    }
+
     DCHECK(region_allocator_.contains(address, size));
 
     if (!region_allocator_.AllocateRegionAt(address, size)) {
-      ran_out_of_reservation_ = true;
+      allocation_status_ = AllocationStatus::kHintedAddressTakenOrNotFound;
       return false;
     }
   }
@@ -101,9 +117,11 @@ bool BoundedPageAllocator::AllocatePagesAt(Address address, size_t size,
   if (!page_allocator_->SetPermissions(ptr, size, access)) {
     // This most likely means that we ran out of memory.
     CHECK_EQ(region_allocator_.FreeRegion(address), size);
+    allocation_status_ = AllocationStatus::kFailedToCommit;
     return false;
   }
 
+  allocation_status_ = AllocationStatus::kSuccess;
   return true;
 }
 
@@ -122,13 +140,19 @@ bool BoundedPageAllocator::ReserveForSharedMemoryMapping(void* ptr,
     size_t region_size = RoundUp(size, allocate_page_size_);
     if (!region_allocator_.AllocateRegionAt(
             address, region_size, RegionAllocator::RegionState::kExcluded)) {
-      ran_out_of_reservation_ = true;
+      allocation_status_ = AllocationStatus::kHintedAddressTakenOrNotFound;
       return false;
     }
   }
 
-  return page_allocator_->SetPermissions(ptr, size,
-                                         PageAllocator::Permission::kNoAccess);
+  const bool success = page_allocator_->SetPermissions(
+      ptr, size, PageAllocator::Permission::kNoAccess);
+  if (success) {
+    allocation_status_ = AllocationStatus::kSuccess;
+  } else {
+    allocation_status_ = AllocationStatus::kFailedToCommit;
+  }
+  return success;
 }
 
 bool BoundedPageAllocator::FreePages(void* raw_address, size_t size) {
@@ -136,10 +160,6 @@ bool BoundedPageAllocator::FreePages(void* raw_address, size_t size) {
 
   Address address = reinterpret_cast<Address>(raw_address);
   CHECK_EQ(size, region_allocator_.FreeRegion(address));
-  if (ran_out_of_reservation_) {
-    // Reset the flag, since some memory may become available.
-    ran_out_of_reservation_ = false;
-  }
   if (page_initialization_mode_ ==
       PageInitializationMode::kAllocatedPagesMustBeZeroInitialized) {
     DCHECK_NE(page_freeing_mode_, PageFreeingMode::kDiscard);
@@ -225,6 +245,21 @@ bool BoundedPageAllocator::DiscardSystemPages(void* address, size_t size) {
 
 bool BoundedPageAllocator::DecommitPages(void* address, size_t size) {
   return page_allocator_->DecommitPages(address, size);
+}
+
+const char* BoundedPageAllocator::GetLastAllocationStatus() const {
+  switch (allocation_status_) {
+    case AllocationStatus::kSuccess:
+      return "Success";
+    case AllocationStatus::kFailedToCommit:
+      return "Failed to commit";
+    case AllocationStatus::kRanOutOfReservation:
+      return "Ran out of reservation";
+    case AllocationStatus::kReachedSoftLimit:
+      return "Reached soft limit";
+    case AllocationStatus::kHintedAddressTakenOrNotFound:
+      return "Hinted address was taken or not found";
+  }
 }
 
 }  // namespace base

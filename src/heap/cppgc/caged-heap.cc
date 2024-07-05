@@ -120,13 +120,14 @@ CagedHeap::CagedHeap(PageAllocator& platform_allocator,
   CageBaseGlobalUpdater::UpdateCageBase(CagedHeapBase::g_heap_base_);
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 
-  const size_t total_heap_size = std::clamp<size_t>(
+  constexpr size_t kTotalHeapSize = api_constants::kCagedHeapMaxReservationSize;
+  desired_heap_size = std::clamp<size_t>(
       v8::base::bits::RoundUpToPowerOfTwo64(desired_heap_size),
       api_constants::kCagedHeapDefaultReservationSize,
       api_constants::kCagedHeapMaxReservationSize);
 
   const size_t local_data_size =
-      CagedHeapLocalData::CalculateLocalDataSizeForHeapSize(total_heap_size);
+      CagedHeapLocalData::CalculateLocalDataSizeForHeapSize(kTotalHeapSize);
   const CagedAddress caged_heap_start = RoundUp(
       reinterpret_cast<CagedAddress>(cage_start) + local_data_size, kPageSize);
   const size_t local_data_size_with_padding =
@@ -134,9 +135,9 @@ CagedHeap::CagedHeap(PageAllocator& platform_allocator,
 
   page_bounded_allocator_ = std::make_unique<v8::base::BoundedPageAllocator>(
       &platform_allocator, caged_heap_start,
-      total_heap_size - local_data_size_with_padding, kPageSize,
+      kTotalHeapSize - local_data_size_with_padding, kPageSize,
       v8::base::PageInitializationMode::kAllocatedPagesMustBeZeroInitialized,
-      v8::base::PageFreeingMode::kMakeInaccessible);
+      v8::base::PageFreeingMode::kMakeInaccessible, desired_heap_size);
 
   instance_ = this;
   CagedHeapBase::g_age_table_size_ = AgeTable::CalculateAgeTableSizeForHeapSize(

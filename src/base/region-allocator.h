@@ -124,8 +124,13 @@ class V8_BASE_EXPORT RegionAllocator final {
     return whole_region_.contains(address, size);
   }
 
-  // Total size of not yet aquired regions.
-  size_t free_size() const { return free_size_; }
+  // Total size of not yet acquired regions.
+  size_t free_size() const {
+    DCHECK_LE(free_size_, size());
+    return free_size_;
+  }
+  // Total size of acquried regions.
+  size_t allocated_size() const { return size() - free_size(); }
 
   // The alignment of the allocated region's addresses and granularity of
   // the allocated region's sizes.
