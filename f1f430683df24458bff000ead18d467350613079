@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7631eeef_163d7324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-05T14:31:25Z",
+      "side": 1,
+      "message": "PTAL - this fixes the issue we observed where LdrX was used instead of LdrW.",
+      "revId": "f1f430683df24458bff000ead18d467350613079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
