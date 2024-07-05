@@ -204,6 +204,11 @@ int InterruptBudgetFor(base::Optional<CodeKind> code_kind,
     }
     return v8_flags.invocation_count_for_maglev * bytecode_length;
   }
+  if (cached_tiering_decision == CachedTieringDecision::kEarlyMaglev) {
+    return v8_flags
+               .invocation_count_for_turbofan_if_profile_guided_non_turbofan *
+           bytecode_length;
+  }
   return v8_flags.invocation_count_for_turbofan * bytecode_length;
 }
 
