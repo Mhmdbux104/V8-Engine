@@ -597,6 +597,8 @@ class SharedFunctionInfo
   // closest outer class scope.
   DECL_BOOLEAN_ACCESSORS(private_name_lookup_skips_outer_class)
 
+  DECL_BOOLEAN_ACCESSORS(guide_tiering)
+
   inline FunctionKind kind() const;
 
   // Defines the index in a native context of closure's map instantiated using

@@ -185,7 +185,7 @@ bool TiersUpToMaglev(base::Optional<CodeKind> code_kind) {
 int InterruptBudgetFor(base::Optional<CodeKind> code_kind,
                        TieringState tiering_state,
                        CachedTieringDecision cached_tiering_decision,
-                       int bytecode_length) {
+                       int bytecode_length, bool guide_tiering) {
   if (IsRequestTurbofan(tiering_state) ||
       (code_kind.has_value() && code_kind.value() == CodeKind::TURBOFAN)) {
     return v8_flags.invocation_count_for_osr * bytecode_length;
@@ -203,6 +203,12 @@ int InterruptBudgetFor(base::Optional<CodeKind> code_kind,
       return v8_flags.invocation_count_for_early_optimization * bytecode_length;
     }
     return v8_flags.invocation_count_for_maglev * bytecode_length;
+  }
+  if (guide_tiering &&
+      cached_tiering_decision == CachedTieringDecision::kEarlyMaglev) {
+    return v8_flags
+               .invocation_count_for_turbofan_if_profile_guided_non_turbofan *
+           bytecode_length;
   }
   return v8_flags.invocation_count_for_turbofan * bytecode_length;
 }
@@ -232,7 +238,7 @@ int TieringManager::InterruptBudgetFor(
       override_active_tier ? override_active_tier
                            : function->GetActiveTier(isolate),
       function->tiering_state(), function->shared()->cached_tiering_decision(),
-      bytecode_length);
+      bytecode_length, function->shared()->guide_tiering());
 }
 
 namespace {
