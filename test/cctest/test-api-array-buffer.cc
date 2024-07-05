@@ -11,6 +11,7 @@
 #include "test/cctest/heap/heap-utils.h"
 #include "test/cctest/test-api.h"
 #include "test/common/flag-utils.h"
+#include "v8-array-buffer.h"
 
 using ::v8::Array;
 using ::v8::Context;
