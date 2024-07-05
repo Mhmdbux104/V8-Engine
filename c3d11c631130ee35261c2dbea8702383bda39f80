@@ -16,6 +16,110 @@
       "message": "PTAL, Victor :)",
       "revId": "c3d11c631130ee35261c2dbea8702383bda39f80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49bf442e_536903e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T10:51:44Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "c3d11c631130ee35261c2dbea8702383bda39f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2be8d39_08629a46",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T10:51:44Z",
+      "side": 1,
+      "message": "Nit: instead of post-hoc, maybe dead-node-elimination-processors ?",
+      "range": {
+        "startLine": 44,
+        "startChar": 9,
+        "endLine": 44,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f1603777_0bd1affe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-compiler.cc",
+              "range": {
+                "startLine": 44,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "#include \"src/maglev/maglev-dead-node-elimination-processors.h\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c3d11c631130ee35261c2dbea8702383bda39f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be0bb1a_3fd336cc",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T10:51:44Z",
+      "side": 1,
+      "message": "Nit: Is there anything about codegen there? maybe just pre-regalloc?",
+      "range": {
+        "startLine": 45,
+        "startChar": 41,
+        "endLine": 45,
+        "endChar": 48
+      },
+      "revId": "c3d11c631130ee35261c2dbea8702383bda39f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a989e4_bcbafe1e",
+        "filename": "src/maglev/maglev-graph-labeller.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-05T10:51:44Z",
+      "side": 1,
+      "message": "I wonder if it wouldn\u0027t be cleaner to pass the labeller to DeadNodeSweepingProcessor instead, which seems the only processor using it.\n\nWe can then create the labeller_ as local in Maglev::Compile. It doesn\u0027t need to be a thread_local to the entire file.\n\nOr we could remove it altogether and read the labeller from MaglevCompilationUnit in the DeadNodeSweepingProcessor.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 51
+      },
+      "revId": "c3d11c631130ee35261c2dbea8702383bda39f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
