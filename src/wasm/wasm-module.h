@@ -598,6 +598,8 @@ struct FunctionTypeFeedback {
   // it can trigger allocations. After returning to liftoff, the feedback is
   // updated (which is guaranteed to happen before the next tierup trigger).
   bool needs_reprocessing_after_deopt : 1 = false;
+  // Count the number of times this function has been deopted.
+  uint16_t deopts_executed = 0;
 
   static constexpr uint32_t kCallRef = 0xFFFFFFFF;
   static constexpr uint32_t kCallIndirect = kCallRef - 1;
