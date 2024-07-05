@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ccf0c1d_4618234a",
+        "filename": "test/mjsunit/regress/regress-996391.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-05T14:55:52Z",
+      "side": 0,
+      "message": "Flag is not required for this test, as executing regular expressions once executes them in the interpreter in the current default config anyways, but specifying it explicitly leads to `UNEXPECTED PASS` errors in the new variant.",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 55
+      },
+      "revId": "c343c0bee39a1c02b3dd89e8aa20aab1dc308044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
