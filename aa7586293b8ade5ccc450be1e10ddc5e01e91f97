@@ -16,6 +16,23 @@
       "message": "+1 again after additional file change.",
       "revId": "aa7586293b8ade5ccc450be1e10ddc5e01e91f97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b46c2fe_9ed8e403",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-05T12:24:27Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "aa7586293b8ade5ccc450be1e10ddc5e01e91f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
