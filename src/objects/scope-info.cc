@@ -723,6 +723,13 @@ int ScopeInfo::ContextLength() const {
          (function_name_context_slot ? 1 : 0);
 }
 
+int ScopeInfo::UniqueIdInScript() const {
+  if (scope_type() == SCRIPT_SCOPE) return -3;
+  if (scope_type() == EVAL_SCOPE) return -2;
+  if (scope_type() == MODULE_SCOPE) return -1;
+  return StartPosition() + IsDefaultConstructor(function_kind());
+}
+
 bool ScopeInfo::HasContextExtensionSlot() const {
   return HasContextExtensionSlotBit::decode(Flags());
 }
