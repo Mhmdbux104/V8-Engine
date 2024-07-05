@@ -63,6 +63,24 @@
       "message": "The `value_type` is already a `std::pair\u003cconst Key, T\u003e`, so no need to add the size of `key_type`.",
       "revId": "8a99ada00e8f100af76a59e2663a3af4da9886bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e160d2_f351aead",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-05T14:37:03Z",
+      "side": 1,
+      "message": "Yeah, I realized that as well and then saw that there is already an implementation for esstimating the `unordered_map`. 😊",
+      "parentUuid": "782fc8e5_696b2816",
+      "revId": "8a99ada00e8f100af76a59e2663a3af4da9886bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
