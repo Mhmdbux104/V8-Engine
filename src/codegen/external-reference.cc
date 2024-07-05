@@ -276,8 +276,8 @@ ExternalReference ExternalReference::isolate_address() {
   return ExternalReference(IsolateFieldId::kIsolateAddress);
 }
 
-ExternalReference ExternalReference::builtins_table(Isolate* isolate) {
-  return ExternalReference(isolate->builtin_table());
+ExternalReference ExternalReference::builtins_table() {
+  return ExternalReference(IsolateFieldId::kBuiltinsTable);
 }
 
 ExternalReference ExternalReference::handle_scope_implementer_address(

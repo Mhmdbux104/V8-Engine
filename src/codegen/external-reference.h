@@ -24,12 +24,12 @@ enum class IsolateFieldId : uint8_t;
 //------------------------------------------------------------------------------
 // External references
 
-#define EXTERNAL_REFERENCE_LIST_ISOLATE_FIELDS(V) \
-  V(isolate_address, "isolate address", IsolateAddress)
+#define EXTERNAL_REFERENCE_LIST_ISOLATE_FIELDS(V)       \
+  V(isolate_address, "isolate address", IsolateAddress) \
+  V(builtins_table, "builtins_table", BuiltinsTable)
 
 #define EXTERNAL_REFERENCE_LIST_WITH_ISOLATE(V)                                \
   V(isolate_address, "isolate")                                                \
-  V(builtins_table, "builtins_table")                                          \
   V(handle_scope_implementer_address,                                          \
     "Isolate::handle_scope_implementer_address")                               \
   V(address_of_interpreter_entry_trampoline_instruction_start,                 \

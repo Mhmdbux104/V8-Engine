@@ -256,6 +256,8 @@ class IsolateData final {
         UNREACHABLE();
       case IsolateFieldId::kIsolateAddress:
         return -kIsolateRootBias;
+      case IsolateFieldId::kBuiltinsTable:
+        return IsolateData::builtin_table_offset();
     }
   }
 
