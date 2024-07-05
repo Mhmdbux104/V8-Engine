@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84722f29_8d7f7794",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7956,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-05T12:05:56Z",
+      "side": 1,
+      "message": "Done. Getting rid of all of these also lets me remove the Date_NumberValue counter entirely, which is nice.",
+      "parentUuid": "eac48bc7_0c46a113",
+      "range": {
+        "startLine": 7956,
+        "startChar": 2,
+        "endLine": 7956,
+        "endChar": 57
+      },
+      "revId": "2d8537ed6028b17dd9bae4f4722e9f91752fcd4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81547fbf_994e1bec",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e760943_90eb3d7f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7964,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-05T12:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81547fbf_994e1bec",
+      "range": {
+        "startLine": 7964,
+        "startChar": 2,
+        "endLine": 7964,
+        "endChar": 46
+      },
+      "revId": "2d8537ed6028b17dd9bae4f4722e9f91752fcd4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eab742ad_3eb5e9bc",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-07-05T11:44:05Z",
       "side": 1,
       "message": "And here too.",
+      "range": {
+        "startLine": 7978,
+        "startChar": 2,
+        "endLine": 7978,
+        "endChar": 46
+      },
+      "revId": "2d8537ed6028b17dd9bae4f4722e9f91752fcd4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9abf97a_f81cd42d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7978,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-05T12:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eab742ad_3eb5e9bc",
       "range": {
         "startLine": 7978,
         "startChar": 2,
