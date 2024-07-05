@@ -63,6 +63,30 @@
       },
       "revId": "ab071570b6253f4f16f3ad3e010548f53d489f5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de15be8_a4437e1e",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-05T14:12:14Z",
+      "side": 1,
+      "message": "Thanks for the input, I switched to the sparse map as proposed, I guess, you\u0027re right that if the sparse map ends up using more memory than the 8 Bytes extra for the dense entries in the previous patch set, we can call the deopt experiment failed. 😄",
+      "parentUuid": "6bf4ccce_6f660ff3",
+      "range": {
+        "startLine": 715,
+        "startChar": 50,
+        "endLine": 715,
+        "endChar": 52
+      },
+      "revId": "ab071570b6253f4f16f3ad3e010548f53d489f5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "778b321c_c22d98f0",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-05T14:12:14Z",
+      "side": 1,
+      "message": "I just stumbled upon this and realized that it\u0027s probably a good idea to reset it. 😊",
+      "range": {
+        "startLine": 1234,
+        "startChar": 50,
+        "endLine": 1234,
+        "endChar": 69
+      },
+      "revId": "8a99ada00e8f100af76a59e2663a3af4da9886bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
