@@ -33,6 +33,24 @@
       "message": "Wait, was CQ+2 intentional?\n\nSetting CR-1 to block landing for now; the comment is not resolved yet.",
       "revId": "48eefbe613b3c1a7a5efe32777bf7fddfc715a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e2b5b09_583147ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-05T14:43:58Z",
+      "side": 1,
+      "message": "Which comment is not resolved yet?\nhttps://chromium-review.googlesource.com/c/v8/v8/+/5679268/comment/782fc8e5_696b2816/ was the only comment that I\u0027m aware of and that is addressed in patchset #6 (your comment is on PS#4).",
+      "parentUuid": "1d09e415_8d3308bb",
+      "revId": "48eefbe613b3c1a7a5efe32777bf7fddfc715a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
