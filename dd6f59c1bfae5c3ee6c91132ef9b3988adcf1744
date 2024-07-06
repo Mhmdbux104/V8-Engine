@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "257b31d2_eb3e9a9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-07-06T17:29:33Z",
+      "side": 1,
+      "message": "Michael, could you ptal? I think we can get away without the soft-limit.",
+      "revId": "dd6f59c1bfae5c3ee6c91132ef9b3988adcf1744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
