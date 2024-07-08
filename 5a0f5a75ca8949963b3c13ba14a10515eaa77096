@@ -204,6 +204,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0364413c_c613bf11",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-08T11:14:00Z",
+      "side": 1,
+      "message": "are you suggesting to basically inline `PeelLoop` instead of having `PeelLoopIterations`?",
+      "parentUuid": "6d9eef85_29a5a001",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 7
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19a00695_d7aca58d",
         "filename": "src/maglev/maglev-graph-builder.h",
         "patchSetId": 34
@@ -227,6 +251,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d9be0c3_911b6388",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 2710,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-08T11:14:00Z",
+      "side": 1,
+      "message": "it is a count where 0 is also false... but fine, I\u0027ll change the name. I don\u0027t like the idea of using enums. Because it is literally just a count of how many peels you want. we could do two peels without speeling, we could do speeling with just one peel. that\u0027s all possible. so we have a peel count and a logic that tells us what should happen during which peel iteration.",
+      "parentUuid": "19a00695_d7aca58d",
+      "range": {
+        "startLine": 2710,
+        "startChar": 6,
+        "endLine": 2710,
+        "endChar": 26
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49531f75_71ba26d7",
         "filename": "src/maglev/maglev-graph-builder.h",
         "patchSetId": 34
@@ -238,6 +286,30 @@
       "writtenOn": "2024-07-05T09:07:44Z",
       "side": 1,
       "message": "This is a bit confusing... Don\u0027t we set in_peeled_iteration_\u003d2 in the beginning of PeelLoop? In\u0027st the first peel the speculative one? Shouldn\u0027t the speculative peel in_peeled_iteration_ \u003d\u003d 2?",
+      "range": {
+        "startLine": 2719,
+        "startChar": 0,
+        "endLine": 2719,
+        "endChar": 80
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b25732e_da3db67a",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 2719,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-08T11:14:00Z",
+      "side": 1,
+      "message": "See the cl description:\n\n1. Normal peel (iteration 2)\n2. Optimistic loop header, peel if optimism fails (iteration 1)\n3. Backup actual loop, only needed if 2 fails. (iteration 0)",
+      "parentUuid": "49531f75_71ba26d7",
       "range": {
         "startLine": 2719,
         "startChar": 0,
