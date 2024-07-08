@@ -331,9 +331,11 @@ class MarkCompactCollector final {
   // transition. Trivial weak references, involving no custom weakness clearing,
   // can be cleared via a parallel job.
   void ClearTrivialWeakReferences();
+  void FilterNonTrivialWeakReferences();
   void ClearNonTrivialWeakReferences();
 
   class ClearTrivialWeakRefJobItem;
+  class FilterNonTrivialWeakRefJobItem;
 
   // Goes through the list of encountered JSWeakRefs and WeakCells and clears
   // those with dead values.
