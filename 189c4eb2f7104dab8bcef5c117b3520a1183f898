@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438c434e_ee24962a",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-08T12:53:22Z",
+      "side": 1,
+      "message": "should this be Tagged_t ?",
+      "revId": "189c4eb2f7104dab8bcef5c117b3520a1183f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c934b167_869365ed",
+        "filename": "src/sandbox/leaptiering-table-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-08T12:53:22Z",
+      "side": 1,
+      "message": "let\u0027s dcheck that the objects are old here, so we know that this does not introduce old-to-new references.",
+      "revId": "189c4eb2f7104dab8bcef5c117b3520a1183f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9eedff_26e6d736",
+        "filename": "src/sandbox/leaptiering-table-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-08T12:53:22Z",
+      "side": 1,
+      "message": "maybe having the mark bits in the header would be a simpler and even more efficient design?",
+      "revId": "189c4eb2f7104dab8bcef5c117b3520a1183f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d87b544_e1dd5ae2",
+        "filename": "src/sandbox/leaptiering-table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-08T12:53:22Z",
+      "side": 1,
+      "message": "What is missing now is relocating moved code pointers and instruction streams. Can we simply do this here besides sweeping? Or do we need to keep track of slots during compaction in the gc. certainly we should leave a todo.",
+      "revId": "189c4eb2f7104dab8bcef5c117b3520a1183f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ce04cb_6ebca9ab",
+        "filename": "src/sandbox/leaptiering-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-08T12:53:22Z",
+      "side": 1,
+      "message": "as discussed offline, *Leap*Tiering is more of a project name and should maybe not be the name of the table.",
+      "revId": "189c4eb2f7104dab8bcef5c117b3520a1183f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14b11b63_acf06bf1",
+        "filename": "src/sandbox/leaptiering-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-08T12:53:22Z",
+      "side": 1,
+      "message": "can we make this Tagged\u003cCode\u003e? maybe also GetCodeObject?",
+      "revId": "189c4eb2f7104dab8bcef5c117b3520a1183f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1711eadf_5f4486a2",
+        "filename": "src/sandbox/leaptiering-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-08T12:53:22Z",
+      "side": 1,
+      "message": "the entrypoint can be derived from the code object and does not need to be passed. Also, can we use Handle\u003cCode\u003e or Tagged\u003cCode\u003e?",
+      "revId": "189c4eb2f7104dab8bcef5c117b3520a1183f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ed7236_8be8b4e9",
+        "filename": "src/sandbox/leaptiering-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-08T12:53:22Z",
+      "side": 1,
+      "message": "wrong return type",
+      "revId": "189c4eb2f7104dab8bcef5c117b3520a1183f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62d0515b_e6b01680",
+        "filename": "src/sandbox/leaptiering-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-08T12:53:22Z",
+      "side": 1,
+      "message": "wrong return type",
+      "revId": "189c4eb2f7104dab8bcef5c117b3520a1183f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
