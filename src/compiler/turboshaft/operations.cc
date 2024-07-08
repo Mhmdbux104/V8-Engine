@@ -38,7 +38,7 @@ std::ostream& operator<<(std::ostream& os, AbortReason reason) {
 
 namespace v8::internal::compiler::turboshaft {
 
-void Print(const Operation& op) { std::cout << op << "\n"; }
+void Operation::Print() const { std::cout << *this << "\n"; }
 
 Zone* get_zone(Graph* graph) { return graph->graph_zone(); }
 
@@ -730,6 +730,11 @@ void FrameStateOp::PrintOptions(std::ostream& os) const {
         os << "ArgumentsLength";
         break;
       }
+      case FrameStateData::Instr::kRestLength: {
+        it.ConsumeRestLength();
+        os << "RestLength";
+        break;
+      }
     }
   }
   os << ']';
@@ -777,6 +782,10 @@ void FrameStateOp::Validate(const Graph& graph) const {
       }
       case FrameStateData::Instr::kArgumentsLength: {
         it.ConsumeArgumentsLength();
+        break;
+      }
+      case FrameStateData::Instr::kRestLength: {
+        it.ConsumeRestLength();
         break;
       }
     }
