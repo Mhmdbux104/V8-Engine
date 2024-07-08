@@ -1982,7 +1982,7 @@ DEFINE_BOOL_READONLY(verify_heap, false,
                      "verify heap pointers before and after GC")
 #endif
 DEFINE_BOOL(move_object_start, true, "enable moving of object starts")
-DEFINE_BOOL(memory_reducer, true, "use memory reducer")
+DEFINE_BOOL(memory_reducer, false, "use memory reducer")
 DEFINE_BOOL(memory_reducer_for_small_heaps, true,
             "use memory reducer for small heaps")
 DEFINE_INT(memory_reducer_gc_count, 2,
@@ -2097,7 +2097,7 @@ DEFINE_BOOL(cppheap_optimize_sweep_for_mutator, false,
             "optimize sweeping for mutator time (i.e. spend less time in "
             "synchronous sweeping and idle time)")
 
-DEFINE_BOOL(memory_balancer, false,
+DEFINE_BOOL(memory_balancer, true,
             "use membalancer, "
             "a new heap limit balancing algorithm")
 DEFINE_FLOAT(memory_balancer_c_value, 3e-10,
