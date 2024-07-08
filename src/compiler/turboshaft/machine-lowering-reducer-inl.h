@@ -3279,7 +3279,6 @@ class MachineLoweringReducer : public Next {
                   WriteBarrierKind::kNoWriteBarrier,
                   SeqTwoByteString::SizeFor(length) - kObjectAlignment);
     // Initialize remaining fields.
-    DCHECK(RootsTable::IsImmortalImmovable(RootIndex::kSeqTwoByteStringMap));
     __ InitializeField(string, AccessBuilderTS::ForMap(),
                        __ SeqTwoByteStringMapConstant());
     __ InitializeField(string, AccessBuilderTS::ForStringLength(), length);

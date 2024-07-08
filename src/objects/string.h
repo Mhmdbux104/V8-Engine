@@ -807,7 +807,7 @@ V8_OBJECT class SeqOneByteString : public SeqString {
 
   class BodyDescriptor;
 
- private:
+  // FIXME: private:
   friend struct OffsetsForDebug;
   friend class CodeStubAssembler;
   friend class ToDirectStringAssembler;
@@ -877,7 +877,7 @@ V8_OBJECT class SeqTwoByteString : public SeqString {
 
   class BodyDescriptor;
 
- private:
+  // FIXME: private:
   friend struct OffsetsForDebug;
   friend class CodeStubAssembler;
   friend class ToDirectStringAssembler;

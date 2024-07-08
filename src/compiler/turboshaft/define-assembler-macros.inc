@@ -15,6 +15,9 @@
 
 #define V8_COMPILER_TURBOSHAFT_ASSEMBLER_MACROS_DEFINED 1
 
+#define TSA_DCHECK(assembler, condition) \
+  (assembler)->Asm().Dcheck(condition, #condition, __FILE__, __LINE__ )
+
 #define LIKELY(...) ConditionWithHint(__VA_ARGS__, BranchHint::kTrue)
 #define UNLIKELY(...) ConditionWithHint(__VA_ARGS__, BranchHint::kFalse)
 
@@ -32,13 +35,22 @@
 #define WHILE(...)                                                            \
     for (auto [CONCAT(run_loop_, __LINE__), loop_header_xx, loop_exit_xx]     \
               = Asm().ControlFlowHelper_While([&]() {                         \
-           return __VA_ARGS__;                                                \
+           return Asm().resolve(ConstOrV<Word32>(__VA_ARGS__));               \
          });                                                                  \
          CONCAT(run_loop_, __LINE__);                                         \
          Asm().ControlFlowHelper_EndWhileLoop(loop_header_xx, loop_exit_xx),  \
               CONCAT(run_loop_, __LINE__) = false)
+#define FOREACH(arg, iterable)                                           \
+  for (auto [CONCAT(run_loop_, __LINE__), loop_header_yy, loop_exit_xx,  \
+             current_iterator_xx, arg] =                                 \
+           Asm().ControlFlowHelper_Foreach(iterable);                    \
+       CONCAT(run_loop_, __LINE__);                                      \
+       Asm().ControlFlowHelper_EndForeachLoop(                           \
+           iterable, loop_header_yy, loop_exit_xx, current_iterator_xx), \
+                                  CONCAT(run_loop_, __LINE__) = false)
 
 #define BREAK Asm().ControlFlowHelper_Goto(loop_exit_xx, {})
+// TODO(nicohartmann): CONTINUE currently doesn't work for FOREACH.
 #define CONTINUE Asm().ControlFlowHelper_Goto(loop_header_xx, {})
 
 #define GOTO(label, ...)                             \

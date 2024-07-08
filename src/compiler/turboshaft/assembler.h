@@ -12,6 +12,7 @@
 #include <memory>
 #include <type_traits>
 
+#include "include/v8-source-location.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/small-vector.h"
@@ -26,6 +27,7 @@
 #include "src/compiler/code-assembler.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/globals.h"
+#include "src/compiler/js-heap-broker.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/turboshaft/access-builder.h"
 #include "src/compiler/turboshaft/builtin-call-descriptors.h"
@@ -49,6 +51,7 @@
 #include "src/objects/fixed-array.h"
 #include "src/objects/heap-number.h"
 #include "src/objects/oddball.h"
+#include "src/objects/property-cell.h"
 #include "src/objects/scope-info.h"
 #include "src/objects/swiss-name-dictionary.h"
 #include "src/objects/tagged.h"
@@ -65,6 +68,24 @@ enum class Builtin : int32_t;
 namespace v8::internal::compiler::turboshaft {
 
 #include "src/compiler/turboshaft/define-assembler-macros.inc"
+
+#ifdef HAS_CPP_CONCEPTS
+
+template <typename It, typename A>
+concept ForeachIterable = requires(const It iterator, A& assembler) {
+  { iterator.Begin(assembler) } -> std::same_as<V<typename It::iterator_type>>;
+  {
+    iterator.IsEnd(assembler, V<typename It::iterator_type>{})
+  } -> std::same_as<V<Word32>>;
+  {
+    iterator.Advance(assembler, V<typename It::iterator_type>{})
+  } -> std::same_as<V<typename It::iterator_type>>;
+  {
+    iterator.Dereference(assembler, V<typename It::iterator_type>{})
+  } -> std::same_as<V<typename It::value_type>>;
+};
+
+#endif
 
 template <class AssemblerT>
 class CatchScopeImpl;
@@ -93,6 +114,55 @@ enum ConditionalGotoStatus {
 static_assert((ConditionalGotoStatus::kGotoDestination |
                ConditionalGotoStatus::kGotoEliminated) ==
               ConditionalGotoStatus::kBranch);
+
+template <typename T>
+class IndexRange {
+ public:
+  using value_type = T;
+  using iterator_type = value_type;
+
+  explicit IndexRange(ConstOrV<value_type> count) : count_(count) {}
+
+  template <typename A>
+  V<iterator_type> Begin(A& assembler) const {
+    if constexpr (std::is_same_v<T, Word32>) {
+      return assembler.Word32Constant(0);
+    } else if constexpr (std::is_same_v<T, Word64>) {
+      return assembler.Word64Constant(static_cast<uint64_t>(0));
+    }
+    UNREACHABLE();
+  }
+
+  template <typename A>
+  V<Word32> IsEnd(A& assembler, V<iterator_type> current_iterator) const {
+    if constexpr (std::is_same_v<T, Word32>) {
+      return assembler.Word32Equal(current_iterator, assembler.resolve(count_));
+    } else if constexpr (std::is_same_v<T, Word64>) {
+      return assembler.Word64Equal(current_iterator, assembler.resolve(count_));
+    }
+    UNREACHABLE();
+  }
+
+  template <typename A>
+  V<iterator_type> Advance(A& assembler,
+                           V<iterator_type> current_iterator) const {
+    if constexpr (std::is_same_v<T, Word32>) {
+      return assembler.Word32Add(current_iterator, 1);
+    } else if constexpr (std::is_same_v<T, Word64>) {
+      return assembler.Word64Add(current_iterator, 1);
+    }
+    UNREACHABLE();
+  }
+
+  template <typename A>
+  V<value_type> Dereference(A& assembler,
+                            V<iterator_type> current_iterator) const {
+    return current_iterator;
+  }
+
+ private:
+  ConstOrV<value_type> count_;
+};
 
 class ConditionWithHint final {
  public:
@@ -594,16 +664,13 @@ class GenericReducerBase;
 // TURBOSHAFT_REDUCER_GENERIC_BOILERPLATE should almost never be needed: it
 // should only be used by the IR-specific base class, while other reducers
 // should simply use `TURBOSHAFT_REDUCER_BOILERPLATE`.
-#define TURBOSHAFT_REDUCER_GENERIC_BOILERPLATE(Name)                          \
-  using ReducerList = typename Next::ReducerList;                             \
-  compiler::turboshaft::Assembler<ReducerList>& Asm() {                       \
-    return *static_cast<compiler::turboshaft::Assembler<ReducerList>*>(this); \
-  }                                                                           \
-  template <class T>                                                          \
-  using ScopedVar = compiler::turboshaft::ScopedVariable<                     \
-      T, compiler::turboshaft::Assembler<ReducerList>>;                       \
-  using CatchScope =                                                          \
-      CatchScopeImpl<compiler::turboshaft::Assembler<ReducerList>>;           \
+#define TURBOSHAFT_REDUCER_GENERIC_BOILERPLATE(Name)                      \
+  using ReducerList = typename Next::ReducerList;                         \
+  using assembler_t = compiler::turboshaft::Assembler<ReducerList>;       \
+  assembler_t& Asm() { return *static_cast<assembler_t*>(this); }         \
+  template <class T>                                                      \
+  using ScopedVar = compiler::turboshaft::ScopedVariable<T, assembler_t>; \
+  using CatchScope = compiler::turboshaft::CatchScopeImpl<assembler_t>;   \
   static constexpr auto& ReducerName() { return #Name; }
 
 // Defines a few helpers to use the Assembler and its stack in Reducers.
@@ -1087,6 +1154,39 @@ class GenericAssemblerOpInterface : public Next {
   void ControlFlowHelper_EndLoop(L& label) {
     static_assert(L::is_loop);
     label.EndLoop(Asm());
+  }
+
+  template <CONCEPT(ForeachIterable<assembler_t>) It>
+  std::tuple<bool, LoopLabel<typename It::iterator_type>, Label<>,
+             V<typename It::iterator_type>, V<typename It::value_type>>
+  ControlFlowHelper_Foreach(const It& iterable) {
+    LoopLabel<typename It::iterator_type> loop_header(this);
+    Label<> loop_exit(this);
+
+    V<typename It::iterator_type> begin = iterable.Begin(Asm());
+
+    ControlFlowHelper_Goto(loop_header, {begin});
+
+    auto [bound, current_iterator] = loop_header.BindLoop(Asm());
+    V<Word32> is_end = iterable.IsEnd(Asm(), current_iterator);
+    ControlFlowHelper_GotoIf(is_end, loop_exit, {});
+
+    V<typename It::value_type> current_value =
+        iterable.Dereference(Asm(), current_iterator);
+
+    return std::make_tuple(bound, std::move(loop_header), std::move(loop_exit),
+                           current_iterator, current_value);
+  }
+
+  template <CONCEPT(ForeachIterable<assembler_t>) It>
+  void ControlFlowHelper_EndForeachLoop(
+      const It& iterable, LoopLabel<typename It::iterator_type>& header_label,
+      Label<>& exit_label, V<typename It::iterator_type> current_iterator) {
+    V<typename It::iterator_type> next_iterator =
+        iterable.Advance(Asm(), current_iterator);
+    ControlFlowHelper_Goto(header_label, {next_iterator});
+    ControlFlowHelper_EndLoop(header_label);
+    ControlFlowHelper_Bind(exit_label);
   }
 
   std::tuple<bool, LoopLabel<>, Label<>> ControlFlowHelper_While(
@@ -1954,10 +2054,14 @@ class TurboshaftAssemblerOpInterface
     return ReduceIfReachableConstant(ConstantOp::Kind::kHeapObject,
                                      ConstantOp::Storage{value});
   }
-  V<HeapObject> HeapConstantMaybeHole(Handle<HeapObject> value) {
+  template <typename T,
+            typename = std::enable_if_t<is_subtype_v<T, HeapObject>>>
+  V<T> HeapConstantMaybeHole(Handle<T> value) {
     return __ HeapConstant(value);
   }
-  V<HeapObject> HeapConstantNoHole(Handle<HeapObject> value) {
+  template <typename T,
+            typename = std::enable_if_t<is_subtype_v<T, HeapObject>>>
+  V<T> HeapConstantNoHole(Handle<T> value) {
     CHECK(!IsAnyHole(*value));
     return __ HeapConstant(value);
   }
@@ -1991,6 +2095,13 @@ class TurboshaftAssemblerOpInterface
   V<Context> NoContextConstant() {
     return V<Context>::Cast(TagSmi(Context::kNoContext));
   }
+
+  V<String> StringConstant(const char* str, Factory* factory) {
+    Handle<String> internalized_string =
+        factory->InternalizeString(base::OneByteVector(str));
+    return HeapConstantNoHole(internalized_string);
+  }
+
   // TODO(nicohartmann@): Might want to get rid of the isolate when supporting
   // Wasm.
   V<Code> CEntryStubConstant(Isolate* isolate, int result_size,
@@ -2661,6 +2772,12 @@ class TurboshaftAssemblerOpInterface
   void StoreNonArrayBufferElement(V<Base> object, const ElementAccess& access,
                                   V<WordPtr> index, V<Any> value) {
     return StoreElement(object, access, index, value, false);
+  }
+
+  template <typename Class, typename T>
+  void StoreElement(V<Class> object, const ElementAccessTS<Class, T>& access,
+                    ConstOrV<WordPtr> index, V<T> value) {
+    StoreElement(object, access, index, value, access.is_array_buffer_load);
   }
 
   template <typename Class, typename T>
@@ -3398,6 +3515,10 @@ class TurboshaftAssemblerOpInterface
     return CallRuntime<typename RuntimeCallDescriptor::DateCurrentTime>(
         isolate, context, {});
   }
+  void CallRuntime_DebugPrint(Isolate* isolate, V<Object> object) {
+    CallRuntime<typename RuntimeCallDescriptor::DebugPrint>(
+        isolate, NoContextConstant(), {object});
+  }
   V<Object> CallRuntime_HandleNoHeapWritesInterrupts(
       Isolate* isolate, V<turboshaft::FrameState> frame_state,
       V<Context> context) {
@@ -3672,6 +3793,64 @@ class TurboshaftAssemblerOpInterface
                                                   successful);
   }
 
+  void Dcheck(V<Word32> condition, const char* message, const char* file,
+              int line, const SourceLocation& loc = SourceLocation::Current()) {
+#if defined(DEBUG)
+    if (v8_flags.debug_code) {
+      Check(condition, message, file, line, loc);
+    }
+#endif
+  }
+
+  void Check(V<Word32> condition, const char* message, const char* file,
+             int line, const SourceLocation& loc = SourceLocation::Current()) {
+    if (message != nullptr) {
+      CodeComment({"[ Assert: ", loc}, message);
+    } else {
+      CodeComment({"[ Assert: ", loc});
+    }
+
+    IF_NOT (LIKELY(condition)) {
+      std::vector<FileAndLine> file_and_line;
+      if (file != nullptr) {
+        file_and_line.push_back({file, line});
+      }
+      FailAssert(message, file_and_line, loc);
+    }
+    CodeComment({"] Assert", SourceLocation()});
+  }
+
+  void FailAssert(const char* message,
+                  const std::vector<FileAndLine>& files_and_lines,
+                  const SourceLocation& loc) {
+    DCHECK_NOT_NULL(message);
+    std::stringstream stream;
+    stream << message;
+    for (auto it = files_and_lines.rbegin(); it != files_and_lines.rend();
+         ++it) {
+      if (it->first != nullptr) {
+        stream << " [" << it->first << ":" << it->second << "]";
+#ifndef DEBUG
+        // To limit the size of these strings in release builds, we include only
+        // the innermost macro's file name and line number.
+        break;
+#endif
+      }
+    }
+
+    Isolate* isolate = Asm().data()->isolate();
+    DCHECK_NOT_NULL(isolate);
+    V<String> string_constant =
+        StringConstant(stream.str().c_str(), isolate->factory());
+
+    AbortCSADcheck(string_constant);
+    Unreachable();
+  }
+
+  void AbortCSADcheck(V<String> message) {
+    ReduceIfReachableAbortCSADcheck(message);
+  }
+
   // CatchBlockBegin should always be the 1st operation of a catch handler, and
   // returns the value of the exception that was caught. Because of split-edge
   // form, catch handlers cannot have multiple predecessors (since their
@@ -3851,6 +4030,7 @@ class TurboshaftAssemblerOpInterface
 
   void DebugBreak() { ReduceIfReachableDebugBreak(); }
 
+  // TODO(nicohartmann): Maybe this can be unified with Dcheck?
   void AssertImpl(V<Word32> condition, const char* condition_string,
                   const char* file, int line) {
 #ifdef DEBUG
@@ -3858,7 +4038,7 @@ class TurboshaftAssemblerOpInterface
     // necessary.
     static constexpr size_t kMaxAssertCommentLength = 256;
     base::Vector<char> buffer =
-        Asm().data()->shared_zone()->template AllocateVector<char>(
+        Asm().data()->compilation_zone()->template AllocateVector<char>(
             kMaxAssertCommentLength);
     int result = base::SNPrintF(buffer, "Assert: %s    [%s:%d]",
                                 condition_string, file, line);
@@ -3877,18 +4057,21 @@ class TurboshaftAssemblerOpInterface
     CHECK(v8_flags.turboshaft_enable_debug_features);
     ReduceIfReachableDebugPrint(input, rep);
   }
+  void DebugPrint(V<Object> input) {
+    DebugPrint(input, RegisterRepresentation::Tagged());
+  }
   void DebugPrint(V<WordPtr> input) {
-    return DebugPrint(input, RegisterRepresentation::WordPtr());
+    DebugPrint(input, RegisterRepresentation::WordPtr());
   }
   void DebugPrint(V<Float64> input) {
-    return DebugPrint(input, RegisterRepresentation::Float64());
+    DebugPrint(input, RegisterRepresentation::Float64());
   }
 
   void Comment(const char* message) { ReduceIfReachableComment(message); }
   void Comment(const std::string& message) {
     size_t length = message.length() + 1;
     char* zone_buffer =
-        Asm().data()->shared_zone()->template AllocateArray<char>(length);
+        Asm().data()->compilation_zone()->template AllocateArray<char>(length);
     MemCopy(zone_buffer, message.c_str(), length);
     Comment(zone_buffer);
   }
@@ -4207,6 +4390,7 @@ class TurboshaftAssemblerOpInterface
     const TurboshaftPipelineKind kind = __ data() -> pipeline_kind();          \
     if (V8_UNLIKELY(kind == TurboshaftPipelineKind::kCSA ||                    \
                     kind == TurboshaftPipelineKind::kTSABuiltin)) {            \
+      DCHECK(RootsTable::IsImmortalImmovable(RootIndex::k##rootIndexName));    \
       return V<RemoveTagged<                                                   \
           decltype(std::declval<ReadOnlyRoots>().rootAccessorName())>::type>:: \
           Cast(__ LoadRoot(RootIndex::k##rootIndexName));                      \
@@ -4220,6 +4404,37 @@ class TurboshaftAssemblerOpInterface
   }
   HEAP_IMMUTABLE_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_ACCESSOR)
 #undef HEAP_CONSTANT_ACCESSOR
+
+#define HEAP_CONSTANT_ACCESSOR(rootIndexName, rootAccessorName, name)       \
+  V<RemoveTagged<decltype(std::declval<Heap>().rootAccessorName())>::type>  \
+      name##Constant() {                                                    \
+    const TurboshaftPipelineKind kind = __ data() -> pipeline_kind();       \
+    if (V8_UNLIKELY(kind == TurboshaftPipelineKind::kCSA ||                 \
+                    kind == TurboshaftPipelineKind::kTSABuiltin)) {         \
+      DCHECK(RootsTable::IsImmortalImmovable(RootIndex::k##rootIndexName)); \
+      return V<                                                             \
+          RemoveTagged<decltype(std::declval<Heap>().rootAccessorName())>:: \
+              type>::Cast(__ LoadRoot(RootIndex::k##rootIndexName));        \
+    } else {                                                                \
+      Isolate* isolate = __ data() -> isolate();                            \
+      DCHECK_NOT_NULL(isolate);                                             \
+      Factory* factory = isolate->factory();                                \
+      DCHECK_NOT_NULL(factory);                                             \
+      return __ HeapConstant(factory->rootAccessorName());                  \
+    }                                                                       \
+  }
+  HEAP_MUTABLE_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_ACCESSOR)
+#undef HEAP_CONSTANT_ACCESSOR
+
+#define HEAP_CONSTANT_TEST(rootIndexName, rootAccessorName, name) \
+  V<Word32> Is##name(V<Object> value) {                           \
+    return TaggedEqual(value, name##Constant());                  \
+  }                                                               \
+  V<Word32> IsNot##name(V<Object> value) {                        \
+    return TaggedNotEqual(value, name##Constant());               \
+  }
+  HEAP_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_TEST)
+#undef HEAP_CONSTANT_TEST
 
 #ifdef V8_ENABLE_WEBASSEMBLY
   V<Any> GlobalGet(V<WasmTrustedInstanceData> trusted_instance_data,
