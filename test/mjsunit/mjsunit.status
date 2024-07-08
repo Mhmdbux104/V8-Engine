@@ -2075,7 +2075,6 @@
   # ia32 wasm deopt support is work in progress.
   # deopt-nan failing in full debug:
   # https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux%20-%20full%20debug/31790/overview
-  'wasm/deopt/deopt-nan': [SKIP],
   'wasm/deopt/deopt-many-params-tagged': [SKIP],      # unknown reason
   'wasm/deopt/deopt-many-params-many-locals-s128': [SKIP], # unknown reason
 }],
