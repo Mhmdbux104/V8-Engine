@@ -203,6 +203,9 @@ class ObjectVisitor {
   virtual void VisitTrustedPointerTableEntry(Tagged<HeapObject> host,
                                              IndirectPointerSlot slot) {}
 
+  virtual void VisitLeaptieringEntry(Tagged<HeapObject> host,
+                                     LeaptieringHandleSlot slot) {}
+
   virtual void VisitMapPointer(Tagged<HeapObject> host) { UNREACHABLE(); }
 };
 

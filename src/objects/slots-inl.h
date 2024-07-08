@@ -439,6 +439,24 @@ Tagged<Object> IndirectPointerSlot::ResolveCodePointerHandle(
 }
 #endif  // V8_ENABLE_SANDBOX
 
+LeaptieringHandle LeaptieringHandleSlot::Relaxed_LoadHandle() const {
+  return base::AsAtomic32::Relaxed_Load(location());
+}
+
+LeaptieringHandle LeaptieringHandleSlot::Acquire_LoadHandle() const {
+  return base::AsAtomic32::Acquire_Load(location());
+}
+
+void LeaptieringHandleSlot::Relaxed_StoreHandle(
+    LeaptieringHandle handle) const {
+  return base::AsAtomic32::Relaxed_Store(location(), handle);
+}
+
+void LeaptieringHandleSlot::Release_StoreHandle(
+    LeaptieringHandle handle) const {
+  return base::AsAtomic32::Release_Store(location(), handle);
+}
+
 template <typename SlotT>
 void WriteProtectedSlot<SlotT>::Relaxed_Store(TObject value) const {
   jit_allocation_.WriteHeaderSlot(this->address(), value, kRelaxedStore);
