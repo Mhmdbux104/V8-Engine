@@ -116,6 +116,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   // marking completes.
   void AdvanceOnAllocation();
 
+  void EmbedderRequestGCFinalization();
+
   bool IsAheadOfSchedule() const;
 
   bool IsCompacting() { return IsMajorMarking() && is_compacting_; }
@@ -184,6 +186,8 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
             StepOrigin step_origin);
 
   size_t OldGenerationSizeOfObjects() const;
+
+  void RequestGCFinalization();
 
   MarkingState* marking_state() { return marking_state_; }
   MarkingWorklists::Local* local_marking_worklists() const {

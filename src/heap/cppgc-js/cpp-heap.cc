@@ -22,6 +22,7 @@
 #include "src/handles/handles.h"
 #include "src/handles/traced-handles.h"
 #include "src/heap/base/stack.h"
+#include "src/heap/concurrent-marking.h"
 #include "src/heap/cppgc-js/cpp-marking-state.h"
 #include "src/heap/cppgc-js/cpp-snapshot.h"
 #include "src/heap/cppgc-js/unified-heap-marking-state-inl.h"
@@ -286,6 +287,12 @@ class UnifiedHeapMarker final : public cppgc::internal::MarkerBase {
 
   UnifiedHeapConservativeMarkingVisitor& conservative_visitor() final {
     return conservative_marking_visitor_;
+  }
+
+  void IncrementalMarkingOutOfWorkOnAllocation() final {
+    static_cast<CppHeap*>(&heap())
+        ->FinalizeIncrementalGarbageCollectionIfNeeded(
+            StackState::kMayContainHeapPointers);
   }
 
  protected:
@@ -992,6 +999,8 @@ void CppHeap::ReportBufferedAllocationSizeIfPossible() {
   const int64_t bytes_to_report = buffered_allocated_bytes_;
   buffered_allocated_bytes_ = 0;
 
+  Heap* heap = isolate_->heap();
+
   if (bytes_to_report < 0) {
     DCHECK_GE(used_size_.load(std::memory_order_relaxed), bytes_to_report);
     used_size_.fetch_sub(static_cast<size_t>(-bytes_to_report),
@@ -1003,7 +1012,6 @@ void CppHeap::ReportBufferedAllocationSizeIfPossible() {
 
     if (v8_flags.incremental_marking) {
       if (allocated_size_ > allocated_size_limit_for_check_) {
-        Heap* heap = isolate_->heap();
         heap->StartIncrementalMarkingIfAllocationLimitIsReached(
             heap->main_thread_local_heap(),
             heap->GCFlagsForIncrementalMarking(),
@@ -1016,6 +1024,28 @@ void CppHeap::ReportBufferedAllocationSizeIfPossible() {
         allocated_size_limit_for_check_ =
             allocated_size_ + kIncrementalMarkingCheckInterval;
       }
+    }
+  }
+  if (collection_type_.has_value()) {
+    DCHECK(v8_flags.incremental_marking);
+    DCHECK(heap->incremental_marking()->IsMarking());
+    DCHECK_EQ(collection_type_ == CollectionType::kMajor,
+              heap->incremental_marking()->IsMajorMarking());
+    DCHECK_EQ(collection_type_ == CollectionType::kMinor,
+              heap->incremental_marking()->IsMinorMarking());
+    // GC is already in progress.
+    if (v8_flags.concurrent_marking) {
+      // Reschedule V8 concurrent marking to handle V8 objects found via
+      // Oilpan tracing.
+      heap->concurrent_marking()->RescheduleJobIfNeeded(
+          collection_type_ == CollectionType::kMajor
+              ? v8::internal::GarbageCollector::MARK_COMPACTOR
+              : v8::internal::GarbageCollector::MINOR_MARK_SWEEPER);
+    }
+    if (marking_done_) {
+      // Cppgc marking is finished. Request a GC finalization from V8 in case V8
+      // is done as well.
+      heap->incremental_marking()->EmbedderRequestGCFinalization();
     }
   }
 }
@@ -1296,6 +1326,13 @@ bool CppHeap::IsGCForbidden() const {
   return (isolate_ && isolate_->InFastCCall() &&
           !v8_flags.allow_allocation_in_fast_api_call) ||
          HeapBase::IsGCForbidden();
+}
+
+void CppHeap::FinalizeIncrementalGarbageCollectionIfNeeded(
+    cppgc::Heap::StackState) {
+  marking_done_ = true;
+  // For unified heap, CppHeap shouldn't finalize independently (i.e.
+  // finalization is not needed) thus this method is left empty.
 }
 
 }  // namespace internal
