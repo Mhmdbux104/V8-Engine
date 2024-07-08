@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30ac5313_fcdd0a20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-08T11:24:31Z",
+      "side": 1,
+      "message": "looks good modulo offline discussion about considering using the old form\n`__ Mov(x8, ER::fast_c_call_caller_pc_address());`\ninstead of `__ Mov(x9, IsolateFieldId::kFastCCallCallerFP);`.",
+      "revId": "68347d50f7d362bc50fb72a6e75d97b9792f747f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86a91d1_a78696fb",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2198,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-08T11:24:31Z",
+      "side": 1,
+      "message": "nit: `intptr_t`.",
+      "range": {
+        "startLine": 2198,
+        "startChar": 6,
+        "endLine": 2198,
+        "endChar": 13
+      },
+      "revId": "68347d50f7d362bc50fb72a6e75d97b9792f747f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c8c0b1f_5697007d",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-08T11:24:31Z",
+      "side": 1,
+      "message": "Please make it a `CHECK(root_array_available());` as in other architectures.",
+      "revId": "68347d50f7d362bc50fb72a6e75d97b9792f747f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1a7b317_1e966e7e",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1976,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-08T11:24:31Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "68347d50f7d362bc50fb72a6e75d97b9792f747f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "988b57ba_d52362ce",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-08T11:24:31Z",
+      "side": 1,
+      "message": "V(CamelName, Size, hacker_name)",
+      "revId": "68347d50f7d362bc50fb72a6e75d97b9792f747f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2324c4d8_1ed7cbec",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-08T11:24:31Z",
+      "side": 1,
+      "message": "These items should have been updated too.",
+      "revId": "68347d50f7d362bc50fb72a6e75d97b9792f747f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3413ab_b2064478",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-08T11:24:31Z",
+      "side": 1,
+      "message": "(CamelName, Size, hacker_name)",
+      "revId": "68347d50f7d362bc50fb72a6e75d97b9792f747f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb7b1c5_22f742d6",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-08T11:24:31Z",
+      "side": 1,
+      "message": "CamelName",
+      "range": {
+        "startLine": 245,
+        "startChar": 42,
+        "endLine": 245,
+        "endChar": 46
+      },
+      "revId": "68347d50f7d362bc50fb72a6e75d97b9792f747f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34536561_a3913a86",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-08T11:24:31Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "68347d50f7d362bc50fb72a6e75d97b9792f747f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
