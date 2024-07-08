@@ -5,6 +5,7 @@
 #include "src/codegen/macro-assembler.h"
 #include "src/execution/simulator.h"
 #include "test/common/assembler-tester.h"
+#include "test/common/flag-utils.h"
 #include "test/unittests/test-utils.h"
 #include "testing/gtest-support.h"
 
@@ -24,6 +25,8 @@ TEST_F(MacroAssemblerTest, TestHardAbort) {
   MacroAssembler masm(isolate(), AssemblerOptions{}, CodeObjectRequired::kNo,
                       buffer->CreateView());
   __ set_root_array_available(false);
+  __ LoadAddress(kRootRegister, ExternalReference::isolate_root(isolate()));
+  __ set_root_array_available(true);
   __ set_abort_hard(true);
 
   __ Abort(AbortReason::kNoReason);
@@ -37,6 +40,7 @@ TEST_F(MacroAssemblerTest, TestHardAbort) {
 }
 
 TEST_F(MacroAssemblerTest, TestCheck) {
+  FlagScope<bool> trap_on_abort(&v8_flags.trap_on_abort, true);
   auto buffer = AllocateAssemblerBuffer();
   MacroAssembler masm(isolate(), AssemblerOptions{}, CodeObjectRequired::kNo,
                       buffer->CreateView());
@@ -56,10 +60,14 @@ TEST_F(MacroAssemblerTest, TestCheck) {
 
   f.Call(0);
   f.Call(18);
-  ASSERT_DEATH_IF_SUPPORTED({ f.Call(17); }, "abort: no reason");
+  // Since we set the `trap_on_abort` flag, we don't get an error message
+  // anymore. The flag is needed because without `root_array_available()` it is
+  // not possible to call `Abort()` inside the `Check()`.
+  ASSERT_DEATH_IF_SUPPORTED({ f.Call(17); }, "");
 }
 
 TEST_F(MacroAssemblerTest, TestPCRelLea) {
+  FlagScope<bool> trap_on_abort(&v8_flags.trap_on_abort, true);
   auto buffer = AllocateAssemblerBuffer();
   MacroAssembler masm(isolate(), AssemblerOptions{}, CodeObjectRequired::kNo,
                       buffer->CreateView());
@@ -86,6 +94,7 @@ TEST_F(MacroAssemblerTest, TestPCRelLea) {
 }
 
 TEST_F(MacroAssemblerTest, TestDefinedPCRelLea) {
+  FlagScope<bool> trap_on_abort(&v8_flags.trap_on_abort, true);
   auto buffer = AllocateAssemblerBuffer();
   MacroAssembler masm(isolate(), AssemblerOptions{}, CodeObjectRequired::kNo,
                       buffer->CreateView());

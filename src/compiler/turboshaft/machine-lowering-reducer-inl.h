@@ -3293,15 +3293,13 @@ class MachineLoweringReducer : public Next {
 #ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
   V<Object> REDUCE(GetContinuationPreservedEmbedderData)() {
     return __ Load(
-        __ ExternalConstant(
-            ExternalReference::continuation_preserved_embedder_data(isolate_)),
+        __ IsolateField(IsolateFieldId::kContinuationPreservedEmbedderData),
         LoadOp::Kind::RawAligned(), MemoryRepresentation::TaggedPointer());
   }
 
   V<None> REDUCE(SetContinuationPreservedEmbedderData)(V<Object> data) {
     __ Store(
-        __ ExternalConstant(
-            ExternalReference::continuation_preserved_embedder_data(isolate_)),
+        __ IsolateField(IsolateFieldId::kContinuationPreservedEmbedderData),
         data, StoreOp::Kind::RawAligned(),
         MemoryRepresentation::TaggedPointer(),
         WriteBarrierKind::kNoWriteBarrier);
