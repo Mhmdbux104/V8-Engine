@@ -761,10 +761,10 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
 
   __ Bind(&done);
 
-  __ Mov(x9, ExternalReference::fast_c_call_caller_fp_address(masm->isolate()));
+  __ Mov(x9, IsolateFieldId::kFastCCallCallerFP);
   __ Ldr(x7, MemOperand(x9));
   __ Str(xzr, MemOperand(x9));
-  __ Mov(x9, ExternalReference::fast_c_call_caller_pc_address(masm->isolate()));
+  __ Mov(x9, IsolateFieldId::kFastCCallCallerPC);
   __ Ldr(x8, MemOperand(x9));
   __ Str(xzr, MemOperand(x9));
   __ Push(x10, x11, x7, x8);
@@ -864,9 +864,9 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
   // sp[8,26) : other saved registers
 
   __ Pop(x10, x11);
-  __ Mov(x8, ExternalReference::fast_c_call_caller_pc_address(masm->isolate()));
+  __ Mov(x8, IsolateFieldId::kFastCCallCallerPC);
   __ Str(x10, MemOperand(x8));
-  __ Mov(x9, ExternalReference::fast_c_call_caller_fp_address(masm->isolate()));
+  __ Mov(x9, IsolateFieldId::kFastCCallCallerFP);
   __ Str(x11, MemOperand(x9));
 
   // Check if the current stack frame is marked as the outermost JS frame.

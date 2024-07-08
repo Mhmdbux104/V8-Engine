@@ -554,13 +554,11 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
   __ ldr(r7, MemOperand(r4));
   __ str(r9, MemOperand(r4));
 
-  __ Move(r4,
-          ExternalReference::fast_c_call_caller_fp_address(masm->isolate()));
+  __ Move(r4, IsolateFieldId::kFastCCallCallerFP);
   __ ldr(r6, MemOperand(r4));
   __ str(r9, MemOperand(r4));
 
-  __ Move(r4,
-          ExternalReference::fast_c_call_caller_pc_address(masm->isolate()));
+  __ Move(r4, IsolateFieldId::kFastCCallCallerFP);
   __ ldr(r5, MemOperand(r4));
   __ str(r9, MemOperand(r4));
 
@@ -648,12 +646,10 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
 
   // Restore the top frame descriptors from the stack.
   __ ldm(ia_w, sp, {r3, r4, r5});
-  __ Move(scratch,
-          ExternalReference::fast_c_call_caller_fp_address(masm->isolate()));
+  __ Move(scratch, IsolateFieldId::kFastCCallCallerFP);
   __ str(r4, MemOperand(scratch));
 
-  __ Move(scratch,
-          ExternalReference::fast_c_call_caller_pc_address(masm->isolate()));
+  __ Move(scratch, IsolateFieldId::kFastCCallCallerPC);
   __ str(r3, MemOperand(scratch));
 
   __ Move(scratch, ExternalReference::Create(IsolateAddressId::kCEntryFPAddress,
