@@ -6752,12 +6752,10 @@ void Isolate::SetRAILMode(RAILMode rail_mode) {
   }
 }
 
-void Isolate::IsolateInBackgroundNotification() {
-  is_backgrounded_ = true;
+void Isolate::SetPriority(v8::Isolate::Priority priority) {
+  priority_ = priority;
   heap()->ActivateMemoryReducerIfNeeded();
 }
-
-void Isolate::IsolateInForegroundNotification() { is_backgrounded_ = false; }
 
 void Isolate::PrintWithTimestamp(const char* format, ...) {
   base::OS::Print("[%d:%p] %8.0f ms: ", base::OS::GetCurrentProcessId(),
