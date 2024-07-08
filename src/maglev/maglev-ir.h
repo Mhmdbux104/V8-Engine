@@ -7974,6 +7974,7 @@ class Phi : public ValueNodeT<Phi> {
   }
   void promote_post_loop_type() {
     DCHECK(!has_key_);
+    DCHECK(NodeTypeIs(post_loop_type_, type_));
     type_ = post_loop_type_;
   }
 
