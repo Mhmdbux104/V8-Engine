@@ -22,6 +22,30 @@
       },
       "revId": "07fd2a5a5f85a4cc1208d9512b07343f26d3a0e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55cf6a0c_71849dc8",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-08T15:16:18Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s because that\u0027s where `TurboshaftCompilationJob` is defined. Should be moved out to a different header.",
+      "parentUuid": "fa56759d_3277467a",
+      "range": {
+        "startLine": 19,
+        "startChar": 34,
+        "endLine": 19,
+        "endChar": 58
+      },
+      "revId": "07fd2a5a5f85a4cc1208d9512b07343f26d3a0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
