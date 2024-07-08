@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "027f8911_f959d538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-08T10:05:42Z",
+      "side": 1,
+      "message": "I broadened this CL a lot, and ported all `IsolateData` fields to `IsolateFieldID`. I was surprised though, I thought most isolate-dependent `ExternalReferences` would be in the `IsolateData`, but that\u0027s actually not the case at all.",
+      "revId": "dab1fd17db17630742fc9dd8fee387183a6fb490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

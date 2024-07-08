@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e30541a_7c4f22d7",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-08T10:05:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afe1cd95_131b9636",
+      "revId": "36e92414f7d1063c4eeaf3ef440fa1163f9f7d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74ae8eff_fef54b02",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-07-05T08:44:55Z",
       "side": 1,
       "message": "If you introduced `isolate_address_offset()` then this function could also be auto-generated from the macro list.",
+      "revId": "36e92414f7d1063c4eeaf3ef440fa1163f9f7d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b946f681_aa4d42a5",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-08T10:05:42Z",
+      "side": 1,
+      "message": "I think the offsets are not homogeneous enough to autogenerate all of them. I think we should list the offsets manually for now and see later if there is a pattern that we can auto-generate.",
+      "parentUuid": "74ae8eff_fef54b02",
       "revId": "36e92414f7d1063c4eeaf3ef440fa1163f9f7d20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
