@@ -494,36 +494,88 @@ TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
     TNode<IntPtrT> to_inst_size = LoadMapInstanceSizeInWords(to_map);
     GotoIfNot(IntPtrEqual(so_inst_size, to_inst_size), &slow_path);
 
+    Label continue_fast_path(this), runtime_map_lookup(this);
+
     // Check if our particular source->target combination is fast clonable.
     // E.g., this ensures that we only have fast properties and in general that
     // the binary layout is compatible for `FastCloneJSObject`.
-    // TODO(olivf): Add a fastcase to read the cached target map from the
-    // transition array without going through the runtime.
-    Label continue_fast_path(this);
+    // If suche a clone map exists then it can be found in the transition array
+    // with object_clone_transition_symbol as a key. If this transition slot is
+    // cleared, then the map is onclonable. If the key is missing from the
+    // transitions we go through a runtime function that does the actual
+    // computation.
+    TVARIABLE(Map, clone_map);
+    {
+      // First check if we have a transition array.
+      TNode<MaybeObject> maybe_transitions = LoadMaybeWeakObjectField(
+          so_map, Map::kTransitionsOrPrototypeInfoOffset);
+      TNode<HeapObject> maybe_transitions2 =
+          GetHeapObjectIfStrong(maybe_transitions, &runtime_map_lookup);
+      GotoIfNot(TaggedEqual(
+                    HeapConstantNoHole(
+                        ReadOnlyRoots(isolate()).transition_array_map_handle()),
+                    LoadMap(maybe_transitions2)),
+                &runtime_map_lookup);
+      TNode<WeakFixedArray> transitions = CAST(maybe_transitions2);
+      // Then iterate the array in search of the clone transition.
+      TNode<IntPtrT> begin = IntPtrConstant(TransitionArray::kFirstIndex);
+      TNode<IntPtrT> no_transitions = SmiUntag(CAST(LoadObjectField(
+          transitions, TransitionArray::OffsetOfElementAt(
+                           TransitionArray::kTransitionLengthIndex))));
+      GotoIf(IntPtrGreaterThan(no_transitions, IntPtrConstant(8)),
+             &runtime_map_lookup);
+      TNode<IntPtrT> end = IntPtrAdd(
+          begin, IntPtrMul(no_transitions,
+                           IntPtrConstant(TransitionArray::kEntrySize)));
+      TNode<MaybeObject> search_key = HeapConstantNoHole(
+          ReadOnlyRoots(isolate()).object_clone_transition_symbol_handle());
+      BuildFastLoop<IntPtrT>(
+          begin, end,
+          [&](TNode<IntPtrT> field_index) {
+            TNode<Name> key = CAST(LoadWeakFixedArrayElement(
+                transitions, field_index,
+                TransitionArray::kEntryKeyIndex * kTaggedSize));
+            Label next(this);
+            GotoIfNot(TaggedEqual(key, search_key), &next);
+            TNode<MaybeObject> target = LoadWeakFixedArrayElement(
+                transitions, field_index,
+                TransitionArray::kEntryTargetIndex * kTaggedSize);
+            // Cleared entry means the object is not clonable.
+            clone_map = CAST(GetHeapObjectAssumeWeak(target, &slow_path));
+            Goto(&continue_fast_path);
+            BIND(&next);
+          },
+          TransitionArray::kEntrySize, LoopUnrollingMode::kNo,
+          IndexAdvanceMode::kPost);
+    }
+    Goto(&runtime_map_lookup);
+
+    BIND(&runtime_map_lookup);
     TNode<HeapObject> maybe_clone_map =
         CAST(CallRuntime(Runtime::kObjectAssignTryFastcase, context, so, to));
     GotoIf(TaggedEqual(maybe_clone_map, UndefinedConstant()), &slow_path);
-    GotoIf(IsMap(maybe_clone_map), &continue_fast_path);
-    CSA_DCHECK(this, TaggedEqual(maybe_clone_map, TrueConstant()));
-    Goto(&done_fast_path);
-
-    BIND(&continue_fast_path);
-    TNode<Map> clone_map = CAST(maybe_clone_map);
-    // Since we share the cache with the clone object IC and this
-    // IC is able to shrink objects, we need to discard target maps which are
-    // smaller then our actual target objects map.
-    // TODO(olivf): Maybe we should use two caches?
-    TNode<IntPtrT> clone_inst_size = LoadMapInstanceSizeInWords(clone_map);
-    GotoIfNot(IntPtrEqual(so_inst_size, clone_inst_size), &slow_path);
+    GotoIf(TaggedEqual(maybe_clone_map, TrueConstant()), &done_fast_path);
+    CSA_DCHECK(this, IsMap(maybe_clone_map));
+    clone_map = CAST(maybe_clone_map);
     // Since the runtime can allocate we need to re-check if to is still young.
     GotoIfNot(IsPageFlagSet(BitcastTaggedToWord(to),
                             MemoryChunk::kIsInYoungGenerationMask),
               &slow_path);
+    Goto(&continue_fast_path);
+
+    BIND(&continue_fast_path);
+    // Since we share the cache with the clone object IC and this
+    // IC is able to shrink objects, we need to discard target maps which are
+    // smaller then our actual target objects map.
+    // TODO(olivf): Maybe we should use two caches?
+    TNode<IntPtrT> clone_inst_size =
+        LoadMapInstanceSizeInWords(clone_map.value());
+    GotoIfNot(IntPtrEqual(so_inst_size, clone_inst_size), &slow_path);
     FastCloneJSObject(so, so_properties_index, so_inst_size,
-                      true /*target_has_same_offsets*/, clone_map,
+                      true /*target_has_same_offsets*/, clone_map.value(),
                       [&](TNode<Map> map, TNode<HeapObject> properties,
                           TNode<FixedArray> elements) {
-                        StoreMap(to, clone_map);
+                        StoreMap(to, clone_map.value());
                         StoreJSReceiverPropertiesOrHash(to, properties);
                         StoreJSObjectElements(CAST(to), elements);
                         return to;
