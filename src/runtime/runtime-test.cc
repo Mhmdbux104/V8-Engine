@@ -2158,7 +2158,7 @@ RUNTIME_FUNCTION(Runtime_NotifyIsolateForeground) {
   if (args.length() != 0) {
     return CrashUnlessFuzzing(isolate);
   }
-  isolate->IsolateInForegroundNotification();
+  isolate->SetPriority(v8::Isolate::Priority::kUserBlocking);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
@@ -2166,7 +2166,7 @@ RUNTIME_FUNCTION(Runtime_NotifyIsolateBackground) {
   if (args.length() != 0) {
     return CrashUnlessFuzzing(isolate);
   }
-  isolate->IsolateInBackgroundNotification();
+  isolate->SetPriority(v8::Isolate::Priority::kBestEffort);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
