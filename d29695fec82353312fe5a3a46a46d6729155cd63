@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33899289_872c0f77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-08T18:05:13Z",
+      "side": 1,
+      "message": "@manoskouk@chromium.org: PTAL. 😊",
+      "revId": "d29695fec82353312fe5a3a46a46d6729155cd63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e72833_0aa10e14",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-08T18:05:13Z",
+      "side": 1,
+      "message": "This is unfortunately a lot of boilerplate for \"please just take over the input other than the parameter count and the local count\"... 😞",
+      "range": {
+        "startLine": 546,
+        "startChar": 4,
+        "endLine": 555,
+        "endChar": 31
+      },
+      "revId": "d29695fec82353312fe5a3a46a46d6729155cd63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
