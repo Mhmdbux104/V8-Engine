@@ -106,6 +106,24 @@
       "parentUuid": "36f1af25_60cc2bb2",
       "revId": "892f053f0418797632df40dbd8b21e5baa84754b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47d92aaa_e22b6d9c",
+        "filename": "test/mjsunit/compiler/fast-api-calls-throw.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-08T05:40:42Z",
+      "side": 1,
+      "message": "So you are saying that a `compare_exchange_weak` fails on PPC in one of 6000 attempts even though only a single thread is accessing the memory location, and we already know that the correct value is stored at the memory location?\n\nI admit, I did not expect that. `compare_exchange_strong` should be okay. This is not a hot code path. I picked `compare_exchange_weak` because the behavior is still correct even when the compare exchange fails.",
+      "parentUuid": "7d79cc9a_81f60cd2",
+      "revId": "892f053f0418797632df40dbd8b21e5baa84754b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
