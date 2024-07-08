@@ -16,6 +16,24 @@
       "message": "Does this need to be fixed in maglev too? https://github.com/v8/v8/blob/7857eb34db42f339b337c6bdfb0d10deb14862f3/src/maglev/maglev-ir.cc#L5992",
       "revId": "fd8848391de0b1d9d1b1796bf8673096da8633bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4427253b_a806837b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-08T14:14:03Z",
+      "side": 1,
+      "message": "We haven\u0027t fully enabled maglev yet on s390x, I\u0027ll add a note about it so we can take a look once ready, thanks for pointing it out.",
+      "parentUuid": "96d83c7c_2eec8663",
+      "revId": "fd8848391de0b1d9d1b1796bf8673096da8633bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
