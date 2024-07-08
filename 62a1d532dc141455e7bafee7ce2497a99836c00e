@@ -16,6 +16,40 @@
       "message": "This is the fix for reported bug on set methods. It is ready for review. Thanks!",
       "revId": "62a1d532dc141455e7bafee7ce2497a99836c00e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6346f97c_8a9238e6",
+        "filename": "src/builtins/set-difference.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-08T20:04:39Z",
+      "side": 1,
+      "message": "2 things for here and below:\n\n- `NumberIsSomeInfinity` returns true for both positive and negative infinity. This should only test for `otherRec.size` being positive infinity (`V8_INFINITY`).\n- Testing for `V8_INFINITY` should come first. I\u0027m not sure what `Convert\u003cint32\u003e` does on infinity.",
+      "revId": "62a1d532dc141455e7bafee7ce2497a99836c00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2db2dd1_f3c718f6",
+        "filename": "test/mjsunit/harmony/set-difference.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-08T20:04:39Z",
+      "side": 1,
+      "message": "Would be worth to add some tests for `-Infinity` as well.",
+      "revId": "62a1d532dc141455e7bafee7ce2497a99836c00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
