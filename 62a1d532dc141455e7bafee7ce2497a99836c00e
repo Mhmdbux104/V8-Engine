@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ace8e59_23c360fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-08T19:20:33Z",
+      "side": 1,
+      "message": "This is the fix for reported bug on set methods. It is ready for review. Thanks!",
+      "revId": "62a1d532dc141455e7bafee7ce2497a99836c00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
