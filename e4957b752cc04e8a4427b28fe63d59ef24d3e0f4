@@ -16,6 +16,29 @@
       "message": "@manoskouk@chromium.org: PTAL.\n@jkummerow@chromium.org: Please component-review the change in `src/execution`.",
       "revId": "e4957b752cc04e8a4427b28fe63d59ef24d3e0f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9294c83a_a8ba5f81",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-08T09:11:50Z",
+      "side": 1,
+      "message": "nit for the future: here and in 2068, you don\u0027t need parentheses when there\u0027s only a single condition/conjunction/disjunction (see 2046 for an example).",
+      "range": {
+        "startLine": 2062,
+        "startChar": 2,
+        "endLine": 2062,
+        "endChar": 3
+      },
+      "revId": "e4957b752cc04e8a4427b28fe63d59ef24d3e0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
