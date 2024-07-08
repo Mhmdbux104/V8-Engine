@@ -16,6 +16,24 @@
       "message": "Hi Shu, how do we mark the tests as failed and land the rolling with the auto roller?",
       "revId": "317de0a65acf4c292cc2c18944ca48753ae63806",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbfc6297_8b05f4d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-08T14:55:38Z",
+      "side": 1,
+      "message": "These require some manual fixup. What I do is download the CL locally and run test262, update test262.status, and reupload. You can then re-tag me as reviewer. I see this the autoroller abandoned this in the meantime though, and the newest CL is https://chromium-review.googlesource.com/c/v8/v8/+/5680212\n\nI can get around to landing that today.",
+      "parentUuid": "0c719091_0c46d5a3",
+      "revId": "317de0a65acf4c292cc2c18944ca48753ae63806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
