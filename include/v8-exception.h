@@ -66,6 +66,9 @@ class V8_EXPORT Exception {
    */
   static Maybe<bool> CaptureStackTrace(Local<Context> context,
                                        Local<Object> object);
+
+  static Maybe<bool> OverrideOriginalErrorMessage(Local<Object> object,
+                                                  Local<String> message);
 };
 
 /**
