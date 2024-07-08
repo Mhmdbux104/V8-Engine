@@ -46,6 +46,30 @@
       },
       "revId": "270b62f53eb3a1ebf637e8e176e2f4af8a5584ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2c527c_94967534",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-08T09:37:37Z",
+      "side": 1,
+      "message": "\u003e Not sure I followed. We could get from `space` to `HeapBase`, but the latter stores the platform allocator, i.e gin, not BPA.\n\u003e \n\nI am trying to think of a way/interface to get the last status even in the non-cage version. \n\nSeems like this would involve wrapping the embedder-provided allocator one more time to get hook? If so, it\u0027s probably not worth it.",
+      "parentUuid": "700a4a2e_198085df",
+      "range": {
+        "startLine": 161,
+        "startChar": 34,
+        "endLine": 161,
+        "endChar": 48
+      },
+      "revId": "270b62f53eb3a1ebf637e8e176e2f4af8a5584ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
