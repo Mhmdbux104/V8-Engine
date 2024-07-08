@@ -22,6 +22,30 @@
       },
       "revId": "270b62f53eb3a1ebf637e8e176e2f4af8a5584ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "700a4a2e_198085df",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-07-08T09:32:19Z",
+      "side": 1,
+      "message": "Not sure I followed. We could get from `space` to `HeapBase`, but the latter stores the platform allocator, i.e gin, not BPA.\n\n\u003e IIUC, we could always have the suffix but some reasons just wouldn\u0027t exist in the non-caged mode, right?\n\n\nYeah.",
+      "parentUuid": "92414f76_e8f31f14",
+      "range": {
+        "startLine": 161,
+        "startChar": 34,
+        "endLine": 161,
+        "endChar": 48
+      },
+      "revId": "270b62f53eb3a1ebf637e8e176e2f4af8a5584ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
