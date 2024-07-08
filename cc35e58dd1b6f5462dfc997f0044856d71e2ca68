@@ -16,6 +16,23 @@
       "message": "Hi!\n\nWhile looking at generated code, I noticed that while maglev and sparkplug were calling builtins using direct branches (short builtin calls), turbofan (well turboshaft now) was not.\n\nDigging a little I realised the assembler option was not configured correctly for TurboShaft, we need to call `AssemblerOptions::Default(isolate)`.\n\nWDYT? This should be good for performance on arm64.",
       "revId": "cc35e58dd1b6f5462dfc997f0044856d71e2ca68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf8f58fe_bd08f73c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-08T07:25:37Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "cc35e58dd1b6f5462dfc997f0044856d71e2ca68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
