@@ -34,6 +34,24 @@
       "parentUuid": "ae0c6b1e_d70a046a",
       "revId": "4b1b324bf82c3cc11837ce544188c3dda24a3765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "230ff964_dcf97099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-08T12:31:40Z",
+      "side": 1,
+      "message": "The scope chain (deserialized from the infos) is available during parsing/compilation, so that can directly be used. It should significantly simplify things.",
+      "parentUuid": "5c0e03c3_fbfdfbe0",
+      "revId": "4b1b324bf82c3cc11837ce544188c3dda24a3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
