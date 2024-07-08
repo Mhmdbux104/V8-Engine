@@ -90,6 +90,7 @@
 #include "src/objects/torque-defined-classes-inl.h"
 #include "src/objects/transitions-inl.h"
 #include "src/regexp/regexp.h"
+#include "src/sandbox/leaptiering-inl.h"
 #include "src/utils/ostreams.h"
 #include "torque-generated/class-verifiers.h"
 
@@ -1194,6 +1195,21 @@ void JSFunction::JSFunctionVerify(Isolate* isolate) {
   CHECK(map(isolate)->is_callable());
   // Ensure that the function's meta map belongs to the same native context.
   CHECK_EQ(map()->map()->native_context_or_null(), native_context());
+
+#ifdef V8_ENABLE_SANDBOX
+  // For now, just make sure that the FeedbackCell has a valid entry in the
+  // Leaptiering table. In the future, we should verify here that our
+  // Leaptiering entry (which may or may not be the one stored on our
+  // FeedbackCell) has the correct parameter count (matching the one in the
+  // SFI) and valid code (pointing to the code of the current tier and having
+  // the right parameter count).
+  LeaptieringHandle handle = raw_feedback_cell(isolate)->leaptiering_handle();
+  // TODO(saelo): drop this check once the leaptiering entry is actually
+  // populated. For now, this just makes sure that the entry is valid (i.e. not
+  // a freelist entry).
+  CHECK(handle == kNullLeaptieringHandle ||
+        GetLeaptieringEntryParameterCount(handle) == 0);
+#endif  // V8_ENABLE_SANDBOX
 
   Handle<JSFunction> function(*this, isolate);
   LookupIterator it(isolate, function, isolate->factory()->prototype_string(),
