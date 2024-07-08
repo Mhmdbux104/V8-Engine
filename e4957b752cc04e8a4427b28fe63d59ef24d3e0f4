@@ -39,6 +39,30 @@
       },
       "revId": "e4957b752cc04e8a4427b28fe63d59ef24d3e0f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61993c94_202456f4",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-08T09:19:34Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll update it in the future. Line 2034 shows at least that I\u0027m not the only one adding extra parentheses around the whole condition. 😊",
+      "parentUuid": "9294c83a_a8ba5f81",
+      "range": {
+        "startLine": 2062,
+        "startChar": 2,
+        "endLine": 2062,
+        "endChar": 3
+      },
+      "revId": "e4957b752cc04e8a4427b28fe63d59ef24d3e0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
