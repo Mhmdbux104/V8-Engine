@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "683bb587_6d198d32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-08T09:42:58Z",
+      "side": 1,
+      "message": "Let\u0027s leave this as is then.",
+      "revId": "270b62f53eb3a1ebf637e8e176e2f4af8a5584ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92414f76_e8f31f14",
@@ -86,6 +103,30 @@
       "side": 1,
       "message": "I guess, yes. The embedder (gin) would probably have to check the `errno` to see wether we ran out of the VA reservation (e.g. for 32-bit) or an actual physical OOM ocurred.",
       "parentUuid": "da2c527c_94967534",
+      "range": {
+        "startLine": 161,
+        "startChar": 34,
+        "endLine": 161,
+        "endChar": 48
+      },
+      "revId": "270b62f53eb3a1ebf637e8e176e2f4af8a5584ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ac2573_a2008a44",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-08T09:42:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "026669d2_466b0238",
       "range": {
         "startLine": 161,
         "startChar": 34,
