@@ -3976,6 +3976,121 @@ void MaybeGrowFastElements::GenerateCode(MaglevAssembler* masm,
   __ bind(*done);
 }
 
+void ExtendPropertiesBackingStore::SetValueLocationConstraints() {
+  UseRegister(property_array_input());
+  UseRegister(object_input());
+  set_temporaries_needed(2);
+  DefineSameAsFirst(this);
+}
+// FIXME
+void ExtendPropertiesBackingStore::GenerateCode(MaglevAssembler* masm,
+                                                const ProcessingState& state) {
+  printf(" ------ kicking in!!!!!\n");
+  Register object = ToRegister(object_input());
+  Register old_property_array = ToRegister(property_array_input());
+  DCHECK_EQ(old_property_array, ToRegister(result()));
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  Register scratch = temps.Acquire();
+  Register new_property_array = temps.Acquire();
+
+  RegisterSnapshot snapshot = register_snapshot();
+  snapshot.live_registers.set(object);
+  snapshot.live_registers.set(old_property_array);
+
+  int new_length = old_length_ + JSObject::kFieldsAdded;
+
+  // Allocate new PropertyArray.
+  {
+    Register size_in_bytes = scratch;
+    __ Move(size_in_bytes, PropertyArray::SizeFor(new_length));
+    __ Allocate(snapshot, new_property_array, size_in_bytes,
+                AllocationType::kYoung);
+    __ SetMapAsRoot(new_property_array, RootIndex::kPropertyArrayMap);
+  }
+
+  // Copy existing properties over.
+
+  for (int i = 0; i < old_length_; ++i) {
+    __ LoadTaggedFieldWithoutDecompressing(scratch, old_property_array,
+                                           PropertyArray::OffsetOfElementAt(i));
+
+    __ StoreTaggedFieldWithWriteBarrier(
+        new_property_array, PropertyArray::OffsetOfElementAt(i), scratch,
+        snapshot, MaglevAssembler::kValueIsCompressed,
+        MaglevAssembler::kValueCanBeSmi);
+  }
+
+  // Initialize new properties to undefined.
+  __ LoadRoot(scratch, RootIndex::kUndefinedValue);
+  for (int i = 0; i < JSObject::kFieldsAdded; ++i) {
+    __ StoreTaggedFieldNoWriteBarrier(
+        new_property_array, PropertyArray::OffsetOfElementAt(old_length_ + i),
+        scratch);
+  }
+
+  __ StoreTaggedFieldNoWriteBarrier(object, JSObject::kPropertiesOrHashOffset,
+                                    new_property_array);
+
+  __ Move(ToRegister(result()), new_property_array);
+
+  // FIXME: length and hash
+}
+
+/*
+
+  // Collect the field values from the {properties}.
+  ZoneVector<Node*> values(zone());
+  values.reserve(new_length);
+  for (int i = 0; i < length; ++i) {
+    Node* value = effect = graph()->NewNode(
+        simplified()->LoadField(AccessBuilder::ForFixedArraySlot(i)),
+        properties, effect, control);
+    values.push_back(value);
+  }
+  // Initialize the new fields to undefined.
+  for (int i = 0; i < JSObject::kFieldsAdded; ++i) {
+    values.push_back(jsgraph()->UndefinedConstant());
+  }
+
+  // Compute new length and hash.
+  Node* hash;
+  if (length == 0) {
+    hash = graph()->NewNode(
+        common()->Select(MachineRepresentation::kTaggedSigned),
+        graph()->NewNode(simplified()->ObjectIsSmi(), properties), properties,
+        jsgraph()->SmiConstant(PropertyArray::kNoHashSentinel));
+    hash = effect = graph()->NewNode(common()->TypeGuard(Type::SignedSmall()),
+                                     hash, effect, control);
+    hash = graph()->NewNode(
+        simplified()->NumberShiftLeft(), hash,
+        jsgraph()->ConstantNoHole(PropertyArray::HashField::kShift));
+  } else {
+    hash = effect = graph()->NewNode(
+        simplified()->LoadField(AccessBuilder::ForPropertyArrayLengthAndHash()),
+        properties, effect, control);
+    hash = graph()->NewNode(
+        simplified()->NumberBitwiseAnd(), hash,
+        jsgraph()->ConstantNoHole(PropertyArray::HashField::kMask));
+  }
+  Node* new_length_and_hash =
+      graph()->NewNode(simplified()->NumberBitwiseOr(),
+                       jsgraph()->ConstantNoHole(new_length), hash);
+  // TDOO(jarin): Fix the typer to infer tighter bound for NumberBitwiseOr.
+  new_length_and_hash = effect =
+      graph()->NewNode(common()->TypeGuard(Type::SignedSmall()),
+                       new_length_and_hash, effect, control);
+
+  // Allocate and initialize the new properties.
+  AllocationBuilder a(jsgraph(), broker(), effect, control);
+  a.Allocate(PropertyArray::SizeFor(new_length), AllocationType::kYoung,
+             Type::OtherInternal());
+  a.Store(AccessBuilder::ForMap(), jsgraph()->PropertyArrayMapConstant());
+  a.Store(AccessBuilder::ForPropertyArrayLengthAndHash(), new_length_and_hash);
+  for (int i = 0; i < new_length; ++i) {
+    a.Store(AccessBuilder::ForFixedArraySlot(i), values[i]);
+  }
+  return a.Finish();*/
+
 int SetKeyedGeneric::MaxCallStackArgs() const {
   using D = CallInterfaceDescriptorFor<Builtin::kKeyedStoreIC>::type;
   return D::GetStackParameterCount();
@@ -7099,6 +7214,11 @@ void BranchIfUint32Compare::PrintParams(
 void BranchIfTypeOf::PrintParams(std::ostream& os,
                                  MaglevGraphLabeller* graph_labeller) const {
   os << "(" << interpreter::TestTypeOfFlags::ToString(literal_) << ")";
+}
+
+void ExtendPropertiesBackingStore::PrintParams(
+    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
+  os << "(" << old_length_ << ")";
 }
 
 // Keeping track of the effects this instruction has on known node aspects.
