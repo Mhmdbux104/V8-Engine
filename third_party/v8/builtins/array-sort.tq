@@ -1432,6 +1432,10 @@ transitioning javascript builtin ArrayPrototypeSort(
 
   if (len < 2) return obj;
 
+  if (len > kMaxArrayLength) {
+    ThrowRangeError(MessageTemplate::kInvalidArrayLength, len);
+  }
+
   const isToSorted: constexpr bool = false;
   const sortState: SortState = NewSortState(obj, comparefn, len, isToSorted);
   ArrayTimSort(context, sortState);
