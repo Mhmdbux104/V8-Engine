@@ -1521,10 +1521,10 @@ Reduction JSTypedLowering::ReduceJSHasContextExtension(Node* node) {
         effect, control);
     Node* scope_type = graph()->NewNode(
         simplified()->NumberBitwiseAnd(), scope_info_flags,
-        jsgraph()->SmiConstant(ScopeInfo::ScopeTypeBits::kMask));
+        jsgraph()->Uint32Constant(ScopeInfo::ScopeTypeBits::kMask));
     Node* is_script_scope =
         graph()->NewNode(simplified()->NumberEqual(), scope_type,
-                         jsgraph()->SmiConstant(ScopeType::SCRIPT_SCOPE));
+                         jsgraph()->Uint32Constant(ScopeType::SCRIPT_SCOPE));
     Node* is_not_script_scope =
         graph()->NewNode(simplified()->BooleanNot(), is_script_scope);
     JSGraphAssembler gasm(broker(), jsgraph_, jsgraph_->zone(),
@@ -1548,9 +1548,9 @@ Reduction JSTypedLowering::ReduceJSHasContextExtension(Node* node) {
       effect, control);
   Node* flags_masked = graph()->NewNode(
       simplified()->NumberBitwiseAnd(), scope_info_flags,
-      jsgraph()->SmiConstant(ScopeInfo::HasContextExtensionSlotBit::kMask));
+      jsgraph()->Uint32Constant(ScopeInfo::HasContextExtensionSlotBit::kMask));
   Node* no_extension = graph()->NewNode(
-      simplified()->NumberEqual(), flags_masked, jsgraph()->SmiConstant(0));
+      simplified()->NumberEqual(), flags_masked, jsgraph()->Uint32Constant(0));
   Node* has_extension =
       graph()->NewNode(simplified()->BooleanNot(), no_extension);
   ReplaceWithValue(node, has_extension, effect, control);
