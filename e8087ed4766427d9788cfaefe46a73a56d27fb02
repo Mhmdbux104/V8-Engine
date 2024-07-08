@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d816457d_e0988b7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-08T11:59:43Z",
+      "side": 1,
+      "message": "addressed the comments which are clear. ptal. maybe it makes sense to also peek into the next cl in the chain to understand where this is going.",
+      "revId": "e8087ed4766427d9788cfaefe46a73a56d27fb02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
