@@ -563,6 +563,22 @@ class V8_EXPORT Isolate {
                   kMessageWarning,
   };
 
+  // The different priorities that an isolate can have.
+  enum class Priority {
+    // The process does not contribute to content that is currently important
+    // to the user. Lowest priority.
+    kBestEffort,
+
+    // The process contributes to content that is visible to the user. High
+    // priority.
+    kUserVisible,
+
+    // The process contributes to content that is of the utmost importance to
+    // the user, like producing audible content, or visible content in the
+    // focused window. Highest priority.
+    kUserBlocking,
+  };
+
   using UseCounterCallback = void (*)(Isolate* isolate,
                                       UseCounterFeature feature);
 
@@ -1387,6 +1403,8 @@ class V8_EXPORT Isolate {
    * V8 uses these notifications to guide heuristics.
    */
   void IsolateInBackgroundNotification();
+
+  void SetPriority(Priority priority);
 
   /**
    * Optional notification to tell V8 the current performance requirements
