@@ -35,7 +35,6 @@ transitioning javascript builtin SetPrototypeDifference(
     typeswitch (other) {
       case (otherSet: JSSetWithNoCustomIteration): {
         CheckSetRecordHasJSSetMethods(otherRec) otherwise SlowPath;
-
         const otherTable = NewStableBackingTableWitness(otherSet);
 
         const otherSize = otherTable.LoadSize();
@@ -51,7 +50,6 @@ transitioning javascript builtin SetPrototypeDifference(
       }
       case (otherMap: JSMapWithNoCustomIteration): {
         CheckSetRecordHasJSMapMethods(otherRec) otherwise SlowPath;
-
         const otherTable = NewStableBackingTableWitness(otherMap);
 
         const otherSize = otherTable.LoadSize();
@@ -85,7 +83,8 @@ transitioning javascript builtin SetPrototypeDifference(
     }
   } label SlowPath {
     // 6. If thisSize ≤ otherRec.[[Size]], then
-    if (thisSize <= Convert<int32>(otherRec.size)) {
+    if (thisSize <= Convert<int32>(otherRec.size) ||
+        NumberIsSomeInfinity(otherRec.size)) {
       // a. Let index be 0.
       let thisIter = collections::NewOrderedHashSetIterator(table.GetTable());
 
