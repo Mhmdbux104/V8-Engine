@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "32ef58f94e946326b67ff088077c234fc47817e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479792e1_2a3a1a54",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-08T14:39:12Z",
+      "side": 1,
+      "message": "Not sure about this change. I believe the `ScopeInfo` value is supposed to be tagged.",
+      "range": {
+        "startLine": 1067,
+        "startChar": 24,
+        "endLine": 1067,
+        "endChar": 37
+      },
+      "revId": "32ef58f94e946326b67ff088077c234fc47817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a446fa2e_f2667986",
+        "filename": "src/objects/scope-info.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-08T14:39:12Z",
+      "side": 1,
+      "message": "Hmm... I\u0027m not sure how does it work... IIRC Torque did not allow raw fields between tagged ones.",
+      "revId": "32ef58f94e946326b67ff088077c234fc47817e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
