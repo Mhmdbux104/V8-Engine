@@ -631,6 +631,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1357ddb_b8eda0f5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-08T16:15:56Z",
+      "side": 1,
+      "message": "based on our discussion, I merged two runtime functions as well.",
+      "parentUuid": "83404f67_4162fb15",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efcd309e_3405c928",
@@ -748,6 +766,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6b2b78_cef0795d",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-08T16:15:56Z",
+      "side": 1,
+      "message": "We don\u0027t need them on native context. I removed them.",
+      "parentUuid": "a31c8e6f_93ea4b25",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e4e3cb6_fecdd622",
@@ -849,6 +885,24 @@
       "side": 1,
       "message": "From what part of the spec?",
       "parentUuid": "fc0bc0ce_4c0687ba",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "809fb217_fb4990ed",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-08T16:15:56Z",
+      "side": 1,
+      "message": "Added a comment for the method.",
+      "parentUuid": "681ab9b5_c26d83fd",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1070,6 +1124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c2c91f_9c950740",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-08T16:15:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26f7c284_d23e768b",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31893d38_cca94de5",
@@ -1136,6 +1208,24 @@
       "side": 1,
       "message": "I think we need this here, because we may have a mix of `sync` and `async` disposals. In that case, we need to have a returned promise at the end.",
       "parentUuid": "83e0c61c_63fba763",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8edef618_74001397",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-08T16:15:56Z",
+      "side": 1,
+      "message": "I returned `undefined` here and added a DCHECK for checking the type of resources in a disposable stack.",
+      "parentUuid": "fc80ea81_916d4d44",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1276,6 +1366,24 @@
       "side": 1,
       "message": "I am not sure if it a good idea. `KAsyncFromSyncDispose` is a subset of `KAsyncDiispose` and we do not know if that is the hint in bytecode generator when we call the runtime add method. Then in `Runtime_AddAsyncDisposableValue`, we need to get the method and (maybe) update the hint (that means adding a new method and call it to see if the hint is async but the dispose method is sync?). What will be the advantage of adding this hint to allocate closure?",
       "parentUuid": "26599a71_1972a7a8",
+      "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49010ede_9fd17a2f",
+        "filename": "src/objects/js-disposable-stack.tq",
+        "patchSetId": 41
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-08T16:15:56Z",
+      "side": 1,
+      "message": "As we discussed, I added a TODO for this recommendation to be done later.",
+      "parentUuid": "f0524d60_ca82548c",
       "revId": "1c11ec0a2a96d453e55a358a0685abe2451b43aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

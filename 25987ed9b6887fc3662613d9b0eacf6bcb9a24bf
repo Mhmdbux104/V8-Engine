@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a67851_338563c9",
+        "filename": "src/builtins/builtins-disposable-stack.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-08T16:15:56Z",
+      "side": 1,
+      "message": "Thanks for the explanation. Done",
+      "parentUuid": "5e10f91e_db929374",
+      "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e82f901_b736cd33",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-07-02T21:02:03Z",
       "side": 1,
       "message": "I think the `(closure_scope()-\u003ehas_using_declaration || closure_scope()-\u003ehas_await_using_declaration())` got lost. Could also make a convenience method `has_any_using_declaration()`.",
+      "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e31283b3_ac6ccb9c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-08T16:15:56Z",
+      "side": 1,
+      "message": "That\u0027s a bad mistake. Thanks for catching this. Done",
+      "parentUuid": "0e82f901_b736cd33",
       "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c8948dc_ae00d84f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-08T16:15:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "287d6d7d_d8dbdd00",
+      "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45f46782_5b7e2f0c",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b483d7_7500f1e5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-08T16:15:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45f46782_5b7e2f0c",
+      "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7010b1d2_83e1ad3c",
@@ -99,6 +171,30 @@
       "writtenOn": "2024-07-02T21:02:03Z",
       "side": 1,
       "message": "```suggestion\n  FunctionState* AddOneSuspendPointIfBlockContainsAwaitUsing(\n```",
+      "range": {
+        "startLine": 1123,
+        "startChar": 17,
+        "endLine": 1123,
+        "endChar": 65
+      },
+      "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3628435_c245e052",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 44
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-08T16:15:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7010b1d2_83e1ad3c",
       "range": {
         "startLine": 1123,
         "startChar": 17,
@@ -128,6 +224,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d96f743_36cef025",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/async-call-dispose-methods.js",
+        "patchSetId": 44
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-08T16:15:56Z",
+      "side": 1,
+      "message": "I added two cases: with `await` and without `await`. With `await` case seems to have an incorrect result (empty array).",
+      "parentUuid": "b1e46f64_78d63e3c",
+      "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c71fc9d0_6e76b422",
         "filename": "test/test262/local-tests/test/staging/explicit-resource-management/async-call-dispose-methods.js",
         "patchSetId": 44
@@ -139,6 +253,24 @@
       "writtenOn": "2024-07-02T21:02:03Z",
       "side": 1,
       "message": "Please add tests that:\n\n- test that the result of the `Symbol.asyncDispose` method is itself awaited.\n- have a mix of `using` and `await using` in the same block.",
+      "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb24666b_f1c4bc13",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/async-call-dispose-methods.js",
+        "patchSetId": 44
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-08T16:15:56Z",
+      "side": 1,
+      "message": "I added the second one, but did not understand the first one. `await` is not allowed inside `Symbol.asyncDispose` method or `await using` declaration.",
+      "parentUuid": "c71fc9d0_6e76b422",
       "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
