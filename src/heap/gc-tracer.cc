@@ -1075,7 +1075,7 @@ void GCTracer::PrintNVP() const {
           current_scope(Scope::MC_CLEAR_SLOTS_BUFFER),
           current_scope(Scope::MC_CLEAR_WEAK_COLLECTIONS),
           current_scope(Scope::MC_CLEAR_WEAK_LISTS),
-          current_scope(Scope::MC_CLEAR_WEAK_REFERENCES),
+          current_scope(Scope::MC_CLEAR_WEAK_REFERENCES_NON_TRIVIAL),
           current_scope(Scope::MC_CLEAR_JS_WEAK_REFERENCES),
           current_scope(Scope::MC_CLEAR_JOIN_JOB),
           current_scope(Scope::MC_WEAKNESS_HANDLING),
