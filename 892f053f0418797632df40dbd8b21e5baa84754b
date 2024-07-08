@@ -124,6 +124,24 @@
       "parentUuid": "7d79cc9a_81f60cd2",
       "revId": "892f053f0418797632df40dbd8b21e5baa84754b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e337ee_453c81d7",
+        "filename": "test/mjsunit/compiler/fast-api-calls-throw.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-08T14:24:40Z",
+      "side": 1,
+      "message": "That\u0027s correct. Looking at the cpp documentation about `compare_exchange_weak` I can see this line:\n\u003e compare_exchange_weak is allowed to fail spuriously, that is, acts as if *this !\u003d expected even if they are equal.\nhttps://en.cppreference.com/w/cpp/atomic/atomic/compare_exchange\n\nSo I tested this on ppc: https://godbolt.org/z/TWz3Ws9Wf\nInterestingly it fails randomly (it doesn\u0027t fail on s390x or x64):\n```\n# for i in {1..1000}; do ./a.out ; done\nfailed\n```\nChanging it to `a.compare_exchange_strong` seems to fix it as it doesn\u0027t fail after multiple runs. I wonder if Arm fails too as it has a similar memory model to ppc.",
+      "parentUuid": "47d92aaa_e22b6d9c",
+      "revId": "892f053f0418797632df40dbd8b21e5baa84754b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
