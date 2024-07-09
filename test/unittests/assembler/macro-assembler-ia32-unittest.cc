@@ -5,6 +5,7 @@
 #include "src/codegen/macro-assembler.h"
 #include "src/execution/simulator.h"
 #include "test/common/assembler-tester.h"
+#include "test/common/flag-utils.h"
 #include "test/unittests/test-utils.h"
 #include "testing/gtest-support.h"
 
@@ -24,6 +25,11 @@ TEST_F(MacroAssemblerTest, TestHardAbort) {
   MacroAssembler masm(isolate(), AssemblerOptions{}, CodeObjectRequired::kNo,
                       buffer->CreateView());
   __ set_root_array_available(false);
+  // Initialize the root register, as we need it for `Abort()`. Since `Abort()`
+  // does not return properly, we don't need to restore `kRootRegister`, even
+  // though it's a callee-saved register.
+  __ LoadAddress(kRootRegister, ExternalReference::isolate_root(isolate()));
+  __ set_root_array_available(true);
   __ set_abort_hard(true);
 
   __ Abort(AbortReason::kNoReason);
@@ -41,12 +47,20 @@ TEST_F(MacroAssemblerTest, TestCheck) {
   MacroAssembler masm(isolate(), AssemblerOptions{}, CodeObjectRequired::kNo,
                       buffer->CreateView());
   __ set_root_array_available(false);
+  // Initialize the root register, as we need it for `Check()`.
+  // Save the value in `kRootRegister` to restore it later after the call. In
+  // some configurations `kRootRegister` is callee-saved for C++.
+  __ mov(ecx, kRootRegister);
+  __ LoadAddress(kRootRegister, ExternalReference::isolate_root(isolate()));
+  __ set_root_array_available(true);
   __ set_abort_hard(true);
 
   // Fail if the first parameter is 17.
   __ mov(eax, 17);
   __ cmp(eax, Operand(esp, 4));  // compare with 1st parameter.
   __ Check(Condition::not_equal, AbortReason::kNoReason);
+  // Restore the original value of `kRootRegister`.
+  __ mov(kRootRegister, ecx);
   __ ret(0);
 
   CodeDesc desc;
@@ -56,14 +70,24 @@ TEST_F(MacroAssemblerTest, TestCheck) {
 
   f.Call(0);
   f.Call(18);
-  ASSERT_DEATH_IF_SUPPORTED({ f.Call(17); }, "abort: no reason");
+  // Since we set the `trap_on_abort` flag, we don't get an error message
+  // anymore. The flag is needed because without `root_array_available()` it is
+  // not possible to call `Abort()` inside the `Check()`.
+  ASSERT_DEATH_IF_SUPPORTED({ f.Call(17); }, "");
 }
 
 TEST_F(MacroAssemblerTest, TestPCRelLea) {
+  FlagScope<bool> trap_on_abort(&v8_flags.trap_on_abort, true);
   auto buffer = AllocateAssemblerBuffer();
   MacroAssembler masm(isolate(), AssemblerOptions{}, CodeObjectRequired::kNo,
                       buffer->CreateView());
   __ set_root_array_available(false);
+  // Initialize the root register, as we need it for `Check()`.
+  // Save the value in `kRootRegister` to restore it later after the call. In
+  // some configurations `kRootRegister` is callee-saved for C++.
+  __ mov(edi, kRootRegister);
+  __ LoadAddress(kRootRegister, ExternalReference::isolate_root(isolate()));
+  __ set_root_array_available(true);
   __ set_abort_hard(true);
 
   Label pt;
@@ -72,6 +96,8 @@ TEST_F(MacroAssemblerTest, TestPCRelLea) {
   __ call(ecx);
   __ cmp(eax, 56);
   __ Check(Condition::equal, AbortReason::kNoReason);
+  // Restore the original value of `kRootRegister`.
+  __ mov(kRootRegister, edi);
   __ ret(0);
   __ bind(&pt);
   __ mov(eax, 56);
@@ -86,10 +112,17 @@ TEST_F(MacroAssemblerTest, TestPCRelLea) {
 }
 
 TEST_F(MacroAssemblerTest, TestDefinedPCRelLea) {
+  FlagScope<bool> trap_on_abort(&v8_flags.trap_on_abort, true);
   auto buffer = AllocateAssemblerBuffer();
   MacroAssembler masm(isolate(), AssemblerOptions{}, CodeObjectRequired::kNo,
                       buffer->CreateView());
   __ set_root_array_available(false);
+  // Initialize the root register, as we need it for `Check()`.
+  // Save the value in `kRootRegister` to restore it later after the call. In
+  // some configurations `kRootRegister` is callee-saved for C++.
+  __ mov(edi, kRootRegister);
+  __ LoadAddress(kRootRegister, ExternalReference::isolate_root(isolate()));
+  __ set_root_array_available(true);
   __ set_abort_hard(true);
 
   Label pt, start;
@@ -103,6 +136,8 @@ TEST_F(MacroAssemblerTest, TestDefinedPCRelLea) {
   __ call(ecx);
   __ cmp(eax, 56);
   __ Check(Condition::equal, AbortReason::kNoReason);
+  // Restore the original value of `kRootRegister`.
+  __ mov(kRootRegister, edi);
   __ ret(0);
 
   CodeDesc desc;
