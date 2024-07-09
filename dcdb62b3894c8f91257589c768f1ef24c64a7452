@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "79a557c4_a6dca9ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 47
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-09T22:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7edbcab5_85aa8c26",
+      "revId": "dcdb62b3894c8f91257589c768f1ef24c64a7452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "74d5858f_42c57507",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 47
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee341f4_4a10d689",
+        "filename": "src/builtins/builtins-disposable-stack.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-09T22:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2243b98_64709737",
+      "revId": "dcdb62b3894c8f91257589c768f1ef24c64a7452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7ef7a80_265531d3",
@@ -65,6 +101,30 @@
       "writtenOn": "2024-07-09T00:24:08Z",
       "side": 1,
       "message": "```suggestion\n    DisposableStackResourcesTypes resources_type) {\n```",
+      "range": {
+        "startLine": 96,
+        "startChar": 34,
+        "endLine": 96,
+        "endChar": 49
+      },
+      "revId": "dcdb62b3894c8f91257589c768f1ef24c64a7452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ebff17_99b50a12",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-09T22:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7ef7a80_265531d3",
       "range": {
         "startLine": 96,
         "startChar": 34,
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12680e78_5bd2186c",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-09T22:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5019b33e_041b157c",
+      "revId": "dcdb62b3894c8f91257589c768f1ef24c64a7452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "875ea2f4_03661ee0",
@@ -105,6 +183,24 @@
       "writtenOn": "2024-07-09T00:24:08Z",
       "side": 1,
       "message": "```suggestion\nenum class DisposableStackResourcesType { kAllSync, kAtLeastOneAsync };\n```",
+      "revId": "dcdb62b3894c8f91257589c768f1ef24c64a7452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8de4c13_2e0a385d",
+        "filename": "src/objects/js-disposable-stack.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-09T22:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "875ea2f4_03661ee0",
       "revId": "dcdb62b3894c8f91257589c768f1ef24c64a7452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2009b17_87e4483a",
+        "filename": "src/objects/js-disposable-stack.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-09T22:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4528cf38_f9e98824",
+      "range": {
+        "startLine": 78,
+        "startChar": 36,
+        "endLine": 78,
+        "endChar": 51
+      },
+      "revId": "dcdb62b3894c8f91257589c768f1ef24c64a7452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88a3270c_45ad4d26",
@@ -145,6 +265,30 @@
       "writtenOn": "2024-07-09T00:24:08Z",
       "side": 1,
       "message": "```suggestion\n          static_cast\u003cDisposableStackResourceType\u003e(has_await_using-\u003evalue()));\n```",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 58
+      },
+      "revId": "dcdb62b3894c8f91257589c768f1ef24c64a7452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da77177_a033b22d",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 47
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-09T22:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88a3270c_45ad4d26",
       "range": {
         "startLine": 325,
         "startChar": 0,
