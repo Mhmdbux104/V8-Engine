@@ -25,11 +25,103 @@
 #include "src/strings/char-predicates-inl.h"
 #include "src/strings/string-hasher.h"
 #include "src/utils/boxed-float.h"
+#include "third_party/highway/src/hwy/highway.h"
+#define VECTORIZE_STRING_SCANNING 1
 
 namespace v8 {
 namespace internal {
 
 namespace {
+
+#if VECTORIZE_STRING_SCANNING
+// Returns whether the string contains wide chars.
+template <typename Char>
+  requires(sizeof(Char) == 1)
+V8_INLINE bool ScanJsonStringVectorized(const Char*& begin, const Char* end) {
+  namespace hw = hwy::HWY_NAMESPACE;
+  using LaneType = std::make_unsigned_t<Char>;
+  hw::FixedTag<LaneType, 16 / sizeof(LaneType)> tag;
+  static constexpr auto stride = hw::MaxLanes(tag);
+
+  const auto quote_mask = hw::Set(tag, static_cast<LaneType>('"'));
+  const auto escape_mask = hw::Set(tag, static_cast<LaneType>('\\'));
+  const auto minimal_terminatable_mask =
+      hw::Set(tag, static_cast<LaneType>(0x20));
+
+  auto match = [&](auto* start) HWY_ATTR __attribute__((always_inline)) {
+    auto input = hw::LoadU(tag, reinterpret_cast<const LaneType*>(start));
+    auto smaller_than_20 =
+        hw::VecFromMask(tag, input < minimal_terminatable_mask);
+    auto quotes = hw::VecFromMask(tag, input == quote_mask);
+    auto escapes = hw::VecFromMask(tag, input == escape_mask);
+    auto mask = smaller_than_20 | quotes | escapes;
+    return hw::FindFirstTrue(tag, hw::MaskFromVec(mask));
+  };
+
+  for (; begin + (stride - 1) < end; begin += stride) {
+    const intptr_t result = match(begin);
+    if (result != -1) {
+      begin += result;
+      return false;
+    }
+  }
+  if (begin < end) {
+    const intptr_t result = match(end - stride);
+    if (result != -1) {
+      begin = end - stride + result;
+      return false;
+    }
+    begin = end;
+  }
+  return false;
+}
+
+// Returns whether the string contains wide chars.
+template <typename Char>
+  requires(sizeof(Char) == 2)
+V8_INLINE bool ScanJsonStringVectorized(const Char*& begin, const Char* end) {
+  namespace hw = hwy::HWY_NAMESPACE;
+  using LaneType = std::make_unsigned_t<Char>;
+  hw::FixedTag<LaneType, 16 / sizeof(LaneType)> tag;
+  static constexpr auto stride = hw::MaxLanes(tag);
+
+  const auto quote_mask = hw::Set(tag, static_cast<LaneType>('"'));
+  const auto escape_mask = hw::Set(tag, static_cast<LaneType>('\\'));
+  const auto minimal_terminatable_mask =
+      hw::Set(tag, static_cast<LaneType>(0x20));
+
+  const auto upper_byte_mask = hw::Set(tag, static_cast<LaneType>(0xff00));
+  auto upper_byte = hw::Zero(tag);
+
+  auto match = [&](auto* start) HWY_ATTR __attribute__((always_inline)) {
+    auto input = hw::LoadU(tag, reinterpret_cast<const LaneType*>(start));
+    auto smaller_than_20 =
+        hw::VecFromMask(tag, input < minimal_terminatable_mask);
+    auto quotes = hw::VecFromMask(tag, input == quote_mask);
+    auto escapes = hw::VecFromMask(tag, input == escape_mask);
+    auto mask = smaller_than_20 | quotes | escapes;
+    upper_byte |= (input & upper_byte_mask);
+    return hw::FindFirstTrue(tag, hw::MaskFromVec(mask));
+  };
+
+  for (; begin + (stride - 1) < end; begin += stride) {
+    const intptr_t result = match(begin);
+    if (result != -1) {
+      begin += result;
+      return !hw::AllTrue(tag, upper_byte == hw::Zero(tag));
+    }
+  }
+  if (begin < end) {
+    const intptr_t result = match(end - stride);
+    if (result != -1) {
+      begin = end - stride + result;
+      return !hw::AllTrue(tag, upper_byte == hw::Zero(tag));
+    }
+    begin = end;
+  }
+  return !hw::AllTrue(tag, upper_byte == hw::Zero(tag));
+}
+#endif  // VECTORIZE_STRING_SCANNING
 
 constexpr JsonToken GetOneCharJsonToken(uint8_t c) {
   // clang-format off
@@ -2090,6 +2182,26 @@ void JsonParser<Char>::DecodeString(SinkChar* sink, int start, int length) {
 }
 
 template <typename Char>
+void JsonParser<Char>::SkipUntilStringTerminator(base::uc32& bits) {
+#if VECTORIZE_STRING_SCANNING
+  if (std::distance(cursor_, end_) >= static_cast<int>(16 / sizeof(Char))) {
+    const bool found_wide_chars = ScanJsonStringVectorized(cursor_, end_);
+    if (found_wide_chars) {
+      bits |= 0xff00;
+    }
+    return;
+  }
+#endif  // VECTORIZE_STRING_SCANNING
+  cursor_ = std::find_if(cursor_, end_, [&bits](Char c) {
+    if (sizeof(Char) == 2 && V8_UNLIKELY(c > unibrow::Latin1::kMaxChar)) {
+      bits |= c;
+      return false;
+    }
+    return MayTerminateJsonString(character_json_scan_flags[c]);
+  });
+}
+
+template <typename Char>
 JsonString JsonParser<Char>::ScanJsonString(bool needs_internalization) {
   DisallowGarbageCollection no_gc;
   int start = position();
@@ -2098,13 +2210,7 @@ JsonString JsonParser<Char>::ScanJsonString(bool needs_internalization) {
   base::uc32 bits = 0;
 
   while (true) {
-    cursor_ = std::find_if(cursor_, end_, [&bits](Char c) {
-      if (sizeof(Char) == 2 && V8_UNLIKELY(c > unibrow::Latin1::kMaxChar)) {
-        bits |= c;
-        return false;
-      }
-      return MayTerminateJsonString(character_json_scan_flags[c]);
-    });
+    SkipUntilStringTerminator(bits);
 
     if (V8_UNLIKELY(is_at_end())) {
       AllowGarbageCollection allow_before_exception;
@@ -2117,8 +2223,8 @@ JsonString JsonParser<Char>::ScanJsonString(bool needs_internalization) {
       int end = position();
       advance();
       int length = end - offset;
-      bool convert = sizeof(Char) == 1 ? bits > unibrow::Latin1::kMaxChar
-                                       : bits <= unibrow::Latin1::kMaxChar;
+      bool convert = (sizeof(Char) == 1 ? bits > unibrow::Latin1::kMaxChar
+                                        : bits <= unibrow::Latin1::kMaxChar);
       constexpr int kMaxInternalizedStringValueLength = 10;
       bool internalize =
           needs_internalization ||

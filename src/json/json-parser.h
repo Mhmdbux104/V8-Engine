@@ -292,6 +292,8 @@ class JsonParser final {
   // are tab, carriage-return, newline and space.
   void SkipWhitespace();
 
+  V8_INLINE void SkipUntilStringTerminator(base::uc32&);
+
   // A JSON string (production JSONString) is subset of valid JavaScript string
   // literals. The string must only be double-quoted (not single-quoted), and
   // the only allowed backslash-escapes are ", /, \, b, f, n, r, t and
