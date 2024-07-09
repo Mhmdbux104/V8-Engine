@@ -3359,17 +3359,12 @@ bool CanFastCloneObjectWithDifferentMaps(DirectHandle<Map> source_map,
   if (source_map->is_prototype_map() || target_map->is_prototype_map()) {
     return false;
   }
-  // Check that the source inobject properties are big enough to initialize all
-  // target slots, but not too big to fit.
-  // TODO(olivf): This restriction (and the same restriction on the backing
-  // store) could be lifted by properly initializing the target object instead
-  // of relying on copying empty slots.
-  int source_inobj_properties = source_map->GetInObjectProperties();
-  int target_inobj_properties = target_map->GetInObjectProperties();
-  int source_used_inobj_properties =
-      source_inobj_properties - source_map->UnusedPropertyFields();
-  if (source_inobj_properties < target_inobj_properties ||
-      source_used_inobj_properties > target_inobj_properties) {
+  // Check that the source inobject properties fit into the target.
+  int source_used_inobj_properties = source_map->GetInObjectProperties() -
+                                     source_map->UnusedInObjectProperties();
+  int target_used_inobj_properties = target_map->GetInObjectProperties() -
+                                     target_map->UnusedInObjectProperties();
+  if (source_used_inobj_properties > target_used_inobj_properties) {
     return false;
   }
   // The properties backing store must be of the same size as the clone ic again
@@ -3510,14 +3505,25 @@ std::optional<Tagged<Map>> GetCloneTargetMap(Isolate* isolate,
         case FastCloneObjectMode::kNotSupported:
         case FastCloneObjectMode::kDifferentMap:
           break;
-        default:
-          UNREACHABLE();
+        case FastCloneObjectMode::kEmptyObject:
+        case FastCloneObjectMode::kIdenticalMap:
+          DCHECK_EQ(
+              *name,
+              ReadOnlyRoots(isolate).object_assign_clone_transition_symbol());
+          break;
       }
     } else {
       switch (clone_mode) {
         case FastCloneObjectMode::kIdenticalMap:
-          DCHECK_EQ(*source_map, *maybe_target);
-          break;
+          if (*name ==
+              ReadOnlyRoots(isolate).clone_object_ic_transition_symbol()) {
+            DCHECK_EQ(*source_map, *maybe_target);
+            break;
+          }
+          DCHECK_EQ(
+              *name,
+              ReadOnlyRoots(isolate).object_assign_clone_transition_symbol());
+          [[fallthrough]];
         case FastCloneObjectMode::kDifferentMap:
           if ((*maybe_target)->is_deprecated()) break;
           DCHECK(CanFastCloneObjectWithDifferentMaps(
@@ -3728,6 +3734,7 @@ RUNTIME_FUNCTION(Runtime_ObjectAssignTryFastcase) {
   auto target = Cast<JSReceiver>(args.at(1));
   DCHECK(IsJSObject(*source));
   DCHECK(IsJSObject(*target));
+
   Handle<Map> source_map = handle(source->map(), isolate);
 
 #ifdef DEBUG
@@ -3739,10 +3746,6 @@ RUNTIME_FUNCTION(Runtime_ObjectAssignTryFastcase) {
   DCHECK(!target_map->is_deprecated());
   DCHECK(target_map->is_extensible());
   DCHECK(!IsUndefined(*source, isolate) && !IsNull(*source, isolate));
-  // We could also clone other empty objects, however then we could not share
-  // `SetCloneTargetMap` with the clone IC.
-  DCHECK_EQ(*target_map, *isolate->factory()->ObjectLiteralMapFromCache(
-                             isolate->native_context(), 0));
 #endif  // DEBUG
 
   ReadOnlyRoots roots(isolate);
@@ -3775,7 +3778,7 @@ RUNTIME_FUNCTION(Runtime_ObjectAssignTryFastcase) {
   if (MaybeCanCloneObjectForObjectAssign(source_map, isolate)) {
     Maybe<bool> res = JSReceiver::SetOrCopyDataProperties(
         isolate, target, source, PropertiesEnumerationMode::kEnumerationOrder);
-    DCHECK(res.IsJust());
+    DCHECK(res.FromJust());
     USE(res);
     Handle<Map> clone_target_map = handle(target->map(), isolate);
     if (CanFastCloneObjectWithDifferentMaps(source_map, clone_target_map, false,
