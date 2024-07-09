@@ -226,7 +226,8 @@ TransitionsAccessor::TransitionsAccessor(Isolate* isolate, Tagged<Map> map,
       map_(map),
       raw_transitions_(map->raw_transitions(isolate_, kAcquireLoad)),
       encoding_(GetEncoding(isolate_, raw_transitions_)),
-      concurrent_access_(concurrent_access) {
+      concurrent_access_(concurrent_access),
+      expected_entry_(0) {
   DCHECK_IMPLIES(encoding_ == kMigrationTarget, map_->is_deprecated());
 }
 
@@ -357,33 +358,55 @@ void TransitionArray::SetNumberOfTransitions(int number_of_transitions) {
                       Smi::FromInt(number_of_transitions));
 }
 
-Handle<String> TransitionsAccessor::ExpectedTransitionKey() {
+template <typename Char>
+Handle<String> TransitionsAccessor::ExpectedTransitionKey(
+    base::Vector<const Char> key_chars) {
   DisallowGarbageCollection no_gc;
   switch (encoding()) {
     case kPrototypeInfo:
     case kUninitialized:
     case kMigrationTarget:
-    case kFullTransitionArray:
       return Handle<String>::null();
     case kWeakRef: {
       Tagged<Map> target =
           Cast<Map>(raw_transitions_.GetHeapObjectAssumeWeak());
       PropertyDetails details = GetSimpleTargetDetails(target);
-      if (details.location() != PropertyLocation::kField)
+      if (details.location() != PropertyLocation::kField) {
         return Handle<String>::null();
+      }
       DCHECK_EQ(PropertyKind::kData, details.kind());
       if (details.attributes() != NONE) return Handle<String>::null();
       Tagged<Name> name = GetSimpleTransitionKey(target);
-      if (!IsString(name)) return Handle<String>::null();
-      return handle(Cast<String>(name), isolate_);
+      if (IsString(name) && Cast<String>(name)->IsEqualTo(key_chars)) {
+        return handle(Cast<String>(name), isolate_);
+      }
+      return Handle<String>::null();
+    }
+    case kFullTransitionArray: {
+      Tagged<TransitionArray> array =
+          Cast<TransitionArray>(raw_transitions_.GetHeapObjectAssumeStrong());
+      int entries = array->number_of_entries();
+      // Do linear search for small entries.
+      const int kMaxEntriesForLinearSearch = 8;
+      if (entries > kMaxEntriesForLinearSearch) return Handle<String>::null();
+      for (int i = entries - 1; i >= 0; i--) {
+        Tagged<Name> name = array->GetKey(InternalIndex(i));
+        if (IsString(name) && Cast<String>(name)->IsEqualTo(key_chars)) {
+          expected_entry_ = i;
+          return handle(Cast<String>(name), isolate_);
+        }
+      }
+      return Handle<String>::null();
     }
   }
   UNREACHABLE();
 }
 
-Handle<Map> TransitionsAccessor::ExpectedTransitionTarget() {
-  DCHECK(!ExpectedTransitionKey().is_null());
-  return handle(GetTarget(0), isolate_);
+template <typename Char>
+Handle<Map> TransitionsAccessor::ExpectedTransitionTarget(
+    base::Vector<const Char> key_chars) {
+  DCHECK(!ExpectedTransitionKey(key_chars).is_null());
+  return handle(GetTarget(expected_entry_), isolate_);
 }
 
 template <typename Callback, typename ProtoCallback, bool with_key>
