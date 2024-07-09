@@ -58,7 +58,7 @@ V8_OBJECT class Oddball : public PrimitiveHeapObject {
 
   DECL_PRINTER(Oddball)
 
- private:
+  // FIXME: private:
   friend struct ObjectTraits<Oddball>;
   friend struct OffsetsForDebug;
   friend class CodeStubAssembler;
