@@ -506,6 +506,22 @@ class IndirectPointerSlot
 #endif  // V8_ENABLE_SANDBOX
 };
 
+// An JSDispatchHandleSlot instance describes a 32-bit field ("slot")
+// containing an JSDispatchHandle, i.e. an index referencing an entry in the
+// JSDispatchTable.
+class JSDispatchHandleSlot
+    : public SlotBase<JSDispatchHandleSlot, JSDispatchHandle,
+                      kTaggedSize /* slot alignment */> {
+ public:
+  JSDispatchHandleSlot() : SlotBase(kNullAddress) {}
+  explicit JSDispatchHandleSlot(Address ptr) : SlotBase(ptr) {}
+
+  inline JSDispatchHandle Relaxed_LoadHandle() const;
+  inline JSDispatchHandle Acquire_LoadHandle() const;
+  inline void Relaxed_StoreHandle(JSDispatchHandle handle) const;
+  inline void Release_StoreHandle(JSDispatchHandle handle) const;
+};
+
 class WritableJitAllocation;
 
 template <typename SlotT>
