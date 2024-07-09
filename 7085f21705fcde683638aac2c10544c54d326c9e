@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "7085f21705fcde683638aac2c10544c54d326c9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebf5379_4d1c7c36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-09T10:58:48Z",
+      "side": 1,
+      "message": "lgtm with nit",
+      "revId": "7085f21705fcde683638aac2c10544c54d326c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e15f8f4_aee77fb7",
+        "filename": "src/codegen/code-stub-assembler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-09T10:58:48Z",
+      "side": 1,
+      "message": "Nit: this #ifdef shouldn\u0027t be necessary now.",
+      "revId": "7085f21705fcde683638aac2c10544c54d326c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
