@@ -88,9 +88,8 @@ TNode<Object> CodeStubAssembler::CallFunction(TNode<Context> context,
 
 template <typename Function>
 TNode<Object> CodeStubAssembler::FastCloneJSObject(
-    TNode<HeapObject> object, TNode<IntPtrT> inobject_properties_start,
-    TNode<IntPtrT> inobject_properties_size, bool target_has_same_offsets,
-    TNode<Map> target_map, const Function& materialize_target) {
+    TNode<HeapObject> object, TNode<Map> source_map, TNode<Map> target_map,
+    const Function& materialize_target, bool target_is_new) {
   Label done_copy_properties(this), done_copy_elements(this);
 
   // Next to the trivial case above the IC supports only JSObjects.
@@ -142,53 +141,85 @@ TNode<Object> CodeStubAssembler::FastCloneJSObject(
       target_map, var_properties.value(), var_elements.value());
 
   // Lastly, clone any in-object properties.
-  TNode<IntPtrT> field_offset_difference;
-  if (target_has_same_offsets) {
-#ifdef DEBUG
-    TNode<IntPtrT> target_inobject_properties_start =
-        LoadMapInobjectPropertiesStartInWords(target_map);
-    CSA_DCHECK(this, IntPtrEqual(inobject_properties_start,
-                                 target_inobject_properties_start));
-#endif
-    field_offset_difference = IntPtrConstant(0);
-  } else {
-    TNode<IntPtrT> target_inobject_properties_start =
-        LoadMapInobjectPropertiesStartInWords(target_map);
-    field_offset_difference = TimesTaggedSize(
-        IntPtrSub(target_inobject_properties_start, inobject_properties_start));
-  }
+  TNode<IntPtrT> target_inobject_properties_start =
+      LoadMapInobjectPropertiesStartInWords(target_map);
+  TNode<IntPtrT> inobject_properties_start =
+      LoadMapInobjectPropertiesStartInWords(source_map);
+  TNode<IntPtrT> field_offset_difference = TimesTaggedSize(
+      IntPtrSub(target_inobject_properties_start, inobject_properties_start));
 
-  // Just copy the fields as raw data (pretending that there are no
-  // mutable HeapNumbers). This doesn't need write barriers.
+  TNode<IntPtrT> used_instance_size = MapUsedInstanceSizeInWords(source_map);
+  TVARIABLE(BoolT, needs_write_barrier);
+  if (target_is_new) {
+    needs_write_barrier = BoolConstant(false);
+  } else {
+    needs_write_barrier = IsPageFlagReset(
+        BitcastTaggedToWord(target), MemoryChunk::kIsInYoungGenerationMask);
+  }
   BuildFastLoop<IntPtrT>(
-      inobject_properties_start, inobject_properties_size,
-      [=](TNode<IntPtrT> field_index) {
+      VariableList({&needs_write_barrier}, zone()), inobject_properties_start,
+      used_instance_size,
+      [&](TNode<IntPtrT> field_index) {
         TNode<IntPtrT> field_offset = TimesTaggedSize(field_index);
-        TNode<TaggedT> field = LoadObjectField<TaggedT>(object, field_offset);
+        TNode<Object> field = LoadObjectField(object, field_offset);
         TNode<IntPtrT> result_offset =
-            target_has_same_offsets
-                ? field_offset
-                : IntPtrSub(field_offset, field_offset_difference);
-        StoreObjectFieldNoWriteBarrier(target, result_offset, field);
+            IntPtrSub(field_offset, field_offset_difference);
+        Label copy_heap_number(this, Label::kDeferred),
+            with_write_barrier(this, Label::kDeferred), no_write_barrier(this),
+            continue_loop(this);
+        GotoIf(TaggedIsSmi(field), &no_write_barrier);
+        // TODO(leszeks): Read the field descriptor to decide if this heap
+        // number is mutable or not.
+        GotoIf(IsHeapNumber(CAST(field)), &copy_heap_number);
+        Branch(needs_write_barrier.value(), &with_write_barrier,
+               &no_write_barrier);
+
+        BIND(&copy_heap_number);
+        {
+          TNode<Float64T> double_value = LoadHeapNumberValue(CAST(field));
+          TNode<HeapNumber> heap_number =
+              AllocateHeapNumberWithValue(double_value);
+          StoreObjectField(target, result_offset, heap_number);
+          // We allocated. From here on we need write barriers.
+          needs_write_barrier = BoolConstant(true);
+        }
+        Goto(&continue_loop);
+
+        BIND(&no_write_barrier);
+        StoreObjectFieldNoWriteBarrier(target, result_offset,
+                                       ReinterpretCast<TaggedT>(field));
+        Goto(&continue_loop);
+
+        BIND(&with_write_barrier);
+        StoreObjectField(target, result_offset, field);
+        Goto(&continue_loop);
+
+        BIND(&continue_loop);
       },
       1, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
 
-  TNode<IntPtrT> target_inobject_properties_size =
-      LoadMapInstanceSizeInWords(target_map);
-  CSA_DCHECK(this, IntPtrGreaterThanOrEqual(IntPtrSub(inobject_properties_size,
-                                                      field_offset_difference),
-                                            target_inobject_properties_size));
+  TNode<IntPtrT> target_instance_size = LoadMapInstanceSizeInWords(target_map);
+#ifdef DEBUG
+  TNode<IntPtrT> instance_size = LoadMapInstanceSizeInWords(source_map);
+  CSA_DCHECK(this, IntPtrGreaterThanOrEqual(instance_size, used_instance_size));
+  CSA_DCHECK(
+      this,
+      IntPtrGreaterThanOrEqual(
+          IntPtrSub(target_instance_size, target_inobject_properties_start),
+          IntPtrSub(used_instance_size, inobject_properties_start)));
+#endif  // DEBUG
 
-  // We need to go through the {object} again here and properly clone
-  // them. We use a second loop here to ensure that the GC (and heap
-  // verifier) always sees properly initialized objects, i.e. never
-  // hits undefined values in double fields.
-  TNode<IntPtrT> start_offset = IntPtrSub(
-      TimesTaggedSize(inobject_properties_start), field_offset_difference);
-  TNode<IntPtrT> end_offset = TimesTaggedSize(target_inobject_properties_size);
-  ConstructorBuiltinsAssembler(state()).CopyMutableHeapNumbersInObject(
-      target, start_offset, end_offset);
+  TNode<IntPtrT> filler_start =
+      IntPtrSub(TimesTaggedSize(used_instance_size), field_offset_difference);
+  TNode<IntPtrT> filler_end = TimesTaggedSize(target_instance_size);
 
+  BuildFastLoop<IntPtrT>(
+      filler_start, filler_end,
+      [&](TNode<IntPtrT> field_offset) {
+        StoreObjectField(target, field_offset,
+                         LoadRoot(RootIndex::kOnePointerFillerMap));
+      },
+      kTaggedSize, LoopUnrollingMode::kNo, IndexAdvanceMode::kPost);
   return target;
 }
 
