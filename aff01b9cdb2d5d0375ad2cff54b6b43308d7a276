@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8288d4f3_f10d9463",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-09T08:07:08Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "aff01b9cdb2d5d0375ad2cff54b6b43308d7a276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fdbb388_6632dfbf",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 2716,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-09T08:07:08Z",
+      "side": 1,
+      "message": "peeled_iteration_count_ \u003e 0",
+      "range": {
+        "startLine": 2716,
+        "startChar": 11,
+        "endLine": 2716,
+        "endChar": 34
+      },
+      "revId": "aff01b9cdb2d5d0375ad2cff54b6b43308d7a276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

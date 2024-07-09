@@ -372,6 +372,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4599cbd9_1e13e4dd",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-09T08:07:08Z",
+      "side": 1,
+      "message": "Not really, I am suggesting removing the `continue` and be more explicit what the comment is saying, ie, if we are going into PeelLoop again, we should do so.\n\n```\n    for (iterator_.SetOffset(entrypoint_); !iterator_.done();\n         iterator_.Advance()) {\n      local_isolate_-\u003eheap()-\u003eSafepoint();\n      if (V8_UNLIKELY(\n              loop_headers_to_peel_.Contains(iterator_.current_offset()))) {\n        if (!PeelLoop()) {\n          DCHECK_EQ(iterator_.current_bytecode(),\n                    interpreter::Bytecode::kJumpLoop);\n          if (/* Should PeelLoop run again? */) {\n            PeelLoop()\n          }\n        }\n      }\n      VisitSingleBytecode();\n    }\n  }\n```\n\nIt is just a suggestion. But for me, it feels weird to have this continue and hitting PeelLoop again. How many time is this going to happen? Not immediately clear in the code.\n\nBikeshedding:\nBtw `PeelLoopIteration` is more like a `BuildPeelLoop` of `VisitPeelLoop`, since we are actually visiting the loop once, not iterating the loop. Iteration has different meanings. But when I see Loop and Iteration together, I think of iterating the loop. But anyways... not important. Any name is okay.",
+      "parentUuid": "0364413c_c613bf11",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 7
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19a00695_d7aca58d",
         "filename": "src/maglev/maglev-graph-builder.h",
         "patchSetId": 34
@@ -407,6 +431,30 @@
       "side": 1,
       "message": "it is a count where 0 is also false... but fine, I\u0027ll change the name. I don\u0027t like the idea of using enums. Because it is literally just a count of how many peels you want. we could do two peels without speeling, we could do speeling with just one peel. that\u0027s all possible. so we have a peel count and a logic that tells us what should happen during which peel iteration.",
       "parentUuid": "19a00695_d7aca58d",
+      "range": {
+        "startLine": 2710,
+        "startChar": 6,
+        "endLine": 2710,
+        "endChar": 26
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4325e11a_acd87a19",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 2710,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-09T08:07:08Z",
+      "side": 1,
+      "message": "Name change sgtm. I just don\u0027t like to use int as bool. It feels wrong and antique. 😊",
+      "parentUuid": "2d9be0c3_911b6388",
       "range": {
         "startLine": 2710,
         "startChar": 6,
@@ -454,6 +502,30 @@
       "side": 1,
       "message": "See the cl description:\n\n1. Normal peel (iteration 2)\n2. Optimistic loop header, peel if optimism fails (iteration 1)\n3. Backup actual loop, only needed if 2 fails. (iteration 0)",
       "parentUuid": "49531f75_71ba26d7",
+      "range": {
+        "startLine": 2719,
+        "startChar": 0,
+        "endLine": 2719,
+        "endChar": 80
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b67a569_3173db69",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 2719,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-09T08:07:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0b25732e_da3db67a",
       "range": {
         "startLine": 2719,
         "startChar": 0,
