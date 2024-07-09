@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad30d74a_ff6b0e74",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3778,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-07-09T12:13:20Z",
+      "side": 1,
+      "message": "Maybe even `DCHECK(res.FromJust());` since we expect it to neither throw nor to return false.",
+      "revId": "80ca2253bbde83b3ff1962b48a4a5f3092e6dd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
