@@ -16,6 +16,69 @@
       "message": "Just TF for now, we should do this for Maglev too",
       "revId": "aa11259b4a8657840633353b703c8976415be5a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a04790d7_517ca9bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-09T06:37:54Z",
+      "side": 1,
+      "message": "LGTM % small comments :)",
+      "revId": "aa11259b4a8657840633353b703c8976415be5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b491bf_95ae58b6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7241,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-09T06:37:54Z",
+      "side": 1,
+      "message": "String",
+      "range": {
+        "startLine": 7241,
+        "startChar": 56,
+        "endLine": 7241,
+        "endChar": 68
+      },
+      "revId": "aa11259b4a8657840633353b703c8976415be5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2485579_11e5250a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7255,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-09T06:37:54Z",
+      "side": 1,
+      "message": "God, why on earth did the previous TF developer think that this is a clear way to remove a node from the control chain??? 😭\n\nIt would be nice to add a comment explaining that this basically removes `node` from the control chain. (or, you could also hide this thing behind a helper function with a better name)",
+      "range": {
+        "startLine": 7255,
+        "startChar": 2,
+        "endLine": 7255,
+        "endChar": 46
+      },
+      "revId": "aa11259b4a8657840633353b703c8976415be5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
