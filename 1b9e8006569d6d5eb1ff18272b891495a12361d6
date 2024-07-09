@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b2f394f_7f5734ca",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-09T12:48:01Z",
+      "side": 1,
+      "message": "`JSDispatchHandle` or `JSDispatchTableHandle`, or `JSDispatchEntryHandle`, or something else?",
+      "range": {
+        "startLine": 812,
+        "startChar": 6,
+        "endLine": 812,
+        "endChar": 22
+      },
+      "revId": "1b9e8006569d6d5eb1ff18272b891495a12361d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
