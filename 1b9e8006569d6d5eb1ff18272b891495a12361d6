@@ -22,6 +22,30 @@
       },
       "revId": "1b9e8006569d6d5eb1ff18272b891495a12361d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f5b811_6a814153",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-09T12:55:33Z",
+      "side": 1,
+      "message": "Eventually, we want to use Leaptiering also on non-sandbox builds and in particular on 32-bit. There, these \"handles\" probably wouldn\u0027t be indices but actually just pointers to the entry. I guess the term \"handle\" works for both cases though?",
+      "parentUuid": "0b2f394f_7f5734ca",
+      "range": {
+        "startLine": 812,
+        "startChar": 6,
+        "endLine": 812,
+        "endChar": 22
+      },
+      "revId": "1b9e8006569d6d5eb1ff18272b891495a12361d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
