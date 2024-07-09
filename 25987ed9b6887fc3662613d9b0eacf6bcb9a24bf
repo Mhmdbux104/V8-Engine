@@ -242,6 +242,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66e95d77_63d1b976",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/async-call-dispose-methods.js",
+        "patchSetId": 44
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-09T00:24:08Z",
+      "side": 1,
+      "message": "I couldn\u0027t reproduce this locally. When copied into its own file locally I got `[43,42]` as expected:\n\n```\nsyg@syg0:~/v8/v8$ cat ./test-await-using.js \nlet functionBodyValues \u003d [];\nasync function f() {\n  await using x \u003d {\n    value: 1,\n    [Symbol.asyncDispose]() {\n      functionBodyValues.push(42);\n    }\n  };\n  await using y \u003d {\n    value: 2,\n    [Symbol.asyncDispose]() {\n      functionBodyValues.push(43);\n    }\n  };\n}\nasync function test() {\n  await f();\n  print(functionBodyValues);\n}\ntest();\nsyg@syg0:~/v8/v8$ out/x64.debug/d8 --js-explicit-resource-management ./test-await-using.js \nV8 is running with experimental features enabled. Stability and security will suffer.\n43,42\n```\n\nMaybe it\u0027s something to do with the harness? We can take a look tomorrow.",
+      "parentUuid": "0d96f743_36cef025",
+      "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c71fc9d0_6e76b422",
         "filename": "test/test262/local-tests/test/staging/explicit-resource-management/async-call-dispose-methods.js",
         "patchSetId": 44
@@ -271,6 +289,24 @@
       "side": 1,
       "message": "I added the second one, but did not understand the first one. `await` is not allowed inside `Symbol.asyncDispose` method or `await using` declaration.",
       "parentUuid": "c71fc9d0_6e76b422",
+      "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b987313_ea603faa",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/async-call-dispose-methods.js",
+        "patchSetId": 44
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-09T00:24:08Z",
+      "side": 1,
+      "message": "For the first one, I meant something like in a block with\n\n```\n{\n  await using x \u003d ...;\n  await using y \u003d ...;\n}\n```\n\n`x`\u0027s `Symbol.asyncDispose` method won\u0027t be called until `y`\u0027s `Symbol.asyncDispose` method\u0027s return value has been awaited. But this case is actually covered by your `TestUsingInFunctionBody` above.",
+      "parentUuid": "cb24666b_f1c4bc13",
       "revId": "25987ed9b6887fc3662613d9b0eacf6bcb9a24bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
