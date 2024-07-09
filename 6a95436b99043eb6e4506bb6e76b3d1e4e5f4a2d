@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1f1eb1_7d6f85b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-09T17:03:42Z",
+      "side": 1,
+      "message": "Note that I\u0027ll need a new +1 due to touching `frame-description.h`. 😊",
+      "revId": "6a95436b99043eb6e4506bb6e76b3d1e4e5f4a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
