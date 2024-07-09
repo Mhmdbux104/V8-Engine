@@ -53,6 +53,21 @@ void FeedbackCell::clear_interrupt_budget() {
   set_interrupt_budget(0);
 }
 
+#ifdef V8_ENABLE_SANDBOX
+void FeedbackCell::initialize_js_dispatch_handle(IsolateForSandbox isolate,
+                                                 uint16_t parameter_count) {
+  InitJSDispatchHandleField(kJsDispatchHandleOffset, isolate, parameter_count);
+}
+
+void FeedbackCell::clear_js_dispatch_handle() {
+  WriteField<JSDispatchHandle>(kJsDispatchHandleOffset, kNullJSDispatchHandle);
+}
+
+JSDispatchHandle FeedbackCell::js_dispatch_handle() {
+  return ReadField<JSDispatchHandle>(kJsDispatchHandleOffset);
+}
+#endif  // V8_ENABLE_SANDBOX
+
 void FeedbackCell::IncrementClosureCount(Isolate* isolate) {
   ReadOnlyRoots r(isolate);
   if (map() == r.no_closures_cell_map()) {
