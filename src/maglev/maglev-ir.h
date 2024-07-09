@@ -5152,6 +5152,9 @@ class VirtualObject::List {
     return result;
   }
 
+  void Print(std::ostream& os, const char* prefix,
+             MaglevGraphLabeller* labeller) const;
+
   Iterator begin() const { return Iterator(head_); }
   Iterator end() const { return Iterator(nullptr); }
 
