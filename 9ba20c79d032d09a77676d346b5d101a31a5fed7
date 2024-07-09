@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5baeae3a_c41d94c5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4371,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-07-09T08:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7da4c53_8db82c36",
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95f4e3a7_83dd96c5",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45767c6f_726b355b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 4474,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-07-09T08:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95f4e3a7_83dd96c5",
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efc5cbfa_3c71fec8",
@@ -82,6 +118,30 @@
       "writtenOn": "2024-07-02T14:59:48Z",
       "side": 1,
       "message": "Here and below: please don\u0027t use `auto`.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 8
+      },
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14110bc7_01d865ab",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-07-09T08:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efc5cbfa_3c71fec8",
       "range": {
         "startLine": 41,
         "startChar": 4,
@@ -115,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b24166eb_fe3b421a",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-07-09T08:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e3dab12_c60f735b",
+      "range": {
+        "startLine": 217,
+        "startChar": 8,
+        "endLine": 217,
+        "endChar": 43
+      },
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5e5b3a7_63393b24",
@@ -132,6 +216,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14930ec4_2aab7716",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-07-09T08:53:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c5e5b3a7_63393b24",
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8911de8_9230806e",
@@ -145,6 +247,24 @@
       "writtenOn": "2024-07-02T13:50:06Z",
       "side": 1,
       "message": "Consider merging SharedReadOnlyHeap into ReadOnlyHeap.",
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9655717f_d3bada31",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-07-09T08:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8911de8_9230806e",
       "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +292,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a19b95e9_d88b0310",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-07-09T08:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31bccd84_6b84e905",
+      "range": {
+        "startLine": 153,
+        "startChar": 5,
+        "endLine": 153,
+        "endChar": 52
+      },
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc2df95b_1adb85b3",
@@ -185,6 +329,24 @@
       "writtenOn": "2024-07-02T13:50:06Z",
       "side": 1,
       "message": "Can remove this comment",
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0106d7fd_60feb3c1",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-07-09T08:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc2df95b_1adb85b3",
       "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -220,6 +382,24 @@
       "side": 1,
       "message": "On this last comment -- I have a WIP that does this, https://chromium-review.googlesource.com/c/v8/v8/+/5670366?usp\u003ddashboard.  Actually it changes so that unless the user specifies an isolate group, all isolates go in the default group.  I realized though that it causes the real multi-cage use case to be untested.  So like you say, it might makes sense to have two multi-cage configurations for testing purposes: one which is maximally multicage and one which puts everything in one isolate.\n\nFrom the multi-cage POV it would be best if we could remove the V8_COMPRESS_POINTERS_IN_SHARED_CAGE configuration entirely; whether isolates all go in one cage or not would be a run-time property.  But, perhaps this has an overhead.  I think we will be able to see the impact when we manage to get to multiple sandboxes (in about 6 patches or so, we think).",
       "parentUuid": "92899c8c_1d1fd1fd",
+      "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d69aad_ed331b0a",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 18
+      },
+      "lineNbr": 1366,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-07-09T08:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7edb0aa_83d81b67",
       "revId": "9ba20c79d032d09a77676d346b5d101a31a5fed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
