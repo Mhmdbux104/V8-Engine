@@ -5303,8 +5303,7 @@ uint64_t Heap::AllocatedExternalMemorySinceMarkCompact() const {
 
 bool Heap::AllocationLimitOvershotByLargeMargin() const {
   // This guards against too eager finalization in small heaps.
-  // The number is chosen based on v8.browsing_mobile on Nexus 7v2.
-  constexpr size_t kMarginForSmallHeaps = 32u * MB;
+  constexpr size_t kMarginForSmallHeaps = 128u * MB;
 
   uint64_t size_now =
       OldGenerationConsumedBytes() + AllocatedExternalMemorySinceMarkCompact();
