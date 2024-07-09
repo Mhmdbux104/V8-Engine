@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec2bdda_5e25d9f9",
+        "filename": "src/objects/scope-info.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-09T17:18:54Z",
+      "side": 1,
+      "message": "Hi Nico,\n\nThis change fails a unit test on big endian. Moving this padding to before the `const flags: ScopeFlags;` fixes the test but then fails this assert due to the added padding in the beginning (8 vs 12):\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/scope-info.cc;l\u003d179\n\nHow would you suggest we fix this for both BE/LE platforms?",
+      "revId": "0bfbbda0c394b542fe2bbba23fe2a110fba4a647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
