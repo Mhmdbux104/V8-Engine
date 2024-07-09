@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c76b49e_6c5414d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-09T11:56:25Z",
+      "side": 1,
+      "message": "Thanks! Renamed the table to `JSDispatchTable` now",
+      "revId": "bfa7173fbbc31edd5f0ba06661e56290d5100274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
