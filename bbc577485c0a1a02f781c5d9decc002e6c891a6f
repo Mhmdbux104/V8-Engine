@@ -33,6 +33,24 @@
       "message": "Here and below, please consider using \n```\n  __ LoadAddress(kRootRegister, ExternalReference::isolate_root(isolate()));\n  __ set_root_array_available(true);\n```\napproach.",
       "revId": "bbc577485c0a1a02f781c5d9decc002e6c891a6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7166dd73_761714cf",
+        "filename": "test/unittests/assembler/macro-assembler-ia32-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-09T13:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad3245b5_3723da77",
+      "revId": "bbc577485c0a1a02f781c5d9decc002e6c891a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
