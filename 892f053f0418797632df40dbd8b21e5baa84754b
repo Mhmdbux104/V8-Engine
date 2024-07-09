@@ -160,6 +160,24 @@
       "parentUuid": "82e337ee_453c81d7",
       "revId": "892f053f0418797632df40dbd8b21e5baa84754b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71a00567_97565f8e",
+        "filename": "test/mjsunit/compiler/fast-api-calls-throw.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-09T10:42:09Z",
+      "side": 1,
+      "message": "Thanks a lot for your help.",
+      "parentUuid": "d2dddc5b_ec98ac09",
+      "revId": "892f053f0418797632df40dbd8b21e5baa84754b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
