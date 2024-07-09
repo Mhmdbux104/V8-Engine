@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f692f247_759a21a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-09T15:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5258d9cc_6e15d83c",
+      "revId": "9ca68ab3d2407d381631d6962e6fe2368be02f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3417a60b_78582b15",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-07-09T14:34:08Z",
       "side": 1,
       "message": "also check the VO to be empty?",
+      "revId": "9ca68ab3d2407d381631d6962e6fe2368be02f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12418f44_b154b7bc",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-09T15:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3417a60b_78582b15",
       "revId": "9ca68ab3d2407d381631d6962e6fe2368be02f41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d4a05b6_f307c7cb",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-09T15:03:00Z",
+      "side": 1,
+      "message": "That\u0027s what that is doing. `VirtualObject::List()` constructor will create an empty list (head \u003d\u003d nullptr).",
+      "parentUuid": "f9721d18_869ba308",
+      "revId": "9ca68ab3d2407d381631d6962e6fe2368be02f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9be4779f_1a11bd0f",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-07-09T14:34:08Z",
       "side": 1,
       "message": "what about this comment?",
+      "revId": "9ca68ab3d2407d381631d6962e6fe2368be02f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "367fb1e7_364cacfb",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-09T15:03:00Z",
+      "side": 1,
+      "message": "Sorry, forgot to remove. This is precisely the location of the fix. I added this initially, before I set VOs via MergeThrow and I forgot to remove this. This is incorrect.",
+      "parentUuid": "9be4779f_1a11bd0f",
       "revId": "9ca68ab3d2407d381631d6962e6fe2368be02f41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
