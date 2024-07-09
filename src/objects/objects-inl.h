@@ -1091,6 +1091,11 @@ IndirectPointerSlot HeapObject::RawIndirectPointerField(
   return IndirectPointerSlot(field_address(byte_offset), tag);
 }
 
+JSDispatchHandleSlot HeapObject::RawJSDispatchHandleField(
+    int byte_offset) const {
+  return JSDispatchHandleSlot(field_address(byte_offset));
+}
+
 MapWord MapWord::FromMap(const Tagged<Map> map) {
   DCHECK(map.is_null() || !MapWord::IsPacked(map.ptr()));
 #ifdef V8_MAP_PACKING
