@@ -184,8 +184,9 @@ TNode<Object> CodeStubAssembler::FastCloneJSObject(
   // them. We use a second loop here to ensure that the GC (and heap
   // verifier) always sees properly initialized objects, i.e. never
   // hits undefined values in double fields.
-  TNode<IntPtrT> start_offset = TimesTaggedSize(inobject_properties_start);
-  TNode<IntPtrT> end_offset = TimesTaggedSize(inobject_properties_size);
+  TNode<IntPtrT> start_offset = IntPtrSub(
+      TimesTaggedSize(inobject_properties_start), field_offset_difference);
+  TNode<IntPtrT> end_offset = TimesTaggedSize(target_inobject_properties_size);
   ConstructorBuiltinsAssembler(state()).CopyMutableHeapNumbersInObject(
       target, start_offset, end_offset);
 
