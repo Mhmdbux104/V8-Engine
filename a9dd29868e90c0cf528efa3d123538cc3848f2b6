@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf476bd5_f56a110c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-07-09T15:27:16Z",
+      "side": 1,
+      "message": "Still LGTM (non-owner).  Love to see the removed lines count growing as the patchset developed!",
+      "revId": "a9dd29868e90c0cf528efa3d123538cc3848f2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc238e7_bbe314db",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-07-09T15:27:16Z",
+      "side": 1,
+      "message": "Nit: between all heaps in the isolate group.",
+      "revId": "a9dd29868e90c0cf528efa3d123538cc3848f2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
