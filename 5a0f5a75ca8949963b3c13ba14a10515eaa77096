@@ -182,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ccd5c5e_61d4ba7c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 11410,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-09T14:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "496c0cca_ad4ead2c",
+      "range": {
+        "startLine": 11410,
+        "startChar": 38,
+        "endLine": 11410,
+        "endChar": 46
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19cd93e8_05f0434e",
@@ -323,6 +347,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5028a36_9da097b5",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 11533,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-09T14:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b233c218_5e115742",
+      "range": {
+        "startLine": 11533,
+        "startChar": 2,
+        "endLine": 11533,
+        "endChar": 66
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d9eef85_29a5a001",
@@ -384,6 +432,30 @@
       "side": 1,
       "message": "Not really, I am suggesting removing the `continue` and be more explicit what the comment is saying, ie, if we are going into PeelLoop again, we should do so.\n\n```\n    for (iterator_.SetOffset(entrypoint_); !iterator_.done();\n         iterator_.Advance()) {\n      local_isolate_-\u003eheap()-\u003eSafepoint();\n      if (V8_UNLIKELY(\n              loop_headers_to_peel_.Contains(iterator_.current_offset()))) {\n        if (!PeelLoop()) {\n          DCHECK_EQ(iterator_.current_bytecode(),\n                    interpreter::Bytecode::kJumpLoop);\n          if (/* Should PeelLoop run again? */) {\n            PeelLoop()\n          }\n        }\n      }\n      VisitSingleBytecode();\n    }\n  }\n```\n\nIt is just a suggestion. But for me, it feels weird to have this continue and hitting PeelLoop again. How many time is this going to happen? Not immediately clear in the code.\n\nBikeshedding:\nBtw `PeelLoopIteration` is more like a `BuildPeelLoop` of `VisitPeelLoop`, since we are actually visiting the loop once, not iterating the loop. Iteration has different meanings. But when I see Loop and Iteration together, I think of iterating the loop. But anyways... not important. Any name is okay.",
       "parentUuid": "0364413c_c613bf11",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 7
+      },
+      "revId": "5a0f5a75ca8949963b3c13ba14a10515eaa77096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "368efcdf_205fd04c",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-09T14:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4599cbd9_1e13e4dd",
       "range": {
         "startLine": 273,
         "startChar": 0,
