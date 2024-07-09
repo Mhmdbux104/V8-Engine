@@ -528,7 +528,12 @@ class Int64LoweringReducer : public Next {
     int lowered_local_count = function_info->local_count();
 
     for (size_t i = inlined; i < inputs.size(); ++i) {
-      if (RegisterRepresentation::FromMachineType(data->machine_types[i]) ==
+      // In case of inlining the parent FrameState is an additional input,
+      // however, it doesn't have an entry in the machine_types vector, so that
+      // index has to be adapted.
+      size_t machine_type_index = i - inlined;
+      if (RegisterRepresentation::FromMachineType(
+              data->machine_types[machine_type_index]) ==
           RegisterRepresentation::Word64()) {
         auto [low, high] = Unpack(V<Word64>::Cast(inputs[i]));
         builder.AddInput(MachineType::Int32(), low);
@@ -540,7 +545,7 @@ class Int64LoweringReducer : public Next {
         }
       } else {
         // Just copy over the existing input.
-        builder.AddInput(data->machine_types[i], inputs[i]);
+        builder.AddInput(data->machine_types[machine_type_index], inputs[i]);
       }
     }
     Zone* zone = Asm().data()->shared_zone();

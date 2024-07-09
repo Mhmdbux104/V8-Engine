@@ -71,3 +71,45 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
   assertEquals(expected, wasm.main(argumentValue, wasm.nop2));
   assertFalse(%IsTurboFanFunction(wasm.main));
 })();
+
+(function TestInlinedI64Params() {
+  let builder = new WasmModuleBuilder();
+  let funcRefT = builder.addType(makeSig([kWasmI64, kWasmI64], [kWasmI64]));
+
+  builder.addFunction("add", funcRefT)
+    .addBody([kExprLocalGet, 0, kExprLocalGet, 1, kExprI64Add]).exportFunc();
+  builder.addFunction("sub", funcRefT)
+    .addBody([kExprLocalGet, 0, kExprLocalGet, 1, kExprI64Sub]).exportFunc();
+
+  let callerSig =
+    makeSig([kWasmI64, kWasmI64, wasmRefType(funcRefT)], [kWasmI64]);
+
+  let inlinee = builder.addFunction("inlinee", callerSig)
+    .addBody([
+    kExprLocalGet, 0,
+    kExprLocalGet, 1,
+    kExprLocalGet, 2,
+    kExprCallRef, funcRefT,
+  ]).exportFunc();
+
+  builder.addFunction("main", callerSig)
+  .addBody([
+    kExprLocalGet, 0,
+    kExprLocalGet, 1,
+    kExprLocalGet, 2,
+    kExprCallFunction, inlinee.index,
+]).exportFunc();
+
+  let wasm = builder.instantiate({}).exports;
+
+  assertEquals(43n, wasm.main(1n, 42n, wasm.add));
+  %WasmTierUpFunction(wasm.main);
+  assertEquals(43n, wasm.main(1n, 42n, wasm.add));
+  assertTrue(%IsTurboFanFunction(wasm.main));
+  assertEquals(-41n, wasm.main(1n, 42n, wasm.sub));
+  assertFalse(%IsTurboFanFunction(wasm.main));
+  %WasmTierUpFunction(wasm.main);
+  assertEquals(43n, wasm.main(1n, 42n, wasm.add));
+  assertEquals(-41n, wasm.main(1n, 42n, wasm.sub));
+  assertTrue(%IsTurboFanFunction(wasm.main));
+})();
