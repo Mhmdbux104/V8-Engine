@@ -3976,6 +3976,95 @@ void MaybeGrowFastElements::GenerateCode(MaglevAssembler* masm,
   __ bind(*done);
 }
 
+void ExtendPropertiesBackingStore::SetValueLocationConstraints() {
+  UseRegister(property_array_input());
+  UseRegister(object_input());
+  set_temporaries_needed(2);
+  DefineSameAsFirst(this);
+}
+
+void ExtendPropertiesBackingStore::GenerateCode(MaglevAssembler* masm,
+                                                const ProcessingState& state) {
+  Register object = ToRegister(object_input());
+  Register old_property_array = ToRegister(property_array_input());
+  DCHECK_EQ(old_property_array, ToRegister(result()));
+  MaglevAssembler::ScratchRegisterScope temps(masm);
+  Register scratch = temps.Acquire();
+  Register new_property_array = temps.Acquire();
+
+  RegisterSnapshot snapshot = register_snapshot();
+  snapshot.live_registers.set(object);
+  snapshot.live_registers.set(old_property_array);
+  snapshot.live_registers.set(new_property_array);
+  snapshot.live_tagged_registers.set(object);
+  snapshot.live_tagged_registers.set(old_property_array);
+  snapshot.live_tagged_registers.set(new_property_array);
+
+  int new_length = old_length_ + JSObject::kFieldsAdded;
+
+  // Allocate new PropertyArray.
+  {
+    Register size_in_bytes = scratch;
+    __ Move(size_in_bytes, PropertyArray::SizeFor(new_length));
+    __ Allocate(snapshot, new_property_array, size_in_bytes,
+                AllocationType::kYoung);
+    __ SetMapAsRoot(new_property_array, RootIndex::kPropertyArrayMap);
+  }
+
+  // Copy existing properties over.
+  for (int i = 0; i < old_length_; ++i) {
+    __ LoadTaggedFieldWithoutDecompressing(scratch, old_property_array,
+                                           PropertyArray::OffsetOfElementAt(i));
+
+    __ StoreTaggedFieldWithWriteBarrier(
+        new_property_array, PropertyArray::OffsetOfElementAt(i), scratch,
+        snapshot, MaglevAssembler::kValueIsCompressed,
+        MaglevAssembler::kValueCanBeSmi);
+  }
+
+  // Initialize new properties to undefined.
+  __ LoadRoot(scratch, RootIndex::kUndefinedValue);
+  for (int i = 0; i < JSObject::kFieldsAdded; ++i) {
+    __ StoreTaggedFieldNoWriteBarrier(
+        new_property_array, PropertyArray::OffsetOfElementAt(old_length_ + i),
+        scratch);
+  }
+
+  // Read the hash.
+  if (old_length_ == 0) {
+    // The object might still have a hash, stored in properties_or_hash. If
+    // properties_or_hash is a SMI, then it's the hash. It can also be an empty
+    // PropertyArray.
+    __ LoadTaggedField(scratch, object, JSObject::kPropertiesOrHashOffset);
+
+    Label done;
+    __ JumpIfSmi(scratch, &done);
+
+    // Initialize the hash with PropertyArray::kNoHashSentinel.
+    static_assert(PropertyArray::kNoHashSentinel == 0);
+    __ Move(scratch, 0);
+
+    __ bind(&done);
+  } else {
+    // TODO(marja, v8:7700): We shift right and left unnecessarily.
+    __ LoadBitField<PropertyArray::HashField>(
+        scratch, FieldMemOperand(old_property_array,
+                                 PropertyArray::kLengthAndHashOffset));
+  }
+  __ ShiftLeft(scratch, PropertyArray::HashField::kShift);
+
+  // Add the new length and write the length-and-hash field.
+  static_assert(PropertyArray::LengthField::kShift == 0);
+  __ AddInt32(scratch, new_length << kSmiTagSize);  // The length is a smi.
+  __ StoreTaggedFieldNoWriteBarrier(
+      new_property_array, PropertyArray::kLengthAndHashOffset, scratch);
+
+  __ StoreTaggedFieldWithWriteBarrier(
+      object, JSObject::kPropertiesOrHashOffset, new_property_array, snapshot,
+      MaglevAssembler::kValueIsCompressed, MaglevAssembler::kValueCannotBeSmi);
+  __ Move(ToRegister(result()), new_property_array);
+}
+
 int SetKeyedGeneric::MaxCallStackArgs() const {
   using D = CallInterfaceDescriptorFor<Builtin::kKeyedStoreIC>::type;
   return D::GetStackParameterCount();
@@ -7129,6 +7218,11 @@ void BranchIfUint32Compare::PrintParams(
 void BranchIfTypeOf::PrintParams(std::ostream& os,
                                  MaglevGraphLabeller* graph_labeller) const {
   os << "(" << interpreter::TestTypeOfFlags::ToString(literal_) << ")";
+}
+
+void ExtendPropertiesBackingStore::PrintParams(
+    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
+  os << "(" << old_length_ << ")";
 }
 
 // Keeping track of the effects this instruction has on known node aspects.
