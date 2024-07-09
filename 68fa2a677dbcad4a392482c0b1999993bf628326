@@ -22,6 +22,30 @@
       },
       "revId": "68fa2a677dbcad4a392482c0b1999993bf628326",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6d12b5_2fe27191",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-09T08:46:05Z",
+      "side": 0,
+      "message": "You are right here. We compute afterwards, so we should be fine. As discussed offline: Let\u0027s se the used size after marking though.",
+      "parentUuid": "cfa354d5_15249432",
+      "range": {
+        "startLine": 903,
+        "startChar": 14,
+        "endLine": 903,
+        "endChar": 29
+      },
+      "revId": "68fa2a677dbcad4a392482c0b1999993bf628326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
