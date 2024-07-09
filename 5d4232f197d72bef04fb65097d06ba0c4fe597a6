@@ -16,6 +16,46 @@
       "message": "@manoskouk@chromium.org: PTAL.\n@jkummerow@chromium.org: Nothing changed on `src/execution`, I\u0027ll still need a component-review please. 😊",
       "revId": "5d4232f197d72bef04fb65097d06ba0c4fe597a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8b5a07_de90d9aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-09T09:32:30Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "5d4232f197d72bef04fb65097d06ba0c4fe597a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89f39f8_48d19937",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-09T09:32:30Z",
+      "side": 1,
+      "message": "As a short-term annotation, this is fine. Keep in mind that bot output links expire after a few weeks, so checking them in as long-term documentation is not useful.",
+      "range": {
+        "startLine": 2077,
+        "startChar": 4,
+        "endLine": 2077,
+        "endChar": 92
+      },
+      "revId": "5d4232f197d72bef04fb65097d06ba0c4fe597a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
