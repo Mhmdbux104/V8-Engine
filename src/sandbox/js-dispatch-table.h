@@ -10,8 +10,6 @@
 #include "src/base/memory.h"
 #include "src/base/platform/mutex.h"
 #include "src/common/globals.h"
-#include "src/objects/code.h"
-#include "src/sandbox/code-entrypoint-tag.h"
 #include "src/sandbox/external-entity-table.h"
 
 #ifdef V8_ENABLE_SANDBOX
@@ -21,6 +19,7 @@ namespace internal {
 
 class Isolate;
 class Counters;
+class Code;
 
 /**
  * The entries of a JSDispatchTable.

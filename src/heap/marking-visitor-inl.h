@@ -285,11 +285,10 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitTrustedPointerTableEntry(
 
 template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitJSDispatchTableEntry(
-    Tagged<HeapObject> host, JSDispatchHandleSlot slot) {
+    Tagged<HeapObject> host, JSDispatchHandle handle) {
 #ifdef V8_ENABLE_SANDBOX
   JSDispatchTable* table = GetProcessWideJSDispatchTable();
   JSDispatchTable::Space* space = heap_->js_dispatch_table_space();
-  JSDispatchHandle handle = slot.Relaxed_LoadHandle();
   table->Mark(space, handle);
 #endif  // V8_ENABLE_SANDBOX
 }

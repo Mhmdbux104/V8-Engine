@@ -439,22 +439,6 @@ Tagged<Object> IndirectPointerSlot::ResolveCodePointerHandle(
 }
 #endif  // V8_ENABLE_SANDBOX
 
-JSDispatchHandle JSDispatchHandleSlot::Relaxed_LoadHandle() const {
-  return base::AsAtomic32::Relaxed_Load(location());
-}
-
-JSDispatchHandle JSDispatchHandleSlot::Acquire_LoadHandle() const {
-  return base::AsAtomic32::Acquire_Load(location());
-}
-
-void JSDispatchHandleSlot::Relaxed_StoreHandle(JSDispatchHandle handle) const {
-  return base::AsAtomic32::Relaxed_Store(location(), handle);
-}
-
-void JSDispatchHandleSlot::Release_StoreHandle(JSDispatchHandle handle) const {
-  return base::AsAtomic32::Release_Store(location(), handle);
-}
-
 template <typename SlotT>
 void WriteProtectedSlot<SlotT>::Relaxed_Store(TObject value) const {
   jit_allocation_.WriteHeaderSlot(this->address(), value, kRelaxedStore);

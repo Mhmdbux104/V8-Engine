@@ -130,7 +130,7 @@ class ReferenceSummarizerMarkingVisitor
   void VisitCppHeapPointer(Tagged<HeapObject> host,
                            CppHeapPointerSlot slot) override {}
   void VisitJSDispatchTableEntry(Tagged<HeapObject> host,
-                                 JSDispatchHandleSlot slot) override {}
+                                 JSDispatchHandle handle) override {}
 
  private:
   ReferenceSummarizerMarkingState* marking_state_;

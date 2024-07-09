@@ -11,6 +11,7 @@
 #include "src/objects/feedback-vector-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/struct-inl.h"
+#include "src/sandbox/js-dispatch-inl.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -52,6 +53,22 @@ void FeedbackCell::clear_interrupt_budget() {
   // This value is always reset to a proper budget before it's used.
   set_interrupt_budget(0);
 }
+
+#ifdef V8_ENABLE_SANDBOX
+void FeedbackCell::initialize_js_dispatch_handle(IsolateForSandbox isolate,
+                                                 uint16_t parameter_count) {
+  InitializeLeaptieringHandle(field_address(kJsDispatchHandleOffset), isolate,
+                              parameter_count);
+}
+
+void FeedbackCell::clear_js_dispatch_handle() {
+  WriteField<JSDispatchHandle>(kJsDispatchHandleOffset, kNullJSDispatchHandle);
+}
+
+JSDispatchHandle FeedbackCell::js_dispatch_handle() {
+  return ReadField<JSDispatchHandle>(kJsDispatchHandleOffset);
+}
+#endif  // V8_ENABLE_SANDBOX
 
 void FeedbackCell::IncrementClosureCount(Isolate* isolate) {
   ReadOnlyRoots r(isolate);
