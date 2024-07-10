@@ -24,17 +24,18 @@ class Signature;
 
 // --- Templates ---
 
-#define V8_INTRINSICS_LIST(F)                                 \
-  F(ArrayProto_entries, array_entries_iterator)               \
-  F(ArrayProto_forEach, array_for_each_iterator)              \
-  F(ArrayProto_keys, array_keys_iterator)                     \
-  F(ArrayProto_values, array_values_iterator)                 \
-  F(ArrayPrototype, initial_array_prototype)                  \
-  F(AsyncIteratorPrototype, initial_async_iterator_prototype) \
-  F(ErrorPrototype, initial_error_prototype)                  \
-  F(IteratorPrototype, initial_iterator_prototype)            \
-  F(MapIteratorPrototype, initial_map_iterator_prototype)     \
-  F(ObjProto_valueOf, object_value_of_function)               \
+#define V8_INTRINSICS_LIST(F)                                        \
+  F(AbstractModuleSourcePrototype, abstract_module_source_prototype) \
+  F(ArrayProto_entries, array_entries_iterator)                      \
+  F(ArrayProto_forEach, array_for_each_iterator)                     \
+  F(ArrayProto_keys, array_keys_iterator)                            \
+  F(ArrayProto_values, array_values_iterator)                        \
+  F(ArrayPrototype, initial_array_prototype)                         \
+  F(AsyncIteratorPrototype, initial_async_iterator_prototype)        \
+  F(ErrorPrototype, initial_error_prototype)                         \
+  F(IteratorPrototype, initial_iterator_prototype)                   \
+  F(MapIteratorPrototype, initial_map_iterator_prototype)            \
+  F(ObjProto_valueOf, object_value_of_function)                      \
   F(SetIteratorPrototype, initial_set_iterator_prototype)
 
 enum Intrinsic {
