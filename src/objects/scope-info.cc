@@ -176,7 +176,11 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
   }
 
 // Make sure the Fields enum agrees with Torque-generated offsets.
+#if !V8_COMPRESS_POINTERS && V8_TARGET_BIG_ENDIAN
+  static_assert(OffsetOfElementAt(kFlags) + 4 == kFlagsOffset);
+#else
   static_assert(OffsetOfElementAt(kFlags) == kFlagsOffset);
+#endif
   static_assert(OffsetOfElementAt(kParameterCount) == kParameterCountOffset);
   static_assert(OffsetOfElementAt(kContextLocalCount) ==
                 kContextLocalCountOffset);
