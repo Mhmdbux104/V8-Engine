@@ -16,6 +16,276 @@
       "message": "ptal, I think it\u0027s finally ready... :)",
       "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f4824c8_ae67dd36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T15:05:53Z",
+      "side": 1,
+      "message": "Looks way less scary than I expected! Some comments",
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e5a5578_8f8101e2",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T15:05:53Z",
+      "side": 1,
+      "message": "why special case script scope here?",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 23
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001ba3f7_7cb594bb",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2625,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T15:05:53Z",
+      "side": 1,
+      "message": "add comments here and to ScopeInfo that these need to be kept in sync.",
+      "range": {
+        "startLine": 2625,
+        "startChar": 11,
+        "endLine": 2625,
+        "endChar": 27
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "449cb49f_9635e386",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2699,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T15:05:53Z",
+      "side": 1,
+      "message": "should this lookup be inside `NeedsScopeInfo()`?",
+      "range": {
+        "startLine": 2698,
+        "startChar": 0,
+        "endLine": 2699,
+        "endChar": 39
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d649a2a2_c7f151b3",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T15:05:53Z",
+      "side": 1,
+      "message": "please commment that this is finding inner functions",
+      "range": {
+        "startLine": 2810,
+        "startChar": 4,
+        "endLine": 2810,
+        "endChar": 7
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3c8aabd_51e3463c",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2811,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T15:05:53Z",
+      "side": 1,
+      "message": "can we abort this earlier if we find a function/scope outside of our parsed start -\u003e end?",
+      "range": {
+        "startLine": 2811,
+        "startChar": 9,
+        "endLine": 2811,
+        "endChar": 48
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db2c6b9c_65debc19",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2088,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T15:05:53Z",
+      "side": 1,
+      "message": "should we guard inside these ifs with `has_shared_function_info_to_forward_` and `!scope_infos_to_update_.empty()`? Might be nice to add helpers for VisitSFI/VisitScopeInfo to reduce the complexity of this function.",
+      "range": {
+        "startLine": 2088,
+        "startChar": 11,
+        "endLine": 2088,
+        "endChar": 13
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec0506d_a32ce22a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T15:05:53Z",
+      "side": 1,
+      "message": "nit: `!IsCleared`",
+      "range": {
+        "startLine": 2092,
+        "startChar": 24,
+        "endLine": 2092,
+        "endChar": 30
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37961939_cec24e54",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T15:05:53Z",
+      "side": 1,
+      "message": "why a bool instead of the old `forwarding_table_`? I guess it makes sense to delay checking for cleared refs until now, but might be worth noting in the commit message.",
+      "range": {
+        "startLine": 2138,
+        "startChar": 7,
+        "endLine": 2138,
+        "endChar": 43
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6057107_ced9e87a",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T15:05:53Z",
+      "side": 1,
+      "message": "is it possible to add a pass to the object verifier which checks uniqueness?",
+      "range": {
+        "startLine": 732,
+        "startChar": 15,
+        "endLine": 732,
+        "endChar": 31
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed240a78_4a81154c",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T15:05:53Z",
+      "side": 1,
+      "message": "is this something we could adjust during the allocation of the scope, rather than in the lookup of the unique id?",
+      "range": {
+        "startLine": 738,
+        "startChar": 3,
+        "endLine": 740,
+        "endChar": 11
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b872b1c_7143efa2",
+        "filename": "test/unittests/interpreter/bytecode_expectations/ForOfLoop.golden",
+        "patchSetId": 26
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T15:05:53Z",
+      "side": 1,
+      "message": "what causes this change? Looks like the current scope start position?",
+      "range": {
+        "startLine": 155,
+        "startChar": 16,
+        "endLine": 155,
+        "endChar": 34
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
