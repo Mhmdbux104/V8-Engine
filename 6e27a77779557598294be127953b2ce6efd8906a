@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6422e946_c2d3bb6a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4085,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-10T10:20:47Z",
+      "side": 1,
+      "message": "Currently, not really. We escape if there is a use of the allocation in a body loop. Here, we \"force\" the use. Adding a comment.",
+      "parentUuid": "f42a4cb1_2d043711",
+      "range": {
+        "startLine": 4083,
+        "startChar": 0,
+        "endLine": 4085,
+        "endChar": 3
+      },
+      "revId": "6e27a77779557598294be127953b2ce6efd8906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2477ae8_e75de3bb",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-02T08:47:38Z",
       "side": 1,
       "message": "Bit weird to have this here, should we mark contexts as unconditionally escaping? Either way, please expand the TODO to explain why it\u0027s not currently supported (in case someone else wants to do the TODO in the future)",
+      "range": {
+        "startLine": 4088,
+        "startChar": 0,
+        "endLine": 4089,
+        "endChar": 60
+      },
+      "revId": "6e27a77779557598294be127953b2ce6efd8906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7488ebcc_e94f4a77",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-10T10:20:47Z",
+      "side": 1,
+      "message": "We could mark as unconditionally escaping, but it is similar to what I am doing here. I added a comment.",
+      "parentUuid": "c2477ae8_e75de3bb",
       "range": {
         "startLine": 4088,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4867c6a_c4ba48f6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4146,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-10T10:20:47Z",
+      "side": 1,
+      "message": "Thanks for catching this. Got forgotten during refactoring.",
+      "parentUuid": "0c6f3f7f_f47d09ac",
+      "range": {
+        "startLine": 4146,
+        "startChar": 4,
+        "endLine": 4146,
+        "endChar": 40
+      },
+      "revId": "6e27a77779557598294be127953b2ce6efd8906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6e0b15e_4b11a2e0",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-07-02T08:47:38Z",
       "side": 1,
       "message": "this is a conversion node, should it be added as an alternative rather than return it here? Otherwise, change the function to `...AsInt32` or similar.",
+      "range": {
+        "startLine": 4385,
+        "startChar": 22,
+        "endLine": 4385,
+        "endChar": 36
+      },
+      "revId": "6e27a77779557598294be127953b2ce6efd8906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c7223e_f0a0d324",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4385,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-10T10:20:47Z",
+      "side": 1,
+      "message": "Right, I think we don\u0027t need to convert it anymore, since we convert implicitly now when adding a new node. We could just return the value. We can ensure the type to be Smi though to avoid checked conversions.",
+      "parentUuid": "c6e0b15e_4b11a2e0",
       "range": {
         "startLine": 4385,
         "startChar": 22,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85239ddd_a7183a0c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4387,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-10T10:20:47Z",
+      "side": 1,
+      "message": "Not the case anymore.",
+      "parentUuid": "e178471e_55bafc9f",
+      "range": {
+        "startLine": 4387,
+        "startChar": 9,
+        "endLine": 4387,
+        "endChar": 15
+      },
+      "revId": "6e27a77779557598294be127953b2ce6efd8906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02adf19d_7ebcce80",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-07-02T08:47:38Z",
       "side": 1,
       "message": "this is kind of a weird visitor, since it doesn\u0027t really visit both arguments but instead picks between them. How about instead having a visitor which iterates both lists, finding in each list entries which aren\u0027t in the other list, and calls a callback with `(VirtualObject* vo, VirtualObject::List* which_list)`?",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 78
+      },
+      "revId": "6e27a77779557598294be127953b2ce6efd8906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f1d573_39630e25",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-10T10:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02adf19d_7ebcce80",
       "range": {
         "startLine": 341,
         "startChar": 0,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "749a489b_77ce9ba4",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5125,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-10T10:20:47Z",
+      "side": 1,
+      "message": "I\u0027d rather not inline the iteration. I find easier to understand the code with this separation. I renamed it though.",
+      "parentUuid": "35779c39_feb950c6",
+      "range": {
+        "startLine": 5125,
+        "startChar": 17,
+        "endLine": 5125,
+        "endChar": 32
+      },
+      "revId": "6e27a77779557598294be127953b2ce6efd8906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "028e15b7_4e21f5f6",
@@ -192,6 +360,30 @@
       "writtenOn": "2024-07-02T08:47:38Z",
       "side": 1,
       "message": "this might be a non-common value if we reached `other \u003d\u003d nullptr`. Should it be `if (other \u003d\u003d current) { return current; } else { return nullptr }`?",
+      "range": {
+        "startLine": 5138,
+        "startChar": 11,
+        "endLine": 5138,
+        "endChar": 18
+      },
+      "revId": "6e27a77779557598294be127953b2ce6efd8906a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3063cf3_80f0b54e",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5138,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-10T10:20:47Z",
+      "side": 1,
+      "message": "You\u0027re definitely right!",
+      "parentUuid": "028e15b7_4e21f5f6",
       "range": {
         "startLine": 5138,
         "startChar": 11,
