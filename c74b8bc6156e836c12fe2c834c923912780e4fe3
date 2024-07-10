@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08cccb06_dbce947e",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3999,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-10T13:31:17Z",
+      "side": 1,
+      "message": "Maybe add a comment that object and old_property_array should be lived, since we will copy the data.",
+      "range": {
+        "startLine": 3995,
+        "startChar": 0,
+        "endLine": 3999,
+        "endChar": 57
+      },
+      "revId": "c74b8bc6156e836c12fe2c834c923912780e4fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d2a4a9_49bea842",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4013,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-10T13:31:17Z",
+      "side": 1,
+      "message": "Is this used only for the last StoreTaggedFieldWithWriteBarrier ?\nMaybe we can put closer to that.\n\nAdditionally, reload the snapshot from register_snapshot(), since object and old_property_array can be dead.",
+      "range": {
+        "startLine": 4011,
+        "startChar": 0,
+        "endLine": 4013,
+        "endChar": 57
+      },
+      "revId": "c74b8bc6156e836c12fe2c834c923912780e4fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

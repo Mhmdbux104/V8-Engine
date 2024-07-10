@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "247cf7f8_dc8ec505",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4360,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-10T13:31:17Z",
+      "side": 1,
+      "message": "I don\u0027t know this part of the code, but what happens if we don\u0027t have any free property index? will this just point to max-indx+1 of the property array?",
+      "range": {
+        "startLine": 4360,
+        "startChar": 19,
+        "endLine": 4360,
+        "endChar": 40
+      },
+      "revId": "10fb1a1334bb2df7b2d8a100e59f4b06336c5efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948106b3_b96dd71d",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3983,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-10T13:31:17Z",
+      "side": 1,
+      "message": "Why define same as first, if we always add a move at the end? We can just define as a register here. Let the regalloc re-use the register if it wants to.",
+      "range": {
+        "startLine": 3983,
+        "startChar": 2,
+        "endLine": 3983,
+        "endChar": 26
+      },
+      "revId": "10fb1a1334bb2df7b2d8a100e59f4b06336c5efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e47047_625c6344",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 3993,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-10T13:31:17Z",
+      "side": 1,
+      "message": "We could use output register as the new_property_array. It will avoid the Move at the end. But you need to guarantee that result_register !\u003d object and !\u003d old_property_array/",
+      "range": {
+        "startLine": 3993,
+        "startChar": 2,
+        "endLine": 3993,
+        "endChar": 48
+      },
+      "revId": "10fb1a1334bb2df7b2d8a100e59f4b06336c5efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e193a01_c626adf2",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4055,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-10T13:31:17Z",
+      "side": 1,
+      "message": "I don\u0027t fully know this part. It makes sense, but I don\u0027t actually know.",
+      "range": {
+        "startLine": 4032,
+        "startChar": 0,
+        "endLine": 4055,
+        "endChar": 0
+      },
+      "revId": "10fb1a1334bb2df7b2d8a100e59f4b06336c5efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
