@@ -1180,7 +1180,7 @@ void JSFunction::JSFunctionVerify(Isolate* isolate) {
   // This assertion exists to encourage updating this verification function if
   // new fields are added in the Torque class layout definition.
   static_assert(JSFunction::TorqueGeneratedClass::kHeaderSize ==
-                8 * kTaggedSize);
+                9 * kTaggedSize);
 
   JSFunctionOrBoundFunctionOrWrappedFunctionVerify(isolate);
   CHECK(IsJSFunction(*this));
@@ -1197,17 +1197,28 @@ void JSFunction::JSFunctionVerify(Isolate* isolate) {
   CHECK_EQ(map()->map()->native_context_or_null(), native_context());
 
 #ifdef V8_ENABLE_SANDBOX
-  // For now, just make sure that the FeedbackCell has a valid entry in the
-  // JSDispatchTable. In the future, we should verify that our table entry
-  // (which may or may not be the one stored on our FeedbackCell) has the
-  // correct parameter count (matching the one in the SFI) and valid code
-  // (pointing to the code of the current tier).
-  JSDispatchHandle handle = raw_feedback_cell(isolate)->dispatch_handle();
-  // TODO(saelo): drop this check once table entries are populated. For now,
-  // this just makes sure that the entry is valid (i.e. not a freelist entry).
-  uint16_t parameter_count =
-      GetProcessWideJSDispatchTable()->GetParameterCount(handle);
-  CHECK(handle == kNullJSDispatchHandle || parameter_count == 0);
+  JSDispatchHandle handle = dispatch_handle();
+  // Currently, the handle can still be the null handle as not all places where
+  // a JSFunction object is created populate the entry correctly. However, in
+  // the future, every JSFunction must have a valid dispatch handle, and then
+  // this check should be removed.
+  if (handle != kNullJSDispatchHandle) {
+    JSDispatchHandle feedback_cell_handle =
+        raw_feedback_cell(isolate)->dispatch_handle();
+
+    // For now, the function's handle must be the same as the one on its
+    // FeedbackCell. In the future, some JSFunctions may have their own dispatch
+    // entry though, at which point either this CHECK needs to be removed or
+    // modified to account for that.
+    CHECK_EQ(handle, feedback_cell_handle);
+
+    // TODO(saelo): Check the expected parameter count here (must e.g. match the
+    // one on the SFI). For now, this just makes sure that the entry is valid
+    // (i.e. not a freelist entry) as entries do not yet have a parameter count.
+    uint16_t parameter_count =
+        GetProcessWideJSDispatchTable()->GetParameterCount(handle);
+    CHECK_EQ(parameter_count, 0);
+  }
 #endif  // V8_ENABLE_SANDBOX
 
   Handle<JSFunction> function(*this, isolate);
