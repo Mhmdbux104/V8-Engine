@@ -3332,6 +3332,7 @@ bool CanCacheCloneTargetMapTransition(
 
 bool CanFastCloneObjectWithDifferentMaps(DirectHandle<Map> source_map,
                                          DirectHandle<Map> target_map,
+                                         DirectHandle<Map> override_map,
                                          bool null_proto_literal,
                                          Isolate* isolate) {
   DisallowGarbageCollection no_gc;
@@ -3346,6 +3347,20 @@ bool CanFastCloneObjectWithDifferentMaps(DirectHandle<Map> source_map,
       !target_map->has_fast_elements()) {
     return false;
   }
+  if (!override_map.is_null()) {
+    // In case we want to clone into an existing target object, we must ensure
+    // that this existing object has a compatible size. In particular we cannot
+    // shrink or grow the already given object. We also exclude a different
+    // start offset, since this doesn't allow us to change the object in-place
+    // in a GC safe way.
+    DCHECK(override_map->instance_type() == JS_OBJECT_TYPE);
+    DCHECK_EQ(override_map->NumberOfOwnDescriptors(), 0);
+    if (override_map->instance_size() != target_map->instance_size() ||
+        override_map->GetInObjectPropertiesStartInWords() !=
+            target_map->GetInObjectPropertiesStartInWords()) {
+      return false;
+    }
+  }
 #ifdef DEBUG
   ElementsKind source_elements_kind = source_map->elements_kind();
   ElementsKind target_elements_kind = target_map->elements_kind();
@@ -3359,17 +3374,12 @@ bool CanFastCloneObjectWithDifferentMaps(DirectHandle<Map> source_map,
   if (source_map->is_prototype_map() || target_map->is_prototype_map()) {
     return false;
   }
-  // Check that the source inobject properties are big enough to initialize all
-  // target slots, but not too big to fit.
-  // TODO(olivf): This restriction (and the same restriction on the backing
-  // store) could be lifted by properly initializing the target object instead
-  // of relying on copying empty slots.
-  int source_inobj_properties = source_map->GetInObjectProperties();
-  int target_inobj_properties = target_map->GetInObjectProperties();
-  int source_used_inobj_properties =
-      source_inobj_properties - source_map->UnusedPropertyFields();
-  if (source_inobj_properties < target_inobj_properties ||
-      source_used_inobj_properties > target_inobj_properties) {
+  // Check that the source inobject properties fit into the target.
+  int source_used_inobj_properties = source_map->GetInObjectProperties() -
+                                     source_map->UnusedInObjectProperties();
+  int target_used_inobj_properties = target_map->GetInObjectProperties() -
+                                     target_map->UnusedInObjectProperties();
+  if (source_used_inobj_properties > target_used_inobj_properties) {
     return false;
   }
   // The properties backing store must be of the same size as the clone ic again
@@ -3380,24 +3390,6 @@ bool CanFastCloneObjectWithDifferentMaps(DirectHandle<Map> source_map,
        source_map->UnusedPropertyFields() !=
            target_map->UnusedPropertyFields())) {
     return false;
-  }
-  // TODO(olivf, chrome:1204540) The clone ic blindly copies the bytes from
-  // source object to result object. Therefore it must be ensured that
-  // the both maps are in the same slack tracking state and the result map is
-  // always at least as generic in the element representations as the source.
-  // The former could be relieved by a slighly more clever obect initialization
-  // in the fast case. For the latter, since we currently do not have any way of
-  // ensuring this dependency we limit ourselves to the cases where nothing bad
-  // can happen, since the source is already as generic as possible.
-  if (source_map->IsInobjectSlackTrackingInProgress() ||
-      target_map->IsInobjectSlackTrackingInProgress()) {
-    // Only if they belong to the same root map we can ensure that they end
-    // slack tracking at the same time.
-    // TODO(olivf) Potentially this could be relieved by letting
-    // MapUpdater::CompleteInobjectSlackTracking follow side-step transitions.
-    if (source_map->FindRootMap(isolate) != target_map->FindRootMap(isolate)) {
-      return false;
-    }
   }
   Tagged<DescriptorArray> descriptors = source_map->instance_descriptors();
   Tagged<DescriptorArray> target_descriptors =
@@ -3496,6 +3488,7 @@ namespace {
 
 std::optional<Tagged<Map>> GetCloneTargetMap(Isolate* isolate,
                                              DirectHandle<Map> source_map,
+                                             DirectHandle<Map> override_map,
                                              Handle<Symbol> name) {
   if (!v8_flags.clone_object_sidestep_transitions) return {};
   ReadOnlyRoots roots(isolate);
@@ -3510,18 +3503,30 @@ std::optional<Tagged<Map>> GetCloneTargetMap(Isolate* isolate,
         case FastCloneObjectMode::kNotSupported:
         case FastCloneObjectMode::kDifferentMap:
           break;
-        default:
-          UNREACHABLE();
+        case FastCloneObjectMode::kEmptyObject:
+        case FastCloneObjectMode::kIdenticalMap:
+          DCHECK_EQ(
+              *name,
+              ReadOnlyRoots(isolate).object_assign_clone_transition_symbol());
+          break;
       }
     } else {
       switch (clone_mode) {
         case FastCloneObjectMode::kIdenticalMap:
-          DCHECK_EQ(*source_map, *maybe_target);
-          break;
+          if (*name ==
+              ReadOnlyRoots(isolate).clone_object_ic_transition_symbol()) {
+            DCHECK_EQ(*source_map, *maybe_target);
+            break;
+          }
+          DCHECK_EQ(
+              *name,
+              ReadOnlyRoots(isolate).object_assign_clone_transition_symbol());
+          [[fallthrough]];
         case FastCloneObjectMode::kDifferentMap:
           if ((*maybe_target)->is_deprecated()) break;
           DCHECK(CanFastCloneObjectWithDifferentMaps(
-              source_map, handle(*maybe_target, isolate), false, isolate));
+              source_map, handle(*maybe_target, isolate), override_map, false,
+              isolate));
           break;
         default:
           UNREACHABLE();
@@ -3533,39 +3538,43 @@ std::optional<Tagged<Map>> GetCloneTargetMap(Isolate* isolate,
 }
 
 void SetCloneTargetMap(Isolate* isolate, Handle<Map> source_map,
-                       DirectHandle<Map> new_target_map, Handle<Symbol> name) {
+                       DirectHandle<Map> new_target_map,
+                       DirectHandle<Map> override_map, Handle<Symbol> name) {
   if (!v8_flags.clone_object_sidestep_transitions) return;
   DCHECK(CanCacheCloneTargetMapTransition(source_map, new_target_map, false,
                                           isolate));
   // Adding this transition also ensures that when the source map field
   // generalizes, we also generalize the target map.
 #ifdef DEBUG
-  std::optional<Tagged<Map>> cur = GetCloneTargetMap(isolate, source_map, name);
+  std::optional<Tagged<Map>> cur =
+      GetCloneTargetMap(isolate, source_map, override_map, name);
   DCHECK(!cur || (*cur)->is_deprecated());
 #endif  // DEBUG
   DCHECK(IsSmiOrObjectElementsKind(new_target_map->elements_kind()));
   TransitionsAccessor::Insert(isolate, source_map, name, new_target_map,
                               TransitionKindFlag::SPECIAL_TRANSITION);
 #ifdef DEBUG
-  cur = GetCloneTargetMap(isolate, source_map, name);
+  cur = GetCloneTargetMap(isolate, source_map, override_map, name);
   DCHECK(cur);
   DCHECK_EQ(*cur, *new_target_map);
 #endif  // DEBUG
 }
 
 void SetCloneTargetMapUnsupported(Isolate* isolate, Handle<Map> source_map,
+                                  DirectHandle<Map> override_map,
                                   Handle<Symbol> name) {
   if (!v8_flags.clone_object_sidestep_transitions) return;
   DCHECK(CanCacheCloneTargetMapTransition(source_map, {}, false, isolate));
   // Adding this transition also ensures that when the source map field
   // generalizes, we also generalize the target map.
 #ifdef DEBUG
-  std::optional<Tagged<Map>> cur = GetCloneTargetMap(isolate, source_map, name);
+  std::optional<Tagged<Map>> cur =
+      GetCloneTargetMap(isolate, source_map, override_map, name);
   DCHECK(!cur || (*cur)->is_deprecated());
 #endif  // DEBUG
   TransitionsAccessor::InsertNoneSentinel(isolate, source_map, name);
 #ifdef DEBUG
-  cur = GetCloneTargetMap(isolate, source_map, name);
+  cur = GetCloneTargetMap(isolate, source_map, override_map, name);
   DCHECK(cur && cur->is_null());
 #endif  // DEBUG
 }
@@ -3597,7 +3606,7 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
       bool unsupported = false;
       if (!null_proto_literal) {
         if (auto maybe_target = GetCloneTargetMap(
-                isolate, source_map,
+                isolate, source_map, {},
                 roots.clone_object_ic_transition_symbol_handle())) {
           if (maybe_target->is_null()) {
             unsupported = true;
@@ -3617,7 +3626,7 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
         UpdateNexus(target_map);
         if (CanCacheCloneTargetMapTransition(source_map, target_map,
                                              null_proto_literal, isolate)) {
-          SetCloneTargetMap(isolate, source_map, target_map,
+          SetCloneTargetMap(isolate, source_map, target_map, {},
                             roots.clone_object_ic_transition_symbol_handle());
         }
       };
@@ -3638,7 +3647,7 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
               isolate, res, CloneObjectSlowPath(isolate, source, flags));
           Handle<Map> result_map(Cast<HeapObject>(res)->map(), isolate);
           if (CanFastCloneObjectWithDifferentMaps(
-                  source_map, result_map, null_proto_literal, isolate)) {
+                  source_map, result_map, {}, null_proto_literal, isolate)) {
             DCHECK(result_map->OnlyHasSimpleProperties());
             DCHECK_LE(source_map->GetInObjectProperties() -
                           source_map->UnusedInObjectProperties(),
@@ -3650,7 +3659,7 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
             if (CanCacheCloneTargetMapTransition(source_map, {},
                                                  null_proto_literal, isolate)) {
               SetCloneTargetMapUnsupported(
-                  isolate, source_map,
+                  isolate, source_map, {},
                   roots.clone_object_ic_transition_symbol_handle());
             }
             if (nexus) {
@@ -3728,6 +3737,7 @@ RUNTIME_FUNCTION(Runtime_ObjectAssignTryFastcase) {
   auto target = Cast<JSReceiver>(args.at(1));
   DCHECK(IsJSObject(*source));
   DCHECK(IsJSObject(*target));
+
   Handle<Map> source_map = handle(source->map(), isolate);
 
 #ifdef DEBUG
@@ -3739,16 +3749,12 @@ RUNTIME_FUNCTION(Runtime_ObjectAssignTryFastcase) {
   DCHECK(!target_map->is_deprecated());
   DCHECK(target_map->is_extensible());
   DCHECK(!IsUndefined(*source, isolate) && !IsNull(*source, isolate));
-  // We could also clone other empty objects, however then we could not share
-  // `SetCloneTargetMap` with the clone IC.
-  DCHECK_EQ(*target_map, *isolate->factory()->ObjectLiteralMapFromCache(
-                             isolate->native_context(), 0));
 #endif  // DEBUG
 
   ReadOnlyRoots roots(isolate);
   {
     std::optional<Tagged<Map>> maybe_clone_target =
-        GetCloneTargetMap(isolate, source_map,
+        GetCloneTargetMap(isolate, source_map, target_map,
                           roots.object_assign_clone_transition_symbol_handle());
     if (V8_LIKELY(maybe_clone_target)) {
       if (maybe_clone_target->is_null()) {
@@ -3762,24 +3768,24 @@ RUNTIME_FUNCTION(Runtime_ObjectAssignTryFastcase) {
   auto UpdateCache = [&](Handle<Map> clone_target_map) {
     if (CanCacheCloneTargetMapTransition(source_map, clone_target_map, false,
                                          isolate)) {
-      SetCloneTargetMap(isolate, source_map, clone_target_map,
+      SetCloneTargetMap(isolate, source_map, clone_target_map, target_map,
                         roots.object_assign_clone_transition_symbol_handle());
     }
   };
   auto UpdateCacheNotClonable = [&]() {
     SetCloneTargetMapUnsupported(
-        isolate, source_map,
+        isolate, source_map, target_map,
         roots.object_assign_clone_transition_symbol_handle());
   };
 
   if (MaybeCanCloneObjectForObjectAssign(source_map, isolate)) {
     Maybe<bool> res = JSReceiver::SetOrCopyDataProperties(
         isolate, target, source, PropertiesEnumerationMode::kEnumerationOrder);
-    DCHECK(res.IsJust());
+    DCHECK(res.FromJust());
     USE(res);
     Handle<Map> clone_target_map = handle(target->map(), isolate);
-    if (CanFastCloneObjectWithDifferentMaps(source_map, clone_target_map, false,
-                                            isolate)) {
+    if (CanFastCloneObjectWithDifferentMaps(source_map, clone_target_map,
+                                            target_map, false, isolate)) {
       UpdateCache(clone_target_map);
     } else {
       UpdateCacheNotClonable();
