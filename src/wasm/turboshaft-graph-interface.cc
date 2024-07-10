@@ -2494,6 +2494,22 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           BuildImportedFunctionTargetAndRef(decoder, imm.index);
       BuildWasmCall(decoder, imm.sig, target, ref, args, returns);
     } else {
+      if (v8_flags.wasm_deopt && inlining_decisions_ &&
+          inlining_decisions_->feedback_found()) {
+        int call_count =
+            inlining_decisions_->function_calls()[feedback_slot_][0]
+                ->call_count();
+        if (call_count == 0) {
+          __ Unreachable();
+          // FIXME(dlehmann): This ran into an unimplemented...
+          // V<FrameState> frame_state =
+          //     CreateFrameState(decoder, imm.sig, nullptr, args);
+          // __ Deoptimize(frame_state, DeoptimizeReason::kWrongCallTarget,
+          //               compiler::FeedbackSource());
+          return;
+        }
+      }
+
       // Locally defined function.
       if (inlining_enabled(decoder) &&
           should_inline(decoder, feedback_slot_,
