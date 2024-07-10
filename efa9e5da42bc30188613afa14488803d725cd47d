@@ -45,6 +45,30 @@
       },
       "revId": "efa9e5da42bc30188613afa14488803d725cd47d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c1ea9df_792c2874",
+        "filename": "tools/clusterfuzz/trials/clusterfuzz_trials_config.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-10T13:17:54Z",
+      "side": 1,
+      "message": "This flag is similar to `--regexp-tier-up-ticks\u003d0`, so we can remove it now.",
+      "parentUuid": "65e27724_cf1aed09",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "efa9e5da42bc30188613afa14488803d725cd47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

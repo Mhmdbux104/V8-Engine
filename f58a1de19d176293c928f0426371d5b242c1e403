@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "f58a1de19d176293c928f0426371d5b242c1e403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b77c1ec_a394aa73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-10T13:17:54Z",
+      "side": 1,
+      "message": "LGTM, thank you!",
+      "revId": "f58a1de19d176293c928f0426371d5b242c1e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5731a724_55a9839d",
+        "filename": "tools/clusterfuzz/foozzie/v8_fuzz_flags.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-10T13:17:54Z",
+      "side": 1,
+      "message": "I guess similar to `clusterfuzz_trials_config.json`, `--no-regexp-tier-up` can be removed now.",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "f58a1de19d176293c928f0426371d5b242c1e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9780706d_496cb002",
+        "filename": "tools/testrunner/testproc/fuzzer.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-10T13:17:54Z",
+      "side": 1,
+      "message": "I guess similar to `clusterfuzz_trials_config.json`, `--no-regexp-tier-up` can be removed now.",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "f58a1de19d176293c928f0426371d5b242c1e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
