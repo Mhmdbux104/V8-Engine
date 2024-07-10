@@ -181,7 +181,6 @@ TNode<Object> CodeStubAssembler::FastCloneJSObject(
   TNode<IntPtrT> field_offset_difference =
       IntPtrSub(source_payload_start, target_payload_start);
 
-  TVARIABLE(BoolT, has_heap_number, BoolConstant(false));
   Label done_copy_used(this);
   auto EmitCopyLoop = [&](bool write_barrier) {
     if (write_barrier) {
@@ -194,28 +193,17 @@ TNode<Object> CodeStubAssembler::FastCloneJSObject(
           "barrier");
     }
     BuildFastLoop<IntPtrT>(
-        VariableList({&has_heap_number}, zone()), target_payload_start,
-        target_used_payload_end,
+        target_payload_start, target_used_payload_end,
         [&](TNode<IntPtrT> result_offset) {
           TNode<IntPtrT> source_offset =
               IntPtrSub(result_offset, field_offset_difference);
-          TNode<Object> field = LoadObjectField(object, source_offset);
-          Label no_heap_number(this);
-          GotoIf(TaggedIsSmi(field), &no_heap_number);
-
-          GotoIfNot(IsHeapNumber(CAST(field)), &no_heap_number);
-          has_heap_number = BoolConstant(true);
-          Goto(&no_heap_number);
-
-          BIND(&no_heap_number);
           if (write_barrier) {
+            TNode<Object> field = LoadObjectField(object, source_offset);
             StoreObjectField(target, result_offset, field);
           } else {
-            StoreObjectFieldNoWriteBarrier(
-                target, result_offset,
-                // Bitcast to convince the CSA verifier that we know what we
-                // are doing.
-                ReinterpretCast<TaggedT>(BitcastTaggedToWord(field)));
+            TNode<TaggedT> field =
+                LoadObjectField<TaggedT>(object, source_offset);
+            StoreObjectFieldNoWriteBarrier(target, result_offset, field);
           }
         },
         kTaggedSize, LoopUnrollingMode::kYes, IndexAdvanceMode::kPost);
@@ -246,13 +234,9 @@ TNode<Object> CodeStubAssembler::FastCloneJSObject(
   // them. We use a second loop here to ensure that the GC (and heap
   // verifier) always sees properly initialized objects, i.e. never
   // hits undefined values in double fields.
-  Label heap_number_copy_done(this);
-  GotoIfNot(has_heap_number.value(), &heap_number_copy_done);
   Comment("FastCloneJSObject: cloning heap numbers");
   ConstructorBuiltinsAssembler(state()).CopyMutableHeapNumbersInObject(
       target, target_payload_start, target_used_payload_end);
-  Goto(&heap_number_copy_done);
-  BIND(&heap_number_copy_done);
 
   return target;
 }
