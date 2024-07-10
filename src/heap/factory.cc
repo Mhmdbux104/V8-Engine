@@ -2041,6 +2041,10 @@ Handle<FeedbackCell> Factory::NewNoClosuresCell() {
   DisallowGarbageCollection no_gc;
   result->set_value(read_only_roots().undefined_value());
   result->clear_interrupt_budget();
+#ifdef V8_ENABLE_SANDBOX
+  // TODO(saelo): pass correct parameter count here.
+  result->initialize_dispatch_handle(isolate(), kDontAdaptArgumentsSentinel);
+#endif  // V8_ENABLE_SANDBOX
   result->clear_padding();
   return handle(result, isolate());
 }
@@ -2053,6 +2057,10 @@ Handle<FeedbackCell> Factory::NewOneClosureCell(
   DisallowGarbageCollection no_gc;
   result->set_value(*value);
   result->clear_interrupt_budget();
+#ifdef V8_ENABLE_SANDBOX
+  // TODO(saelo): pass correct parameter count here.
+  result->initialize_dispatch_handle(isolate(), kDontAdaptArgumentsSentinel);
+#endif  // V8_ENABLE_SANDBOX
   result->clear_padding();
   return handle(result, isolate());
 }
@@ -2064,6 +2072,11 @@ Handle<FeedbackCell> Factory::NewManyClosuresCell() {
   DisallowGarbageCollection no_gc;
   result->set_value(read_only_roots().undefined_value());
   result->clear_interrupt_budget();
+#ifdef V8_ENABLE_SANDBOX
+  // This FeedbackCell is shared between multiple (TODO(saelo) all?) builtins
+  // and so does not have a dispatch entry.
+  result->clear_dispatch_handle();
+#endif  // V8_ENABLE_SANDBOX
   result->clear_padding();
   return handle(result, isolate());
 }

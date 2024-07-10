@@ -622,6 +622,14 @@ void Deserializer<IsolateT>::PostProcessNewObject(DirectHandle<Map> map,
                                                        nullptr);
   } else if (InstanceTypeChecker::IsScript(instance_type)) {
     LogScriptEvents(Cast<Script>(*obj));
+  } else if (InstanceTypeChecker::IsFeedbackCell(instance_type)) {
+#ifdef V8_ENABLE_SANDBOX
+    // This is only needed for stress-snapshot mode. Normally we will only see
+    // the ManyClosuresCell here, which always has a null dispatch handle.
+    // Technically, we should probably allocate a fresh entry here, but
+    // clearing it is fine for stress-snapshot mode.
+    Cast<FeedbackCell>(raw_obj)->clear_dispatch_handle();
+#endif
   }
 }
 
