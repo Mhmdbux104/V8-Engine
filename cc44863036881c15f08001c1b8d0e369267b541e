@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9677e1e_d319ae28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-07-10T08:26:37Z",
+      "side": 1,
+      "message": "Yes, will do.",
+      "parentUuid": "605b8d8e_a5474c24",
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d9fcd2f7_612dfca3",
@@ -318,6 +336,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f30a3f_f87aebdb",
+        "filename": "src/heap/main-allocator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-07-10T08:26:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1b845288_f43da2f0",
+      "range": {
+        "startLine": 230,
+        "startChar": 52,
+        "endLine": 230,
+        "endChar": 53
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01e5a67b_91c53385",
@@ -331,6 +373,30 @@
       "writtenOn": "2024-07-02T08:37:04Z",
       "side": 1,
       "message": "Same here: `MarkingHelper::LivenessMode()` sould tell you whether you need this. \n\nAt the same time: Shouldn\u0027t we have called `ShouldMarkObject()` at least once when we are here?",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d6b3dee_22ad4702",
+        "filename": "src/heap/marking-barrier-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-07-10T08:26:37Z",
+      "side": 1,
+      "message": "We call `ShouldMarkObject()` later, in `MarkValueLocal()`. However we still need to bail out for shared pages.\n\nI added `InBlackAllocatedPage()` analogously to the other early checks like `InReadOnlySpace()`. We discussed it a while ago that this should ideally be refactored.",
+      "parentUuid": "01e5a67b_91c53385",
       "range": {
         "startLine": 48,
         "startChar": 8,
@@ -437,6 +503,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2be279fd_5409cf5e",
+        "filename": "src/heap/mutable-page-metadata.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-07-10T08:26:37Z",
+      "side": 1,
+      "message": "`OldGenerationPageFlags()` is also used on marking barrier activation/deactivation for existing pages, we want to set the flag for just allocated pages.",
+      "parentUuid": "b43a07b3_1a4faf2c",
+      "range": {
+        "startLine": 72,
+        "startChar": 21,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bff1670d_719b5579",
         "filename": "src/heap/mutable-page-metadata.cc",
         "patchSetId": 13
@@ -448,6 +538,30 @@
       "writtenOn": "2024-07-02T08:37:04Z",
       "side": 1,
       "message": "I think it\u0027s time to get rid of this and assume that incremental marking implies black allocation.",
+      "range": {
+        "startLine": 73,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 51
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3f592e_84e75a4f",
+        "filename": "src/heap/mutable-page-metadata.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-07-10T08:26:37Z",
+      "side": 1,
+      "message": "I think we still need to differentiate `is_incremental_marking()` and `black_allocation()`, since we pause the latter for scavenger and check inside the scavenger if the GC is interleaved.",
+      "parentUuid": "bff1670d_719b5579",
       "range": {
         "startLine": 73,
         "startChar": 18,
