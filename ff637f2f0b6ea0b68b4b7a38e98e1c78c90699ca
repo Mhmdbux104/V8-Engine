@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec7c0f82_22239e61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-10T14:35:50Z",
+      "side": 1,
+      "message": "Matthias: PTAL.\n\nAdam: FYI.\n\nReviewers\u0027 guidance: start with `wasm-features.h` to see the beefed-up data structure. Most of the rest is plumbing.",
+      "revId": "ff637f2f0b6ea0b68b4b7a38e98e1c78c90699ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
