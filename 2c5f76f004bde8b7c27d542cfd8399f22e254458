@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ab9697_9b5d7e00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-10T10:09:19Z",
+      "side": 1,
+      "message": "PTAL! The only difference was BuildTaggedEqual, the Nvidia bot is also green now.",
+      "revId": "2c5f76f004bde8b7c27d542cfd8399f22e254458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
