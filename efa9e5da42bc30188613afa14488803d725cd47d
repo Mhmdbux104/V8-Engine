@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b95a00_fb73179e",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-10T13:03:27Z",
+      "side": 1,
+      "message": "There is a minimal amount of SKIPs that affect this combined variant. Each variant will now also get the SKIPs of the other. As it looks now, the few skipped tests don\u0027t seem really important to the respective other variant...",
+      "range": {
+        "startLine": 650,
+        "startChar": 0,
+        "endLine": 650,
+        "endChar": 87
+      },
+      "revId": "efa9e5da42bc30188613afa14488803d725cd47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e27724_cf1aed09",
+        "filename": "tools/clusterfuzz/trials/clusterfuzz_trials_config.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-10T13:03:27Z",
+      "side": 1,
+      "message": "Is this flag still useful - with this probability? Is it different to --regexp-interpret-all?",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "efa9e5da42bc30188613afa14488803d725cd47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
