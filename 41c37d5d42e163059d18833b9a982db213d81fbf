@@ -16,6 +16,92 @@
       "message": "PTAL!",
       "revId": "41c37d5d42e163059d18833b9a982db213d81fbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d362b2d8_fd7c2725",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T15:12:17Z",
+      "side": 1,
+      "message": "high level lgtm, some questions about a potential refactoring.",
+      "revId": "41c37d5d42e163059d18833b9a982db213d81fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "054e55cb_b189ba91",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8223,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T15:12:17Z",
+      "side": 1,
+      "message": "this is kind of weird to have here, because it\u0027s `TryReduceArrayConstructor` when called as a constructor, while the other `TryReduceFoo` are when called as a function. Maybe we should have a naming pattern like `TryReduceConstructArrayConstructor`?",
+      "range": {
+        "startLine": 8223,
+        "startChar": 33,
+        "endLine": 8223,
+        "endChar": 58
+      },
+      "revId": "41c37d5d42e163059d18833b9a982db213d81fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb25d2e7_3eb2a4da",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9616,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T15:12:17Z",
+      "side": 1,
+      "message": "meow.",
+      "range": {
+        "startLine": 9616,
+        "startChar": 43,
+        "endLine": 9616,
+        "endChar": 47
+      },
+      "revId": "41c37d5d42e163059d18833b9a982db213d81fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265d01d3_5ad34659",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9618,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T15:12:17Z",
+      "side": 1,
+      "message": "is it worth introducing a TryReduceConstructBuiltin or similar?",
+      "range": {
+        "startLine": 9618,
+        "startChar": 8,
+        "endLine": 9618,
+        "endChar": 14
+      },
+      "revId": "41c37d5d42e163059d18833b9a982db213d81fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
