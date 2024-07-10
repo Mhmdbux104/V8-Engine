@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5198bb12_7995bfc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-10T23:33:24Z",
+      "side": 1,
+      "message": "rubberstamp",
+      "revId": "40730c52cca9072c1dca5a34c6060503405f3d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fbfc846_9df76fa4",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-10T23:33:24Z",
+      "side": 1,
+      "message": "Why are these named \"value\" and \"type\"? This seems to be used as a generic pair, so maybe just \"first\" and \"second\"?",
+      "revId": "40730c52cca9072c1dca5a34c6060503405f3d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
