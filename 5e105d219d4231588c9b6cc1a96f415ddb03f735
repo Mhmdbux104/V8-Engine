@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e51f5ede_c33b723b",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-10T08:27:53Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure this cannot be correct. Torque and C++ have to agree on the offset of fields, otherwise all kinds of things can go wrong. I\u0027m curious how this is handled typically, because we have a bunch of definitions in Torque that add optional padding.",
+      "range": {
+        "startLine": 180,
+        "startChar": 16,
+        "endLine": 180,
+        "endChar": 62
+      },
+      "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
