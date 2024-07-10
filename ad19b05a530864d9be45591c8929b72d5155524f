@@ -16,6 +16,23 @@
       "message": "Could you please review this patch?",
       "revId": "ad19b05a530864d9be45591c8929b72d5155524f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d28adcc5_2405d701",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T09:55:43Z",
+      "side": 1,
+      "message": "Oli, PTAL",
+      "revId": "ad19b05a530864d9be45591c8929b72d5155524f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
