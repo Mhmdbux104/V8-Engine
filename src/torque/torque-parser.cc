@@ -49,6 +49,18 @@ class BuildFlags : public base::ContextualClass<BuildFlags> {
   BuildFlags() {
     build_flags_["V8_EXTERNAL_CODE_SPACE"] = V8_EXTERNAL_CODE_SPACE_BOOL;
     build_flags_["TAGGED_SIZE_8_BYTES"] = TargetArchitecture::TaggedSize() == 8;
+#if V8_TARGET_BIG_ENDIAN
+    build_flags_["TAGGED_SIZE_8_BYTES_BIG_ENDIAN"] =
+        TargetArchitecture::TaggedSize() == 8;
+#else
+    build_flags_["TAGGED_SIZE_8_BYTES_BIG_ENDIAN"] = false;
+#endif
+#if V8_TARGET_BIG_ENDIAN
+    build_flags_["TAGGED_SIZE_8_BYTES_NOT_BIG_ENDIAN"] = false;
+#else
+    build_flags_["TAGGED_SIZE_8_BYTES_NOT_BIG_ENDIAN"] =
+        TargetArchitecture::TaggedSize() == 8;
+#endif
 #ifdef V8_INTL_SUPPORT
     build_flags_["V8_INTL_SUPPORT"] = true;
 #else
