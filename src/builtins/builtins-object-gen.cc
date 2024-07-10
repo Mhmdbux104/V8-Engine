@@ -471,6 +471,14 @@ TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
                          FIRST_ANY_NONEXTENSIBLE_ELEMENTS_KIND,
                          LAST_ANY_NONEXTENSIBLE_ELEMENTS_KIND)));
 
+    // Chances are very slim that cloning is possible if we have different
+    // instance sizes.
+    // TODO(olivf): Re-Evaluate this once we have a faster target map lookup
+    // that does not need to go through the runtime.
+    TNode<IntPtrT> so_inst_size = LoadMapInstanceSizeInWords(so_map);
+    TNode<IntPtrT> to_inst_size = LoadMapInstanceSizeInWords(to_map);
+    GotoIfNot(IntPtrEqual(so_inst_size, to_inst_size), &slow_path);
+
     // Check if our particular source->target combination is fast clonable.
     // E.g., this ensures that we only have fast properties and in general that
     // the binary layout is compatible for `FastCloneJSObject`.
