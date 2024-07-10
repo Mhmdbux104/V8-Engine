@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "6f3b72825832ebacc5c8667b9238a1d4cdbae241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "739fef19_19593536",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1348395
+      },
+      "writtenOn": "2024-07-10T21:11:21Z",
+      "side": 1,
+      "message": "querying the windows version adds a lot of fiddling - instead you can use IsUserCetAvailableInEnvironment() and GetProcessMitigationPolicy().\n\nWe do this in chrome to record a metric - you could rework it to return a bool:\n\n```\nvoid RecordCetAvailability() {\n  bool available \u003d false;\n  auto is_user_cet_available_in_environment \u003d\n      reinterpret_cast\u003cdecltype(\u0026IsUserCetAvailableInEnvironment)\u003e(\n          ::GetProcAddress(::GetModuleHandleW(L\"kernel32.dll\"),\n                           \"IsUserCetAvailableInEnvironment\"));\n\n  if (is_user_cet_available_in_environment) {\n    available \u003d is_user_cet_available_in_environment(\n        USER_CET_ENVIRONMENT_WIN32_PROCESS);\n  }\n  base::UmaHistogramBoolean(\"Windows.CetAvailable\", available);\n\n  if (available) {\n    PROCESS_MITIGATION_USER_SHADOW_STACK_POLICY policy \u003d {0};\n    if (::GetProcessMitigationPolicy(GetCurrentProcess(),\n                                     ProcessUserShadowStackPolicy, \u0026policy,\n                                     sizeof(policy))) {\n      base::UmaHistogramBoolean(\"Windows.CetEnabled\",\n                                policy.EnableUserShadowStack);\n    }\n  }\n}\n```\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:chrome/services/util_win/processor_metrics.cc;l\u003d109",
+      "range": {
+        "startLine": 882,
+        "startChar": 6,
+        "endLine": 882,
+        "endChar": 41
+      },
+      "revId": "6f3b72825832ebacc5c8667b9238a1d4cdbae241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
