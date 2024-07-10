@@ -16,6 +16,24 @@
       "message": "If we don\u0027t do this we\u0027ll crash trying to reinitialize. Node.js hit this ...",
       "revId": "caa5149db1161d72b54906f08ba38ab41e893c0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c6af17_5a5eec06",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T16:02:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3af2c99d_423d24b0",
+      "revId": "caa5149db1161d72b54906f08ba38ab41e893c0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

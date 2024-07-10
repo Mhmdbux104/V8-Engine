@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c31a3645_19a1ae9e",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T16:02:10Z",
+      "side": 1,
+      "message": "we could be more explicit about this, by only checking `outer_scope_-\u003escope_info_.is_null()` here and `DCHECK(outer_scope_-\u003eis_script_scope())` in the else. No strong opinion though.",
+      "parentUuid": "5f6c1d44_b7606448",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 23
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "001ba3f7_7cb594bb",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 26
@@ -166,6 +190,30 @@
       "side": 1,
       "message": "I explictly didn\u0027t do that to make sure we don\u0027t get mismatches (have a scope info but think we don\u0027t need one)",
       "parentUuid": "449cb49f_9635e386",
+      "range": {
+        "startLine": 2698,
+        "startChar": 0,
+        "endLine": 2699,
+        "endChar": 39
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62d36bf_62186582",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2699,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T16:02:10Z",
+      "side": 1,
+      "message": "shouldn\u0027t we check that with a (D)CHECK instead then, that in the `else` path we have no reusable scope info?",
+      "parentUuid": "6ef0562a_9c2e1eca",
       "range": {
         "startLine": 2698,
         "startChar": 0,
@@ -413,6 +461,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4de3e700_003a78b2",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T16:02:10Z",
+      "side": 1,
+      "message": "Makes sense -- still worth mentioning in the commit message.",
+      "parentUuid": "458e7457_79db65d9",
+      "range": {
+        "startLine": 2138,
+        "startChar": 7,
+        "endLine": 2138,
+        "endChar": 43
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6057107_ced9e87a",
         "filename": "src/objects/scope-info.cc",
         "patchSetId": 26
@@ -448,6 +520,30 @@
       "side": 1,
       "message": "Uniqueness is checked by adding nullptr entries to the table for all scopes we visit; and checking that we never find a nullptr entry. We also clear the scopeinfo upon consuming, guaranteeing that we don\u0027t have 2 consumer scopes for the same scope info either.",
       "parentUuid": "b6057107_ced9e87a",
+      "range": {
+        "startLine": 732,
+        "startChar": 15,
+        "endLine": 732,
+        "endChar": 31
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a96b5c13_3810a07a",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T16:02:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e64a2631_5c7ecfdd",
       "range": {
         "startLine": 732,
         "startChar": 15,
@@ -505,6 +601,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c80851_294d5899",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T16:02:10Z",
+      "side": 1,
+      "message": "Oh amazing, the default constructor actually has a spec-defined source text...",
+      "parentUuid": "117e73f5_a97fbbca",
+      "range": {
+        "startLine": 738,
+        "startChar": 3,
+        "endLine": 740,
+        "endChar": 11
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b872b1c_7143efa2",
@@ -542,6 +662,30 @@
       "side": 1,
       "message": "Yeah DirectEval needs to know where it lives exactly to ensure that we don\u0027t get eval-cache hits for unrelated eval:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/interpreter/bytecode-generator.cc;l\u003d6270?q\u003dbytecode-generator\u0026ss\u003dchromium\n\nWhich is actually a little silly I guess, we could use context-\u003escope_info-\u003eStartPosition() instead of current_scope()-\u003estart_position(). That\u0027s an ortogonal change though...",
       "parentUuid": "1b872b1c_7143efa2",
+      "range": {
+        "startLine": 155,
+        "startChar": 16,
+        "endLine": 155,
+        "endChar": 34
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2f961d_8637e809",
+        "filename": "test/unittests/interpreter/bytecode_expectations/ForOfLoop.golden",
+        "patchSetId": 26
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T16:02:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d396936f_3effcb5d",
       "range": {
         "startLine": 155,
         "startChar": 16,
