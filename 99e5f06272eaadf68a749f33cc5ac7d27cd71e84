@@ -16,6 +16,29 @@
       "message": "Hello Victor, please take a look. Thanks.",
       "revId": "99e5f06272eaadf68a749f33cc5ac7d27cd71e84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d248ccaf_4f626ac7",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-10T09:12:13Z",
+      "side": 1,
+      "message": "What about creating a version of Print that adds the name Print(code, name); ?\nSo that other call sites could also use it?\nThen here we could just do:\n```\nPrint(*code, compilation_info-\u003etoplevel_function()-\u003eshared()-\u003eDebugNameCStr().get());\n```",
+      "range": {
+        "startLine": 767,
+        "startChar": 0,
+        "endLine": 775,
+        "endChar": 6
+      },
+      "revId": "99e5f06272eaadf68a749f33cc5ac7d27cd71e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
