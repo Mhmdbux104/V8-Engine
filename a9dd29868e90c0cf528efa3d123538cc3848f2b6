@@ -33,6 +33,24 @@
       "message": "Nit: between all heaps in the isolate group.",
       "revId": "a9dd29868e90c0cf528efa3d123538cc3848f2b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e234f6b4_ef566117",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 3435824
+      },
+      "writtenOn": "2024-07-10T20:54:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ebc238e7_bbe314db",
+      "revId": "a9dd29868e90c0cf528efa3d123538cc3848f2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
