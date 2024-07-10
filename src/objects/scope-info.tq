@@ -112,10 +112,11 @@ const kMaxInlinedLocalNamesSize:
 
 @generateBodyDescriptor
 extern class ScopeInfo extends HeapObject {
+  @if(TAGGED_SIZE_8_BYTES_BIG_ENDIAN) optional_padding: uint32;
+
   const flags: ScopeFlags;
 
-  @if(TAGGED_SIZE_8_BYTES) optional_padding: uint32;
-  @ifnot(TAGGED_SIZE_8_BYTES) optional_padding: void;
+  @if(TAGGED_SIZE_8_BYTES_NOT_BIG_ENDIAN) optional_padding: uint32;
 
   // The number of parameters. For non-function scopes this is 0.
   parameter_count: Smi;
