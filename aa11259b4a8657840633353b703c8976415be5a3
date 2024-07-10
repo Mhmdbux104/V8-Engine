@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c5bc00_2918a11e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7241,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T14:24:13Z",
+      "side": 1,
+      "message": "Oops.",
+      "parentUuid": "e6b491bf_95ae58b6",
+      "range": {
+        "startLine": 7241,
+        "startChar": 56,
+        "endLine": 7241,
+        "endChar": 68
+      },
+      "revId": "aa11259b4a8657840633353b703c8976415be5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2485579_11e5250a",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-07-09T06:37:54Z",
       "side": 1,
       "message": "God, why on earth did the previous TF developer think that this is a clear way to remove a node from the control chain??? 😭\n\nIt would be nice to add a comment explaining that this basically removes `node` from the control chain. (or, you could also hide this thing behind a helper function with a better name)",
+      "range": {
+        "startLine": 7255,
+        "startChar": 2,
+        "endLine": 7255,
+        "endChar": 46
+      },
+      "revId": "aa11259b4a8657840633353b703c8976415be5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "099ffba2_a00d9d75",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7255,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T14:24:13Z",
+      "side": 1,
+      "message": "We actually sort of have a helper, `RelaxControls`, except until now it only supported relaxing to the _existing_ control edge of the node. I now added an optional explicit control node parameter, and am using it here.",
+      "parentUuid": "f2485579_11e5250a",
       "range": {
         "startLine": 7255,
         "startChar": 2,

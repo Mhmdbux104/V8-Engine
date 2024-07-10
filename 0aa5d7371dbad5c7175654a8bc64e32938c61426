@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc4b48c_53d1952b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T14:24:13Z",
+      "side": 1,
+      "message": "Victor, PTAL since Darius is out. This has the Darius stamp of approval, I just adjusted a helper function to address comments (see https://chromium-review.googlesource.com/c/v8/v8/+/5679234/1..2)",
+      "revId": "0aa5d7371dbad5c7175654a8bc64e32938c61426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
