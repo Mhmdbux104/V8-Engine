@@ -16,6 +16,270 @@
       "message": "Matthias: PTAL.\n\nAdam: FYI.\n\nReviewers\u0027 guidance: start with `wasm-features.h` to see the beefed-up data structure. Most of the rest is plumbing.",
       "revId": "ff637f2f0b6ea0b68b4b7a38e98e1c78c90699ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6914225e_c6943593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-10T15:56:49Z",
+      "side": 1,
+      "message": "LGTM with comments (they are all nits)",
+      "revId": "ff637f2f0b6ea0b68b4b7a38e98e1c78c90699ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597ca6c5_024cd296",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-10T15:56:49Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t like using ternary operators just for creating control flow, I don\u0027t think it\u0027s great for readability.",
+      "range": {
+        "startLine": 1722,
+        "startChar": 2,
+        "endLine": 1726,
+        "endChar": 55
+      },
+      "revId": "ff637f2f0b6ea0b68b4b7a38e98e1c78c90699ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85299e8e_16376cc7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-10T15:56:49Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be const?",
+      "range": {
+        "startLine": 1691,
+        "startChar": 39,
+        "endLine": 1691,
+        "endChar": 58
+      },
+      "revId": "ff637f2f0b6ea0b68b4b7a38e98e1c78c90699ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e40388d_92365797",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2409,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-10T15:56:49Z",
+      "side": 1,
+      "message": "Are we sure we want to use r value references here and not use pass by value + move? That\u0027s at least the more common pattern and the only cost would be an extra move construction which is very cheap for `CompileTimeImports` and when inlined can be easily optimized away by the C++ compiler. (Same below for `AsyncCompileJob`)",
+      "range": {
+        "startLine": 2409,
+        "startChar": 4,
+        "endLine": 2409,
+        "endChar": 24
+      },
+      "revId": "ff637f2f0b6ea0b68b4b7a38e98e1c78c90699ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b72f64_961cbad9",
+        "filename": "src/wasm/streaming-decoder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-10T15:56:49Z",
+      "side": 1,
+      "message": "Nit: Same as in the other `CompileTimeImports\u0026\u0026` parameters, I\u0027m not convinced this change is very useful.",
+      "revId": "ff637f2f0b6ea0b68b4b7a38e98e1c78c90699ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab4ce1d_a215b808",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-10T15:56:49Z",
+      "side": 1,
+      "message": "If we need to copy, then this should probably be pass-by-value and then move it into the member which would avoid the copy if the caller has a temporary or can `std::move` into this constructor.",
+      "range": {
+        "startLine": 73,
+        "startChar": 28,
+        "endLine": 73,
+        "endChar": 53
+      },
+      "revId": "ff637f2f0b6ea0b68b4b7a38e98e1c78c90699ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "732e880e_8819bed8",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-10T15:56:49Z",
+      "side": 1,
+      "message": "If it can be a non-owning string in terms of lifetime, why would it make lookups more complicated? Couldn\u0027t we just store it as a `std::string_view` then?",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 25
+      },
+      "revId": "ff637f2f0b6ea0b68b4b7a38e98e1c78c90699ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0a921a_d0120fe0",
+        "filename": "src/wasm/wasm-features.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-10T15:56:49Z",
+      "side": 1,
+      "message": "What\u0027s the advantage over `std::string`? (It doesn\u0027t seem to be smaller than that and `std::string` shouldn\u0027t allocate for 4 characters either.)",
+      "range": {
+        "startLine": 144,
+        "startChar": 31,
+        "endLine": 144,
+        "endChar": 57
+      },
+      "revId": "ff637f2f0b6ea0b68b4b7a38e98e1c78c90699ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "968e6797_58251561",
+        "filename": "src/wasm/wasm-features.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-10T15:56:49Z",
+      "side": 1,
+      "message": "This would be simpler with `std::string` as well (and also the comparison functions below).",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 48
+      },
+      "revId": "ff637f2f0b6ea0b68b4b7a38e98e1c78c90699ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e8216e5_16ac1fdf",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-10T15:56:49Z",
+      "side": 1,
+      "message": "I guess, you\u0027d want to move this to a header or what is the TODO about? If you\u0027d like to submit it with the TODO, I\u0027d propose to add a text that is more obvious. 😊",
+      "range": {
+        "startLine": 49,
+        "startChar": 20,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "ff637f2f0b6ea0b68b4b7a38e98e1c78c90699ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0416fb4_892e4927",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-10T15:56:49Z",
+      "side": 1,
+      "message": "Why do we need to restore it? In the non-error case we don\u0027t restore it either?\nIs it OK to move this out of the shared_native_module that will then not have the correct `CompileTimeImports` any more?",
+      "range": {
+        "startLine": 1013,
+        "startChar": 6,
+        "endLine": 1015,
+        "endChar": 52
+      },
+      "revId": "ff637f2f0b6ea0b68b4b7a38e98e1c78c90699ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6846bd6_aa40bf9f",
+        "filename": "test/mjsunit/wasm/imported-strings-constants.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-10T15:56:49Z",
+      "side": 1,
+      "message": "Just to clarify: Is it spec\u0027ed like this? It sounds surprising to me... 😄",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 51
+      },
+      "revId": "ff637f2f0b6ea0b68b4b7a38e98e1c78c90699ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
