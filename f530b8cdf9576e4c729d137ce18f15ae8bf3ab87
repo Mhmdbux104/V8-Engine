@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f6c1d44_b7606448",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-10T15:45:41Z",
+      "side": 1,
+      "message": "Mostly because we actually shouldn\u0027t have ScopeInfo() unless it\u0027s a script scope. This way we\u0027re implicitly checking that invariant (we always deref the scope_info in the else case). Happy to restructure it...",
+      "parentUuid": "3e5a5578_8f8101e2",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 23
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "001ba3f7_7cb594bb",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 26
@@ -71,6 +95,30 @@
       "writtenOn": "2024-07-10T15:05:53Z",
       "side": 1,
       "message": "add comments here and to ScopeInfo that these need to be kept in sync.",
+      "range": {
+        "startLine": 2625,
+        "startChar": 11,
+        "endLine": 2625,
+        "endChar": 27
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e68b824_c518dd61",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2625,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-10T15:45:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "001ba3f7_7cb594bb",
       "range": {
         "startLine": 2625,
         "startChar": 11,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ef0562a_9c2e1eca",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2699,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-10T15:45:41Z",
+      "side": 1,
+      "message": "I explictly didn\u0027t do that to make sure we don\u0027t get mismatches (have a scope info but think we don\u0027t need one)",
+      "parentUuid": "449cb49f_9635e386",
+      "range": {
+        "startLine": 2698,
+        "startChar": 0,
+        "endLine": 2699,
+        "endChar": 39
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d649a2a2_c7f151b3",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 26
@@ -117,6 +189,30 @@
       "writtenOn": "2024-07-10T15:05:53Z",
       "side": 1,
       "message": "please commment that this is finding inner functions",
+      "range": {
+        "startLine": 2810,
+        "startChar": 4,
+        "endLine": 2810,
+        "endChar": 7
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00541541_6bb42054",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-10T15:45:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d649a2a2_c7f151b3",
       "range": {
         "startLine": 2810,
         "startChar": 4,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a0f572_fb32336e",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2811,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-10T15:45:41Z",
+      "side": 1,
+      "message": "We already just walk inner functions, so all those outer scope infos could be relevant for this function. I added a branch to avoid filling the table with scope infos for outer scopes.\n\nDone",
+      "parentUuid": "c3c8aabd_51e3463c",
+      "range": {
+        "startLine": 2811,
+        "startChar": 9,
+        "endLine": 2811,
+        "endChar": 48
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db2c6b9c_65debc19",
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "922f5f77_3c93b82a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2088,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-10T15:45:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db2c6b9c_65debc19",
+      "range": {
+        "startLine": 2088,
+        "startChar": 11,
+        "endLine": 2088,
+        "endChar": 13
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ec0506d_a32ce22a",
@@ -186,6 +330,30 @@
       "writtenOn": "2024-07-10T15:05:53Z",
       "side": 1,
       "message": "nit: `!IsCleared`",
+      "range": {
+        "startLine": 2092,
+        "startChar": 24,
+        "endLine": 2092,
+        "endChar": 30
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3303671_197aee4d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-10T15:45:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ec0506d_a32ce22a",
       "range": {
         "startLine": 2092,
         "startChar": 24,
@@ -221,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "458e7457_79db65d9",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-10T15:45:41Z",
+      "side": 1,
+      "message": "Mainly because it makes forwarding cheaper than having the table. The races we might get by not immediately keeping it alive here seem irrelevant?",
+      "parentUuid": "37961939_cec24e54",
+      "range": {
+        "startLine": 2138,
+        "startChar": 7,
+        "endLine": 2138,
+        "endChar": 43
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6057107_ced9e87a",
         "filename": "src/objects/scope-info.cc",
         "patchSetId": 26
@@ -232,6 +424,30 @@
       "writtenOn": "2024-07-10T15:05:53Z",
       "side": 1,
       "message": "is it possible to add a pass to the object verifier which checks uniqueness?",
+      "range": {
+        "startLine": 732,
+        "startChar": 15,
+        "endLine": 732,
+        "endChar": 31
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e64a2631_5c7ecfdd",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-10T15:45:41Z",
+      "side": 1,
+      "message": "Uniqueness is checked by adding nullptr entries to the table for all scopes we visit; and checking that we never find a nullptr entry. We also clear the scopeinfo upon consuming, guaranteeing that we don\u0027t have 2 consumer scopes for the same scope info either.",
+      "parentUuid": "b6057107_ced9e87a",
       "range": {
         "startLine": 732,
         "startChar": 15,
@@ -267,6 +483,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "117e73f5_a97fbbca",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-10T15:45:41Z",
+      "side": 1,
+      "message": "Not really, because positions are also used for Function.prototype.toString. We could also muck with it there, but ... blah. (Shu told me about Function.prototype.toString for this case...)",
+      "parentUuid": "ed240a78_4a81154c",
+      "range": {
+        "startLine": 738,
+        "startChar": 3,
+        "endLine": 740,
+        "endChar": 11
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b872b1c_7143efa2",
         "filename": "test/unittests/interpreter/bytecode_expectations/ForOfLoop.golden",
         "patchSetId": 26
@@ -278,6 +518,30 @@
       "writtenOn": "2024-07-10T15:05:53Z",
       "side": 1,
       "message": "what causes this change? Looks like the current scope start position?",
+      "range": {
+        "startLine": 155,
+        "startChar": 16,
+        "endLine": 155,
+        "endChar": 34
+      },
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d396936f_3effcb5d",
+        "filename": "test/unittests/interpreter/bytecode_expectations/ForOfLoop.golden",
+        "patchSetId": 26
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-10T15:45:41Z",
+      "side": 1,
+      "message": "Yeah DirectEval needs to know where it lives exactly to ensure that we don\u0027t get eval-cache hits for unrelated eval:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/interpreter/bytecode-generator.cc;l\u003d6270?q\u003dbytecode-generator\u0026ss\u003dchromium\n\nWhich is actually a little silly I guess, we could use context-\u003escope_info-\u003eStartPosition() instead of current_scope()-\u003estart_position(). That\u0027s an ortogonal change though...",
+      "parentUuid": "1b872b1c_7143efa2",
       "range": {
         "startLine": 155,
         "startChar": 16,
