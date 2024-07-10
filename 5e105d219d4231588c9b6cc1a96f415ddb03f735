@@ -70,6 +70,30 @@
       },
       "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5857451_481ad67a",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-10T11:24:41Z",
+      "side": 1,
+      "message": "It seems wrong that we read/write a full object slot here if we have 8 byte tagged size but only want to access 4 bytes. This would also be risky potentially on LE because we are reading the padding which we don\u0027t 0-initialize but what should contain half of an undefined.",
+      "parentUuid": "420f5bea_091f36b8",
+      "range": {
+        "startLine": 180,
+        "startChar": 16,
+        "endLine": 180,
+        "endChar": 62
+      },
+      "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
