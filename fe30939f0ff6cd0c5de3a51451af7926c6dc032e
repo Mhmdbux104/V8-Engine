@@ -16,6 +16,52 @@
       "message": "ptal",
       "revId": "fe30939f0ff6cd0c5de3a51451af7926c6dc032e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a477aa4_bc55e995",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-10T13:18:21Z",
+      "side": 1,
+      "message": "I guess we are always coming here with either `MARK_COMPACTOR` or `MINOR_MARK_SWEEPER`, right?\n\nSo, combining the two branches this is basically just\n```\nif (!heap_-\u003emark_compact_collector()-\u003eUseBackgroundThreadsInCycle()) {\n  return;\n}\n```\n?",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 586,
+        "endChar": 3
+      },
+      "revId": "fe30939f0ff6cd0c5de3a51451af7926c6dc032e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ee1acd_d313ac2a",
+        "filename": "src/heap/cppgc-js/cpp-heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-10T13:18:21Z",
+      "side": 1,
+      "message": "Is this actually what we want? This would mean that any new work added will just be processed in the atomic pause.\n\nThis is different from V8 on-allocation steps where we would continue with with marking.",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 17
+      },
+      "revId": "fe30939f0ff6cd0c5de3a51451af7926c6dc032e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
