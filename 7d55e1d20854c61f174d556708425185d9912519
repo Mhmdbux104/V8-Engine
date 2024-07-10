@@ -16,6 +16,23 @@
       "message": "While adding test files, I added a new test `await-using-with-sync-dispose-method.js` to test if `Symbol.dispose` and its closure works correctly. It actually helped to find a bug in `js-disposable-stack-inl.h`.",
       "revId": "7d55e1d20854c61f174d556708425185d9912519",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa64f23f_38744215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 49
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-10T16:37:15Z",
+      "side": 1,
+      "message": "Still lgtm",
+      "revId": "7d55e1d20854c61f174d556708425185d9912519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
