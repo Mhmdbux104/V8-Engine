@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "361db5b9_92cd6fd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-07-10T14:10:59Z",
+      "side": 1,
+      "message": "Andreas, PTAL at this small cleanup made possible by your recent ExternalReference changes.\n+Clemens for src/codegen ownership.",
+      "revId": "97a9ebb83e2b0a49eee2fcf9e450d2a4e704b25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
