@@ -59,6 +59,10 @@ class InliningTree : public ZoneObject {
            int64_t{wire_byte_size_} * size_factor;
   }
 
+  // TODO(dlehmann,manoskouk): We are running into this limit, e.g., for the
+  // upcoming JetStream 3 "argon2-wasm" line item.
+  // IIUC, this limit is in place because of the encoding of inlining IDs in
+  // a 6-bit bitfield in Turboshaft IR, which we should revisit.
   static constexpr int kMaxInlinedCount = 60;
 
   // Recursively expand the tree by expanding this node and children nodes etc.
@@ -210,7 +214,13 @@ void InliningTree::FullyExpand(const size_t initial_wire_byte_size) {
     }
     top->Inline();
     inlined_count++;
-    inlined_wire_byte_count += top->wire_byte_size_;
+    // For tiny functions, inlining may actually decrease generated code size
+    // because we have one less call and don't need to push arguments, etc.
+    // Subtract a little bit from the code size increase, such that inlining
+    // these tiny functions doesn't use up any of the budget.
+    constexpr int kOneLessCall = 12;
+    inlined_wire_byte_count += std::max(top->wire_byte_size_ - kOneLessCall, 0);
+
     if (top->feedback_found()) {
       if (top->depth_ < kMaxInliningNestingDepth) {
         if (v8_flags.trace_wasm_inlining) PrintF("queueing callees]\n");
@@ -243,14 +253,6 @@ bool InliningTree::SmallEnoughToInline(size_t initial_wire_byte_size,
                                        size_t inlined_wire_byte_count) {
   if (wire_byte_size_ > static_cast<int>(v8_flags.wasm_inlining_max_size)) {
     return false;
-  }
-  // For tiny functions, let's be a bit more generous.
-  if (wire_byte_size_ < 12) {
-    if (inlined_wire_byte_count > 100) {
-      inlined_wire_byte_count -= 100;
-    } else {
-      inlined_wire_byte_count = 0;
-    }
   }
   // For small-ish functions, the inlining budget is defined by the larger of
   // 1) the wasm_inlining_budget and
