@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994d8444_96c11252",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-10T06:33:35Z",
+      "side": 1,
+      "message": "ptal.\n\nThere is a bigger cleanup planned. But this should at least stop the crash reports from dcheck enabled clients.",
+      "revId": "7d30f6e6a9ffa1218f9ff4ab6d7a87a055ee74ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
