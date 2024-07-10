@@ -849,7 +849,7 @@ size_t WasmCodeAllocator::GetNumCodeSpaces() const {
 }
 
 NativeModule::NativeModule(WasmEnabledFeatures enabled,
-                           CompileTimeImports compile_imports,
+                           CompileTimeImports&& compile_imports,
                            DynamicTiering dynamic_tiering,
                            VirtualMemory code_space,
                            std::shared_ptr<const WasmModule> module,
@@ -859,7 +859,7 @@ NativeModule::NativeModule(WasmEnabledFeatures enabled,
           GetWasmEngine()->GetBarrierForBackgroundCompile()->TryLock()),
       code_allocator_(async_counters),
       enabled_features_(enabled),
-      compile_imports_(compile_imports),
+      compile_imports_(std::move(compile_imports)),
       module_(std::move(module)),
       fast_api_targets_(
           new std::atomic<Address>[module_->num_imported_functions]()),
@@ -2219,7 +2219,7 @@ bool WasmCodeManager::MemoryProtectionKeyWritable() {
 
 std::shared_ptr<NativeModule> WasmCodeManager::NewNativeModule(
     Isolate* isolate, WasmEnabledFeatures enabled,
-    CompileTimeImports compile_imports, size_t code_size_estimate,
+    CompileTimeImports&& compile_imports, size_t code_size_estimate,
     std::shared_ptr<const WasmModule> module) {
   if (total_committed_code_space_.load() >
       critical_committed_code_space_.load()) {
@@ -2278,7 +2278,7 @@ std::shared_ptr<NativeModule> WasmCodeManager::NewNativeModule(
   size_t size = code_space.size();
   Address end = code_space.end();
   std::shared_ptr<NativeModule> ret;
-  new NativeModule(enabled, compile_imports,
+  new NativeModule(enabled, std::move(compile_imports),
                    DynamicTiering{v8_flags.wasm_dynamic_tiering.value()},
                    std::move(code_space), std::move(module),
                    isolate->async_counters(), &ret);
@@ -2523,7 +2523,7 @@ NamesProvider* NativeModule::GetNamesProvider() {
 }
 
 size_t NativeModule::EstimateCurrentMemoryConsumption() const {
-  UPDATE_WHEN_CLASS_CHANGES(NativeModule, 536);
+  UPDATE_WHEN_CLASS_CHANGES(NativeModule, 576);
   size_t result = sizeof(NativeModule);
   result += module_->EstimateCurrentMemoryConsumption();
 
@@ -2539,6 +2539,11 @@ size_t NativeModule::EstimateCurrentMemoryConsumption() const {
   result += import_wrapper_cache_.EstimateCurrentMemoryConsumption();
   // For {tiering_budgets_}.
   result += module_->num_declared_functions * sizeof(uint32_t);
+
+  size_t external_storage = compile_imports_.constants_module().capacity();
+  if (external_storage > MagicModuleNameStorage::kInlineSize) {
+    result += external_storage;
+  }
 
   // For fast api call targets.
   result += module_->num_imported_functions *
