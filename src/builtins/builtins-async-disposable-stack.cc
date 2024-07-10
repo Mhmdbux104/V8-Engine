@@ -2,12 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/api/api.h"
 #include "src/base/logging.h"
 #include "src/builtins/builtins-utils-inl.h"
 #include "src/handles/maybe-handles.h"
 #include "src/objects/js-disposable-stack-inl.h"
 #include "src/objects/js-disposable-stack.h"
 #include "src/objects/js-promise.h"
+#include "src/objects/objects.h"
 #include "src/roots/roots.h"
 
 namespace v8 {
@@ -31,7 +33,27 @@ BUILTIN(AsyncDisposableStackOnFulfilled) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-BUILTIN(AsyncDisposableStackOnRejected) { UNIMPLEMENTED(); }
+BUILTIN(AsyncDisposableStackOnRejected) {
+  HandleScope scope(isolate);
+
+  Handle<JSDisposableStackBase> stack = Handle<JSDisposableStackBase>(
+      Cast<JSDisposableStackBase>(isolate->context()->get(static_cast<int>(
+          JSDisposableStackBase::AsyncDisposableStackContextSlots::kStack))),
+      isolate);
+  Handle<Object> maybe_error = Handle<Object>(
+      Cast<Object>(isolate->context()->get(static_cast<int>(
+          JSDisposableStackBase::AsyncDisposableStackContextSlots::kError))),
+      isolate);
+
+  // MaybeHandle<Object> maybe_new_error = HandleErrorInDisposal(isolate,
+  // (IsHole(*maybe_error) ? MaybeHandle<Object>() : maybe_error));
+
+  JSDisposableStackBase::DisposeResources(
+      isolate, stack,
+      (IsHole(*maybe_error) ? MaybeHandle<Object>() : maybe_error),
+      DisposableStackResourcesType::kAtLeastOneAsync);
+  return ReadOnlyRoots(isolate).exception();
+}
 
 // Part of
 // https://tc39.es/proposal-explicit-resource-management/#sec-getdisposemethod
@@ -52,21 +74,27 @@ BUILTIN(AsyncDisposeFromSyncDispose) {
           JSDisposableStackBase::AsyncDisposeFromSyncDisposeContextSlots::
               kMethod))),
       isolate);
+
+  v8::TryCatch try_catch(reinterpret_cast<v8::Isolate*>(isolate));
+  try_catch.SetVerbose(false);
+  try_catch.SetCaptureMessage(false);
+
   MaybeHandle<Object> result = Execution::Call(
       isolate, sync_method, ReadOnlyRoots(isolate).undefined_value_handle(), 0,
       nullptr);
 
   Handle<Object> result_handle;
 
-  if (result.ToHandle(&result_handle)) {
+  if (result.is_null()) {
+    //        d. IfAbruptRejectPromise(result, promiseCapability).
+    CHECK(try_catch.HasCaught());
+    // Handle<Object> exception = Utils::OpenHandle(*try_catch.Exception());
+    JSPromise::Reject(promise, Handle<Object>());
+  } else if (result.ToHandle(&result_handle)) {
     //        e. Perform ? Call(promiseCapability.[[Resolve]], undefined, «
     //        undefined »).
     JSPromise::Resolve(promise, result_handle).ToHandleChecked();
-  } else {
-    //        d. IfAbruptRejectPromise(result, promiseCapability).
-    UNIMPLEMENTED();
   }
-
   //        f. Return promiseCapability.[[Promise]].
   return *promise;
 }
