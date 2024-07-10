@@ -814,13 +814,13 @@ class MaglevGraphBuilder {
   case interpreter::Bytecode::k##name: \
     Visit##name();                     \
     break;
-      BYTECODE_LIST(BYTECODE_CASE)
+      BYTECODE_LIST(BYTECODE_CASE, BYTECODE_CASE)
 #undef BYTECODE_CASE
     }
   }
 
 #define BYTECODE_VISITOR(name, ...) void Visit##name();
-  BYTECODE_LIST(BYTECODE_VISITOR)
+  BYTECODE_LIST(BYTECODE_VISITOR, BYTECODE_VISITOR)
 #undef BYTECODE_VISITOR
 
 #define DECLARE_VISITOR(name, ...) \

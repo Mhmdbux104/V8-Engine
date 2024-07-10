@@ -67,7 +67,7 @@ class CodeAssemblerState;
                     Zone* phase_zone)                                     \
         : BaseAssembler(data, graph, phase_zone) {}                       \
     void Generate##Name##Impl();                                          \
-    using BaseAssembler::Asm;                                             \
+    /*using BaseAssembler::Asm;*/                                         \
   };                                                                      \
   void Builtins::Generate_##Name(                                         \
       compiler::turboshaft::PipelineData* data, Isolate* isolate,         \

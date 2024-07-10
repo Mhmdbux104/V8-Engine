@@ -163,6 +163,12 @@ struct RegisterComponent
 };
 }  // namespace detail
 
+struct CustomPipelineDataComponent {
+  explicit CustomPipelineDataComponent(const char* name) : name(name) {}
+
+  const char* name;
+};
+
 template <typename P>
 struct produces_printable_graph
     : public detail::produces_printable_graph_impl<P> {};
@@ -301,6 +307,27 @@ class V8_EXPORT_PRIVATE PipelineData {
   void ClearRegisterComponent() {
     DCHECK(register_component_.has_value());
     register_component_.reset();
+  }
+
+  template <typename T, typename = std::enable_if_t<
+                            std::is_base_of_v<CustomPipelineDataComponent, T>>>
+  void InitializeCustomComponent(std::unique_ptr<T> custom_component) {
+    DCHECK_NULL(custom_component_);
+    custom_component_ = std::move(custom_component);
+  }
+
+  std::unique_ptr<CustomPipelineDataComponent> ReleaseCustomComponent(
+      const char* name) {
+    DCHECK_NOT_NULL(custom_component_);
+    DCHECK_EQ(std::strcmp(custom_component_->name, name), 0);
+    return std::move(custom_component_);
+  }
+
+  template <typename T>
+  T& GetCustomComponent(const char* name) {
+    DCHECK_NOT_NULL(custom_component_);
+    DCHECK_EQ(std::strcmp(custom_component_->name, name), 0);
+    return *static_cast<T*>(custom_component_.get());
   }
 
   AccountingAllocator* allocator() const;
@@ -470,6 +497,9 @@ class V8_EXPORT_PRIVATE PipelineData {
   base::Optional<CodegenComponent> codegen_component_;
   base::Optional<InstructionComponent> instruction_component_;
   base::Optional<RegisterComponent> register_component_;
+  // For now we only support at most one custom component, we can extend this
+  // when necessary.
+  std::unique_ptr<CustomPipelineDataComponent> custom_component_;
 
 #if V8_ENABLE_WEBASSEMBLY
   // TODO(14108): Consider splitting wasm members into its own WasmPipelineData

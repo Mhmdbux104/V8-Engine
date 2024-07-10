@@ -57,6 +57,7 @@ class ZoneStats;
 
 namespace turboshaft {
 class PipelineData;
+struct CustomPipelineDataComponent;
 }
 
 struct InstructionRangesAsJSON {
@@ -65,6 +66,17 @@ struct InstructionRangesAsJSON {
 };
 
 std::ostream& operator<<(std::ostream& out, const InstructionRangesAsJSON& s);
+
+using TurboshaftAssemblerGenerator =
+    void (*)(compiler::turboshaft::PipelineData*, Isolate*,
+             compiler::turboshaft::Graph&, Zone*);
+Handle<Code> BuildWithTurboshaftAssemblerImpl(
+    Isolate* isolate, Builtin builtin, TurboshaftAssemblerGenerator generator,
+    std::function<compiler::CallDescriptor*(Zone*)> call_descriptor_builder,
+    const char* name, const AssemblerOptions& options,
+    CodeKind code_kind = CodeKind::BUILTIN,
+    std::unique_ptr<turboshaft::CustomPipelineDataComponent> custom_component =
+        {});
 
 class Pipeline : public AllStatic {
  public:

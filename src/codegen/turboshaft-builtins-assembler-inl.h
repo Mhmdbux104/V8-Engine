@@ -44,6 +44,8 @@ namespace v8::internal {
 
 #include "src/compiler/turboshaft/define-assembler-macros.inc"
 
+enum IsKnownTaggedPointer { kNo, kYes };
+
 namespace detail {
 
 // TODO(nicohartmann): Rename once CSA is (mostly) gone.
@@ -240,10 +242,11 @@ class BuiltinsReducer : public Next {
     return number;
   }
 
-  enum IsKnownTaggedPointer { kNo, kYes };
   class FeedbackValues {};
 
-  V<Word32> IsBigIntInstanceType(V<Word32> instance_type) { UNIMPLEMENTED(); }
+  V<Word32> IsBigIntInstanceType(ConstOrV<Word32> instance_type) {
+    return InstanceTypeEqual(instance_type, BIGINT_TYPE);
+  }
   V<Word32> IsSmallBigInt(V<BigInt> value) { UNIMPLEMENTED(); }
   V<Word32> InstanceTypeEqual(ConstOrV<Word32> instance_type,
                               ConstOrV<Word32> other_instance_type) {

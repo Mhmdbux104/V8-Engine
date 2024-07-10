@@ -86,6 +86,16 @@ struct RuntimeCallDescriptor {
         Operator::kNoDeopt | Operator::kNoThrow;
   };
 
+  struct BigIntUnaryOp : public Descriptor<BigIntUnaryOp> {
+    static constexpr auto kFunction = Runtime::kBigIntUnaryOp;
+    using arguments_t = std::tuple<V<BigInt>, V<Smi>>;
+    using result_t = V<BigInt>;
+
+    static constexpr bool kNeedsFrameState = false;
+    static constexpr Operator::Properties kProperties =
+        Operator::kNoDeopt | Operator::kNoThrow;
+  };
+
   struct DateCurrentTime : public Descriptor<DateCurrentTime> {
     static constexpr auto kFunction = Runtime::kDateCurrentTime;
     using arguments_t = std::tuple<>;

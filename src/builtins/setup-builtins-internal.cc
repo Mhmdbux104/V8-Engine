@@ -93,9 +93,6 @@ AssemblerOptions BuiltinAssemblerOptions(Isolate* isolate, Builtin builtin) {
 
 using MacroAssemblerGenerator = void (*)(MacroAssembler*);
 using CodeAssemblerGenerator = void (*)(compiler::CodeAssemblerState*);
-using TurboshaftAssemblerGenerator =
-    void (*)(compiler::turboshaft::PipelineData*, Isolate*,
-             compiler::turboshaft::Graph&, Zone*);
 
 Handle<Code> BuildPlaceholder(Isolate* isolate, Builtin builtin) {
   HandleScope scope(isolate);
@@ -189,50 +186,20 @@ Tagged<Code> BuildAdaptor(Isolate* isolate, Builtin builtin,
   return *code;
 }
 
-inline constexpr char kTempZoneName[] = "temp-zone";
-inline constexpr char kBuiltinCompilationZoneName[] =
-    "builtin-compilation-zone";
-
-Tagged<Code> BuildWithTurboshaftAssemblerImpl(
-    Isolate* isolate, Builtin builtin, TurboshaftAssemblerGenerator generator,
-    std::function<compiler::CallDescriptor*(Zone*)> call_descriptor_builder,
-    const char* name) {
-  HandleScope scope(isolate);
-  using namespace compiler::turboshaft;  // NOLINT(build/namespaces)
-
-  compiler::ZoneStats zone_stats(isolate->allocator());
-  ZoneWithName<kBuiltinCompilationZoneName> zone(&zone_stats,
-                                                 kBuiltinCompilationZoneName);
-  OptimizedCompilationInfo info(base::CStrVector(name), zone, CodeKind::BUILTIN,
-                                builtin);
-
-  PipelineData data(&zone_stats, TurboshaftPipelineKind::kTSABuiltin, isolate,
-                    &info, kNoSourcePosition,
-                    BuiltinAssemblerOptions(isolate, builtin));
-  data.InitializeGraphComponent(nullptr);
-  ZoneWithName<kTempZoneName> temp_zone(&zone_stats, kTempZoneName);
-  generator(&data, isolate, data.graph(), temp_zone);
-
-  compiler::CallDescriptor* call_descriptor = call_descriptor_builder(zone);
-
-  Handle<Code> code = compiler::Pipeline::GenerateCodeForTurboshaftBuiltin(
-                          &data, call_descriptor, builtin, name,
-                          ProfileDataFromFile::TryRead(name))
-                          .ToHandleChecked();
-  return *code;
-}
-
 // Builder for builtins implemented in Turboshaft with JS linkage.
 V8_NOINLINE Tagged<Code> BuildWithTurboshaftAssemblerJS(
-    Isolate* isolate, Builtin builtin, TurboshaftAssemblerGenerator generator,
-    int argc, const char* name) {
-  return BuildWithTurboshaftAssemblerImpl(
+    Isolate* isolate, Builtin builtin,
+    compiler::TurboshaftAssemblerGenerator generator, int argc,
+    const char* name) {
+  HandleScope scope(isolate);
+  Handle<Code> code = compiler::BuildWithTurboshaftAssemblerImpl(
       isolate, builtin, generator,
       [argc](Zone* zone) {
         return compiler::Linkage::GetJSCallDescriptor(
             zone, false, argc, compiler::CallDescriptor::kCanUseRoots);
       },
-      name);
+      name, BuiltinAssemblerOptions(isolate, builtin));
+  return *code;
 }
 
 // Builder for builtins implemented in TurboFan with JS linkage.
@@ -256,9 +223,11 @@ V8_NOINLINE Tagged<Code> BuildWithCodeStubAssemblerJS(
 
 // Builder for builtins implemented in Turboshaft with CallStub linkage.
 V8_NOINLINE Tagged<Code> BuildWithTurboshaftAssemblerCS(
-    Isolate* isolate, Builtin builtin, TurboshaftAssemblerGenerator generator,
+    Isolate* isolate, Builtin builtin,
+    compiler::TurboshaftAssemblerGenerator generator,
     CallDescriptors::Key interface_descriptor, const char* name) {
-  return BuildWithTurboshaftAssemblerImpl(
+  HandleScope scope(isolate);
+  Handle<Code> code = compiler::BuildWithTurboshaftAssemblerImpl(
       isolate, builtin, generator,
       [interface_descriptor](Zone* zone) {
         CallInterfaceDescriptor descriptor(interface_descriptor);
@@ -268,7 +237,8 @@ V8_NOINLINE Tagged<Code> BuildWithTurboshaftAssemblerCS(
             compiler::CallDescriptor::kNoFlags,
             compiler::Operator::kNoProperties);
       },
-      name);
+      name, BuiltinAssemblerOptions(isolate, builtin));
+  return *code;
 }
 
 // Builder for builtins implemented in TurboFan with CallStub linkage.

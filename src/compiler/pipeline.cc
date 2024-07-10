@@ -4156,6 +4156,40 @@ bool PipelineImpl::CommitDependencies(Handle<Code> code) {
          data_->dependencies()->Commit(code);
 }
 
+inline constexpr char kBuiltinCompilationZoneName[] =
+    "builtin-compilation-zone";
+
+Handle<Code> BuildWithTurboshaftAssemblerImpl(
+    Isolate* isolate, Builtin builtin, TurboshaftAssemblerGenerator generator,
+    std::function<compiler::CallDescriptor*(Zone*)> call_descriptor_builder,
+    const char* name, const AssemblerOptions& options, CodeKind code_kind,
+    std::unique_ptr<turboshaft::CustomPipelineDataComponent> custom_component) {
+  using namespace compiler::turboshaft;  // NOLINT(build/namespaces)
+
+  compiler::ZoneStats zone_stats(isolate->allocator());
+  ZoneWithName<kBuiltinCompilationZoneName> zone(&zone_stats,
+                                                 kBuiltinCompilationZoneName);
+  OptimizedCompilationInfo info(base::CStrVector(name), zone, code_kind,
+                                builtin);
+
+  PipelineData data(&zone_stats, TurboshaftPipelineKind::kTSABuiltin, isolate,
+                    &info, kNoSourcePosition, options);
+  data.InitializeGraphComponent(nullptr);
+  if (custom_component) {
+    data.InitializeCustomComponent(std::move(custom_component));
+  }
+  ZoneWithName<kTempZoneName> temp_zone(&zone_stats, kTempZoneName);
+  generator(&data, isolate, data.graph(), temp_zone);
+
+  compiler::CallDescriptor* call_descriptor = call_descriptor_builder(zone);
+
+  Handle<Code> code = compiler::Pipeline::GenerateCodeForTurboshaftBuiltin(
+                          &data, call_descriptor, builtin, name,
+                          ProfileDataFromFile::TryRead(name))
+                          .ToHandleChecked();
+  return code;
+}
+
 namespace {
 
 void TraceSequence(OptimizedCompilationInfo* info, TFPipelineData* data,
