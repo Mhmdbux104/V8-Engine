@@ -22,6 +22,30 @@
       },
       "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "214529dc_ef60160a",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-10T08:53:15Z",
+      "side": 1,
+      "message": "Please help me understand that. Why does endianess even make a difference here. In both cases the definition of an object\n```\n{\n  ScopeFlags flags;\n  uint32 padding;\n}\n```\nshould lead to `flags` being at offset 0 from the object start (or rather after the base class object), regardless of endianess, no? Is Torque generating different numbers?",
+      "parentUuid": "e51f5ede_c33b723b",
+      "range": {
+        "startLine": 180,
+        "startChar": 16,
+        "endLine": 180,
+        "endChar": 62
+      },
+      "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
