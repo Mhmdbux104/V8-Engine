@@ -67,6 +67,7 @@ FEATURE_FLAGS = {
     'explicit-resource-management': '--js_explicit_resource_management',
     'decorators': '--js-decorators',
     'promise-try': '--js-promise-try',
+    'source-phase-imports': '--js-source-phase-imports --allow-natives-syntax',
 }
 
 SKIPPED_FEATURES = set([])
@@ -75,7 +76,7 @@ TEST262_DIR = Path(__file__).resolve().parent
 BASE_DIR = TEST262_DIR.parents[1]
 
 TEST_262_HARNESS_FILES = ["sta.js", "assert.js"]
-TEST_262_NATIVE_FILES = ["detachArrayBuffer.js"]
+TEST_262_NATIVE_FILES = ["abstractModuleSource.js", "detachArrayBuffer.js"]
 
 TEST_262_SUITE_PATH = Path("data") / "test"
 TEST_262_HARNESS_PATH = Path("data") / "harness"
@@ -221,10 +222,14 @@ class TestCase(testcase.D8TestCase):
     harness_args = []
     if "raw" not in self.test_record.get("flags", []):
       harness_args = list(self.suite.harness)
-    return (harness_args + ([self.suite.root / "harness-agent.js"]
-                            if self.__needs_harness_agent() else []) +
+    return (harness_args +
+            ([self.suite.root /
+              "harness-agent.js"] if self.__needs_harness_agent() else []) +
             ([self.suite.root / "harness-ishtmldda.js"]
              if "IsHTMLDDA" in self.test_record.get("features", []) else []) +
+            ([self.suite.root /
+              "harness-abstractmodulesource.js"] if "source-phase-imports"
+             in self.test_record.get("features", []) else []) +
             ([self.suite.root / "harness-adapt-donotevaluate.js"]
              if self.fail_phase_only and not self._fail_phase_reverse else []) +
             ([self.suite.root / "harness-done.js"]
