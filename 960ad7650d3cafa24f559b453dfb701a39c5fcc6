@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fde975b3_0eb88497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-10T13:48:02Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "960ad7650d3cafa24f559b453dfb701a39c5fcc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f10463fc_ef3da42b",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 2068,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-10T13:48:02Z",
+      "side": 1,
+      "message": "🎉🎉🎉 (Doesn\u0027t mean it works, but still a huge milestone! Next step will be adding the fuzzer to clusterfuzz.)",
+      "range": {
+        "startLine": 2068,
+        "startChar": 2,
+        "endLine": 2068,
+        "endChar": 64
+      },
+      "revId": "960ad7650d3cafa24f559b453dfb701a39c5fcc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
