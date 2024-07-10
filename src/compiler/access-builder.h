@@ -104,6 +104,11 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to JSFunction::feedback_cell() field.
   static FieldAccess ForJSFunctionFeedbackCell();
 
+#ifdef V8_ENABLE_SANDBOX
+  // Provides access to JSFunction::dispatch_handle() field.
+  static FieldAccess ForJSFunctionDispatchHandle();
+#endif  // V8_ENABLE_SANDBOX
+
   // Provides access to JSBoundFunction::bound_target_function() field.
   static FieldAccess ForJSBoundFunctionBoundTargetFunction();
 
@@ -376,6 +381,9 @@ class V8_EXPORT_PRIVATE AccessBuilder final
 
   // Provides access to FeedbackCell fields.
   static FieldAccess ForFeedbackCellInterruptBudget();
+#ifdef V8_ENABLE_SANDBOX
+  static FieldAccess ForFeedbackCellDispatchHandle();
+#endif  // V8_ENABLE_SANDBOX
 
   // Provides access to a FeedbackVector fields.
   static FieldAccess ForFeedbackVectorInvocationCount();

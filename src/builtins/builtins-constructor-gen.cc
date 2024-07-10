@@ -274,12 +274,20 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
     BIND(&done);
   }
 
-  static_assert(JSFunction::kSizeWithoutPrototype == 7 * kTaggedSize);
+  static_assert(JSFunction::kSizeWithoutPrototype == 8 * kTaggedSize);
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kFeedbackCellOffset,
                                  feedback_cell);
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kSharedFunctionInfoOffset,
                                  shared_function_info);
   StoreObjectFieldNoWriteBarrier(result, JSFunction::kContextOffset, context);
+#ifdef V8_ENABLE_SANDBOX
+  // TODO(olivf): do we potentially need to allocate a dedicated dispatch entry
+  // here if this is the first JSFunction for the given feedback cell.
+  TNode<JSDispatchHandleT> dispatch_handle = LoadObjectField<JSDispatchHandleT>(
+      feedback_cell, FeedbackCell::kDispatchHandleOffset);
+  StoreObjectFieldNoWriteBarrier(result, JSFunction::kDispatchHandleOffset,
+                                 dispatch_handle);
+#endif  // V8_ENABLE_SANDBOX
   TNode<Code> lazy_builtin =
       HeapConstantNoHole(BUILTIN_CODE(isolate(), CompileLazy));
   StoreCodePointerField(result, JSFunction::kCodeOffset, lazy_builtin);
