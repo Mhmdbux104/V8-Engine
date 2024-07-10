@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb5949d_f4c36dc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T14:02:11Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "5ba2feab2d3c05113cdb00b51d433475975f3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6fb7431_cbf5bec7",
+        "filename": "test/cctest/test-api-interceptors.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6089,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T14:02:11Z",
+      "side": 1,
+      "message": "I wonder whether this is intentional actually...",
+      "range": {
+        "startLine": 6089,
+        "startChar": 0,
+        "endLine": 6089,
+        "endChar": 59
+      },
+      "revId": "5ba2feab2d3c05113cdb00b51d433475975f3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
