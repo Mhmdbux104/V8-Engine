@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "75fb978a_1fb7b295",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-07-10T15:28:26Z",
+      "side": 1,
+      "message": "This is relevant for both chromium:1154636 and chromium:42203776, added links!",
+      "parentUuid": "0783b581_47fa5eb8",
+      "revId": "99aa5fc75ed41b209a8015afe1091c48f1c6af11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6b8abc4c_e52e5b9d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
