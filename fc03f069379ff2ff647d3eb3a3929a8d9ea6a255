@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07426670_39f66567",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-10T15:43:04Z",
+      "side": 1,
+      "message": "Thanks for the review! Comment addressed (ps2) and rebased (ps3); landing.",
+      "revId": "fc03f069379ff2ff647d3eb3a3929a8d9ea6a255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
