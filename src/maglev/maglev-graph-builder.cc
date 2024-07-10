@@ -28,6 +28,7 @@
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/processed-feedback.h"
 #include "src/deoptimizer/deoptimize-reason.h"
+#include "src/execution/protectors.h"
 #include "src/flags/flags.h"
 #include "src/handles/maybe-handles-inl.h"
 #include "src/ic/handler-configuration-inl.h"
@@ -8219,6 +8220,12 @@ ReduceResult MaglevGraphBuilder::DoTryReduceMathRound(CallArguments& args,
   return AddNewNode<Float64Round>({float64_value}, kind);
 }
 
+ReduceResult MaglevGraphBuilder::TryReduceArrayConstructor(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  RETURN_IF_DONE(ReduceArrayConstructor(target, args));
+  return ReduceResult::Fail();
+}
+
 ReduceResult MaglevGraphBuilder::TryReduceStringConstructor(
     compiler::JSFunctionRef target, CallArguments& args) {
   if (args.count() == 0) {
@@ -9498,8 +9505,11 @@ ValueNode* MaglevGraphBuilder::BuildElementsArray(int length) {
 
 ReduceResult MaglevGraphBuilder::ReduceArrayConstructor(
     compiler::JSFunctionRef array_function, CallArguments& args,
-    compiler::AllocationSiteRef allocation_site) {
-  ElementsKind elements_kind = allocation_site.GetElementsKind();
+    compiler::OptionalAllocationSiteRef maybe_allocation_site) {
+  ElementsKind elements_kind =
+      maybe_allocation_site.has_value()
+          ? maybe_allocation_site->GetElementsKind()
+          : array_function.initial_map(broker()).elements_kind();
   // TODO(victorgomes): Support double elements array.
   if (IsDoubleElementsKind(elements_kind)) return ReduceResult::Fail();
   DCHECK(IsFastElementsKind(elements_kind));
@@ -9509,13 +9519,27 @@ ReduceResult MaglevGraphBuilder::ReduceArrayConstructor(
       broker(), array_function, elements_kind, args.count(), maybe_length);
   if (!maybe_initial_map.has_value()) return ReduceResult::Fail();
   compiler::MapRef initial_map = maybe_initial_map.value();
-
   compiler::SlackTrackingPrediction slack_tracking_prediction =
       broker()->dependencies()->DependOnInitialMapInstanceSizePrediction(
           array_function);
-  AllocationType allocation_type =
-      broker()->dependencies()->DependOnPretenureMode(allocation_site);
-  broker()->dependencies()->DependOnElementsKind(allocation_site);
+
+  // Tells whether we are protected by either the {site} or a
+  // protector cell to do certain speculative optimizations.
+  bool can_inline_call = false;
+  AllocationType allocation_type = AllocationType::kYoung;
+
+  if (maybe_allocation_site) {
+    can_inline_call = maybe_allocation_site->CanInlineCall();
+    allocation_type =
+        broker()->dependencies()->DependOnPretenureMode(*maybe_allocation_site);
+    broker()->dependencies()->DependOnElementsKind(*maybe_allocation_site);
+  } else {
+    compiler::PropertyCellRef array_constructor_protector = MakeRef(
+        broker(), local_isolate()->factory()->array_constructor_protector());
+    array_constructor_protector.CacheAsProtector(broker());
+    can_inline_call = array_constructor_protector.value(broker()).AsSmi() ==
+                      Protectors::kProtectorValid;
+  }
 
   if (args.count() == 0) {
     return BuildAndAllocateJSArray(
@@ -9535,7 +9559,7 @@ ReduceResult MaglevGraphBuilder::ReduceArrayConstructor(
   // allocate an array with one element.
   // We don't know anything about the length, so we rely on the allocation
   // site to avoid deopt loops.
-  if (args.count() == 1 && allocation_site.CanInlineCall()) {
+  if (args.count() == 1 && can_inline_call) {
     return SelectReduction(
         [&](auto& builder) {
           return BuildBranchIfInt32Compare(builder,
@@ -9565,17 +9589,8 @@ ReduceResult MaglevGraphBuilder::ReduceConstruct(
     compiler::HeapObjectRef feedback_target, ValueNode* target,
     ValueNode* new_target, CallArguments& args,
     compiler::FeedbackSource& feedback_source) {
-  if (feedback_target.IsAllocationSite()) {
-    // The feedback is an AllocationSite, which means we have called the
-    // Array function and collected transition (and pretenuring) feedback
-    // for the resulting arrays.  This has to be kept in sync with the
-    // implementation in Ignition.
-    compiler::JSFunctionRef array_function =
-        broker()->target_native_context().array_function(broker());
-    RETURN_IF_ABORT(BuildCheckValue(target, array_function));
-    return ReduceArrayConstructor(array_function, args,
-                                  feedback_target.AsAllocationSite());
-  } else if (feedback_target.map(broker()).is_constructor()) {
+  DCHECK(!feedback_target.IsAllocationSite());
+  if (feedback_target.map(broker()).is_constructor()) {
     if (target != new_target) return ReduceResult::Fail();
     if (feedback_target.IsJSFunction()) {
       compiler::JSFunctionRef function = feedback_target.AsJSFunction();
@@ -9598,8 +9613,30 @@ ReduceResult MaglevGraphBuilder::ReduceConstruct(
         return ReduceResult::Fail();
       }
 
-      // TODO(victorgomes): specialize for known constants targets, specially
-      // ArrayConstructor.
+      // TODO(victorgomes): specialize for moew known constants targets.
+      if (sfi.HasBuiltinId()) {
+        switch (sfi.builtin_id()) {
+          case Builtin::kArrayConstructor: {
+            RETURN_IF_DONE(ReduceArrayConstructor(function, args));
+            break;
+          }
+          case Builtin::kObjectConstructor: {
+            // If no value is passed, we can immediately lower to a simple
+            // constructor.
+            if (args.count() == 0) {
+              ValueNode* result = BuildInlinedAllocation(
+                  CreateJSConstructor(function), AllocationType::kYoung);
+              // TODO(leszeks): Don't eagerly clear the raw allocation, have the
+              // next side effect clear it.
+              ClearCurrentAllocationBlock();
+              return result;
+            }
+            break;
+          }
+          default:
+            break;
+        }
+      }
 
       if (sfi.construct_as_builtin()) {
         // TODO(victorgomes): Inline JSBuiltinsConstructStub.
@@ -9702,20 +9739,32 @@ void MaglevGraphBuilder::BuildConstruct(
   DCHECK_EQ(processed_feedback.kind(), compiler::ProcessedFeedback::kCall);
   compiler::OptionalHeapObjectRef feedback_target =
       processed_feedback.AsCall().target();
-  if (feedback_target.has_value()) {
+  if (feedback_target.has_value() && feedback_target->IsAllocationSite()) {
+    // The feedback is an AllocationSite, which means we have called the
+    // Array function and collected transition (and pretenuring) feedback
+    // for the resulting arrays.
+    compiler::JSFunctionRef array_function =
+        broker()->target_native_context().array_function(broker());
+    RETURN_VOID_IF_ABORT(BuildCheckValue(target, array_function));
     PROCESS_AND_RETURN_IF_DONE(
-        ReduceConstruct(feedback_target.value(), target, new_target, args,
-                        feedback_source),
+        ReduceArrayConstructor(array_function, args,
+                               feedback_target->AsAllocationSite()),
         SetAccumulator);
+  } else {
+    if (feedback_target.has_value()) {
+      PROCESS_AND_RETURN_IF_DONE(
+          ReduceConstruct(feedback_target.value(), target, new_target, args,
+                          feedback_source),
+          SetAccumulator);
+    }
+    if (compiler::OptionalHeapObjectRef maybe_constant =
+            TryGetConstant(target)) {
+      PROCESS_AND_RETURN_IF_DONE(
+          ReduceConstruct(maybe_constant.value(), target, new_target, args,
+                          feedback_source),
+          SetAccumulator);
+    }
   }
-
-  if (compiler::OptionalHeapObjectRef maybe_constant = TryGetConstant(target)) {
-    PROCESS_AND_RETURN_IF_DONE(
-        ReduceConstruct(maybe_constant.value(), target, new_target, args,
-                        feedback_source),
-        SetAccumulator);
-  }
-
   ValueNode* context = GetContext();
   SetAccumulator(BuildGenericConstruct(target, new_target, context, args,
                                        feedback_source));

@@ -1823,6 +1823,7 @@ class MaglevGraphBuilder {
 #endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
 
 #define MAGLEV_REDUCED_BUILTIN(V)              \
+  V(ArrayConstructor)                          \
   V(ArrayForEach)                              \
   V(ArrayIsArray)                              \
   V(ArrayIteratorPrototypeNext)                \
@@ -1973,7 +1974,7 @@ class MaglevGraphBuilder {
   ValueNode* BuildElementsArray(int length);
   ReduceResult ReduceArrayConstructor(
       compiler::JSFunctionRef array_function, CallArguments& args,
-      compiler::AllocationSiteRef allocation_site);
+      compiler::OptionalAllocationSiteRef maybe_allocation_site = {});
   ReduceResult ReduceConstruct(compiler::HeapObjectRef feedback_target,
                                ValueNode* target, ValueNode* new_target,
                                CallArguments& args,
