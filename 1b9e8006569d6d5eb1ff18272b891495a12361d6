@@ -63,6 +63,76 @@
       },
       "revId": "1b9e8006569d6d5eb1ff18272b891495a12361d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a2c4798_f9cce0e2",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-10T10:24:21Z",
+      "side": 1,
+      "message": "`JSDispatchHandle` works for me. I guess we can change this also easily later if you change your mind.",
+      "parentUuid": "61f5b811_6a814153",
+      "range": {
+        "startLine": 812,
+        "startChar": 6,
+        "endLine": 812,
+        "endChar": 22
+      },
+      "revId": "1b9e8006569d6d5eb1ff18272b891495a12361d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a5738b_c7db7016",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2981,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-10T10:24:21Z",
+      "side": 1,
+      "message": "Can you merge the `#ifdef`s?",
+      "range": {
+        "startLine": 2981,
+        "startChar": 7,
+        "endLine": 2981,
+        "endChar": 24
+      },
+      "revId": "1b9e8006569d6d5eb1ff18272b891495a12361d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45296998_ef730926",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-10T10:24:21Z",
+      "side": 1,
+      "message": "Where\u0027s the caller of this one? Shouldn\u0027t this be used to handle moving of `Code` objects?\n\nOr, in other words: Where\u0027s relocation handled?",
+      "range": {
+        "startLine": 124,
+        "startChar": 22,
+        "endLine": 124,
+        "endChar": 44
+      },
+      "revId": "1b9e8006569d6d5eb1ff18272b891495a12361d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
