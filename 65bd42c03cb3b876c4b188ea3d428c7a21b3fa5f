@@ -16,6 +16,24 @@
       "message": "I feel like all this passing around an Address* calls for a specific data type, at least one that can do bounds-checking on writes in debug mode.  WDYT?",
       "revId": "65bd42c03cb3b876c4b188ea3d428c7a21b3fa5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf6fe86_e2bbcf28",
+        "filename": "src/codegen/external-reference-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-07-10T12:49:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7289453_cd08971f",
+      "revId": "65bd42c03cb3b876c4b188ea3d428c7a21b3fa5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
