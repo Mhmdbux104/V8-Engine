@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec5e9281_18d9b28c",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-07-10T14:17:47Z",
+      "side": 1,
+      "message": "\u003e I guess we are always coming here with either `MARK_COMPACTOR` or `MINOR_MARK_SWEEPER`, right?\n\nYes. I\u0027ll add a DCHECK that it\u0027s never `SCAVENGER`.\n\u003e \n\u003e So, combining the two branches this is basically just\n\u003e ```\n\u003e if (!heap_-\u003emark_compact_collector()-\u003eUseBackgroundThreadsInCycle()) {\n\u003e   return;\n\u003e }\n\u003e ```\n\u003e ?\n\nNo, because checks the value stored in `mark_compact_collector()` and the other in `minor_mark_sweep_collector()`.",
+      "parentUuid": "8a477aa4_bc55e995",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 586,
+        "endChar": 3
+      },
+      "revId": "fe30939f0ff6cd0c5de3a51451af7926c6dc032e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2ee1acd_d313ac2a",
         "filename": "src/heap/cppgc-js/cpp-heap.h",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-10T13:18:21Z",
       "side": 1,
       "message": "Is this actually what we want? This would mean that any new work added will just be processed in the atomic pause.\n\nThis is different from V8 on-allocation steps where we would continue with with marking.",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 17
+      },
+      "revId": "fe30939f0ff6cd0c5de3a51451af7926c6dc032e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d95b9e6_dc20d5dc",
+        "filename": "src/heap/cppgc-js/cpp-heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-07-10T14:17:47Z",
+      "side": 1,
+      "message": "This is already the case for Oilpan afaict. We set `marking_done_` in `CppHeap::AdvanceTracing` [1] and if anything is added after that it might be processed in the atomic pause (might be because we could still have other incremental steps that may pick it up). For V8 we check if the worklist is empty (although concurrent markers can still push work to the worklist after we observe it as empty), but for Oilpan we only check this `marking_done_` field.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc-js/cpp-heap.cc;drc\u003d1292e7d805b26d6e59ed1ddf511fe560d13aae82;l\u003d804",
+      "parentUuid": "f2ee1acd_d313ac2a",
       "range": {
         "startLine": 216,
         "startChar": 4,
