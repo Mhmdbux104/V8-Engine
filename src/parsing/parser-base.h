@@ -4009,11 +4009,8 @@ ParserBase<Impl>::ParseImportExpressions() {
 
   DCHECK_IMPLIES(phase == ModuleImportPhase::kSource,
                  v8_flags.js_source_phase_imports);
-  // TODO(42204365): Enable import attributes with source phase import once
-  // specified.
-  const bool check_import_attributes = (v8_flags.harmony_import_assertions ||
-                                        v8_flags.harmony_import_attributes) &&
-                                       phase == ModuleImportPhase::kEvaluation;
+  const bool check_import_attributes =
+      v8_flags.harmony_import_assertions || v8_flags.harmony_import_attributes;
   if (check_import_attributes && Check(Token::kComma)) {
     if (Check(Token::kRightParen)) {
       // A trailing comma allowed after the specifier.

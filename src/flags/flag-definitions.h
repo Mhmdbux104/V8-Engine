@@ -318,6 +318,8 @@ DEFINE_BOOL(js_shipping, true, "enable all shipped JavaScript features")
   V(harmony_set_methods, "harmony Set Methods")              \
   V(harmony_import_attributes, "harmony import attributes")
 
+DEFINE_IMPLICATION(js_source_phase_imports, harmony_import_attributes)
+
 #define JAVASCRIPT_SHIPPING_FEATURES_BASE(V)                           \
   V(js_promise_withresolvers, "Promise.withResolvers")                 \
   V(js_regexp_duplicate_named_groups, "RegExp duplicate named groups") \

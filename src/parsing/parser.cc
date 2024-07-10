@@ -1480,12 +1480,7 @@ void Parser::ParseImportDeclaration() {
   ExpectContextualKeyword(ast_value_factory()->from_string());
   Scanner::Location specifier_loc = scanner()->peek_location();
   const AstRawString* module_specifier = ParseModuleSpecifier();
-  // TODO(42204365): Enable import attributes with source phase import once
-  // specified.
-  const ImportAttributes* import_attributes =
-      import_phase == ModuleImportPhase::kEvaluation
-          ? ParseImportWithOrAssertClause()
-          : zone()->New<ImportAttributes>(zone());
+  const ImportAttributes* import_attributes = ParseImportWithOrAssertClause();
   ExpectSemicolon();
 
   // Now that we have all the information, we can make the appropriate
