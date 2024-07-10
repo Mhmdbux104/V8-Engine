@@ -19,11 +19,12 @@
 
 // This has to come after windows.h.
 #include <VersionHelpers.h>
-#include <dbghelp.h>  // For SymLoadModule64 and al.
-#include <malloc.h>   // For _msize()
-#include <mmsystem.h>  // For timeGetTime().
-#include <psapi.h>     // For GetProcessmMemoryInfo().
-#include <tlhelp32.h>  // For Module32First and al.
+#include <dbghelp.h>            // For SymLoadModule64 and al.
+#include <malloc.h>             // For _msize()
+#include <mmsystem.h>           // For timeGetTime().
+#include <processthreadsapi.h>  // For GetProcessMitigationPolicy().
+#include <psapi.h>              // For GetProcessMemoryInfo().
+#include <tlhelp32.h>           // For Module32First and al.
 
 #include <limits>
 
@@ -137,6 +138,11 @@ namespace v8 {
 namespace base {
 
 namespace {
+
+// g_cet gets set to kEnabled on platform initialization if the Intel CET shadow
+// stack is found to be enabled for this process.
+enum PlatformCETStatus { kNotSet, kEnabled, kDisabled };
+PlatformCETStatus g_cet = kNotSet;
 
 }  // namespace
 
@@ -752,8 +758,145 @@ DEFINE_LAZY_LEAKY_OBJECT_GETTER(RandomNumberGenerator,
                                 GetPlatformRandomNumberGenerator)
 static LazyMutex rng_mutex = LAZY_MUTEX_INITIALIZER;
 
+namespace {
+// The running version of Windows. This is declared outside OSInfo for syntactic
+// sugar reasons; see the declaration of GetVersion() below.
+// NOTE: Keep these in order so callers can do things like
+// "if (base::win::GetVersion() >= base::win::Version::VISTA) ...".
+// (copied from chromium/src/base/win/windows_version.h)
+enum class Version {
+  PRE_XP = 0,  // Not supported.
+  XP = 1,
+  SERVER_2003 = 2,   // Also includes XP Pro x64 and Server 2003 R2.
+  VISTA = 3,         // Also includes Windows Server 2008.
+  WIN7 = 4,          // Also includes Windows Server 2008 R2.
+  WIN8 = 5,          // Also includes Windows Server 2012.
+  WIN8_1 = 6,        // Also includes Windows Server 2012 R2.
+  WIN10 = 7,         // Threshold 1: Version 1507, Build 10240.
+  WIN10_TH2 = 8,     // Threshold 2: Version 1511, Build 10586.
+  WIN10_RS1 = 9,     // Redstone 1: Version 1607, Build 14393.
+  WIN10_RS2 = 10,    // Redstone 2: Version 1703, Build 15063.
+  WIN10_RS3 = 11,    // Redstone 3: Version 1709, Build 16299.
+  WIN10_RS4 = 12,    // Redstone 4: Version 1803, Build 17134.
+  WIN10_RS5 = 13,    // Redstone 5: Version 1809, Build 17763.
+  WIN10_19H1 = 14,   // 19H1: Version 1903, Build 18362.
+  WIN10_19H2 = 15,   // 19H2: Version 1909, Build 18363.
+  WIN10_20H1 = 16,   // 20H1: Build 19041.
+  WIN10_20H2 = 17,   // 20H2: Build 19042.
+  WIN10_21H1 = 18,   // 21H1: Build 19043.
+  WIN10_21H2 = 19,   // Win10 21H2: Build 19044.
+  WIN10_22H2 = 20,   // Win10 21H2: Build 19045.
+  SERVER_2022 = 21,  // Server 2022: Build 20348.
+  WIN11 = 22,        // Win11 21H2: Build 22000.
+  WIN11_22H2 = 23,   // Win11 22H2: Build 22621.
+  WIN11_23H2 = 24,   // Win11 23H2: Build 22631.
+  WIN_LAST,          // Indicates error condition.
+};
+
+Version MajorMinorBuildToVersion(uint32_t major, uint32_t minor,
+                                 uint32_t build) {
+  if (major == 11) {
+    // We know nothing about this version of Windows or even if it exists.
+    // Known Windows 11 versions have a major number 10 and are thus handled by
+    // the == 10 block below.
+    return Version::WIN11;
+  }
+
+  if (major == 10) {
+    if (build >= 22631) return Version::WIN11_23H2;
+    if (build >= 22621) return Version::WIN11_22H2;
+    if (build >= 22000) return Version::WIN11;
+    if (build >= 20348) return Version::SERVER_2022;
+    if (build >= 19045) return Version::WIN10_22H2;
+    if (build >= 19044) return Version::WIN10_21H2;
+    if (build >= 19043) return Version::WIN10_21H1;
+    if (build >= 19042) return Version::WIN10_20H2;
+    if (build >= 19041) return Version::WIN10_20H1;
+    if (build >= 18363) return Version::WIN10_19H2;
+    if (build >= 18362) return Version::WIN10_19H1;
+    if (build >= 17763) return Version::WIN10_RS5;
+    if (build >= 17134) return Version::WIN10_RS4;
+    if (build >= 16299) return Version::WIN10_RS3;
+    if (build >= 15063) return Version::WIN10_RS2;
+    if (build >= 14393) return Version::WIN10_RS1;
+    if (build >= 10586) return Version::WIN10_TH2;
+    return Version::WIN10;
+  }
+
+  if (major > 6) {
+    // Hitting this likely means that it's time for a >11 block above.
+    DCHECK(false);
+    return Version::WIN_LAST;
+  }
+
+  if (major == 6) {
+    switch (minor) {
+      case 0:
+        return Version::VISTA;
+      case 1:
+        return Version::WIN7;
+      case 2:
+        return Version::WIN8;
+      default:
+        DCHECK_EQ(minor, 3u);
+        return Version::WIN8_1;
+    }
+  }
+
+  if (major == 5 && minor != 0) {
+    // Treat XP Pro x64, Home Server, and Server 2003 R2 as Server 2003.
+    return minor == 1 ? Version::XP : Version::SERVER_2003;
+  }
+
+  // Win 2000 or older.
+  return Version::PRE_XP;
+}
+
+Version GetVersion() {
+  OSVERSIONINFO version_info;
+  ZeroMemory(&version_info, sizeof(OSVERSIONINFO));
+  version_info.dwOSVersionInfoSize = sizeof(OSVERSIONINFO);
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+  // GetVersionEx() is deprecated, and the suggested replacement are
+  // the IsWindows*OrGreater() functions in VersionHelpers.h. We can't
+  // use that because:
+  // - For Windows 10, there's IsWindows10OrGreater(), but nothing more
+  //   granular. We need to be able to detect different Windows 10 releases
+  //   since they sometimes change behavior in ways that matter.
+  // - There is no IsWindows11OrGreater() function yet.
+  ::GetVersionEx(&version_info);
+#pragma clang diagnostic pop
+  return MajorMinorBuildToVersion(version_info.dwMajorVersion,
+                                  version_info.dwMinorVersion,
+                                  version_info.dwBuildNumber);
+}
+
+void InitializeCETStatus() {
+  DCHECK_EQ(kNotSet, g_cet);
+  // Only supported post Win 10 2004.
+  if (GetVersion() >= Version::WIN10_20H1) {
+    auto get_process_mitigation_policy =
+        reinterpret_cast<decltype(&GetProcessMitigationPolicy)>(
+            ::GetProcAddress(::GetModuleHandle(L"Kernel32.dll"),
+                             "GetProcessMitigationPolicy"));
+
+    PROCESS_MITIGATION_USER_SHADOW_STACK_POLICY uss_policy;
+    if (get_process_mitigation_policy(GetCurrentProcess(),
+                                      ProcessUserShadowStackPolicy, &uss_policy,
+                                      sizeof(uss_policy)) &&
+        uss_policy.EnableUserShadowStack) {
+      g_cet = kEnabled;
+      return;
+    }
+  }
+  g_cet = kDisabled;
+}
+}  // namespace
+
 void OS::Initialize(AbortMode abort_mode, const char* const gc_fake_mmap) {
   g_abort_mode = abort_mode;
+  InitializeCETStatus();
 }
 
 typedef PVOID(__stdcall* VirtualAlloc2_t)(HANDLE, PVOID, SIZE_T, ULONG, ULONG,
@@ -782,6 +925,12 @@ void OS::EnsureWin32MemoryAPILoaded() {
 
     loaded = true;
   }
+}
+
+// static
+bool OS::IsHardwareEnforcedShadowStacksEnabled() {
+  DCHECK_NE(kNotSet, g_cet);
+  return g_cet == kEnabled;
 }
 
 // static
