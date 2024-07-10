@@ -90,6 +90,7 @@
 #include "src/objects/torque-defined-classes-inl.h"
 #include "src/objects/transitions-inl.h"
 #include "src/regexp/regexp.h"
+#include "src/sandbox/js-dispatch-table-inl.h"
 #include "src/utils/ostreams.h"
 #include "torque-generated/class-verifiers.h"
 
@@ -1194,6 +1195,20 @@ void JSFunction::JSFunctionVerify(Isolate* isolate) {
   CHECK(map(isolate)->is_callable());
   // Ensure that the function's meta map belongs to the same native context.
   CHECK_EQ(map()->map()->native_context_or_null(), native_context());
+
+#ifdef V8_ENABLE_SANDBOX
+  // For now, just make sure that the FeedbackCell has a valid entry in the
+  // JSDispatchTable. In the future, we should verify that our table entry
+  // (which may or may not be the one stored on our FeedbackCell) has the
+  // correct parameter count (matching the one in the SFI) and valid code
+  // (pointing to the code of the current tier).
+  JSDispatchHandle handle = raw_feedback_cell(isolate)->dispatch_handle();
+  // TODO(saelo): drop this check once table entries are populated. For now,
+  // this just makes sure that the entry is valid (i.e. not a freelist entry).
+  uint16_t parameter_count =
+      GetProcessWideJSDispatchTable()->GetParameterCount(handle);
+  CHECK(handle == kNullJSDispatchHandle || parameter_count == 0);
+#endif  // V8_ENABLE_SANDBOX
 
   Handle<JSFunction> function(*this, isolate);
   LookupIterator it(isolate, function, isolate->factory()->prototype_string(),

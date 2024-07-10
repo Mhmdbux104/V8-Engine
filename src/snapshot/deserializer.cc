@@ -622,6 +622,11 @@ void Deserializer<IsolateT>::PostProcessNewObject(DirectHandle<Map> map,
                                                        nullptr);
   } else if (InstanceTypeChecker::IsScript(instance_type)) {
     LogScriptEvents(Cast<Script>(*obj));
+  } else if (InstanceTypeChecker::IsFeedbackCell(instance_type)) {
+#ifdef V8_ENABLE_SANDBOX
+    // TODO(saelo): instead do this when creating the snapshot?
+    Cast<FeedbackCell>(raw_obj)->clear_dispatch_handle();
+#endif  // V8_ENABLE_SANDBOX
   }
 }
 
