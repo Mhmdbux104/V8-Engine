@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c73fc5_0be0d168",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-10T15:40:31Z",
+      "side": 1,
+      "message": "ptal,\n\nas you can see there are still regressions on some line items. I plan to address them in a follow up. That\u0027s why it is still disabled by default.",
+      "revId": "ebcf9b56befc08ed93ea19168a163d7fb015a656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
