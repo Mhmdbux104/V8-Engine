@@ -181,6 +181,30 @@
       },
       "revId": "1b9e8006569d6d5eb1ff18272b891495a12361d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdec1edf_fcd3947b",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-10T13:12:01Z",
+      "side": 1,
+      "message": "Thanks for clarification. I tried to walk through the comments which already mention HeapObject so I assumed that we need to handle pointers updating somehow.\n\nYou can keep the method if you think it will be used \"soon\".",
+      "parentUuid": "cf9ee04a_4b6d103d",
+      "range": {
+        "startLine": 124,
+        "startChar": 22,
+        "endLine": 124,
+        "endChar": 44
+      },
+      "revId": "1b9e8006569d6d5eb1ff18272b891495a12361d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
