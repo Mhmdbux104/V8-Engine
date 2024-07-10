@@ -16,6 +16,29 @@
       "message": "much nicer, thanks!",
       "revId": "0fceb0af3000eddaec5f6f7715d7bdb0653890eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6338167e_a3831c53",
+        "filename": "src/objects/transitions-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T14:22:07Z",
+      "side": 1,
+      "message": "instead of caching `expected_entry_`, could we remove `ExpectedTransitionTarget` entirely, and change this function to `ExpectedTransition` which returns a `pair\u003cHandle\u003cString\u003e, Handle\u003cMap\u003e`?",
+      "range": {
+        "startLine": 395,
+        "startChar": 10,
+        "endLine": 395,
+        "endChar": 25
+      },
+      "revId": "0fceb0af3000eddaec5f6f7715d7bdb0653890eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
