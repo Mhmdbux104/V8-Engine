@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c263f1_959cf93d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-10T13:59:18Z",
+      "side": 1,
+      "message": "I think this should then happen asap, as we already have a bunch of these priorities and it\u0027s getting hard to see what we actually should follow :)",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "0f71a3f54f83788cde18968db1d020268ea90898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f391961b_f6a4fce2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-10T13:59:18Z",
+      "side": 1,
+      "message": "+Oliver as this should likely also be used for \"efficiency mode\" that he worked on.\n\nThis is currently automatically handled via `is_background()`.",
+      "revId": "0f71a3f54f83788cde18968db1d020268ea90898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d54cec3_7966878e",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-10T13:59:18Z",
+      "side": 1,
+      "message": "You have an example here for me?",
+      "revId": "0f71a3f54f83788cde18968db1d020268ea90898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
