@@ -12,6 +12,7 @@ group("v8_test262") {
 
   data = [
     "data/",
+    "abstractModuleSource.js",
     "detachArrayBuffer.js",
     "../../third_party/test262-harness/",
     "harness-adapt.js",
