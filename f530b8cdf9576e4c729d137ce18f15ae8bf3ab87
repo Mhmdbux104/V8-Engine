@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "450fa68c_36d043c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-10T14:24:37Z",
+      "side": 1,
+      "message": "ptal, I think it\u0027s finally ready... :)",
+      "revId": "f530b8cdf9576e4c729d137ce18f15ae8bf3ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

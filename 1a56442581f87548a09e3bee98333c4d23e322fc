@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0547618_178c2678",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-10T14:24:37Z",
+      "side": 0,
+      "message": "I removed this flag in an earlier CL in favor of a new `SCRIPT_SCOPE`-like `scope_type_` `REPL_MODE_SCOPE`.",
+      "revId": "1a56442581f87548a09e3bee98333c4d23e322fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
