@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e180f848_b496693e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-10T09:45:47Z",
+      "side": 1,
+      "message": "thanks, ptal",
+      "revId": "7e50caebff0158b9fe2aab70c38072e7d361558d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eadf6e5f_f133d6ff",
@@ -24,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b138d29_45224b68",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-10T09:45:47Z",
+      "side": 1,
+      "message": "Actually I tried to make it more consistent, because we do it the other way round in merge dead loop. And it would allow us to ensure that the loop is merged when we call `promote_post_loop_type`...\n\nBut the printing fails now. So let\u0027s revert that part and make merge dead loop consistent with the rest instead.",
+      "parentUuid": "eadf6e5f_f133d6ff",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 54
+      },
+      "revId": "7e50caebff0158b9fe2aab70c38072e7d361558d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68bc8969_7bd1ea5f",
@@ -37,6 +78,30 @@
       "writtenOn": "2024-07-10T08:21:12Z",
       "side": 1,
       "message": "Not related to this CL. But honestly I find that booleans to control union fields make the code pretty difficult to read.\n\nIt is much more reasonable and descriptive to use tagged union approach.\n`PhiState \u003d { kGraphBuilding, kPhiUntagging, }`\n\nThe Key name is also extremely bad! What is the \"key\" of a Phi?\n\nBUt anyways...",
+      "range": {
+        "startLine": 8061,
+        "startChar": 1,
+        "endLine": 8061,
+        "endChar": 43
+      },
+      "revId": "7e50caebff0158b9fe2aab70c38072e7d361558d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ecf5f35_62158b38",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8061,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-10T09:45:47Z",
+      "side": 1,
+      "message": "agreed, but 😊",
+      "parentUuid": "68bc8969_7bd1ea5f",
       "range": {
         "startLine": 8061,
         "startChar": 1,
