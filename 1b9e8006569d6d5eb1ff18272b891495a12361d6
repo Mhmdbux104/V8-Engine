@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a6f3015_0c05ceba",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2981,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-10T12:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91a5738b_c7db7016",
+      "range": {
+        "startLine": 2981,
+        "startChar": 7,
+        "endLine": 2981,
+        "endChar": 24
+      },
+      "revId": "1b9e8006569d6d5eb1ff18272b891495a12361d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45296998_ef730926",
@@ -125,6 +149,30 @@
       "writtenOn": "2024-07-10T10:24:21Z",
       "side": 1,
       "message": "Where\u0027s the caller of this one? Shouldn\u0027t this be used to handle moving of `Code` objects?\n\nOr, in other words: Where\u0027s relocation handled?",
+      "range": {
+        "startLine": 124,
+        "startChar": 22,
+        "endLine": 124,
+        "endChar": 44
+      },
+      "revId": "1b9e8006569d6d5eb1ff18272b891495a12361d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf9ee04a_4b6d103d",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-10T12:41:22Z",
+      "side": 1,
+      "message": "This isn\u0027t used yet: relocation will be implemented in a future CL. Currently, the table entries don\u0027t even contain anything, so there\u0027s nothing to relocate (see the TODO in ::Sweep: https://chromium-review.googlesource.com/c/v8/v8/+/5672594/17/src/sandbox/js-dispatch-table.cc). I can delete this method though for now since its unused?",
+      "parentUuid": "45296998_ef730926",
       "range": {
         "startLine": 124,
         "startChar": 22,
