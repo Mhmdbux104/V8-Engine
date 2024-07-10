@@ -503,6 +503,10 @@ void MergePointInterpreterFrameState::MergeLoop(
   if (v8_flags.trace_maglev_graph_building) {
     std::cout << "Merging loop backedge..." << std::endl;
   }
+
+  predecessors_so_far_++;
+  DCHECK_EQ(predecessors_so_far_, predecessor_count_);
+
   frame_state_.ForEachValue(
       compilation_unit, [&](ValueNode* value, interpreter::Register reg) {
         PrintBeforeMerge(compilation_unit, value, loop_end_state.get(reg), reg,
@@ -511,8 +515,6 @@ void MergePointInterpreterFrameState::MergeLoop(
                        value, loop_end_state.get(reg));
         PrintAfterMerge(compilation_unit, value, known_node_aspects_);
       });
-  predecessors_so_far_++;
-  DCHECK_EQ(predecessors_so_far_, predecessor_count_);
 
   // We have to clear the LoopInfo (which is used to record more precise use
   // hints for Phis) for 2 reasons:
@@ -593,6 +595,9 @@ bool MergePointInterpreterFrameState::TryMergeLoop(
     std::cout << "Next peeling not needed due to compatible state" << std::endl;
   }
 
+  predecessors_so_far_++;
+  DCHECK_EQ(predecessors_so_far_, predecessor_count_);
+
   frame_state_.ForEachValue(
       compilation_unit, [&](ValueNode* value, interpreter::Register reg) {
         PrintBeforeMerge(compilation_unit, value, loop_end_state.get(reg), reg,
@@ -601,8 +606,6 @@ bool MergePointInterpreterFrameState::TryMergeLoop(
                        value, loop_end_state.get(reg));
         PrintAfterMerge(compilation_unit, value, known_node_aspects_);
       });
-  predecessors_so_far_++;
-  DCHECK_EQ(predecessors_so_far_, predecessor_count_);
   return true;
 }
 
@@ -827,26 +830,9 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
     return ReplaceInlinedAllocationWithVirtualObject(unmerged);
   }
 
-  Phi* result = merged->TryCast<Phi>();
-  if (result != nullptr && result->merge_state() == this) {
-    // It's possible that merged == unmerged at this point since loop-phis are
-    // not dropped if they are only assigned to themselves in the loop.
-    DCHECK_EQ(result->owner(), owner);
-    // Don't set inputs on exception phis.
-    DCHECK_EQ(result->is_exception_phi(), is_exception_handler());
-    if (is_exception_handler()) {
-      return result;
-    }
-
-    NodeType unmerged_type =
-        GetNodeType(builder->broker(), builder->local_isolate(),
-                    unmerged_aspects, unmerged);
-    unmerged = EnsureTagged(builder, unmerged_aspects, unmerged,
-                            predecessors_[predecessors_so_far_]);
-    result->set_input(predecessors_so_far_, unmerged);
-
+  auto UpdateLoopPhiType = [&](Phi* result, NodeType unmerged_type) {
+    DCHECK(result->is_loop_phi());
     if (predecessors_so_far_ == 0) {
-      DCHECK(result->is_loop_phi());
       // For loop Phis, `type` is always Unknown until the backedge has been
       // bound, so there is no point in updating it here.
       result->set_post_loop_type(unmerged_type);
@@ -862,9 +848,35 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
                              : unmerged_type);
       }
     } else {
-      result->merge_type(unmerged_type);
+      if (optimistic_loop_phis) {
+        result->merge_type(unmerged_type);
+      }
       result->merge_post_loop_type(unmerged_type);
     }
+  };
+
+  Phi* result = merged->TryCast<Phi>();
+  if (result != nullptr && result->merge_state() == this) {
+    // It's possible that merged == unmerged at this point since loop-phis are
+    // not dropped if they are only assigned to themselves in the loop.
+    DCHECK_EQ(result->owner(), owner);
+    // Don't set inputs on exception phis.
+    DCHECK_EQ(result->is_exception_phi(), is_exception_handler());
+    if (is_exception_handler()) {
+      return result;
+    }
+
+    NodeType unmerged_type =
+        GetNodeType(builder->broker(), builder->local_isolate(),
+                    unmerged_aspects, unmerged);
+    if (result->is_loop_phi()) {
+      UpdateLoopPhiType(result, unmerged_type);
+    } else {
+      result->merge_type(unmerged_type);
+    }
+    unmerged = EnsureTagged(builder, unmerged_aspects, unmerged,
+                            predecessors_[predecessors_so_far_]);
+    result->set_input(predecessors_so_far_, unmerged);
 
     return result;
   }
@@ -975,7 +987,12 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
                           predecessors_[predecessors_so_far_]);
   result->set_input(predecessors_so_far_, unmerged);
 
-  result->set_type(IntersectType(type, unmerged_type));
+  if (result->is_loop_phi()) {
+    DCHECK(result->is_unmerged_loop_phi());
+    UpdateLoopPhiType(result, type);
+  } else {
+    result->set_type(IntersectType(type, unmerged_type));
+  }
 
   phis_.Add(result);
   return result;
@@ -991,7 +1008,7 @@ void MergePointInterpreterFrameState::MergeLoopValue(
   }
   DCHECK_EQ(result->owner(), owner);
   unmerged = EnsureTagged(builder, unmerged_aspects, unmerged,
-                          predecessors_[predecessors_so_far_]);
+                          predecessors_[predecessors_so_far_ - 1]);
   result->set_input(predecessor_count_ - 1, unmerged);
 
   NodeType type = GetNodeType(builder->broker(), builder->local_isolate(),
@@ -1000,7 +1017,7 @@ void MergePointInterpreterFrameState::MergeLoopValue(
   // We've just merged the backedge, which means that future uses of this Phi
   // will be after the loop, so we can now promote `post_loop_type` to the
   // regular `type`.
-  DCHECK_EQ(predecessors_so_far_, predecessor_count_ - 1);
+  DCHECK_EQ(predecessors_so_far_, predecessor_count_);
   result->promote_post_loop_type();
 
   if (Phi* unmerged_phi = unmerged->TryCast<Phi>()) {
@@ -1040,6 +1057,10 @@ void MergePointInterpreterFrameState::ReducePhiPredecessorCount(
     // not dropped if they are only assigned to themselves in the loop.
     DCHECK_EQ(result->owner(), owner);
     result->reduce_input_count(num);
+    if (predecessors_so_far_ == predecessor_count_ && predecessor_count_ > 0 &&
+        result->is_loop_phi()) {
+      result->promote_post_loop_type();
+    }
   }
 }
 }  // namespace maglev
