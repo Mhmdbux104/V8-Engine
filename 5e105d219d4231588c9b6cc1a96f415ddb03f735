@@ -46,6 +46,30 @@
       },
       "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "420f5bea_091f36b8",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-10T11:04:04Z",
+      "side": 1,
+      "message": "Are we storing 4 bytes and reading an 8 byte value by any chance? If so having padding (0\u0027s) added to the right side will make it a garbage value on BE and not on LE.\nOr it could be related to the bitfield in `scope-info.tq`, bitfields are packed from most significant byte to least on BE.\n\nFailure is happening at:\n```\n#0 void v8::internal::Heap::WriteBarrierForRange\u003cv8::internal::FullObjectSlot\u003e\n```\nWe are trying to load from `0x171c42aac0000` and getting a segfault.",
+      "parentUuid": "214529dc_ef60160a",
+      "range": {
+        "startLine": 180,
+        "startChar": 16,
+        "endLine": 180,
+        "endChar": 62
+      },
+      "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
