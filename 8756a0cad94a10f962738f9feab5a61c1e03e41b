@@ -16,6 +16,64 @@
       "message": "PTAL again!",
       "revId": "8756a0cad94a10f962738f9feab5a61c1e03e41b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be69ccb3_7e08f4ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T14:32:12Z",
+      "side": 1,
+      "message": "lgtm with suggestion.",
+      "revId": "8756a0cad94a10f962738f9feab5a61c1e03e41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "623f9590_6fd13703",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-10T14:32:12Z",
+      "side": 1,
+      "message": "nit: this does two lookups, you should be able to use `map.emplace` which will only insert if there is no existing entry.",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "afb22717_14f6d5fe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-interpreter-frame-state.cc",
+              "range": {
+                "startLine": 491,
+                "startChar": 0,
+                "endLine": 494,
+                "endChar": 0
+              },
+              "replacement": "        map.emplace(vo-\u003eallocation(), vo);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8756a0cad94a10f962738f9feab5a61c1e03e41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
