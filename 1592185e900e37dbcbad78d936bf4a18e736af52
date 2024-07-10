@@ -174,6 +174,24 @@
       "parentUuid": "902ede64_c8c5dfb0",
       "revId": "1592185e900e37dbcbad78d936bf4a18e736af52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57dee8dc_a5c64437",
+        "filename": "src/objects/transitions-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-07-10T01:59:40Z",
+      "side": 1,
+      "message": "I moved the cost of comparing string from after getting expected key to inner getting expected key. Could you please further review?",
+      "parentUuid": "c7575feb_7b7f4e80",
+      "revId": "1592185e900e37dbcbad78d936bf4a18e736af52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
