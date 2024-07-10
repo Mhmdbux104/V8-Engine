@@ -2504,6 +2504,17 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                  feedback_slot_, imm.index);
         }
         InlineWasmCall(decoder, imm.index, imm.sig, 0, false, args, returns);
+      } else if (inlining_decisions_ && inlining_decisions_->feedback_found() &&
+                 inlining_decisions_->function_calls()[feedback_slot_][0]
+                         ->call_count() == 0 &&
+                 v8_flags.wasm_deopt) {
+        V<FrameState> frame_state =
+            CreateFrameState(decoder, imm.sig, nullptr, args);
+        CHECK(frame_state.valid());
+        __ Deoptimize(frame_state, DeoptimizeReason::kDeoptimizeNow,
+                      compiler::FeedbackSource());
+        // Create a new (unreachable) block for the rest.
+        __ Bind(__ NewBlock());
       } else {
         V<WordPtr> callee =
             __ RelocatableConstant(imm.index, RelocInfo::WASM_CALL);
