@@ -11,8 +11,9 @@
 
 #include <iosfwd>
 
-// The feature flags are declared in their own header.
+#include "src/base/small-vector.h"
 #include "src/common/globals.h"
+// The feature flags are declared in their own header.
 #include "src/wasm/wasm-feature-flags.h"
 
 // Features that are always enabled and do not have a flag.
@@ -126,16 +127,81 @@ inline std::ostream& operator<<(std::ostream& os, WasmDetectedFeature feature) {
 
 enum class CompileTimeImport {
   kJsString,
+  kStringConstants,
   kTextEncoder,
   kTextDecoder,
-  kStringConstants,
 };
 
 inline std::ostream& operator<<(std::ostream& os, CompileTimeImport imp) {
   return os << static_cast<int>(imp);
 }
 
-using CompileTimeImports = base::EnumSet<CompileTimeImport, int>;
+// TODO(jkummerow): A {SmallVector} is not the most efficient choice of data
+// structure, because we expect only the inline case to be relevant in practice.
+// We could build a Smi/HeapObject-like system that uses just a single bit to
+// distinguish inline/out-of-line storage modes, reducing the memory overhead
+// of inline mode.
+using MagicModuleNameStorage = base::SmallVector<char, 4>;
+using CompileTimeImportFlags = base::EnumSet<CompileTimeImport, int>;
+
+class CompileTimeImports {
+ public:
+  CompileTimeImports() = default;
+
+  // TODO(jkummerow): Would be nice to make this move-only, but using it
+  // in NativeModuleCache::Key currently stands in the way of that.
+  CompileTimeImports(const CompileTimeImports& other) V8_NOEXCEPT = default;
+  CompileTimeImports& operator=(const CompileTimeImports& other)
+      V8_NOEXCEPT = default;
+  CompileTimeImports(CompileTimeImports&& other) V8_NOEXCEPT {
+    *this = std::move(other);
+  }
+  CompileTimeImports& operator=(CompileTimeImports&& other) V8_NOEXCEPT {
+    bits_ = other.bits_;
+    constants_module_ = std::move(other.constants_module_);
+    return *this;
+  }
+  static CompileTimeImports FromSerialized(
+      CompileTimeImportFlags::StorageType flags,
+      base::Vector<const char> constants_module) {
+    CompileTimeImports result;
+    result.bits_ = CompileTimeImportFlags::FromIntegral(flags);
+    result.constants_module_.resize_no_init(constants_module.size());
+    std::copy(constants_module.begin(), constants_module.end(),
+              result.constants_module_.begin());
+    return result;
+  }
+
+  bool empty() const { return bits_.empty(); }
+  bool has_string_constants(base::Vector<const uint8_t> name) const {
+    return bits_.contains(CompileTimeImport::kStringConstants) &&
+           constants_module_.size() == name.size() &&
+           std::equal(name.begin(), name.end(), constants_module_.begin());
+  }
+  bool contains(CompileTimeImport imp) const { return bits_.contains(imp); }
+
+  int compare(const CompileTimeImports& other) const {
+    if (bits_.ToIntegral() < other.bits_.ToIntegral()) return -1;
+    if (bits_.ToIntegral() > other.bits_.ToIntegral()) return 1;
+    if (constants_module_.size() < other.constants_module_.size()) return -1;
+    if (constants_module_.size() > other.constants_module_.size()) return 1;
+    return std::memcmp(constants_module_.data(), other.constants_module_.data(),
+                       constants_module_.size());
+  }
+
+  void Add(CompileTimeImport imp) { bits_.Add(imp); }
+
+  MagicModuleNameStorage& constants_module() { return constants_module_; }
+  const MagicModuleNameStorage& constants_module() const {
+    return constants_module_;
+  }
+
+  CompileTimeImportFlags flags() const { return bits_; }
+
+ private:
+  CompileTimeImportFlags bits_;
+  MagicModuleNameStorage constants_module_;
+};
 
 }  // namespace v8::internal::wasm
 
