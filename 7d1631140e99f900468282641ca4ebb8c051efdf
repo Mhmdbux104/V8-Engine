@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b71fb16_bca0e884",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-11T07:17:10Z",
+      "side": 1,
+      "message": "Hi Victor, could you please take a look at codegen/* as an owner?\nThe changes there are similar to the changes in https://chromium-review.googlesource.com/c/v8/v8/+/5645078, but I only noticed that these changes are needed when I started to add more uses of IsolateFieldIDs.",
+      "revId": "7d1631140e99f900468282641ca4ebb8c051efdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
