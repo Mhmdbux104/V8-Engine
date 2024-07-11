@@ -3312,6 +3312,12 @@ bool CanCacheCloneTargetMapTransition(
   if (!v8_flags.clone_object_sidestep_transitions || null_proto_literal) {
     return false;
   }
+  // We could also skip these transitions in the MapUpdater, but not adding them
+  // seems safer overal.
+  if (target_map && source_map->NumberOfOwnDescriptors() !=
+                        (*target_map)->NumberOfOwnDescriptors()) {
+    return false;
+  }
   // As of now any R/O source object should end up in the kEmptyObject case, but
   // there is not really a way of ensuring it. Thus, we also check it below.
   // This is a performance dcheck. If it fails, the clone IC does not handle a
