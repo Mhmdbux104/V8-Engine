@@ -2176,6 +2176,19 @@ class BaselineOutOfLinePrologueDescriptor
           BaselineOutOfLinePrologueDescriptor> {
  public:
   INTERNAL_DESCRIPTOR()
+#if defined(V8_TARGET_ARCH_X64)
+  DEFINE_PARAMETERS_NO_CONTEXT(kCalleeContext, kClosure,
+                               kJavaScriptCallArgCount, kStackFrameSize,
+                               kJavaScriptCallNewTarget,
+                               kInterpreterBytecodeArray, kPlaceToReturn)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),  // kCalleeContext
+                         MachineType::AnyTagged(),  // kClosure
+                         MachineType::Int32(),      // kJavaScriptCallArgCount
+                         MachineType::Int32(),      // kStackFrameSize
+                         MachineType::AnyTagged(),  // kJavaScriptCallNewTarget
+                         MachineType::AnyTagged(),  // kInterpreterBytecodeArray
+                         MachineType::Pointer())    // kPlaceToReturn
+#else
   DEFINE_PARAMETERS_NO_CONTEXT(kCalleeContext, kClosure,
                                kJavaScriptCallArgCount, kStackFrameSize,
                                kJavaScriptCallNewTarget,
@@ -2186,13 +2199,21 @@ class BaselineOutOfLinePrologueDescriptor
                          MachineType::Int32(),      // kStackFrameSize
                          MachineType::AnyTagged(),  // kJavaScriptCallNewTarget
                          MachineType::AnyTagged())  // kInterpreterBytecodeArray
+#endif  // V8_TARGET_ARCH_X64
   DECLARE_DESCRIPTOR(BaselineOutOfLinePrologueDescriptor)
 
   static constexpr inline auto registers();
 
+#if defined(V8_TARGET_ARCH_X64)
+  // We pass the context manually, so we have one extra register.
+  // We need one more extra register for x64 to pass a return address.
+  static constexpr int kMaxRegisterParams =
+      StaticCallInterfaceDescriptor::kMaxRegisterParams + 2;
+#else
   // We pass the context manually, so we have one extra register.
   static constexpr int kMaxRegisterParams =
       StaticCallInterfaceDescriptor::kMaxRegisterParams + 1;
+#endif  // V8_TARGET_ARCH_X64
 };
 
 class BaselineLeaveFrameDescriptor
