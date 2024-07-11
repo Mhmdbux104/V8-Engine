@@ -94,6 +94,30 @@
       },
       "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c04112d_04e00c5e",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-11T01:13:12Z",
+      "side": 1,
+      "message": "I think we might be reading 8 bytes here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;l\u003d7351\n\nAnd then test it with `!value.GetHeapObject(\u0026value_heap_object)`. This is where we are currently reading and testing garbage values which might be the uninitialized memory from the added padding.\n\nYou can actually reproduce this on x64 with this patch by just relocating the padding:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/5689704",
+      "parentUuid": "b5857451_481ad67a",
+      "range": {
+        "startLine": 180,
+        "startChar": 16,
+        "endLine": 180,
+        "endChar": 62
+      },
+      "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
