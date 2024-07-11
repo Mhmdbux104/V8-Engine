@@ -16,6 +16,24 @@
       "message": "Hi Matthias,\n\nAs we have previously discussed at https://crrev.com/c/5513446, PPC Simd registers are separate from FP registers. I\u0027m assuming current implementation isn\u0027t failing any tests as deopt tests are skipped and we don\u0027t support this feature yet, tho how do you suggest we fix this CL on ppc in the future?",
       "revId": "cd735c59d770179faf1cf29f2c3201502807281e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec296e9_bbb069cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-11T10:35:30Z",
+      "side": 1,
+      "message": "Hi, thanks, I have to admit I already forgot about the open question regarding the distinct registers. For riscv there is already a definition to have both kinds of registers, adapting that and the corresponding `Get/SetDoubleRegister` + `Get/SetFloatRegister` and saving and restoring all of them in the `Generate_DeoptimizationEntry` could already be enough to support this.\n\nThe test cases can\u0027t provide full coverage for all different sets of register combinations, but they do use mixed float / double / Simd128, so that any collisions between registers should hopefully be spotted by them.",
+      "parentUuid": "0b27f9ba_547e60ef",
+      "revId": "cd735c59d770179faf1cf29f2c3201502807281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
