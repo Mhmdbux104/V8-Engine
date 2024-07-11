@@ -33,6 +33,24 @@
       "message": "You don\u0027t have to do the sign test here, as Add() should emit sub for negative values.\n`Add(rd, kRootRegister, static_cast\u003cint32_t\u003e(delta));`",
       "revId": "a5a116e53bd7591b5d7b47510f3515278a9a2356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3cfd33_38625e16",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-11T09:54:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5cbba6d9_67623765",
+      "revId": "a5a116e53bd7591b5d7b47510f3515278a9a2356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
