@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a6fc46_83f868a5",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-11T08:46:23Z",
+      "side": 1,
+      "message": "yeah, sorry this was a mess.",
+      "parentUuid": "3093ca92_b6c7a8e6",
+      "range": {
+        "startLine": 117,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 0
+      },
+      "revId": "ebcf9b56befc08ed93ea19168a163d7fb015a656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4c13fcf_323d6b80",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-07-11T08:05:02Z",
       "side": 1,
       "message": "My understand is that you are testing whether the loaded_key is not in keys_cleared, is that right?\n\nI guess this assumes keys_cleared and loaded_properties are iterated in the same (consistent) order. Is this correct?\n\nShouldn\u0027t we just use keys_cleared.has(loaded_key)?\n\nOtherwise, if the order is correct, can we pull this logic into a generic function? That would make easier to see what it was done?\n```\nIterator FindNext(Iterator clear_key, Key loaded_key)\n```",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 9
+      },
+      "revId": "ebcf9b56befc08ed93ea19168a163d7fb015a656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e480df45_0308055d",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-11T08:46:23Z",
+      "side": 1,
+      "message": "Yeah, this is the trick here. Both lists are ordered which makes this a linear vs log(n).",
+      "parentUuid": "a4c13fcf_323d6b80",
       "range": {
         "startLine": 121,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3a5839_22ba30a6",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-11T08:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f97c21be_2dc206a9",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 65
+      },
+      "revId": "ebcf9b56befc08ed93ea19168a163d7fb015a656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6faabb7_12f430a0",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-07-11T08:05:02Z",
       "side": 1,
       "message": "And again...",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 9
+      },
+      "revId": "ebcf9b56befc08ed93ea19168a163d7fb015a656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8852103_ede7715b",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-11T08:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6faabb7_12f430a0",
       "range": {
         "startLine": 149,
         "startChar": 0,
