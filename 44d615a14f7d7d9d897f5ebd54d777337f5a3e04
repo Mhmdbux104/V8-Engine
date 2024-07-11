@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb1cd16e_bfd7f915",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-11T10:15:28Z",
+      "side": 0,
+      "message": "While this shouldn\u0027t be checked here but where we configure the IC, I\u0027m a little worried that we might get cross-native-context issues? Could this leak native contexts through transition trees or so? Think about why it\u0027s (not) ok; and it it\u0027s ok, please add a comment somewhere why it is. If it\u0027s not ok, filter cross-NC different maps...",
+      "revId": "44d615a14f7d7d9d897f5ebd54d777337f5a3e04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
