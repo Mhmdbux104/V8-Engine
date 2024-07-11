@@ -19,12 +19,23 @@
 #include "v8config.h"  // NOLINT(build/include_directory)
 
 #if defined(__has_attribute)
+
 #if __has_attribute(assume_aligned)
 #define CPPGC_DEFAULT_ALIGNED \
   __attribute__((assume_aligned(api_constants::kDefaultAlignment)))
 #define CPPGC_DOUBLE_WORD_ALIGNED \
   __attribute__((assume_aligned(2 * api_constants::kDefaultAlignment)))
 #endif  // __has_attribute(assume_aligned)
+
+// From https://clang.llvm.org/docs/AttributeReference.html#malloc
+//
+// The `malloc` attribute indicates that the function acts like a system memory
+// allocation function, returning a pointer to allocated storage disjoint from
+// the storage for any other object accessible to the caller.
+#if __has_attribute(malloc)
+#define CPPGC_MALLOC_FN __attribute__((malloc))
+#endif  // __has_attribute(malloc)
+
 #endif  // defined(__has_attribute)
 
 #if !defined(CPPGC_DEFAULT_ALIGNED)
@@ -33,6 +44,10 @@
 
 #if !defined(CPPGC_DOUBLE_WORD_ALIGNED)
 #define CPPGC_DOUBLE_WORD_ALIGNED
+#endif
+
+#if !defined(CPPGC_MALLOC_FN)
+#define CPPGC_MALLOC_FN
 #endif
 
 namespace cppgc {
@@ -121,13 +136,13 @@ class MakeGarbageCollectedTraitInternal {
   };
 
  private:
-  V8_EXPORT static void* CPPGC_DEFAULT_ALIGNED
+  V8_EXPORT static void* CPPGC_MALLOC_FN CPPGC_DEFAULT_ALIGNED
   Allocate(cppgc::AllocationHandle&, size_t, GCInfoIndex);
-  V8_EXPORT static void* CPPGC_DOUBLE_WORD_ALIGNED
+  V8_EXPORT static void* CPPGC_MALLOC_FN CPPGC_DOUBLE_WORD_ALIGNED
   Allocate(cppgc::AllocationHandle&, size_t, AlignVal, GCInfoIndex);
-  V8_EXPORT static void* CPPGC_DEFAULT_ALIGNED
+  V8_EXPORT static void* CPPGC_MALLOC_FN CPPGC_DEFAULT_ALIGNED
   Allocate(cppgc::AllocationHandle&, size_t, GCInfoIndex, CustomSpaceIndex);
-  V8_EXPORT static void* CPPGC_DOUBLE_WORD_ALIGNED
+  V8_EXPORT static void* CPPGC_MALLOC_FN CPPGC_DOUBLE_WORD_ALIGNED
   Allocate(cppgc::AllocationHandle&, size_t, AlignVal, GCInfoIndex,
            CustomSpaceIndex);
 
@@ -305,5 +320,6 @@ V8_INLINE T* MakeGarbageCollected(AllocationHandle& handle,
 
 #undef CPPGC_DEFAULT_ALIGNED
 #undef CPPGC_DOUBLE_WORD_ALIGNED
+#undef CPPGC_MALLOC_FN
 
 #endif  // INCLUDE_CPPGC_ALLOCATION_H_
