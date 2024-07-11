@@ -33,6 +33,24 @@
       "message": "lgtm",
       "revId": "9e1518d670f3cb362a3d847d31430d5737e6f496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf6fd82_e1eeeed8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-07-11T18:29:47Z",
+      "side": 1,
+      "message": "Ideas in go/chrome-workload-prioritization\nIn v8, this includes efficiency mode (single thread GC, disable turbo fan) and potentially tweaking GC limits.\nI\u0027m also happy to discuss about other things we could do in V8.",
+      "parentUuid": "632966c8_7fa6e145",
+      "revId": "9e1518d670f3cb362a3d847d31430d5737e6f496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
