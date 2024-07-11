@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f6d11d7_41f5471f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-07-11T12:51:34Z",
+      "side": 1,
+      "message": "Actually, I can\u0027t use V8_DEPRECATED in the CL because it trips linux-rel. Replacing by V8_DEPRECATE_SOON.",
+      "parentUuid": "f3265035_951c3e09",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "0f71a3f54f83788cde18968db1d020268ea90898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f391961b_f6a4fce2",
