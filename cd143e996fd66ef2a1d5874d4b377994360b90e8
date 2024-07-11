@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d3b36a_3d4fc8ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-11T07:33:50Z",
+      "side": 1,
+      "message": "Nice, it should be easy to port this to Maglev as well.",
+      "revId": "cd143e996fd66ef2a1d5874d4b377994360b90e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
