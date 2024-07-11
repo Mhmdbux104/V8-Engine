@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c99f82_807e0780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-11T17:57:08Z",
+      "side": 1,
+      "message": "Leszek, PTAL. There are no tests in this CL because I plan to land this after https://github.com/tc39/test262/pull/4147 is merged and rolled into V8.",
+      "revId": "7ce7c1382c36d7ffbdd895202bd48f403af469a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
