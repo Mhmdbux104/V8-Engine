@@ -1238,7 +1238,8 @@ void MapUpdater::UpdateFieldType(Isolate* isolate, DirectHandle<Map> map,
               return;
             }
             sidestep_transition.insert(target);
-            if (current != target) {
+            if (current != target &&
+                target->NumberOfOwnDescriptors() > descriptor.as_int()) {
               backlog.push(target->FindFieldOwner(isolate, descriptor));
             }
           } else {
