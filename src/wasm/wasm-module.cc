@@ -657,7 +657,7 @@ int GetSourcePosition(const WasmModule* module, uint32_t func_index,
 }
 
 size_t WasmModule::EstimateStoredSize() const {
-  UPDATE_WHEN_CLASS_CHANGES(WasmModule, 864);
+  UPDATE_WHEN_CLASS_CHANGES(WasmModule, 872);
   return sizeof(WasmModule) +                            // --
          signature_zone.allocation_size_for_tracing() +  // --
          ContentSize(types) +                            // --
@@ -675,6 +675,7 @@ size_t WasmModule::EstimateStoredSize() const {
          ContentSize(compilation_hints) +                // --
          ContentSize(branch_hints) +                     // --
          ContentSize(inst_traces) +                      // --
+         ContentSize(debug_symbols) +                    // --
          (num_declared_functions + 7) / 8;               // validated_functions
 }
 
@@ -730,7 +731,7 @@ size_t TypeFeedbackStorage::EstimateCurrentMemoryConsumption() const {
 }
 
 size_t WasmModule::EstimateCurrentMemoryConsumption() const {
-  UPDATE_WHEN_CLASS_CHANGES(WasmModule, 864);
+  UPDATE_WHEN_CLASS_CHANGES(WasmModule, 872);
   size_t result = EstimateStoredSize();
 
   result += type_feedback.EstimateCurrentMemoryConsumption();
