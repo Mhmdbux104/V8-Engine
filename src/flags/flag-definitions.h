@@ -828,7 +828,7 @@ DEFINE_UINT(minor_ms_max_page_age, 4,
 DEFINE_UINT(minor_ms_max_new_space_capacity_mb, 72,
             "max new space capacity in MBs when using MinorMS. When pointer "
             "compression is disabled, twice the capacity is used.")
-DEFINE_UINT(scavenger_max_new_space_capacity_mb, 8,
+DEFINE_UINT(scavenger_max_new_space_capacity_mb, 16,
             "max new space capacity in MBs when using Scavenger. When pointer "
             "compression is disabled, twice the capacity is used.")
 DEFINE_BOOL(trace_page_promotions, false, "trace page promotion decisions")
