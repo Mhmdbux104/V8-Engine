@@ -14,7 +14,7 @@ import {
 import { MovableView } from "./movable-view";
 import { SelectionBroker } from "../selection/selection-broker";
 import { SelectionMap } from "../selection/selection-map";
-import { TurboshaftGraphNode } from "../phases/turboshaft-graph-phase/turboshaft-graph-node";
+import { TurboshaftGraphOperation } from "../phases/turboshaft-graph-phase/turboshaft-graph-node";
 import { TurboshaftGraphEdge } from "../phases/turboshaft-graph-phase/turboshaft-graph-edge";
 import { TurboshaftGraph } from "../turboshaft-graph";
 import { TurboshaftGraphLayout } from "../turboshaft-graph-layout";
@@ -40,7 +40,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
   graphLayout: TurboshaftGraphLayout;
   blockSelectionHandler: BlockSelectionHandler & ClearableHandler;
   visibleBlocks: d3.Selection<any, TurboshaftGraphBlock, any, any>;
-  visibleNodes: d3.Selection<any, TurboshaftGraphNode, any, any>;
+  visibleNodes: d3.Selection<any, TurboshaftGraphOperation, any, any>;
   visibleEdges: d3.Selection<any, TurboshaftGraphEdge<TurboshaftGraphBlock>, any, any>;
   visibleBubbles: d3.Selection<any, any, any, any>;
   blockDrag: d3.DragBehavior<any, TurboshaftGraphBlock, TurboshaftGraphBlock>;
@@ -95,6 +95,9 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
 
     this.phaseName = data.name;
     this.addCustomDataSelect(data.customData);
+
+    this.addToggleImgInput("toggle-compact-view",  "compact view",
+      this.state.compactView, partial(this.toggleCompactViewAction, this));
 
     const adaptedSelection = this.createGraph(data, rememberedSelection);
     this.broker.addNodeHandler(this.nodeSelectionHandler);
@@ -198,7 +201,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
       if (query.length == 0) return;
 
       const reg = new RegExp(query);
-      const filterFunction = (node: TurboshaftGraphNode) => {
+      const filterFunction = (node: TurboshaftGraphOperation) => {
         if (!onlyVisible) node.block.collapsed = false;
         const customDataTitle = this.graph.customData.getTitle(node.id, DataTarget.Nodes);
         return (!onlyVisible || !node.block.collapsed) &&
@@ -262,7 +265,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
   private initializeNodeSelectionHandler(): NodeSelectionHandler & ClearableHandler {
     const view = this;
     return {
-      select: function (selectedNodes: Array<TurboshaftGraphNode>, selected: boolean,
+      select: function (selectedNodes: Array<TurboshaftGraphOperation>, selected: boolean,
                         scrollIntoView: boolean) {
         const sourcePositions = new Array<SourcePosition>();
         const nodes = new Set<string>();
@@ -545,7 +548,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     const state = this.state;
     const graph = this.graph;
     const filteredNodes = [...block.nodes.filter(_ => graph.isRendered())];
-    const allNodes = svg.selectAll<SVGGElement, TurboshaftGraphNode>(".inline-node");
+    const allNodes = svg.selectAll<SVGGElement, TurboshaftGraphOperation>(".inline-node");
     const selNodes = allNodes.data(filteredNodes, node => node.toString());
 
     // remove old nodes
@@ -563,7 +566,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     const customData = this.graph.customData;
     const storageKey = this.customDataStorageKey();
     const selectedCustomData = storageGetItem(storageKey, null, false);
-    newNodes.each(function (node: TurboshaftGraphNode) {
+    newNodes.each(function (node: TurboshaftGraphOperation) {
       const nodeSvg = d3.select(this);
       nodeSvg
         .attr("id", node.id)
@@ -572,30 +575,30 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
         .classed("inline-node-label", true)
         .attr("dy", nodeY)
         .append("tspan")
-        .text(node.displayLabel)
+        .text(node.getOperationText(state.compactView))
         .append("title")
         .text(`${node.getTitle()}${customData.getTitle(node.id, DataTarget.Nodes)}`);
 
       nodeSvg
-        .on("mouseenter", (node: TurboshaftGraphNode) => {
-          view.visibleNodes.data<TurboshaftGraphNode>(
+        .on("mouseenter", (node: TurboshaftGraphOperation) => {
+          view.visibleNodes.data<TurboshaftGraphOperation>(
             node.inputs.map(edge => edge.source), source => source.toString())
             .classed("input", true);
-          view.visibleNodes.data<TurboshaftGraphNode>(
+          view.visibleNodes.data<TurboshaftGraphOperation>(
             node.outputs.map(edge => edge.target), target => target.toString())
             .classed("output", true);
           view.hoveredNodeIdentifier = node.identifier();
           view.updateGraphVisibility();
         })
-        .on("mouseleave", (node: TurboshaftGraphNode) => {
+        .on("mouseleave", (node: TurboshaftGraphOperation) => {
           const inOutNodes = node.inputs.map(edge => edge.source)
             .concat(node.outputs.map(edge => edge.target));
-          view.visibleNodes.data<TurboshaftGraphNode>(inOutNodes, inOut => inOut.toString())
+          view.visibleNodes.data<TurboshaftGraphOperation>(inOutNodes, inOut => inOut.toString())
             .classed("input output", false);
           view.hoveredNodeIdentifier = null;
           view.updateGraphVisibility();
         })
-        .on("click", (node: TurboshaftGraphNode) => {
+        .on("click", (node: TurboshaftGraphOperation) => {
           if (!d3.event.shiftKey) view.nodeSelectionHandler.clear();
           view.nodeSelectionHandler.select([node], undefined, false);
           d3.event.stopPropagation();
@@ -624,9 +627,13 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     const view = this;
     const state = this.state;
     const showCustomData = this.nodesCustomDataShowed();
+    const customData = this.graph.customData;
+//    const storageKey = this.customDataStorageKey();
+//    const selectedCustomData = storageGetItem(storageKey, null, false);
+ 
     let totalHeight = 0;
     let blockId = 0;
-    view.visibleNodes.each(function (node: TurboshaftGraphNode) {
+    view.visibleNodes.each(function (node: TurboshaftGraphOperation) {
       const nodeSvg = d3.select(this);
       if (blockId != node.block.id) {
         blockId = node.block.id;
@@ -639,9 +646,13 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
         .select(".inline-node-label")
         .classed("selected", node => state.selection.isSelected(node))
         .attr("dy", nodeY)
-        .attr("visibility", !node.block.collapsed ? "visible" : "hidden");
+        .attr("visibility", !node.block.collapsed ? "visible" : "hidden")
+        .select("tspan")
+        .text(node.getOperationText(state.compactView))
+        .append("title")
+        .text(`${node.getTitle()}${customData.getTitle(node.id, DataTarget.Nodes)}`);
 
-      nodeSvg
+     nodeSvg
         .select(".inline-node-custom-data")
         .attr("visibility", !node.block.collapsed && showCustomData ? "visible" : "hidden");
     });
@@ -652,7 +663,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     const storageKey = this.customDataStorageKey();
     const selectedCustomData = storageGetItem(storageKey, null, false);
     if (!this.nodesCustomDataShowed()) return;
-    view.visibleNodes.each(function (node: TurboshaftGraphNode) {
+    view.visibleNodes.each(function (node: TurboshaftGraphOperation) {
       const customData = view.graph.getCustomData(selectedCustomData, node.id, DataTarget.Nodes);
       d3.select(this)
         .select(".inline-node-custom-data")
@@ -817,6 +828,18 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     view.focusOnSvg();
   }
 
+  private toggleCompactViewAction(view: TurboshaftGraphView): void {
+    view.state.compactView = !view.state.compactView;
+    console.log(`Compact view: ${view.state.compactView}`);
+
+    const element = document.getElementById("toggle-compact-view");
+    element.classList.toggle("button-input-toggled", view.state.compactView);
+    const extent = view.graph.redetermineGraphBoundingBox(view.state.showCustomData);
+    view.panZoom.translateExtent(extent);
+    view.adaptiveUpdateGraphVisibility();
+    view.updateInlineNodesCustomData();
+  }
+
   private toggleCustomDataAction(view: TurboshaftGraphView): void {
     view.state.showCustomData = !view.state.showCustomData;
     const ranksMaxBlockHeight = new Array<number>();
@@ -854,7 +877,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
     this.updateGraphVisibility();
   }
 
-  private collapseUnusedBlocks(usedNodes: Iterable<TurboshaftGraphNode>): void {
+  private collapseUnusedBlocks(usedNodes: Iterable<TurboshaftGraphOperation>): void {
     const usedBlocks = new Set<TurboshaftGraphBlock>();
     for (const node of usedNodes) {
       usedBlocks.add(node.block);
@@ -885,7 +908,7 @@ export class TurboshaftGraphView extends MovableView<TurboshaftGraph> {
   }
 
   private selectNodesOfSelectedBlocks(): void {
-    let selectedNodes = new Array<TurboshaftGraphNode>();
+    let selectedNodes = new Array<TurboshaftGraphOperation>();
     for (const key of this.state.blocksSelection.selectedKeys()) {
       const block = this.graph.blockMap[key];
       if (!block) continue;

@@ -10,13 +10,33 @@ import { Node } from "../../node";
 import { BytecodePosition, SourcePosition } from "../../position";
 import { NodeOrigin } from "../../origin";
 
-export class TurboshaftGraphNode extends Node<TurboshaftGraphEdge<TurboshaftGraphNode>> {
+abstract class CompactOperationPrinter {
+  public abstract IsFullyInlined(): boolean;
+  public abstract Print(): string;
+  public abstract PrintInLine(): string;
+}
+
+class CompactOperationPrinter_Constant extends CompactOperationPrinter {
+  public IsFullyInlined(): boolean {
+    return true;
+  }
+  public Print(): string {
+    return "";
+  }
+  public PrintInLine(): string {
+    return "CONST";
+  }
+}
+
+export class TurboshaftGraphOperation extends Node<TurboshaftGraphEdge<TurboshaftGraphOperation>> {
   title: string;
   block: TurboshaftGraphBlock;
   sourcePosition: SourcePosition;
   bytecodePosition: BytecodePosition;
   origin: NodeOrigin;
   opEffects: String;
+
+  compactPrinter: CompactOperationPrinter;
 
   constructor(id: number, title: string, block: TurboshaftGraphBlock,
               sourcePosition: SourcePosition, bytecodePosition: BytecodePosition,
@@ -29,6 +49,8 @@ export class TurboshaftGraphNode extends Node<TurboshaftGraphEdge<TurboshaftGrap
     this.origin = origin;
     this.opEffects = opEffects;
     this.visible = true;
+
+    this.compactPrinter = this.parseOperationForCompactRepresentation();
   }
 
   public getHeight(showCustomData: boolean): number {
@@ -40,7 +62,7 @@ export class TurboshaftGraphNode extends Node<TurboshaftGraphEdge<TurboshaftGrap
   }
 
   public initDisplayLabel(): void {
-    this.displayLabel = this.getInlineLabel();
+    this.displayLabel = this.getOperationText(false);
     this.labelBox = measureText(this.displayLabel);
   }
 
@@ -58,7 +80,7 @@ export class TurboshaftGraphNode extends Node<TurboshaftGraphEdge<TurboshaftGrap
     }
     return title;
 
-    function formatInput(input: TurboshaftGraphNode) {
+    function formatInput(input: TurboshaftGraphOperation) {
       return `[${input.block}] ${input.displayLabel}`;
     }
   }
@@ -71,14 +93,23 @@ export class TurboshaftGraphNode extends Node<TurboshaftGraphEdge<TurboshaftGrap
     return this.origin;
   }
 
-  public getInlineLabel(): string {
-    if (this.inputs.length == 0) return `${this.id} ${this.title}`;
+  public getOperationText(compact: boolean): string {
+    if(compact && this.compactPrinter) {
+      return this.compactPrinter.Print();
+    }
+
+    if(this.inputs.length == 0) return `${this.id} ${this.title}`;
     return `${this.id} ${this.title}(${this.inputs.map(i => i.source.id).join(",")})`;
   }
 
-  public equals(that?: TurboshaftGraphNode): boolean {
+  public equals(that?: TurboshaftGraphOperation): boolean {
     if (!that) return false;
     if (this.id !== that.id) return false;
     return this.title === that.title;
+  }
+
+  private parseOperationForCompactRepresentation(): CompactOperationPrinter {
+    console.log(`parsingOperation: ${this.title}`);
+    return null;
   }
 }
