@@ -272,13 +272,18 @@ void WasmCode::LogCode(Isolate* isolate, const char* source_url,
   std::string fn_name = DebugName();
   WasmName name = base::VectorOf(fn_name);
 
-  const WasmDebugSymbols& debug_symbols = module->debug_symbols;
   auto load_wasm_source_map = isolate->wasm_load_source_map_callback();
   auto source_map = native_module_->GetWasmSourceMap();
-  if (!source_map && debug_symbols.type == WasmDebugSymbols::Type::SourceMap &&
-      !debug_symbols.external_url.is_empty() && load_wasm_source_map) {
+  auto source_map_symbols =
+      std::find_if(module->debug_symbols.begin(), module->debug_symbols.end(),
+                   [](const WasmDebugSymbols& symbol) {
+                     return symbol.type == WasmDebugSymbols::Type::SourceMap &&
+                            !symbol.external_url.is_empty();
+                   });
+  if (!source_map && source_map_symbols != module->debug_symbols.end() &&
+      load_wasm_source_map) {
     WasmName external_url =
-        wire_bytes.GetNameOrNull(debug_symbols.external_url);
+        wire_bytes.GetNameOrNull(source_map_symbols->external_url);
     std::string external_url_string(external_url.data(), external_url.size());
     HandleScope scope(isolate);
     v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);

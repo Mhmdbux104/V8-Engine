@@ -703,7 +703,7 @@ struct V8_EXPORT_PRIVATE WasmModule {
 
   const ModuleOrigin origin;
   mutable LazilyGeneratedNames lazily_generated_names;
-  WasmDebugSymbols debug_symbols;
+  std::vector<WasmDebugSymbols> debug_symbols;
 
   // Asm.js source position information. Only available for modules compiled
   // from asm.js.
