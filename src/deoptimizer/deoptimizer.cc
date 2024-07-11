@@ -1203,6 +1203,8 @@ void Deoptimizer::DoComputeOutputFramesWasmImpl() {
            "delta %d, "
            "pc " V8PRIxPTR_FMT "]\n",
            MessageFor(deopt_kind_),
+           // TODO(mliedtke): Print the actual deopt reason, probably by
+           // storing it in `WasmDeoptEntry`.
            DeoptimizeReasonToString(DeoptimizeReason::kWrongCallTarget),
            code->DebugName().c_str(), code->index(),
            deopt_entry.bytecode_offset.ToInt(), deopt_entry.translation_index,

@@ -76,6 +76,7 @@ class InliningTree : public ZoneObject {
   }
   bool feedback_found() { return feedback_found_; }
   bool is_inlined() { return is_inlined_; }
+  int call_count() { return call_count_; }
   uint32_t function_index() { return function_index_; }
 
  private:

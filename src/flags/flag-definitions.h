@@ -1643,6 +1643,14 @@ DEFINE_EXPERIMENTAL_FEATURE(wasm_deopt,
 // Deopt support for wasm is not implemented for Turbofan.
 DEFINE_IMPLICATION(wasm_deopt, turboshaft_wasm)
 
+DEFINE_EXPERIMENTAL_FEATURE(
+    wasm_deopt_cold_calls,
+    "replace Wasm calls that were never taken with deopts")
+// Requires basic deopt support.
+DEFINE_IMPLICATION(wasm_deopt_cold_calls, wasm_deopt)
+// Requires basic inlining machinery for call counts.
+DEFINE_IMPLICATION(wasm_deopt_cold_calls, experimental_wasm_inlining)
+
 // Declare command-line flags for Wasm features. Warning: avoid using these
 // flags directly in the implementation. Instead accept
 // wasm::WasmEnabledFeatures for configurability.
