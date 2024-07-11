@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "730dda14_81eff3bf",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-11T09:19:52Z",
+      "side": 1,
+      "message": "this is no longer setting `key_out`, which means we don\u0027t fast path the key internalization later.",
+      "range": {
+        "startLine": 1015,
+        "startChar": 8,
+        "endLine": 1015,
+        "endChar": 20
+      },
+      "revId": "a410a32e7f7e80d861582d8f0aebb2b46b6fee21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
