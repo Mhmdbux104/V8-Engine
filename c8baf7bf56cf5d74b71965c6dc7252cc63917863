@@ -16,6 +16,52 @@
       "message": "Thanks!",
       "revId": "c8baf7bf56cf5d74b71965c6dc7252cc63917863",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc778caa_75fcf485",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9615,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-11T08:49:25Z",
+      "side": 1,
+      "message": "nit: `TryBuildConstructKnownJSFunction` (to match `TryBuildCallKnownJSFunction`)",
+      "range": {
+        "startLine": 9615,
+        "startChar": 51,
+        "endLine": 9615,
+        "endChar": 59
+      },
+      "revId": "c8baf7bf56cf5d74b71965c6dc7252cc63917863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c6011bb_fbb581e0",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1979,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-11T08:49:25Z",
+      "side": 1,
+      "message": "typo: Construct",
+      "range": {
+        "startLine": 1979,
+        "startChar": 23,
+        "endLine": 1979,
+        "endChar": 32
+      },
+      "revId": "c8baf7bf56cf5d74b71965c6dc7252cc63917863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
