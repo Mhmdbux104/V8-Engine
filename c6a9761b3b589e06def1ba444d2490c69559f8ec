@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8129d42f_99095e92",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-07-11T15:35:10Z",
+      "side": 1,
+      "message": "Drive-by cleanup: this is a vestige from a previous JSPI-related change, this just performs a regular call now, thus removing the helper function.",
+      "range": {
+        "startLine": 1195,
+        "startChar": 0,
+        "endLine": 1199,
+        "endChar": 0
+      },
+      "revId": "c6a9761b3b589e06def1ba444d2490c69559f8ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
