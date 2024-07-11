@@ -1643,6 +1643,8 @@ DEFINE_EXPERIMENTAL_FEATURE(wasm_deopt,
                             "enable deopts in optimized wasm functions")
 // Deopt support for wasm is not implemented for Turbofan.
 DEFINE_IMPLICATION(wasm_deopt, turboshaft_wasm)
+DEFINE_IMPLICATION(wasm_deopt, liftoff)
+DEFINE_NEG_IMPLICATION(wasm_deopt, liftoff_only)
 
 // Declare command-line flags for Wasm features. Warning: avoid using these
 // flags directly in the implementation. Instead accept
