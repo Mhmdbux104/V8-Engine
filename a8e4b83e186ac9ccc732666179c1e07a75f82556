@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54176fc_b93d2929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-11T12:52:47Z",
+      "side": 1,
+      "message": "Seems alright to me, but please have a look at the failing test and make sure it does something reasonable.",
+      "revId": "a8e4b83e186ac9ccc732666179c1e07a75f82556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
