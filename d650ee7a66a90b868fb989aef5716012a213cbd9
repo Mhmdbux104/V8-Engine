@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc093ef_232c57ee",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1647,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-07-11T12:47:26Z",
+      "side": 1,
+      "message": "Agreed with the misleading `dead`, I like your `cold` suggestion better and don\u0027t have something more accurate, so let\u0027s go with that for now.",
+      "parentUuid": "263c6481_85db46ee",
+      "range": {
+        "startLine": 1647,
+        "startChar": 15,
+        "endLine": 1647,
+        "endChar": 25
+      },
+      "revId": "d650ee7a66a90b868fb989aef5716012a213cbd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c234da0_8f577283",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb3fc13_9892431d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2529,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-07-11T12:47:26Z",
+      "side": 1,
+      "message": "I don\u0027t want to spend much time on code cleanup in this prototype (the idea might turn out to not even work locally on more benchmarks after all), so I put your comment as a TODO.",
+      "parentUuid": "6c234da0_8f577283",
+      "range": {
+        "startLine": 2528,
+        "startChar": 12,
+        "endLine": 2529,
+        "endChar": 56
+      },
+      "revId": "d650ee7a66a90b868fb989aef5716012a213cbd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "473e72cf_001e54cd",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-07-11T12:33:29Z",
       "side": 1,
       "message": "Please see patchset #2 which had the fixed `CHECK` but got overwritten by your PS. 😄",
+      "range": {
+        "startLine": 2539,
+        "startChar": 15,
+        "endLine": 2539,
+        "endChar": 45
+      },
+      "revId": "d650ee7a66a90b868fb989aef5716012a213cbd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7006d9c5_69790299",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2539,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-07-11T12:47:26Z",
+      "side": 1,
+      "message": "Oops, my bad!",
+      "parentUuid": "473e72cf_001e54cd",
       "range": {
         "startLine": 2539,
         "startChar": 15,
