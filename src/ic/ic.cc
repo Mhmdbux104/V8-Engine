@@ -3573,16 +3573,11 @@ void SetCloneTargetMap(Isolate* isolate, Handle<Map> source_map,
                                           isolate));
   // Adding this transition also ensures that when the source map field
   // generalizes, we also generalize the target map.
-#ifdef DEBUG
-  std::optional<Tagged<Map>> cur =
-      GetCloneTargetMap(isolate, source_map, override_map, name);
-  DCHECK(!cur || (*cur)->is_deprecated());
-#endif  // DEBUG
   DCHECK(IsSmiOrObjectElementsKind(new_target_map->elements_kind()));
   TransitionsAccessor::Insert(isolate, source_map, name, new_target_map,
                               TransitionKindFlag::SPECIAL_TRANSITION);
 #ifdef DEBUG
-  cur = GetCloneTargetMap(isolate, source_map, override_map, name);
+  auto cur = GetCloneTargetMap(isolate, source_map, override_map, name);
   DCHECK(cur);
   DCHECK_EQ(*cur, *new_target_map);
 #endif  // DEBUG
@@ -3595,14 +3590,9 @@ void SetCloneTargetMapUnsupported(Isolate* isolate, Handle<Map> source_map,
   DCHECK(CanCacheCloneTargetMapTransition(source_map, {}, false, isolate));
   // Adding this transition also ensures that when the source map field
   // generalizes, we also generalize the target map.
-#ifdef DEBUG
-  std::optional<Tagged<Map>> cur =
-      GetCloneTargetMap(isolate, source_map, override_map, name);
-  DCHECK(!cur || (*cur)->is_deprecated());
-#endif  // DEBUG
   TransitionsAccessor::InsertNoneSentinel(isolate, source_map, name);
 #ifdef DEBUG
-  cur = GetCloneTargetMap(isolate, source_map, override_map, name);
+  auto cur = GetCloneTargetMap(isolate, source_map, override_map, name);
   DCHECK(cur && cur->is_null());
 #endif  // DEBUG
 }
@@ -3787,7 +3777,7 @@ RUNTIME_FUNCTION(Runtime_ObjectAssignTryFastcase) {
   DCHECK(!IsUndefined(*source, isolate) && !IsNull(*source, isolate));
 
   ReadOnlyRoots roots(isolate);
-  {
+  if (target_map->IsPrototypeValidityCellValid()) {
     std::optional<Tagged<Map>> maybe_clone_target =
         GetCloneTargetMap(isolate, source_map, target_map,
                           roots.object_assign_clone_transition_symbol_handle());
@@ -3795,7 +3785,11 @@ RUNTIME_FUNCTION(Runtime_ObjectAssignTryFastcase) {
       if (maybe_clone_target->is_null()) {
         return roots.undefined_value();
       } else if (!(*maybe_clone_target)->is_deprecated()) {
-        return *maybe_clone_target;
+        if (Cast<WeakFixedArray>(source_map->raw_transitions().GetHeapObject())
+                ->get(TransitionArray::kValidityCellIndex) ==
+            target_map->prototype_validity_cell(kRelaxedLoad)) {
+          return *maybe_clone_target;
+        }
       }
     }
   }
@@ -3805,6 +3799,10 @@ RUNTIME_FUNCTION(Runtime_ObjectAssignTryFastcase) {
                                          isolate)) {
       SetCloneTargetMap(isolate, source_map, clone_target_map, target_map,
                         roots.object_assign_clone_transition_symbol_handle());
+      auto cell =
+          Map::GetOrCreatePrototypeChainValidityCell(target_map, isolate);
+      Cast<WeakFixedArray>(source_map->raw_transitions().GetHeapObject())
+          ->set(TransitionArray::kValidityCellIndex, *cell);
     }
   };
   auto UpdateCacheNotClonable = [&]() {
