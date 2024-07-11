@@ -16,6 +16,46 @@
       "message": "Hi Victor, could you please take a look at codegen/* as an owner?\nThe changes there are similar to the changes in https://chromium-review.googlesource.com/c/v8/v8/+/5645078, but I only noticed that these changes are needed when I started to add more uses of IsolateFieldIDs.",
       "revId": "7d1631140e99f900468282641ca4ebb8c051efdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192640c0_715b4f61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-11T08:32:41Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "7d1631140e99f900468282641ca4ebb8c051efdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0969ae34_944b8ac7",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-11T08:32:41Z",
+      "side": 1,
+      "message": "Nit: maybe as follow up, we should clean these. They are a bit confusing, it is not immediately clear when we do the push/pop trick.",
+      "range": {
+        "startLine": 1638,
+        "startChar": 0,
+        "endLine": 1652,
+        "endChar": 0
+      },
+      "revId": "7d1631140e99f900468282641ca4ebb8c051efdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
