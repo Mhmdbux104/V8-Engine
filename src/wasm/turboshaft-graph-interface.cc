@@ -2505,6 +2505,55 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         }
         InlineWasmCall(decoder, imm.index, imm.sig, 0, false, args, returns);
       } else {
+        if (v8_flags.wasm_deopt_cold_calls && inlining_decisions_ &&
+            inlining_decisions_->feedback_found() &&
+            inlining_decisions_->function_calls()[feedback_slot_][0]
+                    ->call_count() == 0) {
+          bool target_has_executed = false;
+          uint32_t deopt_count = 0;
+          {
+            // TODO(dlehmann): Put this in `inlining-tree.h`, where the feedback
+            // is already processed / expanded while holding the mutex.
+            base::SharedMutexGuard<base::kShared> mutex_guard(
+                &decoder->module_->type_feedback.mutex);
+
+            // Only apply this to calls to functions that have never been called
+            // (from anywhere) before.
+            const std::unordered_map<uint32_t, FunctionTypeFeedback>& feedback =
+                decoder->module_->type_feedback.feedback_for_function;
+            target_has_executed = feedback.find(imm.index) != feedback.end();
+
+            // Prevent repeated deopts, so don't apply this optimization if the
+            // function has triggered a deopt before.
+            const std::unordered_map<uint32_t, uint32_t>& deopt_counts =
+                decoder->module_->type_feedback.deopt_count_for_function;
+            auto it = deopt_counts.find(func_index_);
+            if (it != deopt_counts.end()) deopt_count = it->second;
+          }
+
+          // TODO(dlehmann): Restrict further to which calls this optimization
+          // is applied to, to avoid misspeculating too often. Ideas:
+          // - Only apply this to calls where we would profit most from
+          // subsequent optimizations (or rather: where the call pessimizes
+          // optimizations, such as load elimination, code motion), e.g., only
+          // calls inside loops.
+          // - Take compilation hints into account, e.g., either call-site
+          // specific hints, or some "cold function" hint for the call target.
+
+          constexpr int kMaxAllowableDeoptCount = 0;
+          if (deopt_count <= kMaxAllowableDeoptCount && !target_has_executed) {
+            V<FrameState> frame_state =
+                CreateFrameState(decoder, imm.sig, nullptr, args);
+            CHECK(frame_state.valid() ||
+                  __ generating_unreachable_operations());
+            __ Deoptimize(frame_state, DeoptimizeReason::kDeoptimizeNow,
+                          compiler::FeedbackSource());
+            // Create a new (unreachable) block for the rest.
+            __ Bind(__ NewBlock());
+            return;
+          }
+        }
+
         V<WordPtr> callee =
             __ RelocatableConstant(imm.index, RelocInfo::WASM_CALL);
         BuildWasmCall(decoder, imm.sig, callee,
