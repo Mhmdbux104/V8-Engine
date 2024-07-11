@@ -16,6 +16,24 @@
       "message": "On the bug you mentioned that you will get approval from Leszek for this CL. Did he confirm that this CL still fixes the bug? The merge CL looks quite different than the original CL, so I want to clarify if this merge is still okay.",
       "revId": "8d2716c8d54a2d0dd676cd909cf447dd5e6bb6e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8510f7_6c2c977f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2024-07-11T14:12:10Z",
+      "side": 1,
+      "message": "I didn\u0027t get feedback from him yet, added him as a reviewer now.",
+      "parentUuid": "f520670f_49b49daa",
+      "revId": "8d2716c8d54a2d0dd676cd909cf447dd5e6bb6e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
