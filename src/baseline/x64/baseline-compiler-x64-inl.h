@@ -24,10 +24,16 @@ void BaselineCompiler::Prologue() {
   ASM_CODE_COMMENT(&masm_);
   DCHECK_EQ(kJSFunctionRegister, kJavaScriptCallTargetRegister);
   int max_frame_size = bytecode_->max_frame_size();
-  CallBuiltin<Builtin::kBaselineOutOfLinePrologue>(
+  Register return_address =
+      BaselineOutOfLinePrologueDescriptor::GetRegisterParameter(
+          BaselineOutOfLinePrologueDescriptor::kPlaceToReturn);
+  Label after_call;
+  __ masm() -> leaq(return_address, Operand(&after_call));
+  TailCallBuiltin<Builtin::kBaselineOutOfLinePrologue>(
       kContextRegister, kJSFunctionRegister, kJavaScriptCallArgCountRegister,
-      max_frame_size, kJavaScriptCallNewTargetRegister, bytecode_);
-
+      max_frame_size, kJavaScriptCallNewTargetRegister, bytecode_,
+      return_address);
+  __ Bind(&after_call);
   PrologueFillFrame();
 }
 
