@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac35d829_cadb88e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-11T12:56:23Z",
+      "side": 1,
+      "message": "Matthias: PTAL. PS2 is the original patch, PS3 is the fix (one-liner).\n\nClemens: FYI.",
+      "revId": "953135e48a0db0497957110dd54abee19653f850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
