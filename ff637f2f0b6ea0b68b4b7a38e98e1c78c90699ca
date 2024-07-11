@@ -538,6 +538,30 @@
       },
       "revId": "ff637f2f0b6ea0b68b4b7a38e98e1c78c90699ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bece673_956cc51c",
+        "filename": "test/mjsunit/wasm/imported-strings-constants.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-11T12:46:58Z",
+      "side": 1,
+      "message": "Nice, thanks.",
+      "parentUuid": "70bb8092_cdb0c06d",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 51
+      },
+      "revId": "ff637f2f0b6ea0b68b4b7a38e98e1c78c90699ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
