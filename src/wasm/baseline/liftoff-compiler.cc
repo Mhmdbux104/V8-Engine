@@ -8124,6 +8124,12 @@ class LiftoffCompiler {
       // Inlining direct calls isn't speculative, but existence of the
       // feedback vector currently depends on this flag.
       if (inlining_enabled(decoder)) {
+        if (v8_flags.wasm_deopt_dead_calls &&
+            env_->deopt_info_bytecode_offset == decoder->pc_offset() &&
+            env_->deopt_location_kind == LocationKindForDeopt::kEagerDeopt) {
+          EmitDeoptPoint(decoder);
+        }
+
         LiftoffRegister vector = __ GetUnusedRegister(kGpReg, {});
         __ Fill(vector, WasmLiftoffFrameConstants::kFeedbackVectorOffset,
                 kIntPtrKind);
@@ -8148,9 +8154,8 @@ class LiftoffCompiler {
             __ pc_offset(), SourcePosition(decoder->position()), true);
         __ CallNativeWasmCode(addr);
         if (v8_flags.wasm_deopt &&
-            env_->deopt_info_bytecode_offset == decoder->pc_offset()) {
-          DCHECK_EQ(env_->deopt_location_kind,
-                    LocationKindForDeopt::kInlinedCall);
+            env_->deopt_info_bytecode_offset == decoder->pc_offset() &&
+            env_->deopt_location_kind == LocationKindForDeopt::kInlinedCall) {
           // TODO(mliedtke): Should we do this in `FinishCall` instead?
           StoreFrameDescriptionForDeopt(decoder);
         }
