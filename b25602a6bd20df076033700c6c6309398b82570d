@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea0d14b_adc1b2f0",
+        "filename": "test/cctest/test-api-stack-traces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1115930
+      },
+      "writtenOn": "2024-07-11T18:10:53Z",
+      "side": 1,
+      "message": "The stack trace now reports this line.",
+      "revId": "b25602a6bd20df076033700c6c6309398b82570d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f2ae1c_8de81896",
+        "filename": "test/cctest/test-api-stack-traces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1115930
+      },
+      "writtenOn": "2024-07-11T18:10:53Z",
+      "side": 1,
+      "message": "The stack trace used to report this line.",
+      "revId": "b25602a6bd20df076033700c6c6309398b82570d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

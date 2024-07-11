@@ -16,6 +16,24 @@
       "message": "verwaest@, would you mind taking a look since you reviewed the implementation of Exception::CaptureStrackTrace()?\n\nThe revert mentioned in the commit message: https://chromium-review.googlesource.com/c/chromium/src/+/5569143 . I\u0027ve verified manually that this fix ensures we continue passing the relevant devtools-frontend e2e test.\n\nI\u0027m not sure why the test that\u0027s failing on the the dry run (RethrowBogusErrorStackTrace) expects what it does (https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/test-api-stack-traces.cc;l\u003d662). I would have naively expected the line number to be 1, just like RethrowExistingStackTrace. Is this a symptom of a real bug?",
       "revId": "7285203f1fdf93f77f4ad94d7401244d4e257d09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f10962_2baa2e12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115930
+      },
+      "writtenOn": "2024-07-11T18:10:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "99222ff8_254869cf",
+      "revId": "7285203f1fdf93f77f4ad94d7401244d4e257d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
