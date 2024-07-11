@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da983dfb_8109d4f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-07-11T13:27:35Z",
+      "side": 1,
+      "message": "The CL seems to cause a bug at https://issues.chromium.org/issues/352414593. However it seems that I don\u0027t have permission to create a revert CL, could you please help me to create one?",
+      "revId": "19cf1a317f65f0b94eba7082400cfd2608e0df29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
