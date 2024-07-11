@@ -50,6 +50,74 @@
       "message": "Hi Tao, that seems like a sensible extension. However this flag really should be added to CachedTieringDecision as kEarlyMaglevPending vs. kEarlyMaglev.",
       "revId": "ad19b05a530864d9be45591c8929b72d5155524f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8bc340_b868d682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-11T07:37:30Z",
+      "side": 1,
+      "message": "Sorry, hit send too fast. Here are some more comments",
+      "revId": "ad19b05a530864d9be45591c8929b72d5155524f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "622d9f67_3372c7d7",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-11T07:37:30Z",
+      "side": 1,
+      "message": "```\nif (kEarlyMaglevPending) {\n  set_cached_tiering_decision(kEarlyMaglevOnly)\n}\n```",
+      "revId": "ad19b05a530864d9be45591c8929b72d5155524f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803cc3cd_67bd5f9b",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-11T07:37:30Z",
+      "side": 1,
+      "message": "not needed",
+      "revId": "ad19b05a530864d9be45591c8929b72d5155524f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb9fc92_a784d4e7",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-11T07:37:30Z",
+      "side": 1,
+      "message": "You need another bit here. I would suggest to add maglev_compilation_failed as another state in your tiering decision enum to get that bit.",
+      "revId": "ad19b05a530864d9be45591c8929b72d5155524f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
