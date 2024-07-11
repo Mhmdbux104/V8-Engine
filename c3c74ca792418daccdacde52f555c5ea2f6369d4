@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e2abcda_0fa42e9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-07-11T12:04:22Z",
+      "side": 1,
+      "message": "I think you meant src/wasm/module-instantiate.cc.",
+      "revId": "c3c74ca792418daccdacde52f555c5ea2f6369d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3fa8238_62a7e5c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-07-11T12:04:22Z",
+      "side": 1,
+      "message": "Thank you, Roger. LGTM, just a quick nit about the commit message.",
+      "revId": "c3c74ca792418daccdacde52f555c5ea2f6369d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
