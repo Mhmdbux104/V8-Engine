@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a283e4c7_0a66339e",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-11T12:23:52Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "3a0af581_a3d794d7",
+      "revId": "dffe8d048e5aa3836105f555bde7b6689a3453e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a6f6a3e_267d3036",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-07-11T11:58:37Z",
       "side": 0,
       "message": "The original test was invalid. It assumed again that no fast API call is happening on platforms like ia32 with no float parameter support. I\u0027m not sure why this restriction existed, but it does not exist anymore. Still, the fast API callback is defined differently on ia32 and x64, because on x64 the return type is float64, whereas on ia32 it is int32. That made the test fail when the result of the function was truncated to `7`. I picked now new inputs that have a precise result of 7, but only if the calculation happens with floats and no truncation happens on the inputs.",
+      "revId": "dffe8d048e5aa3836105f555bde7b6689a3453e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678259f6_880714be",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-11T12:23:52Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "2a6f6a3e_267d3036",
       "revId": "dffe8d048e5aa3836105f555bde7b6689a3453e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
