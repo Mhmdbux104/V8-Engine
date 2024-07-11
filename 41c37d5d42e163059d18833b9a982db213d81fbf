@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ce4ab7_d7f9e196",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8223,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-11T08:36:25Z",
+      "side": 1,
+      "message": "No opinion. TryReduceConstructArrayConstructor sgtm.",
+      "parentUuid": "054e55cb_b189ba91",
+      "range": {
+        "startLine": 8223,
+        "startChar": 33,
+        "endLine": 8223,
+        "endChar": 58
+      },
+      "revId": "41c37d5d42e163059d18833b9a982db213d81fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb25d2e7_3eb2a4da",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e40bdc_e77a2dcc",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9616,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-11T08:36:25Z",
+      "side": 1,
+      "message": "miau?",
+      "parentUuid": "cb25d2e7_3eb2a4da",
+      "range": {
+        "startLine": 9616,
+        "startChar": 43,
+        "endLine": 9616,
+        "endChar": 47
+      },
+      "revId": "41c37d5d42e163059d18833b9a982db213d81fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "265d01d3_5ad34659",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-07-10T15:12:17Z",
       "side": 1,
       "message": "is it worth introducing a TryReduceConstructBuiltin or similar?",
+      "range": {
+        "startLine": 9618,
+        "startChar": 8,
+        "endLine": 9618,
+        "endChar": 14
+      },
+      "revId": "41c37d5d42e163059d18833b9a982db213d81fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bbf8133_d8d5ae0b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9618,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-11T08:36:25Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "265d01d3_5ad34659",
       "range": {
         "startLine": 9618,
         "startChar": 8,
