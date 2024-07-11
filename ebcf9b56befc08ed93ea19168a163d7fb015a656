@@ -16,6 +16,115 @@
       "message": "ptal,\n\nas you can see there are still regressions on some line items. I plan to address them in a follow up. That\u0027s why it is still disabled by default.",
       "revId": "ebcf9b56befc08ed93ea19168a163d7fb015a656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43410a66_0395177d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-11T08:05:02Z",
+      "side": 1,
+      "message": "LGTM % making CloneForLoopHeader easier to follow.",
+      "revId": "ebcf9b56befc08ed93ea19168a163d7fb015a656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3093ca92_b6c7a8e6",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-11T08:05:02Z",
+      "side": 1,
+      "message": "This is a bit difficult to read, can we add comments or pull generic parts out, so that it is easy to follow?",
+      "range": {
+        "startLine": 117,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 0
+      },
+      "revId": "ebcf9b56befc08ed93ea19168a163d7fb015a656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c13fcf_323d6b80",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-11T08:05:02Z",
+      "side": 1,
+      "message": "My understand is that you are testing whether the loaded_key is not in keys_cleared, is that right?\n\nI guess this assumes keys_cleared and loaded_properties are iterated in the same (consistent) order. Is this correct?\n\nShouldn\u0027t we just use keys_cleared.has(loaded_key)?\n\nOtherwise, if the order is correct, can we pull this logic into a generic function? That would make easier to see what it was done?\n```\nIterator FindNext(Iterator clear_key, Key loaded_key)\n```",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 9
+      },
+      "revId": "ebcf9b56befc08ed93ea19168a163d7fb015a656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f97c21be_2dc206a9",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-11T08:05:02Z",
+      "side": 1,
+      "message": "I guess this is doing a similar search? But with objects_written?",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 65
+      },
+      "revId": "ebcf9b56befc08ed93ea19168a163d7fb015a656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6faabb7_12f430a0",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-11T08:05:02Z",
+      "side": 1,
+      "message": "And again...",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 9
+      },
+      "revId": "ebcf9b56befc08ed93ea19168a163d7fb015a656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
