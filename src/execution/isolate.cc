@@ -143,6 +143,7 @@
 #include "src/wasm/stacks.h"
 #include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-engine.h"
+#include "src/wasm/wasm-js.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -6363,6 +6364,20 @@ void Isolate::ClearKeptObjects() { heap()->ClearKeptObjects(); }
 void Isolate::SetHostImportModuleDynamicallyCallback(
     HostImportModuleDynamicallyCallback callback) {
   host_import_module_dynamically_callback_ = callback;
+}
+
+MaybeHandle<String> Isolate::RunHostGetModuleSourceNameCallback(
+    Handle<JSReceiver> module_source) {
+#if V8_ENABLE_WEBASSEMBLY
+  // https://webassembly.github.io/esm-integration/js-api/index.html#hostgetmodulesourcename
+  // Whenever a WebAssembly Module object is provided with a [[Module]] internal
+  // slot, the string "WebAssembly.Module" is always returned.
+  if (IsWasmModuleObject(*module_source)) {
+    return factory()->WebAssemblyModule_string();
+  }
+#endif
+  // TODO(42204365): Implement host hook.
+  return kNullMaybeHandle;
 }
 
 MaybeHandle<JSObject> Isolate::RunHostInitializeImportMetaObjectCallback(
