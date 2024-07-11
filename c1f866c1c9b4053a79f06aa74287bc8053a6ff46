@@ -16,6 +16,23 @@
       "message": "Ah I need 2 votes, +dinfuehr@",
       "revId": "c1f866c1c9b4053a79f06aa74287bc8053a6ff46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e06f7d5_fe0fa1c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-11T08:31:04Z",
+      "side": 1,
+      "message": "Dominik is out.",
+      "revId": "c1f866c1c9b4053a79f06aa74287bc8053a6ff46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
