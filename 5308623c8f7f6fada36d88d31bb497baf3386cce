@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60383b7d_352851b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-11T11:58:37Z",
+      "side": 1,
+      "message": "Some tests started to fail with the adjusted test API functions. Also some cleanups in d8-test.cc were necessary for simulator support, and a missing handle scope. PTAL",
+      "revId": "5308623c8f7f6fada36d88d31bb497baf3386cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
