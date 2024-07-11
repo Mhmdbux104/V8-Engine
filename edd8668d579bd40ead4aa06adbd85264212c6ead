@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25399758_0e2f33ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-11T09:06:05Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "edd8668d579bd40ead4aa06adbd85264212c6ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2bf6a15_022e49bd",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-11T09:06:05Z",
+      "side": 1,
+      "message": "fwiw, the bounds used internally here may just be off. Fingers crossed this is just works as is.",
+      "range": {
+        "startLine": 1017,
+        "startChar": 41,
+        "endLine": 1017,
+        "endChar": 60
+      },
+      "revId": "edd8668d579bd40ead4aa06adbd85264212c6ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
