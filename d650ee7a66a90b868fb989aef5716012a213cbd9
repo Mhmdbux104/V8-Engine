@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263c6481_85db46ee",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1647,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-11T12:33:29Z",
+      "side": 1,
+      "message": "I don\u0027t like the name. If I hear \"dead call\", I\u0027d assume it\u0027s unreachable, not \"unlikely\". `wasm_deopt_cold_calls` might be better, however a call_count of 1 doesn\u0027t sound like \"not cold\"... :/",
+      "range": {
+        "startLine": 1647,
+        "startChar": 15,
+        "endLine": 1647,
+        "endChar": 25
+      },
+      "revId": "d650ee7a66a90b868fb989aef5716012a213cbd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c234da0_8f577283",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2529,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-11T12:33:29Z",
+      "side": 1,
+      "message": "This should be done in the `InliningTree` that already acquires the mutex when expanding the inlining data and this is kind of the same thing. I think it\u0027s a good idea to put this into the same place.",
+      "range": {
+        "startLine": 2528,
+        "startChar": 12,
+        "endLine": 2529,
+        "endChar": 56
+      },
+      "revId": "d650ee7a66a90b868fb989aef5716012a213cbd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473e72cf_001e54cd",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2539,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-11T12:33:29Z",
+      "side": 1,
+      "message": "Please see patchset #2 which had the fixed `CHECK` but got overwritten by your PS. 😄",
+      "range": {
+        "startLine": 2539,
+        "startChar": 15,
+        "endLine": 2539,
+        "endChar": 45
+      },
+      "revId": "d650ee7a66a90b868fb989aef5716012a213cbd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
