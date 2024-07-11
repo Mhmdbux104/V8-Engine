@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9dd1c52_f0abbb52",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-11T12:03:39Z",
+      "side": 1,
+      "message": "changed it to `from` following the spec",
+      "parentUuid": "d2f30e6d_080e63ac",
+      "revId": "036dc1795e7866c21b4644d2eb1b293616448669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2290129b_9d745fac",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a908df12_e7bebf02",
+        "filename": "src/codegen/code-stub-assembler-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-11T12:03:39Z",
+      "side": 1,
+      "message": "sorry, I am not following... which next branch? `if_needs_write_barrier` is a deferred branch anyway.",
+      "parentUuid": "2290129b_9d745fac",
+      "revId": "036dc1795e7866c21b4644d2eb1b293616448669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee6a35f3_ed4b63e6",
         "filename": "src/ic/ic.cc",
         "patchSetId": 21
@@ -65,6 +101,24 @@
       "writtenOn": "2024-07-11T10:15:28Z",
       "side": 1,
       "message": "Kinda unrelated to this CL, but does this just mean we\u0027re cloning something using `{...bla}`? If so perhaps this should be named `FastCloneObjectMode::kObjectLiteral` and e.g., `CanFastCloneObjectToObjectLiteral` below.",
+      "revId": "036dc1795e7866c21b4644d2eb1b293616448669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9287b25_fa3c6e05",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3652,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-11T12:03:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee6a35f3_ed4b63e6",
       "revId": "036dc1795e7866c21b4644d2eb1b293616448669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
