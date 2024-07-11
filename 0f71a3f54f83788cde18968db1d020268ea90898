@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3265035_951c3e09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-11T08:35:19Z",
+      "side": 1,
+      "message": "\u003e Sure, I can mark background/foreground notification as deprecated right away. Follow-ups should remove the callsites.\n\u003e \n\u003e Re. RAILMode: it seems it\u0027s use only as a proxy for loading signal. I plan to work on the loading signal sent to v8 (and joenotcharles@ is revamping scenario identification on a higher level, which might be useful for v8). However, SetPriority() is orthogonal to loading signal so I wouldn\u0027t deprecate SetRAILMode in this CL.\n\nRAIL is indeed only used for the loading signal at this point. Also +1 that it is orthogonal to SetPriority, or at least adds another bit on user blocking on top.",
+      "parentUuid": "f1e7bce0_29716946",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "0f71a3f54f83788cde18968db1d020268ea90898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f391961b_f6a4fce2",
