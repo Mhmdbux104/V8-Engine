@@ -428,14 +428,6 @@ TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
     TNode<Map> so_map = LoadMap(so);
     TNode<Map> to_map = LoadMap(to);
 
-    // Chances are very slim that cloning is possible if we have different
-    // instance sizes.
-    // TODO(olivf): Re-Evaluate this once we have a faster target map lookup
-    // that does not need to go through the runtime.
-    TNode<IntPtrT> so_inst_size = LoadMapInstanceSizeInWords(so_map);
-    TNode<IntPtrT> to_inst_size = LoadMapInstanceSizeInWords(to_map);
-    GotoIfNot(IntPtrEqual(so_inst_size, to_inst_size), &slow_path);
-
     // Both source and target should be in fastmode, not a prototype and not
     // deprecated.
     constexpr uint32_t field3_exclusion_mask =
@@ -480,31 +472,85 @@ TF_BUILTIN(ObjectAssign, ObjectBuiltinsAssembler) {
     GotoIfNot(TaggedEqual(LoadElements(CAST(to)), EmptyFixedArrayConstant()),
               &slow_path);
 
+    Label continue_fast_path(this), runtime_map_lookup(this, Label::kDeferred);
+
     // Check if our particular source->target combination is fast clonable.
     // E.g., this ensures that we only have fast properties and in general that
     // the binary layout is compatible for `FastCloneJSObject`.
-    // TODO(olivf): Add a fastcase to read the cached target map from the
-    // transition array without going through the runtime.
-    Label continue_fast_path(this);
+    // If suche a clone map exists then it can be found in the transition array
+    // with object_assign_clone_transition_symbol as a key. If this transition
+    // slot is cleared, then the map is not clonable. If the key is missing
+    // from the transitions we rely on the runtime function
+    // ObjectAssignTryFastcase that does the actual computation.
+    TVARIABLE(Map, clone_map);
+    {
+      // First check if we have a transition array.
+      TNode<MaybeObject> maybe_transitions = LoadMaybeWeakObjectField(
+          so_map, Map::kTransitionsOrPrototypeInfoOffset);
+      TNode<HeapObject> maybe_transitions2 =
+          GetHeapObjectIfStrong(maybe_transitions, &runtime_map_lookup);
+      GotoIfNot(TaggedEqual(
+                    HeapConstantNoHole(
+                        ReadOnlyRoots(isolate()).transition_array_map_handle()),
+                    LoadMap(maybe_transitions2)),
+                &runtime_map_lookup);
+      TNode<WeakFixedArray> transitions = CAST(maybe_transitions2);
+      // Then iterate the array in search of the clone transition.
+      TNode<IntPtrT> begin = IntPtrConstant(TransitionArray::kFirstIndex);
+      TNode<IntPtrT> no_transitions = SmiUntag(CAST(LoadObjectField(
+          transitions, TransitionArray::OffsetOfElementAt(
+                           TransitionArray::kTransitionLengthIndex))));
+      GotoIf(IntPtrGreaterThan(no_transitions, IntPtrConstant(8)),
+             &runtime_map_lookup);
+      TNode<IntPtrT> end = IntPtrAdd(
+          begin, IntPtrMul(no_transitions,
+                           IntPtrConstant(TransitionArray::kEntrySize)));
+      TNode<MaybeObject> search_key = HeapConstantNoHole(
+          ReadOnlyRoots(isolate())
+              .object_assign_clone_transition_symbol_handle());
+      BuildFastLoop<IntPtrT>(
+          begin, end,
+          [&](TNode<IntPtrT> field_index) {
+            TNode<Name> key = CAST(LoadWeakFixedArrayElement(
+                transitions, field_index,
+                TransitionArray::kEntryKeyIndex * kTaggedSize));
+            Label next(this);
+            GotoIfNot(TaggedEqual(key, search_key), &next);
+            TNode<MaybeObject> target = LoadWeakFixedArrayElement(
+                transitions, field_index,
+                TransitionArray::kEntryTargetIndex * kTaggedSize);
+            // Cleared entry means the object is not clonable.
+            clone_map = CAST(GetHeapObjectAssumeWeak(target, &slow_path));
+            Goto(&continue_fast_path);
+            BIND(&next);
+          },
+          TransitionArray::kEntrySize, LoopUnrollingMode::kYes,
+          IndexAdvanceMode::kPost);
+    }
+    Goto(&runtime_map_lookup);
+
+    BIND(&runtime_map_lookup);
     TNode<HeapObject> maybe_clone_map =
         CAST(CallRuntime(Runtime::kObjectAssignTryFastcase, context, so, to));
     GotoIf(TaggedEqual(maybe_clone_map, UndefinedConstant()), &slow_path);
     GotoIf(TaggedEqual(maybe_clone_map, TrueConstant()), &done_fast_path);
     CSA_DCHECK(this, IsMap(maybe_clone_map));
+    clone_map = CAST(maybe_clone_map);
     Goto(&continue_fast_path);
 
     BIND(&continue_fast_path);
-    TNode<Map> clone_map = CAST(maybe_clone_map);
-    CSA_DCHECK(this, IntPtrEqual(LoadMapInstanceSizeInWords(to_map),
-                                 LoadMapInstanceSizeInWords(clone_map)));
     CSA_DCHECK(this,
-               IntPtrEqual(LoadMapInobjectPropertiesStartInWords(to_map),
-                           LoadMapInobjectPropertiesStartInWords(clone_map)));
+               IntPtrEqual(LoadMapInstanceSizeInWords(to_map),
+                           LoadMapInstanceSizeInWords(clone_map.value())));
+    CSA_DCHECK(
+        this,
+        IntPtrEqual(LoadMapInobjectPropertiesStartInWords(to_map),
+                    LoadMapInobjectPropertiesStartInWords(clone_map.value())));
     FastCloneJSObject(
-        so, so_map, clone_map,
+        so, so_map, clone_map.value(),
         [&](TNode<Map> map, TNode<HeapObject> properties,
             TNode<FixedArray> elements) {
-          StoreMap(to, clone_map);
+          StoreMap(to, clone_map.value());
           StoreJSReceiverPropertiesOrHash(to, properties);
           StoreJSObjectElements(CAST(to), elements);
           return to;
