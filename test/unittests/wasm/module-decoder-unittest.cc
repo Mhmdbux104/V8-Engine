@@ -3066,11 +3066,12 @@ TEST_F(WasmModuleVerifyTest, SourceMappingURLSection) {
       SECTION_SRC_MAP('s', 'r', 'c', '/', 'x', 'y', 'z', '.', 'c')};
   ModuleResult result = DecodeModuleNoHeader(base::ArrayVector(data));
   EXPECT_TRUE(result.ok());
+  EXPECT_EQ(1, result.value()->debug_symbols.size());
   EXPECT_EQ(WasmDebugSymbols::Type::SourceMap,
-            result.value()->debug_symbols.type);
+            result.value()->debug_symbols.front().type);
   ModuleWireBytes wire_bytes(base::ArrayVector(data));
-  WasmName external_url =
-      wire_bytes.GetNameOrNull(result.value()->debug_symbols.external_url);
+  WasmName external_url = wire_bytes.GetNameOrNull(
+      result.value()->debug_symbols.front().external_url);
   EXPECT_EQ("src/xyz.c", std::string(external_url.data(), external_url.size()));
 }
 
@@ -3080,8 +3081,7 @@ TEST_F(WasmModuleVerifyTest, BadSourceMappingURLSection) {
       SECTION_SRC_MAP('s', 'r', 'c', '/', 'x', 0xff, 'z', '.', 'c')};
   ModuleResult result = DecodeModuleNoHeader(base::ArrayVector(data));
   EXPECT_TRUE(result.ok());
-  EXPECT_EQ(WasmDebugSymbols::Type::None, result.value()->debug_symbols.type);
-  EXPECT_EQ(0u, result.value()->debug_symbols.external_url.length());
+  EXPECT_EQ(0, result.value()->debug_symbols.size());
 }
 
 TEST_F(WasmModuleVerifyTest, MultipleSourceMappingURLSections) {
@@ -3090,11 +3090,12 @@ TEST_F(WasmModuleVerifyTest, MultipleSourceMappingURLSections) {
                                  SECTION_SRC_MAP('p', 'q', 'r')};
   ModuleResult result = DecodeModuleNoHeader(base::ArrayVector(data));
   EXPECT_TRUE(result.ok());
+  EXPECT_EQ(1, result.value()->debug_symbols.size());
   EXPECT_EQ(WasmDebugSymbols::Type::SourceMap,
-            result.value()->debug_symbols.type);
+            result.value()->debug_symbols.front().type);
   ModuleWireBytes wire_bytes(base::ArrayVector(data));
-  WasmName external_url =
-      wire_bytes.GetNameOrNull(result.value()->debug_symbols.external_url);
+  WasmName external_url = wire_bytes.GetNameOrNull(
+      result.value()->debug_symbols.front().external_url);
   EXPECT_EQ("abc", std::string(external_url.data(), external_url.size()));
 }
 

@@ -2808,14 +2808,20 @@ void AsyncCompileJob::FinishCompile(bool is_after_cache_hit) {
   DCHECK(!isolate_->context().is_null());
   // Finish the wasm script now and make it public to the debugger.
   Handle<Script> script(module_object_->script(), isolate_);
-  if (script->type() == Script::Type::kWasm &&
-      module->debug_symbols.type == WasmDebugSymbols::Type::SourceMap &&
-      !module->debug_symbols.external_url.is_empty()) {
-    ModuleWireBytes wire_bytes(native_module_->wire_bytes());
-    MaybeHandle<String> src_map_str = isolate_->factory()->NewStringFromUtf8(
-        wire_bytes.GetNameOrNull(module->debug_symbols.external_url),
-        AllocationType::kOld);
-    script->set_source_mapping_url(*src_map_str.ToHandleChecked());
+  if (script->type() == Script::Type::kWasm) {
+    auto sourcemap_symbol = std::find_if(
+        module->debug_symbols.begin(), module->debug_symbols.end(),
+        [](const WasmDebugSymbols& symbol) {
+          return symbol.type == WasmDebugSymbols::Type::SourceMap &&
+                 !symbol.external_url.is_empty();
+        });
+    if (sourcemap_symbol != module->debug_symbols.end()) {
+      ModuleWireBytes wire_bytes(native_module_->wire_bytes());
+      MaybeHandle<String> src_map_str = isolate_->factory()->NewStringFromUtf8(
+          wire_bytes.GetNameOrNull(sourcemap_symbol->external_url),
+          AllocationType::kOld);
+      script->set_source_mapping_url(*src_map_str.ToHandleChecked());
+    }
   }
   {
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm.detailed"),
