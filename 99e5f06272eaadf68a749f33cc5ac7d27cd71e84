@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e18a7e_47992817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-11T07:40:59Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "99e5f06272eaadf68a749f33cc5ac7d27cd71e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d248ccaf_4f626ac7",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "Hello Victor, as far as I understand, the Print function is created to print any generic heap objects, if I add a new argument here, it will be passing down a very long call chain, which is very confusing. My implementation here is based on turbofan\u0027s PrintCode function. Due to the fact that code objects are very different from other objects and each of the compilers(turbofan/sparkplug/liftoff/etc) have no universal formats, making a generic Print function for them all doesn\u0027t make a whole lot of sense. what do you think?",
       "parentUuid": "d248ccaf_4f626ac7",
+      "range": {
+        "startLine": 767,
+        "startChar": 0,
+        "endLine": 775,
+        "endChar": 6
+      },
+      "revId": "99e5f06272eaadf68a749f33cc5ac7d27cd71e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ad9193_55d18960",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-11T07:40:59Z",
+      "side": 1,
+      "message": "I disagree, for instance, SP we have the SFI, we could call Print here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/baseline/baseline-batch-compiler.cc;drc\u003dc803f15380d8ce9f618aaf3f31a2adb527e9da68;l\u003d60\n\nFor TF, I guess you\u0027re right, we already call with debug_name.\n\nBut fair enough, I\u0027ll accept your patch. I\u0027ll see if there is a better way one day...",
+      "parentUuid": "9712351e_32912962",
       "range": {
         "startLine": 767,
         "startChar": 0,
