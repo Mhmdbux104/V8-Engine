@@ -1255,6 +1255,9 @@ std::tuple<InstructionCode, ImmediateMode> GetStoreOpcodeAndImmediate(
       opcode = kArm64StrQ;
       immediate_mode = kNoImmediate;
       break;
+    case MachineRepresentation::kFloat16:
+      UNIMPLEMENTED();
+      break;
     case MachineRepresentation::kSimd256:
     case MachineRepresentation::kMapWord:
       // We never store directly to protected pointers from generated code.
@@ -1771,6 +1774,9 @@ void InstructionSelectorT<Adapter>::VisitLoad(node_t node) {
     case MachineRepresentation::kSimd128:
       opcode = kArm64LdrQ;
       immediate_mode = kNoImmediate;
+      break;
+    case MachineRepresentation::kFloat16:
+      UNIMPLEMENTED();
       break;
     case MachineRepresentation::kSimd256:  // Fall through.
     case MachineRepresentation::kMapWord:  // Fall through.

@@ -17,9 +17,11 @@
 #include "src/base/compiler-specific.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
+#include "src/base/memory.h"
 #include "src/base/safe_conversions.h"
 #include "src/base/vector.h"
 #include "src/common/globals.h"
+#include "third_party/fp16/src/include/fp16.h"
 
 #if defined(V8_USE_SIPHASH)
 #include "src/third_party/siphash/halfsiphash.h"
@@ -832,6 +834,32 @@ inline bool RoundUpToPageSize(size_t byte_length, size_t page_size,
   *pages = bytes_wanted / page_size;
   return true;
 }
+
+class Float16 {
+ public:
+  Float16() : bits_(0) {}
+
+  static Float16 Read(Address source) {
+    return Float16(base::ReadUnalignedValue<uint16_t>(source));
+  }
+
+  void Write(Address destination) {
+    return base::WriteUnalignedValue<uint16_t>(destination, bits_);
+  }
+
+  static Float16 FromFloat32(float f32) {
+    return Float16(fp16_ieee_from_fp32_value(f32));
+  }
+
+  float ToFloat32() const { return fp16_ieee_to_fp32_value(bits_); }
+
+ private:
+  explicit Float16(uint16_t raw_bits) : bits_(raw_bits) {}
+
+  uint16_t bits_;
+};
+
+static_assert(sizeof(Float16) == sizeof(uint16_t));
 
 }  // namespace internal
 }  // namespace v8
