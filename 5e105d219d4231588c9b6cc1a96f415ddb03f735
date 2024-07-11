@@ -118,6 +118,30 @@
       },
       "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3a7fa5_fe98a416",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-11T19:29:37Z",
+      "side": 1,
+      "message": "Sorry to bug you again but would have any other workarounds for this? As mentioned the linked snippet reads 8 bytes instead of 4. This is fine on LE but BE ends up with garbage values as padding on the least significant side.",
+      "parentUuid": "5c04112d_04e00c5e",
+      "range": {
+        "startLine": 180,
+        "startChar": 16,
+        "endLine": 180,
+        "endChar": 62
+      },
+      "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
