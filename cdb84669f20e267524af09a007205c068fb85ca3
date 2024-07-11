@@ -16,6 +16,69 @@
       "message": "Jakob, PTAL.\nClemens, FYI.",
       "revId": "cdb84669f20e267524af09a007205c068fb85ca3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9695c31c_fd8cb9a9",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-11T14:14:03Z",
+      "side": 1,
+      "message": "I think `module` should not be defined here, because different use sites actually require different `WasmModules`. There are two `WasmModules` involved here: the `WasmModule` the imported function belongs to, and the `WasmModule` of the calling WebAssembly instance.\nI think the `WasmModule` should be loaded from the `TrustedInstanceData` when it is needed.",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 596,
+        "endChar": 3
+      },
+      "revId": "cdb84669f20e267524af09a007205c068fb85ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "720b2095_b9b9c5cf",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-11T14:14:03Z",
+      "side": 1,
+      "message": "There should be a definition of `module` here:\n```\n  const wasm::WasmModule* module \u003d nullptr;\n  if (ref-\u003ehas_instance_data()) {\n    module \u003d Handle\u003cWasmTrustedInstanceData\u003e(ref-\u003einstance_data()-\u003emodule();\n  }\n```",
+      "revId": "cdb84669f20e267524af09a007205c068fb85ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7d4250_a8254e3c",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-11T14:14:03Z",
+      "side": 1,
+      "message": "`trusted_data` should be defined here, as it was before https://chromium-review.googlesource.com/c/v8/v8/+/5621892",
+      "range": {
+        "startLine": 630,
+        "startChar": 4,
+        "endLine": 630,
+        "endChar": 16
+      },
+      "revId": "cdb84669f20e267524af09a007205c068fb85ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
