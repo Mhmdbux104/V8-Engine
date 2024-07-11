@@ -33,6 +33,23 @@
       "message": "Dominik is out.",
       "revId": "c1f866c1c9b4053a79f06aa74287bc8053a6ff46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab5aab5_1f1f4e1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-07-11T09:25:19Z",
+      "side": 1,
+      "message": "LGTM. Thanks Etienne!",
+      "revId": "c1f866c1c9b4053a79f06aa74287bc8053a6ff46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
