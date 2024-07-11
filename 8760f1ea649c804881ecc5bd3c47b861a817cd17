@@ -33,6 +33,24 @@
       "message": "Is this because of kNonEnum properties? If so, please clarify that here as well :)\nI\u0027d guess it would kinda make sense to cache them somewhere since it\u0027s still the fastest way to handle this case; but perhaps the clone ic stub doesn\u0027t support it?",
       "revId": "8760f1ea649c804881ecc5bd3c47b861a817cd17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b753032_059e80b4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3316,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-11T12:07:59Z",
+      "side": 1,
+      "message": "ok, I pushed the alternative fix instead, that allows us to keep the transitions. wdyt?",
+      "parentUuid": "dcc85e44_14706ff9",
+      "revId": "8760f1ea649c804881ecc5bd3c47b861a817cd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
