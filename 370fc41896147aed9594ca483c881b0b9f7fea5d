@@ -16,6 +16,98 @@
       "message": "Andreas, can you PTAL at patchset 2-3? I fixed the pointer type in CSA, updated the turboshaft wrappers which I had forgotten, and added a drive-by cleanup.",
       "revId": "370fc41896147aed9594ca483c881b0b9f7fea5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae7fef8a_3c633ca7",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-12T08:21:47Z",
+      "side": 1,
+      "message": "There is an [effort](https://docs.google.com/document/d/1n1ZH4sH_lsXwtQDa6fXmEhg-b3iMwPiMSs88PTG487A/edit?usp\u003dsharing\u0026resourcekey\u003d0-KJWwe8qtuB_1rFFL0YsD2A) going on at the moment to get rid of `OpIndex` and use `V\u003c\u003e` wherever possible. The change here goes in the other direction. I think it would be good if you could keep the `V\u003c\u003e` here, maybe with a different type.",
+      "range": {
+        "startLine": 571,
+        "startChar": 4,
+        "endLine": 571,
+        "endChar": 11
+      },
+      "revId": "370fc41896147aed9594ca483c881b0b9f7fea5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b723321_8f858325",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-12T08:21:47Z",
+      "side": 1,
+      "message": "`OptionalV\u003cturboshaft::FrameState\u003e::Nullopt()`\n\nMaybe you could just add another `Call()` operation to `assembler.h` which does not need the frame state. Up to you.",
+      "range": {
+        "startLine": 599,
+        "startChar": 38,
+        "endLine": 599,
+        "endChar": 56
+      },
+      "revId": "370fc41896147aed9594ca483c881b0b9f7fea5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69593114_5b74c2d5",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-12T08:21:47Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 628,
+        "startChar": 31,
+        "endLine": 628,
+        "endChar": 49
+      },
+      "revId": "370fc41896147aed9594ca483c881b0b9f7fea5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0099f4_a0ca00b7",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-12T08:21:47Z",
+      "side": 1,
+      "message": "This is the reason why you changed the type of `call` above to `OpIndex`, isn\u0027t it? If that\u0027s the case, then please add a comment at the end of https://docs.google.com/document/d/1n1ZH4sH_lsXwtQDa6fXmEhg-b3iMwPiMSs88PTG487A/edit?usp\u003dsharing\u0026resourcekey\u003d0-KJWwe8qtuB_1rFFL0YsD2A. Maybe it can then be changed to `V\u003c\u003e` again in the future.",
+      "range": {
+        "startLine": 641,
+        "startChar": 41,
+        "endLine": 641,
+        "endChar": 45
+      },
+      "revId": "370fc41896147aed9594ca483c881b0b9f7fea5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
