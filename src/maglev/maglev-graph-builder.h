@@ -2042,6 +2042,8 @@ class MaglevGraphBuilder {
   ReduceResult TryReduceConstructArrayConstructor(
       compiler::JSFunctionRef array_function, CallArguments& args,
       compiler::OptionalAllocationSiteRef maybe_allocation_site = {});
+  ReduceResult TryReduceConstructStringConstructor(
+      compiler::JSFunctionRef string_function, CallArguments& args);
   ReduceResult TryReduceConstructBuiltin(
       compiler::JSFunctionRef builtin,
       compiler::SharedFunctionInfoRef shared_function_info,
@@ -2294,6 +2296,7 @@ class MaglevGraphBuilder {
   VirtualObject* CreateDoubleFixedArray(uint32_t elements_length,
                                         compiler::FixedDoubleArrayRef elements);
   VirtualObject* CreateJSObject(compiler::MapRef map);
+  VirtualObject* CreateJSStringWrapper(ValueNode* primitive_value);
   VirtualObject* CreateJSArray(compiler::MapRef map, int instance_size,
                                ValueNode* length);
   VirtualObject* CreateJSArrayIterator(compiler::MapRef map,

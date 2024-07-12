@@ -9622,15 +9622,29 @@ ReduceResult MaglevGraphBuilder::TryReduceConstructArrayConstructor(
   return ReduceResult::Fail();
 }
 
+ReduceResult MaglevGraphBuilder::TryReduceConstructStringConstructor(
+    compiler::JSFunctionRef string_function, CallArguments& args) {
+  if (args.count() == 0) {
+    return GetRootConstant(RootIndex::kempty_string);
+  }
+  // DeoptFrameScope construct(this, GetRootConstant(RootIndex::kTheHoleValue));
+  ValueNode* prim_value = BuildToString(args[0], ToString::kConvertSymbol);
+  ValueNode* wrapper = BuildInlinedAllocation(CreateJSStringWrapper(prim_value),
+                                              AllocationType::kYoung);
+  // TODO(leszeks): Don't eagerly clear the raw allocation, have the
+  // next side effect clear it.
+  ClearCurrentAllocationBlock();
+  return wrapper;
+}
+
 ReduceResult MaglevGraphBuilder::TryReduceConstructBuiltin(
     compiler::JSFunctionRef builtin,
     compiler::SharedFunctionInfoRef shared_function_info, CallArguments& args) {
   // TODO(victorgomes): specialize more known constants builtin targets.
   switch (shared_function_info.builtin_id()) {
-    case Builtin::kArrayConstructor: {
+    case Builtin::kArrayConstructor:
       RETURN_IF_DONE(TryReduceConstructArrayConstructor(builtin, args));
       break;
-    }
     case Builtin::kObjectConstructor: {
       // If no value is passed, we can immediately lower to a simple
       // constructor.
@@ -9644,6 +9658,9 @@ ReduceResult MaglevGraphBuilder::TryReduceConstructBuiltin(
       }
       break;
     }
+    case Builtin::kStringConstructor:
+      RETURN_IF_DONE(TryReduceConstructStringConstructor(builtin, args));
+      break;
     default:
       break;
   }
@@ -10732,6 +10749,23 @@ VirtualObject* MaglevGraphBuilder::CreateJSObject(compiler::MapRef map) {
               GetRootConstant(RootIndex::kEmptyFixedArray));
   object->ClearSlots(JSObject::kElementsOffset,
                      GetRootConstant(RootIndex::kOnePointerFillerMap));
+  return object;
+}
+
+VirtualObject* MaglevGraphBuilder::CreateJSStringWrapper(
+    ValueNode* primitive_value) {
+  compiler::MapRef map =
+      broker()->target_native_context().string_function(broker()).initial_map(
+          broker());
+  DCHECK_EQ(map.instance_size(), JSPrimitiveWrapper::kHeaderSize);
+  CHECK(!map.IsInobjectSlackTrackingInProgress());
+  int slot_count = map.instance_size() / kTaggedSize;
+  VirtualObject* object = CreateVirtualObject(map, slot_count);
+  object->set(JSPrimitiveWrapper::kPropertiesOrHashOffset,
+              GetRootConstant(RootIndex::kEmptyFixedArray));
+  object->set(JSPrimitiveWrapper::kElementsOffset,
+              GetRootConstant(RootIndex::kEmptyFixedArray));
+  object->set(JSPrimitiveWrapper::kValueOffset, primitive_value);
   return object;
 }
 
