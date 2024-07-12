@@ -68,6 +68,24 @@
       "parentUuid": "b5f2ae1c_8de81896",
       "revId": "b25602a6bd20df076033700c6c6309398b82570d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8dd2587_3d3abd28",
+        "filename": "test/cctest/test-api-stack-traces.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1115930
+      },
+      "writtenOn": "2024-07-12T20:14:43Z",
+      "side": 1,
+      "message": "Correct. In the test right above, we do `var e \u003d new Error()` on line 1 and throw it on line 2. The message says line 1 in that case, so with this CL the obfuscation of setting the error in the `__proto__` no longer changes what line number is reported.",
+      "parentUuid": "14bcbe9a_b140c303",
+      "revId": "b25602a6bd20df076033700c6c6309398b82570d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
