@@ -179,6 +179,9 @@ TEST_F(TestWithNativeContext, RecreateScopeInfoWithLocalsBlocklistWorks) {
   DirectHandle<JSFunction> function = RunJS<JSFunction>("(function foo() {})");
   Handle<ScopeInfo> original_scope_info(function->shared()->scope_info(),
                                         isolate());
+#if V8_TARGET_BIG_ENDIAN && TAGGED_SIZE_8_BYTES
+  original_scope_info->set_optional_padding(0);
+#endif
   ASSERT_FALSE(original_scope_info->HasLocalsBlockList());
 
   DirectHandle<String> foo_string =
