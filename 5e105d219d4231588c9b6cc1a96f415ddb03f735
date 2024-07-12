@@ -190,6 +190,30 @@
       },
       "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcffd3dc_6cae2afa",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-12T11:19:03Z",
+      "side": 1,
+      "message": "Thank you, I have added to NewScopeInfo, please let me know if you wan it applied to BE only.\n\nEven before crrev.com/c/5683542 we were writing 31 bits and reading 64, I will create an internal issue to later dive deeper into this and see how/if we were ever reading the correct payload.",
+      "parentUuid": "a51df9e8_821cdd87",
+      "range": {
+        "startLine": 180,
+        "startChar": 16,
+        "endLine": 180,
+        "endChar": 62
+      },
+      "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
