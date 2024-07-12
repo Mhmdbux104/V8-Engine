@@ -16,6 +16,46 @@
       "message": "Leszek, PTAL. There are no tests in this CL because I plan to land this after https://github.com/tc39/test262/pull/4147 is merged and rolled into V8.",
       "revId": "7ce7c1382c36d7ffbdd895202bd48f403af469a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d3b172b_40f09eb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-12T08:38:06Z",
+      "side": 1,
+      "message": "lgtm with comment (fine as a followup or even just ignored)",
+      "revId": "7ce7c1382c36d7ffbdd895202bd48f403af469a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b54655_a1b0047d",
+        "filename": "src/builtins/builtins-sharedarraybuffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-12T08:38:06Z",
+      "side": 1,
+      "message": "Maybe we want to estimate an N equivalent to the call overhead, and still spin the yield if N is greater than that? Especially since the call overhead might not actually yield, since it\u0027s still busy doing \"stuff\"",
+      "range": {
+        "startLine": 332,
+        "startChar": 1,
+        "endLine": 334,
+        "endChar": 15
+      },
+      "revId": "7ce7c1382c36d7ffbdd895202bd48f403af469a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
