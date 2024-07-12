@@ -11,6 +11,7 @@
 #include "src/heap/marking.h"
 #include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk-metadata.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/spaces.h"
 #include "src/objects/instance-type-inl.h"
 
@@ -381,9 +382,14 @@ std::optional<MarkingHelper::WorklistTarget> MarkingHelper::ShouldMarkObject(
 // static
 MarkingHelper::LivenessMode MarkingHelper::GetLivenessMode(
     Heap* heap, Tagged<HeapObject> object) {
+  MemoryChunk::MainThreadFlags ro_flag_mask = MemoryChunk::READ_ONLY_HEAP;
   const auto* chunk = MemoryChunk::FromHeapObject(object);
   const auto flags = chunk->GetFlags();
-  if (flags & MemoryChunk::READ_ONLY_HEAP) {
+  const auto real_flag_ro_mask = flags & MemoryChunk::READ_ONLY_HEAP;
+  if (ro_flag_mask != real_flag_ro_mask) {
+    ro_flag_mask = real_flag_ro_mask;
+  }
+  if (ro_flag_mask & MemoryChunk::READ_ONLY_HEAP) {
     return MarkingHelper::LivenessMode::kAlwaysLive;
   }
   if (V8_LIKELY(!(flags & MemoryChunk::IN_WRITABLE_SHARED_SPACE))) {
