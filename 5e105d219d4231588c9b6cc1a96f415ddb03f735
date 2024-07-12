@@ -166,6 +166,30 @@
       },
       "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51df9e8_821cdd87",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-12T07:55:25Z",
+      "side": 1,
+      "message": "Sorry for the delayed response. I don\u0027t have a very good idea on why this is happening here and how to best fix it. If properly 0-ing the padding solves the issue (although I don\u0027t quite understand how that works because the payload would still be in the wrong place then on BE), we should maybe just properly initialize the padding when the thing is constructed. This should be very similar to the optional padding we have in BigInts, which is initialized here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/factory-base.cc;l\u003d1123;drc\u003d2385479e028cfd50420ff8a4406da113d65622c6\n\nMaybe you can add a similar initialization for ScopeInfo?",
+      "parentUuid": "e11f2cd8_91beec76",
+      "range": {
+        "startLine": 180,
+        "startChar": 16,
+        "endLine": 180,
+        "endChar": 62
+      },
+      "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
