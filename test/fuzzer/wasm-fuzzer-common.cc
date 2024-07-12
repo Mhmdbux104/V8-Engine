@@ -300,7 +300,7 @@ void EnableExperimentalWasmFeatures(v8::Isolate* isolate) {
       isolate);
 }
 
-void WasmExecutionFuzzer::FuzzWasmModule(base::Vector<const uint8_t> data,
+void WasmExecutionFuzzer::FuzzWasmModule(base::Vector<const uint8_t> data, const std::shared_ptr<Generatooor>& gen,
                                          bool require_valid) {
   v8_fuzzer::FuzzerSupport* support = v8_fuzzer::FuzzerSupport::Get();
   v8::Isolate* isolate = support->GetIsolate();
@@ -364,7 +364,7 @@ void WasmExecutionFuzzer::FuzzWasmModule(base::Vector<const uint8_t> data,
   // Enable tierup for all turboshaft functions.
   tier_mask |= turboshaft_mask;
 
-  if (!GenerateModule(i_isolate, &zone, data, &buffer)) {
+  if (!GenerateModule(i_isolate, &zone, data, gen, &buffer)) {
     return;
   }
 

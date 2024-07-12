@@ -10,6 +10,7 @@
 
 #include <memory>
 
+#include "src/wasm/fuzzing/random-module-generation.h"
 #include "src/wasm/module-decoder.h"
 #include "src/wasm/wasm-module-builder.h"
 
@@ -48,14 +49,14 @@ void EnableExperimentalWasmFeatures(v8::Isolate* isolate);
 class WasmExecutionFuzzer {
  public:
   virtual ~WasmExecutionFuzzer() = default;
-  void FuzzWasmModule(base::Vector<const uint8_t> data,
+  void FuzzWasmModule(base::Vector<const uint8_t> data, const std::shared_ptr<Generatooor>& gen,
                       bool require_valid = false);
 
   virtual size_t max_input_size() const { return 512; }
 
  protected:
   virtual bool GenerateModule(Isolate* isolate, Zone* zone,
-                              base::Vector<const uint8_t> data,
+                              base::Vector<const uint8_t> data, const std::shared_ptr<Generatooor>& gen,
                               ZoneBuffer* buffer) = 0;
 };
 

@@ -5,26 +5,84 @@
 #include "src/base/vector.h"
 #include "src/wasm/fuzzing/random-module-generation.h"
 #include "src/zone/zone.h"
+#include "test/fuzzer/fuzzer-support.h"
 #include "test/fuzzer/wasm-fuzzer-common.h"
+#include "test/unittests/fuzztest.h"
 
 namespace v8::internal::wasm::fuzzing {
 
 class WasmCompileMVPFuzzer : public WasmExecutionFuzzer {
   bool GenerateModule(Isolate* isolate, Zone* zone,
-                      base::Vector<const uint8_t> data,
+                      base::Vector<const uint8_t> data, const std::shared_ptr<Generatooor>& gen,
                       ZoneBuffer* buffer) override {
     base::Vector<const uint8_t> wire_bytes =
-        GenerateRandomWasmModule<WasmModuleGenerationOptions::kMVP>(zone, data);
+        GenerateRandomWasmModule<WasmModuleGenerationOptions::kMVP>(zone, data, gen);
     buffer->write(wire_bytes.data(), wire_bytes.size());
     // Without SIMD expressions we are always able to produce a valid module.
     return true;
   }
 };
 
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size, const std::shared_ptr<Generatooor>& gen) {
   constexpr bool require_valid = true;
-  WasmCompileMVPFuzzer().FuzzWasmModule({data, size}, require_valid);
+  WasmCompileMVPFuzzer().FuzzWasmModule({data, size}, gen, require_valid);
   return 0;
 }
+
+
+template <typename T>
+fuzztest::Domain<std::shared_ptr<T>> NonNullSharedPtrOf(
+    fuzztest::Domain<T>&& constructor_domain) {
+  return fuzztest::ReversibleMap(
+      [](T&& arg) { return std::make_shared<T>(std::move(arg)); },
+      [](std::shared_ptr<T> ptr) -> std::optional<std::tuple<T>> {
+        return std::optional{std::tuple{*ptr}};
+      },
+      std::move(constructor_domain));
+}
+
+auto ArbitraryValueTypeGeneratooor() {
+  return fuzztest::StructOf<ValueTypeGeneratooor>(fuzztest::Arbitrary<bool>(), fuzztest::Arbitrary<uint8_t>());
+}
+
+auto ArbitraryFunctionSigGeneratooor(bool for_exception = false) {
+  // constexpr int kMaxParameters = 15;
+  auto params = fuzztest::VectorOf(NonNullSharedPtrOf<ValueTypeGeneratooor>(ArbitraryValueTypeGeneratooor())).WithMinSize(0).WithMaxSize(15);
+  // constexpr int kMaxReturns = 15;
+  auto returns = fuzztest::VectorOf(NonNullSharedPtrOf<ValueTypeGeneratooor>(ArbitraryValueTypeGeneratooor())).WithMinSize(0).WithMaxSize(15);
+  if (for_exception) {
+    returns = returns.WithSize(0);
+  }
+  return fuzztest::StructOf<FunctionSigGeneratooor>(params, returns);
+}
+
+auto ArbitraryExceptionGeneratooor() {
+  return fuzztest::StructOf<ExceptionGeneratooor>(NonNullSharedPtrOf<FunctionSigGeneratooor>(ArbitraryFunctionSigGeneratooor(true)));
+}
+
+auto ArbitraryExceptionGeneratooors() {
+  // kMaxExceptions = 4
+  return fuzztest::VectorOf(NonNullSharedPtrOf<ExceptionGeneratooor>(ArbitraryExceptionGeneratooor())).WithMinSize(1).WithMaxSize(4);
+}
+
+auto ArbitraryGeneratooor(){
+  return fuzztest::StructOf<Generatooor>(fuzztest::Arbitrary<uint8_t>(), ArbitraryExceptionGeneratooors());
+}
+
+class WasmCompile {
+ public:
+  WasmCompile() {
+    int argc = 0;
+    char* argv = (char*)"";
+    char** argv_ptr = &argv;
+    v8_fuzzer::FuzzerSupport::InitializeFuzzerSupport(&argc, &argv_ptr);
+  }
+  void Fuzz(const std::string& input, const std::shared_ptr<Generatooor>& gen) {
+    CHECK_EQ(0,
+             LLVMFuzzerTestOneInput((unsigned char*)input.c_str(), input.size(), gen));
+  }
+};
+
+V8_FUZZ_TEST_F(WasmCompile, Fuzz).WithDomains(fuzztest::String(), NonNullSharedPtrOf<Generatooor>(ArbitraryGeneratooor()));
 
 }  // namespace v8::internal::wasm::fuzzing
