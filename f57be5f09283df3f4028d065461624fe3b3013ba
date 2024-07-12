@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c314ad_fe56fb9b",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-07-12T09:26:48Z",
+      "side": 1,
+      "message": "Thanks for you correcting!",
+      "parentUuid": "ed5e20a8_ca74bd4c",
+      "revId": "f57be5f09283df3f4028d065461624fe3b3013ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b88cc41f_964d6b00",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-07-12T08:08:13Z",
       "side": 1,
       "message": "would it make sense to encode this statemachine in a transition function?\n\ne.g., `CachedTieringDecision NextCachedTieringDecision(CachedTieringDecision previous, CodeType next_code_type)`?",
+      "revId": "f57be5f09283df3f4028d065461624fe3b3013ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "739b3095_41a0cfea",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2377,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-07-12T09:26:48Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t have solution, the trouble is next of some states are not unique, e.g., next of S2 can be S3, S4, S5.",
+      "parentUuid": "b88cc41f_964d6b00",
       "revId": "f57be5f09283df3f4028d065461624fe3b3013ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb0ed772_2944a4f3",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-07-12T09:26:48Z",
+      "side": 1,
+      "message": "I\u0027m very sorry, it\u0027s unneeded modification, I added it only for debugging, forgot to remove it.",
+      "parentUuid": "bf884e4c_38836cda",
+      "revId": "f57be5f09283df3f4028d065461624fe3b3013ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1c93a8d_ce4e1ca6",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-07-12T08:08:13Z",
       "side": 1,
       "message": "Please add a comment what this is doing",
+      "revId": "f57be5f09283df3f4028d065461624fe3b3013ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b60b1dcb_8dff4492",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-07-12T09:26:48Z",
+      "side": 1,
+      "message": "Please help to check the comment.",
+      "parentUuid": "a1c93a8d_ce4e1ca6",
       "revId": "f57be5f09283df3f4028d065461624fe3b3013ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
