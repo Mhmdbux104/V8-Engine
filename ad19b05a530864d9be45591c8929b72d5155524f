@@ -122,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b4c5fe_1bd637b5",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-12T08:08:13Z",
+      "side": 1,
+      "message": "kEarlyMaglev sgtm",
+      "parentUuid": "3b8ac5e8_9efa622a",
+      "revId": "ad19b05a530864d9be45591c8929b72d5155524f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "803cc3cd_67bd5f9b",
@@ -188,6 +206,24 @@
       "side": 1,
       "message": "I\u0027m not familiar with maglev_compilation_failed, I selected sparkplug_compiled (which was added by me).\nAbout maglev_compilation_failed, does maglev_compilation_failed mean the function won\u0027t be tiered up to turbofan? If so, it can also be merged into CachedTieringDecision.",
       "parentUuid": "6cb9fc92_a784d4e7",
+      "revId": "ad19b05a530864d9be45591c8929b72d5155524f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9cea3b_7fae80db",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-12T08:08:13Z",
+      "side": 1,
+      "message": "good choice.\n\nMaglev_compilation_failed means that maglev does not support the code and we\u0027ll compile with tf instead of ml. But I think nowadays it shouldn\u0027t really happen.",
+      "parentUuid": "c2a5b183_fb5a3e81",
       "revId": "ad19b05a530864d9be45591c8929b72d5155524f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

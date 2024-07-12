@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5e20a8_ca74bd4c",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-12T08:08:13Z",
+      "side": 1,
+      "message": "I think from S3 we also go to S4 if there is a tf compile, not? At least we should...",
+      "revId": "f57be5f09283df3f4028d065461624fe3b3013ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88cc41f_964d6b00",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2377,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-12T08:08:13Z",
+      "side": 1,
+      "message": "would it make sense to encode this statemachine in a transition function?\n\ne.g., `CachedTieringDecision NextCachedTieringDecision(CachedTieringDecision previous, CodeType next_code_type)`?",
+      "revId": "f57be5f09283df3f4028d065461624fe3b3013ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf884e4c_38836cda",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-12T08:08:13Z",
+      "side": 1,
+      "message": "please either put this code behind an appropriate existing trace flag (following the conventions of that flag) or remove it.",
+      "revId": "f57be5f09283df3f4028d065461624fe3b3013ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c93a8d_ce4e1ca6",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-12T08:08:13Z",
+      "side": 1,
+      "message": "Please add a comment what this is doing",
+      "revId": "f57be5f09283df3f4028d065461624fe3b3013ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
