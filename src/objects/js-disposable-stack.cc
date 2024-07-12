@@ -42,8 +42,8 @@ Handle<JSReceiver> JSDisposableStackBase::DisposeResourcesAwaitPoint(
                                promise_function, arraysize(argv), argv)
             .ToHandleChecked();
     promise = Cast<JSReceiver>(resolve_result);
-  } else {
-    UNIMPLEMENTED();
+  } else if (result.is_null()) {
+    JSPromise::Reject(Cast<JSPromise>(promise), maybe_error.ToHandleChecked());
   }
 
   Handle<Context> async_disposable_stack_context =
@@ -131,15 +131,16 @@ MaybeHandle<Object> JSDisposableStackBase::DisposeResources(
                                ReadOnlyRoots(isolate).undefined_value_handle(),
                                1, argv);
     }
+
+    //  b. If result is a throw completion, then
+    if (result.is_null()) {
+      maybe_error = HandleErrorInDisposal(isolate, maybe_error);
+    }
+
     if (hint == DisposeMethodHint::kAsyncDispose) {
       DCHECK_NE(resources_type, DisposableStackResourcesType::kAllSync);
       return DisposeResourcesAwaitPoint(isolate, disposable_stack, length,
                                         result, maybe_error);
-    }
-
-    //  b. If result is a throw completion, then
-    if (result.is_null() && hint == DisposeMethodHint::kSyncDispose) {
-      maybe_error = HandleErrorInDisposal(isolate, maybe_error);
     }
   }
 
@@ -153,7 +154,9 @@ MaybeHandle<Object> JSDisposableStackBase::DisposeResources(
 
   // 4. Return ? completion.
   if (maybe_error.ToHandle(&existing_error) &&
-      !(maybe_error.equals(maybe_original_error))) {
+      ((resources_type == DisposableStackResourcesType::kAllSync &&
+        !(maybe_error.equals(maybe_original_error))) ||
+       resources_type == DisposableStackResourcesType::kAtLeastOneAsync)) {
     isolate->Throw(*existing_error);
     return MaybeHandle<Object>();
   }
