@@ -16,6 +16,23 @@
       "message": "Sorry, it seems I forgot to pull the condition fixes (GCC MINOR should be \u003c\u003d 2, not \u003c 2) from https://github.com/nodejs/node/pull/53728 - can you take a look again? Thanks!",
       "revId": "1bd9030c04f83ddcb7e35829e769b38e3a694cee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da05b4a_66b06f1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-07-12T15:59:04Z",
+      "side": 1,
+      "message": "Hi, pinging for another look again since the logic in this patch has changed slightly to include GCC 12.1 and 12.2.",
+      "revId": "1bd9030c04f83ddcb7e35829e769b38e3a694cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
