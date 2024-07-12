@@ -22,6 +22,30 @@
       },
       "revId": "a410a32e7f7e80d861582d8f0aebb2b46b6fee21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf04b29d_9844b633",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-07-12T03:31:24Z",
+      "side": 1,
+      "message": "It\u0027s intended. We moved the expensive comparing cost (Matches(data, hint) in MakeString()) from after ExpectedTransition to inner ExpectedTransition. I think the key returned by ExpectedTransition is already internalized string. Please correct me if any mistake.\nIt\u0027s discussed in https://chromium-review.googlesource.com/c/v8/v8/+/5672333/comment/d34d20a9_870d9f60/.",
+      "parentUuid": "730dda14_81eff3bf",
+      "range": {
+        "startLine": 1015,
+        "startChar": 8,
+        "endLine": 1015,
+        "endChar": 20
+      },
+      "revId": "a410a32e7f7e80d861582d8f0aebb2b46b6fee21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
