@@ -56,6 +56,30 @@
       },
       "revId": "7ce7c1382c36d7ffbdd895202bd48f403af469a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e666bb64_5ccd1024",
+        "filename": "src/builtins/builtins-sharedarraybuffer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-12T18:11:15Z",
+      "side": 1,
+      "message": "I think that\u0027s a pretty good idea, but I don\u0027t know how to actually implement or estimate. Also, wouldn\u0027t the overhead be arch-dependent?\n\n(Pedantic aside: actually smaller Ns means more yields, since the expected use is like\n\n```\ndo {\n  TryLockWithCAS();\n  Atomics.pause(tries++);\n} while (tries \u003c kTryCount);\n```\n\nwith exponential backoff implemented in `Atomics.pause`.)",
+      "parentUuid": "86b54655_a1b0047d",
+      "range": {
+        "startLine": 332,
+        "startChar": 1,
+        "endLine": 334,
+        "endChar": 15
+      },
+      "revId": "7ce7c1382c36d7ffbdd895202bd48f403af469a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
