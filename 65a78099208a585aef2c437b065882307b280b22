@@ -16,6 +16,23 @@
       "message": "Could you take a look?",
       "revId": "65a78099208a585aef2c437b065882307b280b22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54c7fb7_24d4ab65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-12T09:16:24Z",
+      "side": 1,
+      "message": "Discussing this internally, we think that leap tiering (crbug.com/42204201) will solve this issue better than this approach, by removing the optimized code check from the prologue entirely. We\u0027re expecting to launch that some time this year, is there any urgency to get this fix in before that?",
+      "revId": "65a78099208a585aef2c437b065882307b280b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
