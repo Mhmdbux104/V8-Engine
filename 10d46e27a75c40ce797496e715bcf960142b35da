@@ -16,6 +16,40 @@
       "message": "Thanks for your quick review!",
       "revId": "10d46e27a75c40ce797496e715bcf960142b35da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e820a53_1c2cf5d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-12T11:32:10Z",
+      "side": 1,
+      "message": "lgtm modulo the two remaining grammar comments.\n\n+leszek for the +2",
+      "revId": "10d46e27a75c40ce797496e715bcf960142b35da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe40fa42_0dbac62e",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-12T11:32:10Z",
+      "side": 1,
+      "message": "*implies the function has not been",
+      "revId": "10d46e27a75c40ce797496e715bcf960142b35da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

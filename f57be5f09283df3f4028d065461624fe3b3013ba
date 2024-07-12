@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6023750_8ea1f068",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2377,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-12T11:32:10Z",
+      "side": 1,
+      "message": "ok, let\u0027s leave it for now.",
+      "parentUuid": "739b3095_41a0cfea",
+      "revId": "f57be5f09283df3f4028d065461624fe3b3013ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf884e4c_38836cda",
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "Please help to check the comment.",
       "parentUuid": "a1c93a8d_ce4e1ca6",
+      "revId": "f57be5f09283df3f4028d065461624fe3b3013ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a617444f_78083c6a",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-12T11:32:10Z",
+      "side": 1,
+      "message": "*implies the function has been tiered up",
+      "parentUuid": "b60b1dcb_8dff4492",
       "revId": "f57be5f09283df3f4028d065461624fe3b3013ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
