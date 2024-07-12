@@ -142,6 +142,30 @@
       },
       "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e11f2cd8_91beec76",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-12T01:24:36Z",
+      "side": 1,
+      "message": "Another option could be to initialize the memory to zero manually as I have changed the cl to. I\u0027m not sure if this needs to be done in a more global location as this is the only test that\u0027s failing.",
+      "parentUuid": "1f3a7fa5_fe98a416",
+      "range": {
+        "startLine": 180,
+        "startChar": 16,
+        "endLine": 180,
+        "endChar": 62
+      },
+      "revId": "5e105d219d4231588c9b6cc1a96f415ddb03f735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
