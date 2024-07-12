@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe070b78_69d875b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-07-12T06:24:25Z",
+      "side": 1,
+      "message": "Thanks for your help to review!",
+      "parentUuid": "598b3764_afed9db5",
+      "revId": "ad19b05a530864d9be45591c8929b72d5155524f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "622d9f67_3372c7d7",
@@ -82,6 +100,24 @@
       "writtenOn": "2024-07-11T07:37:30Z",
       "side": 1,
       "message": "```\nif (kEarlyMaglevPending) {\n  set_cached_tiering_decision(kEarlyMaglevOnly)\n}\n```",
+      "revId": "ad19b05a530864d9be45591c8929b72d5155524f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b8ac5e8_9efa622a",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-07-12T06:24:25Z",
+      "side": 1,
+      "message": "kEarlyMaglevOnly or kEarlyMaglev?",
+      "parentUuid": "622d9f67_3372c7d7",
       "revId": "ad19b05a530864d9be45591c8929b72d5155524f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84201834_880ba954",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-07-12T06:24:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "803cc3cd_67bd5f9b",
+      "revId": "ad19b05a530864d9be45591c8929b72d5155524f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cb9fc92_a784d4e7",
@@ -116,6 +170,24 @@
       "writtenOn": "2024-07-11T07:37:30Z",
       "side": 1,
       "message": "You need another bit here. I would suggest to add maglev_compilation_failed as another state in your tiering decision enum to get that bit.",
+      "revId": "ad19b05a530864d9be45591c8929b72d5155524f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2a5b183_fb5a3e81",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-07-12T06:24:25Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with maglev_compilation_failed, I selected sparkplug_compiled (which was added by me).\nAbout maglev_compilation_failed, does maglev_compilation_failed mean the function won\u0027t be tiered up to turbofan? If so, it can also be merged into CachedTieringDecision.",
+      "parentUuid": "6cb9fc92_a784d4e7",
       "revId": "ad19b05a530864d9be45591c8929b72d5155524f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
