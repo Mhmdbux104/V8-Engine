@@ -458,10 +458,6 @@ void Deoptimizer::DeoptimizeFunction(Tagged<JSFunction> function,
   RCS_SCOPE(isolate, RuntimeCallCounterId::kDeoptimizeCode);
   TimerEventScope<TimerEventDeoptimizeCode> timer(isolate);
   TRACE_EVENT0("v8", "V8.DeoptimizeCode");
-  if (v8_flags.profile_guided_optimization) {
-    function->shared()->set_cached_tiering_decision(
-        CachedTieringDecision::kNormal);
-  }
   function->ResetIfCodeFlushed(isolate);
   if (code.is_null()) code = function->code(isolate);
 
@@ -1490,6 +1486,10 @@ void Deoptimizer::DoComputeOutputFrames() {
                                        bytecode_offset_in_outermost_frame_,
                                        compiled_code_->osr_offset())))) {
     function_->reset_tiering_state();
+    if (v8_flags.profile_guided_optimization) {
+      function_->shared()->set_cached_tiering_decision(
+          CachedTieringDecision::kPending);
+    }
     function_->SetInterruptBudget(isolate_, CodeKind::INTERPRETED_FUNCTION);
   }
 
