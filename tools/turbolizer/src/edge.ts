@@ -4,12 +4,12 @@
 
 import * as C from "./common/constants";
 import { GraphNode } from "./phases/graph-phase/graph-node";
-import { TurboshaftGraphNode } from "./phases/turboshaft-graph-phase/turboshaft-graph-node";
+import { TurboshaftGraphOperation } from "./phases/turboshaft-graph-phase/turboshaft-graph-node";
 import { TurboshaftGraphBlock } from "./phases/turboshaft-graph-phase/turboshaft-graph-block";
 import { Graph } from "./graph";
 import { TurboshaftGraph } from "./turboshaft-graph";
 
-export abstract class Edge<NodeType extends GraphNode | TurboshaftGraphNode
+export abstract class Edge<NodeType extends GraphNode | TurboshaftGraphOperation
   | TurboshaftGraphBlock> {
   target: NodeType;
   source: NodeType;
