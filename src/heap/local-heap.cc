@@ -426,6 +426,17 @@ void LocalHeap::UnmarkSharedLinearAllocationsArea() {
   }
 }
 
+void LocalHeap::FreeLinearAllocationAreasAndFreeLists() {
+  heap_allocator_.FreeLinearAllocationAreasAndFreeLists();
+}
+
+void LocalHeap::FreeSharedLinearAllocationAreasAndFreeLists() {
+  if (heap_allocator_.shared_space_allocator()) {
+    heap_allocator_.shared_space_allocator()
+        ->FreeLinearAllocationAreaAndFreeList();
+  }
+}
+
 void LocalHeap::AddGCEpilogueCallback(GCEpilogueCallback* callback, void* data,
                                       GCCallbacksInSafepoint::GCType gc_type) {
   DCHECK(IsRunning());
