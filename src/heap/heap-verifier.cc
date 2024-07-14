@@ -619,8 +619,10 @@ class OldToSharedSlotVerifyingVisitor : public SlotVerifyingVisitor {
   bool ShouldHaveBeenRecorded(Tagged<HeapObject> host,
                               Tagged<MaybeObject> target) override {
     Tagged<HeapObject> target_heap_object;
+    const bool in_black_page = v8_flags.black_allocated_pages &&
+                               InBlackAllocatedPage(target_heap_object);
     return target.GetHeapObject(&target_heap_object) &&
-           InWritableSharedSpace(target_heap_object) &&
+           InWritableSharedSpace(target_heap_object) && !in_black_page &&
            !Heap::InYoungGeneration(host) && !InWritableSharedSpace(host);
   }
 };
