@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5517e6_30e1ee6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-07-14T07:24:52Z",
+      "side": 1,
+      "message": "Thanks for your review!",
+      "parentUuid": "9e820a53_1c2cf5d5",
+      "revId": "10d46e27a75c40ce797496e715bcf960142b35da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe40fa42_0dbac62e",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-07-12T11:32:10Z",
       "side": 1,
       "message": "*implies the function has not been",
+      "revId": "10d46e27a75c40ce797496e715bcf960142b35da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a70eaf8b_171a9fa7",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-07-14T07:24:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe40fa42_0dbac62e",
       "revId": "10d46e27a75c40ce797496e715bcf960142b35da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
