@@ -6481,5 +6481,12 @@ UNINITIALIZED_TEST(StaticRootsPredictableSnapshot) {
 #endif  // defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE) &&
         // defined(V8_SHARED_RO_HEAP)
 
+TEST(TestIsolateForSnapshot) {
+  SnapshotCreatorParams testing_params(original_external_references);
+  v8::SnapshotCreator creator(testing_params.create_params);
+  v8::Isolate* isolate = creator.GetIsolate();
+  CHECK(isolate->ForSnapshot());
+}
+
 }  // namespace internal
 }  // namespace v8

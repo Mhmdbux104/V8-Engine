@@ -794,6 +794,11 @@ class V8_EXPORT Isolate {
   V8_INLINE MaybeLocal<T> GetDataFromSnapshotOnce(size_t index);
 
   /**
+   * Returns whether the isolate is being used to create a snapshot.
+   */
+  bool ForSnapshot();
+
+  /**
    * Returns the value that was set or restored by
    * SetContinuationPreservedEmbedderData(), if any.
    */
