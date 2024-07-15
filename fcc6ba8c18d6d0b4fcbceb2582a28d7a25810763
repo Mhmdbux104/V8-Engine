@@ -22,6 +22,30 @@
       },
       "revId": "fcc6ba8c18d6d0b4fcbceb2582a28d7a25810763",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88da60ff_1d4f1f3f",
+        "filename": "test/unittests/parser/parsing-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1510,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-15T09:05:06Z",
+      "side": 1,
+      "message": "I didn\u0027t do that because the expression in the with statement isn\u0027t actually evaluated nested in itself. In the case of catch I presume it is (in case of destructuring)",
+      "parentUuid": "0656b3cf_aa38dd12",
+      "range": {
+        "startLine": 1510,
+        "startChar": 18,
+        "endLine": 1510,
+        "endChar": 23
+      },
+      "revId": "fcc6ba8c18d6d0b4fcbceb2582a28d7a25810763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
