@@ -1247,6 +1247,11 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
   bool IsLoadOrLoadImmutable(node_t node) const {
     return graph_->Get(node).opcode == turboshaft::Opcode::kLoad;
   }
+  bool IsProtectedLoad(node_t node) const {
+    DCHECK(IsLoadOrLoadImmutable(node));
+    bool traps_on_null;
+    return LoadView(graph_, node).is_protected(&traps_on_null);
+  }
 
   int value_input_count(node_t node) const {
     return graph_->Get(node).input_count;
@@ -1395,6 +1400,17 @@ struct TurboshaftAdapter : public turboshaft::OperationMatcher {
       return turboshaft::ComparisonOp::IsCommutative(comparison->kind);
     }
     return false;
+  }
+
+  bool CanMoveProtectedLoad(node_t from, node_t to) {
+    for (turboshaft::OpIndex next = graph_->NextIndex(from); next.valid();
+         next = graph_->NextIndex(next)) {
+      if (next == to) break;
+      const turboshaft::Operation& op = graph_->Get(next);
+      if (op.Effects().required_when_unused) return false;
+    }
+
+    return true;
   }
 
  private:

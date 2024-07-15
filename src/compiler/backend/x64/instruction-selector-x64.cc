@@ -844,7 +844,9 @@ class X64OperandGeneratorT final : public OperandGeneratorT<Adapter> {
   }
 
   bool CanBeBetterLeftOperand(node_t node) const {
-    return !selector()->IsLive(node);
+    return v8_flags.wasm_optimized_trap_handling
+               ? !selector()->IsReallyLive(node)
+               : !selector()->IsLive(node);
   }
 };
 
@@ -3498,6 +3500,23 @@ void VisitFloatBinop(InstructionSelectorT<Adapter>* selector,
           g.GetEffectiveAddressMemoryOperand(right, inputs, &input_count);
       avx_opcode |= AddressingModeField::encode(addressing_mode);
       sse_opcode |= AddressingModeField::encode(addressing_mode);
+      if constexpr (Adapter::IsTurboshaft) {
+        if (v8_flags.wasm_optimized_trap_handling && g.IsProtectedLoad(right)) {
+          // If there is no instruction with Effects 'required_when_unused'
+          // between right and node, and if index has no other uses, then we can
+          // later mark index as defined and delete it. Here we should record
+          // the fact that 'right' was embedded in 'node'.
+          if (selector->IsOnlyUserOfNodeInSameBlock(node, right) &&
+              selector->CanMoveProtectedLoad(right, node)) {
+            selector->MarkAsProtected(node);
+            avx_opcode |=
+                AccessModeField::encode(kMemoryAccessProtectedMemOutOfBounds);
+            sse_opcode |=
+                AccessModeField::encode(kMemoryAccessProtectedMemOutOfBounds);
+            selector->SetProtectedLoadToRemove(right);
+          }
+        }
+      }
     } else {
       inputs[input_count++] = g.UseRegister(left);
       inputs[input_count++] = g.Use(right);

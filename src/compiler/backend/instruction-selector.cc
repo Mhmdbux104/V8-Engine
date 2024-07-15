@@ -109,6 +109,8 @@ InstructionSelectorT<Adapter>::InstructionSelectorT(
 {
   if constexpr (Adapter::IsTurboshaft) {
     turboshaft_use_map_.emplace(*schedule_, zone);
+    protected_loads_to_remove_.emplace(static_cast<int>(node_count), zone);
+    protected_instructions_.emplace(static_cast<int>(node_count), zone);
   }
 
   DCHECK_EQ(*max_unoptimized_frame_height, 0);  // Caller-initialized.
@@ -535,6 +537,29 @@ bool InstructionSelectorT<Adapter>::IsUsed(node_t node) const {
     // TODO(bmeurer): This is a terrible monster hack, but we have to make sure
     // that the Retain is actually emitted, otherwise the GC will mess up.
     if (this->IsRetain(node)) return true;
+    if (this->IsRequiredWhenUnused(node)) return true;
+  } else {
+    static_assert(Adapter::IsTurboshaft);
+    if (!turboshaft::ShouldSkipOptimizationStep() &&
+        turboshaft::ShouldSkipOperation(this->Get(node))) {
+      return false;
+    }
+    if (!v8_flags.wasm_optimized_trap_handling ||
+        !this->Get(node).template Is<turboshaft::LoadOp>() ||
+        !protected_loads_to_remove_->Contains(this->id(node))) {
+      if (this->IsRequiredWhenUnused(node)) return true;
+    }
+  }
+  return used_.Contains(this->id(node));
+}
+
+template <typename Adapter>
+bool InstructionSelectorT<Adapter>::IsReallyUsed(node_t node) const {
+  DCHECK(this->valid(node));
+  if constexpr (Adapter::IsTurbofan) {
+    // TODO(bmeurer): This is a terrible monster hack, but we have to make sure
+    // that the Retain is actually emitted, otherwise the GC will mess up.
+    if (this->IsRetain(node)) return true;
   } else {
     static_assert(Adapter::IsTurboshaft);
     if (!turboshaft::ShouldSkipOptimizationStep() &&
@@ -542,7 +567,6 @@ bool InstructionSelectorT<Adapter>::IsUsed(node_t node) const {
       return false;
     }
   }
-  if (this->IsRequiredWhenUnused(node)) return true;
   return used_.Contains(this->id(node));
 }
 
@@ -1654,6 +1678,7 @@ bool InstructionSelectorT<Adapter>::IsSourcePositionUsed(node_t node) {
       return lm->kind.with_trap_handler;
     }
 #endif
+    if (protected_instructions_->Contains(this->id(node))) return true;
     return false;
   } else {
     switch (node->opcode()) {
@@ -1809,6 +1834,14 @@ void InstructionSelectorT<Adapter>::VisitBlock(block_t block) {
   // matching may cover more than one node at a time.
   for (node_t node : base::Reversed(this->nodes(block))) {
     int current_node_end = current_num_instructions();
+
+    if constexpr (Adapter::IsTurboshaft) {
+      if (protected_loads_to_remove_->Contains(this->id(node)) &&
+          !IsReallyUsed(node)) {
+        MarkAsDefined(node);
+      }
+    }
+
     if (!IsUsed(node)) {
       // Skip nodes that are unused, while marking them as Defined so that it's
       // clear that these unused nodes have been visited and will not be Defined
