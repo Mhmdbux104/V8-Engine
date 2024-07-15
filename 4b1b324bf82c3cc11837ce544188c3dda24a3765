@@ -52,6 +52,24 @@
       "parentUuid": "5c0e03c3_fbfdfbe0",
       "revId": "4b1b324bf82c3cc11837ce544188c3dda24a3765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e11bcda_6f0e0f22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-07-15T16:55:06Z",
+      "side": 1,
+      "message": "I\u0027ve changed it to emit a constant UndefinedLiteral if import.meta occurs outside of a module scope chain (which still requires being in debug parsing mode)\n\nDoes that seem reasonable?",
+      "parentUuid": "230ff964_dcf97099",
+      "revId": "4b1b324bf82c3cc11837ce544188c3dda24a3765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
