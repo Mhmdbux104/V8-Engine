@@ -1,0 +1,550 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e9553a_cae61049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "Mostly LGTM. Very cool FOREACH macro 😎",
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c1eb5af_978a2507",
+        "filename": "src/builtins/builtins-string-tsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "`V\u003cContext\u003e`",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 6
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a77a861_60904b3f",
+        "filename": "src/builtins/builtins-string-tsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "`V\u003cWord32\u003e`",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 6
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3780dc26_493526e9",
+        "filename": "src/builtins/builtins-string-tsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "I don\u0027t think that you need to declare this variable this early",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 189,
+        "endChar": 21
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3afebd6_548c6124",
+        "filename": "src/builtins/builtins-string-tsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "left over?",
+      "range": {
+        "startLine": 220,
+        "startChar": 8,
+        "endLine": 220,
+        "endChar": 64
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baeae899_603146de",
+        "filename": "src/builtins/builtins-string-tsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "In CSA, there is this \"index_same\" trick to avoid using 2 indices (one for src and one for dst) when they are the same. Is it on purpose that you skipped this for TS? This sounds vaguely useful (and, unfortunately, while it shouldn\u0027t be very hard to Turboshaft to merge the 2 identical indices, I don\u0027t think that it will, because of the loop phis making things look more complex).",
+      "range": {
+        "startLine": 238,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 51
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba2e3e2a_baee0cd3",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "This seems to contradict the comment above the constructor: `|argc| specifies the number of arguments passed to the builtin excluding the receiver`.",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 60
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9195c0d_c6d397ed",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "This needs to do 2 operations to compute the real offset of \"current_iterator\". Would it be possible to use the raw offset instead (and, in Advance, add sizeof(intptr_t) instead of 1) ?",
+      "range": {
+        "startLine": 128,
+        "startChar": 13,
+        "endLine": 128,
+        "endChar": 46
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c83eaf01_9a053dc2",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "There is no more check",
+      "range": {
+        "startLine": 216,
+        "startChar": 7,
+        "endLine": 216,
+        "endChar": 22
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3922b107_0f2b7b57",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "This could go in the AssemblerOpInterface and be used in MachineLoweringReducer",
+      "range": {
+        "startLine": 285,
+        "startChar": 2,
+        "endLine": 287,
+        "endChar": 3
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5de6cfa4_fe6d709c",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "left over?",
+      "range": {
+        "startLine": 299,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 50
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a098f49_78a343e9",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "This looks like it\u0027s shadowing the ScopedVar defined right above. I think that you can just remove this line and keep the ScopedVar.",
+      "range": {
+        "startLine": 309,
+        "startChar": 6,
+        "endLine": 309,
+        "endChar": 67
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5b43a2_ee919fba",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "left over?",
+      "range": {
+        "startLine": 324,
+        "startChar": 12,
+        "endLine": 324,
+        "endChar": 63
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74a36ca2_d99faf81",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "Is this really always a Smi? The TF implementation didn\u0027t seem to assume so.\n\nAlso, in this case, the TF implementation was updating the feedback with both NumberOrOddball and SignedSmall, but you\u0027re now only updating with NumberOrOddball. Is it on purpose as well?",
+      "range": {
+        "startLine": 347,
+        "startChar": 25,
+        "endLine": 347,
+        "endChar": 37
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff6e363_986ecbf7",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "Should we use an AccessBuilder instead of this?",
+      "range": {
+        "startLine": 348,
+        "startChar": 36,
+        "endLine": 348,
+        "endChar": 65
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce1a393_767ecf3f",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "I think that this should be `value_heap_object`.\n\nShould we do something to avoid similar mistakes? Like a macro that inserts a ScopedVar and replaced the old value by `OpIndex::Invalid()` to produce runtime errors when it\u0027s used? (would be even better to have compile-time errors, I can imagine doing it in Rust with variable ownership and lifetime, but I don\u0027t see how to do this in C++)",
+      "range": {
+        "startLine": 358,
+        "startChar": 61,
+        "endLine": 358,
+        "endChar": 66
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f07cd023_ccd02669",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "`value_heap_object` as well",
+      "range": {
+        "startLine": 362,
+        "startChar": 61,
+        "endLine": 362,
+        "endChar": 66
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52f75fe3_8fe2a027",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2947,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "Remove before landing maybe? Or put behind some flag?",
+      "range": {
+        "startLine": 2944,
+        "startChar": 0,
+        "endLine": 2947,
+        "endChar": 6
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb1e531_82ba97d5",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "This should always be true now that we are using C++20 by default, no?",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 23
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e698a8_69f16478",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "Maybe `else { static_assert(std::is_same_v\u003cT, Word64\u003e);`, so that you don\u0027t need the UNREACHABLE below and we get compile-time errors instead?\n\n(if you do this here, then please also do it in IsEnd and Advance)",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 53
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a465d3b0_d1e90d20",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 3798,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "nit: `ifdef DEBUG`",
+      "range": {
+        "startLine": 3798,
+        "startChar": 1,
+        "endLine": 3798,
+        "endChar": 18
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e5b642_63ca8a2c",
+        "filename": "src/compiler/turboshaft/define-assembler-macros.inc",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "Maybe you should `FORCE_UNROLL_LOOP` this loop? It has always a single iteration, right?\n\n(same thing for `WHILE` actually)",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f42d4fd_ac7c2360",
+        "filename": "src/objects/oddball.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "Should this be a `TODO(nicohartmann)`, or just removed before landing?",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 10
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1bbc6b4_d02aace7",
+        "filename": "src/objects/string.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-15T10:08:00Z",
+      "side": 1,
+      "message": "Same thing",
+      "range": {
+        "startLine": 810,
+        "startChar": 2,
+        "endLine": 810,
+        "endChar": 20
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
