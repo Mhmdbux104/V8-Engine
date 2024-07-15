@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "321aeb01_c7e2197a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-15T13:08:17Z",
+      "side": 1,
+      "message": "LGTM, no idea how `uint8_t` slipped in here...",
+      "revId": "bc545b15a0ee5dd3bea9f2bfb991b380f5f3659c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
