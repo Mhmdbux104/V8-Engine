@@ -187,6 +187,30 @@
       },
       "revId": "10fb1a1334bb2df7b2d8a100e59f4b06336c5efe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "246a7286_e422d280",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4055,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-07-15T07:42:52Z",
+      "side": 1,
+      "message": "This is also copied from TF:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-native-context-specialization.cc;l\u003d3978?q\u003dextendproperties\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "parentUuid": "9e193a01_c626adf2",
+      "range": {
+        "startLine": 4032,
+        "startChar": 0,
+        "endLine": 4055,
+        "endChar": 0
+      },
+      "revId": "10fb1a1334bb2df7b2d8a100e59f4b06336c5efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
