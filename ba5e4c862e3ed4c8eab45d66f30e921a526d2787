@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "634e6577_bafa79c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-15T13:22:27Z",
+      "side": 1,
+      "message": "Stephen, can you review this?\nHappy to provide owner\u0027s LGTM then.",
+      "revId": "ba5e4c862e3ed4c8eab45d66f30e921a526d2787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
