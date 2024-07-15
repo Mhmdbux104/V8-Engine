@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71ce4504_1cd9065c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2024-07-15T14:30:45Z",
+      "side": 1,
+      "message": "Hi Jakob, I still need a +1 (It is requiring two votes now), could you please review it?",
+      "revId": "929fc4d3048346aecced79447a0243afcdf7364b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
