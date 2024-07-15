@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38fabca_d35e6221",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-07-15T21:19:18Z",
+      "side": 1,
+      "message": "This new patch actually implements everything in Turboshaft.\n\nWe can speed up code sequences where there are loops of floating points operations with operands that are loaded from memory (ex: matrix multiplications).\nIn these cases, having protected loads causes suboptimal code generation for two reasons:\n\n1) `CanBeBetterLeftOperand` always fails because `InstructionSelector\u003c\u003e::IsLive(node)` calls `InstructionSelector\u003c\u003e::IsUsed(node)` which returns true if the node IsRequiredWhenUnused. My guess is that `required_when_unused` should not impact the ability of swapping the operands.\n\n2) If a float binop has a ProtectedLoad as one of its arguments, that load cannot be moved and embedded in the FloatOp. Even if we move it, the instruction selector still generates an instruction for the load, to make sure that an OOB trap would happen in the right place. \n\nThis CL tries to optimize these two cases:\n\nFor 1), we add a `IsReallyLive(node)` -\u003e `IsReallyUsed(node)` that works as `IsLive`, `IsUsed` but ignores the `required_when_unused` effect. (Admittedly, we should find a better name...)\n\nFor 2), we check if the ProtectedLoad is the only use in the same block and if there is no other instruction with r`equired_when_unused` flag set. If both conditions apply, my guess is that we can embed the Load into the float-binop and mark the Load as being deletable.\n\nIn this way we see an improvement of some of the SciMark2 benchmarks, as described in the CL description.",
+      "revId": "65775ac530f0aa6808bf856e1b9bfc5b3fbd7f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
