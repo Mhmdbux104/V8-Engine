@@ -126,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bad2b4dd_bb0f9ced",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-07-15T12:55:39Z",
+      "side": 1,
+      "message": "Ack, will check on Scavenger (and also look at the browsing stories).",
+      "parentUuid": "b55d2990_27744914",
+      "range": {
+        "startLine": 382,
+        "startChar": 2,
+        "endLine": 382,
+        "endChar": 36
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5cff455_5aadd92e",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 13
@@ -290,6 +314,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3092915a_25d3f72d",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-07-15T12:55:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90454392_6c72e101",
+      "range": {
+        "startLine": 906,
+        "startChar": 51,
+        "endLine": 906,
+        "endChar": 77
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86eaefc8_134dcef8",
@@ -303,6 +351,30 @@
       "writtenOn": "2024-06-26T11:59:27Z",
       "side": 1,
       "message": "This will account everything in the free list as wasted memory, which counts as \"consumed\" memory against the allocation limit. I suspect this may make us overshoot the allocation limit by a large margin, and thus force finalize the GC prematurely on the next LAB allocation.",
+      "range": {
+        "startLine": 264,
+        "startChar": 14,
+        "endLine": 264,
+        "endChar": 27
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99af1291_b9a57ac3",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-07-15T12:55:39Z",
+      "side": 1,
+      "message": "I think generally since we are close to the limit the free-list must be relatively small (unless too fragmented). To avoid this memory to be accounted as consumed, we would probably have to introduce another counter and use it in `AllocationLimitOvershotByLargeMargin()`, which I would try to avoid, tbh.\n\nI would first try going with the current approach. We can fix it later if we see that GC gets too early finalized.",
+      "parentUuid": "86eaefc8_134dcef8",
       "range": {
         "startLine": 264,
         "startChar": 14,
@@ -492,6 +564,30 @@
       "side": 1,
       "message": "Wouldn\u0027t `MarkingHelper::LivenessMode()` work here? I introdued this for this purpose.",
       "parentUuid": "ec828563_8cbb2e02",
+      "range": {
+        "startLine": 171,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 27
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d772e9f_3a39d7ec",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-07-15T12:55:39Z",
+      "side": 1,
+      "message": "LivenessMode is currently only used for clearing and I think it\u0027d be better to be preserve the `ShouldMarkObject()` bottleneck for marking (both in the marker and in the barrier).",
+      "parentUuid": "3b891b98_77f95e37",
       "range": {
         "startLine": 171,
         "startChar": 7,
