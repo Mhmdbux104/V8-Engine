@@ -323,9 +323,7 @@ bool MarkCompactCollector::StartCompaction(StartCompactionMode mode) {
   // Bailouts for completely disabled compaction.
   if (!v8_flags.compact ||
       (mode == StartCompactionMode::kAtomic && heap_->IsGCWithStack() &&
-       !v8_flags.compact_with_stack) ||
-      (v8_flags.gc_experiment_less_compaction &&
-       !heap_->ShouldReduceMemory())) {
+       !v8_flags.compact_with_stack)) {
     return false;
   }
 
