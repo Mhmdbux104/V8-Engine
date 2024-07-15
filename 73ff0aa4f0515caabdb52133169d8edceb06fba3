@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acbc7006_81c864e6",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-07-15T16:18:41Z",
+      "side": 1,
+      "message": "Good point. It is actually a leftover of playing with turbofan implementation. It is not needed here. So, removed.",
+      "parentUuid": "91555abf_dc242663",
+      "range": {
+        "startLine": 1824,
+        "startChar": 4,
+        "endLine": 1824,
+        "endChar": 41
+      },
+      "revId": "73ff0aa4f0515caabdb52133169d8edceb06fba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0dbab36_7abd4f08",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feeb4fa9_b569447a",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-07-15T16:18:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0dbab36_7abd4f08",
+      "range": {
+        "startLine": 575,
+        "startChar": 6,
+        "endLine": 575,
+        "endChar": 17
+      },
+      "revId": "73ff0aa4f0515caabdb52133169d8edceb06fba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36851f29_2e122f11",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-07-15T15:34:32Z",
       "side": 1,
       "message": "This string refers to a variable defined in `test/mjsunit/wasm/wasm-module-builder.js`, please add it there (around line 112).\n\n(And to see this code in action: `gm x64.release wami` and then something like `echo \"[0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 1, 118, 0]\" | out/x64.release/wami --mjsunit`, but I think you\u0027ll also need to support F16 in `module-decoder-impl.h` before that works.)",
+      "range": {
+        "startLine": 307,
+        "startChar": 26,
+        "endLine": 307,
+        "endChar": 34
+      },
+      "revId": "73ff0aa4f0515caabdb52133169d8edceb06fba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d5ef76_df1a6088",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-07-15T16:18:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36851f29_2e122f11",
       "range": {
         "startLine": 307,
         "startChar": 26,
