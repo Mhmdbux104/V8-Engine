@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaab7c77_1c191b51",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-15T23:58:16Z",
+      "side": 1,
+      "message": "Currently, two of the test cases are failing: `await-using-throws-from-symbol-dispose` and `await-using-dispose-method-throws-after-await`. In both tests, the `result` in line 132 or 134 is a `JSPromise`, so the condition in line 140 is always false and the promise with its error (if any) is thrown away. In `await-using-throws-from-symbol-dispose`, the result promise is rejected at this point, but for the other test the promise is still pending. I am still thinking about how to handle the pending promise case, but this part of the code should work in case of rejected promise. In gdb and step by step debugging, I can see that the correct error is thrown at the end, but `await-using-throws-from-symbol-dispose` is still failing.",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 5
+      },
+      "revId": "99ab1fcbdf4e7961e6e9065a8d58703fd3bb0eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

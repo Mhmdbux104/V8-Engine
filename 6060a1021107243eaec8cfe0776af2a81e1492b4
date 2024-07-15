@@ -16,6 +16,24 @@
       "message": "These tests look correct to me.\n\nOne case that should be tested is when when the `[Symbol.asyncDispose]` method itself is async (i.e. returns a promise), and that the returned promise is rejected after awaiting. I think you can do this by having an async `[Symbol.asyncDispose]` method that does something like\n\n```\nawait 0;\nthrow \"foo\";\n```",
       "revId": "6060a1021107243eaec8cfe0776af2a81e1492b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38937228_3c398372",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-15T23:58:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a71bfb7_eaff5866",
+      "revId": "6060a1021107243eaec8cfe0776af2a81e1492b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
