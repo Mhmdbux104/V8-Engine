@@ -197,6 +197,10 @@ class RawMachineAssembler;
 class RawMachineLabel;
 class SourcePositionTable;
 
+namespace turboshaft {
+class TurboshaftCompilationJob;
+}
+
 using CodeAssemblerVariableList = ZoneVector<CodeAssemblerVariable*>;
 
 using CodeAssemblerCallback = std::function<void()>;
@@ -419,6 +423,10 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   static void CompileCode(Isolate* isolate,
                           std::unique_ptr<TurbofanCompilationJob> job,
                           int& builtins_installed_count);
+  static void CompileCode(
+      Isolate* isolate,
+      std::unique_ptr<turboshaft::TurboshaftCompilationJob> job,
+      int& builtins_installed_count);
 
   bool Is64() const;
   bool Is32() const;

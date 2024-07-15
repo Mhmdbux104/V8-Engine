@@ -16,7 +16,7 @@
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 #include "src/compiler/code-assembler.h"
 #include "src/compiler/pipeline.h"
-#include "src/compiler/turboshaft/phase.h"
+#include "src/compiler/turboshaft/turboshaft-compilation-job.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/heap-inl.h"
@@ -95,8 +95,7 @@ AssemblerOptions BuiltinAssemblerOptions(Isolate* isolate, Builtin builtin) {
 
 using MacroAssemblerGenerator = void (*)(MacroAssembler*);
 using TurboshaftAssemblerGenerator =
-    void (*)(compiler::turboshaft::PipelineData*, Isolate*,
-             compiler::turboshaft::Graph&, Zone*);
+    compiler::Pipeline::TurboshaftAssemblerGenerator;
 using CodeAssemblerGenerator = compiler::Pipeline::CodeAssemblerGenerator;
 using CodeAssemblerInstaller = compiler::Pipeline::CodeAssemblerInstaller;
 
@@ -206,42 +205,17 @@ void CompileJSLinkageCodeStubBuiltin(Isolate* isolate, Builtin builtin,
                                        builtins_installed_count);
 }
 
-inline constexpr char kTempZoneName[] = "temp-zone";
-inline constexpr char kBuiltinCompilationZoneName[] =
-    "builtin-compilation-zone";
-
-// Builder for builtins implemented in Turboshaft with CallStub linkage.
-V8_NOINLINE Tagged<Code> BuildWithTurboshaftAssemblerCS(
+void CompileCSLinkageCodeStubBuiltinWithTurboshaft(
     Isolate* isolate, Builtin builtin, TurboshaftAssemblerGenerator generator,
-    CallDescriptors::Key interface_descriptor, const char* name) {
-  HandleScope scope(isolate);
-  using namespace compiler::turboshaft;  // NOLINT(build/namespaces)
-
-  compiler::ZoneStats zone_stats(isolate->allocator());
-  ZoneWithName<kBuiltinCompilationZoneName> zone(&zone_stats,
-                                                 kBuiltinCompilationZoneName);
-  OptimizedCompilationInfo info(base::CStrVector(name), zone, CodeKind::BUILTIN,
-                                builtin);
-
-  PipelineData data(&zone_stats, TurboshaftPipelineKind::kTSABuiltin, isolate,
-                    &info, BuiltinAssemblerOptions(isolate, builtin));
-  data.InitializeGraphComponent(nullptr);
-  ZoneWithName<kTempZoneName> temp_zone(&zone_stats, kTempZoneName);
-  generator(&data, isolate, data.graph(), temp_zone);
-
-  CallInterfaceDescriptor descriptor(interface_descriptor);
-  DCHECK_LE(0, descriptor.GetRegisterParameterCount());
-  compiler::CallDescriptor* call_descriptor =
-      compiler::Linkage::GetStubCallDescriptor(
-          zone, descriptor, descriptor.GetStackParameterCount(),
-          compiler::CallDescriptor::kNoFlags,
-          compiler::Operator::kNoProperties);
-
-  Handle<Code> code = compiler::Pipeline::GenerateCodeForTurboshaftBuiltin(
-                          &data, call_descriptor, builtin, name,
-                          ProfileDataFromFile::TryRead(name))
-                          .ToHandleChecked();
-  return *code;
+    CodeAssemblerInstaller installer, CallDescriptors::Key interface_descriptor,
+    const char* name, int finalize_order, int& builtins_installed_count) {
+  std::unique_ptr<compiler::turboshaft::TurboshaftCompilationJob> job(
+      compiler::Pipeline::NewCSLinkageCodeStubBuiltinTurboshaftCompilationJob(
+          isolate, builtin, generator, installer,
+          BuiltinAssemblerOptions(isolate, builtin), interface_descriptor, name,
+          ProfileDataFromFile::TryRead(name), finalize_order));
+  compiler::CodeAssembler::CompileCode(isolate, std::move(job),
+                                       builtins_installed_count);
 }
 
 // Builder for builtins implemented in TurboFan with CallStub linkage.
@@ -253,7 +227,7 @@ void CompileCSLinkageCodeStubBuiltin(Isolate* isolate, Builtin builtin,
                                      int& builtins_installed_count) {
   // TODO(nicohartmann): Remove this once `BuildWithTurboshaftAssemblerCS` has
   // an actual use.
-  USE(&BuildWithTurboshaftAssemblerCS);
+  USE(&CompileCSLinkageCodeStubBuiltinWithTurboshaft);
   std::unique_ptr<TurbofanCompilationJob> job(
       compiler::Pipeline::NewCSLinkageCodeStubBuiltinCompilationJob(
           isolate, builtin, generator, installer,
@@ -399,14 +373,12 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
       install_generated_builtin, Argc, #Name, job_creation_order++, \
       builtins_built_with_job_count);
 
-#define BUILD_TSC_WITHOUT_JOB(Name, InterfaceDescriptor)          \
-  /* Return size is from the provided CallInterfaceDescriptor. */ \
-  code = BuildWithTurboshaftAssemblerCS(                          \
-      isolate, Builtin::k##Name, &Builtins::Generate_##Name,      \
-      CallDescriptors::InterfaceDescriptor, #Name);               \
-  generated_builtins[Builtins::ToInt(Builtin::k##Name)] =         \
-      handle(code, isolate);                                      \
-  builtins_built_without_job_count++;
+#define BUILD_TSC_WITH_JOB(Name, InterfaceDescriptor)                    \
+  /* Return size is from the provided CallInterfaceDescriptor. */        \
+  CompileCSLinkageCodeStubBuiltinWithTurboshaft(                         \
+      isolate, Builtin::k##Name, &Builtins::Generate_##Name,             \
+      CallDescriptors::InterfaceDescriptor, #Name, job_creation_order++, \
+      builtins_built_with_job_count);
 
 #define BUILD_TFC_WITH_JOB(Name, InterfaceDescriptor)                         \
   /* Return size is from the provided CallInterfaceDescriptor. */             \
@@ -446,9 +418,9 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   // Build all builtins without jobs first. When concurrent builtin generation
   // is enabled, allocations needs to be deterministic. Having main-thread
   // generated builtins in the middle of the list breaks determinism.
-  BUILTIN_LIST(BUILD_CPP_WITHOUT_JOB, NOP, BUILD_TSC_WITHOUT_JOB, NOP, NOP, NOP,
-               NOP, BUILD_ASM_WITHOUT_JOB);
-  BUILTIN_LIST(NOP, BUILD_TFJ_WITH_JOB, NOP, BUILD_TFC_WITH_JOB,
+  BUILTIN_LIST(BUILD_CPP_WITHOUT_JOB, NOP, NOP, NOP, NOP, NOP, NOP,
+               BUILD_ASM_WITHOUT_JOB);
+  BUILTIN_LIST(NOP, BUILD_TFJ_WITH_JOB, BUILD_TSC_WITH_JOB, BUILD_TFC_WITH_JOB,
                BUILD_TFS_WITH_JOB, BUILD_TFH_WITH_JOB, BUILD_BCH_WITH_JOB, NOP)
 
 #undef BUILD_CPP_WITHOUT_JOB

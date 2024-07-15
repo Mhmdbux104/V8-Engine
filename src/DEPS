@@ -11,6 +11,7 @@ include_rules = [
   "-src/compiler",
   "+src/compiler/code-assembler.h",
   "+src/compiler/turbofan.h",
+  "+src/compiler/turboshaft/turboshaft-compilation-job.h",
   "+src/compiler/turboshaft/wasm-turboshaft-compiler.h",
   "+src/compiler/wasm-compiler-definitions.h",
   "+src/compiler/wasm-compiler.h",

@@ -3308,6 +3308,7 @@ filegroup(
         "src/compiler/turboshaft/store-store-elimination-reducer-inl.h",
         "src/compiler/turboshaft/structural-optimization-reducer.h",
         "src/compiler/turboshaft/tracing.h",
+        "src/compiler/turboshaft/turboshaft-compilation-job.h",
         "src/compiler/turboshaft/type-assertions-phase.cc",
         "src/compiler/turboshaft/type-assertions-phase.h",
         "src/compiler/turboshaft/type-inference-analysis.h",
