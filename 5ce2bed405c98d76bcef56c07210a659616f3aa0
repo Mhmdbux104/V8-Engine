@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53907b2_dd349864",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-15T10:24:11Z",
+      "side": 1,
+      "message": "+1 got reset because of changes to test262.status, please could I have another",
+      "revId": "5ce2bed405c98d76bcef56c07210a659616f3aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
