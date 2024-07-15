@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ebedd9_dda285cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-15T12:00:04Z",
+      "side": 1,
+      "message": "LGTM with one comment.",
+      "revId": "2f16c5f7b56c40c1faeca4c14e897ac453d6b5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8ef1c05_e4977fd3",
+        "filename": "src/base/logging.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-15T12:00:04Z",
+      "side": 1,
+      "message": "This has some overlap with `base::Unsigned` (from `base/bits.h`, but this only works for signed types) and with `MAKE_UNSIGNED` above.\nAs most files include `logging.h` directly or transitively, this function will be available everywhere, so I\u0027d prefer moving it to `base/bits.h`.\nI am not sure if `base::Unsigned` actually should be restricted to signed types, maybe we can just remove that static assertion and use that function instead of this new `ToUnsigned`.",
+      "revId": "2f16c5f7b56c40c1faeca4c14e897ac453d6b5ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
