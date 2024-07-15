@@ -33,6 +33,24 @@
       "message": "What does this do to the RSB?",
       "revId": "68fc4c52b3c21ca797f1ea9a25761082ddf7cb77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de378a92_d32bbf88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-07-15T18:14:26Z",
+      "side": 1,
+      "message": "This can make some unbalanced RSB, but I was not sure about the real impact of it. When I ran JetStream2 locally, I couldn\u0027t find any regression. Is there a proper way of measuring perf regression from RSB?\n\nIf it turns out that RSB is a real issue here, I think the only solution is to replace all the returns to jumps in OSR functions, but I wanted to make sure this change is really needed.",
+      "parentUuid": "cecaffad_6866b8e0",
+      "revId": "68fc4c52b3c21ca797f1ea9a25761082ddf7cb77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
