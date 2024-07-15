@@ -1555,6 +1555,17 @@ DeclarationScope* Scope::GetScriptScope() {
   return scope->AsDeclarationScope();
 }
 
+DeclarationScope* Scope::GetModuleScope() {
+  Scope* scope = this;
+  while (!scope->is_script_scope()) {
+    if (scope->is_module_scope()) {
+      return scope->AsDeclarationScope();
+    }
+    scope = scope->outer_scope();
+  }
+  return nullptr;
+}
+
 Scope* Scope::GetOuterScopeWithContext() {
   Scope* scope = outer_scope_;
   while (scope && !scope->NeedsContext()) {
