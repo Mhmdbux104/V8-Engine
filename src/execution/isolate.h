@@ -1889,6 +1889,9 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
       MaybeHandle<Script> maybe_referrer, Handle<Object> specifier,
       MaybeHandle<Object> maybe_import_options_argument);
 
+  Handle<Object> RunHostGetModuleSourceNameCallback(
+      Handle<JSReceiver> module_source);
+
   void SetHostInitializeImportMetaObjectCallback(
       HostInitializeImportMetaObjectCallback callback);
   MaybeHandle<JSObject> RunHostInitializeImportMetaObjectCallback(
