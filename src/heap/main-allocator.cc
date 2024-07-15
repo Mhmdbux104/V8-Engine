@@ -278,6 +278,12 @@ void MainAllocator::UnmarkLinearAllocationArea() {
   }
 }
 
+void MainAllocator::FreeLinearAllocationAreaAndResetFreeList() {
+  FreeLinearAllocationArea();
+  PagedSpaceBase* main_space = space_heap()->paged_space(identity());
+  main_space->ResetFreeList();
+}
+
 void MainAllocator::MoveOriginalTopForward() {
   DCHECK(SupportsPendingAllocation());
   base::SharedMutexGuard<base::kExclusive> guard(
@@ -769,6 +775,7 @@ void PagedSpaceAllocatorPolicy::SetLinearAllocationArea(Address top,
                                                         Address limit,
                                                         Address end) {
   allocator_->ResetLab(top, limit, end);
+  if (v8_flags.black_allocated_pages) return;
   if (top != kNullAddress && top != limit) {
     PageMetadata* page = PageMetadata::FromAllocationAreaAddress(top);
     if (allocator_->IsBlackAllocationEnabled()) {
@@ -884,9 +891,12 @@ void PagedSpaceAllocatorPolicy::FreeLinearAllocationAreaUnsynchronized() {
 
   allocator_->AdvanceAllocationObservers();
 
-  if (current_top != current_limit && allocator_->IsBlackAllocationEnabled()) {
-    PageMetadata::FromAddress(current_top)
-        ->DestroyBlackArea(current_top, current_limit);
+  if (!v8_flags.black_allocated_pages) {
+    if (current_top != current_limit &&
+        allocator_->IsBlackAllocationEnabled()) {
+      PageMetadata::FromAddress(current_top)
+          ->DestroyBlackArea(current_top, current_limit);
+    }
   }
 
   allocator_->ResetLab(kNullAddress, kNullAddress, kNullAddress);
