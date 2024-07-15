@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89486f1_0f853b17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-15T09:04:16Z",
+      "side": 1,
+      "message": "LGTM from a sandbox PoV",
+      "revId": "f6841a885beacf675235e01b59a93013498223bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e1cea6_4f798c37",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-15T09:04:16Z",
+      "side": 1,
+      "message": "What happens in the `V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES` case? Do we not need any per-isolate-group initialization?",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 46
+      },
+      "revId": "f6841a885beacf675235e01b59a93013498223bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
