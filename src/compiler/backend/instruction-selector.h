@@ -626,9 +626,13 @@ class InstructionSelectorT final : public Adapter {
   // Checks if {node} has any uses, and therefore code has to be generated for
   // it.
   bool IsUsed(node_t node) const;
+  bool IsReallyUsed(node_t node) const;
 
   // Checks if {node} is currently live.
   bool IsLive(node_t node) const { return !IsDefined(node) && IsUsed(node); }
+  bool IsReallyLive(node_t node) const {
+    return !IsDefined(node) && IsReallyUsed(node);
+  }
 
   // Gets the effect level of {node}.
   int GetEffectLevel(node_t node) const;
@@ -654,6 +658,23 @@ class InstructionSelectorT final : public Adapter {
   }
 
   node_t FindProjection(node_t node, size_t projection_index);
+
+  void SetProtectedLoadToRemove(node_t node) {
+    if constexpr (Adapter::IsTurboshaft) {
+      DCHECK(this->IsProtectedLoad(node));
+      protected_loads_to_remove_->Add(this->id(node));
+    } else {
+      UNREACHABLE();
+    }
+  }
+
+  void MarkAsProtected(node_t node) {
+    if constexpr (Adapter::IsTurboshaft) {
+      protected_instructions_->Add(this->id(node));
+    } else {
+      UNREACHABLE();
+    }
+  }
 
  private:
   friend class OperandGeneratorT<Adapter>;
@@ -1243,6 +1264,8 @@ class InstructionSelectorT final : public Adapter {
 
   // Turboshaft-adapter only.
   base::Optional<turboshaft::UseMap> turboshaft_use_map_;
+  base::Optional<BitVector> protected_loads_to_remove_;
+  base::Optional<BitVector> protected_instructions_;
 
 #if V8_TARGET_ARCH_64_BIT
   // Holds lazily-computed results for whether phi nodes guarantee their upper
