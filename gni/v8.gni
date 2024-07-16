@@ -116,7 +116,7 @@ declare_args() {
                        !(is_win && is_component_build) && is_clang
 
   # Scan the call stack conservatively during garbage collection.
-  v8_enable_conservative_stack_scanning = false
+  v8_enable_conservative_stack_scanning = true
 
   # Use direct pointers in internal (direct) handles.
   v8_enable_direct_handle = ""
