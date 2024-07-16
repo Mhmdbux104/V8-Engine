@@ -67,6 +67,24 @@
       "message": "Yeah I think you could just make these `{Load,Store}OffHeap` instead.",
       "revId": "978010c2884523054e318c74e60f056e0110772e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af88eea_20d8e559",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3295,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T14:47:40Z",
+      "side": 1,
+      "message": "Thinking about that, if we make those `OffHeap` Loads/Stores, do we even need this additional `MemoryRepresentation`. Would raw load + bitcast work for those? Do we load-eliminate those anyway? @dmercadier@chromium.org",
+      "parentUuid": "33243eab_2f89372d",
+      "revId": "978010c2884523054e318c74e60f056e0110772e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
