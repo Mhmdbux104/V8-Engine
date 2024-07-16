@@ -801,12 +801,16 @@ class V8_EXPORT_PRIVATE NativeModule final {
     return fast_api_targets_.get();
   }
 
-  void set_fast_api_return_is_bool(int index, bool return_is_bool) {
-    fast_api_return_is_bool_[index] = return_is_bool;
+  void set_fast_api_signature(int index, const MachineSignature* sig) {
+    fast_api_signatures_[index] = sig;
   }
 
-  std::atomic<bool>* fast_api_return_is_bool() const {
-    return fast_api_return_is_bool_.get();
+  bool has_fast_api_signature(int index) {
+    return fast_api_signatures_[index] != nullptr;
+  }
+
+  std::atomic<const MachineSignature*>* fast_api_signatures() const {
+    return fast_api_signatures_.get();
   }
 
  private:
@@ -1002,7 +1006,7 @@ class V8_EXPORT_PRIVATE NativeModule final {
   std::atomic<bool> log_code_{false};
 
   std::unique_ptr<std::atomic<Address>[]> fast_api_targets_;
-  std::unique_ptr<std::atomic<bool>[]> fast_api_return_is_bool_;
+  std::unique_ptr<std::atomic<const MachineSignature*>[]> fast_api_signatures_;
 };
 
 class V8_EXPORT_PRIVATE WasmCodeManager final {
