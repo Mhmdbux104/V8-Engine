@@ -22,6 +22,30 @@
       },
       "revId": "da82ff60dfe09ba4e7c463fe5f00f25ec5a24354",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b96374d_d689a515",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6130,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-07-16T17:01:55Z",
+      "side": 1,
+      "message": "I tried this before but it did not fix it.\n```\n+#ifdef V8_COMPRESS_POINTERS\n+  void MarkTaggedInputsAsDecompressing() {\n+    data_input().node()-\u003eSetTaggedResultNeedsDecompress();\n+  }\n+#endif\n```",
+      "parentUuid": "206bffbb_050b4911",
+      "range": {
+        "startLine": 6130,
+        "startChar": 5,
+        "endLine": 6130,
+        "endChar": 21
+      },
+      "revId": "da82ff60dfe09ba4e7c463fe5f00f25ec5a24354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
