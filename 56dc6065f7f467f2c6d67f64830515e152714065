@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a81d72e8_a0103f4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-07-16T17:18:09Z",
+      "side": 1,
+      "message": "I had to disable the test because it was failing on TSAN bots: https://crrev.com/c/5713791",
+      "revId": "56dc6065f7f467f2c6d67f64830515e152714065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
