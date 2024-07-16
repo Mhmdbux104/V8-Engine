@@ -3292,6 +3292,9 @@ class MachineLoweringReducer : public Next {
 
 #ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
   V<Object> REDUCE(GetContinuationPreservedEmbedderData)() {
+    // TODO(nicohartmann): I think this offset adjusting here is wrong since the
+    // idea is that we load a full (uncompressed) pointer, which should always
+    // span the entire {kSystemPointerSize} field anyway.
 #if V8_COMPRESS_POINTERS && V8_TARGET_BIG_ENDIAN
     constexpr int offset = 4;
 #else
@@ -3299,11 +3302,14 @@ class MachineLoweringReducer : public Next {
 #endif
     return __ Load(
         __ IsolateField(IsolateFieldId::kContinuationPreservedEmbedderData),
-        LoadOp::Kind::RawAligned(), MemoryRepresentation::TaggedPointer(),
-        offset);
+        LoadOp::Kind::RawAligned(),
+        MemoryRepresentation::UncompressedTaggedPointer(), offset);
   }
 
   V<None> REDUCE(SetContinuationPreservedEmbedderData)(V<Object> data) {
+    // TODO(nicohartmann): I think this offset adjusting here is wrong since the
+    // idea is that we load a full (uncompressed) pointer, which should always
+    // span the entire {kSystemPointerSize} field anyway.
 #if V8_COMPRESS_POINTERS && V8_TARGET_BIG_ENDIAN
     constexpr int offset = 4;
 #else
@@ -3312,7 +3318,7 @@ class MachineLoweringReducer : public Next {
     __ Store(
         __ IsolateField(IsolateFieldId::kContinuationPreservedEmbedderData),
         data, StoreOp::Kind::RawAligned(),
-        MemoryRepresentation::TaggedPointer(),
+        MemoryRepresentation::UncompressedTaggedPointer(),
         WriteBarrierKind::kNoWriteBarrier, offset);
     return V<None>::Invalid();
   }
