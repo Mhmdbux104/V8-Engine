@@ -80,10 +80,21 @@ class Pipeline : public AllStatic {
       std::function<void(compiler::CodeAssemblerState*)>;
   using CodeAssemblerInstaller =
       std::function<void(Builtin builtin, Handle<Code> code)>;
+  using TurboshaftAssemblerGenerator =
+      void (*)(compiler::turboshaft::PipelineData*, Isolate*,
+               compiler::turboshaft::Graph&, Zone*);
 
   static std::unique_ptr<TurbofanCompilationJob>
   NewCSLinkageCodeStubBuiltinCompilationJob(
       Isolate* isolate, Builtin builtin, CodeAssemblerGenerator generator,
+      CodeAssemblerInstaller installer,
+      const AssemblerOptions& assembler_options,
+      CallDescriptors::Key interface_descriptor, const char* name,
+      const ProfileDataFromFile* profile_data, int finalize_order);
+
+  static std::unique_ptr<turboshaft::TurboshaftCompilationJob>
+  NewCSLinkageCodeStubBuiltinTurboshaftCompilationJob(
+      Isolate* isolate, Builtin builtin, TurboshaftAssemblerGenerator generator,
       CodeAssemblerInstaller installer,
       const AssemblerOptions& assembler_options,
       CallDescriptors::Key interface_descriptor, const char* name,
@@ -152,11 +163,6 @@ class Pipeline : public AllStatic {
       Isolate* isolate, CallDescriptor* call_descriptor, Graph* graph,
       JSGraph* jsgraph, SourcePositionTable* source_positions, CodeKind kind,
       const char* debug_name, Builtin builtin, const AssemblerOptions& options,
-      const ProfileDataFromFile* profile_data);
-
-  static MaybeHandle<Code> GenerateCodeForTurboshaftBuiltin(
-      turboshaft::PipelineData* turboshaft_data,
-      CallDescriptor* call_descriptor, Builtin builtin, const char* debug_name,
       const ProfileDataFromFile* profile_data);
 
   // ---------------------------------------------------------------------------
