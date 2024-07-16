@@ -185,6 +185,7 @@ class V8_EXPORT_PRIVATE PipelineData {
       int start_source_position = kNoSourcePosition,
       const AssemblerOptions& assembler_options = AssemblerOptions{})
       : zone_stats_(zone_stats),
+        compilation_zone_(zone_stats, kCompilationZoneName),
         pipeline_kind_(pipeline_kind),
         isolate_(isolate),
         info_(info),
@@ -362,10 +363,12 @@ class V8_EXPORT_PRIVATE PipelineData {
     runtime_call_stats_ = stats;
   }
 
-  // The {shared_zone_} outlives the entire compilation pipeline. It is shared
-  // between all phases (including code gen where the graph zone is gone
+  // The {compilation_zone} outlives the entire compilation pipeline. It is
+  // shared between all phases (including code gen where the graph zone is gone
   // already).
-  Zone* shared_zone() const { return info_->zone(); }
+  ZoneWithName<kCompilationZoneName>& compilation_zone() {
+    return compilation_zone_;
+  }
 
   TurbofanPipelineStatistics* pipeline_statistics() const {
     return pipeline_statistics_;
@@ -445,6 +448,10 @@ class V8_EXPORT_PRIVATE PipelineData {
 
  private:
   ZoneStats* zone_stats_;
+  // The {compilation_zone_} outlives the entire compilation pipeline. It is
+  // shared between all phases (including code gen where the graph zone is gone
+  // already).
+  ZoneWithName<kCompilationZoneName> compilation_zone_;
   TurboshaftPipelineKind pipeline_kind_;
   Isolate* const isolate_ = nullptr;
   OptimizedCompilationInfo* info_ = nullptr;

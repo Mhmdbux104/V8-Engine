@@ -96,6 +96,16 @@ struct RuntimeCallDescriptor {
         Operator::kNoDeopt | Operator::kNoThrow;
   };
 
+  struct DebugPrint : public Descriptor<DebugPrint> {
+    static constexpr auto kFunction = Runtime::kDebugPrint;
+    using arguments_t = std::tuple<V<Object>>;
+    using result_t = V<Object>;  // No actual result
+
+    static constexpr bool kNeedsFrameState = false;
+    static constexpr Operator::Properties kProperties =
+        Operator::kNoDeopt | Operator::kNoThrow;
+  };
+
   struct StackGuardWithGap : public Descriptor<StackGuardWithGap> {
     static constexpr auto kFunction = Runtime::kStackGuardWithGap;
     using arguments_t = std::tuple<V<Smi>>;
