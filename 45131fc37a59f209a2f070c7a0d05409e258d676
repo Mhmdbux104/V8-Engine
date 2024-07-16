@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98644ddb_87d7a495",
+        "filename": "src/builtins/builtins-string-tsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c1eb5af_978a2507",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 6
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a77a861_60904b3f",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-15T10:08:00Z",
       "side": 1,
       "message": "`V\u003cWord32\u003e`",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 6
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1425890a_56fab1b4",
+        "filename": "src/builtins/builtins-string-tsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a77a861_60904b3f",
       "range": {
         "startLine": 167,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9b848b_bb4d8a8e",
+        "filename": "src/builtins/builtins-string-tsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3780dc26_493526e9",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 189,
+        "endChar": 21
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3afebd6_548c6124",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-07-15T10:08:00Z",
       "side": 1,
       "message": "left over?",
+      "range": {
+        "startLine": 220,
+        "startChar": 8,
+        "endLine": 220,
+        "endChar": 64
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd29c535_b02185ea",
+        "filename": "src/builtins/builtins-string-tsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3afebd6_548c6124",
       "range": {
         "startLine": 220,
         "startChar": 8,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0158870_c196b019",
+        "filename": "src/builtins/builtins-string-tsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Hmm I don\u0027t think there such a trick here. Do you mean inside of `CopyStringElements`? Yeah ... I didn\u0027t think it was worth it to do that, but I can take another look at that.",
+      "parentUuid": "baeae899_603146de",
+      "range": {
+        "startLine": 238,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 51
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba2e3e2a_baee0cd3",
         "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
         "patchSetId": 8
@@ -146,6 +266,30 @@
       "writtenOn": "2024-07-15T10:08:00Z",
       "side": 1,
       "message": "This seems to contradict the comment above the constructor: `|argc| specifies the number of arguments passed to the builtin excluding the receiver`.",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 60
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b27ba7b_9c4adaf8",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "This is the same in CSA. Not sure if the comment is wrong here or what\u0027s going on. Researching ...",
+      "parentUuid": "ba2e3e2a_baee0cd3",
       "range": {
         "startLine": 88,
         "startChar": 2,
@@ -225,6 +369,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f23b5bd_29a05434",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3922b107_0f2b7b57",
+      "range": {
+        "startLine": 285,
+        "startChar": 2,
+        "endLine": 287,
+        "endChar": 3
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5de6cfa4_fe6d709c",
@@ -238,6 +406,30 @@
       "writtenOn": "2024-07-15T10:08:00Z",
       "side": 1,
       "message": "left over?",
+      "range": {
+        "startLine": 299,
+        "startChar": 4,
+        "endLine": 299,
+        "endChar": 50
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ef3b53_e6235d13",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5de6cfa4_fe6d709c",
       "range": {
         "startLine": 299,
         "startChar": 4,
@@ -271,6 +463,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cebef3d3_1dec39f4",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Oh yeah no idea what was going on there. Is this even correct?!",
+      "parentUuid": "5a098f49_78a343e9",
+      "range": {
+        "startLine": 309,
+        "startChar": 6,
+        "endLine": 309,
+        "endChar": 67
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da5b43a2_ee919fba",
@@ -284,6 +500,30 @@
       "writtenOn": "2024-07-15T10:08:00Z",
       "side": 1,
       "message": "left over?",
+      "range": {
+        "startLine": 324,
+        "startChar": 12,
+        "endLine": 324,
+        "endChar": 63
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6250e419_b67e761b",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da5b43a2_ee919fba",
       "range": {
         "startLine": 324,
         "startChar": 12,
@@ -319,6 +559,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d3f51c9_19d60517",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Yeah not sure about that. I didn\u0027t see a reason why we would store `0` and `1` as heap numbers but CSA doesn\u0027t assume anything here, so I changed it, too.\n\nRegarding the feedback: `NumberOrOddball` contains `SignedSmall`.",
+      "parentUuid": "74a36ca2_d99faf81",
+      "range": {
+        "startLine": 347,
+        "startChar": 25,
+        "endLine": 347,
+        "endChar": 37
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eff6e363_986ecbf7",
         "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
         "patchSetId": 8
@@ -330,6 +594,30 @@
       "writtenOn": "2024-07-15T10:08:00Z",
       "side": 1,
       "message": "Should we use an AccessBuilder instead of this?",
+      "range": {
+        "startLine": 348,
+        "startChar": 36,
+        "endLine": 348,
+        "endChar": 65
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d457d4b6_15dfa47b",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff6e363_986ecbf7",
       "range": {
         "startLine": 348,
         "startChar": 36,
@@ -365,6 +653,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "054309b4_6ad1604a",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Hmm, I think there might be cases where we still want to use the old value. We can think about something for a follow up if you see the need.",
+      "parentUuid": "cce1a393_767ecf3f",
+      "range": {
+        "startLine": 358,
+        "startChar": 61,
+        "endLine": 358,
+        "endChar": 66
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f07cd023_ccd02669",
         "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
         "patchSetId": 8
@@ -376,6 +688,30 @@
       "writtenOn": "2024-07-15T10:08:00Z",
       "side": 1,
       "message": "`value_heap_object` as well",
+      "range": {
+        "startLine": 362,
+        "startChar": 61,
+        "endLine": 362,
+        "endChar": 66
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17767fbe_22253a23",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f07cd023_ccd02669",
       "range": {
         "startLine": 362,
         "startChar": 61,
@@ -411,6 +747,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "837045de_2292b855",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2947,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Yeah I wasn\u0027t sure. It\u0027s mostly for me during development to make sure that I\u0027m actually compiling with the right pipeline. I didn\u0027t feel introducing a new flag (or misusing an existing one) would be worth it. Maybe I\u0027ll just comment it for now.",
+      "parentUuid": "52f75fe3_8fe2a027",
+      "range": {
+        "startLine": 2944,
+        "startChar": 0,
+        "endLine": 2947,
+        "endChar": 6
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edb1e531_82ba97d5",
         "filename": "src/compiler/turboshaft/assembler.h",
         "patchSetId": 8
@@ -422,6 +782,30 @@
       "writtenOn": "2024-07-15T10:08:00Z",
       "side": 1,
       "message": "This should always be true now that we are using C++20 by default, no?",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 23
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d37c3f_63ccc10d",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Unfortunately no. I think the transition is not yet complete and we still have a bot or two that don\u0027t support C++20.",
+      "parentUuid": "edb1e531_82ba97d5",
       "range": {
         "startLine": 72,
         "startChar": 7,
@@ -478,6 +862,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2ff235_ea149b2f",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 3798,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a465d3b0_d1e90d20",
+      "range": {
+        "startLine": 3798,
+        "startChar": 1,
+        "endLine": 3798,
+        "endChar": 18
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5e5b642_63ca8a2c",
@@ -491,6 +899,30 @@
       "writtenOn": "2024-07-15T10:08:00Z",
       "side": 1,
       "message": "Maybe you should `FORCE_UNROLL_LOOP` this loop? It has always a single iteration, right?\n\n(same thing for `WHILE` actually)",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fdf1b77_9d6b01aa",
+        "filename": "src/compiler/turboshaft/define-assembler-macros.inc",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "We should do this in a follow up as this regularly causes issues and I don\u0027t want this CL to get reverted for that.",
+      "parentUuid": "b5e5b642_63ca8a2c",
       "range": {
         "startLine": 44,
         "startChar": 2,
@@ -526,6 +958,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d470182f_f8820022",
+        "filename": "src/objects/oddball.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "These are indeed a bit of an issue, because we need the `OFFSET_OF_DATA_START` for many classes, which requires access to the private members. I added a work around for that so that we don\u0027t need to add every single reducer/assembler that requests this offset to the list of friends.",
+      "parentUuid": "3f42d4fd_ac7c2360",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 10
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1bbc6b4_d02aace7",
         "filename": "src/objects/string.h",
         "patchSetId": 8
@@ -537,6 +993,30 @@
       "writtenOn": "2024-07-15T10:08:00Z",
       "side": 1,
       "message": "Same thing",
+      "range": {
+        "startLine": 810,
+        "startChar": 2,
+        "endLine": 810,
+        "endChar": 20
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb803f70_7b4c3788",
+        "filename": "src/objects/string.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T12:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1bbc6b4_d02aace7",
       "range": {
         "startLine": 810,
         "startChar": 2,
