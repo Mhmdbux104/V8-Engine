@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad041b5_d0153fae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-16T13:15:10Z",
+      "side": 1,
+      "message": "This already looks much nicer, thanks! Another suggestion for improvement.",
+      "revId": "a5078bea44fc5aa96f05370e72e93b0a2e624ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a62eb20_57e1c154",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-16T13:15:10Z",
+      "side": 1,
+      "message": "Since we\u0027re just trying to figure out whether we\u0027re parsing a module; what about letting DeserializeScopeChain keep track of this directly as a flag? That way we don\u0027t even need to walk the scope chain again.\n\nIf we do that we don\u0027t need to look at flags() anymore I guess?",
+      "revId": "a5078bea44fc5aa96f05370e72e93b0a2e624ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
