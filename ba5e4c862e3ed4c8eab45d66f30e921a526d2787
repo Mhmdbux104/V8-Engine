@@ -16,6 +16,46 @@
       "message": "Stephen, can you review this?\nHappy to provide owner\u0027s LGTM then.",
       "revId": "ba5e4c862e3ed4c8eab45d66f30e921a526d2787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0884b1_43d67ae2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-07-16T07:04:53Z",
+      "side": 1,
+      "message": "LGTM with a nit",
+      "revId": "ba5e4c862e3ed4c8eab45d66f30e921a526d2787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f867b0d6_ab93be19",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-07-16T07:04:53Z",
+      "side": 1,
+      "message": "I think this would be a bit easier to read if you would invert the checks.\nI.e. if you\u0027d start with `g_cet \u003d kDisabled` and then have `if (!foo) { return; }` checks instead.",
+      "range": {
+        "startLine": 762,
+        "startChar": 5,
+        "endLine": 762,
+        "endChar": 24
+      },
+      "revId": "ba5e4c862e3ed4c8eab45d66f30e921a526d2787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
