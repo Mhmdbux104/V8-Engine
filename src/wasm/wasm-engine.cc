@@ -151,22 +151,22 @@ class LogCodesTask : public Task {
   ~LogCodesTask() override {
     // If the platform deletes this task before executing it, we also deregister
     // it to avoid use-after-free from still-running background threads.
-    if (!cancelled()) DeregisterTask();
+    DeregisterTask();
   }
 
   void Run() override {
-    if (cancelled()) return;
+    Isolate* isolate = isolate_.load(std::memory_order_relaxed);
+    if (!isolate) return;  // cancelled
     DeregisterTask();
-    engine_->LogOutstandingCodesForIsolate(isolate_);
+    engine_->LogOutstandingCodesForIsolate(isolate);
   }
 
   void Cancel() {
-    // Cancel will only be called on Isolate shutdown, which happens on the
-    // Isolate's foreground thread. Thus no synchronization needed.
-    isolate_ = nullptr;
+    isolate_.store(nullptr, std::memory_order_relaxed);
+    // Cancel will be called on Isolate shutdown which happens on the foreground
+    // thread.
+    DeregisterTask();
   }
-
-  bool cancelled() const { return isolate_ == nullptr; }
 
   void DeregisterTask() {
     // The task will only be deregistered from the foreground thread (executing
@@ -184,7 +184,10 @@ class LogCodesTask : public Task {
   // The slot in the WasmEngine where this LogCodesTask is stored. This is
   // cleared by this task before execution or on task destruction.
   std::atomic<LogCodesTask*>* task_slot_;
-  Isolate* isolate_;
+  // The isolate where to log code. On cancellation this is set to {nullptr}. As
+  // cancellation can happen while posting this task from another thread, it
+  // needs to be atomic.
+  std::atomic<Isolate*> isolate_;
   WasmEngine* const engine_;
 };
 
