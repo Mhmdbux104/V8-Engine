@@ -39,6 +39,30 @@
       },
       "revId": "f6841a885beacf675235e01b59a93013498223bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e273df3f_f0d55dba",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-07-16T09:18:27Z",
+      "side": 1,
+      "message": "We initialize ExternalReferenceTable for each new IsolateGroup in IsolateGroup::New().",
+      "parentUuid": "76e1cea6_4f798c37",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 46
+      },
+      "revId": "f6841a885beacf675235e01b59a93013498223bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
