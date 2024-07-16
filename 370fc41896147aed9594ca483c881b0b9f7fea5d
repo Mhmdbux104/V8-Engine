@@ -204,6 +204,30 @@
       },
       "revId": "370fc41896147aed9594ca483c881b0b9f7fea5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ccb5cea_52e7fd91",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-07-16T08:19:22Z",
+      "side": 1,
+      "message": "Friendly ping. Nico, does extending the `CallTarget` union sound like the right fix?",
+      "parentUuid": "5d9c49b1_ee7fa63c",
+      "range": {
+        "startLine": 641,
+        "startChar": 41,
+        "endLine": 641,
+        "endChar": 45
+      },
+      "revId": "370fc41896147aed9594ca483c881b0b9f7fea5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
