@@ -24,13 +24,15 @@ class V8_EXPORT_PRIVATE MacroAssemblerBase : public Assembler {
   // Constructors are declared public to inherit them in derived classes
   // with `using` directive.
   MacroAssemblerBase(Isolate* isolate, CodeObjectRequired create_code_object,
-                     std::unique_ptr<AssemblerBuffer> buffer = {})
+                     std::unique_ptr<AssemblerBuffer> buffer = {},
+                     Zone* zone = nullptr)
       : MacroAssemblerBase(isolate, AssemblerOptions::Default(isolate),
-                           create_code_object, std::move(buffer)) {}
+                           create_code_object, std::move(buffer), zone) {}
 
   MacroAssemblerBase(Isolate* isolate, const AssemblerOptions& options,
                      CodeObjectRequired create_code_object,
-                     std::unique_ptr<AssemblerBuffer> buffer = {});
+                     std::unique_ptr<AssemblerBuffer> buffer = {},
+                     Zone* zone = nullptr);
 
   Isolate* isolate() const { return isolate_; }
 

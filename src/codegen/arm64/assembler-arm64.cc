@@ -369,9 +369,9 @@ bool Operand::NeedsRelocation(const Assembler* assembler) const {
 
 // Assembler
 Assembler::Assembler(const AssemblerOptions& options,
-                     std::unique_ptr<AssemblerBuffer> buffer)
-    : AssemblerBase(options, std::move(buffer)),
-      unresolved_branches_(),
+                     std::unique_ptr<AssemblerBuffer> buffer, Zone* zone)
+    : AssemblerBase(options, std::move(buffer), zone),
+      unresolved_branches_(this->zone()),
       constpool_(this) {
   veneer_pool_blocked_nesting_ = 0;
   Reset();

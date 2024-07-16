@@ -327,7 +327,7 @@ std::unique_ptr<AssemblerBuffer> NewAssemblerBuffer(int size);
 class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
  public:
   AssemblerBase(const AssemblerOptions& options,
-                std::unique_ptr<AssemblerBuffer>);
+                std::unique_ptr<AssemblerBuffer>, Zone* zone = nullptr);
   virtual ~AssemblerBase();
 
   const AssemblerOptions& options() const { return options_; }
@@ -503,6 +503,8 @@ class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
   // TODO(jkummerow): This should probably have type {Address}.
   uint8_t* pc_;
 
+  Zone* zone() const { return zone_; }
+
   void set_constant_pool_available(bool available) {
     if (V8_EMBEDDED_CONSTANT_POOL_BOOL) {
       constant_pool_available_ = available;
@@ -574,6 +576,12 @@ class V8_EXPORT_PRIVATE AssemblerBase : public Malloced {
 #ifdef V8_CODE_COMMENTS
   int comment_depth_ = 0;
 #endif
+
+  // Zone that may be used by assemblers. By default, zone_ is set to an
+  // assembler-local zone, unless one is provided on construction.
+  Zone* zone_ = nullptr;
+  AccountingAllocator local_allocator_;
+  Zone local_zone_;
 
   // Constant pool.
   friend class FrameAndConstantPoolScope;

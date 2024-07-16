@@ -519,8 +519,8 @@ const Instr kStrRegFpNegOffsetPattern = al | B26 | NegOffset | fp.code() * B16;
 const Instr kLdrStrInstrTypeMask = 0xFFFF0000;
 
 Assembler::Assembler(const AssemblerOptions& options,
-                     std::unique_ptr<AssemblerBuffer> buffer)
-    : AssemblerBase(options, std::move(buffer)),
+                     std::unique_ptr<AssemblerBuffer> buffer, Zone* zone)
+    : AssemblerBase(options, std::move(buffer), zone),
       pending_32_bit_constants_(),
       scratch_register_list_(DefaultTmpList()),
       scratch_vfp_register_list_(DefaultFPTmpList()) {

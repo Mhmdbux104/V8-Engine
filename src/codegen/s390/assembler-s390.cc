@@ -370,8 +370,8 @@ void Assembler::AllocateAndInstallRequestedHeapNumbers(LocalIsolate* isolate) {
 // Specific instructions, constants, and masks.
 
 Assembler::Assembler(const AssemblerOptions& options,
-                     std::unique_ptr<AssemblerBuffer> buffer)
-    : AssemblerBase(options, std::move(buffer)),
+                     std::unique_ptr<AssemblerBuffer> buffer, Zone* zone)
+    : AssemblerBase(options, std::move(buffer), zone),
       scratch_register_list_(DefaultTmpList()),
       scratch_double_register_list_(DefaultFPTmpList()) {
   reloc_info_writer.Reposition(buffer_start_ + buffer_->size(), pc_);

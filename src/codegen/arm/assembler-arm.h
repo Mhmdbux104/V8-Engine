@@ -306,7 +306,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // If the provided buffer is nullptr, the assembler allocates and grows its
   // own buffer. Otherwise it takes ownership of the provided buffer.
   explicit Assembler(const AssemblerOptions&,
-                     std::unique_ptr<AssemblerBuffer> = {});
+                     std::unique_ptr<AssemblerBuffer> = {},
+                     Zone* zone = nullptr);
 
   ~Assembler() override;
 

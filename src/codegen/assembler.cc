@@ -178,16 +178,20 @@ constexpr int AssemblerBase::kMinimalBufferSize;
 constexpr int AssemblerBase::kDefaultBufferSize;
 
 AssemblerBase::AssemblerBase(const AssemblerOptions& options,
-                             std::unique_ptr<AssemblerBuffer> buffer)
+                             std::unique_ptr<AssemblerBuffer> buffer,
+                             Zone* zone)
     : buffer_(std::move(buffer)),
       options_(options),
       enabled_cpu_features_(0),
       predictable_code_size_(false),
       constant_pool_available_(false),
-      jump_optimization_info_(nullptr) {
+      jump_optimization_info_(nullptr),
+      zone_(zone),
+      local_zone_(&local_allocator_, ZONE_NAME) {
   if (!buffer_) buffer_ = NewAssemblerBuffer(kDefaultBufferSize);
   buffer_start_ = buffer_->start();
   pc_ = buffer_start_;
+  if (!zone_) zone_ = &local_zone_;
 }
 
 AssemblerBase::~AssemblerBase() = default;

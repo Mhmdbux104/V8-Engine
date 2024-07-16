@@ -9,7 +9,6 @@
 #include <map>
 #include <memory>
 
-#include "absl/container/btree_map.h"
 #include "absl/container/flat_hash_map.h"
 #include "src/base/optional.h"
 #include "src/codegen/arm64/constants-arm64.h"
@@ -19,6 +18,7 @@
 #include "src/codegen/constant-pool.h"
 #include "src/common/globals.h"
 #include "src/utils/utils.h"
+#include "src/zone/zone-containers.h"
 
 // Windows arm64 SDK defines mvn to NEON intrinsic neon_not which will not
 // be used here.
@@ -177,7 +177,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // If the provided buffer is nullptr, the assembler allocates and grows its
   // own buffer. Otherwise it takes ownership of the provided buffer.
   explicit Assembler(const AssemblerOptions&,
-                     std::unique_ptr<AssemblerBuffer> = {});
+                     std::unique_ptr<AssemblerBuffer> = {},
+                     Zone* zone = nullptr);
 
   ~Assembler() override;
 
@@ -3369,7 +3370,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Note that the maximum reachable offset (first member of the pairs) should
   // always be positive but has the same type as the return value for
   // pc_offset() for convenience.
-  absl::btree_map<int, Label*> unresolved_branches_;
+  ZoneAbslBTreeMap<int, Label*> unresolved_branches_;
 
   // Back edge offsets for the link chain - the forward edge is stored in the
   // generated code. This is used to accelerate removing branches from the
