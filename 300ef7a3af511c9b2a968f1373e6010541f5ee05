@@ -33,6 +33,24 @@
       "message": "What does the \"Code\" suffix mean here?",
       "revId": "300ef7a3af511c9b2a968f1373e6010541f5ee05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3a2deb_5d569862",
+        "filename": "src/wasm/wasm-constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-16T17:25:39Z",
+      "side": 1,
+      "message": "It expresses that this is the code that encodes the respective ValueType in Wasm wire bytes (hence the name of this enum: `ValueTypeCode`), and it\u0027s the code that the decoder decodes.\n(You can also think of it as \"the type equivalent of an opcode\".)",
+      "parentUuid": "8fd1c27f_c949a58b",
+      "revId": "300ef7a3af511c9b2a968f1373e6010541f5ee05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
