@@ -16,6 +16,23 @@
       "message": "PTAL, thanks",
       "revId": "978010c2884523054e318c74e60f056e0110772e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b167350_7ee74d69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T13:50:34Z",
+      "side": 1,
+      "message": "@Milad: FYI, I think the BE handling here is wrong.",
+      "revId": "978010c2884523054e318c74e60f056e0110772e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
