@@ -73,6 +73,30 @@
       },
       "revId": "ba5e4c862e3ed4c8eab45d66f30e921a526d2787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96727ef9_6d5418e9",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-07-16T16:27:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f867b0d6_ab93be19",
+      "range": {
+        "startLine": 762,
+        "startChar": 5,
+        "endLine": 762,
+        "endChar": 24
+      },
+      "revId": "ba5e4c862e3ed4c8eab45d66f30e921a526d2787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
