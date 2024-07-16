@@ -259,6 +259,7 @@ class ParserBase {
         parsing_on_main_thread_(parsing_on_main_thread),
         stack_limit_(stack_limit),
         pending_error_handler_(pending_error_handler),
+        is_parsing_module_(flags.is_module()),
         zone_(zone),
         expression_scope_(nullptr),
         scanner_(scanner),
@@ -270,6 +271,14 @@ class ParserBase {
   }
 
   const UnoptimizedCompileFlags& flags() const { return flags_; }
+
+  // DebugEvaluate code
+  bool IsParsingWhileDebugging() const {
+    return flags().parsing_while_debugging() == ParsingWhileDebugging::kYes;
+  }
+
+  bool is_parsing_module() const { return is_parsing_module_; }
+  void set_is_parsing_module(bool value) { is_parsing_module_ = value; }
 
   bool allow_eval_cache() const { return allow_eval_cache_; }
   void set_allow_eval_cache(bool allow) { allow_eval_cache_ = allow; }
@@ -1668,6 +1677,10 @@ class ParserBase {
   bool parsing_on_main_thread_;
   uintptr_t stack_limit_;
   PendingCompilationErrorHandler* pending_error_handler_;
+
+  // True if parsing a top-level Module, or if a Module is found during scope
+  // chain deserialization.
+  bool is_parsing_module_ = false;
 
   // Parser base's private field members.
 
@@ -4010,7 +4023,7 @@ ParserBase<Impl>::ParseImportExpressions() {
     } else {
       ExpectContextualKeyword(ast_value_factory()->meta_string(), "import.meta",
                               pos);
-      if (!flags().is_module()) {
+      if (!flags().is_module() && !IsParsingWhileDebugging()) {
         impl()->ReportMessageAt(scanner()->location(),
                                 MessageTemplate::kImportMetaOutsideModule);
         return impl()->FailureExpression();
