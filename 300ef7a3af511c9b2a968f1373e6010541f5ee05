@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc5fcbf_31e0ffe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-16T16:02:45Z",
+      "side": 1,
+      "message": "Seems reasonable to me, but I\u0027m unfamiliar with many parts of the spec so rubberstamp and trusting Jakob\u0027s review here.",
+      "revId": "300ef7a3af511c9b2a968f1373e6010541f5ee05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd1c27f_c949a58b",
+        "filename": "src/wasm/wasm-constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-16T16:02:45Z",
+      "side": 1,
+      "message": "What does the \"Code\" suffix mean here?",
+      "revId": "300ef7a3af511c9b2a968f1373e6010541f5ee05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
