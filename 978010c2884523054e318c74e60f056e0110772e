@@ -103,6 +103,24 @@
       "parentUuid": "4af88eea_20d8e559",
       "revId": "978010c2884523054e318c74e60f056e0110772e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0722554_3b3d807e",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3295,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-07-16T16:04:05Z",
+      "side": 1,
+      "message": "The OffHeap variants still use a memory representation, so this fix is still relevant. It just seemed to me like a clean way to remove the unneeded offset logic.",
+      "parentUuid": "3dfd1d04_61ce264f",
+      "revId": "978010c2884523054e318c74e60f056e0110772e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
