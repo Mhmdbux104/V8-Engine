@@ -16,6 +16,23 @@
       "message": "Deno has a very cursed implementation of the global object which changes what properties are available based on whether it judges a source text to be \"deno\" or \"node\" code. Currently it does this by looking up the source url of the current script, but this causes a lot of issues because fundamentally whether a source text is \"deno\" or \"node\" mode is not a property of its location. This API exposes the \"current\" host defined options, using the same logic as a dynamic import\u0027s referrer lookup (except it uses stack iteration to find a reference to the current script), which will allow Deno to more accurately target its global shenanigans.",
       "revId": "8582733f4274751820f2125ed5bd2381e6afc272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d4f4f3_0c5f13a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-16T08:15:42Z",
+      "side": 1,
+      "message": "Camillo, PTAL",
+      "revId": "8582733f4274751820f2125ed5bd2381e6afc272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
