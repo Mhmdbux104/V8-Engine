@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28005cf9_1c72e97c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-16T16:57:26Z",
+      "side": 1,
+      "message": "Follow-up from the CG meeting, PTAL.",
+      "revId": "3e24f4c2e128a5a554819f877eb39f04c9e9a6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d524a0a5_637fd4c3",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-16T16:57:26Z",
+      "side": 1,
+      "message": "Am I right that we use the declared function index here which does not include the imported functions, @dlehmann@chromium.org?",
+      "revId": "3e24f4c2e128a5a554819f877eb39f04c9e9a6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
