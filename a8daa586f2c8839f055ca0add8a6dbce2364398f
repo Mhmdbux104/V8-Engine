@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2c21b0_15961543",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-07-16T17:32:41Z",
+      "side": 1,
+      "message": "Hi Clemens,\n\nAs discussed, here\u0027s the CL to pass down the liftoff zone to the assembler, and make use of it for `unresolved_branches_`. I decide to pass it to the assembler rather than only the macro-assembler, as I expect we\u0027ll want to use the zone for other data structures, and this CL is just a starting point.\n\nWDYT?",
+      "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
