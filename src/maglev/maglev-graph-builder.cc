@@ -4118,6 +4118,14 @@ void MaglevGraphBuilder::BuildInitializeStoreTaggedField(
   BuildStoreTaggedField(object, value, offset, StoreTaggedMode::kInitializing);
 }
 
+void MaglevGraphBuilder::BuildInitializeStoreTrustedPointerField(
+    InlinedAllocation* object, ValueNode* value, int offset) {
+  DCHECK(value->is_tagged());
+  DCHECK(!value->Is<InlinedAllocation>());
+  BuildStoreTrustedPointerField(object, value, offset,
+                                StoreTaggedMode::kInitializing);
+}
+
 ValueNode* MaglevGraphBuilder::BuildLoadTaggedField(ValueNode* object,
                                                     int offset) {
   // TODO(victorgomes): Load from VOs instead.
@@ -4156,6 +4164,17 @@ void MaglevGraphBuilder::BuildStoreTaggedFieldNoWriteBarrier(
   DCHECK(CanElideWriteBarrier(object, value));
   AddNewNode<StoreTaggedFieldNoWriteBarrier>({object, value}, offset,
                                              store_mode);
+}
+
+void MaglevGraphBuilder::BuildStoreTrustedPointerField(
+    ValueNode* object, ValueNode* value, int offset,
+    StoreTaggedMode store_mode) {
+  // TODO: In non-sandbox mode write barrier might be elidable.
+  // Alternatively we could just use BuildStoreTaggedField in that case...
+  AddNewNode<StoreTrustedPointerFieldWithWriteBarrier>(
+      {object, value}, offset,
+      kRegExpDataIndirectPointerTag,  // TODO
+      store_mode);
 }
 
 void MaglevGraphBuilder::BuildStoreFixedArrayElement(ValueNode* elements,
@@ -5830,6 +5849,16 @@ ValueNode* MaglevGraphBuilder::GetConstant(compiler::ObjectRef ref) {
   if (it == graph_->constants().end()) {
     Constant* node = CreateNewConstantNode<Constant>(0, constant);
     graph_->constants().emplace(constant, node);
+    return node;
+  }
+  return it->second;
+}
+
+ValueNode* MaglevGraphBuilder::GetTrustedConstant(compiler::HeapObjectRef ref) {
+  auto it = graph_->trusted_constants().find(ref);
+  if (it == graph_->trusted_constants().end()) {
+    TrustedConstant* node = CreateNewConstantNode<TrustedConstant>(0, ref);
+    graph_->trusted_constants().emplace(ref, node);
     return node;
   }
   return it->second;
@@ -10884,7 +10913,8 @@ VirtualObject* MaglevGraphBuilder::CreateRegExpLiteralObject(
               GetRootConstant(RootIndex::kEmptyFixedArray));
   regexp->set(JSRegExp::kElementsOffset,
               GetRootConstant(RootIndex::kEmptyFixedArray));
-  regexp->set(JSRegExp::kDataOffset, GetConstant(literal.data(broker())));
+  regexp->set(JSRegExp::kDataOffset,
+              GetTrustedConstant(literal.data(broker())));
   regexp->set(JSRegExp::kSourceOffset, GetConstant(literal.source(broker())));
   regexp->set(JSRegExp::kFlagsOffset, GetInt32Constant(literal.flags()));
   regexp->set(JSRegExp::kLastIndexOffset,
@@ -11075,8 +11105,13 @@ ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
   BuildStoreMap(allocation, vobject->map(),
                 StoreMap::initializing_kind(allocation_type));
   for (uint32_t i = 0; i < vobject->slot_count(); i++) {
-    BuildInitializeStoreTaggedField(allocation, values[i],
-                                    (i + 1) * kTaggedSize);
+    if (values[i]->Is<TrustedConstant>()) {
+      BuildInitializeStoreTrustedPointerField(allocation, values[i],
+                                              (i + 1) * kTaggedSize);
+    } else {
+      BuildInitializeStoreTaggedField(allocation, values[i],
+                                      (i + 1) * kTaggedSize);
+    }
   }
   return allocation;
 }

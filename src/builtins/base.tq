@@ -303,6 +303,13 @@ extern enum PromiseState extends int31 constexpr 'Promise::PromiseState' {
   kRejected
 }
 
+extern enum RegExpDataType extends int31 constexpr 'RegExpData::Type' {
+  NOT_COMPILED,
+  ATOM,
+  IRREGEXP,
+  EXPERIMENTAL
+}
+
 const kTaggedSize: constexpr int31 generates 'kTaggedSize';
 const kDoubleSize: constexpr int31 generates 'kDoubleSize';
 const kVariableSizeSentinel:

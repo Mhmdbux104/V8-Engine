@@ -8,6 +8,7 @@
 #include "src/common/ptr-compr-inl.h"
 #include "src/objects/deoptimization-data.h"
 #include "src/objects/fixed-array-inl.h"
+#include "src/objects/js-regexp-inl.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -94,6 +95,8 @@ inline void DeoptimizationLiteralArray::set(int index, Tagged<Object> value) {
     // a fixed array. However, we can use the BytecodeArray's wrapper object,
     // which exists for exactly this purpose.
     maybe = Cast<BytecodeArray>(value)->wrapper();
+  } else if (IsRegExpData(value)) {
+    maybe = Cast<RegExpData>(value)->wrapper();
   } else if (Code::IsWeakObjectInDeoptimizationLiteralArray(value)) {
     maybe = MakeWeak(maybe);
   }

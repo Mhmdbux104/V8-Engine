@@ -450,6 +450,82 @@ void MaglevAssembler::TestTypeOf(
   UNREACHABLE();
 }
 
+// TODO: Compare with MacroAssembler::RecordWrite() and simplify/merge with
+// above.
+template <MaglevAssembler::StoreMode store_mode>
+void MaglevAssembler::CheckAndEmitDeferredIndirectPointerWriteBarrier(
+    Register object, OffsetTypeFor<store_mode> offset, Register value,
+    RegisterSnapshot register_snapshot, ValueIsCompressed value_is_compressed,
+    SlotDescriptor slot) {
+  ZoneLabelRef done(this);
+  Label* deferred_write_barrier = MakeDeferredCode(
+      [](MaglevAssembler* masm, ZoneLabelRef done, Register object,
+         OffsetTypeFor<store_mode> offset, Register value,
+         RegisterSnapshot register_snapshot, ValueIsCompressed value_type,
+         SlotDescriptor slot) {
+        ASM_CODE_COMMENT_STRING(masm, "IndirectPointerWrite barrier slow path");
+        // TODO: Compressed not possible?
+        if (PointerCompressionIsEnabled() && value_type == kValueIsCompressed) {
+          __ DecompressTagged(value, value);
+        }
+
+        {
+          // Use the value as the scratch register if possible, since
+          // CheckPageFlag emits slightly better code when value == scratch.
+          MaglevAssembler::ScratchRegisterScope temp(masm);
+          Register scratch = temp.GetDefaultScratchRegister();
+          if (value != object && !register_snapshot.live_registers.has(value)) {
+            scratch = value;
+          }
+          __ JumpIfNotMarking(*done);
+        }
+
+        Register stub_object_reg = WriteBarrierDescriptor::ObjectRegister();
+        Register slot_reg = WriteBarrierDescriptor::SlotAddressRegister();
+
+        RegList saved;
+        if (object != stub_object_reg &&
+            register_snapshot.live_registers.has(stub_object_reg)) {
+          saved.set(stub_object_reg);
+        }
+        if (register_snapshot.live_registers.has(slot_reg)) {
+          saved.set(slot_reg);
+        }
+
+        __ PushAll(saved);
+
+        if (object != stub_object_reg) {
+          __ Move(stub_object_reg, object);
+          object = stub_object_reg;
+        }
+
+        if constexpr (store_mode == kElement) {
+          __ SetSlotAddressForFixedArrayElement(slot_reg, object, offset);
+        } else {
+          static_assert(store_mode == kField);
+          __ SetSlotAddressForTaggedField(slot_reg, object, offset);
+        }
+
+        SaveFPRegsMode const save_fp_mode =
+            !register_snapshot.live_double_registers.is_empty()
+                ? SaveFPRegsMode::kSave
+                : SaveFPRegsMode::kIgnore;
+
+        //__ CallRecordWriteStub(object, slot_reg, save_fp_mode);
+        DCHECK(slot.contains_indirect_pointer());
+        __ CallIndirectPointerBarrier(object, slot_reg, save_fp_mode,
+                                      slot.indirect_pointer_tag());
+
+        __ PopAll(saved);
+        __ Jump(*done);
+      },
+      done, object, offset, value, register_snapshot, value_is_compressed,
+      slot);
+
+  JumpIfMarking(deferred_write_barrier);
+  bind(*done);
+}
+
 template <MaglevAssembler::StoreMode store_mode>
 void MaglevAssembler::CheckAndEmitDeferredWriteBarrier(
     Register object, OffsetTypeFor<store_mode> offset, Register value,
@@ -539,6 +615,24 @@ void MaglevAssembler::StoreTaggedFieldWithWriteBarrier(
   CheckAndEmitDeferredWriteBarrier<kField>(
       object, offset, value, register_snapshot, value_is_compressed,
       value_can_be_smi);
+}
+
+void MaglevAssembler::StoreTrustedPointerFieldWithWriteBarrier(
+    Register object, int offset, Register value,
+    RegisterSnapshot register_snapshot, ValueIsCompressed value_is_compressed,
+    IndirectPointerTag tag) {
+  AssertNotSmi(object);
+  StoreTrustedPointerFieldNoWriteBarrier(object, offset, value);
+  // TODO: Write barrier!
+  CheckAndEmitDeferredIndirectPointerWriteBarrier<kField>(
+      object, offset, value, register_snapshot, value_is_compressed,
+      SlotDescriptor::ForTrustedPointerSlot(tag));
+  /*
+  EmitIndirectWriteBarrier();
+  CheckAndEmitDeferredWriteBarrier<kField>(
+      object, offset, value, register_snapshot, value_is_compressed,
+      value_can_be_smi);
+      */
 }
 
 void MaglevAssembler::StoreFixedArrayElementWithWriteBarrier(

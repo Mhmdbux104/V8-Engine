@@ -1721,8 +1721,8 @@ RUNTIME_FUNCTION(Runtime_RegexpHasBytecode) {
   auto regexp = Cast<JSRegExp>(args[0]);
   bool is_latin1 = Cast<Boolean>(args[1])->ToBool(isolate);
   bool result;
-  if (regexp->type_tag() == JSRegExp::IRREGEXP) {
-    result = IsByteArray(regexp->bytecode(is_latin1));
+  if (regexp->type_tag(isolate) == JSRegExp::IRREGEXP) {
+    result = Cast<IrRegExpData>(regexp->data(isolate))->has_bytecode(is_latin1);
   } else {
     result = false;
   }
@@ -1737,8 +1737,8 @@ RUNTIME_FUNCTION(Runtime_RegexpHasNativeCode) {
   auto regexp = Cast<JSRegExp>(args[0]);
   bool is_latin1 = Cast<Boolean>(args[1])->ToBool(isolate);
   bool result;
-  if (regexp->type_tag() == JSRegExp::IRREGEXP) {
-    result = IsCode(regexp->code(isolate, is_latin1));
+  if (regexp->type_tag(isolate) == JSRegExp::IRREGEXP) {
+    result = Cast<IrRegExpData>(regexp->data(isolate))->has_code(is_latin1);
   } else {
     result = false;
   }
@@ -1752,7 +1752,7 @@ RUNTIME_FUNCTION(Runtime_RegexpTypeTag) {
   }
   auto regexp = Cast<JSRegExp>(args[0]);
   const char* type_str;
-  switch (regexp->type_tag()) {
+  switch (regexp->type_tag(isolate)) {
     case JSRegExp::NOT_COMPILED:
       type_str = "NOT_COMPILED";
       break;
