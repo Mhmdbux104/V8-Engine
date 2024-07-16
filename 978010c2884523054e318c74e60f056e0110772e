@@ -50,6 +50,23 @@
       "message": "LGTM, thanks! :)",
       "revId": "978010c2884523054e318c74e60f056e0110772e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33243eab_2f89372d",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3295,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-07-16T14:42:53Z",
+      "side": 1,
+      "message": "Yeah I think you could just make these `{Load,Store}OffHeap` instead.",
+      "revId": "978010c2884523054e318c74e60f056e0110772e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
