@@ -33,6 +33,24 @@
       "message": "LGTM.\n\nLooks like you\u0027ll need to skip the test in the \"nooptimization\" variant.",
       "revId": "1afac17172ff316b7f711beff31b36cabdec0c48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9c5359_3e37dc7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-16T10:13:24Z",
+      "side": 1,
+      "message": "I found now all required test exceptions.",
+      "parentUuid": "cc3fd4de_112b14da",
+      "revId": "1afac17172ff316b7f711beff31b36cabdec0c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
