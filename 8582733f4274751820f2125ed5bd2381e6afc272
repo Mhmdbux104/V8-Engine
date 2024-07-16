@@ -33,6 +33,52 @@
       "message": "Camillo, PTAL",
       "revId": "8582733f4274751820f2125ed5bd2381e6afc272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b23ddd6_2599d138",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-16T11:46:26Z",
+      "side": 1,
+      "message": "nit: `CurrentScript` might be a bit misleading since you\u0027re special-casing the eval-case. `CurrentReferrerScript` or so (I just realised that the spec text around this topic changed a bit anyway)?\n\nAlternatively change this to `GetCurrentHostDefinedOptions` and move the additional code to here. WDYT?",
+      "range": {
+        "startLine": 1549,
+        "startChar": 29,
+        "endLine": 1549,
+        "endChar": 42
+      },
+      "revId": "8582733f4274751820f2125ed5bd2381e6afc272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc5d7a93_0bf97992",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-16T11:46:26Z",
+      "side": 1,
+      "message": "nit: let\u0027s share the implementation with `GetEvalOrigin` in v8/src/runtime/runtime-module.cc. Probably an instance method on Script is a good place for this.",
+      "range": {
+        "startLine": 1557,
+        "startChar": 0,
+        "endLine": 1569,
+        "endChar": 3
+      },
+      "revId": "8582733f4274751820f2125ed5bd2381e6afc272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
