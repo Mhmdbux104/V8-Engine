@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7048b247_b35cf8bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-07-16T16:46:15Z",
+      "side": 1,
+      "message": "I\u0027m not really sure if this is the best approach, but it is the only one I could get working. At the very least it seems like MASM was written in such a way that DecompressTagged(uncompressed ptr) is safe.\n\nI\u0027m also not sure why some tests say they are unexpectedly passing, is it running them against the previous commit or something?",
+      "revId": "2b7e673f813e8f05f5c522348da8ab3905c08387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
