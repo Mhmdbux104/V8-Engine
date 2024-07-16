@@ -387,6 +387,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d80e84d7_ae63923b",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-07-16T08:01:58Z",
+      "side": 1,
+      "message": "\u003e I think generally since we are close to the limit the free-list must be relatively small (unless too fragmented).\n\nI think that should hold with Scavenger, but I don\u0027t think it\u0027s true with MinorMS. There are very few old space allocations outside of Scavenger promoting objects. With MinorMS, old space allocated size is advanced almost entirely by promoting pages. Anything that was in the freelist remains in the freelist. In practice, I believe that with MinorMS you would see that the freelist is non-empty and barely changed from the end of the last full GC, so it could get relatively large.\nAll of this will likely change with sticky markbits, but I still think we should take it into account.\n(I ran the cnn browsing story now with MinorMS to check if we see evidence of that happening there.)",
+      "parentUuid": "99af1291_b9a57ac3",
+      "range": {
+        "startLine": 264,
+        "startChar": 14,
+        "endLine": 264,
+        "endChar": 27
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b845288_f43da2f0",
         "filename": "src/heap/main-allocator.h",
         "patchSetId": 13
