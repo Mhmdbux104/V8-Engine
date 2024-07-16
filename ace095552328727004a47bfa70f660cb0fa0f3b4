@@ -16,6 +16,46 @@
       "message": "PTAL, thanks",
       "revId": "ace095552328727004a47bfa70f660cb0fa0f3b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dfc4918_3f0eac7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-16T07:49:06Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "ace095552328727004a47bfa70f660cb0fa0f3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640238f9_d12c2a03",
+        "filename": "tools/turbolizer/src/views/turboshaft-graph-view.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-16T07:49:06Z",
+      "side": 1,
+      "message": "I think that the indentation of this block was better before, no?",
+      "range": {
+        "startLine": 607,
+        "startChar": 6,
+        "endLine": 620,
+        "endChar": 0
+      },
+      "revId": "ace095552328727004a47bfa70f660cb0fa0f3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
