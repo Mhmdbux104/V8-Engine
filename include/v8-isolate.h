@@ -936,6 +936,8 @@ class V8_EXPORT Isolate {
    */
   Local<Context> GetIncumbentContext();
 
+  MaybeLocal<Data> GetCurrentHostDefinedOptions();
+
   /**
    * Schedules a v8::Exception::Error with the given message.
    * See ThrowException for more details. Templatized to provide compile-time
