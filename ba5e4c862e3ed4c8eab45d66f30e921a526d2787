@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd7fcc51_e8f243dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-16T10:28:36Z",
+      "side": 1,
+      "message": "LGTM (rubber-stamp, relying on Stephen\u0027s review)",
+      "revId": "ba5e4c862e3ed4c8eab45d66f30e921a526d2787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f867b0d6_ab93be19",
