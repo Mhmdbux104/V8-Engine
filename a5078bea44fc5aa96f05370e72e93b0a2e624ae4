@@ -33,6 +33,24 @@
       "message": "Since we\u0027re just trying to figure out whether we\u0027re parsing a module; what about letting DeserializeScopeChain keep track of this directly as a flag? That way we don\u0027t even need to walk the scope chain again.\n\nIf we do that we don\u0027t need to look at flags() anymore I guess?",
       "revId": "a5078bea44fc5aa96f05370e72e93b0a2e624ae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ff531e_f690fa84",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-07-16T19:42:56Z",
+      "side": 1,
+      "message": "I\u0027ve tried a few different approaches here, they both seem kind of bad, but they avoid looking up the scope chain each time import.meta is rewritten.",
+      "parentUuid": "6a62eb20_57e1c154",
+      "revId": "a5078bea44fc5aa96f05370e72e93b0a2e624ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
