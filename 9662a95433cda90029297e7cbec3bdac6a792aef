@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab063d1_7d785954",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-16T15:56:48Z",
+      "side": 1,
+      "message": "PTAL. The code is quite fragile because different platform implementations read and write the fields at different times. Also, the fix is somewhat speculative because I could never reproduce it locally.",
+      "revId": "9662a95433cda90029297e7cbec3bdac6a792aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
