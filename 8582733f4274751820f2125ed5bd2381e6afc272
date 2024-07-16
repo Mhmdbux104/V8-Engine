@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01dca424_78e49502",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1549,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-07-16T15:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b23ddd6_2599d138",
+      "range": {
+        "startLine": 1549,
+        "startChar": 29,
+        "endLine": 1549,
+        "endChar": 42
+      },
+      "revId": "8582733f4274751820f2125ed5bd2381e6afc272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc5d7a93_0bf97992",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-07-16T11:46:26Z",
       "side": 1,
       "message": "nit: let\u0027s share the implementation with `GetEvalOrigin` in v8/src/runtime/runtime-module.cc. Probably an instance method on Script is a good place for this.",
+      "range": {
+        "startLine": 1557,
+        "startChar": 0,
+        "endLine": 1569,
+        "endChar": 3
+      },
+      "revId": "8582733f4274751820f2125ed5bd2381e6afc272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c39fdd_f0f89d06",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-07-16T15:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc5d7a93_0bf97992",
       "range": {
         "startLine": 1557,
         "startChar": 0,
