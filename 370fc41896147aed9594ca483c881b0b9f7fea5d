@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46cdf5d0_f2c3d2da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T08:40:48Z",
+      "side": 1,
+      "message": "LGTM % what Andreas already mentioned. Try to use `V\u003c\u003e`/`OptionalV\u003c\u003e` where you can do so without too much struggle.",
+      "revId": "370fc41896147aed9594ca483c881b0b9f7fea5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae7fef8a_3c633ca7",
@@ -220,6 +237,30 @@
       "side": 1,
       "message": "Friendly ping. Nico, does extending the `CallTarget` union sound like the right fix?",
       "parentUuid": "5d9c49b1_ee7fa63c",
+      "range": {
+        "startLine": 641,
+        "startChar": 41,
+        "endLine": 641,
+        "endChar": 45
+      },
+      "revId": "370fc41896147aed9594ca483c881b0b9f7fea5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d948223_f91e7f17",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-16T08:40:48Z",
+      "side": 1,
+      "message": "Adding your type to the `CallTarget` union should be fine.",
+      "parentUuid": "6ccb5cea_52e7fd91",
       "range": {
         "startLine": 641,
         "startChar": 41,
