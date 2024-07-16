@@ -535,7 +535,7 @@ using NumberOrUndefined = UnionOf<Number, Undefined>;
 
 using NonBigIntPrimitive = UnionOf<Symbol, PlainPrimitive>;
 using Primitive = UnionOf<BigInt, NonBigIntPrimitive>;
-using CallTarget = UntaggedUnion<WordPtr, Code>;
+using CallTarget = UntaggedUnion<WordPtr, Code, JSFunction>;
 using AnyOrNone = UntaggedUnion<Any, None>;
 
 #ifdef HAS_CPP_CONCEPTS
