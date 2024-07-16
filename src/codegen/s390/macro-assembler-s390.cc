@@ -2846,6 +2846,11 @@ void MacroAssembler::mov(Register dst, const Operand& src) {
       lgfi(dst, Operand(value));
       return;
     }
+  } else if (src.rmode() == RelocInfo::WASM_CANONICAL_SIG_ID) {
+    // if this is changed also change it under `Assembler::uint32_constant_at`.
+    CHECK(is_int32(value));
+    lgfi(dst, Operand(value));
+    return;
   }
 
   iihf(dst, Operand(hi_32));

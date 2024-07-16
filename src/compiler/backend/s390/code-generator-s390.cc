@@ -3758,6 +3758,10 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
       Register dst = destination->IsRegister() ? g.ToRegister(destination) : r1;
       switch (src.type()) {
         case Constant::kInt32:
+          if (RelocInfo::IsWasmCanonicalSigId(src.rmode())) {
+            __ mov(dst, Operand(src.ToInt32(), src.rmode()));
+            break;
+          }
             __ mov(dst, Operand(src.ToInt32()));
           break;
         case Constant::kInt64:

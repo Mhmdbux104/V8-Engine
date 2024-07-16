@@ -3614,12 +3614,10 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
       Register dst = destination->IsRegister() ? g.ToRegister(destination) : ip;
       switch (src.type()) {
         case Constant::kInt32:
-#if V8_ENABLE_WEBASSEMBLY && !V8_TARGET_ARCH_PPC64
-          if (RelocInfo::IsWasmReference(src.rmode())) {
+          if (RelocInfo::IsWasmCanonicalSigId(src.rmode())) {
             __ mov(dst, Operand(src.ToInt32(), src.rmode()));
             break;
           }
-#endif  // V8_ENABLE_WEBASSEMBLY && !V8_TARGET_ARCH_PPC64
           __ mov(dst, Operand(src.ToInt32()));
           break;
         case Constant::kInt64:

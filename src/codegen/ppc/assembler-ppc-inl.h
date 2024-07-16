@@ -473,6 +473,33 @@ void Assembler::set_target_address_at(Address pc, Address constant_pool,
   }
   UNREACHABLE();
 }
+
+uint32_t Assembler::uint32_constant_at(Address pc, Address constant_pool) {
+  if (V8_EMBEDDED_CONSTANT_POOL_BOOL) {
+    ConstantPoolEntry::Access access;
+    CHECK(Assembler::IsConstantPoolLoadStart(pc, &access));
+    return Memory<uint32_t>(Assembler::target_constant_pool_address_at(
+        pc, constant_pool, access, ConstantPoolEntry::INTPTR));
+  }
+  return ReadUnalignedValue<uint32_t>(pc);
+}
+
+void Assembler::set_uint32_constant_at(Address pc, Address constant_pool,
+                                       uint32_t new_constant,
+                                       ICacheFlushMode icache_flush_mode) {
+  if (V8_EMBEDDED_CONSTANT_POOL_BOOL) {
+    ConstantPoolEntry::Access access;
+    CHECK(Assembler::IsConstantPoolLoadStart(pc, &access));
+    Memory<uint32_t>(Assembler::target_constant_pool_address_at(
+        pc, constant_pool, access, ConstantPoolEntry::INTPTR)) = new_constant;
+    // Icache flushing not needed for Ldr via the constant pool.
+    return;
+  }
+  WriteUnalignedValue<uint32_t>(pc, new_constant);
+  if (icache_flush_mode != SKIP_ICACHE_FLUSH) {
+    FlushInstructionCache(pc, sizeof(uint32_t));
+  }
+}
 }  // namespace internal
 }  // namespace v8
 
