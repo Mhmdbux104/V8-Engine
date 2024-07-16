@@ -6126,6 +6126,9 @@ void SetContinuationPreservedEmbedderData::GenerateCode(
   MaglevAssembler::ScratchRegisterScope temps(masm);
   MemOperand reference = __ ExternalReferenceAsOperand(
       IsolateFieldId::kContinuationPreservedEmbedderData);
+#ifdef V8_COMPRESS_POINTERS
+  __ DecompressTagged(data, data);
+#endif  // V8_COMPRESS_POINTERS
   __ Move(reference, data);
 }
 
