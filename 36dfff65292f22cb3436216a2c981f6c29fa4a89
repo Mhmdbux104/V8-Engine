@@ -16,6 +16,24 @@
       "message": "Hey Choongwoo,\nThis is what I meant in the nit in crrev.com/c/5691225. What do you think about this code pattern for the initialization logic? It\u0027s a bit easier to read for me.",
       "revId": "36dfff65292f22cb3436216a2c981f6c29fa4a89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "155094fe_bc05d8af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-07-17T15:41:24Z",
+      "side": 1,
+      "message": "Oh, I thought you meant just inverting checks. yea this looks easier to read.",
+      "parentUuid": "16c05349_3fb1cc0e",
+      "revId": "36dfff65292f22cb3436216a2c981f6c29fa4a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
