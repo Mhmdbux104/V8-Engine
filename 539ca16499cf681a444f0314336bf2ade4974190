@@ -16,6 +16,24 @@
       "message": "Have there been any changes since the revert? Was it reverted mistakenly?",
       "revId": "539ca16499cf681a444f0314336bf2ade4974190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb481be1_bfca0093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-17T11:03:21Z",
+      "side": 1,
+      "message": "Not yet. I haven\u0027t had a chance to try to repro yet, I just opened the reland preemptively to download the CL and try to repro locally.",
+      "parentUuid": "366b81bf_71fb84be",
+      "revId": "539ca16499cf681a444f0314336bf2ade4974190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
