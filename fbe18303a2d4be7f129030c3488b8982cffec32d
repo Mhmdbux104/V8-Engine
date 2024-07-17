@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70f25633_a0d908a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-17T12:11:09Z",
+      "side": 1,
+      "message": "ptal. This issue is basically the inverse of the one I sent you before. Only affects loop speeling.",
+      "revId": "fbe18303a2d4be7f129030c3488b8982cffec32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
