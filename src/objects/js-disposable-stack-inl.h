@@ -160,6 +160,10 @@ inline MaybeHandle<Object> HandleErrorInDisposal(
   Handle<Object> current_error(isolate->exception(), isolate);
   isolate->clear_internal_exception();
 
+  if (!isolate->is_catchable_by_javascript(*current_error)) {
+    return {};
+  }
+
   Handle<Object> existing_error;
 
   //   i. If completion is a throw completion, then

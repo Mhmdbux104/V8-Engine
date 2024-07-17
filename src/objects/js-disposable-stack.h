@@ -56,6 +56,7 @@ class JSDisposableStackBase
   enum class AsyncDisposableStackContextSlots {
     kStack = Context::MIN_CONTEXT_SLOTS,
     kError,
+    kPromise,
     kLength,
   };
 
