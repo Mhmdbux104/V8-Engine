@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e4d243_3b04e5ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-17T13:10:22Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "7cf7936188b671b859ef72591babe81a16c7d1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e01cfc_8a11d6be",
+        "filename": "test/cctest/wasm/wasm-simd-utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-17T13:10:22Z",
+      "side": 1,
+      "message": "`z`",
+      "range": {
+        "startLine": 421,
+        "startChar": 61,
+        "endLine": 421,
+        "endChar": 62
+      },
+      "revId": "7cf7936188b671b859ef72591babe81a16c7d1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "848cd15c_4594d558",
+        "filename": "test/cctest/wasm/wasm-simd-utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-17T13:10:22Z",
+      "side": 1,
+      "message": "I know this is copied from f32, but Infinity isn\u0027t the only case where the implementation below won\u0027t work: values close to zero aren\u0027t supported either (e.g. when `expected \u003d\u003d 0.0` and `actual` is off by a few ULPs; or when `expected` is so close to zero that `abs_error` rounds down to zero). We can leave that until it becomes a problem though.",
+      "range": {
+        "startLine": 434,
+        "startChar": 26,
+        "endLine": 434,
+        "endChar": 77
+      },
+      "revId": "7cf7936188b671b859ef72591babe81a16c7d1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dcd2334_6a01cecf",
+        "filename": "test/cctest/wasm/wasm-simd-utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-17T13:10:22Z",
+      "side": 1,
+      "message": "Pretty sure this is the wrong direction? You\u0027re constructing an fp32 from an fp16 value here, not the other way round.\nSame in the next line.",
+      "range": {
+        "startLine": 439,
+        "startChar": 25,
+        "endLine": 439,
+        "endChar": 50
+      },
+      "revId": "7cf7936188b671b859ef72591babe81a16c7d1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4514465a_33766107",
+        "filename": "test/cctest/wasm/wasm-simd-utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-17T13:10:22Z",
+      "side": 1,
+      "message": "One variable definition per line please. (And if you feel inclined to point out that this was just copied from below, then please fix it there too.)",
+      "range": {
+        "startLine": 441,
+        "startChar": 66,
+        "endLine": 441,
+        "endChar": 67
+      },
+      "revId": "7cf7936188b671b859ef72591babe81a16c7d1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
