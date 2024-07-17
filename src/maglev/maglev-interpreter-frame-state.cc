@@ -1062,6 +1062,7 @@ void MergePointInterpreterFrameState::MergeLoopValue(
   // regular `type`.
   DCHECK_EQ(predecessors_so_far_, predecessor_count_ - 1);
   result->promote_post_loop_type();
+  DCHECK(NodeTypeIs(result->type(), type));
 
   if (Phi* unmerged_phi = unmerged->TryCast<Phi>()) {
     // Propagating the `uses_repr` from {result} to {unmerged_phi}.
