@@ -33,6 +33,24 @@
       "message": "LGTM, but please add a `static_assert` somewhere that the `std::atomic` has the same size as a plain `uint32_t`. Maybe in `WasmTrustedInstanceData` at the declaration of the `tiering_budget_array` accessors?",
       "revId": "017fe24057234f9707cb20052c4b65a4cc9f2949",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97970bdf_765908dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-17T16:24:36Z",
+      "side": 1,
+      "message": "I\u0027ve put it to the code that instantiates the array now. I don\u0027t think it improves readability if it\u0027s in the middle of the accessors in the header.",
+      "parentUuid": "06d78729_d20ac0f9",
+      "revId": "017fe24057234f9707cb20052c4b65a4cc9f2949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
