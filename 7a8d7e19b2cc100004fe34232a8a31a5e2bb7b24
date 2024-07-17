@@ -56,6 +56,30 @@
       },
       "revId": "7a8d7e19b2cc100004fe34232a8a31a5e2bb7b24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d3b349_d4d0c0b8",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-17T13:52:10Z",
+      "side": 1,
+      "message": "Ack, if no one is using this we should deprecate and remove it.",
+      "parentUuid": "e19ebeb0_9f8f3983",
+      "range": {
+        "startLine": 953,
+        "startChar": 22,
+        "endLine": 953,
+        "endChar": 65
+      },
+      "revId": "7a8d7e19b2cc100004fe34232a8a31a5e2bb7b24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

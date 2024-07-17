@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "688895f2_5f017c43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-17T13:52:10Z",
+      "side": 1,
+      "message": "The general idea LGTM, but I am still missing some details about mismatched fast-api imports, see question below. And a few nits.",
+      "revId": "5cb2204620c4132dff9d78889c8be1e75abe9d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306c1384_06b2fdb1",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-17T13:52:10Z",
+      "side": 1,
+      "message": "nit: parentheses not needed.",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 34
+      },
+      "revId": "5cb2204620c4132dff9d78889c8be1e75abe9d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c62d8e68_38e0b5b6",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-17T13:52:10Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this (the `has` and the `set`) need to happen atomically?",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 5
+      },
+      "revId": "5cb2204620c4132dff9d78889c8be1e75abe9d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2292ccc9_49f71bd5",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-17T13:52:10Z",
+      "side": 1,
+      "message": "Is there documentation somewhere about how this overall system is supposed to work?\nI am currently wondering:\n1) If we should invalidate the stored target if we have a mismatch here.\n2) If we need to invalidate existing code which has a call to the wrong fast-api target.",
+      "range": {
+        "startLine": 791,
+        "startChar": 0,
+        "endLine": 795,
+        "endChar": 5
+      },
+      "revId": "5cb2204620c4132dff9d78889c8be1e75abe9d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c62e82_99892086",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-17T13:52:10Z",
+      "side": 1,
+      "message": "Please add documentation for what the `index` is and what the expected life time of `*sig` is (i.e. that it\u0027s allocated in the `WasmModule`\u0027s `signature_zone`).",
+      "revId": "5cb2204620c4132dff9d78889c8be1e75abe9d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00559cec_4b237f06",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-17T13:52:10Z",
+      "side": 1,
+      "message": "typo: functions",
+      "range": {
+        "startLine": 645,
+        "startChar": 68,
+        "endLine": 645,
+        "endChar": 76
+      },
+      "revId": "5cb2204620c4132dff9d78889c8be1e75abe9d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b29652_955da887",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-17T13:52:10Z",
+      "side": 1,
+      "message": "missing closing `",
+      "range": {
+        "startLine": 648,
+        "startChar": 29,
+        "endLine": 648,
+        "endChar": 35
+      },
+      "revId": "5cb2204620c4132dff9d78889c8be1e75abe9d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
