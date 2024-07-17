@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef25bc93_76e39c52",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-17T08:26:56Z",
+      "side": 1,
+      "message": "As mentioned elsewhere I am not sure if this is sufficient and I\u0027d rather see the effect level being used here as well similar to how it is done by other optimizations.",
+      "range": {
+        "startLine": 1410,
+        "startChar": 23,
+        "endLine": 1410,
+        "endChar": 43
+      },
+      "revId": "2fc4d20f526755ac8412114514c635664aa8b2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea1d71d_ac3b9fef",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-17T08:26:56Z",
+      "side": 1,
+      "message": "I\u0027m not very happy with the name either but I\u0027m not sure what would be a better name.\nWe should at least provide some comments for both `IsUsed` and `IsReallyUsed` on their semantics in the header.",
+      "range": {
+        "startLine": 556,
+        "startChar": 36,
+        "endLine": 556,
+        "endChar": 48
+      },
+      "revId": "2fc4d20f526755ac8412114514c635664aa8b2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c8971b_52dafe0c",
+        "filename": "src/compiler/backend/instruction-selector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-17T08:26:56Z",
+      "side": 1,
+      "message": "As far as I can tell this is only a very small subset of the protected instructions. Please add a comment and maybe rename to `additional_protected_instructions_`?",
+      "revId": "2fc4d20f526755ac8412114514c635664aa8b2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a4f32c1_7fbe3e47",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-17T08:26:56Z",
+      "side": 1,
+      "message": "Can you provide some context why this implementation is changed? I\u0027m not even sure why the `IsLive` is used to decide whether it makes sense to swap left and right?",
+      "revId": "2fc4d20f526755ac8412114514c635664aa8b2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
