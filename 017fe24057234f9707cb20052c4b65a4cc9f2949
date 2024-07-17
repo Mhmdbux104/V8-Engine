@@ -16,6 +16,23 @@
       "message": "@clemensb@chromium.org: PTAL.",
       "revId": "017fe24057234f9707cb20052c4b65a4cc9f2949",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d78729_d20ac0f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-17T15:43:34Z",
+      "side": 1,
+      "message": "LGTM, but please add a `static_assert` somewhere that the `std::atomic` has the same size as a plain `uint32_t`. Maybe in `WasmTrustedInstanceData` at the declaration of the `tiering_budget_array` accessors?",
+      "revId": "017fe24057234f9707cb20052c4b65a4cc9f2949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
