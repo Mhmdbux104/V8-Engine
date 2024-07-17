@@ -3,6 +3,114 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30249ee7_fe9727df",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-17T14:53:05Z",
+      "side": 1,
+      "message": "Style nit: if only one branch of an if-else has a `return`, prefer not having an `else` after return.",
+      "revId": "99ab1fcbdf4e7961e6e9065a8d58703fd3bb0eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3c9bd37_c848b263",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-17T14:53:05Z",
+      "side": 1,
+      "message": "I think this can be a `DCHECK`.",
+      "revId": "99ab1fcbdf4e7961e6e9065a8d58703fd3bb0eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6594c397_14703915",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-17T14:53:05Z",
+      "side": 1,
+      "message": "Style nit: this if-else would usually be written as\n\n```\nif (result.ToHandle(\u0026result_handle)) {\n  // Handle success case\n} else {\n  // Handle error case\n}\n```",
+      "revId": "99ab1fcbdf4e7961e6e9065a8d58703fd3bb0eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb82604c_50c4c032",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-17T14:53:05Z",
+      "side": 1,
+      "message": "Just an `else` is fine, if `ToHandle` returns `false` then `is_null` is `true`.",
+      "revId": "99ab1fcbdf4e7961e6e9065a8d58703fd3bb0eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b2a5480_9f5bc813",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-17T14:53:05Z",
+      "side": 1,
+      "message": "Ugh, I think the `HandleErrorInDisposal` also needs to handle the uncatchable termination exception.",
+      "range": {
+        "startLine": 141,
+        "startChar": 20,
+        "endLine": 141,
+        "endChar": 41
+      },
+      "revId": "99ab1fcbdf4e7961e6e9065a8d58703fd3bb0eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d05827d4_4557ed44",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-17T14:53:05Z",
+      "side": 1,
+      "message": "This should be in the `else` of the below `if (result.ToHandle(...))`.",
+      "revId": "99ab1fcbdf4e7961e6e9065a8d58703fd3bb0eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aaab7c77_1c191b51",
         "filename": "src/objects/js-disposable-stack.cc",
         "patchSetId": 7
@@ -20,6 +128,47 @@
         "endLine": 155,
         "endChar": 5
       },
+      "revId": "99ab1fcbdf4e7961e6e9065a8d58703fd3bb0eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce2b909_a019a886",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-17T14:53:05Z",
+      "side": 1,
+      "message": "This block doesn\u0027t seem right. It shouldn\u0027t need to explicitly check for promises. Rejected promises returned by the disposable method should be chained in `DisposeResourcesAwaitPoint` using PerformPromiseThen only if it\u0027s an async dispose.\n\nBut I guess that wasn\u0027t working?",
+      "parentUuid": "aaab7c77_1c191b51",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 5
+      },
+      "revId": "99ab1fcbdf4e7961e6e9065a8d58703fd3bb0eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6abb4c4b_edbdab55",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-17T14:53:05Z",
+      "side": 1,
+      "message": "Hm this doesn\u0027t seem right either. I think the original code of throwing when `!maybe_error.equals(maybe_original_error)` is what you want? Because we\u0027re promise chaining, in the case of an async disposal method throwing, that would return a rejected promise which would get `.then()`ed to our `on_rejected` closure, which then comes back to this method. This method then can return one of 3 types of values:\n\n1. If we have another await point, we return a promise. This is L159 above.\n2. If we\u0027re done but we have an error, we should throw so that the promise machinery rejects the chain of promises with the value that\u0027s thrown.\n3. If we\u0027re done and don\u0027t have an error, we should return undefined, which would resolve the chain of promises.\n\n(Also isn\u0027t the `resources_type \u003d\u003d kAtLeastOneAsync` redundant since it\u0027s already `resources_type \u003d\u003d kAllSync \u0026\u0026`?)",
       "revId": "99ab1fcbdf4e7961e6e9065a8d58703fd3bb0eca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
