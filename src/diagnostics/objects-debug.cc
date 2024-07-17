@@ -428,6 +428,13 @@ void BytecodeWrapper::BytecodeWrapperVerify(Isolate* isolate) {
   CHECK_EQ(bytecode->wrapper(), *this);
 }
 
+void RegExpDataWrapper::RegExpDataWrapperVerify(Isolate* isolate) {
+  if (!this->has_data()) return;
+  auto data = this->data(isolate);
+  Object::VerifyPointer(isolate, data);
+  CHECK_EQ(data->wrapper(), *this);
+}
+
 bool JSObject::ElementsAreSafeToExamine(PtrComprCageBase cage_base) const {
   // If a GC was caused while constructing this object, the elements
   // pointer may point to a one pointer filler map.
@@ -1958,93 +1965,96 @@ void SwissNameDictionary::SwissNameDictionaryVerify(Isolate* isolate,
 
 void JSRegExp::JSRegExpVerify(Isolate* isolate) {
   TorqueGeneratedClassVerifiers::JSRegExpVerify(*this, isolate);
-  switch (type_tag()) {
+  switch (type_tag(isolate)) {
     case JSRegExp::ATOM: {
-      Tagged<FixedArray> arr = Cast<FixedArray>(data());
-      CHECK(IsString(arr->get(JSRegExp::kAtomPatternIndex)));
+      CHECK(has_data());
+      Tagged<RegExpData> data = this->data(isolate);
+      CHECK(Is<AtomRegExpData>(data));
+      Tagged<AtomRegExpData> re_data = Cast<AtomRegExpData>(data);
+      re_data->AtomRegExpDataVerify(isolate);
       break;
     }
     case JSRegExp::EXPERIMENTAL: {
-      Tagged<FixedArray> arr = Cast<FixedArray>(data());
-      Tagged<Smi> uninitialized = Smi::FromInt(JSRegExp::kUninitializedValue);
+      CHECK(has_data());
+      Tagged<RegExpData> data = this->data(isolate);
+      CHECK(Is<IrRegExpData>(data));
+      Tagged<IrRegExpData> re_data = Cast<IrRegExpData>(data);
+      re_data->IrRegExpDataVerify(isolate);
 
-      Tagged<Object> latin1_code = arr->get(JSRegExp::kIrregexpLatin1CodeIndex);
-      Tagged<Object> uc16_code = arr->get(JSRegExp::kIrregexpUC16CodeIndex);
-      Tagged<Object> latin1_bytecode =
-          arr->get(JSRegExp::kIrregexpLatin1BytecodeIndex);
-      Tagged<Object> uc16_bytecode =
-          arr->get(JSRegExp::kIrregexpUC16BytecodeIndex);
-
-      bool is_compiled = IsCodeWrapper(latin1_code);
-      if (is_compiled) {
-        CHECK_EQ(Cast<CodeWrapper>(latin1_code)->code(isolate)->builtin_id(),
+      if (re_data->has_latin1_code()) {
+        CHECK_EQ(re_data->latin1_code(isolate)->builtin_id(),
                  Builtin::kRegExpExperimentalTrampoline);
-        CHECK_EQ(uc16_code, latin1_code);
-
-        CHECK(IsByteArray(latin1_bytecode));
-        CHECK_EQ(uc16_bytecode, latin1_bytecode);
+        CHECK_EQ(re_data->latin1_code(isolate), re_data->uc16_code(isolate));
+        CHECK(Is<TrustedByteArray>(re_data->latin1_bytecode()));
+        CHECK_EQ(re_data->latin1_bytecode(), re_data->uc16_bytecode());
       } else {
-        CHECK_EQ(latin1_code, uninitialized);
-        CHECK_EQ(uc16_code, uninitialized);
-
-        CHECK_EQ(latin1_bytecode, uninitialized);
-        CHECK_EQ(uc16_bytecode, uninitialized);
+        CHECK(!re_data->has_uc16_code());
+        CHECK(!re_data->has_latin1_bytecode());
+        CHECK(!re_data->has_uc16_bytecode());
       }
 
-      CHECK_EQ(arr->get(JSRegExp::kIrregexpMaxRegisterCountIndex),
-               uninitialized);
-      CHECK(IsSmi(arr->get(JSRegExp::kIrregexpCaptureCountIndex)));
-      CHECK_GE(Smi::ToInt(arr->get(JSRegExp::kIrregexpCaptureCountIndex)), 0);
-      CHECK_EQ(arr->get(JSRegExp::kIrregexpTicksUntilTierUpIndex),
-               uninitialized);
-      CHECK_EQ(arr->get(JSRegExp::kIrregexpBacktrackLimit), uninitialized);
+      CHECK_EQ(re_data->max_register_count(), JSRegExp::kUninitializedValue);
+      CHECK_EQ(re_data->ticks_until_tier_up(), JSRegExp::kUninitializedValue);
+      CHECK_EQ(re_data->backtrack_limit(), JSRegExp::kUninitializedValue);
       break;
     }
     case JSRegExp::IRREGEXP: {
+      CHECK(has_data());
+      Tagged<RegExpData> data = this->data(isolate);
+      CHECK(Is<IrRegExpData>(data));
+      Tagged<IrRegExpData> re_data = Cast<IrRegExpData>(data);
+      re_data->IrRegExpDataVerify(isolate);
+
       bool can_be_interpreted = RegExp::CanGenerateBytecode();
-
-      Tagged<FixedArray> arr = Cast<FixedArray>(data());
-      Tagged<Object> one_byte_data =
-          arr->get(JSRegExp::kIrregexpLatin1CodeIndex);
-      // Smi : Not compiled yet (-1).
-      // InstructionStream: Compiled irregexp code or trampoline to the
-      // interpreter.
-      CHECK((IsSmi(one_byte_data) &&
-             Smi::ToInt(one_byte_data) == JSRegExp::kUninitializedValue) ||
-            IsCodeWrapper(one_byte_data));
-      Tagged<Object> uc16_data = arr->get(JSRegExp::kIrregexpUC16CodeIndex);
-      CHECK((IsSmi(uc16_data) &&
-             Smi::ToInt(uc16_data) == JSRegExp::kUninitializedValue) ||
-            IsCodeWrapper(uc16_data));
-
-      Tagged<Object> one_byte_bytecode =
-          arr->get(JSRegExp::kIrregexpLatin1BytecodeIndex);
-      // Smi : Not compiled yet (-1).
-      // ByteArray: Bytecode to interpret regexp.
-      CHECK((IsSmi(one_byte_bytecode) &&
-             Smi::ToInt(one_byte_bytecode) == JSRegExp::kUninitializedValue) ||
-            (can_be_interpreted && IsByteArray(one_byte_bytecode)));
-      Tagged<Object> uc16_bytecode =
-          arr->get(JSRegExp::kIrregexpUC16BytecodeIndex);
-      CHECK((IsSmi(uc16_bytecode) &&
-             Smi::ToInt(uc16_bytecode) == JSRegExp::kUninitializedValue) ||
-            (can_be_interpreted && IsByteArray(uc16_bytecode)));
-
-      CHECK_IMPLIES(IsSmi(one_byte_data), IsSmi(one_byte_bytecode));
-      CHECK_IMPLIES(IsSmi(uc16_data), IsSmi(uc16_bytecode));
-
-      CHECK(IsSmi(arr->get(JSRegExp::kIrregexpCaptureCountIndex)));
-      CHECK_GE(Smi::ToInt(arr->get(JSRegExp::kIrregexpCaptureCountIndex)), 0);
-      CHECK(IsSmi(arr->get(JSRegExp::kIrregexpMaxRegisterCountIndex)));
-      CHECK(IsSmi(arr->get(JSRegExp::kIrregexpTicksUntilTierUpIndex)));
-      CHECK(IsSmi(arr->get(JSRegExp::kIrregexpBacktrackLimit)));
+      CHECK_IMPLIES(re_data->has_latin1_bytecode(), can_be_interpreted);
+      CHECK_IMPLIES(re_data->has_uc16_bytecode(), can_be_interpreted);
       break;
     }
     default:
-      CHECK_EQ(JSRegExp::NOT_COMPILED, type_tag());
-      CHECK(IsUndefined(data(), isolate));
+      CHECK_EQ(JSRegExp::NOT_COMPILED, type_tag(isolate));
+      CHECK(!has_data());
       break;
   }
+}
+
+void RegExpData::RegExpDataVerify(Isolate* isolate) {
+  ExposedTrustedObjectVerify(isolate);
+  CHECK(IsSmi(TaggedField<Object>::load(*this, kTypeTagOffset)));
+  CHECK(IsString(source()));
+  CHECK(IsSmi(TaggedField<Object>::load(*this, kFlagsOffset)));
+}
+
+void AtomRegExpData::AtomRegExpDataVerify(Isolate* isolate) {
+  ExposedTrustedObjectVerify(isolate);
+  RegExpDataVerify(isolate);
+  CHECK(IsString(pattern()));
+}
+
+void IrRegExpData::IrRegExpDataVerify(Isolate* isolate) {
+  ExposedTrustedObjectVerify(isolate);
+  RegExpDataVerify(isolate);
+
+  VerifyProtectedPointerField(isolate, kLatin1BytecodeOffset);
+  VerifyProtectedPointerField(isolate, kUc16BytecodeOffset);
+
+  CHECK_IMPLIES(!has_latin1_code(), !has_latin1_bytecode());
+  CHECK_IMPLIES(!has_uc16_code(), !has_uc16_bytecode());
+
+  CHECK_IMPLIES(has_latin1_code(), Is<Code>(latin1_code(isolate)));
+  CHECK_IMPLIES(has_uc16_code(), Is<Code>(uc16_code(isolate)));
+  CHECK_IMPLIES(has_latin1_bytecode(), Is<TrustedByteArray>(latin1_bytecode()));
+  CHECK_IMPLIES(has_uc16_bytecode(), Is<TrustedByteArray>(uc16_bytecode()));
+
+  CHECK_IMPLIES(
+      IsSmi(capture_name_map()),
+      Smi::ToInt(capture_name_map()) == JSRegExp::kUninitializedValue ||
+          capture_name_map() == Smi::zero());
+  CHECK_IMPLIES(!IsSmi(capture_name_map()), Is<FixedArray>(capture_name_map()));
+  CHECK(IsSmi(TaggedField<Object>::load(*this, kMaxRegisterCountOffset)));
+  CHECK(IsSmi(TaggedField<Object>::load(*this, kCaptureCountOffset)));
+  CHECK_GE(capture_count(), 0);
+  CHECK(IsSmi(TaggedField<Object>::load(*this, kTicksUntilTierUpOffset)));
+  CHECK(IsSmi(TaggedField<Object>::load(*this, kBacktrackLimitOffset)));
 }
 
 void JSProxy::JSProxyVerify(Isolate* isolate) {
@@ -2267,6 +2277,21 @@ void ClassBoilerplate::ClassBoilerplateVerify(Isolate* isolate) {
   Object::VerifyPointer(isolate, instance_elements_template());
   Object::VerifyPointer(isolate, instance_computed_properties());
   CHECK(IsFixedArray(instance_computed_properties()));
+}
+
+void RegExpBoilerplateDescription::RegExpBoilerplateDescriptionVerify(
+    Isolate* isolate) {
+  {
+    auto o = data(isolate);
+    Object::VerifyPointer(isolate, o);
+    CHECK(IsRegExpData(o));
+  }
+  {
+    auto o = source();
+    Object::VerifyPointer(isolate, o);
+    CHECK(IsString(o));
+  }
+  CHECK(IsSmi(TaggedField<Object>::load(*this, kFlagsOffset)));
 }
 
 #if V8_ENABLE_WEBASSEMBLY
