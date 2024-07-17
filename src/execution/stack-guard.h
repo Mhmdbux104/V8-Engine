@@ -64,7 +64,7 @@ class V8_EXPORT_PRIVATE V8_NODISCARD StackGuard final {
 
 #define INTERRUPT_LIST(V)                                                      \
   V(TERMINATE_EXECUTION, TerminateExecution, 0, InterruptLevel::kNoGC)         \
-  V(GC_REQUEST, GC, 1, InterruptLevel::kNoHeapWrites)                          \
+  V(GC_REQUEST, GC, 1, InterruptLevel::kAnyEffect)                             \
   V(INSTALL_CODE, InstallCode, 2, InterruptLevel::kAnyEffect)                  \
   V(INSTALL_BASELINE_CODE, InstallBaselineCode, 3, InterruptLevel::kAnyEffect) \
   V(API_INTERRUPT, ApiInterrupt, 4, InterruptLevel::kNoHeapWrites)             \
@@ -74,9 +74,9 @@ class V8_EXPORT_PRIVATE V8_NODISCARD StackGuard final {
   V(LOG_WASM_CODE, LogWasmCode, 7, InterruptLevel::kAnyEffect)                 \
   V(WASM_CODE_GC, WasmCodeGC, 8, InterruptLevel::kNoHeapWrites)                \
   V(INSTALL_MAGLEV_CODE, InstallMaglevCode, 9, InterruptLevel::kAnyEffect)     \
-  V(GLOBAL_SAFEPOINT, GlobalSafepoint, 10, InterruptLevel::kNoHeapWrites)      \
+  V(GLOBAL_SAFEPOINT, GlobalSafepoint, 10, InterruptLevel::kAnyEffect)         \
   V(START_INCREMENTAL_MARKING, StartIncrementalMarking, 11,                    \
-    InterruptLevel::kNoHeapWrites)
+    InterruptLevel::kAnyEffect)
 
 #define V(NAME, Name, id, interrupt_level)                   \
   inline bool Check##Name() { return CheckInterrupt(NAME); } \

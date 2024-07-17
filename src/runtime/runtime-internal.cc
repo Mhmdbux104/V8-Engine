@@ -342,6 +342,7 @@ RUNTIME_FUNCTION(Runtime_StackGuard) {
 
 RUNTIME_FUNCTION(Runtime_HandleNoHeapWritesInterrupts) {
   SealHandleScope shs(isolate);
+  DisallowGarbageCollection no_gc;
   DCHECK_EQ(0, args.length());
   TRACE_EVENT0("v8.execute", "V8.StackGuard");
 
