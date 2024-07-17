@@ -36,6 +36,10 @@ V8_INLINE Address PointerAuthentication::SignAndCheckPC(Isolate*, Address pc,
   return pc;
 }
 
+V8_INLINE Address PointerAuthentication::SignPC(Isolate*, Address pc, Address) {
+  return pc;
+}
+
 }  // namespace internal
 }  // namespace v8
 

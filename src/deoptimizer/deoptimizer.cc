@@ -954,6 +954,13 @@ FrameDescription* Deoptimizer::DoComputeWasmLiftoffFrame(
     Address signed_pc =
         PointerAuthentication::SignAndCheckPC(isolate(), pc, context);
     previous_frame->SetPc(signed_pc);
+  } else {
+    Address context =
+        caller_frame_top_ - parameter_stack_slots * kSystemPointerSize;
+    intptr_t original = caller_pc_;
+    intptr_t caller_pc_stripped = PointerAuthentication::StripPAC(original);
+    caller_pc_ =
+        PointerAuthentication::SignPC(isolate(), caller_pc_stripped, context);
   }
 
   // Store the caller PC.
