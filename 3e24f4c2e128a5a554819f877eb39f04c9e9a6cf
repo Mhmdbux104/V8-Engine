@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2db5619_3deccc7c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-07-17T10:24:49Z",
+      "side": 1,
+      "message": "Optional: Should we clarify this as \"maximum number of Wasm functions defined in a module\" as well?\n\nEven more off-topic, not directed towards you, just recording my observation: I am somewhat worried that we often check against the static `kV8MaxWasm(Total|Defined)Functions` limit, even though we allow users to set this flag and hence override the limit in some, but not all places. This was introduced in https://crrev.com/c/4027963. It should be considered very experimental/dangerous.)",
+      "range": {
+        "startLine": 1557,
+        "startChar": 45,
+        "endLine": 1557,
+        "endChar": 66
+      },
+      "revId": "3e24f4c2e128a5a554819f877eb39f04c9e9a6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d524a0a5_637fd4c3",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 1
@@ -31,6 +54,24 @@
       "writtenOn": "2024-07-16T16:57:26Z",
       "side": 1,
       "message": "Am I right that we use the declared function index here which does not include the imported functions, @dlehmann@chromium.org?",
+      "revId": "3e24f4c2e128a5a554819f877eb39f04c9e9a6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69505a2a_85f2cee7",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-07-17T10:24:49Z",
+      "side": 1,
+      "message": "I think this should be `kV8MaxWasmTotalFunctions \u003c kCallIndirect` here, since `sentinel_or_target` is used to record/process feedback for a direct call target function index, even if that function is imported, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-compiler.cc;l\u003d1514?q\u003dsentinel_or_target\n\nSo thanks for clarifying the meaning with your renaming!",
+      "parentUuid": "d524a0a5_637fd4c3",
       "revId": "3e24f4c2e128a5a554819f877eb39f04c9e9a6cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
