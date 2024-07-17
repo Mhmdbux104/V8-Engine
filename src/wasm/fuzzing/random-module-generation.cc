@@ -33,7 +33,7 @@ constexpr int kMaxGlobals = 64;
 constexpr uint32_t kMaxLocals = 32;
 constexpr int kMaxParameters = 15;
 constexpr int kMaxReturns = 15;
-constexpr int kMaxExceptions = 4;
+// constexpr int kMaxExceptions = 4;
 constexpr int kMaxTableSize = 32;
 constexpr int kMaxTables = 4;
 constexpr int kMaxMemories = 4;
@@ -221,12 +221,13 @@ enum IncludeS128 { kIncludeS128 = true, kExcludeS128 = false };
 // Chooses one `ValueType` randomly based on `options` and the enums specified
 // above.
 template <WasmModuleGenerationOptions options>
-ValueType GetValueTypeHelper(DataRange* data, uint32_t num_nullable_types,
-                             uint32_t num_non_nullable_types,
-                             IncludeNumericTypes include_numeric_types,
-                             IncludePackedTypes include_packed_types,
-                             IncludeAllGenerics include_all_generics,
-                             IncludeS128 include_s128 = kIncludeS128) {
+ValueType GetValueTypeHelper(
+    DataRange* data, uint32_t num_nullable_types,
+    uint32_t num_non_nullable_types, IncludeNumericTypes include_numeric_types,
+    IncludePackedTypes include_packed_types,
+    IncludeAllGenerics include_all_generics,
+    IncludeS128 include_s128 = kIncludeS128,
+    std::shared_ptr<ValueTypeGeneratooor> gen = nullptr) {
   // Create and fill a vector of potential types to choose from.
   base::SmallVector<ValueType, 32> types;
 
@@ -252,8 +253,12 @@ ValueType GetValueTypeHelper(DataRange* data, uint32_t num_nullable_types,
 
   // WasmGC types (including user-defined types).
   // Decide if the return type will be nullable or not.
+  // const bool nullable =
+  //    ShouldGenerateWasmGC(options) ? data->get<bool>() : false;
   const bool nullable =
-      ShouldGenerateWasmGC(options) ? data->get<bool>() : false;
+      ShouldGenerateWasmGC(options)
+          ? (gen != nullptr ? gen->nullable : data->get<bool>())
+          : false;
 
   if (ShouldGenerateWasmGC(options)) {
     types.push_back(kWasmI31Ref);
@@ -280,8 +285,11 @@ ValueType GetValueTypeHelper(DataRange* data, uint32_t num_nullable_types,
 
   // Conceptually, user-defined types are added to the end of the list. Pick a
   // random one among them.
-  uint32_t chosen_id =
-      data->get<uint8_t>() % (types.size() + num_user_defined_types);
+  // uint32_t chosen_id =
+  //    data->get<uint8_t>() % (types.size() + num_user_defined_types);
+
+  uint32_t chosen_id = (gen != nullptr ? gen->type_id : data->get<uint8_t>()) %
+                       (types.size() + num_user_defined_types);
 
   Nullability nullability = nullable ? kNullable : kNonNullable;
 
@@ -299,10 +307,11 @@ ValueType GetValueTypeHelper(DataRange* data, uint32_t num_nullable_types,
 }
 
 template <WasmModuleGenerationOptions options>
-ValueType GetValueType(DataRange* data, uint32_t num_types) {
+ValueType GetValueType(DataRange* data, uint32_t num_types,
+                       std::shared_ptr<ValueTypeGeneratooor> gen = nullptr) {
   return GetValueTypeHelper<options>(data, num_types, num_types,
                                      kIncludeNumericTypes, kExcludePackedTypes,
-                                     kIncludeAllGenerics);
+                                     kIncludeAllGenerics, kIncludeS128, gen);
 }
 
 void GeneratePassiveDataSegment(DataRange* range, WasmModuleBuilder* builder) {
@@ -2179,7 +2188,7 @@ class BodyGen {
           const std::vector<uint8_t>& mutable_globals,
           const std::vector<uint32_t>& structs,
           const std::vector<uint32_t>& arrays, const StringImports& strings,
-          DataRange* data)
+          DataRange* data, std::shared_ptr<BodyGenGeneratooor> gen)
       : builder_(fn),
         functions_(functions),
         globals_(globals),
@@ -3006,7 +3015,8 @@ class BodyGen {
     GenerateOneOf(alternatives, data);
   }
 
-  void Generate(ValueType type, DataRange* data) {
+  void Generate(ValueType type, DataRange* data,
+                std::shared_ptr<BodyGenGeneratooor> gen = nullptr) {
     switch (type.kind()) {
       case kVoid:
         return GenerateVoid(data);
@@ -3052,7 +3062,8 @@ class BodyGen {
   }
 
   template <ValueKind T1, ValueKind T2, ValueKind... Ts>
-  void Generate(DataRange* data) {
+  void Generate(DataRange* data,
+                std::shared_ptr<BodyGenGeneratooor> gen = nullptr) {
     // TODO(clemensb): Implement a more even split.
     // TODO(mliedtke): Instead of splitting we should probably "reserve" amount
     // x for the first part, any reserved but potentially unused random bytes
@@ -3306,7 +3317,8 @@ class BodyGen {
                                     arrays_.size()));
   }
 
-  void Generate(base::Vector<const ValueType> types, DataRange* data) {
+  void Generate(base::Vector<const ValueType> types, DataRange* data,
+                std::shared_ptr<BodyGenGeneratooor> gen = nullptr) {
     // Maybe emit a multi-value block with the expected return type. Use a
     // non-default value to indicate block generation to avoid recursion when we
     // reach the end of the data.
@@ -3423,7 +3435,8 @@ class BodyGen {
 
   bool HasSimd() { return has_simd_; }
 
-  void InitializeNonDefaultableLocals(DataRange* data) {
+  void InitializeNonDefaultableLocals(DataRange* data,
+                                      std::shared_ptr<BodyGenGeneratooor> gen) {
     for (uint32_t i = 0; i < locals_.size(); i++) {
       if (!locals_[i].is_defaultable()) {
         GenerateRef(locals_[i].heap_type(), data, kNonNullable);
@@ -3644,29 +3657,59 @@ class ModuleGen {
     return builder.Build();
   }
 
+  FunctionSig* GenerateSig(const std::shared_ptr<FunctionSigGeneratooor>& gen,
+                           SigKind sig_kind, int num_types) {
+    // Generate enough parameters to spill some to the stack.
+    // int num_params = int{module_range_->get<uint8_t>()} % (kMaxParameters +
+    // 1);
+    int num_params = static_cast<int>(gen->param_generators.size());
+    int num_returns = sig_kind == kFunctionSig
+                          ? static_cast<int>(gen->return_generators.size())
+                          : 0;
+
+    FunctionSig::Builder builder(zone_, num_returns, num_params);
+    for (int i = 0; i < num_returns; ++i) {
+      builder.AddReturn(GetValueType<options>(module_range_, num_types,
+                                              gen->return_generators[i]));
+    }
+    for (int i = 0; i < num_params; ++i) {
+      builder.AddParam(GetValueType<options>(module_range_, num_types,
+                                             gen->param_generators[i]));
+    }
+    return builder.Build();
+  }
+
   // Creates and adds random function signatures.
   void GenerateRandomFunctionSigs(
+      const std::vector<std::shared_ptr<FunctionSigGeneratooor>>&
+          function_sig_generators,
       const std::map<uint8_t, uint8_t>& explicit_rec_groups,
       std::vector<uint32_t>& function_signatures, uint8_t& current_type_index,
       bool kIsFinal) {
     // Recursive groups consist of recursive types that came with the WasmGC
     // proposal.
     DCHECK_IMPLIES(!ShouldGenerateWasmGC(options), explicit_rec_groups.empty());
+    CHECK_EQ(function_sig_generators.size(), num_types_ - current_type_index);
 
-    for (; current_type_index < num_types_; current_type_index++) {
+    for (auto gen : function_sig_generators) {
       auto rec_group = explicit_rec_groups.find(current_type_index);
       uint8_t current_rec_group_end = rec_group != explicit_rec_groups.end()
                                           ? rec_group->second
                                           : current_type_index;
-      FunctionSig* sig = GenerateSig(kFunctionSig, current_rec_group_end + 1);
+      FunctionSig* sig =
+          GenerateSig(gen, kFunctionSig, current_rec_group_end + 1);
       uint32_t signature_index = builder_->ForceAddSignature(sig, kIsFinal);
       function_signatures.push_back(signature_index);
+      current_type_index++;
     }
   }
 
-  void GenerateRandomExceptions(uint8_t num_exceptions) {
-    for (int i = 0; i < num_exceptions; ++i) {
-      FunctionSig* sig = GenerateSig(kExceptionSig, num_types_);
+  void GenerateRandomExceptions(
+      const std::vector<std::shared_ptr<ExceptionGeneratooor>>& gens) {
+    for (auto gen : gens) {
+      std::cerr << " exception ";
+      FunctionSig* sig =
+          GenerateSig(gen->function_sig_generator, kExceptionSig, num_types_);
       builder_->AddTag(sig);
     }
   }
@@ -4085,7 +4128,8 @@ WasmInitExpr GenerateInitExpr(Zone* zone, DataRange& range,
 
 template <WasmModuleGenerationOptions options>
 base::Vector<uint8_t> GenerateRandomWasmModule(
-    Zone* zone, base::Vector<const uint8_t> data) {
+    Zone* zone, base::Vector<const uint8_t> data,
+    const std::shared_ptr<Generatooor>& gen) {
   WasmModuleBuilder builder(zone);
 
   // Split input data in two parts:
@@ -4098,8 +4142,9 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
   std::vector<uint32_t> function_signatures;
 
   static_assert(kMaxFunctions >= 1, "need min. 1 function");
-  uint8_t num_functions = 1 + (module_range.get<uint8_t>() % kMaxFunctions);
-
+  // uint8_t num_functions = 1 + (module_range.get<uint8_t>() % kMaxFunctions);
+  uint8_t num_functions = (uint8_t)gen->num_functions;
+  std::cerr << "num: " << ((int)num_functions) << std::endl;
   // In case of WasmGC expressions:
   // Add struct and array types first so that we get a chance to generate
   // these types in function signatures.
@@ -4177,12 +4222,13 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
 
   // Add randomly generated signatures.
   gen_module.GenerateRandomFunctionSigs(
-      explicit_rec_groups, function_signatures, current_type_index, kIsFinal);
+      gen->function_sig_generators, explicit_rec_groups, function_signatures,
+      current_type_index, kIsFinal);
   DCHECK_EQ(current_type_index, num_functions + num_structs + num_arrays);
 
   // Add exceptions.
-  int num_exceptions = 1 + (module_range.get<uint8_t>() % kMaxExceptions);
-  gen_module.GenerateRandomExceptions(num_exceptions);
+  // int num_exceptions = 1 + (module_range.get<uint8_t>() % kMaxExceptions);
+  gen_module.GenerateRandomExceptions(gen->exception_generators);
 
   // In case of WasmGC expressions:
   // Add the "wasm:js-string" imports to the module. They may or may not be
@@ -4230,12 +4276,15 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
                                    : std::move(functions_range);
     BodyGen<options> gen_body(f, function_signatures, globals, mutable_globals,
                               struct_types, array_types, strings,
-                              &function_range);
+                              &function_range,
+                              gen->function_body_generators[i]);
     const FunctionSig* sig = f->signature();
     base::Vector<const ValueType> return_types(sig->returns().begin(),
                                                sig->return_count());
-    gen_body.InitializeNonDefaultableLocals(&function_range);
-    gen_body.Generate(return_types, &function_range);
+    gen_body.InitializeNonDefaultableLocals(&function_range,
+                                            gen->function_body_generators[i]);
+    gen_body.Generate(return_types, &function_range,
+                      gen->function_body_generators[i]);
     // TODO(v8:14639): Disable SIMD expressions if needed, so that a module is
     // always generated.
     if (ShouldGenerateSIMD(options) && !CheckHardwareSupportsSimd() &&
@@ -4499,7 +4548,7 @@ void EmitCallAndReturnValues(BodyGen<options> gen_body, WasmFunctionBuilder* f,
                               data);
 }
 }  // anonymous namespace
-
+/*
 base::Vector<uint8_t> GenerateWasmModuleForDeopt(
     Zone* zone, base::Vector<const uint8_t> data,
     std::vector<std::string>& callees, std::vector<std::string>& inlinees) {
@@ -4739,29 +4788,32 @@ base::Vector<uint8_t> GenerateWasmModuleForDeopt(
   builder.WriteTo(&buffer);
   return base::VectorOf(buffer);
 }
-
+*/
 // Explicit template instantiation for kMVP.
-template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
-    base::Vector<uint8_t> GenerateRandomWasmModule<
-        WasmModuleGenerationOptions::kMVP>(Zone*,
-                                           base::Vector<const uint8_t> data);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) base::
+    Vector<uint8_t> GenerateRandomWasmModule<WasmModuleGenerationOptions::kMVP>(
+        Zone*, base::Vector<const uint8_t> data,
+        const std::shared_ptr<Generatooor>& gen);
 
 // Explicit template instantiation for kGenerateSIMD.
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     base::Vector<uint8_t> GenerateRandomWasmModule<
         WasmModuleGenerationOptions::kGenerateSIMD>(
-        Zone*, base::Vector<const uint8_t> data);
+        Zone*, base::Vector<const uint8_t> data,
+        const std::shared_ptr<Generatooor>& gen);
 
 // Explicit template instantiation for kGenerateWasmGC.
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     base::Vector<uint8_t> GenerateRandomWasmModule<
         WasmModuleGenerationOptions::kGenerateWasmGC>(
-        Zone*, base::Vector<const uint8_t> data);
+        Zone*, base::Vector<const uint8_t> data,
+        const std::shared_ptr<Generatooor>& gen);
 
 // Explicit template instantiation for kGenerateAll.
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     base::Vector<uint8_t> GenerateRandomWasmModule<
         WasmModuleGenerationOptions::kGenerateAll>(
-        Zone*, base::Vector<const uint8_t> data);
+        Zone*, base::Vector<const uint8_t> data,
+        const std::shared_ptr<Generatooor>& gen);
 
 }  // namespace v8::internal::wasm::fuzzing
