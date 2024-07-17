@@ -39,6 +39,11 @@ class PointerAuthentication : public AllStatic {
   // only applies in the deoptimizer.
   V8_INLINE static Address SignAndCheckPC(Isolate* isolate, Address pc,
                                           Address sp);
+
+  // When CFI is enabled, sign {pc} using {sp} and return the signed value. When
+  // CFI is not enabled, return {pc} unmodified. This method only applies in the
+  // deoptimizer.
+  V8_INLINE static Address SignPC(Isolate* isolate, Address pc, Address sp);
 };
 
 }  // namespace internal

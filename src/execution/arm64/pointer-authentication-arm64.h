@@ -119,6 +119,15 @@ V8_INLINE void PointerAuthentication::ReplacePC(Address* pc_address,
 V8_INLINE Address PointerAuthentication::SignAndCheckPC(Isolate* isolate,
                                                         Address pc,
                                                         Address sp) {
+  pc = SignPC(isolate, pc, sp);
+  CHECK(Deoptimizer::IsValidReturnAddress(PointerAuthentication::StripPAC(pc),
+                                          isolate));
+  return pc;
+}
+
+// Sign {pc} using {sp}.
+V8_INLINE Address PointerAuthentication::SignPC(Isolate* isolate, Address pc,
+                                                Address sp) {
 #ifdef USE_SIMULATOR
   pc = Simulator::AddPAC(pc, sp, Simulator::kPACKeyIB,
                          Simulator::kInstructionPointer);
@@ -132,8 +141,6 @@ V8_INLINE Address PointerAuthentication::SignAndCheckPC(Isolate* isolate,
       : [sp] "r"(sp)
       : "x16", "x17");
 #endif
-  CHECK(Deoptimizer::IsValidReturnAddress(PointerAuthentication::StripPAC(pc),
-                                          isolate));
   return pc;
 }
 
