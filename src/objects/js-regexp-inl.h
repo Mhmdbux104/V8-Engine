@@ -25,35 +25,54 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(JSRegExpResult)
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSRegExpResultIndices)
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSRegExpResultWithIndices)
 
+OBJECT_CONSTRUCTORS_IMPL(RegExpData, ExposedTrustedObject)
+OBJECT_CONSTRUCTORS_IMPL(AtomRegExpData, RegExpData)
+OBJECT_CONSTRUCTORS_IMPL(IrRegExpData, RegExpData)
+OBJECT_CONSTRUCTORS_IMPL(RegExpDataWrapper, Struct)
+
 ACCESSORS(JSRegExp, last_index, Tagged<Object>, kLastIndexOffset)
 
-JSRegExp::Type JSRegExp::type_tag() const {
-  Tagged<Object> data = this->data();
-  if (IsUndefined(data)) return JSRegExp::NOT_COMPILED;
-  Tagged<Smi> smi = Cast<Smi>(Cast<FixedArray>(data)->get(kTagIndex));
-  return static_cast<JSRegExp::Type>(smi.value());
+JSRegExp::Type JSRegExp::type_tag(IsolateForSandbox isolate) const {
+  if (!has_data()) return JSRegExp::NOT_COMPILED;
+  Tagged<RegExpData> d = data(isolate);
+  // TODO: Enable after everything is changed to IR_REG_EXP_DATA_TYPE
+  /*
+  InstanceType type = data->map()->instance_type();
+  switch (type) {
+    case ATOM_REG_EXP_DATA_TYPE:
+      return JSRegExp::ATOM;
+    case IR_REG_EXP_DATA_TYPE:
+      return JSRegExp::IRREGEXP;
+    default:
+      UNREACHABLE();
+  }
+  */
+  return static_cast<JSRegExp::Type>(d->type_tag());
 }
 
-int JSRegExp::capture_count() const {
-  switch (type_tag()) {
+int JSRegExp::capture_count(IsolateForSandbox isolate) const {
+  Tagged<RegExpData> d = data(isolate);
+  switch (d->type_tag()) {
     case ATOM:
       return 0;
     case EXPERIMENTAL:
     case IRREGEXP:
-      return Smi::ToInt(DataAt(kIrregexpCaptureCountIndex));
+      return Cast<IrRegExpData>(d)->capture_count();
     default:
       UNREACHABLE();
   }
 }
 
-int JSRegExp::max_register_count() const {
-  CHECK_EQ(type_tag(), IRREGEXP);
-  return Smi::ToInt(DataAt(kIrregexpMaxRegisterCountIndex));
+int JSRegExp::max_register_count(IsolateForSandbox isolate) const {
+  Tagged<RegExpData> d = data(isolate);
+  SBXCHECK(Is<IrRegExpData>(d));
+  return Cast<IrRegExpData>(d)->max_register_count();
 }
 
-Tagged<String> JSRegExp::atom_pattern() const {
-  DCHECK_EQ(type_tag(), ATOM);
-  return Cast<String>(DataAt(JSRegExp::kAtomPatternIndex));
+Tagged<String> JSRegExp::atom_pattern(IsolateForSandbox isolate) const {
+  Tagged<RegExpData> d = data(isolate);
+  SBXCHECK(Is<AtomRegExpData>(d));
+  return Cast<AtomRegExpData>(d)->pattern();
 }
 
 Tagged<String> JSRegExp::source() const {
@@ -82,58 +101,111 @@ Tagged<String> JSRegExp::EscapedPattern() {
   return Cast<String>(source());
 }
 
-Tagged<Object> JSRegExp::capture_name_map() {
-  DCHECK(TypeSupportsCaptures(type_tag()));
-  Tagged<Object> value = DataAt(kIrregexpCaptureNameMapIndex);
+Tagged<Object> JSRegExp::capture_name_map(IsolateForSandbox isolate) {
+  DCHECK(TypeSupportsCaptures(type_tag(isolate)));
+  Tagged<RegExpData> d = data(isolate);
+  SBXCHECK(Is<IrRegExpData>(d));
+  Tagged<IrRegExpData> re_data = Cast<IrRegExpData>(d);
+  Tagged<Object> value = re_data->capture_name_map();
   DCHECK_NE(value, Smi::FromInt(JSRegExp::kUninitializedValue));
   return value;
 }
 
-void JSRegExp::set_capture_name_map(Handle<FixedArray> capture_name_map) {
+void JSRegExp::set_capture_name_map(IsolateForSandbox isolate,
+                                    Handle<FixedArray> capture_name_map) {
+  Tagged<RegExpData> d = data(isolate);
+  SBXCHECK(Is<IrRegExpData>(d));
+  Tagged<IrRegExpData> re_data = Cast<IrRegExpData>(d);
+  set_capture_name_map(re_data, capture_name_map);
+}
+
+void JSRegExp::set_capture_name_map(Tagged<IrRegExpData> data,
+                                    Handle<FixedArray> capture_name_map) {
   if (capture_name_map.is_null()) {
-    SetDataAt(JSRegExp::kIrregexpCaptureNameMapIndex, Smi::zero());
+    data->set_capture_name_map(Smi::zero());
   } else {
-    SetDataAt(JSRegExp::kIrregexpCaptureNameMapIndex, *capture_name_map);
+    data->set_capture_name_map(*capture_name_map);
   }
 }
 
-Tagged<Object> JSRegExp::DataAt(int index) const {
-  DCHECK(type_tag() != NOT_COMPILED);
-  return Cast<FixedArray>(data())->get(index);
+bool JSRegExp::HasCompiledCode(IsolateForSandbox isolate) const {
+  if (!has_data()) return false;
+  Tagged<RegExpData> d = data(isolate);
+  if (d->type_tag() != IRREGEXP) return false;
+  Tagged<IrRegExpData> re_data = Cast<IrRegExpData>(d);
+  return re_data->has_latin1_code() || re_data->has_uc16_code();
 }
 
-void JSRegExp::SetDataAt(int index, Tagged<Object> value) {
-  DCHECK(type_tag() != NOT_COMPILED);
-  // Only implementation data can be set this way.
-  DCHECK_GE(index, kFirstTypeSpecificIndex);
-  Cast<FixedArray>(data())->set(index, value);
+void JSRegExp::DiscardCompiledCodeForSerialization(IsolateForSandbox isolate) {
+  DCHECK(HasCompiledCode(isolate));
+  Tagged<RegExpData> d = data(isolate);
+  SBXCHECK(Is<IrRegExpData>(d));
+  Tagged<IrRegExpData> re_data = Cast<IrRegExpData>(d);
+  re_data->clear_latin1_code();
+  re_data->clear_uc16_code();
+  re_data->clear_latin1_bytecode();
+  re_data->clear_uc16_bytecode();
 }
 
-bool JSRegExp::HasCompiledCode() const {
-  if (type_tag() != IRREGEXP) return false;
-  Tagged<Smi> uninitialized = Smi::FromInt(kUninitializedValue);
-#ifdef DEBUG
-  DCHECK(IsCodeWrapper(DataAt(kIrregexpLatin1CodeIndex)) ||
-         DataAt(kIrregexpLatin1CodeIndex) == uninitialized);
-  DCHECK(IsCodeWrapper(DataAt(kIrregexpUC16CodeIndex)) ||
-         DataAt(kIrregexpUC16CodeIndex) == uninitialized);
-  DCHECK(IsByteArray(DataAt(kIrregexpLatin1BytecodeIndex)) ||
-         DataAt(kIrregexpLatin1BytecodeIndex) == uninitialized);
-  DCHECK(IsByteArray(DataAt(kIrregexpUC16BytecodeIndex)) ||
-         DataAt(kIrregexpUC16BytecodeIndex) == uninitialized);
-#endif  // DEBUG
-  return (DataAt(kIrregexpLatin1CodeIndex) != uninitialized ||
-          DataAt(kIrregexpUC16CodeIndex) != uninitialized);
-}
+TRUSTED_POINTER_ACCESSORS(JSRegExp, data, RegExpData, kDataOffset,
+                          kRegExpDataIndirectPointerTag)
 
-void JSRegExp::DiscardCompiledCodeForSerialization() {
-  DCHECK(HasCompiledCode());
-  Tagged<Smi> uninitialized = Smi::FromInt(kUninitializedValue);
-  SetDataAt(kIrregexpLatin1CodeIndex, uninitialized);
-  SetDataAt(kIrregexpUC16CodeIndex, uninitialized);
-  SetDataAt(kIrregexpLatin1BytecodeIndex, uninitialized);
-  SetDataAt(kIrregexpUC16BytecodeIndex, uninitialized);
+SMI_ACCESSORS(RegExpData, type_tag, kTypeTagOffset)
+ACCESSORS(RegExpData, source, Tagged<String>, kSourceOffset)
+SMI_ACCESSORS(RegExpData, flags, kFlagsOffset)
+ACCESSORS(RegExpData, wrapper, Tagged<RegExpDataWrapper>, kWrapperOffset)
+
+TRUSTED_POINTER_ACCESSORS(RegExpDataWrapper, data, RegExpData, kDataOffset,
+                          kRegExpDataIndirectPointerTag)
+
+ACCESSORS(AtomRegExpData, pattern, Tagged<String>, kPatternOffset)
+
+CODE_POINTER_ACCESSORS(IrRegExpData, latin1_code, kLatin1CodeOffset)
+CODE_POINTER_ACCESSORS(IrRegExpData, uc16_code, kUc16CodeOffset)
+bool IrRegExpData::has_code(bool is_one_byte) const {
+  return is_one_byte ? has_latin1_code() : has_uc16_code();
 }
+void IrRegExpData::set_code(bool is_one_byte, Tagged<Code> code) {
+  if (is_one_byte) {
+    set_latin1_code(code);
+  } else {
+    set_uc16_code(code);
+  }
+}
+Tagged<Code> IrRegExpData::code(IsolateForSandbox isolate,
+                                bool is_one_byte) const {
+  return is_one_byte ? latin1_code(isolate) : uc16_code(isolate);
+}
+PROTECTED_POINTER_ACCESSORS(IrRegExpData, latin1_bytecode, TrustedByteArray,
+                            kLatin1BytecodeOffset)
+PROTECTED_POINTER_ACCESSORS(IrRegExpData, uc16_bytecode, TrustedByteArray,
+                            kUc16BytecodeOffset)
+bool IrRegExpData::has_bytecode(bool is_one_byte) const {
+  return is_one_byte ? has_latin1_bytecode() : has_uc16_bytecode();
+}
+void IrRegExpData::clear_bytecode(bool is_one_byte) {
+  if (is_one_byte) {
+    clear_latin1_bytecode();
+  } else {
+    clear_uc16_bytecode();
+  }
+}
+void IrRegExpData::set_bytecode(bool is_one_byte,
+                                Tagged<TrustedByteArray> bytecode) {
+  if (is_one_byte) {
+    set_latin1_bytecode(bytecode);
+  } else {
+    set_uc16_bytecode(bytecode);
+  }
+}
+Tagged<TrustedByteArray> IrRegExpData::bytecode(bool is_one_byte) const {
+  return is_one_byte ? latin1_bytecode() : uc16_bytecode();
+}
+ACCESSORS(IrRegExpData, capture_name_map, Tagged<Object>, kCaptureNameMapOffset)
+SMI_ACCESSORS(IrRegExpData, max_register_count, kMaxRegisterCountOffset)
+SMI_ACCESSORS(IrRegExpData, capture_count, kCaptureCountOffset)
+SMI_ACCESSORS(IrRegExpData, ticks_until_tier_up, kTicksUntilTierUpOffset)
+SMI_ACCESSORS(IrRegExpData, backtrack_limit, kBacktrackLimitOffset)
 
 }  // namespace internal
 }  // namespace v8

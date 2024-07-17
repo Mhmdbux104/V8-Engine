@@ -142,6 +142,7 @@ enum class RefSerializationKind {
   NEVER_SERIALIZED(Name)                                                      \
   BACKGROUND_SERIALIZED(PropertyCell)                                         \
   NEVER_SERIALIZED(RegExpBoilerplateDescription)                              \
+  NEVER_SERIALIZED(RegExpData)                                                \
   NEVER_SERIALIZED(ScopeInfo)                                                 \
   NEVER_SERIALIZED(SharedFunctionInfo)                                        \
   NEVER_SERIALIZED(SourceTextModule)                                          \
@@ -677,9 +678,18 @@ class RegExpBoilerplateDescriptionRef : public HeapObjectRef {
 
   Handle<RegExpBoilerplateDescription> object() const;
 
-  FixedArrayRef data(JSHeapBroker* broker) const;
+  RegExpDataRef data(JSHeapBroker* broker) const;
   StringRef source(JSHeapBroker* broker) const;
   int flags() const;
+};
+
+class RegExpDataRef : public HeapObjectRef {
+ public:
+  DEFINE_REF_CONSTRUCTOR(RegExpData, HeapObjectRef)
+
+  Handle<RegExpData> object() const;
+
+  int type_tag() const;
 };
 
 // HeapNumberRef is only created for immutable HeapNumbers. Mutable

@@ -346,8 +346,8 @@ bool CompiledReplacement::Compile(Isolate* isolate,
 
     Tagged<FixedArray> capture_name_map;
     if (capture_count > 0) {
-      DCHECK(JSRegExp::TypeSupportsCaptures(regexp->type_tag()));
-      Tagged<Object> maybe_capture_name_map = regexp->capture_name_map();
+      DCHECK(JSRegExp::TypeSupportsCaptures(regexp->type_tag(isolate)));
+      Tagged<Object> maybe_capture_name_map = regexp->capture_name_map(isolate);
       if (IsFixedArray(maybe_capture_name_map)) {
         capture_name_map = Cast<FixedArray>(maybe_capture_name_map);
       }
@@ -565,8 +565,8 @@ StringReplaceGlobalAtomRegExpWithString(
 
   std::vector<int>* indices = GetRewoundRegexpIndicesList(isolate);
 
-  DCHECK_EQ(JSRegExp::ATOM, pattern_regexp->type_tag());
-  Tagged<String> pattern = pattern_regexp->atom_pattern();
+  DCHECK_EQ(JSRegExp::ATOM, pattern_regexp->type_tag(isolate));
+  Tagged<String> pattern = pattern_regexp->atom_pattern(isolate);
   int subject_len = subject->length();
   int pattern_len = pattern->length();
   int replacement_len = replacement->length();
@@ -642,7 +642,7 @@ V8_WARN_UNUSED_RESULT static Tagged<Object> StringReplaceGlobalRegExpWithString(
   DCHECK(subject->IsFlat());
   DCHECK(replacement->IsFlat());
 
-  int capture_count = regexp->capture_count();
+  int capture_count = regexp->capture_count(isolate);
   int subject_length = subject->length();
 
   // Ensure the RegExp is compiled so we can access the capture-name map.
@@ -655,7 +655,7 @@ V8_WARN_UNUSED_RESULT static Tagged<Object> StringReplaceGlobalRegExpWithString(
       isolate, regexp, replacement, capture_count, subject_length);
 
   // Shortcut for simple non-regexp global replacements
-  if (regexp->type_tag() == JSRegExp::ATOM && simple_replace) {
+  if (regexp->type_tag(isolate) == JSRegExp::ATOM && simple_replace) {
     if (subject->IsOneByteRepresentation() &&
         replacement->IsOneByteRepresentation()) {
       return StringReplaceGlobalAtomRegExpWithString<SeqOneByteString>(
@@ -723,7 +723,7 @@ StringReplaceGlobalRegExpWithEmptyString(
   DCHECK(subject->IsFlat());
 
   // Shortcut for simple non-regexp global replacements
-  if (regexp->type_tag() == JSRegExp::ATOM) {
+  if (regexp->type_tag(isolate) == JSRegExp::ATOM) {
     DirectHandle<String> empty_string = isolate->factory()->empty_string();
     if (subject->IsOneByteRepresentation()) {
       return StringReplaceGlobalAtomRegExpWithString<SeqOneByteString>(
@@ -745,7 +745,7 @@ StringReplaceGlobalRegExpWithEmptyString(
 
   int start = current_match[0];
   int end = current_match[1];
-  int capture_count = regexp->capture_count();
+  int capture_count = regexp->capture_count(isolate);
   int subject_length = subject->length();
 
   int new_length = subject_length - (end - start);
@@ -1005,8 +1005,8 @@ class MatchInfoBackedMatch : public String::Match {
       : isolate_(isolate), match_info_(match_info) {
     subject_ = String::Flatten(isolate, subject);
 
-    if (JSRegExp::TypeSupportsCaptures(regexp->type_tag())) {
-      Tagged<Object> o = regexp->capture_name_map();
+    if (JSRegExp::TypeSupportsCaptures(regexp->type_tag(isolate))) {
+      Tagged<Object> o = regexp->capture_name_map(isolate);
       has_named_captures_ = IsFixedArray(o);
       if (has_named_captures_) {
         capture_name_map_ = handle(Cast<FixedArray>(o), isolate);
@@ -1207,7 +1207,7 @@ static Tagged<Object> SearchRegExpMultiple(
     Isolate* isolate, Handle<String> subject, Handle<JSRegExp> regexp,
     Handle<RegExpMatchInfo> last_match_array) {
   DCHECK(RegExpUtils::IsUnmodifiedRegExp(isolate, regexp));
-  DCHECK_NE(has_capture, regexp->capture_count() == 0);
+  DCHECK_NE(has_capture, regexp->capture_count(isolate) == 0);
   DCHECK(subject->IsFlat());
 
   // Force tier up to native code for global replaces. The global replace is
@@ -1215,15 +1215,16 @@ static Tagged<Object> SearchRegExpMultiple(
   // native code expects an array to store all the matches, and the bytecode
   // matches one at a time, so it's easier to tier-up to native code from the
   // start.
-  if (v8_flags.regexp_tier_up && regexp->type_tag() == JSRegExp::IRREGEXP) {
-    regexp->MarkTierUpForNextExec();
+  if (v8_flags.regexp_tier_up &&
+      regexp->type_tag(isolate) == JSRegExp::IRREGEXP) {
+    regexp->MarkTierUpForNextExec(isolate);
     if (v8_flags.trace_regexp_tier_up) {
       PrintF("Forcing tier-up of JSRegExp object %p in SearchRegExpMultiple\n",
              reinterpret_cast<void*>(regexp->ptr()));
     }
   }
 
-  int capture_count = regexp->capture_count();
+  int capture_count = regexp->capture_count(isolate);
   int subject_length = subject->length();
 
   static const int kMinLengthToCache = 0x1000;
@@ -1231,7 +1232,7 @@ static Tagged<Object> SearchRegExpMultiple(
   if (subject_length > kMinLengthToCache) {
     Tagged<FixedArray> last_match_cache;
     Tagged<Object> cached_answer = RegExpResultsCache::Lookup(
-        isolate->heap(), *subject, regexp->data(), &last_match_cache,
+        isolate->heap(), *subject, regexp->data(isolate), &last_match_cache,
         RegExpResultsCache::REGEXP_MULTIPLE_INDICES);
     if (IsFixedArray(cached_answer)) {
       int capture_registers = JSRegExp::RegistersForCaptureCount(capture_count);
@@ -1293,7 +1294,8 @@ static Tagged<Object> SearchRegExpMultiple(
         // subject, i.e., 3 + capture count in total. If the RegExp contains
         // named captures, they are also passed as the last argument.
 
-        Handle<Object> maybe_capture_map(regexp->capture_name_map(), isolate);
+        Handle<Object> maybe_capture_map(regexp->capture_name_map(isolate),
+                                         isolate);
         const bool has_named_captures = IsFixedArray(*maybe_capture_map);
 
         const int argc =
@@ -1364,9 +1366,10 @@ static Tagged<Object> SearchRegExpMultiple(
       DirectHandle<FixedArray> copied_fixed_array =
           isolate->factory()->CopyFixedArrayWithMap(
               result_fixed_array, isolate->factory()->fixed_array_map());
-      RegExpResultsCache::Enter(
-          isolate, subject, handle(regexp->data(), isolate), copied_fixed_array,
-          last_match_cache, RegExpResultsCache::REGEXP_MULTIPLE_INDICES);
+      RegExpResultsCache::Enter(isolate, subject,
+                                handle(regexp->data(isolate), isolate),
+                                copied_fixed_array, last_match_cache,
+                                RegExpResultsCache::REGEXP_MULTIPLE_INDICES);
     }
     return *builder.array();
   } else {
@@ -1452,8 +1455,9 @@ V8_WARN_UNUSED_RESULT MaybeHandle<String> RegExpReplace(
     // native code expects an array to store all the matches, and the bytecode
     // matches one at a time, so it's easier to tier-up to native code from the
     // start.
-    if (v8_flags.regexp_tier_up && regexp->type_tag() == JSRegExp::IRREGEXP) {
-      regexp->MarkTierUpForNextExec();
+    if (v8_flags.regexp_tier_up &&
+        regexp->type_tag(isolate) == JSRegExp::IRREGEXP) {
+      regexp->MarkTierUpForNextExec(isolate);
       if (v8_flags.trace_regexp_tier_up) {
         PrintF("Forcing tier-up of JSRegExp object %p in RegExpReplace\n",
                reinterpret_cast<void*>(regexp->ptr()));
@@ -1503,7 +1507,7 @@ RUNTIME_FUNCTION(Runtime_RegExpExecMultiple) {
   CHECK(regexp->flags() & JSRegExp::kGlobal);
 
   Tagged<Object> result;
-  if (regexp->capture_count() == 0) {
+  if (regexp->capture_count(isolate) == 0) {
     result =
         SearchRegExpMultiple<false>(isolate, subject, regexp, last_match_info);
   } else {
@@ -1579,9 +1583,9 @@ RUNTIME_FUNCTION(Runtime_StringReplaceNonGlobalRegExpWithFunction) {
   bool has_named_captures = false;
   Handle<FixedArray> capture_map;
   if (m > 1) {
-    DCHECK(JSRegExp::TypeSupportsCaptures(regexp->type_tag()));
+    DCHECK(JSRegExp::TypeSupportsCaptures(regexp->type_tag(isolate)));
 
-    Tagged<Object> maybe_capture_map = regexp->capture_name_map();
+    Tagged<Object> maybe_capture_map = regexp->capture_name_map(isolate);
     if (IsFixedArray(maybe_capture_map)) {
       has_named_captures = true;
       capture_map = handle(Cast<FixedArray>(maybe_capture_map), isolate);

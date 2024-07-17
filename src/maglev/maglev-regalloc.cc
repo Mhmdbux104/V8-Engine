@@ -394,6 +394,13 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
     USE(address);
   }
 
+#ifdef V8_ENABLE_SANDBOX
+  for (const auto& [ref, constant] : graph_->trusted_constants()) {
+    constant->SetConstantLocation();
+    USE(ref);
+  }
+#endif  // V8_ENABLE_SANDBOX
+
   for (block_it_ = graph_->begin(); block_it_ != graph_->end(); ++block_it_) {
     BasicBlock* block = *block_it_;
     current_node_ = nullptr;

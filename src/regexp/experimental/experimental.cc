@@ -43,21 +43,26 @@ void ExperimentalRegExp::Initialize(Isolate* isolate, DirectHandle<JSRegExp> re,
 bool ExperimentalRegExp::IsCompiled(DirectHandle<JSRegExp> re,
                                     Isolate* isolate) {
   DCHECK(v8_flags.enable_experimental_regexp_engine);
-  DCHECK_EQ(re->type_tag(), JSRegExp::EXPERIMENTAL);
+  Tagged<RegExpData> data = re->data(isolate);
+  SBXCHECK(Is<IrRegExpData>(data));
+  Tagged<IrRegExpData> re_data = Cast<IrRegExpData>(data);
+  DCHECK_EQ(re_data->type_tag(), JSRegExp::EXPERIMENTAL);
 #ifdef VERIFY_HEAP
   if (v8_flags.verify_heap) re->JSRegExpVerify(isolate);
 #endif
 
   static constexpr bool kIsLatin1 = true;
-  return re->bytecode(kIsLatin1) != Smi::FromInt(JSRegExp::kUninitializedValue);
+  return re_data->has_bytecode(kIsLatin1);
 }
 
 template <class T>
-Handle<ByteArray> VectorToByteArray(Isolate* isolate, base::Vector<T> data) {
+Handle<TrustedByteArray> VectorToByteArray(Isolate* isolate,
+                                           base::Vector<T> data) {
   static_assert(std::is_trivial<T>::value);
 
   int byte_length = sizeof(T) * data.length();
-  Handle<ByteArray> byte_array = isolate->factory()->NewByteArray(byte_length);
+  Handle<TrustedByteArray> byte_array =
+      isolate->factory()->NewTrustedByteArray(byte_length);
   DisallowGarbageCollection no_gc;
   MemCopy(byte_array->begin(), data.begin(), byte_length);
   return byte_array;
@@ -66,7 +71,7 @@ Handle<ByteArray> VectorToByteArray(Isolate* isolate, base::Vector<T> data) {
 namespace {
 
 struct CompilationResult {
-  Handle<ByteArray> bytecode;
+  Handle<TrustedByteArray> bytecode;
   Handle<FixedArray> capture_name_map;
 };
 
@@ -107,7 +112,7 @@ base::Optional<CompilationResult> CompileImpl(Isolate* isolate,
 
 bool ExperimentalRegExp::Compile(Isolate* isolate, DirectHandle<JSRegExp> re) {
   DCHECK(v8_flags.enable_experimental_regexp_engine);
-  DCHECK_EQ(re->type_tag(), JSRegExp::EXPERIMENTAL);
+  DCHECK_EQ(re->type_tag(isolate), JSRegExp::EXPERIMENTAL);
 #ifdef VERIFY_HEAP
   if (v8_flags.verify_heap) re->JSRegExpVerify(isolate);
 #endif
@@ -125,13 +130,13 @@ bool ExperimentalRegExp::Compile(Isolate* isolate, DirectHandle<JSRegExp> re) {
   }
 
   re->set_bytecode_and_trampoline(isolate, compilation_result->bytecode);
-  re->set_capture_name_map(compilation_result->capture_name_map);
+  re->set_capture_name_map(isolate, compilation_result->capture_name_map);
 
   return true;
 }
 
 base::Vector<RegExpInstruction> AsInstructionSequence(
-    Tagged<ByteArray> raw_bytes) {
+    Tagged<TrustedByteArray> raw_bytes) {
   RegExpInstruction* inst_begin =
       reinterpret_cast<RegExpInstruction*>(raw_bytes->begin());
   int inst_num = raw_bytes->length() / sizeof(RegExpInstruction);
@@ -142,7 +147,7 @@ base::Vector<RegExpInstruction> AsInstructionSequence(
 namespace {
 
 int32_t ExecRawImpl(Isolate* isolate, RegExp::CallOrigin call_origin,
-                    Tagged<ByteArray> bytecode, Tagged<String> subject,
+                    Tagged<TrustedByteArray> bytecode, Tagged<String> subject,
                     int capture_count, int32_t* output_registers,
                     int32_t output_register_count, int32_t subject_index) {
   DisallowGarbageCollection no_gc;
@@ -177,10 +182,10 @@ int32_t ExperimentalRegExp::ExecRaw(
   }
 
   static constexpr bool kIsLatin1 = true;
-  Tagged<ByteArray> bytecode = Cast<ByteArray>(regexp->bytecode(kIsLatin1));
+  Tagged<TrustedByteArray> bytecode = regexp->bytecode(isolate, kIsLatin1);
 
   return ExecRawImpl(isolate, call_origin, bytecode, subject,
-                     regexp->capture_count(), output_registers,
+                     regexp->capture_count(isolate), output_registers,
                      output_register_count, subject_index);
 }
 
@@ -211,7 +216,7 @@ MaybeHandle<Object> ExperimentalRegExp::Exec(
     int subject_index, Handle<RegExpMatchInfo> last_match_info,
     RegExp::ExecQuirks exec_quirks) {
   DCHECK(v8_flags.enable_experimental_regexp_engine);
-  DCHECK_EQ(regexp->type_tag(), JSRegExp::EXPERIMENTAL);
+  DCHECK_EQ(regexp->type_tag(isolate), JSRegExp::EXPERIMENTAL);
 #ifdef VERIFY_HEAP
   if (v8_flags.verify_heap) regexp->JSRegExpVerify(isolate);
 #endif
@@ -225,7 +230,7 @@ MaybeHandle<Object> ExperimentalRegExp::Exec(
 
   subject = String::Flatten(isolate, subject);
 
-  int capture_count = regexp->capture_count();
+  int capture_count = regexp->capture_count(isolate);
   int output_register_count = JSRegExp::RegistersForCaptureCount(capture_count);
 
   int32_t* output_registers;
@@ -286,7 +291,7 @@ int32_t ExperimentalRegExp::OneshotExecRaw(Isolate* isolate,
   DisallowGarbageCollection no_gc;
   return ExecRawImpl(isolate, RegExp::kFromRuntime,
                      *compilation_result->bytecode, *subject,
-                     regexp->capture_count(), output_registers,
+                     regexp->capture_count(isolate), output_registers,
                      output_register_count, subject_index);
 }
 
@@ -295,9 +300,9 @@ MaybeHandle<Object> ExperimentalRegExp::OneshotExec(
     int subject_index, Handle<RegExpMatchInfo> last_match_info,
     RegExp::ExecQuirks exec_quirks) {
   DCHECK(v8_flags.enable_experimental_regexp_engine_on_excessive_backtracks);
-  DCHECK_NE(regexp->type_tag(), JSRegExp::NOT_COMPILED);
+  DCHECK_NE(regexp->type_tag(isolate), JSRegExp::NOT_COMPILED);
 
-  int capture_count = regexp->capture_count();
+  int capture_count = regexp->capture_count(isolate);
   int output_register_count = JSRegExp::RegistersForCaptureCount(capture_count);
 
   int32_t* output_registers;

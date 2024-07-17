@@ -8,6 +8,7 @@
 #include "include/v8-regexp.h"
 #include "src/objects/contexts.h"
 #include "src/objects/js-array.h"
+#include "src/objects/objects-body-descriptors.h"
 #include "src/regexp/regexp-flags.h"
 #include "torque-generated/bit-fields.h"
 
@@ -18,6 +19,8 @@ namespace v8 {
 namespace internal {
 
 #include "torque-generated/src/objects/js-regexp-tq.inc"
+
+class RegExpData;
 
 // Regular expressions
 // The regular expression holds a single reference to a FixedArray in
@@ -38,7 +41,7 @@ namespace internal {
 class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
  public:
   enum Type {
-    NOT_COMPILED,  // Initial value. No data array has been set yet.
+    NOT_COMPILED,  // Initial value. No RegExpData has been set yet.
     ATOM,          // A simple string match.
     IRREGEXP,      // Compiled with Irregexp (code or bytecode).
     EXPERIMENTAL,  // Compiled to use the experimental linear time engine.
@@ -62,26 +65,33 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   inline Tagged<String> source() const;
   inline Flags flags() const;
 
-  // Data array field accessors.
+  DECL_TRUSTED_POINTER_ACCESSORS(data, RegExpData)
 
-  inline Type type_tag() const;
-  inline Tagged<String> atom_pattern() const;
+  // RegExpData field accessors.
+
+  inline Type type_tag(IsolateForSandbox isolate) const;
+  inline Tagged<String> atom_pattern(IsolateForSandbox isolate) const;
   // This could be a Smi kUninitializedValue or InstructionStream.
   V8_EXPORT_PRIVATE Tagged<Object> code(IsolateForSandbox isolate,
                                         bool is_latin1) const;
-  V8_EXPORT_PRIVATE void set_code(bool is_unicode, DirectHandle<Code> code);
-  // This could be a Smi kUninitializedValue or ByteArray.
-  V8_EXPORT_PRIVATE Tagged<Object> bytecode(bool is_latin1) const;
+  V8_EXPORT_PRIVATE void set_code(IsolateForSandbox isolate, bool is_unicode,
+                                  DirectHandle<Code> code);
+  V8_EXPORT_PRIVATE Tagged<TrustedByteArray> bytecode(IsolateForSandbox isolate,
+                                                      bool is_latin1) const;
   // Sets the bytecode as well as initializing trampoline slots to the
   // RegExpInterpreterTrampoline.
   void set_bytecode_and_trampoline(Isolate* isolate,
-                                   DirectHandle<ByteArray> bytecode);
-  inline int max_register_count() const;
+                                   DirectHandle<TrustedByteArray> bytecode);
+  inline int max_register_count(IsolateForSandbox isolate) const;
   // Number of captures (without the match itself).
-  inline int capture_count() const;
-  inline Tagged<Object> capture_name_map();
-  inline void set_capture_name_map(Handle<FixedArray> capture_name_map);
-  uint32_t backtrack_limit() const;
+  inline int capture_count(IsolateForSandbox isolate) const;
+  inline Tagged<Object> capture_name_map(IsolateForSandbox isolate);
+  // TODO: Remove
+  inline void set_capture_name_map(IsolateForSandbox isolate,
+                                   Handle<FixedArray> capture_name_map);
+  inline void set_capture_name_map(Tagged<IrRegExpData> data,
+                                   Handle<FixedArray> capture_name_map);
+  uint32_t backtrack_limit(IsolateForSandbox isolate) const;
 
   static constexpr Flag AsJSRegExpFlag(RegExpFlag f) {
     return static_cast<Flag>(f);
@@ -121,15 +131,17 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
 
   inline Tagged<String> EscapedPattern();
 
-  bool CanTierUp();
-  bool MarkedForTierUp();
-  void ResetLastTierUpTick();
-  void TierUpTick();
-  void MarkTierUpForNextExec();
+  bool CanTierUp(IsolateForSandbox isolate);
+  bool MarkedForTierUp(IsolateForSandbox isolate);
+  void ResetLastTierUpTick(IsolateForSandbox isolate);
+  // TODO: Remove
+  void TierUpTick(IsolateForSandbox isolate);
+  void TierUpTick(Tagged<IrRegExpData> data);
+  void MarkTierUpForNextExec(IsolateForSandbox isolate);
 
-  bool ShouldProduceBytecode();
-  inline bool HasCompiledCode() const;
-  inline void DiscardCompiledCodeForSerialization();
+  bool ShouldProduceBytecode(IsolateForSandbox isolate);
+  inline bool HasCompiledCode(IsolateForSandbox isolate) const;
+  inline void DiscardCompiledCodeForSerialization(IsolateForSandbox isolate);
 
   static constexpr bool TypeSupportsCaptures(Type t) {
     return t == IRREGEXP || t == EXPERIMENTAL;
@@ -145,15 +157,6 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
     return (register_count - 2) / 2;
   }
 
-  static constexpr int code_index(bool is_latin1) {
-    return is_latin1 ? kIrregexpLatin1CodeIndex : kIrregexpUC16CodeIndex;
-  }
-
-  static constexpr int bytecode_index(bool is_latin1) {
-    return is_latin1 ? kIrregexpLatin1BytecodeIndex
-                     : kIrregexpUC16BytecodeIndex;
-  }
-
   // Dispatched behavior.
   DECL_PRINTER(JSRegExp)
   DECL_VERIFIER(JSRegExp)
@@ -165,69 +168,13 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   // The initial value of the last_index field on a new JSRegExp instance.
   static constexpr int kInitialLastIndexValue = 0;
 
-  // Indices in the data array.
-  static constexpr int kTagIndex = 0;
-  static constexpr int kSourceIndex = kTagIndex + 1;
-  static constexpr int kFlagsIndex = kSourceIndex + 1;
-  static constexpr int kFirstTypeSpecificIndex = kFlagsIndex + 1;
-  static constexpr int kMinDataArrayLength = kFirstTypeSpecificIndex;
-
-  // The data fields are used in different ways depending on the
-  // value of the tag.
-  // Atom regexps (literal strings).
-  static constexpr int kAtomPatternIndex = kFirstTypeSpecificIndex;
-  static constexpr int kAtomDataSize = kAtomPatternIndex + 1;
-
-  // A InstructionStream object or a Smi marker value equal to
-  // kUninitializedValue.
-  static constexpr int kIrregexpLatin1CodeIndex = kFirstTypeSpecificIndex;
-  static constexpr int kIrregexpUC16CodeIndex = kIrregexpLatin1CodeIndex + 1;
-  // A ByteArray object or a Smi marker value equal to kUninitializedValue.
-  static constexpr int kIrregexpLatin1BytecodeIndex =
-      kIrregexpUC16CodeIndex + 1;
-  static constexpr int kIrregexpUC16BytecodeIndex =
-      kIrregexpLatin1BytecodeIndex + 1;
-  // Maximal number of registers used by either Latin1 or UC16.
-  // Only used to check that there is enough stack space
-  static constexpr int kIrregexpMaxRegisterCountIndex =
-      kIrregexpUC16BytecodeIndex + 1;
-  // Number of captures in the compiled regexp.
-  static constexpr int kIrregexpCaptureCountIndex =
-      kIrregexpMaxRegisterCountIndex + 1;
-  // Maps names of named capture groups (at indices 2i) to their corresponding
-  // (1-based) capture group indices (at indices 2i + 1).
-  static constexpr int kIrregexpCaptureNameMapIndex =
-      kIrregexpCaptureCountIndex + 1;
-  // Tier-up ticks are set to the value of the tier-up ticks flag. The value is
-  // decremented on each execution of the bytecode, so that the tier-up
-  // happens once the ticks reach zero.
-  // This value is ignored if the regexp-tier-up flag isn't turned on.
-  static constexpr int kIrregexpTicksUntilTierUpIndex =
-      kIrregexpCaptureNameMapIndex + 1;
-  // A smi containing either the backtracking limit or kNoBacktrackLimit.
-  // TODO(jgruber): If needed, this limit could be packed into other fields
-  // above to save space.
-  static constexpr int kIrregexpBacktrackLimit =
-      kIrregexpTicksUntilTierUpIndex + 1;
-  static constexpr int kIrregexpDataSize = kIrregexpBacktrackLimit + 1;
-
-  // TODO(mbid,v8:10765): At the moment the EXPERIMENTAL data array conforms
-  // to the format of an IRREGEXP data array, with most fields set to some
-  // default/uninitialized value. This is because EXPERIMENTAL and IRREGEXP
-  // regexps take the same code path in `RegExpExecInternal`, which reads off
-  // various fields from the data array. `RegExpExecInternal` should probably
-  // distinguish between EXPERIMENTAL and IRREGEXP, and then we can get rid of
-  // all the IRREGEXP only fields.
-  static constexpr int kExperimentalDataSize = kIrregexpDataSize;
-
   // In-object fields.
   static constexpr int kLastIndexFieldIndex = 0;
   static constexpr int kInObjectFieldCount = 1;
 
   // The actual object size including in-object fields.
-  static constexpr int Size() {
-    return kHeaderSize + kInObjectFieldCount * kTaggedSize;
-  }
+  static constexpr int kSize = kHeaderSize + kInObjectFieldCount * kTaggedSize;
+  static constexpr int Size() { return kSize; }
 
   // Descriptor array index to important methods in the prototype.
   static constexpr int kExecFunctionDescriptorIndex = 1;
@@ -250,17 +197,135 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   // Maximum number of captures allowed.
   static constexpr int kMaxCaptures = 1 << 16;
 
+  class BodyDescriptor;
+
  private:
   using FlagsBuffer = base::EmbeddedVector<char, kFlagCount + 1>;
   inline static const char* FlagsToString(Flags flags, FlagsBuffer* out_buffer);
-
-  inline Tagged<Object> DataAt(int index) const;
-  inline void SetDataAt(int index, Tagged<Object> value);
 
   TQ_OBJECT_CONSTRUCTORS(JSRegExp)
 };
 
 DEFINE_OPERATORS_FOR_FLAGS(JSRegExp::Flags)
+
+class RegExpDataWrapper;
+
+class RegExpData : public ExposedTrustedObject {
+ public:
+  enum Type { NOT_COMPILED, ATOM, IRREGEXP, EXPERIMENTAL };
+
+  DECL_INT_ACCESSORS(type_tag)
+  DECL_ACCESSORS(source, Tagged<String>)
+  DECL_INT_ACCESSORS(flags)
+
+  DECL_ACCESSORS(wrapper, Tagged<RegExpDataWrapper>)
+
+  // Hash based on Source and Flags. Used for RegExp compilation cache.
+  uint32_t Hash() const;
+  DECL_PRINTER(RegExpData)
+  DECL_VERIFIER(RegExpData)
+
+#define FIELD_LIST(V)            \
+  V(kTypeTagOffset, kTaggedSize) \
+  V(kSourceOffset, kTaggedSize)  \
+  V(kFlagsOffset, kTaggedSize)   \
+  V(kWrapperOffset, kTaggedSize) \
+  V(kHeaderSize, 0)              \
+  V(kSize, 0)
+
+  DEFINE_FIELD_OFFSET_CONSTANTS(ExposedTrustedObject::kHeaderSize, FIELD_LIST)
+
+#undef FIELD_LIST
+
+  class BodyDescriptor;
+
+  OBJECT_CONSTRUCTORS(RegExpData, ExposedTrustedObject);
+};
+
+class RegExpDataWrapper : public Struct {
+ public:
+  DECL_TRUSTED_POINTER_ACCESSORS(data, RegExpData)
+
+  DECL_PRINTER(RegExpDataWrapper)
+  DECL_VERIFIER(RegExpDataWrapper)
+
+#define FIELD_LIST(V)                 \
+  V(kDataOffset, kTrustedPointerSize) \
+  V(kHeaderSize, 0)                   \
+  V(kSize, 0)
+
+  DEFINE_FIELD_OFFSET_CONSTANTS(Struct::kHeaderSize, FIELD_LIST)
+#undef FIELD_LIST
+
+  class BodyDescriptor;
+
+  OBJECT_CONSTRUCTORS(RegExpDataWrapper, Struct);
+};
+
+class AtomRegExpData : public RegExpData {
+ public:
+  DECL_ACCESSORS(pattern, Tagged<String>)
+
+  DECL_PRINTER(AtomRegExpData)
+  DECL_VERIFIER(AtomRegExpData)
+
+#define FIELD_LIST(V)            \
+  V(kPatternOffset, kTaggedSize) \
+  V(kHeaderSize, 0)              \
+  V(kSize, 0)
+
+  DEFINE_FIELD_OFFSET_CONSTANTS(RegExpData::kHeaderSize, FIELD_LIST)
+
+#undef FIELD_LIST
+
+  class BodyDescriptor;
+
+  OBJECT_CONSTRUCTORS(AtomRegExpData, RegExpData);
+};
+
+class IrRegExpData : public RegExpData {
+ public:
+  DECL_CODE_POINTER_ACCESSORS(latin1_code)
+  DECL_CODE_POINTER_ACCESSORS(uc16_code)
+  inline bool has_code(bool is_one_byte) const;
+  inline void set_code(bool is_one_byte, Tagged<Code> code);
+  inline Tagged<Code> code(IsolateForSandbox isolate, bool is_one_byte) const;
+  DECL_PROTECTED_POINTER_ACCESSORS(latin1_bytecode, TrustedByteArray)
+  DECL_PROTECTED_POINTER_ACCESSORS(uc16_bytecode, TrustedByteArray)
+  inline bool has_bytecode(bool is_one_byte) const;
+  inline void clear_bytecode(bool is_one_byte);
+  inline void set_bytecode(bool is_one_byte, Tagged<TrustedByteArray> bytecode);
+  inline Tagged<TrustedByteArray> bytecode(bool is_one_byte) const;
+  DECL_ACCESSORS(capture_name_map, Tagged<Object>)
+  DECL_INT_ACCESSORS(max_register_count)
+  DECL_INT_ACCESSORS(capture_count)
+  DECL_INT_ACCESSORS(ticks_until_tier_up)
+  DECL_INT_ACCESSORS(backtrack_limit)
+
+  DECL_PRINTER(IrRegExpData)
+  DECL_VERIFIER(IrRegExpData)
+
+#define FIELD_LIST(V)                             \
+  V(kLatin1CodeOffset, kIndirectPointerSize)      \
+  V(kUc16CodeOffset, kIndirectPointerSize)        \
+  V(kLatin1BytecodeOffset, kProtectedPointerSize) \
+  V(kUc16BytecodeOffset, kProtectedPointerSize)   \
+  V(kCaptureNameMapOffset, kTaggedSize)           \
+  V(kMaxRegisterCountOffset, kTaggedSize)         \
+  V(kCaptureCountOffset, kTaggedSize)             \
+  V(kTicksUntilTierUpOffset, kTaggedSize)         \
+  V(kBacktrackLimitOffset, kTaggedSize)           \
+  V(kHeaderSize, 0)                               \
+  V(kSize, 0)
+
+  DEFINE_FIELD_OFFSET_CONSTANTS(RegExpData::kHeaderSize, FIELD_LIST)
+
+#undef FIELD_LIST
+
+  class BodyDescriptor;
+
+  OBJECT_CONSTRUCTORS(IrRegExpData, RegExpData);
+};
 
 // JSRegExpResult is just a JSArray with a specific initial map.
 // This initial map adds in-object properties for "index" and "input"

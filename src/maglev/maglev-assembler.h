@@ -224,12 +224,11 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
   using OffsetTypeFor = std::conditional_t<store_mode == kField, int, Register>;
 
   template <StoreMode store_mode>
-  void CheckAndEmitDeferredWriteBarrier(Register object,
-                                        OffsetTypeFor<store_mode> offset,
-                                        Register value,
-                                        RegisterSnapshot register_snapshot,
-                                        ValueIsCompressed value_is_compressed,
-                                        ValueCanBeSmi value_can_be_smi);
+  void CheckAndEmitDeferredWriteBarrier(
+      Register object, OffsetTypeFor<store_mode> offset, Register value,
+      RegisterSnapshot register_snapshot, ValueIsCompressed value_is_compressed,
+      ValueCanBeSmi value_can_be_smi,
+      SlotDescriptor slot = SlotDescriptor::ForDirectPointerSlot());
 
   // Preserves all registers that are in the register snapshot, but is otherwise
   // allowed to clobber both input registers if they are not in the snapshot.
@@ -253,6 +252,16 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
                                      Tagged<Smi> value);
 
   inline void StoreInt32Field(Register object, int offset, int32_t value);
+
+#ifdef V8_ENABLE_SANDBOX
+  void StoreTrustedPointerFieldWithWriteBarrier(
+      Register object, int offset, Register value,
+      RegisterSnapshot register_snapshot, IndirectPointerTag tag);
+  inline void StoreTrustedPointerFieldNoWriteBarrier(Register object,
+                                                     int offset,
+                                                     Register value);
+#endif  // V8_ENABLE_SANDBOX
+
   inline void StoreField(MemOperand operand, Register value, int element_size);
   inline void ReverseByteOrder(Register value, int element_size);
 

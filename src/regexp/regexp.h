@@ -16,6 +16,7 @@ namespace internal {
 
 class JSRegExp;
 class RegExpCapture;
+class RegExpData;
 class RegExpMatchInfo;
 class RegExpNode;
 class RegExpTree;

@@ -12,7 +12,7 @@
 namespace v8 {
 namespace internal {
 
-class ByteArray;
+class TrustedByteArray;
 
 class V8_EXPORT_PRIVATE IrregexpInterpreter : public AllStatic {
  public:
@@ -52,7 +52,8 @@ class V8_EXPORT_PRIVATE IrregexpInterpreter : public AllStatic {
                                    RegExp::CallOrigin call_origin,
                                    Isolate* isolate, Address regexp);
 
-  static Result MatchInternal(Isolate* isolate, Tagged<ByteArray> code_array,
+  static Result MatchInternal(Isolate* isolate,
+                              Tagged<TrustedByteArray> code_array,
                               Tagged<String> subject_string,
                               int* output_registers, int output_register_count,
                               int total_register_count, int start_position,

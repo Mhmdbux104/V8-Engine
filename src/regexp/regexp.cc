@@ -95,16 +95,6 @@ class RegExpImpl final : public AllStatic {
                       RegExpFlags flags, Handle<String> pattern,
                       Handle<String> sample_subject, bool is_one_byte,
                       uint32_t& backtrack_limit);
-
-  // For acting on the JSRegExp data FixedArray.
-  static int IrregexpMaxRegisterCount(Tagged<FixedArray> re);
-  static void SetIrregexpMaxRegisterCount(Tagged<FixedArray> re, int value);
-  static int IrregexpNumberOfCaptures(Tagged<FixedArray> re);
-  static Tagged<ByteArray> IrregexpByteCode(Tagged<FixedArray> re,
-                                            bool is_one_byte);
-  static Tagged<Code> IrregexpNativeCode(IsolateForSandbox isolate,
-                                         Tagged<FixedArray> re,
-                                         bool is_one_byte);
 };
 
 // static
@@ -211,9 +201,9 @@ MaybeHandle<Object> RegExp::Compile(Isolate* isolate, Handle<JSRegExp> re,
   CompilationCache* compilation_cache = nullptr;
   if (is_compilation_cache_enabled) {
     compilation_cache = isolate->compilation_cache();
-    MaybeHandle<FixedArray> maybe_cached = compilation_cache->LookupRegExp(
+    MaybeHandle<RegExpData> maybe_cached = compilation_cache->LookupRegExp(
         pattern, JSRegExp::AsJSRegExpFlags(flags));
-    Handle<FixedArray> cached;
+    Handle<RegExpData> cached;
     if (maybe_cached.ToHandle(&cached)) {
       re->set_data(*cached);
       return re;
@@ -275,10 +265,9 @@ MaybeHandle<Object> RegExp::Compile(Isolate* isolate, Handle<JSRegExp> re,
     RegExpImpl::IrregexpInitialize(isolate, re, pattern, flags,
                                    parse_result.capture_count, backtrack_limit);
   }
-  DCHECK(IsFixedArray(re->data()));
   // Compilation succeeded so the data is set on the regexp
   // and we can store it in the cache.
-  Handle<FixedArray> data(Cast<FixedArray>(re->data()), isolate);
+  Handle<RegExpData> data(re->data(isolate), isolate);
   if (is_compilation_cache_enabled) {
     compilation_cache->PutRegExp(pattern, JSRegExp::AsJSRegExpFlags(flags),
                                  data);
@@ -290,7 +279,7 @@ MaybeHandle<Object> RegExp::Compile(Isolate* isolate, Handle<JSRegExp> re,
 // static
 bool RegExp::EnsureFullyCompiled(Isolate* isolate, Handle<JSRegExp> re,
                                  Handle<String> subject) {
-  switch (re->type_tag()) {
+  switch (re->type_tag(isolate)) {
     case JSRegExp::NOT_COMPILED:
       UNREACHABLE();
     case JSRegExp::ATOM:
@@ -325,7 +314,7 @@ MaybeHandle<Object> RegExp::Exec(Isolate* isolate, Handle<JSRegExp> regexp,
                                  Handle<String> subject, int index,
                                  Handle<RegExpMatchInfo> last_match_info,
                                  ExecQuirks exec_quirks) {
-  switch (regexp->type_tag()) {
+  switch (regexp->type_tag(isolate)) {
     case JSRegExp::NOT_COMPILED:
       UNREACHABLE();
     case JSRegExp::ATOM:
@@ -377,7 +366,7 @@ int RegExpImpl::AtomExecRaw(Isolate* isolate, DirectHandle<JSRegExp> regexp,
   subject = String::Flatten(isolate, subject);
   DisallowGarbageCollection no_gc;  // ensure vectors stay valid
 
-  Tagged<String> needle = regexp->atom_pattern();
+  Tagged<String> needle = regexp->atom_pattern(isolate);
   int needle_len = needle->length();
   DCHECK(needle->IsFlat());
   DCHECK_LT(0, needle_len);
@@ -445,15 +434,15 @@ Handle<Object> RegExpImpl::AtomExec(Isolate* isolate, DirectHandle<JSRegExp> re,
 bool RegExpImpl::EnsureCompiledIrregexp(Isolate* isolate, Handle<JSRegExp> re,
                                         Handle<String> sample_subject,
                                         bool is_one_byte) {
-  Tagged<Object> compiled_code = re->code(isolate, is_one_byte);
-  Tagged<Object> bytecode = re->bytecode(is_one_byte);
-  bool needs_initial_compilation =
-      compiled_code == Smi::FromInt(JSRegExp::kUninitializedValue);
+  Tagged<RegExpData> data = re->data(isolate);
+  SBXCHECK(Is<IrRegExpData>(data));
+  Tagged<IrRegExpData> re_data = Cast<IrRegExpData>(data);
+  bool has_bytecode = re_data->has_bytecode(is_one_byte);
+  bool needs_initial_compilation = !re_data->has_code(is_one_byte);
   // Recompile is needed when we're dealing with the first execution of the
   // regexp after the decision to tier up has been made. If the tiering up
   // strategy is not in use, this value is always false.
-  bool needs_tier_up_compilation =
-      re->MarkedForTierUp() && IsByteArray(bytecode);
+  bool needs_tier_up_compilation = re->MarkedForTierUp(isolate) && has_bytecode;
 
   if (v8_flags.trace_regexp_tier_up && needs_tier_up_compilation) {
     PrintF("JSRegExp object %p needs tier-up compilation\n",
@@ -461,12 +450,12 @@ bool RegExpImpl::EnsureCompiledIrregexp(Isolate* isolate, Handle<JSRegExp> re,
   }
 
   if (!needs_initial_compilation && !needs_tier_up_compilation) {
-    DCHECK(IsCode(compiled_code));
-    DCHECK_IMPLIES(v8_flags.regexp_interpret_all, IsByteArray(bytecode));
+    DCHECK(re_data->has_code(is_one_byte));
+    DCHECK_IMPLIES(v8_flags.regexp_interpret_all, has_bytecode);
     return true;
   }
 
-  DCHECK_IMPLIES(needs_tier_up_compilation, IsByteArray(bytecode));
+  DCHECK_IMPLIES(needs_tier_up_compilation, has_bytecode);
 
   return CompileIrregexp(isolate, re, sample_subject, is_one_byte);
 }
@@ -477,26 +466,26 @@ namespace {
 bool RegExpCodeIsValidForPreCompilation(IsolateForSandbox isolate,
                                         DirectHandle<JSRegExp> re,
                                         bool is_one_byte) {
-  Tagged<Object> entry = re->code(isolate, is_one_byte);
-  Tagged<Object> bytecode = re->bytecode(is_one_byte);
+  Tagged<RegExpData> data = re->data(isolate);
+  SBXCHECK(Is<IrRegExpData>(data));
+  Tagged<IrRegExpData> re_data = Cast<IrRegExpData>(data);
+  bool has_code = re_data->has_code(is_one_byte);
+  bool has_bytecode = re_data->has_bytecode(is_one_byte);
+  // TODO: Update comment.
   // If we're not using the tier-up strategy, entry can only be a smi
   // representing an uncompiled regexp here. If we're using the tier-up
   // strategy, entry can still be a smi representing an uncompiled regexp, when
   // compiling the regexp before the tier-up, or it can contain a trampoline to
   // the regexp interpreter, in which case the bytecode field contains compiled
   // bytecode, when recompiling the regexp after the tier-up. If the
-  // tier-up was forced, which happens for global replaces, entry is a smi
+  // tier-up was forced, which happens for global replaces, entry is cleared
   // representing an uncompiled regexp, even though we're "recompiling" after
   // the tier-up.
-  if (re->ShouldProduceBytecode()) {
-    DCHECK(IsSmi(entry));
-    DCHECK(IsSmi(bytecode));
-    int entry_value = Smi::ToInt(entry);
-    int bytecode_value = Smi::ToInt(bytecode);
-    DCHECK_EQ(JSRegExp::kUninitializedValue, entry_value);
-    DCHECK_EQ(JSRegExp::kUninitializedValue, bytecode_value);
+  if (re->ShouldProduceBytecode(isolate)) {
+    DCHECK(!has_code);
+    DCHECK(!has_bytecode);
   } else {
-    DCHECK(IsSmi(entry) || (IsCode(entry) && IsByteArray(bytecode)));
+    DCHECK_IMPLIES(has_code, has_bytecode);
   }
 
   return true;
@@ -574,10 +563,10 @@ bool RegExpImpl::CompileIrregexp(Isolate* isolate, DirectHandle<JSRegExp> re,
   // happened yet. The compilation target is a kNative if we're using the
   // tier-up strategy and we need to recompile to tier-up, or if we're producing
   // native code for all regexp objects.
-  compile_data.compilation_target = re->ShouldProduceBytecode()
+  compile_data.compilation_target = re->ShouldProduceBytecode(isolate)
                                         ? RegExpCompilationTarget::kBytecode
                                         : RegExpCompilationTarget::kNative;
-  uint32_t backtrack_limit = re->backtrack_limit();
+  uint32_t backtrack_limit = re->backtrack_limit(isolate);
   const bool compilation_succeeded =
       Compile(isolate, &zone, &compile_data, flags, pattern, sample_subject,
               is_one_byte, backtrack_limit);
@@ -587,68 +576,45 @@ bool RegExpImpl::CompileIrregexp(Isolate* isolate, DirectHandle<JSRegExp> re,
     return false;
   }
 
-  DirectHandle<FixedArray> data(Cast<FixedArray>(re->data()), isolate);
+  Tagged<RegExpData> data(re->data(isolate));
+  SBXCHECK(Is<IrRegExpData>(data));
+  DirectHandle<IrRegExpData> re_data(Cast<IrRegExpData>(data), isolate);
   if (compile_data.compilation_target == RegExpCompilationTarget::kNative) {
-    Tagged<Code> code = Cast<Code>(*compile_data.code);
-    data->set(JSRegExp::code_index(is_one_byte), code->wrapper());
+    re_data->set_code(is_one_byte, Cast<Code>(*compile_data.code));
 
     // Reset bytecode to uninitialized. In case we use tier-up we know that
     // tier-up has happened this way.
-    data->set(JSRegExp::bytecode_index(is_one_byte),
-              Smi::FromInt(JSRegExp::kUninitializedValue));
+    re_data->clear_bytecode(is_one_byte);
   } else {
     DCHECK_EQ(compile_data.compilation_target,
               RegExpCompilationTarget::kBytecode);
     // Store code generated by compiler in bytecode and trampoline to
     // interpreter in code.
-    data->set(JSRegExp::bytecode_index(is_one_byte), *compile_data.code);
+    re_data->set_bytecode(is_one_byte,
+                          Cast<TrustedByteArray>(*compile_data.code));
     DirectHandle<Code> trampoline =
         BUILTIN_CODE(isolate, RegExpInterpreterTrampoline);
-    data->set(JSRegExp::code_index(is_one_byte), trampoline->wrapper());
+    re_data->set_code(is_one_byte, *trampoline);
   }
   Handle<FixedArray> capture_name_map =
       RegExp::CreateCaptureNameMap(isolate, compile_data.named_captures);
-  re->set_capture_name_map(capture_name_map);
-  int register_max = IrregexpMaxRegisterCount(*data);
+  re->set_capture_name_map(*re_data, capture_name_map);
+  int register_max = re_data->max_register_count();
   if (compile_data.register_count > register_max) {
-    SetIrregexpMaxRegisterCount(*data, compile_data.register_count);
+    re_data->set_max_register_count(compile_data.register_count);
   }
-  data->set(JSRegExp::kIrregexpBacktrackLimit, Smi::FromInt(backtrack_limit));
+  re_data->set_backtrack_limit(backtrack_limit);
 
   if (v8_flags.trace_regexp_tier_up) {
     PrintF("JSRegExp object %p %s size: %d\n",
            reinterpret_cast<void*>(re->ptr()),
-           re->ShouldProduceBytecode() ? "bytecode" : "native code",
-           re->ShouldProduceBytecode()
-               ? IrregexpByteCode(*data, is_one_byte)->AllocatedSize()
-               : IrregexpNativeCode(isolate, *data, is_one_byte)->Size());
+           re->ShouldProduceBytecode(isolate) ? "bytecode" : "native code",
+           re->ShouldProduceBytecode(isolate)
+               ? re_data->bytecode(is_one_byte)->AllocatedSize()
+               : re_data->code(isolate, is_one_byte)->Size());
   }
 
   return true;
-}
-
-int RegExpImpl::IrregexpMaxRegisterCount(Tagged<FixedArray> re) {
-  return Smi::ToInt(re->get(JSRegExp::kIrregexpMaxRegisterCountIndex));
-}
-
-void RegExpImpl::SetIrregexpMaxRegisterCount(Tagged<FixedArray> re, int value) {
-  re->set(JSRegExp::kIrregexpMaxRegisterCountIndex, Smi::FromInt(value));
-}
-
-int RegExpImpl::IrregexpNumberOfCaptures(Tagged<FixedArray> re) {
-  return Smi::ToInt(re->get(JSRegExp::kIrregexpCaptureCountIndex));
-}
-
-Tagged<ByteArray> RegExpImpl::IrregexpByteCode(Tagged<FixedArray> re,
-                                               bool is_one_byte) {
-  return Cast<ByteArray>(re->get(JSRegExp::bytecode_index(is_one_byte)));
-}
-
-Tagged<Code> RegExpImpl::IrregexpNativeCode(IsolateForSandbox isolate,
-                                            Tagged<FixedArray> re,
-                                            bool is_one_byte) {
-  return Cast<CodeWrapper>(re->get(JSRegExp::code_index(is_one_byte)))
-      ->code(isolate);
 }
 
 void RegExpImpl::IrregexpInitialize(Isolate* isolate, DirectHandle<JSRegExp> re,
@@ -675,7 +641,7 @@ int RegExpImpl::IrregexpPrepare(Isolate* isolate, Handle<JSRegExp> regexp,
 
   // Only reserve room for output captures. Internal registers are allocated by
   // the engine.
-  return JSRegExp::RegistersForCaptureCount(regexp->capture_count());
+  return JSRegExp::RegistersForCaptureCount(regexp->capture_count(isolate));
 }
 
 int RegExpImpl::IrregexpExecRaw(Isolate* isolate, Handle<JSRegExp> regexp,
@@ -685,11 +651,11 @@ int RegExpImpl::IrregexpExecRaw(Isolate* isolate, Handle<JSRegExp> regexp,
   DCHECK_LE(index, subject->length());
   DCHECK(subject->IsFlat());
   DCHECK_GE(output_size,
-            JSRegExp::RegistersForCaptureCount(regexp->capture_count()));
+            JSRegExp::RegistersForCaptureCount(regexp->capture_count(isolate)));
 
   bool is_one_byte = String::IsOneByteRepresentationUnderneath(*subject);
 
-  if (!regexp->ShouldProduceBytecode()) {
+  if (!regexp->ShouldProduceBytecode(isolate)) {
     do {
       EnsureCompiledIrregexp(isolate, regexp, subject, is_one_byte);
       // The stack is used to allocate registers for the compiled regexp code.
@@ -719,7 +685,7 @@ int RegExpImpl::IrregexpExecRaw(Isolate* isolate, Handle<JSRegExp> regexp,
     } while (true);
     UNREACHABLE();
   } else {
-    DCHECK(regexp->ShouldProduceBytecode());
+    DCHECK(regexp->ShouldProduceBytecode(isolate));
 
     do {
       IrregexpInterpreter::Result result =
@@ -738,7 +704,7 @@ int RegExpImpl::IrregexpExecRaw(Isolate* isolate, Handle<JSRegExp> regexp,
           // The string has changed representation, and we must restart the
           // match.
           // We need to reset the tier up to start over with compilation.
-          if (v8_flags.regexp_tier_up) regexp->ResetLastTierUpTick();
+          if (v8_flags.regexp_tier_up) regexp->ResetLastTierUpTick(isolate);
           is_one_byte = String::IsOneByteRepresentationUnderneath(*subject);
           EnsureCompiledIrregexp(isolate, regexp, subject, is_one_byte);
           break;
@@ -752,12 +718,13 @@ MaybeHandle<Object> RegExpImpl::IrregexpExec(
     Isolate* isolate, Handle<JSRegExp> regexp, Handle<String> subject,
     int previous_index, Handle<RegExpMatchInfo> last_match_info,
     RegExp::ExecQuirks exec_quirks) {
-  DCHECK_EQ(regexp->type_tag(), JSRegExp::IRREGEXP);
+  DCHECK_EQ(regexp->type_tag(isolate), JSRegExp::IRREGEXP);
 
   subject = String::Flatten(isolate, subject);
 
 #ifdef DEBUG
-  if (v8_flags.trace_regexp_bytecodes && regexp->ShouldProduceBytecode()) {
+  if (v8_flags.trace_regexp_bytecodes &&
+      regexp->ShouldProduceBytecode(isolate)) {
     PrintF("\n\nRegexp match:   /%s/\n\n", regexp->source()->ToCString().get());
     PrintF("\n\nSubject string: '%s'\n\n", subject->ToCString().get());
   }
@@ -769,7 +736,7 @@ MaybeHandle<Object> RegExpImpl::IrregexpExec(
   // subject string length is equal or greater than the given heuristic value.
   if (v8_flags.regexp_tier_up &&
       subject->length() >= JSRegExp::kTierUpForSubjectLengthValue) {
-    regexp->MarkTierUpForNextExec();
+    regexp->MarkTierUpForNextExec(isolate);
     if (v8_flags.trace_regexp_tier_up) {
       PrintF(
           "Forcing tier-up for very long strings in "
@@ -805,7 +772,7 @@ MaybeHandle<Object> RegExpImpl::IrregexpExec(
         return isolate->factory()->null_value();
       }
     }
-    int capture_count = regexp->capture_count();
+    int capture_count = regexp->capture_count(isolate);
     return RegExp::SetLastMatchInfo(isolate, last_match_info, subject,
                                     capture_count, output_registers);
   } else if (res == RegExp::RE_FALLBACK_TO_EXPERIMENTAL) {
@@ -1074,7 +1041,7 @@ RegExpGlobalCache::RegExpGlobalCache(Handle<JSRegExp> regexp,
       isolate_(isolate) {
   DCHECK(IsGlobal(JSRegExp::AsRegExpFlags(regexp->flags())));
 
-  switch (regexp_->type_tag()) {
+  switch (regexp_->type_tag(isolate)) {
     case JSRegExp::NOT_COMPILED:
       UNREACHABLE();
     case JSRegExp::ATOM: {
@@ -1092,7 +1059,7 @@ RegExpGlobalCache::RegExpGlobalCache(Handle<JSRegExp> regexp,
         num_matches_ = -1;  // Signal exception.
         return;
       }
-      if (regexp->ShouldProduceBytecode()) {
+      if (regexp->ShouldProduceBytecode(isolate)) {
         // Global loop in interpreted regexp is not implemented.  We choose the
         // size of the offsets vector so that it can only store one match.
         register_array_size_ = registers_per_match_;
@@ -1111,7 +1078,7 @@ RegExpGlobalCache::RegExpGlobalCache(Handle<JSRegExp> regexp,
         return;
       }
       registers_per_match_ =
-          JSRegExp::RegistersForCaptureCount(regexp->capture_count());
+          JSRegExp::RegistersForCaptureCount(regexp->capture_count(isolate));
       register_array_size_ = std::max(
           {registers_per_match_, Isolate::kJSRegexpStaticOffsetsVectorSize});
       break;
@@ -1172,7 +1139,7 @@ int32_t* RegExpGlobalCache::FetchNext() {
         &register_array_[(current_match_index_ - 1) * registers_per_match_];
     int last_end_index = last_match[1];
 
-    switch (regexp_->type_tag()) {
+    switch (regexp_->type_tag(isolate_)) {
       case JSRegExp::NOT_COMPILED:
         UNREACHABLE();
       case JSRegExp::ATOM:
@@ -1252,7 +1219,7 @@ Tagged<Object> RegExpResultsCache::Lookup(Heap* heap, Tagged<String> key_string,
     cache = heap->string_split_cache();
   } else {
     DCHECK(type == REGEXP_MULTIPLE_INDICES);
-    DCHECK(IsFixedArray(key_pattern));
+    DCHECK(IsRegExpData(key_pattern));
     cache = heap->regexp_multiple_cache();
   }
 
@@ -1288,7 +1255,7 @@ void RegExpResultsCache::Enter(Isolate* isolate,
     cache = factory->string_split_cache();
   } else {
     DCHECK(type == REGEXP_MULTIPLE_INDICES);
-    DCHECK(IsFixedArray(*key_pattern));
+    DCHECK(IsRegExpData(*key_pattern));
     cache = factory->regexp_multiple_cache();
   }
 

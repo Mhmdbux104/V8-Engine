@@ -108,6 +108,9 @@ class GraphProcessor {
     process_constants(graph->uint32());
     process_constants(graph->float64());
     process_constants(graph->external_references());
+#ifdef V8_ENABLE_SANDBOX
+    process_constants(graph->trusted_constants());
+#endif  // V8_ENABLE_SANDBOX
 
     for (block_it_ = graph->begin(); block_it_ != graph->end(); ++block_it_) {
       BasicBlock* block = *block_it_;
