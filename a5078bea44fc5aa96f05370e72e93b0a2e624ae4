@@ -51,6 +51,24 @@
       "parentUuid": "6a62eb20_57e1c154",
       "revId": "a5078bea44fc5aa96f05370e72e93b0a2e624ae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37819f6_1da1628d",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-17T08:07:56Z",
+      "side": 1,
+      "message": "We could perhaps also pass the ParseInfo into DeserializeScopeChain, and set it there? I\u0027m ok with either though.",
+      "parentUuid": "78ff531e_f690fa84",
+      "revId": "a5078bea44fc5aa96f05370e72e93b0a2e624ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
