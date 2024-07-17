@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95595fad_a8075441",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-17T12:07:09Z",
+      "side": 1,
+      "message": "I guess now with UncompressedTaggedPointer we don\u0027t need an offset anymore. Thanks for fixing it.",
+      "parentUuid": "7b167350_7ee74d69",
+      "revId": "978010c2884523054e318c74e60f056e0110772e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33243eab_2f89372d",
