@@ -16,6 +16,40 @@
       "message": "Hi Clemens,\n\nAs discussed, here\u0027s the CL to pass down the liftoff zone to the assembler, and make use of it for `unresolved_branches_`. I decide to pass it to the assembler rather than only the macro-assembler, as I expect we\u0027ll want to use the zone for other data structures, and this CL is just a starting point.\n\nWDYT?",
       "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74fdf136_cf9b629f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-17T10:54:35Z",
+      "side": 1,
+      "message": "Thanks for working on this! See comment below.",
+      "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ab078d_60ee84ff",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-17T10:54:35Z",
+      "side": 1,
+      "message": "Having such local `AccountingAllocator`s contradicts the idea of that class. We want to account for all usage of memory (at least all bigger chunks). So we usually use the `Isolate`\u0027s allocator or some other \"global\" one like the `WasmEngine`\u0027s.\n\nI would propose to add two constructors, one with a `Zone*` and one with an `AccountingAllocator*`, which then constructs a new zone (maybe in a `std::optional\u003cZone\u003e`?).\n\nSecond, I am not sure if any other assemblers will make use of the `Zone`. Most assemblers are much simpler than arm\u0027s. I would propose to only allocate and store the `Zone` in the platform-specific assemblers which really use it. We should keep the constructors in sync, but other platforms would just not use the passed `Zone*` or `AccountingAllocator*`.",
+      "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
