@@ -34,6 +34,24 @@
       "parentUuid": "d38fabca_d35e6221",
       "revId": "65775ac530f0aa6808bf856e1b9bfc5b3fbd7f6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a81c1c_406c4896",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-17T08:34:17Z",
+      "side": 1,
+      "message": "Interestingly, the effect_level is indeed already checked before calling CanMoveProtectedLoad (by CanBeMemoryOperand).\n\nI\u0027m guessing that protected loads don\u0027t increase the effect level, and that\u0027s why you need the additional CanMoveProtectedLoad? If so, then maybe protected loads should instead increase the effect level no?",
+      "parentUuid": "545d37fd_78eab88b",
+      "revId": "65775ac530f0aa6808bf856e1b9bfc5b3fbd7f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
