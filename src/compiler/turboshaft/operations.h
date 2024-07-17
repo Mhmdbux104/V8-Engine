@@ -3420,8 +3420,14 @@ struct JSStackCheckOp : FixedArityOperationT<2, JSStackCheckOp> {
       case Kind::kFunctionEntry:
         return OpEffects().CanCallAnything();
       case Kind::kLoop:
-        // Loop body iteration stack checks can't write memory or allocate.
-        return OpEffects().CanDependOnChecks().CanDeopt().CanReadHeapMemory();
+        // Loop body iteration stack checks cannot write existing memory. Note
+        // that it can allocate and trigger GCs, but it shouldn't write to
+        // existing memory.
+        return OpEffects()
+            .CanDependOnChecks()
+            .CanDeopt()
+            .CanReadHeapMemory()
+            .CanAllocate();
     }
   }
 
