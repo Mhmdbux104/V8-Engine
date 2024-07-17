@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f1ed71_0af3fc6d",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-17T15:16:26Z",
+      "side": 0,
+      "message": "Why this change? I don\u0027t see `val_` getting modified anywhere.\n\nSame for line 1125.",
+      "range": {
+        "startLine": 1037,
+        "startChar": 2,
+        "endLine": 1037,
+        "endChar": 7
+      },
+      "revId": "b2877d2fbf824bb5e81574471f6098e44ee43daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
