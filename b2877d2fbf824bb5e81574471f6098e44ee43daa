@@ -22,6 +22,30 @@
       },
       "revId": "b2877d2fbf824bb5e81574471f6098e44ee43daa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e128ab3a_162d33a6",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-07-17T16:26:47Z",
+      "side": 0,
+      "message": "It is actually modified in src/wasm/baseline/liftoff-compiler.cc:3622 by assignment constructor. Same for store.",
+      "parentUuid": "83f1ed71_0af3fc6d",
+      "range": {
+        "startLine": 1037,
+        "startChar": 2,
+        "endLine": 1037,
+        "endChar": 7
+      },
+      "revId": "b2877d2fbf824bb5e81574471f6098e44ee43daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

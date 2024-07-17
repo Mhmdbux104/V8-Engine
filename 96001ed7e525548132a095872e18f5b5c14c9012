@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f250bd_bf23a1d2",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-07-17T16:26:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8d0073e_ff8d7bda",
+      "range": {
+        "startLine": 1445,
+        "startChar": 0,
+        "endLine": 1445,
+        "endChar": 63
+      },
+      "revId": "96001ed7e525548132a095872e18f5b5c14c9012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "632c95b7_5270ea71",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-07-17T15:16:26Z",
       "side": 1,
       "message": "Even when the feature is fully implemented, we\u0027ll only need this class in a handful of compilation units, right? So rather than including `memory.h` and `third_party/.../fp16.h` in this extremely common header, I\u0027d prefer introducing a new header file containing just this (and, perhaps, future additional fp16 helpers). How about `src/wasm/float16.h`?",
+      "range": {
+        "startLine": 848,
+        "startChar": 0,
+        "endLine": 848,
+        "endChar": 13
+      },
+      "revId": "96001ed7e525548132a095872e18f5b5c14c9012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5bf1bc_c6d8ee41",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-07-17T16:26:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "632c95b7_5270ea71",
       "range": {
         "startLine": 848,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "097e4b0b_99700219",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2311,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-07-17T16:26:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fad9b09_b2e011db",
+      "range": {
+        "startLine": 2311,
+        "startChar": 52,
+        "endLine": 2311,
+        "endChar": 53
+      },
+      "revId": "96001ed7e525548132a095872e18f5b5c14c9012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "407041ef_5d75a6ab",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-07-17T15:16:26Z",
       "side": 1,
       "message": "Why not `length`?",
+      "range": {
+        "startLine": 2314,
+        "startChar": 19,
+        "endLine": 2314,
+        "endChar": 20
+      },
+      "revId": "96001ed7e525548132a095872e18f5b5c14c9012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f7ab1a_67605db0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2314,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-07-17T16:26:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "407041ef_5d75a6ab",
       "range": {
         "startLine": 2314,
         "startChar": 19,
