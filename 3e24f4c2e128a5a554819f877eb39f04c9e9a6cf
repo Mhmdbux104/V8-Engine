@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22fe5eb5_21f4a587",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-17T10:39:02Z",
+      "side": 1,
+      "message": "Done. I guess, this could be renamed to `experimental_max_wasm_functions` if we are concerned about potential security impacts when bumping this limit to high. So far however it seems it\u0027s mostly about being smaller than 31 or 32 bits(?), so that wouldn\u0027t be much of an issue as a module with that many functions probably won\u0027t get very far in V8.",
+      "parentUuid": "f2db5619_3deccc7c",
+      "range": {
+        "startLine": 1557,
+        "startChar": 45,
+        "endLine": 1557,
+        "endChar": 66
+      },
+      "revId": "3e24f4c2e128a5a554819f877eb39f04c9e9a6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d524a0a5_637fd4c3",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 1
@@ -72,6 +96,24 @@
       "side": 1,
       "message": "I think this should be `kV8MaxWasmTotalFunctions \u003c kCallIndirect` here, since `sentinel_or_target` is used to record/process feedback for a direct call target function index, even if that function is imported, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-compiler.cc;l\u003d1514?q\u003dsentinel_or_target\n\nSo thanks for clarifying the meaning with your renaming!",
       "parentUuid": "d524a0a5_637fd4c3",
+      "revId": "3e24f4c2e128a5a554819f877eb39f04c9e9a6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "568458b8_8e076055",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-17T10:39:02Z",
+      "side": 1,
+      "message": "Thanks, done",
+      "parentUuid": "69505a2a_85f2cee7",
       "revId": "3e24f4c2e128a5a554819f877eb39f04c9e9a6cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
