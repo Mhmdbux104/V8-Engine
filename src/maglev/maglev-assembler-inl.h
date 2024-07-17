@@ -93,6 +93,10 @@ struct CopyForDeferredHelper<ZoneLabelRef>
 template <>
 struct CopyForDeferredHelper<MapCompare>
     : public CopyForDeferredByValue<MapCompare> {};
+// SlotDescriptor is copied by value.
+template <>
+struct CopyForDeferredHelper<SlotDescriptor>
+    : public CopyForDeferredByValue<SlotDescriptor> {};
 // RegList are copied by value.
 template <>
 struct CopyForDeferredHelper<RegList> : public CopyForDeferredByValue<RegList> {

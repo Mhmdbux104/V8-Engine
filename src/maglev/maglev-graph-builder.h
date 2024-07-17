@@ -1339,6 +1339,9 @@ class MaglevGraphBuilder {
 
   ValueNode* GetConstant(compiler::ObjectRef ref);
 
+  ValueNode* GetTrustedConstant(compiler::HeapObjectRef ref,
+                                IndirectPointerTag tag);
+
   ValueNode* GetRegisterInput(Register reg) {
     DCHECK(!graph_->register_inputs().has(reg));
     graph_->register_inputs().set(reg);
@@ -2090,6 +2093,12 @@ class MaglevGraphBuilder {
   void BuildStoreTaggedFieldNoWriteBarrier(ValueNode* object, ValueNode* value,
                                            int offset,
                                            StoreTaggedMode store_mode);
+  void BuildInitializeStoreTrustedPointerField(InlinedAllocation* alloc,
+                                               ValueNode* value, int offset,
+                                               IndirectPointerTag tag);
+  void BuildStoreTrustedPointerField(ValueNode* object, ValueNode* value,
+                                     int offset, IndirectPointerTag tag,
+                                     StoreTaggedMode store_mode);
   void BuildStoreFixedArrayElement(ValueNode* elements, ValueNode* index,
                                    ValueNode* value);
 

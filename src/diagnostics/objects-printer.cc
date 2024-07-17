@@ -408,6 +408,13 @@ void BytecodeWrapper::BytecodeWrapperPrint(std::ostream& os) {
   os << "\n    bytecode: " << Brief(bytecode(isolate));
 }
 
+void RegExpDataWrapper::RegExpDataWrapperPrint(std::ostream& os) {
+  PrintHeader(os, "RegExpDataWrapper");
+  Isolate* isolate = GetIsolateForSandbox(*this);
+  os << "\n    data: " << Brief(data(isolate));
+  os << "\n";
+}
+
 void FreeSpace::FreeSpacePrint(std::ostream& os) {
   os << "free space, size " << Size() << "\n";
 }
@@ -844,12 +851,17 @@ void JSPromise::JSPromisePrint(std::ostream& os) {
 
 void JSRegExp::JSRegExpPrint(std::ostream& os) {
   JSObjectPrintHeader(os, *this, "JSRegExp");
-  os << "\n - data: " << Brief(data());
+  Isolate* isolate = GetIsolateForSandbox(*this);
+  os << "\n - data: " << Brief(data(isolate));
   os << "\n - source: " << Brief(source());
   FlagsBuffer buffer;
   os << "\n - flags: " << JSRegExp::FlagsToString(flags(), &buffer);
   JSObjectPrintBody(os, *this);
 }
+
+void RegExpData::RegExpDataPrint(std::ostream& os) {}
+void AtomRegExpData::AtomRegExpDataPrint(std::ostream& os) {}
+void IrRegExpData::IrRegExpDataPrint(std::ostream& os) {}
 
 void JSRegExpStringIterator::JSRegExpStringIteratorPrint(std::ostream& os) {
   JSObjectPrintHeader(os, *this, "JSRegExpStringIterator");
@@ -957,6 +969,16 @@ void ClassBoilerplate::ClassBoilerplatePrint(std::ostream& os) {
   os << "\n - instance_properties_template: " << instance_properties_template();
   os << "\n - instance_elements_template: " << instance_elements_template();
   os << "\n - instance_computed_properties: " << instance_computed_properties();
+  os << "\n";
+}
+
+void RegExpBoilerplateDescription::RegExpBoilerplateDescriptionPrint(
+    std::ostream& os) {
+  Isolate* isolate = GetIsolateForSandbox((*this));
+  PrintHeader(os, "RegExpBoilerplate");
+  os << "\n - data: " << Brief(data(isolate));
+  os << "\n - source: " << source();
+  os << "\n - flags: " << flags();
   os << "\n";
 }
 
