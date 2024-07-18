@@ -42,9 +42,13 @@ class Graph final : public ZoneObject {
         allocations_(zone),
         register_inputs_(),
         constants_(zone),
+#ifdef V8_ENABLE_SANDBOX
+        trusted_constants_(zone),
+#endif  // V8_ENABLE_SANDBOX
         inlined_functions_(zone),
         is_osr_(is_osr),
-        scope_infos_(zone) {}
+        scope_infos_(zone) {
+  }
 
   BasicBlock* operator[](int i) { return blocks_[i]; }
   const BasicBlock* operator[](int i) const { return blocks_[i]; }
@@ -116,6 +120,14 @@ class Graph final : public ZoneObject {
   compiler::ZoneRefMap<compiler::ObjectRef, Constant*>& constants() {
     return constants_;
   }
+
+#ifdef V8_ENABLE_SANDBOX
+  compiler::ZoneRefMap<compiler::HeapObjectRef, TrustedConstant*>&
+  trusted_constants() {
+    return trusted_constants_;
+  }
+#endif  // V8_ENABLE_SANDBOX
+
   ZoneVector<OptimizedCompilationInfo::InlinedFunctionHolder>&
   inlined_functions() {
     return inlined_functions_;
@@ -209,6 +221,12 @@ class Graph final : public ZoneObject {
   ZoneMap<InlinedAllocation*, AllocationDependencies> allocations_;
   RegList register_inputs_;
   compiler::ZoneRefMap<compiler::ObjectRef, Constant*> constants_;
+
+#ifdef V8_ENABLE_SANDBOX
+  compiler::ZoneRefMap<compiler::HeapObjectRef, TrustedConstant*>
+      trusted_constants_;
+#endif  // V8_ENABLE_SANDBOX
+
   ZoneVector<OptimizedCompilationInfo::InlinedFunctionHolder>
       inlined_functions_;
   bool has_recursive_calls_ = false;

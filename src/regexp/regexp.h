@@ -16,6 +16,9 @@ namespace internal {
 
 class JSRegExp;
 class RegExpCapture;
+class RegExpData;
+class IrRegExpData;
+class AtomRegExpData;
 class RegExpMatchInfo;
 class RegExpNode;
 class RegExpTree;
@@ -174,6 +177,7 @@ class RegExp final : public AllStatic {
 // Uses a special global mode of irregexp-generated code to perform a global
 // search and return multiple results at once. As such, this is essentially an
 // iterator over multiple results (retrieved batch-wise in advance).
+// TODO: Extract and cache type_tag to avoid reloading it.
 class RegExpGlobalCache final {
  public:
   RegExpGlobalCache(Handle<JSRegExp> regexp, Handle<String> subject,
@@ -202,6 +206,7 @@ class RegExpGlobalCache final {
   int32_t* register_array_;
   int register_array_size_;
   Handle<JSRegExp> regexp_;
+  Handle<RegExpData> regexp_data_;
   Handle<String> subject_;
   Isolate* isolate_;
 };
