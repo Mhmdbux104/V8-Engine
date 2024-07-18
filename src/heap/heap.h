@@ -1748,9 +1748,12 @@ class Heap final {
   // Make all LABs of all threads iterable.
   void MakeLinearAllocationAreasIterable();
 
-  // Enables/Disables black allocation in shared LABs.
+  // Enables/Disables black allocation in shared LABs with sticky mark bits.
   void MarkSharedLinearAllocationAreasBlack();
   void UnmarkSharedLinearAllocationAreas();
+
+  // Free shared LABs and reset freelists.
+  void FreeSharedLinearAllocationAreasAndResetFreeLists();
 
   // Performs garbage collection in a safepoint.
   void PerformGarbageCollection(GarbageCollector collector,

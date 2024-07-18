@@ -133,11 +133,17 @@ AllocationResult OldLargeObjectSpace::AllocateRaw(LocalHeap* local_heap,
     UpdatePendingObject(object);
   }
   if (v8_flags.sticky_mark_bits ||
-      heap()->incremental_marking()->black_allocation()) {
+      (!v8_flags.black_allocated_pages &&
+       heap()->incremental_marking()->black_allocation())) {
     heap()->marking_state()->TryMarkAndAccountLiveBytes(object, object_size);
   }
-  DCHECK_IMPLIES(heap()->incremental_marking()->black_allocation(),
-                 heap()->marking_state()->IsMarked(object));
+  if (v8_flags.black_allocated_pages) {
+    DCHECK_IMPLIES(heap()->incremental_marking()->black_allocation(),
+                   page->Chunk()->GetFlags() & MemoryChunk::BLACK_ALLOCATED);
+  } else {
+    DCHECK_IMPLIES(heap()->incremental_marking()->black_allocation(),
+                   heap()->marking_state()->IsMarked(object));
+  }
   page->Chunk()->InitializationMemoryFence();
   heap()->NotifyOldGenerationExpansion(local_heap, identity(), page);
 
