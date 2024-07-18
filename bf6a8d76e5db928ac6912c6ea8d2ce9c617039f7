@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd03f6f_f5db967c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-18T11:54:32Z",
+      "side": 1,
+      "message": "Thanks a lot, LTGM!",
+      "revId": "bf6a8d76e5db928ac6912c6ea8d2ce9c617039f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec032530_b20ef3b1",
@@ -76,6 +93,52 @@
         "startChar": 2,
         "endLine": 451,
         "endChar": 71
+      },
+      "revId": "bf6a8d76e5db928ac6912c6ea8d2ce9c617039f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "189227ce_8677da6a",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-18T11:54:32Z",
+      "side": 1,
+      "message": "Fly by: Is it reasonable to do all these other checks here? It seems that if arg is a WasmExportedFunction it makes sense to continue and if not we end here. The first two checks seem redundant... but maybe they are faster?",
+      "range": {
+        "startLine": 764,
+        "startChar": 6,
+        "endLine": 764,
+        "endChar": 43
+      },
+      "revId": "bf6a8d76e5db928ac6912c6ea8d2ce9c617039f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d2bb22_a6f5023b",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-18T11:54:32Z",
+      "side": 1,
+      "message": "Suggestion, maybe for a future CL: I wonder if for some or most of these functions we could be even more permissive? I.e. allow any excess arguments. For fuzzing it\u0027s not helpful if e.g. the fuzzer does generate an unused argument and we therefor don\u0027t make use of the function.\n\nWe could also have the logic: If the necessary arguments are in order, it works for fuzzing. And tolerate the rest...",
+      "range": {
+        "startLine": 559,
+        "startChar": 2,
+        "endLine": 559,
+        "endChar": 25
       },
       "revId": "bf6a8d76e5db928ac6912c6ea8d2ce9c617039f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
