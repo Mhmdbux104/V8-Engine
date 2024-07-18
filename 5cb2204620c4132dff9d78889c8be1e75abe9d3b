@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8dd329_e652e85c",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-18T11:15:27Z",
+      "side": 1,
+      "message": "As I am not sure if an algorithm that relies on locking would actually be superior, I fully support to do that in a separate CL so we can discuss it separately.",
+      "parentUuid": "7da4eae3_f5ba34e5",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 5
+      },
+      "revId": "5cb2204620c4132dff9d78889c8be1e75abe9d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2292ccc9_49f71bd5",

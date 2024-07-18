@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1474c427_6572e7cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-18T11:15:27Z",
+      "side": 1,
+      "message": "LGTM with a few minor comments.",
+      "revId": "621c0edd3c4ebb7ccddc3d8945b96b99bb93c05e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37b85044_162a76a5",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-18T11:15:27Z",
+      "side": 1,
+      "message": "Thanks for this comment!\nThere\u0027s a \"do not\" missing though, I think.",
+      "range": {
+        "startLine": 508,
+        "startChar": 66,
+        "endLine": 509,
+        "endChar": 52
+      },
+      "revId": "621c0edd3c4ebb7ccddc3d8945b96b99bb93c05e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db40c570_26daf6b4",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-18T11:15:27Z",
+      "side": 1,
+      "message": "Please add that the stored fast API target will never be used then (which is the information I was missing).",
+      "range": {
+        "startLine": 799,
+        "startChar": 0,
+        "endLine": 800,
+        "endChar": 53
+      },
+      "revId": "621c0edd3c4ebb7ccddc3d8945b96b99bb93c05e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef8293db_33a12662",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-18T11:15:27Z",
+      "side": 1,
+      "message": "This comment is not needed IMO. `compare_exchange_weak` should only be used in a loop, but if all the loop does is retrying the `compare_exchange_weak`, then using `compare_exchange_strong` is the right thing to do.",
+      "range": {
+        "startLine": 803,
+        "startChar": 0,
+        "endLine": 806,
+        "endChar": 52
+      },
+      "revId": "621c0edd3c4ebb7ccddc3d8945b96b99bb93c05e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
