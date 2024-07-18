@@ -47,6 +47,7 @@ class Zone;
   V(outer_language_mode, LanguageMode, 1, _)                    \
   V(parse_restriction, ParseRestriction, 1, _)                  \
   V(is_module, bool, 1, _)                                      \
+  V(has_module_in_scope_chain, bool, 1, _)                      \
   V(allow_lazy_parsing, bool, 1, _)                             \
   V(is_lazy_compile, bool, 1, _)                                \
   V(coverage_enabled, bool, 1, _)                               \
