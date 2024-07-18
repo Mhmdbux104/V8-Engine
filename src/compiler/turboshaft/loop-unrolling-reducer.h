@@ -401,6 +401,11 @@ class LoopUnrollingReducer : public Next {
     goto no_change;
   }
 
+  // TODO(dmercadier): We currently keep the 1st stack check of the loop and
+  // remove the other ones. Given that Turbofan introduces stack checks at the
+  // end of each loop, this means that we end up with a stack check in the
+  // middle of the loop. This is not optimal for allocation folding, and we
+  // should thus instead try to only keep the last stack check.
   V<AnyOrNone> REDUCE_INPUT_GRAPH(Call)(V<AnyOrNone> ig_idx,
                                         const CallOp& call) {
     LABEL_BLOCK(no_change) { return Next::ReduceInputGraphCall(ig_idx, call); }
@@ -422,6 +427,8 @@ class LoopUnrollingReducer : public Next {
     goto no_change;
   }
 
+  // TODO(dmercadier): same here, we should keep the last stack check instead of
+  // the first one.
   V<None> REDUCE_INPUT_GRAPH(JSStackCheck)(V<None> ig_idx,
                                            const JSStackCheckOp& check) {
     if (ShouldSkipOptimizationStep() || !ShouldSkipStackCheck(check.kind)) {
