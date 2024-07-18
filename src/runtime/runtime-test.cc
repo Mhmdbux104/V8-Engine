@@ -142,7 +142,7 @@ RUNTIME_FUNCTION(Runtime_ConstructDouble) {
 
 RUNTIME_FUNCTION(Runtime_ConstructConsString) {
   HandleScope scope(isolate);
-  if (args.length() != 2) {
+  if (args.length() != 2 || !IsString(args[0]) || !IsString(args[1])) {
     return CrashUnlessFuzzing(isolate);
   }
   DirectHandle<String> left = args.at<String>(0);
@@ -158,7 +158,7 @@ RUNTIME_FUNCTION(Runtime_ConstructConsString) {
 
 RUNTIME_FUNCTION(Runtime_ConstructSlicedString) {
   HandleScope scope(isolate);
-  if (args.length() != 2) {
+  if (args.length() != 2 || !IsString(args[0]) || !IsSmi(args[1])) {
     return CrashUnlessFuzzing(isolate);
   }
   Handle<String> string = args.at<String>(0);
@@ -175,7 +175,7 @@ RUNTIME_FUNCTION(Runtime_ConstructSlicedString) {
 
 RUNTIME_FUNCTION(Runtime_ConstructInternalizedString) {
   HandleScope scope(isolate);
-  if (args.length() != 1) {
+  if (args.length() != 1 || !IsString(args[0])) {
     return CrashUnlessFuzzing(isolate);
   }
   Handle<String> string = args.at<String>(0);
@@ -188,7 +188,7 @@ RUNTIME_FUNCTION(Runtime_ConstructInternalizedString) {
 
 RUNTIME_FUNCTION(Runtime_ConstructThinString) {
   HandleScope scope(isolate);
-  if (args.length() != 1) {
+  if (args.length() != 1 || !IsString(args[0])) {
     return CrashUnlessFuzzing(isolate);
   }
   Handle<String> string = args.at<String>(0);
@@ -270,7 +270,7 @@ RUNTIME_FUNCTION(Runtime_RunningInSimulator) {
 
 RUNTIME_FUNCTION(Runtime_RuntimeEvaluateREPL) {
   HandleScope scope(isolate);
-  if (args.length() != 1) {
+  if (args.length() != 1 || !IsString(args[0])) {
     return CrashUnlessFuzzing(isolate);
   }
   Handle<String> source = args.at<String>(0);
@@ -592,7 +592,7 @@ RUNTIME_FUNCTION(Runtime_OptimizeFunctionOnNextCall) {
 
 RUNTIME_FUNCTION(Runtime_EnsureFeedbackVectorForFunction) {
   HandleScope scope(isolate);
-  if (args.length() != 1) {
+  if (args.length() != 1 || !IsJSFunction(args[0])) {
     return CrashUnlessFuzzing(isolate);
   }
   Handle<JSFunction> function = args.at<JSFunction>(0);
@@ -1138,7 +1138,7 @@ RUNTIME_FUNCTION(Runtime_GetCallable) {
 
 RUNTIME_FUNCTION(Runtime_ClearFunctionFeedback) {
   HandleScope scope(isolate);
-  if (args.length() != 1) {
+  if (args.length() != 1 || IsJSFunction(args[0])) {
     return CrashUnlessFuzzing(isolate);
   }
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
@@ -1771,7 +1771,7 @@ RUNTIME_FUNCTION(Runtime_RegexpTypeTag) {
 
 RUNTIME_FUNCTION(Runtime_RegexpIsUnmodified) {
   HandleScope shs(isolate);
-  if (args.length() != 1) {
+  if (args.length() != 1 || !IsJSRegExp(args[0])) {
     return CrashUnlessFuzzing(isolate);
   }
   DirectHandle<JSRegExp> regexp = args.at<JSRegExp>(0);
@@ -1779,10 +1779,11 @@ RUNTIME_FUNCTION(Runtime_RegexpIsUnmodified) {
       RegExp::IsUnmodifiedRegExp(isolate, regexp));
 }
 
-#define ELEMENTS_KIND_CHECK_RUNTIME_FUNCTION(Name)  \
-  RUNTIME_FUNCTION(Runtime_##Name) {                \
-    auto obj = Cast<JSObject>(args[0]);             \
-    return isolate->heap()->ToBoolean(obj->Name()); \
+#define ELEMENTS_KIND_CHECK_RUNTIME_FUNCTION(Name)                         \
+  RUNTIME_FUNCTION(Runtime_##Name) {                                       \
+    if (!IsJSObject(args[0])) return ReadOnlyRoots(isolate).false_value(); \
+    auto obj = Cast<JSObject>(args[0]);                                    \
+    return isolate->heap()->ToBoolean(obj->Name());                        \
   }
 
 ELEMENTS_KIND_CHECK_RUNTIME_FUNCTION(HasFastElements)
@@ -1954,7 +1955,7 @@ RUNTIME_FUNCTION(Runtime_ArrayBufferMaxByteLength) {
 
 RUNTIME_FUNCTION(Runtime_CompleteInobjectSlackTracking) {
   HandleScope scope(isolate);
-  if (args.length() != 1) {
+  if (args.length() != 1 || !IsJSObject(args[0])) {
     return CrashUnlessFuzzing(isolate);
   }
 
