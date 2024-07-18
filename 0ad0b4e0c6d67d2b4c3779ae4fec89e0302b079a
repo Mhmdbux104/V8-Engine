@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5b7bf03_04572a95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-18T14:32:24Z",
+      "side": 1,
+      "message": "A little cleanup; PTAL.\nIf you don\u0027t like this, we can also discard it and continue with the rest of the CL chain.",
+      "revId": "0ad0b4e0c6d67d2b4c3779ae4fec89e0302b079a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
