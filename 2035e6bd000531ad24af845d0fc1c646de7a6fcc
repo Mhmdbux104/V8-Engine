@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "341beed9_e943640f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-07-18T18:21:48Z",
+      "side": 1,
+      "message": "I made one last change to use a bit in the existing UnoptimizedCompileFlags - But it\u0027s a bit sketchy -- maybe doing this another way is better. It\u0027s easy enough to go back and land the earlier patchset though.",
+      "revId": "2035e6bd000531ad24af845d0fc1c646de7a6fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01c9c7a_4fea9808",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2024-07-18T18:21:48Z",
+      "side": 1,
+      "message": "Okay, this is clearly extremely sketchy, and possibly UB -- so probably not the way to do this.\n\nIs it important that the ParseInfo::flags_ be declared const?",
+      "revId": "2035e6bd000531ad24af845d0fc1c646de7a6fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
