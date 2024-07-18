@@ -470,8 +470,9 @@ void MapUpdater::CompleteInobjectSlackTracking(Isolate* isolate,
     };
   } else {
     // Stop slack tracking for this map.
-    callback = [](Tagged<Map> map) {
+    callback = [&](Tagged<Map> map) {
       map->set_construction_counter(Map::kNoSlackTracking);
+      DCHECK(!TransitionsAccessor(isolate, map).HasSideStepTransitions());
     };
   }
 
@@ -777,9 +778,9 @@ MapUpdater::State MapUpdater::FindTargetMap() {
     }
 
     // We try to replay the integrity level transition here.
-    if (auto maybe_transition = TransitionsAccessor::SearchSpecial(
-            isolate_, target_map_, *integrity_level_symbol_)) {
-      result_map_ = *maybe_transition;
+    MaybeHandle<Map> maybe_transition = TransitionsAccessor::SearchSpecial(
+        isolate_, target_map_, *integrity_level_symbol_);
+    if (maybe_transition.ToHandle(&result_map_)) {
       state_ = kEnd;
       return state_;  // Done.
     }
@@ -1232,25 +1233,17 @@ void MapUpdater::UpdateFieldType(Isolate* isolate, DirectHandle<Map> map,
     TransitionsAccessor transitions(isolate, current);
     transitions.ForEachTransitionWithKey(
         &no_gc,
-        [&](Tagged<Name> key, Tagged<Map> target) {
-          if (TransitionsAccessor::IsSpecialSidestepTransition(roots, key)) {
-            if (sidestep_transition.count(target)) {
-              return;
-            }
-            sidestep_transition.insert(target);
-            if (current != target) {
-              backlog.push(target->FindFieldOwner(isolate, descriptor));
-            }
-          } else {
-            backlog.push(target);
-          }
-        },
+        [&](Tagged<Name> key, Tagged<Map> target) { backlog.push(target); },
         [&](Tagged<Map> target) {
           if (v8_flags.move_prototype_transitions_first) {
             backlog.push(target);
           }
         },
-        TransitionsAccessor::IterationMode::kIncludeSideStepTransitions);
+        [&](auto _, Tagged<Object> target) {
+          if (!target.IsSmi()) {
+            sidestep_transition.insert(Cast<Map>(target));
+          }
+        });
 
     Tagged<DescriptorArray> descriptors =
         current->instance_descriptors(isolate);
