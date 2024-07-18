@@ -3514,97 +3514,119 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Slow) {
 
 namespace {
 
-std::optional<Tagged<Map>> GetCloneTargetMap(Isolate* isolate,
-                                             DirectHandle<Map> source_map,
-                                             DirectHandle<Map> override_map,
-                                             Handle<Symbol> name) {
+Tagged<Object> GetCloneTargetMap(Isolate* isolate, DirectHandle<Map> source_map,
+                                 DirectHandle<Map> override_map,
+                                 SideStepTransition::Index kind) {
+  DCHECK(kind == SideStepTransition::kObjectAssignIdx ||
+         kind == SideStepTransition::kCloneObjectIdx);
   if (!v8_flags.clone_object_sidestep_transitions) return {};
   ReadOnlyRoots roots(isolate);
-  auto maybe_target =
-      TransitionsAccessor(isolate, *source_map).SearchSpecial(*name);
-#ifdef DEBUG
-  FastCloneObjectMode clone_mode =
-      GetCloneModeForMap(source_map, false, isolate);
-  if (maybe_target) {
-    if (maybe_target->is_null()) {
-      switch (clone_mode) {
-        case FastCloneObjectMode::kNotSupported:
-        case FastCloneObjectMode::kDifferentMap:
-          break;
-        case FastCloneObjectMode::kEmptyObject:
-        case FastCloneObjectMode::kIdenticalMap:
-          DCHECK_EQ(
-              *name,
-              ReadOnlyRoots(isolate).object_assign_clone_transition_symbol());
-          break;
+  Tagged<Object> result = SideStepTransition::Empty;
+  TransitionsAccessor transitions(isolate, *source_map);
+  if (transitions.HasSideStepTransitions()) {
+    result = transitions.GetSideStepTransition(kind);
+    if (result.IsHeapObject()) {
+      // Exclude deprecated maps.
+      bool is_valid = !Cast<Map>(result.GetHeapObject())->is_deprecated();
+      // In the case of object assign we need to check the prototype validity
+      // cell on the override map. If the override map changed we cannot assume
+      // that it is correct to set all properties without any getter/setter in
+      // the prototype chain interfering.
+      if (is_valid && kind == SideStepTransition::kObjectAssignIdx) {
+        Tagged<Object> validity_cell = transitions.GetSideStepTransition(
+            SideStepTransition::kObjectAssignValidityCellIdx);
+        is_valid = validity_cell.IsHeapObject() &&
+                   Cast<Cell>(validity_cell)->value().ToSmi().value() ==
+                       Map::kPrototypeChainValid;
       }
-    } else {
-      switch (clone_mode) {
-        case FastCloneObjectMode::kIdenticalMap:
-          if (*name ==
-              ReadOnlyRoots(isolate).clone_object_ic_transition_symbol()) {
-            DCHECK_EQ(*source_map, *maybe_target);
-            break;
-          }
-          DCHECK_EQ(
-              *name,
-              ReadOnlyRoots(isolate).object_assign_clone_transition_symbol());
-          [[fallthrough]];
-        case FastCloneObjectMode::kDifferentMap:
-          if ((*maybe_target)->is_deprecated()) break;
-          DCHECK(CanFastCloneObjectToObjectLiteral(
-              source_map, handle(*maybe_target, isolate), override_map, false,
-              isolate));
-          break;
-        default:
-          UNREACHABLE();
+      if (!is_valid) {
+        result = SideStepTransition::Empty;
       }
     }
   }
+#ifdef DEBUG
+  FastCloneObjectMode clone_mode =
+      GetCloneModeForMap(source_map, false, isolate);
+  if (result == SideStepTransition::Unreachable) {
+    switch (clone_mode) {
+      case FastCloneObjectMode::kNotSupported:
+      case FastCloneObjectMode::kDifferentMap:
+        break;
+      case FastCloneObjectMode::kEmptyObject:
+      case FastCloneObjectMode::kIdenticalMap:
+        DCHECK_EQ(kind, SideStepTransition::kObjectAssignIdx);
+        break;
+    }
+  } else if (result != SideStepTransition::Empty) {
+    Tagged<Map> target = Cast<Map>(result.GetHeapObject());
+    switch (clone_mode) {
+      case FastCloneObjectMode::kIdenticalMap:
+        if (kind == SideStepTransition::kCloneObjectIdx) {
+          DCHECK_EQ(*source_map, target);
+          break;
+        }
+        DCHECK_EQ(kind, SideStepTransition::kObjectAssignIdx);
+        [[fallthrough]];
+      case FastCloneObjectMode::kDifferentMap:
+        DCHECK(CanFastCloneObjectToObjectLiteral(
+            source_map, handle(target, isolate), override_map, false, isolate));
+        break;
+      default:
+        UNREACHABLE();
+    }
+  } else {
+    DCHECK_EQ(result, SideStepTransition::Empty);
+  }
 #endif  // DEBUG
-  return maybe_target;
+  return result;
 }
 
 void SetCloneTargetMap(Isolate* isolate, Handle<Map> source_map,
                        DirectHandle<Map> new_target_map,
-                       DirectHandle<Map> override_map, Handle<Symbol> name) {
+                       DirectHandle<Map> override_map,
+                       SideStepTransition::Index kind) {
   if (!v8_flags.clone_object_sidestep_transitions) return;
   DCHECK(CanCacheCloneTargetMapTransition(source_map, new_target_map, false,
                                           isolate));
+  DCHECK_EQ(GetCloneTargetMap(isolate, source_map, override_map, kind),
+            SideStepTransition::Empty);
+  DCHECK(!new_target_map->is_deprecated());
+
   // Adding this transition also ensures that when the source map field
   // generalizes, we also generalize the target map.
-#ifdef DEBUG
-  std::optional<Tagged<Map>> cur =
-      GetCloneTargetMap(isolate, source_map, override_map, name);
-  DCHECK(!cur || (*cur)->is_deprecated());
-#endif  // DEBUG
   DCHECK(IsSmiOrObjectElementsKind(new_target_map->elements_kind()));
-  TransitionsAccessor::Insert(isolate, source_map, name, new_target_map,
-                              TransitionKindFlag::SPECIAL_TRANSITION);
-#ifdef DEBUG
-  cur = GetCloneTargetMap(isolate, source_map, override_map, name);
-  DCHECK(cur);
-  DCHECK_EQ(*cur, *new_target_map);
-#endif  // DEBUG
+
+  TransitionsAccessor::EnsureHasSideStepTransitions(source_map, isolate);
+  bool need_validity_cell = kind == SideStepTransition::kObjectAssignIdx;
+  Handle<Cell> validity_cell;
+  if (need_validity_cell) {
+    validity_cell = Cast<Cell>(
+        Map::GetOrCreatePrototypeChainValidityCell(override_map, isolate));
+  }
+  TransitionsAccessor transitions(isolate, *source_map);
+  transitions.SetSideStepTransition(kind, *new_target_map);
+  if (need_validity_cell) {
+    transitions.SetSideStepTransition(
+        SideStepTransition::kObjectAssignValidityCellIdx, *validity_cell);
+  }
+  DCHECK_EQ(GetCloneTargetMap(isolate, source_map, override_map, kind),
+            *new_target_map);
 }
 
 void SetCloneTargetMapUnsupported(Isolate* isolate, Handle<Map> source_map,
                                   DirectHandle<Map> override_map,
-                                  Handle<Symbol> name) {
+                                  SideStepTransition::Index kind) {
   if (!v8_flags.clone_object_sidestep_transitions) return;
+  DCHECK_EQ(GetCloneTargetMap(isolate, source_map, override_map, kind),
+            SideStepTransition::Empty);
   DCHECK(CanCacheCloneTargetMapTransition(source_map, {}, false, isolate));
   // Adding this transition also ensures that when the source map field
   // generalizes, we also generalize the target map.
-#ifdef DEBUG
-  std::optional<Tagged<Map>> cur =
-      GetCloneTargetMap(isolate, source_map, override_map, name);
-  DCHECK(!cur || (*cur)->is_deprecated());
-#endif  // DEBUG
-  TransitionsAccessor::InsertNoneSentinel(isolate, source_map, name);
-#ifdef DEBUG
-  cur = GetCloneTargetMap(isolate, source_map, override_map, name);
-  DCHECK(cur && cur->is_null());
-#endif  // DEBUG
+  TransitionsAccessor::EnsureHasSideStepTransitions(source_map, isolate);
+  TransitionsAccessor(isolate, *source_map)
+      .SetSideStepTransition(kind, SideStepTransition::Unreachable);
+  DCHECK_EQ(GetCloneTargetMap(isolate, source_map, override_map, kind),
+            SideStepTransition::Unreachable);
 }
 
 }  // namespace
@@ -3638,16 +3660,15 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
         ReadOnlyRoots roots(isolate);
         bool unsupported = false;
         if (!null_proto_literal) {
-          if (auto maybe_target = GetCloneTargetMap(
-                  isolate, source_map, {},
-                  roots.clone_object_ic_transition_symbol_handle())) {
-            if (maybe_target->is_null()) {
-              unsupported = true;
-            } else if (!(*maybe_target)->is_deprecated()) {
-              Handle<Map> target = handle(*maybe_target, isolate);
-              UpdateNexus(target);
-              return *target;
-            }
+          auto maybe_target = GetCloneTargetMap(
+              isolate, source_map, {}, SideStepTransition::kCloneObjectIdx);
+          if (maybe_target == SideStepTransition::Unreachable) {
+            unsupported = true;
+          } else if (maybe_target != SideStepTransition::Empty) {
+            Handle<Map> target =
+                handle(Cast<Map>(maybe_target.GetHeapObject()), isolate);
+            UpdateNexus(target);
+            return *target;
           }
         }
 
@@ -3660,7 +3681,7 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
           if (CanCacheCloneTargetMapTransition(source_map, target_map,
                                                null_proto_literal, isolate)) {
             SetCloneTargetMap(isolate, source_map, target_map, {},
-                              roots.clone_object_ic_transition_symbol_handle());
+                              SideStepTransition::kCloneObjectIdx);
           }
         };
         switch (clone_mode) {
@@ -3695,7 +3716,7 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
                       source_map, {}, null_proto_literal, isolate)) {
                 SetCloneTargetMapUnsupported(
                     isolate, source_map, {},
-                    roots.clone_object_ic_transition_symbol_handle());
+                    SideStepTransition::kCloneObjectIdx);
               }
               if (nexus) {
                 nexus->ConfigureMegamorphic();
@@ -3787,15 +3808,12 @@ RUNTIME_FUNCTION(Runtime_ObjectAssignTryFastcase) {
 
   ReadOnlyRoots roots(isolate);
   {
-    std::optional<Tagged<Map>> maybe_clone_target =
-        GetCloneTargetMap(isolate, source_map, target_map,
-                          roots.object_assign_clone_transition_symbol_handle());
-    if (V8_LIKELY(maybe_clone_target)) {
-      if (maybe_clone_target->is_null()) {
-        return roots.undefined_value();
-      } else if (!(*maybe_clone_target)->is_deprecated()) {
-        return *maybe_clone_target;
-      }
+    Tagged<Object> maybe_clone_target = GetCloneTargetMap(
+        isolate, source_map, target_map, SideStepTransition::kObjectAssignIdx);
+    if (maybe_clone_target == SideStepTransition::Unreachable) {
+      return roots.undefined_value();
+    } else if (maybe_clone_target != SideStepTransition::Empty) {
+      return Cast<Map>(maybe_clone_target.GetHeapObject());
     }
   }
 
@@ -3803,13 +3821,12 @@ RUNTIME_FUNCTION(Runtime_ObjectAssignTryFastcase) {
     if (CanCacheCloneTargetMapTransition(source_map, clone_target_map, false,
                                          isolate)) {
       SetCloneTargetMap(isolate, source_map, clone_target_map, target_map,
-                        roots.object_assign_clone_transition_symbol_handle());
+                        SideStepTransition::kObjectAssignIdx);
     }
   };
   auto UpdateCacheNotClonable = [&]() {
-    SetCloneTargetMapUnsupported(
-        isolate, source_map, target_map,
-        roots.object_assign_clone_transition_symbol_handle());
+    SetCloneTargetMapUnsupported(isolate, source_map, target_map,
+                                 SideStepTransition::kObjectAssignIdx);
   };
 
   // In case we are still slack tracking let's defer a decision. The fast case
