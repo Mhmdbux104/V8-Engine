@@ -16,6 +16,23 @@
       "message": "A little cleanup; PTAL.\nIf you don\u0027t like this, we can also discard it and continue with the rest of the CL chain.",
       "revId": "0ad0b4e0c6d67d2b4c3779ae4fec89e0302b079a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a89160b_9112b135",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-18T17:51:50Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0ad0b4e0c6d67d2b4c3779ae4fec89e0302b079a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
