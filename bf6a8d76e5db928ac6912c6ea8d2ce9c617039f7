@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f93a8ee_dff3f344",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-18T12:23:36Z",
+      "side": 1,
+      "message": "I think these functions are not relevant for fuzzing since they just do some logging. Testcases that use them will still be imported, just the runtime function call will be replaced by an `undefined` constant. So I think it\u0027s fine to just opt these two functions out of fuzzing.",
+      "parentUuid": "ec032530_b20ef3b1",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 23
+      },
+      "revId": "bf6a8d76e5db928ac6912c6ea8d2ce9c617039f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5769780f_887e4069",
@@ -112,6 +136,30 @@
       "writtenOn": "2024-07-18T11:43:42Z",
       "side": 1,
       "message": "I\u0027m not very familiar with exception handling but I guess, there is a decent chance that this can potentially fail.",
+      "range": {
+        "startLine": 451,
+        "startChar": 2,
+        "endLine": 451,
+        "endChar": 71
+      },
+      "revId": "bf6a8d76e5db928ac6912c6ea8d2ce9c617039f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6568d38e_0de14e72",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-18T12:23:36Z",
+      "side": 1,
+      "message": "Ah yep, good catch, changed it to use `CrashUnlessFuzzing` now",
+      "parentUuid": "5769780f_887e4069",
       "range": {
         "startLine": 451,
         "startChar": 2,
@@ -145,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8bcbb9e_bbf64979",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-18T12:23:36Z",
+      "side": 1,
+      "message": "Hm yeah `WasmExportedFunction::IsWasmExportedFunction` will also check if the arg is a JSFunction, so those checks should be redundant. Removed them now.",
+      "parentUuid": "189227ce_8677da6a",
+      "range": {
+        "startLine": 764,
+        "startChar": 6,
+        "endLine": 764,
+        "endChar": 43
+      },
+      "revId": "bf6a8d76e5db928ac6912c6ea8d2ce9c617039f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81d2bb22_a6f5023b",
@@ -158,6 +230,30 @@
       "writtenOn": "2024-07-18T11:54:32Z",
       "side": 1,
       "message": "Suggestion, maybe for a future CL: I wonder if for some or most of these functions we could be even more permissive? I.e. allow any excess arguments. For fuzzing it\u0027s not helpful if e.g. the fuzzer does generate an unused argument and we therefor don\u0027t make use of the function.\n\nWe could also have the logic: If the necessary arguments are in order, it works for fuzzing. And tolerate the rest...",
+      "range": {
+        "startLine": 559,
+        "startChar": 2,
+        "endLine": 559,
+        "endChar": 25
+      },
+      "revId": "bf6a8d76e5db928ac6912c6ea8d2ce9c617039f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b523d97_516249cb",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-18T12:23:36Z",
+      "side": 1,
+      "message": "Yeah agree, I think functions that expect no arguments can just skip these tests alltogether. I\u0027ll leave a note at the top of this file that we could be more permissive, e.g. allowing excess arguments for fuzzing.",
+      "parentUuid": "81d2bb22_a6f5023b",
       "range": {
         "startLine": 559,
         "startChar": 2,
