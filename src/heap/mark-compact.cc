@@ -2107,10 +2107,12 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
       local_weak_objects()->next_ephemerons_local.Publish();
       weak_objects_.next_ephemerons.Iterate([&](Ephemeron ephemeron) {
         if (non_atomic_marking_state_->IsMarked(ephemeron.key)) {
-          DCHECK(MarkingHelper::ShouldMarkObject(heap_, ephemeron.value));
-          MarkingHelper::TryMarkAndPush(
-              heap_, local_marking_worklists_.get(), non_atomic_marking_state_,
-              MarkingHelper::WorklistTarget::kRegular, ephemeron.value);
+          if (MarkingHelper::ShouldMarkObject(heap_, ephemeron.value)) {
+            MarkingHelper::TryMarkAndPush(
+                heap_, local_marking_worklists_.get(),
+                non_atomic_marking_state_,
+                MarkingHelper::WorklistTarget::kRegular, ephemeron.value);
+          }
         }
       });
 
@@ -2124,8 +2126,9 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
           Tagged<HeapObject> value = it->second;
           const auto target_worklist =
               MarkingHelper::ShouldMarkObject(heap_, value);
-          DCHECK(target_worklist);
-          MarkObject(object, value, target_worklist.value());
+          if (target_worklist) {
+            MarkObject(object, value, target_worklist.value());
+          }
         }
       }
     }
@@ -2373,10 +2376,11 @@ void MarkCompactCollector::RetainMaps() {
       Tagged<Map> map = Cast<Map>(map_heap_object);
       if (should_retain_maps && marking_state_->IsUnmarked(map)) {
         if (ShouldRetainMap(marking_state_, map, age)) {
-          DCHECK(MarkingHelper::ShouldMarkObject(heap_, map));
-          MarkingHelper::TryMarkAndPush(
-              heap_, local_marking_worklists_.get(), marking_state_,
-              MarkingHelper::WorklistTarget::kRegular, map);
+          if (MarkingHelper::ShouldMarkObject(heap_, map)) {
+            MarkingHelper::TryMarkAndPush(
+                heap_, local_marking_worklists_.get(), marking_state_,
+                MarkingHelper::WorklistTarget::kRegular, map);
+          }
         }
         Tagged<Object> prototype = map->prototype();
         if (age > 0 && IsHeapObject(prototype) &&
@@ -2484,6 +2488,9 @@ void MarkCompactCollector::MarkLiveObjects() {
   }
 
   if (was_marked_incrementally) {
+    if (v8_flags.black_allocated_pages) {
+      heap_->incremental_marking()->FixUpMarkBitsInBlackAllocatedPages();
+    }
     // Disable the marking barrier after concurrent/parallel marking has
     // finished as it will reset page flags that share the same bitmap as
     // the evacuation candidate bit.
