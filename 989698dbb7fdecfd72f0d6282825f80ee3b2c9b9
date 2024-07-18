@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ad0b415f_c0e80947",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-18T14:58:12Z",
+      "side": 1,
+      "message": "As I\u0027ve just learned recently, if the failures are flaky, they are reported as succeeding in try bots and only as failure in CI bots, so it might be worthwhile taking a manual look once they finished. 😊",
+      "range": {
+        "startLine": 19,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 51
+      },
+      "revId": "989698dbb7fdecfd72f0d6282825f80ee3b2c9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fad139ac_b9851a5c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -14,6 +37,23 @@
       "writtenOn": "2024-07-18T14:50:14Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "989698dbb7fdecfd72f0d6282825f80ee3b2c9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c41b589_27de5955",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-18T14:58:12Z",
+      "side": 1,
+      "message": "LGTM",
       "revId": "989698dbb7fdecfd72f0d6282825f80ee3b2c9b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
