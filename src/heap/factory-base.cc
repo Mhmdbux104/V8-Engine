@@ -182,9 +182,9 @@ Handle<TrustedFixedArray> FactoryBase<Impl>::NewTrustedFixedArray(int length) {
 
 template <typename Impl>
 Handle<ProtectedFixedArray> FactoryBase<Impl>::NewProtectedFixedArray(
-    int length) {
+    int length, bool shared) {
   if (length == 0) return empty_protected_fixed_array();
-  return ProtectedFixedArray::New(isolate(), length);
+  return ProtectedFixedArray::New(isolate(), length, shared);
 }
 
 template <typename Impl>
@@ -380,11 +380,12 @@ Handle<BytecodeWrapper> FactoryBase<Impl>::NewBytecodeWrapper() {
 
 #if V8_ENABLE_WEBASSEMBLY
 template <typename Impl>
-Handle<WasmTrustedInstanceData>
-FactoryBase<Impl>::NewWasmTrustedInstanceData() {
+Handle<WasmTrustedInstanceData> FactoryBase<Impl>::NewWasmTrustedInstanceData(
+    bool shared) {
   Tagged<WasmTrustedInstanceData> result =
       Cast<WasmTrustedInstanceData>(AllocateRawWithImmortalMap(
-          WasmTrustedInstanceData::kSize, AllocationType::kTrusted,
+          WasmTrustedInstanceData::kSize,
+          shared ? AllocationType::kSharedTrusted : AllocationType::kTrusted,
           read_only_roots().wasm_trusted_instance_data_map()));
   DisallowGarbageCollection no_gc;
   result->init_self_indirect_pointer(isolate());
@@ -396,12 +397,15 @@ FactoryBase<Impl>::NewWasmTrustedInstanceData() {
 }
 
 template <typename Impl>
-Handle<WasmDispatchTable> FactoryBase<Impl>::NewWasmDispatchTable(int length) {
+Handle<WasmDispatchTable> FactoryBase<Impl>::NewWasmDispatchTable(int length,
+                                                                  bool shared) {
   CHECK_LE(length, WasmDispatchTable::kMaxLength);
   int bytes = WasmDispatchTable::SizeFor(length);
-  Tagged<WasmDispatchTable> result = UncheckedCast<WasmDispatchTable>(
-      AllocateRawWithImmortalMap(bytes, AllocationType::kTrusted,
-                                 read_only_roots().wasm_dispatch_table_map()));
+  Tagged<WasmDispatchTable> result =
+      UncheckedCast<WasmDispatchTable>(AllocateRawWithImmortalMap(
+          bytes,
+          shared ? AllocationType::kSharedTrusted : AllocationType::kTrusted,
+          read_only_roots().wasm_dispatch_table_map()));
   result->WriteField<int>(WasmDispatchTable::kLengthOffset, length);
   result->WriteField<int>(WasmDispatchTable::kCapacityOffset, length);
   for (int i = 0; i < length; ++i) {

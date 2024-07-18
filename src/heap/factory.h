@@ -471,7 +471,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<Foreign> NewForeign(
       Address addr, AllocationType allocation_type = AllocationType::kYoung);
 
-  Handle<TrustedForeign> NewTrustedForeign(Address addr);
+  Handle<TrustedForeign> NewTrustedForeign(Address addr, bool shared);
 
   Handle<Cell> NewCell(Tagged<Smi> value);
   Handle<Cell> NewCell();
@@ -728,13 +728,14 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 #if V8_ENABLE_WEBASSEMBLY
   Handle<WasmTypeInfo> NewWasmTypeInfo(
       Address type_address, Handle<Map> opt_parent,
-      DirectHandle<WasmTrustedInstanceData> opt_instance, uint32_t type_index);
+      DirectHandle<WasmTrustedInstanceData> opt_instance, uint32_t type_index,
+      bool shared);
   Handle<WasmInternalFunction> NewWasmInternalFunction(
       DirectHandle<TrustedObject> ref, int function_index,
-      uintptr_t signature_hash);
+      uintptr_t signature_hash, bool shared = false);
   Handle<WasmFuncRef> NewWasmFuncRef(
       DirectHandle<WasmInternalFunction> internal_function,
-      DirectHandle<Map> rtt);
+      DirectHandle<Map> rtt, bool shared = false);
   Handle<WasmCapiFunctionData> NewWasmCapiFunctionData(
       Address call_target, DirectHandle<Foreign> embedder_data,
       DirectHandle<Code> wrapper_code, DirectHandle<Map> rtt,
@@ -750,9 +751,10 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<WasmApiFunctionRef> NewWasmApiFunctionRef(
       DirectHandle<HeapObject> callable, wasm::Suspend suspend,
       MaybeDirectHandle<WasmTrustedInstanceData> instance_data,
-      DirectHandle<PodArray<wasm::ValueType>> serialized_sig);
+      DirectHandle<PodArray<wasm::ValueType>> serialized_sig,
+      bool shared = false);
   Handle<WasmApiFunctionRef> NewWasmApiFunctionRef(
-      DirectHandle<WasmApiFunctionRef> ref);
+      DirectHandle<WasmApiFunctionRef> ref, bool shared = false);
 
   Handle<WasmFastApiCallData> NewWasmFastApiCallData(
       DirectHandle<HeapObject> signature, DirectHandle<Object> callback_data);

@@ -96,6 +96,7 @@ namespace v8::internal::wasm {
   V(WasmArrayNewSegment)                                                       \
   V(WasmArrayInitSegment)                                                      \
   V(WasmAllocateStructWithRtt)                                                 \
+  V(WasmAllocateStructWithRttInSharedHeap)                                     \
   V(WasmOnStackReplace)                                                        \
   V(WasmSuspend)                                                               \
   V(WasmStringNewWtf8)                                                         \

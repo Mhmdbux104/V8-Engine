@@ -99,6 +99,7 @@ Handle<Map> CreateStructMap(Isolate* isolate, const WasmModule* module,
                             Handle<WasmTrustedInstanceData> trusted_data,
                             Handle<WasmInstanceObject> instance) {
   const wasm::StructType* type = module->struct_type(struct_index);
+  const bool is_shared = module->types[struct_index].is_shared;
   const int inobject_properties = 0;
   // We have to use the variable size sentinel because the instance size
   // stored directly in a Map is capped at 255 pointer sizes.
@@ -108,10 +109,15 @@ Handle<Map> CreateStructMap(Isolate* isolate, const WasmModule* module,
   const ElementsKind elements_kind = TERMINAL_FAST_ELEMENTS_KIND;
   DirectHandle<WasmTypeInfo> type_info = isolate->factory()->NewWasmTypeInfo(
       reinterpret_cast<Address>(type), opt_rtt_parent, trusted_data,
-      struct_index);
-  Handle<Map> map = isolate->factory()->NewContextfulMap(
-      instance, instance_type, map_instance_size, elements_kind,
-      inobject_properties);
+      struct_index, is_shared);
+  Handle<Map> map =
+      is_shared ? isolate->factory()->NewMapWithMetaMap(
+                      isolate->factory()->meta_map(), instance_type,
+                      map_instance_size, elements_kind, inobject_properties,
+                      AllocationType::kSharedMap)
+                : isolate->factory()->NewContextfulMap(
+                      instance, instance_type, map_instance_size, elements_kind,
+                      inobject_properties, AllocationType::kMap);
   map->set_wasm_type_info(*type_info);
   map->SetInstanceDescriptors(isolate,
                               *isolate->factory()->empty_descriptor_array(), 0);
@@ -126,16 +132,22 @@ Handle<Map> CreateArrayMap(Isolate* isolate, const WasmModule* module,
                            Handle<WasmTrustedInstanceData> trusted_data,
                            Handle<WasmInstanceObject> instance) {
   const wasm::ArrayType* type = module->array_type(array_index);
+  const bool is_shared = module->types[array_index].is_shared;
   const int inobject_properties = 0;
-  const int instance_size = kVariableSizeSentinel;
+  const int map_instance_size = kVariableSizeSentinel;
   const InstanceType instance_type = WASM_ARRAY_TYPE;
   const ElementsKind elements_kind = TERMINAL_FAST_ELEMENTS_KIND;
   DirectHandle<WasmTypeInfo> type_info = isolate->factory()->NewWasmTypeInfo(
       reinterpret_cast<Address>(type), opt_rtt_parent, trusted_data,
-      array_index);
-  Handle<Map> map = isolate->factory()->NewContextfulMap(
-      instance, instance_type, instance_size, elements_kind,
-      inobject_properties);
+      array_index, is_shared);
+  Handle<Map> map =
+      is_shared ? isolate->factory()->NewMapWithMetaMap(
+                      isolate->factory()->meta_map(), instance_type,
+                      map_instance_size, elements_kind, inobject_properties,
+                      AllocationType::kSharedMap)
+                : isolate->factory()->NewContextfulMap(
+                      instance, instance_type, map_instance_size, elements_kind,
+                      inobject_properties, AllocationType::kMap);
   map->set_wasm_type_info(*type_info);
   map->SetInstanceDescriptors(isolate,
                               *isolate->factory()->empty_descriptor_array(), 0);
@@ -196,7 +208,8 @@ void CreateMapForType(Isolate* isolate, const WasmModule* module,
                            trusted_data, instance);
       break;
     case TypeDefinition::kFunction:
-      map = CreateFuncRefMap(isolate, rtt_parent);
+      map = CreateFuncRefMap(isolate, rtt_parent,
+                             module->types[type_index].is_shared);
       break;
   }
   canonical_rtts->Set(canonical_type_index, MakeWeak(*map));
@@ -1177,12 +1190,13 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     trusted_data->set_globals_start(
         reinterpret_cast<uint8_t*>(untagged_globals_->backing_store()));
 
-    // TODO(14616): Do this only if we have a shared untagged global.
-    if (shared) {
+    // TODO(42204563): Do this only if we have a shared untagged global.
+    // TODO(42204563): Reinstate once we support shared globals.
+    /* if (shared) {
       MaybeHandle<JSArrayBuffer> shared_result =
           isolate_->factory()->NewJSArrayBufferAndBackingStore(
               untagged_globals_buffer_size, InitializedFlag::kZeroInitialized,
-              AllocationType::kOld);
+              AllocationType::kSharedOld);
 
       if (!shared_result.ToHandle(&shared_untagged_globals_)) {
         thrower_->RangeError("Out of memory: wasm globals");
@@ -1193,7 +1207,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
           *shared_untagged_globals_);
       shared_trusted_data->set_globals_start(reinterpret_cast<uint8_t*>(
           shared_untagged_globals_->backing_store()));
-    }
+    }*/
   }
 
   uint32_t tagged_globals_buffer_size = module_->tagged_globals_buffer_size;
@@ -1203,7 +1217,8 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     trusted_data->set_tagged_globals_buffer(*tagged_globals_);
     if (shared) {
       shared_tagged_globals_ = isolate_->factory()->NewFixedArray(
-          static_cast<int>(tagged_globals_buffer_size));
+          static_cast<int>(tagged_globals_buffer_size),
+          AllocationType::kSharedOld);
       shared_trusted_data->set_tagged_globals_buffer(*shared_tagged_globals_);
     }
   }
@@ -1221,7 +1236,8 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     if (shared) {
       DirectHandle<FixedArray> shared_buffers_array =
           isolate_->factory()->NewFixedArray(
-              module_->num_imported_mutable_globals, AllocationType::kOld);
+              module_->num_imported_mutable_globals,
+              AllocationType::kSharedOld);
       shared_trusted_data->set_imported_mutable_globals_buffers(
           *shared_buffers_array);
     }
@@ -1238,7 +1254,8 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     tags_wrappers_.resize(tags_count);
     if (shared) {
       DirectHandle<FixedArray> shared_tag_table =
-          isolate_->factory()->NewFixedArray(tags_count, AllocationType::kOld);
+          isolate_->factory()->NewFixedArray(tags_count,
+                                             AllocationType::kSharedOld);
       shared_trusted_data->set_tags_table(*shared_tag_table);
       shared_tags_wrappers_.resize(tags_count);
     }
@@ -1251,7 +1268,8 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   {
     Handle<FixedArray> tables = isolate_->factory()->NewFixedArray(table_count);
     Handle<FixedArray> shared_tables =
-        shared ? isolate_->factory()->NewFixedArray(table_count)
+        shared ? isolate_->factory()->NewFixedArray(table_count,
+                                                    AllocationType::kSharedOld)
                : Handle<FixedArray>();
     for (int i = module_->num_imported_tables; i < table_count; i++) {
       const WasmTable& table = module_->tables[i];
@@ -1277,7 +1295,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     Handle<ProtectedFixedArray> dispatch_tables =
         isolate_->factory()->NewProtectedFixedArray(table_count);
     Handle<ProtectedFixedArray> shared_dispatch_tables =
-        shared ? isolate_->factory()->NewProtectedFixedArray(table_count)
+        shared ? isolate_->factory()->NewProtectedFixedArray(table_count, true)
                : Handle<ProtectedFixedArray>();
     for (int i = 0; i < table_count; ++i) {
       const WasmTable& table = module_->tables[i];
@@ -1287,7 +1305,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
         continue;
       }
       DirectHandle<WasmDispatchTable> dispatch_table =
-          WasmDispatchTable::New(isolate_, table.initial_size);
+          WasmDispatchTable::New(isolate_, table.initial_size, table.shared);
       (table.shared ? shared_dispatch_tables : dispatch_tables)
           ->set(i, *dispatch_table);
     }
@@ -1329,13 +1347,15 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
       static_cast<int>(module_->types.size()));
   Handle<FixedArray> shared_maps =
       shared ? isolate_->factory()->NewFixedArray(
-                   static_cast<int>(module_->types.size()))
+                   static_cast<int>(module_->types.size()),
+                   AllocationType::kSharedOld)
              : Handle<FixedArray>();
   for (uint32_t index = 0; index < module_->types.size(); index++) {
-    bool shared = module_->types[index].is_shared;
+    bool map_is_shared = module_->types[index].is_shared;
     CreateMapForType(isolate_, module_, index,
-                     shared ? shared_trusted_data : trusted_data,
-                     instance_object, shared ? shared_maps : non_shared_maps);
+                     map_is_shared ? shared_trusted_data : trusted_data,
+                     instance_object,
+                     map_is_shared ? shared_maps : non_shared_maps);
   }
   trusted_data->set_managed_object_maps(*non_shared_maps);
   if (shared) shared_trusted_data->set_managed_object_maps(*shared_maps);
@@ -1369,8 +1389,8 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     trusted_data->set_feedback_vectors(*vectors);
     if (shared) {
       DirectHandle<FixedArray> shared_vectors =
-          isolate_->factory()->NewFixedArrayWithZeroes(num_functions,
-                                                       AllocationType::kOld);
+          isolate_->factory()->NewFixedArrayWithZeroes(
+              num_functions, AllocationType::kSharedOld);
       shared_trusted_data->set_feedback_vectors(*shared_vectors);
     }
   }
@@ -1435,7 +1455,8 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
         static_cast<int>(module_->elem_segments.size()));
     Handle<FixedArray> shared_elements =
         shared ? isolate_->factory()->NewFixedArray(
-                     static_cast<int>(module_->elem_segments.size()))
+                     static_cast<int>(module_->elem_segments.size()),
+                     AllocationType::kSharedOld)
                : Handle<FixedArray>();
     for (int i = 0; i < static_cast<int>(module_->elem_segments.size()); i++) {
       // Initialize declarative segments as empty. The rest remain

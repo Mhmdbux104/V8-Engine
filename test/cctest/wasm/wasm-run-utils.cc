@@ -226,7 +226,6 @@ void TestingModuleBuilder::InitializeWrapperCache() {
   Handle<FixedArray> maps = isolate_->factory()->NewFixedArray(
       static_cast<int>(test_module_->types.size()));
   for (uint32_t index = 0; index < test_module_->types.size(); index++) {
-    // TODO(14616): Support shared types.
     CreateMapForType(
         isolate_, test_module_.get(), index,
         handle(instance_object_->trusted_data(isolate()), isolate()),
@@ -264,7 +263,7 @@ void TestingModuleBuilder::AddIndirectFunctionTable(
     DirectHandle<ProtectedFixedArray> new_dispatch_tables =
         isolate_->factory()->NewProtectedFixedArray(table_index + 1);
     DirectHandle<WasmDispatchTable> new_dispatch_table =
-        WasmDispatchTable::New(isolate_, table.initial_size);
+        WasmDispatchTable::New(isolate_, table.initial_size, false);
     for (int i = 0; i < old_dispatch_tables->length(); ++i) {
       new_dispatch_tables->set(i, old_dispatch_tables->get(i));
     }

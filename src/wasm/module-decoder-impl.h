@@ -568,6 +568,10 @@ class ModuleDecoderImpl : public Decoder {
     if (tracer_) tracer_->Description(TypeKindName(kind));
     switch (kind) {
       case kWasmFunctionTypeCode: {
+        if (shared) {
+          error(pc() - 2, "Shared functions are not supported yet.");
+          return {};
+        }
         const FunctionSig* sig = consume_sig(&module_->signature_zone);
         return {sig, kNoSuperType, is_final, shared};
       }
@@ -1978,10 +1982,11 @@ class ModuleDecoderImpl : public Decoder {
       tracer_->Description(mutability ? " mutable" : " immutable");
     }
     if (shared && !v8_flags.experimental_wasm_shared) {
-      errorf(
-          pc() - 1,
-          "invalid global flags 0x%x (enable via --experimental-wasm-shared)",
-          flags);
+      errorf(pc() - 1, "invalid global flags 0x%x", flags);
+      return {false, false};
+    }
+    if (shared) {
+      error(pc() - 1, "shared globals are not supported yet");
       return {false, false};
     }
     return {mutability, shared};

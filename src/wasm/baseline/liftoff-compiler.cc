@@ -6280,8 +6280,9 @@ class LiftoffCompiler {
   void StructNew(FullDecoder* decoder, const StructIndexImmediate& imm,
                  bool initial_values_on_stack) {
     LiftoffRegister rtt = RttCanon(imm.index, {});
-
-    CallBuiltin(Builtin::kWasmAllocateStructWithRtt,
+    bool is_shared = decoder->module_->types[imm.index].is_shared;
+    CallBuiltin(is_shared ? Builtin::kWasmAllocateStructWithRttInSharedHeap
+                          : Builtin::kWasmAllocateStructWithRtt,
                 MakeSig::Returns(kRef).Params(kRtt, kI32),
                 {VarState{kRtt, rtt, 0},
                  VarState{kI32, WasmStruct::Size(imm.struct_type), 0}},

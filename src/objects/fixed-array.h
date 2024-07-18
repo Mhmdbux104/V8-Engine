@@ -280,7 +280,8 @@ class TrustedFixedArray
 
  public:
   template <class IsolateT>
-  static inline Handle<TrustedFixedArray> New(IsolateT* isolate, int capacity);
+  static inline Handle<TrustedFixedArray> New(IsolateT* isolate, int capacity,
+                                              bool shared = false);
 
   DECL_PRINTER(TrustedFixedArray)
   DECL_VERIFIER(TrustedFixedArray)
@@ -326,8 +327,8 @@ class ProtectedFixedArray
   // Allocate a new ProtectedFixedArray of the given capacity, initialized with
   // Smi::zero().
   template <class IsolateT>
-  static inline Handle<ProtectedFixedArray> New(IsolateT* isolate,
-                                                int capacity);
+  static inline Handle<ProtectedFixedArray> New(IsolateT* isolate, int capacity,
+                                                bool shared = false);
 
   DECL_PRINTER(ProtectedFixedArray)
   DECL_VERIFIER(ProtectedFixedArray)

@@ -3802,7 +3802,8 @@ std::atomic<size_t> Isolate::non_disposed_isolates_;
 
 namespace {
 bool HasFlagThatRequiresSharedHeap() {
-  return v8_flags.shared_string_table || v8_flags.harmony_struct;
+  return v8_flags.shared_string_table || v8_flags.harmony_struct ||
+         v8_flags.experimental_wasm_shared;
 }
 
 IsolateGroup* AcquireGroupForNewIsolate() {
