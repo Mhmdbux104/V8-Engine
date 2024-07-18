@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "011dcbd4_d28ee599",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-18T14:41:55Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "a8fe29edfa08108163c078f5222862b2e263d305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1390244e_800019ad",
+        "filename": "test/mjsunit/wasm/deopt/deopt-multi-instance-inlined.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-18T14:41:55Z",
+      "side": 1,
+      "message": "I just wanted to comment how great it is to see that many test cases that I added which use call_indirect. But this one doesn\u0027t even use it... 😄",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "a8fe29edfa08108163c078f5222862b2e263d305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
