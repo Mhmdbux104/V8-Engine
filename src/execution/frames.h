@@ -1508,6 +1508,9 @@ class StackFrameIteratorBase {
   StackFrameIteratorBase& operator=(const StackFrameIteratorBase&) = delete;
 
   Isolate* isolate() const { return isolate_; }
+#if V8_ENABLE_WEBASSEMBLY
+  int stack_switch_index() const { return stack_switch_index_; }
+#endif
 
   bool done() const { return frame_ == nullptr; }
 
@@ -1533,6 +1536,10 @@ class StackFrameIteratorBase {
   };
   StackFrame* frame_;
   StackHandler* handler_;
+  // Index of the next stack switch info in Isolate::stack_switches().
+#if V8_ENABLE_WEBASSEMBLY
+  int stack_switch_index_;
+#endif
 
   StackHandler* handler() const {
     DCHECK(!done());

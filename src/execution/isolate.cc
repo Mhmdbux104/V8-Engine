@@ -2085,6 +2085,28 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
     return exception;
   };
 
+#if V8_ENABLE_WEBASSEMBLY
+  auto HandleStackSwitch = [&](StackFrameIterator& iter) {
+    if (iter.stack_switch_index() < 0) return;
+    Tagged<Object> suspender_obj = root(RootIndex::kActiveSuspender);
+    if (!IsUndefined(suspender_obj)) {
+      Tagged<WasmSuspenderObject> suspender =
+          Cast<WasmSuspenderObject>(suspender_obj);
+      // If the wasm-to-js wrapper was on a secondary stack and switched
+      // to the central stack, handle the implicit switch back.
+      auto switch_info =
+          iter.isolate()->stack_switches()[iter.stack_switch_index()];
+      if (switch_info.fp == iter.frame()->fp()) {
+        DCHECK_EQ(1, suspender->has_js_frames());
+        suspender->set_has_js_frames(0);
+        thread_local_top()->is_on_central_stack_flag_ = false;
+        Address secondary_stack_limit = switch_info.secondary_stack_limit;
+        stack_guard()->SetStackLimitForStackSwitching(secondary_stack_limit);
+      }
+    }
+  };
+#endif
+
   // Special handling of termination exceptions, uncatchable by JavaScript and
   // Wasm code, we unwind the handlers until the top ENTRY handler is found.
   bool catchable_by_js = is_catchable_by_javascript(exception);
@@ -2235,27 +2257,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
         UNREACHABLE();
       }
       case StackFrame::WASM_TO_JS: {
-        Tagged<Object> suspender_obj = root(RootIndex::kActiveSuspender);
-        if (!IsUndefined(suspender_obj)) {
-          Tagged<WasmSuspenderObject> suspender =
-              Cast<WasmSuspenderObject>(suspender_obj);
-          // If the wasm-to-js wrapper was on a secondary stack and switched
-          // to the central stack, handle the implicit switch back.
-          Address central_stack_sp = *reinterpret_cast<Address*>(
-              frame->fp() +
-              WasmImportWrapperFrameConstants::kCentralStackSPOffset);
-          bool switched_stacks = central_stack_sp != kNullAddress;
-          if (switched_stacks) {
-            DCHECK_EQ(1, suspender->has_js_frames());
-            suspender->set_has_js_frames(0);
-            thread_local_top()->is_on_central_stack_flag_ = false;
-            Address secondary_stack_limit = Memory<Address>(
-                frame->fp() +
-                WasmImportWrapperFrameConstants::kSecondaryStackLimitOffset);
-            stack_guard()->SetStackLimitForStackSwitching(
-                secondary_stack_limit);
-          }
-        }
+        HandleStackSwitch(iter);
         break;
       }
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -2304,17 +2306,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
           if (code->builtin_id() == Builtin::kWasmToJsWrapperCSA) {
             // If the wasm-to-js wrapper was on a secondary stack and switched
             // to the central stack, handle the implicit switch back.
-            Address central_stack_sp = *reinterpret_cast<Address*>(
-                frame->fp() + WasmToJSWrapperConstants::kCentralStackSPOffset);
-            bool switched_stacks = central_stack_sp != kNullAddress;
-            if (switched_stacks) {
-              thread_local_top()->is_on_central_stack_flag_ = false;
-              Address secondary_stack_limit = Memory<Address>(
-                  frame->fp() +
-                  WasmToJSWrapperConstants::kSecondaryStackLimitOffset);
-              stack_guard()->SetStackLimitForStackSwitching(
-                  secondary_stack_limit);
-            }
+            HandleStackSwitch(iter);
           }
         }
 #endif  // V8_ENABLE_WEBASSEMBLY
