@@ -63,6 +63,30 @@
       },
       "revId": "a8fe29edfa08108163c078f5222862b2e263d305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5347bd2c_ac910df8",
+        "filename": "test/mjsunit/wasm/deopt/deopt-multi-instance-inlined.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-18T14:53:40Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s remove it here. It doesn\u0027t matter if it\u0027s `call_ref` or `call_indirect` here, so we don\u0027t need to add more tests for that here.",
+      "parentUuid": "f6395356_b34b7b3d",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "a8fe29edfa08108163c078f5222862b2e263d305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
