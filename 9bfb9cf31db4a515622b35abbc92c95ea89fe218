@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d92dd027_cf80adcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-18T13:32:04Z",
+      "side": 1,
+      "message": "ptal,\n\ndinfuehr@ for heap/*\nverwaest@ overall\n\nthis CL looks bigger than it is...\n\nA big part of the CL is just reverting changes from https://chromium-review.googlesource.com/c/v8/v8/+/5505450 . This includes: all changes in mark-compact.cc, removal of SideStepTransition symbols, reverting std::optional return values introduced in the TransitionsAccessor::FindSpecialTransition API and reverting the ability to keep cleared references on transition arrays.\n\nThen we add some more validation in diagnostics/*.",
+      "revId": "9bfb9cf31db4a515622b35abbc92c95ea89fe218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
