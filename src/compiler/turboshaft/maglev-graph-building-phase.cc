@@ -3843,14 +3843,14 @@ class GraphBuilder {
   void AddDeoptInput(FrameStateData::Builder& builder,
                      const maglev::VirtualObject::List& virtual_objects,
                      const maglev::ValueNode* node) {
-    if (const maglev::VirtualObject* vobj =
-            node->TryCast<maglev::VirtualObject>()) {
-      DCHECK(vobj->allocation()->HasBeenAnalysed());
-      if (vobj->allocation()->HasBeenElided()) {
-        AddVirtualObjectInput(builder, virtual_objects, vobj);
+    if (const maglev::InlinedAllocation* alloc =
+            node->TryCast<maglev::InlinedAllocation>()) {
+      DCHECK(alloc->HasBeenAnalysed());
+      if (alloc->HasBeenElided()) {
+        AddVirtualObjectInput(builder, virtual_objects,
+                              virtual_objects.FindAllocatedWith(alloc));
         return;
       }
-      node = vobj->allocation();
     }
     if (const maglev::Identity* ident_obj = node->TryCast<maglev::Identity>()) {
       // The value_representation of Identity nodes is always Tagged rather than
