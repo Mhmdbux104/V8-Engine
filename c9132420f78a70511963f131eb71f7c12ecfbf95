@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "359306be_7527188c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-18T13:13:50Z",
+      "side": 1,
+      "message": "PTAL! Putting this behind an experimental flag for now.\n\nBut all the 2 bots that failed (the reason of the revert) now pass. See checks from patchset 2 before I disabled the flag.",
+      "revId": "c9132420f78a70511963f131eb71f7c12ecfbf95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
