@@ -242,8 +242,8 @@ void Snapshot::ClearReconstructableDataForSerialization(
           }
         } else if (IsJSRegExp(o, cage_base)) {
           i::Tagged<i::JSRegExp> regexp = i::Cast<i::JSRegExp>(o);
-          if (regexp->HasCompiledCode()) {
-            regexp->DiscardCompiledCodeForSerialization();
+          if (regexp->HasCompiledCode(isolate)) {
+            regexp->DiscardCompiledCodeForSerialization(isolate);
           }
         }
       }
