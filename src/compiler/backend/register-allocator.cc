@@ -1821,6 +1821,7 @@ int LiveRangeBuilder::FixedFPLiveRangeID(int index, MachineRepresentation rep) {
       result -=
           kNumberOfFixedRangesPerRegister * config()->num_float_registers();
       [[fallthrough]];
+    case MachineRepresentation::kFloat16:
     case MachineRepresentation::kFloat32:
       result -=
           kNumberOfFixedRangesPerRegister * config()->num_double_registers();
