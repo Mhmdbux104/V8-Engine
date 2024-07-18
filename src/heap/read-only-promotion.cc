@@ -426,6 +426,10 @@ class ReadOnlyPromotionImpl final : public AllStatic {
       }
 #endif  // V8_ENABLE_SANDBOX
     }
+    void VisitExternalBufferTableEntry(Tagged<HeapObject> host,
+                                       ExternalBufferSlot slot) final {
+      // ???
+    }
     void VisitRootPointers(Root root, const char* description,
                            OffHeapObjectSlot start,
                            OffHeapObjectSlot end) override {

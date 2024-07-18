@@ -2655,8 +2655,14 @@ void LoadSignedIntDataViewElement::GenerateCode(MaglevAssembler* masm,
   }
 
   // Load data pointer.
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  __ LoadExternalBufferField(
+      data_pointer, FieldMemOperand(object, JSDataView::kDataPointerOffset),
+      kArrayBufferViewDataPointerTag);
+#else
   __ LoadExternalPointerField(
       data_pointer, FieldMemOperand(object, JSDataView::kDataPointerOffset));
+#endif
   MemOperand element_address = __ DataViewElementOperand(data_pointer, index);
   __ LoadSignedField(reg_with_result, element_address, element_size);
 
@@ -2737,8 +2743,14 @@ void StoreSignedIntDataViewElement::GenerateCode(MaglevAssembler* masm,
 
   MaglevAssembler::ScratchRegisterScope temps(masm);
   Register data_pointer = temps.Acquire();
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  __ LoadExternalBufferField(
+      data_pointer, FieldMemOperand(object, JSDataView::kDataPointerOffset),
+      kArrayBufferViewDataPointerTag);
+#else
   __ LoadExternalPointerField(
       data_pointer, FieldMemOperand(object, JSDataView::kDataPointerOffset));
+#endif
   MemOperand element_address = __ DataViewElementOperand(data_pointer, index);
   __ StoreField(element_address, value, element_size);
 }
@@ -2770,8 +2782,14 @@ void LoadDoubleDataViewElement::GenerateCode(MaglevAssembler* masm,
   }
 
   // Load data pointer.
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  __ LoadExternalBufferField(
+      data_pointer, FieldMemOperand(object, JSDataView::kDataPointerOffset),
+      kArrayBufferViewDataPointerTag);
+#else
   __ LoadExternalPointerField(
       data_pointer, FieldMemOperand(object, JSDataView::kDataPointerOffset));
+#endif
 
   // TODO(v8:7700): Support big endian architectures.
   static_assert(V8_TARGET_LITTLE_ENDIAN == 1);
@@ -2828,8 +2846,14 @@ void StoreDoubleDataViewElement::GenerateCode(MaglevAssembler* masm,
   }
 
   // Load data pointer.
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  __ LoadExternalBufferField(
+      data_pointer, FieldMemOperand(object, JSDataView::kDataPointerOffset),
+      kArrayBufferViewDataPointerTag);
+#else
   __ LoadExternalPointerField(
       data_pointer, FieldMemOperand(object, JSDataView::kDataPointerOffset));
+#endif
 
   // TODO(v8:7700): Support big endian architectures.
   static_assert(V8_TARGET_LITTLE_ENDIAN == 1);

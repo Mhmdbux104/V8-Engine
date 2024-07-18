@@ -127,6 +127,7 @@ struct FieldAccess {
   bool is_immutable = false;  // Whether this field is known to be immutable for
                               // the purpose of loads.
   IndirectPointerTag indirect_pointer_tag = kIndirectPointerNullTag;
+  ExternalBufferTag external_buffer_tag = kExternalBufferNullTag;
 
   FieldAccess()
       : base_is_tagged(kTaggedBase),
@@ -148,7 +149,8 @@ struct FieldAccess {
               ExternalPointerTag external_pointer_tag = kExternalPointerNullTag,
               bool maybe_initializing_or_transitioning_store = false,
               bool is_immutable = false,
-              IndirectPointerTag indirect_pointer_tag = kIndirectPointerNullTag)
+              IndirectPointerTag indirect_pointer_tag = kIndirectPointerNullTag,
+              ExternalBufferTag external_buffer_tag = kExternalBufferNullTag)
       : base_is_tagged(base_is_tagged),
         offset(offset),
         name(name),
@@ -162,7 +164,8 @@ struct FieldAccess {
         maybe_initializing_or_transitioning_store(
             maybe_initializing_or_transitioning_store),
         is_immutable(is_immutable),
-        indirect_pointer_tag(indirect_pointer_tag) {
+        indirect_pointer_tag(indirect_pointer_tag),
+        external_buffer_tag(external_buffer_tag) {
     DCHECK_GE(offset, 0);
     DCHECK_IMPLIES(
         machine_type.IsMapWord(),

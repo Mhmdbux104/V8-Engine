@@ -34,22 +34,13 @@ ExternalPointerTable::Space* IsolateForSandbox::GetExternalPointerTableSpaceFor(
   return isolate.GetExternalPointerTableSpaceFor(tag, host);
 }
 
-ExternalBufferTable& IsolateForSandbox::GetExternalBufferTableFor(
-    ExternalBufferTag tag) {
-  DCHECK_NE(tag, kExternalBufferNullTag);
-  return IsSharedExternalBufferType(tag)
-             ? isolate_->shared_external_buffer_table()
-             : isolate_->external_buffer_table();
+ExternalBufferTable& IsolateForSandbox::GetExternalBufferTable() {
+  return isolate_->external_buffer_table();
 }
 
 ExternalBufferTable::Space* IsolateForSandbox::GetExternalBufferTableSpaceFor(
     ExternalBufferTag tag, Address host) {
   DCHECK_NE(tag, kExternalBufferNullTag);
-
-  if (V8_UNLIKELY(IsSharedExternalBufferType(tag))) {
-    DCHECK(!ReadOnlyHeap::Contains(host));
-    return isolate_->shared_external_buffer_space();
-  }
 
   return isolate_->heap()->external_buffer_space();
 }

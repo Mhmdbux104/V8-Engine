@@ -110,10 +110,13 @@ class MemoryLowering final : public Reducer {
                                            WriteBarrierKind);
   Reduction ReduceLoadExternalPointerField(Node* node);
   Reduction ReduceLoadBoundedSize(Node* node);
+  Reduction ReduceLoadExternalBufferSize(Node* node);
   Reduction ReduceLoadMap(Node* node);
   Node* ComputeIndex(ElementAccess const& access, Node* node);
   void EnsureAllocateOperator();
   Node* GetWasmInstanceNode();
+  Node* GetSharedExternalTable();
+  Node* GetExternalTable(bool is_pointer_table);
 
   // Align the value to kObjectAlignment8GbHeap if V8_COMPRESS_POINTERS_8GB is
   // defined.

@@ -334,6 +334,7 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
 #define TURBOSHAFT_OTHER_OPERATION_LIST(V) \
   V(Allocate)                              \
   V(DecodeExternalPointer)                 \
+  V(DecodeExternalBufferSize)              \
   V(JSStackCheck)
 
 #define TURBOSHAFT_OPERATION_LIST_NOT_BLOCK_TERMINATOR(V) \
@@ -3375,6 +3376,7 @@ struct AllocateOp : FixedArityOperationT<1, AllocateOp> {
 struct DecodeExternalPointerOp
     : FixedArityOperationT<1, DecodeExternalPointerOp> {
   ExternalPointerTag tag;
+  ExternalBufferTag buffer_tag;
 
   // Accessing external pointers is only safe if the garbage collected pointer
   // keeping the external pointer alive is retained for the length of the
@@ -3392,14 +3394,43 @@ struct DecodeExternalPointerOp
 
   OpIndex handle() const { return input(0); }
 
-  DecodeExternalPointerOp(OpIndex handle, ExternalPointerTag tag)
-      : Base(handle), tag(tag) {}
+  DecodeExternalPointerOp(OpIndex handle, ExternalPointerTag tag,
+                          ExternalBufferTag buffer_tag = kExternalBufferNullTag)
+      : Base(handle), tag(tag), buffer_tag(buffer_tag) {}
 
   void Validate(const Graph& graph) const {
-    DCHECK_NE(tag, kExternalPointerNullTag);
+    if (buffer_tag != kExternalBufferNullTag) {
+      DCHECK_EQ(tag, kExternalPointerNullTag);
+    } else {
+      DCHECK_NE(tag, kExternalPointerNullTag);
+    }
   }
   void PrintOptions(std::ostream& os) const;
-  auto options() const { return std::tuple{tag}; }
+  auto options() const { return std::tuple{tag, buffer_tag}; }
+};
+
+struct DecodeExternalBufferSizeOp
+    : FixedArityOperationT<1, DecodeExternalBufferSizeOp> {
+  // Accessing external pointers is only safe if the garbage collected pointer
+  // keeping the external pointer alive is retained for the length of the
+  // operation. For this, it is essential that we use a `Retain` operation
+  // placed after the last access to the external data.
+  static constexpr OpEffects effects = OpEffects();
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::WordPtr()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Word32()>();
+  }
+
+  OpIndex handle() const { return input(0); }
+
+  explicit DecodeExternalBufferSizeOp(OpIndex handle) : Base(handle) {}
+
+  void Validate(const Graph& graph) const {}
+  auto options() const { return std::tuple{}; }
 };
 
 struct JSStackCheckOp : FixedArityOperationT<2, JSStackCheckOp> {

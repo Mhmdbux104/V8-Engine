@@ -275,6 +275,10 @@ void IncrementalMarking::StartMarkingMajor() {
   is_compacting_ = major_collector_->StartCompaction(
       MarkCompactCollector::StartCompactionMode::kIncremental);
 
+#ifdef V8_ENABLE_SANDBOX
+  heap_->external_buffer_space()->StartCompactingIfNeeded();
+#endif  // V8_ENABLE_SANDBOX
+
   major_collector_->StartMarking();
   current_local_marking_worklists_ =
       major_collector_->local_marking_worklists();

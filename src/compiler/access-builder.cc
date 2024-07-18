@@ -436,7 +436,11 @@ FieldAccess AccessBuilder::ForJSArrayBufferBitField() {
 // static
 FieldAccess AccessBuilder::ForJSArrayBufferByteLength() {
   FieldAccess access = {kTaggedBase,
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+                        JSArrayBuffer::kBackingStoreOffset,
+#else
                         JSArrayBuffer::kRawByteLengthOffset,
+#endif
                         MaybeHandle<Name>(),
                         OptionalMapRef(),
                         TypeCache::Get()->kJSArrayBufferByteLengthType,
@@ -444,6 +448,9 @@ FieldAccess AccessBuilder::ForJSArrayBufferByteLength() {
                         kNoWriteBarrier,
                         "JSArrayBufferByteLength"};
 #ifdef V8_ENABLE_SANDBOX
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  access.external_buffer_tag = kArrayBufferBackingStoreTag;
+#endif
   access.is_bounded_size_access = true;
 #endif
   return access;
@@ -469,9 +476,7 @@ FieldAccess AccessBuilder::ForJSArrayBufferViewByteLength() {
                         MachineType::UintPtr(),
                         kNoWriteBarrier,
                         "JSArrayBufferViewByteLength"};
-#ifdef V8_ENABLE_SANDBOX
   access.is_bounded_size_access = true;
-#endif
   return access;
 }
 
@@ -537,8 +542,13 @@ FieldAccess AccessBuilder::ForJSTypedArrayExternalPointer() {
       MaybeHandle<Name>(),
       OptionalMapRef(),
 #ifdef V8_ENABLE_SANDBOX
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+      Type::ExternalPointer(),
+      MachineType::Pointer(),
+#else
       Type::SandboxedPointer(),
       MachineType::SandboxedPointer(),
+#endif
 #else
       Type::ExternalPointer(),
       MachineType::Pointer(),
@@ -548,6 +558,9 @@ FieldAccess AccessBuilder::ForJSTypedArrayExternalPointer() {
       ConstFieldInfo::None(),
       false,
   };
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  access.external_buffer_tag = kArrayBufferViewExternalPointerTag;
+#endif
   return access;
 }
 
@@ -559,8 +572,13 @@ FieldAccess AccessBuilder::ForJSDataViewDataPointer() {
       MaybeHandle<Name>(),
       OptionalMapRef(),
 #ifdef V8_ENABLE_SANDBOX
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+      Type::ExternalPointer(),
+      MachineType::Pointer(),
+#else
       Type::SandboxedPointer(),
       MachineType::SandboxedPointer(),
+#endif
 #else
       Type::ExternalPointer(),
       MachineType::Pointer(),
@@ -570,6 +588,9 @@ FieldAccess AccessBuilder::ForJSDataViewDataPointer() {
       ConstFieldInfo::None(),
       false,
   };
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  access.external_buffer_tag = kArrayBufferViewDataPointerTag;
+#endif
   return access;
 }
 

@@ -67,12 +67,25 @@ TNode<JSArrayBuffer> TypedArrayBuiltinsAssembler::AllocateEmptyOnHeapBuffer(
 
   StoreObjectFieldNoWriteBarrier(buffer, JSArrayBuffer::kDetachKeyOffset,
                                  UndefinedConstant());
-  StoreBoundedSizeToObject(buffer, JSArrayBuffer::kRawByteLengthOffset,
-                           UintPtrConstant(0));
   StoreBoundedSizeToObject(buffer, JSArrayBuffer::kRawMaxByteLengthOffset,
+                           UintPtrConstant(0));
+#ifdef V8_ENABLE_SANDBOX
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  StoreExternalBufferToObject(
+      buffer, IntPtrConstant(JSArrayBuffer::kBackingStoreOffset),
+      EmptyBackingStoreBufferConstant(), UintPtrConstant(0),
+      kArrayBufferBackingStoreTag);
+#else
+  StoreBoundedSizeToObject(buffer, JSArrayBuffer::kRawByteLengthOffset,
                            UintPtrConstant(0));
   StoreSandboxedPointerToObject(buffer, JSArrayBuffer::kBackingStoreOffset,
                                 EmptyBackingStoreBufferConstant());
+#endif
+#else
+  StoreObjectFieldNoWriteBarrier<RawPtrT>(buffer,
+                                          JSArrayBuffer::kBackingStoreOffset,
+                                          EmptyBackingStoreBufferConstant());
+#endif  // V8_ENABLE_SANDBOX
 #ifdef V8_COMPRESS_POINTERS
   // When pointer compression is enabled, the extension slot contains a
   // (lazily-initialized) external pointer handle.
@@ -442,6 +455,17 @@ void TypedArrayBuiltinsAssembler::DispatchTypedArrayByElementsKind(
   Unreachable();
 
   BIND(&next);
+}
+
+void TypedArrayBuiltinsAssembler::AllocateJSTypedArrayExternalPointerEntry(
+    TNode<JSTypedArray> holder) {
+  if (V8_ENABLE_EXTERNAL_BACKING_STORE_BOOL) {
+    StoreNoWriteBarrier(
+        MachineRepresentation::kWord32, holder,
+        IntPtrSub(IntPtrConstant(JSTypedArray::kExternalPointerOffset),
+                  IntPtrConstant(kHeapObjectTag)),
+        ExternalBufferHandleNullConstant());
+  }
 }
 
 void TypedArrayBuiltinsAssembler::SetJSTypedArrayOnHeapDataPtr(

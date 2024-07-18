@@ -54,14 +54,19 @@ void JSArrayBuffer::Setup(SharedFlag shared, ResizableFlag resizable,
   set_is_resizable_by_js(resizable == ResizableFlag::kResizable);
   set_is_detachable(shared != SharedFlag::kShared);
   init_extension();
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  init_backing_store();
+#endif
   SetupLazilyInitializedCppHeapPointerField(
       JSAPIObjectWithEmbedderSlots::kCppHeapWrappableOffset);
   for (int i = 0; i < v8::ArrayBuffer::kEmbedderFieldCount; i++) {
     SetEmbedderField(i, Smi::zero());
   }
   if (!backing_store) {
+#ifndef V8_ENABLE_EXTERNAL_BACKING_STORE
     set_backing_store(isolate, EmptyBackingStoreBuffer());
     set_byte_length(0);
+#endif
     set_max_byte_length(0);
   } else {
     Attach(std::move(backing_store));
@@ -94,14 +99,18 @@ void JSArrayBuffer::Attach(std::shared_ptr<BackingStore> backing_store) {
   if (V8_ENABLE_SANDBOX_BOOL && !backing_store_buffer) {
     backing_store_buffer = EmptyBackingStoreBuffer();
   }
-  set_backing_store(isolate, backing_store_buffer);
 
   // GSABs need to read their byte_length from the BackingStore. Maintain the
   // invariant that their byte_length field is always 0.
   auto byte_len =
       (is_shared() && is_resizable_by_js()) ? 0 : backing_store->byte_length();
   CHECK_LE(backing_store->byte_length(), kMaxByteLength);
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  set_backing_store(isolate, backing_store_buffer, byte_len);
+#else
+  set_backing_store(isolate, backing_store_buffer);
   set_byte_length(byte_len);
+#endif
   // For Wasm memories, it is possible for the backing store maximum to be
   // different from the JSArrayBuffer maximum. The maximum pages allowed on a
   // Wasm memory are tracked on the Wasm memory object, and not the
@@ -114,6 +123,11 @@ void JSArrayBuffer::Attach(std::shared_ptr<BackingStore> backing_store) {
   size_t bytes = backing_store->PerIsolateAccountingLength();
   extension->set_accounting_length(bytes);
   extension->set_backing_store(std::move(backing_store));
+  // #ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  //   isolate->external_buffer_table().AddObserver(extension);
+  //   extension->set_backing_store_entry(&isolate->external_buffer_table(),
+  //       GetBackingStoreExternalBufferHandle());
+  // #endif
   isolate->heap()->AppendArrayBufferExtension(*this, extension);
 }
 
@@ -171,8 +185,12 @@ void JSArrayBuffer::DetachInternal(bool force_for_wasm_memory,
   }
 
   DCHECK(!is_shared());
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  init_backing_store();
+#else
   set_backing_store(isolate, EmptyBackingStoreBuffer());
   set_byte_length(0);
+#endif
   set_was_detached(true);
 }
 

@@ -46,7 +46,10 @@ constexpr uint64_t kExternalBufferTagShift = 48;
 
 // External buffers using these tags are kept in a per-Isolate external
 // buffer table and can only be accessed when this Isolate is active.
-#define PER_ISOLATE_EXTERNAL_BUFFER_TAGS(V)
+#define PER_ISOLATE_EXTERNAL_BUFFER_TAGS(V)        \
+  V(kArrayBufferBackingStoreTag,        TAG(10))   \
+  V(kArrayBufferViewExternalPointerTag, TAG(11))   \
+  V(kArrayBufferViewDataPointerTag,     TAG(12))
 
 // All external buffer tags.
 #define ALL_EXTERNAL_BUFFER_TAGS(V) \
@@ -66,6 +69,9 @@ enum ExternalBufferTag : uint64_t {
   kExternalBufferFreeEntryTag = MAKE_TAG(0, 0b11111111),
   // Evacuation entries are used during external buffer table compaction.
   kExternalBufferEvacuationEntryTag = MAKE_TAG(1, 0b11111110),
+  // Tag for zapped/invalidated entries. Those are considered to no longer be
+  // in use and so have the marking bit cleared.
+  kExternalBufferZappedEntryTag = MAKE_TAG(0, 0b11111101),
 
   ALL_EXTERNAL_BUFFER_TAGS(EXTERNAL_BUFFER_TAG_ENUM)
 };

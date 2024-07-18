@@ -313,6 +313,11 @@ ExternalReference::shared_external_pointer_table_address_address(
       isolate->shared_external_pointer_table_address_address());
 }
 
+ExternalReference ExternalReference::external_buffer_table_address(
+    Isolate* isolate) {
+  return ExternalReference(isolate->external_buffer_table_address());
+}
+
 ExternalReference ExternalReference::trusted_pointer_table_base_address(
     Isolate* isolate) {
   // TODO(saelo): maybe the external pointer table external references should
@@ -486,6 +491,19 @@ ExternalPointerHandle AllocateAndInitializeYoungExternalPointerTableEntry(
 
 FUNCTION_REFERENCE(allocate_and_initialize_young_external_pointer_table_entry,
                    AllocateAndInitializeYoungExternalPointerTableEntry)
+
+ExternalBufferHandle AllocateAndInitializeExternalBufferTableEntry(
+    Isolate* isolate, Address pointer, size_t size, ExternalBufferTag tag) {
+#ifdef V8_ENABLE_SANDBOX
+  return isolate->external_buffer_table().AllocateAndInitializeEntry(
+      isolate->heap()->external_buffer_space(), {pointer, size}, tag);
+#else
+  return 0;
+#endif  // V8_ENABLE_SANDBOX
+}
+
+FUNCTION_REFERENCE(allocate_and_initialize_external_buffer_table_entry,
+                   AllocateAndInitializeExternalBufferTableEntry)
 
 FUNCTION_REFERENCE(get_date_field_function, JSDate::GetField)
 

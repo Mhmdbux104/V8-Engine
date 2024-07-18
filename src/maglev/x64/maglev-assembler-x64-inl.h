@@ -329,8 +329,14 @@ inline MemOperand MaglevAssembler::ToMemOperand(const ValueLocation& location) {
 inline void MaglevAssembler::BuildTypedArrayDataPointer(Register data_pointer,
                                                         Register object) {
   DCHECK_NE(data_pointer, object);
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  LoadExternalBufferField(
+      data_pointer, FieldOperand(object, JSTypedArray::kExternalPointerOffset),
+      kArrayBufferViewExternalPointerTag);
+#else
   LoadExternalPointerField(
       data_pointer, FieldOperand(object, JSTypedArray::kExternalPointerOffset));
+#endif
   if (JSTypedArray::kMaxSizeInHeap == 0) return;
 
   Register base = kScratchRegister;

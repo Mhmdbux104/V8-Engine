@@ -339,6 +339,12 @@ declare_args() {
   # Sets -DV8_ENABLE_SANDBOX.
   v8_enable_sandbox = ""
 
+  # Enable the usage of external pointers for
+  # referencing array buffer backing stores from
+  # within the V8 sandbox.
+  # Sets -DV8_ENABLE_EXTERNAL_BACKING_STORE
+  v8_enable_external_backing_store = false
+
   # Enable the memory corruption API. Useful for testing the sandbox.
   # The memory corruption API is only exposed to JavaScript if sandbox testing
   # mode is enabled at runtime, for example via --sandbox-fuzzing.
@@ -719,6 +725,9 @@ assert(!cppgc_enable_young_generation || cppgc_enable_caged_heap,
 
 assert(!cppgc_enable_pointer_compression || cppgc_enable_caged_heap,
        "Pointer compression in CppGC requires caged heap")
+
+assert(!v8_enable_external_backing_store || v8_enable_sandbox,
+       "External pointer usage for backing store requires the sandbox")
 
 if (v8_enable_single_generation == true) {
   assert(
@@ -1305,6 +1314,9 @@ config("features") {
   }
   if (v8_enable_experimental_tsa_builtins) {
     defines += [ "V8_ENABLE_EXPERIMENTAL_TSA_BUILTINS" ]
+  }
+  if (v8_enable_external_backing_store) {
+    defines += [ "V8_ENABLE_EXTERNAL_BACKING_STORE" ]
   }
 }
 

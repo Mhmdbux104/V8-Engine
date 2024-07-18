@@ -94,8 +94,7 @@ class Isolate;
 #define ISOLATE_DATA_FIELDS_SANDBOX(V)                                      \
   V(TrustedCageBase, kSystemPointerSize, trusted_cage_base)                 \
   V(TrustedPointerTable, TrustedPointerTable::kSize, trusted_pointer_table) \
-  V(ExternalBufferTable, ExternalBufferTable::kSize, external_buffer_table) \
-  V(SharedExternalBufferTable, kSystemPointerSize, shared_external_buffer_table)
+  V(ExternalBufferTable, ExternalBufferTable::kSize, external_buffer_table)
 #else
 #define ISOLATE_DATA_FIELDS_SANDBOX(V)
 #endif  // V8_ENABLE_SANDBOX
@@ -373,7 +372,6 @@ class IsolateData final {
 
   TrustedPointerTable trusted_pointer_table_;
   ExternalBufferTable external_buffer_table_;
-  ExternalBufferTable* shared_external_buffer_table_;
 #endif  // V8_ENABLE_SANDBOX
 
   // This is a storage for an additional argument for the Api callback thunk

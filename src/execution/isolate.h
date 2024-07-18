@@ -2112,12 +2112,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return isolate_data_.external_buffer_table_;
   }
 
-  ExternalBufferTable& shared_external_buffer_table() {
-    return *isolate_data_.shared_external_buffer_table_;
-  }
-
-  ExternalBufferTable::Space* shared_external_buffer_space() {
-    return shared_external_buffer_space_;
+  Address external_buffer_table_address() {
+    return reinterpret_cast<Address>(&isolate_data_.external_buffer_table_);
   }
 #endif  // V8_ENABLE_SANDBOX
 
@@ -2687,12 +2683,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // table.
   ExternalPointerTable::Space* shared_external_pointer_space_ = nullptr;
 #endif  // V8_COMPRESS_POINTERS
-
-#ifdef V8_ENABLE_SANDBOX
-  // Stores the external buffer table space for the shared external buffer
-  // table.
-  ExternalBufferTable::Space* shared_external_buffer_space_ = nullptr;
-#endif  // V8_ENABLE_SANDBOX
 
   // List to manage the lifetime of the WaiterQueueNodes used to track async
   // waiters for JSSynchronizationPrimitives.

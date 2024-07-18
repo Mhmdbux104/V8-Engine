@@ -448,12 +448,17 @@ void Deserializer<Isolate>::PostProcessNewJSReceiver(
       InstanceTypeChecker::IsJSRabGsabDataView(instance_type)) {
     auto data_view = Cast<JSDataViewOrRabGsabDataView>(*obj);
     auto buffer = Cast<JSArrayBuffer>(data_view->buffer());
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+    data_view->init_data_pointer();
+#endif
     if (buffer->was_detached()) {
       // Directly set the data pointer to point to the EmptyBackingStoreBuffer.
       // Otherwise, we might end up setting it to EmptyBackingStoreBuffer() +
       // byte_offset() which would result in an invalid pointer.
+#ifndef V8_ENABLE_EXTERNAL_BACKING_STORE
       data_view->set_data_pointer(main_thread_isolate(),
                                   EmptyBackingStoreBuffer());
+#endif
     } else {
       void* backing_store = buffer->backing_store();
       data_view->set_data_pointer(
@@ -475,6 +480,9 @@ void Deserializer<Isolate>::PostProcessNewJSReceiver(
       auto backing_store = backing_stores_[store_index];
       void* start = backing_store ? backing_store->buffer_start() : nullptr;
       if (!start) start = EmptyBackingStoreBuffer();
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+      typed_array->init_external_pointer();
+#endif
       typed_array->SetOffHeapDataPtr(main_thread_isolate(), start,
                                      typed_array->byte_offset());
     }
@@ -483,8 +491,12 @@ void Deserializer<Isolate>::PostProcessNewJSReceiver(
     uint32_t store_index = buffer->GetBackingStoreRefForDeserialization();
     buffer->init_extension();
     if (store_index == kEmptyBackingStoreRefSentinel) {
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+      buffer->init_backing_store();
+#else
       buffer->set_backing_store(main_thread_isolate(),
                                 EmptyBackingStoreBuffer());
+#endif
     } else {
       auto bs = backing_store(store_index);
       SharedFlag shared =

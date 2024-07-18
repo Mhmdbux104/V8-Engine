@@ -138,6 +138,9 @@ BUILTIN(DataViewConstructor) {
     raw->set_is_length_tracking(length_tracking);
     raw->set_byte_length(0);
     raw->set_byte_offset(0);
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+    raw->init_data_pointer();
+#endif
     raw->set_data_pointer(isolate, array_buffer->backing_store());
     raw->set_buffer(*array_buffer);
   }
@@ -178,6 +181,9 @@ BUILTIN(DataViewConstructor) {
 
   // 20. Set O.[[ByteOffset]] to offset.
   data_view->set_byte_offset(view_byte_offset);
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  data_view->init_data_pointer();
+#endif
   data_view->set_data_pointer(
       isolate,
       static_cast<uint8_t*>(array_buffer->backing_store()) + view_byte_offset);

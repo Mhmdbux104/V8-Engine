@@ -33,6 +33,29 @@ std::pair<Address, size_t> ExternalBufferTableEntry::GetExternalBuffer(
   return {payload.Untag(tag), size};
 }
 
+void ExternalBufferTableEntry::SetExternalBuffer(Address value,
+                                                 ExternalBufferTag tag) {
+  DCHECK_NE(tag, kExternalBufferFreeEntryTag);
+  DCHECK(payload_.load(std::memory_order_relaxed).ContainsPointer());
+
+  Payload new_payload(value, tag);
+  payload_.store(new_payload, std::memory_order_relaxed);
+}
+
+void ExternalBufferTableEntry::SetExternalBufferSize(size_t value,
+                                                     ExternalBufferTag tag) {
+  DCHECK_NE(tag, kExternalBufferFreeEntryTag);
+  DCHECK(payload_.load(std::memory_order_relaxed).ContainsPointer());
+
+  size_.store(value, std::memory_order_relaxed);
+}
+
+// void ExternalBufferTableEntry::MakeZappedEntry() {
+//   Payload new_payload(kNullAddress, kExternalBufferZappedEntryTag);
+//   payload_.store(new_payload, std::memory_order_relaxed);
+//   size_.store(0, std::memory_order_relaxed);
+// }
+
 bool ExternalBufferTableEntry::HasExternalBuffer(ExternalBufferTag tag) const {
   auto payload = payload_.load(std::memory_order_relaxed);
   return payload.IsTaggedWith(tag);
@@ -137,6 +160,22 @@ void ExternalBufferTable::Mark(Space* space, ExternalBufferHandle handle,
   // Even if the entry is marked for evacuation, it still needs to be marked as
   // alive as it may be visited during sweeping before being evacuation.
   at(index).Mark();
+}
+
+void ExternalBufferTable::SetExternalBuffer(ExternalBufferHandle handle,
+                                            Address value,
+                                            ExternalBufferTag tag) {
+  DCHECK_NE(kNullExternalBufferHandle, handle);
+  uint32_t index = HandleToIndex(handle);
+  at(index).SetExternalBuffer(value, tag);
+}
+
+void ExternalBufferTable::SetExternalBufferSize(ExternalBufferHandle handle,
+                                                size_t value,
+                                                ExternalBufferTag tag) {
+  DCHECK_NE(kNullExternalBufferHandle, handle);
+  uint32_t index = HandleToIndex(handle);
+  at(index).SetExternalBufferSize(value, tag);
 }
 
 // static

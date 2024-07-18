@@ -380,6 +380,9 @@ void ArrayBufferSweeper::FinalizeAndDelete(ArrayBufferExtension* extension) {
 #ifdef V8_COMPRESS_POINTERS
   extension->ZapExternalPointerTableEntry();
 #endif  // V8_COMPRESS_POINTERS
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  // extension->ZapBackingStoreTableEntry();
+#endif
   delete extension;
 }
 

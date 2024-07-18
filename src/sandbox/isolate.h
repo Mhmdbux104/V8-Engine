@@ -30,7 +30,7 @@ class V8_EXPORT_PRIVATE IsolateForSandbox final {
   inline ExternalPointerTable::Space* GetExternalPointerTableSpaceFor(
       ExternalPointerTag tag, Address host);
 
-  inline ExternalBufferTable& GetExternalBufferTableFor(ExternalBufferTag tag);
+  inline ExternalBufferTable& GetExternalBufferTable();
   inline ExternalBufferTable::Space* GetExternalBufferTableSpaceFor(
       ExternalBufferTag tag, Address host);
 

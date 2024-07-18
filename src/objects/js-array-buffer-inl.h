@@ -9,6 +9,7 @@
 #include "src/objects/js-array-buffer.h"
 #include "src/objects/js-objects-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/sandbox/external-buffer-inl.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -30,11 +31,34 @@ RELEASE_ACQUIRE_ACCESSORS(JSTypedArray, base_pointer, Tagged<Object>,
                           kBasePointerOffset)
 
 size_t JSArrayBuffer::byte_length() const {
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  Isolate* isolate = GetIsolateFromWritableObject(*this);
+  Address field = field_address(kBackingStoreOffset);
+  ExternalBufferHandle handle =
+      base::AsAtomic32::Relaxed_Load(backing_store_handle_location());
+  if (handle == kNullExternalBufferHandle) return 0;
+  size_t size;
+  std::tie(std::ignore, size) =
+      ReadExternalBufferField<kArrayBufferBackingStoreTag>(field, isolate);
+  return size;
+#else
   return ReadBoundedSizeField(kRawByteLengthOffset);
+#endif
 }
 
 void JSArrayBuffer::set_byte_length(size_t value) {
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  Isolate* isolate = GetIsolateFromWritableObject(*this);
+  ExternalBufferHandle handle =
+      base::AsAtomic32::Relaxed_Load(backing_store_handle_location());
+  ExternalBufferTag tag = kArrayBufferBackingStoreTag;
+  CHECK_NE(handle, kNullExternalBufferHandle);
+  CHECK(ExternalBufferTable::IsValidHandle(handle));
+  IsolateForSandbox(isolate).GetExternalBufferTable().SetExternalBufferSize(
+      handle, value, tag);
+#else
   WriteBoundedSizeField(kRawByteLengthOffset, value);
+#endif
 }
 
 size_t JSArrayBuffer::max_byte_length() const {
@@ -45,15 +69,52 @@ void JSArrayBuffer::set_max_byte_length(size_t value) {
   WriteBoundedSizeField(kRawMaxByteLengthOffset, value);
 }
 
-DEF_GETTER(JSArrayBuffer, backing_store, void*) {
-  Address value = ReadSandboxedPointerField(kBackingStoreOffset, cage_base);
-  return reinterpret_cast<void*>(value);
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+ExternalBufferHandle* JSArrayBuffer::backing_store_handle_location() const {
+  Address field = field_address(kBackingStoreOffset);
+  return reinterpret_cast<ExternalBufferHandle*>(field);
 }
 
+void JSArrayBuffer::init_backing_store() {
+  base::AsAtomic32::Release_Store(backing_store_handle_location(),
+                                  kNullExternalBufferHandle);
+}
+#endif
+
+DEF_GETTER(JSArrayBuffer, backing_store, void*) {
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  Isolate* isolate = GetIsolateFromWritableObject(*this);
+  Address field = field_address(kBackingStoreOffset);
+  ExternalBufferHandle handle =
+      base::AsAtomic32::Relaxed_Load(backing_store_handle_location());
+  if (handle == kNullExternalBufferHandle) return EmptyBackingStoreBuffer();
+  Address value;
+  std::tie(value, std::ignore) =
+      ReadExternalBufferField<kArrayBufferBackingStoreTag>(field, isolate);
+  return reinterpret_cast<void*>(value);
+#else
+  Address value = ReadSandboxedPointerField(kBackingStoreOffset, cage_base);
+  return reinterpret_cast<void*>(value);
+#endif
+}
+
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+void JSArrayBuffer::set_backing_store(Isolate* isolate, void* value,
+                                      size_t size) {
+  Address field = field_address(kBackingStoreOffset);
+  Address addr = reinterpret_cast<Address>(value);
+  ExternalBufferHandle handle =
+      base::AsAtomic32::Relaxed_Load(backing_store_handle_location());
+  DCHECK_EQ(handle, kNullExternalBufferHandle);
+  InitExternalBufferField<kArrayBufferBackingStoreTag>(address(), field,
+                                                       isolate, {addr, size});
+}
+#else
 void JSArrayBuffer::set_backing_store(Isolate* isolate, void* value) {
   Address addr = reinterpret_cast<Address>(value);
   WriteSandboxedPointerField(kBackingStoreOffset, isolate, addr);
 }
+#endif
 
 std::shared_ptr<BackingStore> JSArrayBuffer::GetBackingStore() const {
   if (!extension()) return nullptr;
@@ -79,6 +140,16 @@ size_t JSArrayBuffer::GetByteLength() const {
   }
   return byte_length();
 }
+
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+uint32_t JSArrayBuffer::GetBackingStoreExternalBufferHandle() const {
+  return base::AsAtomic32::Relaxed_Load(backing_store_handle_location());
+}
+
+void JSArrayBuffer::SetBackingStoreExternalBufferHandle(uint32_t handle) {
+  base::AsAtomic32::Release_Store(backing_store_handle_location(), handle);
+}
+#endif
 
 uint32_t JSArrayBuffer::GetBackingStoreRefForDeserialization() const {
   return static_cast<uint32_t>(ReadField<Address>(kBackingStoreOffset));
@@ -285,12 +356,44 @@ void JSTypedArray::set_length(size_t value) {
   WriteBoundedSizeField(kRawLengthOffset, value);
 }
 
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+void JSTypedArray::init_external_pointer() {
+  Address field = field_address(kExternalPointerOffset);
+  auto location = reinterpret_cast<ExternalBufferHandle*>(field);
+  base::AsAtomic32::Release_Store(location, kNullExternalBufferHandle);
+}
+#endif
+
 DEF_GETTER(JSTypedArray, external_pointer, Address) {
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  Isolate* isolate = GetIsolateFromWritableObject(*this);
+  Address value;
+  std::tie(value, std::ignore) =
+      ReadExternalBufferField<kArrayBufferViewExternalPointerTag>(
+          field_address(kExternalPointerOffset), isolate);
+  return value;
+#else
   return ReadSandboxedPointerField(kExternalPointerOffset, cage_base);
+#endif
 }
 
 void JSTypedArray::set_external_pointer(Isolate* isolate, Address value) {
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  Address field = field_address(kExternalPointerOffset);
+  auto location = reinterpret_cast<ExternalBufferHandle*>(field);
+  ExternalBufferHandle handle = base::AsAtomic32::Relaxed_Load(location);
+  ExternalBufferTag tag = kArrayBufferViewExternalPointerTag;
+  if (handle == kNullExternalBufferHandle) {
+    InitExternalBufferField<kArrayBufferViewExternalPointerTag>(
+        address(), field, isolate, {value, 0});
+  } else {
+    CHECK(ExternalBufferTable::IsValidHandle(handle));
+    IsolateForSandbox(isolate).GetExternalBufferTable().SetExternalBuffer(
+        handle, value, tag);
+  }
+#else
   WriteSandboxedPointerField(kExternalPointerOffset, isolate, value);
+#endif
 }
 
 Address JSTypedArray::ExternalPointerCompensationForOnHeapArray(
@@ -325,6 +428,9 @@ void JSTypedArray::AddExternalPointerCompensationForDeserialization(
   DCHECK(is_on_heap());
   Address pointer = ReadField<Address>(kExternalPointerOffset) +
                     ExternalPointerCompensationForOnHeapArray(isolate);
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  init_external_pointer();
+#endif
   set_external_pointer(isolate, pointer);
 }
 
@@ -395,15 +501,50 @@ MaybeHandle<JSTypedArray> JSTypedArray::Validate(Isolate* isolate,
   return array;
 }
 
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+ExternalBufferHandle*
+JSDataViewOrRabGsabDataView::data_pointer_handle_location() const {
+  Address field = field_address(kDataPointerOffset);
+  return reinterpret_cast<ExternalBufferHandle*>(field);
+}
+
+void JSDataViewOrRabGsabDataView::init_data_pointer() {
+  base::AsAtomic32::Release_Store(data_pointer_handle_location(),
+                                  kNullExternalBufferHandle);
+}
+#endif
+
 DEF_GETTER(JSDataViewOrRabGsabDataView, data_pointer, void*) {
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  Isolate* isolate = GetIsolateFromWritableObject(*this);
+  Address field = field_address(kDataPointerOffset);
+  ExternalBufferHandle handle =
+      base::AsAtomic32::Relaxed_Load(data_pointer_handle_location());
+  if (handle == kNullExternalBufferHandle) return EmptyBackingStoreBuffer();
+  Address value;
+  std::tie(value, std::ignore) =
+      ReadExternalBufferField<kArrayBufferViewDataPointerTag>(field, isolate);
+  return reinterpret_cast<void*>(value);
+#else
   Address value = ReadSandboxedPointerField(kDataPointerOffset, cage_base);
   return reinterpret_cast<void*>(value);
+#endif
 }
 
 void JSDataViewOrRabGsabDataView::set_data_pointer(Isolate* isolate,
                                                    void* ptr) {
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  Address field = field_address(kDataPointerOffset);
+  Address value = reinterpret_cast<Address>(ptr);
+  ExternalBufferHandle handle =
+      base::AsAtomic32::Relaxed_Load(data_pointer_handle_location());
+  DCHECK_EQ(handle, kNullExternalBufferHandle);
+  InitExternalBufferField<kArrayBufferViewDataPointerTag>(address(), field,
+                                                          isolate, {value, 0});
+#else
   Address value = reinterpret_cast<Address>(ptr);
   WriteSandboxedPointerField(kDataPointerOffset, isolate, value);
+#endif
 }
 
 size_t JSRabGsabDataView::GetByteLength() const {

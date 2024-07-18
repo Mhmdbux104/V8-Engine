@@ -632,6 +632,9 @@ void Serializer::ObjectSerializer::SerializeJSTypedArray() {
 void Serializer::ObjectSerializer::SerializeJSArrayBuffer() {
   ArrayBufferExtension* extension;
   void* backing_store;
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  uint32_t backing_store_external_buffer_handle;
+#endif
   {
     DisallowGarbageCollection no_gc;
     Tagged<JSArrayBuffer> buffer = Cast<JSArrayBuffer>(*object_);
@@ -646,7 +649,10 @@ void Serializer::ObjectSerializer::SerializeJSArrayBuffer() {
       max_byte_length = Just(static_cast<uint32_t>(buffer->max_byte_length()));
     }
     extension = buffer->extension();
-
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+    backing_store_external_buffer_handle =
+        buffer->GetBackingStoreExternalBufferHandle();
+#endif
     // Only serialize non-empty backing stores.
     if (buffer->IsEmpty()) {
       buffer->SetBackingStoreRefForSerialization(kEmptyBackingStoreRefSentinel);
@@ -663,7 +669,12 @@ void Serializer::ObjectSerializer::SerializeJSArrayBuffer() {
   SerializeObject();
   {
     Tagged<JSArrayBuffer> buffer = Cast<JSArrayBuffer>(*object_);
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+    buffer->SetBackingStoreExternalBufferHandle(
+        backing_store_external_buffer_handle);
+#else
     buffer->set_backing_store(isolate(), backing_store);
+#endif
     buffer->set_extension(extension);
   }
 }

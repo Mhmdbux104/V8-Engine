@@ -83,6 +83,10 @@ uint32_t ExternalBufferTable::SweepAndCompact(Space* space,
         // Segments that will be evacuated cannot contain evacuation entries
         // into which other entries would be evacuated.
         DCHECK(!segment_will_be_evacuated);
+        // An evacuation entry contains the address of the external pointer
+        // field that owns the entry that is to be evacuated.
+        Address handle_location =
+            payload.ExtractEvacuationEntryHandleLocation();
         // Resolve the evacuation entry: take the pointer to the handle from the
         // evacuation entry, copy the entry to its new location, and finally
         // update the handle to point to the new entry.
@@ -93,35 +97,20 @@ uint32_t ExternalBufferTable::SweepAndCompact(Space* space,
         // assume that the segments out of which entries are evacuated will all
         // be decommitted anyway after this loop, which is usually the case
         // unless compaction was already aborted during marking.
-        //
-        // Note that the field may have been invalidated in the meantime (for
-        // example if the host object has been in-place converted to a
-        // different type of object). In that case, handle_location is invalid
-        // so we can't evacuate the old entry, but that is also not necessary
-        // since it is guaranteed to be dead.
-        bool entry_was_resolved = false;
-        Address handle_location =
-            payload.ExtractEvacuationEntryHandleLocation();
-        if (!space->FieldWasInvalidated(handle_location)) {
-          entry_was_resolved = TryResolveEvacuationEntryDuringSweeping(
-              i, reinterpret_cast<ExternalBufferHandle*>(handle_location),
-              start_of_evacuation_area);
-        }
+        ResolveEvacuationEntryDuringSweeping(
+            i, reinterpret_cast<ExternalBufferHandle*>(handle_location),
+            start_of_evacuation_area);
 
-        if (entry_was_resolved) {
-          // The entry must now contain an external pointer and be unmarked as
-          // the entry that was evacuated must have been processed already (it
-          // is in an evacuated segment, which are processed first as they are
-          // at the end of the space). This will have cleared the marking bit.
-          DCHECK(at(i).GetRawPayload().ContainsPointer());
-          DCHECK(!at(i).GetRawPayload().HasMarkBitSet());
-        } else {
-          // If the evacuation entry hasn't been resolved for whatever reason,
-          // we must clear it now as we would otherwise have a stale evacuation
-          // entry that we'd try to process again GC.
-          AddToFreelist(i);
-        }
+        // The entry must now contain an external pointer and be unmarked as
+        // the entry that was evacuated must have been processed already (it
+        // is in an evacuated segment, which are processed first as they are
+        // at the end of the space). This will have cleared the marking bit.
+        DCHECK(at(i).GetRawPayload().ContainsPointer());
+        DCHECK(!at(i).GetRawPayload().HasMarkBitSet());
       } else if (!payload.HasMarkBitSet()) {
+        // if (observer_) {
+        //   observer_->ResetHandle(IndexToHandle(i));
+        // }
         AddToFreelist(i);
       } else {
         auto new_payload = payload;
@@ -164,7 +153,16 @@ uint32_t ExternalBufferTable::SweepAndCompact(Space* space,
   return num_live_entries;
 }
 
-bool ExternalBufferTable::TryResolveEvacuationEntryDuringSweeping(
+// void ExternalBufferTable::Zap(ExternalBufferHandle handle) {
+//  Zapping the null entry is a nop. This is useful as we reset the handle of
+//  managed resources to the kNullExternalPointerHandle when the entry is
+//  deleted. See SweepAndCompact.
+//  if (handle == kNullExternalBufferHandle) return;
+//  uint32_t index = HandleToIndex(handle);
+//  at(index).MakeZappedEntry();
+//}
+
+void ExternalBufferTable::ResolveEvacuationEntryDuringSweeping(
     uint32_t new_index, ExternalBufferHandle* handle_location,
     uint32_t start_of_evacuation_area) {
   // We must have a valid handle here. If this fails, it might mean that an
@@ -176,16 +174,6 @@ bool ExternalBufferTable::TryResolveEvacuationEntryDuringSweeping(
   uint32_t old_index = HandleToIndex(old_handle);
   ExternalBufferHandle new_handle = IndexToHandle(new_index);
 
-  // It can happen that an external pointer field is cleared (set to the null
-  // handle) or even re-initialized between marking and sweeping. In both
-  // cases, compacting the entry is not necessary: if it has been cleared, the
-  // entry should remain cleared. If it has also been re-initialized, the new
-  // table entry must've been allocated at the front of the table, below the
-  // evacuation area (otherwise compaction would've been aborted).
-  if (old_index < start_of_evacuation_area) {
-    return false;
-  }
-
   // The compaction algorithm always moves an entry from the evacuation area to
   // the front of the table. These DCHECKs verify this invariant.
   DCHECK_GE(old_index, start_of_evacuation_area);
@@ -193,7 +181,10 @@ bool ExternalBufferTable::TryResolveEvacuationEntryDuringSweeping(
   auto& new_entry = at(new_index);
   at(old_index).MigrateInto(new_entry);
   *handle_location = new_handle;
-  return true;
+
+  // if (observer_) {
+  //   observer_->UpdateHandleLocation(old_handle, new_handle);
+  // }
 }
 
 }  // namespace internal

@@ -47,7 +47,12 @@ class JSArrayBuffer
   // [backing_store]: backing memory for this array
   // It should not be assumed that this will be nullptr for empty ArrayBuffers.
   DECL_GETTER(backing_store, void*)
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  inline void set_backing_store(Isolate* isolate, void* value, size_t size);
+  inline void init_backing_store();
+#else
   inline void set_backing_store(Isolate* isolate, void* value);
+#endif
 
   // [extension]: extension object used for GC
   DECL_PRIMITIVE_ACCESSORS(extension, ArrayBufferExtension*)
@@ -152,6 +157,11 @@ class JSArrayBuffer
   inline uint32_t GetBackingStoreRefForDeserialization() const;
   inline void SetBackingStoreRefForSerialization(uint32_t ref);
 
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  inline uint32_t GetBackingStoreExternalBufferHandle() const;
+  inline void SetBackingStoreExternalBufferHandle(uint32_t ref);
+#endif
+
   // Dispatched behavior.
   DECL_PRINTER(JSArrayBuffer)
   DECL_VERIFIER(JSArrayBuffer)
@@ -176,6 +186,10 @@ class JSArrayBuffer
 #else
   inline ArrayBufferExtension** extension_location() const;
 #endif  // V8_COMPRESS_POINTERS
+
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  inline ExternalBufferHandle* backing_store_handle_location() const;
+#endif
 
   TQ_OBJECT_CONSTRUCTORS(JSArrayBuffer)
 };
@@ -241,6 +255,35 @@ class ArrayBufferExtension final
   Age age() const { return age_; }
   void set_age(Age age) { age_ = age; }
 
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+//  void ResetHandle(ExternalBufferHandle current_handle) override {
+//    if (backing_store_entry_ == current_handle) {
+//      backing_store_entry_ = kNullExternalBufferHandle;
+//    }
+//  }
+
+//  void UpdateHandleLocation(
+//      ExternalBufferHandle old_handle
+//      ExternalBufferHandle new_handle) override {
+//    if (backing_store_entry_ == old_handle) {
+//      backing_store_entry_ = new_handle;
+//    }
+//  }
+
+//  void set_backing_store_entry(ExternalBufferTable* table,
+//                               ExternalBufferHandle handle) {
+//    backing_store_owning_table_ = table;
+//    backing_store_entry_ = handle;
+//  }
+
+//  void ZapBackingStoreTableEntry() {
+//    if (backing_store_owning_table_) {
+//      backing_store_owning_table_->Zap(backing_store_entry_);
+//    }
+//    backing_store_entry_ = kNullExternalBufferHandle;
+//  }
+#endif
+
  private:
   enum class GcState : uint8_t { Dead = 0, Copied, Promoted };
 
@@ -250,6 +293,10 @@ class ArrayBufferExtension final
   std::shared_ptr<BackingStore> backing_store_;
   ArrayBufferExtension* next_ = nullptr;
   std::atomic<size_t> accounting_length_{0};
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+//  ExternalBufferTable* backing_store_owning_table_ = nullptr;
+//  ExternalBufferHandle backing_store_entry_ = kNullExternalBufferHandle;
+#endif
 
   GcState young_gc_state() const {
     return young_gc_state_.load(std::memory_order_relaxed);
@@ -318,6 +365,9 @@ class JSTypedArray
   // Use with care: returns raw pointer into heap.
   inline void* DataPtr();
 
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  inline void init_external_pointer();
+#endif
   inline void SetOffHeapDataPtr(Isolate* isolate, void* base, Address offset);
 
   // Whether the buffer's backing store is on-heap or off-heap.
@@ -424,6 +474,9 @@ class JSDataViewOrRabGsabDataView
   // [data_pointer]: pointer to the actual data.
   DECL_GETTER(data_pointer, void*)
   inline void set_data_pointer(Isolate* isolate, void* value);
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  inline void init_data_pointer();
+#endif
 
   // TODO(v8:9287): Re-enable when GCMole stops mixing 32/64 bit configs.
   // static_assert(IsAligned(kDataPointerOffset, kTaggedSize));
@@ -435,6 +488,11 @@ class JSDataViewOrRabGsabDataView
       v8::ArrayBufferView::kEmbedderFieldCount > 0;
 
   class BodyDescriptor;
+
+ private:
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  inline ExternalBufferHandle* data_pointer_handle_location() const;
+#endif
 
   TQ_OBJECT_CONSTRUCTORS(JSDataViewOrRabGsabDataView)
 };

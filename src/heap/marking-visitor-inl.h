@@ -292,6 +292,18 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitTrustedPointerTableEntry(
 }
 
 template <typename ConcreteVisitor>
+void MarkingVisitorBase<ConcreteVisitor>::VisitExternalBufferTableEntry(
+    Tagged<HeapObject> host, ExternalBufferSlot slot) {
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK_NE(slot.tag(), kExternalBufferNullTag);
+  ExternalBufferHandle handle = slot.Relaxed_LoadHandle();
+  ExternalBufferTable* table = external_buffer_table_;
+  ExternalBufferTable::Space* space = heap_->external_buffer_space();
+  table->Mark(space, handle, slot.address());
+#endif  // V8_ENABLE_SANDBOX
+}
+
+template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitJSDispatchTableEntry(
     Tagged<HeapObject> host, JSDispatchHandle handle) {
 #ifdef V8_ENABLE_SANDBOX

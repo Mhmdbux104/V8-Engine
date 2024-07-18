@@ -3652,6 +3652,40 @@ void MacroAssembler::LoadExternalPointerField(Register destination,
 #endif  // V8_ENABLE_SANDBOX
 }
 
+void MacroAssembler::LoadExternalBufferField(Register destination,
+                                             MemOperand field_operand,
+                                             ExternalBufferTag tag,
+                                             Register isolate_root) {
+  DCHECK(!AreAliased(destination, isolate_root));
+  ASM_CODE_COMMENT(this);
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK_NE(tag, kExternalBufferNullTag);
+  DCHECK(!IsSharedExternalBufferType(tag));
+  UseScratchRegisterScope temps(this);
+  if (isolate_root == no_reg) {
+    DCHECK(root_array_available_);
+    isolate_root = kRootRegister;
+  }
+  Register scratch = temps.AcquireX();
+  Ldr(scratch,
+      MemOperand(isolate_root,
+                 IsolateData::external_buffer_table_offset() +
+                     Internals::kExternalBufferTableBasePointerOffset));
+  Ldr(destination.W(), field_operand);
+  // TODO(saelo): can the offset computation be done more efficiently?
+  Mov(destination, Operand(destination, LSR, kExternalBufferHandleShift));
+  Mov(destination,
+      Operand(destination, LSL, kExternalBufferTableEntrySizeLog2));
+  Ldr(destination, MemOperand(scratch, destination));
+  if (tag != 0) {
+    Mov(scratch, Immediate(tag));
+    Eor(destination, destination, scratch);
+  }
+#else
+  Ldr(destination, field_operand);
+#endif  // V8_ENABLE_SANDBOX
+}
+
 void MacroAssembler::LoadTrustedPointerField(Register destination,
                                              MemOperand field_operand,
                                              IndirectPointerTag tag) {

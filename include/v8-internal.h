@@ -893,6 +893,7 @@ class Internals {
   // ExternalPointerTable and TrustedPointerTable layout guarantees.
   static const int kExternalPointerTableBasePointerOffset = 0;
   static const int kExternalPointerTableSize = 2 * kApiSystemPointerSize;
+  static const int kExternalBufferTableBasePointerOffset = 0;
   static const int kExternalBufferTableSize = 2 * kApiSystemPointerSize;
   static const int kTrustedPointerTableSize = 2 * kApiSystemPointerSize;
   static const int kTrustedPointerTableBasePointerOffset = 0;
@@ -946,10 +947,8 @@ class Internals {
       kIsolateTrustedCageBaseOffset + kApiSystemPointerSize;
   static const int kIsolateExternalBufferTableOffset =
       kIsolateTrustedPointerTableOffset + kTrustedPointerTableSize;
-  static const int kIsolateSharedExternalBufferTableAddressOffset =
-      kIsolateExternalBufferTableOffset + kExternalBufferTableSize;
   static const int kIsolateApiCallbackThunkArgumentOffset =
-      kIsolateSharedExternalBufferTableAddressOffset + kApiSystemPointerSize;
+      kIsolateExternalBufferTableOffset + kExternalBufferTableSize;
 #else
   static const int kIsolateApiCallbackThunkArgumentOffset =
       kIsolateCppHeapPointerTableOffset + kExternalPointerTableSize;

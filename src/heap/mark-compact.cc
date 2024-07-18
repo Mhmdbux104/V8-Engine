@@ -721,6 +721,9 @@ void MarkCompactCollector::Prepare() {
       // be set up.
       CppHeap::From(heap_->cpp_heap_)->StartMarking();
     }
+#ifdef V8_ENABLE_SANDBOX
+    heap_->external_buffer_space()->StartCompactingIfNeeded();
+#endif  // V8_ENABLE_SANDBOX
   }
   if (auto* new_space = heap_->new_space()) {
     new_space->GarbageCollectionPrologue();
@@ -1276,6 +1279,9 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
 
   inline void VisitTrustedPointerTableEntry(Tagged<HeapObject> host,
                                             IndirectPointerSlot slot) final {}
+
+  inline void VisitExternalBufferTableEntry(Tagged<HeapObject> host,
+                                            ExternalBufferSlot slot) final {}
 
   inline void VisitProtectedPointer(Tagged<TrustedObject> host,
                                     ProtectedPointerSlot slot) final {
@@ -3020,6 +3026,10 @@ void MarkCompactCollector::ClearNonLiveReferences() {
 #endif  // V8_COMPRESS_POINTERS
 
 #ifdef V8_ENABLE_SANDBOX
+  {
+    isolate->external_buffer_table().SweepAndCompact(
+        isolate->heap()->external_buffer_space(), isolate->counters());
+  }
   {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_SWEEP_TRUSTED_POINTER_TABLE);
     isolate->trusted_pointer_table().Sweep(heap_->trusted_pointer_space(),

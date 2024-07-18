@@ -475,6 +475,9 @@ class JSArrayBuffer::BodyDescriptor final
     v->VisitExternalPointer(
         obj, obj->RawExternalPointerField(JSArrayBuffer::kExtensionOffset,
                                           kArrayBufferExtensionTag));
+    v->VisitExternalBufferTableEntry(
+        obj, obj->RawExternalBufferField(JSArrayBuffer::kBackingStoreOffset,
+                                         kArrayBufferBackingStoreTag));
     // JSObject tail: possible embedder fields + in-object properties.
     if constexpr (JSArrayBuffer::kContainsEmbedderFields) {
       IterateJSAPIObjectWithEmbedderSlotsTail<JSArrayBuffer>(map, obj,
@@ -518,6 +521,9 @@ class JSTypedArray::BodyDescriptor : public JSArrayBufferView::BodyDescriptor {
     // JSTypedArray.
     IteratePointers(obj, JSTypedArray::kStartOfStrongFieldsOffset,
                     JSTypedArray::kEndOfStrongFieldsOffset, v);
+    v->VisitExternalBufferTableEntry(
+        obj, obj->RawExternalBufferField(JSTypedArray::kExternalPointerOffset,
+                                         kArrayBufferViewExternalPointerTag));
 
     // JSObject tail: possible embedder fields + in-object properties.
     if constexpr (JSTypedArray::kContainsEmbedderFields) {
@@ -548,6 +554,9 @@ class JSDataViewOrRabGsabDataView::BodyDescriptor final
     IteratePointers(obj,
                     JSDataViewOrRabGsabDataView::kStartOfStrongFieldsOffset,
                     JSDataViewOrRabGsabDataView::kEndOfStrongFieldsOffset, v);
+    v->VisitExternalBufferTableEntry(
+        obj, obj->RawExternalBufferField(JSDataView::kDataPointerOffset,
+                                         kArrayBufferViewDataPointerTag));
     // JSObject tail: possible embedder fields + in-object properties.
     if constexpr (JSDataViewOrRabGsabDataView::kContainsEmbedderFields) {
       IterateJSAPIObjectWithEmbedderSlotsTail<JSDataViewOrRabGsabDataView>(

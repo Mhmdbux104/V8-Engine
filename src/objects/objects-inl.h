@@ -1091,6 +1091,11 @@ IndirectPointerSlot HeapObject::RawIndirectPointerField(
   return IndirectPointerSlot(field_address(byte_offset), tag);
 }
 
+ExternalBufferSlot HeapObject::RawExternalBufferField(
+    int byte_offset, ExternalBufferTag tag) const {
+  return ExternalBufferSlot(field_address(byte_offset), tag);
+}
+
 MapWord MapWord::FromMap(const Tagged<Map> map) {
   DCHECK(map.is_null() || !MapWord::IsPacked(map.ptr()));
 #ifdef V8_MAP_PACKING

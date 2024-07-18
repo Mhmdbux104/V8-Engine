@@ -535,6 +535,41 @@ void MacroAssembler::LoadExternalPointerField(
 #endif  // V8_ENABLE_SANDBOX
 }
 
+void MacroAssembler::LoadExternalBufferField(
+    Register destination, Operand field_operand, ExternalBufferTag tag,
+    Register scratch, IsolateRootLocation isolateRootLocation) {
+  DCHECK(!AreAliased(destination, scratch));
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK_NE(tag, kExternalBufferNullTag);
+  DCHECK(!IsSharedExternalBufferType(tag));
+  DCHECK(!field_operand.AddressUsesRegister(scratch));
+  if (isolateRootLocation == IsolateRootLocation::kInRootRegister) {
+    DCHECK(root_array_available_);
+    // TODO(saelo): consider using an ExternalReference here.
+    movq(scratch,
+         Operand(kRootRegister,
+                 IsolateData::external_buffer_table_offset() +
+                     Internals::kExternalBufferTableBasePointerOffset));
+  } else {
+    DCHECK(isolateRootLocation == IsolateRootLocation::kInScratchRegister);
+    movq(
+        scratch,
+        Operand(scratch, IsolateData::external_buffer_table_offset() +
+                             Internals::kExternalBufferTableBasePointerOffset));
+  }
+  movl(destination, field_operand);
+  shrl(destination, Immediate(kExternalBufferHandleShift));
+  // The code pointer table entry size is 16 bytes, so we have to do an
+  // explicit shift first (times_16 doesn't exist).
+  shll(destination, Immediate(kExternalBufferTableEntrySizeLog2));
+  movq(destination, Operand(scratch, destination, times_1, 0));
+  movq(scratch, Immediate64(~tag));
+  andq(destination, scratch);
+#else
+  movq(destination, field_operand);
+#endif  // V8_ENABLE_SANDBOX
+}
+
 void MacroAssembler::LoadTrustedPointerField(Register destination,
                                              Operand field_operand,
                                              IndirectPointerTag tag,

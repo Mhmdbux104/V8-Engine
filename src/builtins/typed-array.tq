@@ -187,6 +187,9 @@ macro GetTypedArrayAccessor(elementsKindParam: ElementsKind):
   unreachable;
 }
 
+extern macro
+    TypedArrayBuiltinsAssembler::AllocateJSTypedArrayExternalPointerEntry(
+        JSTypedArray): void;
 extern macro TypedArrayBuiltinsAssembler::SetJSTypedArrayOnHeapDataPtr(
     JSTypedArray, ByteArray, uintptr): void;
 extern macro TypedArrayBuiltinsAssembler::SetJSTypedArrayOffHeapDataPtr(

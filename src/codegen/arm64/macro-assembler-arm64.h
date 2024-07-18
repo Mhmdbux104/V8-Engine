@@ -1590,6 +1590,9 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   void LoadExternalPointerField(Register destination, MemOperand field_operand,
                                 ExternalPointerTag tag,
                                 Register isolate_root = Register::no_reg());
+  void LoadExternalBufferField(Register destination, MemOperand field_operand,
+                               ExternalBufferTag tag,
+                               Register isolate_root = Register::no_reg());
 
   // Load a trusted pointer field.
   // When the sandbox is enabled, these are indirect pointers using the trusted

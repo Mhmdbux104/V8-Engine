@@ -12,22 +12,6 @@
 namespace v8 {
 namespace internal {
 
-template <ExternalBufferTag tag>
-class ExternalBufferMember {
- public:
-  ExternalBufferMember() = default;
-
-  void Init(Address host_address, IsolateForSandbox isolate,
-            std::pair<Address, size_t> value);
-
-  inline std::pair<Address, size_t> load(const IsolateForSandbox isolate) const;
-
-  Address storage_address() { return reinterpret_cast<Address>(storage_); }
-
- private:
-  alignas(alignof(Tagged_t)) char storage_[sizeof(ExternalBuffer_t)];
-};
-
 // Creates and initializes an entry in the external buffer table and writes the
 // handle for that entry to the field.
 template <ExternalBufferTag tag>

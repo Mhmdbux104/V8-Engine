@@ -3505,6 +3505,9 @@ Handle<JSTypedArray> Factory::NewJSTypedArray(
   Tagged<JSTypedArray> raw = *typed_array;
   DisallowGarbageCollection no_gc;
   raw->set_length(length);
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  raw->init_external_pointer();
+#endif
   raw->SetOffHeapDataPtr(isolate(), buffer->backing_store(), byte_offset);
   raw->set_is_length_tracking(is_length_tracking);
   raw->set_is_backed_by_rab(is_backed_by_rab);
@@ -3531,6 +3534,9 @@ Handle<JSDataViewOrRabGsabDataView> Factory::NewJSDataViewOrRabGsabDataView(
   Handle<JSDataViewOrRabGsabDataView> obj =
       Cast<JSDataViewOrRabGsabDataView>(NewJSArrayBufferView(
           map, empty_fixed_array(), buffer, byte_offset, byte_length));
+#ifdef V8_ENABLE_EXTERNAL_BACKING_STORE
+  obj->init_data_pointer();
+#endif
   obj->set_data_pointer(
       isolate(), static_cast<uint8_t*>(buffer->backing_store()) + byte_offset);
   obj->set_is_length_tracking(is_length_tracking);

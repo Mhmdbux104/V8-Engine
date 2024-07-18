@@ -1072,6 +1072,19 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<RawPtrT> LoadCodeEntrypointViaCodePointerField(TNode<HeapObject> object,
                                                        TNode<IntPtrT> offset,
                                                        CodeEntrypointTag tag);
+
+  // Helper function to get the starting address of the external buffer table.
+  TNode<RawPtrT> ExternalBufferTableAddress(ExternalBufferTag tag);
+
+  // Loads the external buffer data and size from an object.
+  // Only available when the sandbox is enabled as it requires the external
+  // buffer table.
+  std::pair<TNode<RawPtrT>, TNode<UintPtrT>> LoadExternalBufferFromObject(
+      TNode<HeapObject> object, TNode<IntPtrT> offset, ExternalBufferTag tag);
+  void StoreExternalBufferToObject(TNode<HeapObject> object,
+                                   TNode<IntPtrT> offset,
+                                   TNode<RawPtrT> pointer, TNode<UintPtrT> size,
+                                   ExternalBufferTag tag);
 #endif
 
   TNode<Object> LoadProtectedPointerField(TNode<TrustedObject> object,
@@ -1171,14 +1184,28 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   TNode<RawPtrT> LoadJSTypedArrayExternalPointerPtr(
       TNode<JSTypedArray> holder) {
+#ifdef V8_ENABLE_SANDBOX
+    TNode<RawPtrT> pointer;
+    std::tie(pointer, std::ignore) = LoadExternalBufferFromObject(
+        holder, IntPtrConstant(JSTypedArray::kExternalPointerOffset),
+        kArrayBufferViewExternalPointerTag);
+    return pointer;
+#else
     return LoadSandboxedPointerFromObject(holder,
                                           JSTypedArray::kExternalPointerOffset);
+#endif
   }
 
   void StoreJSTypedArrayExternalPointerPtr(TNode<JSTypedArray> holder,
                                            TNode<RawPtrT> value) {
+#ifdef V8_ENABLE_SANDBOX
+    StoreExternalBufferToObject(
+        holder, IntPtrConstant(JSTypedArray::kExternalPointerOffset), value,
+        UintPtrConstant(0), kArrayBufferViewExternalPointerTag);
+#else
     StoreSandboxedPointerToObject(holder, JSTypedArray::kExternalPointerOffset,
                                   value);
+#endif
   }
 
   void InitializeJSAPIObjectWithEmbedderSlotsCppHeapWrapperPtr(

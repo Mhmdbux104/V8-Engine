@@ -437,6 +437,15 @@ Tagged<Object> IndirectPointerSlot::ResolveCodePointerHandle(
   Address addr = GetProcessWideCodePointerTable()->GetCodeObject(handle);
   return Tagged<Object>(addr);
 }
+
+ExternalBufferHandle ExternalBufferSlot::Relaxed_LoadHandle() const {
+  return base::AsAtomic32::Relaxed_Load(location());
+}
+
+void ExternalBufferSlot::Release_StoreHandle(
+    ExternalBufferHandle handle) const {
+  return base::AsAtomic32::Release_Store(location(), handle);
+}
 #endif  // V8_ENABLE_SANDBOX
 
 template <typename SlotT>

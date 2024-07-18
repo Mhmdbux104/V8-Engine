@@ -1477,6 +1477,7 @@ OpIndex GraphBuilder::Process(
 
 #ifdef V8_ENABLE_SANDBOX
       if (access.is_bounded_size_access) {
+        DCHECK_EQ(access.external_buffer_tag, kExternalBufferNullTag);
         value = __ ShiftLeft(value, kBoundedSizeShift,
                              WordRepresentation::WordPtr());
       }
@@ -1542,12 +1543,17 @@ OpIndex GraphBuilder::Process(
       OpIndex value = __ Load(Map(object), kind, rep, access.offset);
 #ifdef V8_ENABLE_SANDBOX
       if (is_sandboxed_external) {
-        value = __ DecodeExternalPointer(value, access.external_pointer_tag);
+        value = __ DecodeExternalPointer(value, access.external_pointer_tag,
+                                         access.external_buffer_tag);
       }
       if (access.is_bounded_size_access) {
-        DCHECK(!is_sandboxed_external);
-        value = __ ShiftRightLogical(value, kBoundedSizeShift,
-                                     WordRepresentation::WordPtr());
+        if (access.external_buffer_tag != kExternalBufferNullTag) {
+          value = __ DecodeExternalBufferSize(value);
+        } else {
+          DCHECK(!is_sandboxed_external);
+          value = __ ShiftRightLogical(value, kBoundedSizeShift,
+                                       WordRepresentation::WordPtr());
+        }
       }
 #endif  // V8_ENABLE_SANDBOX
       return value;

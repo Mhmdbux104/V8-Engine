@@ -98,6 +98,10 @@ struct IndirectPointerHandleT : Uint32T {
 };
 
 #ifdef V8_ENABLE_SANDBOX
+struct ExternalBufferHandleT : Uint32T {
+  static constexpr MachineType kMachineType = MachineType::Uint32();
+};
+
 struct ExternalPointerT : Uint32T {
   static constexpr MachineType kMachineType = MachineType::Uint32();
 };

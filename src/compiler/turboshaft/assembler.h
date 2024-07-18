@@ -2513,12 +2513,17 @@ class TurboshaftAssemblerOpInterface
     V<Rep> value = Load(object, kind, rep, access.offset);
 #ifdef V8_ENABLE_SANDBOX
     if (is_sandboxed_external) {
-      value = DecodeExternalPointer(value, access.external_pointer_tag);
+      value = DecodeExternalPointer(value, access.external_pointer_tag,
+                                    access.external_buffer_tag);
     }
     if (access.is_bounded_size_access) {
-      DCHECK(!is_sandboxed_external);
-      value = ShiftRightLogical(value, kBoundedSizeShift,
-                                WordRepresentation::WordPtr());
+      if (access.external_buffer_tag != kExternalBufferNullTag) {
+        value = DecodeExternalBufferSize(value);
+      } else {
+        DCHECK(!is_sandboxed_external);
+        value = ShiftRightLogical(value, kBoundedSizeShift,
+                                  WordRepresentation::WordPtr());
+      }
     }
 #endif  // V8_ENABLE_SANDBOX
     return value;
@@ -2585,6 +2590,7 @@ class TurboshaftAssemblerOpInterface
 
 #ifdef V8_ENABLE_SANDBOX
     if (access.is_bounded_size_access) {
+      DCHECK_EQ(access.external_buffer_tag, kExternalBufferNullTag);
       value =
           ShiftLeft(value, kBoundedSizeShift, WordRepresentation::WordPtr());
     }
@@ -2724,8 +2730,15 @@ class TurboshaftAssemblerOpInterface
     return __ FinishInitialization(std::move(result));
   }
 
-  OpIndex DecodeExternalPointer(OpIndex handle, ExternalPointerTag tag) {
-    return ReduceIfReachableDecodeExternalPointer(handle, tag);
+  OpIndex DecodeExternalPointer(OpIndex handle, ExternalPointerTag tag,
+                                ExternalBufferTag buffer_tag) {
+    return ReduceIfReachableDecodeExternalPointer(handle, tag, buffer_tag);
+  }
+
+  OpIndex DecodeExternalBufferSize(OpIndex handle) {
+#ifdef V8_ENABLE_SANDBOX
+    return ReduceIfReachableDecodeExternalBufferSize(handle);
+#endif
   }
 
 #if V8_ENABLE_WEBASSEMBLY

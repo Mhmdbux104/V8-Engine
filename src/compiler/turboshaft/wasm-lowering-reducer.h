@@ -536,10 +536,15 @@ class WasmLoweringReducer : public Next {
   V<WordPtr> BuildLoadExternalPointerFromObject(V<Object> object,
                                                 FieldAccess access) {
 #ifdef V8_ENABLE_SANDBOX
-    DCHECK_NE(access.external_pointer_tag, kExternalPointerNullTag);
+    if (access.external_buffer_tag != kExternalBufferNullTag) {
+      DCHECK_EQ(access.external_pointer_tag, kExternalPointerNullTag);
+    } else {
+      DCHECK_NE(access.external_pointer_tag, kExternalPointerNullTag);
+    }
     V<Word32> handle = __ Load(object, LoadOp::Kind::TaggedBase(),
                                MemoryRepresentation::Uint32(), access.offset);
-    return __ DecodeExternalPointer(handle, access.external_pointer_tag);
+    return __ DecodeExternalPointer(handle, access.external_pointer_tag,
+                                    access.external_buffer_tag);
 #else
     return __ Load(object, LoadOp::Kind::TaggedBase(),
                    MemoryRepresentation::UintPtr(), access.offset);

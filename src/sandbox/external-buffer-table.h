@@ -47,6 +47,18 @@ struct ExternalBufferTableEntry {
   inline std::pair<Address, size_t> GetExternalBuffer(
       ExternalBufferTag tag) const;
 
+  // Store the given external buffer in this entry.
+  // This entry must be an external buffer entry.
+  inline void SetExternalBuffer(Address value, ExternalBufferTag tag);
+
+  // Store the given external buffer size in this entry.
+  // This entry must be an external buffer entry.
+  inline void SetExternalBufferSize(size_t value, ExternalBufferTag tag);
+
+  // Invalidate the entry. Any access to a zapped entry will result in an
+  // invalid pointer that will crash upon dereference.
+  // inline void MakeZappedEntry();
+
   // Returns true if this entry contains an external buffer with the given tag.
   inline bool HasExternalBuffer(ExternalBufferTag tag) const;
 
@@ -153,10 +165,19 @@ class V8_EXPORT_PRIVATE ExternalBufferTable
   // Size of a ExternalBufferTable, for layout computation in IsolateData.
   static int constexpr kSize = 2 * kSystemPointerSize;
   static_assert(kMaxExternalBufferPointers == kMaxCapacity);
+  static inline bool IsValidHandle(ExternalBufferHandle handle);
 
   ExternalBufferTable() = default;
   ExternalBufferTable(const ExternalBufferTable&) = delete;
   ExternalBufferTable& operator=(const ExternalBufferTable&) = delete;
+
+  // class Observer {
+  //  public:
+  //   virtual void UpdateHandleLocation(
+  //         ExternalBufferHandle old_handle,
+  //         ExternalBufferHandle new_handle) {}
+  //   virtual void ResetHandle(ExternalBufferHandle current_handle) {}
+  // };
 
   // The Spaces used by an ExternalBufferTable also contain the state related
   // to compaction.
@@ -206,12 +227,28 @@ class V8_EXPORT_PRIVATE ExternalBufferTable
   // Returns the number of live entries after sweeping.
   uint32_t SweepAndCompact(Space* space, Counters* counters);
 
+  // Sets the buffer of the entry referenced by the given handle.
+  //
+  // This method is atomic and can be called from background threads.
+  inline void SetExternalBuffer(ExternalBufferHandle handle, Address value,
+                                ExternalBufferTag tag);
+
+  // Sets the buffer of the entry referenced by the given handle.
+  //
+  // This method is atomic and can be called from background threads.
+  inline void SetExternalBufferSize(ExternalBufferHandle handle, Address value,
+                                    ExternalBufferTag tag);
+
+  // Invalidates the entry referenced by the given handle.
+  // void Zap(ExternalBufferHandle handle);
+
+  // void Addobserver(ExternalBufferTable::Observer* observer) {}
+
  private:
-  static inline bool IsValidHandle(ExternalBufferHandle handle);
   static inline uint32_t HandleToIndex(ExternalBufferHandle handle);
   static inline ExternalBufferHandle IndexToHandle(uint32_t index);
 
-  bool TryResolveEvacuationEntryDuringSweeping(
+  void ResolveEvacuationEntryDuringSweeping(
       uint32_t index, ExternalBufferHandle* handle_location,
       uint32_t start_of_evacuation_area);
 };

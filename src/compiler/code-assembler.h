@@ -607,6 +607,9 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   TNode<ExternalPointerHandleT> ExternalPointerHandleNullConstant() {
     return ReinterpretCast<ExternalPointerHandleT>(Uint32Constant(0));
   }
+  TNode<ExternalBufferHandleT> ExternalBufferHandleNullConstant() {
+    return ReinterpretCast<ExternalBufferHandleT>(Uint32Constant(0));
+  }
 
   bool IsMapOffsetConstant(Node* node);
 
