@@ -4419,12 +4419,8 @@ ReduceResult MaglevGraphBuilder::TryBuildStoreField(
     original_map = transition.GetBackPointer(broker()).AsMap();
 
     if (original_map->UnusedPropertyFields() == 0) {
-      if (v8_flags.maglev_extend_properties_backing_store) {
-        DCHECK(!field_index.is_inobject());
-        need_to_extend_properties_backing_store = true;
-      } else {
-        return ReduceResult::Fail();
-      }
+      DCHECK(!field_index.is_inobject());
+      need_to_extend_properties_backing_store = true;
     }
     if (!field_index.is_inobject()) {
       // If slack tracking ends after this compilation started but before it's
