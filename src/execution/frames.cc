@@ -134,6 +134,12 @@ void StackFrameIterator::Advance() {
   StackHandlerIterator it(frame_, handler_);
   while (!it.done()) it.Advance();
   handler_ = it.handler();
+#if V8_ENABLE_WEBASSEMBLY
+  if (stack_switch_index_ >= 0 &&
+      frame_->fp() == isolate_->stack_switches()[stack_switch_index_].fp) {
+    stack_switch_index_--;
+  }
+#endif
 
   // Advance to the calling frame.
   SetNewFrame(type, &state);
@@ -201,8 +207,11 @@ void StackFrameIterator::Reset(ThreadLocalTop* top) {
   } else {
     type = ExitFrame::GetStateForFramePointer(Isolate::c_entry_fp(top), &state);
   }
-    handler_ = StackHandler::FromAddress(Isolate::handler(top));
-    SetNewFrame(type, &state);
+  handler_ = StackHandler::FromAddress(Isolate::handler(top));
+#if V8_ENABLE_WEBASSEMBLY
+  stack_switch_index_ = static_cast<int>(isolate_->stack_switches().size() - 1);
+#endif
+  SetNewFrame(type, &state);
 }
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -213,6 +222,7 @@ void StackFrameIterator::Reset(ThreadLocalTop* top, wasm::StackMemory* stack) {
   StackFrame::State state;
   StackSwitchFrame::GetStateForJumpBuffer(stack->jmpbuf(), &state);
   handler_ = StackHandler::FromAddress(Isolate::handler(top));
+  stack_switch_index_ = static_cast<int>(isolate_->stack_switches().size() - 1);
   SetNewFrame(StackFrame::STACK_SWITCH, &state);
 }
 #endif
@@ -1586,11 +1596,17 @@ void WasmFrame::Iterate(RootVisitor* v) const {
       &Memory<Address>(fp() - StandardFrameConstants::kCPSlotSize));
 
   // Parameters passed to the callee.
-  Address central_stack_sp = Memory<Address>(
-      fp() + WasmImportWrapperFrameConstants::kCentralStackSPOffset);
+  base::Optional<Isolate::StackSwitchInfo> maybe_stack_switch;
+  if (iterator_->stack_switch_index() >= 0) {
+    auto switch_info =
+        iterator_->isolate()->stack_switches()[iterator_->stack_switch_index()];
+    if (switch_info.fp == fp()) {
+      maybe_stack_switch.emplace(switch_info);
+    }
+  }
   FullObjectSlot parameters_limit(
-      type == WASM_TO_JS && central_stack_sp != kNullAddress
-          ? central_stack_sp
+      type == WASM_TO_JS && maybe_stack_switch.has_value()
+          ? maybe_stack_switch->central_stack_sp
           : frame_header_base.address() - spill_slot_space);
   FullObjectSlot spill_space_end =
       FullObjectSlot(frame_header_base.address() - spill_slot_space);
@@ -1822,23 +1838,23 @@ void TypedFrame::Iterate(RootVisitor* v) const {
       &Memory<Address>(fp() - StandardFrameConstants::kCPSlotSize));
   // Parameters passed to the callee.
 #if V8_ENABLE_WEBASSEMBLY
-  // Load the central stack SP value from the fixed slot.
-  // If it is null, the import wrapper didn't switch and the layout is the same
-  // as regular typed frames: the outgoing stack parameters end where the spill
-  // area begins.
-  // Otherwise, it holds the address in the central stack where the import
-  // wrapper switched to before pushing the outgoing stack parameters and
-  // calling the target. It marks the limit of the stack param area, and is
-  // distinct from the beginning of the spill area.
-  int central_stack_sp_offset =
-      is_generic_wasm_to_js
-          ? WasmToJSWrapperConstants::kCentralStackSPOffset
-          : WasmImportWrapperFrameConstants::kCentralStackSPOffset;
-  Address central_stack_sp = Memory<Address>(fp() + central_stack_sp_offset);
+  // In the absence of stack-switching, the stack parameter area ends where the
+  // spill slot area begins.
+  // If the frame switched, the stack parameters are pushed in the target stack
+  // instead. Get the correct stack parameter limit address from the
+  // Isolate::stack_switches() entry.
+  base::Optional<Isolate::StackSwitchInfo> maybe_stack_switch;
+  if (iterator_->stack_switch_index() >= 0) {
+    auto switch_info =
+        iterator_->isolate()->stack_switches()[iterator_->stack_switch_index()];
+    if (switch_info.fp == fp()) {
+      maybe_stack_switch.emplace(switch_info);
+    }
+  }
   FullObjectSlot parameters_limit(
       (is_generic_wasm_to_js || is_optimized_wasm_to_js) &&
-              central_stack_sp != kNullAddress
-          ? central_stack_sp
+              maybe_stack_switch.has_value()
+          ? maybe_stack_switch->central_stack_sp
           : frame_header_base.address() - spill_slots_size);
 #else
   FullObjectSlot parameters_limit(frame_header_base.address() -
