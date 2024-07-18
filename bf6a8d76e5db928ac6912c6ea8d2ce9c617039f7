@@ -16,6 +16,69 @@
       "message": "PTAL!\nMichael for general review\nToon for runtime-test.cc and parser.cc\nMatthias for runtime-test-wasm.cc",
       "revId": "bf6a8d76e5db928ac6912c6ea8d2ce9c617039f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c40e0f0a_dc19516b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-18T11:43:42Z",
+      "side": 1,
+      "message": "`runtime-test-wasm.cc` LGTM modulo comments.",
+      "revId": "bf6a8d76e5db928ac6912c6ea8d2ce9c617039f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec032530_b20ef3b1",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-18T11:43:42Z",
+      "side": 1,
+      "message": "As far as I understand this, this function and `WasmTraceExit` require to be called from a wasm frame, so I guess, they shouldn\u0027t be exposed to the fuzzer.",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 23
+      },
+      "revId": "bf6a8d76e5db928ac6912c6ea8d2ce9c617039f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5769780f_887e4069",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-18T11:43:42Z",
+      "side": 1,
+      "message": "I\u0027m not very familiar with exception handling but I guess, there is a decent chance that this can potentially fail.",
+      "range": {
+        "startLine": 451,
+        "startChar": 2,
+        "endLine": 451,
+        "endChar": 71
+      },
+      "revId": "bf6a8d76e5db928ac6912c6ea8d2ce9c617039f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
