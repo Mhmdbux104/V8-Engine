@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a73461f4_2c435927",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2173,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-18T17:43:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b38dcfae_1e3c18c9",
+      "revId": "95e8adb2b04f18a601b8fc248e0846a183a626e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b601420_0b4016aa",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-07-18T15:38:35Z",
       "side": 1,
       "message": "Can we pass another temporary object instead of `returns`? Like `Value slow_path_return; BuildWasmCall(... \u0026slow_path_return);`?",
+      "revId": "95e8adb2b04f18a601b8fc248e0846a183a626e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5daee492_153316a4",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2215,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-18T17:43:34Z",
+      "side": 1,
+      "message": "As discussed offline, this would be ugly because `Value` has to be created with a type.\n\nEither way, I added an `Unreachable()` now below, which makes the use of `returns` seem to be less unreasonable.",
+      "parentUuid": "7b601420_0b4016aa",
       "revId": "95e8adb2b04f18a601b8fc248e0846a183a626e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
