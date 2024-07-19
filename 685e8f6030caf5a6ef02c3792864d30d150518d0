@@ -34,6 +34,24 @@
       "parentUuid": "c57a0633_df91e271",
       "revId": "685e8f6030caf5a6ef02c3792864d30d150518d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68dba829_3fe60f03",
+        "filename": "test/cctest/wasm/test-run-wasm-f16.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-19T00:11:28Z",
+      "side": 1,
+      "message": "Thank you, there are 2 endianness issue here,\n\n- https://github.com/v8/v8/blob/main/src/wasm/baseline/liftoff-compiler.cc#L3648 is storing the argument as I32 but later `wasm_float16_to_float32` reads it as i16.\n\n- https://github.com/v8/v8/blob/main/src/wasm/baseline/liftoff-compiler.cc#L3801 is returning the result as I32 but wasm_float32_to_float16 has stored it at I16\n\n I have created this patch as a fix, please let me know what you think: https://chromium-review.googlesource.com/c/v8/v8/+/5721216",
+      "parentUuid": "22241ac0_3f984a26",
+      "revId": "685e8f6030caf5a6ef02c3792864d30d150518d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
