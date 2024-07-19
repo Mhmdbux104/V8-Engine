@@ -16,6 +16,24 @@
       "message": "I\u0027m confused by this CL.\n\n* There\u0027s already a Version. Can we remove Revision if Revision is somehow better? https://source.chromium.org/chromium/chromium/src/+/main:third_party/README.chromium.template;l\u003d4?q\u003dreadme.chromium.template says we should use \"N/A\" for git files\n* You say it doesn\u0027t match the actual revision that\u0027s being used. That seems unfortunate?\n\nMore generally and interestingly, we have a whole bunch of deps that are autorolled (https://autoroll.skia.org/), and the autorollers don\u0027t update readme files.\n\n* Should autorollers update readme files as well?\n* Should we make it so that saying \"Revision: git\" causes tools to ask git for the current rev of a dep? (This won\u0027t work well with source tarballs though)",
       "revId": "58d7b9f25fe122aa59c7c92795fb77fb12e99e02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16448280_7381b6f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3388142
+      },
+      "writtenOn": "2024-07-19T03:41:25Z",
+      "side": 1,
+      "message": "Hi Nico, sorry for the confusion.\n\nFor some context, Revisions are now required for dependencies tracked with a git upstream. We are working on a pipeline that will send out bugs to affected dependencies/owners. In the meantime, I\u0027m updating README.chromium files in batches and helping owners update their workflows.\n\nFor this CL, Version may be removed or set to N/A. Going forward I\u0027ll update the phrase \u0027Commit doesn\u0027t match tagged version in upstream, so leaving version as-is.\u0027 as this has obviously caused some confusion. The commit \u00271e44e7..\u0027 does not match a tag in the upstream repo, so version was left alone. In cases where the commit matches a version tag e.g \u00272.0\u0027, the version field is updated to be this value. \n\nWe\u0027ve got more details at: go/fix_chromium_metadata (google version) or  https://docs.google.com/document/d/1pejJ6JSS4lfDfnZ23VfpT1qJ1irDHMBueauCza6tNuo/edit?tab\u003dt.0#heading\u003dh.tbiniow07yx0 (chromium / external)\n\n`Should autorollers update readme files as well?` Yes, If you need help, or it\u0027s not feasible, file a bug similar to b/352221788 (android_deps).\n\n`Should we make it so that saying \"Revision: git\"..` For now, no. Though, we are looking into ways to better meet the needs of chromium\u0027s third party dependencies as security and maintenance become increasing issues.",
+      "parentUuid": "b4a357b5_0115996b",
+      "revId": "58d7b9f25fe122aa59c7c92795fb77fb12e99e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
