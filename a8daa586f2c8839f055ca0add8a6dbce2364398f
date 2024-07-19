@@ -68,6 +68,24 @@
       "parentUuid": "b0ab078d_60ee84ff",
       "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee920f73_31fdb092",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-07-19T18:42:48Z",
+      "side": 1,
+      "message": "After a bit more hacking and pondering on a constructor like this:\n\n```\nexplicit Assembler(const AssemblerOptions\u0026 options,\n                   std::unique_ptr\u003cAssemblerBuffer\u003e buffer \u003d {},                   std::optional\u003cZone*\u003e zone \u003d std::nullopt);\n```\n\nI\u0027m realising this can be confusing as it gives the impression that the default, `Assembler(options)`, gives us a working assembler. When in fact, it\u0027s an assembler with fewer features (no label resolution, that needs a zone).\n\nSo I\u0027m going to bite the bullet and adapt all assembler users (next week :-)). \n\nHowever, I\u0027m leaning towards a bit of a middle ground, with a constructor like this:\n\n```\nexplicit Assembler(Zone* zone,\n                   const AssemblerOptions\u0026 options,\n                   std::unique_ptr\u003cAssemblerBuffer\u003e buffer \u003d {});\n```\n\nWhere by default, a zone is required, but it\u0027s allowed to be `nullptr` in special cases for minimal assemblers. And if we pass `nullptr`, we fallback to the hack I described earlier, with a local accounting allocator that asserts no allocations occurred.\n\nHopefully that\u0027s a good way forward!",
+      "parentUuid": "69debb4c_9645426a",
+      "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
