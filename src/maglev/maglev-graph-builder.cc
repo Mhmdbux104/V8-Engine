@@ -4094,6 +4094,19 @@ void MaglevGraphBuilder::BuildInitializeStoreTaggedField(
   BuildStoreTaggedField(object, value, offset, StoreTaggedMode::kInitializing);
 }
 
+void MaglevGraphBuilder::BuildInitializeStoreTrustedPointerField(
+    InlinedAllocation* object, ValueNode* value, int offset,
+    IndirectPointerTag tag) {
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK_EQ(value->value_representation(), ValueRepresentation::kIntPtr);
+  DCHECK(!value->Is<InlinedAllocation>());
+  BuildStoreTrustedPointerField(object, value, offset, tag,
+                                StoreTaggedMode::kInitializing);
+#else
+  BuildInitializeStoreTaggedField(object, value, offset);
+#endif
+}
+
 bool MaglevGraphBuilder::CanTrackObjectChanges(ValueNode* receiver,
                                                int offset) {
   DCHECK(!receiver->Is<VirtualObject>());
@@ -4190,6 +4203,17 @@ void MaglevGraphBuilder::BuildStoreTaggedFieldNoWriteBarrier(
   }
   AddNewNode<StoreTaggedFieldNoWriteBarrier>({object, value}, offset,
                                              store_mode);
+}
+
+void MaglevGraphBuilder::BuildStoreTrustedPointerField(
+    ValueNode* object, ValueNode* value, int offset, IndirectPointerTag tag,
+    StoreTaggedMode store_mode) {
+#ifdef V8_ENABLE_SANDBOX
+  AddNewNode<StoreTrustedPointerFieldWithWriteBarrier>({object, value}, offset,
+                                                       tag, store_mode);
+#else
+  BuildStoreTaggedField(object, value, offset, store_mode);
+#endif  // V8_ENABLE_SANDBOX
 }
 
 void MaglevGraphBuilder::BuildStoreFixedArrayElement(ValueNode* elements,
@@ -5866,6 +5890,22 @@ ValueNode* MaglevGraphBuilder::GetConstant(compiler::ObjectRef ref) {
     return node;
   }
   return it->second;
+}
+
+ValueNode* MaglevGraphBuilder::GetTrustedConstant(compiler::HeapObjectRef ref,
+                                                  IndirectPointerTag tag) {
+#ifdef V8_ENABLE_SANDBOX
+  auto it = graph_->trusted_constants().find(ref);
+  if (it == graph_->trusted_constants().end()) {
+    TrustedConstant* node = CreateNewConstantNode<TrustedConstant>(0, ref, tag);
+    graph_->trusted_constants().emplace(ref, node);
+    return node;
+  }
+  SBXCHECK_EQ(it->second->tag(), tag);
+  return it->second;
+#else
+  return GetConstant(ref);
+#endif
 }
 
 void MaglevGraphBuilder::VisitGetNamedPropertyFromSuper() {
@@ -10936,7 +10976,9 @@ VirtualObject* MaglevGraphBuilder::CreateRegExpLiteralObject(
               GetRootConstant(RootIndex::kEmptyFixedArray));
   regexp->set(JSRegExp::kElementsOffset,
               GetRootConstant(RootIndex::kEmptyFixedArray));
-  regexp->set(JSRegExp::kDataOffset, GetConstant(literal.data(broker())));
+  regexp->set(JSRegExp::kDataOffset,
+              GetTrustedConstant(literal.data(broker()),
+                                 kRegExpDataIndirectPointerTag));
   regexp->set(JSRegExp::kSourceOffset, GetConstant(literal.source(broker())));
   regexp->set(JSRegExp::kFlagsOffset, GetInt32Constant(literal.flags()));
   regexp->set(JSRegExp::kLastIndexOffset,
@@ -11118,7 +11160,12 @@ ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
       node = BuildInlinedAllocationForHeapNumber(
           CreateHeapNumber(node->Cast<Float64Constant>()->value()),
           allocation_type);
+#ifdef V8_ENABLE_SANDBOX
+    } else if (!node->Is<TrustedConstant>()) {
+      // Nothing to do for TrustedConstants.
+#else
     } else {
+#endif  // V8_ENABLE_SANDBOX
       node = GetTaggedValue(node);
     }
     values[i] = node;
@@ -11129,8 +11176,18 @@ ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
   BuildStoreMap(allocation, vobject->map(),
                 StoreMap::initializing_kind(allocation_type));
   for (uint32_t i = 0; i < vobject->slot_count(); i++) {
-    BuildInitializeStoreTaggedField(allocation, values[i],
-                                    (i + 1) * kTaggedSize);
+#ifdef V8_ENABLE_SANDBOX
+    if (values[i]->Is<TrustedConstant>()) {
+      BuildInitializeStoreTrustedPointerField(
+          allocation, values[i], (i + 1) * kTaggedSize,
+          values[i]->Cast<TrustedConstant>()->tag());
+    } else {
+#else
+    {
+#endif
+      BuildInitializeStoreTaggedField(allocation, values[i],
+                                      (i + 1) * kTaggedSize);
+    }
   }
   return allocation;
 }
