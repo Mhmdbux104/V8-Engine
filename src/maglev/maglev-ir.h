@@ -132,6 +132,12 @@ class ExceptionHandlerInfo;
   V(CheckedSmiIncrement)            \
   V(CheckedSmiDecrement)
 
+#ifdef V8_ENABLE_SANDBOX
+#define SANDBOX_CONSTANT_VALUE_NODE_LIST(V) V(TrustedConstant)
+#else
+#define SANDBOX_CONSTANT_VALUE_NODE_LIST(V)
+#endif
+
 #define CONSTANT_VALUE_NODE_LIST(V) \
   V(Constant)                       \
   V(ExternalConstant)               \
@@ -140,7 +146,8 @@ class ExceptionHandlerInfo;
   V(Uint32Constant)                 \
   V(RootConstant)                   \
   V(SmiConstant)                    \
-  V(TaggedIndexConstant)
+  V(TaggedIndexConstant)            \
+  SANDBOX_CONSTANT_VALUE_NODE_LIST(V)
 
 #define INLINE_BUILTIN_NODE_LIST(V) \
   V(BuiltinStringFromCharCode)      \
@@ -287,6 +294,12 @@ class ExceptionHandlerInfo;
   V(ConstantGapMove)          \
   V(GapMove)
 
+#ifdef V8_ENABLE_SANDBOX
+#define SANDBOX_NODE_LIST(V) V(StoreTrustedPointerFieldWithWriteBarrier)
+#else
+#define SANDBOX_NODE_LIST(V)
+#endif
+
 #define NODE_LIST(V)                        \
   V(AssertInt32)                            \
   V(CheckConstTrackingLetCell)              \
@@ -342,7 +355,8 @@ class ExceptionHandlerInfo;
   V(TransitionElementsKindOrCheckMap)       \
   V(SetContinuationPreservedEmbedderData)   \
   GAP_MOVE_NODE_LIST(V)                     \
-  VALUE_NODE_LIST(V)
+  VALUE_NODE_LIST(V)                        \
+  SANDBOX_NODE_LIST(V)
 
 #define BRANCH_CONTROL_NODE_LIST(V) \
   V(BranchIfSmi)                    \
@@ -508,7 +522,11 @@ constexpr bool IsSimpleFieldStore(Opcode opcode) {
          opcode == Opcode::kUpdateJSArrayLength ||
          opcode == Opcode::kStoreFixedArrayElementWithWriteBarrier ||
          opcode == Opcode::kStoreFixedArrayElementNoWriteBarrier ||
-         opcode == Opcode::kStoreFixedDoubleArrayElement;
+         opcode == Opcode::kStoreFixedDoubleArrayElement
+#ifdef V8_ENABLE_SANDBOX
+         || opcode == Opcode::kStoreTrustedPointerFieldWithWriteBarrier
+#endif
+      ;
 }
 constexpr bool IsElementsArrayWrite(Opcode opcode) {
   return opcode == Opcode::kMaybeGrowFastElements ||
@@ -1031,6 +1049,10 @@ class OpProperties {
         kValueRepresentationBits::encode(ValueRepresentation::kHoleyFloat64));
   }
   static constexpr OpProperties IntPtr() {
+    return OpProperties(
+        kValueRepresentationBits::encode(ValueRepresentation::kIntPtr));
+  }
+  static constexpr OpProperties TrustedPointer() {
     return OpProperties(
         kValueRepresentationBits::encode(ValueRepresentation::kIntPtr));
   }
@@ -4818,6 +4840,40 @@ class RootConstant : public FixedInputValueNodeT<0, RootConstant> {
   const RootIndex index_;
 };
 
+#ifdef V8_ENABLE_SANDBOX
+
+class TrustedConstant : public FixedInputValueNodeT<0, TrustedConstant> {
+  using Base = FixedInputValueNodeT<0, TrustedConstant>;
+
+ public:
+  using OutputRegister = Register;
+
+  explicit TrustedConstant(uint64_t bitfield, compiler::HeapObjectRef object,
+                           IndirectPointerTag tag)
+      : Base(bitfield), object_(object), tag_(tag) {}
+
+  static constexpr OpProperties kProperties =
+      OpProperties::OpProperties::TrustedPointer();
+
+  bool ToBoolean(LocalIsolate* local_isolate) const { UNREACHABLE(); }
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+  compiler::HeapObjectRef object() const { return object_; }
+  IndirectPointerTag tag() const { return tag_; }
+
+  void DoLoadToRegister(MaglevAssembler*, OutputRegister);
+  Handle<Object> DoReify(LocalIsolate* isolate) const;
+
+ private:
+  const compiler::HeapObjectRef object_;
+  const IndirectPointerTag tag_;
+};
+
+#endif  // V8_ENABLE_SANDBOX
+
 class CreateArrayLiteral : public FixedInputValueNodeT<0, CreateArrayLiteral> {
   using Base = FixedInputValueNodeT<0, CreateArrayLiteral>;
 
@@ -7474,6 +7530,59 @@ class StoreTaggedFieldWithWriteBarrier
 
   const int offset_;
 };
+
+#ifdef V8_ENABLE_SANDBOX
+
+class StoreTrustedPointerFieldWithWriteBarrier
+    : public FixedInputNodeT<2, StoreTrustedPointerFieldWithWriteBarrier> {
+  using Base = FixedInputNodeT<2, StoreTrustedPointerFieldWithWriteBarrier>;
+
+ public:
+  explicit StoreTrustedPointerFieldWithWriteBarrier(uint64_t bitfield,
+                                                    int offset,
+                                                    IndirectPointerTag tag,
+                                                    StoreTaggedMode store_mode)
+      : Base(bitfield | InitializingOrTransitioningField::encode(
+                            IsInitializingOrTransitioning(store_mode))),
+        offset_(offset),
+        tag_(tag) {}
+
+  static constexpr OpProperties kProperties =
+      OpProperties::CanWrite() | OpProperties::DeferredCall();
+  static constexpr typename Base::InputTypes kInputTypes{
+      ValueRepresentation::kTagged, ValueRepresentation::kIntPtr};
+
+  int offset() const { return offset_; }
+  IndirectPointerTag tag() const { return tag_; }
+  bool initializing_or_transitioning() const {
+    return InitializingOrTransitioningField::decode(bitfield());
+  }
+
+  static constexpr int kObjectIndex = 0;
+  static constexpr int kValueIndex = 1;
+  Input& object_input() { return input(kObjectIndex); }
+  Input& value_input() { return input(kValueIndex); }
+
+#ifdef V8_COMPRESS_POINTERS
+  void MarkTaggedInputsAsDecompressing() {
+    object_input().node()->SetTaggedResultNeedsDecompress();
+    // value is never compressed.
+  }
+#endif
+
+  int MaxCallStackArgs() const;
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+ private:
+  using InitializingOrTransitioningField = NextBitField<bool, 1>;
+
+  const int offset_;
+  const IndirectPointerTag tag_;
+};
+
+#endif  // V8_ENABLE_SANDBOX
 
 class LoadGlobal : public FixedInputValueNodeT<1, LoadGlobal> {
   using Base = FixedInputValueNodeT<1, LoadGlobal>;
