@@ -4,6 +4,8 @@
 
 #if V8_TARGET_ARCH_X64
 
+#include "src/codegen/flush-instruction-cache.h"
+#include "src/codegen/macro-assembler.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/isolate-data.h"
 
@@ -27,6 +29,19 @@ const int Deoptimizer::kLazyDeoptExitSize = 8;
 #else
 const int Deoptimizer::kLazyDeoptExitSize = 4;
 #endif
+
+// static
+void Deoptimizer::PatchJumpToTrampoline(Address pc, Address new_pc) {
+  // We'll overwrite only one instruction of 5-bytes. Give enough
+  // space not to try to grow the buffer.
+  constexpr int kSize = 32;
+  Assembler masm(
+      AssemblerOptions{},
+      ExternalAssemblerBuffer(reinterpret_cast<uint8_t*>(pc), kSize));
+  int offset = static_cast<int>(new_pc - pc);
+  masm.jmp_rel(offset);
+  FlushInstructionCache(pc, kSize);
+}
 
 Float32 RegisterValues::GetFloatRegister(unsigned n) const {
   return base::ReadUnalignedValue<Float32>(
