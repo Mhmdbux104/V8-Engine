@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f754238_5630b59c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-19T06:22:02Z",
+      "side": 1,
+      "message": "LGTM % small comments",
+      "revId": "ee1989719f1c8b34d18127fd79bc8dc47ff108dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f7360ed_37c749cf",
+        "filename": "tools/turbolizer/src/phases/turboshaft-graph-phase/turboshaft-graph-operation.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-19T06:22:02Z",
+      "side": 1,
+      "message": "nit: this line looks too long.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 103
+      },
+      "revId": "ee1989719f1c8b34d18127fd79bc8dc47ff108dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1947a91b_f61d90c3",
+        "filename": "tools/turbolizer/src/phases/turboshaft-graph-phase/turboshaft-graph-operation.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-19T06:22:02Z",
+      "side": 1,
+      "message": "It could make sense to add a `l` subscript for this case to make it a bit more obvious that it\u0027s a logical shift.",
+      "range": {
+        "startLine": 236,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 14
+      },
+      "revId": "ee1989719f1c8b34d18127fd79bc8dc47ff108dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
