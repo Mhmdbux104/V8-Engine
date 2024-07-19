@@ -36,6 +36,12 @@ V8_INLINE Address PointerAuthentication::SignAndCheckPC(Isolate*, Address pc,
   return pc;
 }
 
+V8_INLINE Address PointerAuthentication::MoveSignedPC(Isolate*, Address pc,
+                                                      Address, Address) {
+  CHECK(v8_flags.wasm_deopt);  // Only used by wasm deoptimizations.
+  return pc;
+}
+
 }  // namespace internal
 }  // namespace v8
 
