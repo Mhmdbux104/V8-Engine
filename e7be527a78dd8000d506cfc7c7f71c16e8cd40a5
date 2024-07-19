@@ -16,6 +16,46 @@
       "message": "Can you take a look please? Thanks! 🙏",
       "revId": "e7be527a78dd8000d506cfc7c7f71c16e8cd40a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd84848_9f7f8162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-07-19T08:56:37Z",
+      "side": 1,
+      "message": "lgtm with question",
+      "revId": "e7be527a78dd8000d506cfc7c7f71c16e8cd40a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef962a7_23586e3f",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-07-19T08:56:37Z",
+      "side": 1,
+      "message": "How long-lived are `ConsoleHelper`s. Could the \"current context\" have changed inbetween creating the `ConsoleHelper` and actually calling `context()`? And how big of a problem would that be?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 3
+      },
+      "revId": "e7be527a78dd8000d506cfc7c7f71c16e8cd40a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
