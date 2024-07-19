@@ -50,6 +50,24 @@
       "message": "Having such local `AccountingAllocator`s contradicts the idea of that class. We want to account for all usage of memory (at least all bigger chunks). So we usually use the `Isolate`\u0027s allocator or some other \"global\" one like the `WasmEngine`\u0027s.\n\nI would propose to add two constructors, one with a `Zone*` and one with an `AccountingAllocator*`, which then constructs a new zone (maybe in a `std::optional\u003cZone\u003e`?).\n\nSecond, I am not sure if any other assemblers will make use of the `Zone`. Most assemblers are much simpler than arm\u0027s. I would propose to only allocate and store the `Zone` in the platform-specific assemblers which really use it. We should keep the constructors in sync, but other platforms would just not use the passed `Zone*` or `AccountingAllocator*`.",
       "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69debb4c_9645426a",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-07-19T16:47:26Z",
+      "side": 1,
+      "message": "I see, I didn\u0027t realise what the accounting allocator was for, it makes perfect sense.\nI\u0027ve been looking into requiring that assemblers either have `AccountingAllocator*` or a `Zone*`, but it\u0027s proving quite intrusive, changing a lot of code in every backend.\n\nBut beyond that, for the jump-table assembler and the patching assemblers, passing an allocator doesn\u0027t feel quite right. Those assemblers shouldn\u0027t be doing anything smart like literal pools or veneers, ideally I\u0027d say they shouldn\u0027t allocate anything.\n\nSo I figured it might be ok for the `PatchingAssembler` to be an exception, and let it create a local allocator. Especially as passing around a local allocator in places like [instructions-arm64.cc](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm64/instructions-arm64.cc;l\u003d247;drc\u003d332ebb2e21dfae3c3f3ebc2dc3da46a4814911bf) didn\u0027t feel very clean. But when doing that, I realised it might be a good idea to assert that the local accounting allocator isn\u0027t actually used, and do something like this:\n\n```cpp\nclass PatchingAssembler {\n public:\n  PatchingAssembler(const AssemblerOptions\u0026 options, uint8_t* start,\n                    unsigned count)\n      : asm_(\u0026no_allocation_, options, ...) {}\n\n  ~PatchingAssembler() {    \n    // The patching assembler shouldn\u0027t allocate.\n    DCHECK_EQ(no_allocation_.GetMaxMemoryUsage(), 0);  }\n\n private:\n  AccountingAllocator no_allocation_;\n  Assembler asm_;\n};\n```\n\nI wasn\u0027t really happy about changing the `PatchingAssembler` like that, but I wonder if this general approach could be applied to the `Assembler` itself rather.\n\nThis way, we could avoid having to pass another arguments to all assemblers throughout V8, and instead only have an optional Zone:\n\n```\nexplicit Assembler(const AssemblerOptions\u0026 options,\n                   std::unique_ptr\u003cAssemblerBuffer\u003e buffer \u003d {},\n                   std::optional\u003cZone*\u003e zone \u003d std::nullopt);\n```\n\nAnd if the zone is not provided, we create a local allocator which we assert is not used. Not having a zone indicates it\u0027s a \"lightweight\" assembler, for the jump-table assembler and patching assemblers.\n\nThen for the other assemblers/macro-assembler, the assertion gives people notice that they should be passing a zone. This way, future compilers would not forget to pass it.\n\nHow does that sound? I\u0027ll upload an update to show what it looks like. It does mean porting the rest of the compilers to pass a zone, but that\u0027s quite easy, and is what we want to do too.",
+      "parentUuid": "b0ab078d_60ee84ff",
+      "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
