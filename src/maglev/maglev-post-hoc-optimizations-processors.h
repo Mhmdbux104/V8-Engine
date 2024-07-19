@@ -18,6 +18,9 @@ constexpr bool CanBeStoreToNonEscapedObject() {
   return std::is_same_v<NodeT, StoreMap> ||
          std::is_same_v<NodeT, StoreTaggedFieldWithWriteBarrier> ||
          std::is_same_v<NodeT, StoreTaggedFieldNoWriteBarrier> ||
+#ifdef V8_ENABLE_SANDBOX
+         std::is_same_v<NodeT, StoreTrustedPointerFieldWithWriteBarrier> ||
+#endif
          std::is_same_v<NodeT, StoreFloat64>;
 }
 

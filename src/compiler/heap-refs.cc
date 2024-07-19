@@ -1618,10 +1618,10 @@ int ObjectBoilerplateDescriptionRef::boilerplate_properties_count() const {
 BIMODAL_ACCESSOR(PropertyCell, Object, value)
 BIMODAL_ACCESSOR_C(PropertyCell, PropertyDetails, property_details)
 
-FixedArrayRef RegExpBoilerplateDescriptionRef::data(
+RegExpDataRef RegExpBoilerplateDescriptionRef::data(
     JSHeapBroker* broker) const {
   // Immutable after initialization.
-  return MakeRefAssumeMemoryFence(broker, object()->data());
+  return MakeRefAssumeMemoryFence(broker, object()->data(broker->isolate()));
 }
 
 StringRef RegExpBoilerplateDescriptionRef::source(JSHeapBroker* broker) const {
@@ -1936,6 +1936,9 @@ bool ObjectRef::IsHashTableHole() const {
 }
 
 HoleType ObjectRef::HoleType() const {
+  if (i::IsHeapObject(*object()) &&
+      IsTrustedSpaceObject(Cast<HeapObject>(*object())))
+    return HoleType::kNone;
 #define IF_HOLE_THEN_RETURN(Name, name, Root) \
   if (i::Is##Name(*object())) {               \
     return HoleType::k##Name;                 \
