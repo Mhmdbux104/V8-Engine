@@ -406,6 +406,28 @@ void f32x4_nearest_int_wrapper(Address data) {
   simd_float_round_wrapper<float, &nearbyintf>(data);
 }
 
+#define UN_OP_LIST(V) \
+  V(abs, std::abs)    \
+  V(neg, -)           \
+  V(sqrt, std::sqrt)  \
+  V(ceil, ceilf)      \
+  V(floor, floorf)    \
+  V(trunc, truncf)    \
+  V(nearest_int, nearbyintf)
+
+#define F16_UN_OP(OpName, COp)                             \
+  Float16 OpName##F16(Float16 a) {                         \
+    return Float16::FromFloat32(COp(a.ToFloat32()));       \
+  }                                                        \
+  void f16x8_##OpName##_wrapper(Address data) {            \
+    simd_float_round_wrapper<Float16, &OpName##F16>(data); \
+  }
+
+UN_OP_LIST(F16_UN_OP)
+
+#undef F16_UN_OP
+#undef UN_OP_LIST
+
 namespace {
 class V8_NODISCARD ThreadNotInWasmScope {
 // Asan on Windows triggers exceptions to allocate shadow memory lazily. When
