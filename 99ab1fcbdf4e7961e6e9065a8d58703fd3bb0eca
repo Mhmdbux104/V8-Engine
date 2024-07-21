@@ -296,6 +296,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b715bda_f107d885",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-21T08:40:05Z",
+      "side": 1,
+      "message": "I don\u0027t understand why you\u0027d need to pass the promise as a context variable, since we\u0027re chaining the promises, we only need to care about resolving/rejecting the current one, not the \"original\" one.",
+      "parentUuid": "0e2b34e3_bbaa2741",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 5
+      },
+      "revId": "99ab1fcbdf4e7961e6e9065a8d58703fd3bb0eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6abb4c4b_edbdab55",
         "filename": "src/objects/js-disposable-stack.cc",
         "patchSetId": 7

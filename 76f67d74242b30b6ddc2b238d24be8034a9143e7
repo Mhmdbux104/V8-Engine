@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b609ae_acf4d12c",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-21T08:40:05Z",
+      "side": 1,
+      "message": "Maybe the bug is that the rejection handler takes the error as the first parameter, and you should be passing that as the new error. I don\u0027t see any handling of the first parameter here.\n\nThat is, suppose that we\u0027re awaiting the first await point in the `DisposeResources` loop. If the return value of `Symbol.asyncDispose` is rejected (the \"return promise\"), our promise chaining means that this on rejected handler will be called with the value with which the return promise was rejected. So we should be treating that as a thrown error or wrap it in a suppressed error.\n\nIn general, rejections are analogous to synchronously thrown errors.",
+      "revId": "76f67d74242b30b6ddc2b238d24be8034a9143e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
