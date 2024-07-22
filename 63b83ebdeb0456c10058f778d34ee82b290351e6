@@ -51,6 +51,24 @@
       "parentUuid": "ed7a2eee_f3b3e830",
       "revId": "63b83ebdeb0456c10058f778d34ee82b290351e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7c67cb_bdb3ea04",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-07-22T09:38:00Z",
+      "side": 1,
+      "message": "Git blame is cruel, I have no memory of this code :P\n\nYeah, this runtime function is probably not useful for fuzzing. The runtime function allows us to test that V8 works correctly with an embedder callback that allows to limit the maximum size of a module that can be compiled synchronously. There probably exist other tests in Blink for this limit as well, and the limit is static, so it probably does not add much value to fuzz this limit.",
+      "parentUuid": "ed7a2eee_f3b3e830",
+      "revId": "63b83ebdeb0456c10058f778d34ee82b290351e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
