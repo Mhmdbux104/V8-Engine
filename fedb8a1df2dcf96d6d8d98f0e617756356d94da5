@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27cd0af0_819bd662",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-22T15:46:31Z",
+      "side": 1,
+      "message": "I wonder if we should pack these better together? We do copy tokendesc whenever we scan a token iirc. A bit orthogonal to this cl though",
+      "revId": "fedb8a1df2dcf96d6d8d98f0e617756356d94da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
