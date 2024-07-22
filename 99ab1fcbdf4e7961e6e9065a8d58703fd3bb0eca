@@ -318,6 +318,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ddc00a_c95afdf9",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-22T22:38:53Z",
+      "side": 1,
+      "message": "That\u0027s right. Your other comment made me realize that we do not need the promise as a context variable. Thanks.",
+      "parentUuid": "6b715bda_f107d885",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 5
+      },
+      "revId": "99ab1fcbdf4e7961e6e9065a8d58703fd3bb0eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6abb4c4b_edbdab55",
@@ -349,6 +373,24 @@
       "side": 1,
       "message": "`!maybe_error.equals(maybe_original_error)` is not enough anymore. The second case you mentioned is not working. When we have await points, we call `DisposeResources` with updated `maybe_original_error`. When we come back from the last OnRejected builtin, `!maybe_error.equals(maybe_original_error)` returns false and we do not throw the exception in line 177. I added the extra checks to handle the case as below:\n1. If we are done and there is no error, `maybe_error.ToHandle(\u0026existing_error)` is false and we return undefined that resolve the chain of promises.\n2. If we are done and there is an error, \na) if type is `kAllSync` we then `!maybe_error.equals(maybe_original_error)` would be true and we throw the exception.\nb) if type is `kAtLeastOneAsync`, we cannot check `!maybe_error.equals(maybe_original_error)` (because we call `DisposeResources` with updated `maybe_original_error` and `maybe_original_error` and `maybe_error` are the same at this point) so we throw the exception anyway.\n\nDoes that makes sense to you?\n\nAbout the redundancy of `resource_type` checks, it seems to be redundant but it is not. We have a `||` between them. We need to enter the branch if `resources_type \u003d\u003d DisposableStackResourcesType::kAllSync \u0026\u0026\n        !(maybe_error.equals(maybe_original_error)` or `resources_type \u003d\u003d DisposableStackResourcesType::kAtLeastOneAsync` is true.",
       "parentUuid": "6abb4c4b_edbdab55",
+      "revId": "99ab1fcbdf4e7961e6e9065a8d58703fd3bb0eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd4d2a3_601f0fdc",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-22T22:38:53Z",
+      "side": 1,
+      "message": "In the revised code (with correct handling of error in `Onrejected` builtin), it seems that these checks are extra. I removed them for now. I will add them again if I realize we need them.",
+      "parentUuid": "e822e28a_25f3c16f",
       "revId": "99ab1fcbdf4e7961e6e9065a8d58703fd3bb0eca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

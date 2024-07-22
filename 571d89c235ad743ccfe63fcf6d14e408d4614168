@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dfeff12_71967ba4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-22T22:38:53Z",
+      "side": 1,
+      "message": "Thanks for your comments Shu. I applied them. I guess I know what the problem is. There is a desugaring for async functions in the parser (same as generator case). The aync function has an inside try-catch which cannot work/has conflict with our try-catch-finally-block (see my comment on `parser-base.h`). I just found this out, so it may not be correct. I\u0027ll spend more time to make sure.",
+      "revId": "571d89c235ad743ccfe63fcf6d14e408d4614168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

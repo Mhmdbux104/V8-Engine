@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c10dd191_b26dc265",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 5218,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-22T22:38:53Z",
+      "side": 0,
+      "message": "After changing the code, I realized that some tests have an extra block inside the function that contains `await using` declarations. By removing the block, all of them are failing. When debugging the code, I can see the correct error is throwing but the tests are failing with no message (seems like crash). I guess the desugaring in line 5214 cause it, similar to what is going on with generator case which is not good news :\u0027(",
+      "range": {
+        "startLine": 5217,
+        "startChar": 2,
+        "endLine": 5218,
+        "endChar": 74
+      },
+      "revId": "d8bedf9d0894ef727d9e8e69d0c94e991b6e32e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
