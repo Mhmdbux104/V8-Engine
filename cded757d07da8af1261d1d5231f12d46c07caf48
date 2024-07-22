@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37418310_0ef82cef",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-22T08:56:27Z",
+      "side": 0,
+      "message": "No I think this was also only available in hole_fuzzing mode. In all other modes, it should very quickly lead to false positive crashes.",
+      "parentUuid": "35ca9645_28ea9867",
+      "range": {
+        "startLine": 237,
+        "startChar": 18,
+        "endLine": 237,
+        "endChar": 27
+      },
+      "revId": "cded757d07da8af1261d1d5231f12d46c07caf48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b33cf257_67bba81e",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-22T08:38:36Z",
       "side": 0,
       "message": "These two were previously also enabled for differential fuzzing. Could you add them back?\n\nNot sure if the V8_ENABLE_SPARKPLUG thing is needed and what would happen if it\u0027s not enabled...",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 240,
+        "endChar": 35
+      },
+      "revId": "cded757d07da8af1261d1d5231f12d46c07caf48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f354d1_9d3dd9e8",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-22T08:56:27Z",
+      "side": 0,
+      "message": "Ah yep, done!",
+      "parentUuid": "b33cf257_67bba81e",
       "range": {
         "startLine": 239,
         "startChar": 4,
