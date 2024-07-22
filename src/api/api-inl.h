@@ -25,6 +25,16 @@ inline T ToCData(v8::internal::Tagged<v8::internal::Object> obj) {
       v8::internal::Cast<v8::internal::Foreign>(obj)->foreign_address<tag>());
 }
 
+template <typename T, internal::ExternalPointerTag tag>
+inline T ToCData(i::Isolate* isolate,
+                 v8::internal::Tagged<v8::internal::Object> obj) {
+  static_assert(sizeof(T) == sizeof(v8::internal::Address));
+  if (obj == v8::internal::Smi::zero()) return nullptr;
+  return reinterpret_cast<T>(
+      v8::internal::Cast<v8::internal::Foreign>(obj)->foreign_address<tag>(
+          isolate));
+}
+
 template <internal::ExternalPointerTag tag>
 inline v8::internal::Address ToCData(
     v8::internal::Tagged<v8::internal::Object> obj) {
