@@ -4772,8 +4772,7 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options,
 
   const bool skip_iterate_builtins =
       options.contains(SkipRoot::kOldGeneration) ||
-      (Builtins::kCodeObjectsAreInROSpace &&
-       options.contains(SkipRoot::kReadOnlyBuiltins) &&
+      (options.contains(SkipRoot::kReadOnlyBuiltins) &&
        // Prior to ReadOnlyPromotion, builtins may be on the mutable heap.
        !isolate_->serializer_enabled());
   if (!skip_iterate_builtins) {
@@ -6270,7 +6269,6 @@ void Heap::TearDown() {
     space_[i].reset();
   }
 
-  isolate()->read_only_heap()->OnHeapTearDown(this);
   read_only_space_ = nullptr;
 
   memory_allocator()->TearDown();

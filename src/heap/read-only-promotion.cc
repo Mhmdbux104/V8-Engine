@@ -149,7 +149,7 @@ class Committee final {
   DEF_PROMO_CANDIDATE(AccessCheckInfo)
   DEF_PROMO_CANDIDATE(AccessorInfo)
   static bool IsPromoCandidateCode(Isolate* isolate, Tagged<Code> o) {
-    return Builtins::kCodeObjectsAreInROSpace && o->is_builtin();
+    return o->is_builtin();
   }
   static bool IsPromoCandidateCodeWrapper(Isolate* isolate,
                                           Tagged<CodeWrapper> o) {
@@ -342,11 +342,9 @@ class ReadOnlyPromotionImpl final : public AllStatic {
     // the promotion algorithm.
 
     // Builtin Code objects.
-    if (Builtins::kCodeObjectsAreInROSpace) {
-      Builtins* builtins = isolate->builtins();
-      for (int i = 0; i < Builtins::kBuiltinCount; i++) {
-        CHECK(InReadOnlySpace(builtins->code(static_cast<Builtin>(i))));
-      }
+    Builtins* builtins = isolate->builtins();
+    for (int i = 0; i < Builtins::kBuiltinCount; i++) {
+      CHECK(InReadOnlySpace(builtins->code(static_cast<Builtin>(i))));
     }
 #endif  // DEBUG
   }
