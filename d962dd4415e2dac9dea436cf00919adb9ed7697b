@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e3a3bc_dbe89289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-22T15:32:50Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "d962dd4415e2dac9dea436cf00919adb9ed7697b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abee2693_caab210f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5565,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-22T15:32:50Z",
+      "side": 1,
+      "message": "Not really sure if this is more or less readable than just copying the whole payload.",
+      "range": {
+        "startLine": 5565,
+        "startChar": 5,
+        "endLine": 5565,
+        "endChar": 13
+      },
+      "revId": "d962dd4415e2dac9dea436cf00919adb9ed7697b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
