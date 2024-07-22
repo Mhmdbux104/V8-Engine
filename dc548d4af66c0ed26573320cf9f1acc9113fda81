@@ -22,6 +22,30 @@
       },
       "revId": "dc548d4af66c0ed26573320cf9f1acc9113fda81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb4ac4b9_050fb056",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-22T08:27:21Z",
+      "side": 1,
+      "message": "Messaged you offline, but yeah, that would also work and will probably be more robust (at the small risk of missing an interesting function). I\u0027ve now just copied the original allowlist that we were using so far. Let me know if you think some functions should be added or removed here.",
+      "parentUuid": "d21bed91_1cb445cb",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 33
+      },
+      "revId": "dc548d4af66c0ed26573320cf9f1acc9113fda81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
