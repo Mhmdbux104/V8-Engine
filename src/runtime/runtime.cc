@@ -193,55 +193,95 @@ bool Runtime::MayAllocate(FunctionId id) {
   }
 }
 
-bool Runtime::IsAllowListedForFuzzing(FunctionId id) {
+bool Runtime::IsEnabledForFuzzing(FunctionId id) {
   CHECK(v8_flags.fuzzing);
+
+  // In general, all runtime functions meant for testing should also be exposed
+  // to the fuzzers. That way, the fuzzers are able to import and mutate
+  // regression tests that use those functions. Internal runtime functions
+  // (which are e.g. only called from other builtins, etc.) should not directly
+  // be exposed as they are not meant to be called directly from JavaScript.
+  // However, exceptions exist: some test functions cannot be used for certain
+  // types of fuzzing (e.g. differential fuzzing), or would cause false
+  // positive crashes and therefore should not be exposed to fuzzers at all.
+
+  // First the special cases: functions that explicitly opt-in or opt-out.
+  bool is_differential_fuzzing =
+      v8_flags.allow_natives_for_differential_fuzzing;
   switch (id) {
-    // Runtime functions allowlisted for all fuzzers. Only add functions that
-    // help increase coverage.
-    case Runtime::kArrayBufferDetach:
-    case Runtime::kDeoptimizeFunction:
-    case Runtime::kDeoptimizeNow:
-    case Runtime::kDisableOptimizationFinalization:
-    case Runtime::kEnableCodeLoggingForTesting:
-    case Runtime::kFinalizeOptimization:
-    case Runtime::kGetUndetectable:
-    case Runtime::kNeverOptimizeFunction:
-    case Runtime::kOptimizeFunctionOnNextCall:
-    case Runtime::kOptimizeMaglevOnNextCall:
-    case Runtime::kOptimizeOsr:
-    case Runtime::kPrepareFunctionForOptimization:
-    case Runtime::kPretenureAllocationSite:
-    case Runtime::kSetAllocationTimeout:
-    case Runtime::kSetForceSlowPath:
-    case Runtime::kSimulateNewspaceFull:
-    case Runtime::kWaitForBackgroundOptimization:
-    case Runtime::kSetBatterySaverMode:
-    case Runtime::kSetPriorityBestEffort:
-    case Runtime::kSetPriorityUserVisible:
-    case Runtime::kSetPriorityUserBlocking:
-    case Runtime::kIsEfficiencyModeEnabled:
-#if V8_ENABLE_WEBASSEMBLY && !defined(OFFICIAL_BUILD)
-    case Runtime::kWasmGenerateRandomModule:
-#endif  // V8_ENABLE_WEBASSEMBLY
-      return true;
-    // Runtime functions only permitted for non-differential fuzzers.
-    // This list may contain functions performing extra checks or returning
-    // different values in the context of different flags passed to V8.
+    // Runtime functions only permitted for certain types of fuzzing.
+    // Reasons for a function to be in this list include that it returns
+    // different values in the context of different flags passed to V8, which
+    // make them ill-suited for differential fuzzing.
     case Runtime::kGetOptimizationStatus:
     case Runtime::kHeapObjectVerify:
+    case Runtime::kDebugTrace:
+    case Runtime::kICsAreEnabled:
     case Runtime::kIsBeingInterpreted:
-      return !v8_flags.allow_natives_for_differential_fuzzing;
+    case Runtime::kIs64Bit:
+    case Runtime::kIsDictPropertyConstTrackingEnabled:
+    case Runtime::kHasFastProperties:
+    case Runtime::kHasSmiElements:
+    case Runtime::kHasObjectElements:
+    case Runtime::kHasDoubleElements:
+    case Runtime::kHasHoleyElements:
+#ifdef V8_ENABLE_WEBASSEMBLY
+    case Runtime::kIsAsmWasmCode:
+#endif  // V8_ENABLE_WEBASSEMBLY
+      return !is_differential_fuzzing;
     case Runtime::kVerifyType:
-      return !v8_flags.allow_natives_for_differential_fuzzing &&
-             !v8_flags.concurrent_recompilation;
+      return !is_differential_fuzzing && !v8_flags.concurrent_recompilation;
     case Runtime::kLeakHole:
       return v8_flags.hole_fuzzing;
-    case Runtime::kBaselineOsr:
-    case Runtime::kCompileBaseline:
-#ifdef V8_ENABLE_SPARKPLUG
-      return true;
-#endif
-      // Fallthrough.
+
+    // Runtime functions disabled for any fuzzing.
+    // Reasons for a function to be in this list include that it is not
+    // useful for fuzzing (e.g. %DebugPrint) or not fuzzing-safe and
+    // therefore would cause false-positive crashes (e.g. %AbortJS).
+    case Runtime::kAbort:
+    case Runtime::kAbortCSADcheck:
+    case Runtime::kAbortJS:
+    case Runtime::kSystemBreak:
+    case Runtime::kBenchMaglev:
+    case Runtime::kBenchTurbofan:
+    case Runtime::kDebugPrint:
+    case Runtime::kDisassembleFunction:
+    case Runtime::kGetCallable:
+    case Runtime::kTurbofanStaticAssert:
+#ifdef V8_ENABLE_WEBASSEMBLY
+    case Runtime::kWasmTraceEnter:
+    case Runtime::kWasmTraceExit:
+    case Runtime::kCheckIsOnCentralStack:
+#endif  // V8_ENABLE_WEBASSEMBLY
+    // TODO(353685107): investigate whether these should be exposed to fuzzers.
+    case Runtime::kConstructDouble:
+    case Runtime::kConstructConsString:
+    case Runtime::kConstructSlicedString:
+    case Runtime::kConstructInternalizedString:
+    case Runtime::kConstructThinString:
+    // TODO(353971258): investigate whether this should be exposed to fuzzers.
+    case Runtime::kSerializeDeserializeNow:
+    // TODO(353928347): investigate whether this should be exposed to fuzzers.
+    case Runtime::kCompleteInobjectSlackTracking:
+    // TODO(354005312): investigate whether this should be exposed to fuzzers.
+    case Runtime::kShareObject:
+    // TODO(353865114): investigate whether this should be exposed to fuzzers.
+    case Runtime::kSetWasmInstantiateControls:
+      return false;
+
+    default:
+      break;
+  }
+
+  // Then the default case: test functions are exposed, everything else is not.
+  switch (id) {
+#define F(name, nargs, ressize) case k##name:
+#define I(name, nargs, ressize) case kInline##name:
+    FOR_EACH_INTRINSIC_TEST(F, I)
+    IF_WASM(FOR_EACH_INTRINSIC_WASM_TEST, F, I)
+#undef I
+#undef F
+    return true;
     default:
       return false;
   }
