@@ -132,6 +132,9 @@ class Graph final : public ZoneObject {
     return osr_values().back()->stack_slot() + 1;
   }
 
+  void set_has_resumable_generator() { has_resumable_generator_ = true; }
+  bool has_resumable_generator() const { return has_resumable_generator_; }
+
   int NewObjectId() { return object_ids_++; }
 
   // Resolve the scope info of a context value.
@@ -215,6 +218,7 @@ class Graph final : public ZoneObject {
   int total_inlined_bytecode_size_ = 0;
   bool is_osr_ = false;
   int object_ids_ = 0;
+  bool has_resumable_generator_ = false;
   ZoneUnorderedMap<ValueNode*, compiler::OptionalScopeInfoRef> scope_infos_;
 };
 
