@@ -86,6 +86,24 @@
       "message": "There are ups and downs in the scores. It\u0027s almost tie on average (0.0015% less score than the original). Does it look bad?\n\nIt looks like this `Generate_OSREntry` is used in (1) `OnStackReplacement` and (2) `InterpreterOnStackReplacement_ToBaseline`. This CL makes unbalanced RSB on (1), but not on (2). (2) is called with tail call, and there is no other place using ret.",
       "revId": "68fc4c52b3c21ca797f1ea9a25761082ddf7cb77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c851b0_62d91865",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-07-22T21:56:17Z",
+      "side": 1,
+      "message": "Oh, I forgot reply to this thread. I commented above.\n\nDo you think the score looks good enough? Or should we update OnStackReplacement to tail call and jumps?",
+      "parentUuid": "f61c4e05_0800461d",
+      "revId": "68fc4c52b3c21ca797f1ea9a25761082ddf7cb77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
