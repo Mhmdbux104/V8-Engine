@@ -25,6 +25,8 @@
 #include "src/strings/char-predicates-inl.h"
 #include "src/strings/string-hasher.h"
 #include "src/utils/boxed-float.h"
+#include "third_party/fast_float/include/fast_float/ascii_number.h"
+#include "third_party/fast_float/include/fast_float/fast_float.h"
 
 namespace v8 {
 namespace internal {
@@ -77,7 +79,6 @@ enum class EscapeKind : uint8_t {
 
 using EscapeKindField = base::BitField8<EscapeKind, 0, 3>;
 using MayTerminateStringField = EscapeKindField::Next<bool, 1>;
-using NumberPartField = MayTerminateStringField::Next<bool, 1>;
 
 constexpr bool MayTerminateJsonString(uint8_t flags) {
   return MayTerminateStringField::decode(flags);
@@ -85,10 +86,6 @@ constexpr bool MayTerminateJsonString(uint8_t flags) {
 
 constexpr EscapeKind GetEscapeKind(uint8_t flags) {
   return EscapeKindField::decode(flags);
-}
-
-constexpr bool IsNumberPart(uint8_t flags) {
-  return NumberPartField::decode(flags);
 }
 
 constexpr uint8_t GetJsonScanFlags(uint8_t c) {
@@ -106,13 +103,7 @@ constexpr uint8_t GetJsonScanFlags(uint8_t c) {
          (c < 0x20 ? MayTerminateStringField::encode(true)
           : c == '"' ? MayTerminateStringField::encode(true)
           : c == '\\' ? MayTerminateStringField::encode(true)
-          : MayTerminateStringField::encode(false)) |
-         NumberPartField::encode(c == '.' ||
-                                 c == 'e' ||
-                                 c == 'E' ||
-                                 IsDecimalDigit(c) ||
-                                 c == '-' ||
-                                 c == '+');
+          : MayTerminateStringField::encode(false));
   // clang-format on
 }
 
@@ -1865,94 +1856,61 @@ void JsonParser<Char>::AdvanceToNonDecimal() {
 template <typename Char>
 Handle<Object> JsonParser<Char>::ParseJsonNumber() {
   double number;
-  int sign = 1;
 
   {
-    const Char* start = cursor_;
     DisallowGarbageCollection no_gc;
-
-    base::uc32 c = *cursor_;
-    if (c == '-') {
-      sign = -1;
-      c = NextCharacter();
-    }
-
-    if (c == '0') {
-      // Prefix zero is only allowed if it's the only digit before
-      // a decimal point or exponent.
-      c = NextCharacter();
-      if (base::IsInRange(c, 0,
-                          static_cast<int32_t>(unibrow::Latin1::kMaxChar)) &&
-          IsNumberPart(character_json_scan_flags[c])) {
-        if (V8_UNLIKELY(IsDecimalDigit(c))) {
-          AllowGarbageCollection allow_before_exception;
-          ReportUnexpectedToken(JsonToken::NUMBER);
+    using UC =
+        std::conditional_t<std::is_same_v<Char, uint8_t>, char, char16_t>;
+    static_assert(sizeof(UC) == sizeof(Char));
+    const UC* cursor_uc = reinterpret_cast<const UC*>(cursor_);
+    const UC* end_uc = reinterpret_cast<const UC*>(end_);
+    fast_float::parsed_number_string_t<UC> pns =
+        fast_float::parse_number_string(
+            cursor_uc, end_uc,
+            fast_float::parse_options_t<UC>(fast_float::chars_format::json));
+    if (!pns.valid) {
+      cursor_ = reinterpret_cast<const Char*>(pns.lastmatch);
+      base::uc32 c = CurrentCharacter();
+      switch (pns.error) {
+        case fast_float::parse_error::missing_integer_or_dot_after_sign:
+        case fast_float::parse_error::missing_integer_after_sign: {
+          no_gc.Release();
+          ReportUnexpectedToken(
+              JsonToken::ILLEGAL,
+              MessageTemplate::kJsonParseNoNumberAfterMinusSign);
           return handle(Smi::FromInt(0), isolate_);
         }
-      } else if (sign > 0) {
-        return handle(Smi::FromInt(0), isolate_);
+        case fast_float::parse_error::leading_zeros_in_integer_part: {
+          no_gc.Release();
+          ReportUnexpectedCharacter(c);
+          return handle(Smi::FromInt(0), isolate_);
+        }
+        case fast_float::parse_error::no_digits_in_fractional_part: {
+          no_gc.Release();
+          ReportUnexpectedToken(
+              JsonToken::ILLEGAL,
+              MessageTemplate::kJsonParseUnterminatedFractionalNumber);
+          return handle(Smi::FromInt(0), isolate_);
+        }
+        case fast_float::parse_error::missing_exponential_part: {
+          AllowGarbageCollection allow_before_exception;
+          ReportUnexpectedToken(
+              JsonToken::ILLEGAL,
+              MessageTemplate::kJsonParseExponentPartMissingNumber);
+          return handle(Smi::FromInt(0), isolate_);
+        }
+
+        // We should never get `no_digits_in_mantissa` because we triggered
+        // ParseJsonNumber via a sign or number parse, so either we have a
+        // number or we'll hit `missing_integer_after_sign`.
+        case fast_float::parse_error::no_digits_in_mantissa:
+        case fast_float::parse_error::no_error:
+          UNREACHABLE();
       }
-    } else {
-      const Char* smi_start = cursor_;
-      static_assert(Smi::IsValid(-999999999));
-      static_assert(Smi::IsValid(999999999));
-      const int kMaxSmiLength = 9;
-      int32_t i = 0;
-      const Char* stop = cursor_ + kMaxSmiLength;
-      if (stop > end_) stop = end_;
-      while (cursor_ < stop && IsDecimalDigit(*cursor_)) {
-        i = (i * 10) + ((*cursor_) - '0');
-        cursor_++;
-      }
-      if (V8_UNLIKELY(smi_start == cursor_)) {
-        AllowGarbageCollection allow_before_exception;
-        ReportUnexpectedToken(
-            JsonToken::ILLEGAL,
-            MessageTemplate::kJsonParseNoNumberAfterMinusSign);
-        return handle(Smi::FromInt(0), isolate_);
-      }
-      c = CurrentCharacter();
-      if (!base::IsInRange(c, 0,
-                           static_cast<int32_t>(unibrow::Latin1::kMaxChar)) ||
-          !IsNumberPart(character_json_scan_flags[c])) {
-        // Smi.
-        // TODO(verwaest): Cache?
-        return handle(Smi::FromInt(i * sign), isolate_);
-      }
-      AdvanceToNonDecimal();
     }
 
-    if (CurrentCharacter() == '.') {
-      c = NextCharacter();
-      if (!IsDecimalDigit(c)) {
-        AllowGarbageCollection allow_before_exception;
-        ReportUnexpectedToken(
-            JsonToken::ILLEGAL,
-            MessageTemplate::kJsonParseUnterminatedFractionalNumber);
-        return handle(Smi::FromInt(0), isolate_);
-      }
-      AdvanceToNonDecimal();
-    }
-
-    if (AsciiAlphaToLower(CurrentCharacter()) == 'e') {
-      c = NextCharacter();
-      if (c == '-' || c == '+') c = NextCharacter();
-      if (!IsDecimalDigit(c)) {
-        AllowGarbageCollection allow_before_exception;
-        ReportUnexpectedToken(
-            JsonToken::ILLEGAL,
-            MessageTemplate::kJsonParseExponentPartMissingNumber);
-        return handle(Smi::FromInt(0), isolate_);
-      }
-      AdvanceToNonDecimal();
-    }
-
-    base::Vector<const Char> chars(start, cursor_ - start);
-    number = StringToDouble(chars,
-                            NO_CONVERSION_FLAG,  // Hex, octal or trailing junk.
-                            std::numeric_limits<double>::quiet_NaN());
-
-    DCHECK(!std::isnan(number));
+    auto ret = fast_float::from_chars_advanced(pns, number);
+    cursor_ = reinterpret_cast<const Char*>(ret.ptr);
   }
 
   return factory()->NewNumber(number);
