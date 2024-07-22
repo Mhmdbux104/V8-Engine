@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cecbb13_9a80d208",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-07-22T22:39:00Z",
+      "side": 1,
+      "message": "Hi Camillo, I have a short CL to address an issue we run into while implementing enhanced traces session in devtools due to the size of the parsed script (\u003e4MB). Will appreciate a lot if you could take a look at this CL 😊 Thanks!",
+      "revId": "0fbf00f27c256cd0163c1f7efd1f7105a7ac55b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
