@@ -571,6 +571,8 @@ bool OS::DiscardSystemPages(void* address, size_t size) {
   if (ret != 0 && errno == EINVAL) {
     ret = madvise(reinterpret_cast<caddr_t>(address), size, MADV_DONTNEED);
   }
+#elif ENABLE_HUGEPAGE
+  int ret = madvise(address, size, MADV_FREE);
 #else
   int ret = madvise(address, size, MADV_DONTNEED);
 #endif
