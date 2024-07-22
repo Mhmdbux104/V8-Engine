@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e3944b1_be8a1ac8",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-22T13:48:29Z",
+      "side": 1,
+      "message": "I\u0027m not 100% happy with this construct, but couldn\u0027t really come up with something better. It does at least make it fairly clear that there\u0027s an additional field when leaptiering is enabled, so I think that\u0027s good.",
+      "range": {
+        "startLine": 163,
+        "startChar": 17,
+        "endLine": 163,
+        "endChar": 47
+      },
+      "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
