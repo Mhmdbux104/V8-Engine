@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a50a378_aa091ead",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2024-07-22T15:31:01Z",
+      "side": 1,
+      "message": "Thanks, makes sense!",
+      "revId": "aef6f259ce9cc2479cc0251ae32dc6db33b121ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84cff30d_f57758ed",
+        "filename": "third_party/re2/README.v8",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2024-07-22T15:31:01Z",
+      "side": 1,
+      "message": "Want to remove this line then?",
+      "revId": "aef6f259ce9cc2479cc0251ae32dc6db33b121ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
