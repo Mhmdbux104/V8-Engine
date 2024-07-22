@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "9a3499b400b0f94d6b9ec21c313226899ddedaa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "639f088f_4452cdd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-22T16:19:05Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "9a3499b400b0f94d6b9ec21c313226899ddedaa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e08494_1ab5107d",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-22T16:19:05Z",
+      "side": 1,
+      "message": "Nit: `std::shared_ptr\u003cNativeModule\u003e`. Then it\u0027s also much more obvious what the `std::move` does in 1335.",
+      "range": {
+        "startLine": 1331,
+        "startChar": 8,
+        "endLine": 1331,
+        "endChar": 12
+      },
+      "revId": "9a3499b400b0f94d6b9ec21c313226899ddedaa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
