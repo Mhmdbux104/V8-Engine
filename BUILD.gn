@@ -4,6 +4,7 @@
 
 import("//build/config/android/config.gni")
 import("//build/config/arm.gni")
+import("//build/config/chrome_build.gni")
 import("//build/config/coverage/coverage.gni")
 import("//build/config/dcheck_always_on.gni")
 import("//build/config/host_byteorder.gni")
@@ -81,7 +82,7 @@ declare_args() {
   v8_enable_vtunetracemark = false
 
   # Sets -dENABLE_HUGEPAGE
-  v8_enable_hugepage = false
+  v8_enable_hugepage = is_high_end_android
 
   # Sets -dV8_ENABLE_PRIVATE_MAPPING_FORK_OPTIMIZATION.
   #
