@@ -4485,14 +4485,41 @@ std::unique_ptr<v8::tracing::TracedValue> Compiler::AddScriptSourceTextTrace(
     Isolate* isolate, DirectHandle<SharedFunctionInfo> shared) {
   DirectHandle<Script> script(Cast<Script>(shared->script()), isolate);
   auto value = v8::tracing::TracedValue::Create();
-  value->SetString("isolate",
-                   std::to_string(reinterpret_cast<size_t>(isolate)));
-  value->SetInteger("scriptId", script->id());
+  auto script_id = script->id();
+  auto isolate_string = std::to_string(reinterpret_cast<size_t>(isolate));
   if (IsString(script->source())) {
     Tagged<String> source = i::Cast<i::String>(script->source());
-    value->SetInteger("length", source->length());
-    value->SetString("sourceText", source->ToCString().get());
+    int32_t source_length = source->length();
+    int32_t split_max_length = 1000000;
+    if (source_length > split_max_length) {
+      Handle<String> handle_source(source, isolate);
+      int32_t split_count = source_length / split_max_length + 1;
+      for (int32_t i = 0; i < split_count; i++) {
+        int32_t begin = i * split_max_length;
+        int32_t end = begin + split_max_length > source_length
+                          ? source_length
+                          : begin + split_max_length;
+        Handle<String> partial_source =
+            isolate->factory()->NewSubString(handle_source, begin, end);
+        auto split_trace_value = v8::tracing::TracedValue::Create();
+        split_trace_value->SetInteger("splitIndex", i);
+        split_trace_value->SetInteger("splitCount", split_count);
+        split_trace_value->SetString("isolate", isolate_string);
+        split_trace_value->SetInteger("scriptId", script_id);
+        split_trace_value->SetString("sourceText",
+                                     partial_source->ToCString().get());
+        TRACE_EVENT1(
+            TRACE_DISABLED_BY_DEFAULT("devtools.v8-source-rundown-sources"),
+            "LargeScriptCompiledSplits", "data", std::move(split_trace_value));
+      }
+      return value;
+    } else {
+      value->SetInteger("length", source_length);
+      value->SetString("sourceText", source->ToCString().get());
+    }
   }
+  value->SetString("isolate", isolate_string);
+  value->SetInteger("scriptId", script_id);
   return value;
 }
 
