@@ -13,11 +13,30 @@
   Object.defineProperty(obj, "__proto__", { value: 0 });
 })();
 
-// TODO(olivf): Ensure object assign fastcase protects the object prototype.
-// (function() {
-//   var a = {};
-//   a.x = 42;
-//   Object.assign({}, a);
-//   Object.defineProperty(Object.prototype, "x", {set(v) {}});
-//   assertTrue(Object.assign({}, a).x === undefined);
-// })();
+(function() {
+  var a = {};
+  a.asdf = 42;
+  Object.defineProperty(Object.prototype, "asdf", {get(){assertTrue(false);},
+                                                   set(v){Object.defineProperty(this, "asdf", {value:100})}});
+  assertTrue(Object.assign({}, a).asdf === 100);
+  assertTrue(Object.assign({}, a).asdf === 100);
+  assertTrue(Object.assign({}, a).asdf === 100);
+})();
+
+(function() {
+  var a = {};
+  a.x = 42;
+  var b = {};
+  b.y = 42;
+  Object.assign({}, a);
+  Object.defineProperty(Object.prototype, "x", {set(v) {}, configurable: true});
+  assertTrue(Object.assign({}, a).x === undefined);
+  assertTrue(Object.assign({}, b).y === 42);
+  assertTrue(Object.assign({}, a).x === undefined);
+  assertTrue(Object.assign({}, b).y === 42);
+  Object.defineProperty(Object.prototype, "y", {set(v) {}, configurable: true});
+  assertTrue(Object.assign({}, a).x === undefined);
+  assertTrue(Object.assign({}, b).y === undefined);
+  assertTrue(Object.assign({}, a).x === undefined);
+  assertTrue(Object.assign({}, b).y === undefined);
+})();
