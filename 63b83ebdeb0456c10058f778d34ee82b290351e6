@@ -33,6 +33,24 @@
       "message": "Looking at the only usage for this I doubt that we need this for experimental fuzzing: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/wasm/compilation-limits.js;l\u003d29\nMaybe @ahaas@chromium.org can comment on that. 😊",
       "revId": "63b83ebdeb0456c10058f778d34ee82b290351e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df182139_2172022e",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-22T09:29:05Z",
+      "side": 1,
+      "message": "Thanks! Yeah agree, this function doesn\u0027t seem to be useful for fuzzing, so I\u0027ll remove the comments. We can always enable it again later if things change",
+      "parentUuid": "ed7a2eee_f3b3e830",
+      "revId": "63b83ebdeb0456c10058f778d34ee82b290351e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
