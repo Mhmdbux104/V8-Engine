@@ -16,6 +16,24 @@
       "message": "using `Boolean` here DCHECKs the return value to be a Boolean, and there\u0027s no enforcement of this being a Boolean in the public API. And it looks like we don\u0027t actually need it to be a boolean here, since we\u0027re just look at if it is `True`?",
       "revId": "94beb6d3ac6f12aa3f3f910ddf19133c6c859167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d4eac2_ec7868a9",
+        "filename": "src/api/api-arguments-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-07-22T23:00:10Z",
+      "side": 1,
+      "message": "oh nvm i missed that this updated the \u003cvoid\u003e specialization. sorry for the noise.",
+      "parentUuid": "d677d2ad_db3eac8b",
+      "revId": "94beb6d3ac6f12aa3f3f910ddf19133c6c859167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
