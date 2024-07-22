@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b60bdf82_46a82bd0",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4682,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-07-22T14:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ee36ea_f4b6917c",
+      "range": {
+        "startLine": 4682,
+        "startChar": 25,
+        "endLine": 4682,
+        "endChar": 41
+      },
+      "revId": "6942ba3cbad69060333b9b46a43b6fb7b5645560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f52c366e_4a3b5166",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-22T10:11:07Z",
       "side": 1,
       "message": "https://google.github.io/styleguide/cppguide.html#Preprocessor_Macros says:\n\n\u003e \"Avoid defining macros.\"\n\u003e \"before using a macro, consider carefully whether there\u0027s a non-macro way to achieve the same result.\"\n\u003e \"Prefer not using ## to generate function/class/variable names.\"\n\nYes, we use some macros in V8. But we should only do so in cases where the alternative would be significantly worse.",
+      "range": {
+        "startLine": 409,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 7
+      },
+      "revId": "6942ba3cbad69060333b9b46a43b6fb7b5645560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f0a55f_26462435",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-07-22T14:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f52c366e_4a3b5166",
       "range": {
         "startLine": 409,
         "startChar": 0,
