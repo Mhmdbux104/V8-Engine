@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35ca9645_28ea9867",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-22T08:38:36Z",
+      "side": 0,
+      "message": "This was previously enabled also in differential fuzzing. Not sure if it brings any value though... but at least it should be safe if also the hole_fuzzing flag is passed. So you could also copy this piece once more into the upper allow list.",
+      "range": {
+        "startLine": 237,
+        "startChar": 18,
+        "endLine": 237,
+        "endChar": 27
+      },
+      "revId": "cded757d07da8af1261d1d5231f12d46c07caf48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33cf257_67bba81e",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-22T08:38:36Z",
+      "side": 0,
+      "message": "These two were previously also enabled for differential fuzzing. Could you add them back?\n\nNot sure if the V8_ENABLE_SPARKPLUG thing is needed and what would happen if it\u0027s not enabled...",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 240,
+        "endChar": 35
+      },
+      "revId": "cded757d07da8af1261d1d5231f12d46c07caf48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
