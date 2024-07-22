@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd85448d_1e2133c5",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-22T13:00:45Z",
+      "side": 1,
+      "message": "It is also used as helper by the function below.",
+      "parentUuid": "1be37ec0_f9a166a1",
+      "range": {
+        "startLine": 2088,
+        "startChar": 0,
+        "endLine": 2089,
+        "endChar": 60
+      },
+      "revId": "365c89fed033d0be7d95d07e7e9c610463b2506e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99200c56_fe5fd553",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16decebe_2483db8d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-22T13:00:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99200c56_fe5fd553",
+      "range": {
+        "startLine": 2100,
+        "startChar": 0,
+        "endLine": 2101,
+        "endChar": 36
+      },
+      "revId": "365c89fed033d0be7d95d07e7e9c610463b2506e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a49f356d_bbe6fb21",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-07-22T12:35:01Z",
       "side": 1,
       "message": "enable this behind fuzzing? and/or on the stress bot configs.",
+      "range": {
+        "startLine": 2214,
+        "startChar": 12,
+        "endLine": 2214,
+        "endChar": 29
+      },
+      "revId": "365c89fed033d0be7d95d07e7e9c610463b2506e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "114b4c3d_1fe96a63",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-22T13:00:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a49f356d_bbe6fb21",
       "range": {
         "startLine": 2214,
         "startChar": 12,
