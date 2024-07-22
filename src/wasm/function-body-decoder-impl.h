@@ -4702,6 +4702,14 @@ class WasmFullDecoder : public WasmDecoder<ValidationTag, decoding_mode> {
         [[fallthrough]];
       }
       default: {
+        if (WasmOpcodes::IsFP16SimdOpcode(opcode) &&
+            !v8_flags.experimental_wasm_fp16) {
+          this->DecodeError(
+              "invalid simd opcode: 0x%x, "
+              "enable with --experimental-wasm-fp16",
+              opcode);
+          return 0;
+        }
         const FunctionSig* sig = WasmOpcodes::Signature(opcode);
         if (!VALIDATE(sig != nullptr)) {
           this->DecodeError("invalid simd opcode");
