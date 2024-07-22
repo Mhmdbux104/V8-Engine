@@ -5299,6 +5299,14 @@ Maybe<PropertyAttribute> v8::Object::GetRealNamedPropertyAttributes(
       static_cast<PropertyAttribute>(result.FromJust()));
 }
 
+Local<v8::Object> v8::Object::Clone(Isolate* isolate) {
+  auto self = i::Cast<i::JSObject>(Utils::OpenHandle(this));
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+  i::Handle<i::JSObject> result = i_isolate->factory()->CopyJSObject(self);
+  return Utils::ToLocal(result);
+}
+
 Local<v8::Object> v8::Object::Clone() {
   auto self = i::Cast<i::JSObject>(Utils::OpenHandle(this));
   auto i_isolate = self->GetIsolate();
@@ -5552,25 +5560,50 @@ MaybeLocal<Object> Function::NewInstanceWithSideEffectType(
   RETURN_ESCAPED(result);
 }
 
+namespace {
+
+bool CallImpl(i::Isolate* i_isolate, i::Handle<i::JSReceiver>& function,
+              v8::Local<v8::Value>& recv, int argc,
+              v8::internal::Handle<v8::internal::Object>* args,
+              v8::Local<Value>* result) {
+  i::TimerEventScope<i::TimerEventExecute> timer_scope(i_isolate);
+  i::NestedTimedHistogramScope execute_timer(i_isolate->counters()->execute(),
+                                             i_isolate);
+  Utils::ApiCheck(!function.is_null(), "v8::Function::Call",
+                  "Function to be called is a null pointer");
+  auto recv_obj = Utils::OpenHandle(*recv);
+  static_assert(sizeof(v8::Local<v8::Value>) == sizeof(i::Handle<i::Object>));
+  return !ToLocal<Value>(
+      i::Execution::Call(i_isolate, function, recv_obj, argc, args), result);
+}
+
+}  // namespace
+
+MaybeLocal<v8::Value> Function::Call(v8::Isolate* isolate,
+                                     Local<Context> context,
+                                     v8::Local<v8::Value> recv, int argc,
+                                     v8::Local<v8::Value> argv[]) {
+  auto i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  TRACE_EVENT_CALL_STATS_SCOPED(i_isolate, "v8", "V8.Execute");
+  ENTER_V8(i_isolate, context, Function, Call, InternalEscapableScope);
+  auto self = Utils::OpenHandle(this);
+  auto args = PrepareArguments(argc, argv);
+  Local<Value> result;
+  has_exception = CallImpl(i_isolate, self, recv, argc, args.data(), &result);
+  RETURN_ON_FAILED_EXECUTION(Value);
+  RETURN_ESCAPED(result);
+}
+
 MaybeLocal<v8::Value> Function::Call(Local<Context> context,
                                      v8::Local<v8::Value> recv, int argc,
                                      v8::Local<v8::Value> argv[]) {
   auto i_isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
   TRACE_EVENT_CALL_STATS_SCOPED(i_isolate, "v8", "V8.Execute");
   ENTER_V8(i_isolate, context, Function, Call, InternalEscapableScope);
-  i::TimerEventScope<i::TimerEventExecute> timer_scope(i_isolate);
-  i::NestedTimedHistogramScope execute_timer(i_isolate->counters()->execute(),
-                                             i_isolate);
   auto self = Utils::OpenHandle(this);
-  Utils::ApiCheck(!self.is_null(), "v8::Function::Call",
-                  "Function to be called is a null pointer");
-  auto recv_obj = Utils::OpenHandle(*recv);
-  static_assert(sizeof(v8::Local<v8::Value>) == sizeof(i::Handle<i::Object>));
   auto args = PrepareArguments(argc, argv);
   Local<Value> result;
-  has_exception = !ToLocal<Value>(
-      i::Execution::Call(i_isolate, self, recv_obj, argc, args.data()),
-      &result);
+  has_exception = CallImpl(i_isolate, self, recv, argc, args.data(), &result);
   RETURN_ON_FAILED_EXECUTION(Value);
   RETURN_ESCAPED(result);
 }
