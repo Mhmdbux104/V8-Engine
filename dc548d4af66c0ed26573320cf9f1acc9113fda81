@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d21bed91_1cb445cb",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-22T07:59:04Z",
+      "side": 1,
+      "message": "How did you come up with this list and how do we know it\u0027s complete? We can of course just land and see if there are some more that cause a bug flood...\n\nThough, this might still be brittle in the future. I\u0027m sure that when someone adds a new Is* or Has* method, they are going to forget listing it here. This will cause a bug flood again and require manual maintenance.\n\nFor differential fuzzing we don\u0027t need any of the runtime functions principally. Only the shortcut functions like OptimizeFunctionOnNext call are really interesting.\n\nAn alternative would be to structure the selection like this:\n\nswitch {\n  case \u003call cases that are explicitly allowed for differential fuzzing\u003e:\n    return true;\n  default:\n    break;\n}\n// Just bail out now for differential fuzzing.\nif (differential fuzzing) return false;\nswitch{\n  // Now continue with all the other logic...\n}\n\nAnother alternative:\nI think that most functions that have return values might not be suitable for differential fuzzing (maybe except leaked hole). We could also somehow ensure to nullify the return values in the differential fuzzing case...",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 33
+      },
+      "revId": "dc548d4af66c0ed26573320cf9f1acc9113fda81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
