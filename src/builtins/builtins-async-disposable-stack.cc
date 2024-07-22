@@ -2,12 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/api/api.h"
 #include "src/base/logging.h"
+#include "src/base/macros.h"
 #include "src/builtins/builtins-utils-inl.h"
 #include "src/handles/maybe-handles.h"
 #include "src/objects/js-disposable-stack-inl.h"
 #include "src/objects/js-disposable-stack.h"
+#include "src/objects/js-objects.h"
+#include "src/objects/js-promise-inl.h"
 #include "src/objects/js-promise.h"
+#include "src/objects/objects.h"
 #include "src/roots/roots.h"
 
 namespace v8 {
@@ -20,18 +25,51 @@ BUILTIN(AsyncDisposableStackOnFulfilled) {
       Cast<JSDisposableStackBase>(isolate->context()->get(static_cast<int>(
           JSDisposableStackBase::AsyncDisposableStackContextSlots::kStack))),
       isolate);
-  MaybeHandle<Object> maybe_error = MaybeHandle<Object>(
+  Handle<Object> maybe_error = Handle<Object>(
       Cast<Object>(isolate->context()->get(static_cast<int>(
           JSDisposableStackBase::AsyncDisposableStackContextSlots::kError))),
       isolate);
 
-  JSDisposableStackBase::DisposeResources(
-      isolate, stack, maybe_error,
-      DisposableStackResourcesType::kAtLeastOneAsync);
-  return ReadOnlyRoots(isolate).undefined_value();
+  Handle<Object> result;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, result,
+      JSDisposableStackBase::DisposeResources(
+          isolate, stack,
+          (IsHole(*maybe_error) ? MaybeHandle<Object>() : maybe_error),
+          DisposableStackResourcesType::kAtLeastOneAsync));
+  return *result;
 }
 
-BUILTIN(AsyncDisposableStackOnRejected) { UNIMPLEMENTED(); }
+BUILTIN(AsyncDisposableStackOnRejected) {
+  HandleScope scope(isolate);
+
+  Handle<JSDisposableStackBase> stack = Handle<JSDisposableStackBase>(
+      Cast<JSDisposableStackBase>(isolate->context()->get(static_cast<int>(
+          JSDisposableStackBase::AsyncDisposableStackContextSlots::kStack))),
+      isolate);
+  Handle<Object> maybe_error = Handle<Object>(
+      Cast<Object>(isolate->context()->get(static_cast<int>(
+          JSDisposableStackBase::AsyncDisposableStackContextSlots::kError))),
+      isolate);
+
+  Handle<Object> rejection_error = args.at(1);
+
+  if (IsHole(*maybe_error)) {
+    maybe_error = rejection_error;
+  } else if (*rejection_error != *maybe_error) {
+    isolate->set_exception(*rejection_error);
+    maybe_error = HandleErrorInDisposal(isolate, maybe_error).ToHandleChecked();
+  }
+
+  Handle<Object> result;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, result,
+      JSDisposableStackBase::DisposeResources(
+          isolate, stack,
+          (IsHole(*maybe_error) ? MaybeHandle<Object>() : maybe_error),
+          DisposableStackResourcesType::kAtLeastOneAsync));
+  return *result;
+}
 
 // Part of
 // https://tc39.es/proposal-explicit-resource-management/#sec-getdisposemethod
@@ -52,6 +90,11 @@ BUILTIN(AsyncDisposeFromSyncDispose) {
           JSDisposableStackBase::AsyncDisposeFromSyncDisposeContextSlots::
               kMethod))),
       isolate);
+
+  v8::TryCatch try_catch(reinterpret_cast<v8::Isolate*>(isolate));
+  try_catch.SetVerbose(false);
+  try_catch.SetCaptureMessage(false);
+
   MaybeHandle<Object> result = Execution::Call(
       isolate, sync_method, ReadOnlyRoots(isolate).undefined_value_handle(), 0,
       nullptr);
@@ -63,8 +106,13 @@ BUILTIN(AsyncDisposeFromSyncDispose) {
     //        undefined »).
     JSPromise::Resolve(promise, result_handle).ToHandleChecked();
   } else {
+    Tagged<Object> exception = isolate->exception();
+    if (!isolate->is_catchable_by_javascript(exception)) {
+      return {};
+    }
     //        d. IfAbruptRejectPromise(result, promiseCapability).
-    UNIMPLEMENTED();
+    DCHECK(try_catch.HasCaught());
+    JSPromise::Reject(promise, handle(exception, isolate));
   }
 
   //        f. Return promiseCapability.[[Promise]].

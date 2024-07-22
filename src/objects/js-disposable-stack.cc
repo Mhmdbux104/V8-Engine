@@ -6,6 +6,7 @@
 
 #include "include/v8-maybe.h"
 #include "src/base/logging.h"
+#include "src/base/macros.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles.h"
 #include "src/handles/maybe-handles.h"
@@ -15,10 +16,13 @@
 #include "src/objects/js-disposable-stack-inl.h"
 #include "src/objects/js-function.h"
 #include "src/objects/js-objects.h"
+#include "src/objects/js-promise-inl.h"
 #include "src/objects/js-promise.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
 #include "src/objects/oddball.h"
+#include "src/objects/tagged.h"
+#include "v8-promise.h"
 
 namespace v8 {
 namespace internal {
@@ -43,7 +47,7 @@ Handle<JSReceiver> JSDisposableStackBase::DisposeResourcesAwaitPoint(
             .ToHandleChecked();
     promise = Cast<JSReceiver>(resolve_result);
   } else {
-    UNIMPLEMENTED();
+    JSPromise::Reject(Cast<JSPromise>(promise), maybe_error.ToHandleChecked());
   }
 
   Handle<Context> async_disposable_stack_context =
@@ -131,15 +135,16 @@ MaybeHandle<Object> JSDisposableStackBase::DisposeResources(
                                ReadOnlyRoots(isolate).undefined_value_handle(),
                                1, argv);
     }
+
+    if (result.is_null()) {
+      // b. If result is a throw completion, then
+      maybe_error = HandleErrorInDisposal(isolate, maybe_error);
+    }
+
     if (hint == DisposeMethodHint::kAsyncDispose) {
       DCHECK_NE(resources_type, DisposableStackResourcesType::kAllSync);
       return DisposeResourcesAwaitPoint(isolate, disposable_stack, length,
                                         result, maybe_error);
-    }
-
-    //  b. If result is a throw completion, then
-    if (result.is_null() && hint == DisposeMethodHint::kSyncDispose) {
-      maybe_error = HandleErrorInDisposal(isolate, maybe_error);
     }
   }
 
@@ -153,7 +158,9 @@ MaybeHandle<Object> JSDisposableStackBase::DisposeResources(
 
   // 4. Return ? completion.
   if (maybe_error.ToHandle(&existing_error) &&
-      !(maybe_error.equals(maybe_original_error))) {
+      ((resources_type == DisposableStackResourcesType::kAllSync &&
+        !(maybe_error.equals(maybe_original_error))) ||
+       resources_type == DisposableStackResourcesType::kAtLeastOneAsync)) {
     isolate->Throw(*existing_error);
     return MaybeHandle<Object>();
   }
