@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e38423c_bb1526eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-07-23T07:21:23Z",
+      "side": 1,
+      "message": "LGTM (non-owner) also.  Needs owner review.",
+      "revId": "f6841a885beacf675235e01b59a93013498223bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cfb2498_2a8e69a0",
+        "filename": "src/codegen/external-reference-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1118571
+      },
+      "writtenOn": "2024-07-23T07:21:23Z",
+      "side": 1,
+      "message": "Just a comment, consider perhaps renaming these vars.  Now that they have a type indicating more about how they behave (nice!), maybe `shared_external_references` would be more descriptive about *what* they are.",
+      "range": {
+        "startLine": 74,
+        "startChar": 43,
+        "endLine": 74,
+        "endChar": 65
+      },
+      "revId": "f6841a885beacf675235e01b59a93013498223bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76e1cea6_4f798c37",
