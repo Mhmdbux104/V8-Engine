@@ -33,6 +33,24 @@
       "message": "Since the case above is \"Unsafe\", I\u0027m assuming that an attacker could cause a type confusion here by swapping one WasmFunctionData object with another one, so I added a sbxcheck here. Let me know if that cannot happen for some reason though.",
       "revId": "2a07549b625a9714a8ddc66c53cf5b16ca7b1431",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5ed80d_2fb3f2ba",
+        "filename": "src/builtins/js-to-js.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-23T13:03:59Z",
+      "side": 1,
+      "message": "For background on the name: Torque is \"safe by design\", which in particular means that by default all its `Cast`s are checked. `UnsafeCast` means \"no check necessary, this value is guaranteed to have the right type\".\n\nSo, is that guaranteed, even in the presence of in-sandbox corruption? As of this CL, I agree that an EPT swapping attack on the WasmFunctionData is a concern. We\u0027d need a dedicated tag for WasmJSFunctionData, and a `.wasm_js_function_data` accessor that checks it. `functionData` -\u003e `internal` -\u003e `ref` is a chain of protected pointers, so if we can guarantee the type of the first object, we can safely assume the type of the last.\n\nSo the `sbxcheck` is fine, but it does lead to the question: why the asymmetry with `.wasm_exported_function_data`? You could introduce `.wasm_js_function_data`, based on a `CSA_SBXCHECK` for now; the same `TODO` will apply to both that and the \"exported\" variant.",
+      "parentUuid": "4f4f821e_7ebab354",
+      "revId": "2a07549b625a9714a8ddc66c53cf5b16ca7b1431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
