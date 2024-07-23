@@ -50,6 +50,23 @@
       "message": "Ping again, since the logic has changed, can you take a look again? Thanks!",
       "revId": "1bd9030c04f83ddcb7e35829e769b38e3a694cee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b1ab6c_63bb685f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-23T08:16:29Z",
+      "side": 1,
+      "message": "Still LGTM",
+      "revId": "1bd9030c04f83ddcb7e35829e769b38e3a694cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
