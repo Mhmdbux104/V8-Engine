@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb027ef0_39e2caee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T11:57:17Z",
+      "side": 1,
+      "message": "I should have removed this in the previous cleanup. PTAL!",
+      "revId": "9635affafbd1f6e69dad0ca8b9bbcb7ff1be5909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
