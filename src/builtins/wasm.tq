@@ -83,6 +83,13 @@ extern runtime WasmLiftoffDeoptFinish(NoContext, WasmTrustedInstanceData):
 extern runtime PropagateException(NoContext): JSAny;
 }
 
+extern operator '.wasm_function_data' macro
+    LoadSharedFunctionInfoWasmFunctionData(SharedFunctionInfo):
+        WasmFunctionData;
+extern operator '.wasm_exported_function_data' macro
+    LoadSharedFunctionInfoWasmExportedFunctionData(SharedFunctionInfo):
+        WasmExportedFunctionData;
+
 namespace unsafe {
 extern macro Allocate(intptr): HeapObject;
 extern macro Allocate(intptr, constexpr AllocationFlag): HeapObject;

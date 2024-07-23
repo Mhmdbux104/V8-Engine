@@ -1735,6 +1735,13 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BytecodeArray> LoadSharedFunctionInfoBytecodeArray(
       TNode<SharedFunctionInfo> sfi);
 
+#ifdef V8_ENABLE_WEBASSEMBLY
+  TNode<WasmFunctionData> LoadSharedFunctionInfoWasmFunctionData(
+      TNode<SharedFunctionInfo> sfi);
+  TNode<WasmExportedFunctionData>
+  LoadSharedFunctionInfoWasmExportedFunctionData(TNode<SharedFunctionInfo> sfi);
+#endif  // V8_ENABLE_WEBASSEMBLY
+
   TNode<Int32T> LoadBytecodeArrayParameterCount(
       TNode<BytecodeArray> bytecode_array);
   TNode<Int32T> LoadBytecodeArrayParameterCountWithoutReceiver(
