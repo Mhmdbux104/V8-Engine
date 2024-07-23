@@ -563,7 +563,7 @@ void LoopUnrollingReducer<Next>::FixLoopPhis(const Block* input_graph_loop,
   // folded loop iteration, not for the loop header).
   __ SealAndSaveVariableSnapshot();
   __ RestoreTemporaryVariableSnapshotAfter(output_graph_loop);
-  base::SmallVector<std::pair<const PhiOp*, const OpIndex>, 16> phis;
+  base::SmallVector<std::pair<const PhiOp*, OpIndex>, 16> phis;
   for (const Operation& op : __ input_graph().operations(
            input_graph_loop->begin(), input_graph_loop->end())) {
     if (auto* input_phi = op.TryCast<PhiOp>()) {
