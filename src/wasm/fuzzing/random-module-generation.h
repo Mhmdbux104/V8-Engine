@@ -37,6 +37,34 @@ constexpr bool ShouldGenerateWasmGC(WasmModuleGenerationOptions options) {
   return options & kGenerateWasmGC;
 }
 
+struct ExceptionGeneratooor;
+struct FunctionSigGeneratooor;
+struct BodyGenGeneratooor;
+
+struct Generatooor {
+  std::vector<std::shared_ptr<FunctionSigGeneratooor>> function_sig_generators;
+  std::vector<std::shared_ptr<BodyGenGeneratooor>> function_body_generators;
+  std::vector<std::shared_ptr<ExceptionGeneratooor>> exception_generators;
+  int num_functions;
+};
+
+struct ExceptionGeneratooor {
+  std::shared_ptr<FunctionSigGeneratooor> function_sig_generator;
+};
+
+struct ValueTypeGeneratooor;
+struct FunctionSigGeneratooor {
+  std::vector<std::shared_ptr<ValueTypeGeneratooor>> param_generators;
+  std::vector<std::shared_ptr<ValueTypeGeneratooor>> return_generators;
+};
+
+struct ValueTypeGeneratooor {
+  bool nullable;
+  uint8_t type_id;
+};
+
+struct BodyGenGeneratooor {};
+
 #if !OFFICIAL_BUILD
 // Generate a valid Wasm module based on the given input bytes.
 // Returns an empty buffer on failure, valid module wire bytes otherwise.
@@ -44,31 +72,35 @@ constexpr bool ShouldGenerateWasmGC(WasmModuleGenerationOptions options) {
 // Defined in random-module-generation.cc.
 template <WasmModuleGenerationOptions options>
 V8_EXPORT_PRIVATE base::Vector<uint8_t> GenerateRandomWasmModule(
-    Zone*, base::Vector<const uint8_t> data);
+    Zone*, base::Vector<const uint8_t> data,
+    const std::shared_ptr<Generatooor>& gen);
 
 // Explicit template instantiation for kMVP.
-extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
-    base::Vector<uint8_t> GenerateRandomWasmModule<
-        WasmModuleGenerationOptions::kMVP>(Zone*,
-                                           base::Vector<const uint8_t> data);
+extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) base::
+    Vector<uint8_t> GenerateRandomWasmModule<WasmModuleGenerationOptions::kMVP>(
+        Zone*, base::Vector<const uint8_t> data,
+        const std::shared_ptr<Generatooor>& gen);
 
 // Explicit template instantiation for kGenerateSIMD.
 extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
     base::Vector<uint8_t> GenerateRandomWasmModule<
         WasmModuleGenerationOptions::kGenerateSIMD>(
-        Zone*, base::Vector<const uint8_t> data);
+        Zone*, base::Vector<const uint8_t> data,
+        const std::shared_ptr<Generatooor>& gen);
 
 // Explicit template instantiation for kGenerateWasmGC.
 extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
     base::Vector<uint8_t> GenerateRandomWasmModule<
         WasmModuleGenerationOptions::kGenerateWasmGC>(
-        Zone*, base::Vector<const uint8_t> data);
+        Zone*, base::Vector<const uint8_t> data,
+        const std::shared_ptr<Generatooor>& gen);
 
 // Explicit template instantiation for kGenerateAll.
 extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
     base::Vector<uint8_t> GenerateRandomWasmModule<
         WasmModuleGenerationOptions::kGenerateAll>(
-        Zone*, base::Vector<const uint8_t> data);
+        Zone*, base::Vector<const uint8_t> data,
+        const std::shared_ptr<Generatooor>& gen);
 
 V8_EXPORT_PRIVATE base::Vector<uint8_t> GenerateWasmModuleForInitExpressions(
     Zone*, base::Vector<const uint8_t> data, size_t* count);
