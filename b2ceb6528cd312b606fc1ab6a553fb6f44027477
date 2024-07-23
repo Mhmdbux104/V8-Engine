@@ -33,6 +33,24 @@
       "message": "Michael, how would we get that back?",
       "revId": "b2ceb6528cd312b606fc1ab6a553fb6f44027477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a39252_ee214133",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-23T17:31:50Z",
+      "side": 1,
+      "message": "The number of Michaels was exceeded...\n\nJust kidding... I assume this happened due to the 2-committer review process that also included an automatic clean-up of the committer groups. Maybe the account you are using is a secondary account and your committer account is a different one? Were you a committer before with that account? Another option is that the account was inactive for a year, then committership is automatically dropped.",
+      "parentUuid": "40e4969f_2ce1d778",
+      "revId": "b2ceb6528cd312b606fc1ab6a553fb6f44027477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
