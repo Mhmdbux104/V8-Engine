@@ -119,6 +119,24 @@
       "message": "What will this be used for? These wrapper objects are slightly awkward workarounds and it\u0027s usually better to directly use a trusted pointer if possible, but if that\u0027s not always possible, then it\u0027s certainly fine to have such a wrapper.",
       "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb36523_a2e622ca",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-23T15:17:05Z",
+      "side": 1,
+      "message": "Usages are:\n- The compilation cache (a `HashTable` storing tagged pointers on the heap).\n- Deoptimization literal array (a `TrustedWeakFixedArray`).\n\nThese are (to my understanding) exactly the use cases when we need a wrapper (I would be happier if I didn\u0027t need one as well).\n\nPS: Just if you are curious about other details, I have the full implementation that I am just splitting up into degistable CLs now here: https://crrev.com/c/5713168",
+      "parentUuid": "b55dbbd7_eb6bd169",
+      "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
