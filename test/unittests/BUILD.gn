@@ -593,6 +593,7 @@ v8_source_set("v8_unittests_sources") {
   if (v8_enable_webassembly) {
     sources += [
       "../../test/common/wasm/wasm-macro-gen.h",
+      "../fuzzer/wasm-compile.cc",
       "api/api-wasm-unittest.cc",
       "asmjs/asm-scanner-unittest.cc",
       "asmjs/asm-types-unittest.cc",
@@ -830,7 +831,10 @@ v8_source_set("v8_unittests_sources") {
   }
 
   if (v8_enable_webassembly) {
-    deps += [ "../..:wasm_test_common" ]
+    deps += [
+      "../..:wasm_fuzzer_common",
+      "../..:wasm_test_common",
+    ]
   }
 
   if (v8_use_perfetto) {
