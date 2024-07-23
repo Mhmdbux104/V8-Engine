@@ -18,6 +18,161 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "036fa548_0f914d35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T14:24:13Z",
+      "side": 1,
+      "message": "LGTM in general, but I think we should get rid of the #ifdef in most cases, even if we \"pay\" at the runtime in non sandbox builds.",
+      "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2804e10_21f97d13",
+        "filename": "src/maglev/maglev-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T14:24:13Z",
+      "side": 1,
+      "message": "When do you emit without write barrier? When {object} is the new space?",
+      "range": {
+        "startLine": 611,
+        "startChar": 2,
+        "endLine": 611,
+        "endChar": 40
+      },
+      "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a24f5bd_75fe8ab1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4090,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T14:24:13Z",
+      "side": 1,
+      "message": "Maybe we can change this to BuildInitialzieStore.\nAnd do the check if the node is a TrustedConstant here.",
+      "range": {
+        "startLine": 4090,
+        "startChar": 25,
+        "endLine": 4090,
+        "endChar": 56
+      },
+      "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad448891_a01ec0d1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4113,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T14:24:13Z",
+      "side": 1,
+      "message": "This could be merged with the function above.",
+      "range": {
+        "startLine": 4102,
+        "startChar": 0,
+        "endLine": 4113,
+        "endChar": 1
+      },
+      "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2273bedf_a2676dbd",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4225,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T14:24:13Z",
+      "side": 1,
+      "message": "I think this should be UNREACHABLE.",
+      "range": {
+        "startLine": 4225,
+        "startChar": 2,
+        "endLine": 4225,
+        "endChar": 59
+      },
+      "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "129ad7e8_3c651f8b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11175,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T14:24:13Z",
+      "side": 1,
+      "message": "Are you sure the negation is correct here?\nI guess you mean nothing to do if _it is_ a trusted constant.\n\nIn any case, I think we should get rid of #ifdef and allow the existence of TrustedConstants in non sandbox builds.",
+      "range": {
+        "startLine": 11175,
+        "startChar": 15,
+        "endLine": 11175,
+        "endChar": 16
+      },
+      "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "555b3ea7_82e91deb",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11201,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T14:24:13Z",
+      "side": 1,
+      "message": "The #ifdef makes this hard to read....\nIf you join the build function as I propose, this could be just BuildInitializeStore.",
+      "range": {
+        "startLine": 11190,
+        "startChar": 0,
+        "endLine": 11201,
+        "endChar": 5
+      },
+      "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6f73ed8_a600b73f",
@@ -36,6 +191,122 @@
         "startChar": 27,
         "endLine": 51,
         "endChar": 3
+      },
+      "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "929e7974_4b26cb76",
+        "filename": "src/maglev/maglev-graph.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T14:24:13Z",
+      "side": 1,
+      "message": "That\u0027s weird... maybe the #ifdef beforehand confuses it.",
+      "parentUuid": "a6f73ed8_a600b73f",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5a3b30_c235f30a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T14:24:13Z",
+      "side": 1,
+      "message": "IMO a single #ifdef guard in GenerateCode together with UNREACHABLE is sufficient.",
+      "range": {
+        "startLine": 2644,
+        "startChar": 7,
+        "endLine": 2644,
+        "endChar": 24
+      },
+      "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e359c98a_305e4cfa",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T14:24:13Z",
+      "side": 1,
+      "message": "Do we really need to protect this with #ifdef?\nWhat happens if we allow TrustedConstant declaration in on non-sandbox build?\nCan we just do UNREACHABLE in the codegen instead?",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 24
+      },
+      "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d145800_5da2f599",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4856,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T14:24:13Z",
+      "side": 1,
+      "message": "?\nShouldn\u0027t just be one OpProperties?",
+      "range": {
+        "startLine": 4856,
+        "startChar": 6,
+        "endLine": 4856,
+        "endChar": 33
+      },
+      "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee60364_0a854d76",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T14:24:13Z",
+      "side": 1,
+      "message": "Is this true? Do we have or intend to have a VirtualObject containing a TrustedPointer?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 6
       },
       "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
