@@ -1308,8 +1308,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   uint8_t error_message_param() { return isolate_data_.error_message_param_; }
 
-  THREAD_LOCAL_TOP_ADDRESS(Address, thread_in_wasm_flag_address)
-
   THREAD_LOCAL_TOP_ADDRESS(uint8_t, is_on_central_stack_flag)
 
   MaterializedObjectStore* materialized_object_store() const {

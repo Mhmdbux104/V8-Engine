@@ -100,10 +100,12 @@ class Isolate;
 #define ISOLATE_DATA_FIELDS_SANDBOX(V)
 #endif  // V8_ENABLE_SANDBOX
 
-#define EXTERNAL_REFERENCE_LIST_ISOLATE_FIELDS(V)                  \
-  V(isolate_address, "isolate address", IsolateAddress)            \
-  V(handle_scope_implementer, "Isolate::handle_scope_implementer", \
-    HandleScopeImplementer)
+#define EXTERNAL_REFERENCE_LIST_ISOLATE_FIELDS(V)                        \
+  V(isolate_address, "isolate address", IsolateAddress)                  \
+  V(handle_scope_implementer, "Isolate::handle_scope_implementer",       \
+    HandleScopeImplementer)                                              \
+  V(thread_in_wasm_flag_address, "Isolate::thread_in_wasm_flag_address", \
+    ThreadInWasmFlagAddress)
 
 constexpr uint8_t kNumIsolateFieldIds = 0
 #define PLUS_1(...) +1

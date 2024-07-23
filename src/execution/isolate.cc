@@ -7249,6 +7249,8 @@ intptr_t Isolate::GetOffset(IsolateFieldId id) {
       return -isolate_root_bias();
     case IsolateFieldId::kHandleScopeImplementer:
       return offsetof(Isolate, handle_scope_implementer_) - isolate_root_bias();
+    case IsolateFieldId::kThreadInWasmFlagAddress:
+      return Isolate::thread_in_wasm_flag_address_offset();
     default:
       return IsolateData::GetOffset(id);
   }
