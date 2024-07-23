@@ -444,6 +444,7 @@
   V(ArgumentsLength)                    \
   V(AssertType)                         \
   V(BooleanNot)                         \
+  V(CallTestBuiltin)                    \
   V(ChangeFloat64HoleToTagged)          \
   V(CheckBounds)                        \
   V(CheckClosure)                       \

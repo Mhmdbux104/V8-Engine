@@ -1586,6 +1586,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
     case IrOpcode::kAssertType:
     case IrOpcode::kVerifyType:
     case IrOpcode::kCheckTurboshaftTypeOf:
+    case IrOpcode::kCallTestBuiltin:
       break;
     case IrOpcode::kDoubleArrayMin:
     case IrOpcode::kDoubleArrayMax:

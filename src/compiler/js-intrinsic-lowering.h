@@ -59,6 +59,7 @@ class V8_EXPORT_PRIVATE JSIntrinsicLowering final
   Reduction ReduceTurbofanStaticAssert(Node* node);
   Reduction ReduceVerifyType(Node* node);
   Reduction ReduceCheckTurboshaftTypeOf(Node* node);
+  Reduction ReduceCallTestBuiltin(Node* node);
   Reduction ReduceToLength(Node* node);
   Reduction ReduceToObject(Node* node);
   Reduction ReduceToString(Node* node);

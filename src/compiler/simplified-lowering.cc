@@ -4595,6 +4595,11 @@ class RepresentationSelector {
         SetOutput<T>(node, input_rep);
         return;
       }
+      case IrOpcode::kCallTestBuiltin: {
+        ProcessInput<T>(node, 0, UseInfo::AnyTagged());
+        SetOutput<T>(node, MachineRepresentation::kTagged);
+        return;
+      }
       case IrOpcode::kDebugBreak:
         return;
 

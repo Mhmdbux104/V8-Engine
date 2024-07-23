@@ -1271,6 +1271,17 @@ struct BuiltinCallDescriptor {
     static constexpr OpEffects kEffects = base_effects.CanCallAnything();
   };
 
+  struct TestBuiltin : public Descriptor<TestBuiltin> {
+    static constexpr auto kFunction = Builtin::kTestBuiltin;
+    using arguments_t = std::tuple<V<Object>>;
+    using results_t = std::tuple<V<Object>>;
+
+    static constexpr bool kNeedsFrameState = true;
+    static constexpr bool kNeedsContext = false;
+    static constexpr Operator::Properties kProperties = Operator::kNoProperties;
+    static constexpr OpEffects kEffects = base_effects.CanCallAnything();
+  };
+
 #endif  // V8_ENABLE_WEBASSEMBLY
 };
 

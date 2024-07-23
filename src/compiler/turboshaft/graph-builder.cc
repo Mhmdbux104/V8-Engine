@@ -1588,6 +1588,12 @@ OpIndex GraphBuilder::Process(
           __ output_graph().Get(input_index).outputs_rep()[0];
       return __ CheckTurboshaftTypeOf(input_index, rep, *type_opt, false);
     }
+    case IrOpcode::kCallTestBuiltin: {
+      V<Object> input = Map(node->InputAt(0));
+      return __ template CallBuiltin<
+          typename BuiltinCallDescriptor::TestBuiltin>(
+          isolate, dominating_frame_state, {input});
+    }
 
     case IrOpcode::kNewConsString:
       return __ NewConsString(Map(node->InputAt(0)), Map(node->InputAt(1)),

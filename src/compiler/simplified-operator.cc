@@ -1502,6 +1502,12 @@ const Operator* SimplifiedOperatorBuilder::CheckTurboshaftTypeOf() {
                                "CheckTurboshaftTypeOf", 2, 1, 1, 1, 1, 0);
 }
 
+const Operator* SimplifiedOperatorBuilder::CallTestBuiltin() {
+  return zone()->New<Operator>(IrOpcode::kCallTestBuiltin,
+                               Operator::kNoProperties, "CallTestBuiltin", 1, 1,
+                               1, 1, 1, 0);
+}
+
 #if V8_ENABLE_WEBASSEMBLY
 const Operator* SimplifiedOperatorBuilder::WasmTypeCheck(
     WasmTypeCheckConfig config) {

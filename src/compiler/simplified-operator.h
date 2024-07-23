@@ -1176,6 +1176,7 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   // SimplifiedLowering.
   const Operator* VerifyType();
   const Operator* CheckTurboshaftTypeOf();
+  const Operator* CallTestBuiltin();
 
 #if V8_ENABLE_WEBASSEMBLY
   const Operator* AssertNotNull(wasm::ValueType type, TrapId trap_id);

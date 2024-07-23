@@ -433,6 +433,14 @@ RUNTIME_FUNCTION(Runtime_CheckTurboshaftTypeOf) {
   return *obj;
 }
 
+RUNTIME_FUNCTION(Runtime_CallTestBuiltin) {
+  // %CallTestBuiltin has no effect in the interpreter (for now).
+  HandleScope scope(isolate);
+  DCHECK_LE(1, args.length());
+  DirectHandle<Object> obj = args.at(0);
+  return *obj;
+}
+
 namespace {
 
 void GetOsrOffsetAndFunctionForOSR(Isolate* isolate, BytecodeOffset* osr_offset,
