@@ -157,6 +157,9 @@ class Deoptimizer : public Malloced {
                                                Tagged<SharedFunctionInfo> sfi,
                                                const char* reason);
 
+  // Patch the generated code to jump to a safepoint entry.
+  static void PatchJumpToTrampoline(Address pc, Address new_pc);
+
  private:
   void QueueValueForMaterialization(Address output_address, Tagged<Object> obj,
                                     const TranslatedFrame::iterator& iterator);
