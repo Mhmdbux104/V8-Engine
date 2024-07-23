@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c376ed4b_616ef3ff",
+        "filename": "src/codegen/external-reference-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-07-23T13:16:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cfb2498_2a8e69a0",
+      "range": {
+        "startLine": 74,
+        "startChar": 43,
+        "endLine": 74,
+        "endChar": 65
+      },
+      "revId": "f6841a885beacf675235e01b59a93013498223bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76e1cea6_4f798c37",
