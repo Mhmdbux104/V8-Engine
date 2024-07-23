@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0cd0fdb_5478017a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-23T11:22:07Z",
+      "side": 1,
+      "message": "Is this intended? I think 4MB seems like a very low limit that is easily met.",
+      "range": {
+        "startLine": 9,
+        "startChar": 92,
+        "endLine": 9,
+        "endChar": 143
+      },
+      "revId": "dffdd68fa396116ed3d67e3747c0e55ffa461154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "777f9c1c_94864d7a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4484,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-23T11:22:07Z",
+      "side": 1,
+      "message": "At this point it would make more sense to let this method emit the traces and not create an empty trace value in case of splitting it.",
+      "range": {
+        "startLine": 4484,
+        "startChar": 52,
+        "endLine": 4484,
+        "endChar": 76
+      },
+      "revId": "dffdd68fa396116ed3d67e3747c0e55ffa461154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e458682_2641c005",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4493,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-23T11:22:07Z",
+      "side": 1,
+      "message": "nit: please add `const` and rename to `kSplitMaxLength`",
+      "range": {
+        "startLine": 4493,
+        "startChar": 5,
+        "endLine": 4493,
+        "endChar": 28
+      },
+      "revId": "dffdd68fa396116ed3d67e3747c0e55ffa461154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2deeaf4d_b67e431f",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4494,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-23T11:22:07Z",
+      "side": 1,
+      "message": "nit: move common case `\u003c\u003d kSplitMaxLength` first",
+      "range": {
+        "startLine": 4494,
+        "startChar": 4,
+        "endLine": 4494,
+        "endChar": 43
+      },
+      "revId": "dffdd68fa396116ed3d67e3747c0e55ffa461154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06da03c7_3128c097",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4523,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-23T11:22:07Z",
+      "side": 1,
+      "message": "nit: move this together so it\u0027s obvious what is returned",
+      "range": {
+        "startLine": 4517,
+        "startChar": 0,
+        "endLine": 4523,
+        "endChar": 15
+      },
+      "revId": "dffdd68fa396116ed3d67e3747c0e55ffa461154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
