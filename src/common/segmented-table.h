@@ -31,7 +31,7 @@ namespace internal {
  * - uint32_t GetNextFreelistEntry()
  */
 template <typename Entry, size_t size>
-class V8_EXPORT_PRIVATE SegmentedTable {
+class V8_EXPORT SegmentedTable {
  public:
  protected:
   static constexpr bool IsWriteProtected = Entry::IsWriteProtected;
@@ -251,20 +251,24 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   // This method is mostly a wrapper around an atomic compare-and-swap which
   // replaces the current freelist head with the next entry in the freelist,
   // thereby allocating the entry at the start of the freelist.
-  bool TryAllocateEntryFromFreelist(Space* space, FreelistHead freelist);
+  bool TryAllocateEntryFromFreelist(std::atomic<FreelistHead>* freelist_head,
+                                    uint32_t* handle);
 
-  // Allocate a new segment and add it to the given space.
-  //
-  // This should only be called when the freelist of the space is currently
-  // empty. It will then refill the freelist with all entries in the newly
-  // allocated segment.
-  FreelistHead Extend(Space* space);
+  // Not atomic and should only be used if you have exclusive access to the
+  // freelist.
+  uint32_t AllocateEntryFromFreelist(FreelistHead* freelist_head);
+
+  // Free an entry by atomically adding it back to the freelist.
+  void FreeEntry(std::atomic<FreelistHead>* freelist_head, uint32_t index);
+
+  // Atomically link a freelist into the current freelist head.
+  FreelistHead LinkFreelist(std::atomic<FreelistHead>* freelist_head,
+                            FreelistHead new_freelist, uint32_t last_element);
 
   // Allocate a new segment in this table.
   //
-  // The memory of the newly allocated segment is guaranteed to be
-  // zero-initialized.
-  Segment AllocateTableSegment();
+  // The segment is initialized with freelist entries.
+  V8_INLINE std::pair<Segment, FreelistHead> AllocateTableSegment();
 
   // Free the specified segment of this table.
   //
