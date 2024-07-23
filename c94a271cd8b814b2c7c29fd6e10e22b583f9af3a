@@ -83,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b7b1f81_c8166f7e",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-23T09:58:44Z",
+      "side": 1,
+      "message": "sorry, I lost context of which function this is. ignore my comment",
+      "parentUuid": "a6f74213_1fc64656",
+      "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "869f5cd3_de2389f1",
@@ -153,6 +171,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c7304ff_c179376b",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 16913,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-23T09:58:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e0802560_742ec850",
+      "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fbdb86e_a5ada37b",
@@ -184,6 +220,24 @@
       "side": 1,
       "message": "Yeah good point. I guess here it\u0027s because the FeedbackCell::dispatch_handle is effectively const-after-init, so we never write to it. I\u0027ve also added a comment to `ForJSFunctionDispatchHandle` though. I think we\u0027ll be able to avoid implementing write barrier support in generated code (which would be nice), but let\u0027s see.",
       "parentUuid": "7fbdb86e_a5ada37b",
+      "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af238481_089764d9",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-23T09:58:44Z",
+      "side": 1,
+      "message": "ok, let\u0027s put it in the name of the accessor then to prevent somebody else from using it wrongly. e.g. `ForFeedbackCellDispatchHandleNoWriteBarrier`",
+      "parentUuid": "931eb345_fb488c09",
       "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
