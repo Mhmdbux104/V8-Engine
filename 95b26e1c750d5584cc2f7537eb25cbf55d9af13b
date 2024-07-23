@@ -16,6 +16,23 @@
       "message": "Thanks! PTAL!",
       "revId": "95b26e1c750d5584cc2f7537eb25cbf55d9af13b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26836df9_95633581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-23T14:15:42Z",
+      "side": 1,
+      "message": "LGTM, looks like you need an `#if V8_ENABLE_SANDBOX`.",
+      "revId": "95b26e1c750d5584cc2f7537eb25cbf55d9af13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
