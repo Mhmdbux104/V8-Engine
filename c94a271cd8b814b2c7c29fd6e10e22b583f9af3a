@@ -67,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6f74213_1fc64656",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-23T08:00:00Z",
+      "side": 1,
+      "message": "Not sure I understand, what is initialized by the JSFunctionBuilder?",
+      "parentUuid": "04651962_91acec99",
+      "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "869f5cd3_de2389f1",
         "filename": "src/builtins/builtins-constructor-gen.cc",
         "patchSetId": 8
@@ -78,6 +96,24 @@
       "writtenOn": "2024-07-23T07:25:16Z",
       "side": 1,
       "message": "Can we add something like:\n\n```\nCSA_DCHECK(dispatch_handle !\u003d kNullHandle)\n```\n\nor does that fail?",
+      "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cff0e7d_faaa9dc2",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-23T08:00:00Z",
+      "side": 1,
+      "message": "We should, but currently that still fails. I\u0027ve left a comment now though",
+      "parentUuid": "869f5cd3_de2389f1",
       "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -101,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0802560_742ec850",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 16913,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-23T08:00:00Z",
+      "side": 1,
+      "message": "Yeah, I think it will be passed alongside the `shared_info`, but not 100% sure yet.",
+      "parentUuid": "ee6de96c_bbdd2d6c",
+      "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fbdb86e_a5ada37b",
         "filename": "src/compiler/access-builder.cc",
         "patchSetId": 8
@@ -118,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "931eb345_fb488c09",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-23T08:00:00Z",
+      "side": 1,
+      "message": "Yeah good point. I guess here it\u0027s because the FeedbackCell::dispatch_handle is effectively const-after-init, so we never write to it. I\u0027ve also added a comment to `ForJSFunctionDispatchHandle` though. I think we\u0027ll be able to avoid implementing write barrier support in generated code (which would be nice), but let\u0027s see.",
+      "parentUuid": "7fbdb86e_a5ada37b",
+      "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d96b757_619dd733",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 8
@@ -129,6 +201,24 @@
       "writtenOn": "2024-07-23T07:25:16Z",
       "side": 1,
       "message": "This is the many_closures_cell case. therefore we do not expect the handle to ever change. I think we should therefore embed the handle and not the cell. But I guess this means we need support for following embedded weak handles in the GC.",
+      "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c69ab524_b80d3088",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-23T08:00:00Z",
+      "side": 1,
+      "message": "Right makes sense, updated the comment now to include that.",
+      "parentUuid": "2d96b757_619dd733",
       "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
