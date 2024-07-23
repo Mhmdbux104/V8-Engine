@@ -22,6 +22,98 @@
       },
       "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88859761_4767eec9",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-23T07:25:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4e3944b1_be8a1ac8",
+      "range": {
+        "startLine": 163,
+        "startChar": 17,
+        "endLine": 163,
+        "endChar": 47
+      },
+      "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04651962_91acec99",
+        "filename": "src/builtins/builtins-async-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-23T07:25:16Z",
+      "side": 1,
+      "message": "I think it\u0027s fine like this since all of this is initialized by the JSFunctionBuilder.",
+      "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869f5cd3_de2389f1",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-23T07:25:16Z",
+      "side": 1,
+      "message": "Can we add something like:\n\n```\nCSA_DCHECK(dispatch_handle !\u003d kNullHandle)\n```\n\nor does that fail?",
+      "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6de96c_bbdd2d6c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 16913,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-23T07:25:16Z",
+      "side": 1,
+      "message": "will the handle be passed as an argument to this macro?",
+      "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d96b757_619dd733",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-23T07:25:16Z",
+      "side": 1,
+      "message": "This is the many_closures_cell case. therefore we do not expect the handle to ever change. I think we should therefore embed the handle and not the cell. But I guess this means we need support for following embedded weak handles in the GC.",
+      "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
