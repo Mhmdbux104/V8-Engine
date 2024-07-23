@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb3bd2c_64ac19a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-23T14:57:31Z",
+      "side": 1,
+      "message": "Nice! \\o/ Looks good with a question",
+      "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8474fa44_58cbb763",
@@ -83,6 +100,23 @@
         "endLine": 230,
         "endChar": 28
       },
+      "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b55dbbd7_eb6bd169",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-23T14:57:31Z",
+      "side": 1,
+      "message": "What will this be used for? These wrapper objects are slightly awkward workarounds and it\u0027s usually better to directly use a trusted pointer if possible, but if that\u0027s not always possible, then it\u0027s certainly fine to have such a wrapper.",
       "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
