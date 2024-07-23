@@ -137,6 +137,24 @@
       "parentUuid": "b55dbbd7_eb6bd169",
       "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b98832_7c19c059",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-23T15:34:41Z",
+      "side": 1,
+      "message": "Ah cool, thanks!\n\nOk yeah that makes sense. I think we might be able to get rid of both of these use-cases at some point (from a quick look, the compilation cache might be something we can move to trusted space or make contain trusted pointers since I guess the cached object would always be trusted objects, and the deoptimization literal I have on my list of things to look into), but at that point, we can just remove the wrapper again.",
+      "parentUuid": "6fb36523_a2e622ca",
+      "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
