@@ -101,6 +101,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7fbdb86e_a5ada37b",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-23T07:28:39Z",
+      "side": 1,
+      "message": "This needs a bit of explanation why kNoWriteBarrier is ok. I guess the argument is\n* handles are not relocated\n* the target is already reachable through the feedback cell",
+      "revId": "c94a271cd8b814b2c7c29fd6e10e22b583f9af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d96b757_619dd733",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 8
