@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6184bd_27c50f02",
+        "filename": "src/maglev/maglev-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T15:57:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b51300b0_2a51f5ba",
+      "range": {
+        "startLine": 611,
+        "startChar": 2,
+        "endLine": 611,
+        "endChar": 40
+      },
+      "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a24f5bd_75fe8ab1",
@@ -223,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a378bc2_3a26b102",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4225,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T15:57:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bcf6ad70_fd1bb9f9",
+      "range": {
+        "startLine": 4225,
+        "startChar": 2,
+        "endLine": 4225,
+        "endChar": 59
+      },
+      "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "129ad7e8_3c651f8b",
@@ -260,6 +308,30 @@
       "side": 1,
       "message": "Yes it\u0027s correct.\nThe `else` is replaced by this condition in the sandbox enabled build. So basically we get the tagged value only if it is not a `TrustedConstant`.\nGuess the confusion highlights your other point about removing the `ifdef`s.",
       "parentUuid": "129ad7e8_3c651f8b",
+      "range": {
+        "startLine": 11175,
+        "startChar": 15,
+        "endLine": 11175,
+        "endChar": 16
+      },
+      "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae8f28b_3c8a3301",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11175,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T15:57:49Z",
+      "side": 1,
+      "message": "Oh right... I was somehow mapping to an empty statement. if (,,,) { // empty } else",
+      "parentUuid": "daa18c97_ff29836a",
       "range": {
         "startLine": 11175,
         "startChar": 15,
@@ -542,6 +614,30 @@
       "side": 1,
       "message": "Yes. `RegExpLiteral` is a `VirtualObject` that will contain a `TrustedPointer`.\nThat\u0027s actually the whole motivation for this CL 😊",
       "parentUuid": "6ee60364_0a854d76",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 6
+      },
+      "revId": "eb8bcf20c5715ab2cc5f05771ae7bc82dfc9073d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c0ed74c_06cbd12b",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-23T15:57:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f0f0b1df_00155ce2",
       "range": {
         "startLine": 21,
         "startChar": 0,
