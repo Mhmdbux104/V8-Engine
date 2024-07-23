@@ -121,6 +121,22 @@ V8_EXPORT_PRIVATE void f16x8_ne_wrapper(Address data);
 V8_EXPORT_PRIVATE void f16x8_lt_wrapper(Address data);
 
 V8_EXPORT_PRIVATE void f16x8_le_wrapper(Address data);
+V8_EXPORT_PRIVATE void f16x8_add_wrapper(Address data);
+V8_EXPORT_PRIVATE void f16x8_sub_wrapper(Address data);
+V8_EXPORT_PRIVATE void f16x8_mul_wrapper(Address data);
+V8_EXPORT_PRIVATE void f16x8_div_wrapper(Address data);
+V8_EXPORT_PRIVATE void f16x8_min_wrapper(Address data);
+V8_EXPORT_PRIVATE void f16x8_max_wrapper(Address data);
+V8_EXPORT_PRIVATE void f16x8_pmin_wrapper(Address data);
+V8_EXPORT_PRIVATE void f16x8_pmax_wrapper(Address data);
+V8_EXPORT_PRIVATE void i16x8_sconvert_f16x8_wrapper(Address data);
+V8_EXPORT_PRIVATE void i16x8_uconvert_f16x8_wrapper(Address data);
+V8_EXPORT_PRIVATE void f16x8_sconvert_i16x8_wrapper(Address data);
+V8_EXPORT_PRIVATE void f16x8_uconvert_i16x8_wrapper(Address data);
+V8_EXPORT_PRIVATE void f32x4_promote_low_f16x8_wrapper(Address data);
+V8_EXPORT_PRIVATE void f16x8_demote_f32x4_zero_wrapper(Address data);
+V8_EXPORT_PRIVATE void f16x8_qfma_wrapper(Address data);
+V8_EXPORT_PRIVATE void f16x8_qfms_wrapper(Address data);
 
 V8_EXPORT_PRIVATE void f16x8_add_wrapper(Address data);
 
