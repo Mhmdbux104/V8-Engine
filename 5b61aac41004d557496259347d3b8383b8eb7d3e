@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a820f91_89617f85",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-23T17:50:03Z",
+      "side": 1,
+      "message": "Just moved.",
+      "revId": "5b61aac41004d557496259347d3b8383b8eb7d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd41936_09141390",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-23T17:50:03Z",
+      "side": 1,
+      "message": "Unrelated to the deoptimizer part but also used e.g. by turboshaft, so makes sense to move it somewhere else (in this case to the file defining `CallDescriptor`).",
+      "revId": "5b61aac41004d557496259347d3b8383b8eb7d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4be5e2e_844b2747",
+        "filename": "src/wasm/value-type.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-23T17:50:03Z",
+      "side": 1,
+      "message": "Just moved.",
+      "revId": "5b61aac41004d557496259347d3b8383b8eb7d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f39bc927_e5cc474a",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-23T17:50:03Z",
+      "side": 1,
+      "message": "`value-type.h` doesn\u0027t sound like the right place but that\u0027s the header that \"defines\" `wasm::FunctionSig`.",
+      "revId": "5b61aac41004d557496259347d3b8383b8eb7d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
