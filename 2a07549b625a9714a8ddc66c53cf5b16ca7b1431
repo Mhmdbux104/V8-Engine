@@ -51,6 +51,24 @@
       "parentUuid": "4f4f821e_7ebab354",
       "revId": "2a07549b625a9714a8ddc66c53cf5b16ca7b1431",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0699e623_c3faf975",
+        "filename": "src/builtins/js-to-js.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-23T14:01:37Z",
+      "side": 1,
+      "message": "Aha! Ok that makes sense. I was confused because the JSToWasmWrapper was casting directly to `WasmExportedFunctionData` (the child class) but the JSToJSWrapper was only casting to `WasmFunctionData` (the parent class). If it always assumes to see a WasmJSFunctionData, then it indeed makes much more sense to add a `.wasm_js_function_data` accessor, so I did that now. :)",
+      "parentUuid": "3f5ed80d_2fb3f2ba",
+      "revId": "2a07549b625a9714a8ddc66c53cf5b16ca7b1431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
