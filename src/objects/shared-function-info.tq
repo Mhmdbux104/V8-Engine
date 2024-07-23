@@ -110,6 +110,12 @@ extern class SharedFunctionInfo extends HeapObject {
 
 extern operator '.data' macro LoadSharedFunctionInfoData(SharedFunctionInfo):
     Object;
+extern operator '.wasm_function_data' macro
+    LoadSharedFunctionInfoWasmFunctionData(SharedFunctionInfo):
+        WasmFunctionData;
+extern operator '.wasm_exported_function_data' macro
+    LoadSharedFunctionInfoWasmExportedFunctionData(SharedFunctionInfo):
+        WasmExportedFunctionData;
 
 // A wrapper around a SharedFunctionInfo in trusted space.
 // Can be useful in cases where a protected pointer reference to a
