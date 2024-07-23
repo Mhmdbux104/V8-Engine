@@ -734,6 +734,13 @@ class MaglevGraphBuilder {
 
     MergePointInterpreterFrameState* merge_state = merge_states_[offset];
     if (V8_UNLIKELY(merge_state != nullptr)) {
+      // Clear unobserved context slot stores when there is any controlflow.
+      // TODO(olivf): More precision could be achieved by tracking dominating
+      // stores within known_node_aspects. For this we could use a stack of
+      // stores, which we push on split and pop on merge.
+      if (V8_UNLIKELY(!unobserved_context_slot_stores_.empty())) {
+        unobserved_context_slot_stores_.clear();
+      }
       bool preserve_known_node_aspects = in_optimistic_peeling_iteration() &&
                                          loop_headers_to_peel_.Contains(offset);
       if (current_block_ != nullptr) {
@@ -1638,6 +1645,14 @@ class MaglevGraphBuilder {
 
   template <typename NodeT>
   void MarkPossibleSideEffect(NodeT* node) {
+    if constexpr (NodeT::kProperties.can_read() ||
+                  NodeT::kProperties.can_deopt() ||
+                  NodeT::kProperties.can_throw()) {
+      if (V8_UNLIKELY(!unobserved_context_slot_stores_.empty())) {
+        unobserved_context_slot_stores_.clear();
+      }
+    }
+
     // Don't do anything for nodes without side effects.
     if constexpr (!NodeT::kProperties.can_write()) return;
 
@@ -2890,6 +2905,9 @@ class MaglevGraphBuilder {
   bool CanSpeculateCall() const {
     return current_speculation_feedback_.IsValid();
   }
+
+  SmallZoneMap<KnownNodeAspects::LoadedContextSlotsKey, Node*, 4>
+      unobserved_context_slot_stores_;
 };
 
 }  // namespace maglev
