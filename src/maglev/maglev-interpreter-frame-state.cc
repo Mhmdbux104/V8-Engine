@@ -1010,6 +1010,11 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
     // Don't set inputs on exception phis.
     DCHECK_EQ(result->is_exception_phi(), is_exception_handler());
     if (is_exception_handler()) {
+      // If an inlined allocation flows to an exception phi, we should consider
+      // as an use.
+      if (unmerged->Is<InlinedAllocation>()) {
+        unmerged->add_use();
+      }
       return result;
     }
 
@@ -1084,6 +1089,13 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
 
   // For exception phis, just allocate exception handlers.
   if (is_exception_handler()) {
+    // ... and add an use if inputs are inlined allocation.
+    if (merged->Is<InlinedAllocation>()) {
+      merged->add_use();
+    }
+    if (unmerged->Is<InlinedAllocation>()) {
+      unmerged->add_use();
+    }
     return NewExceptionPhi(builder->zone(), owner);
   }
 
@@ -1092,13 +1104,6 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
     for (int i = 0; i < predecessor_count_; i++) {
       result->initialize_input_null(i);
     }
-  }
-
-  // If merge is a VirtualObject, we should force the object to escape and patch
-  // back the inlined allocation, before adding it to the Phi.
-  if (VirtualObject* merged_vobject = merged->TryCast<VirtualObject>()) {
-    merged_vobject->allocation()->ForceEscaping();
-    merged = merged_vobject->allocation();
   }
 
   NodeType merged_type =
