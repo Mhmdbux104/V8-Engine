@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2b1ce5_6d29c5ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-23T11:45:28Z",
+      "side": 1,
+      "message": "PTAL! I CC\u0027d you on the referenced bug for context",
+      "revId": "2a07549b625a9714a8ddc66c53cf5b16ca7b1431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f4f821e_7ebab354",
+        "filename": "src/builtins/js-to-js.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-23T11:45:28Z",
+      "side": 1,
+      "message": "Since the case above is \"Unsafe\", I\u0027m assuming that an attacker could cause a type confusion here by swapping one WasmFunctionData object with another one, so I added a sbxcheck here. Let me know if that cannot happen for some reason though.",
+      "revId": "2a07549b625a9714a8ddc66c53cf5b16ca7b1431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
