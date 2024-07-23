@@ -29,6 +29,7 @@ Handle<LoadHandler> CreateLoadHandlerForTest(
 
 TEST(WeakReferencesBasic) {
   CcTest::InitializeVM();
+  ManualGCScope manual_gc_scope;
   Isolate* isolate = CcTest::i_isolate();
   Factory* factory = isolate->factory();
   i::DisableConservativeStackScanningScopeForTesting no_stack_scanning(
@@ -113,6 +114,7 @@ TEST(WeakReferencesOldToNew) {
   // and referring to an new space object.
   if (v8_flags.single_generation) return;
   CcTest::InitializeVM();
+  ManualGCScope manual_gc_scope;
   Isolate* isolate = CcTest::i_isolate();
   Factory* factory = isolate->factory();
   Heap* heap = isolate->heap();
@@ -139,6 +141,7 @@ TEST(WeakReferencesOldToNewScavenged) {
   // Like WeakReferencesBasic, but the updated weak slot is in the old space,
   // and referring to an new space object, which is then scavenged.
   CcTest::InitializeVM();
+  ManualGCScope manual_gc_scope;
   Isolate* isolate = CcTest::i_isolate();
   Factory* factory = isolate->factory();
   Heap* heap = isolate->heap();
@@ -260,6 +263,7 @@ TEST(ObjectWithWeakFieldDies) {
 TEST(ObjectWithWeakReferencePromoted) {
   if (v8_flags.single_generation) return;
   CcTest::InitializeVM();
+  ManualGCScope manual_gc_scope;
   Isolate* isolate = CcTest::i_isolate();
   Factory* factory = isolate->factory();
   Heap* heap = isolate->heap();
@@ -285,6 +289,7 @@ TEST(ObjectWithWeakReferencePromoted) {
 TEST(ObjectWithClearedWeakReferencePromoted) {
   if (v8_flags.single_generation || v8_flags.stress_incremental_marking) return;
   CcTest::InitializeVM();
+  ManualGCScope manual_gc_scope;
   Isolate* isolate = CcTest::i_isolate();
   Factory* factory = isolate->factory();
   Heap* heap = isolate->heap();

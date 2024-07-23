@@ -1340,6 +1340,7 @@ class OneByteVectorResource : public v8::String::ExternalOneByteStringResource {
 TEST(InternalizeExternal) {
   v8_flags.stress_incremental_marking = false;
   CcTest::InitializeVM();
+  ManualGCScope manual_gc_scope;
   i::Isolate* isolate = CcTest::i_isolate();
   Factory* factory = isolate->factory();
   // This won't leak; the external string mechanism will call Dispose() on it.

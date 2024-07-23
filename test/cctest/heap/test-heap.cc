@@ -2310,6 +2310,7 @@ TEST(TestAlignedOverAllocation) {
 TEST(HeapNumberAlignment) {
   if (!v8_flags.allocation_site_pretenuring) return;
   CcTest::InitializeVM();
+  ManualGCScope manual_gc_scope;
   Isolate* isolate = CcTest::i_isolate();
   Factory* factory = isolate->factory();
   Heap* heap = isolate->heap();
@@ -2742,6 +2743,7 @@ HEAP_TEST(Regress845060) {
   v8_flags.stress_incremental_marking = false;
   v8_flags.stress_compaction = false;
   CcTest::InitializeVM();
+  ManualGCScope manual_gc_scope;
   LocalContext context;
   v8::HandleScope scope(CcTest::isolate());
   Heap* heap = CcTest::heap();
@@ -3185,6 +3187,7 @@ TEST(OptimizedAllocationArrayLiterals) {
   if (v8_flags.gc_global || v8_flags.stress_compaction ||
       v8_flags.stress_incremental_marking)
     return;
+  ManualGCScope manual_gc_scope;
   v8::HandleScope scope(CcTest::isolate());
   v8::Local<v8::Context> ctx = CcTest::isolate()->GetCurrentContext();
   v8::Local<v8::Value> res = CompileRun(
@@ -4114,6 +4117,7 @@ TEST(PersistentHandles) {
 
 static void TestFillersFromPersistentHandles(bool promote) {
   // We assume that the fillers can only arise when left-trimming arrays.
+  ManualGCScope manual_gc_scope;
   Isolate* isolate = CcTest::i_isolate();
   Heap* heap = isolate->heap();
   v8::HandleScope scope(reinterpret_cast<v8::Isolate*>(isolate));
@@ -4519,6 +4523,7 @@ TEST(NewSpaceObjectsInOptimizedCode) {
   if (v8_flags.always_turbofan || v8_flags.single_generation) return;
   v8_flags.allow_natives_syntax = true;
   CcTest::InitializeVM();
+  ManualGCScope manual_gc_scope;
   Isolate* isolate = CcTest::i_isolate();
   v8::internal::Heap* heap = CcTest::heap();
 
@@ -5151,6 +5156,7 @@ TEST(Regress507979) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
   HandleScope handle_scope(isolate);
+  ManualGCScope manual_gc_scope;
 
   DirectHandle<FixedArray> o1 =
       isolate->factory()->NewFixedArray(kFixedArrayLen);
@@ -5469,6 +5475,7 @@ void AllocateInSpace(Isolate* isolate, size_t bytes, AllocationSpace space) {
 TEST(NewSpaceAllocationCounter) {
   if (v8_flags.single_generation) return;
   CcTest::InitializeVM();
+  ManualGCScope manual_gc_scope;
   v8::HandleScope scope(CcTest::isolate());
   Isolate* isolate = CcTest::i_isolate();
   Heap* heap = isolate->heap();
@@ -6170,6 +6177,7 @@ TEST(Regress618958) {
 TEST(YoungGenerationLargeObjectAllocationScavenge) {
   if (v8_flags.minor_ms) return;
   CcTest::InitializeVM();
+  ManualGCScope manual_gc_scope;
   v8::HandleScope scope(CcTest::isolate());
   Heap* heap = CcTest::heap();
   Isolate* isolate = heap->isolate();
@@ -6202,6 +6210,7 @@ TEST(YoungGenerationLargeObjectAllocationScavenge) {
 TEST(YoungGenerationLargeObjectAllocationMarkCompact) {
   if (v8_flags.minor_ms) return;
   CcTest::InitializeVM();
+  ManualGCScope manual_gc_scope;
   v8::HandleScope scope(CcTest::isolate());
   Heap* heap = CcTest::heap();
   Isolate* isolate = heap->isolate();
@@ -6763,6 +6772,7 @@ HEAP_TEST(Regress779503) {
   v8_flags.stress_concurrent_allocation = false;  // For SealCurrentObjects.
   const int kArraySize = 2048;
   CcTest::InitializeVM();
+  ManualGCScope manual_gc_scope;
   Isolate* isolate = CcTest::i_isolate();
   Heap* heap = CcTest::heap();
   heap::SealCurrentObjects(heap);
