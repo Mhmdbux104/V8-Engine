@@ -615,6 +615,10 @@ bool SharedFunctionInfo::HasOuterScopeInfo() const {
   Tagged<ScopeInfo> outer_info;
   Tagged<ScopeInfo> info = scope_info(kAcquireLoad);
   if (info->IsEmpty()) {
+<<<<<<< PATCH SET (deee3b Merged: [runtime] Empty scope info + not compiled = no outer)
+    if (is_compiled()) return false;
+=======
+>>>>>>> BASE      (90fcd7 Version 12.8.374.13)
     if (!IsScopeInfo(outer_scope_info())) return false;
     outer_info = Cast<ScopeInfo>(outer_scope_info());
   } else {
