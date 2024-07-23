@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da0eb03_d5476f23",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-23T11:03:48Z",
+      "side": 1,
+      "message": "These entries are somewhat expensive. Could we share the slot with the ProotypeTransitionsIndex slot? Don\u0027t we only have prototype transitions on maps without properties, and side-step on maps with properties or something?",
+      "revId": "8d117146a73403677f99d8706c57d121d38735a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc10da9_3c71693d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3518,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-23T11:03:48Z",
+      "side": 1,
+      "message": "Why `Index`?",
+      "revId": "8d117146a73403677f99d8706c57d121d38735a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82490d2a_1d010cd6",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3860,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-23T11:03:48Z",
+      "side": 1,
+      "message": "assuming that maybecanclone* only allows JSObjects through without interceptors / no proxies, res should always contain a value, so we should be able to `CHECK` that",
+      "revId": "8d117146a73403677f99d8706c57d121d38735a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb6b936f_83638090",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3867,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-23T11:03:48Z",
+      "side": 1,
+      "message": "HasProperty can cause side effects, you\u0027ll want something that\u0027s more conservative; e.g., only support data + not read-only or notfound.",
+      "revId": "8d117146a73403677f99d8706c57d121d38735a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
