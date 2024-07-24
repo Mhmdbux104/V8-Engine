@@ -16,6 +16,29 @@
       "message": "lgtm",
       "revId": "62a2dd53a13d3e7958ba80461e2504e2cefab592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29385b88_d8cf47bf",
+        "filename": "test/cctest/cctest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-24T13:05:11Z",
+      "side": 1,
+      "message": "Now that I read this: Are we alternating in-between test runs? If so, isn\u0027t it safe to disable stack scanning on the \"other threads\" that are just waiting in such tests as well?",
+      "range": {
+        "startLine": 288,
+        "startChar": 37,
+        "endLine": 288,
+        "endChar": 73
+      },
+      "revId": "62a2dd53a13d3e7958ba80461e2504e2cefab592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
