@@ -104,6 +104,24 @@
       "parentUuid": "f61c4e05_0800461d",
       "revId": "68fc4c52b3c21ca797f1ea9a25761082ddf7cb77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe5b6819_bcfb87c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-24T08:53:39Z",
+      "side": 1,
+      "message": "I don\u0027t see regressions bad enough to block. That said, I\u0027d like Stephen to comment on whether this is actually a security improvement, since we still are doing an indirect jump -- my understanding is that in general it would be preferable to write to the shadow stack, but that the Windows kernel doesn\u0027t support this?",
+      "parentUuid": "64c851b0_62d91865",
+      "revId": "68fc4c52b3c21ca797f1ea9a25761082ddf7cb77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
