@@ -111,6 +111,30 @@
       },
       "revId": "62a2dd53a13d3e7958ba80461e2504e2cefab592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b00387d_a2bf0567",
+        "filename": "test/cctest/cctest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-24T13:56:22Z",
+      "side": 1,
+      "message": "I guess the answer is that it yields from arbitrary API functions and thus we are yielding in-between tests which we certainly have DirectHandle refs on the stack that are relevant.",
+      "parentUuid": "795814ba_3dcc8ab1",
+      "range": {
+        "startLine": 288,
+        "startChar": 37,
+        "endLine": 288,
+        "endChar": 73
+      },
+      "revId": "62a2dd53a13d3e7958ba80461e2504e2cefab592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
