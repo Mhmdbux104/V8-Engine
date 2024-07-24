@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f2aba2_8f79ccb9",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3808,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-07-24T11:33:18Z",
+      "side": 1,
+      "message": "You don\u0027t just need to support `NONE`; you can support everything that\u0027s writable.",
+      "revId": "f11fe20ff343ffe3f7466a377c2f2d2a9b02f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
