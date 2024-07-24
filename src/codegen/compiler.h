@@ -276,8 +276,8 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
  private:
   static std::unique_ptr<v8::tracing::TracedValue> AddScriptCompiledTrace(
       Isolate* isolate, DirectHandle<SharedFunctionInfo> shared);
-  static std::unique_ptr<v8::tracing::TracedValue> AddScriptSourceTextTrace(
-      Isolate* isolate, DirectHandle<SharedFunctionInfo> shared);
+  static void AddScriptSourceTextTrace(Isolate* isolate,
+                                       DirectHandle<SharedFunctionInfo> shared);
 };
 
 // A base class for compilation jobs intended to run concurrent to the main
