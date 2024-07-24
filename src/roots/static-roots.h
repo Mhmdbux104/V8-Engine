@@ -244,7 +244,7 @@ struct StaticReadOnlyRoot {
   static constexpr Tagged_t kSourceTextModuleMap = 0x1e25;
   static constexpr Tagged_t kSyntheticModuleMap = 0x1e4d;
   static constexpr Tagged_t kGlobalConstTrackingLetCellMap = 0x1e75;
-  static constexpr Tagged_t kWasmApiFunctionRefMap = 0x1e9d;
+  static constexpr Tagged_t kWasmImportDataMap = 0x1e9d;
   static constexpr Tagged_t kWasmCapiFunctionDataMap = 0x1ec5;
   static constexpr Tagged_t kWasmExportedFunctionDataMap = 0x1eed;
   static constexpr Tagged_t kWasmInternalFunctionMap = 0x1f15;
@@ -878,7 +878,7 @@ static constexpr std::array<Tagged_t, 767> StaticReadOnlyRootsPointerTable = {
     StaticReadOnlyRoot::kSourceTextModuleMap,
     StaticReadOnlyRoot::kSwissNameDictionaryMap,
     StaticReadOnlyRoot::kSyntheticModuleMap,
-    StaticReadOnlyRoot::kWasmApiFunctionRefMap,
+    StaticReadOnlyRoot::kWasmImportDataMap,
     StaticReadOnlyRoot::kWasmCapiFunctionDataMap,
     StaticReadOnlyRoot::kWasmContinuationObjectMap,
     StaticReadOnlyRoot::kWasmDispatchTableMap,
