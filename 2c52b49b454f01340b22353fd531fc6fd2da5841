@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642eec59_2d291f7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-24T15:33:44Z",
+      "side": 1,
+      "message": "fwiw, I had to re-introduce a `GetIsolate()` in the wasm callsite as that one didn\u0027t have an isolate.",
+      "revId": "2c52b49b454f01340b22353fd531fc6fd2da5841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
