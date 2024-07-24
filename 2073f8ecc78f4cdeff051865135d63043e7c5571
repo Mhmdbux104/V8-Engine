@@ -16,6 +16,24 @@
       "message": "As a general rule, we shouldn\u0027t merge feature work to branches. In particular, for an early prototypes like fp16, it would be preferable to simply skip affected tests on the branch. You can use `git new-branch --upstream branch-heads/12.8` to create branch-only CLs.\n\nThat said, the CL in question here was unlucky enough to miss the branch point by only ~5 minutes; it was literally the very next main-branch CL after the 12.8 branch was created. Also, the modified/added code is only used behind the off-by-default experimental flag. In light of this, I\u0027m willing to make an exception here.",
       "revId": "2073f8ecc78f4cdeff051865135d63043e7c5571",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0395641e_45c5b3fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-24T11:11:48Z",
+      "side": 1,
+      "message": "Thanks Jakob, and yes I agree skipping tests would have been a better choice here if this feature was more mature.",
+      "parentUuid": "cc1e108a_6cba643d",
+      "revId": "2073f8ecc78f4cdeff051865135d63043e7c5571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
