@@ -361,7 +361,7 @@ namespace internal {
   APPLY(V, TrustedFixedArray, TRUSTED_FIXED_ARRAY)                         \
   APPLY(V, TrustedForeign, TRUSTED_FOREIGN)                                \
   APPLY(V, TrustedWeakFixedArray, TRUSTED_WEAK_FIXED_ARRAY)                \
-  IF_WASM(APPLY, V, WasmApiFunctionRef, WASM_API_FUNCTION_REF)             \
+  IF_WASM(APPLY, V, WasmImportData, WASM_IMPORT_DATA)                      \
   IF_WASM(APPLY, V, WasmCapiFunctionData, WASM_CAPI_FUNCTION_DATA)         \
   IF_WASM(APPLY, V, WasmDispatchTable, WASM_DISPATCH_TABLE)                \
   IF_WASM(APPLY, V, WasmExportedFunctionData, WASM_EXPORTED_FUNCTION_DATA) \
