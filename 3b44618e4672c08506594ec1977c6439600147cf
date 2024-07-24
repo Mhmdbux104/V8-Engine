@@ -16,6 +16,46 @@
       "message": "ptal, I am planning to implement a bit of pre-analysis on the bytecode and this refactoring is a first step towards that.",
       "revId": "3b44618e4672c08506594ec1977c6439600147cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a283a37_1941a143",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-24T07:30:25Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "3b44618e4672c08506594ec1977c6439600147cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "143711e3_21ed952c",
+        "filename": "src/compiler/bytecode-analysis.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-24T07:30:25Z",
+      "side": 1,
+      "message": "I\u0027m not a huge fan on this name, but I don\u0027t have much better suggestions either, so feel free to keep it :D",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 27
+      },
+      "revId": "3b44618e4672c08506594ec1977c6439600147cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
