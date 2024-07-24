@@ -33,6 +33,1541 @@
       "message": "LGTM for `src/compiler`",
       "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11560bcd_5d4aa042",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "LGTM with a pile of comments (well, mostly just repetitions of the same comment); feel free to address them in a follow-up.\n\nIn short, I think the commonly used name \"ref\" doesn\u0027t make sense any more, and to avoid future confusion and people wondering about the historical background of terms that now appear inconsistent/meaningless, we should take this renaming a bit further.\n\nIIRC there was a time when we only stored the instance that a function belonged to. When we came up with the `WasmApiFuncRef` trick to solve a few problems we had back then, a bunch of things became \"instance object or ApiFuncRef\", and we needed a shorter term for that, and settled on \"ref\". That wasn\u0027t the most inspired choice, but it met the goals of being concise and sufficiently generic. With the renaming done in this CL, we end up with code and comments that say `\"ref\" is either FooData or BarData` -- well, in that case, why is it called \"ref\" and not, say, \"data\"?\n(Admittedly, \"data\" is also not a very inspired name, and quite over-used. We can brainstorm further alternatives if you like.)",
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ffd7482_a47c6f96",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3235,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "Wanna rename this to `data`, or is that going too far?\n\n(Same on all other platforms.)",
+      "range": {
+        "startLine": 3235,
+        "startChar": 20,
+        "endLine": 3235,
+        "endChar": 23
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8936c5_34fbdbfc",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`import_data`",
+      "range": {
+        "startLine": 54,
+        "startChar": 24,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a43832_66e178e0",
+        "filename": "src/builtins/builtins-wasm-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 170,
+        "startChar": 24,
+        "endLine": 170,
+        "endChar": 27
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd8647d_d1265648",
+        "filename": "src/builtins/js-to-js.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 11
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9abb9d51_e777687e",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 499,
+        "startChar": 8,
+        "endLine": 499,
+        "endChar": 11
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73d86816_49c2d0b2",
+        "filename": "src/builtins/wasm-to-js.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 54,
+        "startChar": 36,
+        "endLine": 54,
+        "endChar": 39
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6b460f_a0239809",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "What\u0027s a \"Ref\"? :-)",
+      "range": {
+        "startLine": 700,
+        "startChar": 16,
+        "endLine": 700,
+        "endChar": 19
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "807349c9_e91489f9",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 702,
+        "startChar": 2,
+        "endLine": 702,
+        "endChar": 5
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e1fb7b_9f927e85",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 725,
+        "startChar": 4,
+        "endLine": 725,
+        "endChar": 7
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2268346f_d00fe485",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 1129,
+        "startChar": 73,
+        "endLine": 1129,
+        "endChar": 76
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0024b9d6_1ac43732",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`Data`?",
+      "range": {
+        "startLine": 1135,
+        "startChar": 27,
+        "endLine": 1135,
+        "endChar": 30
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15416e65_3865b11c",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2417,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`call_data`?",
+      "range": {
+        "startLine": 2417,
+        "startChar": 19,
+        "endLine": 2417,
+        "endChar": 27
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a8fac6_27137ab3",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`Data`?",
+      "range": {
+        "startLine": 322,
+        "startChar": 24,
+        "endLine": 322,
+        "endChar": 27
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c149b283_691878f1",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`Data`?",
+      "range": {
+        "startLine": 381,
+        "startChar": 24,
+        "endLine": 381,
+        "endChar": 27
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c291d890_35107e96",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3473,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`import_data_obj`?",
+      "range": {
+        "startLine": 3473,
+        "startChar": 17,
+        "endLine": 3473,
+        "endChar": 29
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c91259_e0026c63",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3474,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`import_data`?",
+      "range": {
+        "startLine": 3474,
+        "startChar": 25,
+        "endLine": 3474,
+        "endChar": 33
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75deb820_d055d285",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 1687,
+        "startChar": 33,
+        "endLine": 1687,
+        "endChar": 36
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdf8da64_a9019231",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1706,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 1706,
+        "startChar": 32,
+        "endLine": 1706,
+        "endChar": 35
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efe05f9f_b09cb441",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 1748,
+        "startChar": 31,
+        "endLine": 1748,
+        "endChar": 34
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84dc008f_f59a6af6",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1822,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 1822,
+        "startChar": 31,
+        "endLine": 1822,
+        "endChar": 34
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "647cdc49_b97ce37e",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 758,
+        "startChar": 72,
+        "endLine": 758,
+        "endChar": 75
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f91b5b5_bf5c056d",
+        "filename": "src/objects/object-list-macros.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "nit: please maintain alpha-sorting.",
+      "range": {
+        "startLine": 367,
+        "startChar": 20,
+        "endLine": 367,
+        "endChar": 34
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf8f3aa_ce856d50",
+        "filename": "src/roots/roots.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "nit: alpha-sorting would be nice",
+      "range": {
+        "startLine": 140,
+        "startChar": 18,
+        "endLine": 140,
+        "endChar": 38
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03f0015_f71ebda7",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 614,
+        "startChar": 31,
+        "endLine": 614,
+        "endChar": 34
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a968dced_d5c9ad45",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8680,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`? Again on the next line.",
+      "range": {
+        "startLine": 8680,
+        "startChar": 26,
+        "endLine": 8680,
+        "endChar": 29
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1b49d0d_b1a7828a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8838,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 8838,
+        "startChar": 15,
+        "endLine": 8838,
+        "endChar": 18
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0483f35d_378935e0",
+        "filename": "src/wasm/interpreter/wasm-interpreter-runtime.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 2048,
+        "startChar": 19,
+        "endLine": 2048,
+        "endChar": 22
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55360422_6ea90557",
+        "filename": "src/wasm/interpreter/wasm-interpreter-runtime.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "Wat? How can following code not care whether a thing called `func_ref` is a function reference or a WasmImportData? Oh, because lines 2206/2207 fix it! Perhaps that should happen right here instead? Oh well, let\u0027s leave it as is, as it\u0027s clearly unrelated to this CL.",
+      "range": {
+        "startLine": 2049,
+        "startChar": 4,
+        "endLine": 2050,
+        "endChar": 27
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e4e567_7fc51918",
+        "filename": "src/wasm/interpreter/wasm-interpreter-runtime.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "I have so many questions.",
+      "range": {
+        "startLine": 2215,
+        "startChar": 2,
+        "endLine": 2216,
+        "endChar": 52
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891e6f05_8301643f",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 2084,
+        "startChar": 19,
+        "endLine": 2084,
+        "endChar": 22
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f531a8_5f0e18bd",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2086,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`orig_data`, and `new_data` on the next line?",
+      "range": {
+        "startLine": 2086,
+        "startChar": 11,
+        "endLine": 2086,
+        "endChar": 19
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee9faa88_e66e472d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7136,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data` (or `call data`)?",
+      "range": {
+        "startLine": 7136,
+        "startChar": 37,
+        "endLine": 7136,
+        "endChar": 40
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb400413_f288f77b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7138,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`Data`?",
+      "range": {
+        "startLine": 7138,
+        "startChar": 75,
+        "endLine": 7138,
+        "endChar": 78
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa320f8_d000c20d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7267,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`? And in line 7271.",
+      "range": {
+        "startLine": 7267,
+        "startChar": 23,
+        "endLine": 7267,
+        "endChar": 26
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ebf2e9_f93131a5",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7279,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 7279,
+        "startChar": 30,
+        "endLine": 7279,
+        "endChar": 33
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c285efd_ad65c582",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 2216,
+        "startChar": 36,
+        "endLine": 2216,
+        "endChar": 39
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8148f71_6e704b9a",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "nit: alpha-sorting would be nice",
+      "range": {
+        "startLine": 44,
+        "startChar": 28,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c5cf40_3532cae3",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "...hence it should be called `data`, not `ref`.",
+      "range": {
+        "startLine": 418,
+        "startChar": 4,
+        "endLine": 418,
+        "endChar": 7
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7785af76_e5311109",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`call_data`?",
+      "range": {
+        "startLine": 506,
+        "startChar": 30,
+        "endLine": 506,
+        "endChar": 38
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a40089f3_186d021f",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`orig_data`, and `new_data` on the next line?",
+      "range": {
+        "startLine": 538,
+        "startChar": 11,
+        "endLine": 538,
+        "endChar": 19
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b66c08ef_6c69a782",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`",
+      "range": {
+        "startLine": 1138,
+        "startChar": 31,
+        "endLine": 1138,
+        "endChar": 34
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e3bc17_86fd4512",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`",
+      "range": {
+        "startLine": 1163,
+        "startChar": 31,
+        "endLine": 1163,
+        "endChar": 34
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29702890_cb2fc04f",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 1216,
+        "startChar": 38,
+        "endLine": 1216,
+        "endChar": 48
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "009deff5_32ec9e15",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1623,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 1623,
+        "startChar": 30,
+        "endLine": 1623,
+        "endChar": 33
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1710f65_4ee802b9",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "If we want to keep using an abbreviation, this would have to be `wid` now. The obvious choice `data` would clash with line 1623. Sometimes we call type-narrowed variables `casted_*`. Perhaps `import_data`? Or just inline it into its single use?\n\nSame for lines 1651 and 1675, whatever you decide to do, please keep it consistent.",
+      "range": {
+        "startLine": 1636,
+        "startChar": 9,
+        "endLine": 1636,
+        "endChar": 13
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d389779_03bf66d5",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 1715,
+        "startChar": 34,
+        "endLine": 1715,
+        "endChar": 37
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfef7f51_9643db97",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 1720,
+        "startChar": 30,
+        "endLine": 1720,
+        "endChar": 33
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d3e291_ca1c4a5f",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1777,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`? Again on line 1783.",
+      "range": {
+        "startLine": 1777,
+        "startChar": 33,
+        "endLine": 1777,
+        "endChar": 36
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e3925f0_90207a3b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`? Again below.",
+      "range": {
+        "startLine": 1810,
+        "startChar": 51,
+        "endLine": 1810,
+        "endChar": 54
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5295c042_d9289bc6",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 1907,
+        "startChar": 31,
+        "endLine": 1907,
+        "endChar": 34
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b967f4_f93becd5",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`? Line 2094 would read much better then.",
+      "range": {
+        "startLine": 2080,
+        "startChar": 54,
+        "endLine": 2080,
+        "endChar": 57
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77dd26a7_37f45a52",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2113,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 2113,
+        "startChar": 70,
+        "endLine": 2113,
+        "endChar": 73
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26491496_28f48cac",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`Data`?",
+      "range": {
+        "startLine": 75,
+        "startChar": 41,
+        "endLine": 75,
+        "endChar": 44
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e77daab_551a76b6",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`? Same for `ref()`, `ref_`.",
+      "range": {
+        "startLine": 80,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 13
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5abcdb06_4ee35898",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 724,
+        "startChar": 7,
+        "endLine": 724,
+        "endChar": 10
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f471babd_a2760c31",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`kDataBias`? Or is that confusing? But isn\u0027t it _less_ confusing than `kRefBias`?",
+      "range": {
+        "startLine": 732,
+        "startChar": 26,
+        "endLine": 732,
+        "endChar": 34
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "530709c7_64642eef",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 775,
+        "startChar": 6,
+        "endLine": 775,
+        "endChar": 9
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e45d30_76afe56f",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 783,
+        "startChar": 55,
+        "endLine": 783,
+        "endChar": 58
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be67b8e2_7d9c59c9",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 797,
+        "startChar": 71,
+        "endLine": 797,
+        "endChar": 74
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54b1895_e44f776b",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`? Again a couple more times below.",
+      "range": {
+        "startLine": 992,
+        "startChar": 70,
+        "endLine": 992,
+        "endChar": 73
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "811420c2_6cff80a2",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`? Or perhaps `call_data`?",
+      "range": {
+        "startLine": 1030,
+        "startChar": 35,
+        "endLine": 1030,
+        "endChar": 38
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519b8866_3b899041",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "According to the CL description, this is no longer an accurate description.",
+      "range": {
+        "startLine": 56,
+        "startChar": 59,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1071d94_d3818f21",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`protected_data`?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f4b49fc_9dd19c3c",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`Data`?",
+      "range": {
+        "startLine": 74,
+        "startChar": 33,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab93400_b3ed38b3",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data`?",
+      "range": {
+        "startLine": 74,
+        "startChar": 18,
+        "endLine": 74,
+        "endChar": 21
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22fee67f_550392c4",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T19:11:43Z",
+      "side": 1,
+      "message": "`data` or `call_data`",
+      "range": {
+        "startLine": 536,
+        "startChar": 12,
+        "endLine": 536,
+        "endChar": 15
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
