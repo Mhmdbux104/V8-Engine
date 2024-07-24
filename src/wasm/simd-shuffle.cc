@@ -82,6 +82,33 @@ bool SimdShuffle::TryMatch32x4OneLaneSwizzle(const uint8_t* shuffle32x4,
   return false;
 }
 
+bool SimdShuffle::TryMatch64x2Shuffle(const uint8_t* shuffle,
+                                      uint8_t* shuffle64x2) {
+  constexpr std::array<uint64_t, 2> element_patterns = {
+      0x0706050403020100,  // 0
+      0x0f0e0d0c0b0a0908   // 1
+  };
+  uint64_t low_shuffle = reinterpret_cast<const uint64_t*>(shuffle)[0];
+  uint64_t high_shuffle = reinterpret_cast<const uint64_t*>(shuffle)[1];
+#ifdef V8_TARGET_BIG_ENDIAN
+  low_shuffle = base::bits::ReverseBytes(low_shuffle);
+  high_shuffle = base::bits::ReverseBytes(high_shuffle);
+#endif
+  if (element_patterns[0] == low_shuffle &&
+      element_patterns[1] == high_shuffle) {
+    shuffle64x2[0] = 0;
+    shuffle64x2[1] = 1;
+    return true;
+  }
+  if (element_patterns[1] == low_shuffle &&
+      element_patterns[0] == high_shuffle) {
+    shuffle64x2[0] = 1;
+    shuffle64x2[1] = 0;
+    return true;
+  }
+  return false;
+}
+
 bool SimdShuffle::TryMatch32x4Shuffle(const uint8_t* shuffle,
                                       uint8_t* shuffle32x4) {
   for (int i = 0; i < 4; ++i) {
@@ -149,6 +176,99 @@ bool SimdShuffle::TryMatchByteToDwordZeroExtend(const uint8_t* shuffle) {
       return false;
   }
   return true;
+}
+
+namespace {
+// Try to match the first step in a 32x4 pairwise shuffle.
+bool TryMatch32x4Pairwise(const uint8_t* shuffle) {
+  uint32_t low_shuffle = reinterpret_cast<const uint32_t*>(shuffle)[0];
+  uint32_t high_shuffle = reinterpret_cast<const uint32_t*>(shuffle)[2];
+#ifdef V8_TARGET_BIG_ENDIAN
+  low_shuffle = base::bits::ReverseBytes(low_shuffle);
+  high_shuffle = base::bits::ReverseBytes(high_shuffle);
+#endif
+  constexpr uint32_t low_pattern = 0x07060504;
+  constexpr uint32_t high_pattern = 0x0f0e0d0c;
+  return low_shuffle == low_pattern && high_shuffle == high_pattern;
+}
+
+// Try to match the final step in a 32x4, now 32x2, pairwise shuffle.
+bool TryMatch32x2Pairwise(const uint8_t* shuffle) {
+  uint32_t low_shuffle = reinterpret_cast<const uint32_t*>(shuffle)[0];
+#ifdef V8_TARGET_BIG_ENDIAN
+  low_shuffle = base::bits::ReverseBytes(low_shuffle);
+#endif
+  constexpr uint32_t pattern = 0x0b0a0908;
+  return low_shuffle == pattern;
+}
+
+// Try to match the first step in a upper-to-lower half shuffle.
+bool TryMatchUpperToLowerFirst(const uint8_t* shuffle) {
+  constexpr uint64_t low_pattern = 0x0F0E0D0C0B0A0908;
+  uint64_t low_shuffle = reinterpret_cast<const uint64_t*>(shuffle)[0];
+#ifdef V8_TARGET_BIG_ENDIAN
+  shuffle = base::bits::ReverseBytes(shuffle);
+#endif
+  return low_shuffle == low_pattern;
+}
+
+// Try to match the second step in a upper-to-lower half shuffle.
+bool TryMatchUpperToLowerSecond(const uint8_t* shuffle) {
+  constexpr uint64_t low_pattern = 0x07060504;
+  uint64_t low_shuffle = *reinterpret_cast<const uint32_t*>(shuffle);
+#ifdef V8_TARGET_BIG_ENDIAN
+  shuffle = base::bits::ReverseBytes(shuffle);
+#endif
+  return low_shuffle == low_pattern;
+}
+
+// Try to match the third step in a upper-to-lower half shuffle.
+bool TryMatchUpperToLowerThird(const uint8_t* shuffle) {
+  constexpr uint64_t low_pattern = 0x0302;
+  uint64_t low_shuffle = *reinterpret_cast<const uint32_t*>(shuffle);
+#ifdef V8_TARGET_BIG_ENDIAN
+  shuffle = base::bits::ReverseBytes(shuffle);
+#endif
+  return (low_shuffle & 0xFFFF) == low_pattern;
+}
+
+// Try to match the fourth step in a upper-to-lower half shuffle.
+bool TryMatchUpperToLowerFourth(const uint8_t* shuffle) {
+  return shuffle[0] == 1;
+}
+}  // end namespace
+
+bool SimdShuffle::TryMatch8x16UpperToLowerReduce(const uint8_t* shuffle1,
+                                                 const uint8_t* shuffle2,
+                                                 const uint8_t* shuffle3,
+                                                 const uint8_t* shuffle4) {
+  return TryMatchUpperToLowerFirst(shuffle1) &&
+         TryMatchUpperToLowerSecond(shuffle2) &&
+         TryMatchUpperToLowerThird(shuffle3) &&
+         TryMatchUpperToLowerFourth(shuffle4);
+}
+
+bool SimdShuffle::TryMatch16x8UpperToLowerReduce(const uint8_t* shuffle1,
+                                                 const uint8_t* shuffle2,
+                                                 const uint8_t* shuffle3) {
+  return TryMatchUpperToLowerFirst(shuffle1) &&
+         TryMatchUpperToLowerSecond(shuffle2) &&
+         TryMatchUpperToLowerThird(shuffle3);
+}
+
+bool SimdShuffle::TryMatch32x4UpperToLowerReduce(const uint8_t* shuffle1,
+                                                 const uint8_t* shuffle2) {
+  return TryMatchUpperToLowerFirst(shuffle1) &&
+         TryMatchUpperToLowerSecond(shuffle2);
+}
+
+bool SimdShuffle::TryMatch32x4PairwiseReduce(const uint8_t* shuffle1,
+                                             const uint8_t* shuffle2) {
+  return TryMatch32x4Pairwise(shuffle1) && TryMatch32x2Pairwise(shuffle2);
+}
+
+bool SimdShuffle::TryMatch64x2Reduce(const uint8_t* shuffle64x2) {
+  return TryMatchUpperToLowerFourth(shuffle64x2);
 }
 
 uint8_t SimdShuffle::PackShuffle4(uint8_t* shuffle) {
