@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff9c7e3_f5ca4f3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-07-24T17:10:39Z",
+      "side": 1,
+      "message": "Thanks! LGTM  😊\n(mini typo in commit message title and body: metadata is not split into 2 words)",
+      "revId": "6730d3087798f0d9ce7de77809a987a17d960c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
