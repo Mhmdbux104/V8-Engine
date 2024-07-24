@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef981435_9e46925e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-07-24T23:58:20Z",
+      "side": 1,
+      "message": "It is indeed not hard to meet for our scenario to put scripts into traces. The problem is probably coming from the limitation of OS\u0027s cross process communication. If we trace from chrome://tracing, the large scripts all show up as expected without splitting up, but if we get it through devtools, which goes through CDP and relies on OS\u0027s cross process communication, we most likely run into the size limitation of the message queue for each message so splitting the script up is necessary to avoid message getting dropped.\nhttps://learn.microsoft.com/en-us/answers/questions/1194101/microsoft-message-queue-%28msmq%29-limit-and-configura",
+      "parentUuid": "c0cd0fdb_5478017a",
+      "range": {
+        "startLine": 9,
+        "startChar": 92,
+        "endLine": 9,
+        "endChar": 143
+      },
+      "revId": "dffdd68fa396116ed3d67e3747c0e55ffa461154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "777f9c1c_94864d7a",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-23T11:22:07Z",
       "side": 1,
       "message": "At this point it would make more sense to let this method emit the traces and not create an empty trace value in case of splitting it.",
+      "range": {
+        "startLine": 4484,
+        "startChar": 52,
+        "endLine": 4484,
+        "endChar": 76
+      },
+      "revId": "dffdd68fa396116ed3d67e3747c0e55ffa461154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e09eb8f_82fe60f7",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4484,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-07-24T23:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "777f9c1c_94864d7a",
       "range": {
         "startLine": 4484,
         "startChar": 52,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d111435_e81e06fa",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4493,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-07-24T23:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e458682_2641c005",
+      "range": {
+        "startLine": 4493,
+        "startChar": 5,
+        "endLine": 4493,
+        "endChar": 28
+      },
+      "revId": "dffdd68fa396116ed3d67e3747c0e55ffa461154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2deeaf4d_b67e431f",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-07-23T11:22:07Z",
       "side": 1,
       "message": "nit: move common case `\u003c\u003d kSplitMaxLength` first",
+      "range": {
+        "startLine": 4494,
+        "startChar": 4,
+        "endLine": 4494,
+        "endChar": 43
+      },
+      "revId": "dffdd68fa396116ed3d67e3747c0e55ffa461154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7818e43_42165c16",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4494,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-07-24T23:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2deeaf4d_b67e431f",
       "range": {
         "startLine": 4494,
         "startChar": 4,
@@ -140,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f73f3d_fb2ee86c",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4513,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-07-24T23:58:20Z",
+      "side": 1,
+      "message": "The dt-fe side CL is here: https://chromium-review.googlesource.com/c/devtools/devtools-frontend/+/5732595\nSimon was right, this trace is only used within Enhanced traces feature at this point, and while handling traces in dt-fe we also have corresponding handling so this change doesn\u0027t break the current behavior. We can safely land these two CLs in either order.",
+      "parentUuid": "54ac36db_5ab7467b",
+      "range": {
+        "startLine": 4513,
+        "startChar": 13,
+        "endLine": 4513,
+        "endChar": 38
+      },
+      "revId": "dffdd68fa396116ed3d67e3747c0e55ffa461154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06da03c7_3128c097",
@@ -153,6 +273,30 @@
       "writtenOn": "2024-07-23T11:22:07Z",
       "side": 1,
       "message": "nit: move this together so it\u0027s obvious what is returned",
+      "range": {
+        "startLine": 4517,
+        "startChar": 0,
+        "endLine": 4523,
+        "endChar": 15
+      },
+      "revId": "dffdd68fa396116ed3d67e3747c0e55ffa461154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "671c12ff_e58675d3",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4523,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-07-24T23:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06da03c7_3128c097",
       "range": {
         "startLine": 4517,
         "startChar": 0,

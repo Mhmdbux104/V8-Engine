@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7643890a_a1e3247c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-07-24T23:58:20Z",
+      "side": 1,
+      "message": "Updated the CL from the comments! Could you take a look when you get a chance? Thanks!",
+      "revId": "e45aa320e331d054b7b2e4eda5d47369c84cbf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
