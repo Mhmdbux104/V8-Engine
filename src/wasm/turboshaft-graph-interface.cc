@@ -758,8 +758,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       }
     }
 
-    base::Optional<uint32_t> default_target_;
-    base::Optional<uint32_t> primary_target_;
+    std::optional<uint32_t> default_target_;
+    std::optional<uint32_t> primary_target_;
     CaseVector primary_indices_;
     TargetMap other_targets_;
   };

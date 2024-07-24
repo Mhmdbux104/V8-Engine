@@ -14,7 +14,7 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
-void TraceMemoryOperation(base::Optional<ExecutionTier> tier,
+void TraceMemoryOperation(std::optional<ExecutionTier> tier,
                           const MemoryTracingInfo* info, int func_index,
                           int position, uint8_t* mem_start) {
   base::EmbeddedVector<char, 91> value;

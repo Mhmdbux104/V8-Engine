@@ -486,7 +486,7 @@ class V8_EXPORT_PRIVATE WasmModuleBuilder : public ZoneObject {
     bool has_maximum = false;
     bool is_shared = false;
     bool is_table64 = false;
-    base::Optional<WasmInitExpr> init = {};
+    std::optional<WasmInitExpr> init = {};
   };
 
   struct WasmMemory {

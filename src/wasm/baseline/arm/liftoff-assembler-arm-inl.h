@@ -1081,7 +1081,7 @@ inline void AtomicBinop32(LiftoffAssembler* lasm, Register dst_addr,
 inline void AtomicOp64(LiftoffAssembler* lasm, Register dst_addr,
                        Register offset_reg, uint32_t offset_imm,
                        LiftoffRegister value,
-                       base::Optional<LiftoffRegister> result,
+                       std::optional<LiftoffRegister> result,
                        void (*op)(LiftoffAssembler*, LiftoffRegister,
                                   LiftoffRegister, LiftoffRegister)) {
   // strexd loads a 64 bit word into two registers. The first register needs
