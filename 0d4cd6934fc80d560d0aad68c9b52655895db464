@@ -16,6 +16,23 @@
       "message": "Thanks Victor!",
       "revId": "0d4cd6934fc80d560d0aad68c9b52655895db464",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ecc6f3_ff9b8eb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-24T08:06:54Z",
+      "side": 1,
+      "message": "Still LGTM!",
+      "revId": "0d4cd6934fc80d560d0aad68c9b52655895db464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
