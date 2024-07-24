@@ -16,6 +16,29 @@
       "message": "ptal, I think this regressed \"recently\"",
       "revId": "44a94de5dc795ef8c5e22eaff026460ae38be6a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0bcadb5_0bceffbf",
+        "filename": "src/api/api-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-24T08:56:41Z",
+      "side": 1,
+      "message": "can we deprecate/remove this? Or comment that it shouldn\u0027t be used.",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "44a94de5dc795ef8c5e22eaff026460ae38be6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
