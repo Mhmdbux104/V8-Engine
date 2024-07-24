@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86a0c0f2_29bb6440",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-24T09:41:41Z",
+      "side": 1,
+      "message": "first round-o-nits",
+      "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fea1c39_8ba8f273",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-24T09:41:41Z",
+      "side": 1,
+      "message": "Here and below: Could we do a lower bounds check here as well?",
+      "range": {
+        "startLine": 2094,
+        "startChar": 0,
+        "endLine": 2094,
+        "endChar": 74
+      },
+      "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8474fa44_58cbb763",
@@ -48,6 +88,30 @@
       "writtenOn": "2024-07-23T13:32:30Z",
       "side": 1,
       "message": "Small drive-by change.",
+      "range": {
+        "startLine": 3970,
+        "startChar": 44,
+        "endLine": 3970,
+        "endChar": 60
+      },
+      "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3d9ad5_696b0075",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3970,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-24T09:41:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8474fa44_58cbb763",
       "range": {
         "startLine": 3970,
         "startChar": 44,
@@ -81,6 +145,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c820162_d84d9a71",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-24T09:41:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "734c2b4b_e8dab59e",
+      "range": {
+        "startLine": 1003,
+        "startChar": 38,
+        "endLine": 1003,
+        "endChar": 44
+      },
+      "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12224c0_a3149acc",
+        "filename": "src/objects/js-regexp-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-24T09:41:41Z",
+      "side": 1,
+      "message": "here and below: weird formatting? (not sure if this is just gerrit)",
+      "range": {
+        "startLine": 150,
+        "startChar": 16,
+        "endLine": 150,
+        "endChar": 19
+      },
+      "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35b47667_122c6e0b",
@@ -94,6 +205,30 @@
       "writtenOn": "2024-07-23T13:32:30Z",
       "side": 1,
       "message": "Small drive-by change.",
+      "range": {
+        "startLine": 230,
+        "startChar": 23,
+        "endLine": 230,
+        "endChar": 28
+      },
+      "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f2e2a7_327213c7",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-24T09:41:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "35b47667_122c6e0b",
       "range": {
         "startLine": 230,
         "startChar": 23,
