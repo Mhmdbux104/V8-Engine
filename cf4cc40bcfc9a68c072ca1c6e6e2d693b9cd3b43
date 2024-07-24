@@ -39,6 +39,30 @@
       },
       "revId": "cf4cc40bcfc9a68c072ca1c6e6e2d693b9cd3b43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de2e54e_aaac0b37",
+        "filename": "src/maglev/arm64/maglev-assembler-arm64-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-24T07:46:12Z",
+      "side": 1,
+      "message": "Changed `uint64_t` to `IndirectPointerTag` for clarity.",
+      "parentUuid": "ea219841_5257c6e3",
+      "range": {
+        "startLine": 760,
+        "startChar": 0,
+        "endLine": 762,
+        "endChar": 1
+      },
+      "revId": "cf4cc40bcfc9a68c072ca1c6e6e2d693b9cd3b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
