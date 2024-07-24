@@ -39,6 +39,30 @@
       },
       "revId": "62a2dd53a13d3e7958ba80461e2504e2cefab592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1082b2f9_5bfe5e3b",
+        "filename": "test/cctest/cctest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-07-24T13:27:28Z",
+      "side": 1,
+      "message": "Unless I misunderstood the question, no we cannot. The other threads may be holding direct handles in their stacks. If we don\u0027t scan them, some of their objects may have disappeared when they get the control again.",
+      "parentUuid": "29385b88_d8cf47bf",
+      "range": {
+        "startLine": 288,
+        "startChar": 37,
+        "endLine": 288,
+        "endChar": 73
+      },
+      "revId": "62a2dd53a13d3e7958ba80461e2504e2cefab592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
