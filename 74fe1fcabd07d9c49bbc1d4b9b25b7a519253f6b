@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80fda34a_21f16503",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-24T11:26:19Z",
+      "side": 1,
+      "message": "Looks good with a question/suggestion",
+      "revId": "74fe1fcabd07d9c49bbc1d4b9b25b7a519253f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abbcd8ec_61599365",
+        "filename": "src/sandbox/external-entity-table-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-24T11:26:19Z",
+      "side": 1,
+      "message": "Instead of these here, could we have a `using FreelistHead \u003d Base::FreelistHead` in the .h file? Does that work?",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 29
+      },
+      "revId": "74fe1fcabd07d9c49bbc1d4b9b25b7a519253f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
