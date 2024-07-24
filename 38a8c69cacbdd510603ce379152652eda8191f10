@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e523b2d8_73fc5c0f",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-24T11:38:30Z",
+      "side": 1,
+      "message": "Sure. But it\u0027s a little bit awkward as `-1` is valid here (place-holder for `uninitizlied`).",
+      "parentUuid": "8fea1c39_8ba8f273",
+      "range": {
+        "startLine": 2094,
+        "startChar": 0,
+        "endLine": 2094,
+        "endChar": 74
+      },
+      "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8474fa44_58cbb763",
@@ -145,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "664fe482_9bcc3ea6",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4078,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-24T11:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a508ca86_fdbf2589",
+      "range": {
+        "startLine": 4077,
+        "startChar": 0,
+        "endLine": 4078,
+        "endChar": 30
+      },
+      "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "734c2b4b_e8dab59e",
@@ -205,6 +253,30 @@
       "writtenOn": "2024-07-24T09:41:41Z",
       "side": 1,
       "message": "here and below: weird formatting? (not sure if this is just gerrit)",
+      "range": {
+        "startLine": 150,
+        "startChar": 16,
+        "endLine": 150,
+        "endChar": 19
+      },
+      "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00fa240f_b40f3c13",
+        "filename": "src/objects/js-regexp-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-24T11:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b12224c0_a3149acc",
       "range": {
         "startLine": 150,
         "startChar": 16,

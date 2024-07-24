@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d96a0f8_3016c9c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-24T11:38:30Z",
+      "side": 1,
+      "message": "Thanks Camillo!\n\n+Michi PTAL at src/heap/",
+      "revId": "1167f088d2375cd72dbfa68c074aedf12cf7f22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
