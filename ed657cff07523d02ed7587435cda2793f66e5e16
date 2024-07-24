@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b94b2dc_828c3f70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-24T07:12:53Z",
+      "side": 1,
+      "message": "Add the `[turbofan]` tag",
+      "revId": "ed657cff07523d02ed7587435cda2793f66e5e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02fdbebf_731d9c03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-24T07:12:53Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "ed657cff07523d02ed7587435cda2793f66e5e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0f2be9_4c0f2042",
+        "filename": "test/mjsunit/compiler/dataview-set.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-24T07:12:53Z",
+      "side": 1,
+      "message": "Here and 2 lines below, could you write the number in hexa instead? It\u0027s a bit confusing that half the numbers are written in decimal and the other half in hexadecimal.",
+      "range": {
+        "startLine": 132,
+        "startChar": 17,
+        "endLine": 132,
+        "endChar": 37
+      },
+      "revId": "ed657cff07523d02ed7587435cda2793f66e5e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec9517a4_8ac903b2",
+        "filename": "test/mjsunit/compiler/dataview-set.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-24T07:12:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `0xefbeaddeefbeadde`?",
+      "range": {
+        "startLine": 135,
+        "startChar": 13,
+        "endLine": 135,
+        "endChar": 32
+      },
+      "revId": "ed657cff07523d02ed7587435cda2793f66e5e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
