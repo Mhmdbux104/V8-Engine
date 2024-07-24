@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5207d332_ec186470",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T10:47:47Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "05d00f39f183244f53e874115a055eb1e08a6534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c87a2e_b23573af",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T10:47:47Z",
+      "side": 1,
+      "message": "Not that performance matters much here, but you can probably fold this into the range checks below, right?\n```\n  if (std::isnan(f32)) return 0;\n  if (f32 \u003e float{kMaxInt16}) return kMaxInt16;\n  if (f32 \u003c float{kMinInt16}) return kMinInt16;\n  return static_cast\u003cint16_t\u003e(f32);\n```",
+      "range": {
+        "startLine": 584,
+        "startChar": 2,
+        "endLine": 584,
+        "endChar": 24
+      },
+      "revId": "05d00f39f183244f53e874115a055eb1e08a6534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f142bfb2_8b9bd960",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T10:47:47Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 596,
+        "startChar": 2,
+        "endLine": 596,
+        "endChar": 24
+      },
+      "revId": "05d00f39f183244f53e874115a055eb1e08a6534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8239832c_18b144b3",
+        "filename": "test/cctest/wasm/test-run-wasm-f16.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T10:47:47Z",
+      "side": 1,
+      "message": "naming nit: `f16` or `f16_val`. And for the second parameter perhaps `unsigned_result`?\n\nWhen a function is called \"ConvertToInt\" and takes an integer as parameter, that\u0027s confusing.",
+      "range": {
+        "startLine": 235,
+        "startChar": 30,
+        "endLine": 235,
+        "endChar": 33
+      },
+      "revId": "05d00f39f183244f53e874115a055eb1e08a6534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab69586_7b9280c3",
+        "filename": "test/cctest/wasm/test-run-wasm-f16.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-24T10:47:47Z",
+      "side": 1,
+      "message": "Same as the production code: if you change the range checks below to operate on `f32` instead of `int_val`, they\u0027ll implicitly cover the infinity cases as well.",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 24
+      },
+      "revId": "05d00f39f183244f53e874115a055eb1e08a6534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
