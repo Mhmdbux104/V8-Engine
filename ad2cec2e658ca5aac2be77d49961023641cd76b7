@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa8e853_158dc8ba",
+        "filename": "include/v8-function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-24T11:56:54Z",
+      "side": 1,
+      "message": "(throughout) can we deprecate the non-isolate version?",
+      "range": {
+        "startLine": 59,
+        "startChar": 42,
+        "endLine": 59,
+        "endChar": 46
+      },
+      "revId": "ad2cec2e658ca5aac2be77d49961023641cd76b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
