@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff404a7_acbb4615",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-24T09:06:16Z",
+      "side": 1,
+      "message": "PTAL\n\nTF related changes that can be landed seperately before actually moving RegExp data to trusted space.",
+      "revId": "69c0b1267b129349a55836ab1238825202697c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430d0da4_692ac396",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1941,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-24T09:06:16Z",
+      "side": 1,
+      "message": "This was the only change required to support constants in trusted space \\o/",
+      "range": {
+        "startLine": 1941,
+        "startChar": 2,
+        "endLine": 1941,
+        "endChar": 13
+      },
+      "revId": "69c0b1267b129349a55836ab1238825202697c8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
