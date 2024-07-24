@@ -63,6 +63,30 @@
       },
       "revId": "62a2dd53a13d3e7958ba80461e2504e2cefab592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64eb7102_b22e3968",
+        "filename": "test/cctest/cctest.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-24T13:28:53Z",
+      "side": 1,
+      "message": "They will only be holding direct handles if they are suspended during a test. If threads are suspended after a test is done, we should be fine. Hence the question: When are we alternating between threads?",
+      "parentUuid": "1082b2f9_5bfe5e3b",
+      "range": {
+        "startLine": 288,
+        "startChar": 37,
+        "endLine": 288,
+        "endChar": 73
+      },
+      "revId": "62a2dd53a13d3e7958ba80461e2504e2cefab592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
