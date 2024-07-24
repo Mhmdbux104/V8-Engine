@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "6a37bf01bd9e6710779465f9ffe6986bea639aba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e8ad325_17695072",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-24T09:13:21Z",
+      "side": 1,
+      "message": "LGTM with suggestion.",
+      "revId": "6a37bf01bd9e6710779465f9ffe6986bea639aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00bb32dc_352e4d4b",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-24T09:13:21Z",
+      "side": 1,
+      "message": "nit: Calling `ForceFlush` with a function that\u0027s currently active is a misuse of `ForceFlush`, so `return CrashUnlessFuzzing(isolate)` seems to be the better solution of handling this IMO.",
+      "range": {
+        "startLine": 1031,
+        "startChar": 24,
+        "endLine": 1031,
+        "endChar": 72
+      },
+      "revId": "6a37bf01bd9e6710779465f9ffe6986bea639aba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
