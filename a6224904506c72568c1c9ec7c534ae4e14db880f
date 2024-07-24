@@ -16,6 +16,69 @@
       "message": "ptal",
       "revId": "a6224904506c72568c1c9ec7c534ae4e14db880f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "739ac62e_7ba58283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-24T12:54:32Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "a6224904506c72568c1c9ec7c534ae4e14db880f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ae2795a_5dbd97a9",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-24T12:54:32Z",
+      "side": 1,
+      "message": "Nit: maybe more descriptive names: CompareFun and IsEmptyFun",
+      "range": {
+        "startLine": 186,
+        "startChar": 45,
+        "endLine": 186,
+        "endChar": 54
+      },
+      "revId": "a6224904506c72568c1c9ec7c534ae4e14db880f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7fcd32_954350dd",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-24T12:54:32Z",
+      "side": 1,
+      "message": "Nit: up to you, but I like inlined ifs! 😊",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 5
+      },
+      "revId": "a6224904506c72568c1c9ec7c534ae4e14db880f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
