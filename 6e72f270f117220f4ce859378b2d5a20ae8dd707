@@ -16,6 +16,24 @@
       "message": "I have a feeling that threaded tests which explicitly disable conservative stack scanning are unsafe in general. If I\u0027m right, this CL just triggered the issue by introducing a new threaded test and reshuffling the lot.  I will come back to this, first thing tomorrow morning.",
       "revId": "6e72f270f117220f4ce859378b2d5a20ae8dd707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36427d8f_18072b41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-07-24T16:27:37Z",
+      "side": 1,
+      "message": "The [issue](https://issues.chromium.org/issues/355010839) must have been [fixed](https://crrev.com/c/5735779).  \nI think this CL should be safe for relanding now.",
+      "parentUuid": "1c3979df_eb6a1f54",
+      "revId": "6e72f270f117220f4ce859378b2d5a20ae8dd707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
