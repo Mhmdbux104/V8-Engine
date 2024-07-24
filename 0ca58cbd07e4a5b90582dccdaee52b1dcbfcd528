@@ -16,6 +16,23 @@
       "message": "As discussed earlier today (mainly with Andreas and Daniel), the name WasmApiFunctionRef doesn\u0027t make much sense any more.\n\nJakob and Andreas, PTAL at the rename.\n+Omer for src/heap\n+Matthias for src/compiler",
       "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d15b1533_6ffce347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-24T16:56:27Z",
+      "side": 1,
+      "message": "LGTM for `src/compiler`",
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
