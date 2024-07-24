@@ -124,6 +124,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a508ca86_fdbf2589",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4078,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-24T09:57:00Z",
+      "side": 1,
+      "message": "mini perf nit: wrapper could be dereference only once (here and elsewhere)",
+      "range": {
+        "startLine": 4077,
+        "startChar": 0,
+        "endLine": 4078,
+        "endChar": 30
+      },
+      "revId": "38a8c69cacbdd510603ce379152652eda8191f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "734c2b4b_e8dab59e",
         "filename": "src/heap/factory.h",
         "patchSetId": 1
