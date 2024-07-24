@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ea31eb_a36722b2",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-24T13:09:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ae2795a_5dbd97a9",
+      "range": {
+        "startLine": 186,
+        "startChar": 45,
+        "endLine": 186,
+        "endChar": 54
+      },
+      "revId": "a6224904506c72568c1c9ec7c534ae4e14db880f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d7fcd32_954350dd",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-07-24T12:54:32Z",
       "side": 1,
       "message": "Nit: up to you, but I like inlined ifs! 😊",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 5
+      },
+      "revId": "a6224904506c72568c1c9ec7c534ae4e14db880f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80d4d2f_d75d6f9f",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-24T13:09:24Z",
+      "side": 1,
+      "message": "sure, nobody likes the styleguide 😄 ended up changing that by accident",
+      "parentUuid": "2d7fcd32_954350dd",
       "range": {
         "startLine": 199,
         "startChar": 0,
