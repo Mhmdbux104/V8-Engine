@@ -68,6 +68,24 @@
       "parentUuid": "4cf0aa8a_d77e6d9a",
       "revId": "3018260a952763d78371ef7e67efca8e5e2c3f4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c42a48_8a34896f",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-24T15:40:19Z",
+      "side": 1,
+      "message": "Thanks, sounds good then!",
+      "parentUuid": "9886ff93_0b24d0f5",
+      "revId": "3018260a952763d78371ef7e67efca8e5e2c3f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
