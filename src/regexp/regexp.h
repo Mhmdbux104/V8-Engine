@@ -16,6 +16,9 @@ namespace internal {
 
 class JSRegExp;
 class RegExpCapture;
+class RegExpData;
+class IrRegExpData;
+class AtomRegExpData;
 class RegExpMatchInfo;
 class RegExpNode;
 class RegExpTree;
@@ -92,9 +95,9 @@ class RegExp final : public AllStatic {
   // Ensures that a regexp is fully compiled and ready to be executed on a
   // subject string.  Returns true on success. Throw and return false on
   // failure.
-  V8_WARN_UNUSED_RESULT static bool EnsureFullyCompiled(Isolate* isolate,
-                                                        Handle<JSRegExp> re,
-                                                        Handle<String> subject);
+  V8_WARN_UNUSED_RESULT static bool EnsureFullyCompiled(
+      Isolate* isolate, Handle<JSRegExp> re, DirectHandle<RegExpData> re_data,
+      Handle<String> subject);
 
   enum CallOrigin : int {
     kFromRuntime = 0,
@@ -202,6 +205,7 @@ class RegExpGlobalCache final {
   int32_t* register_array_;
   int register_array_size_;
   Handle<JSRegExp> regexp_;
+  Handle<RegExpData> regexp_data_;
   Handle<String> subject_;
   Isolate* isolate_;
 };
