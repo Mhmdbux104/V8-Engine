@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c77573_1590b591",
+        "filename": "test/fuzzer/wasm-deopt.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-24T12:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15dfb174_1dc8ed45",
+      "range": {
+        "startLine": 266,
+        "startChar": 6,
+        "endLine": 266,
+        "endChar": 24
+      },
+      "revId": "0fc7e6c01fcceff475d8c3842386be93f239a827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb06a324_fa90f894",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-07-24T11:58:08Z",
       "side": 1,
       "message": "Not quite sure I follow, what\u0027s the point of this assignment if `deopt_count` isn\u0027t used afterwards (in this iteration, and it\u0027s re-initialized in the next one, right?). Should this be `deopt_count_last_iteration \u003d GetWasmEngine()-\u003eGetDeoptsExecutedCount();` instead? (and then pull this before the if, and drop the `deopt_count` completely?)",
+      "range": {
+        "startLine": 296,
+        "startChar": 4,
+        "endLine": 296,
+        "endChar": 15
+      },
+      "revId": "0fc7e6c01fcceff475d8c3842386be93f239a827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e4e07e_96afb426",
+        "filename": "test/fuzzer/wasm-deopt.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-24T12:32:58Z",
+      "side": 1,
+      "message": "Yeah, this should\u0027ve swapped lhs and rhs, not sure what happened here.",
+      "parentUuid": "bb06a324_fa90f894",
       "range": {
         "startLine": 296,
         "startChar": 4,
