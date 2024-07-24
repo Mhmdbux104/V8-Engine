@@ -16,6 +16,24 @@
       "message": "Hey, I seem to have lost the ability to trigger a dry run :(",
       "revId": "0f97b90e1a2d7b4dea4a2088dc2aae8a88eee54d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea38306_cff25a57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-24T09:01:23Z",
+      "side": 1,
+      "message": "Hey! I triggered the dry run. Can you send a email to Lutz (vahl@google.com) asking him about dry-run permissions? (CC me on that email maybe)\n\n(regarding the review, it might take a few days; I get scared when I see XL CLs 😄)",
+      "parentUuid": "fafcb36c_75218332",
+      "revId": "0f97b90e1a2d7b4dea4a2088dc2aae8a88eee54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
