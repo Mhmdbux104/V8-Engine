@@ -69,6 +69,24 @@
       "parentUuid": "b4a39252_ee214133",
       "revId": "b2ceb6528cd312b606fc1ab6a553fb6f44027477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff6c0cd5_fa4dd10b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2024-07-24T08:22:34Z",
+      "side": 1,
+      "message": "Thank you Michael and Michael :) . I\u0027ll try to send a new dry run. I wasn\u0027t aware of the change in process. Do all CLs now need at least two reviews?",
+      "parentUuid": "e5877227_7f5c13c9",
+      "revId": "b2ceb6528cd312b606fc1ab6a553fb6f44027477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
