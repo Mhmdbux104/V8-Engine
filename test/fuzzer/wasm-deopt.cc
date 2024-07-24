@@ -263,7 +263,7 @@ int FuzzIt(base::Vector<const uint8_t> data) {
   }
 
   int deopt_count_begin = GetWasmEngine()->GetDeoptsExecutedCount();
-  int deopt_count_before = deopt_count_begin;
+  int deopt_count_previous_iteration = deopt_count_begin;
   size_t num_callees = reference_results.size();
   for (uint32_t i = 0; i < num_callees; ++i) {
     auto arguments = base::OwnedVector<Handle<Object>>::New(1);
@@ -286,14 +286,14 @@ int FuzzIt(base::Vector<const uint8_t> data) {
     }
 
     int deopt_count = GetWasmEngine()->GetDeoptsExecutedCount();
-    if (i != 0 && deopt_count == deopt_count_before) {
+    if (i != 0 && deopt_count == deopt_count_previous_iteration) {
       // No deopt triggered. Skip the rest of the run as it won't provide
       // meaningful coverage for the deoptimizer.
       // Return -1 to prevent adding this case to the corpus if not a single
       // deopt was executed.
       return deopt_count == deopt_count_begin ? -1 : 0;
     }
-    deopt_count = deopt_count_before;
+    deopt_count_previous_iteration = deopt_count;
 
     TierUpNowForTesting(i_isolate, instance->trusted_data(i_isolate),
                         function_to_optimize);
