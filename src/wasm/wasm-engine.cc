@@ -1259,6 +1259,14 @@ void WasmEngine::AddIsolate(Isolate* isolate) {
     for (auto* native_module : engine->isolates_[isolate]->native_modules) {
       native_module->SampleCodeSize(counters);
     }
+    // Also sample overall meta data size (this includes the meta data size of
+    // individual NativeModules; we are summing that up twice, which could be
+    // improved performance-wise).
+    // The engine-wide meta data also includes global storage e.g. for the type
+    // canonicalizer.
+    size_t engine_meta_data = engine->EstimateCurrentMemoryConsumption();
+    counters->wasm_engine_metadata_size_kb()->AddSample(
+        static_cast<int>(engine_meta_data / KB));
   };
   isolate->heap()->AddGCEpilogueCallback(callback, v8::kGCTypeMarkSweepCompact,
                                          nullptr);
