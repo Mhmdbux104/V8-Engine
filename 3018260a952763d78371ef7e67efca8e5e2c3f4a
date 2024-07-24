@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaee5294_5ae17710",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-24T15:39:22Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "3018260a952763d78371ef7e67efca8e5e2c3f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cf0aa8a_d77e6d9a",
@@ -31,6 +48,24 @@
       "writtenOn": "2024-07-24T15:32:25Z",
       "side": 1,
       "message": "These counters are d8 only, right?",
+      "revId": "3018260a952763d78371ef7e67efca8e5e2c3f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9886ff93_0b24d0f5",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-24T15:39:22Z",
+      "side": 1,
+      "message": "No, there\u0027s an embedder API via `Isolate::SetCounterFunction\u0027, see https://source.chromium.org/chromium/chromium/src/+/main:v8/include/v8-isolate.h;l\u003d1348;drc\u003d8d6e50e6d4b6ca02a327488b7172bb33595280fe.\n\nBut chromium doesn\u0027t use that, so it\u0027s *probably* only / mostly V8.",
+      "parentUuid": "4cf0aa8a_d77e6d9a",
       "revId": "3018260a952763d78371ef7e67efca8e5e2c3f4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
