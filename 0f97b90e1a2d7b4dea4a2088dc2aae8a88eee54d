@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fafcb36c_75218332",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-07-24T08:57:30Z",
+      "side": 1,
+      "message": "Hey, I seem to have lost the ability to trigger a dry run :(",
+      "revId": "0f97b90e1a2d7b4dea4a2088dc2aae8a88eee54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
