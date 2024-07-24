@@ -140,6 +140,41 @@
       "parentUuid": "fe5b6819_bcfb87c7",
       "revId": "68fc4c52b3c21ca797f1ea9a25761082ddf7cb77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f47826_e8e45409",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-07-24T15:17:45Z",
+      "side": 1,
+      "message": "\u003e my understanding is that in general it would be preferable to write to the shadow stack, but that the Windows kernel doesn\u0027t support this?\n\nWindows kernel does not support this because they think it can introduce another gadget used by attackers.",
+      "parentUuid": "e2981816_c9918f88",
+      "revId": "68fc4c52b3c21ca797f1ea9a25761082ddf7cb77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a47eaf4_7bbe0f6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-07-24T15:17:45Z",
+      "side": 1,
+      "message": "Thanks for the reviews!",
+      "revId": "68fc4c52b3c21ca797f1ea9a25761082ddf7cb77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
