@@ -122,6 +122,24 @@
       "parentUuid": "64c851b0_62d91865",
       "revId": "68fc4c52b3c21ca797f1ea9a25761082ddf7cb77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2981816_c9918f88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-07-24T10:42:28Z",
+      "side": 1,
+      "message": "Looking at the callers of this function:\nOnStackReplacement\n* will jump to code_entry + deopt_data-\u003eosroffset\n* the code_entry is already read from the write-protected code pointer table, so this is fine. Reading the deopt data is currently unsafe, but that\u0027s on the todo list to store somewhere with write-protection too.\n\nGenerate_BaselineOrInterpreterEntry:\n* IIUC, this boils down to Code::GetBaselinePCForNextExecutedBytecode()\n* This sounds like a similar challenge. We\u0027ll need to store the valid entry points in the code in some protected memory and load it from there.\n\nSo yeah, this change sounds good to me. Just that making it safe from CFI pov is WIP.",
+      "parentUuid": "fe5b6819_bcfb87c7",
+      "revId": "68fc4c52b3c21ca797f1ea9a25761082ddf7cb77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
