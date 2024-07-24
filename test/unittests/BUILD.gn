@@ -576,6 +576,7 @@ v8_source_set("v8_unittests_sources") {
       "compiler/turboshaft/store-store-elimination-reducer-unittest.cc",
       "compiler/turboshaft/turboshaft-typer-unittest.cc",
       "compiler/turboshaft/turboshaft-types-unittest.cc",
+      "compiler/turboshaft/wasm-simd-unittest.cc",
       "compiler/typed-optimization-unittest.cc",
       "compiler/typer-unittest.cc",
       "compiler/types-unittest.cc",

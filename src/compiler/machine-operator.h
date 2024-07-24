@@ -911,6 +911,12 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* I32x4ExtMulHighI16x8U();
   const Operator* I32x4ExtAddPairwiseI16x8S();
   const Operator* I32x4ExtAddPairwiseI16x8U();
+  const Operator* I8x16AddReduce();
+  const Operator* I16x8AddReduce();
+  const Operator* I32x4AddReduce();
+  const Operator* F64x2AddReduce();
+  const Operator* F32x4AddReduce();
+  const Operator* I64x2AddReduce();
   const Operator* I32x4TruncSatF64x2SZero();
   const Operator* I32x4TruncSatF64x2UZero();
 
