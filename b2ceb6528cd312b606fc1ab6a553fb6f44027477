@@ -87,6 +87,24 @@
       "parentUuid": "e5877227_7f5c13c9",
       "revId": "b2ceb6528cd312b606fc1ab6a553fb6f44027477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c68076c_3f20a99f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-07-24T16:42:10Z",
+      "side": 1,
+      "message": "Author and reviewers need to include 2 committers in total. This could be a committer author and a committer reviewer. Or an author and 2 committer reviewers.",
+      "parentUuid": "ff6c0cd5_fa4dd10b",
+      "revId": "b2ceb6528cd312b606fc1ab6a553fb6f44027477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
