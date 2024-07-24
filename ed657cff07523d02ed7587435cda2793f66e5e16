@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fca82623_5de8156b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-07-24T18:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b94b2dc_828c3f70",
+      "revId": "ed657cff07523d02ed7587435cda2793f66e5e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "02fdbebf_731d9c03",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -60,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45447446_a8d13c55",
+        "filename": "test/mjsunit/compiler/dataview-set.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-07-24T18:28:41Z",
+      "side": 1,
+      "message": "its `-0x2152411021524111n` in hex, which isn\u0027t any more meaningful.",
+      "parentUuid": "5e0f2be9_4c0f2042",
+      "range": {
+        "startLine": 132,
+        "startChar": 17,
+        "endLine": 132,
+        "endChar": 37
+      },
+      "revId": "ed657cff07523d02ed7587435cda2793f66e5e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec9517a4_8ac903b2",
         "filename": "test/mjsunit/compiler/dataview-set.js",
         "patchSetId": 4
@@ -71,6 +113,30 @@
       "writtenOn": "2024-07-24T07:12:53Z",
       "side": 1,
       "message": "Shouldn\u0027t this be `0xefbeaddeefbeadde`?",
+      "range": {
+        "startLine": 135,
+        "startChar": 13,
+        "endLine": 135,
+        "endChar": 32
+      },
+      "revId": "ed657cff07523d02ed7587435cda2793f66e5e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6641dd67_3273fd2d",
+        "filename": "test/mjsunit/compiler/dataview-set.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-07-24T18:28:41Z",
+      "side": 1,
+      "message": "the constant is LE, and its written with LE\u003dtrue, so the final buffer contains BE.",
+      "parentUuid": "ec9517a4_8ac903b2",
       "range": {
         "startLine": 135,
         "startChar": 13,
