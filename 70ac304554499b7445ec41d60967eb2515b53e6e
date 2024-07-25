@@ -16,6 +16,23 @@
       "message": "Next one.\nJakob, PTAL.\n+Matthias for src/compiler\n+Toon for src/debug",
       "revId": "70ac304554499b7445ec41d60967eb2515b53e6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "575c1c54_993cc8da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-25T14:06:54Z",
+      "side": 1,
+      "message": "`src/compiler` LGTM",
+      "revId": "70ac304554499b7445ec41d60967eb2515b53e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
