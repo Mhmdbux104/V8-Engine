@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "de18ba5ed3c66f7110502075b924a8b664dafd96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25516b87_80169aeb",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1324852
+      },
+      "writtenOn": "2024-07-25T10:37:12Z",
+      "side": 1,
+      "message": "nit: maybe CPPGC_CAGED_HEAP",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 36,
+        "endChar": 37
+      },
+      "revId": "de18ba5ed3c66f7110502075b924a8b664dafd96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
