@@ -17,5 +17,9 @@
 #include "src/codegen/riscv/constant-riscv-zifencei.h"
 namespace v8 {
 namespace internal {}  // namespace internal
+
+constexpr int kXRegSizeInBits = 64;
+constexpr int kDRegSizeInBits = 64;
+
 }  // namespace v8
 #endif  // V8_CODEGEN_RISCV_CONSTANTS_RISCV_H_
