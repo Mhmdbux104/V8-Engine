@@ -74,6 +74,9 @@ static constexpr LoadType GetLoadType(WasmOpcode opcode) {
   // Hard-code the list of load types. The opcodes are highly unlikely to
   // ever change, and we have some checks here to guard against that.
   static_assert(sizeof(LoadType) == sizeof(uint8_t), "LoadType is compact");
+  if (opcode == kExprF32LoadMemF16) {
+    return LoadType::kF32LoadF16;
+  }
   constexpr uint8_t kMinOpcode = kExprI32LoadMem;
   constexpr uint8_t kMaxOpcode = kExprI64LoadMem32U;
   constexpr LoadType kLoadTypes[] = {
@@ -92,6 +95,9 @@ static constexpr StoreType GetStoreType(WasmOpcode opcode) {
   // Hard-code the list of store types. The opcodes are highly unlikely to
   // ever change, and we have some checks here to guard against that.
   static_assert(sizeof(StoreType) == sizeof(uint8_t), "StoreType is compact");
+  if (opcode == kExprF32StoreMemF16) {
+    return StoreType::kF32StoreF16;
+  }
   constexpr uint8_t kMinOpcode = kExprI32StoreMem;
   constexpr uint8_t kMaxOpcode = kExprI64StoreMem32;
   constexpr StoreType kStoreTypes[] = {

@@ -160,6 +160,8 @@ class ObserveSIMD256Scope {
 
 namespace wasm {
 
+using float16 = uint16_t;
+
 using Int8UnOp = int8_t (*)(int8_t);
 using Int8BinOp = int8_t (*)(int8_t, int8_t);
 using Uint8BinOp = uint8_t (*)(uint8_t, uint8_t);
@@ -300,6 +302,8 @@ bool isnan(uint16_t f);
 bool IsCanonical(uint16_t actual);
 // Returns true for very small and very large numbers. We skip these test
 // values for the approximation instructions, which don't work at the extremes.
+bool isnan(float16 f);
+bool IsCanonical(float16 actual);
 bool IsExtreme(float x);
 bool IsCanonical(float actual);
 void CheckFloatResult(float x, float y, float expected, float actual,
@@ -308,12 +312,10 @@ void CheckFloat16LaneResult(float x, float y, float z, uint16_t expected,
                             uint16_t actual, bool exact = true);
 void CheckFloat16LaneResult(float x, float y, uint16_t expected,
                             uint16_t actual, bool exact = true);
-
 bool IsExtreme(double x);
 bool IsCanonical(double actual);
 void CheckDoubleResult(double x, double y, double expected, double actual,
                        bool exact = true);
-
 void RunF16x8UnOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
                       HalfUnOp expected_op, bool exact = true);
 void RunF16x8BinOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
@@ -323,10 +325,8 @@ void RunF16x8CompareOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
 
 void RunF32x4UnOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
                       FloatUnOp expected_op, bool exact = true);
-
 void RunF32x4BinOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
                        FloatBinOp expected_op);
-
 void RunF32x4CompareOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
                            FloatCompareOp expected_op);
 

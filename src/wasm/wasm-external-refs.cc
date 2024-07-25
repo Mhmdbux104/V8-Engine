@@ -39,6 +39,7 @@
 #include "src/base/overflowing-math.h"
 #include "src/utils/utils.h"
 #include "src/wasm/wasm-external-refs.h"
+#include "third_party/fp16/src/include/fp16.h"
 
 namespace v8::internal::wasm {
 
@@ -650,6 +651,33 @@ void f16x8_demote_f64x2_zero_wrapper(Address data) {
     WriteUnalignedValue<Float16>(data + (i * sizeof(Float16)),
                                  Float16::FromFloat32(0));
   }
+}
+
+template <float (*float_fma_op)(float, float, float)>
+void simd_float16_fma_wrapper(Address data) {
+  constexpr int n = kSimd128Size / sizeof(float);
+  for (int i = 0; i < n; i++) {
+    Address offset = data + i * sizeof(float16);
+    float16 a = ReadUnalignedValue<float16>(offset);
+    float16 b = ReadUnalignedValue<float16>(offset + kSimd128Size);
+    float16 c = ReadUnalignedValue<float16>(offset + 2 * kSimd128Size);
+    float value =
+        float_fma_op(fp16_ieee_to_fp32_value(a), fp16_ieee_to_fp32_value(b),
+                     fp16_ieee_to_fp32_value(c));
+    WriteUnalignedValue<float16>(offset, fp16_ieee_from_fp32_value(value));
+  }
+}
+
+float Qfma(float a, float b, float c) { return a * b + c; }
+
+void f16x8_qfma_wrapper(Address data) {
+  return simd_float16_fma_wrapper<&Qfma>(data);
+}
+
+float Qfms(float a, float b, float c) { return -(a * b) + c; }
+
+void f16x8_qfms_wrapper(Address data) {
+  return simd_float16_fma_wrapper<&Qfms>(data);
 }
 
 namespace {

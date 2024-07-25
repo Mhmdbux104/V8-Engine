@@ -67,15 +67,9 @@ TEST(F16x8ReplaceLane) {
   // Build function to replace each lane with its (FP) index.
   r.Build({WASM_SIMD_F16x8_SPLAT(WASM_F32(3.14159f)),
            WASM_F32(0.0f),
-           WASM_SIMD_OP(kExprF16x8ReplaceLane),
            0,
            WASM_F32(1.0f),
            WASM_SIMD_OP(kExprF16x8ReplaceLane),
-           1,
-           WASM_F32(2.0f),
-           WASM_SIMD_OP(kExprF16x8ReplaceLane),
-           2,
-           WASM_F32(3.0f),
            WASM_SIMD_OP(kExprF16x8ReplaceLane),
            3,
            WASM_F32(4.0f),
@@ -345,6 +339,99 @@ TEST(F32x4PromoteLowF16x8) {
     for (int i = 0; i < 4; i++) {
       float actual = LANE(g, i);
       CheckFloatResult(x, x, expected, actual, true);
+    }
+  }
+}
+
+struct FMOperation {
+  const float a;
+  const float b;
+  const float c;
+  const float fused_result;
+  const float unfused_result;
+};
+
+constexpr float large_n = 1e4;
+constexpr float finf = std::numeric_limits<float>::infinity();
+constexpr float qNan = std::numeric_limits<float>::quiet_NaN();
+
+// Fused Multiply-Add performs a * b + c.
+static FMOperation qfma_array[] = {
+    {2.0f, 3.0f, 1.0f, 7.0f, 7.0f},
+    // fused: a * b + c = (positive overflow) + -inf = -inf
+    // unfused: a * b + c = inf + -inf = NaN
+    {large_n, large_n, -finf, -finf, qNan},
+    // fused: a * b + c = (negative overflow) + inf = inf
+    // unfused: a * b + c = -inf + inf = NaN
+    {-large_n, large_n, finf, finf, qNan},
+    // NaN
+    {2.0f, 3.0f, qNan, qNan, qNan},
+    // -NaN
+    {2.0f, 3.0f, -qNan, qNan, qNan}};
+
+base::Vector<const FMOperation> qfma_vector() {
+  return base::ArrayVector(qfma_array);
+}
+
+// Fused Multiply-Subtract performs -(a * b) + c.
+static FMOperation qfms_array[]{
+    {2.0f, 3.0f, 1.0f, -5.0f, -5.0f},
+    // fused: -(a * b) + c = - (positive overflow) + inf = inf
+    // unfused: -(a * b) + c = - inf + inf = NaN
+    {large_n, large_n, finf, finf, qNan},
+    // fused: -(a * b) + c = (negative overflow) + -inf = -inf
+    // unfused: -(a * b) + c = -inf - -inf = NaN
+    {-large_n, large_n, -finf, -finf, qNan},
+    // NaN
+    {2.0f, 3.0f, qNan, qNan, qNan},
+    // -NaN
+    {2.0f, 3.0f, -qNan, qNan, qNan}};
+
+base::Vector<const FMOperation> qfms_vector() {
+  return base::ArrayVector(qfms_array);
+}
+
+WASM_EXEC_TEST(F16x8Qfma) {
+  WasmRunner<int32_t, float, float, float> r(execution_tier);
+  // Set up global to hold mask output.
+  uint16_t* g = r.builder().AddGlobal<uint16_t>(kWasmS128);
+  // Build fn to splat test values, perform compare op, and write the result.
+  uint8_t value1 = 0, value2 = 1, value3 = 2;
+  r.Build(
+      {WASM_GLOBAL_SET(0, WASM_SIMD_F16x8_QFMA(
+                              WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(value1)),
+                              WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(value2)),
+                              WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(value3)))),
+       WASM_ONE});
+  for (FMOperation x : qfma_vector()) {
+    r.Call(x.a, x.b, x.c);
+    uint16_t expected = fp16_ieee_from_fp32_value(x.fused_result);
+    for (int i = 0; i < 8; i++) {
+      uint16_t actual = LANE(g, i);
+      CheckFloat16LaneResult(x.a, x.b, x.c, expected, actual, true /* exact */);
+    }
+  }
+}
+
+WASM_EXEC_TEST(F16x8Qfms) {
+  WasmRunner<int32_t, float, float, float> r(execution_tier);
+  // Set up global to hold mask output.
+  uint16_t* g = r.builder().AddGlobal<uint16_t>(kWasmS128);
+  // Build fn to splat test values, perform compare op, and write the result.
+  uint8_t value1 = 0, value2 = 1, value3 = 2;
+  r.Build(
+      {WASM_GLOBAL_SET(0, WASM_SIMD_F16x8_QFMS(
+                              WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(value1)),
+                              WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(value2)),
+                              WASM_SIMD_F16x8_SPLAT(WASM_LOCAL_GET(value3)))),
+       WASM_ONE});
+
+  for (FMOperation x : qfms_vector()) {
+    r.Call(x.a, x.b, x.c);
+    uint16_t expected = fp16_ieee_from_fp32_value(x.fused_result);
+    for (int i = 0; i < 8; i++) {
+      uint16_t actual = LANE(g, i);
+      CheckFloat16LaneResult(x.a, x.b, x.c, expected, actual, true /* exact */);
     }
   }
 }

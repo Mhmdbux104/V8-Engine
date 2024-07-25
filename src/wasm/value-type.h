@@ -988,8 +988,8 @@ using FunctionSig = Signature<ValueType>;
   V(I64, 16U, Uint16)        \
   V(I64, 32S, Int32)         \
   V(I64, 32U, Uint32)        \
-  V(F32, F16, Float16)       \
   V(F32, , Float32)          \
+  V(F32, F16, Float16)       \
   V(F64, , Float64)          \
   V(S128, , Simd128)
 
@@ -1076,8 +1076,8 @@ class LoadType {
   V(I64, 8, Word8)            \
   V(I64, 16, Word16)          \
   V(I64, 32, Word32)          \
-  V(F32, F16, Float16)        \
   V(F32, , Float32)           \
+  V(F32, F16, Float16)        \
   V(F64, , Float64)           \
   V(S128, , Simd128)
 

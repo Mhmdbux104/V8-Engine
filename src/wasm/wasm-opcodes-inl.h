@@ -137,7 +137,7 @@ constexpr bool WasmOpcodes::IsRelaxedSimdOpcode(WasmOpcode opcode) {
 }
 
 constexpr bool WasmOpcodes::IsFP16SimdOpcode(WasmOpcode opcode) {
-  return opcode >= kExprF16x8Splat && opcode <= kExprF32x4PromoteLowF16x8;
+  return opcode >= kExprF16x8Splat && opcode <= kExprF16x8Qfms;
 }
 
 #if DEBUG
@@ -255,7 +255,7 @@ constexpr const FunctionSig* WasmOpcodes::Signature(WasmOpcode opcode) {
       return impl::kCachedSigs[impl::kShortSigTable[opcode]];
     case kSimdPrefix: {
       // Handle SIMD MVP opcodes (in [0xfd00, 0xfdff]).
-      if (opcode <= 0xfdff) {
+      if (opcode <= 0xfdff || (opcode >= 0xfd120 && opcode < 0xfd130)) {
         DCHECK_LE(0xfd00, opcode);
         return impl::kCachedSigs[impl::kSimdExprSigTable[opcode & 0xff]];
       }
