@@ -62,7 +62,7 @@ declare_args() {
   v8_embedder_string = ""
 
   # Sets -dENABLE_DISASSEMBLER.
-  v8_enable_disassembler = ""
+  v8_enable_disassembler = true
 
   # Sets the number of internal fields on promise objects.
   v8_promise_internal_field_count = 0
@@ -142,7 +142,7 @@ declare_args() {
   v8_enable_verify_csa = false
 
   # Sets -dOBJECT_PRINT.
-  v8_enable_object_print = ""
+  v8_enable_object_print = true
 
   # Sets -dV8_TRACE_MAPS.
   v8_enable_trace_maps = ""
@@ -1089,9 +1089,7 @@ config("features") {
   if (v8_embedder_string != "") {
     defines += [ "V8_EMBEDDER_STRING=\"$v8_embedder_string\"" ]
   }
-  if (v8_enable_disassembler || v8_log_builtins_block_count_input != "") {
-    defines += [ "ENABLE_DISASSEMBLER" ]
-  }
+  defines += [ "ENABLE_DISASSEMBLER" ]
   if (v8_log_builtins_block_count_input != "") {
     defines += [ "LOG_BUILTIN_BLOCK_COUNT" ]
   }
@@ -1116,9 +1114,7 @@ config("features") {
   if (v8_enable_private_mapping_fork_optimization) {
     defines += [ "V8_ENABLE_PRIVATE_MAPPING_FORK_OPTIMIZATION" ]
   }
-  if (v8_enable_object_print) {
-    defines += [ "OBJECT_PRINT" ]
-  }
+  defines += [ "OBJECT_PRINT" ]
   if (v8_enable_verify_heap) {
     defines += [ "VERIFY_HEAP" ]
   }
