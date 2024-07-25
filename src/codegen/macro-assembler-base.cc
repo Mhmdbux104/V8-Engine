@@ -19,7 +19,19 @@ MacroAssemblerBase::MacroAssemblerBase(Isolate* isolate,
                                        const AssemblerOptions& options,
                                        CodeObjectRequired create_code_object,
                                        std::unique_ptr<AssemblerBuffer> buffer)
-    : Assembler(options, std::move(buffer)), isolate_(isolate) {
+    : Assembler(isolate->allocator(), options, std::move(buffer)),
+      isolate_(isolate) {
+  if (create_code_object == CodeObjectRequired::kYes) {
+    code_object_ = Handle<HeapObject>::New(
+        ReadOnlyRoots(isolate).self_reference_marker(), isolate);
+  }
+}
+
+MacroAssemblerBase::MacroAssemblerBase(Isolate* isolate, Zone* zone,
+                                       const AssemblerOptions& options,
+                                       CodeObjectRequired create_code_object,
+                                       std::unique_ptr<AssemblerBuffer> buffer)
+    : Assembler(zone, options, std::move(buffer)), isolate_(isolate) {
   if (create_code_object == CodeObjectRequired::kYes) {
     code_object_ = Handle<HeapObject>::New(
         ReadOnlyRoots(isolate).self_reference_marker(), isolate);

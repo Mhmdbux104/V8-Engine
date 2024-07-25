@@ -98,7 +98,8 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
   class ScratchRegisterScope;
 
   explicit MaglevAssembler(Isolate* isolate, MaglevCodeGenState* code_gen_state)
-      : MacroAssembler(isolate, CodeObjectRequired::kNo),
+      : MacroAssembler(isolate, code_gen_state->compilation_info()->zone(),
+                       CodeObjectRequired::kNo),
         code_gen_state_(code_gen_state) {}
 
   static constexpr RegList GetAllocatableRegisters() {
@@ -700,6 +701,13 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
 #endif  // DEBUG
 
  private:
+  // Provided for testing.
+  MaglevAssembler(Isolate* isolate, MaglevCodeGenState* code_gen_state,
+                  Zone* zone)
+      : MacroAssembler(isolate, zone, CodeObjectRequired::kNo,
+                       std::unique_ptr<AssemblerBuffer>{}),
+        code_gen_state_(code_gen_state) {}
+
   inline constexpr int GetFramePointerOffsetForStackSlot(int index) {
     return StandardFrameConstants::kExpressionsOffset -
            index * kSystemPointerSize;
@@ -714,6 +722,8 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
   bool allow_call_ = false;
   bool allow_deferred_call_ = false;
 #endif  // DEBUG
+
+  friend class MaglevAssemblerTest;
 };
 
 class SaveRegisterStateForCall {
