@@ -629,11 +629,13 @@ void WasmTableObject::UpdateDispatchTables(
       isolate->counters()->wasm_reloc_size()->Increment(
           wasm_code->reloc_info().length());
     }
-    Tagged<HeapObject> ref =
-        capi_function->shared()->wasm_capi_function_data()->internal()->ref();
+    Tagged<HeapObject> implicit_arg = capi_function->shared()
+                                          ->wasm_capi_function_data()
+                                          ->internal()
+                                          ->implicit_arg();
     Address call_target = wasm_code->instruction_start();
     trusted_instance_data->dispatch_table(table_index)
-        ->Set(entry_index, ref, call_target, canonical_type_index
+        ->Set(entry_index, implicit_arg, call_target, canonical_type_index
 #if V8_ENABLE_DRUMBRAKE
               ,
               WasmDispatchTable::kInvalidFunctionIndex
@@ -1717,7 +1719,7 @@ Handle<JSFunction> WasmInternalFunction::GetOrCreateExternal(
   //   refers to the imported instance.
   // It cannot be a JS/C API function as for those, the external function is set
   // at creation.
-  DirectHandle<TrustedObject> ref{internal->ref(), isolate};
+  DirectHandle<TrustedObject> ref{internal->implicit_arg(), isolate};
   DirectHandle<WasmTrustedInstanceData> instance_data =
       IsWasmTrustedInstanceData(*ref)
           ? Cast<WasmTrustedInstanceData>(ref)
@@ -2704,7 +2706,7 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
                                              expected_arity, suspend)
                 .ToHandleChecked();
         DirectHandle<WasmImportData> import_data{
-            Cast<WasmImportData>(internal_function->ref()), isolate};
+            Cast<WasmImportData>(internal_function->implicit_arg()), isolate};
         import_data->set_code(*wrapper_code);
         internal_function->set_call_target(Builtins::EntryOf(
             Builtin::kWasmToOnHeapWasmToJsTrampoline, isolate));
@@ -2732,12 +2734,13 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
 }
 
 Tagged<JSReceiver> WasmJSFunctionData::GetCallable() const {
-  return Cast<JSReceiver>(Cast<WasmImportData>(internal()->ref())->callable());
+  return Cast<JSReceiver>(
+      Cast<WasmImportData>(internal()->implicit_arg())->callable());
 }
 
 wasm::Suspend WasmJSFunctionData::GetSuspend() const {
   return static_cast<wasm::Suspend>(
-      Cast<WasmImportData>(internal()->ref())->suspend());
+      Cast<WasmImportData>(internal()->implicit_arg())->suspend());
 }
 
 const wasm::FunctionSig* WasmJSFunctionData::GetSignature() const {

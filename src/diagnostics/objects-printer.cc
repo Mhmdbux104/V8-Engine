@@ -515,7 +515,7 @@ void DoPrintElements(std::ostream& os, Tagged<Object> object, int length) {
 
 struct Fp16Printer {
   uint16_t val;
-  Fp16Printer(float f) : val(fp16_ieee_from_fp32_value(f)) {}
+  explicit Fp16Printer(float f) : val(fp16_ieee_from_fp32_value(f)) {}
   operator float() const { return fp16_ieee_to_fp32_value(val); }
 };
 
@@ -2765,7 +2765,7 @@ void WasmImportData::WasmImportDataPrint(std::ostream& os) {
 void WasmInternalFunction::WasmInternalFunctionPrint(std::ostream& os) {
   PrintHeader(os, "WasmInternalFunction");
   os << "\n - call target: " << reinterpret_cast<void*>(call_target());
-  os << "\n - ref: " << Brief(ref());
+  os << "\n - implicit arg: " << Brief(implicit_arg());
   os << "\n - external: " << Brief(external());
   os << "\n";
 }
