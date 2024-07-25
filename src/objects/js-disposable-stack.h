@@ -51,6 +51,10 @@ class JSDisposableStackBase
   DEFINE_TORQUE_GENERATED_DISPOSABLE_STACK_STATUS()
   inline DisposableStackState state() const;
   inline void set_state(DisposableStackState value);
+  inline bool needsAwait() const;
+  inline void set_needsAwait(bool value);
+  inline bool hasAwaited() const;
+  inline void set_hasAwaited(bool value);
   DECL_INT_ACCESSORS(length)
 
   enum class AsyncDisposableStackContextSlots {
