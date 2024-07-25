@@ -3253,8 +3253,8 @@ void MarkCompactCollector::ProcessOldCodeCandidates() {
     // Baseline code or BytecodeArray which is still alive. If the sandbox is
     // enabled, the slot may be empty though as BytecodeArrays are referenced
     // through an indirect pointer. In that case, no action is necessary here.
-    ObjectSlot slot =
-        flushing_candidate->RawField(SharedFunctionInfo::kFunctionDataOffset);
+    ObjectSlot slot = flushing_candidate->RawField(
+        SharedFunctionInfo::kUntrustedFunctionDataOffset);
     if (IsHeapObject(*slot)) {
       RecordSlot(flushing_candidate, slot, Cast<HeapObject>(*slot));
     }
