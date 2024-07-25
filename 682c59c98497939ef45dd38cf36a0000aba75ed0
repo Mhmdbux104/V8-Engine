@@ -16,6 +16,24 @@
       "message": "Hi Jakob and Ilya,\n\na long while ago wasm global variables were changed to *not* be little endian enforced anymore: https://chromium-review.googlesource.com/c/v8/v8/+/2944437\nLane numbers are reversed on LE vs BE platforms, i.e lane 0 is the left most lane on a big endian vector register, therefore we introduced the `LANE` macro so when you interact with LANE[0] it gets to choose the correct lane based on the platform endianness.\n\nHere tho https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-external-refs.cc;l\u003d633 you are manipulating memory directly as a LE ordering which fails cctests on BE.\n\nNow the solution is to either remove LANE for these two tests or change f16x8_demote_f32x4_zero_wrapper and f16x8_demote_f64x2_zero_wrapper.",
       "revId": "682c59c98497939ef45dd38cf36a0000aba75ed0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7def9154_5fa029c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-25T17:03:35Z",
+      "side": 1,
+      "message": "I could be missing something, but I think that it\u0027s the implementation that needs to change. The semantics of the `f16x8.demote_f32x4_zero` instruction is that the four f32 inputs are used to put f16 values into lanes 0 through 3, while lanes 4 through 7 are zeroed out (for lack of other value to put there). Whether lanes 0-3 are rightmost or leftmost doesn\u0027t matter for this; if a lane extracting instruction afterwards retrieved the value from lane 0, that should give the same result regardless of LE/BE hardware. See also `WASM_EXEC_TEST(F32x4DemoteF64x2Zero)` in `test-run-wasm-simd.cc` for 64-\u003e32 precedent.",
+      "parentUuid": "d4ae6b00_88a1a003",
+      "revId": "682c59c98497939ef45dd38cf36a0000aba75ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
