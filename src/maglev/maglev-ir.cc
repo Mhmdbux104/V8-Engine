@@ -4079,15 +4079,14 @@ void ExtendPropertiesBackingStore::GenerateCode(MaglevAssembler* masm,
 
   // Copy existing properties over.
   {
-    RegisterSnapshot snapshot = register_snapshot();
-    snapshot.live_registers.set(object);
-    snapshot.live_registers.set(old_property_array);
-    snapshot.live_registers.set(new_property_array);
-    snapshot.live_tagged_registers.set(object);
-    snapshot.live_tagged_registers.set(old_property_array);
-    snapshot.live_tagged_registers.set(new_property_array);
-
     for (int i = 0; i < old_length_; ++i) {
+      RegisterSnapshot snapshot = register_snapshot();
+      snapshot.live_registers.set(object);
+      snapshot.live_registers.set(old_property_array);
+      snapshot.live_registers.set(new_property_array);
+      snapshot.live_tagged_registers.set(object);
+      snapshot.live_tagged_registers.set(old_property_array);
+      snapshot.live_tagged_registers.set(new_property_array);
       __ LoadTaggedFieldWithoutDecompressing(
           scratch, old_property_array, PropertyArray::OffsetOfElementAt(i));
 
@@ -4138,10 +4137,12 @@ void ExtendPropertiesBackingStore::GenerateCode(MaglevAssembler* masm,
 
   {
     RegisterSnapshot snapshot = register_snapshot();
-    // new_property_array needs to be live since we'll return it.
+    snapshot.live_registers.set(object);
+    snapshot.live_registers.set(old_property_array);
     snapshot.live_registers.set(new_property_array);
+    snapshot.live_tagged_registers.set(object);
+    snapshot.live_tagged_registers.set(old_property_array);
     snapshot.live_tagged_registers.set(new_property_array);
-
     __ StoreTaggedFieldWithWriteBarrier(
         object, JSObject::kPropertiesOrHashOffset, new_property_array, snapshot,
         MaglevAssembler::kValueIsDecompressed,
