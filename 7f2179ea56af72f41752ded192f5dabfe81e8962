@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32679717_530a258d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-25T13:53:35Z",
+      "side": 1,
+      "message": "PTAL! \n\nBit of a complex CL, sorry about that! I suggest that you have a look at the doc linked in the description to follow what\u0027s happening ;)",
+      "revId": "7f2179ea56af72f41752ded192f5dabfe81e8962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
