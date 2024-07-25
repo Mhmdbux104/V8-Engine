@@ -289,11 +289,11 @@ TEST(F16x8DemoteF32x4Zero) {
     r.Call(x);
     uint16_t expected = fp16_ieee_from_fp32_value(x);
     for (int i = 0; i < 4; i++) {
-      uint16_t actual = LANE(g, i);
+      uint16_t actual = g[i];
       CheckFloat16LaneResult(x, x, expected, actual, true);
     }
     for (int i = 4; i < 8; i++) {
-      uint16_t actual = LANE(g, i);
+      uint16_t actual = g[i];
       CheckFloat16LaneResult(x, x, 0, actual, true);
     }
   }
@@ -312,11 +312,11 @@ TEST(F16x8DemoteF64x2Zero) {
     r.Call(x);
     uint16_t expected = DoubleToFloat16(x);
     for (int i = 0; i < 2; i++) {
-      uint16_t actual = LANE(g, i);
+      uint16_t actual = g[i];
       CheckFloat16LaneResult(x, x, expected, actual, true);
     }
     for (int i = 2; i < 8; i++) {
-      uint16_t actual = LANE(g, i);
+      uint16_t actual = g[i];
       CheckFloat16LaneResult(x, x, 0, actual, true);
     }
   }
