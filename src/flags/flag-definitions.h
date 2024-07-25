@@ -598,10 +598,6 @@ DEFINE_WEAK_IMPLICATION(maglev_future, maglev_escape_analysis)
 // trampolines while we are executing a C++ code.
 DEFINE_NEG_IMPLICATION(maglev_inline_api_calls, compact_code_space_with_stack)
 
-DEFINE_EXPERIMENTAL_FEATURE(
-    maglev_extend_properties_backing_store,
-    "Generate code for extending properties backing store when needed")
-
 DEFINE_UINT(
     concurrent_maglev_max_threads, 2,
     "max number of threads that concurrent Maglev can use (0 for unbounded)")
@@ -648,7 +644,7 @@ DEFINE_BOOL(maglev_break_on_entry, false, "insert an int3 on maglev entries")
 DEFINE_BOOL(maglev_print_feedback, true,
             "print feedback vector for maglev compiled code")
 
-DEFINE_BOOL(print_maglev_code, false, "print maglev code")
+DEFINE_BOOL(print_maglev_code, true, "print maglev code")
 DEFINE_BOOL(trace_maglev_graph_building, false, "trace maglev graph building")
 DEFINE_BOOL(trace_maglev_loop_speeling, false, "trace maglev loop SPeeling")
 DEFINE_WEAK_IMPLICATION(trace_maglev_graph_building, trace_maglev_loop_speeling)
@@ -660,7 +656,7 @@ DEFINE_IMPLICATION(trace_maglev_inlining_verbose, trace_maglev_inlining)
 #ifdef V8_ENABLE_MAGLEV_GRAPH_PRINTER
 DEFINE_BOOL(print_maglev_deopt_verbose, false, "print verbose deopt info")
 DEFINE_WEAK_IMPLICATION(trace_deopt_verbose, print_maglev_deopt_verbose)
-DEFINE_BOOL(print_maglev_graph, false, "print the final maglev graph")
+DEFINE_BOOL(print_maglev_graph, true, "print the final maglev graph")
 DEFINE_BOOL(print_maglev_graphs, false, "print maglev graph across all phases")
 DEFINE_BOOL(trace_maglev_phi_untagging, false, "trace maglev phi untagging")
 DEFINE_BOOL(trace_maglev_regalloc, false, "trace maglev register allocation")
