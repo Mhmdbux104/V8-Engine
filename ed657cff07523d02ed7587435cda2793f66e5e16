@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "091039ae_a70fa45a",
+        "filename": "test/mjsunit/compiler/dataview-set.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-25T06:26:01Z",
+      "side": 1,
+      "message": "Ok; I assumed that it would be something similar to 0xdeadbeefdeadbeefn, but I now realized it\u0027s not :x",
+      "parentUuid": "45447446_a8d13c55",
+      "range": {
+        "startLine": 132,
+        "startChar": 17,
+        "endLine": 132,
+        "endChar": 37
+      },
+      "revId": "ed657cff07523d02ed7587435cda2793f66e5e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec9517a4_8ac903b2",
@@ -137,6 +161,30 @@
       "side": 1,
       "message": "the constant is LE, and its written with LE\u003dtrue, so the final buffer contains BE.",
       "parentUuid": "ec9517a4_8ac903b2",
+      "range": {
+        "startLine": 135,
+        "startChar": 13,
+        "endLine": 135,
+        "endChar": 32
+      },
+      "revId": "ed657cff07523d02ed7587435cda2793f66e5e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7293ef21_91e24cad",
+        "filename": "test/mjsunit/compiler/dataview-set.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-25T06:26:01Z",
+      "side": 1,
+      "message": "Ah right, I missed that; makes sense.",
+      "parentUuid": "6641dd67_3273fd2d",
       "range": {
         "startLine": 135,
         "startChar": 13,
