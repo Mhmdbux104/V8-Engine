@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ae6b00_88a1a003",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-25T15:14:07Z",
+      "side": 1,
+      "message": "Hi Jakob and Ilya,\n\na long while ago wasm global variables were changed to *not* be little endian enforced anymore: https://chromium-review.googlesource.com/c/v8/v8/+/2944437\nLane numbers are reversed on LE vs BE platforms, i.e lane 0 is the left most lane on a big endian vector register, therefore we introduced the `LANE` macro so when you interact with LANE[0] it gets to choose the correct lane based on the platform endianness.\n\nHere tho https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-external-refs.cc;l\u003d633 you are manipulating memory directly as a LE ordering which fails cctests on BE.\n\nNow the solution is to either remove LANE for these two tests or change f16x8_demote_f32x4_zero_wrapper and f16x8_demote_f64x2_zero_wrapper.",
+      "revId": "682c59c98497939ef45dd38cf36a0000aba75ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
