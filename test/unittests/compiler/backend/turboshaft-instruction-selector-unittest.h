@@ -406,6 +406,34 @@ class TurboshaftInstructionSelectorTest : public TestWithNativeContextAndZone {
     FOREACH_SIMD_128_UNARY_OPCODE(DECL_SIMD128_UNOP)
 #undef DECL_SIMD128_UNOP
 
+#define DECL_SIMD128_EXTRACT_LANE(Name, Suffix)                                \
+  V<Any> Name##Suffix##ExtractLane(OpIndex input, uint8_t lane) {              \
+    return Simd128ExtractLane(                                                 \
+        V<Simd128>(input), Simd128ExtractLaneOp::Kind::k##Name##Suffix, lane); \
+  }
+    DECL_SIMD128_EXTRACT_LANE(I8x16, S)
+    DECL_SIMD128_EXTRACT_LANE(I8x16, U)
+    DECL_SIMD128_EXTRACT_LANE(I16x8, S)
+    DECL_SIMD128_EXTRACT_LANE(I16x8, U)
+    DECL_SIMD128_EXTRACT_LANE(I32x4, )
+    DECL_SIMD128_EXTRACT_LANE(I64x2, )
+    DECL_SIMD128_EXTRACT_LANE(F32x4, )
+    DECL_SIMD128_EXTRACT_LANE(F64x2, )
+#undef DECL_SIMD128_EXTRACT_LANE
+
+#define DECL_SIMD128_REDUCE(Op, Type)                         \
+  V<Any> Type##Op(OpIndex input) {                            \
+    return Simd128Reduce(V<Simd128>(input),                   \
+                         Simd128ReduceOp::Kind::k##Type##Op); \
+  }
+    DECL_SIMD128_REDUCE(AddReduce, I8x16)
+    DECL_SIMD128_REDUCE(AddReduce, I16x8)
+    DECL_SIMD128_REDUCE(AddReduce, I32x4)
+    DECL_SIMD128_REDUCE(AddReduce, I64x2)
+    DECL_SIMD128_REDUCE(AddReduce, F32x4)
+    DECL_SIMD128_REDUCE(AddReduce, F64x2)
+#undef DECL_SIMD128_REDUCE
+
 #endif  // V8_ENABLE_WEBASSEMBLY
 
    private:

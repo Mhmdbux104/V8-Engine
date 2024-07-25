@@ -1668,6 +1668,16 @@ Node* ScheduleBuilder::ProcessOperation(const Simd128UnaryOp& op) {
   }
 }
 
+Node* ScheduleBuilder::ProcessOperation(const Simd128ReduceOp& op) {
+  switch (op.kind) {
+#define HANDLE_KIND(kind)              \
+  case Simd128ReduceOp::Kind::k##kind: \
+    return AddNode(machine.kind(), {GetNode(op.input())});
+    FOREACH_SIMD_128_REDUCE_OPTIONAL_OPCODE(HANDLE_KIND);
+#undef HANDLE_KIND
+  }
+}
+
 Node* ScheduleBuilder::ProcessOperation(const Simd128ShiftOp& op) {
   switch (op.kind) {
 #define HANDLE_KIND(kind)             \
