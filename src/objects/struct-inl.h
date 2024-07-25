@@ -40,6 +40,19 @@ void AccessorPair::set(AccessorComponent component, Tagged<Object> value) {
   }
 }
 
+void AccessorPair::SetAutoAccessorTemplate(Tagged<Smi> index) {
+  CHECK(IsSmi(index));
+  set_getter(index);
+  set_setter(Smi::FromInt(Smi::ToInt(index) + 1));
+}
+
+void AccessorPair::SetAutoAccessorTemplate(Tagged<Smi> index,
+                                           ReleaseStoreTag tag) {
+  CHECK(IsSmi(index));
+  set_getter(index, tag);
+  set_setter(Smi::FromInt(Smi::ToInt(index) + 1), tag);
+}
+
 void AccessorPair::set(AccessorComponent component, Tagged<Object> value,
                        ReleaseStoreTag tag) {
   if (component == ACCESSOR_GETTER) {

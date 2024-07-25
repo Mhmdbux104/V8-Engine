@@ -350,6 +350,10 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                                  ClassLiteralProperty* property,
                                  ClassLiteralProperty::Kind kind,
                                  bool is_static, ClassInfo* class_info);
+  void DeclareAutoAccessor(ClassScope* scope, ClassLiteralProperty* property,
+                           bool is_static, bool is_private,
+                           bool is_computed_name, ClassInfo* class_info,
+                           const AstRawString* name);
   void DeclarePublicClassMethod(const AstRawString* class_name,
                                 ClassLiteralProperty* property,
                                 bool is_constructor, ClassInfo* class_info);
@@ -434,6 +438,15 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   // Factory methods.
   FunctionLiteral* DefaultConstructor(const AstRawString* name, bool call_super,
                                       int pos, int end_pos);
+
+  FunctionLiteral* AutoAccessorGetter(Variable* name_var,
+                                      const AstRawString* name, int pos);
+
+  FunctionLiteral* AutoAccessorSetter(Variable* name_var,
+                                      const AstRawString* name, int pos);
+
+  Expression* NewEmptyAutoAccessorExpression(Expression* value, int& count,
+                                             int pos);
 
   // Skip over a lazy function, either using cached data if we have it, or
   // by parsing the function with PreParser. Consumes the ending }.

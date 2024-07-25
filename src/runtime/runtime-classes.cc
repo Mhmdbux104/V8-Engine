@@ -793,5 +793,18 @@ RUNTIME_FUNCTION(Runtime_StoreKeyedToSuper) {
                             StoreOrigin::kMaybeKeyed));
 }
 
+RUNTIME_FUNCTION(Runtime_MakeAutoAccessors) {
+  HandleScope scope(isolate);
+  // According to the spec the accessor storage for "accessor x" has the private
+  // name "x accessor storage". For the implementation we use the same name for
+  // the accessor storage as for the private name, but with a new private
+  // symbol that is never exposed.
+  DirectHandle<JSFunction> getter = args.at<JSFunction>(0);
+  DirectHandle<JSFunction> setter = args.at<JSFunction>(1);
+  DirectHandle<AccessorPair> pair = isolate->factory()->NewAccessorPair();
+  pair->SetComponents(*getter, *setter);
+  return *pair;
+}
+
 }  // namespace internal
 }  // namespace v8

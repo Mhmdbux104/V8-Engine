@@ -72,6 +72,9 @@ class AccessorPair : public TorqueGeneratedAccessorPair<AccessorPair, Struct> {
   // Set both components, skipping arguments which are a JavaScript null.
   inline void SetComponents(Tagged<Object> getter, Tagged<Object> setter);
 
+  inline void SetAutoAccessorTemplate(Tagged<Smi> index);
+  inline void SetAutoAccessorTemplate(Tagged<Smi> index, ReleaseStoreTag tag);
+
   inline bool Equals(Tagged<Object> getter_value, Tagged<Object> setter_value);
 
   using BodyDescriptor = StructBodyDescriptor;

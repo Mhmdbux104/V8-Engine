@@ -504,6 +504,14 @@ void AstTraversalVisitor<Subclass>::VisitClassLiteral(ClassLiteral* expr) {
 }
 
 template <class Subclass>
+void AstTraversalVisitor<Subclass>::VisitAutoAccessorExpression(
+    AutoAccessorExpression* expr) {
+  PROCESS_EXPRESSION(expr);
+  RECURSE_EXPRESSION(Visit(expr->getter()));
+  RECURSE_EXPRESSION(Visit(expr->setter()));
+}
+
+template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitInitializeClassMembersStatement(
     InitializeClassMembersStatement* stmt) {
   PROCESS_NODE(stmt);
@@ -539,6 +547,14 @@ void AstTraversalVisitor<Subclass>::VisitInitializeClassStaticElementsStatement(
     }
   }
 }
+
+template <class Subclass>
+void AstTraversalVisitor<Subclass>::VisitAutoAccessorGetterStatement(
+    AutoAccessorGetterStatement* stmt) {}
+
+template <class Subclass>
+void AstTraversalVisitor<Subclass>::VisitAutoAccessorSetterStatement(
+    AutoAccessorSetterStatement* stmt) {}
 
 template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitSpread(Spread* expr) {
