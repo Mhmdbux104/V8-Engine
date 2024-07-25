@@ -34,6 +34,24 @@
       "parentUuid": "d4ae6b00_88a1a003",
       "revId": "682c59c98497939ef45dd38cf36a0000aba75ed0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91891aa8_5dacecb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-07-25T18:37:30Z",
+      "side": 1,
+      "message": "sounds good, I\u0027ve update the CL to change the implementation and pack the data on the opposite side on BE.",
+      "parentUuid": "7def9154_5fa029c1",
+      "revId": "682c59c98497939ef45dd38cf36a0000aba75ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
