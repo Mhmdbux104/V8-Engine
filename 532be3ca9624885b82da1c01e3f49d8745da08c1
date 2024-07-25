@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fbb2e9e_69756e1f",
+        "filename": "src/objects/compilation-cache-table-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-07-25T09:06:38Z",
+      "side": 1,
+      "message": "Besides this `DCHECK_EQ` instead of the branch, the code (for `EvalCache`) is equivalent % indentation. Gerrit fails to highlight this proberly 😞",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 53
+      },
+      "revId": "532be3ca9624885b82da1c01e3f49d8745da08c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
