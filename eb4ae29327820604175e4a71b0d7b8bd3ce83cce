@@ -16,6 +16,121 @@
       "message": "PTAL\nSorry it\u0027s a big one.",
       "revId": "eb4ae29327820604175e4a71b0d7b8bd3ce83cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "751c6f3f_b674bed1",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-25T12:58:47Z",
+      "side": 1,
+      "message": "Q: I read this correctly, this means no smis here, compared to the old version?",
+      "range": {
+        "startLine": 660,
+        "startChar": 0,
+        "endLine": 660,
+        "endChar": 76
+      },
+      "revId": "eb4ae29327820604175e4a71b0d7b8bd3ce83cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5470391_73148ee3",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-25T12:58:47Z",
+      "side": 1,
+      "message": "This is triggered automatically by the heap verifier for all objects with separate instance types (see space visitor methods [1])\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/new-spaces.cc;drc\u003d4268052f5025da8b928c9e59a04493b396acaad3;bpv\u003d1;bpt\u003d1;l\u003d646",
+      "range": {
+        "startLine": 1986,
+        "startChar": 0,
+        "endLine": 1986,
+        "endChar": 45
+      },
+      "revId": "eb4ae29327820604175e4a71b0d7b8bd3ce83cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "622694bb_c090890b",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2008,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-25T12:58:47Z",
+      "side": 1,
+      "message": "This could be moved to IrRegExpDataVerify since it doesn\u0027t rely on any state from JSRegExp, no?",
+      "range": {
+        "startLine": 1993,
+        "startChar": 0,
+        "endLine": 2008,
+        "endChar": 74
+      },
+      "revId": "eb4ae29327820604175e4a71b0d7b8bd3ce83cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f565f05_b0a4d289",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2033,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-25T12:58:47Z",
+      "side": 1,
+      "message": "this as well should work on IrRegExpDataVerify",
+      "range": {
+        "startLine": 2016,
+        "startChar": 0,
+        "endLine": 2033,
+        "endChar": 13
+      },
+      "revId": "eb4ae29327820604175e4a71b0d7b8bd3ce83cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "231e99e3_34dd1c80",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-25T12:58:47Z",
+      "side": 1,
+      "message": "I hope this doesn\u0027t break some chrome-side tests due to the rename.",
+      "range": {
+        "startLine": 1873,
+        "startChar": 38,
+        "endLine": 1873,
+        "endChar": 48
+      },
+      "revId": "eb4ae29327820604175e4a71b0d7b8bd3ce83cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
