@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7fa394_eb6c6477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-25T12:44:25Z",
+      "side": 1,
+      "message": "Thanks, I didn\u0027t even get a mail on your comment because the CL is marked as WIP :) \n\nAddressed, and ready for review.",
+      "revId": "7e306661c4e81cc3ffb22b99c547a5308504cb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed1e7dc7_78b9bce9",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-07-24T10:55:50Z",
       "side": 1,
       "message": "Since this change is small enough: Do you want to also add the proper header?",
+      "range": {
+        "startLine": 1083,
+        "startChar": 0,
+        "endLine": 1083,
+        "endChar": 23
+      },
+      "revId": "7e306661c4e81cc3ffb22b99c547a5308504cb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a825fb_982e6860",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-25T12:44:25Z",
+      "side": 1,
+      "message": "Ack, why not. It\u0027s cleaner, even though `\u003coptional\u003e` seems to be transitively included everywhere already.\nDone.",
+      "parentUuid": "ed1e7dc7_78b9bce9",
       "range": {
         "startLine": 1083,
         "startChar": 0,
