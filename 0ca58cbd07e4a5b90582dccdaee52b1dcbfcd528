@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c463cf_970ab747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-25T12:11:01Z",
+      "side": 1,
+      "message": "I started doing more renamings, but this is getting huge! I\u0027ll land this CL as-is, and do more renamings in a follow-up.\n\nAs discussed offline, there are multiple options for new names, I am currently going for a mixture of \"data\" and \"implicit_arg\", depending on which fits better per context.\n\nI\u0027ll leave most comments unresolved so avoid comment spam (and a number of clicks on my side).",
+      "parentUuid": "11560bcd_5d4aa042",
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ffd7482_a47c6f96",
@@ -937,6 +955,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ad5e45_be04ffc2",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-25T12:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8148f71_6e704b9a",
+      "range": {
+        "startLine": 44,
+        "startChar": 28,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32c5cf40_3532cae3",
@@ -1502,6 +1544,30 @@
       "writtenOn": "2024-07-24T19:11:43Z",
       "side": 1,
       "message": "According to the CL description, this is no longer an accurate description.",
+      "range": {
+        "startLine": 56,
+        "startChar": 59,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "0ca58cbd07e4a5b90582dccdaee52b1dcbfcd528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c22fc9_6ba33c4c",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-25T12:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "519b8866_3b899041",
       "range": {
         "startLine": 56,
         "startChar": 59,
