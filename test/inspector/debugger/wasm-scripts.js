@@ -127,6 +127,13 @@ function trackScripts(debuggerParams) {
   Protocol.Debugger.enable(debuggerParams);
   Protocol.Debugger.onScriptParsed(handleScriptParsed);
 
+  function printDebugSymbols(symbols) {
+    if (symbols) {
+      return `debug symbols: [${symbols.map(symbol => `(type: ${symbol.type}, external_url:${symbol.externalURL})`)}]`;
+    }
+    return 'debug symbols: null';
+  }
+
   async function loadScript({
     url,
     scriptId,
@@ -139,8 +146,7 @@ function trackScripts(debuggerParams) {
     let stableId = nextStableId(scriptId);
     InspectorTest.log(`Session #${sessionId}: Script #${
         scripts.length} parsed. URL: ${url}. Script ID: ${
-        stableId}, Source map URL: ${sourceMapURL}, debug symbols: ${
-        debugSymbols.type}:${debugSymbols.externalURL}. module begin: ${
+        stableId}, Source map URL: ${sourceMapURL}, ${printDebugSymbols(debugSymbols)}. module begin: ${
         startColumn}, module end: ${endColumn}, code offset: ${codeOffset}`);
     let {result: {scriptSource, bytecode}} =
         await Protocol.Debugger.getScriptSource({scriptId});
