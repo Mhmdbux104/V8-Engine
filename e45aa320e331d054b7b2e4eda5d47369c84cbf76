@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99e6d49_791d39fb",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4443,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-07-25T20:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be50b758_bb1dd801",
+      "range": {
+        "startLine": 4443,
+        "startChar": 6,
+        "endLine": 4443,
+        "endChar": 30
+      },
+      "revId": "e45aa320e331d054b7b2e4eda5d47369c84cbf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fa8b92e_432a35db",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c942f9a_1ba8beac",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4496,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-07-25T20:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fa8b92e_432a35db",
+      "range": {
+        "startLine": 4496,
+        "startChar": 18,
+        "endLine": 4496,
+        "endChar": 33
+      },
+      "revId": "e45aa320e331d054b7b2e4eda5d47369c84cbf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fb36014_283c280d",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-07-25T14:31:52Z",
       "side": 1,
       "message": "```suggestion\n        int32_t end \u003d std::min(begin + kSplitMaxLength, source_length)\n```",
+      "range": {
+        "startLine": 4511,
+        "startChar": 22,
+        "endLine": 4511,
+        "endChar": 61
+      },
+      "revId": "e45aa320e331d054b7b2e4eda5d47369c84cbf76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c5e959f_4ee0e9c9",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4511,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-07-25T20:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fb36014_283c280d",
       "range": {
         "startLine": 4511,
         "startChar": 22,
