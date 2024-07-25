@@ -20,6 +20,7 @@ namespace compiler {
   V(Arm64Ldrh)                                             \
   V(Arm64LdrQ)                                             \
   V(Arm64LdrS)                                             \
+  V(Arm64LdrH)                                             \
   V(Arm64Ldrsb)                                            \
   V(Arm64LdrsbW)                                           \
   V(Arm64Ldrsh)                                            \
@@ -42,6 +43,7 @@ namespace compiler {
   V(Arm64Strh)                                             \
   V(Arm64StrQ)                                             \
   V(Arm64StrS)                                             \
+  V(Arm64StrH)                                             \
   V(Arm64StrW)                                             \
   V(Arm64StrWPair)                                         \
   V(Arm64LdrDecompressTaggedSigned)                        \
@@ -66,6 +68,14 @@ namespace compiler {
   V(Arm64F32x4Pmin)                     \
   V(Arm64F32x4Pmax)                     \
   V(Arm64F32x4DemoteF64x2Zero)          \
+  V(Arm64F32x4PromoteLowF16x8)          \
+  V(Arm64F16x8SConvertI16x8)            \
+  V(Arm64F16x8UConvertI16x8)            \
+  V(Arm64F16x8Qfma)                     \
+  V(Arm64F16x8Qfms)                     \
+  V(Arm64F16x8Pmin)                     \
+  V(Arm64F16x8Pmax)                     \
+  V(Arm64F16x8DemoteF32x4Zero)          \
   V(Arm64I64x2ShrU)                     \
   V(Arm64I64x2BitMask)                  \
   V(Arm64I32x4SConvertF32x4)            \
@@ -74,6 +84,8 @@ namespace compiler {
   V(Arm64I32x4Mul)                      \
   V(Arm64I16x8Q15MulRSatS)              \
   V(Arm64I16x8BitMask)                  \
+  V(Arm64I16x8SConvertF16x8)            \
+  V(Arm64I16x8UConvertF16x8)            \
   V(Arm64I8x16Shl)                      \
   V(Arm64I8x16ShrS)                     \
   V(Arm64I8x16SConvertI16x8)            \
@@ -314,12 +326,16 @@ namespace compiler {
   V(Arm64Float64Neg)                                 \
   V(Arm64Float64Sqrt)                                \
   V(Arm64Float64Fnmul)                               \
+  V(Arm64Float16RoundDown)                           \
   V(Arm64Float64RoundDown)                           \
+  V(Arm64Float16RoundUp)                             \
   V(Arm64Float32RoundUp)                             \
   V(Arm64Float64RoundUp)                             \
   V(Arm64Float64RoundTiesAway)                       \
+  V(Arm64Float16RoundTruncate)                       \
   V(Arm64Float32RoundTruncate)                       \
   V(Arm64Float64RoundTruncate)                       \
+  V(Arm64Float16RoundTiesEven)                       \
   V(Arm64Float32RoundTiesEven)                       \
   V(Arm64Float64RoundTiesEven)                       \
   V(Arm64Float64SilenceNaN)                          \

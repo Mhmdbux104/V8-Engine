@@ -39,6 +39,7 @@
 #include "src/base/overflowing-math.h"
 #include "src/utils/utils.h"
 #include "src/wasm/wasm-external-refs.h"
+#include "third_party/fp16/src/include/fp16.h"
 
 namespace v8::internal::wasm {
 
