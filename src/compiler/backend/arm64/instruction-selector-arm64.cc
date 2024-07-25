@@ -1701,6 +1701,141 @@ void InstructionSelectorT<TurbofanAdapter>::VisitLoadTransform(Node* node) {
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+<<<<<<< HEAD   (355837 Version 12.8.374.4)
+=======
+std::tuple<InstructionCode, ImmediateMode> GetLoadOpcodeAndImmediate(
+    turboshaft::MemoryRepresentation loaded_rep,
+    turboshaft::RegisterRepresentation result_rep) {
+  // NOTE: The meaning of `loaded_rep` = `MemoryRepresentation::AnyTagged()` is
+  // we are loading a compressed tagged field, while `result_rep` =
+  // `RegisterRepresentation::Tagged()` refers to an uncompressed tagged value.
+  using namespace turboshaft;  // NOLINT(build/namespaces)
+  switch (loaded_rep) {
+    case MemoryRepresentation::Int8():
+      DCHECK_EQ(result_rep, RegisterRepresentation::Word32());
+      return {kArm64LdrsbW, kLoadStoreImm8};
+    case MemoryRepresentation::Uint8():
+      DCHECK_EQ(result_rep, RegisterRepresentation::Word32());
+      return {kArm64Ldrb, kLoadStoreImm8};
+    case MemoryRepresentation::Int16():
+      DCHECK_EQ(result_rep, RegisterRepresentation::Word32());
+      return {kArm64LdrshW, kLoadStoreImm16};
+    case MemoryRepresentation::Uint16():
+      DCHECK_EQ(result_rep, RegisterRepresentation::Word32());
+      return {kArm64Ldrh, kLoadStoreImm16};
+    case MemoryRepresentation::Int32():
+    case MemoryRepresentation::Uint32():
+      DCHECK_EQ(result_rep, RegisterRepresentation::Word32());
+      return {kArm64LdrW, kLoadStoreImm32};
+    case MemoryRepresentation::Int64():
+    case MemoryRepresentation::Uint64():
+      DCHECK_EQ(result_rep, RegisterRepresentation::Word64());
+      return {kArm64Ldr, kLoadStoreImm64};
+    case MemoryRepresentation::Float16():
+      UNIMPLEMENTED();
+    case MemoryRepresentation::Float32():
+      DCHECK_EQ(result_rep, RegisterRepresentation::Float32());
+      return {kArm64LdrS, kLoadStoreImm32};
+    case MemoryRepresentation::Float64():
+      DCHECK_EQ(result_rep, RegisterRepresentation::Float64());
+      return {kArm64LdrD, kLoadStoreImm64};
+#ifdef V8_COMPRESS_POINTERS
+    case MemoryRepresentation::AnyTagged():
+    case MemoryRepresentation::TaggedPointer():
+      if (result_rep == RegisterRepresentation::Compressed()) {
+        return {kArm64LdrW, kLoadStoreImm32};
+      }
+      DCHECK_EQ(result_rep, RegisterRepresentation::Tagged());
+      return {kArm64LdrDecompressTagged, kLoadStoreImm32};
+    case MemoryRepresentation::TaggedSigned():
+      if (result_rep == RegisterRepresentation::Compressed()) {
+        return {kArm64LdrW, kLoadStoreImm32};
+      }
+      DCHECK_EQ(result_rep, RegisterRepresentation::Tagged());
+      return {kArm64LdrDecompressTaggedSigned, kLoadStoreImm32};
+#else
+    case MemoryRepresentation::AnyTagged():
+    case MemoryRepresentation::TaggedPointer():
+    case MemoryRepresentation::TaggedSigned():
+      return {kArm64Ldr, kLoadStoreImm64};
+#endif
+    case MemoryRepresentation::AnyUncompressedTagged():
+    case MemoryRepresentation::UncompressedTaggedPointer():
+    case MemoryRepresentation::UncompressedTaggedSigned():
+      DCHECK_EQ(result_rep, RegisterRepresentation::Tagged());
+      return {kArm64Ldr, kLoadStoreImm64};
+    case MemoryRepresentation::ProtectedPointer():
+      CHECK(V8_ENABLE_SANDBOX_BOOL);
+      return {kArm64LdrDecompressProtected, kNoImmediate};
+    case MemoryRepresentation::IndirectPointer():
+      UNREACHABLE();
+    case MemoryRepresentation::SandboxedPointer():
+      return {kArm64LdrDecodeSandboxedPointer, kLoadStoreImm64};
+    case MemoryRepresentation::Simd128():
+      return {kArm64LdrQ, kNoImmediate};
+    case MemoryRepresentation::Simd256():
+      UNREACHABLE();
+  }
+}
+
+std::tuple<InstructionCode, ImmediateMode> GetLoadOpcodeAndImmediate(
+    LoadRepresentation load_rep) {
+  switch (load_rep.representation()) {
+    case MachineRepresentation::kFloat32:
+      return {kArm64LdrS, kLoadStoreImm32};
+    case MachineRepresentation::kFloat64:
+      return {kArm64LdrD, kLoadStoreImm64};
+    case MachineRepresentation::kBit:  // Fall through.
+    case MachineRepresentation::kWord8:
+      return {load_rep.IsUnsigned()                            ? kArm64Ldrb
+              : load_rep.semantic() == MachineSemantic::kInt32 ? kArm64LdrsbW
+                                                               : kArm64Ldrsb,
+              kLoadStoreImm8};
+    case MachineRepresentation::kWord16:
+      return {load_rep.IsUnsigned()                            ? kArm64Ldrh
+              : load_rep.semantic() == MachineSemantic::kInt32 ? kArm64LdrshW
+                                                               : kArm64Ldrsh,
+              kLoadStoreImm16};
+    case MachineRepresentation::kWord32:
+      return {kArm64LdrW, kLoadStoreImm32};
+    case MachineRepresentation::kCompressedPointer:  // Fall through.
+    case MachineRepresentation::kCompressed:
+#ifdef V8_COMPRESS_POINTERS
+      return {kArm64LdrW, kLoadStoreImm32};
+#else
+      UNREACHABLE();
+#endif
+#ifdef V8_COMPRESS_POINTERS
+    case MachineRepresentation::kTaggedSigned:
+      return {kArm64LdrDecompressTaggedSigned, kLoadStoreImm32};
+    case MachineRepresentation::kTaggedPointer:
+    case MachineRepresentation::kTagged:
+      return {kArm64LdrDecompressTagged, kLoadStoreImm32};
+#else
+    case MachineRepresentation::kTaggedSigned:   // Fall through.
+    case MachineRepresentation::kTaggedPointer:  // Fall through.
+    case MachineRepresentation::kTagged:         // Fall through.
+#endif
+    case MachineRepresentation::kWord64:
+      return {kArm64Ldr, kLoadStoreImm64};
+    case MachineRepresentation::kProtectedPointer:
+      CHECK(V8_ENABLE_SANDBOX_BOOL);
+      return {kArm64LdrDecompressProtected, kNoImmediate};
+    case MachineRepresentation::kSandboxedPointer:
+      return {kArm64LdrDecodeSandboxedPointer, kLoadStoreImm64};
+    case MachineRepresentation::kSimd128:
+      return {kArm64LdrQ, kNoImmediate};
+    case MachineRepresentation::kFloat16:
+      UNIMPLEMENTED();
+    case MachineRepresentation::kSimd256:  // Fall through.
+    case MachineRepresentation::kMapWord:  // Fall through.
+    case MachineRepresentation::kIndirectPointer:  // Fall through.
+    case MachineRepresentation::kNone:
+      UNREACHABLE();
+  }
+}
+
+>>>>>>> CHANGE (a98fec [arm64] ISel: Fix non-pointer-compression for crrev.com/c/57)
 template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitLoad(node_t node) {
   InstructionCode opcode = kArchNop;
