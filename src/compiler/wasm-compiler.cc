@@ -4172,6 +4172,30 @@ Node* WasmGraphBuilder::BuildF32x4NearestInt(Node* input) {
   return BuildCFuncInstruction(ref, type, input);
 }
 
+Node* WasmGraphBuilder::BuildF16x8Ceil(Node* input) {
+  MachineType type = MachineType::Simd128();
+  ExternalReference ref = ExternalReference::wasm_f16x8_ceil();
+  return BuildCFuncInstruction(ref, type, input);
+}
+
+Node* WasmGraphBuilder::BuildF16x8Floor(Node* input) {
+  MachineType type = MachineType::Simd128();
+  ExternalReference ref = ExternalReference::wasm_f16x8_floor();
+  return BuildCFuncInstruction(ref, type, input);
+}
+
+Node* WasmGraphBuilder::BuildF16x8Trunc(Node* input) {
+  MachineType type = MachineType::Simd128();
+  ExternalReference ref = ExternalReference::wasm_f16x8_trunc();
+  return BuildCFuncInstruction(ref, type, input);
+}
+
+Node* WasmGraphBuilder::BuildF16x8NearestInt(Node* input) {
+  MachineType type = MachineType::Simd128();
+  ExternalReference ref = ExternalReference::wasm_f16x8_nearest_int();
+  return BuildCFuncInstruction(ref, type, input);
+}
+
 void WasmGraphBuilder::PrintDebugName(Node* node) {
   PrintF("#%d:%s", node->id(), node->op()->mnemonic());
 }
@@ -4247,6 +4271,8 @@ Node* WasmGraphBuilder::S128Zero() {
 Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
   has_simd_ = true;
   switch (opcode) {
+    case wasm::kExprF16x8Splat:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Splat(), inputs[0]);
     case wasm::kExprF64x2Splat:
       return graph()->NewNode(mcgraph()->machine()->F64x2Splat(), inputs[0]);
     case wasm::kExprF64x2Abs:
@@ -4422,6 +4448,95 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
                               inputs[0]);
     case wasm::kExprF32x4DemoteF64x2Zero:
       return graph()->NewNode(mcgraph()->machine()->F32x4DemoteF64x2Zero(),
+                              inputs[0]);
+    case wasm::kExprF32x4PromoteLowF16x8:
+      return graph()->NewNode(mcgraph()->machine()->F32x4PromoteLowF16x8(),
+                              inputs[0]);
+    case wasm::kExprF16x8SConvertI16x8:
+      return graph()->NewNode(mcgraph()->machine()->F16x8SConvertI16x8(),
+                              inputs[0]);
+    case wasm::kExprF16x8UConvertI16x8:
+      return graph()->NewNode(mcgraph()->machine()->F16x8UConvertI16x8(),
+                              inputs[0]);
+    case wasm::kExprF16x8Abs:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Abs(), inputs[0]);
+    case wasm::kExprF16x8Neg:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Neg(), inputs[0]);
+    case wasm::kExprF16x8Sqrt:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Sqrt(), inputs[0]);
+    case wasm::kExprF16x8Add:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Add(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Sub:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Sub(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Mul:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Mul(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Div:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Div(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Min:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Min(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Max:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Max(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Eq:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Eq(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Ne:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Ne(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Lt:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Lt(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Le:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Le(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Gt:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Lt(), inputs[1],
+                              inputs[0]);
+    case wasm::kExprF16x8Ge:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Le(), inputs[1],
+                              inputs[0]);
+    case wasm::kExprF16x8Qfma:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Qfma(), inputs[0],
+                              inputs[1], inputs[2]);
+    case wasm::kExprF16x8Qfms:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Qfms(), inputs[0],
+                              inputs[1], inputs[2]);
+    case wasm::kExprF16x8Pmin:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Pmin(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Pmax:
+      return graph()->NewNode(mcgraph()->machine()->F16x8Pmax(), inputs[0],
+                              inputs[1]);
+    case wasm::kExprF16x8Ceil:
+      // Architecture support for F16x8Ceil and Float16RoundUp is the same.
+      if (!mcgraph()->machine()->Float32RoundUp().IsSupported())
+        return BuildF16x8Ceil(inputs[0]);
+      return graph()->NewNode(mcgraph()->machine()->F16x8Ceil(), inputs[0]);
+    case wasm::kExprF16x8Floor:
+      // Architecture support for F16x8Floor and Float16RoundDown is the same.
+      if (!mcgraph()->machine()->Float32RoundDown().IsSupported())
+        return BuildF16x8Floor(inputs[0]);
+      return graph()->NewNode(mcgraph()->machine()->F16x8Floor(), inputs[0]);
+    case wasm::kExprF16x8Trunc:
+      // Architecture support for F16x8Trunc and Float16RoundTruncate is the
+      // same.
+      if (!mcgraph()->machine()->Float32RoundTruncate().IsSupported())
+        return BuildF16x8Trunc(inputs[0]);
+      return graph()->NewNode(mcgraph()->machine()->F16x8Trunc(), inputs[0]);
+    case wasm::kExprF16x8NearestInt:
+      // Architecture support for F16x8NearestInt and Float16RoundTiesEven is
+      // the same.
+      if (!mcgraph()->machine()->Float32RoundTiesEven().IsSupported())
+        return BuildF16x8NearestInt(inputs[0]);
+      return graph()->NewNode(mcgraph()->machine()->F16x8NearestInt(),
+                              inputs[0]);
+    case wasm::kExprF16x8DemoteF32x4Zero:
+      return graph()->NewNode(mcgraph()->machine()->F16x8DemoteF32x4Zero(),
                               inputs[0]);
     case wasm::kExprI64x2Splat:
       return graph()->NewNode(mcgraph()->machine()->I64x2Splat(), inputs[0]);
@@ -4606,6 +4721,12 @@ Node* WasmGraphBuilder::SimdOp(wasm::WasmOpcode opcode, Node* const* inputs) {
                               inputs[0]);
     case wasm::kExprI16x8Splat:
       return graph()->NewNode(mcgraph()->machine()->I16x8Splat(), inputs[0]);
+    case wasm::kExprI16x8SConvertF16x8:
+      return graph()->NewNode(mcgraph()->machine()->I16x8SConvertF16x8(),
+                              inputs[0]);
+    case wasm::kExprI16x8UConvertF16x8:
+      return graph()->NewNode(mcgraph()->machine()->I16x8UConvertF16x8(),
+                              inputs[0]);
     case wasm::kExprI16x8SConvertI8x16Low:
       return graph()->NewNode(mcgraph()->machine()->I16x8SConvertI8x16Low(),
                               inputs[0]);
@@ -4913,6 +5034,12 @@ Node* WasmGraphBuilder::SimdLaneOp(wasm::WasmOpcode opcode, uint8_t lane,
                               inputs[0]);
     case wasm::kExprF32x4ReplaceLane:
       return graph()->NewNode(mcgraph()->machine()->F32x4ReplaceLane(lane),
+                              inputs[0], inputs[1]);
+    case wasm::kExprF16x8ExtractLane:
+      return graph()->NewNode(mcgraph()->machine()->F16x8ExtractLane(lane),
+                              inputs[0]);
+    case wasm::kExprF16x8ReplaceLane:
+      return graph()->NewNode(mcgraph()->machine()->F16x8ReplaceLane(lane),
                               inputs[0], inputs[1]);
     case wasm::kExprI64x2ExtractLane:
       return graph()->NewNode(mcgraph()->machine()->I64x2ExtractLane(lane),
