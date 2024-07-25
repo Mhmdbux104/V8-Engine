@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc478a2c_2bfd9eea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-07-25T14:31:52Z",
+      "side": 1,
+      "message": "Humm, this sounds more like a CDP issue than a process limitations (there\u0027s plenty of cross-process communication going on internally in chrome).\n\nWhat I\u0027d like to avoid is that we add this if there is an actual fix in CDP available (but I\u0027m no expert there). @jacktfranklin@chromium.org do you know something more here?",
+      "parentUuid": "ef981435_9e46925e",
+      "range": {
+        "startLine": 9,
+        "startChar": 92,
+        "endLine": 9,
+        "endChar": 143
+      },
+      "revId": "dffdd68fa396116ed3d67e3747c0e55ffa461154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "777f9c1c_94864d7a",
