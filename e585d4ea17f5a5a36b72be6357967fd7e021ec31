@@ -16,6 +16,23 @@
       "message": "We hit this bug again in the DefineProperty case. I just grepped for ACCESS_CHECK and updated them all to be loops.",
       "revId": "e585d4ea17f5a5a36b72be6357967fd7e021ec31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b73e1862_4c8b73ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-25T07:15:12Z",
+      "side": 1,
+      "message": "Makes sense, I should have done this myself tbh. Thanks for fixing.",
+      "revId": "e585d4ea17f5a5a36b72be6357967fd7e021ec31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
