@@ -912,6 +912,9 @@ class V8_EXPORT_PRIVATE MacroAssembler
   // (condition below_equal).
   void CompareRange(Register value, unsigned lower_limit,
                     unsigned higher_limit);
+  void CompareRange(Register value, std::pair<unsigned, unsigned> range) {
+    return CompareRange(value, range.first, range.second);
+  }
   void JumpIfIsInRange(Register value, unsigned lower_limit,
                        unsigned higher_limit, Label* on_in_range,
                        Label::Distance near_jump = Label::kFar);
