@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eaf9474_e43942e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-25T13:28:38Z",
+      "side": 1,
+      "message": "Ah, right, that link gets added right when the CL is being created!",
+      "parentUuid": "8d8c0287_a630a7f3",
+      "revId": "7e306661c4e81cc3ffb22b99c547a5308504cb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed1e7dc7_78b9bce9",
