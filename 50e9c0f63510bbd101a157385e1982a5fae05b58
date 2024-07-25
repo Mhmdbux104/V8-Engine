@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2deed916_cd10a38e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-25T08:36:01Z",
+      "side": 1,
+      "message": "After the rename \"meta data\" to \"metadata\", this CL includes more files.\n\nDaniel, as Eva is OOO today, can you take a quick look please?",
+      "revId": "50e9c0f63510bbd101a157385e1982a5fae05b58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
