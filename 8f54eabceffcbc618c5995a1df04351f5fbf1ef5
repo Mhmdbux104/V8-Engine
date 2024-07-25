@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9776d98a_d297114b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-25T15:12:58Z",
+      "side": 1,
+      "message": "I saw all these `base::VectorOf` flying by in another CL, so I though we should clean this up a bit. PTAL.",
+      "revId": "8f54eabceffcbc618c5995a1df04351f5fbf1ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
