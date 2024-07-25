@@ -16,6 +16,24 @@
       "message": "Did you change anything? What the reason for the revert fixed?",
       "revId": "a54b9ad6b21d5ae0ff0e7bd894d55b7051a03f97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "054e0681_9cc160d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-07-25T13:01:21Z",
+      "side": 1,
+      "message": "Check [my comments](https://chromium-review.googlesource.com/c/v8/v8/+/5711754/comments/1c3979df_eb6a1f54) in the reverted CL.",
+      "parentUuid": "9d059099_e2709782",
+      "revId": "a54b9ad6b21d5ae0ff0e7bd894d55b7051a03f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
