@@ -16,6 +16,24 @@
       "message": "Thanks! LGTM  😊\n(mini typo in commit message title and body: metadata is not split into 2 words)",
       "revId": "6730d3087798f0d9ce7de77809a987a17d960c28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "599684f2_fd2bec13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-25T08:34:54Z",
+      "side": 1,
+      "message": "As discussed, \"metadata\" is actually the more common spelling. I went ahead and changed a few more comments to use \"metadata\" instead of \"meta data\".",
+      "parentUuid": "cff9c7e3_f5ca4f3d",
+      "revId": "6730d3087798f0d9ce7de77809a987a17d960c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
