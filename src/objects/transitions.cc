@@ -839,6 +839,17 @@ bool TransitionsAccessor::HasIntegrityLevelTransitionTo(
   return true;
 }
 
+// static
+void TransitionsAccessor::EnsureHasSideStepTransitions(Handle<Map> map,
+                                                       Isolate* isolate) {
+  EnsureHasFullTransitionArray(isolate, map);
+  Tagged<TransitionArray> transitions =
+      GetTransitionArray(isolate, map->raw_transitions());
+  if (transitions->HasSideStepTransitions()) return;
+  TransitionArray::CreateSideStepTransitions(isolate,
+                                             handle(transitions, isolate));
+}
+
 std::ostream& operator<<(std::ostream& os, SideStepTransition::Kind sidestep) {
   switch (sidestep) {
     case SideStepTransition::Kind::kObjectAssignValidityCell:
