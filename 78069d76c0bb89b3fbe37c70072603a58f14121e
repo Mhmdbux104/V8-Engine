@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b954cff_8c8f1b42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-25T16:51:02Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "78069d76c0bb89b3fbe37c70072603a58f14121e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77f5365_9dbb00b8",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-25T16:51:02Z",
+      "side": 1,
+      "message": "This referred to the `internal-\u003eref()` method call on line 1722 that\u0027s being renamed, so should be updated.\nThe local variable on line 1722 should also be renamed to `implicit_arg`.",
+      "range": {
+        "startLine": 1717,
+        "startChar": 34,
+        "endLine": 1717,
+        "endChar": 39
+      },
+      "revId": "78069d76c0bb89b3fbe37c70072603a58f14121e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
