@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1193aef3_c11c17ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-07-26T00:04:19Z",
+      "side": 1,
+      "message": "Thanks for pointing this out! `ErrorUtils::GetErrorStackProperty` didn\u0027t invoke `prepareStackTrace` so with the previous patch, the inner `Error.prepareStackTrace` was not invoked.\n\nI updated the CL to retrieve the error stack with `ErrorUtils::GetFormattedStack`, which will properly invoke the `prepareStackTrace` and host handlers. In any case, if the formatted returned non-string arbitrary values, the values are discarded and re-capture a new stack trace at the realm boundary.\n\nAdded a test to properly verify this.",
+      "parentUuid": "83312aaf_df31a238",
+      "revId": "45eb7ba08eeb34a7ee78ca2a650b481abd694533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8865fa6a_53a3e2a8",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d01a61_eb4514b5",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-07-26T00:04:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8865fa6a_53a3e2a8",
+      "range": {
+        "startLine": 785,
+        "startChar": 44,
+        "endLine": 785,
+        "endChar": 45
+      },
+      "revId": "45eb7ba08eeb34a7ee78ca2a650b481abd694533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a75d002_06b64315",
@@ -71,6 +113,24 @@
       "writtenOn": "2024-06-28T21:28:33Z",
       "side": 1,
       "message": "Why does this need a `CloseAndEscape`?",
+      "revId": "45eb7ba08eeb34a7ee78ca2a650b481abd694533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bedb0d26_c51317a9",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2646,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-07-26T00:04:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a75d002_06b64315",
       "revId": "45eb7ba08eeb34a7ee78ca2a650b481abd694533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
