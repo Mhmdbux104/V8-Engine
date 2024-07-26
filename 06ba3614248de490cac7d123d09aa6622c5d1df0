@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1850027c_d2e088ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-26T09:32:04Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL. I have debugged it (stepping through the newly generated code) to verify it works and ran it on a sheets benchmark where we can see after a long list of JS deopts a large list of wasm deopts as well. 😊\n\nUnfortunately, it\u0027s difficult to unit-test (it\u0027s very much unpredictable where it deopts which functions in an mjsunit test due to all the JS around).",
+      "revId": "06ba3614248de490cac7d123d09aa6622c5d1df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

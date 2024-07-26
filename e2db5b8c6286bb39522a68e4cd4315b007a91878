@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b00fd60_4251402c",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7033,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-26T09:32:04Z",
+      "side": 1,
+      "message": "The JS implementation is unchanged (just indentation).",
+      "revId": "e2db5b8c6286bb39522a68e4cd4315b007a91878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

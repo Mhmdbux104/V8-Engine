@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "153ea7ed_50a51862",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-26T09:32:04Z",
+      "side": 1,
+      "message": "Well, now there is a second reason why `assertTrue(%IsTurboFanFunction(f))` can fail on those test cases, so I decided to make this function I added to have the semantics I need instead of adding yet another function.",
+      "revId": "930aaaa35632fd983b004c4768e01581e446db24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
