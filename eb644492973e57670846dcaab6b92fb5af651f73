@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d17aa3_97cba5ca",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-26T06:58:22Z",
+      "side": 1,
+      "message": "maybe not in this CL, but could we save these @ifs (here and elsewhere) by having a conditional alias like `IndirectPointerIfSandbox`?",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "eb644492973e57670846dcaab6b92fb5af651f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58c4fdf9_d1508533",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-26T06:58:22Z",
+      "side": 1,
+      "message": "optional bikeshed: calling this \"untrusted\" looks a bit weird at callsites that don\u0027t otherwise need to think about the sandbox -- it could imply that it\u0027s untrusted on an engine semantics level rather than a sandbox level. Maybe something like `in_sandbox_function_data` or similar?",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 11
+      },
+      "revId": "eb644492973e57670846dcaab6b92fb5af651f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
