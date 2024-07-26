@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "984fb2c7_e3e12912",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2024-07-26T13:49:09Z",
+      "side": 1,
+      "message": "Thanks for the review!\n\nBut can I put this work in a separate new CL? Because I think the size of the current CL is big enough, although it is more mechanical.",
+      "parentUuid": "dae75ab7_92d75ac4",
+      "revId": "b44cee1858ad336df7fea51b2672c9214be53bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2578c469_949eb743",
