@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d45002a1_e92c510f",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-26T19:17:49Z",
+      "side": 1,
+      "message": "So the behavior is that if the ShadowRealm\u0027s `prepareStackTrace` itself throws or produces a non-string, its result is ignored.\n\nThe ignoring, while safe, seems hard to debug itself if something goes wrong. WDYT if the ShadowRealm\u0027s `prepareStackTrace` itself throws, that error is what gets copied across the boundary? Similarly for producing a non-string.",
+      "revId": "835d8653e77c5baa1e0dc94861e7a875ba1320c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86084361_bea5428a",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-26T19:17:49Z",
+      "side": 1,
+      "message": "This can end up throwing an `Error` object made from inside the ShadowRealm. Sorry for not noticing last time.\n\nTo make this function harder to misuse, it shouldn\u0027t be able to throw and should catch all errors internally.",
+      "revId": "835d8653e77c5baa1e0dc94861e7a875ba1320c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3751d14d_46d5178f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2665,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-26T19:17:49Z",
+      "side": 1,
+      "message": "Please rename this with ShadowRealm in the name, since the stack-copying logic is quite specific to ShadowRealm.",
+      "revId": "835d8653e77c5baa1e0dc94861e7a875ba1320c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc296ae_e80672b9",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2668,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-26T19:17:49Z",
+      "side": 1,
+      "message": "Ditto here, please rename the `ErrorUtils` function to have ShadowRealm in the name.",
+      "revId": "835d8653e77c5baa1e0dc94861e7a875ba1320c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
