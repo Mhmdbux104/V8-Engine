@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88a0df6_0c5d1b27",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-26T13:42:12Z",
+      "side": 1,
+      "message": "nit (unrelated to this CL): This should just be the default value for that field.",
+      "revId": "ffbf75d9db2409660b7583c45d827723bdf556bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2abc23f_8766ce2d",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3363,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-26T13:42:12Z",
+      "side": 1,
+      "message": "I am a bit undecided whether if we should hold this in a `std::unique_ptr` to avoid the cost of constructing and deconstructing an empty Zone. If most uses are assumed to pass a `Zone` then this will make the common case a tiny bit faster and the `Assembler` class a bit smaller.",
+      "revId": "ffbf75d9db2409660b7583c45d827723bdf556bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461ca353_aef8953c",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-26T13:42:12Z",
+      "side": 1,
+      "message": "Can\u0027t we just use `GetWasmEngine()-\u003eallocator()` in the `JumpTableAssembler` constructor instead of passing this here?",
+      "revId": "ffbf75d9db2409660b7583c45d827723bdf556bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

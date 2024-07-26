@@ -122,6 +122,24 @@
       "parentUuid": "2a22616c_c34c10cd",
       "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cebe9b1_92af0864",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-26T13:42:12Z",
+      "side": 1,
+      "message": "This looks like the right approach to me!\n\nWhat I don\u0027t really like is the inflation of `Assembler` (and subclass) constructors, and that the `PatchingAssembler` now gets another `Assembler` as argument, even though all it needs is the `Zone` and the `AssemblerOptions`. I think both could be solved by putting the `Zone*` and the `AccountingAllocator*` in the `AssemblerOptions`, and just having a dynamic check in the `Assembler` constructor if a `Zone*` is provided in the options, or if a new `Zone` should be allocated.\nWDYT?",
+      "parentUuid": "ff2e5ae0_64c6eb48",
+      "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
