@@ -34,6 +34,24 @@
       "parentUuid": "153ea7ed_50a51862",
       "revId": "930aaaa35632fd983b004c4768e01581e446db24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da41bf0_2f9c6a1a",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-26T10:46:15Z",
+      "side": 1,
+      "message": "Nice. If I need to add yet another mode / special case, I\u0027ll take a deeper look into adapting that runtime function for our wasm use cases.",
+      "parentUuid": "beb07858_ea8e836b",
+      "revId": "930aaaa35632fd983b004c4768e01581e446db24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
