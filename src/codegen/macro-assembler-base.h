@@ -27,10 +27,27 @@ class V8_EXPORT_PRIVATE MacroAssemblerBase : public Assembler {
                      std::unique_ptr<AssemblerBuffer> buffer = {})
       : MacroAssemblerBase(isolate, AssemblerOptions::Default(isolate),
                            create_code_object, std::move(buffer)) {}
-
   MacroAssemblerBase(Isolate* isolate, const AssemblerOptions& options,
                      CodeObjectRequired create_code_object,
                      std::unique_ptr<AssemblerBuffer> buffer = {});
+  // Some platform's assemblers, such as Arm64, require a zone.
+  MacroAssemblerBase(Isolate* isolate, Zone* zone,
+                     CodeObjectRequired create_code_object,
+                     std::unique_ptr<AssemblerBuffer> buffer = {})
+      : MacroAssemblerBase(isolate, zone, AssemblerOptions::Default(isolate),
+                           create_code_object, std::move(buffer)) {}
+  MacroAssemblerBase(Isolate* isolate, Zone* zone,
+                     const AssemblerOptions& options,
+                     CodeObjectRequired create_code_object,
+                     std::unique_ptr<AssemblerBuffer> buffer = {});
+  // For isolate-less users.
+  MacroAssemblerBase(Zone* zone, const AssemblerOptions& options,
+                     std::unique_ptr<AssemblerBuffer> buffer = {})
+      : Assembler(zone, options, std::move(buffer)), isolate_(nullptr) {}
+  MacroAssemblerBase(AccountingAllocator* allocator,
+                     const AssemblerOptions& options,
+                     std::unique_ptr<AssemblerBuffer> buffer = {})
+      : Assembler(allocator, options, std::move(buffer)), isolate_(nullptr) {}
 
   Isolate* isolate() const { return isolate_; }
 

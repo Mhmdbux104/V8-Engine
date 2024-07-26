@@ -9,7 +9,6 @@
 #include <map>
 #include <memory>
 
-#include "absl/container/btree_map.h"
 #include "absl/container/flat_hash_map.h"
 #include "src/base/optional.h"
 #include "src/codegen/arm64/constants-arm64.h"
@@ -19,6 +18,7 @@
 #include "src/codegen/constant-pool.h"
 #include "src/common/globals.h"
 #include "src/utils/utils.h"
+#include "src/zone/zone-containers.h"
 
 // Windows arm64 SDK defines mvn to NEON intrinsic neon_not which will not
 // be used here.
@@ -174,10 +174,17 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // relocation information starting from the end of the buffer. See CodeDesc
   // for a detailed comment on the layout (globals.h).
   //
+  // When available, a zone should be provided for the assembler to manage
+  // temporary state, as long as the assembler's lifetime does not outgrow the
+  // zone's. If no zone is available, the assembler will create its own with an
+  // `AccountingAllocator`.
+  //
   // If the provided buffer is nullptr, the assembler allocates and grows its
   // own buffer. Otherwise it takes ownership of the provided buffer.
-  explicit Assembler(const AssemblerOptions&,
-                     std::unique_ptr<AssemblerBuffer> = {});
+  Assembler(Zone* zone, const AssemblerOptions& options,
+            std::unique_ptr<AssemblerBuffer> buffer = {});
+  Assembler(AccountingAllocator* allocator, const AssemblerOptions& options,
+            std::unique_ptr<AssemblerBuffer> buffer = {});
 
   ~Assembler() override;
 
@@ -204,6 +211,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void GetCode(LocalIsolate* isolate, CodeDesc* desc) {
     GetCode(isolate, desc, kNoSafepointTable, kNoHandlerTable);
   }
+
+  Zone* zone() const { return zone_; }
 
   // Insert the smallest number of nop instructions
   // possible to align the pc offset to a multiple
@@ -3349,6 +3358,11 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 #endif
 
  protected:
+  // Zone that may be used by assemblers. By default, zone_ is set to an
+  // assembler-local zone, unless one is provided on construction.
+  Zone local_zone_;
+  Zone* zone_;
+
   // Information about unresolved (forward) branches.
   // The Assembler is only allowed to delete out-of-date information from here
   // after a label is bound. The MacroAssembler uses this information to
@@ -3369,7 +3383,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Note that the maximum reachable offset (first member of the pairs) should
   // always be positive but has the same type as the return value for
   // pc_offset() for convenience.
-  absl::btree_map<int, Label*> unresolved_branches_;
+  ZoneAbslBTreeMap<int, Label*> unresolved_branches_;
 
   // Back edge offsets for the link chain - the forward edge is stored in the
   // generated code. This is used to accelerate removing branches from the
@@ -3403,6 +3417,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 #endif
 
  private:
+  void Init();
+
   // Avoid overflows for displacements etc.
   static const int kMaximalBufferSize = 512 * MB;
 
@@ -3439,9 +3455,8 @@ class PatchingAssembler : public Assembler {
   // relocation information takes space in the buffer, the PatchingAssembler
   // will crash trying to grow the buffer.
   // Note that the instruction cache will not be flushed.
-  PatchingAssembler(const AssemblerOptions& options, uint8_t* start,
-                    unsigned count)
-      : Assembler(options,
+  PatchingAssembler(const Assembler& assm, uint8_t* start, unsigned count)
+      : Assembler(assm.zone(), assm.options(),
                   ExternalAssemblerBuffer(start, count * kInstrSize + kGap)),
         block_constant_pool_emission_scope(this) {}
 

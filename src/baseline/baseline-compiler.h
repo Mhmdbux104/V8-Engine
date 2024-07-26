@@ -160,6 +160,7 @@ class BaselineCompiler {
 
   LocalIsolate* local_isolate_;
   RuntimeCallStats* stats_;
+  Zone zone_;
   Handle<SharedFunctionInfo> shared_function_info_;
   Handle<HeapObject> interpreter_data_;
   Handle<BytecodeArray> bytecode_;
@@ -167,7 +168,6 @@ class BaselineCompiler {
   BaselineAssembler basm_;
   interpreter::BytecodeArrayIterator iterator_;
   BytecodeOffsetTableBuilder bytecode_offset_table_builder_;
-  Zone zone_;
 
   // Mark location as a jump target reachable via indirect branches, required
   // for CFI.

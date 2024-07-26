@@ -117,7 +117,7 @@ TEST_F(SimulatorTrapHandlerTest, ProbeMemoryWithLandingPad) {
 
 #ifdef V8_TARGET_ARCH_ARM64
   constexpr Register scratch = x0;
-  MacroAssembler masm(nullptr, AssemblerOptions{}, CodeObjectRequired::kNo,
+  MacroAssembler masm(i_isolate(), AssemblerOptions{}, CodeObjectRequired::kNo,
                       buffer->CreateView());
   // Generate an illegal memory access.
   masm.Mov(scratch, InaccessibleMemoryPtr());

@@ -425,9 +425,8 @@ class Instruction {
   bool IsTargetInImmPCOffsetRange(Instruction* target);
   // Patch a PC-relative offset to refer to 'target'. 'this' may be a branch or
   // a PC-relative addressing instruction.
-  void SetImmPCOffsetTarget(const AssemblerOptions& options,
-                            Instruction* target);
-  void SetUnresolvedInternalReferenceImmTarget(const AssemblerOptions& options,
+  void SetImmPCOffsetTarget(const Assembler& assm, Instruction* target);
+  void SetUnresolvedInternalReferenceImmTarget(const Assembler& assm,
                                                Instruction* target);
   // Patch a literal load instruction to load from 'source'.
   void SetImmLLiteral(Instruction* source);
@@ -464,7 +463,7 @@ class Instruction {
 
   static const int ImmPCRelRangeBitwidth = 21;
   static bool IsValidPCRelOffset(ptrdiff_t offset) { return is_int21(offset); }
-  void SetPCRelImmTarget(const AssemblerOptions& options, Instruction* target);
+  void SetPCRelImmTarget(const Assembler& assm, Instruction* target);
 
   template <ImmBranchType branch_type>
   void SetBranchImmTarget(Instruction* target) {
