@@ -69,6 +69,41 @@
       "parentUuid": "3d105d6a_4bebdbe7",
       "revId": "5f20aee3aae0b7daa51c409741c9932481c1658a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6432d69_ec449f5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-07-26T18:41:28Z",
+      "side": 1,
+      "message": "nk",
+      "revId": "5f20aee3aae0b7daa51c409741c9932481c1658a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573bcd33_6f34f1fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-07-26T18:41:28Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll check that approach. So, do you mean the safepoint entry already has the space information? or adding more information to the entry?",
+      "parentUuid": "6d105efe_1b22fe7d",
+      "revId": "5f20aee3aae0b7daa51c409741c9932481c1658a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
