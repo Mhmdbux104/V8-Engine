@@ -418,7 +418,7 @@ void SharedFunctionInfo::DiscardCompiled(
     // Update the function data to point to the UncompiledData without preparse
     // data created above. Use the raw function data setter to avoid validity
     // checks, since we're performing the unusual task of decompiling.
-    shared_info->SetUntrustedData(*data.ToHandleChecked());
+    shared_info->SetTrustedData(*data.ToHandleChecked());
   }
 }
 
