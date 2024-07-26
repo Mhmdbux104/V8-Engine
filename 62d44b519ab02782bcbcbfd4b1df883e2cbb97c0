@@ -50,6 +50,24 @@
       "message": "Thanks for finding this bug. When I was reading this part of the spec again, I think the better fix is to move this out of Torque and into C++ to use the existing `ErrorUtils::Construct` helper, since `SuppressedError` is a proper `Error` subclass and should get all the magical stack-trace capabilities as well, which this code doesn\u0027t do.\n\nRezvan, WDYT?",
       "revId": "62d44b519ab02782bcbcbfd4b1df883e2cbb97c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb4d382_783404c1",
+        "filename": "src/builtins/suppressed-error.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-26T18:56:03Z",
+      "side": 1,
+      "message": "Yes, I just read the spec again and looked at `ErrorUtils::Construct`. I agree with you.",
+      "parentUuid": "3bfb51e9_274802b4",
+      "revId": "62d44b519ab02782bcbcbfd4b1df883e2cbb97c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
