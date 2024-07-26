@@ -1123,6 +1123,21 @@ class PreParser : public ParserBase<PreParser> {
                                           const PreParserExpression& property,
                                           bool is_constructor,
                                           ClassInfo* class_info) {}
+  V8_INLINE void DeclareAutoAccessor(ClassScope* scope,
+                                     const PreParserExpression& property,
+                                     bool is_static, bool is_private,
+                                     bool is_computed_name,
+                                     ClassInfo* class_info,
+                                     const PreParserIdentifier& name) {
+    if (is_private) {
+      DeclarePrivateClassMember(scope, name, property,
+                                ClassLiteralProperty::Kind::ACCESSOR, is_static,
+                                class_info);
+    } else {
+      DeclarePublicClassField(scope, property, is_static, is_computed_name,
+                              class_info);
+    }
+  }
   V8_INLINE void DeclarePublicClassField(ClassScope* scope,
                                          const PreParserExpression& property,
                                          bool is_static, bool is_computed_name,
@@ -1516,6 +1531,11 @@ class PreParser : public ParserBase<PreParser> {
 
   V8_INLINE PreParserStatementList NewStatementList(int size) const {
     return PreParserStatementList();
+  }
+
+  V8_INLINE PreParserExpression NewEmptyAutoAccessorExpression(
+      const PreParserExpression& initializer, int& count, int pos) {
+    return PreParserExpression::Default();
   }
 
   V8_INLINE PreParserExpression

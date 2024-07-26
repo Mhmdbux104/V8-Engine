@@ -792,6 +792,5 @@ RUNTIME_FUNCTION(Runtime_StoreKeyedToSuper) {
       isolate, StoreToSuper(isolate, home_object, receiver, &lookup_key, value,
                             StoreOrigin::kMaybeKeyed));
 }
-
 }  // namespace internal
 }  // namespace v8
