@@ -104,6 +104,24 @@
       "parentUuid": "ee920f73_31fdb092",
       "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2e5ae0_64c6eb48",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-07-26T07:55:44Z",
+      "side": 1,
+      "message": "Thanks Clemens :-)\n\nIn the end, I decided against this concept of \"minimal assembler\", with a local zone that checks it\u0027s not being used. It feels like a bit of a hack, and means we have assemblers that cannot use labels, I\u0027m not sure this will work longer term.\n\nSo I went with your original suggestion of two constructors, one with a Zone and one with an AccountingAllocator. And then also decided to not limit this CL to liftoff, and port all users to pass a zone if they have one.\n\nHow does this look? I still need to finish all ports, but that\u0027s straight-forward",
+      "parentUuid": "2a22616c_c34c10cd",
+      "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
