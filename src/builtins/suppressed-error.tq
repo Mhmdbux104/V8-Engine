@@ -16,7 +16,9 @@ transitioning javascript builtin SuppressedErrorConstructor(
   // else let newTarget be NewTarget.
   // 2. Let O be ? OrdinaryCreateFromConstructor(newTarget,
   // "%SuppressedError.prototype%", « [[ErrorData]] »).
-  const map = GetDerivedMap(target, UnsafeCast<JSReceiver>(newTarget));
+
+  const effectiveNewTarget = newTarget == Undefined ? target : newTarget;
+  const map = GetDerivedMap(target, UnsafeCast<JSReceiver>(effectiveNewTarget));
   const obj: JSObject = AllocateFastOrSlowJSObjectFromMap(map);
 
   // 3. If message is not undefined, then
