@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e8502a_6eb04b2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-26T12:53:15Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "bd208958d1b814ccda0659cb1c54951bc7ead742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d601445_a7ae0f39",
@@ -48,6 +65,24 @@
       "writtenOn": "2024-07-26T12:12:02Z",
       "side": 1,
       "message": "This is necessary now because `TrustedPointer_t` is only defined in src/common/globals.h. I could move it into include/v8-internal.h, but then I\u0027d need to copy the logic that decides what `Tagged_t` is, so this here seemed better.",
+      "revId": "bd208958d1b814ccda0659cb1c54951bc7ead742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e92eb0d_abef4b07",
+        "filename": "tools/debug_helper/debug-helper-internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-26T12:53:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8d601445_a7ae0f39",
       "revId": "bd208958d1b814ccda0659cb1c54951bc7ead742",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
