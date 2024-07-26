@@ -84,6 +84,81 @@ FunctionLiteral* Parser::DefaultConstructor(const AstRawString* name,
   return function_literal;
 }
 
+FunctionLiteral* Parser::MakeAutoAccessorGetter(VariableProxy* name_proxy,
+                                                const AstRawString* name,
+                                                bool is_static, int pos) {
+  ScopedPtrList<Statement> body(pointer_buffer());
+  DeclarationScope* function_scope =
+      NewFunctionScope(is_static ? FunctionKind::kGetterFunction
+                                 : FunctionKind::kStaticGetterFunction);
+  SetLanguageMode(function_scope, LanguageMode::kStrict);
+  function_scope->set_start_position(pos);
+  function_scope->set_end_position(pos);
+  {
+    FunctionState function_state(&function_state_, &scope_, function_scope);
+    Variable* result = function_scope->AsDeclarationScope()->NewTemporary(
+        ast_value_factory()->dot_result_string());
+    VariableProxy* result_proxy = factory()->NewVariableProxy(result, pos);
+    // VariableProxy* local_name_proxy;
+    // if (name_proxy->is_resolved()) {
+    //   local_name_proxy = factory()->NewVariableProxy(name_proxy->var(), pos);
+    // } else {
+    //   local_name_proxy = function_scope->NewUnresolved(
+    //       factory()->ast_node_factory(), name_proxy->raw_name(),
+    //       name_proxy->position());
+    // }
+    // VariableProxy* name_proxy = factory()->NewVariableProxy(name_variable,
+    // pos);
+    body.Add(factory()->NewAutoAccessorGetterStatement(result_proxy, name_proxy,
+                                                       pos));
+    body.Add(factory()->NewReturnStatement(result_proxy, pos));
+  }
+  FunctionLiteral* getter = factory()->NewFunctionLiteral(
+      nullptr, function_scope, body, 0, 0, 0,
+      FunctionLiteral::kNoDuplicateParameters,
+      FunctionSyntaxKind::kAccessorOrMethod,
+      FunctionLiteral::kShouldEagerCompile, pos, true, GetNextInfoId());
+  const AstRawString* prefix =
+      name ? ast_value_factory()->get_space_string() : nullptr;
+  SetFunctionName(getter, name, prefix);
+  return getter;
+}
+
+FunctionLiteral* Parser::MakeAutoAccessorSetter(VariableProxy* name_proxy,
+                                                const AstRawString* name,
+                                                bool is_static, int pos) {
+  ScopedPtrList<Statement> body(pointer_buffer());
+  DeclarationScope* function_scope =
+      NewFunctionScope(is_static ? FunctionKind::kSetterFunction
+                                 : FunctionKind::kStaticSetterFunction);
+  SetLanguageMode(function_scope, LanguageMode::kStrict);
+  function_scope->set_start_position(pos);
+  function_scope->set_end_position(pos);
+  function_scope->DeclareParameter(ast_value_factory()->empty_string(),
+                                   VariableMode::kTemporary, false, false,
+                                   ast_value_factory(), kNoSourcePosition);
+  {
+    FunctionState function_state(&function_state_, &scope_, function_scope);
+    // VariableProxy* name_proxy = factory()->NewVariableProxy(name_variable,
+    // pos);
+    body.Add(factory()->NewAutoAccessorSetterStatement(name_proxy, pos));
+  }
+  FunctionLiteral* setter = factory()->NewFunctionLiteral(
+      nullptr, function_scope, body, 0, 1, 0,
+      FunctionLiteral::kNoDuplicateParameters,
+      FunctionSyntaxKind::kAccessorOrMethod,
+      FunctionLiteral::kShouldEagerCompile, pos, true, GetNextInfoId());
+  const AstRawString* prefix =
+      name ? ast_value_factory()->set_space_string() : nullptr;
+  SetFunctionName(setter, name, prefix);
+  return setter;
+}
+
+Expression* Parser::NewEmptyAutoAccessorExpression(Expression* value,
+                                                   int& count, int pos) {
+  return factory()->NewAutoAccessorExpression(nullptr, nullptr, value, pos);
+}
+
 void Parser::ReportUnexpectedTokenAt(Scanner::Location location,
                                      Token::Value token,
                                      MessageTemplate message) {
@@ -3141,8 +3216,16 @@ void Parser::DeclareClassVariable(ClassScope* scope, const AstRawString* name,
   declaration->set_var(class_variable);
 }
 
-VariableProxy* Parser::CreateSyntheticContextVariable(
-    const AstRawString* name) {
+VariableProxy* Parser::CreateSyntheticContextVariableProxy(
+    ClassScope* scope, ClassInfo* class_info, const AstRawString* name,
+    bool is_static) {
+  if (scope->is_reparsed()) {
+    DeclarationScope* declaration_scope =
+        is_static ? class_info->static_elements_scope
+                  : class_info->instance_members_scope;
+    return declaration_scope->NewUnresolved(factory()->ast_node_factory(), name,
+                                            position());
+  }
   VariableProxy* proxy =
       DeclareBoundVariable(name, VariableMode::kConst, kNoSourcePosition);
   proxy->var()->ForceContextAllocation();
@@ -3167,6 +3250,50 @@ VariableProxy* Parser::CreatePrivateNameVariable(ClassScope* scope,
   return factory()->NewVariableProxy(var, begin);
 }
 
+void Parser::DeclareAutoAccessor(ClassScope* scope,
+                                 ClassLiteralProperty* property, bool is_static,
+                                 bool is_private, bool is_computed_name,
+                                 ClassInfo* class_info,
+                                 const AstRawString* name) {
+  VariableProxy* backing_storage_proxy = CreateSyntheticContextVariableProxy(
+      scope, class_info,
+      AutoAccessorVariableName(ast_value_factory(),
+                               class_info->autoaccessor_count++),
+      is_static);
+
+  // The property value position will match the beginning of the "accessor"
+  // keyword, which can be the same as the start of the parent class scope, use
+  // the position of the next two characters to distinguish them.
+  FunctionLiteral* getter =
+      MakeAutoAccessorGetter(backing_storage_proxy, name, is_static,
+                             property->value()->position() + 1);
+  FunctionLiteral* setter =
+      MakeAutoAccessorSetter(backing_storage_proxy, name, is_static,
+                             property->value()->position() + 2);
+  AutoAccessorExpression* auto_accessor_expression =
+      property->value()->AsAutoAccessorExpression();
+  auto_accessor_expression->set_getter(getter);
+  auto_accessor_expression->set_setter(setter);
+  auto_accessor_expression->set_name_proxy(backing_storage_proxy);
+
+  if (is_private) {
+    class_info->requires_brand |= !is_static;
+    class_info->has_static_private_methods_or_accessors |= is_static;
+    DeclarePrivateClassMember(scope, name, property,
+                              ClassLiteralProperty::Kind::ACCESSOR, is_static,
+                              class_info);
+  } else {
+    DeclarePublicClassField(scope, property, is_static, is_computed_name,
+                            class_info);
+    // If the property has a computed name then it was already added to the
+    if (!is_computed_name) {
+      class_info->public_members->Add(property, zone());
+    } else {
+      class_info->computed_field_count++;
+    }
+  }
+}
+
 void Parser::DeclarePublicClassField(ClassScope* scope,
                                      ClassLiteralProperty* property,
                                      bool is_static, bool is_computed_name,
@@ -3183,15 +3310,8 @@ void Parser::DeclarePublicClassField(ClassScope* scope,
     // analysis doesn't dedupe the vars.
     const AstRawString* name = ClassFieldVariableName(
         ast_value_factory(), class_info->computed_field_count);
-    VariableProxy* proxy;
-    if (scope->is_reparsed()) {
-      DeclarationScope* scope = is_static ? class_info->static_elements_scope
-                                          : class_info->instance_members_scope;
-      proxy =
-          scope->NewUnresolved(factory()->ast_node_factory(), name, position());
-    } else {
-      proxy = CreateSyntheticContextVariable(name);
-    }
+    VariableProxy* proxy =
+        CreateSyntheticContextVariableProxy(scope, class_info, name, is_static);
     property->set_computed_name_proxy(proxy);
     class_info->public_members->Add(property, zone());
   }
@@ -3202,7 +3322,8 @@ void Parser::DeclarePrivateClassMember(ClassScope* scope,
                                        ClassLiteralProperty* property,
                                        ClassLiteralProperty::Kind kind,
                                        bool is_static, ClassInfo* class_info) {
-  if (kind == ClassLiteralProperty::Kind::FIELD) {
+  if (kind == ClassLiteralProperty::Kind::FIELD ||
+      kind == ClassLiteralProperty::Kind::ACCESSOR) {
     if (is_static) {
       class_info->static_elements->Add(
           factory()->NewClassLiteralStaticElement(property), zone());
