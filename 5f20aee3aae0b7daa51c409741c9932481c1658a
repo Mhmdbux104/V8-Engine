@@ -16,6 +16,23 @@
       "message": "Hey Stephen, here is the patch approach we discussed in the email. Can I get feedback?",
       "revId": "5f20aee3aae0b7daa51c409741c9932481c1658a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b525dde_461f5af0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-07-26T07:57:21Z",
+      "side": 1,
+      "message": "I started a pinpoint job on this CL:\nhttps://pinpoint-dot-chromeperf.appspot.com/job/14f684f7c10000\n\nI hope I got the flags right, I never tried to run a job with extra flags.\nI set --js-flags\u003d\"--cet-compatible\"",
+      "revId": "5f20aee3aae0b7daa51c409741c9932481c1658a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
