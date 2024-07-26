@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "872dc272_769fffe6",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-26T07:11:02Z",
+      "side": 1,
+      "message": "Yeah, we should just call this a \"TrustedPointer\". That\u0027s defined to be an indirect pointer if the sandbox is enabled, otherwise a regular tagged pointer. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/GLOSSARY.md;l\u003d120;drc\u003da78860780c0eebd129ff70772a81a546991055ac I\u0027ll see if its possible to get TrustedPointers into torque.",
+      "parentUuid": "67d17aa3_97cba5ca",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "eb644492973e57670846dcaab6b92fb5af651f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58c4fdf9_d1508533",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-26T06:58:22Z",
       "side": 1,
       "message": "optional bikeshed: calling this \"untrusted\" looks a bit weird at callsites that don\u0027t otherwise need to think about the sandbox -- it could imply that it\u0027s untrusted on an engine semantics level rather than a sandbox level. Maybe something like `in_sandbox_function_data` or similar?",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 11
+      },
+      "revId": "eb644492973e57670846dcaab6b92fb5af651f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e433cd6c_663c885d",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-26T07:11:02Z",
+      "side": 1,
+      "message": "That\u0027s fair, although I do like that it\u0027s now explicit (and I guess \"trusted_data\" also may be a bit weird in that sense?). I currently think that we should be able to move all data objects into trusted space, and then this field would just disappear, so maybe that\u0027s the better option. I\u0027ll leave a comment here.",
+      "parentUuid": "58c4fdf9_d1508533",
       "range": {
         "startLine": 71,
         "startChar": 2,
