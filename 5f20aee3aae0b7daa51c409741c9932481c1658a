@@ -51,6 +51,24 @@
       "parentUuid": "9b525dde_461f5af0",
       "revId": "5f20aee3aae0b7daa51c409741c9932481c1658a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d105efe_1b22fe7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-07-26T15:32:28Z",
+      "side": 1,
+      "message": "The pinpoint score was at 0.0%.\nAfter chatting with leszeks@ and verwaest@ about it, it looks like we probably don\u0027t even need the nop. Instead, we can verify that there\u0027s enough space in the code already by checking the safepoint table entries.",
+      "parentUuid": "3d105d6a_4bebdbe7",
+      "revId": "5f20aee3aae0b7daa51c409741c9932481c1658a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
