@@ -83,7 +83,7 @@ class Scavenger {
     LargeObjectPromotionList large_object_promotion_list_;
   };
 
-  static const int kCopiedListSegmentSize = 256;
+  static const int kCopiedListSegmentSize = 512;
 
   using CopiedList =
       ::heap::base::Worklist<ObjectAndSize, kCopiedListSegmentSize>;
