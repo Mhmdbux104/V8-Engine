@@ -16,6 +16,46 @@
       "message": "@jkummerow@chromium.org: PTAL. I have debugged it (stepping through the newly generated code) to verify it works and ran it on a sheets benchmark where we can see after a long list of JS deopts a large list of wasm deopts as well. 😊\n\nUnfortunately, it\u0027s difficult to unit-test (it\u0027s very much unpredictable where it deopts which functions in an mjsunit test due to all the JS around).",
       "revId": "06ba3614248de490cac7d123d09aa6622c5d1df0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af883df4_beb6c4e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-26T10:14:49Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "06ba3614248de490cac7d123d09aa6622c5d1df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c7ce625_d4498dfb",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-26T10:14:49Z",
+      "side": 1,
+      "message": "Please add a brief comment to clarify that this doesn\u0027t hold the counter value itself, perhaps phrased as:\n```\n// Returns the address of the deopt counter field in the isolate.\n```\nAlternatively, follow the convention of making `..._address` part of the name (as in `new_allocation_limit_address`), but such a long name is a bit unwieldy.",
+      "range": {
+        "startLine": 442,
+        "startChar": 2,
+        "endLine": 442,
+        "endChar": 57
+      },
+      "revId": "06ba3614248de490cac7d123d09aa6622c5d1df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

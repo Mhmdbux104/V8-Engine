@@ -16,6 +16,24 @@
       "message": "Well, now there is a second reason why `assertTrue(%IsTurboFanFunction(f))` can fail on those test cases, so I decided to make this function I added to have the semantics I need instead of adding yet another function.",
       "revId": "930aaaa35632fd983b004c4768e01581e446db24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb07858_ea8e836b",
+        "filename": "src/runtime/runtime.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-26T10:14:49Z",
+      "side": 1,
+      "message": "Ack.\n\nFor an alternative way of solving the same problem, check out how JS does it: `Runtime_GetOptimizationStatus` returns sentinels when flags get in the way of reliable statements, and `assertOptimized` (in `mjsunit.js`) checks that the result is anything other than a reliable \"no\". I suppose in the long run it would be nice to teach that existing machinery about Wasm functions; but for now what you have here is fine too.",
+      "parentUuid": "153ea7ed_50a51862",
+      "revId": "930aaaa35632fd983b004c4768e01581e446db24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
