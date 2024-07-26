@@ -16,6 +16,23 @@
       "message": "Thanks Camillo!\n\nAdding required owners:\nDarius PTAL at compiler/, deoptimizer/ and maglev/\nMichi PTAL at heap/\nLeszek PTAL at execution/ and snapshot/",
       "revId": "d081841e36491adf92fc2eecf51e4a1edaecd866",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6993279b_557719f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-26T07:32:24Z",
+      "side": 1,
+      "message": "src/compiler, src/maglev and src/deoptimizer LGTM :)",
+      "revId": "d081841e36491adf92fc2eecf51e4a1edaecd866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
