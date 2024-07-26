@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7f85ad_ac80236f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2024-07-26T10:33:35Z",
+      "side": 1,
+      "message": "Thanks for your review! Here are my answers to your questions.\n\nI followed the following coding standards:\n\nhttps://google.github.io/styleguide/cppguide.html#Namespaces\n\nAt the same time, I also checked the following discussion thread:\n\nhttps://groups.google.com/a/chromium.org/g/cxx/c/gLdR3apDSmg/?pli\u003d1\n\nIn addition, this style has been used in code bases such as V8 and Chromium.\n\nIn summary, I think it is feasible to use nested namespaces when appropriate.",
+      "parentUuid": "47d3e342_ce9a6b58",
+      "revId": "2c82253329117e421230174f34306b80deb3bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "160e6d0d_b295d0ff",
