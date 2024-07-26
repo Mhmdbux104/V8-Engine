@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e2782c_7f6f1a26",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7834,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-26T15:09:46Z",
+      "side": 1,
+      "message": "I think we\u0027ll want to get rid of `input_at` wherever possible as it\u0027s main purpose is to share code between turbofan and turboshaft. In this case I\u0027d propose replacing it with `selector-\u003eGet(node).input()`.",
+      "range": {
+        "startLine": 7834,
+        "startChar": 31,
+        "endLine": 7834,
+        "endChar": 58
+      },
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf25d032_19a1f8de",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-26T15:09:46Z",
+      "side": 1,
+      "message": "Aren\u0027t these turbofan operators? Do we still need them for instructions that we only support in turboshaft?",
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8839411e_3eb4997e",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-26T15:09:46Z",
+      "side": 1,
+      "message": "Same as with the previous file, I think these aren\u0027t needed for Turboshaft?",
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de56052_f71a1f66",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2053,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-26T15:09:46Z",
+      "side": 1,
+      "message": "So do I understand correctly that the input is code that repeatedly shuffles the value (by 1 to the left or to the right?) and adds the shuffled value with itself to reduce it to one result?\nCan we have a high level comment on this reducer what the input could look like and what it would be reduced to (probably with a simple example instead of a generic definition)?\n\nAnd in this case we test for `shuffle-\u003eleft() \u003d\u003d shuffle-\u003eright()` because for the reduction we want to match there is only one input and we expect that any toolchain will generate this by just using the same value as a second dummy input?\n(Sorry, if any of this should be obvious, I\u0027m not very familiar with SIMD. 😊)",
+      "range": {
+        "startLine": 2053,
+        "startChar": 12,
+        "endLine": 2053,
+        "endChar": 47
+      },
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c71322e_ee734ad6",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-26T15:09:46Z",
+      "side": 1,
+      "message": "Is it safe to assume that the code will have the binop \"recursion\" on the left and the shuffles on the right (do we have a phase that does this or do we assume that tool chains emit it this way) or should this be implemented in a way that doesn\u0027t care about left and right?",
+      "range": {
+        "startLine": 2063,
+        "startChar": 10,
+        "endLine": 2063,
+        "endChar": 77
+      },
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03beb26d_6f978eab",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-26T15:09:46Z",
+      "side": 1,
+      "message": "Nit: My personal preference would be less usage of `auto` which I think is also what the google style guide suggests.",
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cea4d63_754d1ddb",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2098,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-26T15:09:46Z",
+      "side": 1,
+      "message": "We reverse them to have them in \"execution order\"? (Looking at the code it doesn\u0027t seem to matter but I guess this makes sense for readability.)",
+      "range": {
+        "startLine": 2098,
+        "startChar": 4,
+        "endLine": 2098,
+        "endChar": 16
+      },
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e1c343_3b425f42",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-26T15:09:46Z",
+      "side": 1,
+      "message": "What is the reason to have `UpperToLower` reduction for word8 / word16, `Pairwise` for float32 and then both for word32?",
+      "range": {
+        "startLine": 2152,
+        "startChar": 33,
+        "endLine": 2152,
+        "endChar": 59
+      },
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6008e0f2_b35b44a6",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-26T15:09:46Z",
+      "side": 1,
+      "message": "The result will still be 32x4 / s128. What happens when accessing the \"unused\" result bytes afterwards? IIUC the reduce operation will not care about the other values?\nJust trying to make sure that this cannot lead to wrong optimizations.",
+      "range": {
+        "startLine": 195,
+        "startChar": 46,
+        "endLine": 195,
+        "endChar": 50
+      },
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
