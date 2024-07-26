@@ -16,6 +16,57 @@
       "message": "Thanks for your comments Shu. I applied them. I guess I know what the problem is. There is a desugaring for async functions in the parser (same as generator case). The aync function has an inside try-catch which cannot work/has conflict with our try-catch-finally-block (see my comment on `parser-base.h`). I just found this out, so it may not be correct. I\u0027ll spend more time to make sure.",
       "revId": "571d89c235ad743ccfe63fcf6d14e408d4614168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d974a0_fe4604de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-26T22:01:00Z",
+      "side": 1,
+      "message": "lgtm but unclear if we should land this in the meantime, as it\u0027ll mean that we need to mark all the test262 staging tests as `[FAIL]` or something, right? WDYT?",
+      "revId": "571d89c235ad743ccfe63fcf6d14e408d4614168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1809363_22818e24",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-26T22:01:00Z",
+      "side": 1,
+      "message": "```suggestion\n  } else if (rejection_error.is_identical_to(maybe_error)) {\n```",
+      "revId": "571d89c235ad743ccfe63fcf6d14e408d4614168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82803436_fc989c86",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-26T22:01:00Z",
+      "side": 1,
+      "message": "The purpose of this `set_exception` is to pass it to `HandleErrorInDisposal`, right? If so please refactor `HandleErrorInDisposal` to take the new error directly as an argument, and have the caller clear the exception if needed in the synchronous case.\n\nSetting an exception but not really throwing via `Isolate::Throw` is sketchy and would be a refactor hazard in case this code changes in the future.",
+      "revId": "571d89c235ad743ccfe63fcf6d14e408d4614168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

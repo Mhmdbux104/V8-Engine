@@ -22,6 +22,30 @@
       },
       "revId": "d8bedf9d0894ef727d9e8e69d0c94e991b6e32e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13619af8_aeb3d6f7",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 5218,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-07-26T22:01:00Z",
+      "side": 0,
+      "message": ":( Is this line removed to get some tests to locally pass or to stop crashing or something?\n\nLooks like we really need to prioritize moving this rewrite to the bytecode generator then.",
+      "parentUuid": "c10dd191_b26dc265",
+      "range": {
+        "startLine": 5217,
+        "startChar": 2,
+        "endLine": 5218,
+        "endChar": 74
+      },
+      "revId": "d8bedf9d0894ef727d9e8e69d0c94e991b6e32e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
