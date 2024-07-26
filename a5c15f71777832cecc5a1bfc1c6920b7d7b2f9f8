@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50b43bd_224753ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2024-07-26T16:09:25Z",
+      "side": 1,
+      "message": "Hi Simon, could you take a look at this change to see if it looks good? Think I need another +1 for this CL. Thanks!",
+      "revId": "a5c15f71777832cecc5a1bfc1c6920b7d7b2f9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
