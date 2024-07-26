@@ -33,6 +33,23 @@
       "message": "Nice, thanks! +Michael for remaining files",
       "revId": "c812e1027d3ffd3f3a4de3454f9ef5cafc074e28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802ef181_91477adb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-26T12:10:39Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c812e1027d3ffd3f3a4de3454f9ef5cafc074e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
