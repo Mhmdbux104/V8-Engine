@@ -46,6 +46,30 @@
       },
       "revId": "d8bedf9d0894ef727d9e8e69d0c94e991b6e32e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a227e06_da8fa80a",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 5218,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-26T22:59:37Z",
+      "side": 0,
+      "message": "Removing this part had no effect on test results, no more crashes, failures or passes. I put the comment here because it was close to the desugaring call.",
+      "parentUuid": "13619af8_aeb3d6f7",
+      "range": {
+        "startLine": 5217,
+        "startChar": 2,
+        "endLine": 5218,
+        "endChar": 74
+      },
+      "revId": "d8bedf9d0894ef727d9e8e69d0c94e991b6e32e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
