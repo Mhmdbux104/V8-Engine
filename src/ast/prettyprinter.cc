@@ -235,6 +235,12 @@ void CallPrinter::VisitClassLiteral(ClassLiteral* node) {
   }
 }
 
+void CallPrinter::VisitAutoAccessorExpression(AutoAccessorExpression* expr) {
+  // expr->getter() and expr->setter() are not visited because they are
+  // automatically generated and not part of the user's code.
+  Find(expr->field_value());
+}
+
 void CallPrinter::VisitInitializeClassMembersStatement(
     InitializeClassMembersStatement* node) {
   for (int i = 0; i < node->fields()->length(); i++) {
@@ -253,6 +259,12 @@ void CallPrinter::VisitInitializeClassStaticElementsStatement(
     }
   }
 }
+
+void CallPrinter::VisitAutoAccessorGetterStatement(
+    AutoAccessorGetterStatement* node) {}
+
+void CallPrinter::VisitAutoAccessorSetterStatement(
+    AutoAccessorSetterStatement* node) {}
 
 void CallPrinter::VisitNativeFunctionLiteral(NativeFunctionLiteral* node) {}
 
@@ -1123,6 +1135,14 @@ void AstPrinter::VisitClassLiteral(ClassLiteral* node) {
   PrintClassProperties(node->public_members());
 }
 
+void AstPrinter::VisitAutoAccessorExpression(AutoAccessorExpression* node) {
+  IndentedScope ident(this, "AUTO ACCESSOR", node->position());
+  PrintIndentedVisit("ACCESSOR STORAGE NAME", node->name_proxy());
+  PrintIndentedVisit("ACCESSOR STORAGE", node->field_value());
+  PrintIndentedVisit("GENERATED GETTER", node->getter());
+  PrintIndentedVisit("GENERATED SETTER", node->setter());
+}
+
 void AstPrinter::VisitInitializeClassMembersStatement(
     InitializeClassMembersStatement* node) {
   IndentedScope indent(this, "INITIALIZE CLASS MEMBERS", node->position());
@@ -1135,6 +1155,12 @@ void AstPrinter::VisitInitializeClassStaticElementsStatement(
                        node->position());
   PrintClassStaticElements(node->elements());
 }
+
+void AstPrinter::VisitAutoAccessorGetterStatement(
+    AutoAccessorGetterStatement* node) {}
+
+void AstPrinter::VisitAutoAccessorSetterStatement(
+    AutoAccessorSetterStatement* node) {}
 
 void AstPrinter::PrintClassProperty(ClassLiteral::Property* property) {
   const char* prop_kind = nullptr;
@@ -1150,6 +1176,9 @@ void AstPrinter::PrintClassProperty(ClassLiteral::Property* property) {
       break;
     case ClassLiteral::Property::FIELD:
       prop_kind = "FIELD";
+      break;
+    case ClassLiteral::Property::ACCESSOR:
+      prop_kind = "AUTO ACCESSOR";
       break;
   }
   base::EmbeddedVector<char, 128> buf;
