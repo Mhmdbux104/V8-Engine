@@ -16,6 +16,115 @@
       "message": "PTAL THANK YOU",
       "revId": "b44cee1858ad336df7fea51b2672c9214be53bcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae75ab7_92d75ac4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-26T13:05:13Z",
+      "side": 1,
+      "message": "Thanks for changing this.\n+1 for collapsing the namespaces.\n\nCan you please also replace instances of `base::nullopt` (with `std::nullopt` or `{}`). I\u0027ve pointed out a few but there are probably more.\n\nThanks",
+      "revId": "b44cee1858ad336df7fea51b2672c9214be53bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2578c469_949eb743",
+        "filename": "src/torque/ast.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-26T13:05:13Z",
+      "side": 1,
+      "message": "Instances of `base::nullopt` should be replaced, too.",
+      "range": {
+        "startLine": 766,
+        "startChar": 47,
+        "endLine": 766,
+        "endChar": 60
+      },
+      "revId": "b44cee1858ad336df7fea51b2672c9214be53bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df148a7_6e5d18e8",
+        "filename": "src/torque/cfg.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-26T13:05:13Z",
+      "side": 1,
+      "message": "`std::nullopt`",
+      "range": {
+        "startLine": 162,
+        "startChar": 66,
+        "endLine": 162,
+        "endChar": 79
+      },
+      "revId": "b44cee1858ad336df7fea51b2672c9214be53bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b56c93c_a8b23187",
+        "filename": "src/torque/implementation-visitor.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-26T13:05:13Z",
+      "side": 1,
+      "message": "another one",
+      "range": {
+        "startLine": 39,
+        "startChar": 52,
+        "endLine": 39,
+        "endChar": 65
+      },
+      "revId": "b44cee1858ad336df7fea51b2672c9214be53bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d63285_1a9c7a15",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1514,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-26T13:05:13Z",
+      "side": 1,
+      "message": "another one",
+      "range": {
+        "startLine": 1514,
+        "startChar": 8,
+        "endLine": 1514,
+        "endChar": 21
+      },
+      "revId": "b44cee1858ad336df7fea51b2672c9214be53bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
