@@ -4,6 +4,8 @@
 
 #include "src/regexp/experimental/experimental.h"
 
+#include <optional>
+
 #include "src/common/assert-scope.h"
 #include "src/objects/js-regexp-inl.h"
 #include "src/regexp/experimental/experimental-compiler.h"
@@ -11,8 +13,7 @@
 #include "src/regexp/regexp-parser.h"
 #include "src/utils/ostreams.h"
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 bool ExperimentalRegExp::CanBeHandled(RegExpTree* tree, Handle<String> pattern,
                                       RegExpFlags flags, int capture_count) {
@@ -71,8 +72,8 @@ struct CompilationResult {
 };
 
 // Compiles source pattern, but doesn't change the regexp object.
-base::Optional<CompilationResult> CompileImpl(Isolate* isolate,
-                                              DirectHandle<JSRegExp> regexp) {
+std::optional<CompilationResult> CompileImpl(Isolate* isolate,
+                                             DirectHandle<JSRegExp> regexp) {
   Zone zone(isolate->allocator(), ZONE_NAME);
 
   Handle<String> source(regexp->source(), isolate);
@@ -117,7 +118,7 @@ bool ExperimentalRegExp::Compile(Isolate* isolate, DirectHandle<JSRegExp> re) {
     StdoutStream{} << "Compiling experimental regexp " << *source << std::endl;
   }
 
-  base::Optional<CompilationResult> compilation_result =
+  std::optional<CompilationResult> compilation_result =
       CompileImpl(isolate, re);
   if (!compilation_result.has_value()) {
     DCHECK(isolate->has_exception());
@@ -279,7 +280,7 @@ int32_t ExperimentalRegExp::OneshotExecRaw(Isolate* isolate,
                    << regexp->source() << std::endl;
   }
 
-  base::Optional<CompilationResult> compilation_result =
+  std::optional<CompilationResult> compilation_result =
       CompileImpl(isolate, regexp);
   if (!compilation_result.has_value()) return RegExp::kInternalRegExpException;
 
@@ -337,5 +338,4 @@ MaybeHandle<Object> ExperimentalRegExp::OneshotExec(
   UNREACHABLE();
 }
 
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal
