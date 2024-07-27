@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dda5a63a_44e6018d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3311986
+      },
+      "writtenOn": "2024-07-27T16:47:56Z",
+      "side": 1,
+      "message": "Hi Leszek and Nico,\nPTAL when available.\n\nI am adding two reviewers as I need two CR+1 to merge.\n\nThanks!!",
+      "revId": "f48daf160a155f4c1d11675647f8f0538c0ad5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
