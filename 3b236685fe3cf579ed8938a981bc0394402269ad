@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1260bd4_769468f3",
+        "filename": "src/sandbox/isolate-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1231371
+      },
+      "writtenOn": "2024-07-27T00:51:32Z",
+      "side": 1,
+      "message": "Preferred a visible runtime error over adding an exclusion on `src/sandbox/external-buffer-inl.h` in `tools/generate-header-include-checks.py` since the latter can be missed to enable back.",
+      "revId": "3b236685fe3cf579ed8938a981bc0394402269ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
