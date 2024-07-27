@@ -104,6 +104,24 @@
       "parentUuid": "6d105efe_1b22fe7d",
       "revId": "5f20aee3aae0b7daa51c409741c9932481c1658a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b11a7b2_cbb1e073",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-07-27T10:13:48Z",
+      "side": 1,
+      "message": "Yeah, the safepoint entries should have the pcs of all possible deoptimization points. So if those are always 5 bytes apart, we shouldn\u0027t need the nops. I guess the other case would be to check that the function epilogue has at least 5 bytes of insns that we can patch too.",
+      "parentUuid": "573bcd33_6f34f1fe",
+      "revId": "5f20aee3aae0b7daa51c409741c9932481c1658a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
