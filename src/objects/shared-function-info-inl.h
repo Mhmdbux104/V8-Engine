@@ -643,9 +643,8 @@ RELEASE_ACQUIRE_ACCESSORS_CHECKED2(SharedFunctionInfo, feedback_metadata,
                                        IsFeedbackMetadata(value))
 
 bool SharedFunctionInfo::is_compiled() const {
-  Tagged<Object> data = GetUntrustedData();
-  return data != Smi::FromEnum(Builtin::kCompileLazy) &&
-         !IsUncompiledData(data);
+  return GetUntrustedData() != Smi::FromEnum(Builtin::kCompileLazy) &&
+         !HasUncompiledData();
 }
 
 template <typename IsolateT>
@@ -962,12 +961,15 @@ void SharedFunctionInfo::set_builtin_id(Builtin builtin) {
 }
 
 bool SharedFunctionInfo::HasUncompiledData() const {
-  return IsUncompiledData(GetUntrustedData());
+  return IsUncompiledData(GetTrustedData());
 }
 
 DEF_GETTER(SharedFunctionInfo, uncompiled_data, Tagged<UncompiledData>) {
   DCHECK(HasUncompiledData());
-  return Cast<UncompiledData>(GetUntrustedData());
+  // TODO(saelo): can the caller pass in an isolate instead?
+  IsolateForSandbox isolate = GetIsolateForSandbox(*this);
+  return GetTrustedData<UncompiledData, kUncompiledDataIndirectPointerTag>(
+      isolate);
 }
 
 void SharedFunctionInfo::set_uncompiled_data(
@@ -975,17 +977,18 @@ void SharedFunctionInfo::set_uncompiled_data(
   DCHECK(GetUntrustedData() == Smi::FromEnum(Builtin::kCompileLazy) ||
          HasUncompiledData() || HasBytecodeArray() || HasBaselineCode());
   DCHECK(IsUncompiledData(uncompiled_data));
-  SetUntrustedData(uncompiled_data);
+  SetTrustedData(uncompiled_data);
 }
 
 bool SharedFunctionInfo::HasUncompiledDataWithPreparseData() const {
-  return IsUncompiledDataWithPreparseData(GetUntrustedData());
+  return IsUncompiledDataWithPreparseData(GetTrustedData());
 }
 
 Tagged<UncompiledDataWithPreparseData>
 SharedFunctionInfo::uncompiled_data_with_preparse_data() const {
   DCHECK(HasUncompiledDataWithPreparseData());
-  return Cast<UncompiledDataWithPreparseData>(GetUntrustedData());
+  // TODO
+  return Cast<UncompiledDataWithPreparseData>(GetTrustedData());
 }
 
 void SharedFunctionInfo::set_uncompiled_data_with_preparse_data(
@@ -993,11 +996,11 @@ void SharedFunctionInfo::set_uncompiled_data_with_preparse_data(
     WriteBarrierMode mode) {
   DCHECK(GetUntrustedData() == Smi::FromEnum(Builtin::kCompileLazy));
   DCHECK(IsUncompiledDataWithPreparseData(uncompiled_data_with_preparse_data));
-  SetUntrustedData(uncompiled_data_with_preparse_data);
+  SetTrustedData(uncompiled_data_with_preparse_data);
 }
 
 bool SharedFunctionInfo::HasUncompiledDataWithoutPreparseData() const {
-  return IsUncompiledDataWithoutPreparseData(GetUntrustedData());
+  return IsUncompiledDataWithoutPreparseData(GetTrustedData());
 }
 
 void SharedFunctionInfo::ClearUncompiledDataJobPointer() {
