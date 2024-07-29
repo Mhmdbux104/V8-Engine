@@ -300,6 +300,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12e943e6_deacd12c",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-29T09:13:01Z",
+      "side": 1,
+      "message": "Apparently the comment is outdated. I updated it.",
+      "parentUuid": "5b27ba7b_9c4adaf8",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 60
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9195c0d_c6d397ed",
@@ -581,6 +605,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f5374b_d08139ff",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-29T09:13:01Z",
+      "side": 1,
+      "message": "This turned out to be a silly way anyway. I can just load the float64 value directly and then truncate that instead of the tagged object.",
+      "parentUuid": "2d3f51c9_19d60517",
+      "range": {
+        "startLine": 347,
+        "startChar": 25,
+        "endLine": 347,
+        "endChar": 37
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eff6e363_986ecbf7",
@@ -839,6 +887,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "397d38a0_22a0b908",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-29T09:13:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8e698a8_69f16478",
+      "range": {
+        "startLine": 130,
+        "startChar": 5,
+        "endLine": 130,
+        "endChar": 53
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a465d3b0_d1e90d20",
@@ -970,6 +1042,30 @@
       "side": 1,
       "message": "These are indeed a bit of an issue, because we need the `OFFSET_OF_DATA_START` for many classes, which requires access to the private members. I added a work around for that so that we don\u0027t need to add every single reducer/assembler that requests this offset to the list of friends.",
       "parentUuid": "3f42d4fd_ac7c2360",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 10
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "788ef3f4_f903c685",
+        "filename": "src/objects/oddball.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-29T09:13:01Z",
+      "side": 1,
+      "message": "I added another mechanism to access the \"offset of data start\" without having to make every reducer a friend or making every member public.",
+      "parentUuid": "d470182f_f8820022",
       "range": {
         "startLine": 61,
         "startChar": 5,
