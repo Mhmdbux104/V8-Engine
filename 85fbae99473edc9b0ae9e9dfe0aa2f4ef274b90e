@@ -104,6 +104,30 @@
       },
       "revId": "85fbae99473edc9b0ae9e9dfe0aa2f4ef274b90e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0549bd9_58481271",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-07-29T16:38:24Z",
+      "side": 1,
+      "message": "If there\u0027s no strong objection, I\u0027ll just land it as-is. We can always restrict it further once someone runs into issues.",
+      "parentUuid": "d97ed65b_396e2b21",
+      "range": {
+        "startLine": 245,
+        "startChar": 49,
+        "endLine": 245,
+        "endChar": 74
+      },
+      "revId": "85fbae99473edc9b0ae9e9dfe0aa2f4ef274b90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
