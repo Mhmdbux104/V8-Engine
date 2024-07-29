@@ -1345,6 +1345,17 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return wasm_code_look_up_cache_;
   }
   wasm::WasmOrphanedGlobalHandle* NewWasmOrphanedGlobalHandle();
+
+  struct StackSwitchInfo {
+    // Frame pointer of the frame that switched.
+    Address fp;
+    // Stack limit of the stack that switched.
+    Address secondary_stack_limit;
+    // Pointer in the central stack where the stack switched to.
+    Address central_stack_sp;
+  };
+  std::vector<StackSwitchInfo>& stack_switches() { return stack_switches_; }
+
   wasm::StackPool& stack_pool() { return stack_pool_; }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
@@ -2727,6 +2738,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   std::unique_ptr<wasm::WasmExecutionTimer> wasm_execution_timer_;
 #endif  // V8_ENABLE_DRUMBRAKE
   wasm::WasmOrphanedGlobalHandle* wasm_orphaned_handle_ = nullptr;
+  std::vector<StackSwitchInfo> stack_switches_;
   wasm::StackPool stack_pool_;
 #endif
 
