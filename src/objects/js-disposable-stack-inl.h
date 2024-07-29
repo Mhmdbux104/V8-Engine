@@ -14,6 +14,7 @@
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
+#include "src/roots/roots.h"
 
 namespace v8 {
 namespace internal {
@@ -26,6 +27,10 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(JSAsyncDisposableStack)
 
 BIT_FIELD_ACCESSORS(JSDisposableStackBase, status, state,
                     JSDisposableStackBase::StateBit)
+BIT_FIELD_ACCESSORS(JSDisposableStackBase, status, needsAwait,
+                    JSDisposableStackBase::NeedsAwaitBit)
+BIT_FIELD_ACCESSORS(JSDisposableStackBase, status, hasAwaited,
+                    JSDisposableStackBase::HasAwaitedBit)
 BIT_FIELD_ACCESSORS(JSDisposableStackBase, status, length,
                     JSDisposableStackBase::LengthBits)
 
@@ -52,22 +57,24 @@ inline void JSDisposableStackBase::Add(
 // https://arai-a.github.io/ecma262-compare/?pr=3000&id=sec-createdisposableresource
 inline MaybeHandle<Object> JSDisposableStackBase::CheckValueAndGetDisposeMethod(
     Isolate* isolate, Handle<Object> value, DisposeMethodHint hint) {
-  // 1. If method is not present, then
-  //   a. If V is either null or undefined, then
-  //    i. Set V to undefined.
-  //    ii. Set method to undefined.
-  // We has already returned from the caller if V is null or undefined.
-  DCHECK(!IsNullOrUndefined(*value));
-
-  //   b. Else,
-  //    i. If V is not an Object, throw a TypeError exception.
-  if (!IsJSReceiver(*value)) {
-    THROW_NEW_ERROR(isolate,
-                    NewTypeError(MessageTemplate::kExpectAnObjectWithUsing));
-  }
 
   Handle<Object> method;
   if (hint == DisposeMethodHint::kSyncDispose) {
+    // 1. If method is not present, then
+    //   a. If V is either null or undefined, then
+    //    i. Set V to undefined.
+    //    ii. Set method to undefined.
+    // We has already returned from the caller if V is null or undefined, when
+    // hint is `kSyncDispose`.
+    DCHECK(!IsNullOrUndefined(*value));
+
+    //   b. Else,
+    //    i. If V is not an Object, throw a TypeError exception.
+    if (!IsJSReceiver(*value)) {
+      THROW_NEW_ERROR(isolate,
+                      NewTypeError(MessageTemplate::kExpectAnObjectWithUsing));
+    }
+
     //   ii. Set method to ? GetDisposeMethod(V, hint).
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, method,
@@ -85,6 +92,20 @@ inline MaybeHandle<Object> JSDisposableStackBase::CheckValueAndGetDisposeMethod(
     //   It is already checked in step ii.
 
   } else if (hint == DisposeMethodHint::kAsyncDispose) {
+    // 1. If method is not present, then
+    //   a. If V is either null or undefined, then
+    //    i. Set V to undefined.
+    //    ii. Set method to undefined.
+    if (IsNullOrUndefined(*value)) {
+      return isolate->factory()->undefined_value();
+    }
+
+    //   b. Else,
+    //    i. If V is not an Object, throw a TypeError exception.
+    if (!IsJSReceiver(*value)) {
+      THROW_NEW_ERROR(isolate,
+                      NewTypeError(MessageTemplate::kExpectAnObjectWithUsing));
+    }
     // https://tc39.es/proposal-explicit-resource-management/#sec-getdisposemethod
     // 1. If hint is async-dispose, then
     //   a. Let method be ? GetMethod(V, @@asyncDispose).
