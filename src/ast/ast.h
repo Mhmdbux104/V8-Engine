@@ -57,22 +57,24 @@ namespace internal {
   V(Block)                     \
   V(SwitchStatement)
 
-#define STATEMENT_NODE_LIST(V)       \
-  ITERATION_NODE_LIST(V)             \
-  BREAKABLE_NODE_LIST(V)             \
-  V(ExpressionStatement)             \
-  V(EmptyStatement)                  \
-  V(SloppyBlockFunctionStatement)    \
-  V(IfStatement)                     \
-  V(ContinueStatement)               \
-  V(BreakStatement)                  \
-  V(ReturnStatement)                 \
-  V(WithStatement)                   \
-  V(TryCatchStatement)               \
-  V(TryFinallyStatement)             \
-  V(DebuggerStatement)               \
-  V(InitializeClassMembersStatement) \
-  V(InitializeClassStaticElementsStatement)
+#define STATEMENT_NODE_LIST(V)              \
+  ITERATION_NODE_LIST(V)                    \
+  BREAKABLE_NODE_LIST(V)                    \
+  V(ExpressionStatement)                    \
+  V(EmptyStatement)                         \
+  V(SloppyBlockFunctionStatement)           \
+  V(IfStatement)                            \
+  V(ContinueStatement)                      \
+  V(BreakStatement)                         \
+  V(ReturnStatement)                        \
+  V(WithStatement)                          \
+  V(TryCatchStatement)                      \
+  V(TryFinallyStatement)                    \
+  V(DebuggerStatement)                      \
+  V(InitializeClassMembersStatement)        \
+  V(InitializeClassStaticElementsStatement) \
+  V(AutoAccessorGetterStatement)            \
+  V(AutoAccessorSetterStatement)
 
 #define LITERAL_NODE_LIST(V) \
   V(RegExpLiteral)           \
@@ -82,6 +84,7 @@ namespace internal {
 #define EXPRESSION_NODE_LIST(V) \
   LITERAL_NODE_LIST(V)          \
   V(Assignment)                 \
+  V(AutoAccessorExpression)     \
   V(Await)                      \
   V(BinaryOperation)            \
   V(NaryOperation)              \
@@ -2463,7 +2466,7 @@ class FunctionLiteral final : public Expression {
 // about a class literal's properties from the parser to the code generator.
 class ClassLiteralProperty final : public LiteralProperty {
  public:
-  enum Kind : uint8_t { METHOD, GETTER, SETTER, FIELD };
+  enum Kind : uint8_t { METHOD, GETTER, SETTER, FIELD, AUTO_ACCESSOR };
 
   Kind kind() const { return kind_; }
 
@@ -2573,6 +2576,37 @@ class InitializeClassStaticElementsStatement final : public Statement {
   ZonePtrList<StaticElement>* elements_;
 };
 
+class AutoAccessorGetterStatement final : public Statement {
+ public:
+  Variable* result_var() const { return result_proxy_->var(); }
+  Variable* name_var() const { return name_proxy_->var(); }
+
+ private:
+  friend class AstNodeFactory;
+  friend Zone;
+
+  AutoAccessorGetterStatement(VariableProxy* result_proxy,
+                              VariableProxy* name_proxy, int pos)
+      : Statement(pos, kAutoAccessorGetterStatement),
+        result_proxy_(result_proxy),
+        name_proxy_(name_proxy) {}
+  VariableProxy* result_proxy_;
+  VariableProxy* name_proxy_;
+};
+
+class AutoAccessorSetterStatement final : public Statement {
+ public:
+  Variable* name_var() const { return name_proxy_->var(); }
+
+ private:
+  friend class AstNodeFactory;
+  friend Zone;
+
+  AutoAccessorSetterStatement(VariableProxy* name_proxy, int pos)
+      : Statement(pos, kAutoAccessorSetterStatement), name_proxy_(name_proxy) {}
+  VariableProxy* name_proxy_;
+};
+
 class ClassLiteral final : public Expression {
  public:
   using Property = ClassLiteralProperty;
@@ -2649,6 +2683,30 @@ class ClassLiteral final : public Expression {
   Variable* static_home_object_;
 };
 
+class AutoAccessorExpression final : public Expression {
+ public:
+  FunctionLiteral* getter() const { return getter_; }
+  FunctionLiteral* setter() const { return setter_; }
+  Expression* field_value() const { return field_value_; }
+  VariableProxy* name_proxy() const { return name_proxy_; }
+
+ private:
+  friend class AstNodeFactory;
+  friend Zone;
+
+  AutoAccessorExpression(FunctionLiteral* getter, FunctionLiteral* setter,
+                         Expression* value, VariableProxy* name_proxy, int pos)
+      : Expression(pos, kAutoAccessorExpression),
+        getter_(getter),
+        setter_(setter),
+        field_value_(value),
+        name_proxy_(name_proxy) {}
+
+  FunctionLiteral* getter_;
+  FunctionLiteral* setter_;
+  Expression* field_value_;
+  VariableProxy* name_proxy_;
+};
 
 class NativeFunctionLiteral final : public Expression {
  public:
@@ -3354,6 +3412,15 @@ class AstNodeFactory final {
                                               is_computed_name, is_private);
   }
 
+  Expression* NewAutoAccessorExpression(FunctionLiteral* getter,
+                                        FunctionLiteral* setter,
+                                        Expression* initializer,
+                                        VariableProxy* backing_storage_proxy,
+                                        int pos) {
+    return zone_->New<AutoAccessorExpression>(getter, setter, initializer,
+                                              backing_storage_proxy, pos);
+  }
+
   ClassLiteral::StaticElement* NewClassLiteralStaticElement(
       ClassLiteral::Property* property) {
     return zone_->New<ClassLiteral::StaticElement>(property);
@@ -3436,6 +3503,17 @@ class AstNodeFactory final {
   NewInitializeClassStaticElementsStatement(
       ZonePtrList<ClassLiteral::StaticElement>* args, int pos) {
     return zone_->New<InitializeClassStaticElementsStatement>(args, pos);
+  }
+
+  AutoAccessorGetterStatement* NewAutoAccessorGetterStatement(
+      VariableProxy* result_proxy, VariableProxy* name_proxy, int pos) {
+    return zone_->New<AutoAccessorGetterStatement>(result_proxy, name_proxy,
+                                                   pos);
+  }
+
+  AutoAccessorSetterStatement* NewAutoAccessorSetterStatement(
+      VariableProxy* name_proxy, int pos) {
+    return zone_->New<AutoAccessorSetterStatement>(name_proxy, pos);
   }
 
   Zone* zone() const { return zone_; }
