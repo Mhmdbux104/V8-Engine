@@ -429,6 +429,9 @@ declare_args() {
   # ReadOnlySpace.
   v8_enable_extensible_ro_snapshot = true
 
+  # Black allocate objects on separate pages.
+  v8_enable_black_allocated_pages = ""
+
   # Use sticky mark-bits for separating object generations.
   v8_enable_sticky_mark_bits = false
 
@@ -480,6 +483,9 @@ if (v8_enable_snapshot_native_code_counters == "") {
 if (v8_enable_pointer_compression == "") {
   v8_enable_pointer_compression =
       v8_current_cpu == "arm64" || v8_current_cpu == "x64"
+}
+if (v8_enable_black_allocated_pages == "") {
+  v8_enable_black_allocated_pages = !v8_enable_sticky_mark_bits
 }
 
 # Toggle pointer compression for correctness fuzzing when building the
@@ -1299,6 +1305,9 @@ config("features") {
   }
   if (v8_enable_local_off_stack_check) {
     defines += [ "V8_ENABLE_LOCAL_OFF_STACK_CHECK" ]
+  }
+  if (v8_enable_black_allocated_pages) {
+    defines += [ "V8_ENABLE_BLACK_ALLOCATED_PAGES" ]
   }
   if (v8_enable_sticky_mark_bits) {
     defines += [ "V8_ENABLE_STICKY_MARK_BITS" ]

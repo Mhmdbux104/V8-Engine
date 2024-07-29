@@ -178,7 +178,7 @@ class FullMarkingVerifier : public MarkingVerifierBase {
       CHECK(heap_->SharedHeapContains(heap_object));
     }
 
-    CHECK(InReadOnlySpace(heap_object) ||
+    CHECK(InReadOnlySpace(heap_object) || InBlackAllocatedPage(heap_object) ||
           marking_state_->IsMarked(heap_object));
   }
 
@@ -1151,11 +1151,15 @@ class MarkExternalPointerFromExternalStringTable : public RootVisitor {
 // are retained.
 class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
  public:
-  explicit MarkCompactWeakObjectRetainer(MarkingState* marking_state)
-      : marking_state_(marking_state) {}
+  explicit MarkCompactWeakObjectRetainer(Heap* heap, MarkingState* marking_state)
+      : heap_(heap), marking_state_(marking_state) {}
 
   Tagged<Object> RetainAs(Tagged<Object> object) override {
     Tagged<HeapObject> heap_object = Cast<HeapObject>(object);
+    if (MarkingHelper::GetLivenessMode(heap_, heap_object) ==
+        MarkingHelper::LivenessMode::kAlwaysLive) {
+      return object;
+    }
     if (marking_state_->IsMarked(heap_object)) {
       return object;
     } else if (IsAllocationSite(object) &&
@@ -1180,6 +1184,7 @@ class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
   }
 
  private:
+  Heap* const heap_;
   MarkingState* const marking_state_;
 };
 
@@ -2107,10 +2112,12 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
       local_weak_objects()->next_ephemerons_local.Publish();
       weak_objects_.next_ephemerons.Iterate([&](Ephemeron ephemeron) {
         if (non_atomic_marking_state_->IsMarked(ephemeron.key)) {
-          DCHECK(MarkingHelper::ShouldMarkObject(heap_, ephemeron.value));
-          MarkingHelper::TryMarkAndPush(
-              heap_, local_marking_worklists_.get(), non_atomic_marking_state_,
-              MarkingHelper::WorklistTarget::kRegular, ephemeron.value);
+          if (MarkingHelper::ShouldMarkObject(heap_, ephemeron.value)) {
+            MarkingHelper::TryMarkAndPush(
+                heap_, local_marking_worklists_.get(),
+                non_atomic_marking_state_,
+                MarkingHelper::WorklistTarget::kRegular, ephemeron.value);
+          }
         }
       });
 
@@ -2124,8 +2131,9 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
           Tagged<HeapObject> value = it->second;
           const auto target_worklist =
               MarkingHelper::ShouldMarkObject(heap_, value);
-          DCHECK(target_worklist);
-          MarkObject(object, value, target_worklist.value());
+          if (target_worklist) {
+            MarkObject(object, value, target_worklist.value());
+          }
         }
       }
     }
@@ -2373,10 +2381,11 @@ void MarkCompactCollector::RetainMaps() {
       Tagged<Map> map = Cast<Map>(map_heap_object);
       if (should_retain_maps && marking_state_->IsUnmarked(map)) {
         if (ShouldRetainMap(marking_state_, map, age)) {
-          DCHECK(MarkingHelper::ShouldMarkObject(heap_, map));
-          MarkingHelper::TryMarkAndPush(
-              heap_, local_marking_worklists_.get(), marking_state_,
-              MarkingHelper::WorklistTarget::kRegular, map);
+          if (MarkingHelper::ShouldMarkObject(heap_, map)) {
+            MarkingHelper::TryMarkAndPush(
+                heap_, local_marking_worklists_.get(), marking_state_,
+                MarkingHelper::WorklistTarget::kRegular, map);
+          }
         }
         Tagged<Object> prototype = map->prototype();
         if (age > 0 && IsHeapObject(prototype) &&
@@ -2484,6 +2493,10 @@ void MarkCompactCollector::MarkLiveObjects() {
   }
 
   if (was_marked_incrementally) {
+    if (v8_flags.black_allocated_pages) {
+      heap_->incremental_marking()->ClearBlackAllocatedPages();
+      //heap_->incremental_marking()->FixUpMarkBitsInBlackAllocatedPages();
+    }
     // Disable the marking barrier after concurrent/parallel marking has
     // finished as it will reset page flags that share the same bitmap as
     // the evacuation candidate bit.
@@ -2628,10 +2641,12 @@ class FullStringForwardingTableCleaner final
       return;
     }
     Tagged<String> original_string = Cast<String>(original);
-    if (marking_state_->IsMarked(original_string)) {
+    if (InBlackAllocatedPage(original_string) ||
+        marking_state_->IsMarked(original_string)) {
       Tagged<Object> forward = record->ForwardStringObjectOrHash(isolate_);
       if (!IsHeapObject(forward) ||
-          InReadOnlySpace(Cast<HeapObject>(forward))) {
+          InReadOnlySpace(Cast<HeapObject>(forward)) ||
+          InBlackAllocatedPage(Cast<HeapObject>(forward))) {
         return;
       }
       marking_state_->TryMarkAndAccountLiveBytes(Cast<HeapObject>(forward));
@@ -2647,7 +2662,8 @@ class FullStringForwardingTableCleaner final
       DCHECK_EQ(original, StringForwardingTable::deleted_element());
       return;
     }
-    if (marking_state_->IsMarked(Cast<HeapObject>(original))) {
+    if (InBlackAllocatedPage(Cast<HeapObject>(original)) ||
+        marking_state_->IsMarked(Cast<HeapObject>(original))) {
       Tagged<String> original_string = Cast<String>(original);
       if (IsThinString(original_string)) {
         original_string = Cast<ThinString>(original_string)->actual();
@@ -2695,7 +2711,10 @@ class FullStringForwardingTableCleaner final
     Tagged<String> forward_string = Cast<String>(forward);
 
     // Mark the forwarded string to keep it alive.
-    if (!InReadOnlySpace(forward_string)) {
+    if (!InReadOnlySpace(forward_string) &&
+        !InBlackAllocatedPage(forward_string)) {
+      // if (MarkingHelper::GetLivenessMode(heap_, forward_string) !=
+      // MarkingHelper::LivenessMode::kAlwaysLive) {
       marking_state_->TryMarkAndAccountLiveBytes(forward_string);
     }
     // Transition the original string to a ThinString and override the
@@ -2737,10 +2756,12 @@ class SharedStructTypeRegistryCleaner final : public RootVisitor {
       if (IsMap(o)) {
         Tagged<HeapObject> map = Cast<Map>(o);
         DCHECK(InAnySharedSpace(map));
-        if (!InReadOnlySpace(map) && marking_state->IsUnmarked(map)) {
-          elements_removed_++;
-          p.store(SharedStructTypeRegistry::deleted_element());
-        }
+        if (MarkingHelper::GetLivenessMode(heap_, map) ==
+            MarkingHelper::LivenessMode::kAlwaysLive)
+          continue;
+        if (marking_state->IsMarked(map)) continue;
+        elements_removed_++;
+        p.store(SharedStructTypeRegistry::deleted_element());
       }
     }
   }
@@ -2836,7 +2857,8 @@ void MarkCompactCollector::ClearNonLiveReferences() {
     Tagged<Object> maybe_caller_context =
         isolate->topmost_script_having_context();
     if (maybe_caller_context.IsHeapObject() &&
-        !marking_state_->IsMarked(Cast<HeapObject>(maybe_caller_context))) {
+        !marking_state_->IsMarked(Cast<HeapObject>(maybe_caller_context)) &&
+        !InBlackAllocatedPage(Cast<HeapObject>(maybe_caller_context))) {
       isolate->clear_topmost_script_having_context();
     }
   }
@@ -2905,7 +2927,7 @@ void MarkCompactCollector::ClearNonLiveReferences() {
   {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_CLEAR_WEAK_LISTS);
     // Process the weak references.
-    MarkCompactWeakObjectRetainer mark_compact_object_retainer(marking_state_);
+    MarkCompactWeakObjectRetainer mark_compact_object_retainer(heap_, marking_state_);
     heap_->ProcessAllWeakReferences(&mark_compact_object_retainer);
   }
 
@@ -3019,7 +3041,7 @@ void MarkCompactCollector::MarkDependentCodeForDeoptimization() {
     Tagged<HeapObject> object = weak_object_in_code.heap_object;
     Tagged<Code> code = weak_object_in_code.code;
     if (!non_atomic_marking_state_->IsMarked(object) &&
-        !code->embedded_objects_cleared()) {
+        !InBlackAllocatedPage(object) && !code->embedded_objects_cleared()) {
       if (!code->marked_for_deoptimization()) {
         code->SetMarkedForDeoptimization(heap_->isolate(), "weak objects");
         have_code_to_deoptimize_ = true;
@@ -3037,7 +3059,8 @@ void MarkCompactCollector::ClearPotentialSimpleMapTransition(
   if (IsMap(potential_parent)) {
     Tagged<Map> parent = Cast<Map>(potential_parent);
     DisallowGarbageCollection no_gc_obviously;
-    if (non_atomic_marking_state_->IsMarked(parent) &&
+    if ((non_atomic_marking_state_->IsMarked(parent) ||
+         InBlackAllocatedPage(parent)) &&
         TransitionsAccessor(heap_->isolate(), parent)
             .HasSimpleTransitionTo(dead_target)) {
       ClearPotentialSimpleMapTransition(parent, dead_target);
@@ -3209,8 +3232,9 @@ bool MarkCompactCollector::ProcessOldBytecodeSFI(
       flushing_candidate->HasUncompiledData();
   const bool is_bytecode_live =
       !bytecode_already_decompiled &&
-      non_atomic_marking_state_->IsMarked(
-          flushing_candidate->GetBytecodeArray(isolate));
+      (non_atomic_marking_state_->IsMarked(
+           flushing_candidate->GetBytecodeArray(isolate)) ||
+       InBlackAllocatedPage(flushing_candidate->GetBytecodeArray(isolate)));
 
   if (!is_bytecode_live) {
     FlushSFI(flushing_candidate, bytecode_already_decompiled);
@@ -3237,10 +3261,13 @@ bool MarkCompactCollector::ProcessOldBaselineSFI(
       IsUncompiledData(baseline_bytecode_or_interpreter_data, heap_->isolate());
   const bool is_bytecode_live =
       !bytecode_already_decompiled &&
-      non_atomic_marking_state_->IsMarked(
-          flushing_candidate->GetBytecodeArray(heap_->isolate()));
+      (non_atomic_marking_state_->IsMarked(
+           flushing_candidate->GetBytecodeArray(heap_->isolate())) ||
+       InBlackAllocatedPage(
+           flushing_candidate->GetBytecodeArray(heap_->isolate())));
 
-  if (non_atomic_marking_state_->IsMarked(baseline_istream)) {
+  if (non_atomic_marking_state_->IsMarked(baseline_istream) ||
+      InBlackAllocatedPage(baseline_istream)) {
     // Currently baseline code holds bytecode array strongly and it is
     // always ensured that bytecode is live if baseline code is live. Hence
     // baseline code can safely load bytecode array without any additional
@@ -3253,7 +3280,8 @@ bool MarkCompactCollector::ProcessOldBaselineSFI(
     // the InstructionStream itself, if the InstructionStream is live then
     // the Code has to be live and will have been marked via
     // the owning JSFunction.
-    DCHECK(non_atomic_marking_state_->IsMarked(baseline_code));
+    DCHECK(non_atomic_marking_state_->IsMarked(baseline_code) ||
+           InBlackAllocatedPage(baseline_code));
   } else if (is_bytecode_live || bytecode_already_decompiled) {
     // Reset the function_data field to the BytecodeArray, InterpreterData,
     // or UncompiledData found on the baseline code. We can skip this step
@@ -3357,7 +3385,8 @@ void MarkCompactCollector::ClearFullMapTransitions() {
             continue;
           }
           Tagged<Map> parent = Cast<Map>(map->constructor_or_back_pointer());
-          bool parent_is_alive = non_atomic_marking_state_->IsMarked(parent);
+          bool parent_is_alive = (non_atomic_marking_state_->IsMarked(parent) ||
+                                  InBlackAllocatedPage(parent));
           Tagged<DescriptorArray> descriptors =
               parent_is_alive ? parent->instance_descriptors(isolate)
                               : Tagged<DescriptorArray>();
@@ -3617,7 +3646,8 @@ void MarkCompactCollector::ClearWeakCollections() {
   }
   auto* table_map = heap_->ephemeron_remembered_set()->tables();
   for (auto it = table_map->begin(); it != table_map->end();) {
-    if (!non_atomic_marking_state_->IsMarked(it->first)) {
+    if (!non_atomic_marking_state_->IsMarked(it->first) &&
+        !InBlackAllocatedPage(it->first)) {
       it = table_map->erase(it);
     } else {
       ++it;
@@ -3637,7 +3667,7 @@ void MarkCompactCollector::ClearTrivialWeakReferences() {
       DCHECK(!IsCell(value));
       // Values in RO space have already been filtered, but a non-RO value may
       // have been overwritten by a RO value since marking.
-      if (InReadOnlySpace(value) ||
+      if (InReadOnlySpace(value) || InBlackAllocatedPage(value) ||
           non_atomic_marking_state_->IsMarked(value)) {
         // The value of the weak reference is alive.
         RecordSlot(slot.heap_object, HeapObjectSlot(location), value);
@@ -3664,7 +3694,7 @@ void MarkCompactCollector::ClearNonTrivialWeakReferences() {
       DCHECK(!IsCell(value));
       // Values in RO space have already been filtered, but a non-RO value may
       // have been overwritten by a RO value since marking.
-      if (InReadOnlySpace(value) ||
+      if (InReadOnlySpace(value) || InBlackAllocatedPage(value) ||
           non_atomic_marking_state_->IsMarked(value)) {
         // The value of the weak reference is alive.
         RecordSlot(slot.heap_object, HeapObjectSlot(location), value);
@@ -3685,7 +3715,7 @@ void MarkCompactCollector::ClearJSWeakRefs() {
   Isolate* const isolate = heap_->isolate();
   while (local_weak_objects()->js_weak_refs_local.Pop(&weak_ref)) {
     Tagged<HeapObject> target = Cast<HeapObject>(weak_ref->target());
-    if (!InReadOnlySpace(target) &&
+    if (!InReadOnlySpace(target) && !InBlackAllocatedPage(target) &&
         !non_atomic_marking_state_->IsMarked(target)) {
       weak_ref->set_target(ReadOnlyRoots(isolate).undefined_value());
     } else {
@@ -3703,7 +3733,7 @@ void MarkCompactCollector::ClearJSWeakRefs() {
       }
     };
     Tagged<HeapObject> target = Cast<HeapObject>(weak_cell->target());
-    if (!InReadOnlySpace(target) &&
+    if (!InReadOnlySpace(target) && !InBlackAllocatedPage(target) &&
         !non_atomic_marking_state_->IsMarked(target)) {
       DCHECK(Object::CanBeHeldWeakly(target));
       // The value of the WeakCell is dead.
@@ -3727,6 +3757,7 @@ void MarkCompactCollector::ClearJSWeakRefs() {
 
     Tagged<HeapObject> unregister_token = weak_cell->unregister_token();
     if (!InReadOnlySpace(unregister_token) &&
+        !InBlackAllocatedPage(unregister_token) &&
         !non_atomic_marking_state_->IsMarked(unregister_token)) {
       DCHECK(Object::CanBeHeldWeakly(unregister_token));
       // The unregister token is dead. Remove any corresponding entries in the
@@ -5581,6 +5612,7 @@ void MarkCompactCollector::StartSweepNewSpace() {
   for (auto it = paged_space->begin(); it != paged_space->end();) {
     PageMetadata* p = *(it++);
     DCHECK(p->SweepingDone());
+    DCHECK(!p->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
 
     if (p->live_bytes() > 0) {
       // Non-empty pages will be evacuated/promoted.
@@ -5623,7 +5655,8 @@ void MarkCompactCollector::StartSweepSpace(PagedSpace* space) {
     }
 
     // One unused page is kept, all further are released before sweeping them.
-    if (p->live_bytes() == 0) {
+    if (p->live_bytes() == 0 &&
+        !p->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED)) {
       if (unused_page_present) {
         if (v8_flags.gc_verbose) {
           PrintIsolate(heap_->isolate(), "sweeping: released page: %p",
@@ -5674,7 +5707,28 @@ void MarkCompactCollector::SweepLargeSpace(LargeObjectSpace* space) {
   for (auto it = space->begin(); it != space->end();) {
     LargePageMetadata* current = *(it++);
     Tagged<HeapObject> object = current->GetObject();
-    if (!marking_state_->IsMarked(object)) {
+    if (current->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED)) {
+      const bool was_just_marked =
+          marking_state_->TryMarkAndAccountLiveBytes(object);
+      USE(was_just_marked);
+      DCHECK_IMPLIES(!was_just_marked,
+                     IsAnySharedSpace(current->owner_identity()));
+      RwxMemoryWriteScope scope("For writing flags.");
+      current->Chunk()->ClearFlagUnlocked(MemoryChunk::BLACK_ALLOCATED);
+#if 1
+      if (!IsAnySharedSpace(current->owner()->identity())) {
+        // Reset the POINTERS_TO_HERE_ARE_INTERESTING flag, since the fixup can be
+        // done inside the pause-scope and we have to preserve the write-barrier
+        // after the pause.
+        DCHECK(!current->Chunk()->IsFlagSet(
+            MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING));
+        current->Chunk()->SetFlagUnlocked(
+            MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING);
+      }
+#endif
+    }
+    if (!marking_state_->IsMarked(object) &&
+        !current->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED)) {
       // Object is dead and page can be released.
       space->RemovePage(current);
       heap_->memory_allocator()->Free(free_mode, current);
