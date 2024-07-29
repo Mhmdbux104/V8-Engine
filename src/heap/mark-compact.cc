@@ -3190,18 +3190,9 @@ void MarkCompactCollector::FlushBytecodeFromSFI(
          Tagged<HeapObject> target) { RecordSlot(object, slot, target); });
 
   // Replace the bytecode with an uncompiled data object.
-  // As the bytecode arrays itself is located in trusted space, we cannot
-  // convert that object, but instead need to convert another object living
-  // inside the main pointer compression cage. The wrapper object is suitable
-  // for that purpose. The size of the bytecode wrapper must therefore match
-  // that of an UncompiledData object (it could also be larger, but it's most
-  // efficient if the sizes match because then we can avoid creating a filler
-  // object for the leftover space in the wrapper object).
-  static_assert(BytecodeWrapper::kSize ==
-                UncompiledDataWithoutPreparseData::kSize);
   Tagged<BytecodeArray> bytecode_array =
       shared_info->GetBytecodeArray(heap_->isolate());
-  Tagged<HeapObject> compiled_data = bytecode_array->wrapper();
+  Tagged<HeapObject> compiled_data = bytecode_array;
   Address compiled_data_start = compiled_data.address();
   int compiled_data_size = ALIGN_TO_ALLOCATION_ALIGNMENT(compiled_data->Size());
   MutablePageMetadata* chunk =
@@ -3220,6 +3211,9 @@ void MarkCompactCollector::FlushBytecodeFromSFI(
   RememberedSet<OLD_TO_OLD>::RemoveRange(
       chunk, compiled_data_start, compiled_data_start + compiled_data_size,
       SlotSet::FREE_EMPTY_BUCKETS);
+  RememberedSet<TRUSTED_TO_TRUSTED>::RemoveRange(
+      chunk, compiled_data_start, compiled_data_start + compiled_data_size,
+      SlotSet::FREE_EMPTY_BUCKETS);
 
   // Swap the map, using set_map_after_allocation to avoid verify heap checks
   // which are not necessary since we are doing this during the GC atomic pause.
@@ -3227,8 +3221,27 @@ void MarkCompactCollector::FlushBytecodeFromSFI(
       ReadOnlyRoots(heap_).uncompiled_data_without_preparse_data_map(),
       SKIP_WRITE_BARRIER);
 
+  // Create a filler object for any left over space in the bytecode array.
+  if (!heap_->IsLargeObject(compiled_data)) {
+    const int aligned_filler_offset =
+        ALIGN_TO_ALLOCATION_ALIGNMENT(UncompiledDataWithoutPreparseData::kSize);
+    heap_->CreateFillerObjectAt(compiled_data.address() + aligned_filler_offset,
+                                compiled_data_size - aligned_filler_offset);
+  }
+
   // Initialize the uncompiled data.
   Tagged<UncompiledData> uncompiled_data = Cast<UncompiledData>(compiled_data);
+
+#ifdef V8_ENABLE_SANDBOX
+  uncompiled_data->init_self_indirect_pointer(heap_->isolate());
+  TrustedPointerTable& table = heap_->isolate()->trusted_pointer_table();
+  TrustedPointerTable::Space* space = heap_->trusted_pointer_space();
+  IndirectPointerSlot slot = uncompiled_data->RawIndirectPointerField(
+      UncompiledData::kSelfIndirectPointerOffset,
+      kUncompiledDataIndirectPointerTag);
+  table.Mark(space, slot.Relaxed_LoadHandle());
+#endif
+
   uncompiled_data->InitAfterBytecodeFlush(
       inferred_name, start_position, end_position,
       [](Tagged<HeapObject> object, ObjectSlot slot,
@@ -3274,15 +3287,6 @@ void MarkCompactCollector::ProcessOldCodeCandidates() {
       RecordSlot(flushing_candidate, slot, Cast<HeapObject>(*slot));
     }
 #endif
-    // We also need to record the untrusted data slot here as it may have been
-    // empty before but now contains an uncompiled data object.
-    // TODO(saelo): we should be able to drop this logic if uncompiled data
-    // moves into trusted space.
-    slot = flushing_candidate->RawField(
-        SharedFunctionInfo::kUntrustedFunctionDataOffset);
-    if (IsHeapObject(*slot)) {
-      RecordSlot(flushing_candidate, slot, Cast<HeapObject>(*slot));
-    }
   }
 
   if (v8_flags.trace_flush_code) {
