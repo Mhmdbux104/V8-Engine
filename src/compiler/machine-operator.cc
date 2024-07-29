@@ -474,6 +474,12 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   IF_WASM(V, I32x4ExtMulHighI16x8U, Operator::kCommutative, 2, 0, 1)           \
   IF_WASM(V, I32x4ExtAddPairwiseI16x8S, Operator::kNoProperties, 1, 0, 1)      \
   IF_WASM(V, I32x4ExtAddPairwiseI16x8U, Operator::kNoProperties, 1, 0, 1)      \
+  IF_WASM(V, I8x16AddReduce, Operator::kNoProperties, 1, 0, 1)                 \
+  IF_WASM(V, I16x8AddReduce, Operator::kNoProperties, 1, 0, 1)                 \
+  IF_WASM(V, I32x4AddReduce, Operator::kNoProperties, 1, 0, 1)                 \
+  IF_WASM(V, I64x2AddReduce, Operator::kNoProperties, 1, 0, 1)                 \
+  IF_WASM(V, F32x4AddReduce, Operator::kNoProperties, 1, 0, 1)                 \
+  IF_WASM(V, F64x2AddReduce, Operator::kNoProperties, 1, 0, 1)                 \
   IF_WASM(V, I32x4TruncSatF64x2SZero, Operator::kNoProperties, 1, 0, 1)        \
   IF_WASM(V, I32x4TruncSatF64x2UZero, Operator::kNoProperties, 1, 0, 1)        \
   IF_WASM(V, I16x16Splat, Operator::kNoProperties, 1, 0, 1)                    \
