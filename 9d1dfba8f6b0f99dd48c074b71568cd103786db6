@@ -22,6 +22,30 @@
       },
       "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df0d072_af762559",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-07-29T10:31:45Z",
+      "side": 1,
+      "message": "Yes, that\u0027s my intention. Dead code elimination will then remove any adds/shuffles that no longer have any users, or they\u0027ll be codegen\u0027d like usual.",
+      "parentUuid": "e28d5ab6_3103982f",
+      "range": {
+        "startLine": 2084,
+        "startChar": 4,
+        "endLine": 2084,
+        "endChar": 41
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
