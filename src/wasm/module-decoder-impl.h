@@ -568,6 +568,10 @@ class ModuleDecoderImpl : public Decoder {
     if (tracer_) tracer_->Description(TypeKindName(kind));
     switch (kind) {
       case kWasmFunctionTypeCode: {
+        if (shared) {
+          error(pc() - 2, "Shared functions are not supported yet.");
+          return {};
+        }
         const FunctionSig* sig = consume_sig(&module_->signature_zone);
         return {sig, kNoSuperType, is_final, shared};
       }
@@ -1924,9 +1928,9 @@ class ModuleDecoderImpl : public Decoder {
                 "--experimental-wasm-shared yet.");
         }
       } else if (!v8_flags.experimental_wasm_shared) {  // table
-        error(pc() - 1,
-              "invalid table limits flags, enable with "
-              "--experimental-wasm-shared");
+        error(pc() - 1, "invalid table limits flags");
+      } else {
+        error(pc() - 1, "shared tables are not supported yet");
       }
     }
 
@@ -1978,10 +1982,11 @@ class ModuleDecoderImpl : public Decoder {
       tracer_->Description(mutability ? " mutable" : " immutable");
     }
     if (shared && !v8_flags.experimental_wasm_shared) {
-      errorf(
-          pc() - 1,
-          "invalid global flags 0x%x (enable via --experimental-wasm-shared)",
-          flags);
+      errorf(pc() - 1, "invalid global flags 0x%x", flags);
+      return {false, false};
+    }
+    if (shared) {
+      error(pc() - 1, "shared globals are not supported yet");
       return {false, false};
     }
     return {mutability, shared};
@@ -2329,11 +2334,14 @@ class ModuleDecoderImpl : public Decoder {
 
     bool is_shared = flag & kSharedFlag;
     if (is_shared && !v8_flags.experimental_wasm_shared) {
-      errorf(pos,
-             "illegal flag value %u, enable with --experimental-wasm-shared",
-             flag);
+      errorf(pos, "illegal flag value %u", flag);
       return {};
     }
+    if (is_shared) {
+      error(pos, "shared element segments are not supported yet.");
+      return {};
+    }
+
     if (is_shared) module_->has_shared_part = true;
 
     const WasmElemSegment::Status status =
@@ -2472,9 +2480,11 @@ class ModuleDecoderImpl : public Decoder {
     bool is_shared = flag & 0b1000;
 
     if (V8_UNLIKELY(is_shared && !v8_flags.experimental_wasm_shared)) {
-      errorf(pos,
-             "illegal flag value %u. Enable with --experimental-wasm-shared",
-             flag);
+      errorf(pos, "illegal flag value %u.", flag);
+      return {};
+    }
+    if (V8_UNLIKELY(is_shared)) {
+      error(pos, "shared data segments are not supported yet.");
       return {};
     }
 
