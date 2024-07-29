@@ -323,6 +323,10 @@ using kTaggedBitcastHeapObject =
 
 using Simd128BinopMask =
     MaskBuilder<Simd128BinopOp, FIELD(Simd128BinopOp, kind)>;
+using kSimd128I32x4Add = Simd128BinopMask::For<Simd128BinopOp::Kind::kI32x4Add>;
+using kSimd128F32x4Add = Simd128BinopMask::For<Simd128BinopOp::Kind::kF32x4Add>;
+using kSimd128F32x4Add = Simd128BinopMask::For<Simd128BinopOp::Kind::kF32x4Add>;
+using kSimd128F64x2Add = Simd128BinopMask::For<Simd128BinopOp::Kind::kF64x2Add>;
 using kSimd128I32x4Mul = Simd128BinopMask::For<Simd128BinopOp::Kind::kI32x4Mul>;
 using kSimd128I16x8Mul = Simd128BinopMask::For<Simd128BinopOp::Kind::kI16x8Mul>;
 
