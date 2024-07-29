@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a382d9_7b4510cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-29T16:43:59Z",
+      "side": 1,
+      "message": "No, I read this, didn\u0027t understand it, reviewed the code and forgot to come back to this.\nI think your comment is somewhat clearer but it still isn\u0027t obvious to me that the bracket operator represents a shuffle instruction and that `x` means \"anything\". Probably better to use `_` and also add a comment `_ \u003d arbitrary index`?",
+      "parentUuid": "334e5d77_52ee9d1b",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ed3992c5_396c0430",
