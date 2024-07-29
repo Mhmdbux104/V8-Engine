@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed3992c5_396c0430",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-29T10:48:30Z",
+      "side": 1,
+      "message": "LGTM for `src/*` based on my limited understanding of this. Still, Darius, please review as well as these SIMD ISel changes are hard to review.\n@dmercadier@chromium.org: Are you going to take a closer look at the test cases, so I don\u0027t need to cover them in too much detail?",
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e28d5ab6_3103982f",
@@ -43,6 +60,53 @@
         "startChar": 4,
         "endLine": 2084,
         "endChar": 41
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d86952a_a8948e14",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-29T10:48:30Z",
+      "side": 1,
+      "message": "Thanks for clarifying, makes sense!",
+      "parentUuid": "1df0d072_af762559",
+      "range": {
+        "startLine": 2084,
+        "startChar": 4,
+        "endLine": 2084,
+        "endChar": 41
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1ea50d_12c96c93",
+        "filename": "test/mjsunit/wasm/turboshaft/reduction-shuffle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-29T10:48:30Z",
+      "side": 1,
+      "message": "The likeliness of our libfuzzer-based wasm compile fuzzer creating a sequence that looks even close to this is incredibly low. As we didn\u0027t design that fuzzer for \"in-place\" modifications, it would be hard to add it there in a way that would allow minor deviations from this patterns to test whether the matching is implemented correctly.\n\n@evih@chromium.org: This would be something we could potentially try to cover with Fuzzilli, right? I.e. emitting the \"correct\" / exactly matching pattern and then letting the fuzzer potentially replace some immediates / instructions or insert other stuff in the middle.\n(Although I guess for anything else but SIMD it will be very difficult to write wasm code that goes through the whole optimizations and then reliably produces the right sequence for a certain instruction selection optimization.)",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 42
       },
       "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
