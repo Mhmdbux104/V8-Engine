@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83001c1d_6552760f",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7834,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-07-29T09:53:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3e2782c_7f6f1a26",
+      "range": {
+        "startLine": 7834,
+        "startChar": 31,
+        "endLine": 7834,
+        "endChar": 58
+      },
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf25d032_19a1f8de",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-07-26T15:09:46Z",
       "side": 1,
       "message": "Aren\u0027t these turbofan operators? Do we still need them for instructions that we only support in turboshaft?",
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dd3511f_3b0f17e7",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-07-29T09:53:46Z",
+      "side": 1,
+      "message": "I think these are needed for recreate-schedule, just because I can\u0027t get it to build without having implemented ScheduleBuilder::ProcessOperation(const Simd128ReduceOp\u0026 op)",
+      "parentUuid": "bf25d032_19a1f8de",
       "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52acb400_d7241635",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-07-29T09:53:46Z",
+      "side": 1,
+      "message": "AFAICT, these are used to generate the hooks for instruction selection, so without them there\u0027s no VisitXXXReduce.",
+      "parentUuid": "8839411e_3eb4997e",
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4de56052_f71a1f66",
         "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
         "patchSetId": 4
@@ -71,6 +131,30 @@
       "writtenOn": "2024-07-26T15:09:46Z",
       "side": 1,
       "message": "So do I understand correctly that the input is code that repeatedly shuffles the value (by 1 to the left or to the right?) and adds the shuffled value with itself to reduce it to one result?\nCan we have a high level comment on this reducer what the input could look like and what it would be reduced to (probably with a simple example instead of a generic definition)?\n\nAnd in this case we test for `shuffle-\u003eleft() \u003d\u003d shuffle-\u003eright()` because for the reduction we want to match there is only one input and we expect that any toolchain will generate this by just using the same value as a second dummy input?\n(Sorry, if any of this should be obvious, I\u0027m not very familiar with SIMD. 😊)",
+      "range": {
+        "startLine": 2053,
+        "startChar": 12,
+        "endLine": 2053,
+        "endChar": 47
+      },
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b630c06_71d869c4",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2053,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-07-29T09:53:46Z",
+      "side": 1,
+      "message": "I will add an example comment. But yes, the shuffles operate on the same input so that one half of the vector can be added to the other half. The add nodes then take shuffle input and the shuffle output.",
+      "parentUuid": "4de56052_f71a1f66",
       "range": {
         "startLine": 2053,
         "startChar": 12,
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "41cd234a_f62836c1",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-07-29T09:53:46Z",
+      "side": 1,
+      "message": "So, in the main while loop below, we look at both left and right of the binop. In MatchBinop, we\u0027re searching a shuffle that we\u0027ve already checked has the same input for left and right.",
+      "parentUuid": "0c71322e_ee734ad6",
+      "range": {
+        "startLine": 2063,
+        "startChar": 10,
+        "endLine": 2063,
+        "endChar": 77
+      },
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "03beb26d_6f978eab",
@@ -121,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d5fe406_5e68a1fc",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-07-29T09:53:46Z",
+      "side": 1,
+      "message": "Yeah, okay.",
+      "parentUuid": "03beb26d_6f978eab",
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cea4d63_754d1ddb",
@@ -134,6 +260,30 @@
       "writtenOn": "2024-07-26T15:09:46Z",
       "side": 1,
       "message": "We reverse them to have them in \"execution order\"? (Looking at the code it doesn\u0027t seem to matter but I guess this makes sense for readability.)",
+      "range": {
+        "startLine": 2098,
+        "startChar": 4,
+        "endLine": 2098,
+        "endChar": 16
+      },
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39cba0b0_11d781af",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2098,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-07-29T09:53:46Z",
+      "side": 1,
+      "message": "Yes, I\u0027ve added a comment.",
+      "parentUuid": "0cea4d63_754d1ddb",
       "range": {
         "startLine": 2098,
         "startChar": 4,
@@ -167,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1870da_c6c21188",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-07-29T09:53:46Z",
+      "side": 1,
+      "message": "The UpperToLower pattern is the default pattern that LLVM uses when expanding a reduction as the shuffles are relatively inexpensive. We have a pairwise pattern for Float32 because I\u0027ve changed LLVM (https://github.com/llvm/llvm-project/commit/d28ed29d6bd9f0389092775406fff7e6205d4d5f) so that the wasm semantics map onto pairwise hardware instructions. Pairwise for Word32 shouldn\u0027t be needed now, so I will remove it.",
+      "parentUuid": "a1e1c343_3b425f42",
+      "range": {
+        "startLine": 2152,
+        "startChar": 33,
+        "endLine": 2152,
+        "endChar": 59
+      },
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6008e0f2_b35b44a6",
@@ -180,6 +354,30 @@
       "writtenOn": "2024-07-26T15:09:46Z",
       "side": 1,
       "message": "The result will still be 32x4 / s128. What happens when accessing the \"unused\" result bytes afterwards? IIUC the reduce operation will not care about the other values?\nJust trying to make sure that this cannot lead to wrong optimizations.",
+      "range": {
+        "startLine": 195,
+        "startChar": 46,
+        "endLine": 195,
+        "endChar": 50
+      },
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "045a886b_f55979ba",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-07-29T09:53:46Z",
+      "side": 1,
+      "message": "Yes, I\u0027ll add comments to the header file to note the restrictions.",
+      "parentUuid": "6008e0f2_b35b44a6",
       "range": {
         "startLine": 195,
         "startChar": 46,
