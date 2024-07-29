@@ -48,7 +48,7 @@ Handle<Managed<CppType>> Managed<CppType>::From(
 template <class CppType>
 Handle<TrustedManaged<CppType>> TrustedManaged<CppType>::From(
     Isolate* isolate, size_t estimated_size,
-    std::shared_ptr<CppType> shared_ptr) {
+    std::shared_ptr<CppType> shared_ptr, bool shared) {
   reinterpret_cast<v8::Isolate*>(isolate)
       ->AdjustAmountOfExternalAllocatedMemory(estimated_size);
   auto destructor = new ManagedPtrDestructor(
@@ -56,7 +56,7 @@ Handle<TrustedManaged<CppType>> TrustedManaged<CppType>::From(
       detail::Destructor<CppType>);
   Handle<TrustedManaged<CppType>> handle =
       Cast<TrustedManaged<CppType>>(isolate->factory()->NewTrustedForeign(
-          reinterpret_cast<Address>(destructor)));
+          reinterpret_cast<Address>(destructor), shared));
   Handle<Object> global_handle = isolate->global_handles()->Create(*handle);
   destructor->global_handle_location_ = global_handle.location();
   GlobalHandles::MakeWeak(destructor->global_handle_location_, destructor,
