@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "c3359677ff76fe1f51afbb6cc832ca4d7c17608a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "320a0a4c_6d3cdab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-07-29T11:55:50Z",
+      "side": 1,
+      "message": "lgtm with comment",
+      "revId": "c3359677ff76fe1f51afbb6cc832ca4d7c17608a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99841e8f_e4b1342c",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-07-29T11:55:50Z",
+      "side": 1,
+      "message": "Style nit: this should no longer be named as a kSomeConstant, it\u0027s just a regular variable now.",
+      "range": {
+        "startLine": 149,
+        "startChar": 13,
+        "endLine": 149,
+        "endChar": 23
+      },
+      "revId": "c3359677ff76fe1f51afbb6cc832ca4d7c17608a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
