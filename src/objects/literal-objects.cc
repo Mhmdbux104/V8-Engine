@@ -59,9 +59,14 @@ void AddToDescriptorArrayTemplate(
       d = Descriptor::DataConstant(name, value, DONT_ENUM);
     } else {
       DCHECK(value_kind == ClassBoilerplate::kGetter ||
-             value_kind == ClassBoilerplate::kSetter);
+             value_kind == ClassBoilerplate::kSetter ||
+             value_kind == ClassBoilerplate::kAutoAccessor);
       Handle<AccessorPair> pair = isolate->factory()->NewAccessorPair();
-      pair->set(ToAccessorComponent(value_kind), *value);
+      if (value_kind == ClassBoilerplate::kAutoAccessor) {
+        pair->SetAutoAccessorTemplate(Cast<Smi>(*value));
+      } else {
+        pair->set(ToAccessorComponent(value_kind), *value);
+      }
       d = Descriptor::AccessorConstant(name, pair, DONT_ENUM);
     }
     descriptor_array_template->Append(&d);
@@ -75,7 +80,8 @@ void AddToDescriptorArrayTemplate(
       descriptor_array_template->Set(entry, &d);
     } else {
       DCHECK(value_kind == ClassBoilerplate::kGetter ||
-             value_kind == ClassBoilerplate::kSetter);
+             value_kind == ClassBoilerplate::kSetter ||
+             value_kind == ClassBoilerplate::kAutoAccessor);
       Tagged<Object> raw_accessor =
           descriptor_array_template->GetStrongValue(entry);
       Tagged<AccessorPair> pair;
@@ -88,7 +94,11 @@ void AddToDescriptorArrayTemplate(
         descriptor_array_template->Set(entry, &d);
         pair = *new_pair;
       }
-      pair->set(ToAccessorComponent(value_kind), *value, kReleaseStore);
+      if (value_kind == ClassBoilerplate::kAutoAccessor) {
+        pair->SetAutoAccessorTemplate(Cast<Smi>(*value), kReleaseStore);
+      } else {
+        pair->set(ToAccessorComponent(value_kind), *value, kReleaseStore);
+      }
     }
   }
 }
@@ -179,8 +189,15 @@ void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
     if (value_kind == ClassBoilerplate::kData) {
       value_handle = handle(value, isolate);
     } else {
+      DCHECK(value_kind == ClassBoilerplate::kGetter ||
+             value_kind == ClassBoilerplate::kSetter ||
+             value_kind == ClassBoilerplate::kAutoAccessor);
       Handle<AccessorPair> pair(isolate->factory()->NewAccessorPair());
-      pair->set(ToAccessorComponent(value_kind), value);
+      if (value_kind == ClassBoilerplate::kAutoAccessor) {
+        pair->SetAutoAccessorTemplate(value);
+      } else {
+        pair->set(ToAccessorComponent(value_kind), value);
+      }
       value_handle = pair;
     }
 
@@ -315,7 +332,11 @@ void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
         int existing_component_index =
             GetExistingValueIndex(current_pair->get(component));
         if (existing_component_index < key_index) {
-          current_pair->set(component, value, kReleaseStore);
+          if (value_kind == ClassBoilerplate::kAutoAccessor) {
+            current_pair->SetAutoAccessorTemplate(value, kReleaseStore);
+          } else {
+            current_pair->set(component, value, kReleaseStore);
+          }
         } else {
           // The existing accessor property overwrites the computed one, update
           // its enumeration order accordingly.
@@ -342,7 +363,11 @@ void AddToDictionaryTemplate(IsolateT* isolate, Handle<Dictionary> dictionary,
           // the computed accessor property.
           DirectHandle<AccessorPair> pair(
               isolate->factory()->NewAccessorPair());
-          pair->set(component, value);
+          if (value_kind == ClassBoilerplate::kAutoAccessor) {
+            pair->SetAutoAccessorTemplate(value);
+          } else {
+            pair->set(component, value);
+          }
           PropertyDetails details(
               PropertyKind::kAccessor, DONT_ENUM,
               PropertyDetails::kConstIfDictConstnessTracking,
@@ -672,6 +697,7 @@ Handle<ClassBoilerplate> ClassBoilerplate::New(IsolateT* isolate,
   for (int i = 0; i < expr->public_members()->length(); i++) {
     ClassLiteral::Property* property = expr->public_members()->at(i);
     ClassBoilerplate::ValueKind value_kind;
+    int value_index = dynamic_argument_index;
     switch (property->kind()) {
       case ClassLiteral::Property::METHOD:
         value_kind = ClassBoilerplate::kData;
@@ -689,18 +715,20 @@ Handle<ClassBoilerplate> ClassBoilerplate::New(IsolateT* isolate,
         }
         continue;
       case ClassLiteral::Property::AUTO_ACCESSOR:
-        UNREACHABLE();
+        value_kind = ClassBoilerplate::kAutoAccessor;
+        // Auto-accessors have two arguments (getter and setter).
+        ++dynamic_argument_index;
     }
 
     ObjectDescriptor<IsolateT>& desc =
         property->is_static() ? static_desc : instance_desc;
     if (property->is_computed_name()) {
-      int computed_name_index = dynamic_argument_index;
+      int computed_name_index = value_index;
       dynamic_argument_index += 2;  // Computed name and value indices.
       desc.AddComputed(value_kind, computed_name_index);
       continue;
     }
-    int value_index = dynamic_argument_index++;
+    dynamic_argument_index++;
 
     Literal* key_literal = property->key()->AsLiteral();
     uint32_t index;

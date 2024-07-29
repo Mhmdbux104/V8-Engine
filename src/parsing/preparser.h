@@ -1131,7 +1131,9 @@ class PreParser : public ParserBase<PreParser> {
                                 ClassLiteralProperty::Kind::AUTO_ACCESSOR,
                                 is_static, class_info);
     } else {
-      UNIMPLEMENTED();
+      DeclarePublicClassField(scope, property, is_static,
+                              is_computed_name_without_auto_accessors,
+                              class_info);
     }
   }
   V8_INLINE void DeclarePublicClassField(ClassScope* scope,

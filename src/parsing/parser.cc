@@ -3271,14 +3271,15 @@ void Parser::DeclareAutoAccessor(ClassScope* scope,
                               ClassLiteralProperty::Kind::AUTO_ACCESSOR,
                               is_static, class_info);
   } else {
-    UNIMPLEMENTED();
+    DeclarePublicClassField(scope, property, is_static, false, class_info);
+    // If the property has a computed name then it was already added to the
+    class_info->public_members->Add(property, zone());
   }
 }
 
-void Parser::DeclarePublicClassField(ClassScope* scope,
-                                     ClassLiteralProperty* property,
-                                     bool is_static, bool is_computed_name,
-                                     ClassInfo* class_info) {
+void Parser::DeclarePublicClassField(
+    ClassScope* scope, ClassLiteralProperty* property, bool is_static,
+    bool is_computed_name_without_auto_accessors, ClassInfo* class_info) {
   if (is_static) {
     class_info->static_elements->Add(
         factory()->NewClassLiteralStaticElement(property), zone());
@@ -3286,7 +3287,7 @@ void Parser::DeclarePublicClassField(ClassScope* scope,
     class_info->instance_fields->Add(property, zone());
   }
 
-  if (is_computed_name) {
+  if (is_computed_name_without_auto_accessors) {
     // We create a synthetic variable name here so that scope
     // analysis doesn't dedupe the vars.
     const AstRawString* name = ClassFieldVariableName(
