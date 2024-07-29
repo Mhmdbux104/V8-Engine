@@ -1328,15 +1328,18 @@ Handle<WasmTrustedInstanceData> WasmTrustedInstanceData::New(
   // initialized yet, which can lead to heap verification errors.
   const WasmModule* module = native_module->module();
 
+  AllocationType allocation =
+      shared ? AllocationType::kSharedOld : AllocationType::kYoung;
+
   int num_imported_functions = module->num_imported_functions;
   DirectHandle<WasmDispatchTable> dispatch_table_for_imports =
-      isolate->factory()->NewWasmDispatchTable(num_imported_functions);
+      isolate->factory()->NewWasmDispatchTable(num_imported_functions, shared);
   DirectHandle<FixedArray> well_known_imports =
-      isolate->factory()->NewFixedArray(num_imported_functions);
+      isolate->factory()->NewFixedArray(num_imported_functions, allocation);
 
   DirectHandle<FixedArray> func_refs =
       isolate->factory()->NewFixedArrayWithZeroes(
-          static_cast<int>(module->functions.size()));
+          static_cast<int>(module->functions.size()), allocation);
 
   int num_imported_mutable_globals = module->num_imported_mutable_globals;
   // The imported_mutable_globals is essentially a FixedAddressArray (storing
@@ -1344,13 +1347,13 @@ Handle<WasmTrustedInstanceData> WasmTrustedInstanceData::New(
   // globals) are accessed as 32-bit integers which is more convenient with a
   // raw ByteArray.
   DirectHandle<FixedAddressArray> imported_mutable_globals =
-      FixedAddressArray::New(isolate, num_imported_mutable_globals);
+      FixedAddressArray::New(isolate, num_imported_mutable_globals, allocation);
 
   int num_data_segments = module->num_declared_data_segments;
   DirectHandle<FixedAddressArray> data_segment_starts =
-      FixedAddressArray::New(isolate, num_data_segments);
+      FixedAddressArray::New(isolate, num_data_segments, allocation);
   DirectHandle<FixedUInt32Array> data_segment_sizes =
-      FixedUInt32Array::New(isolate, num_data_segments);
+      FixedUInt32Array::New(isolate, num_data_segments, allocation);
 
 #if V8_ENABLE_DRUMBRAKE
   Handle<FixedInt32Array> imported_function_indices =
@@ -1360,14 +1363,16 @@ Handle<WasmTrustedInstanceData> WasmTrustedInstanceData::New(
   static_assert(wasm::kV8MaxWasmMemories < kMaxInt / 2);
   int num_memories = static_cast<int>(module->memories.size());
   DirectHandle<FixedArray> memory_objects =
-      isolate->factory()->NewFixedArray(num_memories);
+      isolate->factory()->NewFixedArray(num_memories, allocation);
   DirectHandle<TrustedFixedAddressArray> memory_bases_and_sizes =
-      TrustedFixedAddressArray::New(isolate, 2 * num_memories);
+      TrustedFixedAddressArray::New(
+          isolate, 2 * num_memories,
+          shared ? AllocationType::kSharedTrusted : AllocationType::kTrusted);
 
   // TODO(clemensb): Should we have singleton empty dispatch table in the
   // trusted space?
   DirectHandle<WasmDispatchTable> empty_dispatch_table =
-      isolate->factory()->NewWasmDispatchTable(0);
+      isolate->factory()->NewWasmDispatchTable(0, shared);
   DirectHandle<ProtectedFixedArray> empty_protected_fixed_array =
       isolate->factory()->empty_protected_fixed_array();
 
@@ -1378,13 +1383,13 @@ Handle<WasmTrustedInstanceData> WasmTrustedInstanceData::New(
       module_object->managed_native_module()->estimated_size();
   DirectHandle<TrustedManaged<wasm::NativeModule>>
       trusted_managed_native_module = TrustedManaged<wasm::NativeModule>::From(
-          isolate, estimated_size, native_module);
+          isolate, estimated_size, native_module, shared);
 
   // Now allocate the WasmTrustedInstanceData.
   // During this step, no more allocations should happen because the instance is
   // incomplete yet, so we should not trigger heap verification at this point.
   Handle<WasmTrustedInstanceData> trusted_data =
-      isolate->factory()->NewWasmTrustedInstanceData();
+      isolate->factory()->NewWasmTrustedInstanceData(shared);
   {
     DisallowHeapAllocation no_gc;
 
@@ -1415,7 +1420,7 @@ Handle<WasmTrustedInstanceData> WasmTrustedInstanceData::New(
 #if V8_ENABLE_DRUMBRAKE
     trusted_data->set_imported_function_indices(*imported_function_indices);
 #endif  // V8_ENABLE_DRUMBRAKE
-    trusted_data->set_native_context(*isolate->native_context());
+    if (!shared) trusted_data->set_native_context(*isolate->native_context());
     trusted_data->set_jump_table_start(native_module->jump_table_start());
     trusted_data->set_hook_on_function_call_address(
         isolate->debug()->hook_on_function_call_address());
@@ -1616,6 +1621,7 @@ Handle<WasmFuncRef> WasmTrustedInstanceData::GetOrCreateFuncRef(
     Isolate* isolate,
     DirectHandle<WasmTrustedInstanceData> trusted_instance_data,
     int function_index) {
+  bool shared = InAnySharedSpace(*trusted_instance_data);
   Tagged<WasmFuncRef> existing_func_ref;
   if (trusted_instance_data->try_get_func_ref(function_index,
                                               &existing_func_ref)) {
@@ -1655,7 +1661,7 @@ Handle<WasmFuncRef> WasmTrustedInstanceData::GetOrCreateFuncRef(
 
   if (setup_new_ref_with_generic_wrapper) {
     auto import_data = Cast<WasmImportData>(implicit_arg);
-    implicit_arg = isolate->factory()->NewWasmImportData(import_data);
+    implicit_arg = isolate->factory()->NewWasmImportData(import_data, shared);
   }
 
   // TODO(14034): Create funcref RTTs lazily?
@@ -1672,9 +1678,9 @@ Handle<WasmFuncRef> WasmTrustedInstanceData::GetOrCreateFuncRef(
 
   DirectHandle<WasmInternalFunction> internal_function =
       isolate->factory()->NewWasmInternalFunction(implicit_arg, function_index,
-                                                  signature_hash);
+                                                  signature_hash, shared);
   Handle<WasmFuncRef> func_ref =
-      isolate->factory()->NewWasmFuncRef(internal_function, rtt);
+      isolate->factory()->NewWasmFuncRef(internal_function, rtt, shared);
   trusted_instance_data->func_refs()->set(function_index, *func_ref);
 
   if (setup_new_ref_with_generic_wrapper) {
@@ -2153,8 +2159,9 @@ void WasmDispatchTable::SetTarget(int index, Address call_target) {
 }
 
 // static
-Handle<WasmDispatchTable> WasmDispatchTable::New(Isolate* isolate, int length) {
-  return isolate->factory()->NewWasmDispatchTable(length);
+Handle<WasmDispatchTable> WasmDispatchTable::New(Isolate* isolate, int length,
+                                                 bool shared) {
+  return isolate->factory()->NewWasmDispatchTable(length, shared);
 }
 
 // static
@@ -2180,8 +2187,8 @@ Handle<WasmDispatchTable> WasmDispatchTable::Grow(
   int exponential_grow = std::max(old_capacity, 8);
   int grow = std::clamp(exponential_grow, min_grow, max_grow);
   int new_capacity = old_capacity + grow;
-  Handle<WasmDispatchTable> new_table =
-      WasmDispatchTable::New(isolate, new_capacity);
+  Handle<WasmDispatchTable> new_table = WasmDispatchTable::New(
+      isolate, new_capacity, InAnySharedSpace(*old_table));
 
   // Writing non-atomically is fine here because this is a freshly allocated
   // object.
@@ -2603,20 +2610,22 @@ bool WasmJSFunction::IsWasmJSFunction(Tagged<Object> object) {
   return js_function->shared()->HasWasmJSFunctionData();
 }
 
-Handle<Map> CreateFuncRefMap(Isolate* isolate, Handle<Map> opt_rtt_parent) {
+Handle<Map> CreateFuncRefMap(Isolate* isolate, Handle<Map> opt_rtt_parent,
+                             bool shared) {
   const int inobject_properties = 0;
   const InstanceType instance_type = WASM_FUNC_REF_TYPE;
   const ElementsKind elements_kind = TERMINAL_FAST_ELEMENTS_KIND;
   constexpr uint32_t kNoIndex = ~0u;
   DirectHandle<WasmTypeInfo> type_info = isolate->factory()->NewWasmTypeInfo(
-      kNullAddress, opt_rtt_parent, Handle<WasmTrustedInstanceData>(),
-      kNoIndex);
+      kNullAddress, opt_rtt_parent, Handle<WasmTrustedInstanceData>(), kNoIndex,
+      shared);
   constexpr int kInstanceSize = WasmFuncRef::kSize;
   DCHECK_EQ(
       kInstanceSize,
       Cast<Map>(isolate->root(RootIndex::kWasmFuncRefMap))->instance_size());
   Handle<Map> map = isolate->factory()->NewContextlessMap(
-      instance_type, kInstanceSize, elements_kind, inobject_properties);
+      instance_type, kInstanceSize, elements_kind, inobject_properties,
+      shared ? AllocationType::kSharedMap : AllocationType::kMap);
   map->set_wasm_type_info(*type_info);
   return map;
 }
@@ -2649,7 +2658,7 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
       IsMap(maybe_canonical_map.GetHeapObject())) {
     rtt = handle(Cast<Map>(maybe_canonical_map.GetHeapObject()), isolate);
   } else {
-    rtt = CreateFuncRefMap(isolate, Handle<Map>());
+    rtt = CreateFuncRefMap(isolate, Handle<Map>(), false);
     canonical_rtts->Set(canonical_type_index, MakeWeak(*rtt));
   }
 
