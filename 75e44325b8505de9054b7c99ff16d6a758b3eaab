@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6a2bed_0d723336",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-29T10:59:43Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "75e44325b8505de9054b7c99ff16d6a758b3eaab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8a38ba2_d16cdac3",
@@ -14,6 +31,24 @@
       "writtenOn": "2024-07-26T22:34:33Z",
       "side": 1,
       "message": "I think I\u0027m missing something about these operations: why does an `f16x8` operation convert single\u003c\u003ehalf precision? Wouldn\u0027t the `src` already be converted?",
+      "revId": "75e44325b8505de9054b7c99ff16d6a758b3eaab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b33ffa_840e4509",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4231,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-29T10:59:43Z",
+      "side": 1,
+      "message": "Half-precision values are not first-class citizens, they only occur in memory (like `i8`/`i16`). For example, loading an `f16` out of memory puts an `f32` into the destination register; storing an `f16` into memory consumes an `f32` as the source. Along the same lines, `f16.splat` takes a single `f32`, converts it to `f16`, and stores eight copies of it in the output SIMD value.",
+      "parentUuid": "e8a38ba2_d16cdac3",
       "revId": "75e44325b8505de9054b7c99ff16d6a758b3eaab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
