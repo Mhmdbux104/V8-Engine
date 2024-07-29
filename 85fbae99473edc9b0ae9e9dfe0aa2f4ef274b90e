@@ -16,6 +16,46 @@
       "message": "PTAL\n+Nico, our sole torque owner",
       "revId": "85fbae99473edc9b0ae9e9dfe0aa2f4ef274b90e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d09f0b1c_1f011c01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-29T09:58:17Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "85fbae99473edc9b0ae9e9dfe0aa2f4ef274b90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb8d04f_e2be9d77",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-29T09:58:17Z",
+      "side": 1,
+      "message": "I suppose it would be slightly nicer to avoid allowing this (requiring a `reinterpret_cast\u003cAddress\u003e` for cases where we do need to store pointers), just to avoid folks thinking they could just store arbitrary pointers on heap objects. But seeing this CL, that would presumably cause (significantly?) more hassle elsewhere, so it\u0027s probably not worth it.",
+      "range": {
+        "startLine": 245,
+        "startChar": 49,
+        "endLine": 245,
+        "endChar": 74
+      },
+      "revId": "85fbae99473edc9b0ae9e9dfe0aa2f4ef274b90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
