@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d447e5e8_e04dc7ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-29T16:35:26Z",
+      "side": 1,
+      "message": "A bunch of comments",
+      "revId": "c717d5b69c9d0b07c2e55e791ecd5a86446b1b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b02de4df_5ba7c83a",
+        "filename": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-29T16:35:26Z",
+      "side": 1,
+      "message": "Why do we have a separate parameter here and don\u0027t use `parameters_and_registers.size()`?",
+      "range": {
+        "startLine": 445,
+        "startChar": 22,
+        "endLine": 445,
+        "endChar": 54
+      },
+      "revId": "c717d5b69c9d0b07c2e55e791ecd5a86446b1b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "759238d9_ed61a240",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-29T16:35:26Z",
+      "side": 1,
+      "message": "Could it make sense in general to store a list of all loop headers in the graph such that we don\u0027t need to iterate all blocks when searching for loops? It feels we have a few places where we do this already.",
+      "range": {
+        "startLine": 280,
+        "startChar": 9,
+        "endLine": 280,
+        "endChar": 74
+      },
+      "revId": "c717d5b69c9d0b07c2e55e791ecd5a86446b1b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6596bcbb_c5ef2db1",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-29T16:35:26Z",
+      "side": 1,
+      "message": "I don\u0027t like this way of accessing backedges. Can we add a `loop_backedge_predecessor` (or something similar) on the block and put this logic of using the correct index there? (probably DCHECK that the block is a loop header as well).",
+      "range": {
+        "startLine": 321,
+        "startChar": 16,
+        "endLine": 321,
+        "endChar": 63
+      },
+      "revId": "c717d5b69c9d0b07c2e55e791ecd5a86446b1b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8179ad4_65de582b",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-29T16:35:26Z",
+      "side": 1,
+      "message": "This seems redundant.",
+      "range": {
+        "startLine": 345,
+        "startChar": 6,
+        "endLine": 345,
+        "endChar": 52
+      },
+      "revId": "c717d5b69c9d0b07c2e55e791ecd5a86446b1b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ad2c06_9b4ae0c4",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-29T16:35:26Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 423,
+        "startChar": 19,
+        "endLine": 423,
+        "endChar": 22
+      },
+      "revId": "c717d5b69c9d0b07c2e55e791ecd5a86446b1b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cbb4f84_a1aad2a7",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-29T16:35:26Z",
+      "side": 1,
+      "message": "nit: Can you add a comment here why we are taking `targets()[0]` here please",
+      "range": {
+        "startLine": 436,
+        "startChar": 8,
+        "endLine": 437,
+        "endChar": 55
+      },
+      "revId": "c717d5b69c9d0b07c2e55e791ecd5a86446b1b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "681b0253_828ea0a9",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-29T16:35:26Z",
+      "side": 1,
+      "message": "We cannot have successors in different headers here, right?",
+      "range": {
+        "startLine": 446,
+        "startChar": 33,
+        "endLine": 446,
+        "endChar": 53
+      },
+      "revId": "c717d5b69c9d0b07c2e55e791ecd5a86446b1b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaabf1db_d1321e04",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-29T16:35:26Z",
+      "side": 1,
+      "message": "Do we need this flag? Is this not just `!bypassed_headers_.empty()`?",
+      "range": {
+        "startLine": 471,
+        "startChar": 4,
+        "endLine": 471,
+        "endChar": 32
+      },
+      "revId": "c717d5b69c9d0b07c2e55e791ecd5a86446b1b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c2e77db_fc9c0cc9",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-29T16:35:26Z",
+      "side": 1,
+      "message": "nit: Can you give this a name like above (I think it was `kSkipBackEdge`).",
+      "range": {
+        "startLine": 993,
+        "startChar": 58,
+        "endLine": 993,
+        "endChar": 59
+      },
+      "revId": "c717d5b69c9d0b07c2e55e791ecd5a86446b1b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5baaac20_83006a25",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-07-29T16:35:26Z",
+      "side": 1,
+      "message": "This loops seems to just initialize the first `loop_pred-\u003ePredecessorCount() - 1` `inputs` with `loop_default_generator_value_`. You can (and maybe should) use either the vector constructor or `std::fill_n` for that.",
+      "range": {
+        "startLine": 994,
+        "startChar": 8,
+        "endLine": 994,
+        "endChar": 56
+      },
+      "revId": "c717d5b69c9d0b07c2e55e791ecd5a86446b1b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
