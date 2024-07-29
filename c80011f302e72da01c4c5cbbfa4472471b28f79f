@@ -56,6 +56,30 @@
       },
       "revId": "c80011f302e72da01c4c5cbbfa4472471b28f79f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bca3877_c84ae96e",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/extend-property-backing-store.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-29T09:02:23Z",
+      "side": 1,
+      "message": "Ha, very good point. I initially tried to use the 1st test to reproduce, but I couldn\u0027t because I had forgotten the --maglev-extend-properties-backing-store flag, so I focused on test 2 instead 😭\n\nI just added the other test, and it indeed uncovered a bug (cf patchset 3: I was always reading the PropertyArray hash instead of reading the Object hash in some cases), thanks! :)",
+      "parentUuid": "d388b398_576fa722",
+      "range": {
+        "startLine": 6,
+        "startChar": 12,
+        "endLine": 6,
+        "endChar": 18
+      },
+      "revId": "c80011f302e72da01c4c5cbbfa4472471b28f79f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
