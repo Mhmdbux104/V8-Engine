@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28d5ab6_3103982f",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-29T10:26:44Z",
+      "side": 1,
+      "message": "So, this is the line that makes sure that we can safely replace the instructions with the more restrictive reduce operation.\nI\u0027m losing a bit of track, so let me just ask: We only replace the last line with the simd reduce instruction correct? If there are any other uses of any previous (intermediate) results, e.g. `add2`, these will just be lowered to the regular sequence while the `ExtractLaneOp` gets replaced with the reduce? (Totally fine, I just want to make sure that we can\u0027t end up with wrong results here. 😊)",
+      "range": {
+        "startLine": 2084,
+        "startChar": 4,
+        "endLine": 2084,
+        "endChar": 41
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

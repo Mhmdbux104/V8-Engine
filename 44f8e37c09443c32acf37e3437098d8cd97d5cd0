@@ -83,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f11b3cc_e466fc4e",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-29T10:26:44Z",
+      "side": 1,
+      "message": "Acknowledged. Fine for now, recreate-schedule.cc might live for another few months due to the delays in our shipment of the wasm-turboshaft pipeline.",
+      "parentUuid": "5dd3511f_3b0f17e7",
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8839411e_3eb4997e",
@@ -114,6 +132,24 @@
       "side": 1,
       "message": "AFAICT, these are used to generate the hooks for instruction selection, so without them there\u0027s no VisitXXXReduce.",
       "parentUuid": "8839411e_3eb4997e",
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4468e0ae_a080e9c3",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-29T10:26:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "52acb400_d7241635",
       "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -202,6 +238,30 @@
       "side": 1,
       "message": "So, in the main while loop below, we look at both left and right of the binop. In MatchBinop, we\u0027re searching a shuffle that we\u0027ve already checked has the same input for left and right.",
       "parentUuid": "0c71322e_ee734ad6",
+      "range": {
+        "startLine": 2063,
+        "startChar": 10,
+        "endLine": 2063,
+        "endChar": 77
+      },
+      "revId": "44f8e37c09443c32acf37e3437098d8cd97d5cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1442c6_c3986bba",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-29T10:26:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "41cd234a_f62836c1",
       "range": {
         "startLine": 2063,
         "startChar": 10,
