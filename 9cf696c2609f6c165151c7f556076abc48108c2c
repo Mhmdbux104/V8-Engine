@@ -16,6 +16,40 @@
       "message": "PTAL! This should mean that there are no longer any concurrent transitions between `untrusted_function_data` and `trusted_function_data`, so that\u0027s nice. It also resolves some TODOs around `UncompiledData` which seemingly can contain raw pointers",
       "revId": "9cf696c2609f6c165151c7f556076abc48108c2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89cb2a05_52b78087",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-30T09:23:56Z",
+      "side": 1,
+      "message": "+Michael for src/heap",
+      "revId": "9cf696c2609f6c165151c7f556076abc48108c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96ee1175_26d9987d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3263,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-30T09:23:56Z",
+      "side": 1,
+      "message": "@Michael this is a bit \"uncommon\" maybe, but is roughly in line with what we do above (mark the object itself as black). I\u0027m not sure it\u0027s worth creating helper functions for this since it\u0027s currently only done here and should be an exception, but let me know what you think.",
+      "revId": "9cf696c2609f6c165151c7f556076abc48108c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
