@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d25985a_33e804bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-30T10:42:46Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "7ed615a73ee99007c641c70541eb5747e8a4ca45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4a667d_1166fba2",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3411,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-30T10:42:46Z",
+      "side": 1,
+      "message": "nit: for consistency with other f16 ops and to indicate the bitwise encoding of the value, this should probably be called `f16`.",
+      "range": {
+        "startLine": 3411,
+        "startChar": 13,
+        "endLine": 3411,
+        "endChar": 16
+      },
+      "revId": "7ed615a73ee99007c641c70541eb5747e8a4ca45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
