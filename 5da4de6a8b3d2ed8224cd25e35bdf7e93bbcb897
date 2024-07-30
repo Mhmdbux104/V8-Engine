@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c5637a9_03c9a81f",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-07-30T08:58:11Z",
+      "side": 1,
+      "message": "Thanks for your information! I will remove it later after your patch is landed.",
+      "parentUuid": "8cd7f5d4_882cefde",
+      "revId": "5da4de6a8b3d2ed8224cd25e35bdf7e93bbcb897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72ccc93d_7429c933",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-07-30T08:26:15Z",
       "side": 1,
       "message": "Same here",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 37
+      },
+      "revId": "5da4de6a8b3d2ed8224cd25e35bdf7e93bbcb897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ee6035_e70013cc",
+        "filename": "src/builtins/mips64/builtins-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-07-30T08:58:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "72ccc93d_7429c933",
       "range": {
         "startLine": 303,
         "startChar": 0,
