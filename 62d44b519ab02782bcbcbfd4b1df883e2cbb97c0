@@ -68,6 +68,24 @@
       "parentUuid": "3bfb51e9_274802b4",
       "revId": "62d44b519ab02782bcbcbfd4b1df883e2cbb97c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d032e336_ae703f8a",
+        "filename": "src/builtins/suppressed-error.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3557288
+      },
+      "writtenOn": "2024-07-30T06:11:10Z",
+      "side": 1,
+      "message": "Thanks for your review and reply. I got your meaning but I think reconstructing the code is a little bit complicated for me. Is there anyone who can help with the issue and write the patch?",
+      "parentUuid": "7cb4d382_783404c1",
+      "revId": "62d44b519ab02782bcbcbfd4b1df883e2cbb97c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
