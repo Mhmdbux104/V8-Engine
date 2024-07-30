@@ -16,6 +16,161 @@
       "message": "Jakob, PTAL.\nMichael, please approve paged-spaces.cc",
       "revId": "4897f1cd9fa9797872fb8bc8f25ae413ea1562b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee0610b_0b040342",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-30T14:31:00Z",
+      "side": 1,
+      "message": "LGTM with mostly minor comments, and a somewhat bigger question around object allocation/initialization.",
+      "revId": "4897f1cd9fa9797872fb8bc8f25ae413ea1562b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677567b2_c8dbbe00",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-30T14:31:00Z",
+      "side": 1,
+      "message": "Why can\u0027t this remain a `V\u003cWasmStruct\u003e`?",
+      "range": {
+        "startLine": 334,
+        "startChar": 2,
+        "endLine": 334,
+        "endChar": 9
+      },
+      "revId": "4897f1cd9fa9797872fb8bc8f25ae413ea1562b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6083b165_21362788",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-30T14:31:00Z",
+      "side": 1,
+      "message": "Nah, we won\u0027t implement new features in the \u0027fan.",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 45
+      },
+      "revId": "4897f1cd9fa9797872fb8bc8f25ae413ea1562b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "255a252b_ea735cfe",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-30T14:31:00Z",
+      "side": 1,
+      "message": "Here and in other similar functions (in the factory, and also things like `TrustedFixedArray::New`): considering what a crucial difference sharedness is, I think we should use a named enum, and we shouldn\u0027t use default values. For example, we could promote `enum class SharedFlag` from `backing-store.h` (referenced at `factory.h:100`) to `globals.h`, and use it everywhere. Or similar.\nI\u0027m fine with doing that in a follow-up.",
+      "range": {
+        "startLine": 478,
+        "startChar": 57,
+        "endLine": 478,
+        "endChar": 68
+      },
+      "revId": "4897f1cd9fa9797872fb8bc8f25ae413ea1562b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e2780c_b173137f",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-30T14:31:00Z",
+      "side": 1,
+      "message": "I think this comment can be dropped?",
+      "range": {
+        "startLine": 533,
+        "startChar": 2,
+        "endLine": 535,
+        "endChar": 32
+      },
+      "revId": "4897f1cd9fa9797872fb8bc8f25ae413ea1562b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a7210e_680030ed",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6555,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-30T14:31:00Z",
+      "side": 1,
+      "message": "I don\u0027t disagree, but is this an indicator that the object initialization sequence generally needs more changes?\nWhat if thread A allocates a struct S in shared space, and while it is still busy writing the initial field values here, thread B performs a shared-space allocation that triggers a GC and causes the GC to visit S while it\u0027s in partially-initialized state? Or is there an existing mechanism that prevents that from happening?\nAFAICS `Runtime_AllocateInSharedHeap` doesn\u0027t even zero out the newly allocated bytes...",
+      "range": {
+        "startLine": 6555,
+        "startChar": 23,
+        "endLine": 6555,
+        "endChar": 72
+      },
+      "revId": "4897f1cd9fa9797872fb8bc8f25ae413ea1562b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c707d7a_79c9963b",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-30T14:31:00Z",
+      "side": 1,
+      "message": "Don\u0027t you want to disallow shared arrays too? Most of the rest of this CL doesn\u0027t seem to handle them yet.",
+      "range": {
+        "startLine": 583,
+        "startChar": 11,
+        "endLine": 583,
+        "endChar": 29
+      },
+      "revId": "4897f1cd9fa9797872fb8bc8f25ae413ea1562b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
