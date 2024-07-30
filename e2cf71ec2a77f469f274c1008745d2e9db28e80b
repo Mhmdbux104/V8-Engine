@@ -33,6 +33,24 @@
       "message": "Since these changes are very mechanical, it might be easier to do more at once (even just all at once) rather than requesting code review for each individual file.",
       "revId": "e2cf71ec2a77f469f274c1008745d2e9db28e80b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4a3ff2_234a4351",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3311986
+      },
+      "writtenOn": "2024-07-30T15:18:03Z",
+      "side": 1,
+      "message": "I think this is the last change remaining for `v8::base::nullopt` at the moment.",
+      "parentUuid": "0dd1b0e9_7e619e0f",
+      "revId": "e2cf71ec2a77f469f274c1008745d2e9db28e80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
