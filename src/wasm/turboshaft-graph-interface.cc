@@ -3265,6 +3265,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       HANDLE_INVERSE_COMPARISON(I64x2LtS, I64x2GtS)
       HANDLE_INVERSE_COMPARISON(I64x2LeS, I64x2GeS)
 
+      HANDLE_INVERSE_COMPARISON(F16x8Gt, F16x8Lt)
+      HANDLE_INVERSE_COMPARISON(F16x8Ge, F16x8Le)
       HANDLE_INVERSE_COMPARISON(F32x4Gt, F32x4Lt)
       HANDLE_INVERSE_COMPARISON(F32x4Ge, F32x4Le)
       HANDLE_INVERSE_COMPARISON(F64x2Gt, F64x2Lt)
@@ -3294,6 +3296,13 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           MemoryRepresentation::Simd128());                       \
     }                                                             \
     break;
+      HANDLE_UNARY_OPTIONAL_OPCODE(F16x8Ceil, float16_round_up, wasm_f16x8_ceil)
+      HANDLE_UNARY_OPTIONAL_OPCODE(F16x8Floor, float16_round_down,
+                                   wasm_f16x8_floor)
+      HANDLE_UNARY_OPTIONAL_OPCODE(F16x8Trunc, float16_round_to_zero,
+                                   wasm_f16x8_trunc)
+      HANDLE_UNARY_OPTIONAL_OPCODE(F16x8NearestInt, float16_round_ties_even,
+                                   wasm_f16x8_nearest_int)
       HANDLE_UNARY_OPTIONAL_OPCODE(F32x4Ceil, float32_round_up, wasm_f32x4_ceil)
       HANDLE_UNARY_OPTIONAL_OPCODE(F32x4Floor, float32_round_down,
                                    wasm_f32x4_floor)

@@ -3362,6 +3362,31 @@ void LiftoffAssembler::emit_i64x2_ge_s(LiftoffRegister dst, LiftoffRegister lhs,
   Cmge(dst.fp().V2D(), lhs.fp().V2D(), rhs.fp().V2D());
 }
 
+bool LiftoffAssembler::emit_f16x8_eq(LiftoffRegister dst, LiftoffRegister lhs,
+                                     LiftoffRegister rhs) {
+  Fcmeq(dst.fp().V8H(), lhs.fp().V8H(), rhs.fp().V8H());
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_ne(LiftoffRegister dst, LiftoffRegister lhs,
+                                     LiftoffRegister rhs) {
+  Fcmeq(dst.fp().V8H(), lhs.fp().V8H(), rhs.fp().V8H());
+  Mvn(dst.fp().V8H(), dst.fp().V8H());
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_lt(LiftoffRegister dst, LiftoffRegister lhs,
+                                     LiftoffRegister rhs) {
+  Fcmgt(dst.fp().V8H(), rhs.fp().V8H(), lhs.fp().V8H());
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_le(LiftoffRegister dst, LiftoffRegister lhs,
+                                     LiftoffRegister rhs) {
+  Fcmge(dst.fp().V8H(), rhs.fp().V8H(), lhs.fp().V8H());
+  return true;
+}
+
 void LiftoffAssembler::emit_f32x4_eq(LiftoffRegister dst, LiftoffRegister lhs,
                                      LiftoffRegister rhs) {
   Fcmeq(dst.fp().V4S(), lhs.fp().V4S(), rhs.fp().V4S());
@@ -3458,6 +3483,47 @@ void LiftoffAssembler::emit_f32x4_sconvert_i32x4(LiftoffRegister dst,
 void LiftoffAssembler::emit_f32x4_uconvert_i32x4(LiftoffRegister dst,
                                                  LiftoffRegister src) {
   Ucvtf(dst.fp().V4S(), src.fp().V4S());
+}
+
+bool LiftoffAssembler::emit_i16x8_sconvert_f16x8(LiftoffRegister dst,
+                                                 LiftoffRegister src) {
+  Fcvtzs(dst.fp().V8H(), src.fp().V8H());
+  return true;
+}
+
+bool LiftoffAssembler::emit_i16x8_uconvert_f16x8(LiftoffRegister dst,
+                                                 LiftoffRegister src) {
+  Fcvtzu(dst.fp().V8H(), src.fp().V8H());
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_sconvert_i16x8(LiftoffRegister dst,
+                                                 LiftoffRegister src) {
+  Scvtf(dst.fp().V8H(), src.fp().V8H());
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_uconvert_i16x8(LiftoffRegister dst,
+                                                 LiftoffRegister src) {
+  Ucvtf(dst.fp().V8H(), src.fp().V8H());
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_demote_f32x4_zero(LiftoffRegister dst,
+                                                    LiftoffRegister src) {
+  Fcvtn(dst.fp().V4H(), src.fp().V4S());
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_demote_f64x2_zero(LiftoffRegister dst,
+                                                    LiftoffRegister src) {
+  return false;
+}
+
+bool LiftoffAssembler::emit_f32x4_promote_low_f16x8(LiftoffRegister dst,
+                                                    LiftoffRegister src) {
+  Fcvtl(dst.fp().V4S(), src.fp().V4H());
+  return true;
 }
 
 void LiftoffAssembler::emit_f32x4_demote_f64x2_zero(LiftoffRegister dst,
@@ -3682,15 +3748,15 @@ void LiftoffAssembler::emit_i64x2_abs(LiftoffRegister dst,
   Abs(dst.fp().V2D(), src.fp().V2D());
 }
 
-#define EMIT_QFMOP(instr, format)                                              \
+#define EMIT_QFMOP(instr, format, ret)                                         \
   if (dst == src3) {                                                           \
     instr(dst.fp().V##format(), src1.fp().V##format(), src2.fp().V##format()); \
-    return;                                                                    \
+    return ret;                                                                \
   }                                                                            \
   if (dst != src1 && dst != src2) {                                            \
     Mov(dst.fp().V##format(), src3.fp().V##format());                          \
     instr(dst.fp().V##format(), src1.fp().V##format(), src2.fp().V##format()); \
-    return;                                                                    \
+    return ret;                                                                \
   }                                                                            \
   DCHECK(dst == src1 || dst == src2);                                          \
   UseScratchRegisterScope temps(this);                                         \
@@ -3699,32 +3765,48 @@ void LiftoffAssembler::emit_i64x2_abs(LiftoffRegister dst,
   instr(tmp, src1.fp().V##format(), src2.fp().V##format());                    \
   Mov(dst.fp().V##format(), tmp);
 
+bool LiftoffAssembler::emit_f16x8_qfma(LiftoffRegister dst,
+                                       LiftoffRegister src1,
+                                       LiftoffRegister src2,
+                                       LiftoffRegister src3) {
+  EMIT_QFMOP(Fmla, 8H, true);
+  return true;
+}
+
+bool LiftoffAssembler::emit_f16x8_qfms(LiftoffRegister dst,
+                                       LiftoffRegister src1,
+                                       LiftoffRegister src2,
+                                       LiftoffRegister src3) {
+  EMIT_QFMOP(Fmls, 8H, true);
+  return true;
+}
+
 void LiftoffAssembler::emit_f32x4_qfma(LiftoffRegister dst,
                                        LiftoffRegister src1,
                                        LiftoffRegister src2,
                                        LiftoffRegister src3) {
-  EMIT_QFMOP(Fmla, 4S);
+  EMIT_QFMOP(Fmla, 4S, );
 }
 
 void LiftoffAssembler::emit_f32x4_qfms(LiftoffRegister dst,
                                        LiftoffRegister src1,
                                        LiftoffRegister src2,
                                        LiftoffRegister src3) {
-  EMIT_QFMOP(Fmls, 4S);
+  EMIT_QFMOP(Fmls, 4S, );
 }
 
 void LiftoffAssembler::emit_f64x2_qfma(LiftoffRegister dst,
                                        LiftoffRegister src1,
                                        LiftoffRegister src2,
                                        LiftoffRegister src3) {
-  EMIT_QFMOP(Fmla, 2D);
+  EMIT_QFMOP(Fmla, 2D, );
 }
 
 void LiftoffAssembler::emit_f64x2_qfms(LiftoffRegister dst,
                                        LiftoffRegister src1,
                                        LiftoffRegister src2,
                                        LiftoffRegister src3) {
-  EMIT_QFMOP(Fmls, 2D);
+  EMIT_QFMOP(Fmls, 2D, );
 }
 
 #undef EMIT_QFMOP
@@ -3831,26 +3913,6 @@ bool LiftoffAssembler::emit_f16x8_nearest_int(LiftoffRegister dst,
   return true;
 }
 
-bool LiftoffAssembler::emit_f16x8_eq(LiftoffRegister dst, LiftoffRegister lhs,
-                                     LiftoffRegister rhs) {
-  return false;
-}
-
-bool LiftoffAssembler::emit_f16x8_ne(LiftoffRegister dst, LiftoffRegister lhs,
-                                     LiftoffRegister rhs) {
-  return false;
-}
-
-bool LiftoffAssembler::emit_f16x8_lt(LiftoffRegister dst, LiftoffRegister lhs,
-                                     LiftoffRegister rhs) {
-  return false;
-}
-
-bool LiftoffAssembler::emit_f16x8_le(LiftoffRegister dst, LiftoffRegister lhs,
-                                     LiftoffRegister rhs) {
-  return false;
-}
-
 bool LiftoffAssembler::emit_f16x8_add(LiftoffRegister dst, LiftoffRegister lhs,
                                       LiftoffRegister rhs) {
   if (!CpuFeatures::IsSupported(FP16)) {
@@ -3945,55 +4007,6 @@ bool LiftoffAssembler::emit_f16x8_pmax(LiftoffRegister dst, LiftoffRegister lhs,
     Mov(dst.fp().V8H(), tmp);
   }
   return true;
-}
-
-bool LiftoffAssembler::emit_i16x8_sconvert_f16x8(LiftoffRegister dst,
-                                                 LiftoffRegister src) {
-  return false;
-}
-
-bool LiftoffAssembler::emit_i16x8_uconvert_f16x8(LiftoffRegister dst,
-                                                 LiftoffRegister src) {
-  return false;
-}
-
-bool LiftoffAssembler::emit_f16x8_sconvert_i16x8(LiftoffRegister dst,
-                                                 LiftoffRegister src) {
-  return false;
-}
-
-bool LiftoffAssembler::emit_f16x8_uconvert_i16x8(LiftoffRegister dst,
-                                                 LiftoffRegister src) {
-  return false;
-}
-
-bool LiftoffAssembler::emit_f16x8_demote_f32x4_zero(LiftoffRegister dst,
-                                                    LiftoffRegister src) {
-  return false;
-}
-
-bool LiftoffAssembler::emit_f16x8_demote_f64x2_zero(LiftoffRegister dst,
-                                                    LiftoffRegister src) {
-  return false;
-}
-
-bool LiftoffAssembler::emit_f32x4_promote_low_f16x8(LiftoffRegister dst,
-                                                    LiftoffRegister src) {
-  return false;
-}
-
-bool LiftoffAssembler::emit_f16x8_qfma(LiftoffRegister dst,
-                                       LiftoffRegister src1,
-                                       LiftoffRegister src2,
-                                       LiftoffRegister src3) {
-  return false;
-}
-
-bool LiftoffAssembler::emit_f16x8_qfms(LiftoffRegister dst,
-                                       LiftoffRegister src1,
-                                       LiftoffRegister src2,
-                                       LiftoffRegister src3) {
-  return false;
 }
 
 bool LiftoffAssembler::supports_f16_mem_access() {
