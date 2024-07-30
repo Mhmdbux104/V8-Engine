@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "605b5196_506ab197",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-30T07:57:49Z",
+      "side": 0,
+      "message": "I guess this is still DCLP? I think it would be nice to keep this comment if possible",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 79
+      },
+      "revId": "18874c8bab4045fc7084ac55513d326381463c92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

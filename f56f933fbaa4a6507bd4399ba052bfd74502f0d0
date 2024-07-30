@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8c06d5_4d529dfd",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-30T07:57:49Z",
+      "side": 1,
+      "message": "Is this always ok? Previously, we were never manually freeing entries in the pointer tables, but here we may now do so I think. I guess this could violation the invariant that the freelist of pointer tables is always sorted? (although I\u0027m not sure if that will cause any issues)",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 3
+      },
+      "revId": "f56f933fbaa4a6507bd4399ba052bfd74502f0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "570df9f3_a938e06c",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-30T07:57:49Z",
+      "side": 1,
+      "message": "Why has the loop moved into this function? I guess due to this, `AllocateEntryBelow` may now have to perform a `FreeEntry` which I\u0027m not 100% sure is always ok (see comment above)",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 6
+      },
+      "revId": "f56f933fbaa4a6507bd4399ba052bfd74502f0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "247f7b9f_dfde9c73",
+        "filename": "src/common/segmented-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-30T07:57:49Z",
+      "side": 1,
+      "message": "Why are these required now?",
+      "range": {
+        "startLine": 221,
+        "startChar": 2,
+        "endLine": 221,
+        "endChar": 11
+      },
+      "revId": "f56f933fbaa4a6507bd4399ba052bfd74502f0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
