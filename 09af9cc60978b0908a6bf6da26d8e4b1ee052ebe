@@ -22,6 +22,30 @@
       },
       "revId": "09af9cc60978b0908a6bf6da26d8e4b1ee052ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb68e114_badbb615",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-30T10:50:51Z",
+      "side": 0,
+      "message": "It is: the type is now in `CONCRETE_TRUSTED_OBJECT_TYPE_LIST1` which is included at the top of this list",
+      "parentUuid": "f7465f9b_8187279b",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 37
+      },
+      "revId": "09af9cc60978b0908a6bf6da26d8e4b1ee052ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

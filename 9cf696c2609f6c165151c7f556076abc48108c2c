@@ -91,6 +91,30 @@
       },
       "revId": "9cf696c2609f6c165151c7f556076abc48108c2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab96d4b_b4bab5fb",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-30T10:50:51Z",
+      "side": 1,
+      "message": "Yeah, this probably isn\u0027t performance sensitive, but I\u0027ve changed it now to require an `IsolateForSandbox`, and changed a bunch of (transitive) callers to supply it.",
+      "parentUuid": "7e3fb129_967d9966",
+      "range": {
+        "startLine": 969,
+        "startChar": 10,
+        "endLine": 969,
+        "endChar": 15
+      },
+      "revId": "9cf696c2609f6c165151c7f556076abc48108c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
