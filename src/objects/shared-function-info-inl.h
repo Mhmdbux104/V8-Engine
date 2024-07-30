@@ -643,9 +643,8 @@ RELEASE_ACQUIRE_ACCESSORS_CHECKED2(SharedFunctionInfo, feedback_metadata,
                                        IsFeedbackMetadata(value))
 
 bool SharedFunctionInfo::is_compiled() const {
-  Tagged<Object> data = GetUntrustedData();
-  return data != Smi::FromEnum(Builtin::kCompileLazy) &&
-         !IsUncompiledData(data);
+  return GetUntrustedData() != Smi::FromEnum(Builtin::kCompileLazy) &&
+         !HasUncompiledData();
 }
 
 template <typename IsolateT>
@@ -962,42 +961,47 @@ void SharedFunctionInfo::set_builtin_id(Builtin builtin) {
 }
 
 bool SharedFunctionInfo::HasUncompiledData() const {
-  return IsUncompiledData(GetUntrustedData());
+  return IsUncompiledData(GetTrustedData());
 }
 
 DEF_GETTER(SharedFunctionInfo, uncompiled_data, Tagged<UncompiledData>) {
   DCHECK(HasUncompiledData());
-  return Cast<UncompiledData>(GetUntrustedData());
+  // TODO(saelo): can the caller pass in an isolate instead?
+  IsolateForSandbox isolate = GetIsolateForSandbox(*this);
+  return GetTrustedData<UncompiledData, kUncompiledDataIndirectPointerTag>(
+      isolate);
 }
 
 void SharedFunctionInfo::set_uncompiled_data(
     Tagged<UncompiledData> uncompiled_data, WriteBarrierMode mode) {
-  DCHECK(GetUntrustedData() == Smi::FromEnum(Builtin::kCompileLazy) ||
-         HasUncompiledData() || HasBytecodeArray() || HasBaselineCode());
   DCHECK(IsUncompiledData(uncompiled_data));
-  SetUntrustedData(uncompiled_data);
+  SetTrustedData(uncompiled_data, mode);
 }
 
 bool SharedFunctionInfo::HasUncompiledDataWithPreparseData() const {
-  return IsUncompiledDataWithPreparseData(GetUntrustedData());
+  return IsUncompiledDataWithPreparseData(GetTrustedData());
 }
 
 Tagged<UncompiledDataWithPreparseData>
 SharedFunctionInfo::uncompiled_data_with_preparse_data() const {
   DCHECK(HasUncompiledDataWithPreparseData());
-  return Cast<UncompiledDataWithPreparseData>(GetUntrustedData());
+  Tagged<UncompiledData> data = uncompiled_data();
+  // TODO(saelo): this SBXCHECK is needed because our type tags don't currently
+  // support type hierarchies.
+  SBXCHECK(IsUncompiledDataWithPreparseData(data));
+  return Cast<UncompiledDataWithPreparseData>(data);
 }
 
 void SharedFunctionInfo::set_uncompiled_data_with_preparse_data(
     Tagged<UncompiledDataWithPreparseData> uncompiled_data_with_preparse_data,
     WriteBarrierMode mode) {
-  DCHECK(GetUntrustedData() == Smi::FromEnum(Builtin::kCompileLazy));
+  DCHECK_EQ(GetUntrustedData(), Smi::FromEnum(Builtin::kCompileLazy));
   DCHECK(IsUncompiledDataWithPreparseData(uncompiled_data_with_preparse_data));
-  SetUntrustedData(uncompiled_data_with_preparse_data);
+  SetTrustedData(uncompiled_data_with_preparse_data, mode);
 }
 
 bool SharedFunctionInfo::HasUncompiledDataWithoutPreparseData() const {
-  return IsUncompiledDataWithoutPreparseData(GetUntrustedData());
+  return IsUncompiledDataWithoutPreparseData(GetTrustedData());
 }
 
 void SharedFunctionInfo::ClearUncompiledDataJobPointer() {
@@ -1044,10 +1048,14 @@ void SharedFunctionInfo::ClearPreparseData() {
 }
 
 void UncompiledData::InitAfterBytecodeFlush(
-    Tagged<String> inferred_name, int start_position, int end_position,
+    IsolateForSandbox isolate, Tagged<String> inferred_name, int start_position,
+    int end_position,
     std::function<void(Tagged<HeapObject> object, ObjectSlot slot,
                        Tagged<HeapObject> target)>
         gc_notify_updated_slot) {
+#ifdef V8_ENABLE_SANDBOX
+  init_self_indirect_pointer(isolate);
+#endif
   set_inferred_name(inferred_name);
   gc_notify_updated_slot(*this, RawField(UncompiledData::kInferredNameOffset),
                          inferred_name);
