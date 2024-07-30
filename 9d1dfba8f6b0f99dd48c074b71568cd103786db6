@@ -84,6 +84,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37c4eea8_2d9a13b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-30T08:28:02Z",
+      "side": 1,
+      "message": "And a few comments on the tests :)\n\nIt would be nice to add tests where the reduction doesn\u0027t work because of \"a small thing\". For instance, I mentioned in my previous round of comments that the main matching loop seems broken. Regardless of whether I\u0027m right or not, please add tests for the scenario I described to make sure that it works. Might make sense to write cctests rather than mjsunit wasm tests: they should be easier to write and read.",
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e6ea289_bacdc41b",
         "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
         "patchSetId": 5
@@ -694,6 +711,190 @@
         "startChar": 0,
         "endLine": 499,
         "endChar": 42
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798e324f_c932cea8",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2233,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-30T08:28:02Z",
+      "side": 1,
+      "message": "`V\u003cWord32\u003e` (same thing in the next tests).\n\n(yea, this file mostly uses OpIndex much more than V\u003c\u003e, but that\u0027s just because of historical reasons and because of \"we don\u0027t have that much free time to fix it\", but in newer code we should strive to use V\u003c\u003e rather than OpIndex)",
+      "range": {
+        "startLine": 2233,
+        "startChar": 4,
+        "endLine": 2233,
+        "endChar": 11
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "601f418c_9ccda093",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-30T08:28:02Z",
+      "side": 1,
+      "message": "Can you make this more precise (like Word32/Word64/Float32/Float64)? Maybe as an additional parameter to your macro.",
+      "range": {
+        "startLine": 410,
+        "startChar": 4,
+        "endLine": 410,
+        "endChar": 7
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c1c00a7_caa4e575",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-30T08:28:02Z",
+      "side": 1,
+      "message": "`V\u003cSimd128\u003e` (and drop the cast 2 lines later)",
+      "range": {
+        "startLine": 410,
+        "startChar": 35,
+        "endLine": 410,
+        "endChar": 42
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93a9863a_e45d7d9c",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-30T08:28:02Z",
+      "side": 1,
+      "message": "Since all uses of this macro use `AddReduce` for `Op`, maybe remove this param and hard-code `AddReduce` inside the macro?",
+      "range": {
+        "startLine": 424,
+        "startChar": 28,
+        "endLine": 424,
+        "endChar": 30
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60415732_6eb1e322",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-30T08:28:02Z",
+      "side": 1,
+      "message": "Could this be more precise?",
+      "range": {
+        "startLine": 425,
+        "startChar": 4,
+        "endLine": 425,
+        "endChar": 7
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0fb71c_aa1b5586",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-30T08:28:02Z",
+      "side": 1,
+      "message": "`V\u003cSimd128\u003e` (and drop the cast on the next line)",
+      "range": {
+        "startLine": 425,
+        "startChar": 18,
+        "endLine": 425,
+        "endChar": 25
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1664732e_7b0ae8e1",
+        "filename": "test/unittests/compiler/turboshaft/wasm-simd-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-30T08:28:02Z",
+      "side": 1,
+      "message": "`V\u003cSimd128\u003e` (same thing in the 5 next lines, and same thing in the other tests)",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 8
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94afd6e4_779c1dda",
+        "filename": "test/unittests/compiler/turboshaft/wasm-simd-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-07-30T08:28:02Z",
+      "side": 1,
+      "message": "This is `0` because for Float32, your optimization matches Pairwise reductions and not UpperToLower? Please add a comment.",
+      "range": {
+        "startLine": 43,
+        "startChar": 50,
+        "endLine": 43,
+        "endChar": 52
       },
       "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
