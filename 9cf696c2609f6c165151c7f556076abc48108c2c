@@ -50,6 +50,47 @@
       "message": "@Michael this is a bit \"uncommon\" maybe, but is roughly in line with what we do above (mark the object itself as black). I\u0027m not sure it\u0027s worth creating helper functions for this since it\u0027s currently only done here and should be an exception, but let me know what you think.",
       "revId": "9cf696c2609f6c165151c7f556076abc48108c2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e048d6_6edd0991",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3263,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-30T10:07:25Z",
+      "side": 1,
+      "message": "Yes, I realize that we mark here and this is ~marking. Sg to keep as is.",
+      "parentUuid": "96ee1175_26d9987d",
+      "revId": "9cf696c2609f6c165151c7f556076abc48108c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3fb129_967d9966",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-07-30T10:07:25Z",
+      "side": 1,
+      "message": "This is usually something that comes up in benchmarks: Use `Isolate` where we have it to avoid hopping through memory.",
+      "range": {
+        "startLine": 969,
+        "startChar": 10,
+        "endLine": 969,
+        "endChar": 15
+      },
+      "revId": "9cf696c2609f6c165151c7f556076abc48108c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
