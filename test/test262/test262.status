@@ -1007,6 +1007,7 @@
 
   'staging/Intl402/Temporal/old/islamic-calendars': [FAIL],
   'staging/Intl402/Temporal/old/persian-calendar': [FAIL],
+  'staging/Intl402/Temporal/old/japanese-before-era': [FAIL],
 
   # Timeouts
 
@@ -1157,6 +1158,28 @@
   'language/expressions/dynamic-import/syntax/valid/top-level-import-source-empty-str-is-valid-assign-expr': [FAIL],
   'language/expressions/dynamic-import/syntax/valid/top-level-import-source-script-code-valid': [FAIL],
   'language/module-code/source-phase-import/import-source-binding-name': [FAIL],
+
+  # https://issues.chromium.org/u/0/issues/353856236
+  'built-ins/RegExp/escape/cross-realm': [FAIL],
+  'built-ins/RegExp/escape/escaped-control-characters': [FAIL],
+  'built-ins/RegExp/escape/escaped-lineterminator': [FAIL],
+  'built-ins/RegExp/escape/escaped-otherpunctuators': [FAIL],
+  'built-ins/RegExp/escape/escaped-solidus-character-mixed': [FAIL],
+  'built-ins/RegExp/escape/escaped-solidus-character-simple': [FAIL],
+  'built-ins/RegExp/escape/escaped-surrogates': [FAIL],
+  'built-ins/RegExp/escape/escaped-syntax-characters-mixed': [FAIL],
+  'built-ins/RegExp/escape/escaped-syntax-characters-simple': [FAIL],
+  'built-ins/RegExp/escape/escaped-utf16encodecodepoint': [FAIL],
+  'built-ins/RegExp/escape/escaped-whitespace': [FAIL],
+  'built-ins/RegExp/escape/initial-char-escape': [FAIL],
+  'built-ins/RegExp/escape/is-function': [FAIL],
+  'built-ins/RegExp/escape/length': [FAIL],
+  'built-ins/RegExp/escape/name': [FAIL],
+  'built-ins/RegExp/escape/non-string-inputs': [FAIL],
+  'built-ins/RegExp/escape/not-a-constructor': [FAIL],
+  'built-ins/RegExp/escape/not-escaped': [FAIL],
+  'built-ins/RegExp/escape/not-escaped-underscore': [FAIL],
+  'built-ins/RegExp/escape/prop-desc': [FAIL],
 
   ######################## NEEDS INVESTIGATION ###########################
 
@@ -2149,6 +2172,14 @@
   'intl402/Temporal/ZonedDateTime/prototype/with/offset-property-sub-minute': [FAIL],
 }],
 # end import test262@753d502e9a582d3aa152c0296310dc0761973d2f
+####
+
+####
+# import test262@242f6f98f0f86c0a3276929b4a450438526057cb
+[ALWAYS, {
+  'intl402/NumberFormat/prototype/format/useGrouping-extended-en-IN': [FAIL],
+}],
+# end import test262@242f6f98f0f86c0a3276929b4a450438526057cb
 ####
 
 ]
