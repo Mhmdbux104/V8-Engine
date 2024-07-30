@@ -1612,8 +1612,8 @@ Handle<PromiseResolveThenableJobTask> Factory::NewPromiseResolveThenableJobTask(
 #if V8_ENABLE_WEBASSEMBLY
 Handle<WasmTypeInfo> Factory::NewWasmTypeInfo(
     Address type_address, Handle<Map> opt_parent,
-    DirectHandle<WasmTrustedInstanceData> opt_trusted_data,
-    uint32_t type_index) {
+    DirectHandle<WasmTrustedInstanceData> opt_trusted_data, uint32_t type_index,
+    bool shared) {
   // We pretenure WasmTypeInfo objects for two reasons:
   // (1) They are referenced by Maps, which are assumed to be long-lived,
   //     so pretenuring the WTI is a bit more efficient.
@@ -1644,7 +1644,7 @@ Handle<WasmTypeInfo> Factory::NewWasmTypeInfo(
   Tagged<Map> map = *wasm_type_info_map();
   Tagged<WasmTypeInfo> result = Cast<WasmTypeInfo>(AllocateRawWithImmortalMap(
       WasmTypeInfo::SizeFor(static_cast<int>(supertypes.size())),
-      AllocationType::kOld, map));
+      shared ? AllocationType::kSharedOld : AllocationType::kOld, map));
   DisallowGarbageCollection no_gc;
   result->set_supertypes_length(static_cast<int>(supertypes.size()));
   for (size_t i = 0; i < supertypes.size(); i++) {
@@ -1663,10 +1663,11 @@ Handle<WasmTypeInfo> Factory::NewWasmTypeInfo(
 Handle<WasmImportData> Factory::NewWasmImportData(
     DirectHandle<HeapObject> callable, wasm::Suspend suspend,
     MaybeDirectHandle<WasmTrustedInstanceData> instance_data,
-    DirectHandle<PodArray<wasm::ValueType>> serialized_sig) {
+    DirectHandle<PodArray<wasm::ValueType>> serialized_sig, bool shared) {
   Tagged<Map> map = *wasm_import_data_map();
   auto result = Cast<WasmImportData>(AllocateRawWithImmortalMap(
-      map->instance_size(), AllocationType::kTrusted, map));
+      map->instance_size(),
+      shared ? AllocationType::kSharedTrusted : AllocationType::kTrusted, map));
   DisallowGarbageCollection no_gc;
   result->set_native_context(*isolate()->native_context());
   result->set_callable(Cast<UnionOf<Undefined, JSReceiver>>(*callable));
@@ -1684,11 +1685,11 @@ Handle<WasmImportData> Factory::NewWasmImportData(
 }
 
 Handle<WasmImportData> Factory::NewWasmImportData(
-    DirectHandle<WasmImportData> ref) {
+    DirectHandle<WasmImportData> ref, bool shared) {
   return NewWasmImportData(handle(ref->callable(), isolate()),
                            static_cast<wasm::Suspend>(ref->suspend()),
                            handle(ref->instance_data(), isolate()),
-                           handle(ref->sig(), isolate()));
+                           handle(ref->sig(), isolate()), shared);
 }
 
 Handle<WasmFastApiCallData> Factory::NewWasmFastApiCallData(
@@ -1704,10 +1705,11 @@ Handle<WasmFastApiCallData> Factory::NewWasmFastApiCallData(
 
 Handle<WasmInternalFunction> Factory::NewWasmInternalFunction(
     DirectHandle<TrustedObject> implicit_arg, int function_index,
-    uintptr_t signature_hash) {
+    uintptr_t signature_hash, bool shared) {
   Tagged<WasmInternalFunction> internal =
       Cast<WasmInternalFunction>(AllocateRawWithImmortalMap(
-          WasmInternalFunction::kSize, AllocationType::kTrusted,
+          WasmInternalFunction::kSize,
+          shared ? AllocationType::kSharedTrusted : AllocationType::kTrusted,
           *wasm_internal_function_map()));
   internal->init_self_indirect_pointer(isolate());
   {
@@ -1728,10 +1730,11 @@ Handle<WasmInternalFunction> Factory::NewWasmInternalFunction(
 }
 
 Handle<WasmFuncRef> Factory::NewWasmFuncRef(
-    DirectHandle<WasmInternalFunction> internal_function,
-    DirectHandle<Map> rtt) {
+    DirectHandle<WasmInternalFunction> internal_function, DirectHandle<Map> rtt,
+    bool shared) {
   Tagged<HeapObject> raw =
-      AllocateRaw(WasmFuncRef::kSize, AllocationType::kOld);
+      AllocateRaw(WasmFuncRef::kSize,
+                  shared ? AllocationType::kSharedOld : AllocationType::kOld);
   DisallowGarbageCollection no_gc;
   DCHECK_EQ(WASM_FUNC_REF_TYPE, rtt->instance_type());
   DCHECK_EQ(WasmFuncRef::kSize, rtt->instance_size());
@@ -1848,7 +1851,9 @@ Handle<WasmCapiFunctionData> Factory::NewWasmCapiFunctionData(
 Tagged<WasmArray> Factory::NewWasmArrayUninitialized(uint32_t length,
                                                      DirectHandle<Map> map) {
   Tagged<HeapObject> raw =
-      AllocateRaw(WasmArray::SizeFor(*map, length), AllocationType::kYoung);
+      AllocateRaw(WasmArray::SizeFor(*map, length),
+                  InAnySharedSpace(*map) ? AllocationType::kSharedOld
+                                         : AllocationType::kYoung);
   DisallowGarbageCollection no_gc;
   raw->set_map_after_allocation(*map);
   Tagged<WasmArray> result = Cast<WasmArray>(raw);
@@ -1974,7 +1979,9 @@ Handle<WasmStruct> Factory::NewWasmStruct(const wasm::StructType* type,
                                           wasm::WasmValue* args,
                                           DirectHandle<Map> map) {
   Tagged<HeapObject> raw =
-      AllocateRaw(WasmStruct::Size(type), AllocationType::kYoung);
+      AllocateRaw(WasmStruct::Size(type), InAnySharedSpace(*map)
+                                              ? AllocationType::kSharedOld
+                                              : AllocationType::kYoung);
   raw->set_map_after_allocation(*map);
   Tagged<WasmStruct> result = Cast<WasmStruct>(raw);
   result->set_raw_properties_or_hash(*empty_fixed_array(), kRelaxedStore);
@@ -4523,13 +4530,15 @@ Handle<DictionaryTemplateInfo> Factory::NewDictionaryTemplateInfo(
   return handle(obj, isolate());
 }
 
-Handle<TrustedForeign> Factory::NewTrustedForeign(Address addr) {
+Handle<TrustedForeign> Factory::NewTrustedForeign(Address addr, bool shared) {
   // Statically ensure that it is safe to allocate foreigns in paged spaces.
   static_assert(TrustedForeign::kSize <= kMaxRegularHeapObjectSize);
   Tagged<Map> map = *trusted_foreign_map();
   Tagged<TrustedForeign> foreign =
       Cast<TrustedForeign>(AllocateRawWithImmortalMap(
-          map->instance_size(), AllocationType::kTrusted, map));
+          map->instance_size(),
+          shared ? AllocationType::kSharedTrusted : AllocationType::kTrusted,
+          map));
   DisallowGarbageCollection no_gc;
   foreign->set_foreign_address(addr);
   return handle(foreign, isolate());

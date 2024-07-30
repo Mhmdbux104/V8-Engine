@@ -201,6 +201,7 @@ Reduction WasmGCLowering::ReduceWasmTypeCheck(Node* node) {
   return Replace(end_label.PhiAt(0));  // Meaningless argument.
 }
 
+// TODO(14616): Implement shared type checks.
 Reduction WasmGCLowering::ReduceWasmTypeCheckAbstract(Node* node) {
   DCHECK_EQ(node->opcode(), IrOpcode::kWasmTypeCheckAbstract);
 
