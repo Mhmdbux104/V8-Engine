@@ -314,9 +314,6 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(
   __ ldr(data,
          FieldMemOperand(sfi, SharedFunctionInfo::kTrustedFunctionDataOffset));
 
-  // If the trusted data field is empty, it will contain Smi::zero.
-  __ JumpIfSmi(data, is_unavailable);
-
   __ LoadMap(scratch1, data);
 
 #ifndef V8_JITLESS
@@ -339,6 +336,8 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(
   __ ldr(data, FieldMemOperand(data, InterpreterData::kBytecodeArrayOffset));
 
   __ bind(&done);
+  __ CompareInstanceType(scratch1, scratch1, BYTECODE_ARRAY_TYPE);
+  __ b(ne, &compile_lazy);
 }
 
 // static
