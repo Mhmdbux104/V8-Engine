@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "070df713_47bc7478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-30T09:22:03Z",
+      "side": 1,
+      "message": "PTAL! This should mean that there are no longer any concurrent transitions between `untrusted_function_data` and `trusted_function_data`, so that\u0027s nice. It also resolves some TODOs around `UncompiledData` which seemingly can contain raw pointers",
+      "revId": "9cf696c2609f6c165151c7f556076abc48108c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
