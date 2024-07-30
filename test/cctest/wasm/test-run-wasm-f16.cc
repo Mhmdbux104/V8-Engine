@@ -18,7 +18,7 @@ namespace internal {
 namespace wasm {
 namespace test_run_wasm_f16 {
 
-TEST(F16Load) {
+WASM_EXEC_TEST(F16Load) {
   i::v8_flags.experimental_wasm_fp16 = true;
   WasmRunner<float> r(TestExecutionTier::kLiftoff);
   uint16_t* memory = r.builder().AddMemoryElems<uint16_t>(4);
@@ -27,7 +27,7 @@ TEST(F16Load) {
   CHECK_EQ(2.75f, r.Call());
 }
 
-TEST(F16Store) {
+WASM_EXEC_TEST(F16Store) {
   i::v8_flags.experimental_wasm_fp16 = true;
   WasmRunner<int32_t> r(TestExecutionTier::kLiftoff);
   uint16_t* memory = r.builder().AddMemoryElems<uint16_t>(4);
@@ -38,7 +38,6 @@ TEST(F16Store) {
 
 WASM_EXEC_TEST(F16x8Splat) {
   i::v8_flags.experimental_wasm_fp16 = true;
-  i::v8_flags.turboshaft_wasm = true;
   WasmRunner<int32_t, float> r(execution_tier);
   // Set up a global to hold output vector.
   uint16_t* g = r.builder().AddGlobal<uint16_t>(kWasmS128);
@@ -62,7 +61,6 @@ WASM_EXEC_TEST(F16x8Splat) {
 
 WASM_EXEC_TEST(F16x8ReplaceLane) {
   i::v8_flags.experimental_wasm_fp16 = true;
-  i::v8_flags.turboshaft_wasm = true;
   WasmRunner<int32_t> r(execution_tier);
   // Set up a global to hold output vector.
   uint16_t* g = r.builder().AddGlobal<uint16_t>(kWasmS128);
@@ -104,7 +102,6 @@ WASM_EXEC_TEST(F16x8ReplaceLane) {
 
 WASM_EXEC_TEST(F16x8ExtractLane) {
   i::v8_flags.experimental_wasm_fp16 = true;
-  i::v8_flags.turboshaft_wasm = true;
   WasmRunner<int32_t> r(execution_tier);
   uint16_t* g = r.builder().AddGlobal<uint16_t>(kWasmS128);
   float* globals[8];
