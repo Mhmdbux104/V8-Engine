@@ -56,6 +56,30 @@
       },
       "revId": "c0321389ad582fbac2f3695e823f8469a8e36241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "286ac7fa_94af1a9e",
+        "filename": "test/cctest/test-macro-assembler-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-07-30T11:17:23Z",
+      "side": 1,
+      "message": "Thanks for your review! The useless variables are removed now.",
+      "parentUuid": "f74755ba_3d9dc0db",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 16
+      },
+      "revId": "c0321389ad582fbac2f3695e823f8469a8e36241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
