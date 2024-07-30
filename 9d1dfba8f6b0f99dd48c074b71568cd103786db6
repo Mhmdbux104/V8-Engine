@@ -695,6 +695,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5e053f5_4a092dd0",
+        "filename": "test/mjsunit/wasm/turboshaft/reduction-shuffle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-30T10:08:02Z",
+      "side": 1,
+      "message": "This should be `1` I guess, given that we only use one local? (same for the other test cases)",
+      "range": {
+        "startLine": 13,
+        "startChar": 68,
+        "endLine": 13,
+        "endChar": 69
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fae522_9c5e6e2b",
+        "filename": "test/mjsunit/wasm/turboshaft/reduction-shuffle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-30T10:08:02Z",
+      "side": 1,
+      "message": "Any mistake in any of the indices on the shuffles has a 50% chance to still read the same value as there are only 2 different values stored in each lane.\n\nIt might be more set-up code, but I think it\u0027d be worthwhile to make sure the input has different values in every single lane.",
+      "range": {
+        "startLine": 18,
+        "startChar": 68,
+        "endLine": 18,
+        "endChar": 75
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70b4b73_19af4b41",
+        "filename": "test/mjsunit/wasm/turboshaft/reduction-shuffle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-30T10:08:02Z",
+      "side": 1,
+      "message": "As the main body for the `S` and `U` variants are the exact same, we could share them as an array to make it also obvious that they are idential.",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722d94ee_0edac53f",
+        "filename": "test/mjsunit/wasm/turboshaft/reduction-shuffle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-30T10:08:02Z",
+      "side": 1,
+      "message": "IIUC this produces `0.2` as a result +- rounding?\nI\u0027m not sure if V8 guarantees \"floating point stabilitiy\" in the otimizations, so maybe an `assertEqualsDelta` could make this simpler and more obvious.\n\nThe inputs should also be larger (and probably non-zero) to make this a more interesting test case.\nGiven that compiling and instantiating the wasm module is way more expensive than running the functions, we could also define a list of inputs and expected outputs and test all of them. (Having some special values here like `NaN` and `Inf` could be helpful as well.)",
+      "range": {
+        "startLine": 261,
+        "startChar": 15,
+        "endLine": 261,
+        "endChar": 33
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f1ea50d_12c96c93",
         "filename": "test/mjsunit/wasm/turboshaft/reduction-shuffle.js",
         "patchSetId": 5
