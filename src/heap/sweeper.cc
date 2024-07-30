@@ -609,6 +609,7 @@ void ZapDeadObjectsOnPage(Heap* heap, PageMetadata* p) {
 void Sweeper::LocalSweeper::ParallelIteratePromotedPage(
     MutablePageMetadata* page) {
   DCHECK(v8_flags.minor_ms);
+  DCHECK(!page->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
   DCHECK_NOT_NULL(page);
   {
     base::MutexGuard guard(page->mutex());
@@ -1054,8 +1055,8 @@ void Sweeper::RawSweep(PageMetadata* p,
   // Iterate over the page using the live objects and free the memory before
   // the given live object.
   Address free_start = p->area_start();
-  for (auto [object, size] : LiveObjectRange(p)) {
-    DCHECK(marking_state_->IsMarked(object));
+
+  const auto process_live_object = [&](Tagged<HeapObject> object, int size) {
     Address free_end = object.address();
     if (free_end != free_start) {
       FreeAndProcessFreedMemory(free_start, free_end, p, space,
@@ -1073,6 +1074,39 @@ void Sweeper::RawSweep(PageMetadata* p,
       active_system_pages_after_sweeping->Add(
           chunk->Offset(free_end), chunk->Offset(free_start),
           MemoryAllocator::GetCommitPageSizeBits());
+    }
+  };
+
+  if (p->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED)) {
+    for (auto object : HeapObjectRange(p)) {
+      auto size = ALIGN_TO_ALLOCATION_ALIGNMENT(
+          object->SizeFromMap(object->map(kAcquireLoad)));
+#if 0
+      const bool was_just_marked =
+          marking_state_->TryMarkAndAccountLiveBytes(object);
+#else
+      const bool was_just_marked =
+          marking_state_->TryMark(object);
+#endif
+      USE(was_just_marked);
+      DCHECK_IMPLIES(!was_just_marked, IsAnySharedSpace(p->owner_identity()));
+      process_live_object(object, size);
+    }
+    RwxMemoryWriteScope scope("For writing flags.");
+    p->Chunk()->ClearFlagUnlocked(MemoryChunk::BLACK_ALLOCATED);
+    if (!IsAnySharedSpace(p->owner()->identity())) {
+      // Reset the POINTERS_TO_HERE_ARE_INTERESTING flag, since the fixup can be
+      // done inside the pause-scope and we have to preserve the write-barrier
+      // after the pause.
+      DCHECK(!p->Chunk()->IsFlagSet(
+          MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING));
+      p->Chunk()->SetFlagUnlocked(
+          MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING);
+    }
+  } else {
+    for (auto [object, size] : LiveObjectRange(p)) {
+      DCHECK(marking_state_->IsMarked(object));
+      process_live_object(object, size);
     }
   }
 
@@ -1311,6 +1345,13 @@ void Sweeper::PrepareToBeSweptPage(AllocationSpace space, PageMetadata* page) {
   } else {
     paged_space = heap_->paged_space(space);
   }
+
+  // If the page is black, assume it's fully live. The accounted size will be
+  // refined later in PagedSpace::RefineAllocatedBytesAfterSweeping.
+  if (page->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED)) {
+    page->SetLiveBytes(page->area_size());
+  }
+
   paged_space->IncreaseAllocatedBytes(page->live_bytes(), page);
 
   // Set the allocated_bytes_ counter to area_size and clear the wasted_memory_
@@ -1320,6 +1361,7 @@ void Sweeper::PrepareToBeSweptPage(AllocationSpace space, PageMetadata* page) {
 }
 
 void Sweeper::PrepareToBeIteratedPromotedPage(PageMetadata* page) {
+  DCHECK(!page->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
   DCHECK_EQ(OLD_SPACE, page->owner_identity());
   VerifyPreparedPage(page);
   page->set_concurrent_sweeping_state(
