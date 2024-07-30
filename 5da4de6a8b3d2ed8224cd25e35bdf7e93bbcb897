@@ -16,6 +16,46 @@
       "message": "PTAL, thanks!",
       "revId": "5da4de6a8b3d2ed8224cd25e35bdf7e93bbcb897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd7f5d4_882cefde",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-30T08:26:15Z",
+      "side": 1,
+      "message": "This will probably soon no longer be required: https://chromium-review.googlesource.com/c/v8/v8/+/5739741/5/src/builtins/arm64/builtins-arm64.cc\nDefinitely fine to land it as it is now though, and remove the branch later on if desired (it isn\u0027t wrong, but will be effectively dead code).",
+      "revId": "5da4de6a8b3d2ed8224cd25e35bdf7e93bbcb897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ccc93d_7429c933",
+        "filename": "src/builtins/mips64/builtins-mips64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-07-30T08:26:15Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 37
+      },
+      "revId": "5da4de6a8b3d2ed8224cd25e35bdf7e93bbcb897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
