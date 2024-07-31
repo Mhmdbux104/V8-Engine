@@ -33,6 +33,24 @@
       "message": "If I understand correctly this might still return a hole, right? I don\u0027t like this behavior where we convert only some, that seems error prone. Can we emit a ConvertHoleToUndefined here?",
       "revId": "46564c48c033b626db4350bdf5052d08e4f9464d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3498b1f0_e0ac0a0d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4268,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-31T12:24:46Z",
+      "side": 1,
+      "message": "This can only return a hole, if there is a hole in the elements object. That is the map is holey, which _must_ be the case that we will emit ConvertHoleToUndefined/CheckNotHole in TryBuildElementLoadOnJSArrayOrJSObject.\n\nI guess we could emit ConvertHoleToUndefined here, but we would need to update the caller.\n\nSince this will change all the other call sites, and it is unrelated to the bug, would you mind if we do this in a follow up?",
+      "parentUuid": "f66c1829_a07922c3",
+      "revId": "46564c48c033b626db4350bdf5052d08e4f9464d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
