@@ -4150,11 +4150,21 @@ bool MaglevGraphBuilder::CanTrackObjectChanges(ValueNode* receiver,
   if (alloc->object()->map().IsContextMap()) return false;
   // TODO(victorgomes): Support double fixed array.
   if (alloc->object()->type() != VirtualObject::kDefault) return false;
-  if (bytecode_analysis().GetLoopOffsetFor(iterator_.current_offset()) != -1) {
+  int loop_header_offset =
+      bytecode_analysis().GetLoopOffsetFor(iterator_.current_offset());
+  if (loop_header_offset != -1) {
     // We don't support loop phis inside VirtualObjects, so any access inside a
-    // loop should escape the object, except for objects that were created since
-    // the last loop.
-    if (!allocations_since_last_loop_.contains(alloc)) return false;
+    // loop should escape the object...
+    const compiler::LoopInfo& loop_info =
+        bytecode_analysis().GetLoopInfoFor(loop_header_offset);
+    if (loop_info.parent_offset() == -1) {
+      // This is the outmost loop, if we're actually inside the peel, we are not
+      // really in a loop.
+      if (!in_peeled_iteration()) return false;
+    } else {
+      // ... except for objects that were created since the last loop.
+      if (!allocations_since_last_loop_.contains(alloc)) return false;
+    }
   }
   return true;
 }
