@@ -4245,8 +4245,8 @@ void MaglevGraphBuilder::BuildStoreTrustedPointerField(
 #endif  // V8_ENABLE_SANDBOX
 }
 
-ValueNode* MaglevGraphBuilder::BuildLoadFixedArrayElement(ValueNode* elements,
-                                                          int index) {
+ValueNode* MaglevGraphBuilder::BuildLoadFixedArrayElement(
+    ValueNode* elements, int index, bool convert_holes_to_undef) {
   compiler::OptionalHeapObjectRef maybe_constant;
   if ((maybe_constant = TryGetConstant(elements)) &&
       maybe_constant.value().IsFixedArray()) {
@@ -4256,16 +4256,23 @@ ValueNode* MaglevGraphBuilder::BuildLoadFixedArrayElement(ValueNode* elements,
       compiler::OptionalObjectRef maybe_value =
           fixed_array_ref.TryGet(broker(), index);
       if (maybe_value) return GetConstant(*maybe_value);
+    } else if (convert_holes_to_undef) {
+      return GetRootConstant(RootIndex::kUndefinedValue);
     }
   }
+  if (convert_holes_to_undef && index >= FixedArray::kMaxLength) {
+    return GetRootConstant(RootIndex::kUndefinedValue);
+  }
+  DCHECK_LT(index, FixedArray::kMaxLength);
   return AddNewNode<LoadTaggedField>({elements},
                                      FixedArray::OffsetOfElementAt(index));
 }
 
-ValueNode* MaglevGraphBuilder::BuildLoadFixedArrayElement(ValueNode* elements,
-                                                          ValueNode* index) {
+ValueNode* MaglevGraphBuilder::BuildLoadFixedArrayElement(
+    ValueNode* elements, ValueNode* index, bool convert_holes_to_undef) {
   if (Int32Constant* constant = index->TryCast<Int32Constant>()) {
-    return BuildLoadFixedArrayElement(elements, constant->value());
+    return BuildLoadFixedArrayElement(elements, constant->value(),
+                                      convert_holes_to_undef);
   }
   return AddNewNode<LoadFixedArrayElement>({elements, index});
 }
@@ -5211,8 +5218,10 @@ ReduceResult MaglevGraphBuilder::TryBuildElementLoadOnJSArrayOrJSObject(
 
   auto emit_load = [&] {
     ValueNode* result;
+    bool convert_hole_to_undef =
+        CanTreatHoleAsUndefined(maps) && LoadModeHandlesHoles(load_mode);
     if (elements_kind == HOLEY_DOUBLE_ELEMENTS) {
-      if (CanTreatHoleAsUndefined(maps) && LoadModeHandlesHoles(load_mode)) {
+      if (convert_hole_to_undef) {
         result = AddNewNode<LoadHoleyFixedDoubleArrayElement>(
             {elements_array, index});
       } else {
@@ -5223,9 +5232,10 @@ ReduceResult MaglevGraphBuilder::TryBuildElementLoadOnJSArrayOrJSObject(
       result = AddNewNode<LoadFixedDoubleArrayElement>({elements_array, index});
     } else {
       DCHECK(!IsDoubleElementsKind(elements_kind));
-      result = BuildLoadFixedArrayElement(elements_array, index);
+      result = BuildLoadFixedArrayElement(elements_array, index,
+                                          convert_hole_to_undef);
       if (IsHoleyElementsKind(elements_kind)) {
-        if (CanTreatHoleAsUndefined(maps) && LoadModeHandlesHoles(load_mode)) {
+        if (convert_hole_to_undef) {
           result = AddNewNode<ConvertHoleToUndefined>({result});
         } else {
           result = AddNewNode<CheckNotHole>({result});
