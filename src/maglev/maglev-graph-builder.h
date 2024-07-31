@@ -2129,8 +2129,10 @@ class MaglevGraphBuilder {
 
   void TryBuildStoreFixedArrayElementToAllocation(ValueNode* object,
                                                   ValueNode* value, int index);
-  ValueNode* BuildLoadFixedArrayElement(ValueNode* elements, int index);
-  ValueNode* BuildLoadFixedArrayElement(ValueNode* elements, ValueNode* index);
+  ValueNode* BuildLoadFixedArrayElement(ValueNode* elements, int index,
+                                        bool convert_holes_to_undef = false);
+  ValueNode* BuildLoadFixedArrayElement(ValueNode* elements, ValueNode* index,
+                                        bool convert_holes_to_undef = false);
   void BuildStoreFixedArrayElement(ValueNode* elements, ValueNode* index,
                                    ValueNode* value);
 
