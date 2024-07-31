@@ -5,8 +5,10 @@
 #include "src/heap/memory-chunk.h"
 
 #include "src/common/code-memory-access-inl.h"
+#include "src/common/ptr-compr-inl.h"
 #include "src/heap/base-space.h"
 #include "src/heap/large-page-metadata.h"
+#include "src/heap/memory-chunk-constants.h"
 #include "src/heap/page-metadata.h"
 #include "src/heap/read-only-spaces.h"
 #include "src/heap/trusted-range.h"
@@ -41,21 +43,22 @@ MemoryChunk::MemoryChunk(MainThreadFlags flags, MemoryChunkMetadata* metadata)
 #endif
 {
 #ifdef V8_ENABLE_SANDBOX
-  DCHECK_IMPLIES(metadata_pointer_table_[metadata_index_] != nullptr,
-                 metadata_pointer_table_[metadata_index_] == metadata);
-  metadata_pointer_table_[metadata_index_] = metadata;
+  MemoryChunkMetadata** metadata_pointer_table =
+      IsolateGroup::current()->metadata_pointer_table();
+  DCHECK_IMPLIES(metadata_pointer_table[metadata_index_] != nullptr,
+                 metadata_pointer_table[metadata_index_] == metadata);
+  metadata_pointer_table[metadata_index_] = metadata;
 #endif
 }
 
 #ifdef V8_ENABLE_SANDBOX
-
-MemoryChunkMetadata* MemoryChunk::metadata_pointer_table_[] = {nullptr};
-
 // static
 void MemoryChunk::ClearMetadataPointer(MemoryChunkMetadata* metadata) {
   uint32_t metadata_index = MetadataTableIndex(metadata->ChunkAddress());
-  DCHECK_EQ(metadata_pointer_table_[metadata_index], metadata);
-  metadata_pointer_table_[metadata_index] = nullptr;
+  MemoryChunkMetadata** metadata_pointer_table =
+      IsolateGroup::current()->metadata_pointer_table();
+  DCHECK_EQ(metadata_pointer_table[metadata_index], metadata);
+  metadata_pointer_table[metadata_index] = nullptr;
 }
 
 // static
@@ -65,25 +68,35 @@ uint32_t MemoryChunk::MetadataTableIndex(Address chunk_address) {
       V8HeapCompressionScheme::base()) {
     static_assert(kPtrComprCageReservationSize == kPtrComprCageBaseAlignment);
     Tagged_t offset = V8HeapCompressionScheme::CompressAny(chunk_address);
-    DCHECK_LT(offset >> kPageSizeBits, kPagesInMainCage);
-    index = kMainCageMetadataOffset + (offset >> kPageSizeBits);
+    DCHECK_LT(offset >> kPageSizeBits, MemoryChunkConstants::kPagesInMainCage);
+    index = MemoryChunkConstants::kMainCageMetadataOffset +
+            (offset >> kPageSizeBits);
   } else if (TrustedRange::GetProcessWideTrustedRange()->region().contains(
                  chunk_address)) {
     Tagged_t offset = TrustedSpaceCompressionScheme::CompressAny(chunk_address);
-    DCHECK_LT(offset >> kPageSizeBits, kPagesInTrustedCage);
-    index = kTrustedSpaceMetadataOffset + (offset >> kPageSizeBits);
+    DCHECK_LT(offset >> kPageSizeBits,
+              MemoryChunkConstants::kPagesInTrustedCage);
+    index = MemoryChunkConstants::kTrustedSpaceMetadataOffset +
+            (offset >> kPageSizeBits);
   } else {
     CodeRange* code_range = IsolateGroup::current()->GetCodeRange();
     DCHECK(code_range->region().contains(chunk_address));
     uint32_t offset = static_cast<uint32_t>(chunk_address - code_range->base());
-    DCHECK_LT(offset >> kPageSizeBits, kPagesInCodeCage);
-    index = kCodeRangeMetadataOffset + (offset >> kPageSizeBits);
+    DCHECK_LT(offset >> kPageSizeBits, MemoryChunkConstants::kPagesInCodeCage);
+    index = MemoryChunkConstants::kCodeRangeMetadataOffset +
+            (offset >> kPageSizeBits);
   }
-  DCHECK_LT(index, kMetadataPointerTableSize);
+  DCHECK_LT(index, MemoryChunkConstants::kMetadataPointerTableSize);
   return index;
 }
 
-#endif
+// static
+Address MemoryChunk::MetadataTableAddress() {
+  return reinterpret_cast<Address>(
+      IsolateGroup::current()->metadata_pointer_table());
+}
+
+#endif  // V8_ENABLE_SANDBOX
 
 void MemoryChunk::InitializationMemoryFence() {
   base::SeqCst_MemoryFence();
@@ -98,12 +111,14 @@ void MemoryChunk::InitializationMemoryFence() {
   base::Release_Store(reinterpret_cast<base::AtomicWord*>(&metadata_),
                       reinterpret_cast<base::AtomicWord>(metadata_));
 #else
-  static_assert(sizeof(base::AtomicWord) == sizeof(metadata_pointer_table_[0]));
+  MemoryChunkMetadata** metadata_pointer_table =
+      IsolateGroup::current()->metadata_pointer_table();
+  static_assert(sizeof(base::AtomicWord) == sizeof(metadata_pointer_table[0]));
   static_assert(sizeof(base::Atomic32) == sizeof(metadata_index_));
   base::Release_Store(reinterpret_cast<base::AtomicWord*>(
-                          &metadata_pointer_table_[metadata_index_]),
+                          &metadata_pointer_table[metadata_index_]),
                       reinterpret_cast<base::AtomicWord>(
-                          metadata_pointer_table_[metadata_index_]));
+                          metadata_pointer_table[metadata_index_]));
   base::Release_Store(reinterpret_cast<base::Atomic32*>(&metadata_index_),
                       metadata_index_);
 #endif
@@ -118,14 +133,16 @@ void MemoryChunk::SynchronizedLoad() const {
       base::Acquire_Load(reinterpret_cast<base::AtomicWord*>(
           &(const_cast<MemoryChunk*>(this)->metadata_))));
 #else
-  static_assert(sizeof(base::AtomicWord) == sizeof(metadata_pointer_table_[0]));
+  MemoryChunkMetadata** metadata_pointer_table =
+      IsolateGroup::current()->metadata_pointer_table();
+  static_assert(sizeof(base::AtomicWord) == sizeof(metadata_pointer_table[0]));
   static_assert(sizeof(base::Atomic32) == sizeof(metadata_index_));
   uint32_t metadata_index =
       base::Acquire_Load(reinterpret_cast<base::Atomic32*>(
           &(const_cast<MemoryChunk*>(this)->metadata_index_)));
   MemoryChunkMetadata* metadata = reinterpret_cast<MemoryChunkMetadata*>(
       base::Acquire_Load(reinterpret_cast<base::AtomicWord*>(
-          &metadata_pointer_table_[metadata_index])));
+          &metadata_pointer_table[metadata_index])));
 #endif
   metadata->SynchronizedHeapLoad();
 }
