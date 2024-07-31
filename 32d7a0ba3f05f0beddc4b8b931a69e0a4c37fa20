@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42832adb_40804736",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-07-31T23:19:49Z",
+      "side": 1,
+      "message": "I think moving the first part and not the whole builtin to c++ is sufficient to fix the issue and use stack-trace capabilities. If you disagree, please let me know and I will move the whole builtin. Also, how to give the external contributor credit here? Writing their name was weird to me. Isn\u0027t it better to ask them to file an issue so we can point out to the issue here?",
+      "revId": "32d7a0ba3f05f0beddc4b8b931a69e0a4c37fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
