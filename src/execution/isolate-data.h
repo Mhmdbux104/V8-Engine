@@ -39,7 +39,7 @@ class Isolate;
 #ifdef V8_ENABLE_LEAPTIERING
 
 struct JSBuiltinDispatchHandleRoot {
-#define JS_BUILTIN_DISPATCH_HANDLE_ROOT_LIST(V)
+#define JS_BUILTIN_DISPATCH_HANDLE_ROOT_LIST(V) V(ProxyRevoke)
 
   enum Idx {
 #define CASE(n) k##n,
