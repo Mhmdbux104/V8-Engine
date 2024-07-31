@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d7e319a_c75dbc5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-07-31T17:41:56Z",
+      "side": 1,
+      "message": "Thanks, this looks great! I just have some minor comments, mostly about naming things. I also don\u0027t know how to fix the test bot failure with the new bytecode expectations, sorry.",
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2abb55_c21daea2",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-07-31T17:41:56Z",
+      "side": 1,
+      "message": "Nit: this is called `field_value` but in the constructor it\u0027s called `value` and in the factory function below it\u0027s called `initializer`. I\u0027d prefer if we could pick a single name and stick with it. My personal preference is `initializer`; I think it\u0027s a little clearer than the others.\n\nSame goes for `name_proxy` versus `backing_storage_proxy`. In that case I think `backing_storage_proxy` is clearer.",
+      "range": {
+        "startLine": 2690,
+        "startChar": 14,
+        "endLine": 2690,
+        "endChar": 25
+      },
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "363fd147_db9e5d4e",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-07-31T17:41:56Z",
+      "side": 1,
+      "message": "Nit: \"INITIAL VALUE\" maybe?",
+      "range": {
+        "startLine": 1141,
+        "startChar": 22,
+        "endLine": 1141,
+        "endChar": 38
+      },
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79488866_af7c2b7d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3101,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-07-31T17:41:56Z",
+      "side": 1,
+      "message": "I find the variable names `private_name` and `private_name_var` to be confusing here, since they could refer to the user-visible private name or the internal private name which contains the backing storage for the auto-accessor. I *think* that this pair of variables refers to the backing storage and the other private_name_var on line 3236 is for the user-visible name, but I\u0027m not completely sure, so I\u0027d recommend renaming to avoid this ambiguity.",
+      "range": {
+        "startLine": 3101,
+        "startChar": 18,
+        "endLine": 3101,
+        "endChar": 35
+      },
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d75dda2e_3e41ae59",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3110,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-07-31T17:41:56Z",
+      "side": 1,
+      "message": "Nit: we could skip the second LookupOrInsert here by using a local variable.",
+      "range": {
+        "startLine": 3110,
+        "startChar": 26,
+        "endLine": 3110,
+        "endChar": 40
+      },
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68563c46_595d2220",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-07-31T17:41:56Z",
+      "side": 1,
+      "message": "Nit: it\u0027s generally better to put int-sized fields next to other int-sized fields rather than between pointer-sized fields, so that the compiler can pack the fields into less space.",
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726dba3e_6e16ac5c",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-07-31T17:41:56Z",
+      "side": 1,
+      "message": "nit: `Or`",
+      "range": {
+        "startLine": 1311,
+        "startChar": 47,
+        "endLine": 1311,
+        "endChar": 49
+      },
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843d97fc_b635467e",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-07-31T17:41:56Z",
+      "side": 1,
+      "message": "It might be easier to maintain this logic in the future if we check for the parse property kinds that are supported rather than those that are not.",
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
