@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fae25af_c61c7a0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-31T08:48:13Z",
+      "side": 1,
+      "message": "Thanks! Sorry for the time it took to review this, I needed to get up to speed on the context.",
+      "revId": "2ceb693d4e66168538cc72d3648d064f4e7b7eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db0c4df_444cc935",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 4356,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-07-31T08:48:13Z",
+      "side": 1,
+      "message": "doesn\u0027t have to be this CL, but it would be nice to make this a bit more readable since the interleaving ifdef and if makes the logic a bit hard to follow. Maybe using ternaries? Something like\n\n```\n#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES\nIsolateGroup::set_current(isolate ? isolate-\u003eisolate_group() : nullptr);\nV8HeapCompressionScheme::InitBase(isolate ? isolate-\u003ecage_base() : kNullAddress);\n#ifdef V8_EXTERNAL_CODE_SPACE\nV8HeapCompressionScheme::InitBase(isolate ? isolate-\u003ecode_cage_base() : kNullAddress);\n#endif\n#endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES\n```",
+      "range": {
+        "startLine": 4342,
+        "startChar": 0,
+        "endLine": 4356,
+        "endChar": 49
+      },
+      "revId": "2ceb693d4e66168538cc72d3648d064f4e7b7eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
