@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "46564c48c033b626db4350bdf5052d08e4f9464d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f66c1829_a07922c3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4268,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-07-31T12:10:47Z",
+      "side": 1,
+      "message": "If I understand correctly this might still return a hole, right? I don\u0027t like this behavior where we convert only some, that seems error prone. Can we emit a ConvertHoleToUndefined here?",
+      "revId": "46564c48c033b626db4350bdf5052d08e4f9464d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
