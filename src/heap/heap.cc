@@ -2581,6 +2581,14 @@ Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
                 heap->GlobalConsumedBytes());
   TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"), "external_memory",
                 heap->external_memory());
+  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                "OldGenerationAllocationThroughput",
+                OldGenerationAllocationThroughputInBytesPerMillisecond(
+                    base::TimeDelta::FromMilliseconds(100)));
+  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                "EmbedderAllocationThroughput",
+                EmbedderAllocationThroughputInBytesPerMillisecond(
+                    base::TimeDelta::FromMilliseconds(100)));
 #endif
   double v8_gc_speed =
       heap->tracer()->CombinedMarkCompactSpeedInBytesPerMillisecond();
@@ -5587,6 +5595,10 @@ Heap::IncrementalMarkingLimit Heap::IncrementalMarkingLimitReached() {
     return IncrementalMarkingLimit::kNoLimit;
   }
 
+  tracer()->SampleAllocation(
+      base::TimeTicks::Now(), NewSpaceAllocationCounter(),
+      OldGenerationAllocationCounter(), EmbedderAllocationCounter());
+
 #if defined(V8_USE_PERFETTO)
   TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                 "OldGenerationConsumedBytes", OldGenerationConsumedBytes());
@@ -5594,6 +5606,14 @@ Heap::IncrementalMarkingLimit Heap::IncrementalMarkingLimitReached() {
                 GlobalConsumedBytes());
   TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"), "external_memory",
                 external_memory());
+  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                "OldGenerationAllocationThroughput",
+                OldGenerationAllocationThroughputInBytesPerMillisecond(
+                    base::TimeDelta::FromMilliseconds(100)));
+  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                "EmbedderAllocationThroughput",
+                EmbedderAllocationThroughputInBytesPerMillisecond(
+                    base::TimeDelta::FromMilliseconds(100)));
 #endif
   size_t old_generation_space_available = OldGenerationSpaceAvailable();
   size_t global_memory_available = GlobalMemoryAvailable();
