@@ -153,6 +153,16 @@ void MaglevGraphBuilder::MinimizeContextChainDepth(ValueNode** context,
   }
 }
 
+void MaglevGraphBuilder::EscapeContextChain() {
+  ValueNode* context = GetContext();
+  while (context) {
+    if (InlinedAllocation* alloc = context->TryCast<InlinedAllocation>()) {
+      alloc->ForceEscaping();
+    }
+    context = TryGetParentContext(context);
+  }
+}
+
 class CallArguments {
  public:
   enum Mode {
@@ -3478,8 +3488,7 @@ void MaglevGraphBuilder::VisitStaLookupSlot() {
   ValueNode* value = GetAccumulator();
   ValueNode* name = GetConstant(GetRefOperand<Name>(0));
   uint32_t flags = GetFlag8Operand(1);
-  // TODO(victorgomes): StaLookupSlotFunction will escape the current GetContext
-  // if contexts VOs are allowed to be modified.
+  EscapeContextChain();
   SetAccumulator(
       BuildCallRuntime(StaLookupSlotFunction(flags), {name, value}).value());
 }
@@ -4147,12 +4156,21 @@ bool MaglevGraphBuilder::CanTrackObjectChanges(ValueNode* receiver,
     return false;
   }
   if (InlinedAllocation* alloc = receiver->TryCast<InlinedAllocation>()) {
+    // Note: we don't need to search alloc recursively, since currently the only
+    // nested objects we are allowed to have without automatically escaping the
+    // object are the elements arrays (which don't load anything with
+    // BuildLoadTaggedField) and contexts.
     if (alloc->IsEscaping()) return false;
-    // TODO(victorgomes): Support modifying contexts. Currently
-    // StaLookupSlotFunction can implicitly modify the active context.
-    if (alloc->object()->map().IsContextMap()) return false;
     // TODO(victorgomes): Support double fixed array.
     if (alloc->object()->type() != VirtualObject::kDefault) return false;
+    // If the object is a context object, check that mapped arguments object
+    // isn't escaping.
+    if (alloc->object()->map().IsFunctionContextMap()) {
+      if (mapped_arguments_object_ &&
+          mapped_arguments_object_->allocation()->IsEscaping()) {
+        return false;
+      }
+    }
     return true;
   }
   return false;
@@ -11429,7 +11447,8 @@ VirtualObject* MaglevGraphBuilder::BuildVirtualArgumentsObject() {
                 SloppyArgumentsElements::kMappedEntriesOffset + i * kTaggedSize,
                 GetInt32Constant(param_idx_in_ctxt));
           }
-          return CreateArgumentsObject(
+          DCHECK_NULL(mapped_arguments_object_);
+          mapped_arguments_object_ = CreateArgumentsObject(
               broker()->target_native_context().fast_aliased_arguments_map(
                   broker()),
               GetInt32Constant(length), elements, GetClosure());
@@ -11455,11 +11474,13 @@ VirtualObject* MaglevGraphBuilder::BuildVirtualArgumentsObject() {
                 SloppyArgumentsElements::kMappedEntriesOffset + i * kTaggedSize,
                 value);
           }
-          return CreateArgumentsObject(
+          DCHECK_NULL(mapped_arguments_object_);
+          mapped_arguments_object_ = CreateArgumentsObject(
               broker()->target_native_context().fast_aliased_arguments_map(
                   broker()),
               length, elements, GetClosure());
         }
+        return mapped_arguments_object_;
       }
     case CreateArgumentsType::kUnmappedArguments:
       if (is_inline()) {
