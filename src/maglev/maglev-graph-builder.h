@@ -1159,6 +1159,7 @@ class MaglevGraphBuilder {
                                 ValueNode* value);
   ValueNode* TryGetParentContext(ValueNode* node);
   void MinimizeContextChainDepth(ValueNode** context, size_t* depth);
+  void EscapeContextChain();
   void BuildLoadContextSlot(ValueNode* context, size_t depth, int slot_index,
                             ContextSlotMutability slot_mutability);
   void BuildStoreContextSlotHelper(ValueNode* context, size_t depth,
@@ -2843,6 +2844,8 @@ class MaglevGraphBuilder {
   base::Vector<ValueNode*> inlined_arguments_;
   BytecodeOffset caller_bytecode_offset_;
   ValueNode* inlined_new_target_ = nullptr;
+
+  VirtualObject* mapped_arguments_object_ = nullptr;
 
   // Bytecode offset at which compilation should start.
   int entrypoint_;
