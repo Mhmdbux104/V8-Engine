@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d844942_612d9944",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-07-31T13:31:58Z",
+      "side": 1,
+      "message": "PTAL! I\u0027ve enabled the flag in Patchset 1 to check and passed all tests.",
+      "revId": "e9002b2e37ace1b5ecea05ec5dd6106a302dbe38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
