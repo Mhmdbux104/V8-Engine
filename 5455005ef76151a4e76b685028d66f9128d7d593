@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2780040b_7d9ab3d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-07-31T20:21:21Z",
+      "side": 1,
+      "message": "Addressed Seth\u0027s feedback.",
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c2abb55_c21daea2",
@@ -43,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd561674_b99e706a",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-07-31T20:21:21Z",
+      "side": 1,
+      "message": "Agreed. For the latter, the VariableProxy is a proxy to the variable that contains the name of the backing storage, not the value, so I think the name `accessor_storage_name_proxy` would fit better. Also `accessor storage` is the suffix for the backing storage of auto-accessors in the spec, so I think it\u0027s nice to keep the string in there.",
+      "parentUuid": "9c2abb55_c21daea2",
+      "range": {
+        "startLine": 2690,
+        "startChar": 14,
+        "endLine": 2690,
+        "endChar": 25
+      },
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "363fd147_db9e5d4e",
         "filename": "src/ast/prettyprinter.cc",
         "patchSetId": 19
@@ -54,6 +95,30 @@
       "writtenOn": "2024-07-31T17:41:56Z",
       "side": 1,
       "message": "Nit: \"INITIAL VALUE\" maybe?",
+      "range": {
+        "startLine": 1141,
+        "startChar": 22,
+        "endLine": 1141,
+        "endChar": 38
+      },
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0254b09b_37064c09",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-07-31T20:21:21Z",
+      "side": 1,
+      "message": "Changed it to `ACCESSOR STORAGE INITIALIZER`.",
+      "parentUuid": "363fd147_db9e5d4e",
       "range": {
         "startLine": 1141,
         "startChar": 22,
@@ -89,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "105ac107_92d83609",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3101,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-07-31T20:21:21Z",
+      "side": 1,
+      "message": "Renamed to `accessor_storage_private_name_var` and `accessor_storage_private_name`,",
+      "parentUuid": "79488866_af7c2b7d",
+      "range": {
+        "startLine": 3101,
+        "startChar": 18,
+        "endLine": 3101,
+        "endChar": 35
+      },
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d75dda2e_3e41ae59",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 19
@@ -100,6 +189,30 @@
       "writtenOn": "2024-07-31T17:41:56Z",
       "side": 1,
       "message": "Nit: we could skip the second LookupOrInsert here by using a local variable.",
+      "range": {
+        "startLine": 3110,
+        "startChar": 26,
+        "endLine": 3110,
+        "endChar": 40
+      },
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5423be_6f50fbb6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3110,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-07-31T20:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d75dda2e_3e41ae59",
       "range": {
         "startLine": 3110,
         "startChar": 26,
@@ -127,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7e309c_e40e9925",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-07-31T20:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68563c46_595d2220",
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "726dba3e_6e16ac5c",
@@ -150,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "634222a2_5f81bd7a",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-07-31T20:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "726dba3e_6e16ac5c",
+      "range": {
+        "startLine": 1311,
+        "startChar": 47,
+        "endLine": 1311,
+        "endChar": 49
+      },
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "843d97fc_b635467e",
@@ -163,6 +318,24 @@
       "writtenOn": "2024-07-31T17:41:56Z",
       "side": 1,
       "message": "It might be easier to maintain this logic in the future if we check for the parse property kinds that are supported rather than those that are not.",
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea848396_a47cd892",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-07-31T20:21:21Z",
+      "side": 1,
+      "message": "Changed it to a switch,",
+      "parentUuid": "843d97fc_b635467e",
       "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
