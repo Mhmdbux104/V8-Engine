@@ -751,7 +751,7 @@ RUNTIME_FUNCTION(Runtime_WasmGenerateRandomModule) {
       wasm::fuzzing::WasmModuleGenerationOptions::kGenerateAll;
   base::Vector<const uint8_t> module_bytes =
       wasm::fuzzing::GenerateRandomWasmModule<options>(
-          &temporary_zone, base::VectorOf(input_bytes));
+          &temporary_zone, base::VectorOf(input_bytes), nullptr);
 
   if (module_bytes.empty()) return ReadOnlyRoots(isolate).undefined_value();
 
