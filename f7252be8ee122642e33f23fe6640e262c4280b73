@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a287f8a0_cb09de56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-07-31T19:42:29Z",
+      "side": 1,
+      "message": "I apologize, I read your comment after having merged the CL, so it is too late to change the description now. But the description does contain the CL number of the reverted commit.",
+      "parentUuid": "a4413db3_cd0ed6a3",
+      "revId": "f7252be8ee122642e33f23fe6640e262c4280b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0db675c0_047f53f5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -83,6 +101,24 @@
       "side": 1,
       "message": "Oh, I think that\u0027s a recent change in V8 (Chromium has the policy for several months already afaik): Now it is required that at least 2 V8 committers need to be involved as either author and/or reviewer.\n\nIf this turns out to be annoying, you could probably https://v8.dev/docs/become-committer?",
       "parentUuid": "36fd530c_7c96b2e0",
+      "revId": "f7252be8ee122642e33f23fe6640e262c4280b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb20bee1_93509e88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-07-31T19:42:29Z",
+      "side": 1,
+      "message": "\"Non sum dignus?\" :-)",
+      "parentUuid": "e88ba638_d398e22b",
       "revId": "f7252be8ee122642e33f23fe6640e262c4280b73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
