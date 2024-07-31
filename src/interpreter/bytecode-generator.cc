@@ -3094,6 +3094,30 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
         private_accessors.LookupOrInsert(key)->setter = property;
         break;
       }
+      case ClassLiteral::Property::AUTO_ACCESSOR: {
+        Literal* key = property->key()->AsLiteral();
+        RegisterAllocationScope private_name_register_scope(this);
+        Register accessor_storage_private_name =
+            register_allocator()->NewRegister();
+        Variable* accessor_storage_private_name_var =
+            property->value()
+                ->AsAutoAccessorExpression()
+                ->accessor_storage_name_proxy()
+                ->var();
+        builder()
+            ->LoadLiteral(accessor_storage_private_name_var->raw_name())
+            .StoreAccumulatorInRegister(accessor_storage_private_name)
+            .CallRuntime(Runtime::kCreatePrivateNameSymbol,
+                         accessor_storage_private_name);
+        BuildVariableAssignment(accessor_storage_private_name_var, Token::kInit,
+                                HoleCheckMode::kElided);
+        auto* accessor_pair = private_accessors.LookupOrInsert(key);
+        DCHECK_NULL(accessor_pair->getter);
+        accessor_pair->getter = property;
+        DCHECK_NULL(accessor_pair->setter);
+        accessor_pair->setter = property;
+        break;
+      }
       default:
         UNREACHABLE();
     }
@@ -3204,8 +3228,18 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
     RegisterList accessors_reg = register_allocator()->NewRegisterList(2);
     ClassLiteral::Property* getter = accessors.second->getter;
     ClassLiteral::Property* setter = accessors.second->setter;
-    VisitLiteralAccessor(getter, accessors_reg[0]);
-    VisitLiteralAccessor(setter, accessors_reg[1]);
+    if (V8_UNLIKELY(getter &&
+                    getter->kind() == ClassLiteral::Property::AUTO_ACCESSOR)) {
+      DCHECK_EQ(setter, getter);
+      DCHECK(getter->value()->IsAutoAccessorExpression());
+      AutoAccessorExpression* auto_accessor_values =
+          getter->value()->AsAutoAccessorExpression();
+      VisitForRegisterValue(auto_accessor_values->getter(), accessors_reg[0]);
+      VisitForRegisterValue(auto_accessor_values->setter(), accessors_reg[1]);
+    } else {
+      VisitLiteralAccessor(getter, accessors_reg[0]);
+      VisitLiteralAccessor(setter, accessors_reg[1]);
+    }
     builder()->CallRuntime(Runtime::kCreatePrivateAccessors, accessors_reg);
     Variable* var = getter != nullptr ? getter->private_name_var()
                                       : setter->private_name_var();
@@ -3280,22 +3314,35 @@ void BytecodeGenerator::VisitClassLiteral(ClassLiteral* expr, Register name) {
   }
 }
 
+void BytecodeGenerator::VisitAutoAccessorExpression(
+    AutoAccessorExpression* expr) {}
+
 void BytecodeGenerator::BuildClassProperty(ClassLiteral::Property* property) {
   RegisterAllocationScope register_scope(this);
   Register key;
 
   // Private methods are not initialized in BuildClassProperty.
   DCHECK_IMPLIES(property->is_private(),
-                 property->kind() == ClassLiteral::Property::FIELD);
+                 property->kind() == ClassLiteral::Property::FIELD ||
+                     property->kind() == ClassLiteral::Property::AUTO_ACCESSOR);
   builder()->SetExpressionPosition(property->key());
 
-  bool is_literal_store = property->key()->IsPropertyName() &&
-                          !property->is_computed_name() &&
-                          !property->is_private();
+  bool is_literal_store =
+      property->key()->IsPropertyName() && !property->is_computed_name() &&
+      !property->is_private() &&
+      (property->kind() != ClassLiteral::Property::AUTO_ACCESSOR);
 
   if (!is_literal_store) {
     key = register_allocator()->NewRegister();
-    if (property->is_computed_name()) {
+    if (property->kind() == ClassLiteral::Property::AUTO_ACCESSOR) {
+      Variable* var = property->value()
+                          ->AsAutoAccessorExpression()
+                          ->accessor_storage_name_proxy()
+                          ->var();
+      DCHECK_NOT_NULL(var);
+      BuildVariableLoad(var, HoleCheckMode::kElided);
+      builder()->StoreAccumulatorInRegister(key);
+    } else if (property->is_computed_name()) {
       DCHECK_EQ(property->kind(), ClassLiteral::Property::FIELD);
       DCHECK(!property->is_private());
       Variable* var = property->computed_name_var();
@@ -3325,7 +3372,10 @@ void BytecodeGenerator::BuildClassProperty(ClassLiteral::Property* property) {
         feedback_index(slot));
   } else {
     DefineKeyedOwnPropertyFlags flags = DefineKeyedOwnPropertyFlag::kNoFlags;
-    if (property->NeedsSetFunctionName()) {
+    if (property->kind() == ClassLiteral::Property::AUTO_ACCESSOR) {
+      VisitForAccumulatorValue(
+          property->value()->AsAutoAccessorExpression()->initializer());
+    } else if (property->NeedsSetFunctionName()) {
       // Static class fields require the name property to be set on
       // the class, meaning we can't wait until the
       // DefineKeyedOwnProperty call later to set the name.
@@ -3366,6 +3416,30 @@ void BytecodeGenerator::VisitInitializeClassStaticElementsStatement(
         break;
     }
   }
+}
+
+void BytecodeGenerator::VisitAutoAccessorGetterStatement(
+    AutoAccessorGetterStatement* stmt) {
+  BuildVariableLoad(stmt->name_var(), HoleCheckMode::kElided);
+  builder()->LoadKeyedProperty(
+      builder()->Receiver(),
+      feedback_index(feedback_spec()->AddKeyedLoadICSlot()));
+  BuildVariableAssignment(stmt->result_var(), Token::kInit,
+                          HoleCheckMode::kElided);
+}
+
+void BytecodeGenerator::VisitAutoAccessorSetterStatement(
+    AutoAccessorSetterStatement* stmt) {
+  Register key = register_allocator()->NewRegister();
+  Register value = builder()->Parameter(0);
+  FeedbackSlot slot = feedback_spec()->AddKeyedStoreICSlot(language_mode());
+  BuildVariableLoad(stmt->name_var(), HoleCheckMode::kElided);
+
+  builder()
+      ->StoreAccumulatorInRegister(key)
+      .LoadAccumulatorWithRegister(value)
+      .SetKeyedProperty(builder()->Receiver(), key, feedback_index(slot),
+                        language_mode());
 }
 
 void BytecodeGenerator::BuildInvalidPropertyAccess(MessageTemplate tmpl,
