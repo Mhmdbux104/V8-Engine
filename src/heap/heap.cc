@@ -2573,6 +2573,8 @@ void Heap::EnsureSweepingCompletedForObject(Tagged<HeapObject> object) {
 
 // static
 Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+               "ComputeNewAllocationLimits");
 #if defined(V8_USE_PERFETTO)
   TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                 "OldGenerationConsumedBytes",
@@ -2581,6 +2583,23 @@ Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
                 heap->GlobalConsumedBytes());
   TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"), "external_memory",
                 heap->external_memory());
+  TRACE_COUNTER(
+      TRACE_DISABLED_BY_DEFAULT("v8.gc"), "OldGenerationAllocationThroughput",
+      heap->tracer()->OldGenerationAllocationThroughputInBytesPerMillisecond(
+          base::TimeDelta::FromSeconds(1)));
+  TRACE_COUNTER(
+      TRACE_DISABLED_BY_DEFAULT("v8.gc"), "EmbedderAllocationThroughput",
+      heap->tracer()->EmbedderAllocationThroughputInBytesPerMillisecond(
+          base::TimeDelta::FromSeconds(1)));
+  TRACE_COUNTER(
+      TRACE_DISABLED_BY_DEFAULT("v8.gc"), "NewSpaceAllocationThroughput",
+      heap->tracer()->NewSpaceAllocationThroughputInBytesPerMillisecond(
+          base::TimeDelta::FromSeconds(1)));
+  TRACE_COUNTER(
+      TRACE_DISABLED_BY_DEFAULT("v8.gc"), "OldGenerationGCSpeed",
+      heap->tracer()->CombinedMarkCompactSpeedInBytesPerMillisecond());
+  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"), "EmbedderGCSpeed",
+                heap->tracer()->EmbedderSpeedInBytesPerMillisecond());
 #endif
   double v8_gc_speed =
       heap->tracer()->CombinedMarkCompactSpeedInBytesPerMillisecond();
@@ -2602,6 +2621,11 @@ Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
           : 0;
   double global_growing_factor =
       std::max(v8_growing_factor, embedder_growing_factor);
+
+#if defined(V8_USE_PERFETTO)
+  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"), "global_growing_factor",
+                global_growing_factor);
+#endif
 
   size_t new_space_capacity = heap->NewSpaceTargetCapacity();
   HeapGrowingMode mode = heap->CurrentHeapGrowingMode();
@@ -2629,11 +2653,7 @@ void Heap::RecomputeLimits(GarbageCollector collector, base::TimeTicks time) {
     return;
   }
 
-  UpdateOldGenerationAllocationCounter();
-  old_generation_size_at_last_gc_ = OldGenerationSizeOfObjects();
-  old_generation_wasted_at_last_gc_ = OldGenerationWastedBytes();
-  external_memory_.UpdateLowSinceMarkCompact(external_memory_.total());
-  embedder_size_at_last_gc_ = EmbedderSizeOfObjects();
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"), "RecomputeLimits");
 
   auto new_limits = ComputeNewAllocationLimits(this);
   size_t new_old_generation_allocation_limit =
@@ -2684,6 +2704,9 @@ void Heap::RecomputeLimitsAfterLoadingIfNeeded() {
     DCHECK(!AllocationLimitOvershotByLargeMargin());
     return;
   }
+
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+               "RecomputeLimitsAfterLoadingIfNeeded");
 
   UpdateOldGenerationAllocationCounter();
   old_generation_size_at_last_gc_ = OldGenerationSizeOfObjects();
@@ -5587,6 +5610,10 @@ Heap::IncrementalMarkingLimit Heap::IncrementalMarkingLimitReached() {
     return IncrementalMarkingLimit::kNoLimit;
   }
 
+  /*tracer()->SampleAllocation(
+      base::TimeTicks::Now(), NewSpaceAllocationCounter(),
+      OldGenerationAllocationCounter(), EmbedderAllocationCounter());*/
+
 #if defined(V8_USE_PERFETTO)
   TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                 "OldGenerationConsumedBytes", OldGenerationConsumedBytes());
@@ -5594,6 +5621,18 @@ Heap::IncrementalMarkingLimit Heap::IncrementalMarkingLimitReached() {
                 GlobalConsumedBytes());
   TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"), "external_memory",
                 external_memory());
+  TRACE_COUNTER(
+      TRACE_DISABLED_BY_DEFAULT("v8.gc"), "OldGenerationAllocationThroughput",
+      tracer()->OldGenerationAllocationThroughputInBytesPerMillisecond(
+          base::TimeDelta::FromSeconds(1)));
+  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                "EmbedderAllocationThroughput",
+                tracer()->EmbedderAllocationThroughputInBytesPerMillisecond(
+                    base::TimeDelta::FromSeconds(1)));
+  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                "NewSpaceAllocationThroughput",
+                tracer()->NewSpaceAllocationThroughputInBytesPerMillisecond(
+                    base::TimeDelta::FromSeconds(1)));
 #endif
   size_t old_generation_space_available = OldGenerationSpaceAvailable();
   size_t global_memory_available = GlobalMemoryAvailable();
