@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "215cb135_b41d5bda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-31T14:09:03Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "779b4ddd2fb626b0ef52745df1a09e2ddca261c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f35f8ac3_1470d659",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-07-31T14:09:03Z",
+      "side": 1,
+      "message": "This is brittle: `load` should be considered dead here; it\u0027s currently fine but there\u0027s a risk that the next change to this code will get confused and get this wrong, so please simplify.\n\nI\u0027d probably drop `extended_load`, and replace lines 1435-1439 with\n```\nif (type.value_type() \u003d\u003d kWasmI64 \u0026\u0026 ...) {\n  load \u003d repr.IsSigned() ? __ ChangeInt...() : __ ChangeUint...();\n}\n```\nand then this new block can again conditionally overwrite `load \u003d CallC...(load, ...)`.\n\nAlternatively, use `extended_load` here (but that makes it increasingly unclear why `extended_load` exists as a separate variable, and why it has that name).",
+      "range": {
+        "startLine": 1443,
+        "startChar": 10,
+        "endLine": 1443,
+        "endChar": 14
+      },
+      "revId": "779b4ddd2fb626b0ef52745df1a09e2ddca261c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
