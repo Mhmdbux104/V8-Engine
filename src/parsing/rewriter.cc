@@ -358,6 +358,16 @@ void Processor::VisitInitializeClassStaticElementsStatement(
   replacement_ = node;
 }
 
+void Processor::VisitAutoAccessorGetterStatement(
+    AutoAccessorGetterStatement* node) {
+  replacement_ = node;
+}
+
+void Processor::VisitAutoAccessorSetterStatement(
+    AutoAccessorSetterStatement* node) {
+  replacement_ = node;
+}
+
 // Expressions are never visited.
 #define DEF_VISIT(type)                                         \
   void Processor::Visit##type(type* expr) { UNREACHABLE(); }
