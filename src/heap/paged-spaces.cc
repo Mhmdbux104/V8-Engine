@@ -573,6 +573,10 @@ void PagedSpaceBase::RefillFreeList() {
     if (p->Chunk()->IsFlagSet(MemoryChunk::NEVER_ALLOCATE_ON_PAGE)) {
       DropFreeListCategories(p, free_list());
     }
+    if (p->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED)) {
+      RwxMemoryWriteScope scope("For writing flags.");
+      p->Chunk()->ClearFlagUnlocked(MemoryChunk::BLACK_ALLOCATED);
+    }
 
     ConcurrentAllocationMutex guard(this);
     DCHECK_EQ(this, p->owner());
@@ -589,6 +593,7 @@ AllocatorPolicy* PagedSpace::CreateAllocatorPolicy(MainAllocator* allocator) {
 // CompactionSpace implementation
 
 void CompactionSpace::NotifyNewPage(PageMetadata* page) {
+  DCHECK(!page->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
   new_pages_.push_back(page);
 }
 
@@ -604,6 +609,10 @@ void CompactionSpace::RefillFreeList() {
     // entries here to make them unavailable for allocations.
     if (p->Chunk()->IsFlagSet(MemoryChunk::NEVER_ALLOCATE_ON_PAGE)) {
       DropFreeListCategories(p, free_list());
+    }
+    if (p->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED)) {
+      RwxMemoryWriteScope scope("For writing flags.");
+      p->Chunk()->ClearFlagUnlocked(MemoryChunk::BLACK_ALLOCATED);
     }
 
     // Only during compaction pages can actually change ownership. This is

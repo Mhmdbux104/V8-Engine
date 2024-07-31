@@ -67,8 +67,22 @@ MemoryChunk::MainThreadFlags MutablePageMetadata::InitialFlags(
     flags |= MemoryChunk::YoungGenerationPageFlags(
         heap()->incremental_marking()->marking_mode());
   } else {
-    flags |= MemoryChunk::OldGenerationPageFlags(
-        heap()->incremental_marking()->marking_mode(), owner()->identity());
+    const auto marking_mode = heap()->incremental_marking()->marking_mode();
+    flags |=
+        MemoryChunk::OldGenerationPageFlags(marking_mode, owner()->identity());
+    if (v8_flags.black_allocated_pages &&
+        heap()->incremental_marking()->black_allocation()) {
+      // Disable the write barrier for objects pointing to this page. We don't
+      // need to trigger the barrier for pointers to old black-allocated pages,
+      // since those are never considered for evacuation. However, we have to
+      // keep the old->shared remembered set across multiple GCs, so those
+      // pointers still need to be recorded.
+      if (!IsAnySharedSpace(owner()->identity())) {
+        flags &= ~MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING;
+      }
+      // And mark the page as black allocated.
+      flags |= MemoryChunk::BLACK_ALLOCATED;
+    }
   }
 
   if (executable == EXECUTABLE) {
