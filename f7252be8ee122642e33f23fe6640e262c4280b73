@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4413db3_cd0ed6a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-07-31T18:57:32Z",
+      "side": 1,
+      "message": "Could you please add an \"Original change\u0027s description\" section containing the full commit info from the reverted change? The format is pretty standard and it\u0027s convenient to have links to the original. Here\u0027s a random recent example: https://chromium-review.googlesource.com/c/v8/v8/+/5750622",
+      "revId": "f7252be8ee122642e33f23fe6640e262c4280b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0db675c0_047f53f5",
@@ -31,6 +48,23 @@
       "writtenOn": "2024-07-31T17:03:01Z",
       "side": 1,
       "message": "Hi Matthias, I see that I cannot land this: do I need a second approver?",
+      "revId": "f7252be8ee122642e33f23fe6640e262c4280b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9913535e_329f49de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-07-31T18:57:32Z",
+      "side": 1,
+      "message": "LGTM, thanks.",
       "revId": "f7252be8ee122642e33f23fe6640e262c4280b73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
