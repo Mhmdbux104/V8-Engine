@@ -72,13 +72,19 @@ class RiscvOperandConverter final : public InstructionOperandConverter {
   }
 
   DoubleRegister InputOrZeroDoubleRegister(size_t index) {
-    if (instr_->InputAt(index)->IsImmediate()) return kDoubleRegZero;
+    if (instr_->InputAt(index)->IsImmediate()) {
+      DCHECK_EQ(0, base::bit_cast<int64_t>(InputDouble(index)));
+      return kDoubleRegZero;
+    }
 
     return InputDoubleRegister(index);
   }
 
   DoubleRegister InputOrZeroSingleRegister(size_t index) {
-    if (instr_->InputAt(index)->IsImmediate()) return kSingleRegZero;
+    if (instr_->InputAt(index)->IsImmediate()) {
+      DCHECK_EQ(0, base::bit_cast<int32_t>(InputFloat32(index)));
+      return kSingleRegZero;
+    }
 
     return InputSingleRegister(index);
   }
@@ -2045,10 +2051,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kRiscvStoreFloat: {
       MemOperand operand = i.MemoryOperand(1);
       FPURegister ft = i.InputOrZeroSingleRegister(0);
-      if (ft == kSingleRegZero && !__ IsSingleZeroRegSet()) {
-        __ LoadFPRImmediate(kSingleRegZero, 0.0f);
+      if (ft == kSingleRegZero) {
+        __ Sw(zero_reg, operand);
+      } else {
+        __ StoreFloat(ft, operand);
       }
-      __ StoreFloat(ft, operand);
       RecordTrapInfoIfNeeded(zone(), this, opcode, instr,
                              (__ pc_offset() - kInstrSize));
       break;
@@ -2057,10 +2064,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       size_t index = 0;
       MemOperand operand = i.MemoryOperand(&index);
       FPURegister ft = i.InputOrZeroSingleRegister(index);
-      if (ft == kSingleRegZero && !__ IsSingleZeroRegSet()) {
-        __ LoadFPRImmediate(kSingleRegZero, 0.0f);
+      if (ft == kSingleRegZero) {
+        __ Usw(zero_reg, operand);
+      } else {
+        __ UStoreFloat(ft, operand, kScratchReg);
       }
-      __ UStoreFloat(ft, operand, kScratchReg);
       break;
     }
     case kRiscvLoadDouble:
@@ -2073,20 +2081,29 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     case kRiscvStoreDouble: {
       FPURegister ft = i.InputOrZeroDoubleRegister(0);
+#if V8_TARGET_ARCH_RISCV64
+      if (ft == kDoubleRegZero) {
+        __ Sd(zero_reg, i.MemoryOperand(1));
+      } else {
+        __ StoreDouble(ft, i.MemoryOperand(1));
+      }
+#else
       if (ft == kDoubleRegZero && !__ IsDoubleZeroRegSet()) {
         __ LoadFPRImmediate(kDoubleRegZero, 0.0);
       }
       __ StoreDouble(ft, i.MemoryOperand(1));
+#endif
       RecordTrapInfoIfNeeded(zone(), this, opcode, instr,
                              (__ pc_offset() - kInstrSize));
       break;
     }
     case kRiscvUStoreDouble: {
       FPURegister ft = i.InputOrZeroDoubleRegister(2);
-      if (ft == kDoubleRegZero && !__ IsDoubleZeroRegSet()) {
-        __ LoadFPRImmediate(kDoubleRegZero, 0.0);
+      if (ft == kDoubleRegZero) {
+        __ Usd(zero_reg, i.MemoryOperand());
+      } else {
+        __ UStoreDouble(ft, i.MemoryOperand(), kScratchReg);
       }
-      __ UStoreDouble(ft, i.MemoryOperand(), kScratchReg);
       break;
     }
     case kRiscvSync: {
