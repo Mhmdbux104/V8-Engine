@@ -67,6 +67,24 @@
       "message": "LGTM, thanks.",
       "revId": "f7252be8ee122642e33f23fe6640e262c4280b73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e88ba638_d398e22b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-07-31T19:31:38Z",
+      "side": 1,
+      "message": "Oh, I think that\u0027s a recent change in V8 (Chromium has the policy for several months already afaik): Now it is required that at least 2 V8 committers need to be involved as either author and/or reviewer.\n\nIf this turns out to be annoying, you could probably https://v8.dev/docs/become-committer?",
+      "parentUuid": "36fd530c_7c96b2e0",
+      "revId": "f7252be8ee122642e33f23fe6640e262c4280b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
