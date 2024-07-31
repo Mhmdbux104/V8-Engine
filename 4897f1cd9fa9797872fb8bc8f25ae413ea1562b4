@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e5ce633_208aafce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-07-31T11:32:24Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4897f1cd9fa9797872fb8bc8f25ae413ea1562b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "677567b2_c8dbbe00",
@@ -104,6 +121,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "030af91a_65b47263",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-07-31T11:32:24Z",
+      "side": 1,
+      "message": "+1 to names enum (although I\u0027m not sure why we would not just doing it now)",
+      "parentUuid": "255a252b_ea735cfe",
+      "range": {
+        "startLine": 478,
+        "startChar": 57,
+        "endLine": 478,
+        "endChar": 68
+      },
+      "revId": "4897f1cd9fa9797872fb8bc8f25ae413ea1562b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20e2780c_b173137f",
@@ -140,6 +181,30 @@
       "writtenOn": "2024-07-30T14:31:00Z",
       "side": 1,
       "message": "I don\u0027t disagree, but is this an indicator that the object initialization sequence generally needs more changes?\nWhat if thread A allocates a struct S in shared space, and while it is still busy writing the initial field values here, thread B performs a shared-space allocation that triggers a GC and causes the GC to visit S while it\u0027s in partially-initialized state? Or is there an existing mechanism that prevents that from happening?\nAFAICS `Runtime_AllocateInSharedHeap` doesn\u0027t even zero out the newly allocated bytes...",
+      "range": {
+        "startLine": 6555,
+        "startChar": 23,
+        "endLine": 6555,
+        "endChar": 72
+      },
+      "revId": "4897f1cd9fa9797872fb8bc8f25ae413ea1562b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5a5428_94b90148",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6555,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-07-31T11:32:24Z",
+      "side": 1,
+      "message": "If this is a problem, I believe it would already be a problem on ToT. You don\u0027t need a GC to trigger at just the right time. Concurrent marking could always be running in the background and visiting objects.\nI think we generally assume that objects are only made visible to the GC after they are initialized, and further assignments would usually have write barrier.\nIs there reason to suspect this case is different?\n\nFurthermore, there should not be any GC pauses here because it would require all threads either parking or joining a safepoint, which is not happening here.\n\nIirc the runtime allocation methods (like `Runtime_AllocateInSharedHeap`) don\u0027t zero memory but they assume the memory will be initialized upon returning and before the object is assigned to any slots.",
+      "parentUuid": "a2a7210e_680030ed",
       "range": {
         "startLine": 6555,
         "startChar": 23,
