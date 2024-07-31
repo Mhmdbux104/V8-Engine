@@ -351,7 +351,7 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   // Compute the average embedder speed in bytes/millisecond.
   // Returns a conservative value if no events have been recorded.
-  double EmbedderSpeedInBytesPerMillisecond() const;
+  double EmbedderMarkingSpeedInBytesPerMillisecond() const;
 
   // Average estimaged young generation speed in bytes/millisecond. This factors
   // in concurrency and assumes that the level of concurrency provided by the
@@ -446,7 +446,9 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   void RecordGCPhasesHistograms(RecordGCPhasesInfo::Mode mode);
 
-  void RecordEmbedderSpeed(size_t bytes, double duration);
+  void RecordEmbedderMarkingSpeed(size_t bytes, double duration);
+  void RecordEmbedderMarkCompactSpeed(size_t bytes,
+                                      v8::base::TimeDelta duration);
 
   // Returns the average time between scheduling and invocation of an
   // incremental marking task.
@@ -529,7 +531,8 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   std::optional<base::TimeDelta> average_time_to_incremental_marking_task_;
 
-  double recorded_embedder_speed_ = 0.0;
+  double recorded_embedder_marking_speed_ = 0.0;
+  BytesAndDurationBuffer recorded_embedder_mark_compacts_;
 
   // This is not the general last marking start time as it's only updated when
   // we reach the minimum threshold for code flushing which is 1 sec.

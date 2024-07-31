@@ -323,6 +323,25 @@ v8::base::TimeDelta StatsCollector::marking_time() const {
              &event.concurrent_scope_data[kConcurrentMark]));
 }
 
+v8::base::TimeDelta StatsCollector::mark_compact_time() const {
+  DCHECK_NE(GarbageCollectionState::kMarking, gc_state_);
+  // During sweeping we refer to the current Event as that already holds the
+  // correct marking information. In all other phases, the previous event holds
+  // the most up-to-date marking information.
+  const Event& event =
+      gc_state_ == GarbageCollectionState::kSweeping ? current_ : previous_;
+
+  v8::base::TimeDelta total_mark_duration =
+      event.scope_data[kAtomicMark] + event.scope_data[kIncrementalMark] +
+      v8::base::TimeDelta::FromMicroseconds(v8::base::Relaxed_Load(
+          &event.concurrent_scope_data[kConcurrentMark]));
+  v8::base::TimeDelta total_weak_duration = event.scope_data[kAtomicWeak];
+  v8::base::TimeDelta total_compact_duration = event.scope_data[kAtomicCompact];
+  v8::base::TimeDelta total_duration =
+      total_mark_duration + total_weak_duration + total_compact_duration;
+  return total_duration;
+}
+
 void StatsCollector::NotifyAllocatedMemory(int64_t size) {
   memory_allocated_bytes_ += size;
 #ifdef DEBUG

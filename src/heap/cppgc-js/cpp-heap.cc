@@ -865,11 +865,12 @@ void CppHeap::WriteBarrier(void* object) {
 
 namespace {
 
-void RecordEmbedderSpeed(GCTracer* tracer, base::TimeDelta marking_time,
-                         size_t marked_bytes) {
+void RecordEmbedderMarkingSpeed(GCTracer* tracer, base::TimeDelta marking_time,
+                                size_t marked_bytes) {
   constexpr auto kMinReportingTime = base::TimeDelta::FromMillisecondsD(0.5);
   if (marking_time > kMinReportingTime) {
-    tracer->RecordEmbedderSpeed(marked_bytes, marking_time.InMillisecondsF());
+    tracer->RecordEmbedderMarkingSpeed(marked_bytes,
+                                       marking_time.InMillisecondsF());
   }
 }
 
@@ -906,8 +907,8 @@ void CppHeap::FinishMarkingAndProcessWeakness() {
     // setting limits close to actual heap sizes.
     allocated_size_limit_for_check_ = 0;
 
-    RecordEmbedderSpeed(isolate_->heap()->tracer(),
-                        stats_collector_->marking_time(), used_size_);
+    RecordEmbedderMarkingSpeed(isolate_->heap()->tracer(),
+                               stats_collector_->marking_time(), used_size_);
   }
 }
 
@@ -963,6 +964,9 @@ void CppHeap::CompactAndSweep() {
                    SweepingType::kAtomic == sweeping_config.sweeping_type);
     sweeper().Start(sweeping_config);
   }
+
+  isolate_->heap()->tracer()->RecordEmbedderMarkCompactSpeed(
+      stats_collector_->marked_bytes(), stats_collector_->mark_compact_time());
 
   in_atomic_pause_ = false;
   collection_type_.reset();

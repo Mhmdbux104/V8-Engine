@@ -2574,7 +2574,7 @@ Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
   double v8_growing_factor = MemoryController<V8HeapTrait>::GrowingFactor(
       heap, heap->max_old_generation_size(), v8_gc_speed, v8_mutator_speed);
   double embedder_gc_speed =
-      heap->tracer()->EmbedderSpeedInBytesPerMillisecond();
+      heap->tracer()->EmbedderMarkingSpeedInBytesPerMillisecond();
   double embedder_speed =
       heap->tracer()
           ->CurrentEmbedderAllocationThroughputInBytesPerMillisecond();
@@ -3815,7 +3815,7 @@ bool Heap::HasLowEmbedderAllocationRate() {
   double mu = ComputeMutatorUtilization(
       "Embedder",
       tracer()->CurrentEmbedderAllocationThroughputInBytesPerMillisecond(),
-      tracer()->EmbedderSpeedInBytesPerMillisecond());
+      tracer()->EmbedderMarkingSpeedInBytesPerMillisecond());
   const double kHighMutatorUtilization = 0.993;
   return mu > kHighMutatorUtilization;
 }

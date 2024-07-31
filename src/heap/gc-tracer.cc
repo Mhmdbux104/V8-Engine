@@ -1194,14 +1194,20 @@ std::optional<base::TimeDelta> GCTracer::AverageTimeToIncrementalMarkingTask()
   return average_time_to_incremental_marking_task_;
 }
 
-void GCTracer::RecordEmbedderSpeed(size_t bytes, double duration) {
+void GCTracer::RecordEmbedderMarkingSpeed(size_t bytes, double duration) {
   if (duration == 0 || bytes == 0) return;
   double current_speed = bytes / duration;
-  if (recorded_embedder_speed_ == 0.0) {
-    recorded_embedder_speed_ = current_speed;
+  if (recorded_embedder_marking_speed_ == 0.0) {
+    recorded_embedder_marking_speed_ = current_speed;
   } else {
-    recorded_embedder_speed_ = (recorded_embedder_speed_ + current_speed) / 2;
+    recorded_embedder_marking_speed_ =
+        (recorded_embedder_marking_speed_ + current_speed) / 2;
   }
+}
+
+void GCTracer::RecordEmbedderMarkCompactSpeed(size_t bytes,
+                                              v8::base::TimeDelta duration) {
+  recorded_embedder_mark_compacts_.Push(BytesAndDuration(bytes, duration));
 }
 
 void GCTracer::RecordMutatorUtilization(base::TimeTicks mark_compact_end_time,
@@ -1253,10 +1259,10 @@ double GCTracer::IncrementalMarkingSpeedInBytesPerMillisecond() const {
   return kConservativeSpeedInBytesPerMillisecond;
 }
 
-double GCTracer::EmbedderSpeedInBytesPerMillisecond() const {
+double GCTracer::EmbedderMarkingSpeedInBytesPerMillisecond() const {
   // Note: Returning 0 is ok here as callers check for whether embedder speeds
   // have been recorded at all.
-  return recorded_embedder_speed_;
+  return recorded_embedder_marking_speed_;
 }
 
 double GCTracer::YoungGenerationSpeedInBytesPerMillisecond(
