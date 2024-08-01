@@ -8,6 +8,7 @@
 #include <cmath>
 #include <iomanip>
 #include <map>
+#include <optional>
 #include <type_traits>
 #include <utility>
 
@@ -1446,6 +1447,8 @@ class MaglevGraphBuilder {
                                       hint);
   }
 
+  std::optional<int32_t> TryGetInt32Constant(ValueNode* value);
+
   // Get an Int32 representation node whose value is equivalent to the given
   // node.
   //
@@ -2413,9 +2416,12 @@ class MaglevGraphBuilder {
   bool TryReduceCompareEqualAgainstConstant();
 
   template <Operation kOperation>
-  ValueNode* TryFoldInt32BinaryOperation(ValueNode* left, ValueNode* right);
+  ReduceResult TryFoldInt32UnaryOperation(ValueNode* value);
+
   template <Operation kOperation>
-  ValueNode* TryFoldInt32BinaryOperation(ValueNode* left, int right);
+  ReduceResult TryFoldInt32BinaryOperation(ValueNode* left, ValueNode* right);
+  template <Operation kOperation>
+  ReduceResult TryFoldInt32BinaryOperation(ValueNode* left, int32_t cst_right);
 
   template <Operation kOperation>
   void BuildInt32UnaryOperationNode();
