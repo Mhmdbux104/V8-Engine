@@ -1781,6 +1781,41 @@ Handle<WasmResumeData> Factory::NewWasmResumeData(
   return handle(result, isolate());
 }
 
+Handle<WasmSuspenderObject> Factory::NewWasmSuspenderObject() {
+  Tagged<Map> map = *wasm_suspender_object_map();
+  DirectHandle<JSPromise> promise = NewJSPromise();
+  Tagged<WasmSuspenderObject> obj =
+      Cast<WasmSuspenderObject>(AllocateRawWithImmortalMap(
+          map->instance_size(), AllocationType::kOld, map));
+  auto suspender = handle(obj, isolate());
+  // Fields are pre-initialized to undefined, but undefined is not a valid value
+  // for has_js_frames (Smi), state (Smi) and promise (JSPromise). Ensure
+  // that they are initialized before the allocation below.
+  suspender->set_has_js_frames(0);
+  suspender->set_promise(*promise);
+  suspender->set_state(WasmSuspenderObject::kInactive);
+  // Instantiate the callable object which resumes this Suspender. This will be
+  // used implicitly as the onFulfilled callback of the returned JS promise.
+  DirectHandle<WasmResumeData> resume_data =
+      NewWasmResumeData(suspender, wasm::OnResume::kContinue);
+  Handle<SharedFunctionInfo> resume_sfi =
+      NewSharedFunctionInfoForWasmResume(resume_data);
+  Handle<Context> context(isolate()->native_context());
+  DirectHandle<JSObject> resume =
+      Factory::JSFunctionBuilder{isolate(), resume_sfi, context}.Build();
+
+  DirectHandle<WasmResumeData> reject_data =
+      isolate()->factory()->NewWasmResumeData(suspender,
+                                              wasm::OnResume::kThrow);
+  Handle<SharedFunctionInfo> reject_sfi =
+      isolate()->factory()->NewSharedFunctionInfoForWasmResume(reject_data);
+  DirectHandle<JSObject> reject =
+      Factory::JSFunctionBuilder{isolate(), reject_sfi, context}.Build();
+  suspender->set_resume(*resume);
+  suspender->set_reject(*reject);
+  return suspender;
+}
+
 Handle<WasmExportedFunctionData> Factory::NewWasmExportedFunctionData(
     DirectHandle<Code> export_wrapper,
     DirectHandle<WasmTrustedInstanceData> instance_data,
