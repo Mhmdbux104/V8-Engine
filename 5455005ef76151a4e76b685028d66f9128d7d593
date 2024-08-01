@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3317c8_d26de1bd",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-08-01T16:31:20Z",
+      "side": 1,
+      "message": "Sounds good, thanks.",
+      "parentUuid": "fd561674_b99e706a",
+      "range": {
+        "startLine": 2690,
+        "startChar": 14,
+        "endLine": 2690,
+        "endChar": 25
+      },
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "363fd147_db9e5d4e",
@@ -166,6 +190,30 @@
       "side": 1,
       "message": "Renamed to `accessor_storage_private_name_var` and `accessor_storage_private_name`,",
       "parentUuid": "79488866_af7c2b7d",
+      "range": {
+        "startLine": 3101,
+        "startChar": 18,
+        "endLine": 3101,
+        "endChar": 35
+      },
+      "revId": "5455005ef76151a4e76b685028d66f9128d7d593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "736b5488_e518c096",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 3101,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-08-01T16:31:20Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "105ac107_92d83609",
       "range": {
         "startLine": 3101,
         "startChar": 18,
