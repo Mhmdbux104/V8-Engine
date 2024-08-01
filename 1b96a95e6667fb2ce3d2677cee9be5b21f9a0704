@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36029902_12f16adb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-01T15:16:00Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "1b96a95e6667fb2ce3d2677cee9be5b21f9a0704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13cff80f_849f97ab",
+        "filename": "test/mjsunit/wasm/stack-switching-export.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-01T15:16:00Z",
+      "side": 1,
+      "message": "Note: the diff does not show it well, but I actually deleted this file and replaced it with the stack-switching-new-api test, so the changes below were already reviewed when the new API was first introduced.",
+      "revId": "1b96a95e6667fb2ce3d2677cee9be5b21f9a0704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
