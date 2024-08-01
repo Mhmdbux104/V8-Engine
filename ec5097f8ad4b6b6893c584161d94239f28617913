@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20bcbb63_2a9ce85b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-01T08:10:32Z",
+      "side": 1,
+      "message": "Ok. Depending on the graph of the builtin that\u0027s causing trouble, we might be able to make sure an GC happens in between the 2 loads, but I agree that it\u0027s probably not easy to set up, and probably not worth spending a lot of time on it :)",
+      "parentUuid": "66893aed_ac997825",
+      "revId": "ec5097f8ad4b6b6893c584161d94239f28617913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8da30df_bb486b93",
