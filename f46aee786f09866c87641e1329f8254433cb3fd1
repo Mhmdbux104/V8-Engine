@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "000f8a10_7c1d7626",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-01T22:56:40Z",
+      "side": 1,
+      "message": "Copied the promise rejection parts here and all the tests are passing now. This CL also fixes the PR 219 about avoid unnecessary awaits on null/undefined values.",
+      "revId": "f46aee786f09866c87641e1329f8254433cb3fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
