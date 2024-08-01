@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edca736d_3a7600e9",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3839,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-01T10:43:46Z",
+      "side": 1,
+      "message": "`V8` register is best register 😄",
+      "range": {
+        "startLine": 3839,
+        "startChar": 17,
+        "endLine": 3839,
+        "endChar": 19
+      },
+      "revId": "032ba552eed3b7a114be6943971a4b0ab4a80ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
