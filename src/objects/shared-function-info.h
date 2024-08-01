@@ -528,7 +528,6 @@ class SharedFunctionInfo
   DECL_BOOLEAN_ACCESSORS(has_static_private_methods_or_accessors)
 
   DECL_BOOLEAN_ACCESSORS(is_sparkplug_compiling)
-  DECL_BOOLEAN_ACCESSORS(maglev_compilation_failed)
 
   DECL_BOOLEAN_ACCESSORS(sparkplug_compiled)
 
