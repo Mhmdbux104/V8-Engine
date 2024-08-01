@@ -33,6 +33,250 @@
       "message": "I completed the AsyncDispose developer exposed builtins and add a fix for PR 219 (limiting the number of awaits for nulls and undefined) last week. The tests related to throwing exceptions from disposeAsync are failing because of the other CL. Please take a look when you have time. Thanks!",
       "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62fee4b2_64c76736",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T23:55:02Z",
+      "side": 1,
+      "message": "Here and below, prefer `const char kMethodName[]`. The reason is a binary size thing due to position independent code: a `const char* const` is a pointer and in PIC might need to be relocated by the linker, so the compiler generates a relocation table entry for it. A `const char []` isn\u0027t a pointer so the compiler doesn\u0027t generate a relocation table entry for it, saving some binary size.\n\nThis thread goes into it a bit: https://groups.google.com/a/chromium.org/g/chromium-dev/c/iyjW0-fXT9A",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ba2a49_a8d68663",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T23:55:02Z",
+      "side": 1,
+      "message": "Even though the spec says undefined, I think it\u0027d be clearer to check `!IsJSReceiver` here, since the cast you do below is to a `JSReceiver`.",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76487edb_de6bb34d",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T23:55:02Z",
+      "side": 1,
+      "message": "Should `DCHECK` the target is DisposableAsyncStack.",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2380dd1_5f87fd50",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T23:55:02Z",
+      "side": 1,
+      "message": "Can remove the commented out `kMethodName`.",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5050f582_1e43088e",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T23:55:02Z",
+      "side": 1,
+      "message": "Missing the rejection step.",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ec5434_3899ad6a",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T23:55:02Z",
+      "side": 1,
+      "message": "In the async case, crucially, this needs to be done _before_ the dispose loop starts in `DisposeResources` to prevent against reentrancy.\n\nConsider two sync calls to disposeAsync without awaiting them:\n\n```\nmyAsyncStack.disposeAsync();\nmyAsyncStack.disposeAsync();\n```\n\nThe second call shouldn\u0027t be able to start a new loop.\n\nPlease also add a test for this.",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6286c2_e372f4c8",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T23:55:02Z",
+      "side": 1,
+      "message": "```suggestion\n  // 6. Let result be DisposeResources(\n  //    asyncDisposableStack.[[DisposeCapability]],\n  //    NormalCompletion(undefined)).\n```",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 34
+      },
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4ba5c1_b2789dc5",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T23:55:02Z",
+      "side": 1,
+      "message": "The `ASSIGN_RETURN_FAILURE_ON_EXCEPTION` isn\u0027t right, because `AsyncDisposableStack.p.disposeAsync` always returns a promise and never synchronously throws, while this would propagate a synchronous error. So You need to catch synchronous errors and then reject and return the `promise` you made above.\n\nSimilarly, you also need to hook up then handlers from the `result` promise returned by `DisposeResources` to resolve/reject the `promise` you made above because unfortunately, promise ticks are observable.",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba3759a_c0cf6d89",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T23:55:02Z",
+      "side": 1,
+      "message": "There\u0027s a helper. :)\n\n`return isolate-\u003efactory()-\u003eToBoolean(async_disposable_stack-\u003estate() \u003d\u003d DisposableStackState::kDisposed);`",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f970de17_b2b70818",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T23:55:02Z",
+      "side": 1,
+      "message": "How come this is a `DirectHandle`?",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6edd38e_a5bf3c57",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5893,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T23:55:02Z",
+      "side": 1,
+      "message": "Worth adding a RO \"disposed\" string constant since it\u0027s used in multiple places now.",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b005542c_cdc8843d",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T23:55:02Z",
+      "side": 1,
+      "message": "In the spec needAwait is set _after_ we come back from the await point, not before. I think this is observable.",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b0268eb_4b2072de",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T23:55:02Z",
+      "side": 1,
+      "message": "Why does this `DCHECK_NE` hold? Can\u0027t someone do an `asyncDisposableStack.use(null)` or `undefined`?",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac579be9_de4d611a",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/async-disposable-stack-dispose-twice.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T23:55:02Z",
+      "side": 1,
+      "message": "Please also check that `stack.disposed` is true.",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
