@@ -16,6 +16,40 @@
       "message": "PTAL again!",
       "revId": "1341496889bdb2f8b0e956763bcf213172bce531",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f54a693_56f2ace7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-01T09:07:35Z",
+      "side": 1,
+      "message": "still lgtm % comment",
+      "revId": "1341496889bdb2f8b0e956763bcf213172bce531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe4b4a6_d1ccc53a",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6959,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-01T09:07:35Z",
+      "side": 1,
+      "message": "nit: please pass this via constructor argument",
+      "revId": "1341496889bdb2f8b0e956763bcf213172bce531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
