@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa0fc21a_2532a642",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-01T15:54:07Z",
+      "side": 1,
+      "message": "Victor, PTAL.\nMarja, FYI, you can use this for NumberOrBoolean",
+      "revId": "c8890c9ad0980373a74f781bcd41e28eab6ee08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
