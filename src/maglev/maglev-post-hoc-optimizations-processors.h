@@ -6,9 +6,11 @@
 #define V8_MAGLEV_MAGLEV_POST_HOC_OPTIMIZATIONS_PROCESSORS_H_
 
 #include "src/maglev/maglev-compilation-info.h"
+#include "src/maglev/maglev-graph-builder.h"
 #include "src/maglev/maglev-graph-printer.h"
 #include "src/maglev/maglev-graph-processor.h"
 #include "src/maglev/maglev-graph.h"
+#include "src/maglev/maglev-interpreter-frame-state.h"
 #include "src/maglev/maglev-ir.h"
 
 namespace v8::internal::maglev {
@@ -21,6 +23,68 @@ constexpr bool CanBeStoreToNonEscapedObject() {
          std::is_same_v<NodeT, StoreTrustedPointerFieldWithWriteBarrier> ||
          std::is_same_v<NodeT, StoreFloat64>;
 }
+
+class LoopOptimizationProcessor {
+ public:
+  explicit LoopOptimizationProcessor(MaglevGraphBuilder* builder)
+      : broker(builder->broker()) {}
+  void PreProcessGraph(Graph* graph) {}
+
+  void PreProcessBasicBlock(BasicBlock* block) {
+    if (!block->is_loop()) return;
+    known_node_aspects = block->state()->loop_entry_known_node_aspects_;
+  }
+
+  void PostPhiProcessing() {}
+
+  ProcessResult Process(JumpLoop* node, const ProcessingState& state) {
+    known_node_aspects = nullptr;
+    return ProcessResult::kContinue;
+  }
+
+  ProcessResult Process(LoadTaggedField* ltf, const ProcessingState& state) {
+    if (!known_node_aspects) return ProcessResult::kContinue;
+    // TODO(olivf): Remember the original key name for property loads so we can
+    // generally elide loads here.
+    if (ltf->offset() == JSArray::kLengthOffset) {
+      auto it =
+          known_node_aspects->loaded_properties.find(broker->length_string());
+      if (it == known_node_aspects->loaded_properties.end()) {
+        return ProcessResult::kContinue;
+      }
+      auto val = it->second.find(ltf->object_input().node());
+      if (val == it->second.end()) {
+        return ProcessResult::kContinue;
+      }
+      ltf->change_input(0, val->second);
+      ltf->OverwriteWith<Identity>();
+    }
+    return ProcessResult::kContinue;
+  }
+
+  ProcessResult Process(CheckMaps* maps, const ProcessingState& state) {
+    if (!known_node_aspects) return ProcessResult::kContinue;
+    if (NodeInfo* info =
+            known_node_aspects->TryGetInfoFor(maps->receiver_input().node())) {
+      if (info->possible_maps_are_known()) {
+        if (info->possible_maps().contains(maps->maps())) {
+          return ProcessResult::kRemove;
+        }
+      }
+    }
+    return ProcessResult::kContinue;
+  }
+
+  template <typename NodeT>
+  ProcessResult Process(NodeT* node, const ProcessingState& state) {
+    return ProcessResult::kContinue;
+  }
+
+  void PostProcessGraph(Graph* graph) {}
+
+  KnownNodeAspects* known_node_aspects = nullptr;
+  compiler::JSHeapBroker* broker;
+};
 
 class AnyUseMarkingProcessor {
  public:

@@ -105,6 +105,60 @@ bool NextInIgnoreList(typename ZoneSet<Key>::const_iterator& ignore,
 
 }  // namespace
 
+void KnownNodeAspects::ClearUnstableNodeAspects() {
+  if (v8_flags.trace_maglev_graph_building) {
+    std::cout << "  ! Clearing unstable node aspects" << std::endl;
+  }
+  ClearUnstableMaps();
+  // Side-effects can change object contents, so we have to clear
+  // our known loaded properties -- however, constant properties are known
+  // to not change (and we added a dependency on this), so we don't have to
+  // clear those.
+  loaded_properties.clear();
+  loaded_context_slots.clear();
+  may_have_aliasing_contexts = KnownNodeAspects::ContextSlotLoadsAlias::None;
+}
+
+void KnownNodeAspects::ClearLoopEffects(LoopEffects* loop_effects) {
+  if (loop_effects->unstable_aspects_cleared) {
+    ClearUnstableNodeAspects();
+    return;
+  }
+
+  auto cleared_key = loop_effects->keys_cleared.begin();
+  auto cleared_keys_end = loop_effects->keys_cleared.end();
+  auto cleared_obj = loop_effects->objects_written.begin();
+  auto cleared_objs_end = loop_effects->objects_written.end();
+  auto key_it = loaded_properties.begin();
+  while (key_it != loaded_properties.end()) {
+    if (NextInIgnoreList(cleared_key, cleared_keys_end, key_it->first)) {
+      key_it = loaded_properties.erase(key_it);
+      continue;
+    }
+    auto& loaded_obj = key_it->second;
+    auto obj_it = loaded_obj.begin();
+    while (obj_it != loaded_obj.end()) {
+      if (NextInIgnoreList(cleared_obj, cleared_objs_end, obj_it->first)) {
+        obj_it = loaded_obj.erase(obj_it);
+        continue;
+      }
+      ++obj_it;
+    }
+    ++key_it;
+  }
+
+  auto slot_written = loop_effects->context_slot_written.begin();
+  auto slot_written_end = loop_effects->context_slot_written.end();
+  auto slot_it = loaded_context_slots.begin();
+  while (slot_it != loaded_context_slots.end()) {
+    if (NextInIgnoreList(slot_written, slot_written_end, slot_it->first)) {
+      slot_it = loaded_context_slots.erase(slot_it);
+    } else {
+      ++slot_it;
+    }
+  }
+}
+
 KnownNodeAspects* KnownNodeAspects::CloneForLoopHeader(
     Zone* zone, bool optimistic, LoopEffects* loop_effects) const {
   KnownNodeAspects* clone = zone->New<KnownNodeAspects>(zone);
@@ -622,6 +676,8 @@ void MergePointInterpreterFrameState::InitializeLoop(
   DCHECK_NULL(known_node_aspects_);
   DCHECK(is_unmerged_loop());
   DCHECK_EQ(predecessors_so_far_, 0);
+  loop_entry_known_node_aspects_ =
+      unmerged.known_node_aspects()->Clone(builder->zone());
   known_node_aspects_ = unmerged.known_node_aspects()->CloneForLoopHeader(
       builder->zone(), optimistic_initial_state, loop_effects);
   unmerged.virtual_objects().Snapshot();
@@ -783,6 +839,13 @@ bool MergePointInterpreterFrameState::TryMergeLoop(
   DCHECK_EQ(predecessors_so_far_, predecessor_count_);
   ClearLoopInfo();
   return true;
+}
+
+void MergePointInterpreterFrameState::MergeLoopEffects(
+    LoopEffects* loop_effects) {
+  if (loop_entry_known_node_aspects_) {
+    loop_entry_known_node_aspects_->ClearLoopEffects(loop_effects);
+  }
 }
 
 void MergePointInterpreterFrameState::MergeThrow(

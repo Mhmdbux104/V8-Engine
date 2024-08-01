@@ -1197,6 +1197,7 @@ class Input : public InputLocation {
 
  private:
   ValueNode* node_;
+  friend class LiveRangeAndNextUseProcessor;
 };
 
 class InterpretedDeoptFrame;
