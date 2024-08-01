@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c80b0b_a1461f72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2024-08-01T10:45:14Z",
+      "side": 1,
+      "message": "I\u0027m sorry that my CL did not completely satisfy you. I have reverted many changes. Please review it again. Thank you!",
+      "parentUuid": "7eb2a44d_42ee4583",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "397c41d50008d15f18d68e53b581b5e7514c61f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "420cd845_32be7e8a",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-01T08:25:50Z",
       "side": 1,
       "message": "what warnings were suppressed? I don\u0027t see any suppressions in the code.",
+      "range": {
+        "startLine": 14,
+        "startChar": 28,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "397c41d50008d15f18d68e53b581b5e7514c61f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d05010_c4263af3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2024-08-01T10:45:14Z",
+      "side": 1,
+      "message": "I will mark the specific lines of code where cpplint warnings exist",
+      "parentUuid": "420cd845_32be7e8a",
       "range": {
         "startLine": 14,
         "startChar": 28,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6474451f_b74726f0",
+        "filename": "src/maglev/maglev-compilation-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2024-08-01T10:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2b21f45_3c948f58",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 6
+      },
+      "revId": "397c41d50008d15f18d68e53b581b5e7514c61f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "777b60e5_dc179c9f",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-08-01T08:25:50Z",
       "side": 1,
       "message": "please revert, this is an irrelevant change and not consistent with V8 code style",
+      "range": {
+        "startLine": 1248,
+        "startChar": 39,
+        "endLine": 1248,
+        "endChar": 40
+      },
+      "revId": "397c41d50008d15f18d68e53b581b5e7514c61f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df5c9f2b_aaf925b7",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2024-08-01T10:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "777b60e5_dc179c9f",
       "range": {
         "startLine": 1248,
         "startChar": 39,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f1bb92_c5e41945",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2024-08-01T10:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b13fc81_ec9b7065",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 6
+      },
+      "revId": "397c41d50008d15f18d68e53b581b5e7514c61f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e492ac9b_433fac09",
@@ -163,6 +283,30 @@
       "writtenOn": "2024-08-01T08:25:50Z",
       "side": 1,
       "message": "please keep this where it was, it\u0027s still a \"system header\" even though it\u0027s included conditionally.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 3
+      },
+      "revId": "397c41d50008d15f18d68e53b581b5e7514c61f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16af1894_dd81a8c1",
+        "filename": "test/unittests/wasm/memory-protection-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2024-08-01T10:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e492ac9b_433fac09",
       "range": {
         "startLine": 21,
         "startChar": 1,
