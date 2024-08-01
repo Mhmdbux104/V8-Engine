@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66893aed_ac997825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-01T08:04:58Z",
+      "side": 1,
+      "message": "I cannot say for sure what all the builtins are that caused trouble. One instance was `TypedArrayPrototypeSlice`. I don\u0027t think we can build a repro easily (because that would require a cctest to manually assemble such a graph or adding a test-exclusive builtin).",
+      "parentUuid": "08dfab87_7d3132b6",
+      "revId": "ec5097f8ad4b6b6893c584161d94239f28617913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8da30df_bb486b93",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 1
