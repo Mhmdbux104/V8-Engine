@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54eb92ab_b8c3e4c5",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2100,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-01T12:49:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5862caf6_0fc9f3a5",
+      "range": {
+        "startLine": 2100,
+        "startChar": 17,
+        "endLine": 2100,
+        "endChar": 27
+      },
+      "revId": "215847faa393168ed70c2535f2b1e475811a9139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f24ba0bb_fc1d60fe",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8358c4e8_e4157f41",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-01T12:49:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f24ba0bb_fc1d60fe",
+      "range": {
+        "startLine": 2147,
+        "startChar": 17,
+        "endLine": 2147,
+        "endChar": 27
+      },
+      "revId": "215847faa393168ed70c2535f2b1e475811a9139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa90ec94_5992e78f",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-08-01T11:00:26Z",
       "side": 1,
       "message": "Did you just forget this, or is it too difficult to support on x64?",
+      "range": {
+        "startLine": 4557,
+        "startChar": 2,
+        "endLine": 4557,
+        "endChar": 15
+      },
+      "revId": "215847faa393168ed70c2535f2b1e475811a9139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee59157_04ae8336",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4557,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-01T12:49:31Z",
+      "side": 1,
+      "message": "Closer to the second. There is no f64 -\u003e f16 conversion ops until AVX512. Also it doesn\u0027t compose from f64 -\u003e f32 and f32 -\u003e f16 due to rounding error if stick to roundToEven semantic. I think we can do better than pure software emulation(detect when rounding error is not an issue and go f64 -\u003e f32 -\u003e f16 as fast path), but I don\u0027t think it is important for the current phase of the proposal.",
+      "parentUuid": "aa90ec94_5992e78f",
       "range": {
         "startLine": 4557,
         "startChar": 2,
