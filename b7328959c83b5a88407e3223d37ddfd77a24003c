@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3808b6cd_6b0a2542",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 11294,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-01T14:09:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7d4cd92_f3faec5e",
+      "range": {
+        "startLine": 11294,
+        "startChar": 2,
+        "endLine": 11294,
+        "endChar": 63
+      },
+      "revId": "b7328959c83b5a88407e3223d37ddfd77a24003c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34571b9b_f59e253b",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-08-01T13:09:41Z",
       "side": 1,
       "message": "does it also make sense for this to be `SmallZoneVector\u003cInlinedAllocation*, 2\u003e`? My personal expectation is that allocations mostly form trees, so this would mostly be `1` dependency (and really, dependency isn\u0027t the right work, it\u0027s more like \"depender\" or something).",
+      "range": {
+        "startLine": 123,
+        "startChar": 30,
+        "endLine": 123,
+        "endChar": 52
+      },
+      "revId": "b7328959c83b5a88407e3223d37ddfd77a24003c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb492d8_97ed4625",
+        "filename": "src/maglev/maglev-graph.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-01T14:09:54Z",
+      "side": 1,
+      "message": "Running JS2, we still have some cases of 2 (very rarely). Renamed to SmallAllocationVector.",
+      "parentUuid": "34571b9b_f59e253b",
       "range": {
         "startLine": 123,
         "startChar": 30,
