@@ -49,7 +49,16 @@ class Sweeper {
     const bool resume_on_exit_;
   };
 
-  using SweepingList = std::vector<PageMetadata*>;
+  struct SweepingItem {
+    enum class Type { kRegular, kBlack };
+
+    bool is_valid() const { return page; }
+
+    PageMetadata* page = nullptr;
+    Type type = Type::kRegular;
+  };
+
+  using SweepingList = std::vector<SweepingItem>;
   using SweptList = std::vector<PageMetadata*>;
 
   enum class SweepingMode { kEagerDuringGC, kLazyOrConcurrent };
@@ -83,7 +92,7 @@ class Sweeper {
     bool ContributeAndWaitForPromotedPagesIteration();
 
    private:
-    void ParallelSweepPage(PageMetadata* page, AllocationSpace identity,
+    void ParallelSweepPage(SweepingItem item, AllocationSpace identity,
                            SweepingMode sweeping_mode);
 
     bool ParallelIteratePromotedPages(JobDelegate* delegate);
@@ -185,7 +194,7 @@ class Sweeper {
  private:
   NonAtomicMarkingState* marking_state() const { return marking_state_; }
 
-  void RawSweep(PageMetadata* p,
+  void RawSweep(SweepingItem p,
                 FreeSpaceTreatmentMode free_space_treatment_mode,
                 SweepingMode sweeping_mode, bool should_reduce_memory);
 
@@ -241,9 +250,10 @@ class Sweeper {
   size_t ConcurrentMinorSweepingPageCount();
   size_t ConcurrentMajorSweepingPageCount();
 
-  PageMetadata* GetSweepingPageSafe(AllocationSpace space);
+  SweepingItem GetSweepingPageSafe(AllocationSpace space);
   MutablePageMetadata* GetPromotedPageSafe();
-  bool TryRemoveSweepingPageSafe(AllocationSpace space, PageMetadata* page);
+  bool TryRemoveSweepingItemSafe(AllocationSpace space, PageMetadata* page,
+                                 SweepingItem& item);
   bool TryRemovePromotedPageSafe(MutablePageMetadata* chunk);
 
   void PrepareToBeSweptPage(AllocationSpace space, PageMetadata* page);
