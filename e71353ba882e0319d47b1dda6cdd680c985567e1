@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a553d047_671cced8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-01T08:02:17Z",
+      "side": 1,
+      "message": "*Don\u0027t escape arguments to inlined calls",
+      "revId": "e71353ba882e0319d47b1dda6cdd680c985567e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "89c3270f_46ab0e95",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-08-01T07:55:49Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "e71353ba882e0319d47b1dda6cdd680c985567e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6daa272c_ea0f0851",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-01T08:02:17Z",
+      "side": 1,
+      "message": "lgtm % commit message",
       "revId": "e71353ba882e0319d47b1dda6cdd680c985567e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
