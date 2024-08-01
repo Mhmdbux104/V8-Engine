@@ -6,13 +6,12 @@
 #define V8_TEST_CCTEST_TEST_SWISS_HASH_TABLE_SHARED_TESTS_H_
 
 #include <algorithm>
+#include <optional>
 #include <string>
 
 #include "test/cctest/test-swiss-name-dictionary-infra.h"
 
-namespace v8 {
-namespace internal {
-namespace test_swiss_hash_table {
+namespace v8::internal::test_swiss_hash_table {
 
 // The name of the test-*.cc file that executes the tests below with the
 // RuntimeTestRunner.
@@ -401,7 +400,7 @@ struct SharedSwissTableTests {
 
         // We don't know the indices where the new entries will land.
         s.CheckDataAtKey(Key{key, FakeH1{entry + kBigModulus}},
-                         base::Optional<InternalIndex>(), value, d);
+                         std::optional<InternalIndex>(), value, d);
         count++;
       }
 
@@ -935,8 +934,6 @@ struct SharedSwissTableTests {
   }
 };
 
-}  // namespace test_swiss_hash_table
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal::test_swiss_hash_table
 
 #endif  // V8_TEST_CCTEST_TEST_SWISS_HASH_TABLE_SHARED_TESTS_H_

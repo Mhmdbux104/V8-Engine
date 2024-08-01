@@ -2,14 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <optional>
+
 #include "src/torque/torque-compiler.h"
 #include "src/torque/utils.h"
 #include "test/unittests/test-utils.h"
 #include "testing/gmock-support.h"
 
-namespace v8 {
-namespace internal {
-namespace torque {
+namespace v8::internal::torque {
 
 namespace {
 
@@ -202,7 +202,7 @@ void ExpectFailingCompilation(std::string source,
   for (size_t i = 0; i < limit; ++i) {
     EXPECT_THAT(result.messages[i].message, message_patterns[i].first);
     if (message_patterns[i].second != LineAndColumn::Invalid()) {
-      base::Optional<SourcePosition> actual = result.messages[i].position;
+      std::optional<SourcePosition> actual = result.messages[i].position;
       EXPECT_TRUE(actual.has_value());
       EXPECT_EQ(actual->start, message_patterns[i].second);
     }
@@ -1015,6 +1015,4 @@ TEST(Torque, BuiltinReturnsNever) {
   )");
 }
 
-}  // namespace torque
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal::torque
