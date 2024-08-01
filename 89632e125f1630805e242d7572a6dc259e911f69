@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d910f6ea_1fe681ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-01T14:41:06Z",
+      "side": 1,
+      "message": "Interesting, why is it harder to detect fresh objects? Can we propagate the information to TS?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "89632e125f1630805e242d7572a6dc259e911f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a79913d1_6f2ea0b8",
@@ -14,6 +37,23 @@
       "writtenOn": "2024-08-01T14:24:52Z",
       "side": 1,
       "message": "PTAL :)",
+      "revId": "89632e125f1630805e242d7572a6dc259e911f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "695a1a44_3879a3a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-01T14:41:06Z",
+      "side": 1,
+      "message": "LGTM for now... ideally we should merge both!",
       "revId": "89632e125f1630805e242d7572a6dc259e911f69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
