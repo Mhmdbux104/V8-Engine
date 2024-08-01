@@ -160,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56f8b17d_7fa9e69f",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2036,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:40:27Z",
+      "side": 1,
+      "message": "I\u0027ve left this as it, because it could still be useful to generate a reduction even if there are nodes remaining.",
+      "parentUuid": "7e6ea289_bacdc41b",
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cb7fce3_b2921a84",
         "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
         "patchSetId": 5
