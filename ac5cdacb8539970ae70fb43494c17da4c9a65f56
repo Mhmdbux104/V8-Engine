@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2c7b6ba_e3b9134e",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T10:02:13Z",
+      "side": 1,
+      "message": "I tried before... I get compilation errors, like:\nsrc/compiler/backend/instruction-selector.cc:5445:18: error: use of undeclared identifier \u0027VisitI8x16AddReduce\u0027. So I assumed these macros were generating the isel hooks?",
+      "parentUuid": "d12e5c9f_51f1402e",
+      "range": {
+        "startLine": 1092,
+        "startChar": 0,
+        "endLine": 1097,
+        "endChar": 43
+      },
+      "revId": "ac5cdacb8539970ae70fb43494c17da4c9a65f56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27da4d88_9d99ee6c",
         "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-01T09:46:18Z",
       "side": 1,
       "message": "Seems redundant",
+      "range": {
+        "startLine": 2104,
+        "startChar": 41,
+        "endLine": 2104,
+        "endChar": 72
+      },
+      "revId": "ac5cdacb8539970ae70fb43494c17da4c9a65f56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0494b739_e52db37e",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T10:02:13Z",
+      "side": 1,
+      "message": "!",
+      "parentUuid": "27da4d88_9d99ee6c",
       "range": {
         "startLine": 2104,
         "startChar": 41,
@@ -60,6 +108,30 @@
       "writtenOn": "2024-08-01T09:46:18Z",
       "side": 1,
       "message": "Here and in the next functions as well: since you\u0027re reversing the bytes of everything, you can probably just reverse the bytes of nothing :)\n(if we necessary when the pattern were hardcoded in a single scalar variable, but now that you get them from an array, it should work on big endian architectures without reversing the bytes)",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 6
+      },
+      "revId": "ac5cdacb8539970ae70fb43494c17da4c9a65f56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f06781_8a26b2c1",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T10:02:13Z",
+      "side": 1,
+      "message": "Bah, yes :)",
+      "parentUuid": "f0169ff8_09c643af",
       "range": {
         "startLine": 196,
         "startChar": 0,
