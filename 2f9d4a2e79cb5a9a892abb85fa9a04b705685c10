@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48de6e6a_004eb305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-01T13:10:37Z",
+      "side": 1,
+      "message": "PTAL at this bug-free CL that handles cached external strings efficiently.",
+      "revId": "2f9d4a2e79cb5a9a892abb85fa9a04b705685c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
