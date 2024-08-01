@@ -50,6 +50,24 @@
       "message": "Kind of weird to effectively hardcode the first argument but pass it in as an argument anyway, though I see that it\u0027s to be consistent with ConstructAggregateErrorHelper.",
       "revId": "32d7a0ba3f05f0beddc4b8b931a69e0a4c37fa20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8898a3b4_26082175",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-01T23:20:13Z",
+      "side": 1,
+      "message": "Yeah, I wanted to be consistent with AggregateError.",
+      "parentUuid": "f83c1e39_1e079e62",
+      "revId": "32d7a0ba3f05f0beddc4b8b931a69e0a4c37fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
