@@ -4,6 +4,8 @@
 
 #include "src/maglev/maglev-phi-representation-selector.h"
 
+#include <optional>
+
 #include "src/base/enum-set.h"
 #include "src/base/logging.h"
 #include "src/base/small-vector.h"
@@ -13,9 +15,7 @@
 #include "src/maglev/maglev-ir-inl.h"
 #include "src/maglev/maglev-ir.h"
 
-namespace v8 {
-namespace internal {
-namespace maglev {
+namespace v8::internal::maglev {
 
 #define TRACE_UNTAGGING(...)                      \
   do {                                            \
@@ -889,7 +889,7 @@ ProcessResult MaglevPhiRepresentationSelector::UpdateNodePhiInput(
 
 ValueNode* MaglevPhiRepresentationSelector::EnsurePhiTagged(
     Phi* phi, BasicBlock* block, NewNodePosition pos,
-    base::Optional<int> predecessor_index) {
+    std::optional<int> predecessor_index) {
   if (phi->value_representation() == ValueRepresentation::kTagged) {
     return phi;
   }
@@ -1135,6 +1135,4 @@ void MaglevPhiRepresentationSelector::PreparePhiTaggings(
   phi_taggings_.StartNewSnapshot(base::VectorOf(predecessors_), merge_taggings);
 }
 
-}  // namespace maglev
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal::maglev

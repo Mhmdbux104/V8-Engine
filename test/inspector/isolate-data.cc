@@ -4,6 +4,8 @@
 
 #include "test/inspector/isolate-data.h"
 
+#include <optional>
+
 #include "include/v8-context.h"
 #include "include/v8-exception.h"
 #include "include/v8-microtask-queue.h"
@@ -16,8 +18,7 @@
 #include "test/inspector/task-runner.h"
 #include "test/inspector/utils.h"
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 namespace {
 
@@ -185,10 +186,10 @@ v8::MaybeLocal<v8::Module> InspectorIsolateData::ModuleResolveCallback(
   return maybe_module;
 }
 
-base::Optional<int> InspectorIsolateData::ConnectSession(
+std::optional<int> InspectorIsolateData::ConnectSession(
     int context_group_id, const v8_inspector::StringView& state,
     std::unique_ptr<FrontendChannelImpl> channel, bool is_fully_trusted) {
-  if (contexts_.find(context_group_id) == contexts_.end()) return base::nullopt;
+  if (contexts_.find(context_group_id) == contexts_.end()) return std::nullopt;
 
   v8::SealHandleScope seal_handle_scope(isolate());
   int session_id = ++last_session_id_;
@@ -657,5 +658,4 @@ void ChannelHolder::RemoveChannel(int session_id) {
 // static
 std::map<int, std::unique_ptr<FrontendChannelImpl>> ChannelHolder::channels_;
 
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal

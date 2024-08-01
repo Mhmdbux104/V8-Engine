@@ -5,21 +5,22 @@
 #ifndef V8_MAGLEV_MAGLEV_INTERPRETER_FRAME_STATE_H_
 #define V8_MAGLEV_MAGLEV_INTERPRETER_FRAME_STATE_H_
 
+#include <optional>
+
 #include "src/base/threaded-list.h"
 #include "src/compiler/bytecode-analysis.h"
 #include "src/compiler/bytecode-liveness-map.h"
 #include "src/interpreter/bytecode-register.h"
 #include "src/maglev/maglev-compilation-unit.h"
 #include "src/maglev/maglev-ir.h"
-#ifdef V8_ENABLE_MAGLEV
-#include "src/maglev/maglev-regalloc-data.h"
-#endif
 #include "src/maglev/maglev-register-frame-array.h"
 #include "src/zone/zone.h"
 
-namespace v8 {
-namespace internal {
-namespace maglev {
+#ifdef V8_ENABLE_MAGLEV
+#include "src/maglev/maglev-regalloc-data.h"
+#endif
+
+namespace v8::internal::maglev {
 
 class BasicBlock;
 class Graph;
@@ -735,6 +736,7 @@ class CompactInterpreterFrameState {
 
 class MergePointRegisterState {
 #ifdef V8_ENABLE_MAGLEV
+
  public:
   bool is_initialized() const { return values_[0].GetPayload().is_initialized; }
 
@@ -1067,7 +1069,7 @@ class MergePointInterpreterFrameState {
     interpreter::Register catch_block_context_register_;
   };
 
-  base::Optional<const compiler::LoopInfo*> loop_info_ = base::nullopt;
+  std::optional<const compiler::LoopInfo*> loop_info_ = std::nullopt;
 };
 
 struct LoopEffects {
@@ -1108,8 +1110,6 @@ void InterpreterFrameState::CopyFrom(const MaglevCompilationUnit& info,
   virtual_objects_ = state.frame_state().virtual_objects();
 }
 
-}  // namespace maglev
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal::maglev
 
 #endif  // V8_MAGLEV_MAGLEV_INTERPRETER_FRAME_STATE_H_

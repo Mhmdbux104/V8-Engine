@@ -4,7 +4,8 @@
 
 #include "test/cctest/wasm/wasm-run-utils.h"
 
-#include "src/base/optional.h"
+#include <optional>
+
 #include "src/codegen/assembler-inl.h"
 #include "src/compiler/pipeline.h"
 #include "src/diagnostics/code-tracer.h"
@@ -22,9 +23,7 @@
 #include "src/wasm/wasm-opcodes.h"
 #include "src/wasm/wasm-subtyping.h"
 
-namespace v8 {
-namespace internal {
-namespace wasm {
+namespace v8::internal::wasm {
 
 // Helper Functions.
 bool IsSameNan(uint16_t expected, uint16_t actual) {
@@ -537,7 +536,7 @@ void WasmFunctionCompiler::Build(base::Vector<const uint8_t> bytes) {
 
   if (v8_flags.wasm_jitless) return;
 
-  base::Optional<WasmCompilationResult> result;
+  std::optional<WasmCompilationResult> result;
   if (builder_->test_execution_tier() ==
       TestExecutionTier::kLiftoffForFuzzing) {
     result.emplace(ExecuteLiftoffCompilation(
@@ -600,6 +599,4 @@ FunctionSig* WasmRunnerBase::CreateSig(Zone* zone, MachineType return_type,
   return zone->New<FunctionSig>(return_count, param_count, sig_types);
 }
 
-}  // namespace wasm
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal::wasm

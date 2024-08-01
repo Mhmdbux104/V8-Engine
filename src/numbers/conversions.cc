@@ -8,6 +8,7 @@
 #include <stdarg.h>
 
 #include <cmath>
+#include <optional>
 
 #include "src/base/numbers/dtoa.h"
 #include "src/base/numbers/strtod.h"
@@ -29,8 +30,7 @@
 #define FPCLASSIFY_NAMESPACE std
 #endif
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 // Helper class for building result strings in a character buffer. The
 // purpose of the class is to use safe operations that checks the
@@ -1463,13 +1463,13 @@ double FlatStringToDouble(Tagged<String> string, ConversionFlag flag,
   }
 }
 
-base::Optional<double> TryStringToDouble(LocalIsolate* isolate,
-                                         DirectHandle<String> object,
-                                         int max_length_for_conversion) {
+std::optional<double> TryStringToDouble(LocalIsolate* isolate,
+                                        DirectHandle<String> object,
+                                        int max_length_for_conversion) {
   DisallowGarbageCollection no_gc;
   int length = object->length();
   if (length > max_length_for_conversion) {
-    return base::nullopt;
+    return std::nullopt;
   }
 
   auto buffer = std::make_unique<base::uc16[]>(max_length_for_conversion);
@@ -1479,13 +1479,13 @@ base::Optional<double> TryStringToDouble(LocalIsolate* isolate,
   return StringToDouble(v, ALLOW_NON_DECIMAL_PREFIX);
 }
 
-base::Optional<double> TryStringToInt(LocalIsolate* isolate,
-                                      DirectHandle<String> object, int radix) {
+std::optional<double> TryStringToInt(LocalIsolate* isolate,
+                                     DirectHandle<String> object, int radix) {
   DisallowGarbageCollection no_gc;
   const int kMaxLengthForConversion = 20;
   int length = object->length();
   if (length > kMaxLengthForConversion) {
-    return base::nullopt;
+    return std::nullopt;
   }
 
   if (String::IsOneByteRepresentationUnderneath(*object)) {
@@ -1573,7 +1573,6 @@ float DoubleToFloat32_NoInline(double x) { return DoubleToFloat32(x); }
 
 int32_t DoubleToInt32_NoInline(double x) { return DoubleToInt32(x); }
 
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal
 
 #undef FPCLASSIFY_NAMESPACE

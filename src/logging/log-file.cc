@@ -6,6 +6,7 @@
 
 #include <atomic>
 #include <memory>
+#include <optional>
 
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/platform.h"
@@ -21,8 +22,7 @@
 #include "src/strings/string-stream.h"
 #include "src/utils/version.h"
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 const char* const LogFile::kLogToTemporaryFile = "+";
 const char* const LogFile::kLogToConsole = "-";
@@ -109,7 +109,7 @@ LogFile::MessageBuilder::MessageBuilder(LogFile* log)
     : log_(log), lock_guard_(&log_->mutex_) {}
 
 void LogFile::MessageBuilder::AppendString(Tagged<String> str,
-                                           base::Optional<int> length_limit) {
+                                           std::optional<int> length_limit) {
   if (str.is_null()) return;
 
   DisallowGarbageCollection no_gc;  // Ensure string stays valid.
@@ -307,5 +307,4 @@ LogFile::MessageBuilder& LogFile::MessageBuilder::operator<<<LogSeparator>(
   return *this;
 }
 
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal

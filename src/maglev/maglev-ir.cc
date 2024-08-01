@@ -6,6 +6,7 @@
 
 #include <cmath>
 #include <limits>
+#include <optional>
 
 #include "src/base/bounds.h"
 #include "src/base/logging.h"
@@ -22,24 +23,23 @@
 #include "src/heap/local-heap.h"
 #include "src/heap/parked-scope.h"
 #include "src/interpreter/bytecode-flags-and-tokens.h"
+#include "src/maglev/maglev-compilation-unit.h"
+#include "src/maglev/maglev-graph-labeller.h"
+#include "src/maglev/maglev-graph-processor.h"
+#include "src/maglev/maglev-ir-inl.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/js-array.h"
 #include "src/objects/js-generator.h"
+#include "src/roots/roots.h"
+
 #ifdef V8_ENABLE_MAGLEV
 #include "src/maglev/maglev-assembler-inl.h"
 #include "src/maglev/maglev-assembler.h"
 #include "src/maglev/maglev-code-gen-state.h"
 #endif
-#include "src/maglev/maglev-compilation-unit.h"
-#include "src/maglev/maglev-graph-labeller.h"
-#include "src/maglev/maglev-graph-processor.h"
-#include "src/maglev/maglev-ir-inl.h"
-#include "src/roots/roots.h"
 
-namespace v8 {
-namespace internal {
-namespace maglev {
+namespace v8::internal::maglev {
 
 #define __ masm->
 
@@ -273,7 +273,7 @@ class MaybeUnparkForPrint {
   }
 
  private:
-  base::Optional<UnparkedScope> scope_;
+  std::optional<UnparkedScope> scope_;
 };
 
 template <typename NodeT>
@@ -7416,6 +7416,4 @@ void MigrateMapIfNeeded::ClearUnstableNodeAspects(
   // themselves, so cached values are still valid.
 }
 
-}  // namespace maglev
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal::maglev

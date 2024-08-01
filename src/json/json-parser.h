@@ -5,6 +5,8 @@
 #ifndef V8_JSON_JSON_PARSER_H_
 #define V8_JSON_JSON_PARSER_H_
 
+#include <optional>
+
 #include "include/v8-callbacks.h"
 #include "src/base/small-vector.h"
 #include "src/base/strings.h"
@@ -15,8 +17,7 @@
 #include "src/objects/string.h"
 #include "src/roots/roots.h"
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 enum ParseElementResult { kElementFound, kElementNotFound };
 
@@ -237,7 +238,7 @@ class JsonParser final {
   }
 
   void Expect(JsonToken token,
-              base::Optional<MessageTemplate> errorMessage = base::nullopt) {
+              std::optional<MessageTemplate> errorMessage = std::nullopt) {
     if (V8_LIKELY(peek() == token)) {
       advance();
     } else {
@@ -246,9 +247,8 @@ class JsonParser final {
     }
   }
 
-  void ExpectNext(
-      JsonToken token,
-      base::Optional<MessageTemplate> errorMessage = base::nullopt) {
+  void ExpectNext(JsonToken token,
+                  std::optional<MessageTemplate> errorMessage = std::nullopt) {
     SkipWhitespace();
     errorMessage ? Expect(token, errorMessage.value()) : Expect(token);
   }
@@ -355,7 +355,7 @@ class JsonParser final {
   // Mark that a parsing error has happened at the current token.
   void ReportUnexpectedToken(
       JsonToken token,
-      base::Optional<MessageTemplate> errorMessage = base::nullopt);
+      std::optional<MessageTemplate> errorMessage = std::nullopt);
 
   inline Isolate* isolate() { return isolate_; }
   inline Factory* factory() { return isolate_->factory(); }
@@ -419,7 +419,6 @@ class JsonParser final {
 extern template class JsonParser<uint8_t>;
 extern template class JsonParser<uint16_t>;
 
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal
 
 #endif  // V8_JSON_JSON_PARSER_H_

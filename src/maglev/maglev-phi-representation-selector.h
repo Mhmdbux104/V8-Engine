@@ -5,15 +5,15 @@
 #ifndef V8_MAGLEV_MAGLEV_PHI_REPRESENTATION_SELECTOR_H_
 #define V8_MAGLEV_MAGLEV_PHI_REPRESENTATION_SELECTOR_H_
 
+#include <optional>
+
 #include "src/base/small-vector.h"
 #include "src/compiler/turboshaft/snapshot-table.h"
 #include "src/maglev/maglev-compilation-info.h"
 #include "src/maglev/maglev-graph-builder.h"
 #include "src/maglev/maglev-graph-processor.h"
 
-namespace v8 {
-namespace internal {
-namespace maglev {
+namespace v8::internal::maglev {
 
 class Graph;
 
@@ -187,7 +187,7 @@ class MaglevPhiRepresentationSelector {
   // of the current block.
   ValueNode* EnsurePhiTagged(
       Phi* phi, BasicBlock* block, NewNodePosition pos,
-      base::Optional<int> predecessor_index = base::nullopt);
+      std::optional<int> predecessor_index = std::nullopt);
 
   ValueNode* AddNode(ValueNode* node, BasicBlock* block, NewNodePosition pos,
                      DeoptFrame* deopt_frame = nullptr);
@@ -239,8 +239,6 @@ class MaglevPhiRepresentationSelector {
 #endif
 };
 
-}  // namespace maglev
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal::maglev
 
 #endif  // V8_MAGLEV_MAGLEV_PHI_REPRESENTATION_SELECTOR_H_

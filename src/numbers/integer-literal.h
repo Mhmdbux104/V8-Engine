@@ -5,11 +5,11 @@
 #ifndef V8_NUMBERS_INTEGER_LITERAL_H_
 #define V8_NUMBERS_INTEGER_LITERAL_H_
 
-#include "src/base/optional.h"
+#include <optional>
+
 #include "src/common/globals.h"
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 class IntegerLiteral {
  public:
@@ -43,9 +43,9 @@ class IntegerLiteral {
   }
 
   template <typename T>
-  base::Optional<T> TryTo() const {
+  std::optional<T> TryTo() const {
     static_assert(std::is_integral<T>::value, "Integral type required");
-    if (!IsRepresentableAs<T>()) return base::nullopt;
+    if (!IsRepresentableAs<T>()) return std::nullopt;
     return To<T>();
   }
 
@@ -101,6 +101,6 @@ inline IntegerLiteral operator|(const IntegerLiteral& x,
 IntegerLiteral operator<<(const IntegerLiteral& x, const IntegerLiteral& y);
 IntegerLiteral operator+(const IntegerLiteral& x, const IntegerLiteral& y);
 
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal
+
 #endif  // V8_NUMBERS_INTEGER_LITERAL_H_

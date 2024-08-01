@@ -4,6 +4,8 @@
 
 #include "src/heap/local-heap.h"
 
+#include <optional>
+
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
 #include "src/heap/heap.h"
@@ -13,8 +15,7 @@
 #include "test/unittests/test-utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 using LocalHeapTest = TestWithIsolate;
 
@@ -131,12 +132,12 @@ class BackgroundThreadForGCEpilogue final : public v8::base::Thread {
 
   void Run() override {
     LocalHeap lh(heap_, ThreadKind::kBackground);
-    base::Optional<UnparkedScope> unparked_scope;
+    std::optional<UnparkedScope> unparked_scope;
     if (!parked_) {
       unparked_scope.emplace(&lh);
     }
     {
-      base::Optional<UnparkedScope> nested_unparked_scope;
+      std::optional<UnparkedScope> nested_unparked_scope;
       if (parked_) nested_unparked_scope.emplace(&lh);
       lh.AddGCEpilogueCallback(&GCEpilogue::Callback, epilogue_);
     }
@@ -145,7 +146,7 @@ class BackgroundThreadForGCEpilogue final : public v8::base::Thread {
       lh.Safepoint();
     }
     {
-      base::Optional<UnparkedScope> nested_unparked_scope;
+      std::optional<UnparkedScope> nested_unparked_scope;
       if (parked_) nested_unparked_scope.emplace(&lh);
       lh.RemoveGCEpilogueCallback(&GCEpilogue::Callback, epilogue_);
     }
@@ -182,5 +183,4 @@ TEST_F(LocalHeapTest, GCEpilogue) {
   }
 }
 
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal

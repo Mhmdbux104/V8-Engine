@@ -5,6 +5,8 @@
 #ifndef V8_LOGGING_RUNTIME_CALL_STATS_H_
 #define V8_LOGGING_RUNTIME_CALL_STATS_H_
 
+#include <optional>
+
 #include "src/base/macros.h"
 
 #ifdef V8_RUNTIME_CALL_STATS
@@ -22,8 +24,7 @@
 
 #endif  // V8_RUNTIME_CALL_STATS
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 #ifdef V8_RUNTIME_CALL_STATS
 
@@ -719,7 +720,7 @@ class WorkerThreadRuntimeCallStats final {
  private:
   base::Mutex mutex_;
   std::vector<std::unique_ptr<RuntimeCallStats>> tables_;
-  base::Optional<base::Thread::LocalStorageKey> tls_key_;
+  std::optional<base::Thread::LocalStorageKey> tls_key_;
   // Since this is for creating worker thread runtime-call stats, record the
   // main thread ID to ensure we never create a worker RCS table for the main
   // thread.
@@ -824,7 +825,6 @@ class WorkerThreadRuntimeCallStatsScope {
 
 #endif  // RUNTIME_CALL_STATS
 
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal
 
 #endif  // V8_LOGGING_RUNTIME_CALL_STATS_H_

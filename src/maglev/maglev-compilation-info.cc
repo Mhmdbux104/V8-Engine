@@ -4,24 +4,25 @@
 
 #include "src/maglev/maglev-compilation-info.h"
 
+#include <optional>
+
 #include "src/codegen/compiler.h"
 #include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/execution/isolate.h"
 #include "src/flags/flags.h"
 #include "src/handles/persistent-handles.h"
-#ifdef V8_ENABLE_MAGLEV
-#include "src/maglev/maglev-code-generator.h"
-#include "src/maglev/maglev-concurrent-dispatcher.h"
-#endif
 #include "src/maglev/maglev-compilation-unit.h"
 #include "src/maglev/maglev-graph-labeller.h"
 #include "src/objects/js-function-inl.h"
 #include "src/utils/identity-map.h"
 
-namespace v8 {
-namespace internal {
-namespace maglev {
+#ifdef V8_ENABLE_MAGLEV
+#include "src/maglev/maglev-code-generator.h"
+#include "src/maglev/maglev-concurrent-dispatcher.h"
+#endif
+
+namespace v8::internal::maglev {
 
 namespace {
 
@@ -55,7 +56,7 @@ class V8_NODISCARD MaglevCompilationHandleScope final {
 
 static bool SpecializeToFunctionContext(
     Isolate* isolate, BytecodeOffset osr_offset, Handle<JSFunction> function,
-    base::Optional<bool> specialize_to_function_context_override) {
+    std::optional<bool> specialize_to_function_context_override) {
   if (osr_offset != BytecodeOffset::None()) return false;
   if (!v8_flags.maglev_function_context_specialization) return false;
   if (specialize_to_function_context_override.has_value()) {
@@ -72,8 +73,8 @@ static bool SpecializeToFunctionContext(
 
 MaglevCompilationInfo::MaglevCompilationInfo(
     Isolate* isolate, Handle<JSFunction> function, BytecodeOffset osr_offset,
-    base::Optional<compiler::JSHeapBroker*> js_broker,
-    base::Optional<bool> specialize_to_function_context,
+    std::optional<compiler::JSHeapBroker*> js_broker,
+    std::optional<bool> specialize_to_function_context,
     bool for_turboshaft_frontend)
     : zone_(isolate->allocator(), kMaglevZoneName),
       broker_(js_broker.has_value()
@@ -191,6 +192,4 @@ MaglevCompilationInfo::DetachCanonicalHandles() {
   return std::move(canonical_handles_);
 }
 
-}  // namespace maglev
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal::maglev
