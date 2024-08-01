@@ -4143,9 +4143,7 @@ bool MaglevGraphBuilder::CanTrackObjectChanges(ValueNode* receiver,
   if (offset == HeapObject::kMapOffset) return false;
   // We don't support loop phis inside VirtualObjects, so any access inside a
   // loop should escape the object.
-  if (bytecode_analysis().GetLoopOffsetFor(iterator_.current_offset()) != -1) {
-    return false;
-  }
+  if (IsInsideLoop()) return false;
   if (InlinedAllocation* alloc = receiver->TryCast<InlinedAllocation>()) {
     if (alloc->IsEscaping()) return false;
     // TODO(victorgomes): Support modifying contexts. Currently
@@ -7356,8 +7354,7 @@ ReduceResult MaglevGraphBuilder::TryReduceArrayIteratorPrototypeNext(
     }
     // TODO(victorgomes): This effectively disable the optimization for `for-of`
     // loops. We need to figure it out a way to re-enable this.
-    if (bytecode_analysis().GetLoopOffsetFor(iterator_.current_offset()) !=
-        -1) {
+    if (IsInsideLoop()) {
       FAIL("we're inside a loop, iterated object map could change");
     }
     auto map = array->map();
@@ -9258,9 +9255,7 @@ std::optional<VirtualObject*>
 MaglevGraphBuilder::TryGetNonEscapingArgumentsObject(ValueNode* value) {
   // Although the arguments object has not been changed so far, since it is not
   // escaping, it could be modified after this bytecode if it is inside a loop.
-  if (bytecode_analysis().GetLoopOffsetFor(iterator_.current_offset()) != -1) {
-    return {};
-  }
+  if (IsInsideLoop()) return {};
   if (!value->Is<InlinedAllocation>()) return {};
   InlinedAllocation* alloc = value->Cast<InlinedAllocation>();
   // TODO(victorgomes): We can probably loosen the IsNotEscaping requirement if
