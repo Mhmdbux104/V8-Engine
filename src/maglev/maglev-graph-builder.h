@@ -2760,6 +2760,20 @@ class MaglevGraphBuilder {
     return is_inline() && (argument_count() != parameter_count());
   }
 
+  bool IsInsideLoopForOffset(int offset) const {
+    // TODO(victorgomes): Consider the cases we're inside a peel.
+    if (bytecode_analysis().GetLoopOffsetFor(offset) != -1) return true;
+    if (!caller_bytecode_offset_.IsNone()) {
+      DCHECK(is_inline());
+      return parent_->IsInsideLoopForOffset(caller_bytecode_offset_.ToInt());
+    }
+    return false;
+  }
+
+  bool IsInsideLoop() const {
+    return IsInsideLoopForOffset(iterator_.current_offset());
+  }
+
   // The fake offset used as a target for all exits of an inlined function.
   int inline_exit_offset() const {
     DCHECK(is_inline());
