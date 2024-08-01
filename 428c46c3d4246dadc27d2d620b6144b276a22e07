@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fbc9bfc_c76f6384",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-01T12:26:43Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "428c46c3d4246dadc27d2d620b6144b276a22e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c7f819_f792ece5",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3422,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-01T12:26:43Z",
+      "side": 1,
+      "message": "nit: formatting (how did `git cl upload` let this through?)",
+      "range": {
+        "startLine": 3422,
+        "startChar": 74,
+        "endLine": 3422,
+        "endChar": 75
+      },
+      "revId": "428c46c3d4246dadc27d2d620b6144b276a22e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
