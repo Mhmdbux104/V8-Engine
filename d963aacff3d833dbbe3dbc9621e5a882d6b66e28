@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "792d35ac_5084e4e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-01T23:03:27Z",
+      "side": 1,
+      "message": "@syg@chromium.org answered some comments and posted a couple of questions.",
+      "revId": "d963aacff3d833dbbe3dbc9621e5a882d6b66e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e85bdb3_600bd4e9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3110,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-01T23:03:27Z",
+      "side": 1,
+      "message": "@syg@chromium.org For simplicity, I ended up reusing the `.accessor-storage-` strings that we define in the parser instead of the `\u003cname\u003e accessor storage` string from the spec. This works fine except for the following:\n1. These are the names that will show up in devtools.\n2. A property can share a name with the corresponding property of their parent class, i.e. for classes `class C {accessor x}` and `class D extends C {accessor y}`, if `d \u003d new D()`, then `d.x` and `d.y` will share the name `.accessor-storage-0`, (but a different private symbol).\n\nAgain, this seems to be a devtools issue only, so I\u0027m wondering if it\u0027s worth doing modifications to the private name we store here or if this can be solved in the devtools side.",
+      "range": {
+        "startLine": 3110,
+        "startChar": 12,
+        "endLine": 3110,
+        "endChar": 59
+      },
+      "revId": "d963aacff3d833dbbe3dbc9621e5a882d6b66e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4465ce60_38c223e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-01T23:03:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20e6d820_7f9a9a2b",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a2954818_4cc68a7b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 20
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa27d982_cf995766",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2686,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-01T23:03:27Z",
+      "side": 1,
+      "message": "Yes, doing it in this way avoids adding extra empty fields to non-auto-accessor instances of `ClassLiteralProperty`. Although I agree it\u0027s strange to have it as an expression, I\u0027ll think about it a little more.",
+      "parentUuid": "c2abdca8_89cc301e",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e315a5e_e31a9874",
         "filename": "src/ast/ast.h",
         "patchSetId": 20
@@ -65,6 +101,24 @@
       "writtenOn": "2024-08-01T21:56:18Z",
       "side": 1,
       "message": "Naming nit: it\u0027d be good to clearly label that the getter/setter are synthetic, while the initializer occurs in source text.",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b71b809_3ab28aee",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-01T23:03:27Z",
+      "side": 1,
+      "message": "Something like `generate_getter` and `generate_setter`?",
+      "parentUuid": "2e315a5e_e31a9874",
       "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b5ac873_5e9e2ba2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3231,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-01T23:03:27Z",
+      "side": 1,
+      "message": "I initially added it because the feature is flagged but I\u0027m hesitant about it, that\u0027s what I removed it from other places (missed this one). I don\u0027t really have a sense of how much a class property type should be used to mark it as unlikely. I see that fields are [marked as UNLIKELY](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/parsing/parser-base.h;drc\u003d8f477f936c9b9e6b4c9f35a8ccc5e65bd4cb7f4e;l\u003d5034) in the parser, which is not something I\u0027d expect. \n\nI think it\u0027s better to just remove it.",
+      "parentUuid": "e6a55fed_c333542b",
+      "range": {
+        "startLine": 3231,
+        "startChar": 8,
+        "endLine": 3231,
+        "endChar": 19
+      },
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "288eab82_a69e3523",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 20
@@ -105,6 +183,24 @@
       "writtenOn": "2024-08-01T21:56:18Z",
       "side": 1,
       "message": "The existence of this empty visit function makes me feel strong about my above comment about `AutoAccessorInfo`.",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f368840_b1dee765",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3318,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-01T23:03:27Z",
+      "side": 1,
+      "message": "If we keep it as an expression. I can make it visit the user defined initializer, which is in sync with some other visitors and would at least put some content in this function.",
+      "parentUuid": "288eab82_a69e3523",
       "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -185,6 +281,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5320372c_768238bb",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 5250,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-01T23:03:27Z",
+      "side": 1,
+      "message": "I was hesitant to add a new `ParsePropertyKind` that will be used only inside classes. But I agree it would look better.",
+      "parentUuid": "e974d079_6ea9a988",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df21a254_61f43f25",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 20
@@ -196,6 +310,24 @@
       "writtenOn": "2024-08-01T21:56:18Z",
       "side": 1,
       "message": "Why should these be eagerly compiled?",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b30e65a_3f6b551b",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-01T23:03:27Z",
+      "side": 1,
+      "message": "I wanted to discuss this with you. The current implementation creates a proxy for the accessor storage name and immediately binds it to the variable declared in the class scope that will eventually hold the private symbol object. This variable is available in class parsing but not in when parsing the lazily compiled function in `Parser::DoParseFunction`, so I\u0027d need a way to make this variable (or a name for a variable lookup) available in `Parser::DoParseFunction`. I\u0027m don\u0027t know how to do this, so I\u0027d appreciate any input here.",
+      "parentUuid": "df21a254_61f43f25",
       "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
