@@ -255,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59545b86_b50a0c6b",
+        "filename": "src/builtins/builtins-string-tsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-01T09:44:47Z",
+      "side": 1,
+      "message": "`CopyStringElements` should now be much more clever with iterating the src and dst string in parallel avoiding any additional index-to-offset computation for the used loads/stores.",
+      "parentUuid": "d0158870_c196b019",
+      "range": {
+        "startLine": 238,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 51
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba2e3e2a_baee0cd3",
         "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
         "patchSetId": 8
@@ -347,6 +371,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74fec3d1_4447ade0",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-01T09:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9195c0d_c6d397ed",
+      "range": {
+        "startLine": 128,
+        "startChar": 13,
+        "endLine": 128,
+        "endChar": 46
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c83eaf01_9a053dc2",
@@ -360,6 +408,30 @@
       "writtenOn": "2024-07-15T10:08:00Z",
       "side": 1,
       "message": "There is no more check",
+      "range": {
+        "startLine": 216,
+        "startChar": 7,
+        "endLine": 216,
+        "endChar": 22
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e291a484_84f586bc",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-01T09:44:47Z",
+      "side": 1,
+      "message": "Now there is.",
+      "parentUuid": "c83eaf01_9a053dc2",
       "range": {
         "startLine": 216,
         "startChar": 7,
@@ -854,6 +926,30 @@
       "side": 1,
       "message": "Unfortunately no. I think the transition is not yet complete and we still have a bot or two that don\u0027t support C++20.",
       "parentUuid": "edb1e531_82ba97d5",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 23
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c658d8_cfb64922",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-01T09:44:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2d37c3f_63ccc10d",
       "range": {
         "startLine": 72,
         "startChar": 7,

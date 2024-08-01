@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec51e24d_55c1fa39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-01T09:44:47Z",
+      "side": 1,
+      "message": "@Leszek: I changed a few things in objects and base. Can you please take a look at that. Thanks",
+      "revId": "690639268d4cc3bfced98a88d3f2a353bfe34099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
