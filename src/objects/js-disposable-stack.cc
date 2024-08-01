@@ -43,7 +43,7 @@ Handle<JSReceiver> JSDisposableStackBase::DisposeResourcesAwaitPoint(
             .ToHandleChecked();
     promise = Cast<JSReceiver>(resolve_result);
   } else {
-    UNIMPLEMENTED();
+    JSPromise::Reject(Cast<JSPromise>(promise), maybe_error.ToHandleChecked());
   }
 
   Handle<Context> async_disposable_stack_context =
@@ -88,8 +88,6 @@ Handle<JSReceiver> JSDisposableStackBase::DisposeResourcesAwaitPoint(
 }
 
 // https://arai-a.github.io/ecma262-compare/?pr=3000&id=sec-disposeresources
-// (TODO:rezvan):
-// https://github.com/tc39/proposal-explicit-resource-management/pull/219
 MaybeHandle<Object> JSDisposableStackBase::DisposeResources(
     Isolate* isolate, DirectHandle<JSDisposableStackBase> disposable_stack,
     MaybeHandle<Object> maybe_original_error,
@@ -98,15 +96,22 @@ MaybeHandle<Object> JSDisposableStackBase::DisposeResources(
 
   DirectHandle<FixedArray> stack(disposable_stack->stack(), isolate);
 
+  // 1. Let needsAwait be false.
+  // 2. Let hasAwaited be false.
+  // `false` is assigned to both in the initialization of the DisposableStack.
+
   int length = disposable_stack->length();
 
   MaybeHandle<Object> result;
   MaybeHandle<Object> maybe_error = maybe_original_error;
   Handle<Object> existing_error;
 
-  // 1. For each element resource of
+  // 3. For each element resource of
   // disposeCapability.[[DisposableResourceStack]], in reverse list order, do
   while (length > 0) {
+    //  a. Let value be resource.[[ResourceValue]].
+    //  b. Let hint be resource.[[Hint]].
+    //  c. Let method be resource.[[DisposeMethod]].
     Tagged<Object> stack_type = stack->get(--length);
 
     Tagged<Object> tagged_method = stack->get(--length);
@@ -117,43 +122,85 @@ MaybeHandle<Object> JSDisposableStackBase::DisposeResources(
 
     Handle<Object> argv[] = {value};
 
-    //  a. Let result be Completion(Dispose(resource.[[ResourceValue]],
-    //  resource.[[Hint]], resource.[[DisposeMethod]])).
     auto stack_type_case = static_cast<int>(Cast<Smi>(stack_type).value());
     DisposeMethodCallType call_type =
         DisposeCallTypeBit::decode(stack_type_case);
     DisposeMethodHint hint = DisposeHintBit::decode(stack_type_case);
 
-    if (call_type == DisposeMethodCallType::kValueIsReceiver) {
-      result = Execution::Call(isolate, method, value, 0, nullptr);
-    } else if (call_type == DisposeMethodCallType::kValueIsArgument) {
-      result = Execution::Call(isolate, method,
-                               ReadOnlyRoots(isolate).undefined_value_handle(),
-                               1, argv);
-    }
-    if (hint == DisposeMethodHint::kAsyncDispose) {
-      DCHECK_NE(resources_type, DisposableStackResourcesType::kAllSync);
+    //  d. If hint is sync-dispose and needsAwait is true and hasAwaited is
+    //  false, then
+    if (hint == DisposeMethodHint::kSyncDispose &&
+        disposable_stack->needsAwait() == true &&
+        disposable_stack->hasAwaited() == false) {
+      //  i. Perform ! Await(undefined).
+      //  ii. Set needsAwait to false.
+      disposable_stack->set_needsAwait(false);
       return DisposeResourcesAwaitPoint(isolate, disposable_stack, length,
-                                        result, maybe_error);
+                                        isolate->factory()->undefined_value(),
+                                        maybe_error);
     }
 
-    //  b. If result is a throw completion, then
-    if (result.is_null() && hint == DisposeMethodHint::kSyncDispose) {
-      maybe_error = HandleErrorInDisposal(isolate, maybe_error);
+    //  e. If method is not undefined, then
+    if (!IsUndefined(*method)) {
+      //    i. Let result be Completion(Call(method, value)).
+      if (call_type == DisposeMethodCallType::kValueIsReceiver) {
+        result = Execution::Call(isolate, method, value, 0, nullptr);
+      } else if (call_type == DisposeMethodCallType::kValueIsArgument) {
+        result = Execution::Call(
+            isolate, method, ReadOnlyRoots(isolate).undefined_value_handle(), 1,
+            argv);
+      }
+
+      if (result.is_null()) {
+        // iii. If result is a throw completion, then
+        DCHECK(isolate->has_exception());
+        Handle<Object> current_error(isolate->exception(), isolate);
+        isolate->clear_internal_exception();
+        maybe_error =
+            HandleErrorInDisposal(isolate, maybe_error, current_error);
+      }
+
+      //  ii. If result is a normal completion and hint is async-dispose, then
+      if (hint == DisposeMethodHint::kAsyncDispose) {
+        //     1. Set result to Completion(Await(result.[[Value]])).
+        //     2. Set hasAwaited to true.
+        DCHECK_NE(resources_type, DisposableStackResourcesType::kAllSync);
+        disposable_stack->set_hasAwaited(true);
+        return DisposeResourcesAwaitPoint(isolate, disposable_stack, length,
+                                          result, maybe_error);
+      }
+
+    } else {
+      //  Else,
+      //  i. Assert: hint is async-dispose.
+      DCHECK(hint == DisposeMethodHint::kAsyncDispose);
+      //  ii. Set needsAwait to true.
+      //  iii. NOTE: This can only indicate a case where either null or
+      //  undefined was the initialized value of an await using declaration.
+      disposable_stack->set_needsAwait(true);
     }
   }
+  // 4. If needsAwait is true and hasAwaited is false, then
+  //   a. Perform ! Await(undefined).
 
-  // 2. NOTE: After disposeCapability has been disposed, it will never be used
+  if (disposable_stack->needsAwait() == true &&
+      disposable_stack->hasAwaited() == false) {
+    disposable_stack->set_hasAwaited(true);
+    return DisposeResourcesAwaitPoint(isolate, disposable_stack, length,
+                                      isolate->factory()->undefined_value(),
+                                      maybe_error);
+  }
+
+  // 5. NOTE: After disposeCapability has been disposed, it will never be used
   // again. The contents of disposeCapability.[[DisposableResourceStack]] can be
   // discarded in implementations, such as by garbage collection, at this point.
-  // 3. Set disposeCapability.[[DisposableResourceStack]] to a new empty List.
+  // 6. Set disposeCapability.[[DisposableResourceStack]] to a new empty List.
   disposable_stack->set_stack(ReadOnlyRoots(isolate).empty_fixed_array());
   disposable_stack->set_length(0);
   disposable_stack->set_state(DisposableStackState::kDisposed);
 
-  // 4. Return ? completion.
-  if (maybe_error.ToHandle(&existing_error) &&
-      !(maybe_error.equals(maybe_original_error))) {
+  // 7. Return ? completion.
+  if (maybe_error.ToHandle(&existing_error)) {
     isolate->Throw(*existing_error);
     return MaybeHandle<Object>();
   }
