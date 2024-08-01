@@ -16,6 +16,41 @@
       "message": "PTAL at this bug-free CL that handles cached external strings efficiently.",
       "revId": "2f9d4a2e79cb5a9a892abb85fa9a04b705685c10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ecaa1c2_2e37aeca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-01T13:11:56Z",
+      "side": 1,
+      "message": "LGTM! :)",
+      "revId": "2f9d4a2e79cb5a9a892abb85fa9a04b705685c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69a2697_8e690d41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-01T13:11:56Z",
+      "side": 1,
+      "message": "😄",
+      "parentUuid": "48de6e6a_004eb305",
+      "revId": "2f9d4a2e79cb5a9a892abb85fa9a04b705685c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
