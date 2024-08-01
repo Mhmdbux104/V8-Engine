@@ -776,6 +776,7 @@ class MaglevCodeGeneratingNodeProcessor {
   }
 
   void PostProcessGraph(Graph* graph) {}
+  void PostProcessPhis(Phi::List*) {}
 
   void PreProcessBasicBlock(BasicBlock* block) {
     if (block->is_loop()) {
@@ -1107,6 +1108,7 @@ class SafepointingNodeProcessor {
   void PreProcessGraph(Graph* graph) {}
   void PostProcessGraph(Graph* graph) {}
   void PreProcessBasicBlock(BasicBlock* block) {}
+  void PostProcessPhis(Phi::List*) {}
   ProcessResult Process(NodeBase* node, const ProcessingState& state) {
     local_isolate_->heap()->Safepoint();
     return ProcessResult::kContinue;

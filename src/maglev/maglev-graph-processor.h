@@ -130,6 +130,9 @@ class GraphProcessor {
             return;
           }
         }
+        node_processor_.PostProcessPhis(block->phis());
+      } else {
+        node_processor_.PostProcessPhis(nullptr);
       }
 
       for (node_it_ = block->nodes().begin();
@@ -204,6 +207,7 @@ class NodeMultiProcessor<> {
                                   const ProcessingState& state) {
     return ProcessResult::kContinue;
   }
+  void PostProcessPhis(Phi::List*) {}
 };
 
 template <typename Processor, typename... Processors>
@@ -240,6 +244,10 @@ class NodeMultiProcessor<Processor, Processors...>
   void PreProcessBasicBlock(BasicBlock* block) {
     processor_.PreProcessBasicBlock(block);
     Base::PreProcessBasicBlock(block);
+  }
+  void PostProcessPhis(Phi::List* phis) {
+    processor_.PostProcessPhis(phis);
+    Base::PostProcessPhis(phis);
   }
 
  private:
