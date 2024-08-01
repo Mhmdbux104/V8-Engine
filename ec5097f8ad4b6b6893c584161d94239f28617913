@@ -92,6 +92,30 @@
       },
       "revId": "ec5097f8ad4b6b6893c584161d94239f28617913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51139fa3_948035f3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-01T10:14:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f8da30df_bb486b93",
+      "range": {
+        "startLine": 1415,
+        "startChar": 28,
+        "endLine": 1415,
+        "endChar": 32
+      },
+      "revId": "ec5097f8ad4b6b6893c584161d94239f28617913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
