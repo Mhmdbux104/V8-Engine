@@ -1,0 +1,220 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e6d820_7f9a9a2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T21:56:18Z",
+      "side": 1,
+      "message": "Nit: line too long",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2954818_4cc68a7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T21:56:18Z",
+      "side": 1,
+      "message": "Leszek, you don\u0027t need to do a full review here: just wanted your opinion on whether it\u0027s still worth it to add new bytecode golden tests.",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2abdca8_89cc301e",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2686,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T21:56:18Z",
+      "side": 1,
+      "message": "I don\u0027t love the `Expression` suffix here because this is basically an administrative node that holds some info -- `accessor foo` production isn\u0027t an expression. It\u0027s really better as something named `AutoAccessorInfo`.\n\nAFAICT the reason this is an `Expression` at all is because `ClassLiteralProperty` expects an `Expression* value`.\n\nIs there another way to organize the `ClassLiteralProperty` struct so this reading confusion doesn\u0027t arise?",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e315a5e_e31a9874",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T21:56:18Z",
+      "side": 1,
+      "message": "Naming nit: it\u0027d be good to clearly label that the getter/setter are synthetic, while the initializer occurs in source text.",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a55fed_c333542b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3231,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T21:56:18Z",
+      "side": 1,
+      "message": "Is this `V8_UNLIKELY` here because it\u0027s still flagged? That is, do you think this should be removed after the feature ships? I\u0027m not sure I have an intuition that once shipped, `accessor` would be a rarely used feature or not. Wonder if TS has any numbers here.",
+      "range": {
+        "startLine": 3231,
+        "startChar": 8,
+        "endLine": 3231,
+        "endChar": 19
+      },
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "288eab82_a69e3523",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3318,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T21:56:18Z",
+      "side": 1,
+      "message": "The existence of this empty visit function makes me feel strong about my above comment about `AutoAccessorInfo`.",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e8dcc3_6d93e523",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3333,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T21:56:18Z",
+      "side": 1,
+      "message": "Readability would benefit from refactoring this to a predicate on `ClassLiteral::Property`.",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "785ccfca_2488f446",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2603,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T21:56:18Z",
+      "side": 1,
+      "message": "Typo: terminator",
+      "range": {
+        "startLine": 2603,
+        "startChar": 24,
+        "endLine": 2603,
+        "endChar": 34
+      },
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e9ad3f_ab654ad6",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T21:56:18Z",
+      "side": 1,
+      "message": "Wow this branch is kinda gross. I don\u0027t have a better idea though...",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e974d079_6ea9a988",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 5250,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T21:56:18Z",
+      "side": 1,
+      "message": "This seems hacky, can ClassPropertyKindFor(prop_info.kind) be correct to start with?",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df21a254_61f43f25",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T21:56:18Z",
+      "side": 1,
+      "message": "Why should these be eagerly compiled?",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa65e7c_f6c11c4a",
+        "filename": "test/unittests/interpreter/bytecode_expectations/PrivateAutoAccessorAccess.golden",
+        "patchSetId": 20
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T21:56:18Z",
+      "side": 1,
+      "message": "I am growing increasingly skeptical about the value of bytecode golden tests and am not sure if we should add new ones. Leszek, WDYT?",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
