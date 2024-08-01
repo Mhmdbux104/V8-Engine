@@ -12,3 +12,13 @@
     assertEquals(firstError, suppressedError.suppressed);
     assertEquals("Test error", suppressedError.message);
 })();
+
+(function TestSuppressedErrorNewTarget() {
+    class MySuppressedError extends SuppressedError {};
+    const firstError = new Error('First error');
+    const secondrror = new Error('Second error');
+    let suppressedError = new MySuppressedError(secondrror, firstError, "Test error");
+    assertEquals(secondrror, suppressedError.error);
+    assertEquals(firstError, suppressedError.suppressed);
+    assertEquals("Test error", suppressedError.message);
+})();
