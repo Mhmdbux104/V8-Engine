@@ -2785,8 +2785,8 @@ void MaglevGraphBuilder::StoreAndCacheContextSlot(ValueNode* context,
                       << std::endl;
           }
           cache.second = nullptr;
-          if (within_effect_tracking_peeling_iteration()) {
-            peeled_loop_effects_->context_slot_written.insert(cache.first);
+          if (is_loop_effect_tracking()) {
+            loop_effects_->context_slot_written.insert(cache.first);
           }
         }
       }
@@ -2795,15 +2795,15 @@ void MaglevGraphBuilder::StoreAndCacheContextSlot(ValueNode* context,
   KnownNodeAspects::LoadedContextSlotsKey key{context, offset};
   auto updated = loaded_context_slots.emplace(key, value);
   if (updated.second) {
-    if (within_effect_tracking_peeling_iteration()) {
-      peeled_loop_effects_->context_slot_written.insert(key);
+    if (is_loop_effect_tracking()) {
+      loop_effects_->context_slot_written.insert(key);
     }
     unobserved_context_slot_stores_[key] = store;
   } else {
     if (updated.first->second != value) {
       updated.first->second = value;
-      if (within_effect_tracking_peeling_iteration()) {
-        peeled_loop_effects_->context_slot_written.insert(key);
+      if (is_loop_effect_tracking()) {
+        loop_effects_->context_slot_written.insert(key);
       }
     }
     if (known_node_aspects().may_have_aliasing_contexts !=
@@ -5844,8 +5844,8 @@ void MaglevGraphBuilder::RecordKnownProperty(
       loaded_properties.try_emplace(key, zone()).first->second;
 
   if (!is_const && IsAnyStore(access_mode)) {
-    if (within_effect_tracking_peeling_iteration()) {
-      peeled_loop_effects_->keys_cleared.insert(key);
+    if (is_loop_effect_tracking()) {
+      loop_effects_->keys_cleared.insert(key);
     }
     // We don't do any aliasing analysis, so stores clobber all other cached
     // loads of a property with that key. We only need to do this for
@@ -5897,14 +5897,13 @@ void MaglevGraphBuilder::RecordKnownProperty(
               << PrintNode(graph_labeller(), value) << std::endl;
   }
 
-  if (IsAnyStore(access_mode) && !is_const &&
-      within_effect_tracking_peeling_iteration()) {
+  if (IsAnyStore(access_mode) && !is_const && is_loop_effect_tracking()) {
     auto updated = props_for_key.emplace(lookup_start_object, value);
     if (updated.second) {
-      peeled_loop_effects_->objects_written.insert(lookup_start_object);
+      loop_effects_->objects_written.insert(lookup_start_object);
     } else if (updated.first->second != value) {
       updated.first->second = value;
-      peeled_loop_effects_->objects_written.insert(lookup_start_object);
+      loop_effects_->objects_written.insert(lookup_start_object);
     }
   } else {
     props_for_key[lookup_start_object] = value;
@@ -11958,6 +11957,19 @@ void MaglevGraphBuilder::OsrAnalyzePrequel() {
   }
 }
 
+void MaglevGraphBuilder::EndLoopEffects(int loop_header) {
+  // TODO(olivf): Update merge states dominated by the loop header with
+  // information we now know to be unaffected by the loop.
+  LoopEffects* inner_effects = loop_effects_;
+  loop_effects_stack_.pop_back();
+  if (!loop_effects_stack_.empty()) {
+    loop_effects_ = loop_effects_stack_.back();
+    loop_effects_->Merge(inner_effects);
+  } else {
+    loop_effects_ = nullptr;
+  }
+}
+
 void MaglevGraphBuilder::VisitJumpLoop() {
   const uint32_t relative_jump_bytecode_offset =
       iterator_.GetUnsignedImmediateOperand(0);
@@ -12000,6 +12012,7 @@ void MaglevGraphBuilder::VisitJumpLoop() {
       DCHECK(!in_peeled_iteration());
     }
   }
+  EndLoopEffects(target);
 }
 void MaglevGraphBuilder::VisitJump() {
   BasicBlock* block =
