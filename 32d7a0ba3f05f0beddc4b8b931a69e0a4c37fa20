@@ -16,6 +16,40 @@
       "message": "I think moving the first part and not the whole builtin to c++ is sufficient to fix the issue and use stack-trace capabilities. If you disagree, please let me know and I will move the whole builtin. Also, how to give the external contributor credit here? Writing their name was weird to me. Isn\u0027t it better to ask them to file an issue so we can point out to the issue here?",
       "revId": "32d7a0ba3f05f0beddc4b8b931a69e0a4c37fa20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc7dd0d_9ac9a27e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T22:04:58Z",
+      "side": 1,
+      "message": "lgtm, thanks for fixing. Please add a test for this. You\u0027d get a different new.target than target from doing a `class MySuppressedError extends SuppressedError`.",
+      "revId": "32d7a0ba3f05f0beddc4b8b931a69e0a4c37fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f83c1e39_1e079e62",
+        "filename": "src/runtime/runtime-promise.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-01T22:04:58Z",
+      "side": 1,
+      "message": "Kind of weird to effectively hardcode the first argument but pass it in as an argument anyway, though I see that it\u0027s to be consistent with ConstructAggregateErrorHelper.",
+      "revId": "32d7a0ba3f05f0beddc4b8b931a69e0a4c37fa20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
