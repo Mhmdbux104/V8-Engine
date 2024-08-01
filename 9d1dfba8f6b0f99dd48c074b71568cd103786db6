@@ -176,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81be4f1b_3a989d62",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2036,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-01T09:46:18Z",
+      "side": 1,
+      "message": "Sounds good, why not :)",
+      "parentUuid": "56f8b17d_7fa9e69f",
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cb7fce3_b2921a84",
@@ -707,6 +725,30 @@
       "side": 1,
       "message": "It\u0027s not art, but hopefully with the patterns defined as arrays, and comments, this becomes more clear.",
       "parentUuid": "2334b146_ce740d42",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 1
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7abe8625_fbf901ae",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-01T09:46:18Z",
+      "side": 1,
+      "message": "Yea, much better, thanks :)",
+      "parentUuid": "288cda51_0b6243d8",
       "range": {
         "startLine": 183,
         "startChar": 0,
