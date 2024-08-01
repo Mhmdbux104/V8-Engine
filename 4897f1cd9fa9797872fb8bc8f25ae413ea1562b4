@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af365f7_3fcce28c",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-08-01T09:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "677567b2_c8dbbe00",
+      "range": {
+        "startLine": 334,
+        "startChar": 2,
+        "endLine": 334,
+        "endChar": 9
+      },
+      "revId": "4897f1cd9fa9797872fb8bc8f25ae413ea1562b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6083b165_21362788",
@@ -88,6 +112,30 @@
       "writtenOn": "2024-07-30T14:31:00Z",
       "side": 1,
       "message": "Nah, we won\u0027t implement new features in the \u0027fan.",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 45
+      },
+      "revId": "4897f1cd9fa9797872fb8bc8f25ae413ea1562b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddd71e9b_2977c066",
+        "filename": "src/compiler/wasm-gc-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-08-01T09:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6083b165_21362788",
       "range": {
         "startLine": 204,
         "startChar": 0,
@@ -158,6 +206,30 @@
       "writtenOn": "2024-07-30T14:31:00Z",
       "side": 1,
       "message": "I think this comment can be dropped?",
+      "range": {
+        "startLine": 533,
+        "startChar": 2,
+        "endLine": 535,
+        "endChar": 32
+      },
+      "revId": "4897f1cd9fa9797872fb8bc8f25ae413ea1562b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d8c271a_5f0277cd",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-08-01T09:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20e2780c_b173137f",
       "range": {
         "startLine": 533,
         "startChar": 2,
@@ -252,6 +324,30 @@
       "writtenOn": "2024-07-30T14:31:00Z",
       "side": 1,
       "message": "Don\u0027t you want to disallow shared arrays too? Most of the rest of this CL doesn\u0027t seem to handle them yet.",
+      "range": {
+        "startLine": 583,
+        "startChar": 11,
+        "endLine": 583,
+        "endChar": 29
+      },
+      "revId": "4897f1cd9fa9797872fb8bc8f25ae413ea1562b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21187bd4_3ba5dbc3",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-08-01T09:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c707d7a_79c9963b",
       "range": {
         "startLine": 583,
         "startChar": 11,
