@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d43642_3ef098f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Okay, let me know what you think of the updated message.",
+      "parentUuid": "78a382d9_7b4510cc",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ed3992c5_396c0430",
@@ -99,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c011a8b8_70fa315e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37c4eea8_2d9a13b2",
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e6ea289_bacdc41b",
@@ -139,6 +181,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06461c3b_270a7ba0",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cb7fce3_b2921a84",
+      "range": {
+        "startLine": 2050,
+        "startChar": 9,
+        "endLine": 2050,
+        "endChar": 21
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c9cf2d7_dfee86d6",
@@ -152,6 +218,30 @@
       "writtenOn": "2024-07-29T16:34:41Z",
       "side": 1,
       "message": "`V\u003cSimd128\u003e`",
+      "range": {
+        "startLine": 2051,
+        "startChar": 15,
+        "endLine": 2051,
+        "endChar": 22
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58402c5f_2b3445dd",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2051,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c9cf2d7_dfee86d6",
       "range": {
         "startLine": 2051,
         "startChar": 15,
@@ -185,6 +275,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfcfad33_d4f0e4c5",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4678acc6_afebe513",
+      "range": {
+        "startLine": 2062,
+        "startChar": 15,
+        "endLine": 2062,
+        "endChar": 46
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1be1d90_159afaa7",
@@ -198,6 +312,30 @@
       "writtenOn": "2024-07-29T16:34:41Z",
       "side": 1,
       "message": "Please just take the Kind of the binop as input (so that it\u0027s a bit more obvious on the caller side that nothing weird will happen with that binop :p).",
+      "range": {
+        "startLine": 2063,
+        "startChar": 15,
+        "endLine": 2063,
+        "endChar": 42
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c8d2e0_00e7e456",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1be1d90_159afaa7",
       "range": {
         "startLine": 2063,
         "startChar": 15,
@@ -302,6 +440,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eafa3bf7_6e0e7ab4",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36d600f4_065b0e95",
+      "range": {
+        "startLine": 2094,
+        "startChar": 11,
+        "endLine": 2094,
+        "endChar": 18
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39258169_01f0d1b3",
@@ -315,6 +477,30 @@
       "writtenOn": "2024-07-29T16:34:41Z",
       "side": 1,
       "message": "I don\u0027t really see how this is matching the tree of binops and shuffles it\u0027s supposed to match. In particular, this is ignoring the non-shuffle input of every binop, and I don\u0027t see how that\u0027s correct. Like if I take the examples you\u0027ve put above:\n\n```\n    // input    \u003d (V\u003cSimd128\u003e)\n    // shuffle1 \u003d (Simd128ShuffleOp input, input, [ 2, 3, X, X])\n    // add1     \u003d (Simd128BinopOp input, shuffle1)\n    // shuffle2 \u003d (Simd128ShuffleOp add1, add1, [1, X, X, X])\n    // add2     \u003d (Simd128BinopOp add1, shuffle2)\n    // result   \u003d (ExtractLaneOp add2, 0)\n```\n\nAnd I change `add2` to be:\n\n```\n    // add2     \u003d (Simd128BinopOp \u003csome random Simd128 value\u003e, shuffle2)\n```\n\nIt looks to me like this loop is still happily matching the whole thing as something that can be optimized.\n\nAm I missing something?",
+      "range": {
+        "startLine": 2091,
+        "startChar": 0,
+        "endLine": 2103,
+        "endChar": 5
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "062811cc_9b78e2cf",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "You\u0027re right, I\u0027ve lost this check somewhere along the way.",
+      "parentUuid": "39258169_01f0d1b3",
       "range": {
         "startLine": 2091,
         "startChar": 0,
@@ -348,6 +534,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67910533_dd129ffc",
+        "filename": "src/compiler/turboshaft/opmasks.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4419860_e48a0a52",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 80
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9262091b_93c36322",
@@ -371,6 +581,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d2a9ae_0a1b7052",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9262091b_93c36322",
+      "range": {
+        "startLine": 1671,
+        "startChar": 0,
+        "endLine": 1679,
+        "endChar": 1
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "382b5112_d0fd1efc",
@@ -384,6 +618,30 @@
       "writtenOn": "2024-07-29T16:34:41Z",
       "side": 1,
       "message": "Do you have a test that breaks if you got this wrong and it should be\n```\nshuffle64x2[0] \u003d 1;\nshuffle64x2[1] \u003d 0;\n```\n?",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 23
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c97cef3_574e5110",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "382b5112_d0fd1efc",
       "range": {
         "startLine": 99,
         "startChar": 4,
@@ -419,6 +677,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "288cda51_0b6243d8",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "It\u0027s not art, but hopefully with the patterns defined as arrays, and comments, this becomes more clear.",
+      "parentUuid": "2334b146_ce740d42",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 1
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4231d747_9f6967ca",
         "filename": "src/wasm/simd-shuffle.cc",
         "patchSetId": 5
@@ -430,6 +712,30 @@
       "writtenOn": "2024-07-29T16:34:41Z",
       "side": 1,
       "message": "Can you write this as:\n\n```\nconstexpr uint8_t low_pattern_arr \u003d { 15, 14, 13, 12, 11, 10, 9, 8 };\nuint64_t low_pattern \u003d reinterpret_cast\u003cconst uint64_t*\u003e(low_pattern_arr)[0];\n```\n\nAt first sight, the `0x0F0E0D0C0B0A0908` constant looks like \"ok, weird magic going on\" imo, but in fact it\u0027s not that weird, and using an array helps make it clearer what\u0027s happening.\n\n(I guess that you can then drop the ReverseBytes on big-endian architectures)\n\nEDIT: alternatively, put a comment at the beginning of the namespace explaining how to read the constants.",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 54
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "622a8658_1f7eb120",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Having the array SGTM, these aren\u0027t pleasant to look at!",
+      "parentUuid": "4231d747_9f6967ca",
       "range": {
         "startLine": 207,
         "startChar": 2,
@@ -453,6 +759,30 @@
       "writtenOn": "2024-07-29T16:34:41Z",
       "side": 1,
       "message": "This should be `low_shuffle \u003d base::bits::ReverseBytes(low_shuffle)` (replace `shuffle` by `low_shuffle` in this line)",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 46
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe877e2_c22ce011",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19ce07bc_edd66360",
       "range": {
         "startLine": 210,
         "startChar": 2,
@@ -509,6 +839,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a32fd0_6407af88",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f31ee131_030d4e8b",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 46
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b0a54c_5c6943a4",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49778c5d_205ee1af",
+      "range": {
+        "startLine": 217,
+        "startChar": 12,
+        "endLine": 217,
+        "endChar": 20
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "639194fa_65c2559c",
@@ -532,6 +910,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d6f55b_5af77f4e",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "639194fa_65c2559c",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 10
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "367b18df_e7f57152",
@@ -545,6 +947,30 @@
       "writtenOn": "2024-07-29T16:34:41Z",
       "side": 1,
       "message": "same thing (but the other thing)",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 6
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9fbe462_05b9d488",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "367b18df_e7f57152",
       "range": {
         "startLine": 219,
         "startChar": 0,
@@ -601,6 +1027,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08833386_f259a0b1",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcd5d8aa_dc9a080d",
+      "range": {
+        "startLine": 227,
+        "startChar": 12,
+        "endLine": 227,
+        "endChar": 20
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9699cdaa_bbf88c85",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f6195da_6573889d",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 42
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "939d4b47_f0f253d1",
@@ -647,6 +1121,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b7df146_dd0f3d87",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfe68908_116acb1c",
+      "range": {
+        "startLine": 228,
+        "startChar": 2,
+        "endLine": 228,
+        "endChar": 10
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd79d69_5d2e6089",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "939d4b47_f0f253d1",
+      "range": {
+        "startLine": 228,
+        "startChar": 49,
+        "endLine": 228,
+        "endChar": 57
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9984d070_b27c2e0f",
@@ -660,6 +1182,30 @@
       "writtenOn": "2024-07-29T16:34:41Z",
       "side": 1,
       "message": "same thing (but the other thing)",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 6
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3024dffc_af2c9e24",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9984d070_b27c2e0f",
       "range": {
         "startLine": 229,
         "startChar": 0,
@@ -693,6 +1239,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2588b821_5589500a",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "441b5eb2_dc9a6a5f",
+      "range": {
+        "startLine": 271,
+        "startChar": 9,
+        "endLine": 271,
+        "endChar": 49
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5e053f5_4a092dd0",
@@ -706,6 +1276,30 @@
       "writtenOn": "2024-07-30T10:08:02Z",
       "side": 1,
       "message": "This should be `1` I guess, given that we only use one local? (same for the other test cases)",
+      "range": {
+        "startLine": 13,
+        "startChar": 68,
+        "endLine": 13,
+        "endChar": 69
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "670f1904_59d5e37f",
+        "filename": "test/mjsunit/wasm/turboshaft/reduction-shuffle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5e053f5_4a092dd0",
       "range": {
         "startLine": 13,
         "startChar": 68,
@@ -739,6 +1333,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f77cb95_3b829b8d",
+        "filename": "test/mjsunit/wasm/turboshaft/reduction-shuffle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Yeah, fair enough.",
+      "parentUuid": "d6fae522_9c5e6e2b",
+      "range": {
+        "startLine": 18,
+        "startChar": 68,
+        "endLine": 18,
+        "endChar": 75
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f70b4b73_19af4b41",
@@ -762,6 +1380,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "278f5149_782f13c7",
+        "filename": "test/mjsunit/wasm/turboshaft/reduction-shuffle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "f70b4b73_19af4b41",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "722d94ee_0edac53f",
@@ -775,6 +1417,30 @@
       "writtenOn": "2024-07-30T10:08:02Z",
       "side": 1,
       "message": "IIUC this produces `0.2` as a result +- rounding?\nI\u0027m not sure if V8 guarantees \"floating point stabilitiy\" in the otimizations, so maybe an `assertEqualsDelta` could make this simpler and more obvious.\n\nThe inputs should also be larger (and probably non-zero) to make this a more interesting test case.\nGiven that compiling and instantiating the wasm module is way more expensive than running the functions, we could also define a list of inputs and expected outputs and test all of them. (Having some special values here like `NaN` and `Inf` could be helpful as well.)",
+      "range": {
+        "startLine": 261,
+        "startChar": 15,
+        "endLine": 261,
+        "endChar": 33
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723bd473_75be9204",
+        "filename": "test/mjsunit/wasm/turboshaft/reduction-shuffle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "I would hope, as a wasm engine, we can rely on stability? I will certainly add more cases though.",
+      "parentUuid": "722d94ee_0edac53f",
       "range": {
         "startLine": 261,
         "startChar": 15,
@@ -831,6 +1497,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e4b59c_a92155ad",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2233,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "798e324f_c932cea8",
+      "range": {
+        "startLine": 2233,
+        "startChar": 4,
+        "endLine": 2233,
+        "endChar": 11
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "601f418c_9ccda093",
@@ -877,6 +1567,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26baa00c_08fc9955",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c1c00a7_caa4e575",
+      "range": {
+        "startLine": 410,
+        "startChar": 35,
+        "endLine": 410,
+        "endChar": 42
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b396339f_615d87f4",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "601f418c_9ccda093",
+      "range": {
+        "startLine": 410,
+        "startChar": 4,
+        "endLine": 410,
+        "endChar": 7
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93a9863a_e45d7d9c",
@@ -890,6 +1628,30 @@
       "writtenOn": "2024-07-30T08:28:02Z",
       "side": 1,
       "message": "Since all uses of this macro use `AddReduce` for `Op`, maybe remove this param and hard-code `AddReduce` inside the macro?",
+      "range": {
+        "startLine": 424,
+        "startChar": 28,
+        "endLine": 424,
+        "endChar": 30
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3319f14_d225ba9f",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93a9863a_e45d7d9c",
       "range": {
         "startLine": 424,
         "startChar": 28,
@@ -946,6 +1708,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3be515_1c1d1915",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60415732_6eb1e322",
+      "range": {
+        "startLine": 425,
+        "startChar": 4,
+        "endLine": 425,
+        "endChar": 7
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5fc900_55e0c271",
+        "filename": "test/unittests/compiler/backend/turboshaft-instruction-selector-unittest.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f0fb71c_aa1b5586",
+      "range": {
+        "startLine": 425,
+        "startChar": 18,
+        "endLine": 425,
+        "endChar": 25
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1664732e_7b0ae8e1",
@@ -969,6 +1779,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ad278e_b227b0fd",
+        "filename": "test/unittests/compiler/turboshaft/wasm-simd-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1664732e_7b0ae8e1",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 8
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94afd6e4_779c1dda",
@@ -982,6 +1816,30 @@
       "writtenOn": "2024-07-30T08:28:02Z",
       "side": 1,
       "message": "This is `0` because for Float32, your optimization matches Pairwise reductions and not UpperToLower? Please add a comment.",
+      "range": {
+        "startLine": 43,
+        "startChar": 50,
+        "endLine": 43,
+        "endChar": 52
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1978abc9_f200e1c0",
+        "filename": "test/unittests/compiler/turboshaft/wasm-simd-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-08-01T09:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94afd6e4_779c1dda",
       "range": {
         "startLine": 43,
         "startChar": 50,
