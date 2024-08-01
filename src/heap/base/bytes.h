@@ -58,6 +58,26 @@ inline double AverageSpeed(
       static_cast<double>(min_non_empty_speed));
 }
 
+class SmoothedBytesAndDuration {
+ public:
+  SmoothedBytesAndDuration(v8::base::TimeDelta decay_rate)
+      : decay_(decay_rate) {}
+
+  void Update(BytesAndDuration bytes_and_duration) {
+    double new_rate = bytes_and_duration.bytes /
+                      bytes_and_duration.duration.InMillisecondsF();
+    rate_ = new_rate + (rate_ - new_rate) *
+                           exp2(-bytes_and_duration.duration.InMillisecondsF() /
+                                decay_.InMillisecondsF());
+  }
+  // Return memory (in bytes) over time (in millis).
+  double rate() const { return rate_; }
+
+ private:
+  double rate_ = 0;
+  const v8::base::TimeDelta decay_;
+};
+
 }  // namespace heap::base
 
 #endif  // V8_HEAP_BASE_BYTES_H_
