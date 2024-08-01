@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb2a44d_42ee4583",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-01T08:25:50Z",
+      "side": 1,
+      "message": "in the future, please avoid doing unrelated code style changes like this in a patch, even if they\u0027re the right thing to do -- it makes the patch larger to review for no good reason, and messes up git blame history. I won\u0027t make you revert all the namespace nesting here now, but please keep this in mind for future contributions.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "397c41d50008d15f18d68e53b581b5e7514c61f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "420cd845_32be7e8a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-01T08:25:50Z",
+      "side": 1,
+      "message": "what warnings were suppressed? I don\u0027t see any suppressions in the code.",
+      "range": {
+        "startLine": 14,
+        "startChar": 28,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "397c41d50008d15f18d68e53b581b5e7514c61f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2bdc4696_5a4d6002",
@@ -14,6 +60,98 @@
       "writtenOn": "2024-08-01T06:27:35Z",
       "side": 1,
       "message": "PTAL THANK YOU",
+      "revId": "397c41d50008d15f18d68e53b581b5e7514c61f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b21f45_3c948f58",
+        "filename": "src/maglev/maglev-compilation-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-01T08:25:50Z",
+      "side": 1,
+      "message": "please keep this where it was, it\u0027s still maglev headers despite being optionally included",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 6
+      },
+      "revId": "397c41d50008d15f18d68e53b581b5e7514c61f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "777b60e5_dc179c9f",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-01T08:25:50Z",
+      "side": 1,
+      "message": "please revert, this is an irrelevant change and not consistent with V8 code style",
+      "range": {
+        "startLine": 1248,
+        "startChar": 39,
+        "endLine": 1248,
+        "endChar": 40
+      },
+      "revId": "397c41d50008d15f18d68e53b581b5e7514c61f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b13fc81_ec9b7065",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-01T08:25:50Z",
+      "side": 1,
+      "message": "please keep this where it was, it\u0027s still a maglev header despite being optionally included",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 6
+      },
+      "revId": "397c41d50008d15f18d68e53b581b5e7514c61f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e492ac9b_433fac09",
+        "filename": "test/unittests/wasm/memory-protection-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-01T08:25:50Z",
+      "side": 1,
+      "message": "please keep this where it was, it\u0027s still a \"system header\" even though it\u0027s included conditionally.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 3
+      },
       "revId": "397c41d50008d15f18d68e53b581b5e7514c61f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
