@@ -16,6 +16,46 @@
       "message": "@seth.brenith@microsoft.com PTAL. This still requires bytecode expectations tests, but I\u0027ll add them when I figure out how to make the bytecode-generator work with the decorators flag.",
       "revId": "365cfae229bbd900b195416c544a06ceb8571baa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8335b325_ee3e91ef",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-08-01T15:03:21Z",
+      "side": 1,
+      "message": "Nit: this if/else pattern is repeated a bunch of times; might it be possible to define a helper function?",
+      "revId": "365cfae229bbd900b195416c544a06ceb8571baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f581ea70_c0c0a32d",
+        "filename": "test/unittests/parser/parsing-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5962,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-08-01T15:03:21Z",
+      "side": 1,
+      "message": "nit: public",
+      "range": {
+        "startLine": 5962,
+        "startChar": 13,
+        "endLine": 5962,
+        "endChar": 20
+      },
+      "revId": "365cfae229bbd900b195416c544a06ceb8571baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
