@@ -3177,12 +3177,37 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
                                   HoleCheckMode::kElided);
         }
       }
-
       DCHECK(!property->is_private());
 
       if (property->kind() == ClassLiteral::Property::FIELD) {
         // We don't compute field's value here, but instead do it in the
         // initializer function.
+        continue;
+      }
+
+      if (property->kind() == ClassLiteral::Property::AUTO_ACCESSOR) {
+        {
+          RegisterAllocationScope private_name_register_scope(this);
+          Register name_register = register_allocator()->NewRegister();
+          Variable* accessor_storage_private_name_var =
+              property->value()
+                  ->AsAutoAccessorExpression()
+                  ->accessor_storage_name_proxy()
+                  ->var();
+          builder()
+              ->LoadLiteral(accessor_storage_private_name_var->raw_name())
+              .StoreAccumulatorInRegister(name_register)
+              .CallRuntime(Runtime::kCreatePrivateNameSymbol, name_register);
+          BuildVariableAssignment(accessor_storage_private_name_var,
+                                  Token::kInit, HoleCheckMode::kElided);
+        }
+
+        Register getter = register_allocator()->GrowRegisterList(&args);
+        Register setter = register_allocator()->GrowRegisterList(&args);
+        AutoAccessorExpression* auto_accessor_expression =
+            property->value()->AsAutoAccessorExpression();
+        VisitForRegisterValue(auto_accessor_expression->getter(), getter);
+        VisitForRegisterValue(auto_accessor_expression->setter(), setter);
         continue;
       }
 
