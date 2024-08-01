@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "240d59d8_dba17b09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1558707
+      },
+      "writtenOn": "2024-08-01T08:38:23Z",
+      "side": 1,
+      "message": "*when checking if virtual object accesses are inside a loop",
+      "revId": "ce4afbc3731e975051c199599f22617bf3ae9182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "681601ff_253b9d45",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-08-01T08:28:43Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "ce4afbc3731e975051c199599f22617bf3ae9182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05088266_0d1ee0d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1558707
+      },
+      "writtenOn": "2024-08-01T08:38:23Z",
+      "side": 1,
+      "message": "lgtm % commit message",
       "revId": "ce4afbc3731e975051c199599f22617bf3ae9182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
