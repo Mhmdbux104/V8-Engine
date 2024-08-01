@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb1d04c_15e0fe81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-01T11:32:37Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "b13b3596fa0cfae273475199b1b5726e0165bd37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c380312b_e2c9f8b3",
@@ -48,6 +65,30 @@
       "writtenOn": "2024-08-01T11:20:12Z",
       "side": 1,
       "message": "When is this used?",
+      "range": {
+        "startLine": 1084,
+        "startChar": 6,
+        "endLine": 1084,
+        "endChar": 17
+      },
+      "revId": "b13b3596fa0cfae273475199b1b5726e0165bd37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3ad2ec_13e7813b",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-01T11:32:37Z",
+      "side": 1,
+      "message": "currently only for DCHECK\u0027ing that we push and pop loop effects in the correct order.",
+      "parentUuid": "c380312b_e2c9f8b3",
       "range": {
         "startLine": 1084,
         "startChar": 6,
