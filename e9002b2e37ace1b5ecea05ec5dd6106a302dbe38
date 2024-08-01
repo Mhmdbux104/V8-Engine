@@ -16,6 +16,52 @@
       "message": "PTAL! I\u0027ve enabled the flag in Patchset 1 to check and passed all tests.",
       "revId": "e9002b2e37ace1b5ecea05ec5dd6106a302dbe38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4ac182_9e2ff3be",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-01T08:28:04Z",
+      "side": 1,
+      "message": "doesn\u0027t escaping a context already escape things it references (including the parent context)?",
+      "range": {
+        "startLine": 162,
+        "startChar": 14,
+        "endLine": 162,
+        "endChar": 33
+      },
+      "revId": "e9002b2e37ace1b5ecea05ec5dd6106a302dbe38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42876a01_fed94344",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4159,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-01T08:28:04Z",
+      "side": 1,
+      "message": "is this something we can DCHECK, in case the \"currently\" changes in the future?",
+      "range": {
+        "startLine": 4159,
+        "startChar": 62,
+        "endLine": 4159,
+        "endChar": 71
+      },
+      "revId": "e9002b2e37ace1b5ecea05ec5dd6106a302dbe38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
