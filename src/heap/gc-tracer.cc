@@ -363,7 +363,6 @@ void GCTracer::StopObservablePause(GarbageCollector collector,
       DCHECK(current_.incremental_marking_duration.IsZero());
     }
     RecordGCSumCounters();
-    combined_mark_compact_speed_cache_ = 0.0;
     long_task_stats->gc_full_atomic_wall_clock_duration_us +=
         duration.InMicroseconds();
     RecordMutatorUtilization(current_.end_time,
@@ -1194,14 +1193,9 @@ std::optional<base::TimeDelta> GCTracer::AverageTimeToIncrementalMarkingTask()
   return average_time_to_incremental_marking_task_;
 }
 
-void GCTracer::RecordEmbedderSpeed(size_t bytes, double duration) {
-  if (duration == 0 || bytes == 0) return;
-  double current_speed = bytes / duration;
-  if (recorded_embedder_speed_ == 0.0) {
-    recorded_embedder_speed_ = current_speed;
-  } else {
-    recorded_embedder_speed_ = (recorded_embedder_speed_ + current_speed) / 2;
-  }
+void GCTracer::RecordEmbedderMarkingSpeed(size_t bytes,
+                                          base::TimeDelta duration) {
+  recorded_embedder_marking_ = BytesAndDuration(bytes, duration);
 }
 
 void GCTracer::RecordMutatorUtilization(base::TimeTicks mark_compact_end_time,
@@ -1253,10 +1247,11 @@ double GCTracer::IncrementalMarkingSpeedInBytesPerMillisecond() const {
   return kConservativeSpeedInBytesPerMillisecond;
 }
 
-double GCTracer::EmbedderSpeedInBytesPerMillisecond() const {
+double GCTracer::EmbedderMarkingSpeedInBytesPerMillisecond() const {
   // Note: Returning 0 is ok here as callers check for whether embedder speeds
   // have been recorded at all.
-  return recorded_embedder_speed_;
+  return recorded_embedder_marking_.bytes /
+         recorded_embedder_marking_.duration.InMillisecondsF();
 }
 
 double GCTracer::YoungGenerationSpeedInBytesPerMillisecond(
@@ -1280,6 +1275,16 @@ double GCTracer::MarkCompactSpeedInBytesPerMillisecond() const {
 
 double GCTracer::FinalIncrementalMarkCompactSpeedInBytesPerMillisecond() const {
   return BoundedAverageSpeed(recorded_incremental_mark_compacts_);
+}
+
+double GCTracer::UnifiedGCSpeedInBytesPerMillisecond() const {
+  if (recorded_major_total_.duration.IsZero() &&
+      recorded_embedder_marking_.duration.IsZero()) {
+    return 0.0;
+  }
+  return (recorded_major_total_.bytes + recorded_embedder_marking_.bytes) /
+         (recorded_major_total_.duration + recorded_embedder_marking_.duration)
+             .InMillisecondsF();
 }
 
 double GCTracer::CombinedMarkCompactSpeedInBytesPerMillisecond() {
@@ -1453,6 +1458,9 @@ void GCTracer::RecordGCSumCounters() {
     marking_background_duration =
         background_scopes_[Scope::MC_BACKGROUND_MARKING];
   }
+
+  recorded_major_total_ =
+      BytesAndDuration(current_.end_object_size, overall_duration);
 
   // Emit trace event counters.
   TRACE_EVENT_INSTANT2(
