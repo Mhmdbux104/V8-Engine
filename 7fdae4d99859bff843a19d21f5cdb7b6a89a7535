@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ece07e_29976f36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-01T23:12:22Z",
+      "side": 1,
+      "message": "@syg@chromium.org some things might change with the feedback from the private-accessors CL, but could you give this one an initial review? Thanks!",
+      "revId": "7fdae4d99859bff843a19d21f5cdb7b6a89a7535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

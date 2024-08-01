@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3a47c6_8c6419a1",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-01T23:12:22Z",
+      "side": 1,
+      "message": "Done. Turns out there was another bug in all this index handling. Thanks!",
+      "parentUuid": "8335b325_ee3e91ef",
+      "revId": "365cfae229bbd900b195416c544a06ceb8571baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f581ea70_c0c0a32d",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-08-01T15:03:21Z",
       "side": 1,
       "message": "nit: public",
+      "range": {
+        "startLine": 5962,
+        "startChar": 13,
+        "endLine": 5962,
+        "endChar": 20
+      },
+      "revId": "365cfae229bbd900b195416c544a06ceb8571baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb49edb_25bc29a5",
+        "filename": "test/unittests/parser/parsing-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5962,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-01T23:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f581ea70_c0c0a32d",
       "range": {
         "startLine": 5962,
         "startChar": 13,
