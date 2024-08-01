@@ -1396,7 +1396,10 @@ class GenericAssemblerOpInterface : public Next {
     // MUST NOT emit any code in their constructors/destructors.
 #ifdef DEBUG
     OpIndex next_index = Asm().output_graph().next_operation_index();
-    { It temp_copy = iterable; }
+    {
+      It temp_copy = iterable;
+      USE(temp_copy);
+    }
     // Make sure we have not emitted any operations.
     DCHECK_EQ(next_index, Asm().output_graph().next_operation_index());
 #endif
@@ -3144,7 +3147,8 @@ class TurboshaftAssemblerOpInterface
   }
 #endif
 
-  void JSStackCheck(V<Context> context, V<turboshaft::FrameState> frame_state,
+  void JSStackCheck(V<Context> context,
+                    OptionalV<turboshaft::FrameState> frame_state,
                     JSStackCheckOp::Kind kind) {
     ReduceIfReachableJSStackCheck(context, frame_state, kind);
   }
@@ -3828,6 +3832,10 @@ class TurboshaftAssemblerOpInterface
     return CallRuntime<
         typename RuntimeCallDescriptor::HandleNoHeapWritesInterrupts>(
         isolate, frame_state, context, LazyDeoptOnThrow::kNo, {});
+  }
+  V<Object> CallRuntime_StackGuard(Isolate* isolate, V<Context> context) {
+    return CallRuntime<typename RuntimeCallDescriptor::StackGuard>(isolate,
+                                                                   context, {});
   }
   V<Object> CallRuntime_StackGuardWithGap(Isolate* isolate,
                                           V<turboshaft::FrameState> frame_state,
