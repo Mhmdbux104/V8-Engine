@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9f3a62e8_505ad30f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-02T06:17:24Z",
+      "side": 1,
+      "message": "Currently, we consider that all of the fresh objects are created with `AllocateOp`. If allocation folding has already happened, the fresh objects are created with `AllocateOp` or `WordPtrAdd(AllocateOp, ConstantOp)`. Except that this can also create inner pointer in addition to fresh objects, and it\u0027s a bit hard to distinguish between the 2.",
+      "parentUuid": "d910f6ea_1fe681ef",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "89632e125f1630805e242d7572a6dc259e911f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a79913d1_6f2ea0b8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -54,6 +78,41 @@
       "writtenOn": "2024-08-01T14:41:06Z",
       "side": 1,
       "message": "LGTM for now... ideally we should merge both!",
+      "revId": "89632e125f1630805e242d7572a6dc259e911f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cffe7633_651793cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-02T06:17:24Z",
+      "side": 1,
+      "message": "Mmmh, given that it\u0027s done early in Maglev\u0027s graph builder, and it\u0027s almost the last phase in the Turboshaft pipeline, I\u0027m not sure it will be easy to merge them :/",
+      "parentUuid": "695a1a44_3879a3a8",
+      "revId": "89632e125f1630805e242d7572a6dc259e911f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d41a7b_627d1a4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-02T06:17:24Z",
+      "side": 1,
+      "message": "Thanks!",
       "revId": "89632e125f1630805e242d7572a6dc259e911f69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
