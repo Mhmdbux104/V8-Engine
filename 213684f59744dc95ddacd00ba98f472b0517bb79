@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d7088e_2187f91d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-02T09:23:52Z",
+      "side": 1,
+      "message": "Marja, PTAL @ NumberOrBoolean port (the rest is reviewed already)",
+      "revId": "213684f59744dc95ddacd00ba98f472b0517bb79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0be4ce_acbabaa5",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-02T09:23:52Z",
+      "side": 1,
+      "message": "I added an early return here to avoid needing to check v8_flags.debug_code everywhere.",
+      "range": {
+        "startLine": 1651,
+        "startChar": 2,
+        "endLine": 1651,
+        "endChar": 4
+      },
+      "revId": "213684f59744dc95ddacd00ba98f472b0517bb79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e67bc61_d9c1e0ce",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-02T09:23:52Z",
+      "side": 1,
+      "message": "PTAL at this change",
+      "range": {
+        "startLine": 1656,
+        "startChar": 40,
+        "endLine": 1656,
+        "endChar": 56
+      },
+      "revId": "213684f59744dc95ddacd00ba98f472b0517bb79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
