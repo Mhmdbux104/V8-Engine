@@ -34,6 +34,24 @@
       "parentUuid": "f203e682_46ff1049",
       "revId": "a5882593fa8d1cf5eb792838ecefc9c76a753158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18595910_dc7cb538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-02T08:54:04Z",
+      "side": 1,
+      "message": "I see... it makes sense. I\u0027ve re-added the comments. Maybe I could do them in a follow up... 😊",
+      "parentUuid": "dbc2ddac_788f832e",
+      "revId": "a5882593fa8d1cf5eb792838ecefc9c76a753158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
