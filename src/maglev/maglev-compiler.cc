@@ -217,10 +217,6 @@ MaybeHandle<Code> MaglevCompiler::GenerateCode(
                  "V8.Maglev.CodeGeneration");
     if (compilation_info->is_detached() ||
         !code_generator->Generate(isolate).ToHandle(&code)) {
-      compilation_info->toplevel_compilation_unit()
-          ->shared_function_info()
-          .object()
-          ->set_maglev_compilation_failed(true);
       return {};
     }
   }

@@ -373,8 +373,7 @@ OptimizationDecision TieringManager::ShouldOptimize(
   }
 
   if (TiersUpToMaglev(current_code_kind) &&
-      shared->PassesFilter(v8_flags.maglev_filter) &&
-      !shared->maglev_compilation_failed()) {
+      shared->PassesFilter(v8_flags.maglev_filter)) {
     if (v8_flags.profile_guided_optimization &&
         shared->cached_tiering_decision() ==
             CachedTieringDecision::kEarlyTurbofan) {
@@ -466,8 +465,10 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
       }
     }
     if (!v8_flags.profile_guided_optimization ||
-        shared->cached_tiering_decision() == CachedTieringDecision::kPending ||
-        shared->cached_tiering_decision() == CachedTieringDecision::kNormal) {
+        shared->cached_tiering_decision() <
+            CachedTieringDecision::kEarlyMaglev ||
+        shared->cached_tiering_decision() >
+            CachedTieringDecision::kEarlyTurbofan) {
       if (new_budget > current_budget) {
         if (v8_flags.trace_opt_verbose) {
           PrintF("[delaying optimization of %s, IC changed]\n",
