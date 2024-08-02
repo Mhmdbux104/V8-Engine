@@ -373,8 +373,7 @@ OptimizationDecision TieringManager::ShouldOptimize(
   }
 
   if (TiersUpToMaglev(current_code_kind) &&
-      shared->PassesFilter(v8_flags.maglev_filter) &&
-      !shared->maglev_compilation_failed()) {
+      shared->PassesFilter(v8_flags.maglev_filter)) {
     if (v8_flags.profile_guided_optimization &&
         shared->cached_tiering_decision() ==
             CachedTieringDecision::kEarlyTurbofan) {
