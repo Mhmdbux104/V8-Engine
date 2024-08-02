@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf3a232_94c4ce39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-02T13:27:14Z",
+      "side": 1,
+      "message": "Ptal, this has been reworked:\n- the old lab-based allocation is still supported for the current sticky mark-bits implementation\n- fixing mark bits is done in the sweeper\n- evacuation allocators don\u0027t allocate on black pages, so that fixing up mark bits for interleaved GCs is not required.",
+      "revId": "2d47b84dbbd9127961659641fc72cd21519d9fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -150,6 +150,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e988b1a2_387643b4",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-02T13:27:14Z",
+      "side": 1,
+      "message": "With all the recent opts (avoiding fixing mark-bits in the interleaved GC + fixing mark-bits in the sweeper), the Jetstream score has become neutral: https://pinpoint-dot-chromeperf.appspot.com/job/116c0fd8210000.",
+      "parentUuid": "bad2b4dd_bb0f9ced",
+      "range": {
+        "startLine": 382,
+        "startChar": 2,
+        "endLine": 382,
+        "endChar": 36
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5cff455_5aadd92e",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 13
@@ -622,6 +646,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed46bc18_32e7638b",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-02T13:27:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d772e9f_3a39d7ec",
+      "range": {
+        "startLine": 171,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 27
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b43a07b3_1a4faf2c",
@@ -848,6 +896,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "fa11d66b_d6a46243",
+      "range": {
+        "startLine": 6151,
+        "startChar": 51,
+        "endLine": 6151,
+        "endChar": 71
+      },
+      "revId": "cc44863036881c15f08001c1b8d0e369267b541e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb4b2298_84f3fe22",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 6151,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-02T13:27:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2f9a1cc_0fe0fcf2",
       "range": {
         "startLine": 6151,
         "startChar": 51,
