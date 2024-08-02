@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48fa5ef2_34174d54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-08-02T09:45:35Z",
+      "side": 1,
+      "message": "Hi Nico,\n\nIt seems this CL caused loong64 failed \u0027cctest/test-serialize/StaticRootsPredictableSnapshot\u0027 test:\n\u003e Fatal error in ../../src/execution/isolate.cc, line 5582\n\u003e The Isolate is incompatible with the embedded blob. This is usually caused by incorrect usage of mksnapshot. When generating custom snapshots, embedders must ensure they pass the same flags as during the V8 build process (e.g.: --turbo-instruction-scheduling).\n\nIs it because loong64 port missed some features? Thanks!",
+      "revId": "30f200eccfa694c911a2a093386b46d406421874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aca7ac95_47a03c99",
