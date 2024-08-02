@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b9f1f8_3910edf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3511268
+      },
+      "writtenOn": "2024-08-02T13:21:54Z",
+      "side": 1,
+      "message": "Hey everyone.\nSeems like I\u0027ve added all the requested changes.\nIs there anything else I can do?",
+      "revId": "b0dd959ce0d9d022051760e2568e088e8dafb4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

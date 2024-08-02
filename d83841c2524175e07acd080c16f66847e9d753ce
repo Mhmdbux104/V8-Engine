@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e15a54_00d75a40",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 3511268
+      },
+      "writtenOn": "2024-08-02T13:21:54Z",
+      "side": 1,
+      "message": "I\u0027ve changed it in the second way. I also feel that it\u0027s more \"correct\" semantic.",
+      "parentUuid": "863c78b7_1fc871bc",
+      "revId": "d83841c2524175e07acd080c16f66847e9d753ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6df17e90_72a6119b",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-07-05T09:16:11Z",
       "side": 1,
       "message": "Optional: It would be nice if this message contained the name of the function so the effects of steps in/out would be clearer.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 43
+      },
+      "revId": "d83841c2524175e07acd080c16f66847e9d753ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7fd3845_a4ecf702",
+        "filename": "test/inspector/debugger/wasm-stepping-expected.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3511268
+      },
+      "writtenOn": "2024-08-02T13:21:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6df17e90_72a6119b",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8667d8b_0e92d147",
+        "filename": "test/inspector/debugger/wasm-stepping.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3511268
+      },
+      "writtenOn": "2024-08-02T13:21:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc0045be_6ad78d38",
+      "revId": "d83841c2524175e07acd080c16f66847e9d753ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0592995c_f4c59d54",
@@ -71,6 +131,30 @@
       "writtenOn": "2024-07-05T09:16:11Z",
       "side": 1,
       "message": "Nit: ignored",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "d83841c2524175e07acd080c16f66847e9d753ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8dfe85d_98ce35a0",
+        "filename": "test/inspector/debugger/wasm-stepping.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3511268
+      },
+      "writtenOn": "2024-08-02T13:21:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0592995c_f4c59d54",
       "range": {
         "startLine": 29,
         "startChar": 4,
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f349b401_5c6b5eec",
+        "filename": "test/inspector/debugger/wasm-stepping.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 3511268
+      },
+      "writtenOn": "2024-08-02T13:21:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cac95ef_363e61b6",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 48
+      },
+      "revId": "d83841c2524175e07acd080c16f66847e9d753ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01496596_c7c439e7",
@@ -117,6 +225,24 @@
       "writtenOn": "2024-07-05T13:55:31Z",
       "side": 1,
       "message": "nit: double `// // `.",
+      "revId": "d83841c2524175e07acd080c16f66847e9d753ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16713692_03aba561",
+        "filename": "test/inspector/debugger/wasm-stepping.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 3511268
+      },
+      "writtenOn": "2024-08-02T13:21:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01496596_c7c439e7",
       "revId": "d83841c2524175e07acd080c16f66847e9d753ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
