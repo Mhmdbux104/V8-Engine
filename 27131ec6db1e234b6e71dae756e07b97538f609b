@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d879af53_43a5685e",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2686,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-02T03:19:10Z",
+      "side": 1,
+      "message": "WDYT of changing the `VariableProxy* private_or_computed_name_proxy_;` field in `ClassLiteralProperty` to union:\n```\nunion {\n  VariableProxy* private_or_computed_name_proxy_;\n  PrivateAutoAccessorInfo* private_auto_accessor_info_;\n  PublicAutoAccessorInfo* public_auto_accessor_info_;\n}\n```\nwhere\n\n```\nstruct PrivateAutoAccessorInfo {\n  FunctionLiteral* generated_getter;\n  FunctionLiteral* generated_setter;\n  VariableProxy* accessor_storage_name_proxy;\n  VariableProxy* property_private_name_proxy;\n}\n```\nand\n```\nstruct PublicAutoAccessorInfo {\n  FunctionLiteral* generated_getter;\n  FunctionLiteral* generated_setter;\n  VariableProxy* accessor_storage_name_proxy;\n}\n```",
+      "parentUuid": "fa27d982_cf995766",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e315a5e_e31a9874",
         "filename": "src/ast/ast.h",
         "patchSetId": 20
