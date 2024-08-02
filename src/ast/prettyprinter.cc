@@ -254,6 +254,12 @@ void CallPrinter::VisitInitializeClassStaticElementsStatement(
   }
 }
 
+void CallPrinter::VisitAutoAccessorGetterStatement(
+    AutoAccessorGetterStatement* node) {}
+
+void CallPrinter::VisitAutoAccessorSetterStatement(
+    AutoAccessorSetterStatement* node) {}
+
 void CallPrinter::VisitNativeFunctionLiteral(NativeFunctionLiteral* node) {}
 
 void CallPrinter::VisitConditionalChain(ConditionalChain* node) {
@@ -1136,6 +1142,12 @@ void AstPrinter::VisitInitializeClassStaticElementsStatement(
   PrintClassStaticElements(node->elements());
 }
 
+void AstPrinter::VisitAutoAccessorGetterStatement(
+    AutoAccessorGetterStatement* node) {}
+
+void AstPrinter::VisitAutoAccessorSetterStatement(
+    AutoAccessorSetterStatement* node) {}
+
 void AstPrinter::PrintClassProperty(ClassLiteral::Property* property) {
   const char* prop_kind = nullptr;
   switch (property->kind()) {
@@ -1150,6 +1162,9 @@ void AstPrinter::PrintClassProperty(ClassLiteral::Property* property) {
       break;
     case ClassLiteral::Property::FIELD:
       prop_kind = "FIELD";
+      break;
+    case ClassLiteral::Property::AUTO_ACCESSOR:
+      prop_kind = "AUTO ACCESSOR";
       break;
   }
   base::EmbeddedVector<char, 128> buf;

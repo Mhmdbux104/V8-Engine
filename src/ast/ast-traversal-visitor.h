@@ -541,6 +541,18 @@ void AstTraversalVisitor<Subclass>::VisitInitializeClassStaticElementsStatement(
 }
 
 template <class Subclass>
+void AstTraversalVisitor<Subclass>::VisitAutoAccessorGetterStatement(
+    AutoAccessorGetterStatement* stmt) {
+  PROCESS_NODE(stmt);
+}
+
+template <class Subclass>
+void AstTraversalVisitor<Subclass>::VisitAutoAccessorSetterStatement(
+    AutoAccessorSetterStatement* stmt) {
+  PROCESS_NODE(stmt);
+}
+
+template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitSpread(Spread* expr) {
   PROCESS_EXPRESSION(expr);
   RECURSE_EXPRESSION(Visit(expr->expression()));
