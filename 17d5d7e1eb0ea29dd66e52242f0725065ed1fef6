@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a94082cc_b38ee6b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-02T07:43:41Z",
+      "side": 1,
+      "message": "I\u0027ve been chatting with saelo@ and I think there are a few places that are currently lacking support for untrusted shared to trusted shared edges, like the ones this CL is trying to create.\nIt may take some time (especially given upcoming vacations) until it is all resolved. Unfortunately, this CL will be blocked in the meantime.",
+      "revId": "17d5d7e1eb0ea29dd66e52242f0725065ed1fef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
