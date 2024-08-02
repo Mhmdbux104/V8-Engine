@@ -956,6 +956,8 @@ Reduction JSCreateLowering::ReduceJSCreateClosure(Node* node) {
   // generated code instead of loading it at runtime from the FeedbackCell.
   // This will likely first require GC support though.
   Node* feedback_cell_node = jsgraph()->ConstantNoHole(feedback_cell, broker());
+  // DCHECK_NE(feedback_cell.object()->dispatch_handle(),
+  // kNullJSDispatchHandle);
   Node* dispatch_handle = effect = graph()->NewNode(
       simplified()->LoadField(
           AccessBuilder::ForFeedbackCellDispatchHandleNoWriteBarrier()),

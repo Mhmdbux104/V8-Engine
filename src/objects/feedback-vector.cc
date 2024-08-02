@@ -204,12 +204,40 @@ Handle<ClosureFeedbackCellArray> ClosureFeedbackCellArray::New(
     return isolate->factory()->empty_closure_feedback_cell_array();
   }
 
+#ifdef V8_ENABLE_LEAPTIERING
+  // We need to allocate dispatch entries for the FeedbackCells. For those, we
+  // need to know the parameter count here, so compute those from the bytecode.
+  std::vector<uint16_t> closure_parameter_counts(length, 0);
+  if (shared->HasBytecodeArray()) {
+    Handle<BytecodeArray> bytecode(shared->GetBytecodeArray(isolate), isolate);
+    for (interpreter::BytecodeArrayIterator it(bytecode); !it.done();
+         it.Advance()) {
+      if (it.current_bytecode() == interpreter::Bytecode::kCreateClosure) {
+        Handle<SharedFunctionInfo> sfi =
+            Cast<SharedFunctionInfo>(it.GetConstantForIndexOperand(0, isolate));
+        uint32_t slot = it.GetIndexOperand(1);
+        DCHECK_LT(slot, closure_parameter_counts.size());
+        DCHECK_NE(sfi->internal_formal_parameter_count_with_receiver(), 0);
+        closure_parameter_counts[slot] =
+            sfi->internal_formal_parameter_count_with_receiver();
+      }
+    }
+  }
+  DCHECK_EQ(closure_parameter_counts.size(), length);
+#endif  // V8_ENABLE_LEAPTIERING
+
   // Pre-allocate the cells s.t. we can initialize `result` without further
   // allocation.
   DirectHandleVector<FeedbackCell> cells(isolate);
   cells.reserve(length);
   for (int i = 0; i < length; i++) {
-    cells.push_back(isolate->factory()->NewNoClosuresCell());
+    Handle<FeedbackCell> cell = isolate->factory()->NewNoClosuresCell();
+#ifdef V8_ENABLE_LEAPTIERING
+    if (closure_parameter_counts[i] != 0) {
+      cell->initialize_dispatch_handle(isolate, closure_parameter_counts[i]);
+    }
+#endif
+    cells.push_back(cell);
   }
 
   std::optional<DisallowGarbageCollection> no_gc;

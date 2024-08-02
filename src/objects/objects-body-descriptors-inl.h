@@ -525,10 +525,11 @@ class JSFunction::BodyDescriptor final : public BodyDescriptorBase {
     DCHECK_GE(object_size, header_size);
     IteratePointers(obj, kStartOffset, kCodeOffset, v);
 
-    // Iterate the code object pointer.
-    // When the sandbox is enabled, Code objects are referenced via indirect
-    // pointers through the code pointer table. Otherwise, the slot contains a
-    // regular tagged pointer.
+#ifdef V8_ENABLE_LEAPTIERING
+    v->VisitJSDispatchTableEntry(
+        obj, obj->ReadField<JSDispatchHandle>(kDispatchHandleOffset));
+#endif
+
     // The code field is treated as a custom weak pointer. This field
     // is visited as a weak pointer if the Code is baseline code
     // and the bytecode array corresponding to this function is old. In the rest
