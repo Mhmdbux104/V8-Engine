@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e81f269_6ac70145",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2168,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-02T15:03:43Z",
+      "side": 1,
+      "message": "Good point. It was needed in original version, but doesn\u0027t make too much sense with `vcvtph2ps` applied to all arguments. So, removed.",
+      "parentUuid": "55151d24_da017870",
+      "range": {
+        "startLine": 2163,
+        "startChar": 2,
+        "endLine": 2168,
+        "endChar": 8
+      },
+      "revId": "dae6cbe2465b10442bfe4568614eec5e0a700197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dfc7e4b_2e4cab54",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-08-02T12:34:35Z",
       "side": 1,
       "message": "Since multiplication is generally commutative, is there a particular reason (NaN propagation or whatever) why this swaps the order of `src1,src2` into `tmp2,tmp`? If yes, please document that reason. If not, it\u0027s fine to keep as is.",
+      "range": {
+        "startLine": 2175,
+        "startChar": 14,
+        "endLine": 2175,
+        "endChar": 23
+      },
+      "revId": "dae6cbe2465b10442bfe4568614eec5e0a700197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e11d6639_fe34f04a",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-02T15:03:43Z",
+      "side": 1,
+      "message": "There is no specific reason for that.",
+      "parentUuid": "6dfc7e4b_2e4cab54",
       "range": {
         "startLine": 2175,
         "startChar": 14,
