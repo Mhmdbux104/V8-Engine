@@ -16,6 +16,24 @@
       "message": "PTAL!\n\nThere is a TODO saying to normalize holey floats, I don\u0027t actually understand what it needs to be done there, since we\u0027re executing the same instruction that we are emitting in the code. For instance, Add -\u003e addsd",
       "revId": "a5882593fa8d1cf5eb792838ecefc9c76a753158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc2ddac_788f832e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-02T08:49:28Z",
+      "side": 1,
+      "message": "so actually the constant folding this was looking for was for folding away identity operations (x + 0, x * 1), where you\u0027d have to make sure to still normalize holey floats when eliding the operation. This kind of folding is also good, but let\u0027s leave a TODO for the identities.",
+      "parentUuid": "f203e682_46ff1049",
+      "revId": "a5882593fa8d1cf5eb792838ecefc9c76a753158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
