@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8836b458_11d10047",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-08-02T13:39:23Z",
+      "side": 1,
+      "message": "Hi Thibaud,\n\nppc/s390x don\u0027t support stack switching/jspi yet, after this CL this test is crashing `wasm/regress-336358915.js`, is this expected behavior and if so should we skip it?",
+      "revId": "63055e9099a6d43ba224c1f183019bed5bb8576e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
