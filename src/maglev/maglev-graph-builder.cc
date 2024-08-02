@@ -4479,8 +4479,14 @@ ReduceResult MaglevGraphBuilder::TryBuildPropertySetterCall(
     RETURN_IF_ABORT(ReduceCallForConstant(constant.AsJSFunction(), args));
     return ReduceResult::Done();
   } else {
-    // TODO(victorgomes): API calls.
-    return ReduceResult::Fail();
+    // Unlike for getters, setting super properties should not end up here,
+    // because it's a wholly different code path (runtime call to StoreToSuper).
+    // Thus, we don't need the check like TryBuildPropertyGetter call.
+    compiler::FunctionTemplateInfoRef templ = constant.AsFunctionTemplateInfo();
+    CallArguments args(ConvertReceiverMode::kNotNullOrUndefined,
+                       {receiver, value});
+
+    return ReduceCallForApiFunction(templ, {}, access_info.api_holder(), args);
   }
 }
 
