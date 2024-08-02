@@ -16,6 +16,24 @@
       "message": "Hi Nico,\n\nThis is failing 100+ tests on pointer compressed big endian builds, seems like we need to load 32 bits and load 64 bits instead? Would it possible to load 32 bits if pntr compression is enabled?",
       "revId": "30f200eccfa694c911a2a093386b46d406421874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7057636c_c0937ed4",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-02T08:55:22Z",
+      "side": 1,
+      "message": "Hi Milad,\napologies for causing issues on BE builds again ...\n\nI think we should probably keep emitting `UncompressedTaggedPointer` loads here and properly handle them in the ISel. I am surprised that this is a BE problem though.",
+      "parentUuid": "aca7ac95_47a03c99",
+      "revId": "30f200eccfa694c911a2a093386b46d406421874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
