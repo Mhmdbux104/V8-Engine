@@ -87,6 +87,24 @@
       "parentUuid": "2bc6d2b3_652ae0f1",
       "revId": "30f200eccfa694c911a2a093386b46d406421874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c986fb83_16df46e1",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-08-02T14:44:15Z",
+      "side": 1,
+      "message": "Not sure what the data type is but adding a ` __ DebugBreak();` here shows all kind of data being loaded and not just 64-bits.\n\nMaybe i\u0027m missing something but aren\u0027t Tagged data 32 bits when compressed? data must have been stored as 32-bits somehow.",
+      "parentUuid": "cc671c41_a56fb274",
+      "revId": "30f200eccfa694c911a2a093386b46d406421874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
