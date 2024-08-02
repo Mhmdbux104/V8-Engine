@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94aa12a6_67a6a87e",
+        "filename": "src/builtins/builtins-string-tsa.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-02T13:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60399699_b74f1a5e",
+      "range": {
+        "startLine": 61,
+        "startChar": 30,
+        "endLine": 61,
+        "endChar": 76
+      },
+      "revId": "690639268d4cc3bfced98a88d3f2a353bfe34099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1dab50b_8bfe6139",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-08-02T10:42:36Z",
       "side": 1,
       "message": "That\u0027s just `::TaggedBase()`. However, it\u0027s a bit weird: the base is an inner pointer, it shouldn\u0027t really be tagged. I assume that it is Tagged because you didn\u0027t add 1 at the beginning, but I think that you should, and have a `::RawAligned()` load here.",
+      "range": {
+        "startLine": 87,
+        "startChar": 22,
+        "endLine": 87,
+        "endChar": 68
+      },
+      "revId": "690639268d4cc3bfced98a88d3f2a353bfe34099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2379c37_069b32d8",
+        "filename": "src/compiler/turboshaft/string-view.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-02T13:06:16Z",
+      "side": 1,
+      "message": "Done. But the `1` needs to be subtracted, no?",
+      "parentUuid": "c1dab50b_8bfe6139",
       "range": {
         "startLine": 87,
         "startChar": 22,

@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e462066_a7396703",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-02T13:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45708b51_ff68183c",
+      "range": {
+        "startLine": 189,
+        "startChar": 10,
+        "endLine": 189,
+        "endChar": 14
+      },
+      "revId": "f2d146defa54830221055757aa6222b07eebf31b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c43459df_f7374d32",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02cf459c_76edcad8",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 4100,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-02T13:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c43459df_f7374d32",
+      "revId": "f2d146defa54830221055757aa6222b07eebf31b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58470504_4b14b395",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-08-02T10:42:36Z",
       "side": 1,
       "message": "This DCHECK_NOT_NULL is a bit surprising, given that `Check` allows `message` to be null, no?",
+      "range": {
+        "startLine": 4132,
+        "startChar": 4,
+        "endLine": 4132,
+        "endChar": 29
+      },
+      "revId": "f2d146defa54830221055757aa6222b07eebf31b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a5943f_64e1a313",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 4132,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-02T13:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58470504_4b14b395",
       "range": {
         "startLine": 4132,
         "startChar": 4,
@@ -121,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff38944e_c911f881",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-02T13:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "954dd1ba_b08c3bc9",
+      "revId": "f2d146defa54830221055757aa6222b07eebf31b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e49fd0b6_d1a37f88",
@@ -134,6 +218,24 @@
       "writtenOn": "2024-08-02T10:42:36Z",
       "side": 1,
       "message": "Maybe add an accessor for `message`?",
+      "revId": "f2d146defa54830221055757aa6222b07eebf31b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e20b52c0_f9c92993",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-02T13:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e49fd0b6_d1a37f88",
       "revId": "f2d146defa54830221055757aa6222b07eebf31b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
