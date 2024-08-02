@@ -13,6 +13,7 @@
 #include "src/codegen/external-reference-table.h"
 #include "src/common/globals.h"
 #include "src/flags/flags.h"
+#include "src/heap/memory-chunk-constants.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {
@@ -28,6 +29,7 @@ namespace internal {
 class Sandbox;
 #endif
 class CodeRange;
+class MemoryChunkMetadata;
 
 // An IsolateGroup allows an API user to control which isolates get allocated
 // together in a shared pointer cage.
@@ -119,6 +121,12 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
 
   MemorySpan<Address> external_ref_table() { return external_ref_table_; }
 
+#ifdef V8_ENABLE_SANDBOX
+  MemoryChunkMetadata** metadata_pointer_table() {
+    return metadata_pointer_table_;
+  }
+#endif
+
  private:
   friend class base::LeakyObject<IsolateGroup>;
 #ifndef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
@@ -165,6 +173,12 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   std::unique_ptr<CodeRange> code_range_;
   Address external_ref_table_[ExternalReferenceTable::kSizeIsolateIndependent] =
       {0};
+
+#ifdef V8_ENABLE_SANDBOX
+  MemoryChunkMetadata*
+      metadata_pointer_table_[MemoryChunkConstants::kMetadataPointerTableSize] =
+          {nullptr};
+#endif  // V8_ENABLE_SANDBOX
 };
 
 }  // namespace internal
