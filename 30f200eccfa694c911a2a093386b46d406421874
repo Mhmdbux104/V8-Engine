@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca7ac95_47a03c99",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-08-02T00:35:01Z",
+      "side": 1,
+      "message": "Hi Nico,\n\nThis is failing 100+ tests on pointer compressed big endian builds, seems like we need to load 32 bits and load 64 bits instead? Would it possible to load 32 bits if pntr compression is enabled?",
+      "revId": "30f200eccfa694c911a2a093386b46d406421874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
