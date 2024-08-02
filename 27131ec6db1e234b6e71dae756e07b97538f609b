@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed63a302_ec9489d7",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2686,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-02T15:31:04Z",
+      "side": 1,
+      "message": "That seems fine to me, yeah.",
+      "parentUuid": "d879af53_43a5685e",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e315a5e_e31a9874",
         "filename": "src/ast/ast.h",
         "patchSetId": 20
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "Something like `generate_getter` and `generate_setter`?",
       "parentUuid": "2e315a5e_e31a9874",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a55ce7_13abb770",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-02T15:31:04Z",
+      "side": 1,
+      "message": "Yep, `generated_` sgtm as you have above.",
+      "parentUuid": "0b71b809_3ab28aee",
       "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
