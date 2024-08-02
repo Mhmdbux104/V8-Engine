@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1727a574_c87a2a83",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2686,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-02T20:41:17Z",
+      "side": 1,
+      "message": "Ended up going with a single `AutoAccessorInfo` for both public and private auto-accessors. This looks cleaner and I think we can live with an unused `VariableProxy* property_private_name_proxy;` for public properties as we do with the other class properties.",
+      "parentUuid": "ed63a302_ec9489d7",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e315a5e_e31a9874",
         "filename": "src/ast/ast.h",
         "patchSetId": 20
@@ -177,6 +195,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7d0fb6_d9b0a1c0",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2690,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-02T20:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9a55ce7_13abb770",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6a55fed_c333542b",
@@ -224,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df6c140e_a17fc4b1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3231,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-02T20:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b5ac873_5e9e2ba2",
+      "range": {
+        "startLine": 3231,
+        "startChar": 8,
+        "endLine": 3231,
+        "endChar": 19
+      },
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "288eab82_a69e3523",
@@ -259,6 +319,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ce7743_87ee43a1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3318,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-02T20:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f368840_b1dee765",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2e8dcc3_6d93e523",
@@ -276,6 +354,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f963878_4f1aa006",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3333,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-02T20:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2e8dcc3_6d93e523",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "785ccfca_2488f446",
@@ -289,6 +385,30 @@
       "writtenOn": "2024-08-01T21:56:18Z",
       "side": 1,
       "message": "Typo: terminator",
+      "range": {
+        "startLine": 2603,
+        "startChar": 24,
+        "endLine": 2603,
+        "endChar": 34
+      },
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440b65c2_d9544928",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2603,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-02T20:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "785ccfca_2488f446",
       "range": {
         "startLine": 2603,
         "startChar": 24,
@@ -347,6 +467,24 @@
       "side": 1,
       "message": "I was hesitant to add a new `ParsePropertyKind` that will be used only inside classes. But I agree it would look better.",
       "parentUuid": "e974d079_6ea9a988",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a80fd7e6_7f898d38",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 5250,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-02T20:41:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5320372c_768238bb",
       "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f224f17_861e33fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-02T20:41:17Z",
+      "side": 1,
+      "message": "Discussed offline in the related [design doc](https://docs.google.com/document/d/1aSXOO2qjLX_LHKtQZKPDdUYt0swmasyXPb15rA2T_GA/edit?usp\u003dsharing). Decided to move forward with having the backing storage as properties keyed with private names.",
+      "parentUuid": "4b31d4eb_ff25a8cc",
+      "revId": "a5a6c003bd00a71a1ac86fdf8de408bddb0fc398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc6fa35d_eac6706b",
