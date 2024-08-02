@@ -51,6 +51,24 @@
       "parentUuid": "aca7ac95_47a03c99",
       "revId": "30f200eccfa694c911a2a093386b46d406421874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bc6d2b3_652ae0f1",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-08-02T10:59:29Z",
+      "side": 1,
+      "message": "Not a problem,\n\nSo based on your CL at https://crrev.com/c/5735179 we are also loading 64-bits for `UncompressedTaggedPointer` on s390x. If the value here was originally stored as 32-bits then this will load the wrong value on big endian.",
+      "parentUuid": "7057636c_c0937ed4",
+      "revId": "30f200eccfa694c911a2a093386b46d406421874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
