@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8518a00_897c62b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-02T08:00:31Z",
+      "side": 1,
+      "message": "Please add more context to the CL description. Specifically IIUC it is not removing an API but replacing it?",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "1b96a95e6667fb2ce3d2677cee9be5b21f9a0704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "36029902_12f16adb",
@@ -48,6 +71,23 @@
       "writtenOn": "2024-08-02T07:32:16Z",
       "side": 1,
       "message": "+Omer for src/heap review",
+      "revId": "1b96a95e6667fb2ce3d2677cee9be5b21f9a0704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2459045d_ddab3cb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-02T08:00:31Z",
+      "side": 1,
+      "message": "lgtm % comment",
       "revId": "1b96a95e6667fb2ce3d2677cee9be5b21f9a0704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
