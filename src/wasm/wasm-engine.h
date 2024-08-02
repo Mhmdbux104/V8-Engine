@@ -289,6 +289,8 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // access to the NativeModule containing this code. This method can be called
   // from background threads.
   void LogCode(base::Vector<WasmCode*>);
+  // Same, but for wrappers that don't belong to a NativeModule.
+  void LogWrapperCode(base::Vector<WasmCode*>);
 
   // Enable code logging for the given Isolate. Initially, code logging is
   // enabled if {WasmCode::ShouldBeLogged(Isolate*)} returns true during
@@ -378,8 +380,8 @@ class V8_EXPORT_PRIVATE WasmEngine {
 
   // Free dead code.
   using DeadCodeMap = std::unordered_map<NativeModule*, std::vector<WasmCode*>>;
-  void FreeDeadCode(const DeadCodeMap&);
-  void FreeDeadCodeLocked(const DeadCodeMap&);
+  void FreeDeadCode(const DeadCodeMap&, const std::vector<WasmCode*>&);
+  void FreeDeadCodeLocked(const DeadCodeMap&, const std::vector<WasmCode*>&);
 
   Handle<Script> GetOrCreateScript(Isolate*,
                                    const std::shared_ptr<NativeModule>&,
@@ -477,6 +479,15 @@ class V8_EXPORT_PRIVATE WasmEngine {
   // Size of code that became dead since the last GC. If this exceeds a certain
   // threshold, a new GC is triggered.
   size_t new_potentially_dead_code_size_ = 0;
+  // Set of potentially dead code. This set holds one ref for each code object,
+  // until code is detected to be really dead. At that point, the ref count is
+  // decremented and code is move to the {dead_code} set. If the code is finally
+  // deleted, it is also removed from {dead_code}.
+  std::unordered_set<WasmCode*> potentially_dead_code_;
+  // Code that is not being executed in any isolate any more, but the ref count
+  // did not drop to zero yet.
+  std::unordered_set<WasmCode*> dead_code_;
+  int8_t num_code_gcs_triggered_ = 0;
 
   // If an engine-wide GC is currently running, this pointer stores information
   // about that.
@@ -493,6 +504,8 @@ V8_EXPORT_PRIVATE WasmEngine* GetWasmEngine();
 
 // Returns a reference to the WasmCodeManager shared by the entire process.
 V8_EXPORT_PRIVATE WasmCodeManager* GetWasmCodeManager();
+
+WasmImportWrapperCache* GetWasmImportWrapperCache();
 
 }  // namespace wasm
 }  // namespace internal
