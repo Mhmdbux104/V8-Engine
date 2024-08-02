@@ -110,6 +110,30 @@
       },
       "revId": "690639268d4cc3bfced98a88d3f2a353bfe34099",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75bc7569_0d24dcd0",
+        "filename": "src/compiler/turboshaft/string-view.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-02T13:08:11Z",
+      "side": 1,
+      "message": "Yes yes, you need to subtract the `1` somewhere (but you can then do it only once at the begining).",
+      "parentUuid": "a2379c37_069b32d8",
+      "range": {
+        "startLine": 87,
+        "startChar": 22,
+        "endLine": 87,
+        "endChar": 68
+      },
+      "revId": "690639268d4cc3bfced98a88d3f2a353bfe34099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
