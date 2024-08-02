@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1a66b092_22aed63c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-02T08:31:54Z",
+      "side": 1,
+      "message": "This only removes the old API, the new one is already supported. I\u0027ve added a bit more context to the CL description, including a link to the spec and the main changes.",
+      "parentUuid": "f8518a00_897c62b5",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "1b96a95e6667fb2ce3d2677cee9be5b21f9a0704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "36029902_12f16adb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -88,6 +112,24 @@
       "writtenOn": "2024-08-02T08:00:31Z",
       "side": 1,
       "message": "lgtm % comment",
+      "revId": "1b96a95e6667fb2ce3d2677cee9be5b21f9a0704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b06e79e5_35f5a83f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-02T08:31:54Z",
+      "side": 1,
+      "message": "Thanks, comment addressed.",
+      "parentUuid": "2459045d_ddab3cb4",
       "revId": "1b96a95e6667fb2ce3d2677cee9be5b21f9a0704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
