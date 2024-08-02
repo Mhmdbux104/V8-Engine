@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2353320b_54f991d6",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-08-02T07:37:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d8c06d5_4d529dfd",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 3
+      },
+      "revId": "f56f933fbaa4a6507bd4399ba052bfd74502f0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "570df9f3_a938e06c",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aae653fc_875313b3",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-08-02T07:37:15Z",
+      "side": 1,
+      "message": "I moved the code back to avoid the FreeEntry again.\nI did make some small changes that made it easier for me to follow the logic, but let me know if you don\u0027t like it and I can revert the code changes.",
+      "parentUuid": "570df9f3_a938e06c",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 6
+      },
+      "revId": "f56f933fbaa4a6507bd4399ba052bfd74502f0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "247f7b9f_dfde9c73",
         "filename": "src/common/segmented-table.h",
         "patchSetId": 9
@@ -60,6 +108,30 @@
       "writtenOn": "2024-07-30T07:57:49Z",
       "side": 1,
       "message": "Why are these required now?",
+      "range": {
+        "startLine": 221,
+        "startChar": 2,
+        "endLine": 221,
+        "endChar": 11
+      },
+      "revId": "f56f933fbaa4a6507bd4399ba052bfd74502f0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a13aea2b_0b17a2f3",
+        "filename": "src/common/segmented-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-08-02T07:37:15Z",
+      "side": 1,
+      "message": "The test doesn\u0027t compile on windows otherwise.",
+      "parentUuid": "247f7b9f_dfde9c73",
       "range": {
         "startLine": 221,
         "startChar": 2,
