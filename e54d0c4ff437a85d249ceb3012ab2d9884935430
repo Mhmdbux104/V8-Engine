@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "463b299b_6eed946b",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1254,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-02T06:05:13Z",
+      "side": 1,
+      "message": "this is ok, we\u0027re not strict on fixing cpplint for existing code.",
+      "parentUuid": "015791eb_2cd8ae4f",
+      "range": {
+        "startLine": 1249,
+        "startChar": 0,
+        "endLine": 1254,
+        "endChar": 3
+      },
+      "revId": "e54d0c4ff437a85d249ceb3012ab2d9884935430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dc82a06a_3d5dbb84",
         "filename": "src/maglev/maglev-interpreter-frame-state.h",
         "patchSetId": 3
