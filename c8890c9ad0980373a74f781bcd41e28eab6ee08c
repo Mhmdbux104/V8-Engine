@@ -16,6 +16,69 @@
       "message": "Victor, PTAL.\nMarja, FYI, you can use this for NumberOrBoolean",
       "revId": "c8890c9ad0980373a74f781bcd41e28eab6ee08c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6202fadb_11722cc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-02T06:40:49Z",
+      "side": 1,
+      "message": "Nice! LGTM!",
+      "revId": "c8890c9ad0980373a74f781bcd41e28eab6ee08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c49c6a_15af23df",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-02T06:40:49Z",
+      "side": 1,
+      "message": "It is a bit sad that we are not consistent with names... is that different because we don\u0027t pass the scratch registers?",
+      "range": {
+        "startLine": 2101,
+        "startChar": 7,
+        "endLine": 2101,
+        "endChar": 26
+      },
+      "revId": "c8890c9ad0980373a74f781bcd41e28eab6ee08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b37abf6_4dc4d44f",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-02T06:40:49Z",
+      "side": 1,
+      "message": "Nit: maybe BranchOnObjectType, since we have both branch destinations?",
+      "range": {
+        "startLine": 469,
+        "startChar": 14,
+        "endLine": 469,
+        "endChar": 38
+      },
+      "revId": "c8890c9ad0980373a74f781bcd41e28eab6ee08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
