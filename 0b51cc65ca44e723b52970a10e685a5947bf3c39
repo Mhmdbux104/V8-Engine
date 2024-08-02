@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5fb939d_0eb02fde",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-02T22:46:42Z",
+      "side": 1,
+      "message": "Sure, thanks for the explanation.",
+      "parentUuid": "62fee4b2_64c76736",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36ba2a49_a8d68663",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-08-01T23:55:02Z",
       "side": 1,
       "message": "Even though the spec says undefined, I think it\u0027d be clearer to check `!IsJSReceiver` here, since the cast you do below is to a `JSReceiver`.",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29fb2b07_40ccd17c",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-02T22:46:42Z",
+      "side": 1,
+      "message": "Makes sense. Done",
+      "parentUuid": "36ba2a49_a8d68663",
       "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b76b7bf_585bbbcf",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-02T22:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76487edb_de6bb34d",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2380dd1_5f87fd50",
@@ -99,6 +153,24 @@
       "writtenOn": "2024-08-01T23:55:02Z",
       "side": 1,
       "message": "Can remove the commented out `kMethodName`.",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a504fd53_e3290026",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-02T22:46:42Z",
+      "side": 1,
+      "message": "Missed that. Done",
+      "parentUuid": "e2380dd1_5f87fd50",
       "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d964300_1355da9e",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-02T22:46:42Z",
+      "side": 1,
+      "message": "My bad. Thanks for the catch. Done",
+      "parentUuid": "5050f582_1e43088e",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26ec5434_3899ad6a",
@@ -133,6 +223,24 @@
       "writtenOn": "2024-08-01T23:55:02Z",
       "side": 1,
       "message": "In the async case, crucially, this needs to be done _before_ the dispose loop starts in `DisposeResources` to prevent against reentrancy.\n\nConsider two sync calls to disposeAsync without awaiting them:\n\n```\nmyAsyncStack.disposeAsync();\nmyAsyncStack.disposeAsync();\n```\n\nThe second call shouldn\u0027t be able to start a new loop.\n\nPlease also add a test for this.",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2e15137_84338107",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-02T22:46:42Z",
+      "side": 1,
+      "message": "That\u0027s a good point. Done",
+      "parentUuid": "26ec5434_3899ad6a",
       "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +268,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e746cdf_4d1445ef",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-02T22:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec6286c2_e372f4c8",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 34
+      },
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd4ba5c1_b2789dc5",
@@ -177,6 +309,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e20e35_13e3cf65",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-02T22:46:42Z",
+      "side": 1,
+      "message": "Thanks for the explanation. That makes sense. Done",
+      "parentUuid": "dd4ba5c1_b2789dc5",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dba3759a_c0cf6d89",
@@ -190,6 +340,24 @@
       "writtenOn": "2024-08-01T23:55:02Z",
       "side": 1,
       "message": "There\u0027s a helper. :)\n\n`return isolate-\u003efactory()-\u003eToBoolean(async_disposable_stack-\u003estate() \u003d\u003d DisposableStackState::kDisposed);`",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c694f5de_ef245ca6",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-02T22:46:42Z",
+      "side": 1,
+      "message": "Cool, thanks.",
+      "parentUuid": "dba3759a_c0cf6d89",
       "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -213,6 +381,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5424a4c5_9d381812",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-02T22:46:42Z",
+      "side": 1,
+      "message": "Good question. I don\u0027t know why I used `DirectHandle` for this one. Now my question is: Shouldn\u0027t we use `DirectHandle` instead of `Handle` everywhere? I remember some discussions about it on chat: `you should use DirectHandle for on-stack handles already`. These handles are not on-stack, are they?",
+      "parentUuid": "f970de17_b2b70818",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6edd38e_a5bf3c57",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 11
@@ -224,6 +410,24 @@
       "writtenOn": "2024-08-01T23:55:02Z",
       "side": 1,
       "message": "Worth adding a RO \"disposed\" string constant since it\u0027s used in multiple places now.",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12bb87dc_6a3c0937",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5893,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-02T22:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6edd38e_a5bf3c57",
       "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -247,6 +451,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85ea339a_266d4282",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-02T22:46:42Z",
+      "side": 1,
+      "message": "The problem is that we `return` from the next line, so moving this line after `return` is not reachable. I put it before because we are sure that the promise will be resolved on undefined value and await will happen for sure.",
+      "parentUuid": "b005542c_cdc8843d",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b0268eb_4b2072de",
         "filename": "src/objects/js-disposable-stack.cc",
         "patchSetId": 11
@@ -264,6 +486,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cf6884f_6cfb47da",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-02T22:46:42Z",
+      "side": 1,
+      "message": "I don\u0027t understand your question. I guess the point of having this `DCHECK_NE` is to not await on SyncDisposableStack disposal. Does that make sense?",
+      "parentUuid": "7b0268eb_4b2072de",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac579be9_de4d611a",
         "filename": "test/test262/local-tests/test/staging/explicit-resource-management/async-disposable-stack-dispose-twice.js",
         "patchSetId": 11
@@ -275,6 +515,24 @@
       "writtenOn": "2024-08-01T23:55:02Z",
       "side": 1,
       "message": "Please also check that `stack.disposed` is true.",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb71cbd_c67721c8",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/async-disposable-stack-dispose-twice.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-02T22:46:42Z",
+      "side": 1,
+      "message": "Done. We had two tests with the same content, so I removed one as well.",
+      "parentUuid": "ac579be9_de4d611a",
       "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

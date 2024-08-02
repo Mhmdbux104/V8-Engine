@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "247ad93d_45b17df7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-02T22:46:42Z",
+      "side": 1,
+      "message": "Thanks for the review. I left three comments unresolved.",
+      "revId": "97d89e34a4ed6cc9a12ccaa8ab2c0d30cb2de480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
