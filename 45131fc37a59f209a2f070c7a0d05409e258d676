@@ -277,6 +277,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b83965_e56b1853",
+        "filename": "src/builtins/builtins-string-tsa.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-02T10:42:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "59545b86_b50a0c6b",
+      "range": {
+        "startLine": 238,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 51
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba2e3e2a_baee0cd3",
@@ -432,6 +456,30 @@
       "side": 1,
       "message": "Now there is.",
       "parentUuid": "c83eaf01_9a053dc2",
+      "range": {
+        "startLine": 216,
+        "startChar": 7,
+        "endLine": 216,
+        "endChar": 22
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f414484_bdacc984",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-02T10:42:36Z",
+      "side": 1,
+      "message": "😄",
+      "parentUuid": "e291a484_84f586bc",
       "range": {
         "startLine": 216,
         "startChar": 7,
@@ -879,6 +927,30 @@
       "side": 1,
       "message": "Yeah I wasn\u0027t sure. It\u0027s mostly for me during development to make sure that I\u0027m actually compiling with the right pipeline. I didn\u0027t feel introducing a new flag (or misusing an existing one) would be worth it. Maybe I\u0027ll just comment it for now.",
       "parentUuid": "52f75fe3_8fe2a027",
+      "range": {
+        "startLine": 2944,
+        "startChar": 0,
+        "endLine": 2947,
+        "endChar": 6
+      },
+      "revId": "45131fc37a59f209a2f070c7a0d05409e258d676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56dd7261_4e81ba94",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2947,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-02T10:42:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "837045de_2292b855",
       "range": {
         "startLine": 2944,
         "startChar": 0,

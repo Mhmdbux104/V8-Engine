@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7fcb290_9f51a08e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-02T10:42:36Z",
+      "side": 1,
+      "message": "LGTM % small comments :)",
+      "revId": "f2d146defa54830221055757aa6222b07eebf31b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45708b51_ff68183c",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-02T10:42:36Z",
+      "side": 1,
+      "message": "Call this `count` maybe?",
+      "range": {
+        "startLine": 189,
+        "startChar": 10,
+        "endLine": 189,
+        "endChar": 14
+      },
+      "revId": "f2d146defa54830221055757aa6222b07eebf31b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c43459df_f7374d32",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 4100,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-02T10:42:36Z",
+      "side": 1,
+      "message": "You could maybe DCHECK this? Same thing in `Check`",
+      "revId": "f2d146defa54830221055757aa6222b07eebf31b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58470504_4b14b395",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 4132,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-02T10:42:36Z",
+      "side": 1,
+      "message": "This DCHECK_NOT_NULL is a bit surprising, given that `Check` allows `message` to be null, no?",
+      "range": {
+        "startLine": 4132,
+        "startChar": 4,
+        "endLine": 4132,
+        "endChar": 29
+      },
+      "revId": "f2d146defa54830221055757aa6222b07eebf31b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "144a1178_09ac844f",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 4370,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-02T10:42:36Z",
+      "side": 1,
+      "message": "Nice! :)",
+      "range": {
+        "startLine": 4368,
+        "startChar": 2,
+        "endLine": 4370,
+        "endChar": 3
+      },
+      "revId": "f2d146defa54830221055757aa6222b07eebf31b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954dd1ba_b08c3bc9",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-02T10:42:36Z",
+      "side": 1,
+      "message": "`.CanLeaveCurrentFunction()` as well maybe?",
+      "revId": "f2d146defa54830221055757aa6222b07eebf31b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e49fd0b6_d1a37f88",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-02T10:42:36Z",
+      "side": 1,
+      "message": "Maybe add an accessor for `message`?",
+      "revId": "f2d146defa54830221055757aa6222b07eebf31b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da74e4f_4b836123",
+        "filename": "src/compiler/turboshaft/runtime-call-descriptors.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-02T10:42:36Z",
+      "side": 1,
+      "message": "Good idea! :)",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 23
+      },
+      "revId": "f2d146defa54830221055757aa6222b07eebf31b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
