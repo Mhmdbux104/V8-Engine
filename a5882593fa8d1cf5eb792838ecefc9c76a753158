@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f203e682_46ff1049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-02T08:28:41Z",
+      "side": 1,
+      "message": "PTAL!\n\nThere is a TODO saying to normalize holey floats, I don\u0027t actually understand what it needs to be done there, since we\u0027re executing the same instruction that we are emitting in the code. For instance, Add -\u003e addsd",
+      "revId": "a5882593fa8d1cf5eb792838ecefc9c76a753158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
