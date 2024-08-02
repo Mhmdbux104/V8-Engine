@@ -54,9 +54,9 @@ class Sweeper::ConcurrentMajorSweeper final {
     DCHECK(IsValidSweepingSpace(identity));
     DCHECK_NE(NEW_SPACE, identity);
     while (!delegate->ShouldYield()) {
-      PageMetadata* page = sweeper_->GetSweepingPageSafe(identity);
-      if (page == nullptr) return true;
-      local_sweeper_.ParallelSweepPage(page, identity,
+      SweepingItem item = sweeper_->GetSweepingPageSafe(identity);
+      if (item.page == nullptr) return true;
+      local_sweeper_.ParallelSweepPage(item, identity,
                                        SweepingMode::kLazyOrConcurrent);
     }
     TRACE_GC_NOTE("Sweeper::ConcurrentMajorSweeper Preempted");
@@ -82,9 +82,10 @@ class Sweeper::ConcurrentMinorSweeper final {
   bool ConcurrentSweepSpace(JobDelegate* delegate) {
     DCHECK(IsValidSweepingSpace(kNewSpace));
     while (!delegate->ShouldYield()) {
-      PageMetadata* page = sweeper_->GetSweepingPageSafe(kNewSpace);
-      if (page == nullptr) return true;
-      local_sweeper_.ParallelSweepPage(page, kNewSpace,
+      SweepingItem item = sweeper_->GetSweepingPageSafe(kNewSpace);
+      if (item.page == nullptr) return true;
+      DCHECK_NE(item.type, SweepingItem::Type::kBlack);
+      local_sweeper_.ParallelSweepPage(item, kNewSpace,
                                        SweepingMode::kLazyOrConcurrent);
     }
     TRACE_GC_NOTE("Sweeper::ConcurrentMinorSweeper Preempted");
@@ -348,10 +349,10 @@ bool Sweeper::LocalSweeper::ParallelSweepSpace(AllocationSpace identity,
                                                uint32_t max_pages) {
   uint32_t pages_swept = 0;
   bool found_usable_pages = false;
-  PageMetadata* page = nullptr;
-  while ((page = sweeper_->GetSweepingPageSafe(identity)) != nullptr) {
-    ParallelSweepPage(page, identity, sweeping_mode);
-    if (!page->Chunk()->IsFlagSet(MemoryChunk::NEVER_ALLOCATE_ON_PAGE)) {
+  SweepingItem item;
+  while ((item = sweeper_->GetSweepingPageSafe(identity)).is_valid()) {
+    ParallelSweepPage(item, identity, sweeping_mode);
+    if (!item.page->Chunk()->IsFlagSet(MemoryChunk::NEVER_ALLOCATE_ON_PAGE)) {
       found_usable_pages = true;
 #if DEBUG
     } else {
@@ -361,8 +362,8 @@ bool Sweeper::LocalSweeper::ParallelSweepSpace(AllocationSpace identity,
       Sweeper::SweepingList& sweeping_list =
           sweeper_->sweeping_list_[space_index];
       DCHECK(std::all_of(sweeping_list.begin(), sweeping_list.end(),
-                         [](const PageMetadata* p) {
-                           return p->Chunk()->IsFlagSet(
+                         [](SweepingItem i) {
+                           return i.page->Chunk()->IsFlagSet(
                                MemoryChunk::NEVER_ALLOCATE_ON_PAGE);
                          }));
 #endif  // DEBUG
@@ -372,10 +373,12 @@ bool Sweeper::LocalSweeper::ParallelSweepSpace(AllocationSpace identity,
   return found_usable_pages;
 }
 
-void Sweeper::LocalSweeper::ParallelSweepPage(PageMetadata* page,
+void Sweeper::LocalSweeper::ParallelSweepPage(SweepingItem item,
                                               AllocationSpace identity,
                                               SweepingMode sweeping_mode) {
   DCHECK(IsValidSweepingSpace(identity));
+
+  PageMetadata* page = item.page;
 
   // The Scavenger may add already swept pages back.
   if (page->SweepingDone()) return;
@@ -393,7 +396,7 @@ void Sweeper::LocalSweeper::ParallelSweepPage(PageMetadata* page,
     DCHECK_IMPLIES(identity == NEW_SPACE,
                    !sweeper_->minor_sweeping_state_.should_reduce_memory());
     sweeper_->RawSweep(
-        page, free_space_treatment_mode, sweeping_mode,
+        item, free_space_treatment_mode, sweeping_mode,
         identity == NEW_SPACE
             ? false
             : sweeper_->major_sweeping_state_.should_reduce_memory());
@@ -609,6 +612,7 @@ void ZapDeadObjectsOnPage(Heap* heap, PageMetadata* p) {
 void Sweeper::LocalSweeper::ParallelIteratePromotedPage(
     MutablePageMetadata* page) {
   DCHECK(v8_flags.minor_ms);
+  DCHECK(!page->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
   DCHECK_NOT_NULL(page);
   {
     base::MutexGuard guard(page->mutex());
@@ -661,15 +665,17 @@ void Sweeper::InitializeMinorSweeping() {
 }
 
 namespace {
-V8_INLINE bool ComparePagesForSweepingOrder(const PageMetadata* a,
-                                            const PageMetadata* b) {
+V8_INLINE bool ComparePagesForSweepingOrder(const Sweeper::SweepingItem& a,
+                                            const Sweeper::SweepingItem& b) {
   // Prioritize pages that can be allocated on.
-  if (a->Chunk()->IsFlagSet(MemoryChunk::NEVER_ALLOCATE_ON_PAGE) !=
-      b->Chunk()->IsFlagSet(MemoryChunk::NEVER_ALLOCATE_ON_PAGE))
-    return a->Chunk()->IsFlagSet(MemoryChunk::NEVER_ALLOCATE_ON_PAGE);
+  if (a.page->Chunk()->IsFlagSet(MemoryChunk::NEVER_ALLOCATE_ON_PAGE) !=
+      b.page->Chunk()->IsFlagSet(MemoryChunk::NEVER_ALLOCATE_ON_PAGE))
+    return a.page->Chunk()->IsFlagSet(MemoryChunk::NEVER_ALLOCATE_ON_PAGE);
   // We sort in descending order of live bytes, i.e., ascending order of
   // free bytes, because GetSweepingPageSafe returns pages in reverse order.
-  return a->live_bytes() > b->live_bytes();
+  // This works automatically for black allocated pages, since we set live bytes
+  // for them to the area size.
+  return a.page->live_bytes() > b.page->live_bytes();
 }
 }  // namespace
 
@@ -1008,9 +1014,11 @@ void Sweeper::ClearMarkBitsAndHandleLivenessStatistics(PageMetadata* page,
   DCHECK_EQ(live_bytes, page->allocated_bytes());
 }
 
-void Sweeper::RawSweep(PageMetadata* p,
+void Sweeper::RawSweep(SweepingItem item,
                        FreeSpaceTreatmentMode free_space_treatment_mode,
                        SweepingMode sweeping_mode, bool should_reduce_memory) {
+  PageMetadata* p = item.page;
+  DCHECK_NOT_NULL(p);
   Space* space = p->owner();
   DCHECK_NOT_NULL(space);
   DCHECK(space->identity() == OLD_SPACE || space->identity() == CODE_SPACE ||
@@ -1020,6 +1028,7 @@ void Sweeper::RawSweep(PageMetadata* p,
          (space->identity() == NEW_SPACE && v8_flags.minor_ms));
   DCHECK(!p->Chunk()->IsEvacuationCandidate());
   DCHECK(!p->SweepingDone());
+  DCHECK_NE(p->Chunk()->GetFlags(), MemoryChunk::BLACK_ALLOCATED);
   DCHECK_IMPLIES(space->identity() == NEW_SPACE,
                  !heap_->incremental_marking()->IsMinorMarking());
   DCHECK_IMPLIES(space->identity() != NEW_SPACE,
@@ -1054,8 +1063,8 @@ void Sweeper::RawSweep(PageMetadata* p,
   // Iterate over the page using the live objects and free the memory before
   // the given live object.
   Address free_start = p->area_start();
-  for (auto [object, size] : LiveObjectRange(p)) {
-    DCHECK(marking_state_->IsMarked(object));
+
+  const auto process_live_object = [&](Tagged<HeapObject> object, int size) {
     Address free_end = object.address();
     if (free_end != free_start) {
       FreeAndProcessFreedMemory(free_start, free_end, p, space,
@@ -1073,6 +1082,22 @@ void Sweeper::RawSweep(PageMetadata* p,
       active_system_pages_after_sweeping->Add(
           chunk->Offset(free_end), chunk->Offset(free_start),
           MemoryAllocator::GetCommitPageSizeBits());
+    }
+  };
+
+  if (item.type == SweepingItem::Type::kBlack) {
+    for (auto object : HeapObjectRange(p)) {
+      auto size = ALIGN_TO_ALLOCATION_ALIGNMENT(
+          object->SizeFromMap(object->map(kAcquireLoad)));
+      const bool was_just_marked = marking_state_->TryMark(object);
+      USE(was_just_marked);
+      DCHECK_IMPLIES(!was_just_marked, IsAnySharedSpace(p->owner_identity()));
+      process_live_object(object, size);
+    }
+  } else {
+    for (auto [object, size] : LiveObjectRange(p)) {
+      DCHECK(marking_state_->IsMarked(object));
+      process_live_object(object, size);
     }
   }
 
@@ -1172,12 +1197,13 @@ void Sweeper::EnsurePageIsSwept(PageMetadata* page) {
       heap_->tracer(), scope_id, ThreadKind::kMain,
       GetTraceIdForFlowEvent(scope_id),
       TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
+  SweepingItem item;
   if ((concurrent_sweeping_state ==
        PageMetadata::ConcurrentSweepingState::kPendingSweeping) &&
-      TryRemoveSweepingPageSafe(space, page)) {
+      TryRemoveSweepingItemSafe(space, page, item)) {
     // Page was successfully removed and can now be swept.
     main_thread_local_sweeper_.ParallelSweepPage(
-        page, space, SweepingMode::kLazyOrConcurrent);
+        item, space, SweepingMode::kLazyOrConcurrent);
 
   } else if ((concurrent_sweeping_state ==
               PageMetadata::ConcurrentSweepingState::kPendingIteration) &&
@@ -1203,15 +1229,18 @@ void Sweeper::WaitForPageToBeSwept(PageMetadata* page) {
   }
 }
 
-bool Sweeper::TryRemoveSweepingPageSafe(AllocationSpace space,
-                                        PageMetadata* page) {
+bool Sweeper::TryRemoveSweepingItemSafe(AllocationSpace space,
+                                        PageMetadata* page,
+                                        SweepingItem& item) {
   base::MutexGuard guard(&mutex_);
   DCHECK(IsValidSweepingSpace(space));
   int space_index = GetSweepSpaceIndex(space);
   SweepingList& sweeping_list = sweeping_list_[space_index];
   SweepingList::iterator position =
-      std::find(sweeping_list.begin(), sweeping_list.end(), page);
+      std::find_if(sweeping_list.begin(), sweeping_list.end(),
+                   [page](SweepingItem item) { return item.page == page; });
   if (position == sweeping_list.end()) return false;
+  item = *position;
   sweeping_list.erase(position);
   if (sweeping_list.empty()) {
     has_sweeping_work_[GetSweepSpaceIndex(space)].store(
@@ -1256,7 +1285,18 @@ void Sweeper::AddPageImpl(AllocationSpace space, PageMetadata* page) {
   PrepareToBeSweptPage(space, page);
   DCHECK_EQ(PageMetadata::ConcurrentSweepingState::kPendingSweeping,
             page->concurrent_sweeping_state());
-  sweeping_list_[GetSweepSpaceIndex(space)].push_back(page);
+  const SweepingItem::Type type =
+      page->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED)
+          ? SweepingItem::Type::kBlack
+          : SweepingItem::Type::kRegular;
+  if (type == SweepingItem::Type::kBlack) {
+    std::optional<RwxMemoryWriteScope> scope;
+    if (page->Chunk()->InCodeSpace()) {
+      scope.emplace("For writing flags.");
+    }
+    page->Chunk()->ClearFlagUnlocked(MemoryChunk::BLACK_ALLOCATED);
+  }
+  sweeping_list_[GetSweepSpaceIndex(space)].emplace_back(page, type);
   has_sweeping_work_[GetSweepSpaceIndex(space)].store(
       true, std::memory_order_release);
 }
@@ -1311,6 +1351,13 @@ void Sweeper::PrepareToBeSweptPage(AllocationSpace space, PageMetadata* page) {
   } else {
     paged_space = heap_->paged_space(space);
   }
+
+  // If the page is black, assume it's fully live. The accounted size will be
+  // refined later in PagedSpace::RefineAllocatedBytesAfterSweeping.
+  if (page->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED)) {
+    page->SetLiveBytes(page->area_size());
+  }
+
   paged_space->IncreaseAllocatedBytes(page->live_bytes(), page);
 
   // Set the allocated_bytes_ counter to area_size and clear the wasted_memory_
@@ -1320,6 +1367,7 @@ void Sweeper::PrepareToBeSweptPage(AllocationSpace space, PageMetadata* page) {
 }
 
 void Sweeper::PrepareToBeIteratedPromotedPage(PageMetadata* page) {
+  DCHECK(!page->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
   DCHECK_EQ(OLD_SPACE, page->owner_identity());
   VerifyPreparedPage(page);
   page->set_concurrent_sweeping_state(
@@ -1334,21 +1382,21 @@ void Sweeper::PrepareToBeIteratedPromotedPage(PageMetadata* page) {
   space->free_list()->increase_wasted_bytes(page->wasted_memory());
 }
 
-PageMetadata* Sweeper::GetSweepingPageSafe(AllocationSpace space) {
+Sweeper::SweepingItem Sweeper::GetSweepingPageSafe(AllocationSpace space) {
   base::MutexGuard guard(&mutex_);
   DCHECK(IsValidSweepingSpace(space));
   int space_index = GetSweepSpaceIndex(space);
-  PageMetadata* page = nullptr;
+  SweepingItem item;
   SweepingList& sweeping_list = sweeping_list_[space_index];
   if (!sweeping_list.empty()) {
-    page = sweeping_list.back();
+    item = sweeping_list.back();
     sweeping_list.pop_back();
   }
   if (sweeping_list.empty()) {
     has_sweeping_work_[GetSweepSpaceIndex(space)].store(
         false, std::memory_order_release);
   }
-  return page;
+  return item;
 }
 
 MutablePageMetadata* Sweeper::GetPromotedPageSafe() {
