@@ -69,6 +69,24 @@
       "parentUuid": "7057636c_c0937ed4",
       "revId": "30f200eccfa694c911a2a093386b46d406421874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc671c41_a56fb274",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-02T13:45:00Z",
+      "side": 1,
+      "message": "So the key purpose of the `UncompressedTaggedPointer()` loads is to support those cases where we do want to load full 64 bit (uncompressed) pointers on builds that have pointer compression enabled (so this is in contrast to the default behavior of loading/storing pointers compressed). Before, this was also loading 64 bits using `UintPtr()` type and then is cast into a pointer. How does this change now? It sounds incorrect if what we store is 32 bits in the first place. Do you know if it\u0027s a Smi that\u0027s stored?",
+      "parentUuid": "2bc6d2b3_652ae0f1",
+      "revId": "30f200eccfa694c911a2a093386b46d406421874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
