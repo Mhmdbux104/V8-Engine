@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c32eb943_386dcd64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-02T07:34:34Z",
+      "side": 1,
+      "message": "PTAL! With loop peeling and virtual object tracking, we sometimes emit operations where both inputs are constants.",
+      "revId": "da50985cce0d92059d52678f2921a2274a1b4648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
