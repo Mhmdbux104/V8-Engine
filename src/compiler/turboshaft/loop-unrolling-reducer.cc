@@ -362,6 +362,15 @@ bool SubWillOverflow(Int lhs, Int rhs) {
   }
 }
 
+template <class Int>
+bool DivWillOverflow(Int dividend, Int divisor) {
+  if constexpr (std::is_unsigned_v<Int>) {
+    return false;
+  } else {
+    return dividend == std::numeric_limits<Int>::min() && divisor == -1;
+  }
+}
+
 }  // namespace
 
 // Returns true if the loop `for (i = init, i cmp_op max; i = i binop_cst
@@ -419,6 +428,7 @@ IterationCount StaticCanonicalForLoopMatcher::CountIterationsImpl(
         // eventually stop.
         return {};
       }
+      DCHECK(!DivWillOverflow(max - init, binop_cst));
       Int quotient = (max - init) / binop_cst;
       DCHECK_GE(quotient, 0);
       return IterationCount::Approx(quotient);
@@ -434,6 +444,7 @@ IterationCount StaticCanonicalForLoopMatcher::CountIterationsImpl(
         // eventually stop.
         return {};
       }
+      if (DivWillOverflow(max - init, binop_cst)) return {};
       Int quotient = (max - init) / binop_cst;
       DCHECK_GE(quotient, 0);
       return IterationCount::Approx(quotient);
