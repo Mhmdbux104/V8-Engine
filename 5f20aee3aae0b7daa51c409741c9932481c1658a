@@ -122,6 +122,24 @@
       "parentUuid": "573bcd33_6f34f1fe",
       "revId": "5f20aee3aae0b7daa51c409741c9932481c1658a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048e9bf0_42c08ce5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-08-04T22:38:29Z",
+      "side": 1,
+      "message": "I checked a bit more. Maybe it\u0027s a bit more complicated than that. If we just overwrite other instructions, there can be embedded pointers at the overwritten location.",
+      "parentUuid": "2b11a7b2_cbb1e073",
+      "revId": "5f20aee3aae0b7daa51c409741c9932481c1658a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
