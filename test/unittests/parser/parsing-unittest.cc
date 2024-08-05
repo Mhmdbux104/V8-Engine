@@ -8383,6 +8383,80 @@ TEST_F(ParsingTest, BasicImportExportParsing) {
   }
 }
 
+TEST_F(ParsingTest, ExportDecoratedClassNoErrors) {
+  FLAG_SCOPE(js_decorators);
+  // clang-format off
+  const char* kSources[] = {
+      "export @foo class C {}",
+      "export @(()=>{}) class C {}",
+      "export @foo.bar class C {}",
+      "export @foo @(()=>{}) @x.bar @x.bar.foo class C {}",
+      "export @foo @(()=>{}) @x.bar @x.bar.foo class C extends D {}",
+      "export default @foo class C {}",
+      "export default @(()=>{}) class C {}",
+      "export default @foo.bar class C {}",
+      "export default @foo @(()=>{}) @x.bar @x.bar.foo class C {}",
+      "export default @foo @(()=>{}) @x.bar @x.bar.foo class C extends D {}",
+      "export default @foo class {}",
+      "export default @(()=>{}) class {}",
+      "export default @foo.bar class {}",
+      "export default @foo @(()=>{}) @x.bar @x.bar.foo class {}",
+      "export default @foo @(()=>{}) @x.bar @x.bar.foo class extends D {}",
+      "@foo export class C {}",
+      "@(()=>{}) export class C {}",
+      "@foo.bar export class C {}",
+      "@foo @(()=>{}) @x.bar @x.bar.foo export class C {}",
+      "@foo @(()=>{}) @x.bar @x.bar.foo export class C extends D {}",
+      "@foo export default class C {}",
+      "@(()=>{}) export default class C {}",
+      "@foo.bar export default class C {}",
+      "@foo @(()=>{}) @x.bar @x.bar.foo export default class C {}",
+      "@foo @(()=>{}) @x.bar @x.bar.foo export default class C extends D {}",
+      "@foo export default class {}",
+      "@(()=>{}) export default class {}",
+      "@foo.bar export default class {}",
+      "@foo @(()=>{}) @x.bar @x.bar.foo export default class {}",
+      "@foo @(()=>{}) @x.bar @x.bar.foo export default class extends D {}",
+  };
+  // clang-format on
+
+  i::Isolate* isolate = i_isolate();
+  i::Factory* factory = isolate->factory();
+
+  isolate->stack_guard()->SetStackLimit(i::GetCurrentStackPosition() -
+                                        128 * 1024);
+
+  for (unsigned i = 0; i < arraysize(kSources); ++i) {
+    i::DirectHandle<i::String> source =
+        factory->NewStringFromAsciiChecked(kSources[i]);
+
+    // Show that parsing as a module works
+    {
+      i::Handle<i::Script> script = factory->NewScript(source);
+      i::UnoptimizedCompileState compile_state;
+      i::ReusableUnoptimizedCompileState reusable_state(isolate);
+      i::UnoptimizedCompileFlags flags =
+          i::UnoptimizedCompileFlags::ForScriptCompile(isolate, *script);
+      flags.set_is_module(true);
+      i::ParseInfo info(isolate, flags, &compile_state, &reusable_state);
+      CHECK_PARSE_PROGRAM(&info, script, isolate);
+    }
+
+    // And that parsing a script does not.
+    {
+      i::UnoptimizedCompileState compile_state;
+      i::ReusableUnoptimizedCompileState reusable_state(isolate);
+      i::Handle<i::Script> script = factory->NewScript(source);
+      i::UnoptimizedCompileFlags flags =
+          i::UnoptimizedCompileFlags::ForScriptCompile(isolate, *script);
+      i::ParseInfo info(isolate, flags, &compile_state, &reusable_state);
+      CHECK(!i::parsing::ParseProgram(&info, script, isolate,
+                                      parsing::ReportStatisticsMode::kYes));
+      CHECK(info.pending_error_handler()->has_pending_error());
+    }
+  }
+}
+
 TEST_F(ParsingTest, NamespaceExportParsing) {
   // clang-format off
   const char* kSources[] = {
@@ -8489,6 +8563,38 @@ TEST_F(ParsingTest, ImportExportParsingErrors) {
       "export * as foo from;",
       "export * as foo from ';",
       "export * as ,foo from 'bar'",
+  };
+  // clang-format on
+
+  i::Isolate* isolate = i_isolate();
+  i::Factory* factory = isolate->factory();
+
+  isolate->stack_guard()->SetStackLimit(i::GetCurrentStackPosition() -
+                                        128 * 1024);
+
+  for (unsigned i = 0; i < arraysize(kErrorSources); ++i) {
+    i::DirectHandle<i::String> source =
+        factory->NewStringFromAsciiChecked(kErrorSources[i]);
+
+    i::Handle<i::Script> script = factory->NewScript(source);
+    i::UnoptimizedCompileState compile_state;
+    i::ReusableUnoptimizedCompileState reusable_state(isolate);
+    i::UnoptimizedCompileFlags flags =
+        i::UnoptimizedCompileFlags::ForScriptCompile(isolate, *script);
+    flags.set_is_module(true);
+    i::ParseInfo info(isolate, flags, &compile_state, &reusable_state);
+    CHECK(!i::parsing::ParseProgram(&info, script, isolate,
+                                    parsing::ReportStatisticsMode::kYes));
+    CHECK(info.pending_error_handler()->has_pending_error());
+  }
+}
+
+TEST_F(ParsingTest, ExportDecoratedClassErrors) {
+  FLAG_SCOPE(js_decorators);
+  // clang-format off
+  const char* kErrorSources[] = {
+      "@foo export @bar class {",
+      "@foo export default @bar class {"
   };
   // clang-format on
 
@@ -13281,6 +13387,47 @@ TEST_F(ParsingTest, LogicalAssignmentDestructuringErrors) {
   // clang-format on
 
   RunParserSyncTest(context_data, error_data, kError);
+}
+
+TEST_F(ParsingTest, ClassDecoratorsNoErrors) {
+  FLAG_SCOPE(js_decorators);
+  // clang-format off
+  const char* context_data[][2] = {
+    {"", "class C {}"},
+    {"let C =", "class {}"},
+    {nullptr, nullptr}
+  };
+
+  const char* decorator_data[] = {
+    " @foo ",
+    " @(()=>{}) ",
+    " @foo.bar ",
+    " @foo @(()=>{}) @x.bar @x.bar.foo ",
+    nullptr
+  };
+  // clang-format on
+
+  RunParserSyncTest(context_data, decorator_data, kSuccess);
+}
+
+TEST_F(ParsingTest, ClassDecoratorsErrors) {
+  FLAG_SCOPE(js_decorators);
+  // clang-format off
+  const char* context_data[][2] = {
+    {"", "class C {}"},
+    {"let C =", "class {}"},
+    {nullptr, nullptr}
+  };
+
+  const char* decorator_data[] = {
+    " @foo[0] ", // Only dot access allowed
+    " @(()=>{) ", // Incomplete expression
+    " @(()=>{} ", // Non-matching parenthesis
+    nullptr
+  };
+  // clang-format on
+
+  RunParserSyncTest(context_data, decorator_data, kError);
 }
 
 }  // namespace test_parsing

@@ -97,6 +97,7 @@ namespace internal {
   V(ConditionalChain)           \
   V(Conditional)                \
   V(CountOperation)             \
+  V(DecoratorListExpression)    \
   V(EmptyParentheses)           \
   V(FunctionLiteral)            \
   V(GetTemplateObject)          \
@@ -2700,6 +2701,8 @@ class ClassLiteral final : public Expression {
 
   Variable* static_home_object() const { return static_home_object_; }
 
+  DecoratorListExpression* decorator_list() const { return decorator_list_; }
+
  private:
   friend class AstNodeFactory;
   friend Zone;
@@ -2710,9 +2713,10 @@ class ClassLiteral final : public Expression {
                ZonePtrList<Property>* private_members,
                FunctionLiteral* static_initializer,
                FunctionLiteral* instance_members_initializer_function,
-               int start_position, int end_position,
-               bool has_static_computed_names, bool is_anonymous,
-               Variable* home_object, Variable* static_home_object)
+               DecoratorListExpression* decorator_list, int start_position,
+               int end_position, bool has_static_computed_names,
+               bool is_anonymous, Variable* home_object,
+               Variable* static_home_object)
       : Expression(start_position, kClassLiteral),
         end_position_(end_position),
         scope_(scope),
@@ -2723,6 +2727,7 @@ class ClassLiteral final : public Expression {
         static_initializer_(static_initializer),
         instance_members_initializer_function_(
             instance_members_initializer_function),
+        decorator_list_(decorator_list),
         home_object_(home_object),
         static_home_object_(static_home_object) {
     bit_field_ |= HasStaticComputedNames::encode(has_static_computed_names) |
@@ -2737,6 +2742,7 @@ class ClassLiteral final : public Expression {
   ZonePtrList<Property>* private_members_;
   FunctionLiteral* static_initializer_;
   FunctionLiteral* instance_members_initializer_function_;
+  DecoratorListExpression* decorator_list_;
   using HasStaticComputedNames = Expression::NextBitField<bool, 1>;
   using IsAnonymousExpression = HasStaticComputedNames::Next<bool, 1>;
   Variable* home_object_;
@@ -2842,6 +2848,22 @@ class EmptyParentheses final : public Expression {
   explicit EmptyParentheses(int pos) : Expression(pos, kEmptyParentheses) {
     mark_parenthesized();
   }
+};
+
+class DecoratorListExpression final : public Expression {
+ public:
+  ZonePtrList<Expression>* decorators() { return &decorators_; }
+
+ private:
+  friend class AstNodeFactory;
+  friend Zone;
+
+  DecoratorListExpression(Zone* zone,
+                          const ScopedPtrList<Expression>& decorators, int pos)
+      : Expression(pos, kDecoratorListExpression),
+        decorators_(decorators.ToConstVector(), zone) {}
+
+  ZonePtrList<Expression> decorators_;
 };
 
 // Represents the spec operation `GetTemplateObject(templateLiteral)`
@@ -3477,13 +3499,14 @@ class AstNodeFactory final {
       ZonePtrList<ClassLiteral::Property>* private_members,
       FunctionLiteral* static_initializer,
       FunctionLiteral* instance_members_initializer_function,
-      int start_position, int end_position, bool has_static_computed_names,
-      bool is_anonymous, Variable* home_object, Variable* static_home_object) {
+      DecoratorListExpression* decorator_list, int start_position,
+      int end_position, bool has_static_computed_names, bool is_anonymous,
+      Variable* home_object, Variable* static_home_object) {
     return zone_->New<ClassLiteral>(
         scope, extends, constructor, public_members, private_members,
         static_initializer, instance_members_initializer_function,
-        start_position, end_position, has_static_computed_names, is_anonymous,
-        home_object, static_home_object);
+        decorator_list, start_position, end_position, has_static_computed_names,
+        is_anonymous, home_object, static_home_object);
   }
 
   NativeFunctionLiteral* NewNativeFunctionLiteral(const AstRawString* name,
@@ -3506,6 +3529,11 @@ class AstNodeFactory final {
 
   EmptyParentheses* NewEmptyParentheses(int pos) {
     return zone_->New<EmptyParentheses>(pos);
+  }
+
+  DecoratorListExpression* NewDecoratorListExpression(
+      const ScopedPtrList<Expression>& decorators, int pos) {
+    return zone_->New<DecoratorListExpression>(zone_, decorators, pos);
   }
 
   GetTemplateObject* NewGetTemplateObject(
