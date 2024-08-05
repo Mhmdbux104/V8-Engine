@@ -1536,6 +1536,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93254d2d_6532a455",
+        "filename": "test/mjsunit/wasm/turboshaft/reduction-shuffle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-08-05T09:51:19Z",
+      "side": 1,
+      "message": "Yes, it looks like a good example for program templates. Though simd instructions are not yet supported.",
+      "parentUuid": "9f1ea50d_12c96c93",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 42
+      },
+      "revId": "9d1dfba8f6b0f99dd48c074b71568cd103786db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "798e324f_c932cea8",
         "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
         "patchSetId": 5
