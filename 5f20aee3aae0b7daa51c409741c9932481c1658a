@@ -140,6 +140,24 @@
       "parentUuid": "2b11a7b2_cbb1e073",
       "revId": "5f20aee3aae0b7daa51c409741c9932481c1658a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f653c437_4171eafb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-05T08:47:33Z",
+      "side": 1,
+      "message": "That makes sense -- we could probably ditch those RelocInfos too, but it sounds like a larger project and probably more of a followup optimization.",
+      "parentUuid": "048e9bf0_42c08ce5",
+      "revId": "5f20aee3aae0b7daa51c409741c9932481c1658a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
