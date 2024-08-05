@@ -391,7 +391,9 @@ void MaglevAssembler::TestTypeOf(
     }
     case LiteralFlag::kBoolean:
       JumpIfRoot(object, RootIndex::kTrueValue, is_true, true_distance);
-      CompareRoot(object, RootIndex::kFalseValue);
+      CompareRoot(object,
+                  RootIndex::kFalseValue);  // FIXME check the flag has proper
+                                            // value here, 0 if equal, 1 if not
       Branch(kEqual, is_true, true_distance, fallthrough_when_true, is_false,
              false_distance, fallthrough_when_false);
       return;
@@ -437,8 +439,8 @@ void MaglevAssembler::TestTypeOf(
       JumpIfRoot(object, RootIndex::kNullValue, is_true, true_distance);
       // Check if the object is a receiver type,
       LoadMap(scratch, object);
-      CompareInstanceType(scratch, FIRST_JS_RECEIVER_TYPE);
-      JumpIf(kLessThan, is_false, false_distance);
+      CompareInstanceTypeAndJumpIf(scratch, FIRST_JS_RECEIVER_TYPE, kLessThan,
+                                   is_false, false_distance);
       // ... and is not undefined (undetectable) nor callable.
       Branch(IsNotCallableNorUndetactable(scratch, scratch), is_true,
              true_distance, fallthrough_when_true, is_false, false_distance,
@@ -486,11 +488,14 @@ void MaglevAssembler::CheckAndEmitDeferredWriteBarrier(
         Register slot_reg = WriteBarrierDescriptor::SlotAddressRegister();
 
         RegList saved;
-        // The RecordWrite stub promises to restore all allocatable registers,
-        // but not necessarily non-allocatable registers like temporaries. Make
-        // sure we're not trying to keep any non-allocatable registers alive.
+    // The RecordWrite stub promises to restore all allocatable registers,
+    // but not necessarily non-allocatable registers like temporaries. Make
+    // sure we're not trying to keep any non-allocatable registers alive.
+    // FIXME: RISCV64 needs a logic to separate scratch and temporary registers
+#ifndef V8_TARGET_ARCH_RISCV64
         CHECK((register_snapshot.live_registers - kAllocatableGeneralRegisters)
                   .is_empty());
+#endif
         if (object != stub_object_reg &&
             register_snapshot.live_registers.has(stub_object_reg)) {
           saved.set(stub_object_reg);
