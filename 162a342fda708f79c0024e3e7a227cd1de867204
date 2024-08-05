@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "280cbf31_32605005",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-05T21:26:46Z",
+      "side": 1,
+      "message": "lgtm, but more of a rubberstamp.",
+      "revId": "162a342fda708f79c0024e3e7a227cd1de867204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0056e58_a8f97381",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6204,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-05T21:26:46Z",
+      "side": 1,
+      "message": "Seems like a good place for `auto`.",
+      "revId": "162a342fda708f79c0024e3e7a227cd1de867204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
