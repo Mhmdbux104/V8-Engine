@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c8babd9_dd2a2043",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-05T09:25:19Z",
+      "side": 1,
+      "message": "This is a bit of a lie :) only those for CreateClosure bytecodes are allocated eagerly, those for DeclareGlobals and DeclareModuleExports are allocated lazily. It\u0027d be nice to do this coherently though",
+      "range": {
+        "startLine": 12,
+        "startChar": 65,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "7aa230ddf7d18334852ce650bbe06f3a5d07e5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1b09a9_d6400ae3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-05T09:25:19Z",
+      "side": 1,
+      "message": "Hi! I think this is ready for a first round of review. I\u0027m not really happy with this, so figured I\u0027d ask for advice on how to do this in a better way. I guess it\u0027d be nicer if we could pass the parameter count alongside the `create_closure_slot_count` maybe? WDYT? The number doesn\u0027t need to be trusted, it just needs to be correct under normal circumstances. That\u0027s the nice thing about the Leaptiering design: if the parameter count is corrupted by an attacker, then we will just crash when trying to install the code in the leaptiering entry later on (we have a `CHECK_EQ(entry.parameter_count, code.parameter_count)`",
+      "revId": "7aa230ddf7d18334852ce650bbe06f3a5d07e5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11430444_a77ea34f",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-05T09:25:19Z",
+      "side": 1,
+      "message": "I\u0027m not really happy with this. I think it\u0027d be nicer if the information could somehow be passed alongside the `create_closure_slot_count` instead?",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 79
+      },
+      "revId": "7aa230ddf7d18334852ce650bbe06f3a5d07e5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed634261_1755d821",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-05T09:25:19Z",
+      "side": 1,
+      "message": "I\u0027m not really happy with this. I think it\u0027d be nicer if the information could somehow be passed alongside the `create_closure_slot_count` instead?",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 32
+      },
+      "revId": "7aa230ddf7d18334852ce650bbe06f3a5d07e5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
