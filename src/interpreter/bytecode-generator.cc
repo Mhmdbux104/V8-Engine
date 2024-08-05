@@ -3224,6 +3224,7 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
     BuildVariableAssignment(home_object_variable, Token::kInit,
                             HoleCheckMode::kElided);
   }
+
   Variable* static_home_object_variable = expr->static_home_object();
   if (static_home_object_variable != nullptr) {
     DCHECK(static_home_object_variable->is_used());
@@ -3306,6 +3307,17 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
         .CallProperty(initializer, args,
                       feedback_index(feedback_spec()->AddCallICSlot()));
   }
+
+  // if (expr->decorator_list() != nullptr) {
+  //   RegisterAllocationScope inner_register_scope(this);
+  //   RegisterList inner_args = register_allocator()->NewRegisterList(2);
+  //   builder()
+  //       ->MoveRegister(class_constructor, inner_args[0])
+  //       .LoadConstantPoolEntry(class_boilerplate_entry)
+  //       .StoreAccumulatorInRegister(inner_args[1])
+  //       .CallRuntime(Runtime::kRunExtraInitializers, inner_args);
+  // }
+
   builder()->LoadAccumulatorWithRegister(class_constructor);
 }
 
@@ -7291,6 +7303,13 @@ void BytecodeGenerator::VisitSpread(Spread* expr) { Visit(expr->expression()); }
 
 void BytecodeGenerator::VisitEmptyParentheses(EmptyParentheses* expr) {
   UNREACHABLE();
+}
+
+void BytecodeGenerator::VisitDecoratorListExpression(
+    DecoratorListExpression* expr) {
+  // Register decorator_list = register_allocator()->NewRegister();
+  // BuildCreateArrayLiteral(expr->decorators(), nullptr);
+  // builder()->StoreAccumulatorInRegister(decorator_list);
 }
 
 void BytecodeGenerator::VisitImportCallExpression(ImportCallExpression* expr) {

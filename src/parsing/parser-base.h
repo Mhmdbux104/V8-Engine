@@ -219,6 +219,7 @@ class ParserBase {
   using ClassLiteralPropertyT = typename Types::ClassLiteralProperty;
   using ClassPropertyListT = typename Types::ClassPropertyList;
   using ClassStaticElementListT = typename Types::ClassStaticElementList;
+  using DecoratorListExpressionT = typename Types::DecoratorListExpression;
   using ExpressionT = typename Types::Expression;
   using ExpressionListT = typename Types::ExpressionList;
   using FormalParametersT = typename Types::FormalParameters;
@@ -605,13 +606,15 @@ class ParserBase {
           private_members(parser->impl()->NewClassPropertyList(4)),
           static_elements(parser->impl()->NewClassStaticElementList(4)),
           instance_fields(parser->impl()->NewClassPropertyList(4)),
-          constructor(parser->impl()->NullExpression()) {}
+          constructor(parser->impl()->NullExpression()),
+          decorator_list(parser->impl()->NullExpression()) {}
     ExpressionT extends;
     ClassPropertyListT public_members;
     ClassPropertyListT private_members;
     ClassStaticElementListT static_elements;
     ClassPropertyListT instance_fields;
     FunctionLiteralT constructor;
+    DecoratorListExpressionT decorator_list;
 
     bool has_static_elements() const {
       return static_elements_scope != nullptr;
@@ -670,6 +673,7 @@ class ParserBase {
           position(PropertyPosition::kClassLiteral),
           function_flags(ParseFunctionFlag::kIsNormal),
           kind(ParsePropertyKind::kNotSet),
+          decorator_list(parser->impl()->NullExpression()),
           is_computed_name(false),
           is_private(false),
           is_static(false),
@@ -711,6 +715,7 @@ class ParserBase {
     PropertyPosition position;
     ParseFunctionFlags function_flags;
     ParsePropertyKind kind;
+    ExpressionT decorator_list;
     bool is_computed_name;
     bool is_private;
     bool is_static;
@@ -1361,9 +1366,16 @@ class ParserBase {
                                         bool could_be_immediately_invoked);
   void ParseAsyncFunctionBody(Scope* scope, StatementListT* body);
   ExpressionT ParseAsyncFunctionLiteral();
-  ExpressionT ParseClassExpression(Scope* outer_scope);
+  ExpressionT ParseDecoratedClassExpression(Scope* outer_scope);
+  ExpressionT ParseClassExpression(Scope* outer_scope,
+                                   DecoratorListExpressionT decorator_list);
+  DecoratorListExpressionT ParseDecoratorList();
+  DecoratorListExpressionT ParseTopLevelDecoratorList();
+  DecoratorListExpressionT ParseClassDecoratorList();
+  ExpressionT ParseDecoratorExpression();
   ExpressionT ParseClassLiteral(Scope* outer_scope, IdentifierT name,
                                 Scanner::Location class_name_location,
+                                DecoratorListExpressionT decorator_list,
                                 bool name_is_strict_reserved,
                                 int class_token_pos);
   void ParseClassLiteralBody(ClassInfo& class_info, IdentifierT name,
@@ -1392,6 +1404,7 @@ class ParserBase {
                                        ZonePtrList<const AstRawString>* names,
                                        bool default_export);
   StatementT ParseClassDeclaration(ZonePtrList<const AstRawString>* names,
+                                   DecoratorListExpressionT decorators,
                                    bool default_export);
   StatementT ParseNativeDeclaration();
 
@@ -1439,7 +1452,7 @@ class ParserBase {
   // a pointer whereas the preparser does not really modify the body.
   V8_INLINE void ParseStatementList(StatementListT* body,
                                     Token::Value end_token);
-  StatementT ParseStatementListItem();
+  StatementT ParseStatementListItem(DecoratorListExpressionT decorators);
 
   StatementT ParseStatement(ZonePtrList<const AstRawString>* labels,
                             ZonePtrList<const AstRawString>* own_labels) {
@@ -2207,8 +2220,14 @@ ParserBase<Impl>::ParsePrimaryExpression() {
       return expr;
     }
 
+    case Token::kAt:
+      if (v8_flags.js_decorators) {
+        return ParseDecoratedClassExpression(scope());
+      }
+      break;
+
     case Token::kClass: {
-      return ParseClassExpression(scope());
+      return ParseClassExpression(scope(), impl()->NullExpression());
     }
 
     case Token::kTemplateSpan:
@@ -4669,14 +4688,13 @@ ParserBase<Impl>::ParseHoistableDeclaration(
 
 template <typename Impl>
 typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseClassDeclaration(
-    ZonePtrList<const AstRawString>* names, bool default_export) {
+    ZonePtrList<const AstRawString>* names, DecoratorListExpressionT decorators,
+    bool default_export) {
   // ClassDeclaration ::
   //   'class' Identifier ('extends' LeftHandExpression)? '{' ClassBody '}'
   //   'class' ('extends' LeftHandExpression)? '{' ClassBody '}'
   //
   // The anonymous form is allowed iff [default_export] is true.
-  //
-  // 'class' is expected to be consumed by the caller.
   //
   // A ClassDeclaration
   //
@@ -4688,6 +4706,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseClassDeclaration(
   //
   // so rewrite it as such.
 
+  Consume(Token::kClass);
   int class_token_pos = position();
   IdentifierT name = impl()->EmptyIdentifierString();
   bool is_strict_reserved = Token::IsStrictReservedWord(peek());
@@ -4701,8 +4720,9 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseClassDeclaration(
   }
 
   ExpressionParsingScope no_expression_scope(impl());
-  ExpressionT value = ParseClassLiteral(scope(), name, scanner()->location(),
-                                        is_strict_reserved, class_token_pos);
+  ExpressionT value =
+      ParseClassLiteral(scope(), name, scanner()->location(), decorators,
+                        is_strict_reserved, class_token_pos);
   no_expression_scope.ValidateExpression();
   int end_pos = position();
   return impl()->DeclareClass(variable_name, value, names, class_token_pos,
@@ -5129,7 +5149,7 @@ ParserBase<Impl>::ParseArrowFunctionLiteral(
 
 template <typename Impl>
 typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassExpression(
-    Scope* outer_scope) {
+    Scope* outer_scope, DecoratorListExpressionT decorator_list) {
   Consume(Token::kClass);
   int class_token_pos = position();
   IdentifierT name = impl()->EmptyIdentifierString();
@@ -5142,13 +5162,131 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassExpression(
         Token::IsStrictReservedWord(scanner()->current_token());
   }
   return ParseClassLiteral(outer_scope, name, class_name_location,
-                           is_strict_reserved_name, class_token_pos);
+                           decorator_list, is_strict_reserved_name,
+                           class_token_pos);
+}
+
+template <typename Impl>
+typename ParserBase<Impl>::ExpressionT
+ParserBase<Impl>::ParseDecoratorExpression() {
+  // Decorator :
+  //   @ DecoratorMemberExpression[?Yield, ?Await]
+  //   @ DecoratorParenthesizedExpression[?Yield, ?Await]
+  //   @ DecoratorCallExpression[?Yield, ?Await]
+
+  int pos = peek_position();
+  Consume(Token::kAt);
+  // DecoratorMemberExpression[?Yield, ?Await] :
+  //   IdentifierReference[?Yield, ?Await]
+  //   DecoratorMemberExpression[?Yield, ?Await] . IdentifierName
+  //   DecoratorMemberExpression[?Yield, ?Await] . PrivateIdentifier
+  if (peek_any_identifier()) {
+    int beg_pos = peek_end_position();
+    ExpressionParsingScope scope(impl());
+    IdentifierT id = ParseIdentifier();
+    ExpressionT decorator_expression =
+        impl()->ExpressionFromIdentifier(id, beg_pos);
+    while (peek() == Token::kPeriod) {
+      Consume(Token::kPeriod);
+      ExpressionT expr = ParsePropertyOrPrivatePropertyName();
+      decorator_expression =
+          factory()->NewProperty(decorator_expression, expr, pos);
+    }
+    // DecoratorCallExpression[?Yield, ?Await] :
+    //   DecoratorMemberExpression[?Yield, ?Await] Arguments[?Yield, ?Await]
+    if (peek() == Token::kLeftParen) {
+      ExpressionListT args(pointer_buffer());
+      bool has_spread;
+      ParseArguments(&args, &has_spread);
+      decorator_expression =
+          factory()->NewCall(decorator_expression, args, pos, has_spread);
+    }
+    scope.ValidateExpression();
+    return decorator_expression;
+  }
+
+  // DecoratorParenthesizedExpression[?Yield, ?Await] :
+  //   (Expression[+In, ?Yield, ?Await])
+  if (peek() == Token::kLeftParen) {
+    Consume(Token::kLeftParen);
+    ExpressionT decorator_expression = ParseExpression();
+    Expect(Token::kRightParen);
+    return decorator_expression;
+  }
+
+  ReportUnexpectedToken(peek());
+  return impl()->FailureExpression();
+}
+
+template <typename Impl>
+ParserBase<Impl>::DecoratorListExpressionT
+ParserBase<Impl>::ParseDecoratorList() {
+  ExpressionListT decorator_list(pointer_buffer());
+  while (peek() == Token::kAt) {
+    ExpressionT decorator = ParseDecoratorExpression();
+    decorator_list.Add(decorator);
+  }
+  return impl()->NewDecoratorListExpression(decorator_list, peek_position());
+}
+
+template <typename Impl>
+ParserBase<Impl>::DecoratorListExpressionT
+ParserBase<Impl>::ParseTopLevelDecoratorList() {
+  // DecoratorList :
+  //   Decorator class/export class/export default class
+  //   DecoratorList Decorator class/export class /export default class
+  DecoratorListExpressionT decorators = ParseDecoratorList();
+
+  if (peek() == Token::kClass ||
+      (peek() == Token::kExport && PeekAhead() == Token::kClass) ||
+      (peek() == Token::kExport && PeekAhead() == Token::kDefault &&
+       PeekAheadAhead() == Token::kClass)) {
+    return decorators;
+  }
+  impl()->ReportUnexpectedToken(peek());
+  return impl()->NullExpression();
+}
+
+template <typename Impl>
+ParserBase<Impl>::DecoratorListExpressionT
+ParserBase<Impl>::ParseClassDecoratorList() {
+  DecoratorListExpressionT decorators = ParseDecoratorList();
+  if (peek() == Token::kClass) {
+    return decorators;
+  }
+  impl()->ReportUnexpectedToken(peek());
+  return impl()->NullExpression();
+}
+
+template <typename Impl>
+typename ParserBase<Impl>::ExpressionT
+ParserBase<Impl>::ParseDecoratedClassExpression(Scope* outer_scope) {
+  // int pos = peek_position();
+  ExpressionListT decorator_list(pointer_buffer());
+  while (peek() == Token::kAt) {
+    // DecoratorListStatement is only used in the context of a class declaration
+    // or a method definition, so we don't need to check for the presence of
+    // "use strict" directives.
+    ExpressionT decorator = ParseDecoratorExpression();
+    decorator_list.Add(decorator);
+  }
+
+  DecoratorListExpressionT decorators =
+      impl()->NewDecoratorListExpression(decorator_list, peek_position());
+  if (peek() == Token::kClass) {
+    // DecoratorListExpressionT decorator_expression =
+    //     impl()->NewDecoratorListExpression(decorators, pos);
+    return ParseClassExpression(outer_scope, decorators);
+  }
+  impl()->ReportUnexpectedToken(peek());
+  return impl()->FailureExpression();
 }
 
 template <typename Impl>
 typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteral(
     Scope* outer_scope, IdentifierT name, Scanner::Location class_name_location,
-    bool name_is_strict_reserved, int class_token_pos) {
+    DecoratorListExpressionT decorator_list, bool name_is_strict_reserved,
+    int class_token_pos) {
   bool is_anonymous = impl()->IsEmptyIdentifier(name);
 
   // All parts of a ClassDeclaration and ClassExpression are strict code.
@@ -5173,6 +5311,7 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseClassLiteral(
 
   ClassInfo class_info(this);
   class_info.is_anonymous = is_anonymous;
+  class_info.decorator_list = decorator_list;
 
   scope()->set_start_position(class_token_pos);
   if (Check(Token::kExtends)) {
@@ -5603,7 +5742,7 @@ void ParserBase<Impl>::ParseStatementList(StatementListT* body,
 #endif  // V8_ENABLE_WEBASSEMBLY
     }
 
-    StatementT stat = ParseStatementListItem();
+    StatementT stat = ParseStatementListItem(impl()->NullExpression());
     if (impl()->IsNull(stat)) return;
 
     body->Add(stat);
@@ -5636,7 +5775,7 @@ void ParserBase<Impl>::ParseStatementList(StatementListT* body,
   }
 
   while (peek() != end_token) {
-    StatementT stat = ParseStatementListItem();
+    StatementT stat = ParseStatementListItem(impl()->NullExpression());
     if (impl()->IsNull(stat)) return;
     if (stat->IsEmptyStatement()) continue;
     body->Add(stat);
@@ -5646,8 +5785,8 @@ void ParserBase<Impl>::ParseStatementList(StatementListT* body,
 }
 
 template <typename Impl>
-typename ParserBase<Impl>::StatementT
-ParserBase<Impl>::ParseStatementListItem() {
+typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseStatementListItem(
+    DecoratorListExpressionT decorators) {
   // ECMA 262 6th Edition
   // StatementListItem[Yield, Return] :
   //   Statement[?Yield, ?Return]
@@ -5667,12 +5806,20 @@ ParserBase<Impl>::ParseStatementListItem() {
   //   UsingDeclaration[?In, ?Yield, ?Await, ~Pattern];
   //   [+Await] AwaitUsingDeclaration[?In, ?Yield];
 
+  DCHECK_IMPLIES(!impl()->IsNull(decorators), peek() == Token::kClass);
+
   switch (peek()) {
     case Token::kFunction:
       return ParseHoistableDeclaration(nullptr, false);
+    case Token::kAt:
+      if (!v8_flags.js_decorators) {
+        impl()->ReportUnexpectedToken(peek());
+        return impl()->NullStatement();
+      }
+      decorators = ParseClassDecoratorList();
+      [[fallthrough]];
     case Token::kClass:
-      Consume(Token::kClass);
-      return ParseClassDeclaration(nullptr, false);
+      return ParseClassDeclaration(nullptr, decorators, false);
     case Token::kVar:
     case Token::kConst:
       return ParseVariableStatement(kStatementListItem, nullptr);
@@ -5843,7 +5990,7 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
     Expect(Token::kLeftBrace);
 
     while (peek() != Token::kRightBrace) {
-      StatementT stat = ParseStatementListItem();
+      StatementT stat = ParseStatementListItem(impl()->NullExpression());
       if (impl()->IsNull(stat)) return body;
       if (stat->IsEmptyStatement()) continue;
       statements.Add(stat);
@@ -6339,7 +6486,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseSwitchStatement(
         Expect(Token::kColon);
         while (peek() != Token::kCase && peek() != Token::kDefault &&
                peek() != Token::kRightBrace) {
-          StatementT stat = ParseStatementListItem();
+          StatementT stat = ParseStatementListItem(impl()->NullExpression());
           if (impl()->IsNull(stat)) return stat;
           if (stat->IsEmptyStatement()) continue;
           statements.Add(stat);
