@@ -56,6 +56,30 @@
       },
       "revId": "77496d367763ddc95908af41942ff23202586c34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59fbc2c0_5472ab41",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/regress-356901359.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-05T07:40:41Z",
+      "side": 1,
+      "message": "Whups, indeed. I test with your repro with the \"print\", and then before upload added the assertEquals without testing :x\n\nFixed, and cleanup with assertTrue/assertFalse :)",
+      "parentUuid": "b311eb74_39ea3175",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "77496d367763ddc95908af41942ff23202586c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
