@@ -16,6 +16,29 @@
       "message": "ptal; the fix is https://chromium-review.googlesource.com/c/v8/v8/+/5757566/1..2",
       "revId": "e99cc706b37a72d31da95b806ee05d147a493b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8a9fb11_95f4f9a2",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4590,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-05T13:55:32Z",
+      "side": 1,
+      "message": "optional: should we put this as shared code after the `if-else`, and add a comment saying \"ignore return value\" or similar?",
+      "range": {
+        "startLine": 4590,
+        "startChar": 4,
+        "endLine": 4590,
+        "endChar": 32
+      },
+      "revId": "e99cc706b37a72d31da95b806ee05d147a493b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
