@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f9d06c_6601a348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-05T14:42:16Z",
+      "side": 1,
+      "message": "So IIUC, the way you implement `FreeEntry` is by creating an atomic `LinkFreelist` primitive, and then `FreeEntry` is just a link freelist with the new element. Then you also want to reuse the new `LinkFreelist` method and the rest of the change is mostly refactoring due to that? Or is that necessary to prevent badness from happening in case of concurrent `FreeEntry` operations?\n\nIf it\u0027s mostly refactoring, I wonder if that is really beneficial. IIUC, `LinkFreelist` needs to be atomic for `FreeEntry`, but not for the allocation path (because there we hold a lock). So that code could also keep the old logic that doesn\u0027t require atomicity and therefore is maybe a bit easier to reason about?",
+      "revId": "a37636402d181b3d9ca59d5bd1dd13261626b7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "844d0abb_ef0cfca2",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-05T14:42:16Z",
+      "side": 1,
+      "message": "Did the logic of this function change? It\u0027s a bit hard for me to tell. Maybe describe that in the commit message, too. To me it looks like mostly it just replaced `Extend(space)` with a `AllocateTableSegment` followed by a `LinkFreelist`?",
+      "range": {
+        "startLine": 145,
+        "startChar": 38,
+        "endLine": 145,
+        "endChar": 51
+      },
+      "revId": "a37636402d181b3d9ca59d5bd1dd13261626b7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f066c1_a4657f48",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-05T14:42:16Z",
+      "side": 1,
+      "message": "If possible, I\u0027d prefer to keep the old structure (`while (!success)` loop), unless the new structure is necessary now",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 16
+      },
+      "revId": "a37636402d181b3d9ca59d5bd1dd13261626b7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b9b7f3_1a91181c",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-05T14:42:16Z",
+      "side": 1,
+      "message": "Can you use something like `auto [segment, freelist] \u003d AllocateTableSegment();` here?",
+      "range": {
+        "startLine": 189,
+        "startChar": 6,
+        "endLine": 189,
+        "endChar": 57
+      },
+      "revId": "a37636402d181b3d9ca59d5bd1dd13261626b7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2311dea9_5fd5498e",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-05T14:42:16Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "a37636402d181b3d9ca59d5bd1dd13261626b7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb53fe6_56ce09be",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-05T14:42:16Z",
+      "side": 1,
+      "message": "I guess this comment is a bit outdated now since the stores happen in `AllocateTableSegment`? Maybe update it to reflect the new logic",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 40
+      },
+      "revId": "a37636402d181b3d9ca59d5bd1dd13261626b7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd924ae0_43c028fd",
+        "filename": "src/common/segmented-table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-05T14:42:16Z",
+      "side": 1,
+      "message": "Since I think all other operations are atomic, maybe this should be called `AllocateEntryFromFreelistNonAtomic`, wdyt?",
+      "range": {
+        "startLine": 259,
+        "startChar": 21,
+        "endLine": 259,
+        "endChar": 46
+      },
+      "revId": "a37636402d181b3d9ca59d5bd1dd13261626b7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c431771e_6a0b27d6",
+        "filename": "src/common/segmented-table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-05T14:42:16Z",
+      "side": 1,
+      "message": "I guess this has disappeared now? (but see also my review comment)",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 63
+      },
+      "revId": "a37636402d181b3d9ca59d5bd1dd13261626b7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
