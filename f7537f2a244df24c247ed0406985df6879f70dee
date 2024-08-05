@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b230320_a24e91a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-08-05T16:24:26Z",
+      "side": 1,
+      "message": "Oh, makes sense",
+      "parentUuid": "a5af17f7_f70e64aa",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "f7537f2a244df24c247ed0406985df6879f70dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "525d8a36_7342f850",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Done. I think however, that this link will only work for a few days and will be useless afterwards. Still makes sense in case of any new flakes in the next days.",
       "parentUuid": "525d8a36_7342f850",
+      "range": {
+        "startLine": 13,
+        "startChar": 61,
+        "endLine": 13,
+        "endChar": 62
+      },
+      "revId": "f7537f2a244df24c247ed0406985df6879f70dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "599556a1_ffe39e1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-08-05T16:24:26Z",
+      "side": 1,
+      "message": "Good to know, I didn\u0027t know they disappear that fast.",
+      "parentUuid": "90cde697_5fe91b64",
       "range": {
         "startLine": 13,
         "startChar": 61,
