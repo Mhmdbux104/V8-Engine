@@ -123,6 +123,24 @@
       "parentUuid": "c986fb83_16df46e1",
       "revId": "30f200eccfa694c911a2a093386b46d406421874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df51052_39854eb8",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-08-05T13:23:36Z",
+      "side": 1,
+      "message": "Thank you.\n\nCommenting out `return input;` here does pass the tests on a release build which should mean `UncompressedTaggedPointer` loads are being handled correctly by s390 ISel? (I confirmed the opcodes do get hit which loads full pointers).\n\nIs it possible something in the turboshaft pipeline is changing 64 to 32 at some point, something like this line:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/representations.h;l\u003d732",
+      "parentUuid": "20b00c26_2f6c2e33",
+      "revId": "30f200eccfa694c911a2a093386b46d406421874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
