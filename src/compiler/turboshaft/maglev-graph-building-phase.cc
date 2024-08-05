@@ -4292,7 +4292,6 @@ class GraphBuilder {
     BIND(abort);
     __ RuntimeAbort(node->reason());
     __ Unreachable();
-
     BIND(end);
     return maglev::ProcessResult::kContinue;
   }
