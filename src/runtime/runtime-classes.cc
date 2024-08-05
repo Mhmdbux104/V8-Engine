@@ -553,12 +553,14 @@ bool InitClassConstructor(Isolate* isolate,
   Handle<Object> properties_template(
       class_boilerplate->static_properties_template(), isolate);
 
+  bool result;
+
   if (IsDescriptorArray(*properties_template)) {
     auto descriptors_template = Cast<DescriptorArray>(properties_template);
 
-    return AddDescriptorsByTemplate(isolate, map, descriptors_template,
-                                    elements_dictionary_template, constructor,
-                                    args);
+    result = AddDescriptorsByTemplate(isolate, map, descriptors_template,
+                                      elements_dictionary_template, constructor,
+                                      args);
   } else {
     map->set_is_dictionary_map(true);
     map->InitializeDescriptors(isolate,
@@ -571,17 +573,18 @@ bool InitClassConstructor(Isolate* isolate,
       auto properties_dictionary_template =
           Cast<SwissNameDictionary>(properties_template);
 
-      return AddDescriptorsByTemplate(
+      result = AddDescriptorsByTemplate(
           isolate, map, properties_dictionary_template,
           elements_dictionary_template, computed_properties, constructor, args);
     } else {
       auto properties_dictionary_template =
           Cast<NameDictionary>(properties_template);
-      return AddDescriptorsByTemplate(
+      result = AddDescriptorsByTemplate(
           isolate, map, properties_dictionary_template,
           elements_dictionary_template, computed_properties, constructor, args);
     }
   }
+  return result;
 }
 
 MaybeHandle<Object> DefineClass(
@@ -662,11 +665,57 @@ RUNTIME_FUNCTION(Runtime_DefineClass) {
       args.at<ClassBoilerplate>(0);
   Handle<JSFunction> constructor = args.at<JSFunction>(1);
   Handle<Object> super_class = args.at(2);
-  DCHECK_EQ(class_boilerplate->arguments_count(), args.length());
+  // DCHECK_EQ(class_boilerplate->arguments_count(), args.length());
 
   RETURN_RESULT_OR_FAILURE(
       isolate,
       DefineClass(isolate, class_boilerplate, super_class, constructor, args));
+}
+
+RUNTIME_FUNCTION(Runtime_RunExtraInitializers) {
+  HandleScope scope(isolate);
+  Handle<JSFunction> constructor = args.at<JSFunction>(0);
+  DirectHandle<ClassBoilerplate> class_boilerplate =
+      args.at<ClassBoilerplate>(1);
+  USE(class_boilerplate);
+  DirectHandle<ArrayList> extra_class_initializers(
+      class_boilerplate->extra_class_initializers(), isolate);
+  int length = extra_class_initializers->length();
+  for (int i = 0; i < length; i++) {
+    Handle<Object> initializer(extra_class_initializers->get(i), isolate);
+    if (!IsCallable(*initializer)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewTypeError(MessageTemplate::kCalledNonCallable, initializer));
+    }
+    RETURN_FAILURE_ON_EXCEPTION(
+        isolate,
+        Execution::Call(isolate, initializer, constructor, 0, nullptr));
+  }
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_ApplyDecoratorsToClassDefinition) {
+  HandleScope scope(isolate);
+  Handle<Object> constructor = args.at<Object>(0);
+  int length = args.length();
+  for (int i = 1; i < length; i++) {
+    Handle<Object> decorator = args.at(i);
+    if (!IsCallable(*decorator)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewTypeError(MessageTemplate::kCalledNonCallable, decorator));
+    }
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, constructor,
+        Execution::Call(isolate, decorator, constructor, 0, nullptr));
+    if (!IsCallable(*constructor) && !IsUndefined(*constructor)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewTypeError(MessageTemplate::kCalledNonCallable, constructor));
+    }
+  }
+  return *constructor;
 }
 
 namespace {

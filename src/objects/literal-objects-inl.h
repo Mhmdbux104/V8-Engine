@@ -96,6 +96,8 @@ ACCESSORS(ClassBoilerplate, instance_elements_template, Tagged<Object>,
           kInstanceElementsTemplateOffset)
 ACCESSORS(ClassBoilerplate, instance_computed_properties, Tagged<FixedArray>,
           kInstanceComputedPropertiesOffset)
+ACCESSORS(ClassBoilerplate, extra_class_initializers, Tagged<ArrayList>,
+          kExtraClassInitializersOffset)
 
 //
 // ArrayBoilerplateDescription

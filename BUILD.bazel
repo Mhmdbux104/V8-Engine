@@ -3573,6 +3573,8 @@ filegroup(
         "src/builtins/builtins-conversion-gen.cc",
         "src/builtins/builtins-data-view-gen.h",
         "src/builtins/builtins-date-gen.cc",
+        "src/builtins/builtins-decorators-gen.cc",
+        "src/builtins/builtins-decorators-gen.h",
         "src/builtins/builtins-generator-gen.cc",
         "src/builtins/builtins-global-gen.cc",
         "src/builtins/builtins-handler-gen.cc",
