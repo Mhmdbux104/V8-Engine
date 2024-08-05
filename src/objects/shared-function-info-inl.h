@@ -358,9 +358,6 @@ BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2,
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, is_sparkplug_compiling,
                     SharedFunctionInfo::IsSparkplugCompilingBit)
 
-BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, maglev_compilation_failed,
-                    SharedFunctionInfo::MaglevCompilationFailedBit)
-
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, sparkplug_compiled,
                     SharedFunctionInfo::SparkplugCompiledBit)
 

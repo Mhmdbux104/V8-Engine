@@ -204,6 +204,13 @@ int InterruptBudgetFor(base::Optional<CodeKind> code_kind,
     }
     return v8_flags.invocation_count_for_maglev * bytecode_length;
   }
+  // kEarlyMaglev implies the function has not been tiered up to Turbofan, we
+  // delay turbofan compilation in this case.
+  if (cached_tiering_decision == CachedTieringDecision::kEarlyMaglev) {
+    return v8_flags
+               .invocation_count_for_turbofan_if_profile_guided_non_turbofan *
+           bytecode_length;
+  }
   return v8_flags.invocation_count_for_turbofan * bytecode_length;
 }
 
@@ -373,8 +380,7 @@ OptimizationDecision TieringManager::ShouldOptimize(
   }
 
   if (TiersUpToMaglev(current_code_kind) &&
-      shared->PassesFilter(v8_flags.maglev_filter) &&
-      !shared->maglev_compilation_failed()) {
+      shared->PassesFilter(v8_flags.maglev_filter)) {
     if (v8_flags.profile_guided_optimization &&
         shared->cached_tiering_decision() ==
             CachedTieringDecision::kEarlyTurbofan) {
@@ -430,7 +436,8 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
     int new_budget = invocations * bytecodes;
     int current_budget = cell->interrupt_budget();
     if (v8_flags.profile_guided_optimization &&
-        shared->cached_tiering_decision() == CachedTieringDecision::kPending) {
+        shared->cached_tiering_decision() <
+            CachedTieringDecision::kEarlyMaglev) {
       if (TieringOrTieredUpToOptimizedTier(vector)) {
         shared->set_cached_tiering_decision(CachedTieringDecision::kNormal);
       } else {
@@ -466,8 +473,10 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
       }
     }
     if (!v8_flags.profile_guided_optimization ||
-        shared->cached_tiering_decision() == CachedTieringDecision::kPending ||
-        shared->cached_tiering_decision() == CachedTieringDecision::kNormal) {
+        shared->cached_tiering_decision() <
+            CachedTieringDecision::kEarlyMaglev ||
+        shared->cached_tiering_decision() >
+            CachedTieringDecision::kEarlyTurbofan) {
       if (new_budget > current_budget) {
         if (v8_flags.trace_opt_verbose) {
           PrintF("[delaying optimization of %s, IC changed]\n",
