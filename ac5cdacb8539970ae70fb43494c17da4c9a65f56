@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2efc90b5_b4a66242",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-05T08:08:11Z",
+      "side": 1,
+      "message": "Mmmh, ok, I don\u0027t recall the details, but yea let\u0027s keep them here then :)",
+      "parentUuid": "c2c7b6ba_e3b9134e",
+      "range": {
+        "startLine": 1092,
+        "startChar": 0,
+        "endLine": 1097,
+        "endChar": 43
+      },
+      "revId": "ac5cdacb8539970ae70fb43494c17da4c9a65f56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27da4d88_9d99ee6c",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Bah, yes :)",
       "parentUuid": "f0169ff8_09c643af",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 6
+      },
+      "revId": "ac5cdacb8539970ae70fb43494c17da4c9a65f56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0730801_4e342d78",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-05T08:08:11Z",
+      "side": 1,
+      "message": "\"if we necessary when the pattern were hardcoded\"... Mmmh, maybe I should enable to AI-assistant on my browser to help me write comments when I\u0027m tired 😄",
+      "parentUuid": "39f06781_8a26b2c1",
       "range": {
         "startLine": 196,
         "startChar": 0,
