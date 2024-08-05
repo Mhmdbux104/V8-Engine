@@ -802,6 +802,7 @@ struct ParserTypes<PreParser> {
   // Return types for traversing functions.
   using ClassLiteralProperty = PreParserExpression;
   using ClassLiteralStaticElement = PreParserExpression;
+  using DecoratorListExpression = PreParserExpression;
   using Expression = PreParserExpression;
   using FunctionLiteral = PreParserExpression;
   using ObjectLiteralProperty = PreParserExpression;
@@ -1550,6 +1551,11 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE PreParserExpression
   NewV8Intrinsic(const PreParserIdentifier& name,
                  const PreParserExpressionList& arguments, int pos) {
+    return PreParserExpression::Default();
+  }
+
+  V8_INLINE PreParserExpression NewDecoratorListExpression(
+      const PreParserExpressionList& decorators, int pos) {
     return PreParserExpression::Default();
   }
 
