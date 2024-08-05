@@ -52,6 +52,24 @@
       "parentUuid": "7a2883d3_2300b505",
       "revId": "63055e9099a6d43ba224c1f183019bed5bb8576e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91fed44d_a7e7f307",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-05T15:31:44Z",
+      "side": 1,
+      "message": "Hi Milad,\nThe PR above does not affect the status of the feature, it is simply a cleanup of an old version of the API that is no longer supported.\nI don\u0027t think JSPI needs to be ported to ppc/s390x yet, we are still working on some remaining bugs and performance improvements which will probably affect platform-specific code, so that would cause unnecessary maintenance overhead.\nFor more context on the current status: the feature is still guarded by a flag, but it is available through an origin trial in Chrome. The spec is at phase 3 and we aim to reach phase 4 (the last phase) towards the end of the year. At this point we can start rolling it out in Chrome.",
+      "parentUuid": "a63a824d_3d105620",
+      "revId": "63055e9099a6d43ba224c1f183019bed5bb8576e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
