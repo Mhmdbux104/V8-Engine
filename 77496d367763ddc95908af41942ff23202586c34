@@ -16,6 +16,46 @@
       "message": "PTAL :)",
       "revId": "77496d367763ddc95908af41942ff23202586c34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e95a42_3410bf51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-08-05T07:35:39Z",
+      "side": 1,
+      "message": "lgtm w/ comment",
+      "revId": "77496d367763ddc95908af41942ff23202586c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b311eb74_39ea3175",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/regress-356901359.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-08-05T07:35:39Z",
+      "side": 1,
+      "message": "I\u0027m confused because 1 \u003d\u003d true is true.\n\n(Nit: you can use assertTrue / assertFalse instead of assertEquals(true, ...) .)",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "77496d367763ddc95908af41942ff23202586c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
