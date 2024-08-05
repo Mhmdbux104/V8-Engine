@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5af17f7_f70e64aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-05T16:16:31Z",
+      "side": 1,
+      "message": "There should be an empty line between the short summary (\"title\") of a git commit and the body.\nAs the short summary shouldn\u0027t be longer than 72(?) chars, this results in the formatting which I used here.",
+      "parentUuid": "d16cdffb_dc0e10a5",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "f7537f2a244df24c247ed0406985df6879f70dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "525d8a36_7342f850",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-05T15:48:09Z",
       "side": 1,
       "message": "nit: Should we maybe add the link to the bot with the data race flake for future reference?\nhttp://ci.chromium.org/b/8740443729146523361",
+      "range": {
+        "startLine": 13,
+        "startChar": 61,
+        "endLine": 13,
+        "endChar": 62
+      },
+      "revId": "f7537f2a244df24c247ed0406985df6879f70dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90cde697_5fe91b64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-05T16:16:31Z",
+      "side": 1,
+      "message": "Done. I think however, that this link will only work for a few days and will be useless afterwards. Still makes sense in case of any new flakes in the next days.",
+      "parentUuid": "525d8a36_7342f850",
       "range": {
         "startLine": 13,
         "startChar": 61,
