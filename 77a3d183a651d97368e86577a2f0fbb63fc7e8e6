@@ -16,6 +16,24 @@
       "message": "@Leszek and @Shuyu PTAL\n\nDo I need to modify the following two files?\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/testrunner/testproc/stack_utils/testdata/analyze_crash/data_race_clusterfuzz.txt;drc\u003db5286d711f01a554bf0a519283a958dc602225e6;l\u003d7\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/testrunner/testproc/stack_utils/testdata/custom_analyzer/data_race_3.txt;drc\u003db5286d711f01a554bf0a519283a958dc602225e6;l\u003d7",
       "revId": "77a3d183a651d97368e86577a2f0fbb63fc7e8e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85833b69_efe8e234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-06T08:45:01Z",
+      "side": 1,
+      "message": "I don\u0027t think so, these are testing generic stack trace processing, not the validity of the signatures in the stack trace itself.",
+      "parentUuid": "e35ff989_c37e7fb6",
+      "revId": "77a3d183a651d97368e86577a2f0fbb63fc7e8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
