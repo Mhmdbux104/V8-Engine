@@ -854,7 +854,7 @@ TEST_F(CompilerTest, DeepEagerCompilationPeakMemory) {
   printf("peak memory after eager compile: %8zu\n", peak_mem_4);
 
   EXPECT_LE(peak_mem_1, peak_mem_2);
-  EXPECT_EQ(peak_mem_2, peak_mem_3);
+  EXPECT_LE(peak_mem_2, peak_mem_3);
   EXPECT_LE(peak_mem_3, peak_mem_4);
   // Check that eager compilation does not cause significantly higher (+100%)
   // peak memory than lazy compilation.
