@@ -854,6 +854,14 @@ class V8_EXPORT_PRIVATE MachineOperatorBuilder final
   const Operator* F16x8Splat();
   const Operator* F16x8ExtractLane(int32_t);
   const Operator* F16x8ReplaceLane(int32_t);
+  const Operator* F16x8Add();
+  const Operator* F16x8Sub();
+  const Operator* F16x8Mul();
+  const Operator* F16x8Div();
+  const Operator* F16x8Min();
+  const Operator* F16x8Max();
+  const Operator* F16x8Pmin();
+  const Operator* F16x8Pmax();
 
   const Operator* I64x2Splat();
   const Operator* I64x2SplatI32Pair();
