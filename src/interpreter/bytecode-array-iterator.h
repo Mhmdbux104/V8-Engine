@@ -69,8 +69,8 @@ class V8_EXPORT_PRIVATE JumpTableTargetOffsets final {
 
 class V8_EXPORT_PRIVATE BytecodeArrayIterator {
  public:
-  explicit BytecodeArrayIterator(Handle<BytecodeArray> bytecode_array,
-                                 int initial_offset = 0);
+  BytecodeArrayIterator(Handle<BytecodeArray> bytecode_array,
+                        int initial_offset = 0);
   BytecodeArrayIterator(Handle<BytecodeArray> bytecode_array,
                         int initial_offset, DisallowGarbageCollection& no_gc);
   ~BytecodeArrayIterator();
