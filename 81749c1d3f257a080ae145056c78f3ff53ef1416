@@ -16,6 +16,24 @@
       "message": "It seems like this change causes the [TypeScript/Performance test to fail](https://ci.chromium.org/ui/p/v8-internal/builders/ci/v8_linux64_perf/24966/overview). Should we revert or would you like to forward fix the issue?",
       "revId": "81749c1d3f257a080ae145056c78f3ff53ef1416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "703f7dce_1eec832d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-06T06:54:05Z",
+      "side": 1,
+      "message": "right, that was stupid. I have a forward fix in https://chromium-review.googlesource.com/c/v8/v8/+/5762882 but feel free to revert if it helps clear the tree...",
+      "parentUuid": "d88d7fb6_cc68ccf7",
+      "revId": "81749c1d3f257a080ae145056c78f3ff53ef1416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
