@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bca137c7_eb91e4a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-06T13:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f568174a_d0c9b86a",
+      "range": {
+        "startLine": 17,
+        "startChar": 7,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "a799959fc72acba74313963bec7c7182c0c9b10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "038cace6_6d4a977b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -71,6 +95,30 @@
       "writtenOn": "2024-08-06T13:56:20Z",
       "side": 1,
       "message": "Can this comment be removed? I guess that wouldn\u0027t work now anyway?",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 44
+      },
+      "revId": "a799959fc72acba74313963bec7c7182c0c9b10b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37af8e7d_66e9c04f",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-06T13:58:58Z",
+      "side": 1,
+      "message": "Assuming the size could also be corrupted, I suppose it won\u0027t.",
+      "parentUuid": "353a697c_201b44b9",
       "range": {
         "startLine": 226,
         "startChar": 0,
