@@ -34,6 +34,24 @@
       "parentUuid": "d88d7fb6_cc68ccf7",
       "revId": "81749c1d3f257a080ae145056c78f3ff53ef1416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81558bd0_7bc75717",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-08-06T06:58:34Z",
+      "side": 1,
+      "message": "Sounds good, no need to revert – thanks.",
+      "parentUuid": "703f7dce_1eec832d",
+      "revId": "81749c1d3f257a080ae145056c78f3ff53ef1416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
