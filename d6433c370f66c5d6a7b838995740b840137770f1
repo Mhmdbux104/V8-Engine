@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3f876e_75e00eed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-08-06T12:28:32Z",
+      "side": 1,
+      "message": "Not beautiful... but since we plan to revert this again at some point...\n\nMaybe it\u0027d be reasonable if you hijack this CL from me? So that Clusterfuzz assigns you the bugs that bisect to this and not me.\n\nE.g.\ncreate branch\ngit cl patch 5762889\ngit cl issue 0\ngit cl upload",
+      "revId": "d6433c370f66c5d6a7b838995740b840137770f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
