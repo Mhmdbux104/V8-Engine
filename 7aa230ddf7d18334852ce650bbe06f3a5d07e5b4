@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b8188054_8690ce12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-06T12:31:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c8babd9_dd2a2043",
+      "range": {
+        "startLine": 12,
+        "startChar": 65,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "7aa230ddf7d18334852ce650bbe06f3a5d07e5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5f1b09a9_d6400ae3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -54,6 +78,24 @@
       "writtenOn": "2024-08-06T09:02:33Z",
       "side": 1,
       "message": "why not also set the code already?",
+      "revId": "7aa230ddf7d18334852ce650bbe06f3a5d07e5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "191cc336_ef7be416",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-06T12:31:04Z",
+      "side": 1,
+      "message": "I think `JSFunction::set_code` should update the code in the dispatch table once all functions have a dispatch entry. How about that?",
+      "parentUuid": "70492d7f_d0e552a3",
       "revId": "7aa230ddf7d18334852ce650bbe06f3a5d07e5b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -107,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0efb564a_117cf1e6",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-06T12:31:04Z",
+      "side": 1,
+      "message": "Yeah, I did something like that now, keeping the parameter counts in the FeedbackMetadata. PTAL!",
+      "parentUuid": "c0f6f459_70e51d6e",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 79
+      },
+      "revId": "7aa230ddf7d18334852ce650bbe06f3a5d07e5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed634261_1755d821",
         "filename": "src/runtime/runtime-scopes.cc",
         "patchSetId": 3
@@ -142,6 +208,30 @@
       "side": 1,
       "message": "I think you could get this from the feedback metadata (see above) too, or not?",
       "parentUuid": "ed634261_1755d821",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 32
+      },
+      "revId": "7aa230ddf7d18334852ce650bbe06f3a5d07e5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95cbbe3d_48695305",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-06T12:31:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22c7f78b_371f6654",
       "range": {
         "startLine": 171,
         "startChar": 0,
