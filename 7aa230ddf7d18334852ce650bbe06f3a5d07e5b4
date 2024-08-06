@@ -43,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70492d7f_d0e552a3",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-06T09:02:33Z",
+      "side": 1,
+      "message": "why not also set the code already?",
+      "revId": "7aa230ddf7d18334852ce650bbe06f3a5d07e5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11430444_a77ea34f",
         "filename": "src/objects/feedback-vector.cc",
         "patchSetId": 3
@@ -66,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0f6f459_70e51d6e",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-06T09:02:33Z",
+      "side": 1,
+      "message": "How about adding this to the FeedbackVectorSpec? You can pass it as an argument to `AddCreateClosureSlot`.",
+      "parentUuid": "11430444_a77ea34f",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 79
+      },
+      "revId": "7aa230ddf7d18334852ce650bbe06f3a5d07e5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed634261_1755d821",
         "filename": "src/runtime/runtime-scopes.cc",
         "patchSetId": 3
@@ -77,6 +118,30 @@
       "writtenOn": "2024-08-05T09:25:19Z",
       "side": 1,
       "message": "I\u0027m not really happy with this. I think it\u0027d be nicer if the information could somehow be passed alongside the `create_closure_slot_count` instead?",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 32
+      },
+      "revId": "7aa230ddf7d18334852ce650bbe06f3a5d07e5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c7f78b_371f6654",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-06T09:02:33Z",
+      "side": 1,
+      "message": "I think you could get this from the feedback metadata (see above) too, or not?",
+      "parentUuid": "ed634261_1755d821",
       "range": {
         "startLine": 171,
         "startChar": 0,
