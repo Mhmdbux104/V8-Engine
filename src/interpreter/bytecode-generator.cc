@@ -1716,16 +1716,10 @@ void BytecodeGenerator::GenerateBytecodeBody() {
   }
 }
 
+// TODO: Clearer name since it's doing a rewrite and needs to be nested in the
+// outer rewrite?
 void BytecodeGenerator::GenerateBytecodeBodyWithoutImplicitFinalReturn() {
-  if (v8_flags.js_explicit_resource_management && closure_scope() != nullptr &&
-      (closure_scope()->has_using_declaration() ||
-       closure_scope()->has_await_using_declaration())) {
-    BuildDisposeScope(
-        [&]() { GenerateBytecodeBodyWithoutImplicitFinalReturnOrDispose(); },
-        closure_scope()->has_await_using_declaration());
-  } else {
     GenerateBytecodeBodyWithoutImplicitFinalReturnOrDispose();
-  }
 }
 
 void BytecodeGenerator::
@@ -1784,8 +1778,53 @@ void BytecodeGenerator::
     }
   }
 
-  // Visit statements in the function body.
-  VisitStatements(literal->body());
+  if ((IsAsyncFunction(info()->literal()->kind()) &&
+       !IsAsyncGeneratorFunction(info()->literal()->kind())) ||
+      IsModuleWithTopLevelAwait(info()->literal()->kind())) {
+    // try {
+    //   <inner_block>
+    // } catch (.catch) {
+    //   return %_AsyncFunctionReject(.generator_object, .catch, can_suspend);
+    // }
+
+    HandlerTable::CatchPrediction outer_catch_prediction = catch_prediction();
+    set_catch_prediction(HandlerTable::ASYNC_AWAIT);
+
+    BuildTryCatch(
+        [&]() {
+          GenerateUserBody(literal->body());
+
+          if (!builder()->RemainderOfBlockIsDead()) {
+            builder()->LoadUndefined();
+            BuildAsyncReturn(literal->return_position());
+          }
+          set_catch_prediction(outer_catch_prediction);
+        },
+        [&](Register context) {
+          RegisterAllocationScope register_scope(this);
+          RegisterList args = register_allocator()->NewRegisterList(2);
+          builder()
+              ->MoveRegister(generator_object(), args[0])
+              .StoreAccumulatorInRegister(args[1])  // exception
+              .CallRuntime(Runtime::kInlineAsyncFunctionReject, args);
+          BuildReturn(literal->return_position());
+        },
+        catch_prediction());
+  } else {
+    GenerateUserBody(literal->body());
+  }
+}
+
+void BytecodeGenerator::GenerateUserBody(const ZonePtrList<Statement>* body) {
+  if (v8_flags.js_explicit_resource_management && closure_scope() != nullptr &&
+      (closure_scope()->has_using_declaration() ||
+       closure_scope()->has_await_using_declaration())) {
+    BuildDisposeScope([&]() { VisitStatements(body); },
+                      closure_scope()->has_await_using_declaration());
+  } else {
+    // Visit statements in the function body.
+    VisitStatements(body);
+  }
 }
 
 void BytecodeGenerator::AllocateTopLevelRegisters() {

@@ -200,6 +200,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void GenerateBytecodeBody();
   void GenerateBytecodeBodyWithoutImplicitFinalReturn();
   void GenerateBytecodeBodyWithoutImplicitFinalReturnOrDispose();
+  void GenerateUserBody(const ZonePtrList<Statement>* statements);
 
   template <typename IsolateT>
   void AllocateDeferredConstants(IsolateT* isolate, Handle<Script> script);

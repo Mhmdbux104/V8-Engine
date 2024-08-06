@@ -2111,6 +2111,7 @@ Statement* Parser::RewriteTryStatement(Block* try_block, Block* catch_block,
   }
 }
 
+// TODO: Rename this since it doesn't rewrite anymore?
 void Parser::ParseAndRewriteGeneratorFunctionBody(
     int pos, FunctionKind kind, ScopedPtrList<Statement>* body) {
   // For ES6 Generators, we just prepend the initial yield.
@@ -3679,10 +3680,13 @@ Expression* Parser::ExpressionListToExpression(
   return result;
 }
 
+// What does repl_mode do
+
 // This method completes the desugaring of the body of async_function.
 void Parser::RewriteAsyncFunctionBody(ScopedPtrList<Statement>* body,
                                       Block* block, Expression* return_value,
                                       REPLMode repl_mode) {
+#if 0
   // function async_function() {
   //   .generator_object = %_AsyncFunctionEnter();
   //   BuildRejectPromiseOnException({
@@ -3703,6 +3707,7 @@ void Parser::RewriteAsyncFunctionBody(ScopedPtrList<Statement>* body,
     // source-position-based unique scope IDs.
     block = BuildRejectPromiseOnException(block, repl_mode);
   }
+#endif
   body->Add(block);
 }
 
