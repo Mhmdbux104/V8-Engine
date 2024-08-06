@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88d7fb6_cc68ccf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-08-06T06:10:16Z",
+      "side": 1,
+      "message": "It seems like this change causes the [TypeScript/Performance test to fail](https://ci.chromium.org/ui/p/v8-internal/builders/ci/v8_linux64_perf/24966/overview). Should we revert or would you like to forward fix the issue?",
+      "revId": "81749c1d3f257a080ae145056c78f3ff53ef1416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
