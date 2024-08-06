@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece702cb_21ed8db4",
+        "filename": "test/unittests/compiler/compiler-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-06T17:30:26Z",
+      "side": 1,
+      "message": "This is a bit weird. Without that, one bot fails here: https://ci.chromium.org/ui/p/v8/builders/try/v8_linux_arm64_rel/b8740347366940530257/test-results?q\u003dExactID%3A%2F%2Funittests%2FCompilerTest.DeepEagerCompilationPeakMemory%2F%2Fdefault+VHash%3A289cde7f65a45710\u0026clean\u003d\u0026sortby\u003d\u0026groupby\u003d\n\nI don\u0027t think the (apparent) non-determinism is caused by this CL though: the new ZoneVector behaves deterministically during all three ::Compile invocations. I guess the new allocation now just ends up causing the allocator to request more backing memory, and that way makes existing non-determinism visible here?",
+      "range": {
+        "startLine": 857,
+        "startChar": 0,
+        "endLine": 857,
+        "endChar": 36
+      },
+      "revId": "429e5f92fb43c695d6375ed0b62448792ad31123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
