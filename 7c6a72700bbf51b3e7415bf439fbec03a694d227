@@ -16,6 +16,46 @@
       "message": "Still WIP. Debugger and code coverage tests are still failing, and I ran out of time to debug them as I\u0027m not familiar with either part of the code.",
       "revId": "7c6a72700bbf51b3e7415bf439fbec03a694d227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae8be997_415c51eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-06T22:38:09Z",
+      "side": 1,
+      "message": "Adding a comment on repl mode to record our findings.",
+      "revId": "7c6a72700bbf51b3e7415bf439fbec03a694d227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d10fe67_f1621d39",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-06T22:38:09Z",
+      "side": 1,
+      "message": "If we are in the repl mode, this value should be `HandlerTable::UNCAUGHT_ASYNC_AWAIT`. This could be behind some of the inspector test failures.\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/ast/ast.h;l\u003d825",
+      "range": {
+        "startLine": 1791,
+        "startChar": 4,
+        "endLine": 1791,
+        "endChar": 51
+      },
+      "revId": "7c6a72700bbf51b3e7415bf439fbec03a694d227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
