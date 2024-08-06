@@ -522,11 +522,6 @@ class SharedFunctionInfo
 
   DECL_UINT16_ACCESSORS(age)
 
-  // True if the outer class scope contains a private brand for
-  // private instance methods.
-  DECL_BOOLEAN_ACCESSORS(class_scope_has_private_brand)
-  DECL_BOOLEAN_ACCESSORS(has_static_private_methods_or_accessors)
-
   DECL_BOOLEAN_ACCESSORS(is_sparkplug_compiling)
   DECL_BOOLEAN_ACCESSORS(maglev_compilation_failed)
 
@@ -582,6 +577,11 @@ class SharedFunctionInfo
   // Indicates that the private name lookups inside the function skips the
   // closest outer class scope.
   DECL_BOOLEAN_ACCESSORS(private_name_lookup_skips_outer_class)
+
+  // True if the outer class scope contains a private brand for
+  // private instance methods.
+  DECL_BOOLEAN_ACCESSORS(class_scope_has_private_brand)
+  DECL_BOOLEAN_ACCESSORS(has_static_private_methods_or_accessors)
 
   inline FunctionKind kind() const;
 

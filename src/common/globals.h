@@ -2371,24 +2371,28 @@ inline std::ostream& operator<<(std::ostream& os, TieringState marker) {
 
 // State machine:
 // S(tate)0: kPending
-// S1: kEarlyMaglev
-// S2: kEarlyTurbofan
-// S3: kNormal
+// S1: kEarlyMaglevPending,
+// S2: kEarlyMaglev
+// S3: kEarlyTurbofan
+// S4: kNormal
 //
 // C(ondition)0: maglev compile
 // C1: ic was stable early
-// C2: turbofan compile
-// C3: ic change or deopt
+// C2: new closure
+// C3: turbofan compile
+// C4: ic change or deopt
 //
-// S0 -- C0 -- C1 --> S1 -- C2 -- C3 --> S2 --|
-//             |      |                       |
-//             |      |-----------------------|
-//             |                 |
-//             |                 C3
-//             |                 |
-//             |-----------------------> S3
+// S0 - C0 - C1 -> S1 ------------- C3 -> S3 -|
+//           |     | - C2 -> S2 -|            |
+//           |     |         |                |
+//           |     |--------------------------|
+//           |               |
+//           |               C4
+//           |               |
+//           |------------------> S4
 enum class CachedTieringDecision : int32_t {
   kPending,
+  kEarlyMaglevPending,
   kEarlyMaglev,
   kEarlyTurbofan,
   kNormal,
