@@ -298,7 +298,9 @@ class IndirectFunctionTableEntry {
   inline IndirectFunctionTableEntry(Handle<WasmInstanceObject>, int table_index,
                                     int entry_index);
 
-  inline Tagged<Object> object_ref() const { return table_->ref(index_); }
+  inline Tagged<Object> object_ref() const {
+    return table_->implicit_arg(index_);
+  }
   inline int sig_id() const { return table_->sig(index_); }
   inline Address target() const { return table_->target(index_); }
   inline uint32_t function_index() const {
@@ -1087,7 +1089,7 @@ void WasmInterpreterRuntime::BeginExecution(
             Tagged<SharedFunctionInfo> sfi = Cast<JSFunction>(ref)->shared();
             if (sfi->HasWasmExportedFunctionData()) {
               Tagged<WasmExportedFunctionData> wasm_exported_function_data =
-                  Cast<WasmExportedFunctionData>(sfi->GetData(isolate_));
+                  Cast<WasmExportedFunctionData>(sfi->GetTrustedData(isolate_));
               ref = handle(
                   wasm_exported_function_data->func_ref()->internal(isolate_),
                   isolate_);
@@ -2047,11 +2049,11 @@ void WasmInterpreterRuntime::ExecuteCallRef(
   if (IsWasmInternalFunction(*func_ref)) {
     Tagged<WasmInternalFunction> wasm_internal_function =
         Cast<WasmInternalFunction>(*func_ref);
-    Tagged<Object> ref = wasm_internal_function->ref();
-    if (IsWasmImportData(ref)) {
-      func_ref = handle(ref, isolate_);
+    Tagged<Object> implicit_arg = wasm_internal_function->implicit_arg();
+    if (IsWasmImportData(implicit_arg)) {
+      func_ref = handle(implicit_arg, isolate_);
     } else {
-      DCHECK(IsWasmTrustedInstanceData(ref));
+      DCHECK(IsWasmTrustedInstanceData(implicit_arg));
       func_ref = WasmInternalFunction::GetOrCreateExternal(
           handle(wasm_internal_function, isolate_));
       DCHECK(IsJSFunction(*func_ref) || IsUndefined(*func_ref));
@@ -2108,10 +2110,10 @@ ExternalCallResult WasmInterpreterRuntime::CallImportedFunction(
   int target_function_index = entry.function_index_in_called_module();
   if (target_function_index >= 0) {
     // WasmToWasm call.
-    DCHECK(IsWasmTrustedInstanceData(entry.object_ref()));
+    DCHECK(IsWasmTrustedInstanceData(entry.implicit_arg()));
     Handle<WasmInstanceObject> target_instance =
         handle(Cast<WasmInstanceObject>(
-                   Cast<WasmTrustedInstanceData>(entry.object_ref())
+                   Cast<WasmTrustedInstanceData>(entry.implicit_arg())
                        ->instance_object()),
                isolate_);
 
@@ -2167,7 +2169,7 @@ ExternalCallResult WasmInterpreterRuntime::CallImportedFunction(
     // Note that tail calls to host functions do not have to guarantee tail
     // behaviour, so it is ok to recursively allocate C++ stack frames here.
 
-    Handle<Object> object_ref(entry.object_ref(), isolate_);
+    Handle<Object> implicit_arg(entry.implicit_arg(), isolate_);
 
     // We should not allocate anything in the heap and avoid GCs after we store
     // ref arguments into stack slots.
@@ -2176,7 +2178,7 @@ ExternalCallResult WasmInterpreterRuntime::CallImportedFunction(
     uint8_t* fp = reinterpret_cast<uint8_t*>(sp);
     StoreRefArgsIntoStackSlots(fp, ref_stack_fp_offset, sig);
     ExternalCallResult result = CallExternalJSFunction(
-        current_code, module_, object_ref, sig, sp, current_slot_offset);
+        current_code, module_, implicit_arg, sig, sp, current_slot_offset);
     if (result == ExternalCallResult::EXTERNAL_RETURNED) {
       StoreRefResultsIntoRefStack(fp, ref_stack_fp_offset, sig);
     }

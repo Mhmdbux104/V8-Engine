@@ -198,12 +198,12 @@ static void GetSharedFunctionInfoData(MacroAssembler* masm, Register data,
 
   __ bind(&use_tagged_field);
   __ LoadTaggedField(
-      data, FieldOperand(sfi, SharedFunctionInfo::kFunctionDataOffset));
+      data, FieldOperand(sfi, SharedFunctionInfo::kTrustedFunctionDataOffset));
 
   __ bind(&done);
 #else
   __ LoadTaggedField(
-      data, FieldOperand(sfi, SharedFunctionInfo::kFunctionDataOffset));
+      data, FieldOperand(sfi, SharedFunctionInfo::kTrustedFunctionDataOffset));
 #endif  // V8_ENABLE_SANDBOX
 }
 
