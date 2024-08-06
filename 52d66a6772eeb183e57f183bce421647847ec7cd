@@ -33,6 +33,46 @@
       "message": "PTAL :)",
       "revId": "52d66a6772eeb183e57f183bce421647847ec7cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14f3070c_8ff91f2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-06T17:05:26Z",
+      "side": 1,
+      "message": "LGTM with a typo. Thanks for continuing porting these. 😊",
+      "revId": "52d66a6772eeb183e57f183bce421647847ec7cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ac6bf3_ee26bc3c",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2236,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-06T17:05:26Z",
+      "side": 1,
+      "message": "```suggestion\n  TSBinop add_operator;\n```",
+      "range": {
+        "startLine": 2236,
+        "startChar": 10,
+        "endLine": 2236,
+        "endChar": 22
+      },
+      "revId": "52d66a6772eeb183e57f183bce421647847ec7cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
