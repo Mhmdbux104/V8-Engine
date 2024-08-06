@@ -3727,6 +3727,9 @@ bool MaglevGraphBuilder::EnsureType(ValueNode* node, NodeType type,
   if (old_type) *old_type = known_info->type();
   if (NodeTypeIs(known_info->type(), type)) return true;
   known_info->CombineType(type);
+  if (auto phi = node->TryCast<Phi>()) {
+    known_info->CombineType(phi->type());
+  }
   return false;
 }
 
@@ -3779,6 +3782,9 @@ NodeType MaglevGraphBuilder::GetType(ValueNode* node) {
   if (!known_node_aspects().IsValid(it)) {
     return StaticTypeForNode(broker(), local_isolate(), node);
   }
+  if (auto phi = node->TryCast<Phi>()) {
+    return CombineType(it->second.type(), phi->type());
+  }
 #ifdef DEBUG
   NodeType static_type = StaticTypeForNode(broker(), local_isolate(), node);
   NodeType actual_type = it->second.type();
@@ -3790,9 +3796,6 @@ NodeType MaglevGraphBuilder::GetType(ValueNode* node) {
            !known_node_aspects().TryGetInfoFor(node)->alternative().has_none());
   }
 #endif  // DEBUG
-  if (auto phi = node->TryCast<Phi>()) {
-    return CombineType(it->second.type(), phi->type());
-  }
   return it->second.type();
 }
 
