@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51b37b3e_bbd75bfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-06T08:55:09Z",
+      "side": 1,
+      "message": "Hi Matthias, I am working on this right now, actually I was about to post a new patchset.\n\nI am following Darius\u0027 comment, that protected loads should increase the effect level, instead of implementing `CanMoveProtectedLoad`.\n\nHowever, it is a little more complicated than that. We want to \u0027move\u0027 a ProtectedLoad as an operand of a float-binop instruction and delete the load instruction, but we can do that only if there are no instructions that are `required_when_unused` or `produces.control_flow` between the ProtectedLoad and the FloatBinOp.\nThis can be implemented by increasing the effect_level for instructions that have `required_when_unused` or `produces.control_flow`, but then this applies also to the original ProtectedLoad that we want to move, that will have a different effect_level than the BinOp.\nIn this case we should still accept, in `CanCover`, cases where the node effect_level is one less than the user\u0027s effect_level, but the code becomes a little messy...",
+      "parentUuid": "29be3b61_195e626b",
+      "revId": "2fc4d20f526755ac8412114514c635664aa8b2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef25bc93_76e39c52",
@@ -77,6 +95,24 @@
       "writtenOn": "2024-07-17T08:26:56Z",
       "side": 1,
       "message": "As far as I can tell this is only a very small subset of the protected instructions. Please add a comment and maybe rename to `additional_protected_instructions_`?",
+      "revId": "2fc4d20f526755ac8412114514c635664aa8b2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc27ab55_d2bd5d40",
+        "filename": "src/compiler/backend/instruction-selector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-06T08:55:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3c8971b_52dafe0c",
       "revId": "2fc4d20f526755ac8412114514c635664aa8b2db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
