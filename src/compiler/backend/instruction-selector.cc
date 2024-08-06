@@ -5681,20 +5681,19 @@ bool InstructionSelectorT<Adapter>::ZeroExtendsWord32ToWord64(
       return false;
     }
 
-    // Mark the current node so that we skip it if we recursively visit it
-    // again. Or, said differently, we compute a largest fixed-point so we can
-    // be optimistic when we hit cycles.
-    phi_states_[this->id(node)] = Upper32BitsState::kUpperBitsGuaranteedZero;
+    // Mark the current node so that we assume the worst if we recursively visit
+    // it again.
+    phi_states_[this->id(node)] = Upper32BitsState::kNoGuarantee;
 
     int input_count = this->value_input_count(node);
     for (int i = 0; i < input_count; ++i) {
       node_t input = this->input_at(node, i);
       if (!ZeroExtendsWord32ToWord64(input, recursion_depth + 1)) {
-        phi_states_[this->id(node)] = Upper32BitsState::kNoGuarantee;
         return false;
       }
     }
 
+    phi_states_[this->id(node)] = Upper32BitsState::kUpperBitsGuaranteedZero;
     return true;
   }
   return ZeroExtendsWord32ToWord64NoPhis(node);
