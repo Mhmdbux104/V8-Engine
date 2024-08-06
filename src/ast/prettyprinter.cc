@@ -574,6 +574,12 @@ void CallPrinter::VisitEmptyParentheses(EmptyParentheses* node) {
   UNREACHABLE();
 }
 
+void CallPrinter::VisitDecoratorListExpression(DecoratorListExpression* node) {
+  for (Expression* decorator_expr : *node->decorators()) {
+    Visit(decorator_expr);
+  }
+}
+
 void CallPrinter::VisitGetTemplateObject(GetTemplateObject* node) {}
 
 void CallPrinter::VisitTemplateLiteral(TemplateLiteral* node) {
@@ -1485,6 +1491,13 @@ void AstPrinter::VisitSpread(Spread* node) {
 
 void AstPrinter::VisitEmptyParentheses(EmptyParentheses* node) {
   IndentedScope indent(this, "()", node->position());
+}
+
+void AstPrinter::VisitDecoratorListExpression(DecoratorListExpression* node) {
+  IndentedScope indent(this, "DECORATORS", node->position());
+  for (Expression* decorator_expr : *node->decorators()) {
+    Visit(decorator_expr);
+  }
 }
 
 void AstPrinter::VisitGetTemplateObject(GetTemplateObject* node) {

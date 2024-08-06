@@ -7293,6 +7293,9 @@ void BytecodeGenerator::VisitEmptyParentheses(EmptyParentheses* expr) {
   UNREACHABLE();
 }
 
+void BytecodeGenerator::VisitDecoratorListExpression(
+    DecoratorListExpression* expr) {}
+
 void BytecodeGenerator::VisitImportCallExpression(ImportCallExpression* expr) {
   const int register_count = expr->import_options() ? 3 : 2;
   RegisterList args = register_allocator()->NewRegisterList(register_count);
