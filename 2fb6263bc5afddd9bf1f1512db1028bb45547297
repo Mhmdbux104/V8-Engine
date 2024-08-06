@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0799fc8_adc74ee2",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3453,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-06T12:17:26Z",
+      "side": 1,
+      "message": "optional: this variable name is hard to parse (I originally read \"shortcuts\" as the plural of \"shortcut\"). Maybe a more awkward, but less ambiguous, `prototype_transition_is_shortcutted` (or similar)?",
+      "range": {
+        "startLine": 3453,
+        "startChar": 9,
+        "endLine": 3453,
+        "endChar": 39
+      },
+      "revId": "2fb6263bc5afddd9bf1f1512db1028bb45547297",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
