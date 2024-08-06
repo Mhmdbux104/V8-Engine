@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1415c4d8_8f114a98",
+        "filename": "src/debug/liveedit.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-06T12:43:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "191cc336_ef7be416",
+      "revId": "7aa230ddf7d18334852ce650bbe06f3a5d07e5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11430444_a77ea34f",
@@ -161,6 +179,30 @@
       "side": 1,
       "message": "Yeah, I did something like that now, keeping the parameter counts in the FeedbackMetadata. PTAL!",
       "parentUuid": "c0f6f459_70e51d6e",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 79
+      },
+      "revId": "7aa230ddf7d18334852ce650bbe06f3a5d07e5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bfc92aa_105030ef",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-06T12:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0efb564a_117cf1e6",
       "range": {
         "startLine": 208,
         "startChar": 0,

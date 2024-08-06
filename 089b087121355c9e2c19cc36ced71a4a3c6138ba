@@ -16,6 +16,57 @@
       "message": "Thanks, PTAL!",
       "revId": "089b087121355c9e2c19cc36ced71a4a3c6138ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625c0b98_d7145338",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-06T12:43:01Z",
+      "side": 1,
+      "message": "Thanks, this looks much better. LGTM, except can we change the name from `create_closure_slot` to `create_closure_argument_count`?",
+      "revId": "089b087121355c9e2c19cc36ced71a4a3c6138ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58be6d4f_1f39f7b7",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-06T12:43:01Z",
+      "side": 1,
+      "message": "Can we call this `AddCreateClosureArgumentCount` since these are not actually feedback vector slots.",
+      "revId": "089b087121355c9e2c19cc36ced71a4a3c6138ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c9bd0c0_de23a3f0",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-06T12:43:01Z",
+      "side": 1,
+      "message": "create_closure_argument_count_",
+      "revId": "089b087121355c9e2c19cc36ced71a4a3c6138ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
