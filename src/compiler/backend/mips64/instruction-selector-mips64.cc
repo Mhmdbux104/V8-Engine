@@ -4359,6 +4359,21 @@ void InstructionSelectorT<Adapter>::VisitS128Zero(node_t node) {
   }
 }
 
+template <typename Adapter>
+void InstructionSelectorT<Adapter>::VisitF16x8Splat(node_t node) {
+  UNIMPLEMENTED();
+}
+
+template <typename Adapter>
+void InstructionSelectorT<Adapter>::VisitF16x8ExtractLane(node_t node) {
+  UNIMPLEMENTED();
+}
+
+template <typename Adapter>
+void InstructionSelectorT<Adapter>::VisitF16x8ReplaceLane(node_t node) {
+  UNIMPLEMENTED();
+}
+
 #define SIMD_VISIT_SPLAT(Type)                                          \
   template <typename Adapter>                                           \
   void InstructionSelectorT<Adapter>::Visit##Type##Splat(node_t node) { \
