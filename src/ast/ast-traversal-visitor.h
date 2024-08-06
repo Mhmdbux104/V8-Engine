@@ -565,6 +565,14 @@ void AstTraversalVisitor<Subclass>::VisitEmptyParentheses(
 }
 
 template <class Subclass>
+void AstTraversalVisitor<Subclass>::VisitDecoratorListExpression(
+    DecoratorListExpression* expr) {
+  for (auto decorator_expr : *expr->decorators()) {
+    PROCESS_EXPRESSION(decorator_expr);
+  }
+}
+
+template <class Subclass>
 void AstTraversalVisitor<Subclass>::VisitGetTemplateObject(
     GetTemplateObject* expr) {
   PROCESS_EXPRESSION(expr);

@@ -1027,24 +1027,6 @@
   'language/statements/class/decorator/syntax/valid/class-element-decorator-member-expr-identifier-reference': [FAIL],
   'language/statements/class/decorator/syntax/valid/class-element-decorator-parenthesized-expr-identifier-reference': [FAIL],
 
-  # https://bugs.chromium.org/p/v8/issues/detail?id=12763
-  'language/expressions/class/decorator/syntax/class-valid/decorator-member-expr-private-identifier': [FAIL],
-  'language/expressions/class/decorator/syntax/valid/decorator-call-expr-identifier-reference': [FAIL],
-  'language/expressions/class/decorator/syntax/valid/decorator-call-expr-identifier-reference-yield': [FAIL],
-  'language/expressions/class/decorator/syntax/valid/decorator-member-expr-decorator-member-expr': [FAIL],
-  'language/expressions/class/decorator/syntax/valid/decorator-member-expr-identifier-reference': [FAIL],
-  'language/expressions/class/decorator/syntax/valid/decorator-member-expr-identifier-reference-yield': [FAIL],
-  'language/expressions/class/decorator/syntax/valid/decorator-parenthesized-expr-identifier-reference': [FAIL],
-  'language/expressions/class/decorator/syntax/valid/decorator-parenthesized-expr-identifier-reference-yield': [FAIL],
-  'language/statements/class/decorator/syntax/class-valid/decorator-member-expr-private-identifier': [FAIL],
-  'language/statements/class/decorator/syntax/valid/decorator-call-expr-identifier-reference': [FAIL],
-  'language/statements/class/decorator/syntax/valid/decorator-call-expr-identifier-reference-yield': [FAIL],
-  'language/statements/class/decorator/syntax/valid/decorator-member-expr-decorator-member-expr': [FAIL],
-  'language/statements/class/decorator/syntax/valid/decorator-member-expr-identifier-reference': [FAIL],
-  'language/statements/class/decorator/syntax/valid/decorator-member-expr-identifier-reference-yield': [FAIL],
-  'language/statements/class/decorator/syntax/valid/decorator-parenthesized-expr-identifier-reference': [FAIL],
-  'language/statements/class/decorator/syntax/valid/decorator-parenthesized-expr-identifier-reference-yield': [FAIL],
-
   # https://bugs.chromium.org/p/v8/issues/detail?id=11989
   'built-ins/ShadowRealm/prototype/evaluate/globalthis-ordinary-object': [FAIL],
   'built-ins/ShadowRealm/prototype/importValue/throws-if-exportname-not-string': [FAIL],
