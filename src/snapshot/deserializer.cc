@@ -609,6 +609,14 @@ void Deserializer<IsolateT>::PostProcessNewObject(DirectHandle<Map> map,
     PostProcessExternalString(Cast<ExternalString>(raw_obj),
                               main_thread_isolate());
   } else if (InstanceTypeChecker::IsJSReceiver(instance_type)) {
+#ifdef V8_ENABLE_LEAPTIERING
+    if (InstanceTypeChecker::IsJSFunction(instance_type)) {
+      // This is only needed for some serializer tests. Normally we will only
+      // see JSFunctions referencing the ManyClosuresCell here, which always has
+      // a null dispatch handle.
+      Cast<JSFunction>(raw_obj)->clear_dispatch_handle();
+    }
+#endif  // V8_ENABLE_LEAPTIERING
     // PostProcessNewJSReceiver may trigger GC.
     no_gc.Release();
     return PostProcessNewJSReceiver(raw_map, Cast<JSReceiver>(obj),
