@@ -198,11 +198,20 @@ int InterruptBudgetFor(base::Optional<CodeKind> code_kind,
   }
   if (TiersUpToMaglev(code_kind) && tiering_state == TieringState::kNone) {
     if (v8_flags.profile_guided_optimization &&
-        (cached_tiering_decision == CachedTieringDecision::kEarlyMaglev ||
+        (cached_tiering_decision ==
+             CachedTieringDecision::kEarlyMaglevPending ||
+         cached_tiering_decision == CachedTieringDecision::kEarlyMaglev ||
          cached_tiering_decision == CachedTieringDecision::kEarlyTurbofan)) {
       return v8_flags.invocation_count_for_early_optimization * bytecode_length;
     }
     return v8_flags.invocation_count_for_maglev * bytecode_length;
+  }
+  // kEarlyMaglev implies the function has not been tiered up to Turbofan, we
+  // delay turbofan compilation in this case.
+  if (cached_tiering_decision == CachedTieringDecision::kEarlyMaglev) {
+    return v8_flags
+               .invocation_count_for_turbofan_if_profile_guided_non_turbofan *
+           bytecode_length;
   }
   return v8_flags.invocation_count_for_turbofan * bytecode_length;
 }

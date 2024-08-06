@@ -348,13 +348,6 @@ SharedFunctionInfo::Inlineability SharedFunctionInfo::GetInlineability(
   return kIsInlineable;
 }
 
-BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, class_scope_has_private_brand,
-                    SharedFunctionInfo::ClassScopeHasPrivateBrandBit)
-
-BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2,
-                    has_static_private_methods_or_accessors,
-                    SharedFunctionInfo::HasStaticPrivateMethodsOrAccessorsBit)
-
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, flags2, is_sparkplug_compiling,
                     SharedFunctionInfo::IsSparkplugCompilingBit)
 
@@ -400,6 +393,14 @@ BIT_FIELD_ACCESSORS(SharedFunctionInfo, relaxed_flags, properties_are_final,
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, relaxed_flags,
                     private_name_lookup_skips_outer_class,
                     SharedFunctionInfo::PrivateNameLookupSkipsOuterClassBit)
+
+BIT_FIELD_ACCESSORS(SharedFunctionInfo, relaxed_flags,
+                    class_scope_has_private_brand,
+                    SharedFunctionInfo::ClassScopeHasPrivateBrandBit)
+
+BIT_FIELD_ACCESSORS(SharedFunctionInfo, relaxed_flags,
+                    has_static_private_methods_or_accessors,
+                    SharedFunctionInfo::HasStaticPrivateMethodsOrAccessorsBit)
 
 bool SharedFunctionInfo::optimization_disabled() const {
   return disabled_optimization_reason() != BailoutReason::kNoReason;
