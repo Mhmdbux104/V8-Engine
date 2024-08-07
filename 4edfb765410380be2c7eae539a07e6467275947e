@@ -105,6 +105,23 @@
       "message": "Maybe it\u0027s a quick-fix. 😊",
       "revId": "4edfb765410380be2c7eae539a07e6467275947e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46ad2053_4d59f36a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-07T10:34:20Z",
+      "side": 1,
+      "message": "Here is the fix: https://chromium-review.googlesource.com/c/v8/v8/+/5769214\nIf @dmercadier@chromium.org agrees, I\u0027ll move forward instead of landing this revert. 😊",
+      "revId": "4edfb765410380be2c7eae539a07e6467275947e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
