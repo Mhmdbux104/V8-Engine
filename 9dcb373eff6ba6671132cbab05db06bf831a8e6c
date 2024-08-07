@@ -16,6 +16,24 @@
       "message": "Hi Olivier,\n\nCould you please review this CL?\nThe regression of the last CL is caused by not set invocation_count_for_early_optimization between kEarlyMaglevPending and kEarlyMaglev. \nThis CL fixed the regression and serialize early sparkplug state into disk as you mentioned.",
       "revId": "9dcb373eff6ba6671132cbab05db06bf831a8e6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "602fb373_76ab3d83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-07T07:12:20Z",
+      "side": 1,
+      "message": "Hi Tao, the newest numbers do not look very compelling, or am I missing something?",
+      "parentUuid": "8ab1436f_0075bb7c",
+      "revId": "9dcb373eff6ba6671132cbab05db06bf831a8e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
