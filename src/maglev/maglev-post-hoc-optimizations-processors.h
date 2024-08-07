@@ -5,10 +5,13 @@
 #ifndef V8_MAGLEV_MAGLEV_POST_HOC_OPTIMIZATIONS_PROCESSORS_H_
 #define V8_MAGLEV_MAGLEV_POST_HOC_OPTIMIZATIONS_PROCESSORS_H_
 
+#include "src/compiler/heap-refs.h"
 #include "src/maglev/maglev-compilation-info.h"
+#include "src/maglev/maglev-graph-builder.h"
 #include "src/maglev/maglev-graph-printer.h"
 #include "src/maglev/maglev-graph-processor.h"
 #include "src/maglev/maglev-graph.h"
+#include "src/maglev/maglev-interpreter-frame-state.h"
 #include "src/maglev/maglev-ir.h"
 
 namespace v8::internal::maglev {
@@ -21,6 +24,160 @@ constexpr bool CanBeStoreToNonEscapedObject() {
          std::is_same_v<NodeT, StoreTrustedPointerFieldWithWriteBarrier> ||
          std::is_same_v<NodeT, StoreFloat64>;
 }
+
+class LoopOptimizationProcessor {
+ public:
+  explicit LoopOptimizationProcessor(MaglevGraphBuilder* builder)
+      : builder(builder), broker(builder->broker()), zone(builder->zone()) {}
+
+  void PreProcessGraph(Graph* graph) {
+    BasicBlock* cur;
+    std::stack<BasicBlock*> todo({*graph->begin()});
+    // Pushing forward the loop_entry_known_node_aspects_ breadth first.
+    // Currently no fixed-point computation is needed because we do not merge
+    // into pre-computed loop entry states.
+    // TODO(olivf): Also merge into loop header states and compute until
+    // fixed-point. For that we will need a Merge function which tracks if
+    // anything has changed.
+    while (!todo.empty()) {
+      cur = todo.top();
+      todo.pop();
+      KnownNodeAspects* cur_kna = nullptr;
+      if (cur->is_loop()) {
+        cur_kna = cur->state()->loop_entry_known_node_aspects_;
+      } else {
+        auto it = merged_known_node_aspects.find(cur);
+        if (it != merged_known_node_aspects.end()) {
+          cur_kna = it->second;
+        }
+      }
+      if (cur_kna) {
+        for (BasicBlock* succ : cur->successors()) {
+          if (succ->is_loop()) {
+            if (!cur->control_node()->Is<JumpLoop>()) {
+              todo.push(succ);
+            }
+            continue;
+          }
+          todo.push(succ);
+          auto it = merged_known_node_aspects.find(succ);
+          if (it != merged_known_node_aspects.end()) {
+            it->second->Merge(*cur_kna, zone);
+          } else {
+            merged_known_node_aspects[succ] = cur_kna->Clone(zone);
+          }
+        }
+      }
+    }
+  }
+
+  void PreProcessBasicBlock(BasicBlock* block) {
+    if (block->is_loop()) {
+      known_node_aspects = block->state()->loop_entry_known_node_aspects_;
+      return;
+    }
+    auto it = merged_known_node_aspects.find(block);
+    if (it != merged_known_node_aspects.end()) {
+      known_node_aspects = it->second;
+    } else {
+      known_node_aspects = nullptr;
+    }
+  }
+
+  void PostPhiProcessing() {}
+
+  ProcessResult Process(Phi* phi, const ProcessingState& state) {
+    if (!known_node_aspects || !phi->is_loop_phi())
+      return ProcessResult::kContinue;
+    if (NodeInfo* info = known_node_aspects->TryGetInfoFor(phi)) {
+      if (!NodeTypeIs(phi->type(), info->type())) {
+        phi->combine_type(info->type());
+      }
+    }
+    return ProcessResult::kContinue;
+  }
+
+  ProcessResult Process(LoadTaggedFieldForContextSlot* ltf,
+                        const ProcessingState& state) {
+    if (!known_node_aspects) return ProcessResult::kContinue;
+    auto it = known_node_aspects->loaded_context_slots.find(
+        {ltf->object_input().node(), ltf->offset()});
+    if (it == known_node_aspects->loaded_context_slots.end()) {
+      return ProcessResult::kContinue;
+    }
+    ltf->change_input(0, it->second);
+    ltf->OverwriteWith<Identity>();
+    return ProcessResult::kContinue;
+  }
+
+  ProcessResult Process(LoadTaggedFieldForProperty* ltf,
+                        const ProcessingState& state) {
+    if (!known_node_aspects) return ProcessResult::kContinue;
+    return ProcessNamedLoad(ltf, ltf->object_input().node(), ltf->name());
+  }
+
+  ProcessResult Process(LoadNamedGeneric* lng, const ProcessingState& state) {
+    if (!known_node_aspects) return ProcessResult::kContinue;
+    return ProcessNamedLoad(lng, lng->object_input().node(), lng->name());
+  }
+
+  ProcessResult Process(StringLength* len, const ProcessingState& state) {
+    if (!known_node_aspects) return ProcessResult::kContinue;
+    return ProcessNamedLoad(
+        len, len->object_input().node(),
+        KnownNodeAspects::LoadedPropertyMapKey::StringLength());
+  }
+
+  ProcessResult Process(LoadTypedArrayLength* len,
+                        const ProcessingState& state) {
+    if (!known_node_aspects) return ProcessResult::kContinue;
+    return ProcessNamedLoad(
+        len, len->receiver_input().node(),
+        KnownNodeAspects::LoadedPropertyMapKey::TypedArrayLength());
+  }
+
+  ProcessResult ProcessNamedLoad(Node* load, ValueNode* object,
+                                 KnownNodeAspects::LoadedPropertyMapKey name) {
+    auto it = known_node_aspects->loaded_properties.find(name);
+    if (it == known_node_aspects->loaded_properties.end()) {
+      return ProcessResult::kContinue;
+    }
+    auto val = it->second.find(object);
+    if (val == it->second.end()) {
+      return ProcessResult::kContinue;
+    }
+    load->change_input(0, val->second);
+    load->OverwriteWith<Identity>();
+    return ProcessResult::kContinue;
+  }
+
+  ProcessResult Process(CheckMaps* maps, const ProcessingState& state) {
+    if (!known_node_aspects) return ProcessResult::kContinue;
+    if (NodeInfo* info =
+            known_node_aspects->TryGetInfoFor(maps->receiver_input().node())) {
+      if (info->possible_maps_are_known()) {
+        if (maps->maps().contains(info->possible_maps())) {
+          return ProcessResult::kRemove;
+        }
+      }
+    }
+    return ProcessResult::kContinue;
+  }
+
+  template <typename NodeT>
+  ProcessResult Process(NodeT* node, const ProcessingState& state) {
+    return ProcessResult::kContinue;
+  }
+
+  void PostProcessGraph(Graph* graph) {}
+
+  std::unordered_map<BasicBlock*, KnownNodeAspects*> merged_known_node_aspects;
+  KnownNodeAspects* known_node_aspects = nullptr;
+
+  MaglevGraphBuilder* builder;
+  compiler::JSHeapBroker* broker;
+  Zone* zone;
+};
 
 class AnyUseMarkingProcessor {
  public:

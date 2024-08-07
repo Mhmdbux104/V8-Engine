@@ -2865,7 +2865,8 @@ ValueNode* MaglevGraphBuilder::LoadAndCacheContextSlot(
     return cached_value;
   }
   known_node_aspects().UpdateMayHaveAliasingContexts(context);
-  return cached_value = BuildLoadTaggedField(context, offset);
+  return cached_value = BuildLoadTaggedField<LoadTaggedFieldForContextSlot>(
+             context, offset);
 }
 
 bool MaglevGraphBuilder::ContextMayAlias(
@@ -4323,28 +4324,6 @@ bool MaglevGraphBuilder::CanTrackObjectChanges(ValueNode* receiver,
   return true;
 }
 
-ValueNode* MaglevGraphBuilder::BuildLoadTaggedField(ValueNode* object,
-                                                    int offset) {
-  if (CanTrackObjectChanges(object, offset)) {
-    InlinedAllocation* allocation = object->TryCast<InlinedAllocation>();
-    VirtualObject* vobj = allocation->object();
-    // If it hasn't be snapshotted yet, it is the latest created version of this
-    // object, we don't need to search for it.
-    if (vobj->IsSnapshot()) {
-      vobj = current_interpreter_frame_.virtual_objects().FindAllocatedWith(
-          allocation);
-    }
-    ValueNode* value = vobj->get(offset);
-    if (v8_flags.trace_maglev_object_tracking) {
-      std::cout << "  * Reusing value in virtual object "
-                << PrintNodeLabel(graph_labeller(), vobj) << "[" << offset
-                << "]: " << PrintNode(graph_labeller(), value) << std::endl;
-    }
-    return value;
-  }
-  return AddNewNode<LoadTaggedField>({object}, offset);
-}
-
 void MaglevGraphBuilder::TryBuildStoreTaggedFieldToAllocation(ValueNode* object,
                                                               ValueNode* value,
                                                               int offset) {
@@ -4601,7 +4580,7 @@ ReduceResult MaglevGraphBuilder::TryBuildPropertySetterCall(
 
 ValueNode* MaglevGraphBuilder::BuildLoadField(
     compiler::PropertyAccessInfo const& access_info,
-    ValueNode* lookup_start_object) {
+    ValueNode* lookup_start_object, compiler::NameRef name) {
   compiler::OptionalJSObjectRef constant_holder =
       TryGetConstantDataFieldHolder(access_info, lookup_start_object);
   if (constant_holder) {
@@ -4638,7 +4617,8 @@ ValueNode* MaglevGraphBuilder::BuildLoadField(
   if (field_index.is_double()) {
     return AddNewNode<LoadDoubleField>({load_source}, field_index.offset());
   }
-  ValueNode* value = BuildLoadTaggedField(load_source, field_index.offset());
+  ValueNode* value = BuildLoadTaggedField<LoadTaggedFieldForProperty>(
+      load_source, field_index.offset(), name);
   // Insert stable field information if present.
   if (access_info.field_representation().IsSmi()) {
     NodeInfo* known_info = GetOrCreateInfoFor(value);
@@ -4678,7 +4658,8 @@ ValueNode* MaglevGraphBuilder::BuildLoadJSArrayLength(ValueNode* js_array,
     return known_length.value();
   }
 
-  ValueNode* length = BuildLoadTaggedField(js_array, JSArray::kLengthOffset);
+  ValueNode* length = BuildLoadTaggedField<LoadTaggedFieldForProperty>(
+      js_array, JSArray::kLengthOffset, broker()->length_string());
   GetOrCreateInfoFor(length)->CombineType(length_type);
   RecordKnownProperty(js_array, broker()->length_string(), length, false,
                       compiler::AccessMode::kLoad);
@@ -4843,7 +4824,8 @@ ReduceResult MaglevGraphBuilder::TryBuildPropertyLoad(
       return GetRootConstant(RootIndex::kUndefinedValue);
     case compiler::PropertyAccessInfo::kDataField:
     case compiler::PropertyAccessInfo::kFastDataConstant: {
-      ValueNode* result = BuildLoadField(access_info, lookup_start_object);
+      ValueNode* result =
+          BuildLoadField(access_info, lookup_start_object, name);
       RecordKnownProperty(lookup_start_object, name, result,
                           AccessInfoGuaranteedConst(access_info),
                           compiler::AccessMode::kLoad);
@@ -4861,7 +4843,8 @@ ReduceResult MaglevGraphBuilder::TryBuildPropertyLoad(
                                         lookup_start_object);
     case compiler::PropertyAccessInfo::kModuleExport: {
       ValueNode* cell = GetConstant(access_info.constant().value().AsCell());
-      return BuildLoadTaggedField(cell, Cell::kValueOffset);
+      return BuildLoadTaggedField<LoadTaggedFieldForProperty>(
+          cell, Cell::kValueOffset, name);
     }
     case compiler::PropertyAccessInfo::kStringLength: {
       DCHECK_EQ(receiver, lookup_start_object);
@@ -12145,8 +12128,9 @@ void MaglevGraphBuilder::BeginLoopEffects(int loop_header) {
 void MaglevGraphBuilder::EndLoopEffects(int loop_header) {
   DCHECK_EQ(loop_effects_, &loop_effects_stack_.back());
   DCHECK_EQ(loop_effects_->loop_header, loop_header);
-  // TODO(olivf): Update merge states dominated by the loop header with
-  // information we know to be unaffected by the loop.
+  if (merge_states_[loop_header]) {
+    merge_states_[loop_header]->MergeLoopEffects(loop_effects_);
+  }
   if (loop_effects_stack_.size() > 1) {
     LoopEffects* inner_effects = loop_effects_;
     loop_effects_ = &*(loop_effects_stack_.end() - 2);
