@@ -34,6 +34,24 @@
       "parentUuid": "7d20d508_6d4714db",
       "revId": "4edfb765410380be2c7eae539a07e6467275947e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb39b23d_e314dd5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-07T09:50:56Z",
+      "side": 1,
+      "message": "The merge conflict is already solved in PS#2, I just need a +1 because it doesn\u0027t treat it as a clean rebase. 😊\nNote that it will run all tests before submitting.",
+      "parentUuid": "63a73088_0d646ad2",
+      "revId": "4edfb765410380be2c7eae539a07e6467275947e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
