@@ -1478,6 +1478,8 @@ DEFINE_BOOL(profile_guided_optimization_for_empty_feedback_vector, true,
             "profile guided optimization for empty feedback vector")
 DEFINE_INT(invocation_count_for_early_optimization, 30,
            "invocation count threshold for early optimization")
+DEFINE_INT(invocation_count_for_delay_maglev, 600,
+           "invocation count required for delay optimizing with Maglev")
 
 // Favor memory over execution speed.
 DEFINE_BOOL(optimize_for_size, false,
