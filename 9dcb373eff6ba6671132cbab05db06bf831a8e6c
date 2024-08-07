@@ -52,6 +52,24 @@
       "parentUuid": "602fb373_76ab3d83",
       "revId": "9dcb373eff6ba6671132cbab05db06bf831a8e6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55da8eba_a545dec0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-07T07:55:21Z",
+      "side": 1,
+      "message": "In that case I don\u0027t think it is worth the additional complexity, sorry. While I agree that turbofan should use less resources, in particular in SP3, we would expect to see the reduction in resource usage come with a measurable impact on overall score. Therefore, this needs more investigation.",
+      "parentUuid": "8790aa19_17ceff62",
+      "revId": "9dcb373eff6ba6671132cbab05db06bf831a8e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
