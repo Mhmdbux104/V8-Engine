@@ -16,6 +16,24 @@
       "message": "@dmercadier@chromium.org: PTAL. See the 2 lines diff in PS#2 vs. the revert: For some reason the `#endif` is shown as being removed by this CL although you already removed it here: https://chromium-review.googlesource.com/c/v8/v8/+/5764643 ?",
       "revId": "4edfb765410380be2c7eae539a07e6467275947e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a73088_0d646ad2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-07T09:49:55Z",
+      "side": 1,
+      "message": "I had a merge conflict with this CL when landing mine, so I can imagine that you have a merge conflict when reverting :/\n\nFeel free to revert https://chromium-review.googlesource.com/c/v8/v8/+/5764643 first, then this one, then I\u0027ll reland, and then the merge conflict will have to be solved in the reland of this one ;)",
+      "parentUuid": "7d20d508_6d4714db",
+      "revId": "4edfb765410380be2c7eae539a07e6467275947e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
