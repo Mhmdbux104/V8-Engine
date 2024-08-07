@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37640b26_8f166e21",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-08-07T23:43:06Z",
+      "side": 1,
+      "message": "The cases where the `prepareStackTrace` throws or returns a non-string value should be rare. I updated the patch to throw a new error hinting that the error inspection failed.",
+      "parentUuid": "d45002a1_e92c510f",
+      "revId": "835d8653e77c5baa1e0dc94861e7a875ba1320c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86084361_bea5428a",
         "filename": "src/execution/messages.cc",
         "patchSetId": 15
@@ -48,6 +66,24 @@
       "writtenOn": "2024-07-26T19:17:49Z",
       "side": 1,
       "message": "This can end up throwing an `Error` object made from inside the ShadowRealm. Sorry for not noticing last time.\n\nTo make this function harder to misuse, it shouldn\u0027t be able to throw and should catch all errors internally.",
+      "revId": "835d8653e77c5baa1e0dc94861e7a875ba1320c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdbf177_c4ee548a",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-08-07T23:43:06Z",
+      "side": 1,
+      "message": "The current context should be the outer realm\u0027s context, and the target of `Object::SetProperty` is the error object created in the outer realm. I think in the case this throws, it should be an object made from outside the ShadowRealm.\n\nE.g. the callers of TypeErrorCopy, like `ShadowRealmPrototypeEvaluate` and `Runtime_ShadowRealmThrow`, already switched the context.\n\nI updated the patch to assert that this can not throw in reality since the error object is created from the built-in error constructor and the `error_stack_symbol` is a private symbol.",
+      "parentUuid": "86084361_bea5428a",
       "revId": "835d8653e77c5baa1e0dc94861e7a875ba1320c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faf05d0e_4ec08de5",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2665,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-08-07T23:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3751d14d_46d5178f",
+      "revId": "835d8653e77c5baa1e0dc94861e7a875ba1320c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bc296ae_e80672b9",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-07-26T19:17:49Z",
       "side": 1,
       "message": "Ditto here, please rename the `ErrorUtils` function to have ShadowRealm in the name.",
+      "revId": "835d8653e77c5baa1e0dc94861e7a875ba1320c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be7a9a4_5c77c374",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2668,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-08-07T23:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bc296ae_e80672b9",
       "revId": "835d8653e77c5baa1e0dc94861e7a875ba1320c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
