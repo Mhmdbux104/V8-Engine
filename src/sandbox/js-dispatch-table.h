@@ -202,9 +202,9 @@ class V8_EXPORT_PRIVATE JSDispatchTable
  private:
   static void CheckInitialization(bool is_initializing) {
 #ifdef DEBUG
-    static bool initialized = false;
-    DCHECK_NE(is_initializing, initialized);
-    initialized = true;
+    static std::atomic<bool> initialized = false;
+    DCHECK_NE(is_initializing, initialized.load());
+    initialized.store(true);
 #endif
   }
 
