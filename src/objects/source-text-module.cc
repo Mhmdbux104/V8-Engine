@@ -1113,7 +1113,7 @@ MaybeHandle<Object> SourceTextModule::InnerModuleEvaluation(
   // 4. Assert: module.[[Status]] is LINKED.
   CHECK_EQ(module_status, kLinked);
 
-  Handle<FixedArray> requested_modules;
+  DirectHandle<FixedArray> requested_modules;
 
   {
     DisallowGarbageCollection no_gc;

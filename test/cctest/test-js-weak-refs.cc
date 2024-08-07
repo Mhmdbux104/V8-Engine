@@ -704,7 +704,7 @@ TEST(TestJSWeakRef) {
   i::DisableConservativeStackScanningScopeForTesting no_stack_scanning(
       CcTest::heap());
   HandleScope outer_scope(isolate);
-  Handle<JSWeakRef> weak_ref;
+  DirectHandle<JSWeakRef> weak_ref;
   {
     HandleScope inner_scope(isolate);
 
@@ -738,7 +738,7 @@ TEST(TestJSWeakRefIncrementalMarking) {
   Heap* heap = isolate->heap();
   i::DisableConservativeStackScanningScopeForTesting no_stack_scanning(heap);
   HandleScope outer_scope(isolate);
-  Handle<JSWeakRef> weak_ref;
+  DirectHandle<JSWeakRef> weak_ref;
   {
     HandleScope inner_scope(isolate);
 
@@ -771,7 +771,7 @@ TEST(TestJSWeakRefKeepDuringJob) {
       CcTest::heap());
 
   HandleScope outer_scope(isolate);
-  Handle<JSWeakRef> weak_ref = MakeWeakRefAndKeepDuringJob(isolate);
+  DirectHandle<JSWeakRef> weak_ref = MakeWeakRefAndKeepDuringJob(isolate);
   CHECK(!IsUndefined(weak_ref->target(), isolate));
   heap::InvokeMajorGC(CcTest::heap());
   CHECK(!IsUndefined(weak_ref->target(), isolate));

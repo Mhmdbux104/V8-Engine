@@ -345,7 +345,8 @@ class JsonParser final {
   void ReportUnexpectedCharacter(base::uc32 c);
   bool IsSpecialString();
   MessageTemplate GetErrorMessageWithEllipses(Handle<Object>& arg,
-                                              Handle<Object>& arg2, int pos);
+                                              DirectHandle<Object>& arg2,
+                                              int pos);
   MessageTemplate LookUpErrorMessageForJsonToken(JsonToken token,
                                                  Handle<Object>& arg,
                                                  Handle<Object>& arg2, int pos);

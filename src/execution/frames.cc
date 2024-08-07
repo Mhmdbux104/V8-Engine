@@ -2638,7 +2638,7 @@ Handle<StackFrameInfo>
 FrameSummary::JavaScriptFrameSummary::CreateStackFrameInfo() const {
   Handle<SharedFunctionInfo> shared(function_->shared(), isolate());
   DirectHandle<Script> script(Cast<Script>(shared->script()), isolate());
-  Handle<String> function_name = JSFunction::GetDebugName(function_);
+  DirectHandle<String> function_name = JSFunction::GetDebugName(function_);
   if (function_name->length() == 0 &&
       script->compilation_type() == Script::CompilationType::kEval) {
     function_name = isolate()->factory()->eval_string();
@@ -2979,7 +2979,7 @@ void OptimizedFrame::Summarize(std::vector<FrameSummary>* frames) const {
 
       // Determine the underlying code object and the position within it from
       // the translation corresponding to the frame type in question.
-      Handle<AbstractCode> abstract_code;
+      DirectHandle<AbstractCode> abstract_code;
       unsigned code_offset;
       if (it->kind() == TranslatedFrame::kJavaScriptBuiltinContinuation ||
           it->kind() ==

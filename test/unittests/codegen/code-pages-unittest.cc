@@ -497,7 +497,7 @@ TEST_F(CodePagesTest, Sorted) {
   };
   {
     HandleScope outer_scope(i_isolate());
-    Handle<InstructionStream> code1, code3;
+    DirectHandle<InstructionStream> code1, code3;
     Address code2_address;
 
     code1 =

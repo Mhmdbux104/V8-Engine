@@ -252,8 +252,9 @@ Handle<JSObject> JSRelativeTimeFormat::ResolvedOptions(
       format_holder->icu_formatter()->raw();
   DCHECK_NOT_NULL(formatter);
   Handle<JSObject> result = factory->NewJSObject(isolate->object_function());
-  Handle<String> locale(format_holder->locale(), isolate);
-  Handle<String> numberingSystem(format_holder->numberingSystem(), isolate);
+  DirectHandle<String> locale(format_holder->locale(), isolate);
+  DirectHandle<String> numberingSystem(format_holder->numberingSystem(),
+                                       isolate);
   JSObject::AddProperty(isolate, result, factory->locale_string(), locale,
                         NONE);
   JSObject::AddProperty(
@@ -382,7 +383,7 @@ MaybeHandle<T> FormatCommon(
 
 MaybeHandle<String> FormatToString(
     Isolate* isolate, const icu::FormattedRelativeDateTime& formatted,
-    Handle<String> unit, bool is_nan) {
+    DirectHandle<String> unit, bool is_nan) {
   UErrorCode status = U_ZERO_ERROR;
   icu::UnicodeString result = formatted.toString(status);
   if (U_FAILURE(status)) {

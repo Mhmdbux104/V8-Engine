@@ -431,7 +431,8 @@ TEMPORAL_PROTOTYPE_METHOD1(PlainMonthDay, ToString, toString)
       temporal::CreateTemporalInstant(                                        \
           isolate, Handle<BigInt>(zoned_date_time->nanoseconds(), isolate))); \
   /* 5. Let calendar be zonedDateTime.[[Calendar]]. */                        \
-  Handle<JSReceiver> calendar = handle(zoned_date_time->calendar(), isolate); \
+  DirectHandle<JSReceiver> calendar =                                         \
+      handle(zoned_date_time->calendar(), isolate);                           \
   /* 6. Let temporalDateTime be ?                 */                          \
   /* BuiltinTimeZoneGetPlainDateTimeFor(timeZone, */                          \
   /* instant, calendar). */                                                   \

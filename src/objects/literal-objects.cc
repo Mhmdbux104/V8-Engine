@@ -124,7 +124,7 @@ Handle<NumberDictionary> DictionaryAddNoUpdateNextEnumerationIndex(
 }
 
 template <typename Dictionary>
-void DictionaryUpdateMaxNumberKey(Handle<Dictionary> dictionary,
+void DictionaryUpdateMaxNumberKey(DirectHandle<Dictionary> dictionary,
                                   DirectHandle<Name> name) {
   static_assert((std::is_same<Dictionary, SwissNameDictionary>::value ||
                  std::is_same<Dictionary, NameDictionary>::value));

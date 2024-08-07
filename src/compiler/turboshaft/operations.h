@@ -8933,7 +8933,7 @@ constexpr size_t input_count(const MaybeHandle<T>) {
   return 0;
 }
 template <typename T>
-constexpr size_t input_count(const Handle<T>) {
+constexpr size_t input_count(const DirectHandle<T>) {
   return 0;
 }
 template <typename T>

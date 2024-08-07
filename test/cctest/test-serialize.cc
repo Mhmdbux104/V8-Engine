@@ -1316,7 +1316,7 @@ UNINITIALIZED_TEST(CustomSnapshotDataBlobOnOrOffHeapTypedArray) {
     v8::Context::Scope c_scope(context);
     TestInt32Expectations(expectations);
 
-    i::Handle<i::JSArrayBuffer> buffer =
+    i::DirectHandle<i::JSArrayBuffer> buffer =
         GetBufferFromTypedArray(CompileRun("x"));
     // The resulting buffer should be on-heap.
     CHECK(buffer->IsEmpty());
@@ -1907,7 +1907,7 @@ TEST(CodeSerializerPromotedToCompilationCache) {
                                v8::ScriptCompiler::kNoCompileOptions,
                                ScriptCompiler::InMemoryCacheResult::kMiss);
 
-  Handle<SharedFunctionInfo> copy;
+  DirectHandle<SharedFunctionInfo> copy;
   {
     DisallowCompilation no_compile_expected(isolate);
     copy = CompileScript(isolate, src, default_script_details, cache,
@@ -2086,7 +2086,7 @@ TEST(CompileFunctionCompilationCache) {
     i_args->set(static_cast<int>(i), *arg);
   }
 
-  Handle<SharedFunctionInfo> sfi;
+  DirectHandle<SharedFunctionInfo> sfi;
   v8::ScriptCompiler::CachedData* cache;
   {
     v8::ScriptCompiler::Source script_source(src, origin);
@@ -2254,7 +2254,7 @@ TEST(CompileFunctionCompilationCache) {
   }
 
   // Compile the function again with different options.
-  Handle<SharedFunctionInfo> other_sfi;
+  DirectHandle<SharedFunctionInfo> other_sfi;
   v8::Local<v8::Symbol> other_sym;
   {
     v8::Local<v8::PrimitiveArray> other_options =
@@ -2446,7 +2446,7 @@ TEST(CodeSerializerLargeCodeObjectWithIncrementalMarking) {
       isolate->factory()->NewStringFromUtf8(source).ToHandleChecked();
 
   // Create a string on an evacuation candidate in old space.
-  Handle<String> moving_object;
+  DirectHandle<String> moving_object;
   PageMetadata* ec_page;
   {
     AlwaysAllocateScopeForTesting always_allocate(heap);
@@ -2551,7 +2551,7 @@ TEST(CodeSerializerLargeStrings) {
           .ToHandleChecked();
 
   CHECK_EQ(6 * 1999999, Cast<String>(copy_result)->length());
-  Handle<Object> property = JSReceiver::GetDataProperty(
+  DirectHandle<Object> property = JSReceiver::GetDataProperty(
       isolate, isolate->global_object(), f->NewStringFromAsciiChecked("s"));
   CHECK(isolate->heap()->InSpace(Cast<HeapObject>(*property), LO_SPACE));
   property = JSReceiver::GetDataProperty(isolate, isolate->global_object(),
@@ -3310,7 +3310,7 @@ static void CodeSerializerMergeDeserializedScript(bool retain_toplevel_sfi) {
   Handle<String> source = isolate->factory()->NewStringFromAsciiChecked(
       "(function () {return 123;})");
   AlignedCachedData* cached_data = nullptr;
-  Handle<Script> script;
+  DirectHandle<Script> script;
   {
     HandleScope first_compilation_scope(isolate);
     DirectHandle<SharedFunctionInfo> shared = CompileScriptAndProduceCache(
@@ -3323,7 +3323,7 @@ static void CodeSerializerMergeDeserializedScript(bool retain_toplevel_sfi) {
     script = first_compilation_scope.CloseAndEscape(local_script);
   }
 
-  Handle<HeapObject> retained_toplevel_sfi;
+  DirectHandle<HeapObject> retained_toplevel_sfi;
   if (retain_toplevel_sfi) {
     retained_toplevel_sfi = handle(script->infos()
                                        ->get(kFunctionLiteralIdTopLevel)

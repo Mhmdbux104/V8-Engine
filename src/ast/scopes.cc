@@ -2791,7 +2791,7 @@ void DeclarationScope::RecordNeedsPrivateNameContextChainRecalc() {
 // static
 template <typename IsolateT>
 void DeclarationScope::AllocateScopeInfos(ParseInfo* info,
-                                          Handle<Script> script,
+                                          DirectHandle<Script> script,
                                           IsolateT* isolate) {
   DeclarationScope* scope = info->literal()->scope();
 

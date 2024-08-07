@@ -263,7 +263,7 @@ TEST(HeapObjects) {
   Heap* heap = isolate->heap();
 
   HandleScope sc(isolate);
-  Handle<Object> value = factory->NewNumber(1.000123);
+  DirectHandle<Object> value = factory->NewNumber(1.000123);
   CHECK(IsHeapNumber(*value));
   CHECK(IsNumber(*value));
   CHECK_EQ(1.000123, Object::NumberValue(*value));
@@ -719,7 +719,7 @@ static void CheckInternalizedStrings(const char** strings) {
         isolate->factory()->InternalizeUtf8String(base::CStrVector(string));
     // InternalizeUtf8String may return a failure if a GC is needed.
     CHECK(IsInternalizedString(*a));
-    Handle<String> b = factory->InternalizeUtf8String(string);
+    DirectHandle<String> b = factory->InternalizeUtf8String(string);
     CHECK_EQ(*b, *a);
     CHECK(b->IsOneByteEqualTo(base::CStrVector(string)));
     b = isolate->factory()->InternalizeUtf8String(base::CStrVector(string));
@@ -873,7 +873,7 @@ TEST(JSArray) {
   Handle<JSFunction> function = Cast<JSFunction>(fun_obj);
 
   // Allocate the object.
-  Handle<Object> element;
+  DirectHandle<Object> element;
   Handle<JSObject> object = factory->NewJSObject(function);
   Handle<JSArray> array = Cast<JSArray>(object);
   // We just initialized the VM, no heap allocation failure yet.
@@ -938,7 +938,7 @@ TEST(JSObjectCopy) {
   Object::SetElement(isolate, obj, 1, second, ShouldThrow::kDontThrow).Check();
 
   // Make the clone.
-  Handle<Object> value1, value2;
+  DirectHandle<Object> value1, value2;
   Handle<JSObject> clone = factory->CopyJSObject(obj);
   CHECK(!clone.is_identical_to(obj));
 
@@ -1271,7 +1271,7 @@ HEAP_TEST(Regress10560) {
         Object::GetProperty(i_isolate, i_isolate->global_object(), foo_name)
             .ToHandleChecked();
     CHECK(IsJSFunction(*func_value));
-    Handle<JSFunction> function = Cast<JSFunction>(func_value);
+    DirectHandle<JSFunction> function = Cast<JSFunction>(func_value);
     CHECK(function->shared()->is_compiled());
     CHECK(!function->has_feedback_vector());
 
@@ -5193,7 +5193,7 @@ TEST(Regress388880) {
   Handle<Map> map1 = Map::Create(isolate, 1);
   Handle<String> name = factory->NewStringFromStaticChars("foo");
   name = factory->InternalizeString(name);
-  Handle<Map> map2 =
+  DirectHandle<Map> map2 =
       Map::CopyWithField(isolate, map1, name, FieldType::Any(isolate), NONE,
                          PropertyConstness::kMutable, Representation::Tagged(),
                          OMIT_TRANSITION)
@@ -5853,7 +5853,7 @@ TEST(Regress598319) {
       {
         // Temporary scope to avoid getting any other objects into the root set.
         v8::HandleScope new_scope(CcTest::isolate());
-        Handle<FixedArray> tmp = isolate->factory()->NewFixedArray(
+        DirectHandle<FixedArray> tmp = isolate->factory()->NewFixedArray(
             number_of_objects, AllocationType::kOld);
         root->set(0, *tmp);
         for (int i = 0; i < get()->length(); i++) {
@@ -6585,14 +6585,14 @@ HEAP_TEST(RegressMissingWriteBarrierInAllocate) {
   Isolate* isolate = heap->isolate();
   heap::InvokeMajorGC(heap);
   heap::SimulateIncrementalMarking(heap, false);
-  Handle<Map> map;
+  DirectHandle<Map> map;
   {
     AlwaysAllocateScopeForTesting always_allocate(heap);
     map = isolate->factory()->NewContextfulMapForCurrentContext(
         JS_OBJECT_TYPE, JSObject::kHeaderSize);
   }
   CHECK(heap->incremental_marking()->black_allocation());
-  Handle<JSObject> object;
+  DirectHandle<JSObject> object;
   {
     AlwaysAllocateScopeForTesting always_allocate(heap);
     object = handle(Cast<JSObject>(isolate->factory()->NewForTest(
@@ -7085,7 +7085,7 @@ TEST(CodeObjectRegistry) {
   Isolate* isolate = CcTest::i_isolate();
   Heap* heap = isolate->heap();
 
-  Handle<InstructionStream> code1;
+  DirectHandle<InstructionStream> code1;
   HandleScope outer_scope(heap->isolate());
   Address code2_address;
   {
@@ -7384,7 +7384,7 @@ TEST(Regress10900) {
   CodeDesc desc;
   masm.GetCode(isolate, &desc);
   {
-    Handle<Code> code;
+    DirectHandle<Code> code;
     for (int i = 0; i < 100; i++) {
       // Generate multiple code pages.
       code = Factory::CodeBuilder(isolate, desc, CodeKind::FOR_TESTING).Build();
