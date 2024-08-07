@@ -34,6 +34,24 @@
       "parentUuid": "8ab1436f_0075bb7c",
       "revId": "9dcb373eff6ba6671132cbab05db06bf831a8e6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8790aa19_17ceff62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-07T07:35:06Z",
+      "side": 1,
+      "message": "No, you are not missing anything. This CL can reduce turbofan compilation, but doesn\u0027t have measurable performance improvement, is it suitable to submit this CL? \nI don\u0027t know why there was performance improved in review phase of the 1st CL, it may be caused by I used variable baseline ***lkgr*** in pinpoint test.",
+      "parentUuid": "602fb373_76ab3d83",
+      "revId": "9dcb373eff6ba6671132cbab05db06bf831a8e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
