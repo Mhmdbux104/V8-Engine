@@ -1,0 +1,487 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e5d4d5_85255aed",
+        "filename": "BUILD.gn",
+        "patchSetId": 28
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "Do you want to check somewhere that black allocated pages and sticky markbits are not accidentally enabled at the same time? I believe that is currently possible.",
+      "range": {
+        "startLine": 498,
+        "startChar": 2,
+        "endLine": 498,
+        "endChar": 63
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d79b2253_122327dd",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3715,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "Wouldn\u0027t you need to free the shared space LABs of client isolates as well?",
+      "range": {
+        "startLine": 3715,
+        "startChar": 2,
+        "endLine": 3715,
+        "endChar": 11
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac6b4cb_458b5387",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "nit: I prefer something like \"when not using black allocated pages\" since that\u0027s the condition we actually rely on (here and in other files).",
+      "range": {
+        "startLine": 1751,
+        "startChar": 54,
+        "endLine": 1751,
+        "endChar": 75
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf277c23_fedcf6c1",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "I think there is another issue that is not yet addressed. This only covers Scanveges on the main thread. You could iirc get a Scavenge on a background thread, that may also promote objects to shared space. If that happens while incremental marking is active on the main thread, you will have the same problem again, wouldn\u0027t you?",
+      "range": {
+        "startLine": 403,
+        "startChar": 19,
+        "endLine": 403,
+        "endChar": 42
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5364595_f2157fa7",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "This comment explains well what the issue is. Thanks.\nPlease add a TODO to try to remove this special handling of shared space (e.g. by changing how the evacuation alloctor handles shared space).",
+      "range": {
+        "startLine": 404,
+        "startChar": 6,
+        "endLine": 404,
+        "endChar": 40
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d96bb1_4ade02fb",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "What is the diff between this method and `StartBlackAllocation`? It\u0027s currently unclear to me why they need to be separate.",
+      "range": {
+        "startLine": 428,
+        "startChar": 25,
+        "endLine": 428,
+        "endChar": 46
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e68a06_f9678379",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "Why does this DCHECK hold? I\u0027m not finding any filtering such that we don\u0027t get here with pages not in the shared space.",
+      "range": {
+        "startLine": 971,
+        "startChar": 21,
+        "endLine": 971,
+        "endChar": 37
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c38a531b_84a588f1",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we only handle shared space here? So I assume this branch is redundant.",
+      "range": {
+        "startLine": 985,
+        "startChar": 9,
+        "endLine": 985,
+        "endChar": 25
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa21d67d_e5be384a",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "Add a bug number",
+      "range": {
+        "startLine": 986,
+        "startChar": 9,
+        "endLine": 986,
+        "endChar": 13
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe504bc_f483c374",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "Large pages only have a single object. I think it would be simpler to not use black allocated pages here and just keep setting the markbit. That way large pages always have the same handling.",
+      "range": {
+        "startLine": 138,
+        "startChar": 29,
+        "endLine": 138,
+        "endChar": 55
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac8d7840_cfd2377e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2531,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "Can this be part of stopping incremental marking when entering the atomic pause?",
+      "range": {
+        "startLine": 2531,
+        "startChar": 36,
+        "endLine": 2531,
+        "endChar": 60
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe5de93_7c0e53b2",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3533,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "Why is this one needed? Please add a comment.\n(same below)",
+      "range": {
+        "startLine": 3533,
+        "startChar": 2,
+        "endLine": 3533,
+        "endChar": 15
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5dc2d0d_6f81674e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3550,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "Let\u0027s split to\n```\n} else {\n  Tagged\u003cMap\u003e target \u003d TransitionsAccessor::GetTargetFromRaw(raw_target);\n  if (...\n```\nto make it more readable.",
+      "range": {
+        "startLine": 3550,
+        "startChar": 27,
+        "endLine": 3550,
+        "endChar": 33
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597a794a_76527303",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4843,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "Please add a comment that the `BLACK_ALLOCATED` flag was already cleared by `SweepLargeSpace`",
+      "range": {
+        "startLine": 4843,
+        "startChar": 0,
+        "endLine": 4843,
+        "endChar": 52
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f4d715_e546dd61",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5868,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "This is redundant, no? If the flag was set, you would have cleared it in line 5865 above.",
+      "range": {
+        "startLine": 5868,
+        "startChar": 8,
+        "endLine": 5868,
+        "endChar": 66
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83edaea3_915d4201",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "What\u0027s the problem if we mark on a black allocated page?",
+      "range": {
+        "startLine": 170,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 13
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "426f1a69_bcb65d1a",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "rename to `GetSweepingItemSafe`?",
+      "range": {
+        "startLine": 57,
+        "startChar": 36,
+        "endLine": 57,
+        "endChar": 55
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd89d40c_d2a2b6cb",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "99% of `process_live_object` is for handling free blocks on the page. A black allocated page should not have any. I think it would be cleaner/simpler to not use `process_live_object` in this case.\nYou also don\u0027t need to update `live_bytes` for each object, since you can just set it to the page\u0027s allocated size.",
+      "range": {
+        "startLine": 1095,
+        "startChar": 6,
+        "endLine": 1095,
+        "endChar": 25
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf20d353_0909f4ba",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "Return `std::optional\u003cSweeper::SweepingItem\u003e` instead? That way the `IsValid` method of `SweepingItem` is no longer needed and can be replaced with `has_value` (the checks for `item.page \u003d\u003d nullptr` can also be replaced).",
+      "range": {
+        "startLine": 1385,
+        "startChar": 0,
+        "endLine": 1385,
+        "endChar": 21
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5a5ada_1de8868a",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "rename to `GetSweepingItemSafe`?",
+      "range": {
+        "startLine": 1385,
+        "startChar": 31,
+        "endLine": 1385,
+        "endChar": 50
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8c299b_08937207",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 6221,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-07T12:08:40Z",
+      "side": 1,
+      "message": "In this case the array would be on a large page, would\u0027t we shrink the page if the array is trimmed?",
+      "range": {
+        "startLine": 6221,
+        "startChar": 19,
+        "endLine": 6221,
+        "endChar": 33
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
