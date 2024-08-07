@@ -178,6 +178,8 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64F32x4Round:
     case kX64F32x4DemoteF64x2Zero:
     case kX64F32x4DemoteF64x4:
+    case kX64Minph:
+    case kX64Maxph:
     case kX64ISplat:
     case kX64IExtractLane:
     case kX64IAbs:
