@@ -425,7 +425,7 @@ declare_args() {
 
   # Enable Maglev's graph printer.
   # Sets -DV8_ENABLE_MAGLEV_GRAPH_PRINTER.
-  v8_enable_maglev_graph_printer = !build_with_chromium
+  v8_enable_maglev_graph_printer = true
 
   # Enable slow tracing, e.g., tracing on every instruction or Turbofan node.
   # Sets -DV8_ENABLE_SLOW_TRACING.
