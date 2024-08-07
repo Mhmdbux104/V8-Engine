@@ -16,6 +16,23 @@
       "message": "PTAL :)",
       "revId": "9a64540c3c0f9dd6c97d91d0d0004f950192f9ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca6e6722_ff3d7c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-07T11:45:09Z",
+      "side": 1,
+      "message": "LGTM. I mean, at least we checked for 50% of the possible boolean values... 😊",
+      "revId": "9a64540c3c0f9dd6c97d91d0d0004f950192f9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
