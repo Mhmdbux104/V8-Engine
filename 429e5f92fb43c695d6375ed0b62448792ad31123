@@ -22,6 +22,30 @@
       },
       "revId": "429e5f92fb43c695d6375ed0b62448792ad31123",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "594e8c98_4d36e51b",
+        "filename": "test/unittests/compiler/compiler-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-07T09:53:07Z",
+      "side": 1,
+      "message": "Not sure -- the increase in peak memory usage is 32 bytes, which seems too small for ZoneVector backing memory. Is it possible that there\u0027s a leak somewhere? Could we run this compile in a loop a few times and check whether the peak memory converges?",
+      "parentUuid": "ece702cb_21ed8db4",
+      "range": {
+        "startLine": 857,
+        "startChar": 0,
+        "endLine": 857,
+        "endChar": 36
+      },
+      "revId": "429e5f92fb43c695d6375ed0b62448792ad31123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
