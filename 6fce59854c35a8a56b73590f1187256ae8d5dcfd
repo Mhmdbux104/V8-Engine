@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "305b2fda_3ad727dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-07T07:19:11Z",
+      "side": 1,
+      "message": "Please add the `[compiler]` tag",
+      "revId": "6fce59854c35a8a56b73590f1187256ae8d5dcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b1c8b670_d7eb3a06",
