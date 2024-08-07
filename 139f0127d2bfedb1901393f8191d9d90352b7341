@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6660daab_8b26d68d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-07T13:41:36Z",
+      "side": 1,
+      "message": "In the latest patchset I am following Darius\u0027 comment, that protected loads should increase the effect level, instead of implementing CanMoveProtectedLoad.\n\nThe idea is that we want to \u0027move\u0027 a ProtectedLoad as an operand of a float-binop instruction and delete the load instruction, but we can do that only if there are no instructions that have Effects `required_when_unused` or `produces.control_flow` between the ProtectedLoad and the FloatBinOp.\n\nThis can be implemented by increasing the effect_level for instructions that have required_when_unused or produces.control_flow, but then it gets a little tricky, because this increment also applies to the original ProtectedLoad that we want to move, that will have a different effect_level than the BinOp.\n\nFor this reason, here I am modifying `CanCover` to accept cases where the node effect_level is one less than the user\u0027s effect_level if the node is a ProtectedLoad.",
+      "revId": "139f0127d2bfedb1901393f8191d9d90352b7341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

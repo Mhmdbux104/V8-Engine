@@ -132,6 +132,24 @@
       "message": "Can you provide some context why this implementation is changed? I\u0027m not even sure why the `IsLive` is used to decide whether it makes sense to swap left and right?",
       "revId": "2fc4d20f526755ac8412114514c635664aa8b2db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc56252_601b285f",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-07T13:41:36Z",
+      "side": 1,
+      "message": "`\nbool IsLive(node_t node) const { return !IsDefined(node) \u0026\u0026 IsUsed(node); }\n`\n\nFrom what I have understood, a node `IsLive` if it is used as operand by some node and has not been defined as destination register in some instructions. I guess what matters most here is the fact that the node is `!IsDefined` ?\nIn any case, `IsUsed(node)` returns always true for nodes with effect `required_when_unused` which should not matter if we are looking for a better operand.",
+      "parentUuid": "3a4f32c1_7fbe3e47",
+      "revId": "2fc4d20f526755ac8412114514c635664aa8b2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
