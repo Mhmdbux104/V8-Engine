@@ -630,7 +630,9 @@ void CheckValueInputIs(const NodeBase* node, int i,
                        ValueRepresentation expected,
                        MaglevGraphLabeller* graph_labeller) {
   ValueNode* input = node->input(i).node();
-  DCHECK(!input->Is<Identity>());
+  while (auto id = input->TryCast<Identity>()) {
+    input = id->input(0).node();
+  }
   ValueRepresentation got = input->properties().value_representation();
   // Allow Float64 values to be inputs when HoleyFloat64 is expected.
   bool valid =
@@ -7376,19 +7378,7 @@ void NodeBase::ClearUnstableNodeAspects(KnownNodeAspects& known_node_aspects) {
   DCHECK(properties().can_write());
   DCHECK(!IsSimpleFieldStore(opcode()));
   DCHECK(!IsElementsArrayWrite(opcode()));
-
-  if (v8_flags.trace_maglev_graph_building) {
-    std::cout << "  ! Clearing unstable node aspects" << std::endl;
-  }
-  known_node_aspects.ClearUnstableMaps();
-  // Side-effects can change object contents, so we have to clear
-  // our known loaded properties -- however, constant properties are known
-  // to not change (and we added a dependency on this), so we don't have to
-  // clear those.
-  known_node_aspects.loaded_properties.clear();
-  known_node_aspects.loaded_context_slots.clear();
-  known_node_aspects.may_have_aliasing_contexts =
-      KnownNodeAspects::ContextSlotLoadsAlias::None;
+  known_node_aspects.ClearUnstableNodeAspects();
 }
 
 void StoreMap::ClearUnstableNodeAspects(KnownNodeAspects& known_node_aspects) {

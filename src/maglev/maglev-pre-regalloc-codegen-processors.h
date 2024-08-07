@@ -171,7 +171,12 @@ class LiveRangeAndNextUseProcessor {
     // allocator (see StraightForwardRegisterAllocator::AssignInputs).
     node->ForAllInputsInRegallocAssignmentOrder(
         [&](NodeBase::InputAllocationPolicy, Input* input) {
-          MarkUse(input->node(), node->id(), input, loop_used_nodes);
+          ValueNode* in = input->node();
+          while (auto id = in->TryCast<Identity>()) {
+            in = id->input(0).node();
+            input->node_ = in;
+          }
+          MarkUse(in, node->id(), input, loop_used_nodes);
         });
     if constexpr (NodeT::kProperties.can_eager_deopt()) {
       MarkCheckpointNodes(node, node->eager_deopt_info(), loop_used_nodes,

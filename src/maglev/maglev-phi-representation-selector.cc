@@ -973,6 +973,14 @@ void MaglevPhiRepresentationSelector::FixLoopPhisBackedge(BasicBlock* block) {
   for (Phi* phi : *block->phis()) {
     int last_input_idx = phi->input_count() - 1;
     ValueNode* backedge = phi->input(last_input_idx).node();
+    bool changed = false;
+    while (auto id = backedge->TryCast<Identity>()) {
+      backedge = id->input(0).node();
+      changed = true;
+    }
+    if (changed) {
+      phi->change_input(last_input_idx, backedge);
+    }
     if (phi->value_representation() == ValueRepresentation::kTagged) {
       // If the backedge is a Phi that was untagged, but {phi} is tagged, then
       // we need to retag the backedge.

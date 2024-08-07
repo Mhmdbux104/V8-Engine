@@ -12145,8 +12145,9 @@ void MaglevGraphBuilder::BeginLoopEffects(int loop_header) {
 void MaglevGraphBuilder::EndLoopEffects(int loop_header) {
   DCHECK_EQ(loop_effects_, &loop_effects_stack_.back());
   DCHECK_EQ(loop_effects_->loop_header, loop_header);
-  // TODO(olivf): Update merge states dominated by the loop header with
-  // information we know to be unaffected by the loop.
+  if (merge_states_[loop_header]) {
+    merge_states_[loop_header]->MergeLoopEffects(loop_effects_);
+  }
   if (loop_effects_stack_.size() > 1) {
     LoopEffects* inner_effects = loop_effects_;
     loop_effects_ = &*(loop_effects_stack_.end() - 2);
