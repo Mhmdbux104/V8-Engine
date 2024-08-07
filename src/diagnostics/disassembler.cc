@@ -398,7 +398,7 @@ static int DecodeIt(Isolate* isolate, ExternalReferenceEncoder* ref_encoder,
       const CodeReference& host = code;
       Address constant_pool =
           host.is_null() ? kNullAddress : host.constant_pool();
-      Handle<Code> code_handle;
+      DirectHandle<Code> code_handle;
       if (host.is_code()) {
         code_handle = host.as_code();
 

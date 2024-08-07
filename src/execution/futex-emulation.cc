@@ -402,7 +402,7 @@ Tagged<Object> FutexEmulation::WaitSync(Isolate* isolate,
                                   addr, value, rel_timeout_ms, &stop_handle);
   if (isolate->has_exception()) return ReadOnlyRoots(isolate).exception();
 
-  Handle<Object> result;
+  DirectHandle<Object> result;
   AtomicsWaitEvent callback_result = AtomicsWaitEvent::kWokenUp;
 
   FutexWaitList* wait_list = GetWaitList();

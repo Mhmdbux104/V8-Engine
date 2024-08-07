@@ -16,7 +16,7 @@ namespace internal {
 BUILTIN(AsyncDisposableStackOnFulfilled) {
   HandleScope scope(isolate);
 
-  Handle<JSDisposableStackBase> stack = Handle<JSDisposableStackBase>(
+  DirectHandle<JSDisposableStackBase> stack = Handle<JSDisposableStackBase>(
       Cast<JSDisposableStackBase>(isolate->context()->get(static_cast<int>(
           JSDisposableStackBase::AsyncDisposableStackContextSlots::kStack))),
       isolate);

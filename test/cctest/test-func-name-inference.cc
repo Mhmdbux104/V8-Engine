@@ -51,7 +51,7 @@ static void CheckFunctionName(v8::Local<v8::Script> script,
 
   // Get script source.
   DirectHandle<i::Object> obj = v8::Utils::OpenDirectHandle(*script);
-  Handle<SharedFunctionInfo> shared_function;
+  DirectHandle<SharedFunctionInfo> shared_function;
   if (IsSharedFunctionInfo(*obj)) {
     shared_function =
         Handle<SharedFunctionInfo>(Cast<SharedFunctionInfo>(*obj), isolate);

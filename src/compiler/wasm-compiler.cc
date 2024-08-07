@@ -8269,7 +8269,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
 
     BuildModifyThreadInWasmFlag(false);
 
-    Handle<JSFunction> target;
+    DirectHandle<JSFunction> target;
     Node* target_node;
     Node* receiver_node;
     Isolate* isolate = callable->GetIsolate();
