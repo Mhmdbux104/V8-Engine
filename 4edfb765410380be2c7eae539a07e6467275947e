@@ -52,6 +52,24 @@
       "parentUuid": "63a73088_0d646ad2",
       "revId": "4edfb765410380be2c7eae539a07e6467275947e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b697db2a_dda6f0ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-07T09:52:46Z",
+      "side": 1,
+      "message": "Ah right, I read your message a bit too quickly, sorry 😄",
+      "parentUuid": "bb39b23d_e314dd5a",
+      "revId": "4edfb765410380be2c7eae539a07e6467275947e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
