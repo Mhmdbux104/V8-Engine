@@ -16,6 +16,23 @@
       "message": "Hello, one option that I considered was to replace the pre-existing inline assembly code path with the call to the compiler built-in function completely, but I was not sure what the policy was with respect to supporting other compilers and/or operating systems and I did not want to introduce potential regressions. Let me know if that would be a superior approach.\n\nAlso, based on a quick check on a Arm Neoverse V2-based machine, this change might reduce Wasm compilation time slightly when using Liftoff.",
       "revId": "5cd84b27fc65b7536ac2a1a70e322309fa600f92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b08d58_478f3abc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447139
+      },
+      "writtenOn": "2024-08-07T10:39:28Z",
+      "side": 1,
+      "message": "Hello, I don\u0027t have the rights to submit anything to the commit queue.",
+      "revId": "5cd84b27fc65b7536ac2a1a70e322309fa600f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
