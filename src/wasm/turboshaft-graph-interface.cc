@@ -8513,7 +8513,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   SourcePosition parent_position_;
   bool is_inlined_tail_call_ = false;
 
-  bool deopts_enabled_ = v8_flags.wasm_deopt;
+  bool deopts_enabled_ = v8_flags.wasm_deopt && v8_flags.liftoff;
   OptionalV<FrameState> parent_frame_state_;
 };
 
