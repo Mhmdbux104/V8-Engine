@@ -85,6 +85,13 @@ class BuildFlags : public base::ContextualClass<BuildFlags> {
 #else
     build_flags_["V8_ENABLE_DRUMBRAKE"] = false;
 #endif
+// LoongArch64 and MIPS64 ISAs generally need 32-bit values to be sign-extended
+// in 64-bit registers, even when the values are unsigned type.
+#if defined(V8_TARGET_ARCH_LOONG64) || defined(V8_TARGET_ARCH_MIPS64)
+    build_flags_["ARCH_NEEDS_SIGN_EXTEND_WORD32_TO_INTPTR"] = true;
+#else
+    build_flags_["ARCH_NEEDS_SIGN_EXTEND_WORD32_TO_INTPTR"] = false;
+#endif
   }
   static bool GetFlag(const std::string& name, const char* production) {
     auto it = Get().build_flags_.find(name);
