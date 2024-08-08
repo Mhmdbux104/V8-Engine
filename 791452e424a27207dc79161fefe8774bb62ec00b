@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb6bf83_164bdaa2",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-08-08T23:08:32Z",
+      "side": 1,
+      "message": "Atypically, this function would be a lot shorter with streams, since I don\u0027t need to specify the right arg lengths. But mixing `std::cout` here with `PrintF` below (which is much simpler than the streams version) felt odd -- I wasn\u0027t sure whether the buffers were tied so output wouldn\u0027t get garbled, for example. Maybe it\u0027s fine; let me know.",
+      "revId": "791452e424a27207dc79161fefe8774bb62ec00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "139c8d72_4aa2e167",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-08-08T23:08:32Z",
+      "side": 1,
+      "message": "Could also pull this out to a helper just above if you think it interferes with readability here. Or whatever.",
+      "revId": "791452e424a27207dc79161fefe8774bb62ec00b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
