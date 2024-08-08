@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f6aa65e_d9547e46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-08T11:36:14Z",
+      "side": 1,
+      "message": "The allocations are gone, I however don\u0027t see any improvement on benchmarks. Still may be beneficial though.",
+      "revId": "c0d47da15c5d9bb637d5b041c3625c036370b950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
