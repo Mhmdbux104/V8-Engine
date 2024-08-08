@@ -52,6 +52,24 @@
       "parentUuid": "3e3ec480_11055446",
       "revId": "7aea466e17ce9460f6e6eb6b366911174e612167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b571453_247779ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2024-08-08T20:03:06Z",
+      "side": 1,
+      "message": "LGTM — I’m fine with this.\n\nI will say that “disable `trim_trailing_whitespace` for `.md` files” is a good example of going against what this project’s config was meant to achieve. Whether or not you want to trim trailing whitespace for Markdown files depends on the project’s preferences, not on any global or personal preference. In some Markdown configurations, a double space at the end of a line inserts a new break. v8.dev instead uses semantic linebreaks in its Markdown source files, and the Markdown renderer powering the website is configured accordingly — so there is no reason to have trailing whitespace in its Markdown files.",
+      "parentUuid": "7a4a0077_95b5a00c",
+      "revId": "7aea466e17ce9460f6e6eb6b366911174e612167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
