@@ -80,6 +80,30 @@
       },
       "revId": "6dc6da5f7345307a387f8a88f7b618497e054fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405cedc2_d834a281",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-08T16:52:36Z",
+      "side": 1,
+      "message": "For sandbox-related reasons, we clear the upper half of the registers in the wasm function prologues (see [1]), so it should be fine if we sign-extend here regardless of the platform.\nThis will just be an issue with no-sandbox bots, but I can prepare a CL that does the zero-extension in the prologue on no-sandbox builds as well, and then we should be able to remove the platform-specific code here.\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/5494364",
+      "parentUuid": "5079ccfe_e461c915",
+      "range": {
+        "startLine": 624,
+        "startChar": 14,
+        "endLine": 624,
+        "endChar": 53
+      },
+      "revId": "6dc6da5f7345307a387f8a88f7b618497e054fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
