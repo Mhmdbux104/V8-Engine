@@ -16,6 +16,57 @@
       "message": "PTAL, thanks!",
       "revId": "fe2ca29c61aa82c51d869d134a44eb8c012dc15d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0034fb0f_d5ffa5f2",
+        "filename": "src/maglev/maglev-ir-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-08T06:31:30Z",
+      "side": 1,
+      "message": "how about `std::conditional_t`?",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0bcbfba3_7f5d5812",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-ir-inl.h",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "    std::conditional_t\u003cmode \u003d\u003d DeoptFrameVisitMode::kDefault, const T, T\u003e;\n"
+            },
+            {
+              "path": "src/maglev/maglev-ir-inl.h",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 40,
+                "endChar": 0
+              },
+              "replacement": "    std::conditional_t\u003cmode \u003d\u003d DeoptFrameVisitMode::kDefault, ValueNode*,\n                       ValueNode*\u0026\u003e;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fe2ca29c61aa82c51d869d134a44eb8c012dc15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
