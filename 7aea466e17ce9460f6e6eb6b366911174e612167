@@ -34,6 +34,24 @@
       "parentUuid": "fec2c6a5_34ba1f0e",
       "revId": "7aea466e17ce9460f6e6eb6b366911174e612167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a4a0077_95b5a00c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-08-08T19:45:19Z",
+      "side": 1,
+      "message": "Having read up on the semantics (nearest .editorconfig takes precedence), I tend to agree with you that the value of setting the root here doesn\u0027t seem worth the loss of user customization. Will give Mathias a chance to wake up/speak up in case he has any more context, but happy to approve otherwise.",
+      "parentUuid": "3e3ec480_11055446",
+      "revId": "7aea466e17ce9460f6e6eb6b366911174e612167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
