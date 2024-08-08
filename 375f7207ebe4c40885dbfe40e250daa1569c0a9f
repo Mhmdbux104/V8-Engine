@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "552920b9_b6f274a7",
+        "filename": "src/codegen/optimized-compilation-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-08-08T12:03:05Z",
+      "side": 1,
+      "message": "I think we should have a check instead if CET is enabled.\nIf CET is enabled, but the flag is set to false, it will just crash.\nIf CET is disabled, there\u0027s no point to generate the compliant deopts?",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 29
+      },
+      "revId": "375f7207ebe4c40885dbfe40e250daa1569c0a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a8e022_8ddd128c",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-08-08T12:03:05Z",
+      "side": 1,
+      "message": "same as above, can this be a check if shadow stacks are enabled instead?",
+      "range": {
+        "startLine": 395,
+        "startChar": 25,
+        "endLine": 395,
+        "endChar": 39
+      },
+      "revId": "375f7207ebe4c40885dbfe40e250daa1569c0a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5187611_02a61c28",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-08-08T12:03:05Z",
+      "side": 1,
+      "message": "Can you add a comment that this is used only when shadow stacks are enabled?",
+      "range": {
+        "startLine": 160,
+        "startChar": 58,
+        "endLine": 160,
+        "endChar": 59
+      },
+      "revId": "375f7207ebe4c40885dbfe40e250daa1569c0a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3594f7ec_4bf928ff",
+        "filename": "src/maglev/x64/maglev-assembler-x64-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-08-08T12:03:05Z",
+      "side": 1,
+      "message": "can you use `Assembler::kNearJmpInstrSize` here? https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/x64/assembler-x64.h;l\u003d1090;drc\u003df2aaa9fd5c7e05abd93fff7a71712bc19bd36eb2",
+      "range": {
+        "startLine": 1196,
+        "startChar": 8,
+        "endLine": 1196,
+        "endChar": 9
+      },
+      "revId": "375f7207ebe4c40885dbfe40e250daa1569c0a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
