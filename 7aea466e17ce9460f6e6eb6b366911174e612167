@@ -16,6 +16,24 @@
       "message": "Adding Mathias as a reviewer since he created this in the first place.\n\nI know next-to-nothing about `.editorconfig` (just learned it was a thing because of this CL), but from a quick glance through https://github.com/editorconfig/editorconfig/wiki/Projects-Using-EditorConfig, what V8 does seems to be standard practice (setting `root \u003d true` at the top level of a project).",
       "revId": "7aea466e17ce9460f6e6eb6b366911174e612167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e3ec480_11055446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-08-08T19:40:13Z",
+      "side": 1,
+      "message": "It is a common practice, but it provides little benefit, and in a multi-repo situation like Chrome has results in nontrivial harm.\n\nThere are basically two theoretical benefits:\n* Tiny editor startup speedups if the editor doesn\u0027t have to continue traversing the filesystem (including looking in various other locations, e.g. user\u0027s home dir, which may be NFS mounted)\n* Avoids pulling in extraneous parent configs that child doesn\u0027t want but failed to override, e.g. because the \"default\" value is the way they wanted it\n\nThe first is less and less of an issue as people move to SSDs, have more reliable networks, etc. I can\u0027t even measure the speed difference.\n\nThe second is not really an issue for V8 since it actually specifies values for all the settings it cares about, even if they \"match the defaults\".\n\nAt that point, the only effect this has is to block other parent configs from coming through, which is a workflow problem.\n\n(Really, I don\u0027t think _most_ projects should set this. I think it\u0027s cargo-culted and few people truly understand the ramifications.)",
+      "parentUuid": "fec2c6a5_34ba1f0e",
+      "revId": "7aea466e17ce9460f6e6eb6b366911174e612167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
