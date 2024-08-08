@@ -51,7 +51,8 @@ std::shared_ptr<ReadOnlyArtifacts> InitializeSharedReadOnlyArtifacts() {
 
 ReadOnlyHeap::~ReadOnlyHeap() {
 #ifdef V8_ENABLE_SANDBOX
-  GetProcessWideCodePointerTable()->TearDownSpace(&code_pointer_space_);
+  IsolateGroup::current()->code_pointer_table()->TearDownSpace(
+      &code_pointer_space_);
   GetProcessWideJSDispatchTable()->TearDownSpace(&js_dispatch_table_space_);
 #endif
 }
@@ -245,7 +246,8 @@ void ReadOnlyHeap::InitFromIsolate(Isolate* isolate) {
 ReadOnlyHeap::ReadOnlyHeap(ReadOnlySpace* ro_space)
     : read_only_space_(ro_space) {
 #ifdef V8_ENABLE_SANDBOX
-  GetProcessWideCodePointerTable()->InitializeSpace(&code_pointer_space_);
+  IsolateGroup::current()->code_pointer_table()->InitializeSpace(
+      &code_pointer_space_);
   GetProcessWideJSDispatchTable()->InitializeSpace(&js_dispatch_table_space_);
   // TODO(olivf, 42204201): We should also `AttachSpaceToReadOnlySegment` here,
   // however that requires a bit of a dance to initialize the dispatch table at

@@ -324,7 +324,8 @@ ExternalReference ExternalReference::trusted_pointer_table_base_address(
 
 ExternalReference ExternalReference::code_pointer_table_address() {
   // TODO(saelo): maybe rename to code_pointer_table_base_address?
-  return ExternalReference(GetProcessWideCodePointerTable()->base_address());
+  return ExternalReference(
+      IsolateGroup::current()->code_pointer_table()->base_address());
 }
 
 ExternalReference ExternalReference::memory_chunk_metadata_table_address() {

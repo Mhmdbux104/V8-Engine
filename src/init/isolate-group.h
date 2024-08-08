@@ -26,6 +26,7 @@ namespace internal {
 
 #ifdef V8_ENABLE_SANDBOX
 class Sandbox;
+class CodePointerTable;
 #endif
 class CodeRange;
 
@@ -119,6 +120,10 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
 
   MemorySpan<Address> external_ref_table() { return external_ref_table_; }
 
+#ifdef V8_ENABLE_SANDBOX
+  CodePointerTable* code_pointer_table() { return code_pointer_table_.get(); }
+#endif  // V8_ENABLE_SANDBOX
+
  private:
   friend class base::LeakyObject<IsolateGroup>;
 #ifndef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
@@ -165,6 +170,9 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   std::unique_ptr<CodeRange> code_range_;
   Address external_ref_table_[ExternalReferenceTable::kSizeIsolateIndependent] =
       {0};
+#ifdef V8_ENABLE_SANDBOX
+  std::unique_ptr<CodePointerTable> code_pointer_table_;
+#endif  // V8_ENABLE_SANDBOX
 };
 
 }  // namespace internal

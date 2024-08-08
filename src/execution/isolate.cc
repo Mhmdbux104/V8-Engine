@@ -4424,7 +4424,8 @@ void Isolate::Deinit() {
   trusted_pointer_table().TearDownSpace(heap()->trusted_pointer_space());
   trusted_pointer_table().TearDown();
 
-  GetProcessWideCodePointerTable()->TearDownSpace(heap()->code_pointer_space());
+  IsolateGroup::current()->code_pointer_table()->TearDownSpace(
+      heap()->code_pointer_space());
   GetProcessWideJSDispatchTable()->TearDownSpace(
       heap()->js_dispatch_table_space());
 #endif
@@ -5475,7 +5476,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 #endif  // V8_COMPRESS_POINTERS
 
 #ifdef V8_ENABLE_SANDBOX
-  GetProcessWideCodePointerTable()->InitializeSpace(
+  IsolateGroup::current()->code_pointer_table()->InitializeSpace(
       heap()->code_pointer_space());
   GetProcessWideJSDispatchTable()->InitializeSpace(
       heap()->js_dispatch_table_space());

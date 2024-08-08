@@ -28,9 +28,6 @@ void CodePointerTable::Initialize() {
       PageAllocator::Permission::kNoAccess));
 }
 
-DEFINE_LAZY_LEAKY_OBJECT_GETTER(CodePointerTable,
-                                GetProcessWideCodePointerTable)
-
 }  // namespace internal
 }  // namespace v8
 

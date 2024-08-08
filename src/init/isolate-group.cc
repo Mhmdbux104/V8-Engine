@@ -10,6 +10,7 @@
 #include "src/execution/isolate.h"
 #include "src/heap/code-range.h"
 #include "src/heap/trusted-range.h"
+#include "src/sandbox/code-pointer-table.h"
 #include "src/sandbox/sandbox.h"
 #include "src/utils/memcopy.h"
 #include "src/utils/utils.h"
@@ -68,7 +69,12 @@ IsolateGroup* IsolateGroup::GetProcessWideIsolateGroup() {
 }
 #endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
 
-IsolateGroup::IsolateGroup() {}
+IsolateGroup::IsolateGroup() {
+#ifdef V8_ENABLE_SANDBOX
+  code_pointer_table_ = std::make_unique<CodePointerTable>();
+#endif  // V8_ENABLE_SANDBOX
+}
+
 IsolateGroup::~IsolateGroup() {
   DCHECK_EQ(reference_count_.load(), 0);
   // If pointer compression is enabled but the external code space is disabled,
