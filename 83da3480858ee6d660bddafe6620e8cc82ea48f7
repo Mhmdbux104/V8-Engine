@@ -33,6 +33,23 @@
       "message": "Not sure if Camillo has the bandwidth to review, adding Shu-yu to the reviewers.\n\nHi Shu-yu, wondering if you have a chance to take a look at this CL? This is an identical CL as https://chromium-review.googlesource.com/c/v8/v8/+/5629921 which was mostly signed off. We created this identical new CL to make it not a cherry-pick CL.\n\nWe\u0027re really hoping to land this CL as we\u0027re approaching Giovanni\u0027s last day of Microsoft internship this Friday and being able to land this CL will be a big milestone for him.\n\nFeel free to let me know if you have any questions :)",
       "revId": "83da3480858ee6d660bddafe6620e8cc82ea48f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a823885a_146358cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-08-08T12:48:31Z",
+      "side": 1,
+      "message": "API LGTM, deferring to Omer for the GC parts.",
+      "revId": "83da3480858ee6d660bddafe6620e8cc82ea48f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
