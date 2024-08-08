@@ -103,6 +103,30 @@
       },
       "revId": "7455244056dde19fc1c83fb08ae5d8cc026daccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8faf667_d021dd03",
+        "filename": "src/compiler/turboshaft/stack-check-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-08T09:19:00Z",
+      "side": 1,
+      "message": "Mmmmh, I\u0027m not sure how that works... I guess it\u0027s unlikely that this has been broken for ever though, so it must be working one way or another. Maybe worth checking that it actually works though, idk.",
+      "parentUuid": "114af187_bd961125",
+      "range": {
+        "startLine": 47,
+        "startChar": 33,
+        "endLine": 50,
+        "endChar": 45
+      },
+      "revId": "7455244056dde19fc1c83fb08ae5d8cc026daccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
