@@ -79,6 +79,30 @@
       },
       "revId": "7455244056dde19fc1c83fb08ae5d8cc026daccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114af187_bd961125",
+        "filename": "src/compiler/turboshaft/stack-check-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-08T08:20:51Z",
+      "side": 1,
+      "message": "Hmm, this is what `CodeStubAssembler::PerformStackCheck` does for TFJ builtins.",
+      "parentUuid": "b13a0653_f4a4fac0",
+      "range": {
+        "startLine": 47,
+        "startChar": 33,
+        "endLine": 50,
+        "endChar": 45
+      },
+      "revId": "7455244056dde19fc1c83fb08ae5d8cc026daccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
