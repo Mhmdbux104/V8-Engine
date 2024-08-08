@@ -684,8 +684,15 @@ bool PagedSpaceAllocatorPolicy::RefillLab(int size_in_bytes,
     DCHECK_NE(NEW_SPACE, allocator_->identity());
     // If there is not enough memory in the compaction space left, try to steal
     // a page from the corresponding "regular" page space.
-    PagedSpaceBase* main_space =
-        space_heap()->paged_space(allocator_->identity());
+    // If the compaction space is for the shared space, refer to the shared
+    // space of the main isolate.
+    PagedSpaceBase* main_space = nullptr;
+    if (allocator_->identity() == SHARED_SPACE) {
+      DCHECK(isolate_heap()->isolate()->has_shared_space());
+      main_space = isolate_heap()->shared_allocation_space();
+    } else {
+      main_space = space_heap()->paged_space(allocator_->identity());
+    }
     PageMetadata* page = main_space->RemovePageSafe(size_in_bytes);
     if (page != nullptr) {
       space_->AddPage(page);
