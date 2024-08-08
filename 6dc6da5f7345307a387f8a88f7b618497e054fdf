@@ -33,6 +33,29 @@
       "message": "Some discussion about this: https://groups.google.com/g/v8-dev/c/khBLw7NKwJI.",
       "revId": "6dc6da5f7345307a387f8a88f7b618497e054fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12364524_27dcdd54",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-08T09:21:28Z",
+      "side": 1,
+      "message": "the intent behind torque/CSA is to be as platform independent as possible. I\u0027m still not convinced that this does have to be a platform dependent operation, and I think you have a bug elsewhere that is manifesting here, but even if it does, please wrap up the conversion in a CSA macro that has a more meaningful name.",
+      "range": {
+        "startLine": 624,
+        "startChar": 14,
+        "endLine": 624,
+        "endChar": 53
+      },
+      "revId": "6dc6da5f7345307a387f8a88f7b618497e054fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
