@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "7455244056dde19fc1c83fb08ae5d8cc026daccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a00a704c_0f254ca5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-08T06:17:23Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "7455244056dde19fc1c83fb08ae5d8cc026daccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15877aa6_ff437bf2",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-08T06:17:23Z",
+      "side": 1,
+      "message": "The Assembler already has a parameter cache, so I don\u0027t think that you need to re-cache parameters here. (but creating the OpIndices still make sense)",
+      "range": {
+        "startLine": 226,
+        "startChar": 6,
+        "endLine": 226,
+        "endChar": 33
+      },
+      "revId": "7455244056dde19fc1c83fb08ae5d8cc026daccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b13a0653_f4a4fac0",
+        "filename": "src/compiler/turboshaft/stack-check-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-08-08T06:17:23Z",
+      "side": 1,
+      "message": "Does this really work for the builtins? I would have expected that you\u0027d need a `Load(LoadRootRegister, ..., IsolateData::jslimit_offset())` or something like that.\n(because builtin code should be isolate-independent)",
+      "range": {
+        "startLine": 47,
+        "startChar": 33,
+        "endLine": 50,
+        "endChar": 45
+      },
+      "revId": "7455244056dde19fc1c83fb08ae5d8cc026daccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
