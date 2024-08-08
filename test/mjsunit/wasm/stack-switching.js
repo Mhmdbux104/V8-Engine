@@ -10,6 +10,7 @@
 
 d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
 
+<<<<<<< HEAD   (57fb77 Version 12.8.374.11)
 (function TestSuspender() {
   print(arguments.callee.name);
   let suspender = new WebAssembly.Suspender();
@@ -97,6 +98,27 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
   let instance = builder.instantiate();
   let suspender = new WebAssembly.Suspender();
   let wrapper = ToPromising(instance.exports.test);
+=======
+(function TestInvalidWrappers() {
+  print(arguments.callee.name);
+  assertThrows(() => WebAssembly.promising({}), TypeError,
+      /Argument 0 must be a function/);
+  assertThrows(() => WebAssembly.promising(() => {}), TypeError,
+      /Argument 0 must be a WebAssembly exported function/);
+  assertThrows(() => WebAssembly.Suspending(() => {}), TypeError,
+      /WebAssembly.Suspending must be invoked with 'new'/);
+  assertThrows(() => new WebAssembly.Suspending({}), TypeError,
+      /Argument 0 must be a function/);
+  function asmModule() {
+    "use asm";
+    function x(v) {
+      v = v | 0;
+    }
+    return x;
+  }
+  assertThrows(() => WebAssembly.promising(asmModule()), TypeError,
+      /Argument 0 must be a WebAssembly exported function/);
+>>>>>>> CHANGE (7ab6d8 [wasm] Disallow WebAssembly.promising with asmjs)
 })();
 
 (function TestStackSwitchNoSuspend() {
