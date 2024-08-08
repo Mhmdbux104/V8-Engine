@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9414643f_58ad631f",
+        "filename": "src/codegen/optimized-compilation-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-08-08T20:09:15Z",
+      "side": 1,
+      "message": "you are right, we\u0027ll eventually need to check the CET status here instead, but, for now, I think it\u0027s useful for testing (e.g. perf test or checking correctness even when complete CET is not supported.)",
+      "parentUuid": "552920b9_b6f274a7",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 29
+      },
+      "revId": "375f7207ebe4c40885dbfe40e250daa1569c0a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81a8e022_8ddd128c",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 10
@@ -70,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a27605_4761e640",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-08-08T20:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5187611_02a61c28",
+      "range": {
+        "startLine": 160,
+        "startChar": 58,
+        "endLine": 160,
+        "endChar": 59
+      },
+      "revId": "375f7207ebe4c40885dbfe40e250daa1569c0a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3594f7ec_4bf928ff",
@@ -83,6 +131,30 @@
       "writtenOn": "2024-08-08T12:03:05Z",
       "side": 1,
       "message": "can you use `Assembler::kNearJmpInstrSize` here? https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/x64/assembler-x64.h;l\u003d1090;drc\u003df2aaa9fd5c7e05abd93fff7a71712bc19bd36eb2",
+      "range": {
+        "startLine": 1196,
+        "startChar": 8,
+        "endLine": 1196,
+        "endChar": 9
+      },
+      "revId": "375f7207ebe4c40885dbfe40e250daa1569c0a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "800622ae_d125c7b4",
+        "filename": "src/maglev/x64/maglev-assembler-x64-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-08-08T20:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3594f7ec_4bf928ff",
       "range": {
         "startLine": 1196,
         "startChar": 8,
