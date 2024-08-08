@@ -56,6 +56,30 @@
       },
       "revId": "6dc6da5f7345307a387f8a88f7b618497e054fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5079ccfe_e461c915",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-08-08T12:20:14Z",
+      "side": 1,
+      "message": "LoongArch64 ISA, just like MIPS64 and RV64, lacks instructions for some 32-bit operations, like 32-bit comparison. They need the 32-bit values in registers to be sign-extended, so the 64-bit comparison works on the 32-bit values too.\n\nMIPS64\u0027s spec even requires almost all 32-bit operation instruction\u0027s inputs must be sign-extended, otherwise the result is undefined.\n\nThe int32 -\u003e uint32 -\u003e intptr conversion here generates a zero-extended 32-bit value, which will be passed as parameter to JIT code as it is by JSToWasmWrapperAsm assembly builtin, while the JIT code always assumes 32-bit values are sign-extended.\n\nSince the JSToWasmWrapperAsm assembly builtin doesn\u0027t know the bit width of the arguments, we need either sign-extend the 32-bit value here, or in all the JIT code, which will introduce some unnecessary overhead.\n\nI will have a look at why x64 needs the zero-extension and the CSA macro issue. Thanks for your review!",
+      "parentUuid": "12364524_27dcdd54",
+      "range": {
+        "startLine": 624,
+        "startChar": 14,
+        "endLine": 624,
+        "endChar": 53
+      },
+      "revId": "6dc6da5f7345307a387f8a88f7b618497e054fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
