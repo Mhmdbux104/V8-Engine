@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47c13db_99d394fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-08-08T08:20:46Z",
+      "side": 1,
+      "message": "PTAL, thanks!",
+      "revId": "6dc6da5f7345307a387f8a88f7b618497e054fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba56ff2_b4fdaa4e",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-08-08T08:20:46Z",
+      "side": 1,
+      "message": "Some discussion about this: https://groups.google.com/g/v8-dev/c/khBLw7NKwJI.",
+      "revId": "6dc6da5f7345307a387f8a88f7b618497e054fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
