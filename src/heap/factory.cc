@@ -4626,7 +4626,19 @@ Handle<JSFunction> Factory::JSFunctionBuilder::BuildRaw(
   function->set_context(*context_, kReleaseStore, mode);
   function->set_raw_feedback_cell(*feedback_cell, mode);
 #ifdef V8_ENABLE_LEAPTIERING
-  function->set_dispatch_handle(feedback_cell->dispatch_handle());
+  // If the FeedbackCell doesn't have a dispatch handle, we need to allocate a
+  // dispatch entry now. This should only be the case for functions using the
+  // generic FeedbackCell (e.g. builtins or other "special" functions).
+  if (!feedback_cell->dispatch_handle()) {
+    DCHECK_EQ(*feedback_cell, *factory->many_closures_cell());
+    // TODO(saelo): in the future, we probably want to use
+    // code->parameter_count() here instead, but not all Code objects know
+    // their parameter count yet.
+    function->initialize_dispatch_handle(
+        isolate, sfi_->internal_formal_parameter_count_with_receiver());
+  } else {
+    function->set_dispatch_handle(feedback_cell->dispatch_handle());
+  }
 #endif  // V8_ENABLE_LEAPTIERING
   function->set_code(*code, kReleaseStore, mode);
   if (function->has_prototype_slot()) {
