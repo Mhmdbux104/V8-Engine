@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95507eed_96f10e47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2024-08-08T07:47:03Z",
+      "side": 1,
+      "message": "Is there any benefit to use integer store instead of fp store? Both of the cases emit 1 store instruction, right? What\u0027s more, is there any actually benchmark could demonstrate the benefit?",
+      "revId": "c26c224284027362310266e82230028dd3b0c46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
