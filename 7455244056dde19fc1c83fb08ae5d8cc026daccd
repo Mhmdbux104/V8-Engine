@@ -127,6 +127,30 @@
       },
       "revId": "7455244056dde19fc1c83fb08ae5d8cc026daccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47372453_d76f8ee2",
+        "filename": "src/compiler/turboshaft/stack-check-lowering-reducer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-09T10:28:03Z",
+      "side": 1,
+      "message": "As discussed in chat. This is just to compute the root offset, it will generate an isolate independent (relocatable) address.",
+      "parentUuid": "a8faf667_d021dd03",
+      "range": {
+        "startLine": 47,
+        "startChar": 33,
+        "endLine": 50,
+        "endChar": 45
+      },
+      "revId": "7455244056dde19fc1c83fb08ae5d8cc026daccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
