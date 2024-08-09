@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53cd8901_465901fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-09T15:06:40Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "c6baa08da0b8842fff274a4955fb987ff100a387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5d2b5c7_437441c2",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f51990b4_81e2adc9",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-09T15:06:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d2b5c7_437441c2",
+      "range": {
+        "startLine": 685,
+        "startChar": 17,
+        "endLine": 685,
+        "endChar": 67
+      },
+      "revId": "c6baa08da0b8842fff274a4955fb987ff100a387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d0d67ee_12eb502a",
@@ -54,6 +95,30 @@
       "writtenOn": "2024-08-09T14:17:45Z",
       "side": 1,
       "message": "nit: `allocating_in` instead of `promoting_to` since this condition doesn\u0027t yet mention compaction spaces.",
+      "range": {
+        "startLine": 688,
+        "startChar": 45,
+        "endLine": 688,
+        "endChar": 57
+      },
+      "revId": "c6baa08da0b8842fff274a4955fb987ff100a387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4fbf6f0_d086416e",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-09T15:06:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d0d67ee_12eb502a",
       "range": {
         "startLine": 688,
         "startChar": 45,
