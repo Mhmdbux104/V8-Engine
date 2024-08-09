@@ -363,7 +363,6 @@ void GCTracer::StopObservablePause(GarbageCollector collector,
       DCHECK(current_.incremental_marking_duration.IsZero());
     }
     RecordGCSumCounters();
-    combined_mark_compact_speed_cache_ = 0.0;
     long_task_stats->gc_full_atomic_wall_clock_duration_us +=
         duration.InMicroseconds();
     RecordMutatorUtilization(current_.end_time,
@@ -615,6 +614,16 @@ void GCTracer::SampleAllocation(base::TimeTicks current,
                                 size_t new_space_counter_bytes,
                                 size_t old_generation_counter_bytes,
                                 size_t embedder_counter_bytes) {
+  if (new_space_allocation_counter_bytes_ < new_space_counter_bytes) {
+    return;
+  }
+  if (old_generation_allocation_counter_bytes_ < old_generation_counter_bytes) {
+    return;
+  }
+  if (embedder_allocation_counter_bytes_ < embedder_counter_bytes) {
+    return;
+  }
+
   // This assumes that counters are unsigned integers so that the subtraction
   // below works even if the new counter is less than the old counter.
   size_t new_space_allocated_bytes =
@@ -635,6 +644,13 @@ void GCTracer::SampleAllocation(base::TimeTicks current,
   recorded_old_generation_allocations_.Push(
       BytesAndDuration(old_generation_allocated_bytes, allocation_duration));
   recorded_embedder_generation_allocations_.Push(
+      BytesAndDuration(embedder_allocated_bytes, allocation_duration));
+
+  smoothed_new_generation_allocations_.Update(
+      BytesAndDuration(new_space_allocated_bytes, allocation_duration));
+  smoothed_old_generation_allocations_.Update(
+      BytesAndDuration(old_generation_allocated_bytes, allocation_duration));
+  smoothed_embedder_generation_allocations_.Update(
       BytesAndDuration(embedder_allocated_bytes, allocation_duration));
 
   if (v8_flags.memory_balancer) {
@@ -1194,14 +1210,9 @@ std::optional<base::TimeDelta> GCTracer::AverageTimeToIncrementalMarkingTask()
   return average_time_to_incremental_marking_task_;
 }
 
-void GCTracer::RecordEmbedderSpeed(size_t bytes, double duration) {
-  if (duration == 0 || bytes == 0) return;
-  double current_speed = bytes / duration;
-  if (recorded_embedder_speed_ == 0.0) {
-    recorded_embedder_speed_ = current_speed;
-  } else {
-    recorded_embedder_speed_ = (recorded_embedder_speed_ + current_speed) / 2;
-  }
+void GCTracer::RecordEmbedderMarkingSpeed(size_t bytes,
+                                          base::TimeDelta duration) {
+  recorded_embedder_marking_ = BytesAndDuration(bytes, duration);
 }
 
 void GCTracer::RecordMutatorUtilization(base::TimeTicks mark_compact_end_time,
@@ -1253,10 +1264,11 @@ double GCTracer::IncrementalMarkingSpeedInBytesPerMillisecond() const {
   return kConservativeSpeedInBytesPerMillisecond;
 }
 
-double GCTracer::EmbedderSpeedInBytesPerMillisecond() const {
+double GCTracer::EmbedderMarkingSpeedInBytesPerMillisecond() const {
   // Note: Returning 0 is ok here as callers check for whether embedder speeds
   // have been recorded at all.
-  return recorded_embedder_speed_;
+  return recorded_embedder_marking_.bytes /
+         recorded_embedder_marking_.duration.InMillisecondsF();
 }
 
 double GCTracer::YoungGenerationSpeedInBytesPerMillisecond(
@@ -1282,29 +1294,19 @@ double GCTracer::FinalIncrementalMarkCompactSpeedInBytesPerMillisecond() const {
   return BoundedAverageSpeed(recorded_incremental_mark_compacts_);
 }
 
-double GCTracer::CombinedMarkCompactSpeedInBytesPerMillisecond() {
-  const double kMinimumMarkingSpeed = 0.5;
-  if (combined_mark_compact_speed_cache_ > 0)
-    return combined_mark_compact_speed_cache_;
-  // MarkCompact speed is more stable than incremental marking speed, because
-  // there might not be many incremental marking steps because of concurrent
-  // marking.
-  combined_mark_compact_speed_cache_ = MarkCompactSpeedInBytesPerMillisecond();
-  if (combined_mark_compact_speed_cache_ > 0)
-    return combined_mark_compact_speed_cache_;
-  double speed1 = IncrementalMarkingSpeedInBytesPerMillisecond();
-  double speed2 = FinalIncrementalMarkCompactSpeedInBytesPerMillisecond();
-  if (speed1 < kMinimumMarkingSpeed || speed2 < kMinimumMarkingSpeed) {
-    // No data for the incremental marking speed.
-    // Return the non-incremental mark-compact speed.
-    combined_mark_compact_speed_cache_ =
-        MarkCompactSpeedInBytesPerMillisecond();
-  } else {
-    // Combine the speed of incremental step and the speed of the final step.
-    // 1 / (1 / speed1 + 1 / speed2) = speed1 * speed2 / (speed1 + speed2).
-    combined_mark_compact_speed_cache_ = speed1 * speed2 / (speed1 + speed2);
+double GCTracer::UnifiedGCSpeedInBytesPerMillisecond() const {
+  if (recorded_major_total_.duration.IsZero() &&
+      recorded_embedder_marking_.duration.IsZero()) {
+    return 0.0;
   }
-  return combined_mark_compact_speed_cache_;
+  return (recorded_major_total_.bytes + recorded_embedder_marking_.bytes) /
+         (recorded_major_total_.duration + recorded_embedder_marking_.duration)
+             .InMillisecondsF();
+}
+
+double GCTracer::OldGenerationSpeedInBytesPerMillisecond() const {
+  return recorded_major_total_.bytes /
+         recorded_major_total_.duration.InMillisecondsF();
 }
 
 double GCTracer::CombineSpeedsInBytesPerMillisecond(double default_speed,
@@ -1318,23 +1320,17 @@ double GCTracer::CombineSpeedsInBytesPerMillisecond(double default_speed,
 
 double GCTracer::NewSpaceAllocationThroughputInBytesPerMillisecond(
     std::optional<base::TimeDelta> selected_duration) const {
-  return BoundedAverageSpeed(
-      recorded_new_generation_allocations_,
-      selected_duration);
+  return smoothed_new_generation_allocations_.rate();
 }
 
 double GCTracer::OldGenerationAllocationThroughputInBytesPerMillisecond(
     std::optional<base::TimeDelta> selected_duration) const {
-  return BoundedAverageSpeed(
-      recorded_old_generation_allocations_,
-      selected_duration);
+  return smoothed_old_generation_allocations_.rate();
 }
 
 double GCTracer::EmbedderAllocationThroughputInBytesPerMillisecond(
     std::optional<base::TimeDelta> selected_duration) const {
-  return BoundedAverageSpeed(
-      recorded_embedder_generation_allocations_,
-      selected_duration);
+  return smoothed_embedder_generation_allocations_.rate();
 }
 
 double GCTracer::AllocationThroughputInBytesPerMillisecond(
@@ -1344,20 +1340,24 @@ double GCTracer::AllocationThroughputInBytesPerMillisecond(
              selected_duration);
 }
 
+double GCTracer::UnifiedAllocationThroughputInBytesPerMillisecond() const {
+  return smoothed_new_generation_allocations_.rate() +
+         smoothed_old_generation_allocations_.rate() +
+         smoothed_embedder_generation_allocations_.rate();
+}
+
 double GCTracer::CurrentAllocationThroughputInBytesPerMillisecond() const {
-  return AllocationThroughputInBytesPerMillisecond(kThroughputTimeFrame);
+  return UnifiedAllocationThroughputInBytesPerMillisecond();
 }
 
 double GCTracer::CurrentOldGenerationAllocationThroughputInBytesPerMillisecond()
     const {
-  return OldGenerationAllocationThroughputInBytesPerMillisecond(
-      kThroughputTimeFrame);
+  return smoothed_old_generation_allocations_.rate();
 }
 
 double GCTracer::CurrentEmbedderAllocationThroughputInBytesPerMillisecond()
     const {
-  return EmbedderAllocationThroughputInBytesPerMillisecond(
-      kThroughputTimeFrame);
+  return smoothed_embedder_generation_allocations_.rate();
 }
 
 double GCTracer::AverageSurvivalRatio() const {
@@ -1453,6 +1453,9 @@ void GCTracer::RecordGCSumCounters() {
     marking_background_duration =
         background_scopes_[Scope::MC_BACKGROUND_MARKING];
   }
+
+  recorded_major_total_ = BytesAndDuration(
+      current_.end_object_size, overall_duration + background_duration);
 
   // Emit trace event counters.
   TRACE_EVENT_INSTANT2(
