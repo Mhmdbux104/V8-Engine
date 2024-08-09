@@ -123,6 +123,24 @@
       "parentUuid": "0a1a9ca6_9ea5b826",
       "revId": "efe3c7dbba64e57e2a159b738f7b90217e1b1b82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84100175_ce7853a6",
+        "filename": "test/inspector/debugger/break-locations-await-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T17:27:10Z",
+      "side": 1,
+      "message": "For now I\u0027ve reverted this behavior change and added a TODO, so this can land sooner and unblock rezvan@\u0027s work.",
+      "parentUuid": "48b1748a_7ffa9f31",
+      "revId": "efe3c7dbba64e57e2a159b738f7b90217e1b1b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
