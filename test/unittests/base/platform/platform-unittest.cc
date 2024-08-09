@@ -18,10 +18,6 @@
 #include "src/base/platform/platform-linux.h"
 #endif
 
-#ifdef V8_OS_WIN
-#include <windows.h>
-#endif
-
 namespace v8 {
 namespace base {
 
