@@ -2124,6 +2124,10 @@ DEFINE_FLOAT(memory_balancer_c_value, 3e-10,
              "c value for membalancer. "
              "A special constant to balance between memory and space tradeoff. "
              "The smaller the more memory it uses.")
+DEFINE_FLOAT(memory_balancer_k_value, 100,
+             "c value for membalancer. "
+             "A special constant to balance between memory and space tradeoff. "
+             "The smaller the more memory it uses.")
 DEFINE_NEG_IMPLICATION(memory_balancer, memory_reducer)
 DEFINE_BOOL(trace_memory_balancer, false, "print memory balancer behavior.")
 
