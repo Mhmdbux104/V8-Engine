@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d52a72_63e06f2e",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-09T14:22:57Z",
+      "side": 1,
+      "message": "Can you get the isolate via `heap_-\u003eisolate()` instead? Or is that the wrong type of isolate?",
+      "range": {
+        "startLine": 301,
+        "startChar": 37,
+        "endLine": 301,
+        "endChar": 71
+      },
+      "revId": "4f846f2853742e729fd0488fb69658c06c40d28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa91ca3_12dab225",
+        "filename": "src/sandbox/js-dispatch-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-09T14:22:57Z",
+      "side": 1,
+      "message": "Do we currently need this or only in the future if the read-only segment actually becomes read-only? And I guess this relies on cmpxchg not performing a write if the two values are equal? We already have a way of allocating entries black, see `AllocateAndInitializeEntry` below. Maybe we could use that instead (e.g. maybe the RO space could always have `allocate_black() \u003d\u003d true`)?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 1
+      },
+      "revId": "4f846f2853742e729fd0488fb69658c06c40d28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
