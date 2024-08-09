@@ -87,6 +87,24 @@
       "parentUuid": "0f3b33e2_a14de7dc",
       "revId": "efe3c7dbba64e57e2a159b738f7b90217e1b1b82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a1a9ca6_9ea5b826",
+        "filename": "test/inspector/debugger/break-locations-await-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T15:12:24Z",
+      "side": 1,
+      "message": "No, you step once. There\u0027s this try-catch around the entire block:\n\n```\ntry {\n  \u003cuser body\u003e\n  // Implicit return\n  return %_AsyncFunctionResolve();\n} catch {\n  return %_AsyncFunctionReject();\n}\n```\n\nOnly one of those returns is actually hit since their control flow is mutually exclusive. The changed tests, AFAICT, dump *all* possible break locations, so reports both returns.",
+      "parentUuid": "c3bf75d7_0a4debaa",
+      "revId": "efe3c7dbba64e57e2a159b738f7b90217e1b1b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
