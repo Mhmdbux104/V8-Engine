@@ -593,6 +593,24 @@
       "parentUuid": "faa65e7c_f6c11c4a",
       "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e039af1_2dff3a71",
+        "filename": "test/unittests/interpreter/bytecode_expectations/PrivateAutoAccessorAccess.golden",
+        "patchSetId": 20
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T23:35:00Z",
+      "side": 1,
+      "message": "Then let\u0027s keep these in this CL.",
+      "parentUuid": "fb458b13_f5ca5471",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
