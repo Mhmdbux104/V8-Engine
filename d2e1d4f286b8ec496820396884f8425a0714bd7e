@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7c4660ce_93fab41f",
+        "filename": ".editorconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-08-09T19:00:36Z",
+      "side": 1,
+      "message": "Read the docs more and did testing to confirm. In no case does the specifity of the globbing matter:\n* Within a single file, last rule specified wins.\n* Across multiple files, \"more nearby\" ancestors win.\n\nTherefore, `[*]` in this file will override `[*.md]` (or anything else) in any parent config, and the block I added is redundant. Removed.",
+      "parentUuid": "663c620e_ea9ae3df",
+      "revId": "d2e1d4f286b8ec496820396884f8425a0714bd7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4066e15a_7c842cc1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
