@@ -104,6 +104,30 @@
       },
       "revId": "6dc6da5f7345307a387f8a88f7b618497e054fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac0fbb4_f8d49019",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-08-09T01:22:50Z",
+      "side": 1,
+      "message": "Thanks for all the work, it\u0027s a great help.\nI updated this CL and removed changes to torque builtin.",
+      "parentUuid": "405cedc2_d834a281",
+      "range": {
+        "startLine": 624,
+        "startChar": 14,
+        "endLine": 624,
+        "endChar": 53
+      },
+      "revId": "6dc6da5f7345307a387f8a88f7b618497e054fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
