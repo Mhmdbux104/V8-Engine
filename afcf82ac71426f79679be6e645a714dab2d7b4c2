@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47708f67_2e7a3f33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-08-09T00:58:19Z",
+      "side": 1,
+      "message": "In the latest patch set I slightly tweaked both the actual and expected output, to remove an unnecessary space (in both) and align the type column (in the expected output; I\u0027d already done it in the actual, and that was the cause of the test failures).",
+      "revId": "afcf82ac71426f79679be6e645a714dab2d7b4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
