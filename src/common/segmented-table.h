@@ -14,6 +14,10 @@
 namespace v8 {
 namespace internal {
 
+#ifdef V8_TARGET_ARCH_64_BIT
+#define TMP_DEFINE_USE_INDICES
+#endif
+
 /**
  * A thread-safe table with a fixed maximum size split into segments.
  *
@@ -33,8 +37,24 @@ namespace internal {
 template <typename Entry, size_t size>
 class V8_EXPORT_PRIVATE SegmentedTable {
  public:
+#ifdef TMP_DEFINE_USE_INDICES
+  using Handle = uint32_t;
+  Address HandleToAddress(Handle handle) {
+    return reinterpret_cast<Address>(base_[handle]);
+  }
+#else
+  // TODO Address vs Entry*?
+  // doing math with the handle changes
+  using Handle = Entry*;
+  Address HandleToAddress(Handle handle) {
+    return reinterpret_cast<Address>(handle);
+  }
+#endif
+
  protected:
   static constexpr bool IsWriteProtected = Entry::IsWriteProtected;
+  using WriteScope = std::conditional_t<IsWriteProtected, CFIMetadataWriteScope,
+                                        NopRwxMemoryWriteScope>;
   static constexpr int kEntrySize = sizeof(Entry);
   static constexpr size_t kReservationSize = size;
   static constexpr size_t kMaxCapacity = kReservationSize / kEntrySize;
@@ -48,40 +68,40 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   // Struct representing a segment of the table.
   struct Segment {
    public:
-    // Initialize a segment given its number.
-    explicit Segment(uint32_t number) : number_(number) {}
+    // Returns the segment containing the entry at the given index.
+    static Segment Containing(Handle entry_index);
 
+#ifdef TMP_DEFINE_USE_INDICES
     // Returns the segment starting at the specified offset from the base of the
     // table.
     static Segment At(uint32_t offset);
 
-    // Returns the segment containing the entry at the given index.
-    static Segment Containing(uint32_t entry_index);
-
     // The segments of a table are numbered sequentially. This method returns
     // the number of this segment.
-    uint32_t number() const { return number_; }
+    uint32_t number() const { return first_entry_ / kEntriesPerSegment; }
 
     // Returns the offset of this segment from the table base.
-    uint32_t offset() const { return number_ * kSegmentSize; }
+    Handle offset() const { return number() * kSegmentSize; }
+#endif
 
     // Returns the index of the first entry in this segment.
-    uint32_t first_entry() const { return number_ * kEntriesPerSegment; }
+    Handle first_entry() const { return first_entry_; }
 
     // Return the index of the last entry in this segment.
-    uint32_t last_entry() const {
-      return first_entry() + kEntriesPerSegment - 1;
-    }
+    Handle last_entry() const { return first_entry() + kEntriesPerSegment - 1; }
 
     // Segments are ordered by their id/offset.
     bool operator<(const Segment& other) const {
-      return number_ < other.number_;
+      return first_entry_ < other.first_entry_;
     }
 
    private:
-    // A segment is identified by its number, which is its offset from the base
-    // of the table divided by the segment size.
-    const uint32_t number_;
+    // Initialize a segment given its number.
+    explicit Segment(Handle first_entry);
+
+    // A segment is identified by the handle to the first entry. On 64 bit, this
+    // is its offset from the base of the table.
+    const Handle first_entry_;
   };
 
   // Struct representing the head of the freelist.
@@ -91,12 +111,12 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   // last entry points to zero.
   struct FreelistHead {
     constexpr FreelistHead() : next_(0), length_(0) {}
-    constexpr FreelistHead(uint32_t next, uint32_t length)
+    constexpr FreelistHead(Handle next, uint32_t length)
         : next_(next), length_(length) {}
 
     // Returns the index of the next entry on the freelist.
     // If the freelist is empty, this returns zero.
-    uint32_t next() const { return next_; }
+    Handle next() const { return next_; }
 
     // Returns the total length of the freelist.
     uint32_t length() const { return length_; }
@@ -104,7 +124,7 @@ class V8_EXPORT_PRIVATE SegmentedTable {
     bool is_empty() const { return length_ == 0; }
 
    private:
-    uint32_t next_;
+    Handle next_;
     uint32_t length_;
   };
 
@@ -154,7 +174,7 @@ class V8_EXPORT_PRIVATE SegmentedTable {
     uint32_t capacity() { return num_segments() * kEntriesPerSegment; }
 
     // Returns true if this space contains the entry with the given index.
-    bool Contains(uint32_t index);
+    bool Contains(Handle index);
 
 #ifdef DEBUG
     // Check whether this space belongs to the given table.
@@ -189,62 +209,26 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   SegmentedTable(const SegmentedTable&) = delete;
   SegmentedTable& operator=(const SegmentedTable&) = delete;
 
-  // This Iterator also acts as a scope object to temporarily lift any
-  // write-protection (if IsWriteProtected is true).
-  class WriteIterator {
-   public:
-    explicit WriteIterator(Entry* base, uint32_t index);
-
-    uint32_t index() const { return index_; }
-    Entry* operator->() { return &base_[index_]; }
-    Entry& operator*() { return base_[index_]; }
-    WriteIterator& operator++() {
-      index_++;
-      DCHECK_LT(index_, size);
-      return *this;
-    }
-    WriteIterator& operator--() {
-      DCHECK_GT(index_, 0);
-      index_--;
-      return *this;
-    }
-
-   private:
-    Entry* base_;
-    uint32_t index_;
-    std::conditional_t<IsWriteProtected, CFIMetadataWriteScope,
-                       NopRwxMemoryWriteScope>
-        write_scope_;
-  };
-
   // Access the entry at the specified index.
-  V8_INLINE Entry& at(uint32_t index);
-  V8_INLINE const Entry& at(uint32_t index) const;
-
-  // Returns an iterator that can be used to perform multiple write operations
-  // without switching the write-protections all the time (if IsWriteProtected
-  // is true).
-  V8_INLINE WriteIterator iter_at(uint32_t index);
+  V8_INLINE Entry& at(Handle handle);
+  V8_INLINE const Entry& at(Handle handle) const;
 
   // Returns true if this table has been initialized.
   V8_INLINE bool is_initialized() const;
-
-  // Returns the base address of this table.
-  Address base() const;
 
   // Allocates a new entry in the given space and return its index.
   //
   // If there are no free entries, then this will extend the space by
   // allocating a new segment.
   // This method is atomic and can be called from background threads.
-  V8_INLINE uint32_t AllocateEntry(Space* space);
+  V8_INLINE Handle AllocateEntry(Space* space);
 
   // Attempts to allocate an entry in the given space below the specified index.
   //
   // If there are no free entries at a lower index, this method will fail and
   // return zero. This method will therefore never allocate a new segment.
   // This method is atomic and can be called from background threads.
-  V8_INLINE uint32_t AllocateEntryBelow(Space* space, uint32_t threshold_index);
+  V8_INLINE Handle AllocateEntryBelow(Space* space, Handle threshold_index);
 
   // Try to allocate the first entry of the freelist.
   //
@@ -256,17 +240,17 @@ class V8_EXPORT_PRIVATE SegmentedTable {
 
   // Not atomic and should only be used if you have exclusive access to the
   // freelist.
-  V8_INLINE uint32_t
+  V8_INLINE Handle
   AllocateEntryFromFreelistNonAtomic(FreelistHead* freelist_head);
 
   // Free an entry by atomically adding it back to the freelist.
   V8_INLINE void FreeEntry(std::atomic<FreelistHead>* freelist_head,
-                           uint32_t index);
+                           Handle handle);
 
   // Atomically link a freelist into the current freelist head.
   V8_INLINE FreelistHead LinkFreelist(std::atomic<FreelistHead>* freelist_head,
                                       FreelistHead new_freelist,
-                                      uint32_t last_element);
+                                      Handle last_element);
 
   // Allocate a new segment in this table.
   //
@@ -293,6 +277,13 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   // Deallocates all memory associated with this table.
   V8_INLINE void TearDown();
 
+  // Extends the given space with the given segment.
+  V8_INLINE FreelistHead Extend(Space* space, Segment segment);
+
+#ifdef TMP_DEFINE_USE_INDICES
+  // Returns the base address of this table.
+  Address base() const;
+
   // The pointer to the base of the virtual address space backing this table.
   // All entry accesses happen through this pointer.
   // It is equivalent to |vas_->base()| and is effectively const after
@@ -303,6 +294,7 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   // This is used to manage the underlying OS pages, in particular to allocate
   // and free the segments that make up the table.
   VirtualAddressSpace* vas_ = nullptr;
+#endif
 };
 
 }  // namespace internal

@@ -50,10 +50,12 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
   using Base = SegmentedTable<Entry, size>;
   using FreelistHead = Base::FreelistHead;
   using Segment = Base::Segment;
-  using WriteIterator = Base::WriteIterator;
+  using WriteScope = Base::WriteScope;
   static constexpr size_t kSegmentSize = Base::kSegmentSize;
   static constexpr size_t kEntriesPerSegment = Base::kEntriesPerSegment;
   static constexpr size_t kEntrySize = Base::kEntrySize;
+
+  static_assert(std::is_same_v<typename Base::Handle, uint32_t>);
 
   struct Space : public Base::Space {
    public:
