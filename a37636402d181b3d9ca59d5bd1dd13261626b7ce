@@ -235,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38020206_d975f228",
+        "filename": "src/common/segmented-table-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-08-09T15:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fb53fe6_56ce09be",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 40
+      },
+      "revId": "a37636402d181b3d9ca59d5bd1dd13261626b7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd924ae0_43c028fd",
