@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db5da032_847eb20e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-08-09T18:24:50Z",
+      "side": 1,
+      "message": "+bikineev (in European time) for C++ expertise\n\nBut note that this is failing on our GCC bot, so as-is it won\u0027t be something you can land while V8 still supports compilation with GCC.",
+      "revId": "0d58851d87522dd47f50619123a0566af17563e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
