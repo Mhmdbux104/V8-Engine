@@ -51,6 +51,24 @@
       "parentUuid": "81b56eb8_ab09ef3c",
       "revId": "efe3c7dbba64e57e2a159b738f7b90217e1b1b82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f3b33e2_a14de7dc",
+        "filename": "test/inspector/debugger/break-locations-await-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-08-09T08:42:10Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this mean we need to step twice to leave the function when paused on the last `;` in `f1` and `f2`? There seem to be 2 breakable position now next to each other.\n\n@bmeurer@chromium.org what do you think?",
+      "parentUuid": "b40246fb_f029d0d7",
+      "revId": "efe3c7dbba64e57e2a159b738f7b90217e1b1b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

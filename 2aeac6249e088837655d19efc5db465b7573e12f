@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fdef54b_e41489d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-08-09T08:42:10Z",
+      "side": 1,
+      "message": "Very nice indeed!\n\nqq: We use the same re-writing for REPL mode scripts to allow top-level await. If I read the CL right than that also happens now in the bytecode generator instead of the parser? Given that all tests seem to pass I assume it\u0027s fine :)",
+      "revId": "2aeac6249e088837655d19efc5db465b7573e12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "234d627d_976bc4f8",
