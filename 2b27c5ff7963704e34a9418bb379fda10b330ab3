@@ -34,6 +34,24 @@
       "parentUuid": "ce2c2854_11c42992",
       "revId": "2b27c5ff7963704e34a9418bb379fda10b330ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aec93cde_21255291",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4631,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-09T08:08:17Z",
+      "side": 1,
+      "message": "right. I am just a bit afraid that this will cover up bugs and make it harder to debug... that\u0027s why it could be helpful to have an explicit allow list of the kinds of code that can do this. Or maybe just a disallow list for maglev/turbofan/sparkplug code.",
+      "parentUuid": "7b4a588d_700e6af9",
+      "revId": "2b27c5ff7963704e34a9418bb379fda10b330ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
