@@ -9,9 +9,26 @@
 
 #include <array>
 #include <iterator>
+#include <ranges>
 #include <type_traits>
 
 #include "v8config.h"  // NOLINT(build/include_directory)
+
+namespace v8 {
+
+template <typename T>
+class V8_EXPORT MemorySpan;
+
+}  // namespace v8
+
+// Mark `MemorySpan` as satisfying the `view` and `borrowed_range` concepts.
+// This should be done before the definition of `MemorySpan`, so that any
+// inlined calls to range functionality use the correct specializations.
+template <typename T>
+inline constexpr bool std::ranges::enable_view<v8::MemorySpan<T>> = true;
+template <typename T>
+inline constexpr bool std::ranges::enable_borrowed_range<v8::MemorySpan<T>> =
+    true;
 
 namespace v8 {
 
@@ -119,33 +136,81 @@ class V8_EXPORT MemorySpan {
 
   class Iterator {
    public:
-    using iterator_category = std::forward_iterator_tag;
-    using value_type = T;
     using difference_type = std::ptrdiff_t;
+    using value_type = T;
     using pointer = value_type*;
     using reference = value_type&;
+    using iterator_category = std::random_access_iterator_tag;
+    using iterator_concept = std::contiguous_iterator_tag;
 
-    T& operator*() const { return *ptr_; }
-    T* operator->() const { return ptr_; }
+    // Required to satisfy `std::semiregular<>`.
+    constexpr explicit Iterator() = default;
 
-    bool operator==(Iterator other) const { return ptr_ == other.ptr_; }
-    bool operator!=(Iterator other) const { return !(*this == other); }
+    friend constexpr bool operator==(const Iterator&,
+                                     const Iterator&) = default;
+    friend constexpr auto operator<=>(const Iterator&,
+                                      const Iterator&) = default;
 
-    Iterator& operator++() {
+    constexpr Iterator& operator++() {
       ++ptr_;
       return *this;
     }
 
-    Iterator operator++(int) {
-      Iterator temp(*this);
-      ++(*this);
+    constexpr Iterator operator++(int) {
+      Iterator temp = *this;
+      ++*this;
       return temp;
     }
+
+    constexpr Iterator& operator--() {
+      --ptr_;
+      return *this;
+    }
+
+    constexpr Iterator operator--(int) {
+      Iterator temp = *this;
+      --*this;
+      return temp;
+    }
+
+    constexpr Iterator& operator+=(difference_type rhs) {
+      ptr_ += rhs;
+      return this;
+    }
+
+    friend constexpr Iterator operator+(Iterator lhs, difference_type rhs) {
+      lhs += rhs;
+      return lhs;
+    }
+
+    friend constexpr Iterator operator+(difference_type lhs,
+                                        const Iterator& rhs) {
+      return rhs + lhs;
+    }
+
+    constexpr Iterator& operator-=(difference_type rhs) {
+      ptr_ -= rhs;
+      return this;
+    }
+
+    friend constexpr Iterator operator-(Iterator lhs, difference_type rhs) {
+      lhs -= rhs;
+      return lhs;
+    }
+
+    friend constexpr difference_type operator-(const Iterator& lhs,
+                                               const Iterator& rhs) {
+      return lhs.ptr_ - rhs.ptr_;
+    }
+
+    constexpr reference operator*() const { return *ptr_; }
+    constexpr pointer operator->() const { return ptr_; }
+    constexpr reference operator[](size_t offset) const { return ptr_[offset]; }
 
    private:
     friend class MemorySpan<T>;
 
-    explicit Iterator(T* ptr) : ptr_(ptr) {}
+    constexpr explicit Iterator(T* ptr) : ptr_(ptr) {}
 
     T* ptr_ = nullptr;
   };
