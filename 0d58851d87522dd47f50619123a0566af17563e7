@@ -16,6 +16,24 @@
       "message": "+bikineev (in European time) for C++ expertise\n\nBut note that this is failing on our GCC bot, so as-is it won\u0027t be something you can land while V8 still supports compilation with GCC.",
       "revId": "0d58851d87522dd47f50619123a0566af17563e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d9df165_ef05b8b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-08-09T20:06:31Z",
+      "side": 1,
+      "message": "Yep, I asked leszeks@ about that this morning; he said to go ahead and use version-checking for now, so that\u0027s done as of the latest patch set.",
+      "parentUuid": "db5da032_847eb20e",
+      "revId": "0d58851d87522dd47f50619123a0566af17563e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
