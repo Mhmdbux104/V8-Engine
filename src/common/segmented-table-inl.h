@@ -13,19 +13,43 @@
 namespace v8 {
 namespace internal {
 
+#ifdef V8_TARGET_ARCH_64_BIT
+
 template <typename Entry, size_t size>
 typename SegmentedTable<Entry, size>::Segment
 SegmentedTable<Entry, size>::Segment::At(uint32_t offset) {
   DCHECK(IsAligned(offset, kSegmentSize));
   uint32_t number = offset / kSegmentSize;
-  return Segment(number);
+  return Segment(number * kEntriesPerSegment);
+}
+
+template <typename Entry, size_t size>
+Address SegmentedTable<Entry, size>::base() const {
+  DCHECK(is_initialized());
+  return reinterpret_cast<Address>(base_);
+}
+
+#endif
+
+template <typename Entry, size_t size>
+SegmentedTable<Entry, size>::Segment::Segment(Handle first_entry)
+    : first_entry_(first_entry) {
+  if constexpr (kUseContiguousMemory) {
+    DCHECK(first_entry % kEntriesPerSegment == 0);
+  }
 }
 
 template <typename Entry, size_t size>
 typename SegmentedTable<Entry, size>::Segment
-SegmentedTable<Entry, size>::Segment::Containing(uint32_t entry_index) {
-  uint32_t number = entry_index / kEntriesPerSegment;
-  return Segment(number);
+SegmentedTable<Entry, size>::Segment::Containing(Handle handle) {
+  if constexpr (kUseContiguousMemory) {
+    constexpr size_t kSegmentMask = ~(kEntriesPerSegment - 1);
+    return Segment(handle & kSegmentMask);
+  } else {
+    constexpr size_t kSegmentMask = ~(kSegmentSize - 1);
+    return Segment(reinterpret_cast<Handle>(reinterpret_cast<Address>(handle) &
+                                            kSegmentMask));
+  }
 }
 
 template <typename Entry, size_t size>
@@ -48,42 +72,44 @@ uint32_t SegmentedTable<Entry, size>::Space::num_segments() {
 }
 
 template <typename Entry, size_t size>
-bool SegmentedTable<Entry, size>::Space::Contains(uint32_t index) {
+bool SegmentedTable<Entry, size>::Space::Contains(Handle index) {
   base::MutexGuard guard(&mutex_);
   Segment segment = Segment::Containing(index);
   return segments_.find(segment) != segments_.end();
 }
 
 template <typename Entry, size_t size>
-Entry& SegmentedTable<Entry, size>::at(uint32_t index) {
-  return base_[index];
+Entry& SegmentedTable<Entry, size>::at(Handle handle) {
+#ifdef V8_TARGET_ARCH_64_BIT
+  return base_[handle];
+#else
+  return *reinterpret_cast<Entry*>(handle);
+#endif
 }
 
 template <typename Entry, size_t size>
-const Entry& SegmentedTable<Entry, size>::at(uint32_t index) const {
-  return base_[index];
-}
-
-template <typename Entry, size_t size>
-typename SegmentedTable<Entry, size>::WriteIterator
-SegmentedTable<Entry, size>::iter_at(uint32_t index) {
-  return WriteIterator(base_, index);
+const Entry& SegmentedTable<Entry, size>::at(Handle handle) const {
+#ifdef V8_TARGET_ARCH_64_BIT
+  return base_[handle];
+#else
+  return *reinterpret_cast<Entry*>(handle);
+#endif
 }
 
 template <typename Entry, size_t size>
 bool SegmentedTable<Entry, size>::is_initialized() const {
+#ifdef V8_TARGET_ARCH_64_BIT
   DCHECK(!base_ || reinterpret_cast<Address>(base_) == vas_->base());
   return base_ != nullptr;
-}
-
-template <typename Entry, size_t size>
-Address SegmentedTable<Entry, size>::base() const {
-  DCHECK(is_initialized());
-  return reinterpret_cast<Address>(base_);
+#else
+  return true;
+#endif
 }
 
 template <typename Entry, size_t size>
 void SegmentedTable<Entry, size>::Initialize() {
+#ifdef V8_TARGET_ARCH_64_BIT
+
   DCHECK(!is_initialized());
   DCHECK_EQ(vas_, nullptr);
 
@@ -112,15 +138,18 @@ void SegmentedTable<Entry, size>::Initialize() {
         nullptr, "SegmentedTable::InitializeTable (subspace allocation)");
   }
   base_ = reinterpret_cast<Entry*>(vas_->base());
+#endif
 }
 
 template <typename Entry, size_t size>
 void SegmentedTable<Entry, size>::TearDown() {
+#ifdef V8_TARGET_ARCH_64_BIT
   DCHECK(is_initialized());
 
   base_ = nullptr;
   delete vas_;
   vas_ = nullptr;
+#endif
 }
 
 template <typename Entry, size_t size>
@@ -142,7 +171,8 @@ void SegmentedTable<Entry, size>::TearDownSpace(Space* space) {
 }
 
 template <typename Entry, size_t size>
-uint32_t SegmentedTable<Entry, size>::AllocateEntry(Space* space) {
+SegmentedTable<Entry, size>::Handle SegmentedTable<Entry, size>::AllocateEntry(
+    Space* space) {
   DCHECK(is_initialized());
   DCHECK(space->BelongsTo(this));
 
@@ -162,7 +192,7 @@ uint32_t SegmentedTable<Entry, size>::AllocateEntry(Space* space) {
         // Something changed, retry.
         continue;
       }
-      uint32_t allocated_entry = freelist.next();
+      Handle allocated_entry = freelist.next();
       DCHECK(space->Contains(allocated_entry));
       return allocated_entry;
     } else {
@@ -189,7 +219,7 @@ uint32_t SegmentedTable<Entry, size>::AllocateEntry(Space* space) {
       auto [segment, freelist] = AllocateTableSegment();
 
       // Take out the first entry before we link it to the freelist_head.
-      uint32_t allocated_entry = AllocateEntryFromFreelistNonAtomic(&freelist);
+      Handle allocated_entry = AllocateEntryFromFreelistNonAtomic(&freelist);
 
       // Add the segment to the map and link the new freelist.
       space->segments_.insert(segment);
@@ -200,8 +230,9 @@ uint32_t SegmentedTable<Entry, size>::AllocateEntry(Space* space) {
 }
 
 template <typename Entry, size_t size>
-uint32_t SegmentedTable<Entry, size>::AllocateEntryBelow(
-    Space* space, uint32_t threshold_index) {
+SegmentedTable<Entry, size>::Handle
+SegmentedTable<Entry, size>::AllocateEntryBelow(Space* space,
+                                                Handle threshold_index) {
   DCHECK(is_initialized());
 
   FreelistHead freelist;
@@ -214,7 +245,7 @@ uint32_t SegmentedTable<Entry, size>::AllocateEntryBelow(
     success = TryAllocateEntryFromFreelist(space, freelist);
   }
 
-  uint32_t allocated_entry = freelist.next();
+  Handle allocated_entry = freelist.next();
   DCHECK(space->Contains(allocated_entry));
   DCHECK_NE(allocated_entry, 0);
   DCHECK_LT(allocated_entry, threshold_index);
@@ -231,7 +262,7 @@ bool SegmentedTable<Entry, size>::TryAllocateEntryFromFreelist(
   // TODO(sroettger): this access doesn't support concurrent unmap. We could
   // temporarily swap the freelist head with an empty list before reading the
   // next pointer.
-  uint32_t next_freelist_entry = freelist_entry.GetNextFreelistEntryIndex();
+  Handle next_freelist_entry = freelist_entry.GetNextFreelistEntryIndex();
   FreelistHead new_freelist(next_freelist_entry, freelist.length() - 1);
   if (!space->freelist_head_.compare_exchange_strong(
           freelist, new_freelist, std::memory_order_relaxed)) {
@@ -247,18 +278,19 @@ bool SegmentedTable<Entry, size>::TryAllocateEntryFromFreelist(
 }
 
 template <typename Entry, size_t size>
-uint32_t SegmentedTable<Entry, size>::AllocateEntryFromFreelistNonAtomic(
+SegmentedTable<Entry, size>::Handle
+SegmentedTable<Entry, size>::AllocateEntryFromFreelistNonAtomic(
     FreelistHead* freelist_head) {
   DCHECK(!freelist_head->is_empty());
-  uint32_t handle = freelist_head->next();
-  uint32_t next_next = at(freelist_head->next()).GetNextFreelistEntryIndex();
+  Handle handle = freelist_head->next();
+  Handle next_next = at(freelist_head->next()).GetNextFreelistEntryIndex();
   *freelist_head = FreelistHead(next_next, freelist_head->length() - 1);
   return handle;
 }
 
 template <typename Entry, size_t size>
 void SegmentedTable<Entry, size>::FreeEntry(
-    std::atomic<FreelistHead>* freelist_head, uint32_t entry) {
+    std::atomic<FreelistHead>* freelist_head, Handle entry) {
   LinkFreelist(freelist_head, FreelistHead(entry, 1), entry);
 }
 
@@ -266,7 +298,7 @@ template <typename Entry, size_t size>
 typename SegmentedTable<Entry, size>::FreelistHead
 SegmentedTable<Entry, size>::LinkFreelist(
     std::atomic<FreelistHead>* freelist_head, FreelistHead freelist_to_link,
-    uint32_t last_element) {
+    Handle last_element) {
   FreelistHead current_head, new_head;
   do {
     current_head = freelist_head->load();
@@ -291,6 +323,7 @@ template <typename Entry, size_t size>
 std::pair<typename SegmentedTable<Entry, size>::Segment,
           typename SegmentedTable<Entry, size>::FreelistHead>
 SegmentedTable<Entry, size>::AllocateTableSegment() {
+#ifdef V8_TARGET_ARCH_64_BIT
   Address start =
       vas_->AllocatePages(VirtualAddressSpace::kNoHint, kSegmentSize,
                           kSegmentSize, PagePermissions::kReadWrite);
@@ -299,16 +332,25 @@ SegmentedTable<Entry, size>::AllocateTableSegment() {
   }
   uint32_t offset = static_cast<uint32_t>((start - vas_->base()));
   Segment segment = Segment::At(offset);
+#else
+  PageAllocator* page_allocator = GetPlatformPageAllocator();
+  void* allocation =
+      page_allocator->AllocatePages(nullptr, kSegmentSize, kSegmentSize,
+                                    PageAllocator::Permission::kReadWrite);
+  if (!allocation) {
+    V8::FatalProcessOutOfMemory(nullptr, "SegmentedTable::AllocateSegment");
+  }
+  Segment segment = Segment::Containing(reinterpret_cast<Handle>(allocation));
+#endif
 
-  uint32_t first = segment.first_entry();
-  uint32_t last = segment.last_entry();
+  Handle first = segment.first_entry();
+  Handle last = segment.last_entry();
   {
-    WriteIterator it = iter_at(first);
-    while (it.index() != last) {
-      it->MakeFreelistEntry(it.index() + 1);
-      ++it;
+    WriteScope write_scope("Initialize segment freelist");
+    for (Handle handle = first; handle != last; handle++) {
+      at(handle).MakeFreelistEntry(handle + 1);
     }
-    it->MakeFreelistEntry(0);
+    at(last).MakeFreelistEntry(0);
   }
 
   return {segment, FreelistHead(first, kEntriesPerSegment)};
@@ -316,14 +358,15 @@ SegmentedTable<Entry, size>::AllocateTableSegment() {
 
 template <typename Entry, size_t size>
 void SegmentedTable<Entry, size>::FreeTableSegment(Segment segment) {
+#ifdef V8_TARGET_ARCH_64_BIT
   Address segment_start = vas_->base() + segment.offset();
   vas_->FreePages(segment_start, kSegmentSize);
+#else
+  PageAllocator* page_allocator = GetPlatformPageAllocator();
+  page_allocator->FreePages(reinterpret_cast<void*>(segment.first_entry()),
+                            kSegmentSize);
+#endif
 }
-
-template <typename Entry, size_t size>
-SegmentedTable<Entry, size>::WriteIterator::WriteIterator(Entry* base,
-                                                          uint32_t index)
-    : base_(base), index_(index), write_scope_("pointer table write") {}
 
 }  // namespace internal
 }  // namespace v8

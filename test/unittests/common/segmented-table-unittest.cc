@@ -40,24 +40,26 @@ BackgroundThread(FunctionType) -> BackgroundThread<FunctionType>;
 
 class SegmentedTableTest;
 
+constexpr size_t kTableSize = 10 * 1024 * 1024;
+
 class TableEntry {
  public:
   static constexpr bool IsWriteProtected = false;
+  using Handle = SegmentedTable<TableEntry, kTableSize>::Handle;
 
-  void MakeFreelistEntry(uint32_t next_entry_index) {
+  void MakeFreelistEntry(Handle next_entry_index) {
     entry_.store(next_entry_index);
   }
-  uint32_t GetNextFreelistEntryIndex() { return entry_.load(); }
+  Handle GetNextFreelistEntryIndex() { return entry_.load(); }
 
  private:
-  std::atomic<uint32_t> entry_;
+  std::atomic<Handle> entry_;
 };
 
-constexpr size_t kTableSize = 10 * 1024 * 1024;
 class TestTable : public SegmentedTable<TableEntry, kTableSize> {
  public:
   using Base = SegmentedTable<TableEntry, kTableSize>;
-  using Handle = uint32_t;
+  using Handle = Base::Handle;
 
   void Initialize() {
     Base::Initialize();

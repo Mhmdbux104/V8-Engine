@@ -121,12 +121,11 @@ ExternalEntityTable<Entry, size>::InitializeReadOnlySegment(Space* space) {
   first = kInternalNullEntryIndex + 1;
 
   {
-    WriteIterator it = this->iter_at(first);
-    while (it.index() != last) {
-      it->MakeFreelistEntry(it.index() + 1);
-      ++it;
+    WriteScope write_scope("initialize read-only segment");
+    for (uint32_t handle = first; handle != last; handle++) {
+      this->at(handle).MakeFreelistEntry(handle + 1);
     }
-    it->MakeFreelistEntry(0);
+    this->at(last).MakeFreelistEntry(0);
   }
 
   // This must be a release store to prevent reordering of the preceeding
@@ -166,14 +165,17 @@ uint32_t ExternalEntityTable<Entry, size>::GenericSweep(Space* space) {
     uint32_t previous_freelist_length = current_freelist_length;
 
     // Process every entry in this segment, again going top to bottom.
-    for (WriteIterator it = this->iter_at(segment.last_entry());
-         it.index() >= segment.first_entry(); --it) {
-      if (!it->IsMarked()) {
-        it->MakeFreelistEntry(current_freelist_head);
-        current_freelist_head = it.index();
-        current_freelist_length++;
-      } else {
-        it->Unmark();
+    {
+      WriteScope write_scope("Sweep segment.");
+      for (uint32_t it = segment.last_entry(); it >= segment.first_entry();
+           --it) {
+        if (!this->at(it).IsMarked()) {
+          this->at(it).MakeFreelistEntry(current_freelist_head);
+          current_freelist_head = it;
+          current_freelist_length++;
+        } else {
+          this->at(it).Unmark();
+        }
       }
     }
 
