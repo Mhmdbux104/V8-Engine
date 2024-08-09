@@ -56,20 +56,11 @@ class UnifiedHeapVerificationVisitor final : public JSVisitor {
 
 }  // namespace
 
-class BasicTracedReferenceExtractor final {
- public:
-  static Address* GetObjectSlotForMarking(const TracedReferenceBase& ref) {
-    return const_cast<Address*>(
-        reinterpret_cast<const Address*>(ref.GetSlotThreadSafe()));
-  }
-};
-
 void UnifiedHeapVerificationState::VerifyMarkedTracedReference(
     const TracedReferenceBase& ref) const {
   // The following code will crash with null pointer derefs when finding a
   // non-empty `TracedReferenceBase` when `CppHeap` is in detached mode.
-  Address* traced_handle_location =
-      BasicTracedReferenceExtractor::GetObjectSlotForMarking(ref);
+  const Address* traced_handle_location = ref.GetSlotThreadSafe();
   // We cannot assume that the reference is non-null as we may get here by
   // tracing an ephemeron which doesn't have early bailouts, see
   // `cppgc::Visitor::TraceEphemeron()` for non-Member values.

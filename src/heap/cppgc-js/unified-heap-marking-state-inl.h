@@ -21,20 +21,12 @@
 namespace v8 {
 namespace internal {
 
-class BasicTracedReferenceExtractor final {
- public:
-  static Address* GetObjectSlotForMarking(const TracedReferenceBase& ref) {
-    return const_cast<Address*>(
-        reinterpret_cast<const Address*>(ref.GetSlotThreadSafe()));
-  }
-};
-
 void UnifiedHeapMarkingState::MarkAndPush(
     const TracedReferenceBase& reference) {
   // The following code will crash with null pointer derefs when finding a
   // non-empty `TracedReferenceBase` when `CppHeap` is in detached mode.
-  Address* traced_handle_location =
-      BasicTracedReferenceExtractor::GetObjectSlotForMarking(reference);
+  auto* traced_handle_location =
+      const_cast<Address*>(reference.GetSlotThreadSafe());
   // We cannot assume that the reference is non-null as we may get here by
   // tracing an ephemeron which doesn't have early bailouts, see
   // `cppgc::Visitor::TraceEphemeron()` for non-Member values.
