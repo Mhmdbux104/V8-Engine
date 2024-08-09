@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c89a38e_f90c5ab4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-08-09T19:35:14Z",
+      "side": 1,
+      "message": "This was still failing, so I peered closely at the diffs. Turns out the old code always did unsigned memory reads and then sent them to printf using `%d` instead of `%u` (or similar for 64 bits), so for 8/16 bits, the printed value was unsigned, while for 32/64, it was signed. This seemed unintentional, so I changed behavior (and expected output) to always be unsigned.",
+      "revId": "c3dca9c3754896a3752bb5b2442a08276d36f7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
