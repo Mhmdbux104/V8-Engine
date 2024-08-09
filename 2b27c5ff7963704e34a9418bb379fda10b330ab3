@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce2c2854_11c42992",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4631,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-09T07:13:24Z",
+      "side": 1,
+      "message": "should we dcheck that it is a builtin here?",
+      "revId": "2b27c5ff7963704e34a9418bb379fda10b330ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
