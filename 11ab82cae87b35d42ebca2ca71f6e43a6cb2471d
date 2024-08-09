@@ -16,6 +16,41 @@
       "message": "-   Patchset #1 contains the automatic changes: `s/Handle/DirectHandle/`.\n    This is the largest part of this CL, you can ignore it in the review.\n-   Patchset #2 contains changes that were necessary for the CL to compile and pass the tests.\n-   Patchset #3 contains some polishing.",
       "revId": "11ab82cae87b35d42ebca2ca71f6e43a6cb2471d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a61b6f_0e248975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-09T05:36:45Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "11ab82cae87b35d42ebca2ca71f6e43a6cb2471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c70bf4_5a380e01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-09T05:36:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fe6588ca_e49c33ca",
+      "revId": "11ab82cae87b35d42ebca2ca71f6e43a6cb2471d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
