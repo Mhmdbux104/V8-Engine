@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3418ab48_64bb3a02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-09T13:30:08Z",
+      "side": 1,
+      "message": "ptal.\n\nsorry for recycling the cl number. I wanted to do it the other way round but accidentally put the fix into this cl and created a new cl for \"Migrate one user of CSA::AllocateFunction\"",
+      "revId": "7cf355634b95beaf0f75a25ce4ee5ec379b9798b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
