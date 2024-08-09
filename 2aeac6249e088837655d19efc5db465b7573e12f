@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4a83bc3c_05aa193b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T15:14:37Z",
+      "side": 1,
+      "message": "Yep, the REPL rewrite also happens in the bytecode generator now.",
+      "parentUuid": "7fdef54b_e41489d7",
+      "revId": "2aeac6249e088837655d19efc5db465b7573e12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "234d627d_976bc4f8",
         "filename": "src/interpreter/bytecode-generator.h",
         "patchSetId": 6
