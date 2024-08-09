@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "663c620e_ea9ae3df",
+        "filename": ".editorconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-08-09T18:08:04Z",
+      "side": 1,
+      "message": "My understanding of how .editorconfig works is that the nearest .editorconfig file takes precedence. Is there an additional fact that a more-specific glob changes that precedence? If not this seems redundant to me.\n\nIf it is possible for a parent .editorconfig to override a specific setting in this .editorconfig, that seems like a good reason for \"root \u003d true\" in the first place.",
+      "revId": "d2e1d4f286b8ec496820396884f8425a0714bd7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4066e15a_7c842cc1",
