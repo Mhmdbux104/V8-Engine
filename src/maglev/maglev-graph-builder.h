@@ -369,7 +369,8 @@ class MaglevGraphBuilder {
   DeoptFrame GetLatestCheckpointedFrame();
 
   bool need_checkpointed_loop_entry() {
-    return v8_flags.maglev_speculative_hoist_phi_untagging;
+    return v8_flags.maglev_speculative_hoist_phi_untagging ||
+           v8_flags.maglev_loop_optimizations;
   }
 
   void RecordUseReprHint(Phi* phi, UseRepresentationSet reprs) {
@@ -785,7 +786,7 @@ class MaglevGraphBuilder {
         ProcessMergePoint(offset, preserve_known_node_aspects);
       }
 
-      if (merge_state->is_loop()) {
+      if (v8_flags.maglev_loop_optimizations && merge_state->is_loop()) {
         BeginLoopEffects(offset);
       }
       // We pass nullptr for the `predecessor` argument of StartNewBlock because
@@ -2129,7 +2130,29 @@ class MaglevGraphBuilder {
                             int offset);
   void TryBuildStoreTaggedFieldToAllocation(ValueNode* object, ValueNode* value,
                                             int offset);
-  ValueNode* BuildLoadTaggedField(ValueNode* object, int offset);
+  template <typename Instruction = LoadTaggedField, typename... Args>
+  ValueNode* BuildLoadTaggedField(ValueNode* object, Args&&... args) {
+    auto offset = std::get<0>(std::make_tuple(args...));
+    if (CanTrackObjectChanges(object, offset)) {
+      InlinedAllocation* allocation = object->TryCast<InlinedAllocation>();
+      VirtualObject* vobj = allocation->object();
+      // If it hasn't be snapshotted yet, it is the latest created version of
+      // this object, we don't need to search for it.
+      if (vobj->IsSnapshot()) {
+        vobj = current_interpreter_frame_.virtual_objects().FindAllocatedWith(
+            allocation);
+      }
+      ValueNode* value = vobj->get(offset);
+      if (v8_flags.trace_maglev_object_tracking) {
+        std::cout << "  * Reusing value in virtual object "
+                  << PrintNodeLabel(graph_labeller(), vobj) << "[" << offset
+                  << "]: " << PrintNode(graph_labeller(), value) << std::endl;
+      }
+      return value;
+    }
+    return AddNewNode<Instruction>({object}, std::forward<Args>(args)...);
+  }
+
   Node* BuildStoreTaggedField(ValueNode* object, ValueNode* value, int offset,
                               StoreTaggedMode store_mode);
   void BuildStoreTaggedFieldNoWriteBarrier(ValueNode* object, ValueNode* value,
@@ -2175,7 +2198,8 @@ class MaglevGraphBuilder {
 
   // Returns the loaded value node but doesn't update the accumulator yet.
   ValueNode* BuildLoadField(compiler::PropertyAccessInfo const& access_info,
-                            ValueNode* lookup_start_object);
+                            ValueNode* lookup_start_object,
+                            compiler::NameRef name);
   ReduceResult TryBuildStoreField(
       compiler::PropertyAccessInfo const& access_info, ValueNode* receiver,
       compiler::AccessMode access_mode);
@@ -2845,7 +2869,7 @@ class MaglevGraphBuilder {
   }
   bool is_loop_effect_tracking() { return loop_effects_; }
   LoopEffects* loop_effects_ = nullptr;
-  ZoneDeque<LoopEffects> loop_effects_stack_;
+  ZoneDeque<LoopEffects*> loop_effects_stack_;
 
   // When processing the peeled iteration of a loop, we need to reset the
   // decremented predecessor counts inside of the loop before processing the
@@ -2975,6 +2999,8 @@ class MaglevGraphBuilder {
 
   ZoneUnorderedMap<KnownNodeAspects::LoadedContextSlotsKey, Node*>
       unobserved_context_slot_stores_;
+
+  friend class LoopOptimizationProcessor;
 };
 
 }  // namespace maglev

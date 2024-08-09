@@ -290,6 +290,9 @@ struct KnownNodeAspects {
                                        bool optimistic_initial_state,
                                        LoopEffects* loop_effects) const;
 
+  void ClearLoopEffects(LoopEffects* loop_effects);
+  void ClearUnstableNodeAspects();
+
   void ClearUnstableMaps() {
     // A side effect could change existing objects' maps. For stable maps we
     // know this hasn't happened (because we added a dependency on the maps
@@ -813,6 +816,7 @@ class MergePointInterpreterFrameState {
                  MaglevCompilationUnit& compilation_unit,
                  InterpreterFrameState& loop_end_state,
                  BasicBlock* loop_end_block);
+  void MergeLoopEffects(LoopEffects* loop_effects);
   // Merges a frame-state that might not be mergable, in which case we need to
   // re-compile the loop again. Calls FinishBlock only if the merge succeeded.
   bool TryMergeLoop(MaglevGraphBuilder* graph_builder,
@@ -953,6 +957,9 @@ class MergePointInterpreterFrameState {
     DCHECK(is_exception_handler());
     return catch_block_context_register_;
   }
+
+  KnownNodeAspects* loop_entry_known_node_aspects_ = nullptr;
+  LoopEffects* loop_effects_ = nullptr;
 
  private:
   using kBasicBlockTypeBits = base::BitField<BasicBlockType, 0, 2>;

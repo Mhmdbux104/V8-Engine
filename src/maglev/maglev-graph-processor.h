@@ -49,8 +49,9 @@ enum class ProcessResult {
               // called on the node.
   kRemove,    // Remove the current node from the graph (and do not call the
               // following processors).
-  kAbort,     // Stop processing now, do not process subsequent nodes/blocks.
-              // Should not be used when processing Constants.
+  kHoist,
+  kAbort,  // Stop processing now, do not process subsequent nodes/blocks.
+           // Should not be used when processing Constants.
 };
 
 class ProcessingState {
@@ -142,6 +143,11 @@ class GraphProcessor {
           ++node_it_;
         } else if (result == ProcessResult::kRemove) {
           node_it_ = block->nodes().RemoveAt(node_it_);
+        } else if (result == ProcessResult::kHoist) {
+          Node* cur = *node_it_;
+          block->nodes().RemoveAt(node_it_);
+          block->predecessor_at(0)->nodes().Add(cur);
+          node_it_ = block->nodes().begin();
         } else {
           DCHECK_EQ(result, ProcessResult::kAbort);
           return;
@@ -225,9 +231,9 @@ class NodeMultiProcessor<Processor, Processors...>
 
   template <typename Node>
   ProcessResult Process(Node* node, const ProcessingState& state) {
-    if (V8_UNLIKELY(processor_.Process(node, state) ==
-                    ProcessResult::kRemove)) {
-      return ProcessResult::kRemove;
+    auto res = processor_.Process(node, state);
+    if (V8_UNLIKELY(res != ProcessResult::kContinue)) {
+      return res;
     }
     return Base::Process(node, state);
   }
