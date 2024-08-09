@@ -2638,19 +2638,41 @@ void BytecodeGenerator::BuildDisposeScope(WrappedFunc wrapped_func,
       // Finally block
       [&](Register body_continuation_token, Register body_continuation_result) {
         RegisterList args = register_allocator()->NewRegisterList(4);
-        builder()
-            ->MoveRegister(current_disposables_stack_, args[0])
-            .MoveRegister(body_continuation_token, args[1])
-            .MoveRegister(body_continuation_result, args[2])
-            .LoadLiteral(Smi::FromEnum(
-                has_await_using ? DisposableStackResourcesType::kAtLeastOneAsync
-                                : DisposableStackResourcesType::kAllSync))
-            .StoreAccumulatorInRegister(args[3]);
-        builder()->CallRuntime(Runtime::kDisposeDisposableStack, args);
+        Register result_register = register_allocator()->NewRegister();
 
-        if (has_await_using) {
+        {
+          LoopBuilder loop_builder(builder(), nullptr, nullptr,
+                                   feedback_spec());
+          LoopScope loop_scope(this, &loop_builder);
+          BytecodeLabels all_done(zone());
+
+          builder()
+              ->MoveRegister(current_disposables_stack_, args[0])
+              .MoveRegister(body_continuation_token, args[1])
+              .MoveRegister(body_continuation_result, args[2])
+              .LoadLiteral(Smi::FromEnum(
+                  has_await_using
+                      ? DisposableStackResourcesType::kAtLeastOneAsync
+                      : DisposableStackResourcesType::kAllSync))
+              .StoreAccumulatorInRegister(args[3]);
+          builder()->CallRuntime(Runtime::kDisposeDisposableStack, args);
+
+          builder()
+              ->StoreAccumulatorInRegister(result_register)
+              .JumpIfUndefined(all_done.New());
+
           BuildAwait();
+
+          builder()->CallRuntime(Runtime::kDebugPrint, result_register);
+          loop_builder.BindContinueTarget();
+
+          all_done.Bind(builder());
+          loop_builder.Break();
         }
+
+        // if (has_await_using) {
+        //   BuildAwait();
+        // }
       },
       catch_prediction());
 }
