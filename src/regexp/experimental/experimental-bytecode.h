@@ -104,32 +104,52 @@ struct RegExpInstruction {
     SET_QUANTIFIER_TO_CLOCK,
     FILTER_QUANTIFIER,
     FILTER_GROUP,
+    FILTER_LOOKAROUND,
     FILTER_CHILD,
     BEGIN_LOOP,
     END_LOOP,
-    WRITE_LOOKBEHIND_TABLE,
-    READ_LOOKBEHIND_TABLE,
+    START_LOOKAROUND,
+    END_LOOKAROUND,
+    WRITE_LOOKAROUND_TABLE,
+    READ_LOOKAROUND_TABLE,
   };
 
   struct Uc16Range {
     base::uc16 min;  // Inclusive.
     base::uc16 max;  // Inclusive.
   };
-  class ReadLookbehindTablePayload {
+  class ReadLookaroundTablePayload {
    public:
-    ReadLookbehindTablePayload() = default;
-    ReadLookbehindTablePayload(int32_t lookbehind_index, bool is_positive)
-        : payload_(IsPositive::update(LookbehindIndex::encode(lookbehind_index),
+    ReadLookaroundTablePayload() = default;
+    ReadLookaroundTablePayload(int32_t LOOKAROUND_index, bool is_positive)
+        : payload_(IsPositive::update(LookaroundIndex::encode(LOOKAROUND_index),
                                       is_positive)) {}
 
-    int32_t lookbehind_index() const {
-      return LookbehindIndex::decode(payload_);
+    int32_t lookaround_index() const {
+      return LookaroundIndex::decode(payload_);
     }
     bool is_positive() const { return IsPositive::decode(payload_); }
 
    private:
     using IsPositive = base::BitField<bool, 0, 1>;
-    using LookbehindIndex = base::BitField<int32_t, 1, 31>;
+    using LookaroundIndex = base::BitField<int32_t, 1, 31>;
+    uint32_t payload_;
+  };
+  class StartLookaroundPayload {
+   public:
+    StartLookaroundPayload() = default;
+    StartLookaroundPayload(int32_t LOOKAROUND_index, bool is_ahead)
+        : payload_(IsAhead::update(LookaroundIndex::encode(LOOKAROUND_index),
+                                   is_ahead)) {}
+
+    int32_t lookaround_index() const {
+      return LookaroundIndex::decode(payload_);
+    }
+    bool is_ahead() const { return IsAhead::decode(payload_); }
+
+   private:
+    using IsAhead = base::BitField<bool, 0, 1>;
+    using LookaroundIndex = base::BitField<int32_t, 1, 31>;
     uint32_t payload_;
   };
 
@@ -212,6 +232,13 @@ struct RegExpInstruction {
     return result;
   }
 
+  static RegExpInstruction FilterLookaround(int32_t lookaround_id) {
+    RegExpInstruction result;
+    result.opcode = FILTER_LOOKAROUND;
+    result.payload.lookaround_id = lookaround_id;
+    return result;
+  }
+
   static RegExpInstruction FilterChild(int32_t pc) {
     RegExpInstruction result;
     result.opcode = FILTER_CHILD;
@@ -231,19 +258,34 @@ struct RegExpInstruction {
     return result;
   }
 
+  static RegExpInstruction StartLookaround(int lookaround_index,
+                                           bool is_ahead) {
+    RegExpInstruction result;
+    result.opcode = START_LOOKAROUND;
+    result.payload.start_lookaround =
+        StartLookaroundPayload(lookaround_index, is_ahead);
+    return result;
+  }
+
+  static RegExpInstruction EndLookaround() {
+    RegExpInstruction result;
+    result.opcode = END_LOOKAROUND;
+    return result;
+  }
+
   static RegExpInstruction WriteLookTable(int32_t index) {
     RegExpInstruction result;
-    result.opcode = WRITE_LOOKBEHIND_TABLE;
-    result.payload.looktable_index = index;
+    result.opcode = WRITE_LOOKAROUND_TABLE;
+    result.payload.lookaround_id = index;
     return result;
   }
 
   static RegExpInstruction ReadLookTable(int32_t index, bool is_positive) {
     RegExpInstruction result;
-    result.opcode = READ_LOOKBEHIND_TABLE;
+    result.opcode = READ_LOOKAROUND_TABLE;
 
-    result.payload.read_lookbehind =
-        ReadLookbehindTablePayload(index, is_positive);
+    result.payload.read_lookaround =
+        ReadLookaroundTablePayload(index, is_positive);
     return result;
   }
 
@@ -270,10 +312,12 @@ struct RegExpInstruction {
     int32_t quantifier_id;
     // Payload of FILTER_GROUP:
     int32_t group_id;
-    // Payload of WRITE_LOOKBEHIND_TABLE:
-    int32_t looktable_index;
-    // Payload of READ_LOOKBEHIND_TABLE:
-    ReadLookbehindTablePayload read_lookbehind;
+    // Payload of WRITE_LOOKAROUND_TABLE and FILTER_LOOKAROUND:
+    int32_t lookaround_id;
+    // Payload of READ_LOOKAROUND_TABLE:
+    ReadLookaroundTablePayload read_lookaround;
+    // Payload of START_LOOKAROUND:
+    StartLookaroundPayload start_lookaround;
   } payload;
   static_assert(sizeof(payload) == 4);
 };
