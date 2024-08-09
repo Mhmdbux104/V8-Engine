@@ -867,6 +867,7 @@ DebugInfo::SideEffectState BuiltinGetSideEffectState(Builtin id) {
     case Builtin::kErrorConstructor:
     // RegExp builtins.
     case Builtin::kRegExpConstructor:
+    case Builtin::kRegExpEscape:
     // Reflect builtins.
     case Builtin::kReflectApply:
     case Builtin::kReflectConstruct:
