@@ -7372,7 +7372,7 @@ void Isolate::InitializeBuiltinJSDispatchTable() {
         GetProcessWideJSDispatchTable()->AllocateAndInitializeEntry(
             read_only_heap()->js_dispatch_table_space(),
             code->parameter_count());
-    GetProcessWideJSDispatchTable()->SetCode(handle, code);
+    GetProcessWideJSDispatchTable()->SetROCode(handle, code);
     builtin_dispatch_table()[idx] = handle;
   }
 #endif

@@ -296,8 +296,15 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitJSDispatchTableEntry(
     Tagged<HeapObject> host, JSDispatchHandle handle) {
 #ifdef V8_ENABLE_SANDBOX
   JSDispatchTable* table = GetProcessWideJSDispatchTable();
+#ifdef DEBUG
   JSDispatchTable::Space* space = heap_->js_dispatch_table_space();
-  table->Mark(space, handle);
+  JSDispatchTable::Space* ro_space = GetIsolateFromWritableObject(host)
+                                         ->read_only_heap()
+                                         ->js_dispatch_table_space();
+  table->VerifyEntry(handle, space, ro_space);
+#endif  // DEBUG
+
+  table->Mark(handle);
 #endif  // V8_ENABLE_SANDBOX
 }
 

@@ -30,6 +30,15 @@ Tagged<Code> JSDispatchTable::GetCode(JSDispatchHandle handle) {
   return Cast<Code>(Tagged<Object>(ptr));
 }
 
+void JSDispatchTable::SetROCode(JSDispatchHandle handle,
+                                Tagged<Code> new_code) {
+  DCHECK(InReadOnlySpace(new_code));
+  uint32_t index = HandleToIndex(handle);
+  DCHECK_EQ(at(index).GetCodePointer(), Tagged<HeapObject>(nullptr).ptr());
+  SetCode(handle, new_code);
+  at(index).Mark();
+}
+
 void JSDispatchTable::SetCode(JSDispatchHandle handle, Tagged<Code> new_code) {
   // The new code must use JS linkage and its parameter count must match that
   // of the entry, unless the code does not assume a particular parameter count
