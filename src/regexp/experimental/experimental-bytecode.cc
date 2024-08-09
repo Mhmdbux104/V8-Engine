@@ -80,6 +80,9 @@ std::ostream& operator<<(std::ostream& os, const RegExpInstruction& inst) {
     case RegExpInstruction::FILTER_GROUP:
       os << "FILTER_GROUP " << inst.payload.group_id;
       break;
+    case RegExpInstruction::FILTER_LOOKAROUND:
+      os << "FILTER_LOOKAROUND " << inst.payload.lookaround_id;
+      break;
     case RegExpInstruction::FILTER_CHILD:
       os << "FILTER_CHILD " << inst.payload.pc;
       break;
@@ -89,15 +92,23 @@ std::ostream& operator<<(std::ostream& os, const RegExpInstruction& inst) {
     case RegExpInstruction::END_LOOP:
       os << "END_LOOP";
       break;
-    case RegExpInstruction::WRITE_LOOKBEHIND_TABLE:
-      os << "WRITE_LOOKBEHIND_TABLE " << inst.payload.looktable_index;
+    case RegExpInstruction::START_LOOKAROUND:
+      os << "START_LOOKAROUND "
+         << inst.payload.start_lookaround.lookaround_index()
+         << (inst.payload.start_lookaround.is_ahead() ? " (ahead)"
+                                                      : " (behind)");
       break;
-    case RegExpInstruction::READ_LOOKBEHIND_TABLE:
-      os << "READ_LOOKBEHIND_TABLE "
-         << inst.payload.read_lookbehind.lookbehind_index() << " ("
-         << (inst.payload.read_lookbehind.is_positive() ? "positive"
-                                                        : "negative")
-         << ")";
+    case RegExpInstruction::END_LOOKAROUND:
+      os << "END_LOOKAROUND";
+      break;
+    case RegExpInstruction::WRITE_LOOKAROUND_TABLE:
+      os << "WRITE_LOOKAROUND_TABLE " << inst.payload.lookaround_id;
+      break;
+    case RegExpInstruction::READ_LOOKAROUND_TABLE:
+      os << "READ_LOOKAROUND_TABLE "
+         << inst.payload.read_lookaround.lookaround_index()
+         << (inst.payload.read_lookaround.is_positive() ? " (positive)"
+                                                        : " (negative)");
       break;
   }
   return os;
