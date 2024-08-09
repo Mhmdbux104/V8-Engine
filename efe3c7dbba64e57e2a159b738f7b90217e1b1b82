@@ -105,6 +105,24 @@
       "parentUuid": "c3bf75d7_0a4debaa",
       "revId": "efe3c7dbba64e57e2a159b738f7b90217e1b1b82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b1748a_7ffa9f31",
+        "filename": "test/inspector/debugger/break-locations-await-expected.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T15:17:44Z",
+      "side": 1,
+      "message": "Rephrased as a more direct question: currently AFAICT the debugger doesn\u0027t break on stepping out of a function if it\u0027s returning via the implicit `return %_AsyncFunctionReject()` line. This CL changes it so it does break on that return. I don\u0027t know why it doesn\u0027t break there. It feels to me like it should. Is the no breaking intentional?",
+      "parentUuid": "0a1a9ca6_9ea5b826",
+      "revId": "efe3c7dbba64e57e2a159b738f7b90217e1b1b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
