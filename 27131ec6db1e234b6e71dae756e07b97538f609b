@@ -142,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe4106e_0ef5af26",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 2686,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T23:29:17Z",
+      "side": 1,
+      "message": "Looks good to me, thanks!",
+      "parentUuid": "1727a574_c87a2a83",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e315a5e_e31a9874",
@@ -520,6 +538,24 @@
       "side": 1,
       "message": "I wanted to discuss this with you. The current implementation creates a proxy for the accessor storage name and immediately binds it to the variable declared in the class scope that will eventually hold the private symbol object. This variable is available in class parsing but not in when parsing the lazily compiled function in `Parser::DoParseFunction`, so I\u0027d need a way to make this variable (or a name for a variable lookup) available in `Parser::DoParseFunction`. I\u0027m don\u0027t know how to do this, so I\u0027d appreciate any input here.",
       "parentUuid": "df21a254_61f43f25",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa583027_c777bbe9",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T23:29:17Z",
+      "side": 1,
+      "message": "Good question, I\u0027d imagine whatever you do here should mirror whatever a manually written getter that references a private name does, i.e. what the scope does for `foo() { return this.#foo }`.\n\nInstead of binding your `VariableProxy` directly, I think you\u0027d do what `DeclarePrivateClassMember` does [1]. Does that work?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/parsing/parser.cc;l\u003d3270-3284?q\u003dDeclarePrivateClass\u0026ss\u003dchromium",
+      "parentUuid": "2b30e65a_3f6b551b",
       "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

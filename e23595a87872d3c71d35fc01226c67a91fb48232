@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90884a81_56d220a8",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2486,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T23:29:17Z",
+      "side": 1,
+      "message": "C++ question: is this supposed to be `friend class`, or does a bare `friend` mean something else?",
+      "range": {
+        "startLine": 2486,
+        "startChar": 2,
+        "endLine": 2486,
+        "endChar": 8
+      },
+      "revId": "e23595a87872d3c71d35fc01226c67a91fb48232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aaf0d3a_c6f02bc8",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T23:29:17Z",
+      "side": 1,
+      "message": "Maybe fold the `DCHECK_NOT_NULL` into the auto-accessor predicate with a `DCHECK_IMPLIES` on the return value?",
+      "revId": "e23595a87872d3c71d35fc01226c67a91fb48232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df796d29_31d9e61b",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T23:29:17Z",
+      "side": 1,
+      "message": "Reading the comment above about deduping, I\u0027m guessing this method and the concept of synthetic context variables exist because of `var` stuff? Private names can\u0027t be duplicate and have an entirely different scope analysis than non-private names, so I think you should copy how normal private names are created.",
+      "revId": "e23595a87872d3c71d35fc01226c67a91fb48232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
