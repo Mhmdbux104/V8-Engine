@@ -218,16 +218,16 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   };
 
   // Access the entry at the specified index.
-  Entry& at(uint32_t index);
-  const Entry& at(uint32_t index) const;
+  V8_INLINE Entry& at(uint32_t index);
+  V8_INLINE const Entry& at(uint32_t index) const;
 
   // Returns an iterator that can be used to perform multiple write operations
   // without switching the write-protections all the time (if IsWriteProtected
   // is true).
-  WriteIterator iter_at(uint32_t index);
+  V8_INLINE WriteIterator iter_at(uint32_t index);
 
   // Returns true if this table has been initialized.
-  bool is_initialized() const;
+  V8_INLINE bool is_initialized() const;
 
   // Returns the base address of this table.
   Address base() const;
@@ -237,57 +237,61 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   // If there are no free entries, then this will extend the space by
   // allocating a new segment.
   // This method is atomic and can be called from background threads.
-  uint32_t AllocateEntry(Space* space);
+  V8_INLINE uint32_t AllocateEntry(Space* space);
 
   // Attempts to allocate an entry in the given space below the specified index.
   //
   // If there are no free entries at a lower index, this method will fail and
   // return zero. This method will therefore never allocate a new segment.
   // This method is atomic and can be called from background threads.
-  uint32_t AllocateEntryBelow(Space* space, uint32_t threshold_index);
+  V8_INLINE uint32_t AllocateEntryBelow(Space* space, uint32_t threshold_index);
 
   // Try to allocate the first entry of the freelist.
   //
   // This method is mostly a wrapper around an atomic compare-and-swap which
   // replaces the current freelist head with the next entry in the freelist,
   // thereby allocating the entry at the start of the freelist.
-  bool TryAllocateEntryFromFreelist(Space* space, FreelistHead freelist);
+  V8_INLINE bool TryAllocateEntryFromFreelist(Space* space,
+                                              FreelistHead freelist);
 
-  // Allocate a new segment and add it to the given space.
-  //
-  // This should only be called when the freelist of the space is currently
-  // empty. It will then refill the freelist with all entries in the newly
-  // allocated segment.
-  FreelistHead Extend(Space* space);
+  // Not atomic and should only be used if you have exclusive access to the
+  // freelist.
+  V8_INLINE uint32_t
+  AllocateEntryFromFreelistNonAtomic(FreelistHead* freelist_head);
+
+  // Free an entry by atomically adding it back to the freelist.
+  V8_INLINE void FreeEntry(std::atomic<FreelistHead>* freelist_head,
+                           uint32_t index);
+
+  // Atomically link a freelist into the current freelist head.
+  V8_INLINE FreelistHead LinkFreelist(std::atomic<FreelistHead>* freelist_head,
+                                      FreelistHead new_freelist,
+                                      uint32_t last_element);
 
   // Allocate a new segment in this table.
   //
-  // The memory of the newly allocated segment is guaranteed to be
-  // zero-initialized.
-  Segment AllocateTableSegment();
+  // The segment is initialized with freelist entries.
+  V8_INLINE std::pair<Segment, FreelistHead> AllocateTableSegment();
 
   // Free the specified segment of this table.
   //
   // The memory of this segment will afterwards be inaccessible.
-  void FreeTableSegment(Segment segment);
+  V8_INLINE void FreeTableSegment(Segment segment);
 
  public:
   // Initializes the given space for use with this table.
-  void InitializeSpace(Space* space);
+  V8_INLINE void InitializeSpace(Space* space);
 
   // Deallocates all segments owned by the given space.
-  void TearDownSpace(Space* space);
+  V8_INLINE void TearDownSpace(Space* space);
 
  protected:
   // Initializes the table by reserving the backing memory, allocating an
   // initial segment, and populating the freelist.
-  void Initialize();
+  V8_INLINE void Initialize();
 
   // Deallocates all memory associated with this table.
-  void TearDown();
-
-  // Extends the given space with the given segment.
-  FreelistHead Extend(Space* space, Segment segment);
+  V8_INLINE void TearDown();
 
   // The pointer to the base of the virtual address space backing this table.
   // All entry accesses happen through this pointer.
