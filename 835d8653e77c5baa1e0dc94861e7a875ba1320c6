@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00e323c_7b70070c",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T23:59:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fbdbf177_c4ee548a",
+      "revId": "835d8653e77c5baa1e0dc94861e7a875ba1320c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3751d14d_46d5178f",

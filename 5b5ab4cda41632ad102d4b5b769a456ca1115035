@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83bef08_99b107d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T23:59:38Z",
+      "side": 1,
+      "message": "lgtm with `MaybeHandle` -\u003e `Handle`.",
+      "revId": "5b5ab4cda41632ad102d4b5b769a456ca1115035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ab981c1_f9c35f60",
+        "filename": "src/execution/messages.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T23:59:38Z",
+      "side": 1,
+      "message": "This can be a `Handle` now, I think.",
+      "range": {
+        "startLine": 761,
+        "startChar": 0,
+        "endLine": 761,
+        "endChar": 11
+      },
+      "revId": "5b5ab4cda41632ad102d4b5b769a456ca1115035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
