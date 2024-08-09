@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d659dc71_5d652b15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-08-09T19:01:42Z",
+      "side": 1,
+      "message": "Thanks for confirming, lgtm again. Adding syg@ as a second reviewer.",
+      "revId": "63f9afa68140dc81d831f5e2555f0e42437a7962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
