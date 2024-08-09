@@ -1606,6 +1606,13 @@ void Heap::CreateInitialMutableObjects() {
     set_async_dispose_from_sync_dispose_shared_fun(*info);
   }
 
+  // Decorators
+  {
+    Handle<SharedFunctionInfo> info =
+        CreateSharedFunctionInfo(isolate_, Builtin::kAddInitializer, 1);
+    set_add_initializer_sfi(*info);
+  }
+
   // Trusted roots:
   // TODO(saelo): these would ideally be read-only and shared, but we currently
   // don't have a trusted RO space.
