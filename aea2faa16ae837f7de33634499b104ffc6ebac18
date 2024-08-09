@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "289f7965_d3a5f1c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T23:47:56Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "aea2faa16ae837f7de33634499b104ffc6ebac18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9e49e4_7e869431",
+        "filename": "test/mjsunit/harmony/suppressed-error.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T23:47:56Z",
+      "side": 1,
+      "message": "Typo: `secondError`",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "aea2faa16ae837f7de33634499b104ffc6ebac18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
