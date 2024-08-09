@@ -234,6 +234,14 @@ void FeedbackVector::set_interrupt_budget_reset_by_ic_change(bool value) {
   set_flags(InterruptBudgetResetByIcChangeBit::update(flags(), value));
 }
 
+bool FeedbackVector::deoptimized_maglevved_code() const {
+  return DeoptimizedMaglevvedCodeBit::decode(flags());
+}
+
+void FeedbackVector::set_deoptimized_maglevved_code(bool value) {
+  set_flags(DeoptimizedMaglevvedCodeBit::update(flags(), value));
+}
+
 std::optional<Tagged<Code>> FeedbackVector::GetOptimizedOsrCode(
     Isolate* isolate, FeedbackSlot slot) {
   Tagged<MaybeObject> maybe_code = Get(isolate, slot);
