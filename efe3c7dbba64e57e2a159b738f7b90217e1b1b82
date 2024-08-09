@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c468e10_123b0ec7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T00:24:41Z",
+      "side": 1,
+      "message": "Leszek, with both Toon and Marja OOO, PTAL.\n\nSimon, PTAL at the inspector test comments.",
+      "revId": "efe3c7dbba64e57e2a159b738f7b90217e1b1b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

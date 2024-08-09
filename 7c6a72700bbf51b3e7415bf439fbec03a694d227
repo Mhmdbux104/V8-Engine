@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "096cc94c_6c5a722b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T00:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3de7ef71_6f81e779",
+      "revId": "7c6a72700bbf51b3e7415bf439fbec03a694d227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d10fe67_f1621d39",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-08-06T22:38:09Z",
       "side": 1,
       "message": "If we are in the repl mode, this value should be `HandlerTable::UNCAUGHT_ASYNC_AWAIT`. This could be behind some of the inspector test failures.\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/ast/ast.h;l\u003d825",
+      "range": {
+        "startLine": 1791,
+        "startChar": 4,
+        "endLine": 1791,
+        "endChar": 51
+      },
+      "revId": "7c6a72700bbf51b3e7415bf439fbec03a694d227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a817bbe_8b39743d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-09T00:24:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1d10fe67_f1621d39",
       "range": {
         "startLine": 1791,
         "startChar": 4,
