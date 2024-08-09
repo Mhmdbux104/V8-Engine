@@ -371,6 +371,7 @@ class RootVisitor;
     AsyncDisposableStackOnRejectedSharedFun)                                   \
   V(SharedFunctionInfo, async_dispose_from_sync_dispose_shared_fun,            \
     AsyncDisposeFromSyncDisposeSharedFun)                                      \
+  V(SharedFunctionInfo, add_initializer_sfi, AddInitializerSFI)                \
   TRUSTED_ROOT_LIST(V)
 
 // These root references can be updated by the mutator.

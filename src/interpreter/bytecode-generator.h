@@ -375,7 +375,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void BuildPrivateMethods(ClassLiteral* expr, bool is_static,
                            Register home_object);
   void BuildClassProperty(ClassLiteral::Property* property);
-  void BuildClassLiteral(ClassLiteral* expr, Register name);
+  void BuildClassLiteral(ClassLiteral* expr, Register name,
+                         RegisterList decorators);
   void VisitClassLiteral(ClassLiteral* expr, Register name);
   void VisitNewTargetVariable(Variable* variable);
   void VisitThisFunctionVariable(Variable* variable);
