@@ -129,7 +129,7 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '354f934577563745b59a9ccd95cfc6d0e289edee',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '9c8e2f1a26cea5bd556e34feb8decc3f200c8b3e',
   'buildtools':
     Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '19268125543e152a215808913dacafe77ecae63f',
   'buildtools/linux64': {
@@ -239,7 +239,7 @@ deps = {
     'condition': "checkout_centipede_deps",
   },
   'third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + '4d7a5cdcd7cb2ffed0363dc2ad49914fb823f708',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + '2ebd180cb2e83ea349e9ab032d4b49ec26c4bcf6',
     'condition': 'checkout_android',
   },
   'third_party/clang-format/script':
@@ -253,7 +253,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '5f6542c176c1c46ca661885b7c9871206c31760a',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '776298987617eb544c5ef03bc8e67c7f2d0fdcbc',
   'third_party/fp16/src':
     Var('chromium_url') + '/external/github.com/Maratyszcza/FP16.git' + '@' + '0a92994d729ff76a58f692d3028ca1b64b145d91',
   'third_party/fuchsia-gn-sdk': {
