@@ -88,6 +88,24 @@
       "parentUuid": "55da8eba_a545dec0",
       "revId": "9dcb373eff6ba6671132cbab05db06bf831a8e6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "184c6d24_29b38f58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-12T02:28:27Z",
+      "side": 1,
+      "message": "Hi Olivier, the previous profile guided early optimization moved about minimum_invocations_after_ic_update (500) from before maglev to after maglev if kEarlyMaglev, I changed invocation_count_for_turbofan_if_profile_guided_non_turbofan to invocation_count_for_turbofan + minimum_invocations_after_ic_update, there is 0.3% overall score improvement in the new pinpoint test. What do you think of the latest version?",
+      "parentUuid": "57fa558e_8e512a31",
+      "revId": "9dcb373eff6ba6671132cbab05db06bf831a8e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
