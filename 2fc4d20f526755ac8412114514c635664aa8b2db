@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3087174a_7f5697ab",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-12T12:00:10Z",
+      "side": 1,
+      "message": "Solved",
+      "parentUuid": "ef25bc93_76e39c52",
+      "range": {
+        "startLine": 1410,
+        "startChar": 23,
+        "endLine": 1410,
+        "endChar": 43
+      },
+      "revId": "2fc4d20f526755ac8412114514c635664aa8b2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ea1d71d_ac3b9fef",
@@ -148,6 +172,24 @@
       "side": 1,
       "message": "`\nbool IsLive(node_t node) const { return !IsDefined(node) \u0026\u0026 IsUsed(node); }\n`\n\nFrom what I have understood, a node `IsLive` if it is used as operand by some node and has not been defined as destination register in some instructions. I guess what matters most here is the fact that the node is `!IsDefined` ?\nIn any case, `IsUsed(node)` returns always true for nodes with effect `required_when_unused` which should not matter if we are looking for a better operand.",
       "parentUuid": "3a4f32c1_7fbe3e47",
+      "revId": "2fc4d20f526755ac8412114514c635664aa8b2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b28db13_fec256e3",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-12T12:00:10Z",
+      "side": 1,
+      "message": "Thanks, that seems reasonable. 😊",
+      "parentUuid": "5fc56252_601b285f",
       "revId": "2fc4d20f526755ac8412114514c635664aa8b2db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
