@@ -88,6 +88,24 @@
       "parentUuid": "e238fab5_5a062af0",
       "revId": "0dcc3d753a944f26e3cd46a86f6719f4de03eca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4206d2_878cc3c0",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-12T21:39:04Z",
+      "side": 1,
+      "message": "Because `name_proxy-\u003evar()` contains the private symbol key for the backing storage, which is not exposed to JS and is not the actual value of the backing storage, which is the return value of the getter.",
+      "parentUuid": "70f07d0a_7958fff1",
+      "revId": "0dcc3d753a944f26e3cd46a86f6719f4de03eca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
