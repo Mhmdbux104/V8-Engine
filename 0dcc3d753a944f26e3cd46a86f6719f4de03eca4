@@ -106,6 +106,24 @@
       "parentUuid": "70f07d0a_7958fff1",
       "revId": "0dcc3d753a944f26e3cd46a86f6719f4de03eca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e20d9eb8_9c52acc8",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-12T21:50:27Z",
+      "side": 1,
+      "message": "Ah, sorry I was confused, you need to do a keyed load on the receiver, quite right. \n\nAnd I suppose doing a new statement and performing the logic in the bytecode generator is simpler than generating a full synthetic AST (i.e. a `factory-\u003eNewProperty(...)`) that does the same thing? If so that seems fine to me, and my suggestion is to go 100% and make the _entire_ body of the generated getter/setter a single opaque statement node that generates the keyed load and a return in the bytecode-generator.",
+      "parentUuid": "df4206d2_878cc3c0",
+      "revId": "0dcc3d753a944f26e3cd46a86f6719f4de03eca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
