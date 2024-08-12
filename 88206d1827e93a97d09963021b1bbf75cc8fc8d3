@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09fde5d1_290f3623",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-12T22:25:55Z",
+      "side": 1,
+      "message": "Nice! This looks like a great simplification to boot.",
+      "revId": "88206d1827e93a97d09963021b1bbf75cc8fc8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec3808b2_45bdf352",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-12T22:25:55Z",
+      "side": 1,
+      "message": "The loop building is unnecessary when `has_await_using` is false, right? Please only build the loop `if (has_await_using)`, otherwise emit a single call to `Runtime::kDisposeDisposableStack`.",
+      "revId": "88206d1827e93a97d09963021b1bbf75cc8fc8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
