@@ -10,6 +10,7 @@
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/interpreter.h"
 #include "src/objects/objects-inl.h"
+#include "test/common/flag-utils.h"
 #include "test/unittests/interpreter/bytecode-expectations-printer.h"
 #include "test/unittests/test-utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
@@ -2793,6 +2794,81 @@ TEST_F(BytecodeGeneratorTest, PrivateAccessorDeclaration) {
                      LoadGolden("PrivateAccessorDeclaration.golden")));
 }
 
+TEST_F(BytecodeGeneratorTest, PrivateAutoAccessorDeclaration) {
+  FLAG_SCOPE(js_decorators);
+  std::string snippets[] = {
+      "{\n"
+      "  class A {\n"
+      "    accessor #a;\n"
+      "    constructor() {\n"
+      "      this.#a = 1;\n"
+      "    }\n"
+      "  }\n"
+      "  class B {\n"
+      "    accessor #a = 1;\n"
+      "  }\n"
+      "  new A;\n"
+      "  new B;\n"
+      "}\n",
+
+      "{\n"
+      "  class A extends class {} {\n"
+      "    accessor #a;\n"
+      "    constructor() {\n"
+      "      super();\n"
+      "      this.#a = 1;\n"
+      "    }\n"
+      "  }\n"
+      "\n"
+      "  class B extends class {} {\n"
+      "    accessor #a = 1;\n"
+      "    accessor #b = this.#a;\n"
+      "    foo() { return this.#a; }\n"
+      "    bar(v) { this.#b = v; }\n"
+      "    constructor() {\n"
+      "      super();\n"
+      "      this.foo();\n"
+      "      this.bar(3);\n"
+      "    }\n"
+      "  }\n"
+      "\n"
+      "  class C extends B {\n"
+      "    accessor #a = 2;\n"
+      "    constructor() {\n"
+      "      (() => super())();\n"
+      "    }\n"
+      "  }\n"
+      "\n"
+      "  new A;\n"
+      "  new B;\n"
+      "  new C;\n"
+      "}\n"};
+  CHECK(CompareTexts(BuildActual(printer(), snippets),
+                     LoadGolden("PrivateAutoAccessorDeclaration.golden")));
+}
+
+TEST_F(BytecodeGeneratorTest, PrivateAutoAccessorAccess) {
+  FLAG_SCOPE(js_decorators);
+  printer().set_wrap(false);
+  printer().set_test_function_name("test");
+
+  std::string snippets[] = {
+      "class A {\n"
+      "  accessor #a = 1\n"
+      "\n"
+      "  constructor() {\n"
+      "    this.#a++;\n"
+      "    this.#a = 1;\n"
+      "    return this.#a;\n"
+      "  }\n"
+      "}\n"
+      "var test = A;\n"
+      "new test;\n"};
+
+  CHECK(CompareTexts(BuildActual(printer(), snippets),
+                     LoadGolden("PrivateAutoAccessorAccess.golden")));
+}
+
 TEST_F(BytecodeGeneratorTest, StaticClassFields) {
   std::string snippets[] = {
       "{\n"
@@ -2849,6 +2925,71 @@ TEST_F(BytecodeGeneratorTest, StaticClassFields) {
 
   CHECK(CompareTexts(BuildActual(printer(), snippets),
                      LoadGolden("StaticClassFields.golden")));
+}
+
+TEST_F(BytecodeGeneratorTest, StaticPrivateAutoAccessorDeclaration) {
+  FLAG_SCOPE(js_decorators);
+  std::string snippets[] = {
+      "{\n"
+      "  class A {\n"
+      "    static accessor #a;\n"
+      "    static {\n"
+      "      this.#a = 1;\n"
+      "    }\n"
+      "  }\n"
+      "  class B {\n"
+      "    static accessor #a = 1;\n"
+      "  }\n"
+      "  new A;\n"
+      "  new B;\n"
+      "}\n",
+
+      "{\n"
+      "  class A extends class {} {\n"
+      "    static accessor #a;\n"
+      "    static {\n"
+      "      this.#a = 1;\n"
+      "    }\n"
+      "  }\n"
+      "\n"
+      "  class B extends class {} {\n"
+      "    static accessor #a = 1;\n"
+      "    static accessor #b = this.#a;\n"
+      "    static foo() { return this.#a; }\n"
+      "    static bar(v) { this.#b = v; }\n"
+      "    static {\n"
+      "      this.foo();\n"
+      "      this.bar(3);\n"
+      "    }\n"
+      "  }\n"
+      "\n"
+      "  new A;\n"
+      "  new B;\n"
+      "}\n"};
+  CHECK(
+      CompareTexts(BuildActual(printer(), snippets),
+                   LoadGolden("StaticPrivateAutoAccessorDeclaration.golden")));
+}
+
+TEST_F(BytecodeGeneratorTest, StaticPrivateAutoAccessorAccess) {
+  FLAG_SCOPE(js_decorators);
+  printer().set_wrap(false);
+  printer().set_test_function_name("test");
+
+  std::string snippets[] = {
+      "class A {\n"
+      "  static accessor #a = 1\n"
+      "\n"
+      "  static {\n"
+      "    this.#a++;\n"
+      "    this.#a = 1;\n"
+      "  }\n"
+      "}\n"
+      "var test = A;\n"
+      "new test;\n"};
+
+  CHECK(CompareTexts(BuildActual(printer(), snippets),
+                     LoadGolden("StaticPrivateAutoAccessorAccess.golden")));
 }
 
 TEST_F(BytecodeGeneratorTest, Generators) {
