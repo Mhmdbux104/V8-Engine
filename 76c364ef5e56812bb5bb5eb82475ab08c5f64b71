@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2feb7b_0a003cd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-12T11:43:00Z",
+      "side": 1,
+      "message": "lgtm % a GC review for the black marking part",
+      "revId": "76c364ef5e56812bb5bb5eb82475ab08c5f64b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce0a2cb6_56418be3",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-12T11:43:00Z",
+      "side": 1,
+      "message": "can you get a GC person to check this?",
+      "range": {
+        "startLine": 252,
+        "startChar": 27,
+        "endLine": 252,
+        "endChar": 45
+      },
+      "revId": "76c364ef5e56812bb5bb5eb82475ab08c5f64b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
