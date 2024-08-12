@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35c460fa_6cd7e36f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-12T09:22:14Z",
+      "side": 1,
+      "message": "In general I think we can assume (reasonably) full C++20 support from September onwards, at which point the spaceship operator and concepts changes (minus the version-based compatibility hacks) would make sense as a cleanup. Ideally we would just land this at that point with the TODOs already done, and not supporting multiple versions -- if Peter needs it to land earlier to unblock some other work, I\u0027m ok with the temporary version checking. The fact that it\u0027s on the API is a bit unfortunate but, to be fair, these changes are close enough to non-observable that it\u0027s not a huge deal.",
+      "parentUuid": "7bbb2b42_32a47903",
+      "revId": "389f152db38ec828328c3951e663ab06d24e94f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01a71690_2a509428",
         "filename": "include/v8-internal.h",
         "patchSetId": 6
