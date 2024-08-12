@@ -124,6 +124,24 @@
       "parentUuid": "df4206d2_878cc3c0",
       "revId": "0dcc3d753a944f26e3cd46a86f6719f4de03eca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b0d2ea4_b229755d",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-12T21:58:48Z",
+      "side": 1,
+      "message": "Yes, I think having the logic in the bytecode generator is simpler that generating the AST. Moved the return logic into `VisitAutoAccessorGetterStatement`.",
+      "parentUuid": "e20d9eb8_9c52acc8",
+      "revId": "0dcc3d753a944f26e3cd46a86f6719f4de03eca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
