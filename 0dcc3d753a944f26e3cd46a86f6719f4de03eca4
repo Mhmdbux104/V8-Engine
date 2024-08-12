@@ -34,6 +34,24 @@
       "parentUuid": "4999b52a_66d64e88",
       "revId": "0dcc3d753a944f26e3cd46a86f6719f4de03eca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dde7df7_2abc1409",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-12T20:58:40Z",
+      "side": 1,
+      "message": "That doesn\u0027t answer my question: but why? VariableProxies are frequently resolved to Variables from outer scopes. Why this intermediate assignment to `.result`?",
+      "parentUuid": "6a76deb1_fd100be4",
+      "revId": "0dcc3d753a944f26e3cd46a86f6719f4de03eca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
