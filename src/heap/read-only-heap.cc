@@ -247,6 +247,7 @@ ReadOnlyHeap::ReadOnlyHeap(ReadOnlySpace* ro_space)
 #ifdef V8_ENABLE_SANDBOX
   GetProcessWideCodePointerTable()->InitializeSpace(&code_pointer_space_);
   GetProcessWideJSDispatchTable()->InitializeSpace(&js_dispatch_table_space_);
+  js_dispatch_table_space_.set_allocate_black(true);
   // TODO(olivf, 42204201): We should also `AttachSpaceToReadOnlySegment` here,
   // however that requires a bit of a dance to initialize the dispatch table at
   // the exact right momemnt in Isolate::Init.
