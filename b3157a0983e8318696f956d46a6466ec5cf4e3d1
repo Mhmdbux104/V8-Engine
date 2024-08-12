@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ea8fd7_e086add1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-12T12:53:49Z",
+      "side": 1,
+      "message": "LGTM\n\n+cbruni as owner of src/api",
+      "revId": "b3157a0983e8318696f956d46a6466ec5cf4e3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -110,6 +110,30 @@
       },
       "revId": "24b13162f8be79272aa46d6779783e79af354986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b93f6cfa_e10436fd",
+        "filename": "src/api/api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-12T12:53:49Z",
+      "side": 1,
+      "message": "You are right. I mixed up something in my head in my sketched scenario in my comment.",
+      "parentUuid": "21bdac7d_62b8cb40",
+      "range": {
+        "startLine": 488,
+        "startChar": 46,
+        "endLine": 488,
+        "endChar": 48
+      },
+      "revId": "24b13162f8be79272aa46d6779783e79af354986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
