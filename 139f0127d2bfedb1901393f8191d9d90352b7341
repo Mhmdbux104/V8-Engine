@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb5efba_01675c25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-12T14:53:12Z",
+      "side": 1,
+      "message": "I just realized that Nico is out as well. @jkummerow@chromium.org would be another good candidate.",
+      "parentUuid": "c9d13738_0c2a2768",
+      "revId": "139f0127d2bfedb1901393f8191d9d90352b7341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "139ff626_48d3bd14",
