@@ -111,6 +111,30 @@
       },
       "revId": "d963aacff3d833dbbe3dbc9621e5a882d6b66e28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bc68314_26df089b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3110,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-12T17:13:27Z",
+      "side": 1,
+      "message": "Very good point, at the very least the message should have the name of the property. I\u0027m leaning towards using the `\u003cpropertyName\u003e accessor storage` name from the spec, but there are some questions on when to create the string and when to internalize it (and maybe some special handling for computed names). I\u0027ll add your observation to the TODO and I\u0027ll follow up in another CL before shipping. Leaving it as unresolved so the conversation is not hidden from @syg@chromium.org.",
+      "parentUuid": "3619399d_766856ff",
+      "range": {
+        "startLine": 3110,
+        "startChar": 12,
+        "endLine": 3110,
+        "endChar": 59
+      },
+      "revId": "d963aacff3d833dbbe3dbc9621e5a882d6b66e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
