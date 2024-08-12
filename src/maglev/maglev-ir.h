@@ -192,6 +192,8 @@ class ExceptionHandlerInfo;
   V(HasInPrototypeChain)                            \
   V(InitialValue)                                   \
   V(LoadTaggedField)                                \
+  V(LoadTaggedFieldForProperty)                     \
+  V(LoadTaggedFieldForContextSlot)                  \
   V(LoadDoubleField)                                \
   V(LoadTaggedFieldByFieldIndex)                    \
   V(LoadFixedArrayElement)                          \
@@ -801,9 +803,9 @@ inline bool HasNumberMap(base::Vector<const compiler::MapRef> maps) {
 NODE_BASE_LIST(DEF_FORWARD_DECLARATION)
 #undef DEF_FORWARD_DECLARATION
 
-using NodeIdT = uint32_t;
-static constexpr uint32_t kInvalidNodeId = 0;
-static constexpr uint32_t kFirstValidNodeId = 1;
+using NodeIdT = int32_t;
+static constexpr int32_t kInvalidNodeId = 0;
+static constexpr int32_t kFirstValidNodeId = 1;
 
 // Represents either a direct BasicBlock pointer, or an entry in a list of
 // unresolved BasicBlockRefs which will be mutated (in place) at some point into
@@ -1777,15 +1779,26 @@ class NodeBase : public ZoneObject {
     return std::make_reverse_iterator(&input(input_count() - 1));
   }
 
-  constexpr bool has_id() const { return id_ != kInvalidNodeId; }
+  constexpr bool has_id() const { return id_ >= kFirstValidNodeId; }
   constexpr NodeIdT id() const {
-    DCHECK_NE(id_, kInvalidNodeId);
+    DCHECK_GE(id_, kFirstValidNodeId);
     return id_;
   }
   void set_id(NodeIdT id) {
-    DCHECK_EQ(id_, kInvalidNodeId);
-    DCHECK_NE(id, kInvalidNodeId);
+    DCHECK_GE(id, kFirstValidNodeId);
+    DCHECK_LT(id_, kFirstValidNodeId);
     id_ = id;
+  }
+
+  constexpr int bc_offset() const {
+    DCHECK_LT(id_, kInvalidNodeId);
+    return -id_ - 2;
+  }
+  void set_bc_offset(int bc_offset) {
+    static_assert(kFunctionEntryBytecodeOffset == -1);
+    DCHECK_GE(bc_offset, -1);
+    id_ = -(bc_offset + 2);
+    DCHECK_LT(id_, kFirstValidNodeId);
   }
 
   template <typename RegisterT>
@@ -6763,11 +6776,13 @@ class PolymorphicAccessInfo {
   };
 };
 
-class LoadTaggedField : public FixedInputValueNodeT<1, LoadTaggedField> {
-  using Base = FixedInputValueNodeT<1, LoadTaggedField>;
+template <typename Derived = LoadTaggedField>
+class AbstractLoadTaggedField : public FixedInputValueNodeT<1, Derived> {
+  using Base = FixedInputValueNodeT<1, Derived>;
+  using Base::result;
 
  public:
-  explicit LoadTaggedField(uint64_t bitfield, const int offset)
+  explicit AbstractLoadTaggedField(uint64_t bitfield, const int offset)
       : Base(bitfield), offset_(offset) {}
 
   static constexpr OpProperties kProperties = OpProperties::CanRead();
@@ -6776,6 +6791,7 @@ class LoadTaggedField : public FixedInputValueNodeT<1, LoadTaggedField> {
 
   int offset() const { return offset_; }
 
+  using Base::input;
   static constexpr int kObjectIndex = 0;
   Input& object_input() { return input(kObjectIndex); }
 
@@ -6785,8 +6801,43 @@ class LoadTaggedField : public FixedInputValueNodeT<1, LoadTaggedField> {
 
   auto options() const { return std::tuple{offset()}; }
 
+  using Base::decompresses_tagged_result;
+
  private:
   const int offset_;
+};
+
+class LoadTaggedField : public AbstractLoadTaggedField<LoadTaggedField> {
+  using Base = AbstractLoadTaggedField<LoadTaggedField>;
+
+ public:
+  explicit LoadTaggedField(uint64_t bitfield, const int offset)
+      : Base(bitfield, offset) {}
+};
+
+class LoadTaggedFieldForProperty
+    : public AbstractLoadTaggedField<LoadTaggedFieldForProperty> {
+  using Base = AbstractLoadTaggedField<LoadTaggedFieldForProperty>;
+
+ public:
+  explicit LoadTaggedFieldForProperty(uint64_t bitfield, const int offset,
+                                      compiler::NameRef name)
+      : Base(bitfield, offset), name_(name) {}
+  compiler::NameRef name() { return name_; }
+
+  auto options() const { return std::tuple{offset(), name_}; }
+
+ private:
+  compiler::NameRef name_;
+};
+
+class LoadTaggedFieldForContextSlot
+    : public AbstractLoadTaggedField<LoadTaggedFieldForContextSlot> {
+  using Base = AbstractLoadTaggedField<LoadTaggedFieldForContextSlot>;
+
+ public:
+  explicit LoadTaggedFieldForContextSlot(uint64_t bitfield, const int offset)
+      : Base(bitfield, offset) {}
 };
 
 class LoadDoubleField : public FixedInputValueNodeT<1, LoadDoubleField> {
