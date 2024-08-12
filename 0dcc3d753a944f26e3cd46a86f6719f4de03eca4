@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4999b52a_66d64e88",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-12T20:45:40Z",
+      "side": 1,
+      "message": "What\u0027s the reason for the `.result` here again instead of returning `name_proxy` directly?",
+      "revId": "0dcc3d753a944f26e3cd46a86f6719f4de03eca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

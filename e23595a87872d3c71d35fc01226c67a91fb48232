@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e0e6b7_b66c17a5",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2486,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-12T20:45:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ece6e77_d7d613e5",
+      "range": {
+        "startLine": 2486,
+        "startChar": 2,
+        "endLine": 2486,
+        "endChar": 8
+      },
+      "revId": "e23595a87872d3c71d35fc01226c67a91fb48232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4aaf0d3a_c6f02bc8",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "I\u0027m not sure what you mean here. I replaced the plain `auto_accessor_info_` access with a `auto_accessor_info()` call, which already has the DCHECK inside.",
       "parentUuid": "4aaf0d3a_c6f02bc8",
+      "revId": "e23595a87872d3c71d35fc01226c67a91fb48232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3931020a_76eeb693",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-12T20:45:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fed4c46d_d1535e5a",
       "revId": "e23595a87872d3c71d35fc01226c67a91fb48232",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
