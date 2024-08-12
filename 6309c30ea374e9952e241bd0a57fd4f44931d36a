@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be37a8db_8bb2dacf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-12T23:42:47Z",
+      "side": 1,
+      "message": "Thanks for the comments. I applied them. The comment on the loop should fix the failures too. Let\u0027s see if CL passed dry run.",
+      "revId": "6309c30ea374e9952e241bd0a57fd4f44931d36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
