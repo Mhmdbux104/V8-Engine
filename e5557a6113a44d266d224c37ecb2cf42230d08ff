@@ -16,6 +16,24 @@
       "message": "Note that the mac arm64 bots are offline for some reason. There is a (google-visibility only) issue to address the issue.",
       "revId": "e5557a6113a44d266d224c37ecb2cf42230d08ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "901cd345_a1b28595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-12T13:43:09Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "658b9c22_e6f7ac40",
+      "revId": "e5557a6113a44d266d224c37ecb2cf42230d08ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
