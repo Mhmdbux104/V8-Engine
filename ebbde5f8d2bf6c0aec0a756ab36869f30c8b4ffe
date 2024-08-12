@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ea672d_640e6a14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-12T15:00:32Z",
+      "side": 1,
+      "message": "Sorry for the spurious whitespace changes -- they\u0027re probably good to do eventually, but mess up the review a bit. LMK if you want me to revert them.",
+      "revId": "ebbde5f8d2bf6c0aec0a756ab36869f30c8b4ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
