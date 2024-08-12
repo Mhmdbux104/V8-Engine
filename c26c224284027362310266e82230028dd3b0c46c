@@ -16,6 +16,24 @@
       "message": "Is there any benefit to use integer store instead of fp store? Both of the cases emit 1 store instruction, right? What\u0027s more, is there any actually benchmark could demonstrate the benefit?",
       "revId": "c26c224284027362310266e82230028dd3b0c46c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d542aab6_d7f9de35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3456009
+      },
+      "writtenOn": "2024-08-12T02:13:52Z",
+      "side": 1,
+      "message": "\u003e Is there any benefit to use integer store instead of fp store? Both of the cases emit 1 store instruction, right? \n\nThe original code will emit 2 instructions, the additional from \"LoadFPRImmediate\" du to condition checker \"IsDoubleZeroRegSet/IsSingleZeroRegSet\", they were initialized false by default. We profiling the performance \u0026 found some hot codes of Builtins in this case.\n\n\u003e What\u0027s more, is there any actually benchmark could demonstrate the benefit?\n\n3 Benchmarks Sunspider, Kraken and Octane as performance test suits, Octan has about 1% - 2% improvement, and the others have no obvious benefit.",
+      "parentUuid": "95507eed_96f10e47",
+      "revId": "c26c224284027362310266e82230028dd3b0c46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
