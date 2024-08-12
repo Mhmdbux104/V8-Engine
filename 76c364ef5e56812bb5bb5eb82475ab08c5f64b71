@@ -63,6 +63,30 @@
       },
       "revId": "76c364ef5e56812bb5bb5eb82475ab08c5f64b71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07c738c_298e399d",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-12T13:04:10Z",
+      "side": 1,
+      "message": "This makes sense to me. Could you please mention in the comment that there is the invariant that targets are in R/O space (otherwise this would break)?",
+      "parentUuid": "e1fee8c2_1d0cf221",
+      "range": {
+        "startLine": 252,
+        "startChar": 27,
+        "endLine": 252,
+        "endChar": 45
+      },
+      "revId": "76c364ef5e56812bb5bb5eb82475ab08c5f64b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
