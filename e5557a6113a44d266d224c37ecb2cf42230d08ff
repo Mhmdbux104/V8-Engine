@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80bf84ad_6f0b692d",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-12T21:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d5ac0da_187060f5",
+      "range": {
+        "startLine": 1275,
+        "startChar": 6,
+        "endLine": 1275,
+        "endChar": 18
+      },
+      "revId": "e5557a6113a44d266d224c37ecb2cf42230d08ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aade7c36_a3e72c57",
@@ -89,6 +113,30 @@
       "writtenOn": "2024-08-12T18:23:52Z",
       "side": 1,
       "message": "nit: limit lines to 80 columns please, again in 681 and 701.",
+      "range": {
+        "startLine": 669,
+        "startChar": 80,
+        "endLine": 669,
+        "endChar": 84
+      },
+      "revId": "e5557a6113a44d266d224c37ecb2cf42230d08ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1ed0754_7344c30a",
+        "filename": "test/mjsunit/wasm/memory64.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-12T21:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aade7c36_a3e72c57",
       "range": {
         "startLine": 669,
         "startChar": 80,
@@ -122,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe9d7f9_8ee5978e",
+        "filename": "test/mjsunit/wasm/memory64.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-12T21:39:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9ccbac2_b2574eb5",
+      "range": {
+        "startLine": 671,
+        "startChar": 6,
+        "endLine": 671,
+        "endChar": 44
+      },
+      "revId": "e5557a6113a44d266d224c37ecb2cf42230d08ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74775b43_04fcce56",
@@ -145,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7682df_f459a752",
+        "filename": "test/mjsunit/wasm/memory64.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-12T21:39:12Z",
+      "side": 1,
+      "message": "Better! :)",
+      "parentUuid": "74775b43_04fcce56",
+      "range": {
+        "startLine": 681,
+        "startChar": 5,
+        "endLine": 681,
+        "endChar": 80
+      },
+      "revId": "e5557a6113a44d266d224c37ecb2cf42230d08ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fc42d01_30ca3da3",
@@ -158,6 +254,30 @@
       "writtenOn": "2024-08-12T18:23:52Z",
       "side": 1,
       "message": "Not sure I follow. This can trap, sure; but with the argument `1n` being passed in line 701 in practice it won\u0027t. Assuming we incorrectly did move the f64 load into the binop later, wouldn\u0027t this test pass just the same? Perhaps a better way to test the right behavior would be to cause some other trap here (e.g. a division by zero, or simply `kExprUnreachable`), and assert that you still get the MemoryOOB trap, which proves that the potentially-trapping instructions were not reordered? (Or am I missing something?)",
+      "range": {
+        "startLine": 689,
+        "startChar": 6,
+        "endLine": 691,
+        "endChar": 16
+      },
+      "revId": "e5557a6113a44d266d224c37ecb2cf42230d08ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b47ab0_3fe26bc9",
+        "filename": "test/mjsunit/wasm/memory64.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-12T21:39:12Z",
+      "side": 1,
+      "message": "You are right, it was wrong. `kExprUnreachable` doesn\u0027t work because it invalidates the code that follows, but I added a trapping div instead.",
+      "parentUuid": "4fc42d01_30ca3da3",
       "range": {
         "startLine": 689,
         "startChar": 6,
