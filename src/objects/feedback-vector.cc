@@ -419,6 +419,7 @@ void FeedbackVector::SetOptimizedCode(IsolateForSandbox isolate,
 void FeedbackVector::ClearOptimizedCode() {
   DCHECK(has_optimized_code());
   DCHECK(maybe_has_maglev_code() || maybe_has_turbofan_code());
+  if (maybe_has_maglev_code()) set_deoptimized_maglevved_code(true);
   set_maybe_optimized_code(ClearedValue(GetIsolate()));
   set_maybe_has_maglev_code(false);
   set_maybe_has_turbofan_code(false);
