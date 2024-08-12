@@ -1008,6 +1008,9 @@
   'staging/Intl402/Temporal/old/islamic-calendars': [FAIL],
   'staging/Intl402/Temporal/old/persian-calendar': [FAIL],
 
+  # https://issues.chromium.org/issues/42203506
+  'staging/explicit-resource-management/exception-handling': [FAIL],
+
   # Timeouts
 
   # Temporal tests fail under i18n and passed in no i18n
