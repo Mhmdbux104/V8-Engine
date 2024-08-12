@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "389f0677_d4c68de7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-12T18:25:13Z",
+      "side": 1,
+      "message": "This CL does not contain the exception handling part. PTAL. Thanks",
+      "revId": "7d38585abf9448e5f7016fa2f36f19ffe9afcd61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
