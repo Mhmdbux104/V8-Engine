@@ -938,6 +938,8 @@
   IF_WASM(V, F16x8Max)                    \
   IF_WASM(V, F16x8Pmin)                   \
   IF_WASM(V, F16x8Pmax)                   \
+  IF_WASM(V, F16x8Qfma)                   \
+  IF_WASM(V, F16x8Qfms)                   \
   IF_WASM(V, I64x2Splat)                  \
   IF_WASM(V, I64x2SplatI32Pair)           \
   IF_WASM(V, I64x2ExtractLane)            \
