@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e255b03_c25c1bb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-08-12T17:34:03Z",
+      "side": 1,
+      "message": "Hi Nico, would you please review this merge? It would be good to double-check that I selected the right branch, because I haven\u0027t done this process very often.",
+      "revId": "12ba9e3fc2f571684ae27018fcfd3031bbab6dc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
