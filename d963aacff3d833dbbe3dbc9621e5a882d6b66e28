@@ -87,6 +87,30 @@
       },
       "revId": "d963aacff3d833dbbe3dbc9621e5a882d6b66e28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3619399d_766856ff",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3110,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-08-12T16:20:40Z",
+      "side": 1,
+      "message": "I think that it would be better to solve this problem in V8 rather than DevTools. Even though these names don\u0027t show up in V8 yet, they will in the subsequent change which adds public auto-accessors. Using public auto-accessors, these names can be visible in script errors, if you do something like the following:\n\n```\nclass A {\n  accessor a;\n}\nObject.getOwnPropertyDescriptor(A.prototype, \u0027a\u0027).get.call({});\n```\n\nThis case is not common usage by any means, and the messages in script errors are generally unspecified, so it\u0027s probably okay from a spec perspective, but it would still be nice to produce a meaningful error here.\n\nI\u0027m marking this thread as unresolved just so that you see this comment, not because I expect any action on it in this CL.",
+      "parentUuid": "1912acd7_35e3f64c",
+      "range": {
+        "startLine": 3110,
+        "startChar": 12,
+        "endLine": 3110,
+        "endChar": 59
+      },
+      "revId": "d963aacff3d833dbbe3dbc9621e5a882d6b66e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
