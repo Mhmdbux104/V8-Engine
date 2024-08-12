@@ -52,6 +52,24 @@
       "parentUuid": "6a76deb1_fd100be4",
       "revId": "0dcc3d753a944f26e3cd46a86f6719f4de03eca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e238fab5_5a062af0",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-12T21:25:27Z",
+      "side": 1,
+      "message": "Oh do you mean that I could directly call `BuildReturn` inside `VisitAutoAccessorGetterStatement` in the bytecode generator instead of using a temporary variable? Good point, I\u0027ll update it.",
+      "parentUuid": "3dde7df7_2abc1409",
+      "revId": "0dcc3d753a944f26e3cd46a86f6719f4de03eca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
