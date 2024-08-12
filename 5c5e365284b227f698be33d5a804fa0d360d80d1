@@ -16,6 +16,29 @@
       "message": "PTAL! Since we are unfolding int32 operations, we can now have int32 bigger than smi max!",
       "revId": "5c5e365284b227f698be33d5a804fa0d360d80d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "913bbe1d_dd67ebda",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-12T14:53:08Z",
+      "side": 1,
+      "message": "you need to do the HeapNumber version too, else this will fall through with a junk `tagged` value.",
+      "range": {
+        "startLine": 863,
+        "startChar": 0,
+        "endLine": 865,
+        "endChar": 5
+      },
+      "revId": "5c5e365284b227f698be33d5a804fa0d360d80d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
