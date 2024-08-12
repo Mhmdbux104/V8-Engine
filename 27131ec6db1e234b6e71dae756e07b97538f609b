@@ -562,6 +562,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee98f1e0_367b6d10",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-12T03:28:14Z",
+      "side": 1,
+      "message": "A manually written getter would have the source code available and would reparse the function if it was lazily compiled or if the bytecode was flushed. The main issue here is that at that point (when [Parser::DoParseFunction](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/parsing/parser.cc;bpv\u003d1;bpt\u003d1;l\u003d979?gsn\u003dDoParseFunction\u0026gs\u003dKYTHE%3A%2F%2Fkythe%3A%2F%2Fchromium.googlesource.com%2Fcodesearch%2Fchromium%2Fsrc%2F%2Fmain%3Flang%3Dc%252B%252B%3Fpath%3Dv8%2Fsrc%2Fparsing%2Fparser.cc%23mVP3gaFBZ2fq2IVxOtY9dy2PZwXcAZBF4cEdtA9gyho)) is called, the name of the variable is not available, e.g. \".accessor-storage-0\".\n\nA possible solution is to name the backing storage variable as `.accessor-storate-\u003cgetter_info_id\u003e`, this id should be available in the shared function info when `Parser::DoParseFunction` is executed (`\u003cgetter_info_id\u003e+1` in case of the setter). And we should be able to write a special case (as it is currently done for constructors) to create an unbound proxy with that name, WDYT?",
+      "parentUuid": "aa583027_c777bbe9",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "faa65e7c_f6c11c4a",
         "filename": "test/unittests/interpreter/bytecode_expectations/PrivateAutoAccessorAccess.golden",
         "patchSetId": 20
@@ -609,6 +627,24 @@
       "side": 1,
       "message": "Then let\u0027s keep these in this CL.",
       "parentUuid": "fb458b13_f5ca5471",
+      "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91e0b7f4_0ad51645",
+        "filename": "test/unittests/interpreter/bytecode_expectations/PrivateAutoAccessorAccess.golden",
+        "patchSetId": 20
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-12T03:28:14Z",
+      "side": 1,
+      "message": "Actually, looks like `generate-bytecode-generator` cannot run with the feature behind a flag, am I missing something? The commands runs successfully if I remove the flag from the code.\n\nFailing bot: https://ci.chromium.org/ui/p/v8/builders/try/v8_linux64_nodcheck_rel/b8741041863948787841/overview",
+      "parentUuid": "6e039af1_2dff3a71",
       "revId": "27131ec6db1e234b6e71dae756e07b97538f609b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

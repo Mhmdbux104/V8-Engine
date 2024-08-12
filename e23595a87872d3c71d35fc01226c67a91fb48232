@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ece6e77_d7d613e5",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2486,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-12T03:28:14Z",
+      "side": 1,
+      "message": "AFAICT either one would work here. But every other class following this patter uses `friend Zone`.",
+      "parentUuid": "90884a81_56d220a8",
+      "range": {
+        "startLine": 2486,
+        "startChar": 2,
+        "endLine": 2486,
+        "endChar": 8
+      },
+      "revId": "e23595a87872d3c71d35fc01226c67a91fb48232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4aaf0d3a_c6f02bc8",
         "filename": "src/ast/ast.h",
         "patchSetId": 25
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fed4c46d_d1535e5a",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2535,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-12T03:28:14Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean here. I replaced the plain `auto_accessor_info_` access with a `auto_accessor_info()` call, which already has the DCHECK inside.",
+      "parentUuid": "4aaf0d3a_c6f02bc8",
+      "revId": "e23595a87872d3c71d35fc01226c67a91fb48232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df796d29_31d9e61b",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 25
@@ -54,6 +96,24 @@
       "writtenOn": "2024-08-09T23:29:17Z",
       "side": 1,
       "message": "Reading the comment above about deduping, I\u0027m guessing this method and the concept of synthetic context variables exist because of `var` stuff? Private names can\u0027t be duplicate and have an entirely different scope analysis than non-private names, so I think you should copy how normal private names are created.",
+      "revId": "e23595a87872d3c71d35fc01226c67a91fb48232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26a9c8e1_e8c36479",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-12T03:28:14Z",
+      "side": 1,
+      "message": "Prior to this CL the synthetic context variables were only used to allocate a context slot that would be filled later with an evaluated computed name. This is similar to what we want to do, but fill it later with a private name. The scope analyzer deduplicates variables with the same name, and we need individual variables, so we just give them different names to avoid it.\n\nThe private name logic in the parser is used to avoid redeclaration of private variables, the private name in the object itself is used for branch checks. Since these names are not exposed to JS and cannot collide with user written private names, we don\u0027t need the logic in the parser, so I think it\u0027s fine to keep it like this and declare the private symbols in the bytecode generator.",
+      "parentUuid": "df796d29_31d9e61b",
       "revId": "e23595a87872d3c71d35fc01226c67a91fb48232",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
