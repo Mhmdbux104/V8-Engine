@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "658b9c22_e6f7ac40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-12T13:41:27Z",
+      "side": 1,
+      "message": "Note that the mac arm64 bots are offline for some reason. There is a (google-visibility only) issue to address the issue.",
+      "revId": "e5557a6113a44d266d224c37ecb2cf42230d08ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

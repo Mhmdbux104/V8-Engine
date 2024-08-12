@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fdb5a61_fe41873e",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-12T13:41:27Z",
+      "side": 1,
+      "message": "Thanks for spotting the missing parentheses in my snippet. 😄",
+      "parentUuid": "b57a94a0_6dcc938e",
+      "range": {
+        "startLine": 364,
+        "startChar": 4,
+        "endLine": 372,
+        "endChar": 5
+      },
+      "revId": "139f0127d2bfedb1901393f8191d9d90352b7341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa217e1d_5b1b04fe",
