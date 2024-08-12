@@ -34,6 +34,138 @@
       "parentUuid": "658b9c22_e6f7ac40",
       "revId": "e5557a6113a44d266d224c37ecb2cf42230d08ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12b7ea0a_0238c1ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-12T18:23:52Z",
+      "side": 1,
+      "message": "LGTM with nits.\n(Earlier participants in the discussion are the actual compiler experts; I\u0027m just providing the additional +1.)",
+      "revId": "e5557a6113a44d266d224c37ecb2cf42230d08ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5ac0da_187060f5",
+        "filename": "src/compiler/backend/instruction-selector-adapter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-12T18:23:52Z",
+      "side": 1,
+      "message": "nit: `{}` please, again in line 1278.",
+      "range": {
+        "startLine": 1275,
+        "startChar": 6,
+        "endLine": 1275,
+        "endChar": 18
+      },
+      "revId": "e5557a6113a44d266d224c37ecb2cf42230d08ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aade7c36_a3e72c57",
+        "filename": "test/mjsunit/wasm/memory64.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-12T18:23:52Z",
+      "side": 1,
+      "message": "nit: limit lines to 80 columns please, again in 681 and 701.",
+      "range": {
+        "startLine": 669,
+        "startChar": 80,
+        "endLine": 669,
+        "endChar": 84
+      },
+      "revId": "e5557a6113a44d266d224c37ecb2cf42230d08ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ccbac2_b2574eb5",
+        "filename": "test/mjsunit/wasm/memory64.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-12T18:23:52Z",
+      "side": 1,
+      "message": "nit: optionally, you can use `...wasmF64Const(0),` instead.",
+      "range": {
+        "startLine": 671,
+        "startChar": 6,
+        "endLine": 671,
+        "endChar": 44
+      },
+      "revId": "e5557a6113a44d266d224c37ecb2cf42230d08ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74775b43_04fcce56",
+        "filename": "test/mjsunit/wasm/memory64.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-12T18:23:52Z",
+      "side": 1,
+      "message": "idea how to shorten: `dont_move_load_if_something_traps_in_between`",
+      "range": {
+        "startLine": 681,
+        "startChar": 5,
+        "endLine": 681,
+        "endChar": 80
+      },
+      "revId": "e5557a6113a44d266d224c37ecb2cf42230d08ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc42d01_30ca3da3",
+        "filename": "test/mjsunit/wasm/memory64.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-12T18:23:52Z",
+      "side": 1,
+      "message": "Not sure I follow. This can trap, sure; but with the argument `1n` being passed in line 701 in practice it won\u0027t. Assuming we incorrectly did move the f64 load into the binop later, wouldn\u0027t this test pass just the same? Perhaps a better way to test the right behavior would be to cause some other trap here (e.g. a division by zero, or simply `kExprUnreachable`), and assert that you still get the MemoryOOB trap, which proves that the potentially-trapping instructions were not reordered? (Or am I missing something?)",
+      "range": {
+        "startLine": 689,
+        "startChar": 6,
+        "endLine": 691,
+        "endChar": 16
+      },
+      "revId": "e5557a6113a44d266d224c37ecb2cf42230d08ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
