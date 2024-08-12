@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bbb2b42_32a47903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-12T09:14:18Z",
+      "side": 1,
+      "message": "I\u0027m a bit torn on this. On the one hand, the change makes sense to me. On the other hand:\n - I\u0027m not in favor of supporting multiple versions, since it introduces visible clutter (especially on the API side). That\u0027s why I\u0027ve been retreating to C++17 with my V8 changes.\n - We\u0027ve been considering deprecating `v8::MemorySpan` in favor of `std::span` when we finally switch to C++20 on all our bots (September, iirc). So there is probably not much reason to support the existing one.\n \nAdding Leszek for another opinion.",
+      "revId": "389f152db38ec828328c3951e663ab06d24e94f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a71690_2a509428",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-12T09:14:18Z",
+      "side": 1,
+      "message": "Please also define the defaulted homogeneous `operator\u003d\u003d` and `operator\u003c\u003d\u003e` (or just the latter, which will implicitly generate the former). The defaulted ones are beneficial since they have `[[nodiscard]]` set by default (among `constexpr` and `noexcept`).",
+      "fixSuggestions": [
+        {
+          "fixId": "90d208bb_f7e87b53",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/v8-internal.h",
+              "range": {
+                "startLine": 1493,
+                "startChar": 0,
+                "endLine": 1493,
+                "endChar": 0
+              },
+              "replacement": "  template \u003ctypename OtherIterator, typename OtherElementType\u003e\n  constexpr bool operator\u003d\u003d(\n      const WrappedIterator\u003cOtherIterator, OtherElementType\u003e\u0026 other)\n      const noexcept {\n    return it_ \u003d\u003d other.base();\n  }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "389f152db38ec828328c3951e663ab06d24e94f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb90e0d_473cafff",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-12T09:14:18Z",
+      "side": 1,
+      "message": "You impose the comparison category here for iterators, which may not necessarily be strong for the embedded iterator (or may not be ordered at all e.g. for the input iterator). To support generality, I think `std::common_comparison_category_t\u003c\u003e` would be preferable here (e.g.\n`std::common_comparison_category_t\u003cdecltype(std::declval\u003cIterator\u0026\u003e() \u003c\u003d\u003e other.base())\u003e` as a trailing return type)",
+      "range": {
+        "startLine": 1501,
+        "startChar": 12,
+        "endLine": 1501,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "40f3e269_ce7617fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/v8-internal.h",
+              "range": {
+                "startLine": 1501,
+                "startChar": 0,
+                "endLine": 1502,
+                "endChar": 0
+              },
+              "replacement": "  constexpr auto operator\u003c\u003d\u003e(\n"
+            },
+            {
+              "path": "include/v8-internal.h",
+              "range": {
+                "startLine": 1505,
+                "startChar": 0,
+                "endLine": 1506,
+                "endChar": 0
+              },
+              "replacement": "      return std::declval\u003cstd::strong_ordering\u003e();\n"
+            },
+            {
+              "path": "include/v8-internal.h",
+              "range": {
+                "startLine": 1507,
+                "startChar": 0,
+                "endLine": 1509,
+                "endChar": 0
+              },
+              "replacement": "    return (it_ \u003c other.base()) ? std::declval\u003cstd::strong_ordering\u003e()\n                                : std::declval\u003cstd::strong_ordering\u003e();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "389f152db38ec828328c3951e663ab06d24e94f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa5aaa57_8d1944a0",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-12T09:14:18Z",
+      "side": 1,
+      "message": "Couldn\u0027t you just use `return it_ \u003c\u003d\u003e other.base()` here and let the compiler deduce the comparison category?\n\nOr perhaps better, `std::compare_three_way` to support strong ordering for pointers?",
+      "range": {
+        "startLine": 1504,
+        "startChar": 0,
+        "endLine": 1508,
+        "endChar": 64
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "af92787b_e2d827d4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/v8-internal.h",
+              "range": {
+                "startLine": 1500,
+                "startChar": 0,
+                "endLine": 1510,
+                "endChar": 0
+              },
+              "replacement": "  template \u003ctypename OtherIterator, typename OtherElementType\u003e constexpr auto\n  operator\u003c\u003d\u003e(const WrappedIterator\u003cOtherIterator, OtherElementType\u003e\u0026 other)\n      const noexcept { return it_ \u003c\u003d\u003e other.base(); }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "389f152db38ec828328c3951e663ab06d24e94f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
