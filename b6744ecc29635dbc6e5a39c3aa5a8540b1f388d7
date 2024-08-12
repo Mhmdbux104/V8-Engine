@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "362afa18_5582cc78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-12T00:00:02Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "b6744ecc29635dbc6e5a39c3aa5a8540b1f388d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab18e0b_6e35666b",
+        "filename": "src/heap/factory-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-12T00:00:02Z",
+      "side": 1,
+      "message": "Adding these allocation type arguments to support the test case needing an allocation in the shared trusted space.",
+      "range": {
+        "startLine": 147,
+        "startChar": 33,
+        "endLine": 147,
+        "endChar": 43
+      },
+      "revId": "b6744ecc29635dbc6e5a39c3aa5a8540b1f388d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82bf84f_1e3e6fab",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-12T00:00:02Z",
+      "side": 1,
+      "message": "This is the actual fix. The rest of the CL is just the test case to reproduce the issue.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "b6744ecc29635dbc6e5a39c3aa5a8540b1f388d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
