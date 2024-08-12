@@ -555,9 +555,10 @@ void JSFunction::EnsureClosureFeedbackCellArray(
     DirectHandle<FeedbackCell> feedback_cell =
         isolate->factory()->NewOneClosureCell(feedback_cell_array);
 #ifdef V8_ENABLE_LEAPTIERING
-    Tagged<BytecodeArray> bytecode = shared->GetBytecodeArray(isolate);
-    feedback_cell->initialize_dispatch_handle(isolate,
-                                              bytecode->parameter_count());
+    // This is a rare case where we copy the dispatch entry from a JSFunction
+    // to its FeedbackCell instead of the other way around.
+    DCHECK_NE(function->dispatch_handle(), kNullJSDispatchHandle);
+    feedback_cell->set_dispatch_handle(function->dispatch_handle());
 #endif  // V8_ENABLE_LEAPTIERING
     function->set_raw_feedback_cell(*feedback_cell, kReleaseStore);
     function->SetInterruptBudget(isolate);
