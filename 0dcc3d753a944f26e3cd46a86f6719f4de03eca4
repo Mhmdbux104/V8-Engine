@@ -16,6 +16,24 @@
       "message": "What\u0027s the reason for the `.result` here again instead of returning `name_proxy` directly?",
       "revId": "0dcc3d753a944f26e3cd46a86f6719f4de03eca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a76deb1_fd100be4",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-12T20:54:31Z",
+      "side": 1,
+      "message": "`name_proxy` is how getters/setters close over the backing storage name. It is a proxy to a variable in the class scope containing the private key of the backing storage. The getter uses it to fetch the backing storage values in the class instance and stores the result into `result_proxy`.",
+      "parentUuid": "4999b52a_66d64e88",
+      "revId": "0dcc3d753a944f26e3cd46a86f6719f4de03eca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
