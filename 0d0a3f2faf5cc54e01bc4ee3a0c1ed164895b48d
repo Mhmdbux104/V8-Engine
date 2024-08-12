@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab3989cf_da5b1fff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-12T23:35:07Z",
+      "side": 1,
+      "message": "Nice tests! Lgtm % nit comments. Thanks for the many rounds.",
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7eee7d4_c81ce2e0",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-12T23:35:07Z",
+      "side": 1,
+      "message": "```suggestion\n  V(AutoAccessorGetterBody)            \\\n  V(AutoAccessorSetterBody)\n```",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 32
+      },
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5d7ca7_616abeb6",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-12T23:35:07Z",
+      "side": 1,
+      "message": "I think the AST printer should print _something_ since it\u0027s for debugging.",
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d591f0_afafc645",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3113,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-12T23:35:07Z",
+      "side": 1,
+      "message": "Nit: Stray \"?",
+      "range": {
+        "startLine": 3113,
+        "startChar": 68,
+        "endLine": 3113,
+        "endChar": 69
+      },
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210f796e_783d85fd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3114,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-12T23:35:07Z",
+      "side": 1,
+      "message": "Nit: Double \"\"",
+      "range": {
+        "startLine": 3114,
+        "startChar": 26,
+        "endLine": 3114,
+        "endChar": 28
+      },
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997129fe_dd1d79f6",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-12T23:35:07Z",
+      "side": 1,
+      "message": "Please add a small comment on how this is handled instead.",
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01dc334b_7d667105",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-12T23:35:07Z",
+      "side": 1,
+      "message": "This comment belongs in `AddSyntheticFunctionDeclaration` now.",
+      "range": {
+        "startLine": 1175,
+        "startChar": 0,
+        "endLine": 1179,
+        "endChar": 19
+      },
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4434ca53_576160b8",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-12T23:35:07Z",
+      "side": 1,
+      "message": "`DCHECK(was_added)`?",
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e9f364d_cea95682",
+        "filename": "test/unittests/parser/parsing-unittest.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 6187,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-12T23:35:07Z",
+      "side": 1,
+      "message": "Let\u0027s also add class static initialization blocks `static { }` as a context for the error cases.",
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
