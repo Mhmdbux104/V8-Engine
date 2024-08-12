@@ -127,6 +127,8 @@ class MaglevCompilationInfo final {
     could_not_inline_all_candidates_ = true;
   }
 
+  bool was_deoptimized() { return was_deoptimized_; }
+
  private:
   MaglevCompilationInfo(
       Isolate* isolate, Handle<JSFunction> function, BytecodeOffset osr_offset,
@@ -161,6 +163,8 @@ class MaglevCompilationInfo final {
 
   // True if some inlinees were skipped due to total size constraints.
   bool could_not_inline_all_candidates_ = false;
+
+  bool was_deoptimized_ = false;
 
   std::unique_ptr<MaglevGraphLabeller> graph_labeller_;
 
