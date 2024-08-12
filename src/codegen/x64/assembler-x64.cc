@@ -86,7 +86,7 @@ bool CpuFeatures::SupportsWasmSimd128() {
 
 void CpuFeatures::ProbeImpl(bool cross_compile) {
   // Only use statically determined features for cross compile (snapshot).
-  if (cross_compile) return;
+  // if (cross_compile) return;
 
 #if V8_HOST_ARCH_IA32 || V8_HOST_ARCH_X64
   base::CPU cpu;
