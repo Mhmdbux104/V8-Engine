@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57a94a0_6dcc938e",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-12T13:31:15Z",
+      "side": 1,
+      "message": "This is indeed much clearer!",
+      "parentUuid": "139ff626_48d3bd14",
+      "range": {
+        "startLine": 364,
+        "startChar": 4,
+        "endLine": 372,
+        "endChar": 5
+      },
+      "revId": "139f0127d2bfedb1901393f8191d9d90352b7341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa217e1d_5b1b04fe",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "515d2d36_3702adb3",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-12T13:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa217e1d_5b1b04fe",
+      "range": {
+        "startLine": 651,
+        "startChar": 8,
+        "endLine": 653,
+        "endChar": 9
+      },
+      "revId": "139f0127d2bfedb1901393f8191d9d90352b7341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "232a1cb5_0f2b0282",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-08-12T12:00:10Z",
       "side": 1,
       "message": "Similarly to the other places, can we add a comment here like \"+1 as a protected load increases the effect level by 1.\"?",
+      "range": {
+        "startLine": 655,
+        "startChar": 62,
+        "endLine": 655,
+        "endChar": 65
+      },
+      "revId": "139f0127d2bfedb1901393f8191d9d90352b7341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f43992b1_d6f3bb24",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-12T13:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "232a1cb5_0f2b0282",
       "range": {
         "startLine": 655,
         "startChar": 62,
