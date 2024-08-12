@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb246f2e_02c19849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-12T10:07:53Z",
+      "side": 1,
+      "message": "ptal again",
+      "revId": "4f846f2853742e729fd0488fb69658c06c40d28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2d52a72_63e06f2e",
@@ -24,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b843eb6c_e4069123",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-12T10:07:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2d52a72_63e06f2e",
+      "range": {
+        "startLine": 301,
+        "startChar": 37,
+        "endLine": 301,
+        "endChar": 71
+      },
+      "revId": "4f846f2853742e729fd0488fb69658c06c40d28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fa91ca3_12dab225",
@@ -37,6 +78,30 @@
       "writtenOn": "2024-08-09T14:22:57Z",
       "side": 1,
       "message": "Do we currently need this or only in the future if the read-only segment actually becomes read-only? And I guess this relies on cmpxchg not performing a write if the two values are equal? We already have a way of allocating entries black, see `AllocateAndInitializeEntry` below. Maybe we could use that instead (e.g. maybe the RO space could always have `allocate_black() \u003d\u003d true`)?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 1
+      },
+      "revId": "4f846f2853742e729fd0488fb69658c06c40d28c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "986f1732_6f0b4957",
+        "filename": "src/sandbox/js-dispatch-table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-12T10:07:53Z",
+      "side": 1,
+      "message": "This is indeed future-proofing. And compare_exchange should not do any writing if the value is unchanged:\n\nhttps://en.cppreference.com/w/cpp/atomic/atomic_ref/compare_exchange\n\u003e Atomically compares the value representation of the referenced object with that of expected, and if those are bitwise-equal, replaces the former with desired (performs a read-modify-write operation). Otherwise, loads the actual value stored in the referenced object into expected (performs a load operation).",
+      "parentUuid": "0fa91ca3_12dab225",
       "range": {
         "startLine": 33,
         "startChar": 0,
