@@ -16,6 +16,23 @@
       "message": "Could you please review this CL?\nI tested the added flag invocation_count_for_delay_maglev \u003d { 600 | 1000 | 1400 } in the last 3 pinpoint tests.",
       "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0184e894_6d54b03d",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1558707
+      },
+      "writtenOn": "2024-08-12T10:14:49Z",
+      "side": 1,
+      "message": "Could you please benchmark the change of moving the `set_cached_tiering_decision(CachedTieringDecision::kNormal)` here in isolation? I wonder how much of the change we see comes from that.",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
