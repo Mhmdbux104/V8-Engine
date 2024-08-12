@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "718b872c_762398b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2024-08-12T03:24:53Z",
+      "side": 1,
+      "message": "v8_mac_arm64_rel infra failed. not due to this CL.\n\nLGTM",
+      "revId": "ee820da5277fbfbf0cb3e45b61a65151083372c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
