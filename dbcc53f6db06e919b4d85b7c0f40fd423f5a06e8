@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43ddece8_37acdb39",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1979,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-13T14:18:11Z",
+      "side": 0,
+      "message": "This was the snippet that the pre-predecessor CL called out as \"temporary\".",
+      "range": {
+        "startLine": 1972,
+        "startChar": 6,
+        "endLine": 1979,
+        "endChar": 7
+      },
+      "revId": "dbcc53f6db06e919b4d85b7c0f40fd423f5a06e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
