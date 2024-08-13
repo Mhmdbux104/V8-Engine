@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7437c8b5_27438451",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-13T14:16:12Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "61ba851db5c3d8a84624f186287cf1702d1d7d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a54a6e_14b909b4",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-13T14:16:12Z",
+      "side": 1,
+      "message": "nit: I\u0027m not a fan of declaring a variable inside the condition like that (I think it hinders readability). On the other hand, `running_from_client_isolate_and_allocating_in_shared_spacez` is never used again. Either remove the variable or please move the declaration to before the `if`.",
+      "range": {
+        "startLine": 668,
+        "startChar": 6,
+        "endLine": 668,
+        "endChar": 75
+      },
+      "revId": "61ba851db5c3d8a84624f186287cf1702d1d7d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
