@@ -16,6 +16,46 @@
       "message": "PTAL. Probably the easiest patch in the chain 😊",
       "revId": "33a5d3eef97a00e165e8c900325cd843a967d824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f4fadc_cd946348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-13T13:59:24Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "33a5d3eef97a00e165e8c900325cd843a967d824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a682112_5a405da5",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-13T13:59:24Z",
+      "side": 1,
+      "message": "I think it\u0027s a bit weird to call `Clear` on something to initialize it, but that is independent of this CL.",
+      "range": {
+        "startLine": 1637,
+        "startChar": 0,
+        "endLine": 1638,
+        "endChar": 35
+      },
+      "revId": "33a5d3eef97a00e165e8c900325cd843a967d824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
