@@ -39,6 +39,30 @@
       },
       "revId": "2274bf4eae88643322832ab2e91a07549d0d5e54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "817793f6_e7bf6c89",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9252,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-13T12:07:03Z",
+      "side": 1,
+      "message": "(whereas CheckNotHole is for checking actual Hole values, as used in let/const TDZ)",
+      "parentUuid": "2d5573ed_a9f9fac5",
+      "range": {
+        "startLine": 9252,
+        "startChar": 53,
+        "endLine": 9252,
+        "endChar": 66
+      },
+      "revId": "2274bf4eae88643322832ab2e91a07549d0d5e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
