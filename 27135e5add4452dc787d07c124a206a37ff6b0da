@@ -33,6 +33,24 @@
       "message": "I don\u0027t think it makes any sense",
       "revId": "27135e5add4452dc787d07c124a206a37ff6b0da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f320a3_1bae5f7b",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2054,
+      "author": {
+        "id": 3456009
+      },
+      "writtenOn": "2024-08-13T03:11:42Z",
+      "side": 1,
+      "message": "you mean that eliminate redundant \"LoadFPRImmediate\" instruction is not necessary ?",
+      "parentUuid": "6eb13a6d_353c115d",
+      "revId": "27135e5add4452dc787d07c124a206a37ff6b0da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
