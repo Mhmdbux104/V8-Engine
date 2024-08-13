@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45adcbb2_04ba9eca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-13T13:06:47Z",
+      "side": 1,
+      "message": "Just fixing a minor oversight I noticed recently. Should give a (very minor) efficiency improvement on module instantiation. PTAL.",
+      "revId": "4324949bdde2050dac08d883348007d452367e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f119c992_7a2dccb8",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-13T13:06:47Z",
+      "side": 1,
+      "message": "This condition is false for any import that uses the `F.p.bind` pattern, so before this patch we\u0027d fall through to line 883 `return ImportCallKind::kUseCallBuiltin;`, which causes callers to unnecessarily compile a wrapper instead of using the generic wrapper.",
+      "range": {
+        "startLine": 815,
+        "startChar": 2,
+        "endLine": 815,
+        "endChar": 33
+      },
+      "revId": "4324949bdde2050dac08d883348007d452367e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
