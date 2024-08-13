@@ -16,6 +16,24 @@
       "message": "Updated commit message to reflect that if a non-string value was thrown, a side-effect-free ToString is performed and new stacktrace is captured.",
       "revId": "21ec41da74aac19a7902bc1e5b47d6c157ad14ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f0e7ce_ba4145ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-08-13T14:14:52Z",
+      "side": 1,
+      "message": "if a non-string value was thrown \u003d\u003e* if a non-string value was returned from inner Error.prepareStackTrace.",
+      "parentUuid": "9f6f143e_9f35700a",
+      "revId": "21ec41da74aac19a7902bc1e5b47d6c157ad14ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
