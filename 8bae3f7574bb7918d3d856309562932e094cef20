@@ -39,6 +39,30 @@
       },
       "revId": "8bae3f7574bb7918d3d856309562932e094cef20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40269ebf_ac515654",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12743,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-13T12:31:50Z",
+      "side": 1,
+      "message": "Right, I can refactor this in a follow up. Although, I pretty sure clang should inline this anyway.",
+      "parentUuid": "bce55ad6_af59fe72",
+      "range": {
+        "startLine": 12743,
+        "startChar": 49,
+        "endLine": 12743,
+        "endChar": 69
+      },
+      "revId": "8bae3f7574bb7918d3d856309562932e094cef20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
