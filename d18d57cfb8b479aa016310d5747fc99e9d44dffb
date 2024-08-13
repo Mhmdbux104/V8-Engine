@@ -33,6 +33,24 @@
       "message": "Could you please benchmark the change of moving the `set_cached_tiering_decision(CachedTieringDecision::kNormal)` here in isolation? I wonder how much of the change we see comes from that.",
       "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b5d9721_9f303dfc",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-13T01:31:47Z",
+      "side": 1,
+      "message": "I\u0027m not sure that I understand your comment, is the moving like what I did in https://chromium-review.googlesource.com/c/v8/v8/+/5751569? No obvious performance impact in https://pinpoint-dot-chromeperf.appspot.com/job/158258ffc10000.",
+      "parentUuid": "0184e894_6d54b03d",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
