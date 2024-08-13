@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "385401cd_7d5756b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-08-13T12:12:02Z",
+      "side": 1,
+      "message": "LGTM for `wasm-objects.cc`, `cctest.status`, `mjsunit.status`, and `wasm-interpreter.js`, but I only checked that this only affects the interpreter, no substantive review.\n\nRubber stamp of the changes in `src/wasm/interpreter/`, again no substantive review.\n\nPlease refer to the others for `wasm-module-debug.cc` and `trap-handler/`, since I\u0027m not an expert or OWNER there.",
+      "revId": "3af2836b8dd7af3e19ea6900710247fdb0c7ce31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
