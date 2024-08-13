@@ -93,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5158a3_3f947217",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-13T08:39:07Z",
+      "side": 1,
+      "message": "The deoptimizer is on the main thread and I am reading it when creating the compilation info (to avoid concurrent access).",
+      "parentUuid": "f802be8a_fe33b938",
+      "range": {
+        "startLine": 1528,
+        "startChar": 34,
+        "endLine": 1528,
+        "endChar": 53
+      },
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65e0c1f8_8d6c8919",
@@ -215,6 +239,30 @@
       "writtenOn": "2024-08-13T07:44:14Z",
       "side": 1,
       "message": "Why would this be a problem? What are we hoisting that is creating a deopt loop? Is this optimization correct then?",
+      "range": {
+        "startLine": 125,
+        "startChar": 8,
+        "endLine": 125,
+        "endChar": 23
+      },
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "971a3469_8a1375e0",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-13T08:39:07Z",
+      "side": 1,
+      "message": "We are hoisting a CheckMap out of a loop. Which means we are executing it strictly more than in the interpreter case (namely if the loop is taken 0 times). This means we could have the situation where this check map fires, but we never end up learning the feedback since it would only be available withing a 0 executed loop.",
+      "parentUuid": "46d3f3fe_319149f2",
       "range": {
         "startLine": 125,
         "startChar": 8,
