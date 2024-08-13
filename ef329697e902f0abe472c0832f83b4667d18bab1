@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2388cedf_730ad8f0",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-13T17:32:11Z",
+      "side": 1,
+      "message": "@leszeks@chromium.org: When is this builtin used? I see that some tests hit it, but my test case doesn\u0027t seem to require this neither for the default variant nor for sparkplug.",
+      "range": {
+        "startLine": 148,
+        "startChar": 19,
+        "endLine": 148,
+        "endChar": 32
+      },
+      "revId": "ef329697e902f0abe472c0832f83b4667d18bab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
