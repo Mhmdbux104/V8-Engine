@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "818f4f51_5811bfd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-13T17:58:11Z",
+      "side": 1,
+      "message": "@syg@chromium.org The change is rebased and ready for review. Also, I accidentally added v8-mips-ports and v8-ppc-port to cc with a bad rebase and I don\u0027t have permissions to delete them. Would you mind removing them?",
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
