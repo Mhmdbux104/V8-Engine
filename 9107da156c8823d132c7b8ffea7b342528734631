@@ -16,6 +16,29 @@
       "message": "ptal, the fix is in PS2.",
       "revId": "9107da156c8823d132c7b8ffea7b342528734631",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ee1dcc7_35b8740e",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-13T13:43:24Z",
+      "side": 1,
+      "message": "if `force_oom()` is true, you will reach the sweeping and stealing parts below and try to steal a page. If you want to have a separate branch for case of client isolate allocating in shared space, I think you need to rewrite it as:\n```\nif (running_from_client_isolate_and_allocating_in_shared_space) {\n  // Avoid OOM crash in the GC in order to invoke NearHeapLimitCallback after\n  // GC and give it a chance to increase the heap limit.\n  if (!isolate_heap()-\u003eforce_oom() \u0026\u0026 TryExpandAndAllocate(size_in_bytes, origin)) {\n    return true;\n  }\n  return false;\n}\n```",
+      "range": {
+        "startLine": 672,
+        "startChar": 0,
+        "endLine": 674,
+        "endChar": 0
+      },
+      "revId": "9107da156c8823d132c7b8ffea7b342528734631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
