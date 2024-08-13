@@ -16,6 +16,23 @@
       "message": "Please, let me know if I can submit to CQ.",
       "revId": "acc8a213fd08b2da1a5b9b4081900510b71b436d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c41ec377_cfc3b501",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-13T09:08:06Z",
+      "side": 1,
+      "message": "The test failure in one spec test of v8_linux64_nodcheck_rel_test_config seems unrelated to my changes:\n\n`\n/b/s/w/ir/test/wasm-spec-tests/tests/f32.js:5380: SyntaxError: Invalid hexadecimal escape sequence\nrun(() \u003d\u003e call(instance(\"\\x00\\x61\\x73\\x6d\\x01\\x00\\x00\\x00\\x01\\xa5\\x80\\x80\\x80\\x00\\x07\\x60\\x00\\x00\\x60\\x01\\x7f\\x01\\x6f\\x60\\x01\\x6f\\x01\\x7f\\x60\\x01\\x70\\x01\\x7f\\x60\\x02\\x6f\\x6f\\x01\\x7f\\x60\\x02\\x70\\x70\\x01\\x7f\\x60\\x02\\x7d\\x7d\\x01\\x7d\\x02\\xff\\x80\\x80\\x80\\x00\\x06\\x06\\x6d\\x6f\\x64\\x75\\x6c\\x65\\x03\\x6d\\x69\\x6e\\x00\\x06\\x08\\x73\\x70\\x65\\x63\\x74\\x65\\x\n                                                                                                                                                                                                                                                                                                                                                 ^^^^\nSyntaxError: Invalid hexadecimal escape sequence\nCommand: out/build/d8 --test test/wasm-spec-tests/tests/f32.js --random-seed\u003d1141310640 --nohard-abort --testing-d8-test-runner --maglev\n`",
+      "revId": "acc8a213fd08b2da1a5b9b4081900510b71b436d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
