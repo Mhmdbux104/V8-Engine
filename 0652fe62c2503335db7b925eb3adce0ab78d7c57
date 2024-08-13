@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0224fbd9_49fcdd6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-13T13:37:52Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "0652fe62c2503335db7b925eb3adce0ab78d7c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2721d91e_c0530c21",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1979,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-13T13:37:52Z",
+      "side": 1,
+      "message": "FYI, this is temporary code: it will be replaced again in one of the next few CLs in this series.",
+      "range": {
+        "startLine": 1972,
+        "startChar": 6,
+        "endLine": 1979,
+        "endChar": 7
+      },
+      "revId": "0652fe62c2503335db7b925eb3adce0ab78d7c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
