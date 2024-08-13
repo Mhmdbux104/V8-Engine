@@ -57,10 +57,15 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
   using Base = SegmentedTable<Entry, size>;
   using FreelistHead = Base::FreelistHead;
   using Segment = Base::Segment;
-  using WriteIterator = Base::WriteIterator;
+  using WriteScope = Base::WriteScope;
   static constexpr size_t kSegmentSize = Base::kSegmentSize;
   static constexpr size_t kEntriesPerSegment = Base::kEntriesPerSegment;
   static constexpr size_t kEntrySize = Base::kEntrySize;
+
+  // The code of the ExternalEntityTable assumes that the table is backed by
+  // contiguous memory. This is the case since it's only used on 64 bit. If we
+  // want to use it on 32 bit, we need to implement direct pointer support.
+  static_assert(Base::kUseContiguousMemory);
 
   // A collection of segments in an external entity table.
   //
