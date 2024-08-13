@@ -1303,7 +1303,7 @@ Handle<Context> Factory::NewScriptContext(DirectHandle<NativeContext> outer,
   DCHECK(scope_info->is_script_scope());
   int variadic_part_length = scope_info->ContextLength();
 
-  Handle<FixedArray> side_data;
+  DirectHandle<FixedArray> side_data;
   if (v8_flags.const_tracking_let) {
     side_data = NewFixedArray(scope_info->ContextLocalCount());
   } else {
@@ -1345,7 +1345,7 @@ Handle<Context> Factory::NewModuleContext(DirectHandle<SourceTextModule> module,
 
 Handle<Context> Factory::NewFunctionContext(
     DirectHandle<Context> outer, DirectHandle<ScopeInfo> scope_info) {
-  Handle<Map> map;
+  DirectHandle<Map> map;
   switch (scope_info->scope_type()) {
     case EVAL_SCOPE:
       map = isolate()->eval_context_map();
@@ -1610,6 +1610,36 @@ Handle<PromiseResolveThenableJobTask> Factory::NewPromiseResolveThenableJobTask(
 }
 
 #if V8_ENABLE_WEBASSEMBLY
+
+Handle<WasmTrustedInstanceData> Factory::NewWasmTrustedInstanceData() {
+  Tagged<WasmTrustedInstanceData> result =
+      Cast<WasmTrustedInstanceData>(AllocateRawWithImmortalMap(
+          WasmTrustedInstanceData::kSize, AllocationType::kTrusted,
+          read_only_roots().wasm_trusted_instance_data_map()));
+  DisallowGarbageCollection no_gc;
+  result->init_self_indirect_pointer(isolate());
+  result->clear_padding();
+  for (int offset : WasmTrustedInstanceData::kTaggedFieldOffsets) {
+    result->RawField(offset).store(read_only_roots().undefined_value());
+  }
+  return handle(result, isolate());
+}
+
+Handle<WasmDispatchTable> Factory::NewWasmDispatchTable(int length) {
+  CHECK_LE(length, WasmDispatchTable::kMaxLength);
+  int bytes = WasmDispatchTable::SizeFor(length);
+  Tagged<WasmDispatchTable> result = UncheckedCast<WasmDispatchTable>(
+      AllocateRawWithImmortalMap(bytes, AllocationType::kTrusted,
+                                 read_only_roots().wasm_dispatch_table_map()));
+  result->WriteField<int>(WasmDispatchTable::kLengthOffset, length);
+  result->WriteField<int>(WasmDispatchTable::kCapacityOffset, length);
+  for (int i = 0; i < length; ++i) {
+    result->Clear(i);
+    result->clear_entry_padding(i);
+  }
+  return handle(result, isolate());
+}
+
 Handle<WasmTypeInfo> Factory::NewWasmTypeInfo(
     Address type_address, Handle<Map> opt_parent,
     DirectHandle<WasmTrustedInstanceData> opt_trusted_data,
@@ -1716,9 +1746,9 @@ Handle<WasmInternalFunction> Factory::NewWasmInternalFunction(
     DCHECK(IsWasmTrustedInstanceData(*implicit_arg) ||
            IsWasmImportData(*implicit_arg));
     internal->set_implicit_arg(*implicit_arg);
-#if V8_ENABLE_LEAPTIERING
+#if V8_ENABLE_SANDBOX
     internal->set_signature_hash(signature_hash);
-#endif  // V8_ENABLE_LEAPTIERING
+#endif  // V8_SANDBOX
     // Default values, will be overwritten by the caller.
     internal->set_function_index(function_index);
     internal->set_external(*undefined_value());
@@ -1779,6 +1809,43 @@ Handle<WasmResumeData> Factory::NewWasmResumeData(
   result->set_suspender(*suspender);
   result->set_on_resume(static_cast<int>(on_resume));
   return handle(result, isolate());
+}
+
+Handle<WasmSuspenderObject> Factory::NewWasmSuspenderObject() {
+  DirectHandle<JSPromise> promise = NewJSPromise();
+  Tagged<Map> map = *wasm_suspender_object_map();
+  Tagged<WasmSuspenderObject> obj =
+      Cast<WasmSuspenderObject>(AllocateRawWithImmortalMap(
+          map->instance_size(), AllocationType::kOld, map));
+  auto suspender = handle(obj, isolate());
+  // Ensure that all properties are initialized before the allocation below.
+  suspender->set_continuation(*undefined_value());
+  suspender->set_parent(*undefined_value());
+  suspender->set_promise(*promise);
+  suspender->set_resume(*undefined_value());
+  suspender->set_reject(*undefined_value());
+  suspender->set_state(WasmSuspenderObject::kInactive);
+  suspender->set_has_js_frames(0);
+  // Instantiate the callable object which resumes this Suspender. This will be
+  // used implicitly as the onFulfilled callback of the returned JS promise.
+  DirectHandle<WasmResumeData> resume_data =
+      NewWasmResumeData(suspender, wasm::OnResume::kContinue);
+  Handle<SharedFunctionInfo> resume_sfi =
+      NewSharedFunctionInfoForWasmResume(resume_data);
+  Handle<Context> context(isolate()->native_context());
+  DirectHandle<JSObject> resume =
+      Factory::JSFunctionBuilder{isolate(), resume_sfi, context}.Build();
+
+  DirectHandle<WasmResumeData> reject_data =
+      isolate()->factory()->NewWasmResumeData(suspender,
+                                              wasm::OnResume::kThrow);
+  Handle<SharedFunctionInfo> reject_sfi =
+      isolate()->factory()->NewSharedFunctionInfoForWasmResume(reject_data);
+  DirectHandle<JSObject> reject =
+      Factory::JSFunctionBuilder{isolate(), reject_sfi, context}.Build();
+  suspender->set_resume(*resume);
+  suspender->set_reject(*reject);
+  return suspender;
 }
 
 Handle<WasmExportedFunctionData> Factory::NewWasmExportedFunctionData(
@@ -2319,7 +2386,7 @@ Handle<Map> Factory::NewContextfulMapForCurrentContext(
     int inobject_properties, AllocationType allocation_type) {
   DCHECK(InstanceTypeChecker::IsNativeContextSpecific(type) ||
          InstanceTypeChecker::IsMap(type));
-  auto meta_map_provider = [=] {
+  auto meta_map_provider = [=, this] {
     // Tie new map to current native context.
     return isolate()->raw_native_context()->meta_map();
   };
@@ -2338,7 +2405,7 @@ Handle<Map> Factory::NewContextlessMap(InstanceType type, int instance_size,
          type == JS_GLOBAL_PROXY_TYPE ||  // might be a placeholder object.
          type == JS_SPECIAL_API_OBJECT_TYPE ||  // might be a remote Api object.
          InstanceTypeChecker::IsMap(type));
-  auto meta_map_provider = [=] {
+  auto meta_map_provider = [=, this] {
     // The new map is not tied to any context.
     return ReadOnlyRoots(isolate()).meta_map();
   };
@@ -2433,7 +2500,7 @@ Handle<JSObject> Factory::CopyJSObjectWithAllocationSite(
       clone->set_raw_properties_or_hash(*prop, kRelaxedStore);
     }
   } else {
-    Handle<Object> copied_properties;
+    DirectHandle<Object> copied_properties;
     if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
       copied_properties = SwissNameDictionary::ShallowCopy(
           isolate(), handle(source->property_dictionary_swiss(), isolate()));
@@ -2663,6 +2730,13 @@ Handle<JSObject> Factory::NewError(Handle<JSFunction> constructor,
       .ToHandleChecked();
 }
 
+Handle<JSObject> Factory::ShadowRealmNewTypeErrorCopy(
+    Handle<Object> original, MessageTemplate template_index,
+    base::Vector<const DirectHandle<Object>> args) {
+  return ErrorUtils::ShadowRealmConstructTypeErrorCopy(isolate(), original,
+                                                       template_index, args);
+}
+
 Handle<Object> Factory::NewInvalidStringLengthError() {
   if (v8_flags.correctness_fuzzer_suppressions) {
     FATAL("Aborting on invalid string length");
@@ -2708,27 +2782,28 @@ DEFINE_ERROR(WasmLinkError, wasm_link_error)
 DEFINE_ERROR(WasmRuntimeError, wasm_runtime_error)
 #undef DEFINE_ERROR
 
-Handle<JSObject> Factory::NewFunctionPrototype(Handle<JSFunction> function) {
+Handle<JSObject> Factory::NewFunctionPrototype(
+    DirectHandle<JSFunction> function) {
   // Make sure to use globals from the function's context, since the function
   // can be from a different context.
   DirectHandle<NativeContext> native_context(function->native_context(),
                                              isolate());
-  Handle<Map> new_map;
+  DirectHandle<Map> new_map;
   if (V8_UNLIKELY(IsAsyncGeneratorFunction(function->shared()->kind()))) {
-    new_map = handle(native_context->async_generator_object_prototype_map(),
-                     isolate());
+    new_map = direct_handle(
+        native_context->async_generator_object_prototype_map(), isolate());
   } else if (IsResumableFunction(function->shared()->kind())) {
     // Generator and async function prototypes can share maps since they
     // don't have "constructor" properties.
-    new_map =
-        handle(native_context->generator_object_prototype_map(), isolate());
+    new_map = direct_handle(native_context->generator_object_prototype_map(),
+                            isolate());
   } else {
     // Each function prototype gets a fresh map to avoid unwanted sharing of
     // maps between prototypes of different constructors.
     DirectHandle<JSFunction> object_function(native_context->object_function(),
                                              isolate());
     DCHECK(object_function->has_initial_map());
-    new_map = handle(object_function->initial_map(), isolate());
+    new_map = direct_handle(object_function->initial_map(), isolate());
   }
 
   DCHECK(!new_map->is_prototype_map());
@@ -3007,7 +3082,7 @@ Handle<JSObject> Factory::NewSlowJSObjectFromMap(
     DirectHandle<AllocationSite> allocation_site,
     NewJSObjectType new_js_object_type) {
   DCHECK(map->is_dictionary_map());
-  Handle<HeapObject> object_properties;
+  DirectHandle<HeapObject> object_properties;
   if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
     object_properties = NewSwissNameDictionary(capacity, allocation);
   } else {
@@ -3501,17 +3576,17 @@ Handle<JSTypedArray> Factory::NewJSTypedArray(
   const bool is_backed_by_rab =
       buffer->is_resizable_by_js() && !buffer->is_shared();
 
-  Handle<Map> map;
+  DirectHandle<Map> map;
   if (is_backed_by_rab || is_length_tracking) {
-    map = handle(
+    map = direct_handle(
         isolate()->raw_native_context()->TypedArrayElementsKindToRabGsabCtorMap(
             elements_kind),
         isolate());
   } else {
-    map =
-        handle(isolate()->raw_native_context()->TypedArrayElementsKindToCtorMap(
-                   elements_kind),
-               isolate());
+    map = direct_handle(
+        isolate()->raw_native_context()->TypedArrayElementsKindToCtorMap(
+            elements_kind),
+        isolate());
   }
 
   if (is_length_tracking) {
@@ -3544,13 +3619,13 @@ Handle<JSDataViewOrRabGsabDataView> Factory::NewJSDataViewOrRabGsabDataView(
     byte_length = 0;
   }
   bool is_backed_by_rab = !buffer->is_shared() && buffer->is_resizable_by_js();
-  Handle<Map> map;
+  DirectHandle<Map> map;
   if (is_backed_by_rab || is_length_tracking) {
-    map = handle(isolate()->native_context()->js_rab_gsab_data_view_map(),
-                 isolate());
+    map = direct_handle(
+        isolate()->native_context()->js_rab_gsab_data_view_map(), isolate());
   } else {
-    map = handle(isolate()->native_context()->data_view_fun()->initial_map(),
-                 isolate());
+    map = direct_handle(
+        isolate()->native_context()->data_view_fun()->initial_map(), isolate());
   }
   Handle<JSDataViewOrRabGsabDataView> obj =
       Cast<JSDataViewOrRabGsabDataView>(NewJSArrayBufferView(
@@ -3576,7 +3651,7 @@ MaybeHandle<JSBoundFunction> Factory::NewJSBoundFunction(
                             target_function->GetCreationContext().value());
 
   // Create the [[BoundArguments]] for the result.
-  Handle<FixedArray> bound_arguments;
+  DirectHandle<FixedArray> bound_arguments;
   if (bound_args.empty()) {
     bound_arguments = empty_fixed_array();
   } else {
@@ -3651,7 +3726,7 @@ void Factory::ReinitializeJSGlobalProxy(DirectHandle<JSGlobalProxy> object,
                                         DirectHandle<JSFunction> constructor) {
   DCHECK(constructor->has_initial_map());
   Handle<Map> map(constructor->initial_map(), isolate());
-  Handle<Map> old_map(object->map(), isolate());
+  DirectHandle<Map> old_map(object->map(), isolate());
 
   // The proxy's hash should be retained across reinitialization.
   DirectHandle<Object> raw_properties_or_hash(object->raw_properties_or_hash(),
@@ -3941,7 +4016,7 @@ Handle<MegaDomHandler> Factory::NewMegaDomHandler(MaybeObjectHandle accessor,
 
 Handle<LoadHandler> Factory::NewLoadHandler(int data_count,
                                             AllocationType allocation) {
-  Handle<Map> map;
+  DirectHandle<Map> map;
   switch (data_count) {
     case 1:
       map = load_handler1_map();
@@ -3959,7 +4034,7 @@ Handle<LoadHandler> Factory::NewLoadHandler(int data_count,
 }
 
 Handle<StoreHandler> Factory::NewStoreHandler(int data_count) {
-  Handle<Map> map;
+  DirectHandle<Map> map;
   switch (data_count) {
     case 0:
       map = store_handler0_map();
@@ -4009,7 +4084,7 @@ void Factory::SetRegExpExperimentalData(DirectHandle<JSRegExp> regexp,
 Handle<RegExpData> Factory::NewAtomRegExpData(DirectHandle<String> source,
                                               JSRegExp::Flags flags,
                                               DirectHandle<String> pattern) {
-  Handle<RegExpDataWrapper> wrapper = NewRegExpDataWrapper();
+  DirectHandle<RegExpDataWrapper> wrapper = NewRegExpDataWrapper();
   int size = AtomRegExpData::kSize;
   Tagged<HeapObject> result = AllocateRawWithImmortalMap(
       size, AllocationType::kTrusted, read_only_roots().atom_regexp_data_map());
@@ -4030,7 +4105,7 @@ Handle<RegExpData> Factory::NewIrRegExpData(DirectHandle<String> source,
                                             JSRegExp::Flags flags,
                                             int capture_count,
                                             uint32_t backtrack_limit) {
-  Handle<RegExpDataWrapper> wrapper = NewRegExpDataWrapper();
+  DirectHandle<RegExpDataWrapper> wrapper = NewRegExpDataWrapper();
   int size = IrRegExpData::kSize;
   Tagged<HeapObject> result = AllocateRawWithImmortalMap(
       size, AllocationType::kTrusted, read_only_roots().ir_regexp_data_map());
@@ -4060,7 +4135,7 @@ Handle<RegExpData> Factory::NewIrRegExpData(DirectHandle<String> source,
 
 Handle<RegExpData> Factory::NewExperimentalRegExpData(
     DirectHandle<String> source, JSRegExp::Flags flags, int capture_count) {
-  Handle<RegExpDataWrapper> wrapper = NewRegExpDataWrapper();
+  DirectHandle<RegExpDataWrapper> wrapper = NewRegExpDataWrapper();
   int size = IrRegExpData::kSize;
   Tagged<HeapObject> result = AllocateRawWithImmortalMap(
       size, AllocationType::kTrusted, read_only_roots().ir_regexp_data_map());
@@ -4469,6 +4544,7 @@ Handle<FunctionTemplateInfo> Factory::NewFunctionTemplateInfo(
     ReadOnlyRoots roots(isolate());
     InitializeTemplate(raw, roots, do_not_cache);
     raw->set_class_name(roots.undefined_value(), SKIP_WRITE_BARRIER);
+    raw->set_interface_name(roots.undefined_value(), SKIP_WRITE_BARRIER);
     raw->set_signature(roots.undefined_value(), SKIP_WRITE_BARRIER);
     raw->set_rare_data(roots.undefined_value(), kReleaseStore,
                        SKIP_WRITE_BARRIER);
@@ -4479,6 +4555,8 @@ Handle<FunctionTemplateInfo> Factory::NewFunctionTemplateInfo(
     raw->set_undetectable(false);
     raw->set_needs_access_check(false);
     raw->set_accept_any_receiver(true);
+    raw->set_exception_context(
+        static_cast<uint32_t>(ExceptionContext::kUnknown));
 
     raw->set_length(length);
     raw->SetInstanceType(0);
@@ -4585,9 +4663,28 @@ Handle<JSFunction> Factory::JSFunctionBuilder::BuildRaw(
   function->set_shared(*sfi_, mode);
   function->set_context(*context_, kReleaseStore, mode);
   function->set_raw_feedback_cell(*feedback_cell, mode);
-#ifdef V8_ENABLE_SANDBOX
-  function->set_dispatch_handle(feedback_cell->dispatch_handle());
-#endif  // V8_ENABLE_SANDBOX
+#ifdef V8_ENABLE_LEAPTIERING
+  // If the FeedbackCell doesn't have a dispatch handle, we need to allocate a
+  // dispatch entry now. This should only be the case for functions using the
+  // generic many_closures_cell (for example builtin functions), and only for
+  // functions using certain kinds of code.
+  if (!feedback_cell->dispatch_handle()) {
+    DCHECK_EQ(*feedback_cell, *factory->many_closures_cell());
+    // We currently only expect to see these kinds of Code here. For BASELINE
+    // code, we will allocate a FeedbackCell after building the JSFunction. See
+    // JSFunctionBuilder::Build.
+    DCHECK(code->kind() == CodeKind::BUILTIN ||
+           code->kind() == CodeKind::JS_TO_WASM_FUNCTION ||
+           code->kind() == CodeKind::BASELINE);
+    // TODO(saelo): in the future, we probably want to use
+    // code->parameter_count() here instead, but not all Code objects know
+    // their parameter count yet.
+    function->initialize_dispatch_handle(
+        isolate, sfi_->internal_formal_parameter_count_with_receiver());
+  } else {
+    function->set_dispatch_handle(feedback_cell->dispatch_handle());
+  }
+#endif  // V8_ENABLE_LEAPTIERING
   function->set_code(*code, kReleaseStore, mode);
   if (function->has_prototype_slot()) {
     function->set_prototype_or_initial_map(

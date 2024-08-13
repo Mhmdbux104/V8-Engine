@@ -5,6 +5,8 @@
 #ifndef V8_MAGLEV_MAGLEV_IR_H_
 #define V8_MAGLEV_MAGLEV_IR_H_
 
+#include <optional>
+
 #include "src/base/bit-field.h"
 #include "src/base/bits.h"
 #include "src/base/bounds.h"
@@ -166,7 +168,6 @@ class ExceptionHandlerInfo;
   V(Construct)                                      \
   V(CheckConstructResult)                           \
   V(CheckDerivedConstructResult)                    \
-  V(CheckNotHole)                                   \
   V(ConstructWithSpread)                            \
   V(ConvertReceiver)                                \
   V(ConvertHoleToUndefined)                         \
@@ -306,6 +307,7 @@ class ExceptionHandlerInfo;
   V(CheckMaps)                                \
   V(CheckMapsWithMigration)                   \
   V(CheckDetectableCallable)                  \
+  V(CheckNotHole)                             \
   V(CheckNumber)                              \
   V(CheckSmi)                                 \
   V(CheckString)                              \
@@ -556,29 +558,35 @@ inline constexpr bool IsDoubleRepresentation(ValueRepresentation repr) {
  * Here is a diagram of the relations between the types, where (*) means that
  * they have the kAnyHeapObject bit set.
  *
- *    NumberOrOddball           JSReceiver*                 Name*
- *     /         \               /       \                  /    \
- *  Oddball*     Number      Callable* JSArray*     String*  Symbol*
- *    |          /    \                                |
+ *      NumberOrOddball
+ *       /     |      \
+ *      /      |       NumberOrBoolean
+ *      |      |   ___/  /
+ *      |      \ /      /
+ *      |       X      /         JSReceiver*                 Name*
+ *     /       / \    |          /       \                  /    \
+ *  Oddball*  /  Number      Callable* JSArray*     String*  Symbol*
+ *    |      /   /    \                                |
  *  Boolean*    Smi   HeapNumber*              InternalizedString*
  *
  */
 
-#define NODE_TYPE_LIST(V)                                  \
-  V(Unknown, 0)                                            \
-  V(NumberOrOddball, (1 << 1))                             \
-  V(Number, (1 << 2) | kNumberOrOddball)                   \
-  V(Smi, (1 << 4) | kNumber)                               \
-  V(AnyHeapObject, (1 << 5))                               \
-  V(Oddball, (1 << 6) | kAnyHeapObject | kNumberOrOddball) \
-  V(Boolean, (1 << 7) | kOddball)                          \
-  V(Name, (1 << 8) | kAnyHeapObject)                       \
-  V(String, (1 << 9) | kName)                              \
-  V(InternalizedString, (1 << 10) | kString)               \
-  V(Symbol, (1 << 11) | kName)                             \
-  V(JSReceiver, (1 << 12) | kAnyHeapObject)                \
-  V(JSArray, (1 << 13) | kJSReceiver)                      \
-  V(Callable, (1 << 14) | kJSReceiver)                     \
+#define NODE_TYPE_LIST(V)                                   \
+  V(Unknown, 0)                                             \
+  V(NumberOrOddball, (1 << 1))                              \
+  V(NumberOrBoolean, (1 << 2) | kNumberOrOddball)           \
+  V(Number, (1 << 3) | kNumberOrOddball | kNumberOrBoolean) \
+  V(Smi, (1 << 4) | kNumber)                                \
+  V(AnyHeapObject, (1 << 5))                                \
+  V(Oddball, (1 << 6) | kAnyHeapObject | kNumberOrOddball)  \
+  V(Boolean, (1 << 7) | kOddball | kNumberOrBoolean)        \
+  V(Name, (1 << 8) | kAnyHeapObject)                        \
+  V(String, (1 << 9) | kName)                               \
+  V(InternalizedString, (1 << 10) | kString)                \
+  V(Symbol, (1 << 11) | kName)                              \
+  V(JSReceiver, (1 << 12) | kAnyHeapObject)                 \
+  V(JSArray, (1 << 13) | kJSReceiver)                       \
+  V(Callable, (1 << 14) | kJSReceiver)                      \
   V(HeapNumber, kAnyHeapObject | kNumber)
 
 enum class NodeType : uint32_t {
@@ -600,11 +608,13 @@ inline bool NodeTypeIs(NodeType type, NodeType to_check) {
   return (static_cast<int>(type) & right) == right;
 }
 
-inline NodeType StaticTypeForMap(compiler::MapRef map) {
+inline NodeType StaticTypeForMap(compiler::MapRef map,
+                                 compiler::JSHeapBroker* broker) {
   if (map.IsHeapNumberMap()) return NodeType::kHeapNumber;
   if (map.IsInternalizedStringMap()) return NodeType::kInternalizedString;
   if (map.IsStringMap()) return NodeType::kString;
   if (map.IsJSArrayMap()) return NodeType::kJSArray;
+  if (map.IsBooleanMap(broker)) return NodeType::kBoolean;
   if (map.IsOddballMap()) return NodeType::kOddball;
   if (map.IsJSReceiverMap()) return NodeType::kJSReceiver;
   return NodeType::kAnyHeapObject;
@@ -613,7 +623,7 @@ inline NodeType StaticTypeForMap(compiler::MapRef map) {
 inline NodeType StaticTypeForConstant(compiler::JSHeapBroker* broker,
                                       compiler::ObjectRef ref) {
   if (ref.IsSmi()) return NodeType::kSmi;
-  return StaticTypeForMap(ref.AsHeapObject().map(broker));
+  return StaticTypeForMap(ref.AsHeapObject().map(broker), broker);
 }
 
 inline bool IsInstanceOfNodeType(compiler::MapRef map, NodeType type,
@@ -621,6 +631,8 @@ inline bool IsInstanceOfNodeType(compiler::MapRef map, NodeType type,
   switch (type) {
     case NodeType::kUnknown:
       return true;
+    case NodeType::kNumberOrBoolean:
+      return map.IsHeapNumberMap() || map.IsBooleanMap(broker);
     case NodeType::kNumberOrOddball:
       return map.IsHeapNumberMap() || map.IsOddballMap();
     case NodeType::kSmi:
@@ -633,8 +645,7 @@ inline bool IsInstanceOfNodeType(compiler::MapRef map, NodeType type,
     case NodeType::kOddball:
       return map.IsOddballMap();
     case NodeType::kBoolean:
-      return map.IsOddballMap() &&
-             map.oddball_type(broker) == compiler::OddballType::kBoolean;
+      return map.IsBooleanMap(broker);
     case NodeType::kName:
       return map.IsNameMap();
     case NodeType::kString:
@@ -700,6 +711,7 @@ inline bool NodeTypeMayBeNullOrUndefined(NodeType type) {
 
 enum class TaggedToFloat64ConversionType : uint8_t {
   kOnlyNumber,
+  kNumberOrBoolean,
   kNumberOrOddball,
 };
 
@@ -745,6 +757,8 @@ inline std::ostream& operator<<(
   switch (conversion_type) {
     case TaggedToFloat64ConversionType::kOnlyNumber:
       return os << "Number";
+    case TaggedToFloat64ConversionType::kNumberOrBoolean:
+      return os << "NumberOrBoolean";
     case TaggedToFloat64ConversionType::kNumberOrOddball:
       return os << "NumberOrOddball";
   }
@@ -1040,7 +1054,7 @@ class OpProperties {
   }
   static constexpr OpProperties TrustedPointer() {
     return OpProperties(
-        kValueRepresentationBits::encode(ValueRepresentation::kIntPtr));
+        kValueRepresentationBits::encode(ValueRepresentation::kTagged));
   }
   static constexpr OpProperties ConversionNode() {
     return OpProperties(kIsConversionBit::encode(true));
@@ -1892,7 +1906,7 @@ class NodeBase : public ZoneObject {
 
   void OverwriteWith(
       Opcode new_opcode,
-      base::Optional<OpProperties> maybe_new_properties = base::nullopt) {
+      std::optional<OpProperties> maybe_new_properties = std::nullopt) {
     OpProperties new_properties = maybe_new_properties.has_value()
                                       ? maybe_new_properties.value()
                                       : StaticPropertiesForOpcode(new_opcode);
@@ -3904,11 +3918,17 @@ class CheckedNumberOrOddballToFloat64
     return TaggedToFloat64ConversionTypeOffset::decode(bitfield());
   }
 
+  DeoptimizeReason deoptimize_reason() const {
+    return conversion_type() == TaggedToFloat64ConversionType::kNumberOrBoolean
+               ? DeoptimizeReason::kNotANumberOrBoolean
+               : DeoptimizeReason::kNotANumberOrOddball;
+  }
+
   auto options() const { return std::tuple{conversion_type()}; }
 
  private:
   using TaggedToFloat64ConversionTypeOffset =
-      NextBitField<TaggedToFloat64ConversionType, 1>;
+      NextBitField<TaggedToFloat64ConversionType, 2>;
 };
 
 class UncheckedNumberOrOddballToFloat64
@@ -3940,7 +3960,7 @@ class UncheckedNumberOrOddballToFloat64
 
  private:
   using TaggedToFloat64ConversionTypeOffset =
-      NextBitField<TaggedToFloat64ConversionType, 1>;
+      NextBitField<TaggedToFloat64ConversionType, 2>;
 };
 
 class CheckedHoleyFloat64ToFloat64
@@ -4027,7 +4047,7 @@ class TruncateNumberOrOddballToInt32
 
  private:
   using TaggedToFloat64ConversionTypeOffset =
-      NextBitField<TaggedToFloat64ConversionType, 1>;
+      NextBitField<TaggedToFloat64ConversionType, 2>;
 };
 
 class CheckedTruncateNumberOrOddballToInt32
@@ -4059,7 +4079,7 @@ class CheckedTruncateNumberOrOddballToInt32
 
  private:
   using TaggedToFloat64ConversionTypeOffset =
-      NextBitField<TaggedToFloat64ConversionType, 1>;
+      NextBitField<TaggedToFloat64ConversionType, 2>;
 };
 
 class LogicalNot : public FixedInputValueNodeT<1, LogicalNot> {
@@ -5667,6 +5687,9 @@ class AssertInt32 : public FixedInputNodeT<2, AssertInt32> {
 
   auto options() const { return std::tuple{condition_, reason_}; }
 
+  AssertCondition condition() const { return condition_; }
+  AbortReason reason() const { return reason_; }
+
  private:
   AssertCondition condition_;
   AbortReason reason_;
@@ -6910,6 +6933,8 @@ class ExtendPropertiesBackingStore
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
+  int old_length() const { return old_length_; }
+
  private:
   const int old_length_;
 };
@@ -7563,7 +7588,7 @@ class StoreTrustedPointerFieldWithWriteBarrier
   static constexpr OpProperties kProperties =
       OpProperties::CanWrite() | OpProperties::DeferredCall();
   static constexpr typename Base::InputTypes kInputTypes{
-      ValueRepresentation::kTagged, ValueRepresentation::kIntPtr};
+      ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
   int offset() const { return offset_; }
   IndirectPointerTag tag() const { return tag_; }
@@ -8499,7 +8524,7 @@ class CallBuiltin : public ValueNodeT<CallBuiltin> {
   void PushFeedbackAndArguments(MaglevAssembler*);
 
   Builtin builtin_;
-  base::Optional<compiler::FeedbackSource> feedback_;
+  std::optional<compiler::FeedbackSource> feedback_;
   FeedbackSlotType slot_type_ = kTaggedIndex;
 };
 
@@ -9119,8 +9144,8 @@ class CheckDerivedConstructResult
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
-class CheckNotHole : public FixedInputValueNodeT<1, CheckNotHole> {
-  using Base = FixedInputValueNodeT<1, CheckNotHole>;
+class CheckNotHole : public FixedInputNodeT<1, CheckNotHole> {
+  using Base = FixedInputNodeT<1, CheckNotHole>;
 
  public:
   explicit CheckNotHole(uint64_t bitfield) : Base(bitfield) {}
@@ -9718,7 +9743,7 @@ class Switch : public FixedInputNodeTMixin<1, ConditionalControlNode, Switch> {
   const int value_base_;
   BasicBlockRef* targets_;
   const int size_;
-  base::Optional<BasicBlockRef> fallthrough_;
+  std::optional<BasicBlockRef> fallthrough_;
 };
 
 class BranchIfSmi : public BranchControlNodeT<1, BranchIfSmi> {

@@ -18,27 +18,30 @@ namespace internal {
 namespace wasm {
 namespace test_run_wasm_f16 {
 
-TEST(F16Load) {
+WASM_EXEC_TEST(F16Load) {
   i::v8_flags.experimental_wasm_fp16 = true;
-  WasmRunner<float> r(TestExecutionTier::kLiftoff);
+  i::v8_flags.turboshaft_wasm = true;
+  WasmRunner<float> r(execution_tier);
   uint16_t* memory = r.builder().AddMemoryElems<uint16_t>(4);
   r.Build({WASM_F16_LOAD_MEM(WASM_I32V_1(4))});
   r.builder().WriteMemory(&memory[2], fp16_ieee_from_fp32_value(2.75));
   CHECK_EQ(2.75f, r.Call());
 }
 
-TEST(F16Store) {
+WASM_EXEC_TEST(F16Store) {
   i::v8_flags.experimental_wasm_fp16 = true;
-  WasmRunner<int32_t> r(TestExecutionTier::kLiftoff);
+  i::v8_flags.turboshaft_wasm = true;
+  WasmRunner<int32_t> r(execution_tier);
   uint16_t* memory = r.builder().AddMemoryElems<uint16_t>(4);
   r.Build({WASM_F16_STORE_MEM(WASM_I32V_1(4), WASM_F32(2.75)), WASM_ZERO});
   r.Call();
   CHECK_EQ(r.builder().ReadMemory(&memory[2]), fp16_ieee_from_fp32_value(2.75));
 }
 
-TEST(F16x8Splat) {
+WASM_EXEC_TEST(F16x8Splat) {
   i::v8_flags.experimental_wasm_fp16 = true;
-  WasmRunner<int32_t, float> r(TestExecutionTier::kLiftoff);
+  i::v8_flags.turboshaft_wasm = true;
+  WasmRunner<int32_t, float> r(execution_tier);
   // Set up a global to hold output vector.
   uint16_t* g = r.builder().AddGlobal<uint16_t>(kWasmS128);
   uint8_t param1 = 0;
@@ -59,9 +62,10 @@ TEST(F16x8Splat) {
   }
 }
 
-TEST(F16x8ReplaceLane) {
+WASM_EXEC_TEST(F16x8ReplaceLane) {
   i::v8_flags.experimental_wasm_fp16 = true;
-  WasmRunner<int32_t> r(TestExecutionTier::kLiftoff);
+  i::v8_flags.turboshaft_wasm = true;
+  WasmRunner<int32_t> r(execution_tier);
   // Set up a global to hold output vector.
   uint16_t* g = r.builder().AddGlobal<uint16_t>(kWasmS128);
   // Build function to replace each lane with its (FP) index.
@@ -100,9 +104,10 @@ TEST(F16x8ReplaceLane) {
   }
 }
 
-TEST(F16x8ExtractLane) {
+WASM_EXEC_TEST(F16x8ExtractLane) {
   i::v8_flags.experimental_wasm_fp16 = true;
-  WasmRunner<int32_t> r(TestExecutionTier::kLiftoff);
+  i::v8_flags.turboshaft_wasm = true;
+  WasmRunner<int32_t> r(execution_tier);
   uint16_t* g = r.builder().AddGlobal<uint16_t>(kWasmS128);
   float* globals[8];
   for (int i = 0; i < 8; i++) {
@@ -136,14 +141,14 @@ TEST(F16x8ExtractLane) {
   V(Trunc, truncf)    \
   V(NearestInt, nearbyintf)
 
-#define TEST_UN_OP(WasmName, COp)                                       \
-  uint16_t WasmName##F16(uint16_t a) {                                  \
-    return fp16_ieee_from_fp32_value(COp(fp16_ieee_to_fp32_value(a)));  \
-  }                                                                     \
-  TEST(F16x8##WasmName) {                                               \
-    i::v8_flags.experimental_wasm_fp16 = true;                          \
-    RunF16x8UnOpTest(TestExecutionTier::kLiftoff, kExprF16x8##WasmName, \
-                     WasmName##F16);                                    \
+#define TEST_UN_OP(WasmName, COp)                                          \
+  uint16_t WasmName##F16(uint16_t a) {                                     \
+    return fp16_ieee_from_fp32_value(COp(fp16_ieee_to_fp32_value(a)));     \
+  }                                                                        \
+  WASM_EXEC_TEST(F16x8##WasmName) {                                        \
+    i::v8_flags.experimental_wasm_fp16 = true;                             \
+    i::v8_flags.turboshaft_wasm = true;                                    \
+    RunF16x8UnOpTest(execution_tier, kExprF16x8##WasmName, WasmName##F16); \
   }
 
 UN_OP_LIST(TEST_UN_OP)
@@ -163,10 +168,10 @@ UN_OP_LIST(TEST_UN_OP)
   int16_t WasmName(uint16_t a, uint16_t b) {                                   \
     return fp16_ieee_to_fp32_value(a) COp fp16_ieee_to_fp32_value(b) ? -1 : 0; \
   }                                                                            \
-  TEST(F16x8##WasmName) {                                                      \
+  WASM_EXEC_TEST(F16x8##WasmName) {                                            \
     i::v8_flags.experimental_wasm_fp16 = true;                                 \
-    RunF16x8CompareOpTest(TestExecutionTier::kLiftoff, kExprF16x8##WasmName,   \
-                          WasmName);                                           \
+    i::v8_flags.turboshaft_wasm = true;                                        \
+    RunF16x8CompareOpTest(execution_tier, kExprF16x8##WasmName, WasmName);     \
   }
 
 CMP_OP_LIST(TEST_CMP_OP)
@@ -188,15 +193,15 @@ float Mul(float a, float b) { return a * b; }
   V(Pmin, Minimum)     \
   V(Pmax, Maximum)
 
-#define TEST_BIN_OP(WasmName, COp)                                       \
-  uint16_t WasmName##F16(uint16_t a, uint16_t b) {                       \
-    return fp16_ieee_from_fp32_value(                                    \
-        COp(fp16_ieee_to_fp32_value(a), fp16_ieee_to_fp32_value(b)));    \
-  }                                                                      \
-  TEST(F16x8##WasmName) {                                                \
-    i::v8_flags.experimental_wasm_fp16 = true;                           \
-    RunF16x8BinOpTest(TestExecutionTier::kLiftoff, kExprF16x8##WasmName, \
-                      WasmName##F16);                                    \
+#define TEST_BIN_OP(WasmName, COp)                                          \
+  uint16_t WasmName##F16(uint16_t a, uint16_t b) {                          \
+    return fp16_ieee_from_fp32_value(                                       \
+        COp(fp16_ieee_to_fp32_value(a), fp16_ieee_to_fp32_value(b)));       \
+  }                                                                         \
+  WASM_EXEC_TEST(F16x8##WasmName) {                                         \
+    i::v8_flags.experimental_wasm_fp16 = true;                              \
+    i::v8_flags.turboshaft_wasm = true;                                     \
+    RunF16x8BinOpTest(execution_tier, kExprF16x8##WasmName, WasmName##F16); \
   }
 
 BIN_OP_LIST(TEST_BIN_OP)
@@ -204,9 +209,10 @@ BIN_OP_LIST(TEST_BIN_OP)
 #undef TEST_BIN_OP
 #undef BIN_OP_LIST
 
-TEST(F16x8ConvertI16x8) {
+WASM_EXEC_TEST(F16x8ConvertI16x8) {
   i::v8_flags.experimental_wasm_fp16 = true;
-  WasmRunner<int32_t, int32_t> r(TestExecutionTier::kLiftoff);
+  i::v8_flags.turboshaft_wasm = true;
+  WasmRunner<int32_t, int32_t> r(execution_tier);
   // Create two output vectors to hold signed and unsigned results.
   uint16_t* g0 = r.builder().AddGlobal<uint16_t>(kWasmS128);
   uint16_t* g1 = r.builder().AddGlobal<uint16_t>(kWasmS128);
@@ -247,9 +253,10 @@ int16_t ConvertToInt(uint16_t f16, bool unsigned_result) {
 }
 
 // Tests both signed and unsigned conversion.
-TEST(I16x8ConvertF16x8) {
+WASM_EXEC_TEST(I16x8ConvertF16x8) {
   i::v8_flags.experimental_wasm_fp16 = true;
-  WasmRunner<int32_t, float> r(TestExecutionTier::kLiftoff);
+  i::v8_flags.turboshaft_wasm = true;
+  WasmRunner<int32_t, float> r(execution_tier);
   // Create two output vectors to hold signed and unsigned results.
   int16_t* g0 = r.builder().AddGlobal<int16_t>(kWasmS128);
   int16_t* g1 = r.builder().AddGlobal<int16_t>(kWasmS128);
@@ -276,9 +283,10 @@ TEST(I16x8ConvertF16x8) {
   }
 }
 
-TEST(F16x8DemoteF32x4Zero) {
+WASM_EXEC_TEST(F16x8DemoteF32x4Zero) {
   i::v8_flags.experimental_wasm_fp16 = true;
-  WasmRunner<int32_t, float> r(TestExecutionTier::kLiftoff);
+  i::v8_flags.turboshaft_wasm = true;
+  WasmRunner<int32_t, float> r(execution_tier);
   uint16_t* g = r.builder().AddGlobal<uint16_t>(kWasmS128);
   r.Build({WASM_GLOBAL_SET(
                0, WASM_SIMD_UNOP(kExprF16x8DemoteF32x4Zero,
@@ -299,9 +307,10 @@ TEST(F16x8DemoteF32x4Zero) {
   }
 }
 
-TEST(F16x8DemoteF64x2Zero) {
+WASM_EXEC_TEST(F16x8DemoteF64x2Zero) {
   i::v8_flags.experimental_wasm_fp16 = true;
-  WasmRunner<int32_t, double> r(TestExecutionTier::kLiftoff);
+  i::v8_flags.turboshaft_wasm = true;
+  WasmRunner<int32_t, double> r(execution_tier);
   uint16_t* g = r.builder().AddGlobal<uint16_t>(kWasmS128);
   r.Build({WASM_GLOBAL_SET(
                0, WASM_SIMD_UNOP(kExprF16x8DemoteF64x2Zero,
@@ -322,9 +331,10 @@ TEST(F16x8DemoteF64x2Zero) {
   }
 }
 
-TEST(F32x4PromoteLowF16x8) {
+WASM_EXEC_TEST(F32x4PromoteLowF16x8) {
   i::v8_flags.experimental_wasm_fp16 = true;
-  WasmRunner<int32_t, float> r(TestExecutionTier::kLiftoff);
+  i::v8_flags.turboshaft_wasm = true;
+  WasmRunner<int32_t, float> r(execution_tier);
   float* g = r.builder().AddGlobal<float>(kWasmS128);
   r.Build({WASM_GLOBAL_SET(
                0, WASM_SIMD_UNOP(kExprF32x4PromoteLowF16x8,
@@ -388,9 +398,10 @@ base::Vector<const FMOperation> qfms_vector() {
   return base::ArrayVector(qfms_array);
 }
 
-TEST(F16x8Qfma) {
+WASM_EXEC_TEST(F16x8Qfma) {
   i::v8_flags.experimental_wasm_fp16 = true;
-  WasmRunner<int32_t, float, float, float> r(TestExecutionTier::kLiftoff);
+  i::v8_flags.turboshaft_wasm = true;
+  WasmRunner<int32_t, float, float, float> r(execution_tier);
   // Set up global to hold output.
   uint16_t* g = r.builder().AddGlobal<uint16_t>(kWasmS128);
   uint8_t value1 = 0, value2 = 1, value3 = 2;
@@ -410,9 +421,10 @@ TEST(F16x8Qfma) {
   }
 }
 
-TEST(F16x8Qfms) {
+WASM_EXEC_TEST(F16x8Qfms) {
   i::v8_flags.experimental_wasm_fp16 = true;
-  WasmRunner<int32_t, float, float, float> r(TestExecutionTier::kLiftoff);
+  i::v8_flags.turboshaft_wasm = true;
+  WasmRunner<int32_t, float, float, float> r(execution_tier);
   // Set up global to hold output.
   uint16_t* g = r.builder().AddGlobal<uint16_t>(kWasmS128);
   uint8_t value1 = 0, value2 = 1, value3 = 2;

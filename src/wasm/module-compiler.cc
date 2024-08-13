@@ -1530,7 +1530,7 @@ void TransitiveTypeFeedbackProcessor::ProcessFunction(int func_index) {
       // if the call count is zero. Once TurboFan is gone, revisit if we can
       // avoid this (similar to how we do for call_ref/call_indirect today).
       fm.AddCall(static_cast<int>(sentinel_or_target), count);
-    } else if (IsSmi(first_slot) && Smi::ToInt(second_slot) == 0) {
+    } else if (IsSmi(second_slot) && Smi::ToInt(second_slot) == 0) {
       // Uninitialized call_ref or call_indirect.
       DCHECK_EQ(Smi::ToInt(first_slot), 0);
       if (v8_flags.trace_wasm_inlining) {
@@ -2854,7 +2854,7 @@ void AsyncCompileJob::FinishCompile(bool is_after_cache_hit) {
 
   DCHECK(!isolate_->context().is_null());
   // Finish the wasm script now and make it public to the debugger.
-  Handle<Script> script(module_object_->script(), isolate_);
+  DirectHandle<Script> script(module_object_->script(), isolate_);
   if (script->type() == Script::Type::kWasm &&
       module->debug_symbols.type == WasmDebugSymbols::Type::SourceMap &&
       !module->debug_symbols.external_url.is_empty()) {
@@ -4192,9 +4192,13 @@ void CompilationStateImpl::OnFinishedUnits(
       // NativeModule::allocation_mutex_ first and then
       // CompilationStateImpl::callbacks_mutex_!
       const bool is_liftoff = code->tier() == ExecutionTier::kLiftoff;
+      auto published_code_is_liftoff = [this](int index) {
+        WasmCode* code = native_module_->GetCode(index);
+        if (code == nullptr) return false;
+        return code->is_liftoff();
+      };
       if (v8_flags.wasm_deopt &&
-          (is_liftoff ||
-           native_module_->GetCode(code->index())->is_liftoff())) {
+          (is_liftoff || published_code_is_liftoff(code->index()))) {
         compilation_progress_[slot_index] = ReachedTierField::update(
             compilation_progress_[slot_index], ExecutionTier::kLiftoff);
         compilation_unit_queues_.AllowAnotherTopTierJob(code->index());

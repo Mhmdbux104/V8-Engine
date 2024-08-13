@@ -974,9 +974,6 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE void SetAsmModule() {}
 
   V8_INLINE void PrepareGeneratorVariables() {}
-  V8_INLINE void RewriteAsyncFunctionBody(
-      const PreParserScopedStatementList* body, PreParserStatement block,
-      const PreParserExpression& return_value) {}
 
   V8_INLINE PreParserStatement
   RewriteSwitchStatement(PreParserStatement switch_statement, Scope* scope) {
@@ -1049,7 +1046,7 @@ class PreParser : public ParserBase<PreParser> {
       MessageTemplate message = MessageTemplate::kUnexpectedToken) {
     ReportUnidentifiableError();
   }
-  V8_INLINE void ParseAndRewriteGeneratorFunctionBody(
+  V8_INLINE void ParseGeneratorFunctionBody(
       int pos, FunctionKind kind, PreParserScopedStatementList* body) {
     ParseStatementList(body, Token::kRightBrace);
   }
@@ -1122,6 +1119,10 @@ class PreParser : public ParserBase<PreParser> {
                                           const PreParserExpression& property,
                                           bool is_constructor,
                                           ClassInfo* class_info) {}
+
+  V8_INLINE void AddInstanceFieldOrStaticElement(
+      const PreParserExpression& property, ClassInfo* class_info,
+      bool is_static) {}
   V8_INLINE void DeclarePublicClassField(ClassScope* scope,
                                          const PreParserExpression& property,
                                          bool is_static, bool is_computed_name,
@@ -1189,9 +1190,6 @@ class PreParser : public ParserBase<PreParser> {
                                              int pos) {
     return PreParserStatement::Default();
   }
-
-  V8_INLINE void QueueDestructuringAssignmentForRewriting(
-      PreParserExpression assignment) {}
 
   // Helper functions for recursive descent.
   V8_INLINE bool IsEval(const PreParserIdentifier& identifier) const {
@@ -1282,9 +1280,9 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE static void CheckAssigningFunctionLiteralToProperty(
       const PreParserExpression& left, const PreParserExpression& right) {}
 
-  V8_INLINE bool ShortcutNumericLiteralBinaryExpression(
-      PreParserExpression* x, const PreParserExpression& y, Token::Value op,
-      int pos) {
+  V8_INLINE bool ShortcutLiteralBinaryExpression(PreParserExpression* x,
+                                                 const PreParserExpression& y,
+                                                 Token::Value op, int pos) {
     return false;
   }
 
@@ -1353,11 +1351,6 @@ class PreParser : public ParserBase<PreParser> {
 
   PreParserBlock BuildParameterInitializationBlock(
       const PreParserFormalParameters& parameters);
-
-  V8_INLINE PreParserBlock
-  BuildRejectPromiseOnException(PreParserStatement init_block) {
-    return PreParserBlock::Default();
-  }
 
   V8_INLINE void InsertSloppyBlockFunctionVarBindings(DeclarationScope* scope) {
     scope->HoistSloppyBlockFunctions(nullptr);

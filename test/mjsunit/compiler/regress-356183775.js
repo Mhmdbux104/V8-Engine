@@ -2,10 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-WebAssembly.Suspender = {};
-delete WebAssembly.Suspender;
-WebAssembly.Suspender = 1;
-var x = WebAssembly;
-WebAssembly = {};
-
-d8.test.enableJSPI();
+for (let i = 0; i < 50; i++) {
+  for (let j = 2; -2147483647 < j; j--) {
+    if (j == -30000) {
+      break;
+    }
+  }
+}

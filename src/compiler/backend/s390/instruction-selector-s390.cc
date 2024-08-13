@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <optional>
+
 #include "src/base/logging.h"
 #include "src/compiler/backend/instruction-selector-adapter.h"
 #include "src/compiler/backend/instruction-selector-impl.h"
@@ -93,7 +95,7 @@ struct BaseWithScaledIndexAndDisplacementMatch {
   DisplacementMode displacement_mode = kPositiveDisplacement;
 };
 
-base::Optional<BaseWithScaledIndexAndDisplacementMatch<TurboshaftAdapter>>
+std::optional<BaseWithScaledIndexAndDisplacementMatch<TurboshaftAdapter>>
 TryMatchBaseWithScaledIndexAndDisplacement64(
     InstructionSelectorT<TurboshaftAdapter>* selector,
     turboshaft::OpIndex node) {
@@ -156,7 +158,7 @@ TryMatchBaseWithScaledIndexAndDisplacement64(
     return result;
 #endif  // V8_ENABLE_WEBASSEMBLY
   }
-  return base::nullopt;
+  return std::nullopt;
 }
 
 // Adds S390-specific methods for generating operands.
@@ -800,7 +802,8 @@ void GenerateRightOperands(InstructionSelectorT<TurboshaftAdapter>* selector,
     const Operation& right_op = selector->Get(right);
     if (right_op.Is<LoadOp>() && selector->CanCover(node, right) &&
         canCombineWithLoad(
-            SelectLoadOpcode(selector->load_view(right).loaded_rep()))) {
+            SelectLoadOpcode(selector->load_view(right).ts_loaded_rep(),
+                             selector->load_view(right).ts_result_rep()))) {
       AddressingMode mode =
           g.GetEffectiveAddressMemoryOperand(right, inputs, input_count);
       *opcode |= AddressingModeField::encode(mode);
@@ -1157,6 +1160,13 @@ static void VisitGeneralStore(
   if (write_barrier_kind != kNoWriteBarrier &&
       !v8_flags.disable_write_barriers) {
     DCHECK(CanBeTaggedOrCompressedPointer(rep));
+    // Uncompressed stores should not happen if we need a write barrier.
+    CHECK((store_view.ts_stored_rep() !=
+           MemoryRepresentation::AnyUncompressedTagged()) &&
+          (store_view.ts_stored_rep() !=
+           MemoryRepresentation::UncompressedTaggedPointer()) &&
+          (store_view.ts_stored_rep() !=
+           MemoryRepresentation::UncompressedTaggedPointer()));
     AddressingMode addressing_mode;
     InstructionOperand inputs[4];
     size_t input_count = 0;
@@ -1228,7 +1238,9 @@ static void VisitGeneralStore(
       case MemoryRepresentation::Simd128(): {
         opcode = kS390_StoreSimd128;
         const Operation& reverse_op = selector->Get(value);
-        if (reverse_op.Is<Opmask::kSimd128ReverseBytes>()) {
+        // TODO(miladfarca): Rename this to `Opmask::kSimd128ReverseBytes` once
+        // Turboshaft naming is decoupled from Turbofan naming.
+        if (reverse_op.Is<Opmask::kSimd128Simd128ReverseBytes>()) {
           opcode = kS390_StoreReverseSimd128;
           value = selector->input_at(value, 0);
         }
@@ -2930,8 +2942,23 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitWordCompareZero(
                         cont);
                   }
                 }
-              // TODO(miladfarca): Add kInt64AbsWithOverflow and
-              // kInt32AbsWithOverflow
+              default:
+                break;
+            }
+          } else if (const OverflowCheckedUnaryOp* unop =
+                         TryCast<OverflowCheckedUnaryOp>(node)) {
+            const bool is64 = unop->rep == WordRepresentation::Word64();
+            switch (unop->kind) {
+              case OverflowCheckedUnaryOp::Kind::kAbs:
+                if (is64) {
+                  cont->OverwriteAndNegateIfEqual(kOverflow);
+                  return VisitWord64UnaryOp(this, node, kS390_Abs64,
+                                            OperandMode::kNone, cont);
+                } else {
+                  cont->OverwriteAndNegateIfEqual(kOverflow);
+                  return VisitWord32UnaryOp(this, node, kS390_Abs32,
+                                            OperandMode::kNone, cont);
+                }
               default:
                 break;
             }
@@ -4200,6 +4227,35 @@ SIMD_VISIT_QFMOP(F32x4Qfms)
 SIMD_RELAXED_OP_LIST(SIMD_VISIT_RELAXED_OP)
 #undef SIMD_VISIT_RELAXED_OP
 #undef SIMD_RELAXED_OP_LIST
+
+#define F16_OP_LIST(V) \
+  V(F16x8Splat)        \
+  V(F16x8ExtractLane)  \
+  V(F16x8ReplaceLane)  \
+  V(F16x8Abs)          \
+  V(F16x8Neg)          \
+  V(F16x8Sqrt)         \
+  V(F16x8Floor)        \
+  V(F16x8Ceil)         \
+  V(F16x8Trunc)        \
+  V(F16x8NearestInt)   \
+  V(F16x8Add)          \
+  V(F16x8Sub)          \
+  V(F16x8Mul)          \
+  V(F16x8Div)          \
+  V(F16x8Min)          \
+  V(F16x8Max)          \
+  V(F16x8Pmin)         \
+  V(F16x8Pmax)
+
+#define VISIT_F16_OP(name)                                       \
+  template <typename Adapter>                                    \
+  void InstructionSelectorT<Adapter>::Visit##name(node_t node) { \
+    UNIMPLEMENTED();                                             \
+  }
+F16_OP_LIST(VISIT_F16_OP)
+#undef VISIT_F16_OP
+#undef F16_OP_LIST
 #undef SIMD_TYPES
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -4640,6 +4696,8 @@ InstructionSelector::SupportedMachineOperatorFlags() {
          MachineOperatorBuilder::kFloat64RoundTiesEven |
          MachineOperatorBuilder::kFloat64RoundTiesAway |
          MachineOperatorBuilder::kWord32Popcnt |
+         MachineOperatorBuilder::kInt32AbsWithOverflow |
+         MachineOperatorBuilder::kInt64AbsWithOverflow |
          MachineOperatorBuilder::kWord64Popcnt;
 }
 

@@ -524,7 +524,8 @@ void JSObject::JSObjectVerify(Isolate* isolate) {
           CHECK(!type_is_none);
           if (!type_is_any) {
             CHECK_IMPLIES(FieldType::NowStable(field_type),
-                          FieldType::NowContains(field_type, value));
+                          map()->is_deprecated() ||
+                              FieldType::NowContains(field_type, value));
           }
         } else {
           CHECK(type_is_any);
@@ -2426,8 +2427,7 @@ void WasmExportedFunctionData::WasmExportedFunctionDataVerify(
 #if V8_ENABLE_DRUMBRAKE
         wrapper->builtin_id() == Builtin::kGenericJSToWasmInterpreterWrapper ||
 #endif  // V8_ENABLE_DRUMBRAKE
-        wrapper->builtin_id() == Builtin::kWasmPromising ||
-        wrapper->builtin_id() == Builtin::kWasmPromisingWithSuspender)));
+        wrapper->builtin_id() == Builtin::kWasmPromising)));
 }
 
 #endif  // V8_ENABLE_WEBASSEMBLY

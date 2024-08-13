@@ -731,6 +731,7 @@ bool MergePointInterpreterFrameState::TryMergeLoop(
     if (v8_flags.trace_maglev_graph_building) {
       std::cout << "Merging failed, peeling loop instead... " << std::endl;
     }
+    ClearLoopInfo();
     return false;
   }
 
@@ -757,6 +758,7 @@ bool MergePointInterpreterFrameState::TryMergeLoop(
     }
   });
   if (!phis_can_merge) {
+    ClearLoopInfo();
     return false;
   }
 
@@ -779,6 +781,7 @@ bool MergePointInterpreterFrameState::TryMergeLoop(
       });
   predecessors_so_far_++;
   DCHECK_EQ(predecessors_so_far_, predecessor_count_);
+  ClearLoopInfo();
   return true;
 }
 
@@ -857,9 +860,13 @@ ValueNode* FromInt32ToTagged(const MaglevGraphBuilder* builder,
   ValueNode* tagged;
   if (value->Is<Int32Constant>()) {
     int32_t constant = value->Cast<Int32Constant>()->value();
-    return builder->GetSmiConstant(constant);
-  } else if (value->Is<StringLength>() ||
-             value->Is<BuiltinStringPrototypeCharCodeOrCodePointAt>()) {
+    if (Smi::IsValid(constant)) {
+      return builder->GetSmiConstant(constant);
+    }
+  }
+
+  if (value->Is<StringLength>() ||
+      value->Is<BuiltinStringPrototypeCharCodeOrCodePointAt>()) {
     static_assert(String::kMaxLength <= kSmiMaxValue,
                   "String length must fit into a Smi");
     tagged = Node::New<UnsafeSmiTagInt32>(builder->zone(), {value});
@@ -1010,16 +1017,13 @@ ValueNode* MergePointInterpreterFrameState::MergeValue(
         NodeType initial_optimistic_type =
             (unmerged_type == NodeType::kInternalizedString) ? NodeType::kString
                                                              : unmerged_type;
-        known_node_aspects_
-            ->GetOrCreateInfoFor(result, builder->broker(),
-                                 builder->local_isolate())
-            ->CombineType(initial_optimistic_type);
         result->set_type(initial_optimistic_type);
       }
     } else {
       if (optimistic_loop_phis) {
-        known_node_aspects_->TryGetInfoFor(result)->IntersectType(
-            unmerged_type);
+        if (NodeInfo* node_info = known_node_aspects_->TryGetInfoFor(result)) {
+          node_info->IntersectType(unmerged_type);
+        }
         result->merge_type(unmerged_type);
       }
       result->merge_post_loop_type(unmerged_type);
@@ -1256,6 +1260,12 @@ void MergePointInterpreterFrameState::MergeLoopValue(
   if (Phi* unmerged_phi = unmerged->TryCast<Phi>()) {
     // Propagating the `uses_repr` from {result} to {unmerged_phi}.
     builder->RecordUseReprHint(unmerged_phi, result->get_uses_repr_hints());
+
+    // Soundness of the loop phi Smi type relies on the back-edge static types
+    // sminess.
+    if (result->uses_require_31_bit_value()) {
+      unmerged_phi->SetUseRequires31BitValue();
+    }
   }
 }
 

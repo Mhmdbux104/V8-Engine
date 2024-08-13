@@ -146,12 +146,10 @@ RUNTIME_FUNCTION(Runtime_ConstructConsString) {
   DirectHandle<String> left = args.at<String>(0);
   DirectHandle<String> right = args.at<String>(1);
 
-  CHECK(left->IsOneByteRepresentation());
-  CHECK(right->IsOneByteRepresentation());
-
-  const bool kIsOneByte = true;
+  const bool is_one_byte =
+      left->IsOneByteRepresentation() && right->IsOneByteRepresentation();
   const int length = left->length() + right->length();
-  return *isolate->factory()->NewConsString(left, right, length, kIsOneByte);
+  return *isolate->factory()->NewConsString(left, right, length, is_one_byte);
 }
 
 RUNTIME_FUNCTION(Runtime_ConstructSlicedString) {
@@ -453,7 +451,7 @@ RUNTIME_FUNCTION(Runtime_BenchMaglev) {
   Handle<JSFunction> function = args.at<JSFunction>(0);
   int count = args.smi_value_at(1);
 
-  Handle<Code> code;
+  DirectHandle<Code> code;
   base::ElapsedTimer timer;
   timer.Start();
   code = Maglev::Compile(isolate, function, BytecodeOffset::None())
@@ -1090,6 +1088,11 @@ void call_as_function(const v8::FunctionCallbackInfo<v8::Value>& info) {
   info.GetReturnValue().Set(result);
 }
 }  // namespace
+
+RUNTIME_FUNCTION(Runtime_GetAbstractModuleSource) {
+  HandleScope scope(isolate);
+  return isolate->native_context()->abstract_module_source_function();
+}
 
 // Returns a callable object which redirects [[Call]] requests to
 // globalThis[target_function_name] function.
@@ -2140,6 +2143,61 @@ RUNTIME_FUNCTION(Runtime_IsWasmTieringPredictable) {
   const bool single_isolate = g_num_isolates_for_testing == 1;
   const bool stress_deopt = v8_flags.deopt_every_n_times > 0;
   return ReadOnlyRoots(isolate).boolean_value(single_isolate && !stress_deopt);
+}
+
+RUNTIME_FUNCTION(Runtime_GetFeedback) {
+  HandleScope scope(isolate);
+  if (args.length() != 1) {
+    return CrashUnlessFuzzing(isolate);
+  }
+  Handle<Object> function_object = args.at(0);
+  if (!IsJSFunction(*function_object)) return CrashUnlessFuzzing(isolate);
+  Handle<JSFunction> function = Cast<JSFunction>(function_object);
+
+  if (!function->has_feedback_vector()) {
+    return CrashUnlessFuzzing(isolate);
+  }
+
+#ifdef OBJECT_PRINT
+  Handle<FeedbackVector> feedback_vector =
+      handle(function->feedback_vector(), isolate);
+
+  Handle<FixedArray> result =
+      isolate->factory()->NewFixedArray(feedback_vector->length());
+  int result_ix = 0;
+
+  FeedbackMetadataIterator iter(feedback_vector->metadata());
+  while (iter.HasNext()) {
+    FeedbackSlot slot = iter.Next();
+    FeedbackSlotKind kind = iter.kind();
+
+    Handle<FixedArray> sub_result = isolate->factory()->NewFixedArray(2);
+    {
+      std::ostringstream out;
+      out << kind;
+      Handle<String> kind_string =
+          isolate->factory()->NewStringFromAsciiChecked(out.str().c_str());
+      sub_result->set(0, *kind_string);
+    }
+
+    FeedbackNexus nexus(isolate, *feedback_vector, slot);
+    {
+      std::ostringstream out;
+      nexus.Print(out);
+      Handle<String> nexus_string =
+          isolate->factory()->NewStringFromAsciiChecked(out.str().c_str());
+      sub_result->set(1, *nexus_string);
+    }
+
+    Handle<JSArray> sub_result_array =
+        isolate->factory()->NewJSArrayWithElements(sub_result);
+    result->set(result_ix++, *sub_result_array);
+  }
+
+  return *isolate->factory()->NewJSArrayWithElements(result);
+#else
+  return ReadOnlyRoots(isolate).undefined_value();
+#endif  // OBJECT_PRINT
 }
 
 }  // namespace internal

@@ -72,7 +72,6 @@ extern enum ValueKind extends int32 constexpr 'wasm::ValueKind' {
 
 extern enum Promise extends int32 constexpr 'wasm::Promise' {
   kPromise,
-  kPromiseWithSuspender,
   kNoPromise
 }
 
@@ -614,12 +613,6 @@ macro JSToWasmWrapperHelper(
   let hasRefParam: bool = false;
 
   let paramTypeIndex: int32 = 0;
-  // For stack switching paramTypeIndex and paramIndex diverges,
-  // because a suspender is not passed to wrapper as param.
-  if constexpr (promise == Promise::kPromiseWithSuspender) {
-    paramTypeIndex++;
-    hasRefParam = true;
-  }
   for (let paramIndex: int32 = 0; paramTypeIndex < paramCount; paramIndex++) {
     const param = arguments[Convert<intptr>(paramIndex)];
     const paramType = *paramTypes.UncheckedAtIndex(
@@ -628,11 +621,10 @@ macro JSToWasmWrapperHelper(
       let toRef = locationAllocator.GetGPSlot();
       typeswitch (param) {
         case (smiParam: Smi): {
-          *toRef = Convert<intptr>(Unsigned(SmiToInt32(smiParam)));
+          *toRef = Convert<intptr>(SmiToInt32(smiParam));
         }
         case (heapParam: JSAnyNotSmi): {
-          *toRef =
-              Convert<intptr>(Unsigned(WasmTaggedNonSmiToInt32(heapParam)));
+          *toRef = Convert<intptr>(WasmTaggedNonSmiToInt32(heapParam));
         }
       }
     } else if (paramType == kWasmF32Type) {
@@ -684,13 +676,6 @@ macro JSToWasmWrapperHelper(
     // because a suspender is not passed to wrapper as param.
     let paramIndex: int32 = 0;
     locationAllocator.StartRefs();
-
-    if (promise == Promise::kPromiseWithSuspender) {
-      const toRef = locationAllocator.GetGPSlot();
-      *toRef = BitcastTaggedToWord(suspender);
-      // First param is suspender, so skip it in the signature loop.
-      k++;
-    }
 
     // We are not using a `for` loop here because Torque does not support
     // `continue` in `for` loops.
@@ -766,13 +751,6 @@ transitioning javascript builtin JSToWasmWrapper(
     ...arguments): JSAny {
   JSToWasmWrapperHelper(
       context, receiver, target, arguments, Promise::kNoPromise);
-}
-
-transitioning javascript builtin WasmPromisingWithSuspender(
-    js-implicit context: NativeContext, receiver: JSAny, target: JSFunction)(
-    ...arguments): JSAny {
-  JSToWasmWrapperHelper(
-      context, receiver, target, arguments, Promise::kPromiseWithSuspender);
 }
 
 transitioning javascript builtin WasmPromising(

@@ -194,10 +194,9 @@ RUNTIME_FUNCTION(Runtime_HasUnoptimizedWasmToJSWrapper) {
   }
   Tagged<JSFunction> function = Cast<JSFunction>(args[0]);
   Tagged<SharedFunctionInfo> sfi = function->shared();
-  Tagged<Object> func_data = sfi->GetData(isolate);
-  if (!IsWasmFunctionData(func_data)) return isolate->heap()->ToBoolean(false);
-  Address call_target =
-      Cast<WasmFunctionData>(func_data)->internal()->call_target();
+  if (!sfi->HasWasmFunctionData()) return isolate->heap()->ToBoolean(false);
+  Tagged<WasmFunctionData> func_data = sfi->wasm_function_data();
+  Address call_target = func_data->internal()->call_target();
 
   Address wrapper = Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate);
   return isolate->heap()->ToBoolean(call_target == wrapper);
@@ -615,6 +614,7 @@ RUNTIME_FUNCTION(Runtime_WasmTierUpFunction) {
 }
 
 RUNTIME_FUNCTION(Runtime_WasmNull) {
+  // This isn't exposed to fuzzers. (Wasm nulls may not appear in JS.)
   HandleScope scope(isolate);
   return ReadOnlyRoots(isolate).wasm_null();
 }
@@ -852,9 +852,9 @@ RUNTIME_FUNCTION(Runtime_IsUncompiledWasmFunction) {
 }
 
 RUNTIME_FUNCTION(Runtime_FreezeWasmLazyCompilation) {
-  if (args.length() != 1 || !IsWasmInstanceObject(args[0])) {
-    return CrashUnlessFuzzing(isolate);
-  }
+  // This isn't exposed to fuzzers so doesn't need to handle invalid arguments.
+  DCHECK_EQ(args.length(), 1);
+  DCHECK(IsWasmInstanceObject(args[0]));
   DisallowGarbageCollection no_gc;
   auto instance_object = Cast<WasmInstanceObject>(args[0]);
 

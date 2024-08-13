@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <memory>
+#include <optional>
 
 #include "src/ast/ast-function-literal-id-reindexer.h"
 #include "src/ast/ast-traversal-visitor.h"
@@ -33,8 +34,7 @@
 #include "src/tracing/trace-event.h"
 #include "src/zone/zone-list-inl.h"
 
-namespace v8 {
-namespace internal {
+namespace v8::internal {
 
 FunctionLiteral* Parser::DefaultConstructor(const AstRawString* name,
                                             bool call_super, int pos) {
@@ -239,9 +239,9 @@ void Parser::ReportUnexpectedTokenAt(Scanner::Location location,
 // ----------------------------------------------------------------------------
 // Implementation of Parser
 
-bool Parser::ShortcutNumericLiteralBinaryExpression(Expression** x,
-                                                    Expression* y,
-                                                    Token::Value op, int pos) {
+bool Parser::ShortcutLiteralBinaryExpression(Expression** x, Expression* y,
+                                             Token::Value op, int pos) {
+  // Constant fold numeric operations.
   if ((*x)->IsNumberLiteral() && y->IsNumberLiteral()) {
     double x_val = (*x)->AsLiteral()->AsNumber();
     double y_val = y->AsLiteral()->AsNumber();
@@ -299,6 +299,60 @@ bool Parser::ShortcutNumericLiteralBinaryExpression(Expression** x,
         return true;
       default:
         break;
+    }
+  }
+
+  // Constant fold string concatenation.
+  if (op == Token::kAdd) {
+    // Only consider string concatenation of two strings.
+    // TODO(leszeks): We could also eagerly convert other literals to string if
+    // one side of the addition is a string.
+    if ((*x)->IsStringLiteral() && y->IsStringLiteral()) {
+      const AstRawString* x_val = (*x)->AsLiteral()->AsRawString();
+      const AstRawString* y_val = y->AsLiteral()->AsRawString();
+
+      int new_length = x_val->length() + y_val->length();
+      // Copy the strings into a new AstRawString.
+      // TODO(leszeks): We could avoid the string copy here by using an
+      // AstConsString, but then we'd need to make StringLiteral be able to hold
+      // different kinds of AstString, and we'd need to figure out if we want to
+      // later internalize the concatenated string (right now AstRawStrings are
+      // internalized but AstConsString is not).
+      const AstRawString* new_val;
+      if (x_val->is_one_byte() && y_val->is_one_byte()) {
+        // TODO(leszeks): The data will be copied again by the AstValueFactory.
+        // We could avoid the multiple copies by using a stack vector here, or
+        // by making GetOneByteString do the string concatenation as part of its
+        // string table lookup.
+        base::Vector<uint8_t> new_data =
+            zone()->AllocateVector<uint8_t>(new_length);
+        CopyChars(new_data.data(), x_val->raw_data(), x_val->length());
+        CopyChars(new_data.data() + x_val->length(), y_val->raw_data(),
+                  y_val->length());
+        new_val = ast_value_factory()->GetOneByteString(new_data);
+      } else {
+        base::Vector<uint16_t> new_data =
+            zone()->AllocateVector<uint16_t>(new_length);
+        if (x_val->is_one_byte()) {
+          CopyChars(new_data.data(), x_val->raw_data(), x_val->length());
+        } else {
+          CopyChars(new_data.data(),
+                    reinterpret_cast<const uint16_t*>(x_val->raw_data()),
+                    x_val->length());
+        }
+        if (y_val->is_one_byte()) {
+          CopyChars(new_data.data() + x_val->length(), y_val->raw_data(),
+                    y_val->length());
+        } else {
+          CopyChars(new_data.data() + x_val->length(),
+                    reinterpret_cast<const uint16_t*>(y_val->raw_data()),
+                    y_val->length());
+        }
+        new_val = ast_value_factory()->GetTwoByteString(new_data);
+      }
+
+      *x = factory()->NewStringLiteral(new_val, (*x)->position());
+      return true;
     }
   }
   return false;
@@ -725,27 +779,12 @@ FunctionLiteral* Parser::DoParseProgram(Isolate* isolate, ParseInfo* info) {
           kNoSourcePosition, FunctionKind::kGeneratorFunction);
       body.Add(
           factory()->NewExpressionStatement(initial_yield, kNoSourcePosition));
-      // First parse statements into a buffer. Then, if there was a
-      // top level await, create an inner block and rewrite the body of the
-      // module as an async function. Otherwise merge the statements back
-      // into the main body.
-      BlockT block = impl()->NullBlock();
-      {
-        StatementListT statements(pointer_buffer());
-        ParseModuleItemList(&statements);
-        // Modules will always have an initial yield. If there are any
-        // additional suspends, they are awaits, and we treat the module as a
-        // ModuleWithTopLevelAwait.
-        if (function_state.suspend_count() > 1) {
-          scope->set_module_has_toplevel_await();
-          block = factory()->NewBlock(true, statements);
-        } else {
-          statements.MergeInto(&body);
-        }
-      }
-      if (IsModuleWithTopLevelAwait(scope->function_kind())) {
-        impl()->RewriteAsyncFunctionBody(
-            &body, block, factory()->NewUndefinedLiteral(kNoSourcePosition));
+      ParseModuleItemList(&body);
+      // Modules will always have an initial yield. If there are any
+      // additional suspends, they are awaits, and we treat the module as a
+      // ModuleWithTopLevelAwait.
+      if (function_state.suspend_count() > 1) {
+        scope->set_module_has_toplevel_await();
       }
       if (!has_error() &&
           !module()->Validate(this->scope()->AsModuleScope(),
@@ -911,15 +950,17 @@ void Parser::ParseREPLProgram(ParseInfo* info, ScopedPtrList<Statement>* body,
 
   if (has_error()) return;
 
-  base::Optional<VariableProxy*> maybe_result =
+  std::optional<VariableProxy*> maybe_result =
       Rewriter::RewriteBody(info, scope, block->statements());
   Expression* result_value =
       (maybe_result && *maybe_result)
           ? static_cast<Expression*>(*maybe_result)
           : factory()->NewUndefinedLiteral(kNoSourcePosition);
-
-  impl()->RewriteAsyncFunctionBody(body, block, WrapREPLResult(result_value),
-                                   REPLMode::kYes);
+  Expression* wrapped_result_value = WrapREPLResult(result_value);
+  block->statements()->Add(factory()->NewAsyncReturnStatement(
+                               wrapped_result_value, kNoSourcePosition),
+                           zone());
+  body->Add(block);
 }
 
 Expression* Parser::WrapREPLResult(Expression* value) {
@@ -2145,8 +2186,8 @@ Statement* Parser::RewriteTryStatement(Block* try_block, Block* catch_block,
   }
 }
 
-void Parser::ParseAndRewriteGeneratorFunctionBody(
-    int pos, FunctionKind kind, ScopedPtrList<Statement>* body) {
+void Parser::ParseGeneratorFunctionBody(int pos, FunctionKind kind,
+                                        ScopedPtrList<Statement>* body) {
   // For ES6 Generators, we just prepend the initial yield.
   Expression* initial_yield = BuildInitialYield(pos, kind);
   body->Add(
@@ -3079,46 +3120,6 @@ Scope* Parser::NewHiddenCatchScope() {
   return catch_scope;
 }
 
-Block* Parser::BuildRejectPromiseOnException(Block* inner_block,
-                                             REPLMode repl_mode) {
-  // try {
-  //   <inner_block>
-  // } catch (.catch) {
-  //   return %_AsyncFunctionReject(.generator_object, .catch, can_suspend);
-  // }
-  Block* result = factory()->NewBlock(1, true);
-
-  // catch (.catch) {
-  //   return %_AsyncFunctionReject(.generator_object, .catch, can_suspend)
-  // }
-  Scope* catch_scope = NewHiddenCatchScope();
-
-  Expression* reject_promise;
-  {
-    ScopedPtrList<Expression> args(pointer_buffer());
-    args.Add(factory()->NewVariableProxy(
-        function_state_->scope()->generator_object_var()));
-    args.Add(factory()->NewVariableProxy(catch_scope->catch_variable()));
-    reject_promise = factory()->NewCallRuntime(
-        Runtime::kInlineAsyncFunctionReject, args, kNoSourcePosition);
-  }
-  Block* catch_block = IgnoreCompletion(factory()->NewReturnStatement(
-      reject_promise, kNoSourcePosition, kNoSourcePosition));
-
-  // Treat the exception for REPL mode scripts as UNCAUGHT. This will
-  // keep the corresponding JSMessageObject alive on the Isolate. The
-  // message object is used by the inspector to provide better error
-  // messages for REPL inputs that throw.
-  TryStatement* try_catch_statement =
-      repl_mode == REPLMode::kYes
-          ? factory()->NewTryCatchStatementForReplAsyncAwait(
-                inner_block, catch_scope, catch_block, kNoSourcePosition)
-          : factory()->NewTryCatchStatementForAsyncAwait(
-                inner_block, catch_scope, catch_block, kNoSourcePosition);
-  result->statements()->Add(try_catch_statement, zone());
-  return result;
-}
-
 Expression* Parser::BuildInitialYield(int pos, FunctionKind kind) {
   Expression* yield_result = factory()->NewVariableProxy(
       function_state_->scope()->generator_object_var());
@@ -3263,16 +3264,22 @@ VariableProxy* Parser::CreatePrivateNameVariable(ClassScope* scope,
   return factory()->NewVariableProxy(var, begin);
 }
 
+void Parser::AddInstanceFieldOrStaticElement(ClassLiteralProperty* property,
+                                             ClassInfo* class_info,
+                                             bool is_static) {
+  if (is_static) {
+    class_info->static_elements->Add(
+        factory()->NewClassLiteralStaticElement(property), zone());
+    return;
+  }
+  class_info->instance_fields->Add(property, zone());
+}
+
 void Parser::DeclarePublicClassField(ClassScope* scope,
                                      ClassLiteralProperty* property,
                                      bool is_static, bool is_computed_name,
                                      ClassInfo* class_info) {
-  if (is_static) {
-    class_info->static_elements->Add(
-        factory()->NewClassLiteralStaticElement(property), zone());
-  } else {
-    class_info->instance_fields->Add(property, zone());
-  }
+  AddInstanceFieldOrStaticElement(property, class_info, is_static);
 
   if (is_computed_name) {
     // We create a synthetic variable name here so that scope
@@ -3293,12 +3300,7 @@ void Parser::DeclarePrivateClassMember(ClassScope* scope,
                                        bool is_static, ClassInfo* class_info) {
   if (kind == ClassLiteralProperty::Kind::FIELD ||
       kind == ClassLiteralProperty::Kind::AUTO_ACCESSOR) {
-    if (is_static) {
-      class_info->static_elements->Add(
-          factory()->NewClassLiteralStaticElement(property), zone());
-    } else {
-      class_info->instance_fields->Add(property, zone());
-    }
+    AddInstanceFieldOrStaticElement(property, class_info, is_static);
   }
   class_info->private_members->Add(property, zone());
 
@@ -3574,7 +3576,7 @@ void Parser::UpdateStatistics(
 }
 
 void Parser::ParseOnBackground(LocalIsolate* isolate, ParseInfo* info,
-                               Handle<Script> script, int start_position,
+                               DirectHandle<Script> script, int start_position,
                                int end_position, int function_literal_id) {
   RCS_SCOPE(isolate, RuntimeCallCounterId::kParseProgram,
             RuntimeCallStats::CounterMode::kThreadSpecific);
@@ -3604,7 +3606,7 @@ void Parser::ParseOnBackground(LocalIsolate* isolate, ParseInfo* info,
       DCHECK_EQ(function_literal_id, kFunctionLiteralIdTopLevel);
       result = DoParseProgram(/* isolate = */ nullptr, info);
     } else {
-      base::Optional<ClassScope::HeritageParsingScope> heritage;
+      std::optional<ClassScope::HeritageParsingScope> heritage;
       if (V8_UNLIKELY(flags().private_name_lookup_skips_outer_class() &&
                       original_scope_->is_class_scope())) {
         // If the function skips the outer class and the outer scope is a class,
@@ -3715,33 +3717,6 @@ Expression* Parser::ExpressionListToExpression(
   return result;
 }
 
-// This method completes the desugaring of the body of async_function.
-void Parser::RewriteAsyncFunctionBody(ScopedPtrList<Statement>* body,
-                                      Block* block, Expression* return_value,
-                                      REPLMode repl_mode) {
-  // function async_function() {
-  //   .generator_object = %_AsyncFunctionEnter();
-  //   BuildRejectPromiseOnException({
-  //     ... block ...
-  //     return %_AsyncFunctionResolve(.generator_object, expr);
-  //   })
-  // }
-
-  block->statements()->Add(factory()->NewSyntheticAsyncReturnStatement(
-                               return_value, return_value->position()),
-                           zone());
-  if (block->statements()->length() > 1 ||
-      !(return_value->IsLiteral() &&
-        return_value->AsLiteral()->type() == Literal::kUndefined)) {
-    // We only build a promise reject try/catch if there's actually a body that
-    // can throw. Otherwise we might try to create two catch blocks with the
-    // same source position, which doesn't work for scope_info reuse through
-    // source-position-based unique scope IDs.
-    block = BuildRejectPromiseOnException(block, repl_mode);
-  }
-  body->Add(block);
-}
-
 void Parser::SetFunctionNameFromPropertyName(LiteralProperty* property,
                                              const AstRawString* name,
                                              const AstRawString* prefix) {
@@ -3814,5 +3789,4 @@ void Parser::SetFunctionName(Expression* value, const AstRawString* name,
   }
 }
 
-}  // namespace internal
-}  // namespace v8
+}  // namespace v8::internal

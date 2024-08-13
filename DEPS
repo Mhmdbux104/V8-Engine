@@ -39,6 +39,9 @@ vars = {
   # Fetch clang-tidy into the same bin/ directory as our clang binary.
   'checkout_clang_tidy': False,
 
+  # Fetch clangd into the same bin/ directory as our clang binary.
+  'checkout_clangd': False,
+
   # Fetch and build V8 builtins with PGO profiles
   'checkout_v8_builtins_pgo_profiles': False,
 
@@ -57,7 +60,7 @@ vars = {
   'checkout_fuchsia_no_hooks': False,
 
   # reclient CIPD package version
-  'reclient_version': 're_client_version:0.148.0.41b09b51-gomaip',
+  'reclient_version': 're_client_version:0.155.0.f89f6fe3-gomaip',
 
   # Fetch configuration files required for the 'use_remoteexec' gn arg
   'download_remoteexec_cfg': False,
@@ -73,22 +76,22 @@ vars = {
   'build_with_chromium': False,
 
   # GN CIPD package version.
-  'gn_version': 'git_revision:b2afae122eeb6ce09c52d63f67dc53fc517dbdc8',
+  'gn_version': 'git_revision:05eed8f6252e2dd6b555e0b65192ef03e2c4a276',
 
   # ninja CIPD package version
-  # https://chrome-infra-packages.appspot.com/p/infra/3pp/build_support/ninja-1_11_1/
-  'ninja_version': 'version:2@1.11.1.chromium.2',
+  # https://chrome-infra-packages.appspot.com/p/infra/3pp/tools/ninja
+  'ninja_version': 'version:2@1.12.1.chromium.4',
 
   # siso CIPD package version
-  'siso_version': 'git_revision:59d7ce479a969e583ba82fbd4e270aa7b1d87750',
+  'siso_version': 'git_revision:87262779ecc3482c8c60b070404b225107212d0d',
 
   # luci-go CIPD package version.
-  'luci_go': 'git_revision:771ea9a614a104c71655f699ef82219a2a474817',
+  'luci_go': 'git_revision:be41b8d978e22d396ecb4aa9f50ddc3f25977359',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling Fuchsia sdk
   # and whatever else without interference from each other.
-  'fuchsia_version': 'version:22.20240725.1.1',
+  'fuchsia_version': 'version:23.20240808.4.1',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling android_sdk_build-tools_version
@@ -121,14 +124,14 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling android_sdk_tools-lint_version
   # and whatever else without interference from each other.
-  'android_sdk_cmdline-tools_version': 'mU9jm4LkManzjSzRquV1UIA7fHBZ2pK7NtbCXxoVnVUC',
+  'android_sdk_cmdline-tools_version': 'fv6JzkTqfxfIbmsRC8u1b2y0EQO7yQDMDzY3-g0NVu4C',
 }
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '84dd25ef29b0350d49c7df67f2f6753c7e69ab1f',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '354f934577563745b59a9ccd95cfc6d0e289edee',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '077b3a8e247470936c6300b031d7c87c6063e2e6',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '19268125543e152a215808913dacafe77ecae63f',
   'buildtools/linux64': {
     'packages': [
       {
@@ -174,7 +177,7 @@ deps = {
   'test/mozilla/data':
     Var('chromium_url') + '/v8/deps/third_party/mozilla-tests.git' + '@' + 'f6c578a10ea707b1a8ab0b88943fe5115ce2b9be',
   'test/test262/data':
-    Var('chromium_url') + '/external/github.com/tc39/test262.git' + '@' + 'b01075d87cf48f69a468d75a0eb7c372902965c7',
+    Var('chromium_url') + '/external/github.com/tc39/test262.git' + '@' + 'bcb42e339dbac06f2f9902046b1fbf62562e0cd3',
   'third_party/android_platform': {
     'url': Var('chromium_url') + '/chromium/src/third_party/android_platform.git' + '@' + '6337c445f9963ec3914e7e0c5787941d07b46509',
     'condition': 'checkout_android',
@@ -236,7 +239,7 @@ deps = {
     'condition': "checkout_centipede_deps",
   },
   'third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + '2f1b13ed91d144c0283ed8576ceec44e2cdbb486',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + '4d7a5cdcd7cb2ffed0363dc2ad49914fb823f708',
     'condition': 'checkout_android',
   },
   'third_party/clang-format/script':
@@ -250,7 +253,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '8dde9800ee2b8326ab11a87abd67d3bd9f8c8773',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '5f6542c176c1c46ca661885b7c9871206c31760a',
   'third_party/fp16/src':
     Var('chromium_url') + '/external/github.com/Maratyszcza/FP16.git' + '@' + '0a92994d729ff76a58f692d3028ca1b64b145d91',
   'third_party/fuchsia-gn-sdk': {
@@ -280,7 +283,7 @@ deps = {
   'third_party/fuzztest/src':
     Var('chromium_url') + '/external/github.com/google/fuzztest.git' + '@' + '32eb84a95951fa3a0148fb3e6a1a02f830ded136',
   'third_party/googletest/src':
-    Var('chromium_url') + '/external/github.com/google/googletest.git' + '@' + '5bcb2d78a16edd7110e72ef694d229815aa29542',
+    Var('chromium_url') + '/external/github.com/google/googletest.git' + '@' + 'ff233bdd4cac0a0bf6e5cd45bda3406814cb2796',
   'third_party/highway/src':
     Var('chromium_url') + '/external/github.com/google/highway.git' + '@' + '8295336dd70f1201d42c22ab5b0861de38cf8fbf',
   'third_party/icu':
@@ -300,125 +303,153 @@ deps = {
   'third_party/jsoncpp/source':
     Var('chromium_url') + '/external/github.com/open-source-parsers/jsoncpp.git'+ '@' + '42e892d96e47b1f6e29844cc705e148ec4856448',
   'third_party/libc++/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + 'e33039b578b85ad31fc57ca9cea6a272c2cfb804',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + '7993b2fda28215023f8e0a1f6d0adc48812dc9f0',
   'third_party/libc++abi/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxxabi.git' + '@' + 'a3c7d3e2f3e1e724b4651891b1a71257cbd88acc',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxxabi.git' + '@' + 'eb6567388e89d9730c76dee71d68ac82e4a1abf6',
   'third_party/libunwind/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libunwind.git' + '@' + 'd09db732ff68f40fd3581306c650b17ea1955b4e',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libunwind.git' + '@' + '116c20dae60d84a77005697cf29f72783f81b0f9',
   'third_party/llvm-build/Release+Asserts': {
     'dep_type': 'gcs',
     'bucket': 'chromium-browser-clang',
     'objects': [
       {
-        'object_name': 'Linux_x64/clang-llvmorg-19-init-14561-gecea8371-3000.tar.xz',
-        'sha256sum': '01286e19596f8297700fb82a186753504d660582d7dc36546b369fdd9ba01f33',
-        'size_bytes': 51489372,
-        'generation': 1721053058125162,
+        'object_name': 'Linux_x64/clang-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': '84401036ac6af9718068bafda996adf56cae4257ba07e74c226572d37c08ca97',
+        'size_bytes': 51997008,
+        'generation': 1723105234910588,
         'condition': 'host_os == "linux"',
       },
       {
-        'object_name': 'Linux_x64/clang-tidy-llvmorg-19-init-14561-gecea8371-3000.tar.xz',
-        'sha256sum': 'f4726521a6a23e981c33389ce90edb8c723f78ab547f32440608d4d0a9ff707b',
-        'size_bytes': 13078048,
-        'generation': 1721053058125104,
+        'object_name': 'Linux_x64/clang-tidy-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': 'e257a1e2928ca7d5d354422c6b877e83f4bbe6a3ff5f228ab6f13c52bd947987',
+        'size_bytes': 13206752,
+        'generation': 1723105235106555,
         'condition': 'host_os == "linux" and checkout_clang_tidy',
       },
       {
-        'object_name': 'Linux_x64/llvm-code-coverage-llvmorg-19-init-14561-gecea8371-3000.tar.xz',
-        'sha256sum': '77241a292b67bc29caea0dcaa673ee00f7dc8f4aeefb7d546be36765d5b4c0ed',
-        'size_bytes': 2357628,
-        'generation': 1721053058239613,
+        'object_name': 'Linux_x64/clangd-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': 'e2ee9f2e861760c942b9c4b3a3a657c4845ae42cab2946be5e769817e665f6cf',
+        'size_bytes': 26149316,
+        'generation': 1723105235241163,
+        'condition': 'host_os == "linux" and checkout_clangd',
+      },
+      {
+        'object_name': 'Linux_x64/llvm-code-coverage-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': '752007e15e58f87b2ceb40d791fdd126d506a4eb56cf15e57941f0a348d2a2cf',
+        'size_bytes': 2373648,
+        'generation': 1723105235668792,
         'condition': 'host_os == "linux" and checkout_clang_coverage_tools',
       },
       {
-        'object_name': 'Linux_x64/llvmobjdump-llvmorg-19-init-14561-gecea8371-3000.tar.xz',
-        'sha256sum': '891f7bda6ee5e1d4ecdef7c008e1ce0752b70bbaa044bd04e00643cf6a5ad2ea',
-        'size_bytes': 5388988,
-        'generation': 1721053058125359,
+        'object_name': 'Linux_x64/llvmobjdump-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': '45a60c4a1b0c30dcf827074c65512bd7c644ec351bd7395286aca262ed377630',
+        'size_bytes': 5389528,
+        'generation': 1723105235383180,
         'condition': '(checkout_linux or checkout_mac or checkout_android and host_os != "mac")',
       },
       {
-        'object_name': 'Mac/clang-llvmorg-19-init-14561-gecea8371-3000.tar.xz',
-        'sha256sum': 'f5426bc6840290cc5de7fda207e9317e790f9c93e29140eeeba5907f01634291',
-        'size_bytes': 46440028,
-        'generation': 1721053060063486,
+        'object_name': 'Mac/clang-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': '071486a8506d1355d0cf7c75bcc1ac468dddeac9b43c87d8f04345dddccff676',
+        'size_bytes': 47176228,
+        'generation': 1723105237001723,
         'condition': 'host_os == "mac" and host_cpu == "x64"',
       },
       {
-        'object_name': 'Mac/clang-mac-runtime-library-llvmorg-19-init-14561-gecea8371-3000.tar.xz',
-        'sha256sum': '2cd2ef71cc207ae7221c657e8693e8571613f615c70927fb06a322c9a04d41d8',
-        'size_bytes': 864720,
-        'generation': 1721053067687284,
+        'object_name': 'Mac/clang-mac-runtime-library-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': '1ec77f651f72e78cbb679c427555cd98c8b104593c8817ee3e957c2542f498cc',
+        'size_bytes': 870680,
+        'generation': 1723105254460024,
         'condition': 'checkout_mac and not host_os == "mac"',
       },
       {
-        'object_name': 'Mac/clang-tidy-llvmorg-19-init-14561-gecea8371-3000.tar.xz',
-        'sha256sum': 'd2244bf0ba14ee407bbfc527b6026f882a0919898d2cebf6e281436775b7231e',
-        'size_bytes': 12659584,
-        'generation': 1721053060116531,
+        'object_name': 'Mac/clang-tidy-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': '9e16dd5e0726cddd97b30c00efe74d353f6b0e53fbb0883f9f6014b454f66959',
+        'size_bytes': 12798764,
+        'generation': 1723105237284251,
         'condition': 'host_os == "mac" and host_cpu == "x64" and checkout_clang_tidy',
       },
       {
-        'object_name': 'Mac/llvm-code-coverage-llvmorg-19-init-14561-gecea8371-3000.tar.xz',
-        'sha256sum': '7e09a5d5f0a7dc641ef776c7e23111fdc41d061366f790232978bef41a894637',
-        'size_bytes': 2233488,
-        'generation': 1721053060268344,
+        'object_name': 'Mac/clangd-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': 'e2fa84a3ff6472562943013840e13131fdb96abff34d10c7cae4cf0db13fdc48',
+        'size_bytes': 26379012,
+        'generation': 1723105237399356,
+        'condition': 'host_os == "mac" and host_cpu == "x64" and checkout_clangd',
+      },
+      {
+        'object_name': 'Mac/llvm-code-coverage-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': '50decd11438855b6b44f752931e27fe3b54ad3ad2f084335bb15dbf033f12b8a',
+        'size_bytes': 2248840,
+        'generation': 1723105237785793,
         'condition': 'host_os == "mac" and host_cpu == "x64" and checkout_clang_coverage_tools',
       },
       {
-        'object_name': 'Mac_arm64/clang-llvmorg-19-init-14561-gecea8371-3000.tar.xz',
-        'sha256sum': '805f9429987b478ab226569aa8d8fce75ddbabf3da5607bc84557dd04be8159e',
-        'size_bytes': 42068284,
-        'generation': 1721053069454629,
+        'object_name': 'Mac_arm64/clang-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': '542d3724338d3e8e4e254f5f6c8331a2c53a7cb0ee667ea0a1a6170fca46346a',
+        'size_bytes': 42739160,
+        'generation': 1723105255893343,
         'condition': 'host_os == "mac" and host_cpu == "arm64"',
       },
       {
-        'object_name': 'Mac_arm64/clang-tidy-llvmorg-19-init-14561-gecea8371-3000.tar.xz',
-        'sha256sum': '845dd7b83405807f017d62af1b0ad2158e38fe9d3c4e772f4ed77496ee7a0890',
-        'size_bytes': 11612208,
-        'generation': 1721053069520817,
+        'object_name': 'Mac_arm64/clang-tidy-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': '2a065f2b781a7c194f10428b56c10c4e4447b5362419aa8682548bef8ac29963',
+        'size_bytes': 11739336,
+        'generation': 1723105256202608,
         'condition': 'host_os == "mac" and host_cpu == "arm64" and checkout_clang_tidy',
       },
       {
-        'object_name': 'Mac_arm64/llvm-code-coverage-llvmorg-19-init-14561-gecea8371-3000.tar.xz',
-        'sha256sum': 'f489666c2bd2cd2030367e539b823f282f92f1340ba3823043a44c8b74885cf4',
-        'size_bytes': 2005912,
-        'generation': 1721053069580934,
+        'object_name': 'Mac_arm64/clangd-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': 'a67818806ccbedaa149996383d9e43b7449ba5d85f78200db4b044fdc1d2696b',
+        'size_bytes': 23478732,
+        'generation': 1723105256344869,
+        'condition': 'host_os == "mac" and host_cpu == "arm64" and checkout_clangd',
+      },
+      {
+        'object_name': 'Mac_arm64/llvm-code-coverage-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': 'ad3dbc63b33593fcb88ea5258558796b715e7938d2677cea8d5a9789063d3f90',
+        'size_bytes': 2010472,
+        'generation': 1723105256767023,
         'condition': 'host_os == "mac" and host_cpu == "arm64" and checkout_clang_coverage_tools',
       },
       {
-        'object_name': 'Win/clang-llvmorg-19-init-14561-gecea8371-3000.tar.xz',
-        'sha256sum': '209ef626a0700401843edf4b19ae16975b7abdfc5cf75a7ee5ed58f71a9ff034',
-        'size_bytes': 41767584,
-        'generation': 1721053079535176,
+        'object_name': 'Win/clang-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': '08572988ad8fab6d695a3aba9f95948aca17228a64b68f7ff8a755bcbb39ddea',
+        'size_bytes': 44032648,
+        'generation': 1723105275871943,
         'condition': 'host_os == "win"',
       },
       {
-        'object_name': 'Win/clang-tidy-llvmorg-19-init-14561-gecea8371-3000.tar.xz',
-        'sha256sum': '9dbd209ca36da40eaa4163e41060cfb3ab2b441d5e191d57313340030d3d8939',
-        'size_bytes': 12865940,
-        'generation': 1721053079590816,
+        'object_name': 'Win/clang-tidy-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': '252814bd376fb4eba4bdb8bf5095ebca31a976b6d14235bfcffe7022b050fb49',
+        'size_bytes': 13077636,
+        'generation': 1723105276169802,
         'condition': 'host_os == "win" and checkout_clang_tidy',
       },
       {
-        'object_name': 'Win/clang-win-runtime-library-llvmorg-19-init-14561-gecea8371-3000.tar.xz',
-        'sha256sum': '32798e1486e21375f479b9822e92e1446624ea0474232052522b824843190095',
-        'size_bytes': 2844696,
-        'generation': 1721053087422798,
+        'object_name': 'Win/clang-win-runtime-library-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': '9109d3923faba9984408b80e1bd085e246125a8289371f90b52a75dc6ea0b8b9',
+        'size_bytes': 2873612,
+        'generation': 1723105293577597,
         'condition': 'checkout_win and not host_os == "win"',
       },
       {
-        'object_name': 'Win/llvm-code-coverage-llvmorg-19-init-14561-gecea8371-3000.tar.xz',
-        'sha256sum': '76944d9e4a873b22294e592bbdf749c9c74621268107a987cbfc97029a950d07',
-        'size_bytes': 2355756,
-        'generation': 1721053079754133,
+        'object_name': 'Win/clangd-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': 'e7d7bbdd296968afcd7084a615019cf708854eb00952aef8c08da4b3fc0f00c9',
+        'size_bytes': 25071344,
+        'generation': 1723105276342042,
+       'condition': 'host_os == "win" and checkout_clangd',
+      },
+      {
+        'object_name': 'Win/llvm-code-coverage-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': 'f9db146033a46c03c1a493dad02684d00637ad9437172ccb3ac56c84b0e60623',
+        'size_bytes': 2376776,
+        'generation': 1723105276730392,
         'condition': 'host_os == "win" and checkout_clang_coverage_tools',
       },
       {
-        'object_name': 'Win/llvmobjdump-llvmorg-19-init-14561-gecea8371-3000.tar.xz',
-        'sha256sum': '2821d40f2d05669905a4b9e44db04c5d772e604a7f8da9981497686bd3494ce0',
-        'size_bytes': 5361436,
-        'generation': 1721053079615201,
+        'object_name': 'Win/llvmobjdump-llvmorg-20-init-1009-g7088a5ed-9.tar.xz',
+        'sha256sum': 'd934edec94d8a40402f5e66aee9031f1b07079b25545a9e9be9612bc42147067',
+        'size_bytes': 5386248,
+        'generation': 1723105276472503,
         'condition': 'checkout_linux or checkout_mac or checkout_android and host_os == "win"',
       },
     ],
@@ -430,7 +461,7 @@ deps = {
   'third_party/ninja': {
     'packages': [
       {
-        'package': 'infra/3pp/build_support/ninja-1_11_1/${{platform}}',
+        'package': 'infra/3pp/tools/ninja/${{platform}}',
         'version': Var('ninja_version'),
       }
     ],
@@ -439,7 +470,7 @@ deps = {
   },
   'third_party/perfetto':
     Var('android_url') + '/platform/external/perfetto.git' + '@' + '6fc824d618d2f06b5d9cd8655ba0419b6b3b366e',
-  'third_party/protobuf_chrome':
+  'third_party/protobuf':
     Var('chromium_url') + '/chromium/src/third_party/protobuf.git' + '@' + 'da2fe725b80ac0ba646fbf77d0ce5b4ac236f823',
   'third_party/re2/src':
     Var('chromium_url') + '/external/github.com/google/re2.git' + '@' + '6dcd83d60f7944926bfd308cc13979fc53dd69ca',
@@ -458,9 +489,9 @@ deps = {
     'condition': 'not build_with_chromium and host_cpu != "s390" and host_os != "zos" and host_cpu != "ppc"',
   },
   'third_party/zlib':
-    Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + 'c2469fdd73f192383d2d94288da0ff5b9a3869f5',
+    Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '71660e196bcfc74b2c657a46b512037cb49079a2',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '14ecad35933ae3e1122a919dd1b8a6a3c7c093f1',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + 'e341adad10c94165df35818f31a4da0a68dda524',
   'tools/luci-go': {
       'packages': [
         {
@@ -478,7 +509,7 @@ deps = {
   'tools/protoc_wrapper':
     Var('chromium_url') + '/chromium/src/tools/protoc_wrapper.git' + '@' + 'dbcbea90c20ae1ece442d8ef64e61c7b10e2b013',
   'third_party/abseil-cpp': {
-    'url': Var('chromium_url') + '/chromium/src/third_party/abseil-cpp.git' + '@' + 'af69d904a55de49f3b3925070508f8af769018d3',
+    'url': Var('chromium_url') + '/chromium/src/third_party/abseil-cpp.git' + '@' + '0b4fc47c61258a1ac696a8a495e1f79c69b00266',
     'condition': 'not build_with_chromium',
   },
   'third_party/zoslib': {

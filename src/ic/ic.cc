@@ -4,10 +4,11 @@
 
 #include "src/ic/ic.h"
 
+#include <optional>
+
 #include "src/api/api-arguments-inl.h"
 #include "src/ast/ast.h"
 #include "src/base/logging.h"
-#include "src/base/optional.h"
 #include "src/builtins/accessors.h"
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
@@ -338,7 +339,7 @@ namespace {
 
 bool MigrateDeprecated(Isolate* isolate, Handle<Object> object) {
   if (!IsJSObject(*object)) return false;
-  Handle<JSObject> receiver = Cast<JSObject>(object);
+  DirectHandle<JSObject> receiver = Cast<JSObject>(object);
   if (!receiver->map()->is_deprecated()) return false;
   JSObject::MigrateInstance(isolate, receiver);
   return true;
@@ -563,7 +564,7 @@ bool AddOneReceiverMapIfMissing(
 Handle<NativeContext> GetAccessorContext(
     const CallOptimization& call_optimization, Tagged<Map> holder_map,
     Isolate* isolate) {
-  base::Optional<Tagged<NativeContext>> maybe_context =
+  std::optional<Tagged<NativeContext>> maybe_context =
       call_optimization.GetAccessorContext(holder_map);
 
   // Holders which are remote objects are not expected in the IC system.
@@ -1098,7 +1099,7 @@ MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup) {
         DCHECK_IMPLIES(!V8_DICT_PROPERTY_CONST_TRACKING_BOOL,
                        !lookup->is_dictionary_holder());
 
-        Handle<Object> value = lookup->GetDataValue();
+        DirectHandle<Object> value = lookup->GetDataValue();
 
         if (IsThinString(*value)) {
           value = handle(Cast<ThinString>(*value)->actual(), isolate());
@@ -1556,7 +1557,7 @@ MaybeHandle<Object> KeyedLoadIC::RuntimeLoad(Handle<Object> object,
 }
 
 MaybeHandle<Object> KeyedLoadIC::LoadName(Handle<Object> object,
-                                          Handle<Object> key,
+                                          DirectHandle<Object> key,
                                           Handle<Name> name) {
   Handle<Object> load_handle;
   ASSIGN_RETURN_ON_EXCEPTION(isolate(), load_handle,
@@ -1606,7 +1607,7 @@ MaybeHandle<Object> KeyedLoadIC::Load(Handle<Object> object,
   return result;
 }
 
-bool StoreIC::LookupForWrite(LookupIterator* it, Handle<Object> value,
+bool StoreIC::LookupForWrite(LookupIterator* it, DirectHandle<Object> value,
                              StoreOrigin store_origin) {
   // Disable ICs for non-JSObjects for now.
   Handle<Object> object = it->GetReceiver();
@@ -1950,7 +1951,7 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
   return value;
 }
 
-void StoreIC::UpdateCaches(LookupIterator* lookup, Handle<Object> value,
+void StoreIC::UpdateCaches(LookupIterator* lookup, DirectHandle<Object> value,
                            StoreOrigin store_origin) {
   MaybeObjectHandle handler;
   if (LookupForWrite(lookup, value, store_origin)) {
@@ -2246,7 +2247,7 @@ void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
       &target_maps_and_handlers,
       [this](Handle<Map> map) { return Map::TryUpdate(isolate(), map); });
   if (target_maps_and_handlers.empty()) {
-    Handle<Map> monomorphic_map = receiver_map;
+    DirectHandle<Map> monomorphic_map = receiver_map;
     // If we transitioned to a map that is a more general map than incoming
     // then use the new map.
     if (IsTransitionOfMonomorphicTarget(*receiver_map, *new_receiver_map)) {
@@ -2272,7 +2273,7 @@ void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
   KeyedAccessStoreMode old_store_mode = GetKeyedAccessStoreMode();
   Handle<Map> previous_receiver_map = target_maps_and_handlers.at(0).first;
   if (state() == MONOMORPHIC) {
-    Handle<Map> transitioned_receiver_map = new_receiver_map;
+    DirectHandle<Map> transitioned_receiver_map = new_receiver_map;
     if (IsTransitionOfMonomorphicTarget(*previous_receiver_map,
                                         *transitioned_receiver_map)) {
       // If the "old" and "new" maps are in the same elements map family, or
@@ -3441,7 +3442,19 @@ bool CanFastCloneObjectToObjectLiteral(DirectHandle<Map> source_map,
     // map is deprecated.
     DCHECK(!IsNone(type));
     DCHECK(!IsNone(target_type));
-    if (CanCacheCloneTargetMapTransition(source_map, target_map,
+    // With move_prototype_transitions_first enabled field updates don't
+    // generalize across prototype transitions, because the transitions happen
+    // on root maps (i.e., before any field is added). In other words we cannot
+    // rely on changes in the source map propagating to the target map when
+    // there is a SetPrototype involved. NB, technically without
+    // move_prototype_transitions_first we also don't update field types across
+    // prototype transitions, however we preemptively generalize all fields of
+    // prototype transition target maps.
+    bool prototype_transition_is_shortcutted =
+        v8_flags.move_prototype_transitions_first &&
+        source_map->prototype() != target_map->prototype();
+    if (!prototype_transition_is_shortcutted &&
+        CanCacheCloneTargetMapTransition(source_map, target_map,
                                          null_proto_literal, isolate)) {
       if (!details.representation().fits_into(
               target_details.representation()) ||
@@ -3601,7 +3614,7 @@ void SetCloneTargetMap(Isolate* isolate, Handle<Map> source_map,
 
   constexpr bool need_validity_cell =
       kind == SideStepTransition::Kind::kObjectAssign;
-  Handle<Cell> validity_cell;
+  DirectHandle<Cell> validity_cell;
   if constexpr (need_validity_cell) {
     // Since we only clone into empty object literals we only need one validity
     // cell on that prototype chain.
@@ -3646,7 +3659,7 @@ RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
 
   if (!MigrateDeprecated(isolate, source)) {
     Handle<HeapObject> maybe_vector = args.at<HeapObject>(3);
-    base::Optional<FeedbackNexus> nexus;
+    std::optional<FeedbackNexus> nexus;
     if (IsFeedbackVector(*maybe_vector)) {
       int index = args.tagged_index_value_at(2);
       FeedbackSlot slot = FeedbackVector::ToSlot(index);
@@ -3774,7 +3787,7 @@ RUNTIME_FUNCTION(Runtime_StoreCallbackProperty) {
 namespace {
 
 bool MaybeCanCloneObjectForObjectAssign(Handle<JSReceiver> source,
-                                        Handle<Map> source_map,
+                                        DirectHandle<Map> source_map,
                                         Handle<JSReceiver> target,
                                         Isolate* isolate) {
   FastCloneObjectMode clone_mode =
@@ -3874,10 +3887,8 @@ RUNTIME_FUNCTION(Runtime_ObjectAssignTryFastcase) {
 
   if (MaybeCanCloneObjectForObjectAssign(source, source_map, target, isolate)) {
     CHECK(target->map()->OnlyHasSimpleProperties());
-
     Maybe<bool> res = JSReceiver::SetOrCopyDataProperties(
         isolate, target, source, PropertiesEnumerationMode::kEnumerationOrder);
-    CHECK(target->map()->OnlyHasSimpleProperties());
     DCHECK(res.FromJust());
     USE(res);
     Handle<Map> clone_target_map = handle(target->map(), isolate);
@@ -3886,6 +3897,7 @@ RUNTIME_FUNCTION(Runtime_ObjectAssignTryFastcase) {
     }
     if (CanFastCloneObjectToObjectLiteral(source_map, clone_target_map,
                                           target_map, false, isolate)) {
+      CHECK(target->map()->OnlyHasSimpleProperties());
       UpdateCache(clone_target_map);
     } else {
       UpdateCacheNotClonable();
@@ -3970,7 +3982,7 @@ RUNTIME_FUNCTION(Runtime_StorePropertyWithInterceptor) {
 
   // TODO(ishell): Cache interceptor_holder in the store handler like we do
   // for LoadHandler::kInterceptor case.
-  Handle<JSObject> interceptor_holder = receiver;
+  DirectHandle<JSObject> interceptor_holder = receiver;
   if (IsJSGlobalProxy(*receiver) &&
       (!receiver->HasNamedInterceptor() ||
        receiver->GetNamedInterceptor()->non_masking())) {

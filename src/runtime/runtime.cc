@@ -274,6 +274,8 @@ bool Runtime::IsEnabledForFuzzing(FunctionId id) {
     case Runtime::kWasmTraceExit:
     case Runtime::kCheckIsOnCentralStack:
     case Runtime::kSetWasmInstantiateControls:
+    case Runtime::kWasmNull:
+    case Runtime::kFreezeWasmLazyCompilation:
 #endif  // V8_ENABLE_WEBASSEMBLY
     // TODO(353685107): investigate whether these should be exposed to fuzzers.
     case Runtime::kConstructDouble:
@@ -287,6 +289,8 @@ bool Runtime::IsEnabledForFuzzing(FunctionId id) {
     case Runtime::kCompleteInobjectSlackTracking:
     // TODO(354005312): investigate whether this should be exposed to fuzzers.
     case Runtime::kShareObject:
+    // TODO(354310130): investigate whether this should be exposed to fuzzers.
+    case Runtime::kForceFlush:
       return false;
 
     case Runtime::kLeakHole:
