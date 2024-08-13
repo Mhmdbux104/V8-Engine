@@ -52,6 +52,24 @@
       "parentUuid": "7b4a588d_700e6af9",
       "revId": "2b27c5ff7963704e34a9418bb379fda10b330ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb312fdc_3848b6b7",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4631,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-13T08:23:20Z",
+      "side": 1,
+      "message": "I added a DCHECK now to check the expected types. However, as `BASELINE` is in that list, I\u0027m not super sure how useful it is. (I think in the `BASELINE` case, we\u0027ll currently allocate a FeedbackCell _after_ building the JSFunction). WDYT?",
+      "parentUuid": "aec93cde_21255291",
+      "revId": "2b27c5ff7963704e34a9418bb379fda10b330ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
