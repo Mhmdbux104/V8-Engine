@@ -166,7 +166,7 @@ class Graph final : public ZoneObject {
     if (auto context_const = context->TryCast<Constant>()) {
       res = context_const->object().AsContext().scope_info(broker);
       DCHECK(res->HasContext());
-    } else if (auto load = context->TryCast<LoadTaggedField>()) {
+    } else if (auto load = context->TryCast<LoadTaggedFieldForContextSlot>()) {
       compiler::OptionalScopeInfoRef cur =
           TryGetScopeInfo(load->input(0).node(), broker);
       DCHECK(load->offset() ==
@@ -210,6 +210,8 @@ class Graph final : public ZoneObject {
     scope_infos_[context] = scope_info;
   }
 
+  uint32_t next_tmp_node_id() { return ++num_nodes_; }
+
  private:
   uint32_t tagged_stack_slots_ = kMaxUInt32;
   uint32_t untagged_stack_slots_ = kMaxUInt32;
@@ -238,6 +240,7 @@ class Graph final : public ZoneObject {
   int total_inlined_bytecode_size_ = 0;
   bool is_osr_ = false;
   uint32_t object_ids_ = 0;
+  uint32_t num_nodes_ = 0;
   bool has_resumable_generator_ = false;
   ZoneUnorderedMap<ValueNode*, compiler::OptionalScopeInfoRef> scope_infos_;
 };
