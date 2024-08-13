@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e647015f_e0f3ca7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-13T14:37:35Z",
+      "side": 1,
+      "message": "WDYT? I can also print the handle of the FeedbackCell if we think that could be useful as well",
+      "revId": "3ce7800e59ac079f96fa8b8d0bfc8e923a0b9a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
