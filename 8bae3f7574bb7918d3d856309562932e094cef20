@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ea6bf9_d773d704",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-13T09:25:28Z",
+      "side": 1,
+      "message": "Forgot that HoleyFloats could be undefined/JSReceiver. PTAL again!",
+      "revId": "8bae3f7574bb7918d3d856309562932e094cef20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
