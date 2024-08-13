@@ -22,6 +22,7 @@ class ValueLocationConstraintProcessor {
 
 #define DEF_PROCESS_NODE(NAME)                                      \
   ProcessResult Process(NAME* node, const ProcessingState& state) { \
+    node->InitForRegalloc();                                        \
     node->SetValueLocationConstraints();                            \
     return ProcessResult::kContinue;                                \
   }
