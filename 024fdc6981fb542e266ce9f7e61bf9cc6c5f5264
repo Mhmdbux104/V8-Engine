@@ -50,6 +50,24 @@
       "message": "I think we need a check here to guarantee that you cannot use this method to override the cell with one with a different signature.",
       "revId": "024fdc6981fb542e266ce9f7e61bf9cc6c5f5264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e301a59_60a424ab",
+        "filename": "src/objects/feedback-cell-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-13T08:53:30Z",
+      "side": 1,
+      "message": "That should be fine though. We anyway have to assume that an attacker can change the handle arbitrarily since the FeedbackCell is inside the sandbox. We only need to make sure that the table entries themselves are consistent. I still added a DCHECK though since the method should normally never overwrite an existing handle I think.",
+      "parentUuid": "265788cf_291aec84",
+      "revId": "024fdc6981fb542e266ce9f7e61bf9cc6c5f5264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
