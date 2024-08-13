@@ -1232,6 +1232,10 @@ void WasmEngine::AddIsolate(Isolate* isolate) {
     DCHECK_EQ(0, isolates_.count(isolate));
     isolates_.emplace(isolate, std::move(isolate_info));
   }
+  if (WasmCode::ShouldBeLogged(isolate)) {
+    // Log existing wrappers (which are shared across isolates).
+    GetWasmImportWrapperCache()->LogForIsolate(isolate);
+  }
 
   // Install sampling GC callback.
   // TODO(v8:7424): For now we sample module sizes in a GC callback. This will
@@ -1403,6 +1407,43 @@ void WasmEngine::LogCode(base::Vector<WasmCode*> code_vec) {
   }
 }
 
+void WasmEngine::LogWrapperCode(base::Vector<WasmCode*> code_vec) {
+  using TaskToSchedule =
+      std::pair<std::shared_ptr<v8::TaskRunner>, std::unique_ptr<LogCodesTask>>;
+  std::vector<TaskToSchedule> to_schedule;
+  {
+    base::MutexGuard guard(&mutex_);
+    for (const auto& entry : isolates_) {
+      Isolate* isolate = entry.first;
+      IsolateInfo* info = entry.second.get();
+      if (info->log_codes == false) continue;
+
+      // If this is the first code to log in that isolate, request an interrupt
+      // to log the newly added code as soon as possible.
+      if (info->code_to_log.empty()) {
+        isolate->stack_guard()->RequestLogWasmCode();
+        to_schedule.emplace_back(info->foreground_task_runner,
+                                 std::make_unique<LogCodesTask>(isolate));
+      }
+
+      constexpr int kNoScriptId = -1;
+      auto& log_entry = info->code_to_log[kNoScriptId];
+      log_entry.code.insert(log_entry.code.end(), code_vec.begin(),
+                            code_vec.end());
+
+      // Increment the reference count for the added {log_entry.code} entries.
+      for (WasmCode* code : code_vec) {
+        // Wrappers don't belong to any particular NativeModule.
+        DCHECK_NULL(code->native_module());
+        code->IncRef();
+      }
+    }
+  }
+  for (auto& [runner, task] : to_schedule) {
+    runner->PostTask(std::move(task));
+  }
+}
+
 void WasmEngine::EnableCodeLogging(Isolate* isolate) {
   base::MutexGuard guard(&mutex_);
   auto it = isolates_.find(isolate);
@@ -1455,6 +1496,9 @@ std::shared_ptr<NativeModule> WasmEngine::NewNativeModule(
     gdb_server_->AddIsolate(isolate);
   }
 #endif  // V8_ENABLE_WASM_GDB_REMOTE_DEBUGGING
+
+  // Initialize the import wrapper cache if that hasn't happened yet.
+  GetWasmImportWrapperCache()->LazyInitialize(isolate);
 
   std::shared_ptr<NativeModule> native_module =
       GetWasmCodeManager()->NewNativeModule(
@@ -1604,9 +1648,13 @@ void WasmEngine::FreeNativeModule(NativeModule* native_module) {
 
     // If there are {WasmCode} objects of the deleted {NativeModule}
     // outstanding to be logged in this isolate, remove them. Decrementing the
-    // ref count is not needed, since the {NativeModule} dies anyway.
+    // ref count is not needed for functions, since the {NativeModule} dies
+    // anyway; but we should decrement it for wrappers.
     for (auto& log_entry : info->code_to_log) {
       auto part_of_native_module = [native_module](WasmCode* code) {
+        if (code->native_module() == nullptr) {
+          WasmCode::DecrementRefCount({&code, 1});
+        }
         return code->native_module() == native_module;
       };
       std::vector<WasmCode*>& code = log_entry.second.code;
@@ -1663,7 +1711,10 @@ namespace {
 void ReportLiveCodeFromFrameForGC(
     Isolate* isolate, StackFrame* frame,
     std::unordered_set<wasm::WasmCode*>& live_wasm_code) {
-  if (frame->type() != StackFrame::WASM) return;
+  if (frame->type() != StackFrame::WASM &&
+      frame->type() != StackFrame::WASM_TO_JS) {
+    return;
+  }
   live_wasm_code.insert(WasmFrame::cast(frame)->wasm_code());
 #if V8_TARGET_ARCH_X64
     if (WasmFrame::cast(frame)->wasm_code()->for_debugging()) {
@@ -1747,18 +1798,19 @@ bool WasmEngine::AddPotentiallyDeadCode(WasmCode* code) {
   return true;
 }
 
-void WasmEngine::FreeDeadCode(const DeadCodeMap& dead_code) {
+void WasmEngine::FreeDeadCode(const DeadCodeMap& dead_code,
+                              const std::vector<WasmCode*>& dead_wrappers) {
   base::MutexGuard guard(&mutex_);
-  FreeDeadCodeLocked(dead_code);
+  FreeDeadCodeLocked(dead_code, dead_wrappers);
 }
 
-void WasmEngine::FreeDeadCodeLocked(const DeadCodeMap& dead_code) {
+void WasmEngine::FreeDeadCodeLocked(
+    const DeadCodeMap& dead_code, const std::vector<WasmCode*>& dead_wrappers) {
   TRACE_EVENT0("v8.wasm", "wasm.FreeDeadCode");
   DCHECK(!mutex_.TryLock());
   for (auto& dead_code_entry : dead_code) {
     NativeModule* native_module = dead_code_entry.first;
     const std::vector<WasmCode*>& code_vec = dead_code_entry.second;
-    DCHECK_EQ(1, native_modules_.count(native_module));
     TRACE_CODE_GC("Freeing %zu code object%s of module %p.\n", code_vec.size(),
                   code_vec.size() == 1 ? "" : "s", native_module);
     for (WasmCode* code : code_vec) {
@@ -1766,6 +1818,15 @@ void WasmEngine::FreeDeadCodeLocked(const DeadCodeMap& dead_code) {
       dead_code_.erase(code);
     }
     native_module->FreeCode(base::VectorOf(code_vec));
+  }
+  if (dead_wrappers.size()) {
+    TRACE_CODE_GC("Freeing %zu wrapper%s.\n", dead_wrappers.size(),
+                  dead_wrappers.size() == 1 ? "" : "s");
+    for (WasmCode* code : dead_wrappers) {
+      DCHECK(dead_code_.contains(code));
+      dead_code_.erase(code);
+    }
+    GetWasmImportWrapperCache()->Free(dead_wrappers);
   }
 }
 
@@ -1858,18 +1919,24 @@ void WasmEngine::PotentiallyFinishCurrentGC() {
   // and decrement its ref count.
   size_t num_freed = 0;
   DeadCodeMap dead_code;
+  std::vector<WasmCode*> dead_wrappers;
   for (WasmCode* code : current_gc_info_->dead_code) {
     DCHECK(potentially_dead_code_.contains(code));
     potentially_dead_code_.erase(code);
     DCHECK(!dead_code_.contains(code));
     dead_code_.insert(code);
     if (code->DecRefOnDeadCode()) {
-      dead_code[code->native_module()].push_back(code);
+      NativeModule* native_module = code->native_module();
+      if (native_module) {
+        dead_code[native_module].push_back(code);
+      } else {
+        dead_wrappers.push_back(code);
+      }
       ++num_freed;
     }
   }
 
-  FreeDeadCodeLocked(dead_code);
+  FreeDeadCodeLocked(dead_code, dead_wrappers);
 
   TRACE_CODE_GC("Found %zu dead code objects, freed %zu.\n",
                 current_gc_info_->dead_code.size(), num_freed);
@@ -1941,6 +2008,7 @@ struct GlobalWasmState {
   // finished, and that has to happen before the WasmCodeManager gets destroyed.
   WasmCodeManager code_manager;
   WasmEngine engine;
+  WasmImportWrapperCache import_wrapper_cache;
 };
 
 GlobalWasmState* global_wasm_state = nullptr;
@@ -1982,6 +2050,11 @@ WasmEngine* GetWasmEngine() {
 WasmCodeManager* GetWasmCodeManager() {
   DCHECK_NOT_NULL(global_wasm_state);
   return &global_wasm_state->code_manager;
+}
+
+WasmImportWrapperCache* GetWasmImportWrapperCache() {
+  DCHECK_NOT_NULL(global_wasm_state);
+  return &global_wasm_state->import_wrapper_cache;
 }
 
 // {max_mem_pages} is declared in wasm-limits.h.
