@@ -4,6 +4,11 @@
 
 #include <limits>
 #ifdef V8_ENABLE_MAGLEV
+// RISC-V simulator expects all callee-saved registers to be saved on call to
+// runtime. Maglev doesn't handle scratch (s3/s4) and pseudo-flag (s10)
+// registers on risc-v. Disable these tests on risc-v simulator for now
+// FIXME: check how these tests can be enabled on RISC-V
+#if (!(V8_TARGET_ARCH_RISCV64 && !V8_HOST_ARCH_RISCV64))
 
 #include "src/execution/simulator.h"
 #include "src/maglev/maglev-assembler-inl.h"
@@ -38,7 +43,6 @@ class MaglevAssemblerTest : public MaglevTest {
   MaglevCodeGenState codegen_state;
   MaglevAssembler as;
 };
-
 TEST_F(MaglevAssemblerTest, TryTruncateDoubleToUint32One) {
   as.CodeEntry();
   as.Move(kFPReturnRegister0, 1.0);
@@ -222,5 +226,5 @@ TEST_F(MaglevAssemblerTest, TryTruncateDoubleToInt32TooSmall) {
 }  // namespace maglev
 }  // namespace internal
 }  // namespace v8
-
+#endif  // RISC-V SIMULATOR
 #endif  // V8_ENABLE_MAGLEV
