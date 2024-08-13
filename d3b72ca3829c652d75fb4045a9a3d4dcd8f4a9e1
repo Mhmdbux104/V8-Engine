@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c13d16a7_e6a71fc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-08-13T00:30:14Z",
+      "side": 1,
+      "message": "I suppose this was reverted in order to revert the [other CL](https://crrev.com/c/5783133), is that right?  \nThe lines with the compilation errors were not modified by this CL and the errors remain after the revert.",
+      "revId": "d3b72ca3829c652d75fb4045a9a3d4dcd8f4a9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
