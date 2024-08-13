@@ -33,6 +33,178 @@
       "message": "ok, I have test redness, merge conflict and I broke the optimization with the last refactoring :) let me fix that first and I\u0027ll ping afterwards...",
       "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2e0245_b2c669d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-13T07:44:14Z",
+      "side": 1,
+      "message": "This looks pretty interesting. Although JS2 didn\u0027t seem improve much. I think it deserves a small design doc, so that we can discuss a bit and don\u0027t shoot ourselves in the foot.",
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f802be8a_fe33b938",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-13T07:44:14Z",
+      "side": 1,
+      "message": "You might need an atomic access here.",
+      "range": {
+        "startLine": 1528,
+        "startChar": 34,
+        "endLine": 1528,
+        "endChar": 53
+      },
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e0c1f8_8d6c8919",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-13T07:44:14Z",
+      "side": 1,
+      "message": "Shouldn\u0027t (for correctness) this be the *only* parent block (or the first predecessor if a loop)?",
+      "range": {
+        "startLine": 52,
+        "startChar": 54,
+        "endLine": 52,
+        "endChar": 78
+      },
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d73f387_a45d3d99",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-13T07:44:14Z",
+      "side": 1,
+      "message": "Maybe we should check if the predecessor count is 1? Or 2 if a loop!\nShould we also DCHECK we are not inside a edge split block? Ie, that we have merge point state.",
+      "range": {
+        "startLine": 151,
+        "startChar": 9,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1c1c23_d7b2985e",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-13T07:44:14Z",
+      "side": 1,
+      "message": "I know we discussed that before, but I really dislike the implicit conversion to bools. Specially here, where if \"ContextSlotLoadsAlias::None\" value changes for whatever reason, this assignment would be false.",
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f881e25a_f85ece25",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1793,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-13T07:44:14Z",
+      "side": 1,
+      "message": "What\u0027s bc?\nEdit: I see, you mean bytecode. Can we extend that? Is not that big!\n\nAlso I would prefer if id_ would be something like id_or_bytecode_offset_.\n\nWe could even encapsulate in a struct, something like:\n\n```\nstruct {\n  int id_or_bytecode_offset_;\n  int id() { DCHECK(has_id()); return id_or_bytecode_offset_; }\n  void set_id(int id) { DCHECK(id \u003e 0); id_or_bytecode_offset_ \u003d id; }\n  int bytecode_offset() { DCHECK(!has_id()); return id_or_bytecode_offset_ - 2; }\n  void set_bytecode_offset(int bc) ....\n}\n```\n\nSo we don\u0027t use the raw  id_or_bytecode_offset_ anywhere else.\n\nEdit 2: Is it also not just the bytecode offset for the given node, but the osr id?",
+      "range": {
+        "startLine": 1793,
+        "startChar": 16,
+        "endLine": 1793,
+        "endChar": 25
+      },
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b7b2d5_eccf443f",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-13T07:44:14Z",
+      "side": 1,
+      "message": "We only set the bc once right? Can we DCHECK that id_ is Invalid at this point?",
+      "range": {
+        "startLine": 1800,
+        "startChar": 4,
+        "endLine": 1800,
+        "endChar": 27
+      },
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d3f3fe_319149f2",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-13T07:44:14Z",
+      "side": 1,
+      "message": "Why would this be a problem? What are we hoisting that is creating a deopt loop? Is this optimization correct then?",
+      "range": {
+        "startLine": 125,
+        "startChar": 8,
+        "endLine": 125,
+        "endChar": 23
+      },
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
