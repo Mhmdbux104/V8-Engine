@@ -805,6 +805,12 @@ ImportCallKind ResolvedWasmImport::ComputeKind(
   if (well_known_status_ == WellKnownImport::kLinkError) {
     return ImportCallKind::kLinkError;
   }
+  if (well_known_status_ != WellKnownImport::kGeneric) {
+    DCHECK_NE(well_known_status_, WellKnownImport::kUninstantiated);
+    // We would only recognize a well-known import if the arity matches.
+    return ImportCallKind::kJSFunctionArityMatch;
+  }
+
   // For JavaScript calls, determine whether the target has an arity match.
   if (IsJSFunction(*callable_)) {
     auto function = Cast<JSFunction>(callable_);
