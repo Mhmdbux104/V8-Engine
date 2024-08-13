@@ -837,14 +837,13 @@ TEST_ALL_SCENARIA(SharedHeapTestStateWithRawPointerUnparked, ToEachTheirOwn,
 #undef TEST_SCENARIO
 #undef TEST_ALL_SCENARIA
 
-TEST_F(SharedHeapTest, SharedUntrustedToSharedTrustedPointer) {
-  Isolate* isolate = i_isolate();
-  Factory* factory = isolate->factory();
+namespace {
 
-  // Allocate an object in the shared trusted space.
+static constexpr uint8_t kRawBytesForBytecodeArray[] = {0x1, 0x2, 0x3, 0x4};
+
+Handle<BytecodeArray> CreateSharedTrustedObject(Factory* factory) {
   // Use random bytes here since we don't ever run the bytecode.
-  constexpr uint8_t kRawBytes[] = {0x1, 0x2, 0x3, 0x4};
-  constexpr int kRawBytesSize = sizeof(kRawBytes);
+  constexpr int kRawBytesSize = sizeof(kRawBytesForBytecodeArray);
   constexpr int32_t kFrameSize = 32;
   constexpr uint16_t kParameterCount = 2;
   constexpr uint16_t kMaxArguments = 0;
@@ -853,19 +852,18 @@ TEST_F(SharedHeapTest, SharedUntrustedToSharedTrustedPointer) {
   Handle<TrustedByteArray> handler_table =
       factory->NewTrustedByteArray(3, AllocationType::kSharedTrusted);
   Handle<BytecodeArray> bytecode_array = factory->NewBytecodeArray(
-      kRawBytesSize, kRawBytes, kFrameSize, kParameterCount, kMaxArguments,
-      constant_pool, handler_table, AllocationType::kSharedTrusted);
+      kRawBytesSize, kRawBytesForBytecodeArray, kFrameSize, kParameterCount,
+      kMaxArguments, constant_pool, handler_table,
+      AllocationType::kSharedTrusted);
   CHECK_EQ(MemoryChunk::FromHeapObject(*bytecode_array)
                ->Metadata()
                ->owner()
                ->identity(),
            SHARED_TRUSTED_SPACE);
+  return bytecode_array;
+}
 
-  // Start incremental marking
-  isolate->heap()->StartIncrementalMarking(GCFlag::kNoFlags,
-                                           GarbageCollectionReason::kTesting);
-
-  // Allocate an object in the shared untrusted space.
+Handle<BytecodeWrapper> CreateSharedUntrustedObject(Factory* factory) {
   Handle<BytecodeWrapper> bytecode_wrapper =
       factory->NewBytecodeWrapper(AllocationType::kSharedOld);
   CHECK_EQ(MemoryChunk::FromHeapObject(*bytecode_wrapper)
@@ -873,12 +871,117 @@ TEST_F(SharedHeapTest, SharedUntrustedToSharedTrustedPointer) {
                ->owner()
                ->identity(),
            SHARED_SPACE);
+  return bytecode_wrapper;
+}
+
+}  // namespace
+
+TEST_F(SharedHeapTest, SharedUntrustedToSharedTrustedPointerBarrier) {
+  Isolate* isolate = i_isolate();
+  Factory* factory = isolate->factory();
+
+  // Allocate an object in the shared trusted space.
+  Handle<BytecodeArray> bytecode_array = CreateSharedTrustedObject(factory);
+
+  // Start incremental marking
+  isolate->heap()->StartIncrementalMarking(GCFlag::kNoFlags,
+                                           GarbageCollectionReason::kTesting);
+
+  // Allocate an object in the shared untrusted space.
+  Handle<BytecodeWrapper> bytecode_wrapper =
+      CreateSharedUntrustedObject(factory);
 
   // Create a shared untrusted to shared trusted reference (with a write
   // barrier)
   bytecode_wrapper->set_bytecode(*bytecode_array);
   bytecode_array->wrapper()->clear_bytecode();
   bytecode_array->set_wrapper(*bytecode_wrapper);
+}
+
+namespace {
+
+class SharedUntrustedToSharedTrustedPointerWriterThread final
+    : public base::Thread {
+ public:
+  explicit SharedUntrustedToSharedTrustedPointerWriterThread(
+      Handle<BytecodeWrapper>& bytecode_wrapper)
+      : Thread(base::Thread::Options(
+            "SharedUntrustedToSharedTrustedPointerWriterThread")),
+        bytecode_wrapper_(bytecode_wrapper) {}
+
+  void Run() override {
+    SetupClientIsolateAndRunCallback([this](v8::Isolate* client_isolate,
+                                            Isolate* i_client_isolate) {
+      Factory* factory = i_client_isolate->factory();
+      HandleScope scope(i_client_isolate);
+      Handle<BytecodeArray> keep_alive_bc;
+
+      Handle<BytecodeArray> bytecode_array = CreateSharedTrustedObject(factory);
+
+      // The shared-untrusted to shared-trusted reference on a client isolate.
+      // The main isolate's trusted pointer table should be used so that other
+      // threads can dereference and get to the bytecode array as well.
+      bytecode_wrapper_->set_bytecode(*bytecode_array);
+      bytecode_array->wrapper()->clear_bytecode();
+      bytecode_array->set_wrapper(*bytecode_wrapper_);
+    });
+  }
+
+ private:
+  Handle<BytecodeWrapper>& bytecode_wrapper_;
+};
+
+class SharedUntrustedToSharedTrustedPointerReaderThread final
+    : public base::Thread {
+ public:
+  explicit SharedUntrustedToSharedTrustedPointerReaderThread(
+      Handle<BytecodeWrapper>& bytecode_wrapper)
+      : Thread(base::Thread::Options(
+            "SharedUntrustedToSharedTrustedPointerReaderThread")),
+        bytecode_wrapper_(bytecode_wrapper) {}
+
+  void Run() override {
+    SetupClientIsolateAndRunCallback(
+        [this](v8::Isolate* client_isolate, Isolate* i_client_isolate) {
+          Tagged<BytecodeArray> bytecode_array =
+              bytecode_wrapper_->bytecode(i_client_isolate);
+          EXPECT_EQ(static_cast<int>(sizeof(kRawBytesForBytecodeArray)),
+                    bytecode_array->length());
+        });
+  }
+
+ private:
+  Handle<BytecodeWrapper>& bytecode_wrapper_;
+};
+
+}  // namespace
+
+TEST_F(SharedHeapTest, SharedUntrustedToSharedTrustedPointerReadWriteOnClient) {
+  Isolate* isolate = i_isolate();
+  Factory* factory = isolate->factory();
+  // Allocate an object in the shared untrusted space.
+  Handle<BytecodeWrapper> bytecode_wrapper =
+      CreateSharedUntrustedObject(factory);
+
+  {
+    auto thread =
+        std::make_unique<SharedUntrustedToSharedTrustedPointerWriterThread>(
+            bytecode_wrapper);
+    CHECK(thread->Start());
+    thread->Join();
+  }
+
+  Tagged<BytecodeArray> bytecode_array = bytecode_wrapper->bytecode(isolate);
+  EXPECT_EQ(static_cast<int>(sizeof(kRawBytesForBytecodeArray)),
+            bytecode_array->length());
+
+  {
+    auto thread =
+        std::make_unique<SharedUntrustedToSharedTrustedPointerReaderThread>(
+            bytecode_wrapper);
+    CHECK(thread->Start());
+    thread->Join();
+  }
 }
 
 }  // namespace internal

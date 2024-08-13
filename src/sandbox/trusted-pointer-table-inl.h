@@ -159,7 +159,8 @@ void TrustedPointerTable::IterateActiveEntriesIn(Space* space,
 
 uint32_t TrustedPointerTable::HandleToIndex(TrustedPointerHandle handle) const {
   uint32_t index = handle >> kTrustedPointerHandleShift;
-  DCHECK_EQ(handle, index << kTrustedPointerHandleShift);
+  DCHECK_EQ(handle & ~kHandleInsharedObjectBit,
+            index << kTrustedPointerHandleShift);
   return index;
 }
 
@@ -181,6 +182,18 @@ void TrustedPointerTable::Validate(Address pointer, IndirectPointerTag tag) {
   // Entries must never point into the sandbox, as they couldn't be trusted in
   // that case. This CHECK is a defense-in-depth mechanism to guarantee this.
   CHECK(!InsideSandbox(pointer));
+}
+
+// static
+bool TrustedPointerTable::IsHandleInSharedObject(TrustedPointerHandle handle) {
+  return handle & kHandleInsharedObjectBit;
+}
+
+// static
+TrustedPointerHandle TrustedPointerTable::TagHandleAsInSharedObject(
+    TrustedPointerHandle handle) {
+  DCHECK(!IsHandleInSharedObject(handle));
+  return handle | kHandleInsharedObjectBit;
 }
 
 }  // namespace internal

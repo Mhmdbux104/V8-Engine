@@ -192,7 +192,17 @@ class V8_EXPORT_PRIVATE TrustedPointerTable
   // The base address of this table, for use in JIT compilers.
   Address base_address() const { return base(); }
 
+  // Trusted pointer handles residing in objects in shared space need to use the
+  // main isolate's trusted pointer table, regardless of which isolate is
+  // accessing them. To facilitate faster reading of such handles and avoid
+  // reading page flags, we tag the handle directly.
+  static inline bool IsHandleInSharedObject(TrustedPointerHandle handle);
+  static inline TrustedPointerHandle TagHandleAsInSharedObject(
+      TrustedPointerHandle handle);
+
  private:
+  static constexpr TrustedPointerHandle kHandleInsharedObjectBit = 0x1;
+
   inline uint32_t HandleToIndex(TrustedPointerHandle handle) const;
   inline TrustedPointerHandle IndexToHandle(uint32_t index) const;
 

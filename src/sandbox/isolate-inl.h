@@ -7,6 +7,7 @@
 
 #include "src/execution/isolate.h"
 #include "src/heap/heap-write-barrier-inl.h"
+#include "src/sandbox/isolate.h"
 
 namespace v8 {
 namespace internal {
@@ -62,6 +63,10 @@ TrustedPointerTable& IsolateForSandbox::GetTrustedPointerTable() {
 
 TrustedPointerTable::Space* IsolateForSandbox::GetTrustedPointerTableSpace() {
   return isolate_->heap()->trusted_pointer_space();
+}
+
+IsolateForSandbox IsolateForSandbox::GetSharedSpaceIsolate() {
+  return isolate_->shared_space_isolate();
 }
 
 #endif  // V8_ENABLE_SANDBOX
