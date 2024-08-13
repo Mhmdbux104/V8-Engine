@@ -39,6 +39,30 @@
       },
       "revId": "61ba851db5c3d8a84624f186287cf1702d1d7d12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3442792d_5dc038c6",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-13T15:07:50Z",
+      "side": 1,
+      "message": "I used the variable name to highlight the combination of conditions and moved it inside the if-statement because it\u0027s never used outside. I\u0027m fine with any approach though",
+      "parentUuid": "e9a54a6e_14b909b4",
+      "range": {
+        "startLine": 668,
+        "startChar": 6,
+        "endLine": 668,
+        "endChar": 75
+      },
+      "revId": "61ba851db5c3d8a84624f186287cf1702d1d7d12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
