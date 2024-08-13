@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f109816c_b025fde3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-13T14:18:47Z",
+      "side": 1,
+      "message": "PTAL! I\u0027ve verified locally that indeed fixes the regression.",
+      "revId": "0713b1fc218ee335f40d1def2ee0cbf679655088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
