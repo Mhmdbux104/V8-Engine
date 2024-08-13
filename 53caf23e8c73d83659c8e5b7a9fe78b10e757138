@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bce2164_5cae01d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-13T07:13:17Z",
+      "side": 1,
+      "message": "ok, I have test redness, merge conflict and I broke the optimization with the last refactoring :) let me fix that first and I\u0027ll ping afterwards...",
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
