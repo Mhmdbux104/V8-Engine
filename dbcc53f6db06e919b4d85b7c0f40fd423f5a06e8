@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0393dc6f_42f56703",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-13T13:59:37Z",
+      "side": 1,
+      "message": "PTAL. Admittedly this doesn\u0027t provide a whole lot of benefit on its own (just arguably a minor simplification), but it\u0027s a prerequisite for wrapper sharing, and it\u0027s a sufficiently self-contained change that I was able to pull it out of the CL that will follow (in order to make that a little smaller).",
+      "revId": "dbcc53f6db06e919b4d85b7c0f40fd423f5a06e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
