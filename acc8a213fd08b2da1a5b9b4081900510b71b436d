@@ -50,6 +50,23 @@
       "message": "Yeah, you can submit.",
       "revId": "acc8a213fd08b2da1a5b9b4081900510b71b436d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e8ad63_8db1d082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-13T09:29:39Z",
+      "side": 1,
+      "message": "Thanks for the reviews!",
+      "revId": "acc8a213fd08b2da1a5b9b4081900510b71b436d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
