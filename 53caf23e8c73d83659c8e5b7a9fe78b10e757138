@@ -117,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab75821b_30e81a4f",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-13T14:36:56Z",
+      "side": 1,
+      "message": "ok, tsan agrees with you 😊 We read it concurrently from the turboshaft pipeline",
+      "parentUuid": "0b5158a3_3f947217",
+      "range": {
+        "startLine": 1528,
+        "startChar": 34,
+        "endLine": 1528,
+        "endChar": 53
+      },
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65e0c1f8_8d6c8919",
@@ -130,6 +154,30 @@
       "writtenOn": "2024-08-13T07:44:14Z",
       "side": 1,
       "message": "Shouldn\u0027t (for correctness) this be the *only* parent block (or the first predecessor if a loop)?",
+      "range": {
+        "startLine": 52,
+        "startChar": 54,
+        "endLine": 52,
+        "endChar": 78
+      },
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac586e78_bcbbfb33",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-13T14:36:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65e0c1f8_8d6c8919",
       "range": {
         "startLine": 52,
         "startChar": 54,
@@ -163,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b9d430_a6b7664c",
+        "filename": "src/maglev/maglev-graph-processor.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-13T14:36:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d73f387_a45d3d99",
+      "range": {
+        "startLine": 151,
+        "startChar": 9,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad1c1c23_d7b2985e",
@@ -176,6 +248,24 @@
       "writtenOn": "2024-08-13T07:44:14Z",
       "side": 1,
       "message": "I know we discussed that before, but I really dislike the implicit conversion to bools. Specially here, where if \"ContextSlotLoadsAlias::None\" value changes for whatever reason, this assignment would be false.",
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cee7a22_30098ade",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-13T14:36:56Z",
+      "side": 1,
+      "message": "`may_have_aliasing_contexts` is an enum here (on KNA). In the loop effect struct it is a bool (since we only need to record if we hit `ContextSlotLoadsAlias::kYes`)",
+      "parentUuid": "ad1c1c23_d7b2985e",
       "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -203,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21cd5faf_076401bf",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1793,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-13T14:36:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f881e25a_f85ece25",
+      "range": {
+        "startLine": 1793,
+        "startChar": 16,
+        "endLine": 1793,
+        "endChar": 25
+      },
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94b7b2d5_eccf443f",
@@ -216,6 +330,30 @@
       "writtenOn": "2024-08-13T07:44:14Z",
       "side": 1,
       "message": "We only set the bc once right? Can we DCHECK that id_ is Invalid at this point?",
+      "range": {
+        "startLine": 1800,
+        "startChar": 4,
+        "endLine": 1800,
+        "endChar": 27
+      },
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d1e5d30_23f439b7",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-13T14:36:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94b7b2d5_eccf443f",
       "range": {
         "startLine": 1800,
         "startChar": 4,
