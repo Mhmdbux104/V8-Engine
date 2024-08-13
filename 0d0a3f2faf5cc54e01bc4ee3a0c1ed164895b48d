@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "558accbd_ae4e5969",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-13T01:21:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7eee7d4_c81ce2e0",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 32
+      },
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da5d7ca7_616abeb6",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7535a4_38fab5bd",
+        "filename": "src/ast/prettyprinter.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-13T01:21:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da5d7ca7_616abeb6",
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97d591f0_afafc645",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-08-12T23:35:07Z",
       "side": 1,
       "message": "Nit: Stray \"?",
+      "range": {
+        "startLine": 3113,
+        "startChar": 68,
+        "endLine": 3113,
+        "endChar": 69
+      },
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ae7855_6f87a07c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3113,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-13T01:21:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97d591f0_afafc645",
       "range": {
         "startLine": 3113,
         "startChar": 68,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "630fe555_341e1b2e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3114,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-13T01:21:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "210f796e_783d85fd",
+      "range": {
+        "startLine": 3114,
+        "startChar": 26,
+        "endLine": 3114,
+        "endChar": 28
+      },
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "997129fe_dd1d79f6",
@@ -117,6 +207,24 @@
       "writtenOn": "2024-08-12T23:35:07Z",
       "side": 1,
       "message": "Please add a small comment on how this is handled instead.",
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e961ce57_5df750ef",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-13T01:21:17Z",
+      "side": 1,
+      "message": "This should be `UNIMPLEMENTED()` as it is handled in the public auto accessors CL.",
+      "parentUuid": "997129fe_dd1d79f6",
       "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7df4455_82728eaa",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-13T01:21:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01dc334b_7d667105",
+      "range": {
+        "startLine": 1175,
+        "startChar": 0,
+        "endLine": 1179,
+        "endChar": 19
+      },
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4434ca53_576160b8",
@@ -161,6 +293,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6806dca_5ee30f24",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-13T01:21:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4434ca53_576160b8",
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e9f364d_cea95682",
@@ -174,6 +324,24 @@
       "writtenOn": "2024-08-12T23:35:07Z",
       "side": 1,
       "message": "Let\u0027s also add class static initialization blocks `static { }` as a context for the error cases.",
+      "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ea25a1_7f107941",
+        "filename": "test/unittests/parser/parsing-unittest.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 6187,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-13T01:21:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e9f364d_cea95682",
       "revId": "0d0a3f2faf5cc54e01bc4ee3a0c1ed164895b48d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
