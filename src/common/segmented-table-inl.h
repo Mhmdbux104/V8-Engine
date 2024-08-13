@@ -131,6 +131,119 @@ void SegmentedTable<Entry, size>::FreeTableSegment(Segment segment) {
 }
 
 template <typename Entry, size_t size>
+uint32_t FooSegmentedTable<Entry, size>::AllocateEntry() {
+  DCHECK(this->is_initialized());
+
+  while (true) {
+    FreelistHead freelist = freelist_head_.load(std::memory_order_acquire);
+    if (!freelist.is_empty()) {
+      // If the freelist is not empty, try to allocate from it.
+      if (!TryAllocateEntry()) {
+        // Something changed, retry.
+        continue;
+      }
+      uint32_t allocated_entry = freelist.next();
+      return allocated_entry;
+    } else {
+      // This is essentially DCLP (see
+      // https://preshing.com/20130930/double-checked-locking-is-fixed-in-cpp11/)
+      // and so requires an acquire load as well as a release store in
+      // AllocateTableSegment() to prevent reordering of memory accesses, which
+      // could for example cause one thread to read a freelist entry before it
+      // has been properly initialized.
+
+      // Freelist is empty. Need to take the lock, then attempt to allocate a
+      // new segment if no other thread has done it in the meantime.
+      base::MutexGuard guard(&allocation_mutex_);
+
+      // Reload freelist head in case another thread already grew the table.
+      freelist = freelist_head_.load(std::memory_order_relaxed);
+
+      if (!freelist.is_empty()) {
+        // Something changed, retry.
+        continue;
+      }
+
+      // Freelist is (still) empty so extend this space by another segment.
+      auto [segment, freelist] = this->AllocateTableSegment();
+
+      // Take out the first entry before we link it to the freelist_head.
+      uint32_t allocated_entry = AllocateEntryFromFreelistNonAtomic(&freelist);
+
+      LinkFreelist(freelist, segment.last_entry());
+      return allocated_entry;
+    }
+  }
+}
+
+template <typename Entry, size_t size>
+bool FooSegmentedTable<Entry, size>::TryAllocateEntry() {
+  FreelistHead current_freelist_head = freelist_head_.load();
+  Entry& freelist_entry = this->at(current_freelist_head.next());
+  // TODO(sroettger): this access doesn't support concurrent unmap. We could
+  // temporarily swap the freelist head with an empty list before reading the
+  // next pointer.
+  uint32_t next_freelist_entry = freelist_entry.GetNextFreelistEntryIndex();
+  FreelistHead new_freelist_head(next_freelist_entry,
+                                 current_freelist_head.length() - 1);
+  if (!freelist_head_.compare_exchange_strong(current_freelist_head,
+                                              new_freelist_head,
+                                              std::memory_order_relaxed)) {
+    return false;
+  }
+
+  // When the CAS succeeded, the entry must've been a freelist entry.
+  // Otherwise, this is not guaranteed as another thread may have allocated
+  // and overwritten the same entry in the meantime.
+  DCHECK_IMPLIES(current_freelist_head.length() > 1,
+                 !new_freelist_head.is_empty());
+  DCHECK_IMPLIES(current_freelist_head.length() == 1,
+                 new_freelist_head.is_empty());
+
+  return true;
+}
+
+template <typename Entry, size_t size>
+uint32_t FooSegmentedTable<Entry, size>::AllocateEntryFromFreelistNonAtomic(
+    FreelistHead* freelist_head) {
+  DCHECK(!freelist_head->is_empty());
+  uint32_t handle = freelist_head->next();
+  uint32_t next_next =
+      this->at(freelist_head->next()).GetNextFreelistEntryIndex();
+  *freelist_head = FreelistHead(next_next, freelist_head->length() - 1);
+  return handle;
+}
+
+template <typename Entry, size_t size>
+void FooSegmentedTable<Entry, size>::FreeEntry(uint32_t entry) {
+  LinkFreelist(FreelistHead(entry, 1), entry);
+}
+
+template <typename Entry, size_t size>
+typename SegmentedTable<Entry, size>::FreelistHead
+FooSegmentedTable<Entry, size>::LinkFreelist(FreelistHead freelist_to_link,
+                                             uint32_t last_element) {
+  FreelistHead current_head, new_head;
+  do {
+    current_head = freelist_head_.load();
+    new_head = FreelistHead(freelist_to_link.next(),
+                            freelist_to_link.length() + current_head.length());
+    {
+      std::conditional_t<IsWriteProtected, CFIMetadataWriteScope,
+                         NopRwxMemoryWriteScope>
+          write_scope("write free list entry");
+      this->at(last_element).MakeFreelistEntry(current_head.next());
+    }
+    // This must be a release store since we previously wrote the freelist
+    // entries in AllocateTableSegment() and we need to prevent the writes from
+    // being reordered past this store. See AllocateEntry() for more details.
+  } while (!freelist_head_.compare_exchange_strong(current_head, new_head,
+                                                   std::memory_order_release));
+
+  return new_head;
+}
+
+template <typename Entry, size_t size>
 SegmentedTable<Entry, size>::WriteIterator::WriteIterator(Entry* base,
                                                           uint32_t index)
     : base_(base), index_(index), write_scope_("pointer table write") {}

@@ -188,6 +188,37 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   VirtualAddressSpace* vas_ = nullptr;
 };
 
+template <typename Entry, size_t size>
+class V8_EXPORT_PRIVATE FooSegmentedTable : public SegmentedTable<Entry, size> {
+ protected:
+  using Base = SegmentedTable<Entry, size>;
+  using FreelistHead = Base::FreelistHead;
+  static constexpr bool IsWriteProtected = Entry::IsWriteProtected;
+
+  uint32_t AllocateEntry();
+  void FreeEntry(uint32_t entry);
+
+  // Atomically link a freelist into the current freelist head.
+  V8_INLINE FreelistHead LinkFreelist(FreelistHead new_freelist,
+                                      uint32_t last_element);
+
+ private:
+  // Try to allocate the first entry of the freelist.
+  //
+  // This method is mostly a wrapper around an atomic compare-and-swap which
+  // replaces the current freelist head with the next entry in the freelist,
+  // thereby allocating the entry at the start of the freelist.
+  V8_INLINE bool TryAllocateEntry();
+
+  // Not atomic and should only be used if you have exclusive access to the
+  // freelist.
+  V8_INLINE uint32_t
+  AllocateEntryFromFreelistNonAtomic(FreelistHead* freelist_head);
+
+  std::atomic<FreelistHead> freelist_head_ = FreelistHead();
+  base::Mutex allocation_mutex_;
+};
+
 }  // namespace internal
 }  // namespace v8
 
