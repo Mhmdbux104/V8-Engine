@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "53035e664464299b0cb8a1a6697d80e8d0ab5650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "874c6a9b_2dbba79b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-13T13:55:50Z",
+      "side": 1,
+      "message": "LGTM, let\u0027s hope this doesn\u0027t cause performance regressions then. 😊",
+      "revId": "53035e664464299b0cb8a1a6697d80e8d0ab5650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
