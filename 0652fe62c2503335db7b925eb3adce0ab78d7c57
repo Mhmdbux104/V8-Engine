@@ -20,6 +20,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0cf43971_b3a31ddd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-13T14:06:44Z",
+      "side": 1,
+      "message": "LGTM. One comment unresolved because I\u0027m still not very familiar with the module compiler and I get confused every time I look into it. 😊",
+      "revId": "0652fe62c2503335db7b925eb3adce0ab78d7c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735b386c_92d4811d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1974,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-13T14:06:44Z",
+      "side": 1,
+      "message": "I have difficulties understanding this comment. Does `ExecuteCompilationUnits` imply eager compilation? If so, should this be obvious in any way? What\u0027s the wrapper tierup compilation using?",
+      "range": {
+        "startLine": 1974,
+        "startChar": 18,
+        "endLine": 1974,
+        "endChar": 58
+      },
+      "revId": "0652fe62c2503335db7b925eb3adce0ab78d7c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2721d91e_c0530c21",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 1
@@ -31,6 +71,30 @@
       "writtenOn": "2024-08-13T13:37:52Z",
       "side": 1,
       "message": "FYI, this is temporary code: it will be replaced again in one of the next few CLs in this series.",
+      "range": {
+        "startLine": 1972,
+        "startChar": 6,
+        "endLine": 1979,
+        "endChar": 7
+      },
+      "revId": "0652fe62c2503335db7b925eb3adce0ab78d7c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bcf3a0e_abb1ce2f",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1979,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-13T14:06:44Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "2721d91e_c0530c21",
       "range": {
         "startLine": 1972,
         "startChar": 6,
