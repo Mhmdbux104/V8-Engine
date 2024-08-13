@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf704f6_a0f0c1a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-13T08:07:18Z",
+      "side": 1,
+      "message": "We have blessing from clang/C++ folks that the casts between non-atomic primitives and atomics are safe if we respect alignment/sizes. Every VM has needed this kind of functionality for a long time.\n\n`std::atomic_ref` should \"soon\" be the standard way out here.",
+      "range": {
+        "startLine": 12,
+        "startChar": 48,
+        "endLine": 12,
+        "endChar": 50
+      },
+      "revId": "c859108210373ad258e0a58f2bc0af76cac89847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4629cc88_2c599059",
@@ -14,6 +37,29 @@
       "writtenOn": "2024-08-09T21:25:06Z",
       "side": 1,
       "message": "Bouncing review to mlippautz, who owns heap \u0026 cppgc.",
+      "revId": "c859108210373ad258e0a58f2bc0af76cac89847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f1f727_63c5e253",
+        "filename": "include/v8-traced-handle.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-13T08:07:18Z",
+      "side": 1,
+      "message": "This should not be public",
+      "range": {
+        "startLine": 82,
+        "startChar": 27,
+        "endLine": 82,
+        "endChar": 44
+      },
       "revId": "c859108210373ad258e0a58f2bc0af76cac89847",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
