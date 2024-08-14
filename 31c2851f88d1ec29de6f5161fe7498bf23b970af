@@ -16,6 +16,23 @@
       "message": "ptal, here is another try...",
       "revId": "31c2851f88d1ec29de6f5161fe7498bf23b970af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6959f0d_2405a39a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-14T13:45:52Z",
+      "side": 1,
+      "message": "I don\u0027t actually know how invocation_count_before_stable is used, so I\u0027ll let Leszek review this part. For the rest, still LGTM.",
+      "revId": "31c2851f88d1ec29de6f5161fe7498bf23b970af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
