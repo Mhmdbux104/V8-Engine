@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a461fa11_2c8d5441",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-08-14T08:53:06Z",
+      "side": 1,
+      "message": "PTAL, unfortunately I was not able to reproduce. Neither with the clusterfuzz provided repro nor by coming up with a test case that produces an exception with no message object.",
+      "revId": "12ec1175f27e63b0d61770ea7971e1fc0cbc6739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
