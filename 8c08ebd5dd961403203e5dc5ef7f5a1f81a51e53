@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "986bb5f8_a0d2b425",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-14T12:18:47Z",
+      "side": 1,
+      "message": "PTAL reland (trivial fixes in 1..3)",
+      "revId": "8c08ebd5dd961403203e5dc5ef7f5a1f81a51e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
