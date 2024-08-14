@@ -1698,13 +1698,50 @@ std::optional<int32_t> MaglevGraphBuilder::TryGetInt32Constant(
   switch (value->opcode()) {
     case Opcode::kInt32Constant:
       return value->Cast<Int32Constant>()->value();
+    case Opcode::kUint32Constant: {
+      uint32_t uint32_value = value->Cast<Uint32Constant>()->value();
+      if (uint32_value <= INT32_MAX) {
+        return static_cast<int32_t>(uint32_value);
+      }
+      return {};
+    }
     case Opcode::kSmiConstant:
       return value->Cast<SmiConstant>()->value().value();
     case Opcode::kFloat64Constant: {
       double double_value =
           value->Cast<Float64Constant>()->value().get_scalar();
-      if (!IsSmiDouble(double_value)) return {};
+      if (!IsInt32Double(double_value)) return {};
       return FastD2I(value->Cast<Float64Constant>()->value().get_scalar());
+    }
+    default:
+      return {};
+  }
+}
+
+std::optional<uint32_t> MaglevGraphBuilder::TryGetUint32Constant(
+    ValueNode* value) {
+  switch (value->opcode()) {
+    case Opcode::kInt32Constant: {
+      int32_t int32_value = value->Cast<Int32Constant>()->value();
+      if (int32_value >= 0) {
+        return static_cast<uint32_t>(int32_value);
+      }
+      return {};
+    }
+    case Opcode::kUint32Constant:
+      return value->Cast<Uint32Constant>()->value();
+    case Opcode::kSmiConstant: {
+      int32_t smi_value = value->Cast<SmiConstant>()->value().value();
+      if (smi_value >= 0) {
+        return static_cast<uint32_t>(smi_value);
+      }
+      return {};
+    }
+    case Opcode::kFloat64Constant: {
+      double double_value =
+          value->Cast<Float64Constant>()->value().get_scalar();
+      if (!IsUint32Double(double_value)) return {};
+      return FastD2UI(value->Cast<Float64Constant>()->value().get_scalar());
     }
     default:
       return {};
@@ -5295,28 +5332,49 @@ ReduceResult TryFindLoadedProperty(
   return it->second;
 }
 
-bool CheckConditionIn32(int32_t lhs, int32_t rhs, AssertCondition condition) {
+bool CheckConditionIn32(int32_t lhs, int32_t rhs, Condition condition) {
   switch (condition) {
-    case AssertCondition::kEqual:
+    case kEqual:
       return lhs == rhs;
-    case AssertCondition::kNotEqual:
+    case kNotEqual:
       return lhs != rhs;
-    case AssertCondition::kLessThan:
+    case kLessThan:
       return lhs < rhs;
-    case AssertCondition::kLessThanEqual:
+    case kLessThanEqual:
       return lhs <= rhs;
-    case AssertCondition::kGreaterThan:
+    case kGreaterThan:
       return lhs > rhs;
-    case AssertCondition::kGreaterThanEqual:
+    case kGreaterThanEqual:
       return lhs >= rhs;
-    case AssertCondition::kUnsignedLessThan:
+    case kUnsignedLessThan:
       return static_cast<uint32_t>(lhs) < static_cast<uint32_t>(rhs);
-    case AssertCondition::kUnsignedLessThanEqual:
+    case kUnsignedLessThanEqual:
       return static_cast<uint32_t>(lhs) <= static_cast<uint32_t>(rhs);
-    case AssertCondition::kUnsignedGreaterThan:
+    case kUnsignedGreaterThan:
       return static_cast<uint32_t>(lhs) > static_cast<uint32_t>(rhs);
-    case AssertCondition::kUnsignedGreaterThanEqual:
+    case kUnsignedGreaterThanEqual:
       return static_cast<uint32_t>(lhs) >= static_cast<uint32_t>(rhs);
+    default:
+      UNREACHABLE();
+  }
+}
+
+bool CheckConditionUint32(uint32_t lhs, uint32_t rhs, Condition condition) {
+  switch (condition) {
+    case kEqual:
+      return lhs == rhs;
+    case kNotEqual:
+      return lhs != rhs;
+    case kUnsignedLessThan:
+      return lhs < rhs;
+    case kUnsignedLessThanEqual:
+      return lhs <= rhs;
+    case kUnsignedGreaterThan:
+      return lhs > rhs;
+    case kUnsignedGreaterThanEqual:
+      return lhs >= rhs;
+    default:
+      UNREACHABLE();
   }
 }
 
@@ -5325,10 +5383,12 @@ bool CheckConditionIn32(int32_t lhs, int32_t rhs, AssertCondition condition) {
 ReduceResult MaglevGraphBuilder::TryBuildCheckInt32Condition(
     ValueNode* lhs, ValueNode* rhs, AssertCondition condition,
     DeoptimizeReason reason) {
-  if (Int32Constant* lhs_const = lhs->TryCast<Int32Constant>()) {
-    if (Int32Constant* rhs_const = rhs->TryCast<Int32Constant>()) {
-      if (CheckConditionIn32(lhs_const->value(), rhs_const->value(),
-                             condition)) {
+  auto lhs_const = TryGetInt32Constant(lhs);
+  if (lhs_const) {
+    auto rhs_const = TryGetInt32Constant(rhs);
+    if (rhs_const) {
+      if (CheckConditionIn32(lhs_const.value(), rhs_const.value(),
+                             ToCondition(condition))) {
         return ReduceResult::Done();
       }
       return EmitUnconditionalDeopt(reason);
@@ -12784,13 +12844,27 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfJSReceiver(
 
 MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfInt32Compare(
     BranchBuilder& builder, Operation op, ValueNode* lhs, ValueNode* rhs) {
-  // TODO(victorgomes): Optimize if constants.
+  auto lhs_const = TryGetInt32Constant(lhs);
+  if (lhs_const) {
+    auto rhs_const = TryGetInt32Constant(rhs);
+    if (rhs_const) {
+      return builder.FromBool(CheckConditionIn32(
+          lhs_const.value(), rhs_const.value(), ConditionFor(op)));
+    }
+  }
   return builder.Build<BranchIfInt32Compare>({lhs, rhs}, op);
 }
 
 MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfUint32Compare(
     BranchBuilder& builder, Operation op, ValueNode* lhs, ValueNode* rhs) {
-  // TODO(victorgomes): Optimize if constants.
+  auto lhs_const = TryGetUint32Constant(lhs);
+  if (lhs_const) {
+    auto rhs_const = TryGetUint32Constant(rhs);
+    if (rhs_const) {
+      return builder.FromBool(CheckConditionUint32(
+          lhs_const.value(), rhs_const.value(), UnsignedConditionFor(op)));
+    }
+  }
   return builder.Build<BranchIfUint32Compare>({lhs, rhs}, op);
 }
 
