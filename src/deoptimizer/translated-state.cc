@@ -517,7 +517,8 @@ Float64 TranslatedValue::double_value() const {
 }
 
 Simd128 TranslatedValue::simd_value() const {
-  DCHECK_EQ(kind(), kSimd128);
+  // TODO(42204618): Can we also promote the other accessors (used by JS)?
+  CHECK_EQ(kind(), kSimd128);
   return simd128_value_;
 }
 
