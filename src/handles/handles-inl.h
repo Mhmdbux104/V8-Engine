@@ -47,6 +47,7 @@ Handle<T> Handle<T>::New(Tagged<T> object, Isolate* isolate) {
 
 template <typename To, typename From>
 inline Handle<To> Cast(Handle<From> value, const v8::SourceLocation& loc) {
+  CHECK(value.is_null() || Is<To>(*value));
   DCHECK_WITH_MSG_AND_LOC(value.is_null() || Is<To>(*value),
                           V8_PRETTY_FUNCTION_VALUE_OR("Cast type check"), loc);
   return Handle<To>(value.location());

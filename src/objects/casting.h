@@ -57,6 +57,7 @@ inline bool Is(Tagged<U> value) {
 template <typename To, typename From>
 inline Tagged<To> Cast(Tagged<From> value, const v8::SourceLocation& loc =
                                                INIT_SOURCE_LOCATION_IN_DEBUG) {
+  CHECK(Is<To>(value));
   DCHECK_WITH_MSG_AND_LOC(Is<To>(value),
                           V8_PRETTY_FUNCTION_VALUE_OR("Cast type check"), loc);
   return UncheckedCast<To>(value);
