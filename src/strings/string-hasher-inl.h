@@ -14,6 +14,7 @@
 #include "src/objects/string-inl.h"
 #include "src/strings/char-predicates-inl.h"
 #include "src/utils/utils-inl.h"
+#include "third_party/rapidhash-v8/rapidhash.h"
 
 namespace v8 {
 namespace internal {
@@ -111,12 +112,16 @@ uint32_t StringHasher::HashSequentialString(const char_t* chars_raw, int length,
     }
   }
 
+  const uint32_t running_hash = static_cast<uint32_t>(
+      rapidhash(reinterpret_cast<const uint8_t*>(chars),
+                sizeof(*chars) == 1 ? length : length * 2, seed));
+
   // Non-index hash.
-  uint32_t running_hash = static_cast<uint32_t>(seed);
-  const uchar* end = &chars[length];
-  while (chars != end) {
-    running_hash = AddCharacterCore(running_hash, *chars++);
-  }
+  // uint32_t running_hash = static_cast<uint32_t>(seed);
+  // const uchar* end = &chars[length];
+  // while (chars != end) {
+  //   running_hash = AddCharacterCore(running_hash, *chars++);
+  // }
 
   return String::CreateHashFieldValue(GetHashCore(running_hash),
                                       String::HashFieldType::kHash);
