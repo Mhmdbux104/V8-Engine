@@ -39,6 +39,30 @@
       },
       "revId": "9e11cbc9a2ef418e8470c4fd4f6afe6a489f5fb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1e4081_518d49a9",
+        "filename": "test/unittests/compiler/compiler-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-14T12:25:40Z",
+      "side": 1,
+      "message": "well you can\u0027t die when already dead! fixed.",
+      "parentUuid": "ecf3e176_78207c62",
+      "range": {
+        "startLine": 1140,
+        "startChar": 17,
+        "endLine": 1140,
+        "endChar": 27
+      },
+      "revId": "9e11cbc9a2ef418e8470c4fd4f6afe6a489f5fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
