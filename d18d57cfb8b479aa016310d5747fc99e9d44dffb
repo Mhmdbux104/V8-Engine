@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7763a42_1ab753fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-14T13:20:23Z",
+      "side": 1,
+      "message": "I like this idea in general. But currently it comes with a pretty hefty earely-boyer regression. can you maybe try to find out what is causing it? see https://pinpoint-dot-chromeperf.appspot.com/job/11739c27c10000",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0184e894_6d54b03d",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "I\u0027m not sure that I understand your comment, is the moving like what I did in https://chromium-review.googlesource.com/c/v8/v8/+/5751569? No obvious performance impact in https://pinpoint-dot-chromeperf.appspot.com/job/158258ffc10000.",
       "parentUuid": "0184e894_6d54b03d",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bde7bf3_6baee01a",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-14T13:20:23Z",
+      "side": 1,
+      "message": "right, super.",
+      "parentUuid": "1b5d9721_9f303dfc",
       "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
