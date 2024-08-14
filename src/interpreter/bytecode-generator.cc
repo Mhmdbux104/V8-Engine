@@ -5923,6 +5923,10 @@ void BytecodeGenerator::BuildAwait(int position) {
   // Resume with "throw" completion (rethrow the received value).
   // TODO(leszeks): Add a debug-only check that the accumulator is
   // JSGeneratorObject::kThrow.
+  Register accumulatorTester = builder()->register_allocator()->NewRegister();
+  builder()->StoreAccumulatorInRegister(accumulatorTester);
+  builder()->CallRuntime(Runtime::kDebugPrint, accumulatorTester);
+
   builder()->LoadAccumulatorWithRegister(input).ReThrow();
 
   // Resume with next.

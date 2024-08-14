@@ -155,10 +155,11 @@ inline MaybeHandle<Object> JSDisposableStackBase::CheckValueAndGetDisposeMethod(
 }
 
 inline MaybeHandle<Object> HandleErrorInDisposal(
-    Isolate* isolate, MaybeHandle<Object> maybe_error) {
-  DCHECK(isolate->has_exception());
-  Handle<Object> current_error(isolate->exception(), isolate);
-  isolate->clear_internal_exception();
+    Isolate* isolate, MaybeHandle<Object> maybe_error,
+    Handle<Object> current_error) {
+  if (!isolate->is_catchable_by_javascript(*current_error)) {
+    return {};
+  }
 
   Handle<Object> existing_error;
 

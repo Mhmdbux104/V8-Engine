@@ -6,6 +6,7 @@
 
 #include "include/v8-maybe.h"
 #include "src/base/logging.h"
+#include "src/base/macros.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles.h"
 #include "src/handles/maybe-handles.h"
@@ -15,10 +16,13 @@
 #include "src/objects/js-disposable-stack-inl.h"
 #include "src/objects/js-function.h"
 #include "src/objects/js-objects.h"
+#include "src/objects/js-promise-inl.h"
 #include "src/objects/js-promise.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
 #include "src/objects/oddball.h"
+#include "src/objects/tagged.h"
+#include "v8-promise.h"
 
 namespace v8 {
 namespace internal {
@@ -68,6 +72,15 @@ MaybeHandle<Object> JSDisposableStackBase::DisposeResources(
                                1, argv);
     }
     Handle<Object> result_handle;
+
+    if (result.is_null()) {
+      // b. If result is a throw completion, then
+      DCHECK(isolate->has_exception());
+      Handle<Object> current_error(isolate->exception(), isolate);
+      isolate->clear_internal_exception();
+      maybe_error = HandleErrorInDisposal(isolate, maybe_error, current_error);
+    }
+
     if (hint == DisposeMethodHint::kAsyncDispose) {
       DCHECK_NE(resources_type, DisposableStackResourcesType::kAllSync);
 
@@ -84,11 +97,6 @@ MaybeHandle<Object> JSDisposableStackBase::DisposeResources(
         UNIMPLEMENTED();
       }
     }
-
-    //  b. If result is a throw completion, then
-    if (result.is_null() && hint == DisposeMethodHint::kSyncDispose) {
-      maybe_error = HandleErrorInDisposal(isolate, maybe_error);
-    }
   }
 
   // 2. NOTE: After disposeCapability has been disposed, it will never be used
@@ -100,8 +108,7 @@ MaybeHandle<Object> JSDisposableStackBase::DisposeResources(
   disposable_stack->set_state(DisposableStackState::kDisposed);
 
   // 4. Return ? completion.
-  if (maybe_error.ToHandle(&existing_error) &&
-      !(maybe_error.equals(maybe_original_error))) {
+  if (maybe_error.ToHandle(&existing_error)) {
     isolate->Throw(*existing_error);
     return MaybeHandle<Object>();
   }
