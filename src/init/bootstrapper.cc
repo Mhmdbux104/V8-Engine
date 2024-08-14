@@ -3458,6 +3458,9 @@ void Genesis::InitializeGlobal(DirectHandle<JSGlobalObject> global_object,
                                 Builtin::kRegExpRightContextGetter,
                                 Builtin::kEmptyFunction1);
 
+      SimpleInstallFunction(isolate_, regexp_fun, "escape",
+                            Builtin::kRegExpEscape, 1, true);
+
 #define INSTALL_CAPTURE_GETTER(i)                               \
   SimpleInstallGetterSetter(isolate_, regexp_fun, "$" #i,       \
                             Builtin::kRegExpCapture##i##Getter, \
