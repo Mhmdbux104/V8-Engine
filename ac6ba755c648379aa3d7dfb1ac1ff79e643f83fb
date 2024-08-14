@@ -16,6 +16,24 @@
       "message": "High level comments:\n\n1. This should be behind a feature flag. Since I assume this will all land in a single CL, `JAVASCRIPT_STAGED_FEATURES_BASE` is the correct one (https://crsrc.org/c/v8/src/flags/flag-definitions.h;drc\u003d0ae8b7389f188e6e7bff3163e766841bc9bfe06d;l\u003d301).\n2. This is very inefficient. Maybe you are not aware of that, but you create new heap objects all over the place (allocations + more work for the GC), which is totally unnecessary.\nIs there a reason you implemented this as a torque builtin? This would be way simpler as a C++ builtin and you essentially just need a stack allocated char buffer.",
       "revId": "ac6ba755c648379aa3d7dfb1ac1ff79e643f83fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded887c5_7fb3fb04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528120
+      },
+      "writtenOn": "2024-08-14T15:57:06Z",
+      "side": 1,
+      "message": "Thanks for your comments.\nI\u0027m new to v8, and there are few resources about Torque.So, I have implemented it by following the existing .tq code. I looked for APIs that I could re-use and implemented the ones I didn\u0027t have.I\u0027m aware that it would be inefficient, and also I don\u0027t consider this implementation to be the goal.I dared to submit the rough implementation so that advice could be obtained here.\n\nI have a few questions I would like to ask to update my patch sets.\n\n1. What is the best way to iterate CodePoint in Torque ? What I found are `string::LoadSurrogatePairAt()` and `string::StringFromSingleUTF16EncodedCodePoint()` for here, but It would be nice if I could iterate CodePoint for String, it would make it simple for the outermost while loop. (allocate code points array once, and apply logics in inline replace, encode to string one at last seems fine here).\n\n2. I added some Unicode handling macro, like UnicodeEscape, Encode Code Point into UTF16, etc. However, I imagine that such common logics are already somewhere in the codebase. I\u0027d love to know what API can I use here.\n\n3. \u003e Is there a reason you implemented this as a torque builtin?\nIt is not clear for me how to determine what is implemented in Torque and what should be implemented in C++.\nMy understanding is basic API logics are in Torque, and some native features which can be shared with C++ implementation are implemented in C++. Which part of my code should be in C++ ?",
+      "parentUuid": "287a80e9_6cfefd01",
+      "revId": "ac6ba755c648379aa3d7dfb1ac1ff79e643f83fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
