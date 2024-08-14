@@ -2446,11 +2446,14 @@ template("run_mksnapshot") {
     suffix = "_$name"
   }
   action("run_mksnapshot_" + name) {
-    deps = [ ":mksnapshot($v8_snapshot_toolchain)" ]
+    deps = [
+      ":mksnapshot($v8_snapshot_toolchain)",
+      "//third_party/icu:copy_icudata",
+    ]
 
     script = "tools/run.py"
 
-    sources = []
+    sources = [ "$root_out_dir/icudtl.dat" ]
 
     outputs = []
 
