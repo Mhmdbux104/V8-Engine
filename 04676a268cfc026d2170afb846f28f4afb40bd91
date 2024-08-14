@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc90a722_7b90aeca",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-14T07:27:37Z",
+      "side": 1,
+      "message": "Nit: InitTemporaryRegisters",
+      "range": {
+        "startLine": 1922,
+        "startChar": 7,
+        "endLine": 1922,
+        "endChar": 22
+      },
+      "revId": "04676a268cfc026d2170afb846f28f4afb40bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94cdd747_7d405eb9",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-14T07:27:37Z",
+      "side": 1,
+      "message": "Store as data?",
+      "range": {
+        "startLine": 2115,
+        "startChar": 15,
+        "endLine": 2115,
+        "endChar": 16
+      },
+      "revId": "04676a268cfc026d2170afb846f28f4afb40bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5b7420e_a4550c97",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 2131,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-14T07:27:37Z",
+      "side": 1,
+      "message": "Stateful DCHECKing... 😊\nNow I understand why you were defending it yesterday. I do like it though.\nMaybe we should have a STATEFUL_DCHECK macro.\nAnd an #ifdef STATEFUL_DCHECKS_ENABLED",
+      "range": {
+        "startLine": 2124,
+        "startChar": 0,
+        "endLine": 2131,
+        "endChar": 6
+      },
+      "revId": "04676a268cfc026d2170afb846f28f4afb40bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea18295_1ca13d2e",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-14T07:27:37Z",
+      "side": 1,
+      "message": "I wonder if we could skip processing all nodes from blocks that are not inside a loop. Maybe we can return an IgnoreProcessingNode from the PreProcessBasicBlock. So that the processor would skip the entire block?",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "04676a268cfc026d2170afb846f28f4afb40bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a6b1dc_57d2e12c",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-14T07:27:37Z",
+      "side": 1,
+      "message": "Nit: Maybe WasOnceDeoptimized?\nSince we can have is HasMaglev/TFCodeBi and WasDeoptimizedBit set at the same time!",
+      "range": {
+        "startLine": 451,
+        "startChar": 12,
+        "endLine": 451,
+        "endChar": 29
+      },
+      "revId": "04676a268cfc026d2170afb846f28f4afb40bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

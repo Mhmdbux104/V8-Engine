@@ -270,6 +270,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa82fc36_5a0e7136",
+        "filename": "src/maglev/maglev-interpreter-frame-state.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-14T07:27:37Z",
+      "side": 1,
+      "message": "Ofc! This is not the LoopEffect one. Ack.",
+      "parentUuid": "7cee7a22_30098ade",
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f881e25a_f85ece25",
@@ -401,6 +419,30 @@
       "side": 1,
       "message": "We are hoisting a CheckMap out of a loop. Which means we are executing it strictly more than in the interpreter case (namely if the loop is taken 0 times). This means we could have the situation where this check map fires, but we never end up learning the feedback since it would only be available withing a 0 executed loop.",
       "parentUuid": "46d3f3fe_319149f2",
+      "range": {
+        "startLine": 125,
+        "startChar": 8,
+        "endLine": 125,
+        "endChar": 23
+      },
+      "revId": "53caf23e8c73d83659c8e5b7a9fe78b10e757138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f319f0_29aed9f8",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-14T07:27:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "971a3469_8a1375e0",
       "range": {
         "startLine": 125,
         "startChar": 8,
