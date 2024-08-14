@@ -14,26 +14,34 @@
 #include "src/objects/string-inl.h"
 #include "src/strings/char-predicates-inl.h"
 #include "src/utils/utils-inl.h"
+#include "third_party/rapidhash-v8/rapidhash.h"
 
 namespace v8 {
 namespace internal {
 
-uint32_t StringHasher::AddCharacterCore(uint32_t running_hash, uint16_t c) {
-  running_hash += c;
-  running_hash += (running_hash << 10);
-  running_hash ^= (running_hash >> 6);
-  return running_hash;
+void RunningStringHasher::AddCharacter(uint16_t c) {
+  running_hash_ += c;
+  running_hash_ += (running_hash_ << 10);
+  running_hash_ ^= (running_hash_ >> 6);
 }
 
-uint32_t StringHasher::GetHashCore(uint32_t running_hash) {
-  running_hash += (running_hash << 3);
-  running_hash ^= (running_hash >> 11);
-  running_hash += (running_hash << 15);
-  int32_t hash = static_cast<int32_t>(running_hash & String::HashBits::kMax);
-  // Ensure that the hash is kZeroHash, if the computed value is 0.
-  int32_t mask = (hash - 1) >> 31;
-  running_hash |= (kZeroHash & mask);
-  return running_hash;
+uint32_t RunningStringHasher::Finalize() {
+  running_hash_ += (running_hash_ << 3);
+  running_hash_ ^= (running_hash_ >> 11);
+  running_hash_ += (running_hash_ << 15);
+  return running_hash_;
+}
+
+// static
+template <typename T>
+uint32_t StringHasher::ConvertRawHashToUsableHash(T raw_hash) {
+  // Limit to the supported bits.
+  const int32_t hash = static_cast<int32_t>(raw_hash & String::HashBits::kMax);
+  // Ensure that the hash is kZeroHash, if the computed value is 0. The sign bit
+  // will only be one if the value is 0 as the hash doesn't support the full
+  // in32t range.
+  const int32_t mask = (hash - 1) >> 31;
+  return static_cast<uint32_t>(hash | (kZeroHash & mask));
 }
 
 uint32_t StringHasher::GetTrivialHash(int length) {
@@ -80,7 +88,7 @@ uint32_t StringHasher::HashSequentialString(const char_t* chars_raw, int length,
         // Perform a regular hash computation, and additionally check
         // if there are non-digit characters.
         String::HashFieldType type = String::HashFieldType::kIntegerIndex;
-        uint32_t running_hash = static_cast<uint32_t>(seed);
+        RunningStringHasher running_hash(static_cast<uint32_t>(seed));
         uint64_t index_big = 0;
         const uchar* end = &chars[length];
         while (chars != end) {
@@ -88,10 +96,10 @@ uint32_t StringHasher::HashSequentialString(const char_t* chars_raw, int length,
               !TryAddIntegerIndexChar(&index_big, *chars)) {
             type = String::HashFieldType::kHash;
           }
-          running_hash = AddCharacterCore(running_hash, *chars++);
+          running_hash.AddCharacter(*chars++);
         }
-        uint32_t hash =
-            String::CreateHashFieldValue(GetHashCore(running_hash), type);
+        uint32_t hash = String::CreateHashFieldValue(
+            ConvertRawHashToUsableHash(running_hash.Finalize()), type);
         if (Name::ContainsCachedArrayIndex(hash)) {
           // The hash accidentally looks like a cached index. Fix that by
           // setting a bit that looks like a longer-than-cacheable string
@@ -111,14 +119,14 @@ uint32_t StringHasher::HashSequentialString(const char_t* chars_raw, int length,
     }
   }
 
-  // Non-index hash.
-  uint32_t running_hash = static_cast<uint32_t>(seed);
-  const uchar* end = &chars[length];
-  while (chars != end) {
-    running_hash = AddCharacterCore(running_hash, *chars++);
+  uint64_t raw_hash;
+  if constexpr (sizeof(char_t) == 1) {
+    raw_hash = rapidhash(reinterpret_cast<const uint8_t*>(chars), length, seed);
+  } else {
+    raw_hash =
+        rapidhash(reinterpret_cast<const uint8_t*>(chars), 2 * length, seed);
   }
-
-  return String::CreateHashFieldValue(GetHashCore(running_hash),
+  return String::CreateHashFieldValue(ConvertRawHashToUsableHash(raw_hash),
                                       String::HashFieldType::kHash);
 }
 
