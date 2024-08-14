@@ -16,6 +16,46 @@
       "message": "PTAL. I didn\u0027t measure anything (not sure if we need to). The most relevant cost is the extra phase for the lowering. Given that we have the generic wrappers nowadays (meaning this price will only be paid after running out of tiering budget) and that wrappers are fairly small, this should be acceptable for the potential performance benefit. I\u0027m not sure if we want to go any further (supporting structref, arrayref, eqref or even concrete types), so I kept the TODO to consider adding more fast paths.",
       "revId": "e917ba7d46848833816a3bbc68718f78bba56471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "939814fc_fdce1d1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-14T14:01:47Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "e917ba7d46848833816a3bbc68718f78bba56471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "885c7495_1d65d04d",
+        "filename": "test/mjsunit/wasm/wrappers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-14T14:01:47Z",
+      "side": 1,
+      "message": "nit: Please try to remember to use the current year for new files.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e917ba7d46848833816a3bbc68718f78bba56471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
