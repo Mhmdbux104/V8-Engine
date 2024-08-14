@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a8a740f3_69311506",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1974,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-14T10:13:12Z",
+      "side": 1,
+      "message": "As the plural form `ExecuteCompilationUnits` implies and the fact that we\u0027re in a loop here indicates, this function is used for compiling an entire module at once. Wrapper tierup calls straight to `compiler::CompileWasmImportCallWrapper()`.\n(That said, I agree that it would be nice if it was more obvious which parts of our compilation machinery are responsible for what, but that\u0027s a whole separate project.)",
+      "parentUuid": "735b386c_92d4811d",
+      "range": {
+        "startLine": 1974,
+        "startChar": 18,
+        "endLine": 1974,
+        "endChar": 58
+      },
+      "revId": "0652fe62c2503335db7b925eb3adce0ab78d7c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2721d91e_c0530c21",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 1
