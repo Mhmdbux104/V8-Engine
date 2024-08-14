@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29170448_b84bcce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-14T11:51:46Z",
+      "side": 1,
+      "message": "LGTM! What a nasty bug.",
+      "revId": "82d242af16ff3e90f37e5b1715616382e523c336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10eb967a_d9823dba",
@@ -101,6 +118,29 @@
         "startChar": 4,
         "endLine": 2292,
         "endChar": 29
+      },
+      "revId": "82d242af16ff3e90f37e5b1715616382e523c336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd079a0b_728cd92a",
+        "filename": "test/unittests/compiler/compiler-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-14T11:51:46Z",
+      "side": 1,
+      "message": "```suggestion\n    // The old h died, so it\u0027s different.\n```",
+      "range": {
+        "startLine": 1140,
+        "startChar": 22,
+        "endLine": 1140,
+        "endChar": 33
       },
       "revId": "82d242af16ff3e90f37e5b1715616382e523c336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
