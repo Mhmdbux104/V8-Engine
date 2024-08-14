@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "287a80e9_6cfefd01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-14T12:20:32Z",
+      "side": 1,
+      "message": "High level comments:\n\n1. This should be behind a feature flag. Since I assume this will all land in a single CL, `JAVASCRIPT_STAGED_FEATURES_BASE` is the correct one (https://crsrc.org/c/v8/src/flags/flag-definitions.h;drc\u003d0ae8b7389f188e6e7bff3163e766841bc9bfe06d;l\u003d301).\n2. This is very inefficient. Maybe you are not aware of that, but you create new heap objects all over the place (allocations + more work for the GC), which is totally unnecessary.\nIs there a reason you implemented this as a torque builtin? This would be way simpler as a C++ builtin and you essentially just need a stack allocated char buffer.",
+      "revId": "ac6ba755c648379aa3d7dfb1ac1ff79e643f83fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
