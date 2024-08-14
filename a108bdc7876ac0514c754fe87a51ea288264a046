@@ -39,6 +39,30 @@
       },
       "revId": "a108bdc7876ac0514c754fe87a51ea288264a046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c41b6c7c_60764e60",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-14T11:29:24Z",
+      "side": 1,
+      "message": "Android TLS is slow. Since this is not a default configuration we must gate it.",
+      "parentUuid": "1e7810d0_7f37237d",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "a108bdc7876ac0514c754fe87a51ea288264a046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
