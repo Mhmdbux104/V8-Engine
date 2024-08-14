@@ -16,6 +16,29 @@
       "message": "PTAL. I had to recreate some of these tests, which I should have kept a copy of. In any case, I verified locally that they crash without the fix.",
       "revId": "83a7a660e7ac2f90c4ba989550bb0c834194c5e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da42fc37_9f1a42b6",
+        "filename": "test/mjsunit/regress/wasm/regress-346197738.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-14T14:27:30Z",
+      "side": 1,
+      "message": "Note: I think you were the original author of this test. It was a complete exploit demo with write primitive to the array length. I simplified it a bit since this assert is enough to check the correct behavior, so I removed the part where we catch and modify the exception.",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "83a7a660e7ac2f90c4ba989550bb0c834194c5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
