@@ -16,6 +16,23 @@
       "message": "Hey everyone.\nSeems like I\u0027ve added all the requested changes.\nIs there anything else I can do?",
       "revId": "b0dd959ce0d9d022051760e2568e088e8dafb4ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c461ac6_e7118532",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-08-14T16:49:43Z",
+      "side": 1,
+      "message": "Thibaud, can you take a look (or stamp xD) since Clemens is OOO until the 20th?",
+      "revId": "b0dd959ce0d9d022051760e2568e088e8dafb4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
