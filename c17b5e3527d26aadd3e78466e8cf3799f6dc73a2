@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32bc711a_811ddb97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-08-14T20:06:27Z",
+      "side": 1,
+      "message": "Hi Thibaud,\n\nAssuming this test needs to be skipped as it\u0027s crashing on ppc/s390 ?",
+      "revId": "c17b5e3527d26aadd3e78466e8cf3799f6dc73a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
