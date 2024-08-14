@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a470c81d_812ca770",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 2456,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-08-14T13:17:53Z",
+      "side": 1,
+      "message": "Interesting that this works on the bot with no icu:\nhttps://ci.chromium.org/ui/p/v8/builders/try/v8_linux_noi18n_compile_dbg/b8739655504789247265/infra\n\nI would have expected it not to work, but it does. Do you know why? Does GN not care if the given source file does not exist at all?",
+      "range": {
+        "startLine": 2456,
+        "startChar": 16,
+        "endLine": 2456,
+        "endChar": 42
+      },
+      "revId": "4ad66ac80548fa46d82f9aaf58e48a6428236434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
