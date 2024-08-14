@@ -16,6 +16,29 @@
       "message": "Please stamp again, file changed.",
       "revId": "9e11cbc9a2ef418e8470c4fd4f6afe6a489f5fb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf3e176_78207c62",
+        "filename": "test/unittests/compiler/compiler-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-14T12:23:34Z",
+      "side": 1,
+      "message": "That\u0027s an interesting state to be in 😄",
+      "range": {
+        "startLine": 1140,
+        "startChar": 17,
+        "endLine": 1140,
+        "endChar": 27
+      },
+      "revId": "9e11cbc9a2ef418e8470c4fd4f6afe6a489f5fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
