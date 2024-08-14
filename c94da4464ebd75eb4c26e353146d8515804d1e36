@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "22794b81_d493d1f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-14T13:22:57Z",
+      "side": 1,
+      "message": "LGTM with comments. 😊",
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cd3ce808_fe9cf324",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 1
@@ -36,6 +53,52 @@
         "startChar": 10,
         "endLine": 4635,
         "endChar": 37
+      },
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5ca6a91_5e06c655",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1949,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-14T13:22:57Z",
+      "side": 1,
+      "message": "What does this mean if we have multiple such fast api wrappers? If one replaces the other in the cache, would that be an issue for the lifetime of the other wrapper?",
+      "range": {
+        "startLine": 1948,
+        "startChar": 9,
+        "endLine": 1949,
+        "endChar": 17
+      },
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0efe574_5cd489f6",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-14T13:22:57Z",
+      "side": 1,
+      "message": "Why is it safe to do this here, doesn\u0027t that mean that there is a point in time between us \"acquiring\" the `WasmCode*` and us increasing the ref count at which another thread could decrease the refcount and the code could be destroyed? Or is it safe because even if the ref_count goes to zero, we don\u0027t destroy it but put it into the dead code list and only after a gc on the main thread, the `WasmCode` is collected?",
+      "range": {
+        "startLine": 2017,
+        "startChar": 6,
+        "endLine": 2017,
+        "endChar": 26
       },
       "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -59,6 +122,144 @@
         "startChar": 24,
         "endLine": 750,
         "endChar": 43
+      },
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa90cf6c_fd6568e9",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-14T13:22:57Z",
+      "side": 1,
+      "message": "Is there any particular reason why all the ref-counting is done manually instead of e.g. having a `WasmCodeHandle` that is similar to a `shared_ptr` and increments the ref count on construction and decrements it on destruction?\nThen the `log_entry.code` would just expect a `WasmCodeHandle` and copying it into that would also do the ref-counting...",
+      "range": {
+        "startLine": 1434,
+        "startChar": 47,
+        "endLine": 1434,
+        "endChar": 77
+      },
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3db9e7_f1fa122f",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-14T13:22:57Z",
+      "side": 1,
+      "message": "Nit: I think I\u0027d prefer copying the comment and adapting it. IDEs will show this comment when hovering over a use and in those cases a \"Same\" doesn\u0027t help much. 😊",
+      "range": {
+        "startLine": 292,
+        "startChar": 5,
+        "endLine": 292,
+        "endChar": 9
+      },
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beccb287_51d9ea4b",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-14T13:22:57Z",
+      "side": 1,
+      "message": "Where is this used? Given that the pointers will be stale afterwards, could we pass this by reference, sort the caller\u0027s wrapper inside and clear the vector at the end of this function?\n(I care about the stale pointers, not whether we need to copy or move here.)",
+      "range": {
+        "startLine": 142,
+        "startChar": 34,
+        "endLine": 142,
+        "endChar": 65
+      },
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba18973_70d0f8f5",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-14T13:22:57Z",
+      "side": 1,
+      "message": "I\u0027m having difficulties with this type: Why do we return the pointer by reference but then mark it as const so that the referenced pointer cannot be modified?\nCan\u0027t we just return `WasmCode*` instead?",
+      "range": {
+        "startLine": 62,
+        "startChar": 22,
+        "endLine": 62,
+        "endChar": 38
+      },
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076dbcb9_07096121",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-14T13:22:57Z",
+      "side": 1,
+      "message": "This performs two keyed lookups if the entry doesn\u0027t exist yet.\nI guess we could use `try_emplace` instead, e.g.:\n```suggestion\n  auto [it, inserted] \u003d wrappers_.try_emplace(code, 1);\n  if (!inserted) {\n    it-\u003esecond++;\n  }\n```\n(Or just `emplace`, I don\u0027t think we care about materializing the pair if it doesn\u0027t insert.)",
+      "range": {
+        "startLine": 2116,
+        "startChar": 0,
+        "endLine": 2122,
+        "endChar": 3
+      },
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8bb9156_bd4409b7",
+        "filename": "test/cctest/wasm/test-wasm-import-wrapper-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-14T13:22:57Z",
+      "side": 1,
+      "message": "This is a bit unfortunate now that our test cases use a different interface during testing than what we do in production. But that has been true before that it didn\u0027t cover the tierup and only the eager compilation, so the only change with this CL is that this part is not used in production any more, so I guess it isn\u0027t a big deal here.",
+      "range": {
+        "startLine": 45,
+        "startChar": 19,
+        "endLine": 45,
+        "endChar": 46
       },
       "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
