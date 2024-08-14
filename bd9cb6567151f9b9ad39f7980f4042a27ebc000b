@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d90bb11_0cf046bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-14T13:30:24Z",
+      "side": 1,
+      "message": "@saelo@chromium.org: Is this what you had in mind? I haven\u0027t tried adding some heap access somewhere to test this, but if the mechanism works and is enabled on some of our bots, it seems we do not perform any heap accesses to modifiable heap pages. 😊\n\n(The deoptimizer is created somewhat early during deoptimizations (after saving all registers to the stack) and then is live until we returned to Liftoff which calls a runtime function to destroy the `Deoptimizer` here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/runtime/runtime-wasm.cc;l\u003d507\nAs you can see, directly afterwards we have some heap accesses in the form of allocations (in case we don\u0027t have a feedback vector yet), that are also safe as they don\u0027t read heap data to do anything on the stack.)",
+      "revId": "bd9cb6567151f9b9ad39f7980f4042a27ebc000b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
