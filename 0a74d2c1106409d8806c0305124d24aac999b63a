@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b486f7fb_724e3b52",
+        "filename": "tools/grokdump.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1956,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-14T11:20:22Z",
+      "side": 1,
+      "message": "agreed, done (I wish git cl format would do this.)",
+      "parentUuid": "440c4323_c3de1049",
+      "range": {
+        "startLine": 1956,
+        "startChar": 80,
+        "endLine": 1956,
+        "endChar": 125
+      },
+      "revId": "0a74d2c1106409d8806c0305124d24aac999b63a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae425d60_60b5d790",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-08-12T17:55:51Z",
       "side": 1,
       "message": "nit: \"compression\". (Same in line 2138 above.)",
+      "range": {
+        "startLine": 2189,
+        "startChar": 67,
+        "endLine": 2189,
+        "endChar": 78
+      },
+      "revId": "0a74d2c1106409d8806c0305124d24aac999b63a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "167bb89c_d8f95829",
+        "filename": "tools/grokdump.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 2189,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-14T11:20:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae425d60_60b5d790",
       "range": {
         "startLine": 2189,
         "startChar": 67,
