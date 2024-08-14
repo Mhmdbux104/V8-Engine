@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4971da_db1c62a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-08-14T22:36:15Z",
+      "side": 1,
+      "message": "Hi Admin, Shu, would you mind taking a look at this? Thanks!\n\nAt the moment, this CL follows the draft integration spec https://github.com/whatwg/html/pull/10380 that doesn\u0027t need import attributes on importing a WebAssembly source.\n\nAdditionally, the test262 case fix is been discussed at https://github.com/tc39/test262/pull/4194.",
+      "revId": "02bf3567541b145471469f3d8601d1a3f26d1bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6e987fe_7b0a49ac",
+        "filename": "include/v8-script.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-08-14T22:36:15Z",
+      "side": 1,
+      "message": "Unaligned parameter name `import_attributes` is fixed in https://chromium-review.googlesource.com/c/v8/v8/+/5789701.",
+      "revId": "02bf3567541b145471469f3d8601d1a3f26d1bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
