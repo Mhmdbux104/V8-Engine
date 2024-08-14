@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9981782a_c47c6b44",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2024-08-14T02:54:00Z",
+      "side": 1,
+      "message": "\u003e When `num_protected_instructions` is zero, there is a UBSan error.\n\nFWIW, passing a zero size to memcpy() is OK.  The UBSan error likely comes from passing nullptr as one of the arguments to memcpy(), which (unhelpfully) is not allowed even if the size is zero.  nullptr is passed by InitTrapHandlersOnce() in src/wasm/interpreter/wasm-interpreter.cc.  (I realised that that was the issue since the last CL.)\n\nLGTM for this part.\n\n\u003e Also, I still need to implement the change to store the offset of instruction handlers in `gCodeObjects[i].code_info-\u003einstructions[j].instr_offset` for `IsFaultAddressCovered`, that will be in a separate CL.\n\nOK, sounds good!",
+      "parentUuid": "ec5d4fc0_89dff587",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 10
+      },
+      "revId": "3c76244daf7c641bd24c2730b444ff6f9a3290d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad9b38c4_87c49f40",
         "filename": "test/cctest/cctest.status",
         "patchSetId": 1
