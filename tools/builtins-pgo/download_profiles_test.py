@@ -46,14 +46,20 @@ class TestDownloadProfiles(unittest.TestCase):
     return out.getvalue(), err.getvalue()
 
   def setUp(self):
-    self.temp_dir = TemporaryDirectory()
-    self.temp_path = pathlib.Path(self.temp_dir.name)
-    self.mock_dir = patch('download_profiles.PGO_PROFILE_DIR', self.temp_path)
-    self.mock_dir.start()
+    self.chromium_dir = TemporaryDirectory()
+    self.chromium_path = pathlib.Path(self.chromium_dir.name)
 
+    self.profiles_path = self.chromium_path / 'v8/tools/builtins-pgo/profiles'
+    os.makedirs(self.profiles_path)
+
+    patch('download_profiles.PGO_PROFILE_DIR', self.profiles_path).start()
+    patch('download_profiles.V8_DIR', self.chromium_path / 'v8').start()
+    patch('download_profiles.VERSION_FILE',
+        self.chromium_path / 'v8/include/v8-version.h').start()
+    
   def tearDown(self):
     patch.stopall()
-    self.temp_dir.cleanup()
+    self.chromium_dir.cleanup()
 
   def test_validate_profiles(self):
     out, err = self._test_cmd(['validate', '--version', '11.1.0.0'], 0)
@@ -65,9 +71,9 @@ class TestDownloadProfiles(unittest.TestCase):
     self.assertEqual(len(out), 0)
     self.assertEqual(len(err), 0)
     self.assertTrue(any(
-        f.name.endswith('.profile') for f in self.temp_path.glob('*')))
+        f.name.endswith('.profile') for f in self.profiles_path.glob('*')))
 
-    with open(self.temp_path / 'meta.json') as f:
+    with open(self.profiles_path / 'meta.json') as f:
       self.assertEqual(json.load(f)['version'], '11.1.0.0')
 
     # A second download should not be started as profiles exist already
@@ -110,6 +116,24 @@ class TestDownloadProfiles(unittest.TestCase):
     out, err = self._test_cmd(['download', '--version', '0.0.0.42'], 4)
     self.assertEqual(len(out), 0)
     self.assertGreater(len(err), 0)
+
+  def test_chromium_deps(self):
+    deps_file = self.chromium_path / 'DEPS'
+
+    # DEPS file found, but no V8 revision can be extracted.
+    with open(deps_file, 'w') as f:
+      pass
+    self._test_cmd(['download', '--version', '11.1.0.0'], 6)
+
+    # An invalid revision can be extracted.
+    with open(deps_file, 'w') as f:
+      f.write("'v8_revision': 'deadbeefdeadbeefdeadbeefdeadbeefdeadbeef',")
+    self._test_cmd(['download', '--version', '11.1.0.0'], 5)
+
+    # The correct revision is extracted.
+    with open(deps_file, 'w') as f:
+      f.write("'v8_revision': '778cc4ae9ebb1973e900d4a56a16e6415492ab1d',")
+    self._test_cmd(['download', '--version', '11.1.0.0'], 0)
 
 
 class TestRetrieveVersion(unittest.TestCase):
