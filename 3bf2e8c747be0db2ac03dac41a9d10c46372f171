@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c79176_99f079ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-08-14T14:18:06Z",
+      "side": 1,
+      "message": "Ptal – I validated this in a chromium checkout and gclient sync works and fails as expected. I only land this after next week\u0027s branch cut, but feedback is already appreciated 😊",
+      "revId": "3bf2e8c747be0db2ac03dac41a9d10c46372f171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
