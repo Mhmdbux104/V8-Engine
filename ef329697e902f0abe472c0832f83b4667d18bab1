@@ -46,6 +46,30 @@
       },
       "revId": "ef329697e902f0abe472c0832f83b4667d18bab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a3fe36_5f43236a",
+        "filename": "src/builtins/builtins-number-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-14T13:44:18Z",
+      "side": 1,
+      "message": "Thanks, when I run the test with `--turbofan --trace-turbo --trace-deopt --turbo-collect-feedback-in-generic-lowering` with additional print statements in my added delayed exception handling code I can see these lines being hit. I\u0027m not sure who cares about this feedback given that we don\u0027t trigger a deopt in those cases but that\u0027s outside of this CL, I just wanted to make sure that the added code works and is covered / reachable.",
+      "parentUuid": "23fb0e3c_39e2d12b",
+      "range": {
+        "startLine": 148,
+        "startChar": 19,
+        "endLine": 148,
+        "endChar": 32
+      },
+      "revId": "ef329697e902f0abe472c0832f83b4667d18bab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
