@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2a97694_0ae0da7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-14T11:05:39Z",
+      "side": 1,
+      "message": "PTAL, this is the issue I described to you the other day (~1 line fix, ~200 lines of test code)",
+      "revId": "82d242af16ff3e90f37e5b1715616382e523c336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
