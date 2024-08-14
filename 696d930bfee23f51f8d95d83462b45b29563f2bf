@@ -39,6 +39,30 @@
       },
       "revId": "696d930bfee23f51f8d95d83462b45b29563f2bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4d56de5_e05742e4",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-14T08:50:49Z",
+      "side": 1,
+      "message": "unfortunately that is incompatible with future.",
+      "parentUuid": "657b40f1_a6783701",
+      "range": {
+        "startLine": 584,
+        "startChar": 0,
+        "endLine": 584,
+        "endChar": 11
+      },
+      "revId": "696d930bfee23f51f8d95d83462b45b29563f2bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

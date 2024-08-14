@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "022f6abd_27b4767d",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-14T08:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc90a722_7b90aeca",
+      "range": {
+        "startLine": 1922,
+        "startChar": 7,
+        "endLine": 1922,
+        "endChar": 22
+      },
+      "revId": "04676a268cfc026d2170afb846f28f4afb40bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "94cdd747_7d405eb9",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 16
@@ -93,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df40d301_a19cf67d",
+        "filename": "src/maglev/maglev-post-hoc-optimizations-processors.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-14T08:50:49Z",
+      "side": 1,
+      "message": "good idea. ok if I add this as a follow-up?",
+      "parentUuid": "5ea18295_1ca13d2e",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "04676a268cfc026d2170afb846f28f4afb40bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48a6b1dc_57d2e12c",
@@ -106,6 +154,30 @@
       "writtenOn": "2024-08-14T07:27:37Z",
       "side": 1,
       "message": "Nit: Maybe WasOnceDeoptimized?\nSince we can have is HasMaglev/TFCodeBi and WasDeoptimizedBit set at the same time!",
+      "range": {
+        "startLine": 451,
+        "startChar": 12,
+        "endLine": 451,
+        "endChar": 29
+      },
+      "revId": "04676a268cfc026d2170afb846f28f4afb40bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c472223_352390e2",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-14T08:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48a6b1dc_57d2e12c",
       "range": {
         "startLine": 451,
         "startChar": 12,
