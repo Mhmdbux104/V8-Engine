@@ -532,6 +532,12 @@ void PrintEagerDeopt(std::ostream& os, std::vector<BasicBlock*> targets,
                      int max_node_id) {
   EagerDeoptInfo* deopt_info = node->eager_deopt_info();
   InputLocation* current_input_location = deopt_info->input_locations();
+#ifdef DEBUG
+  PrintVerticalArrows(os, targets);
+  PrintPadding(os, graph_labeller, max_node_id, 0);
+  os << "  input locations: " << deopt_info->input_locations() << " ("
+     << deopt_info->input_location_count() << " slots)\n";
+#endif  // DEBUG
   RecursivePrintEagerDeopt(os, targets, deopt_info->top_frame(), graph_labeller,
                            max_node_id, current_input_location);
 }
