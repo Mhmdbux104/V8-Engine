@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "229780c7_e03af23f",
+        "filename": "tools/builtins-pgo/download_profiles.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-08-15T19:27:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4919ea55_944e0d45",
+      "range": {
+        "startLine": 23,
+        "startChar": 47,
+        "endLine": 23,
+        "endChar": 62
+      },
+      "revId": "13a22decdc0988622cc58f51ef0408929a23ff73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c72d4bcd_32985cd0",
@@ -78,6 +102,30 @@
           ]
         }
       ],
+      "revId": "13a22decdc0988622cc58f51ef0408929a23ff73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "337c1065_b42ee97d",
+        "filename": "tools/builtins-pgo/download_profiles.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-08-15T19:27:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c72d4bcd_32985cd0",
+      "range": {
+        "startLine": 25,
+        "startChar": 48,
+        "endLine": 25,
+        "endChar": 50
+      },
       "revId": "13a22decdc0988622cc58f51ef0408929a23ff73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d487b3_ea8a8dfc",
+        "filename": "tools/builtins-pgo/download_profiles.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-08-15T19:27:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6291ff0_fe3d742f",
+      "range": {
+        "startLine": 156,
+        "startChar": 32,
+        "endLine": 156,
+        "endChar": 42
+      },
+      "revId": "13a22decdc0988622cc58f51ef0408929a23ff73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "473f52ff_44304228",
@@ -146,6 +218,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a2a674b_f052584c",
+        "filename": "tools/builtins-pgo/download_profiles.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-08-15T19:27:54Z",
+      "side": 1,
+      "message": "Good point – that replaces the skip check flag as well.",
+      "parentUuid": "473f52ff_44304228",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 17
+      },
+      "revId": "13a22decdc0988622cc58f51ef0408929a23ff73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa25199b_a88d7d0f",
@@ -159,6 +255,30 @@
       "writtenOn": "2024-08-15T13:42:16Z",
       "side": 1,
       "message": "nit: I\u0027d split this up into 3 tests, inlining the local variable deps_file. Instead of the comments just suffix the test names with _no_v8_revision, _invalid_v8_revision and _correct_v8_revision.",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 24
+      },
+      "revId": "13a22decdc0988622cc58f51ef0408929a23ff73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d8abb0_d63b2296",
+        "filename": "tools/builtins-pgo/download_profiles_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-08-15T19:27:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa25199b_a88d7d0f",
       "range": {
         "startLine": 133,
         "startChar": 6,
