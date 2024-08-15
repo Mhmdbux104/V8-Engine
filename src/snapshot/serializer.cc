@@ -1273,6 +1273,7 @@ void Serializer::ObjectSerializer::VisitJSDispatchTableEntry(
   bytes_processed_so_far_ += kJSDispatchHandleSize;
 
   sink_->Put(kAllocateJSDispatchEntry, "AllocateJSDispatchEntry");
+  sink_->PutUint30(handle >> kJSDispatchHandleShift, "EntryID");
   sink_->PutUint30(GetProcessWideJSDispatchTable()->GetParameterCount(handle),
                    "ParameterCount");
 
