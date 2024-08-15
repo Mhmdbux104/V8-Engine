@@ -1,0 +1,172 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe5fb85_8030132c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-08-15T13:42:16Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "13a22decdc0988622cc58f51ef0408929a23ff73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4919ea55_944e0d45",
+        "filename": "tools/builtins-pgo/download_profiles.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-08-15T13:42:16Z",
+      "side": 1,
+      "message": "nit: Maybe fully use pathlib everywhere? E.g. first turn the thing you want like __file__ into a Path. Then use the pathlib members to get what you need from it. Also above.",
+      "range": {
+        "startLine": 23,
+        "startChar": 47,
+        "endLine": 23,
+        "endChar": 62
+      },
+      "revId": "13a22decdc0988622cc58f51ef0408929a23ff73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c72d4bcd_32985cd0",
+        "filename": "tools/builtins-pgo/download_profiles.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-08-15T13:42:16Z",
+      "side": 1,
+      "message": "[0-9a-f]",
+      "range": {
+        "startLine": 25,
+        "startChar": 48,
+        "endLine": 25,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0d068464_1f179398",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/builtins-pgo/download_profiles.py",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "CHROMIUM_DEPS_V8_REVISION \u003d r\"\u0027v8_revision\u0027:\\ \u0027([0-9a-f]{40})\u0027,\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "13a22decdc0988622cc58f51ef0408929a23ff73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6291ff0_fe3d742f",
+        "filename": "tools/builtins-pgo/download_profiles.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-08-15T13:42:16Z",
+      "side": 1,
+      "message": "nit: parent might be equivalent?",
+      "range": {
+        "startLine": 156,
+        "startChar": 32,
+        "endLine": 156,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bd02c7ab_8de8f20b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/builtins-pgo/download_profiles.py",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "    chromium_deps_file \u003d V8_DIR.parent / \u0027DEPS\u0027\n"
+            }
+          ]
+        }
+      ],
+      "revId": "13a22decdc0988622cc58f51ef0408929a23ff73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473f52ff_44304228",
+        "filename": "tools/builtins-pgo/download_profiles.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-08-15T13:42:16Z",
+      "side": 1,
+      "message": "We could also pass an additional flag to this script from the chromium deps hook only. Like that we tell the script that we are in a chromium checkout. In that case we could be less defensive and assume the deps file and the v8 revision exist. Otherwise there\u0027s a chance we bail out silently and don\u0027t actually use the check...",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 17
+      },
+      "revId": "13a22decdc0988622cc58f51ef0408929a23ff73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa25199b_a88d7d0f",
+        "filename": "tools/builtins-pgo/download_profiles_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-08-15T13:42:16Z",
+      "side": 1,
+      "message": "nit: I\u0027d split this up into 3 tests, inlining the local variable deps_file. Instead of the comments just suffix the test names with _no_v8_revision, _invalid_v8_revision and _correct_v8_revision.",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 24
+      },
+      "revId": "13a22decdc0988622cc58f51ef0408929a23ff73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
