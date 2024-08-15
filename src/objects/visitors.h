@@ -204,7 +204,8 @@ class ObjectVisitor {
                                              IndirectPointerSlot slot) {}
 
   virtual void VisitJSDispatchTableEntry(Tagged<HeapObject> host,
-                                         JSDispatchHandle handle) {}
+                                         JSDispatchHandle handle,
+                                         bool is_weak) {}
 
   virtual void VisitMapPointer(Tagged<HeapObject> host) { UNREACHABLE(); }
 };

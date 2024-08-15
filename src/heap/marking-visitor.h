@@ -143,7 +143,8 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
                                      IndirectPointerSlot slot) final;
 
   void VisitJSDispatchTableEntry(Tagged<HeapObject> host,
-                                 JSDispatchHandle handle) override;
+                                 JSDispatchHandle handle,
+                                 bool is_weak) override;
 
   V8_INLINE void VisitProtectedPointer(Tagged<TrustedObject> host,
                                        ProtectedPointerSlot slot) final {
