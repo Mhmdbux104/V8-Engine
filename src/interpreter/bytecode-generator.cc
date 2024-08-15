@@ -2731,7 +2731,19 @@ void BytecodeGenerator::BuildDisposeScope(WrappedFunc wrapped_func,
 
           loop_builder.BreakIfTrue(ToBooleanMode::kConvertToBoolean);
 
-          BuildAwait();
+          BuildTryCatch(
+              [&]() { BuildAwait(); },
+              [&](Register context) {
+                RegisterList args = register_allocator()->NewRegisterList(2);
+                builder()
+                    ->MoveRegister(current_disposables_stack_, args[0])
+                    .StoreAccumulatorInRegister(args[1])  // exception
+                    .CallRuntime(
+                        Runtime::kHandleExceptionsInDisposeDisposableStack,
+                        args);
+              },
+              catch_prediction());
+
           loop_builder.BindContinueTarget();
         } else {
           builder()
