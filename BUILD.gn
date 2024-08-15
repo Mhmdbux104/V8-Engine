@@ -2452,6 +2452,11 @@ template("run_mksnapshot") {
 
     sources = []
 
+    if (icu_use_data_file) {
+      deps += [ "//third_party/icu:copy_icudata" ]
+      sources += ["$root_out_dir/icudtl.dat" ]
+    }
+
     outputs = []
 
     data = []
