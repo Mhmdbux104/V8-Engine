@@ -16,6 +16,23 @@
       "message": "ping",
       "revId": "95b352f3a3aca1c3c577d8e21cb6720deb97508f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be18886_354c3f65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-15T14:34:11Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "95b352f3a3aca1c3c577d8e21cb6720deb97508f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
