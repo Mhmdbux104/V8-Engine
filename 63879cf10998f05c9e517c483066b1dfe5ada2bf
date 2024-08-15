@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63372d7_17cea37f",
+        "filename": "tools/builtins-pgo/download_profiles.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-08-15T19:44:53Z",
+      "side": 1,
+      "message": "nit: does a space really need a backslash?",
+      "range": {
+        "startLine": 26,
+        "startChar": 44,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "90cb00c1_9676adfd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/builtins-pgo/download_profiles.py",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "CHROMIUM_DEPS_V8_REVISION \u003d r\"\u0027v8_revision\u0027: \u0027([0-9a-f]{40})\u0027,\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "63879cf10998f05c9e517c483066b1dfe5ada2bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
