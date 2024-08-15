@@ -6,6 +6,7 @@
 
 #include "include/v8-maybe.h"
 #include "src/base/logging.h"
+#include "src/base/macros.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles.h"
 #include "src/handles/maybe-handles.h"
@@ -15,10 +16,13 @@
 #include "src/objects/js-disposable-stack-inl.h"
 #include "src/objects/js-function.h"
 #include "src/objects/js-objects.h"
+#include "src/objects/js-promise-inl.h"
 #include "src/objects/js-promise.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
 #include "src/objects/oddball.h"
+#include "src/objects/tagged.h"
+#include "v8-promise.h"
 
 namespace v8 {
 namespace internal {
@@ -28,7 +32,7 @@ namespace internal {
 // https://github.com/tc39/proposal-explicit-resource-management/pull/219
 MaybeHandle<Object> JSDisposableStackBase::DisposeResources(
     Isolate* isolate, DirectHandle<JSDisposableStackBase> disposable_stack,
-    MaybeHandle<Object> maybe_original_error,
+    MaybeHandle<Object> maybe_continuation_error,
     DisposableStackResourcesType resources_type) {
   DCHECK(!IsUndefined(disposable_stack->stack()));
 
@@ -37,8 +41,11 @@ MaybeHandle<Object> JSDisposableStackBase::DisposeResources(
   int length = disposable_stack->length();
 
   MaybeHandle<Object> result;
-  MaybeHandle<Object> maybe_error = maybe_original_error;
-  Handle<Object> existing_error;
+  DirectHandle<Object> continuation_error;
+
+  if (maybe_continuation_error.ToHandle(&continuation_error)) {
+    disposable_stack->set_error(*continuation_error);
+  }
 
   // 1. For each element resource of
   // disposeCapability.[[DisposableResourceStack]], in reverse list order, do
@@ -67,12 +74,14 @@ MaybeHandle<Object> JSDisposableStackBase::DisposeResources(
                                ReadOnlyRoots(isolate).undefined_value_handle(),
                                1, argv);
     }
+
     Handle<Object> result_handle;
+
     if (hint == DisposeMethodHint::kAsyncDispose) {
       DCHECK_NE(resources_type, DisposableStackResourcesType::kAllSync);
+      disposable_stack->set_length(length);
 
       if (result.ToHandle(&result_handle)) {
-        disposable_stack->set_length(length);
         Handle<JSFunction> promise_function = isolate->promise_function();
         Handle<Object> argv[] = {result_handle};
         Handle<Object> resolve_result =
@@ -80,14 +89,16 @@ MaybeHandle<Object> JSDisposableStackBase::DisposeResources(
                                    promise_function, arraysize(argv), argv)
                 .ToHandleChecked();
         return Cast<JSReceiver>(resolve_result);
-      } else {
-        UNIMPLEMENTED();
       }
     }
 
-    //  b. If result is a throw completion, then
-    if (result.is_null() && hint == DisposeMethodHint::kSyncDispose) {
-      maybe_error = HandleErrorInDisposal(isolate, maybe_error);
+    if (result.is_null()) {
+      // b. If result is a throw completion, then
+      DCHECK(isolate->has_exception());
+      Handle<Object> current_error(isolate->exception(), isolate);
+      isolate->clear_internal_exception();
+      disposable_stack->set_error(
+          HandleErrorInDisposal(isolate, disposable_stack, current_error));
     }
   }
 
@@ -99,10 +110,12 @@ MaybeHandle<Object> JSDisposableStackBase::DisposeResources(
   disposable_stack->set_length(0);
   disposable_stack->set_state(DisposableStackState::kDisposed);
 
+  Tagged<Object> existing_error = disposable_stack->error();
+  disposable_stack->set_error(*(isolate->factory()->undefined_value()));
+
   // 4. Return ? completion.
-  if (maybe_error.ToHandle(&existing_error) &&
-      !(maybe_error.equals(maybe_original_error))) {
-    isolate->Throw(*existing_error);
+  if (!IsUndefined(existing_error)) {
+    isolate->Throw(existing_error);
     return MaybeHandle<Object>();
   }
   return isolate->factory()->undefined_value();

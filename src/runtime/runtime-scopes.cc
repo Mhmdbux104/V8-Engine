@@ -319,6 +319,18 @@ RUNTIME_FUNCTION(Runtime_DisposeDisposableStack) {
   return *result;
 }
 
+RUNTIME_FUNCTION(Runtime_HandleExceptionsInDisposeDisposableStack) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+
+  DirectHandle<JSDisposableStackBase> disposable_stack =
+      args.at<JSDisposableStackBase>(0);
+  Handle<Object> exception = args.at<Object>(1);
+
+  return JSDisposableStackBase::HandleErrorInDisposal(isolate, disposable_stack,
+                                                      exception);
+}
+
 namespace {
 
 Tagged<Object> DeclareEvalHelper(Isolate* isolate, Handle<String> name,
