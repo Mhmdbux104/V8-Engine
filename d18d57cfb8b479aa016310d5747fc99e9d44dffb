@@ -35,6 +35,57 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b73d5d1a_6ad95d1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-15T13:15:22Z",
+      "side": 1,
+      "message": "heads-up: I am also trying to increase turbofan invocation count overall. see: https://chromium-review.googlesource.com/c/v8/v8/+/5788424\n\nthat might change your numbers here...",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f79528bc_1c3d9f14",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-15T13:15:22Z",
+      "side": 1,
+      "message": "I presume this is so we try kNormal first before delaying, right?",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfce1f07_e3e762ae",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-15T13:15:22Z",
+      "side": 1,
+      "message": "Basically you are trying to find out if this function deopted before reaching `invocation_count_for_delay_maglev` invocations. Is that correct?\n\nBut the actual delay seems to be `invocation_count_for_maglev + invocation_count_for_delay_maglev`. So I don\u0027t understand why?\n\nAlso, can you please refactor this somehow that it is actually readable?",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0184e894_6d54b03d",
@@ -84,6 +135,57 @@
       "side": 1,
       "message": "right, super.",
       "parentUuid": "1b5d9721_9f303dfc",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "451b0dc7_89d56740",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-15T13:15:22Z",
+      "side": 1,
+      "message": "please use a switch statement here for readability.",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3eef0d1_2500b177",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-15T13:15:22Z",
+      "side": 1,
+      "message": "can we make `invocation_count_for_delay_maglev` not additive. Ie., set it to `invocation_count_for_delay_maglev` instead of `invocation_count_for_maglev+invocation_count_for_delay_maglev`. I think that would be easier to read.",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0200cbdf_199776aa",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-15T13:15:22Z",
+      "side": 1,
+      "message": "please use a switch statement here, so we get compiler warnings when adding new states.",
       "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
