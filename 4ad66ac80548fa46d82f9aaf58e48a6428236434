@@ -22,6 +22,30 @@
       },
       "revId": "4ad66ac80548fa46d82f9aaf58e48a6428236434",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "285ccd81_f7e6f8c9",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 2456,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2024-08-15T04:26:08Z",
+      "side": 1,
+      "message": "That is because `//third_party/icu:copy_icudata` runs even if `icu_use_data_file` is not set in\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/icu/BUILD.gn;l\u003d471;drc\u003dd77fa022f269a0f5145de7fafbec9e50078ccc3f\n\nI changed to check `icu_use_data_file` here.",
+      "parentUuid": "a470c81d_812ca770",
+      "range": {
+        "startLine": 2456,
+        "startChar": 16,
+        "endLine": 2456,
+        "endChar": 42
+      },
+      "revId": "4ad66ac80548fa46d82f9aaf58e48a6428236434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
