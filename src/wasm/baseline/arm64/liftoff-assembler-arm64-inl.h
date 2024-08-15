@@ -334,15 +334,10 @@ void LiftoffAssembler::AlignFrameSize() {
 void LiftoffAssembler::PatchPrepareStackFrame(
     int offset, SafepointTableBuilder* safepoint_table_builder,
     bool feedback_vector_slot) {
-  // The frame_size includes the frame marker and the instance slot. Both are
-  // pushed as part of frame construction, so we don't need to allocate memory
-  // for them anymore.
-  int frame_size = GetTotalFrameSize() - 2 * kSystemPointerSize;
-  // The frame setup builtin also pushes the feedback vector, and an unused
-  // slot for alignment.
-  if (feedback_vector_slot) {
-    frame_size = std::max(frame_size - 2 * kSystemPointerSize, 0);
-  }
+  // The frame_size includes the frame marker, the instance slot, old fp and a
+  // pad slot. All are pushed as part of frame construction, so we don't need to
+  // allocate memory for them anymore.
+  int frame_size = GetTotalFrameSize() - 4 * kSystemPointerSize;
 
   // The stack pointer is required to be quadword aligned.
   // Misalignment will cause a stack alignment fault.
@@ -471,6 +466,19 @@ void LiftoffAssembler::CheckTierUp(int declared_func_index, int budget_used,
   AddSub(budget, budget, Operand{budget_used}, SetFlags, SUB);
   str(budget, budget_addr);
   B(ool_label, mi);
+}
+
+void LiftoffAssembler::CheckStackShrink() {
+  UseScratchRegisterScope temps{this};
+  Register old_fp = temps.AcquireX();
+  Label done;
+  Ldr(old_fp, MemOperand(fp, WasmFrameConstants::kOldFPOffset));
+  Cbz(old_fp, &done);
+  PushRegisters(cache_state()->used_registers);
+  Mov(kCArgRegs[0], ExternalReference::isolate_address());
+  CallCFunction(ExternalReference::wasm_shrink_stack(), 1);
+  PopRegisters(cache_state()->used_registers);
+  bind(&done);
 }
 
 void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value) {

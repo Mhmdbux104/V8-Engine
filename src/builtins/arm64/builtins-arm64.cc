@@ -3245,7 +3245,8 @@ void Builtins::Generate_WasmLiftoffFrameSetup(MacroAssembler* masm) {
   __ LoadTaggedField(vector, FieldMemOperand(vector, FixedArray::kHeaderSize));
   __ JumpIfSmi(vector, &allocate_vector);
   __ bind(&done);
-  __ Push(vector, xzr);
+  __ Str(vector,
+         MemOperand(fp, -WasmLiftoffFrameConstants::kFeedbackVectorOffset));
   __ Ret();
 
   __ bind(&allocate_vector);
@@ -4666,6 +4667,46 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
                          masm->isolate()));
   __ Ldr(x17, MemOperand(x17));
   __ Br(x17);
+}
+
+void Builtins::Generate_WasmHandleStackOverflow(MacroAssembler* masm) {
+  using ER = ExternalReference;
+  Register frame_base = WasmHandleStackOverflowDescriptor::FrameBaseRegister();
+  {
+    DCHECK_NE(kCArgRegs[1], frame_base);
+    __ Mov(kCArgRegs[1], sp);
+    __ Sub(kCArgRegs[2], frame_base, kCArgRegs[1]);
+    __ Add(kCArgRegs[2], kCArgRegs[2], Operand(2 * kSystemPointerSize));
+    FrameScope scope(masm, StackFrame::MANUAL);
+    __ EnterFrame(StackFrame::INTERNAL);
+    __ Mov(kCArgRegs[0], ER::isolate_address());
+    __ CallCFunction(ER::wasm_grow_stack(), 3);
+    __ LeaveFrame(StackFrame::INTERNAL);
+  }
+  Label call_runtime;
+  // wasm_grow_stack returns zero if it cannot grow a stack.
+  __ Cbz(kReturnRegister0, &call_runtime);
+  UseScratchRegisterScope temps(masm);
+  Register new_fp = temps.AcquireX();
+  // Calculate old FP - SP offset to adjust FP accordingly to new SP.
+  __ Mov(new_fp, sp);
+  __ Sub(new_fp, fp, new_fp);
+  __ Add(new_fp, kReturnRegister0, new_fp);
+  __ Str(fp, MemOperand(new_fp, WasmFrameConstants::kOldFPOffset));
+  __ Mov(fp, new_fp);
+  __ Mov(sp, kReturnRegister0);
+  __ Ret();
+
+  __ bind(&call_runtime);
+  // If wasm_grow_stack returns zero interruption or stack overflow
+  // should be handled by runtime call.
+  {
+    FrameScope scope(masm, StackFrame::MANUAL);
+    __ EnterFrame(StackFrame::INTERNAL);
+    __ CallRuntime(Runtime::kWasmStackGuard);
+    __ LeaveFrame(StackFrame::INTERNAL);
+    __ Ret();
+  }
 }
 
 void Builtins::Generate_DoubleToI(MacroAssembler* masm) {

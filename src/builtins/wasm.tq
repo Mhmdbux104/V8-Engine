@@ -449,8 +449,10 @@ builtin WasmTriggerTierUp(): JSAny {
   tail runtime::WasmTriggerTierUp(LoadContextFromFrame(), trustedData);
 }
 
+extern builtin WasmHandleStackOverflow(Frame): JSAny;
+
 builtin WasmStackGuard(): JSAny {
-  tail runtime::WasmStackGuard(LoadContextFromFrame());
+  tail WasmHandleStackOverflow(LoadParentFramePointer());
 }
 
 builtin WasmStackOverflow(): JSAny {
