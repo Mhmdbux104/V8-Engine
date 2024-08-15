@@ -106,7 +106,7 @@ void ExternalEntityTable<Entry, size>::AttachSpaceToReadOnlySegment(
   {
     base::MutexGuard guard(&space->mutex_);
     DCHECK_EQ(space->segments_.size(), 0);
-    Segment segment = Segment::At(kInternalReadOnlySegmentOffset);
+    Segment segment = Segment::Containing(kInternalNullEntryIndex);
     DCHECK_EQ(segment.first_entry(), kInternalNullEntryIndex);
 
     // For the internal read-only segment, index 0 is reserved for the `null`
@@ -264,9 +264,10 @@ void ExternalEntityTable<Entry, size>::Extend(Space* space, Segment segment,
   space->mutex_.AssertHeld();
 
   space->segments_.insert(segment);
-  DCHECK_EQ(space->is_internal_read_only_space(), segment.number() == 0);
   DCHECK_EQ(space->is_internal_read_only_space(),
-            segment.offset() == kInternalReadOnlySegmentOffset);
+            reinterpret_cast<Address>(&this->at(segment.first_entry())) -
+                    this->base() ==
+                kInternalReadOnlySegmentOffset);
 
   if (V8_UNLIKELY(space->is_internal_read_only_space())) {
     // For the internal read-only segment, index 0 is reserved for the `null`
@@ -314,14 +315,17 @@ uint32_t ExternalEntityTable<Entry, size>::GenericSweep(Space* space) {
     uint32_t previous_freelist_length = current_freelist_length;
 
     // Process every entry in this segment, again going top to bottom.
-    for (WriteIterator it = this->iter_at(segment.last_entry());
-         it.index() >= segment.first_entry(); --it) {
-      if (!it->IsMarked()) {
-        it->MakeFreelistEntry(current_freelist_head);
-        current_freelist_head = it.index();
-        current_freelist_length++;
-      } else {
-        it->Unmark();
+    {
+      WriteScope write_scope("Sweep segment.");
+      for (uint32_t it = segment.last_entry(); it >= segment.first_entry();
+           --it) {
+        if (!this->at(it).IsMarked()) {
+          this->at(it).MakeFreelistEntry(current_freelist_head);
+          current_freelist_head = it;
+          current_freelist_length++;
+        } else {
+          this->at(it).Unmark();
+        }
       }
     }
 
@@ -340,7 +344,7 @@ uint32_t ExternalEntityTable<Entry, size>::GenericSweep(Space* space) {
   // defer that until now.
   for (auto segment : segments_to_deallocate) {
     // Segment zero is reserved.
-    DCHECK_NE(segment.number(), 0);
+    DCHECK_NE(segment.first_entry(), 0);
     this->FreeTableSegment(segment);
     space->segments_.erase(segment);
   }
