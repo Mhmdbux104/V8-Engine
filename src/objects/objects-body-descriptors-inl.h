@@ -283,9 +283,10 @@ void BodyDescriptorBase::IterateProtectedPointer(Tagged<HeapObject> obj,
 #ifdef V8_ENABLE_LEAPTIERING
 template <typename ObjectVisitor>
 void BodyDescriptorBase::IterateJSDispatchEntry(Tagged<HeapObject> obj,
-                                                int offset, ObjectVisitor* v) {
+                                                int offset, ObjectVisitor* v,
+                                                bool is_weak) {
   JSDispatchHandle handle = obj->Relaxed_ReadField<JSDispatchHandle>(offset);
-  v->VisitJSDispatchTableEntry(obj, handle);
+  v->VisitJSDispatchTableEntry(obj, handle, is_weak);
 }
 #endif  // V8_ENABLE_LEAPTIERING
 
@@ -543,7 +544,7 @@ class JSFunction::BodyDescriptor final : public BodyDescriptorBase {
     DCHECK_GE(header_size, kCodeOffset);
 
 #ifdef V8_ENABLE_LEAPTIERING
-    IterateJSDispatchEntry(obj, kDispatchHandleOffset, v);
+    IterateJSDispatchEntry(obj, kDispatchHandleOffset, v, true);
 #endif
 
     // Iterate rest of the header fields
@@ -1910,7 +1911,7 @@ class FeedbackCell::BodyDescriptor final : public BodyDescriptorBase {
     IteratePointer(obj, kValueOffset, v);
 
 #ifdef V8_ENABLE_LEAPTIERING
-    IterateJSDispatchEntry(obj, kDispatchHandleOffset, v);
+    IterateJSDispatchEntry(obj, kDispatchHandleOffset, v, true);
 #endif
   }
 

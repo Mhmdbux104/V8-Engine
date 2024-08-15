@@ -1293,23 +1293,25 @@ int Deserializer<IsolateT>::ReadAllocateJSDispatchEntry(
   DCHECK_NE(slot_accessor.object()->address(), kNullAddress);
   Handle<HeapObject> host = slot_accessor.object();
 
-  // TODO(saelo): here we might end up duplicating entries that were originally
-  // shared. This should only happen in certain testing modes (e.g. snapshot
-  // stress mode) so isn't much of a problem in practice. If we wanted to avoid
-  // that, we could serialize an entry ID (e.g. just the index) and then
-  // maintain a map of these IDs to JSDispatchHandles during deserialization.
-
+  uint32_t entry_id = source_.GetUint30();
   uint32_t parameter_count = source_.GetUint30();
   DCHECK_LE(parameter_count, kMaxUInt16);
 
+  JSDispatchHandle handle;
+  auto it = js_dispatch_entries_map_.find(entry_id);
+  if (it != js_dispatch_entries_map_.end()) {
+    handle = it->second;
+  } else {
+    JSDispatchTable::Space* space =
+        IsolateForSandbox(isolate()).GetJSDispatchTableSpaceFor(
+            host->address());
+    handle = GetProcessWideJSDispatchTable()->AllocateAndInitializeEntry(
+        space, parameter_count);
+    js_dispatch_entries_map_[entry_id] = handle;
+  }
+
   // TODO(saelo): maybe move this logic into a JSDispatchHandleSlot::Initialize?
-  Address field_address = host->address() + slot_accessor.offset();
-  JSDispatchTable::Space* space =
-      IsolateForSandbox(isolate()).GetJSDispatchTableSpaceFor(field_address);
-  JSDispatchHandle handle =
-      GetProcessWideJSDispatchTable()->AllocateAndInitializeEntry(
-          space, parameter_count);
-  host->WriteField<JSDispatchHandle>(slot_accessor.offset(), handle);
+  host->Relaxed_WriteField<JSDispatchHandle>(slot_accessor.offset(), handle);
 
   return 1;
 #else

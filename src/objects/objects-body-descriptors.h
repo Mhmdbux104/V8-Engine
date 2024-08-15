@@ -73,7 +73,7 @@ class BodyDescriptorBase {
 #ifdef V8_ENABLE_LEAPTIERING
   template <typename ObjectVisitor>
   static inline void IterateJSDispatchEntry(Tagged<HeapObject> obj, int offset,
-                                            ObjectVisitor* v);
+                                            ObjectVisitor* v, bool is_weak);
 #endif  // V8_ENABLE_LEAPTIERING
 
  protected:
