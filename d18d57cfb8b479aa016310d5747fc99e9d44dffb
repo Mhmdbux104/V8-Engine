@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d47fdcb_47523f20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-15T13:21:20Z",
+      "side": 1,
+      "message": "And here is another suggestion on how to rename the flag.\n\nIn general it would be easier for me to review and accept your contributions if more focus would be placed on readability (better names and abstractions) and maintainability (checks, tests, code which generates warnings if we add a new state, etc.) of the CL.",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f79528bc_1c3d9f14",
@@ -186,6 +203,23 @@
       "writtenOn": "2024-08-15T13:15:22Z",
       "side": 1,
       "message": "please use a switch statement here, so we get compiler warnings when adding new states.",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb71389_b61cf50e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1481,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-15T13:21:20Z",
+      "side": 1,
+      "message": "```suggestion\nDEFINE_INT(invocation_count_for_maglev_with_delay, 600,\n           \"invocation count for maglev for functions which according to profile_guided_optimization are likely to deoptimize before reaching this invocation count\")\n```",
       "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
