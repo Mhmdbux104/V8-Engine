@@ -1260,7 +1260,7 @@ void Serializer::ObjectSerializer::VisitProtectedPointer(
 }
 
 void Serializer::ObjectSerializer::VisitJSDispatchTableEntry(
-    Tagged<HeapObject> host, JSDispatchHandle handle) {
+    Tagged<HeapObject> host, JSDispatchHandle handle, bool is_weak) {
 #ifdef V8_ENABLE_LEAPTIERING
   // If the slot is empty, we will skip it here and then just serialize the
   // null handle as raw data.
@@ -1273,6 +1273,7 @@ void Serializer::ObjectSerializer::VisitJSDispatchTableEntry(
   bytes_processed_so_far_ += kJSDispatchHandleSize;
 
   sink_->Put(kAllocateJSDispatchEntry, "AllocateJSDispatchEntry");
+  sink_->PutUint30(handle >> kJSDispatchHandleShift, "EntryID");
   sink_->PutUint30(GetProcessWideJSDispatchTable()->GetParameterCount(handle),
                    "ParameterCount");
 

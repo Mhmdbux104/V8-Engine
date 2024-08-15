@@ -293,7 +293,7 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitTrustedPointerTableEntry(
 
 template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitJSDispatchTableEntry(
-    Tagged<HeapObject> host, JSDispatchHandle handle) {
+    Tagged<HeapObject> host, JSDispatchHandle handle, bool is_weak) {
 #ifdef V8_ENABLE_LEAPTIERING
   JSDispatchTable* table = GetProcessWideJSDispatchTable();
 #ifdef DEBUG
@@ -302,8 +302,17 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitJSDispatchTableEntry(
       heap_->isolate()->read_only_heap()->js_dispatch_table_space();
   table->VerifyEntry(handle, space, ro_space);
 #endif  // DEBUG
-
   table->Mark(handle);
+
+  if (!is_weak && GetProcessWideJSDispatchTable()->HasCode(handle)) {
+    Tagged<HeapObject> obj = GetProcessWideJSDispatchTable()->GetCode(handle);
+    SynchronizePageAccess(obj);
+    const auto target_worklist = MarkingHelper::ShouldMarkObject(heap_, obj);
+    if (!target_worklist) {
+      return;
+    }
+    MarkObject(host, obj, target_worklist.value());
+  }
 #endif  // V8_ENABLE_LEAPTIERING
 }
 
@@ -326,6 +335,11 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitJSFunction(
 #else
     VisitPointer(js_function, js_function->RawField(JSFunction::kCodeOffset));
 #endif  // V8_ENABLE_SANDBOX
+#ifdef V8_ENABLE_LEAPTIERING
+    JSDispatchHandle handle = js_function->Relaxed_ReadField<JSDispatchHandle>(
+        JSFunction::kDispatchHandleOffset);
+    VisitJSDispatchTableEntry(js_function, handle, false);
+#endif
     // TODO(mythria): Consider updating the check for ShouldFlushBaselineCode to
     // also include cases where there is old bytecode even when there is no
     // baseline code and remove this check here.
@@ -336,6 +350,15 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitJSFunction(
   }
   return Base::VisitJSFunction(map, js_function);
 }
+
+/*
+template <typename ConcreteVisitor>
+int MarkingVisitorBase<ConcreteVisitor>::VisitFeedbackCell(Tagged<Map> map,
+Tagged<FeedbackCell> feedback_cell) {
+  //local_weak_objects_->feedback_cells.Push(feedback_cell);
+  return Base::VisitFeedbackCell(map, feedback_cell);
+}
+*/
 
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitSharedFunctionInfo(
