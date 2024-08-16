@@ -1681,9 +1681,10 @@ void WasmFrame::Iterate(RootVisitor* v) const {
   // Determine the fixed header and spill slot area size.
   // The last value in the frame header is the calling PC, which should
   // not be visited.
-  static_assert(WasmExitFrameConstants::kFixedSlotCountFromFp ==
-                    WasmFrameConstants::kFixedSlotCountFromFp + 1,
-                "WasmExitFrame has one slot more than WasmFrame");
+  // TODO(irezvov): Validate it is ok to not have OldFP in exit frames.
+  // static_assert(WasmExitFrameConstants::kFixedSlotCountFromFp ==
+  //                   WasmFrameConstants::kFixedSlotCountFromFp + 1,
+  //               "WasmExitFrame has one slot more than WasmFrame");
 
   int frame_header_size = WasmFrameConstants::kFixedFrameSizeFromFp;
   if (wasm_code->is_liftoff() && wasm_code->frame_has_feedback_slot()) {

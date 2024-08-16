@@ -52,6 +52,7 @@ namespace v8::internal::wasm {
   V(WasmThrow)                                                                 \
   V(WasmRethrow)                                                               \
   V(WasmRethrowExplicitContext)                                                \
+  V(WasmHandleStackOverflow)                                                   \
   V(WasmTraceEnter)                                                            \
   V(WasmTraceExit)                                                             \
   V(WasmTraceMemory)                                                           \

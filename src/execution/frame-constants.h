@@ -248,7 +248,8 @@ class WasmFrameConstants : public TypedFrameConstants {
  public:
   // FP-relative.
   static constexpr int kWasmInstanceOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(0);
-  DEFINE_TYPED_FRAME_SIZES(1);
+  static constexpr int kOldFPOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(1);
+  DEFINE_TYPED_FRAME_SIZES(2);
 
   // The WasmTrapHandlerLandingPad builtin gets called from the WebAssembly
   // trap handler when an out-of-bounds memory access happened or when a null
