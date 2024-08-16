@@ -16,6 +16,24 @@
       "message": "If `CheckHeapObject` node without a value output is not a legal representation, maybe we should update the `--turbo_verify` to check this in a follow-up CL?",
       "revId": "d5ae907febf2f044474d02f8e58c41566d488f2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b7c134_d811924e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-16T08:14:16Z",
+      "side": 1,
+      "message": "I think it\u0027s unfortunately possible for this to be a valid configuration, e.g. if the node using the CheckHeapObject as input ends up being unused itself, and being removed from the graph.",
+      "parentUuid": "d3170706_376adc47",
+      "revId": "d5ae907febf2f044474d02f8e58c41566d488f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
