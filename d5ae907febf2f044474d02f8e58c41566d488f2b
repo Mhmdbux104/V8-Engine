@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3170706_376adc47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-08-16T07:18:21Z",
+      "side": 1,
+      "message": "If `CheckHeapObject` node without a value output is not a legal representation, maybe we should update the `--turbo_verify` to check this in a follow-up CL?",
+      "revId": "d5ae907febf2f044474d02f8e58c41566d488f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
