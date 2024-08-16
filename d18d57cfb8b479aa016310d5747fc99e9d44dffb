@@ -69,6 +69,60 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "886b7309_c1489670",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-16T08:22:31Z",
+      "side": 1,
+      "message": "I see, I think no need to change my numbers.",
+      "parentUuid": "b73d5d1a_6ad95d1b",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac7fe54_01b2f8ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-16T08:22:31Z",
+      "side": 1,
+      "message": "It\u0027s strange that the pretty hefty earley-boyer only can be reproduced on mac-m1_mini_2020-perf and mac-m2-pro-perf and can\u0027t be reproduced on win11-perf and linux-perf, I debugged in linux environment, there is not delaying when running earley-boyer.",
+      "parentUuid": "f7763a42_1ab753fb",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e830d31f_c7e7ce10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-16T08:22:31Z",
+      "side": 1,
+      "message": "Thanks for your suggestion on how to rename the flag, sorry for not focus on readability and maintainability.",
+      "parentUuid": "2d47fdcb_47523f20",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f79528bc_1c3d9f14",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1efb5c0_dadb08dd",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-16T08:22:31Z",
+      "side": 1,
+      "message": "Yes, but I think you prefer directly delay, I reconsidered it, directly delay is better, I changed to directly delay.",
+      "parentUuid": "f79528bc_1c3d9f14",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfce1f07_e3e762ae",
@@ -99,6 +171,24 @@
       "writtenOn": "2024-08-15T13:15:22Z",
       "side": 1,
       "message": "Basically you are trying to find out if this function deopted before reaching `invocation_count_for_delay_maglev` invocations. Is that correct?\n\nBut the actual delay seems to be `invocation_count_for_maglev + invocation_count_for_delay_maglev`. So I don\u0027t understand why?\n\nAlso, can you please refactor this somehow that it is actually readable?",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca05aa8f_1dad70c4",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-16T08:22:31Z",
+      "side": 1,
+      "message": "Yes.\nThe pattern of delaying maglev is like\n````\nic change:                      xxxxx.....................xxx...................\nTiering state in profile phase:               M           D\nTiering state in guide phase:                                         M\n````\nx is js execution with ic change.\n. is js execution without ic change.\nM is maglev compilation\nD is deoptimization\n````invocation_count_for_maglev```` is for reaching M in profile phase, ````invocation_count_for_delay_maglev```` is for reaching D in profile phase.\nSorry for the unreadable code, I added a helper function.",
+      "parentUuid": "cfce1f07_e3e762ae",
       "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0b6998_5572b8f7",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-16T08:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "451b0dc7_89d56740",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3eef0d1_2500b177",
@@ -186,6 +294,24 @@
       "writtenOn": "2024-08-15T13:15:22Z",
       "side": 1,
       "message": "can we make `invocation_count_for_delay_maglev` not additive. Ie., set it to `invocation_count_for_delay_maglev` instead of `invocation_count_for_maglev+invocation_count_for_delay_maglev`. I think that would be easier to read.",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ed8b1f_2e752802",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-16T08:22:31Z",
+      "side": 1,
+      "message": "I added a new flag, then one is for profile phase, another is for guide phase, no add operation. Is this expected?\n\nI increased ````invocation_count_for_maglev_with_delay```` to 1200 which is greater than\n````invocation_count_for_maglev (400)````\n+\n````invocation_count_for_deoptimized_maglevved_code_early (600)````\nbecause the total invocation count before deoptimizing maglevved code early is\n````1. invocation_count_for_feedback_allocation (8)````\n+\n````2. invocation_count_before_last_ic_update (variable)````\n+\n````3. minimum_invocations_after_ic_update （500）````\n+\n````4. invocation_count_for_deoptimized_maglevved_code_early (600)````",
+      "parentUuid": "d3eef0d1_2500b177",
       "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8473970_47d8aa6f",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-16T08:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0200cbdf_199776aa",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebb71389_b61cf50e",
@@ -220,6 +364,24 @@
       "writtenOn": "2024-08-15T13:21:20Z",
       "side": 1,
       "message": "```suggestion\nDEFINE_INT(invocation_count_for_maglev_with_delay, 600,\n           \"invocation count for maglev for functions which according to profile_guided_optimization are likely to deoptimize before reaching this invocation count\")\n```",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1950bb14_9faca699",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1481,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-16T08:22:31Z",
+      "side": 1,
+      "message": "I renamed flag name and comment according to your suggestion.",
+      "parentUuid": "ebb71389_b61cf50e",
       "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
