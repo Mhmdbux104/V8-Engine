@@ -16,6 +16,19 @@ class Vector;
 
 namespace internal {
 
+// A simple incremental string hasher. Slow but allows for special casing each
+// individual character.
+class RunningStringHasher final {
+ public:
+  explicit RunningStringHasher(uint32_t seed) : running_hash_(seed) {}
+
+  V8_INLINE void AddCharacter(uint16_t c);
+  V8_INLINE uint32_t Finalize();
+
+ private:
+  uint32_t running_hash_;
+};
+
 // Helper class for incrementally calculating string hashes in a form suitable
 // for storing into Name::raw_hash_field.
 class V8_EXPORT_PRIVATE StringHasher final {
@@ -35,9 +48,8 @@ class V8_EXPORT_PRIVATE StringHasher final {
   // use 27 instead.
   static const int kZeroHash = 27;
 
-  // Reusable parts of the hashing algorithm.
-  V8_INLINE static uint32_t AddCharacterCore(uint32_t running_hash, uint16_t c);
-  V8_INLINE static uint32_t GetHashCore(uint32_t running_hash);
+  template <typename T>
+  V8_INLINE static uint32_t ConvertRawHashToUsableHash(T raw_hash);
 
   static inline uint32_t GetTrivialHash(int length);
 };
@@ -55,6 +67,15 @@ struct StringEquals {
   bool operator()(const char* name1, const char* name2) const {
     return strcmp(name1, name2) == 0;
   }
+};
+
+struct ConvertTo8BitHashReader {
+  static constexpr unsigned kCompressionFactor = 2;
+  static constexpr unsigned kExpansionFactor = 1;
+
+  V8_INLINE static uint64_t Read64(const uint8_t* ptr);
+  V8_INLINE static uint64_t Read32(const uint8_t* ptr);
+  V8_INLINE static uint64_t ReadSmall(const uint8_t* ptr, size_t k);
 };
 
 }  // namespace internal
