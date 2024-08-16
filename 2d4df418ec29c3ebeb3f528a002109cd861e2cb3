@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7873ec7e_8868a579",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2173,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-16T10:16:40Z",
+      "side": 1,
+      "message": "I think it might be useful to implement this optimization also for integer binops.",
+      "range": {
+        "startLine": 2173,
+        "startChar": 5,
+        "endLine": 2173,
+        "endChar": 44
+      },
+      "revId": "2d4df418ec29c3ebeb3f528a002109cd861e2cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
