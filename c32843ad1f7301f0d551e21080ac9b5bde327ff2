@@ -39,6 +39,30 @@
       },
       "revId": "c32843ad1f7301f0d551e21080ac9b5bde327ff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f300483_7fb0cb88",
+        "filename": "src/maglev/x64/maglev-assembler-x64-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-08-16T16:09:38Z",
+      "side": 1,
+      "message": "yes. it uses `jmp_rel` to patch code, and `jmp_rel` emits short/near jump.",
+      "parentUuid": "76084e84_ce740a08",
+      "range": {
+        "startLine": 1196,
+        "startChar": 19,
+        "endLine": 1196,
+        "endChar": 36
+      },
+      "revId": "c32843ad1f7301f0d551e21080ac9b5bde327ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
