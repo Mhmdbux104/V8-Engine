@@ -202,7 +202,7 @@ void CompactibleExternalEntityTable<Entry,
   // However, if --stress-compaction is enabled, we compact whenever possible:
   // whenever we have at least one segment worth of empty entries.
   if (v8_flags.stress_compaction) {
-    should_compact = num_free_entries > Base::kEntriesPerSegment;
+    should_compact = num_segments_to_evacuate > 0;
   }
 
   if (should_compact) {
