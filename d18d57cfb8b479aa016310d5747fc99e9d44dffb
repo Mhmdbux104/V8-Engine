@@ -318,6 +318,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23725a1f_94bb8508",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-16T08:45:04Z",
+      "side": 1,
+      "message": "Sorry, I missed the below 4.\nThe total invocation count before deoptimizing maglevved code early is\n````1. invocation_count_for_feedback_allocation (8)````\n+\n````2. invocation count before last ic update (variable)````\n+\n````3. minimum_invocations_after_ic_update （500）````\n+\n````4. invocation count before starting to compile (variable, we trigger optimization compilation when next time invocate js function)````\n+\n````5. invocation_count_for_deoptimized_maglevved_code_early (600)````",
+      "parentUuid": "67ed8b1f_2e752802",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0200cbdf_199776aa",
         "filename": "src/execution/tiering-manager.cc",
         "patchSetId": 6
