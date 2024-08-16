@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e6d786_f45b1f6d",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2180,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-16T07:46:28Z",
+      "side": 1,
+      "message": "can this be an enum to make it clearer what it means in the macro list?",
+      "range": {
+        "startLine": 2180,
+        "startChar": 39,
+        "endLine": 2180,
+        "endChar": 44
+      },
+      "revId": "2a9e5d7c676dbcb449f3b87a4d0a5d211301983f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
