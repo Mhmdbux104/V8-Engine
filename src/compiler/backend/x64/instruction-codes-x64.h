@@ -73,6 +73,14 @@ namespace compiler {
   V(X64S256Load16x8U)                                      \
   V(X64S256Load32x4S)                                      \
   V(X64S256Load32x4U)                                      \
+  V(X64Add)                                                \
+  V(X64Add32)                                              \
+  V(X64And)                                                \
+  V(X64And32)                                              \
+  V(X64Or)                                                 \
+  V(X64Or32)                                               \
+  V(X64Sub)                                                \
+  V(X64Sub32)                                              \
   V(SSEFloat32Add)                                         \
   V(SSEFloat32Sub)                                         \
   V(SSEFloat32Mul)                                         \
@@ -92,10 +100,6 @@ namespace compiler {
 
 #define TARGET_ARCH_OPCODE_LIST(V)                   \
   TARGET_ARCH_OPCODE_WITH_MEMORY_ACCESS_MODE_LIST(V) \
-  V(X64Add)                                          \
-  V(X64Add32)                                        \
-  V(X64And)                                          \
-  V(X64And32)                                        \
   V(X64Cmp)                                          \
   V(X64Cmp32)                                        \
   V(X64Cmp16)                                        \
@@ -104,12 +108,8 @@ namespace compiler {
   V(X64Test32)                                       \
   V(X64Test16)                                       \
   V(X64Test8)                                        \
-  V(X64Or)                                           \
-  V(X64Or32)                                         \
   V(X64Xor)                                          \
   V(X64Xor32)                                        \
-  V(X64Sub)                                          \
-  V(X64Sub32)                                        \
   V(X64Imul)                                         \
   V(X64Imul32)                                       \
   V(X64ImulHigh32)                                   \
