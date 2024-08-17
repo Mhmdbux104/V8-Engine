@@ -6,6 +6,7 @@
 #define V8_WASM_BASELINE_ARM64_LIFTOFF_ASSEMBLER_ARM64_INL_H_
 
 #include "src/codegen/arm64/macro-assembler-arm64-inl.h"
+#include "src/codegen/interface-descriptors-inl.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/wasm/baseline/liftoff-assembler.h"
 #include "src/wasm/baseline/parallel-move-inl.h"
@@ -333,16 +334,11 @@ void LiftoffAssembler::AlignFrameSize() {
 
 void LiftoffAssembler::PatchPrepareStackFrame(
     int offset, SafepointTableBuilder* safepoint_table_builder,
-    bool feedback_vector_slot) {
-  // The frame_size includes the frame marker and the instance slot. Both are
-  // pushed as part of frame construction, so we don't need to allocate memory
-  // for them anymore.
-  int frame_size = GetTotalFrameSize() - 2 * kSystemPointerSize;
-  // The frame setup builtin also pushes the feedback vector, and an unused
-  // slot for alignment.
-  if (feedback_vector_slot) {
-    frame_size = std::max(frame_size - 2 * kSystemPointerSize, 0);
-  }
+    size_t stack_param_slots) {
+  // The frame_size includes the frame marker, the instance slot, old fp and a
+  // pad slot. All are pushed as part of frame construction, so we don't need to
+  // allocate memory for them anymore.
+  int frame_size = GetTotalFrameSize() - 4 * kSystemPointerSize;
 
   // The stack pointer is required to be quadword aligned.
   // Misalignment will cause a stack alignment fault.
@@ -390,11 +386,18 @@ void LiftoffAssembler::PatchPrepareStackFrame(
     B(hs /* higher or same */, &continuation);
   }
 
-  Call(static_cast<Address>(Builtin::kWasmStackOverflow),
-       RelocInfo::WASM_STUB_CALL);
-  // The call will not return; just define an empty safepoint.
+  LiftoffRegList pinned;
+  pinned.set(WasmHandleStackOverflowDescriptor::GapRegister());
+  pinned.set(WasmHandleStackOverflowDescriptor::FrameBaseRegister());
+  for (auto reg : kGpParamRegisters) pinned.set(reg);
+  PushRegisters(pinned);
+  Mov(WasmHandleStackOverflowDescriptor::GapRegister(), frame_size);
+  Add(WasmHandleStackOverflowDescriptor::FrameBaseRegister(), fp,
+      Operand(stack_param_slots * kStackSlotSize));
+  CallBuiltin(Builtin::kWasmHandleStackOverflow);
+  PopRegisters(pinned);
+  // The call may return; just define an empty safepoint.
   safepoint_table_builder->DefineSafepoint(this);
-  if (v8_flags.debug_code) Brk(0);
 
   bind(&continuation);
 
@@ -471,6 +474,32 @@ void LiftoffAssembler::CheckTierUp(int declared_func_index, int budget_used,
   AddSub(budget, budget, Operand{budget_used}, SetFlags, SUB);
   str(budget, budget_addr);
   B(ool_label, mi);
+}
+
+LiftoffRegister LiftoffAssembler::LoadOldFP() {
+  LiftoffRegister old_fp = GetUnusedRegister(RegClass::kGpReg, {});
+  Label done;
+  Ldr(old_fp.gp(), MemOperand(fp, WasmFrameConstants::kOldFPOffset));
+  Cbnz(old_fp.gp(), &done);
+  Mov(old_fp.gp(), fp);
+  bind(&done);
+  return old_fp;
+}
+
+void LiftoffAssembler::CheckStackShrink() {
+  UseScratchRegisterScope temps{this};
+  Register old_fp = temps.AcquireX();
+  Label done;
+  Ldr(old_fp, MemOperand(fp, WasmFrameConstants::kOldFPOffset));
+  Cbz(old_fp, &done);
+  Mov(fp, old_fp);
+  LiftoffRegList pinned;
+  for (auto reg : kGpReturnRegisters) pinned.set(reg);
+  PushRegisters(pinned);
+  Mov(kCArgRegs[0], ExternalReference::isolate_address());
+  CallCFunction(ExternalReference::wasm_shrink_stack(), 1);
+  PopRegisters(pinned);
+  bind(&done);
 }
 
 void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value) {
@@ -1207,9 +1236,10 @@ void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
 
 void LiftoffAssembler::StoreCallerFrameSlot(LiftoffRegister src,
                                             uint32_t caller_slot_idx,
-                                            ValueKind kind) {
+                                            ValueKind kind,
+                                            LiftoffRegister fp_reg) {
   int32_t offset = (caller_slot_idx + 1) * LiftoffAssembler::kStackSlotSize;
-  Str(liftoff::GetRegFromType(src, kind), MemOperand(fp, offset));
+  Str(liftoff::GetRegFromType(src, kind), MemOperand(fp_reg.gp(), offset));
 }
 
 void LiftoffAssembler::LoadReturnStackSlot(LiftoffRegister dst, int offset,

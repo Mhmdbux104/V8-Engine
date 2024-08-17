@@ -107,7 +107,8 @@ class WasmLiftoffSetupFrameConstants : public TypedFrameConstants {
 
 class WasmLiftoffFrameConstants : public TypedFrameConstants {
  public:
-  static constexpr int kFeedbackVectorOffset = 3 * kSystemPointerSize;
+  static constexpr int kFeedbackVectorOffset = 4 * kSystemPointerSize;
+  static constexpr int kOldFPOffset = 3 * kSystemPointerSize;
   static constexpr int kInstanceDataOffset = 2 * kSystemPointerSize;
 };
 

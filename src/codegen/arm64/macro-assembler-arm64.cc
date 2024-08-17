@@ -3019,6 +3019,9 @@ void MacroAssembler::EnterFrame(StackFrame::Type type) {
       // sp[2] : fp
       // sp[1] : type
       // sp[0] : cp | wasm instance | for alignment
+      if (type == StackFrame::WASM || type == StackFrame::WASM_LIFTOFF_SETUP) {
+        Push(xzr, xzr);
+      }
   }
 }
 
