@@ -1006,6 +1006,10 @@ void LiftoffAssembler::MoveToReturnLocationsMultiReturn(
   VarState* slots = cache_state_.stack_state.end() - sig->return_count();
   // Fill return frame slots first to ensure that all potential spills happen
   // before we prepare the stack transfers.
+  Register old_fp = LoadOldFP();
+  if (v8_flags.experimental_wasm_growable_stacks) {
+    cache_state_.inc_used(LiftoffRegister(old_fp));
+  }
   for (size_t i = 0; i < sig->return_count(); ++i) {
     ValueKind return_kind = sig->GetReturn(i).kind();
     bool needs_gp_pair = needs_gp_reg_pair(return_kind);
@@ -1020,9 +1024,13 @@ void LiftoffAssembler::MoveToReturnLocationsMultiReturn(
                                   ? LoadI64HalfIntoRegister(slot, half)
                                   : LoadToRegister(slot, {});
         ValueKind lowered_kind = needs_gp_pair ? kI32 : return_kind;
-        StoreCallerFrameSlot(reg, -loc.AsCallerFrameSlot(), lowered_kind);
+        StoreCallerFrameSlot(reg, -loc.AsCallerFrameSlot(), lowered_kind,
+                             old_fp);
       }
     }
+  }
+  if (v8_flags.experimental_wasm_growable_stacks) {
+    cache_state_.dec_used(LiftoffRegister(old_fp));
   }
   // Prepare and execute stack transfers.
   call_desc_return_idx = 0;
