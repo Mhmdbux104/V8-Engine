@@ -754,6 +754,16 @@ WasmJSToWasmWrapperDescriptor::WrapperBufferRegister() {
   return std::get<kWrapperBuffer>(registers());
 }
 
+// static
+constexpr inline Register
+WasmHandleStackOverflowDescriptor::FrameBaseRegister() {
+  return std::get<kFrameBase>(registers());
+}
+
+constexpr inline Register WasmHandleStackOverflowDescriptor::GapRegister() {
+  return std::get<kGap>(registers());
+}
+
 constexpr auto WasmToJSWrapperDescriptor::registers() {
 #if V8_ENABLE_WEBASSEMBLY
   return RegisterArray(wasm::kGpParamRegisters[0]);

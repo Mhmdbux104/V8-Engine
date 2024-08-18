@@ -330,6 +330,9 @@ inline BuiltinFrame::BuiltinFrame(StackFrameIteratorBase* iterator)
 inline WasmFrame::WasmFrame(StackFrameIteratorBase* iterator)
     : TypedFrame(iterator) {}
 
+inline WasmEvacuatedFrame::WasmEvacuatedFrame(StackFrameIteratorBase* iterator)
+    : WasmFrame(iterator) {}
+
 inline WasmExitFrame::WasmExitFrame(StackFrameIteratorBase* iterator)
     : WasmFrame(iterator) {}
 

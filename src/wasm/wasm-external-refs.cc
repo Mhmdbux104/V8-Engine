@@ -1048,6 +1048,68 @@ void switch_from_the_central_stack_for_js(Isolate* isolate,
   stack_guard->SetStackLimitForStackSwitching(stack_limit);
 }
 
+Address grow_stack(Isolate* isolate, void* frame_base, size_t frame_size,
+                   size_t gap, Address current_fp) {
+  // Check if this is a real stack overflow.
+  StackLimitCheck check(isolate);
+  if (check.WasmHasOverflowed(gap)) {
+    Tagged<WasmContinuationObject> current_continuation =
+        Cast<WasmContinuationObject>(
+            isolate->root(RootIndex::kActiveContinuation));
+    // if there is no parent current stack is the main isolate stack
+    if (IsUndefined(current_continuation->parent())) {
+      return 0;
+    }
+    auto stack =
+        reinterpret_cast<wasm::StackMemory*>(current_continuation->stack());
+    DCHECK_EQ(stack->jmpbuf()->state, wasm::JumpBuffer::Active);
+    if (!stack->Grow(current_fp)) {
+      return 0;
+    }
+
+    Address new_sp = stack->base() - frame_size;
+    std::memcpy(reinterpret_cast<void*>(new_sp), frame_base, frame_size);
+
+    isolate->stack_guard()->SetStackLimit(
+        reinterpret_cast<uintptr_t>(stack->jslimit()));
+    return new_sp;
+  }
+
+  return 0;
+}
+
+Address shrink_stack(Isolate* isolate) {
+  Tagged<WasmContinuationObject> current_continuation =
+      Cast<WasmContinuationObject>(
+          isolate->root(RootIndex::kActiveContinuation));
+  // if there is no parent current stack is the main isolate stack
+  if (IsUndefined(current_continuation->parent())) {
+    return 0;
+  }
+  auto stack =
+      reinterpret_cast<wasm::StackMemory*>(current_continuation->stack());
+  DCHECK_EQ(stack->jmpbuf()->state, wasm::JumpBuffer::Active);
+  Address old_fp = stack->Shrink();
+
+  isolate->stack_guard()->SetStackLimit(
+      reinterpret_cast<uintptr_t>(stack->jslimit()));
+  return old_fp;
+}
+
+Address load_old_fp(Isolate* isolate) {
+  Tagged<WasmContinuationObject> current_continuation =
+      Cast<WasmContinuationObject>(
+          isolate->root(RootIndex::kActiveContinuation));
+  // if there is no parent current stack is the main isolate stack
+  if (IsUndefined(current_continuation->parent())) {
+    return 0;
+  }
+  auto stack =
+      reinterpret_cast<wasm::StackMemory*>(current_continuation->stack());
+  DCHECK_EQ(stack->jmpbuf()->state, wasm::JumpBuffer::Active);
+  return stack->old_fp();
+}
+
 }  // namespace v8::internal::wasm
 
 #undef V8_WITH_SANITIZER
