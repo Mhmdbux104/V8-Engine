@@ -199,6 +199,10 @@ intptr_t switch_to_the_central_stack_for_js(Isolate* isolate,
                                             uintptr_t* stack_limit_slot);
 void switch_from_the_central_stack_for_js(Isolate* isolate,
                                           uintptr_t stack_limit);
+Address grow_stack(Isolate* isolate, void* frame_base, size_t frame_size,
+                   size_t gap, Address current_fp);
+Address shrink_stack(Isolate* isolate);
+Address load_old_fp(Isolate* isolate);
 
 }  // namespace wasm
 }  // namespace internal
