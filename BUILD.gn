@@ -1438,27 +1438,18 @@ config("toolchain") {
       cflags += [ "-march=z196" ]
     }
   }
-  if (v8_current_cpu == "ppc" || v8_current_cpu == "ppc64") {
-    if (v8_current_cpu == "ppc") {
-      defines += [ "V8_TARGET_ARCH_PPC" ]
-    } else if (v8_current_cpu == "ppc64") {
-      defines += [ "V8_TARGET_ARCH_PPC64" ]
-      cflags += [ "-ffp-contract=off" ]
-    }
-    if (host_byteorder == "little") {
-      defines += [ "V8_TARGET_ARCH_PPC_LE" ]
-    } else if (host_byteorder == "big") {
-      defines += [ "V8_TARGET_ARCH_PPC_BE" ]
-      if (current_os == "aix") {
-        cflags += [
-          # Work around AIX ceil, trunc and round oddities.
-          "-mcpu=power5+",
-          "-mfprnd",
+  if (v8_current_cpu == "ppc64") {
+    defines += [ "V8_TARGET_ARCH_PPC64" ]
+    cflags += [ "-ffp-contract=off" ]
+    if (current_os == "aix") {
+      cflags += [
+        # Work around AIX ceil, trunc and round oddities.
+        "-mcpu=power5+",
+        "-mfprnd",
 
-          # Work around AIX assembler popcntb bug.
-          "-mno-popcntb",
-        ]
-      }
+        # Work around AIX assembler popcntb bug.
+        "-mno-popcntb",
+      ]
     }
   }
 
