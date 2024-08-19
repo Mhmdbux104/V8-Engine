@@ -33,6 +33,24 @@
       "message": "Thibaud, can you take a look (or stamp xD) since Clemens is OOO until the 20th?",
       "revId": "b0dd959ce0d9d022051760e2568e088e8dafb4ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f1d303_161f2083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-19T11:58:49Z",
+      "side": 1,
+      "message": "Sorry, I was also out on Thursday and Friday, LGTM.",
+      "parentUuid": "1c461ac6_e7118532",
+      "revId": "b0dd959ce0d9d022051760e2568e088e8dafb4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
