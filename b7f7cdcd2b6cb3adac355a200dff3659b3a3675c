@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aee55938_ad0465ab",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-19T20:49:09Z",
+      "side": 1,
+      "message": "Typo: `disposable_stack_register`",
+      "range": {
+        "startLine": 2712,
+        "startChar": 17,
+        "endLine": 2712,
+        "endChar": 43
+      },
+      "revId": "b7f7cdcd2b6cb3adac355a200dff3659b3a3675c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31bbc89a_b83dd4e3",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 21
@@ -37,6 +60,74 @@
         "endLine": 2715,
         "endChar": 60
       },
+      "revId": "b7f7cdcd2b6cb3adac355a200dff3659b3a3675c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6715f1ba_5b8056c4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2729,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-19T20:49:09Z",
+      "side": 1,
+      "message": "In the `has_awaiting_using` branch, there are now two (2) `NewRegisterList`s: one for the call to `DisposeDisposableStack`, and one in the catch below for `HandleExceptionsInDisposeDisposableStack`. The liveness of these two lists don\u0027t overlap AFAICT. We can save some virtual registers by having an inner `RegisterAllocationScope` around the arg list for the call to `DisposableDisposableStack` and moving the allocation to be right above the call.\n\nIt would require a little duplication as the `else` branch below would also need to allocate its own `args` too.",
+      "revId": "b7f7cdcd2b6cb3adac355a200dff3659b3a3675c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bdd6d6b_6beee535",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-19T20:49:09Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right as it\u0027s setting the error every time a new disposable resource is added to the stack. Did you mean it to add this to the factory method?",
+      "revId": "b7f7cdcd2b6cb3adac355a200dff3659b3a3675c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252a4648_cc9b500e",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-19T20:49:09Z",
+      "side": 1,
+      "message": "You should use a `TryCatch` here as well instead of manually clearing the exception.",
+      "revId": "b7f7cdcd2b6cb3adac355a200dff3659b3a3675c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17050005_cd08cc2e",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-19T20:49:09Z",
+      "side": 1,
+      "message": "Using undefined as the \"no error\" value means you can\u0027t distinguish between the \"no error\" state and the \"user threw undefined\" state. You should either use a hole value (since user code can\u0027t construct hole values), or keep a bit in `status` that say if there is an error or not.",
       "revId": "b7f7cdcd2b6cb3adac355a200dff3659b3a3675c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

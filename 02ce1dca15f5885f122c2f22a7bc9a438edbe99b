@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5350dba2_d969a48a",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-19T20:49:09Z",
+      "side": 1,
+      "message": "I don\u0027t think the default constructor for `Tagged\u003cObject\u003e` does what you think (it\u0027s not a null AFAICT, like `MaybeHandle` is). I also don\u0027t see callers handling this case. I think it\u0027d be cleaner if the callers of `HandleErrorInDisposal` checked for termination exceptions, and `DCHECK(isolate-\u003eis_catchable_by_javascript(*current_error))`.\n\nDid you intend for this method to return a `MaybeHandle`?",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 14
+      },
+      "revId": "02ce1dca15f5885f122c2f22a7bc9a438edbe99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2060ef42_615acb46",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-19T20:49:09Z",
+      "side": 1,
+      "message": "When using a handle, don\u0027t leave the raw `Tagged\u003cObject\u003e` on the stack since that\u0027s prone to misuse and isn\u0027t GC safe.",
+      "revId": "02ce1dca15f5885f122c2f22a7bc9a438edbe99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997ddcea_b9538289",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-19T20:49:09Z",
+      "side": 1,
+      "message": "I\u0027d move `disposable_stack-\u003eset_error` into `HandleErrorInDisposal`, since that\u0027s already a method on the `JSDisposableStackBase` class.",
+      "revId": "02ce1dca15f5885f122c2f22a7bc9a438edbe99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efad8f22_6086bf85",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/await-using-mixed-throws-suppressed-error.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-19T20:49:09Z",
+      "side": 1,
+      "message": "Should this be `async [Symbol.asyncDispose]`? If this is intentionally not async, please have a version of this test that has an `async [Symbol.asyncDispose]`.",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "02ce1dca15f5885f122c2f22a7bc9a438edbe99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a7b5fa1_7dd14c18",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/await-using-mixed-throws-suppressed-error.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-19T20:49:09Z",
+      "side": 1,
+      "message": "Missing `await`",
+      "revId": "02ce1dca15f5885f122c2f22a7bc9a438edbe99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca58cac_4707bc8f",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/await-using-throws-suppressed-error-from-disposals.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-19T20:49:09Z",
+      "side": 1,
+      "message": "Missing `await`",
+      "revId": "02ce1dca15f5885f122c2f22a7bc9a438edbe99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
