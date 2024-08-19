@@ -45,10 +45,10 @@ class IncrementalMarkingJob::Task final : public CancelableTask {
 
 IncrementalMarkingJob::IncrementalMarkingJob(Heap* heap)
     : heap_(heap),
-      foreground_task_runner_(heap->GetForegroundTaskRunner(
-          v8_flags.incremental_marking_user_visible
-              ? TaskPriority::kUserVisible
-              : TaskPriority::kUserBlocking)) {
+      foreground_task_runner_(
+          heap->GetForegroundTaskRunner(TaskPriority::kUserBlocking)),
+      user_visible_task_runner_(
+          heap->GetForegroundTaskRunner(TaskPriority::kUserVisible)) {
   CHECK(v8_flags.incremental_marking_task);
 }
 
@@ -59,6 +59,7 @@ void IncrementalMarkingJob::ScheduleTask(TaskType task_type) {
     return;
   }
 
+  IncrementalMarking* incremental_marking = heap_->incremental_marking();
   const bool non_nestable_tasks_enabled =
       foreground_task_runner_->NonNestableTasksEnabled();
   auto task = std::make_unique<Task>(heap_->isolate(), this,
@@ -66,7 +67,9 @@ void IncrementalMarkingJob::ScheduleTask(TaskType task_type) {
                                          ? StackState::kNoHeapPointers
                                          : StackState::kMayContainHeapPointers);
   if (non_nestable_tasks_enabled) {
-    if (task_type == TaskType::kNormal) {
+    if (incremental_marking->IsStopped()) {
+      user_visible_task_runner_->PostNonNestableTask(std::move(task));
+    } else if (task_type == TaskType::kNormal) {
       foreground_task_runner_->PostNonNestableTask(std::move(task));
     } else {
       foreground_task_runner_->PostNonNestableDelayedTask(
@@ -75,7 +78,9 @@ void IncrementalMarkingJob::ScheduleTask(TaskType task_type) {
                                .InSecondsF());
     }
   } else {
-    if (task_type == TaskType::kNormal) {
+    if (incremental_marking->IsStopped()) {
+      user_visible_task_runner_->PostTask(std::move(task));
+    } else if (task_type == TaskType::kNormal) {
       foreground_task_runner_->PostTask(std::move(task));
     } else {
       foreground_task_runner_->PostDelayedTask(
