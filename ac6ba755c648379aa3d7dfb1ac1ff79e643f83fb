@@ -52,6 +52,24 @@
       "parentUuid": "ded887c5_7fb3fb04",
       "revId": "ac6ba755c648379aa3d7dfb1ac1ff79e643f83fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d630517f_47b7fed9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-19T10:19:21Z",
+      "side": 1,
+      "message": "Torque shines when there are complicated interactions between JS Objects. Everything in Torque is JS Object related.\n\nRegExp.Escape essentially only operates on a character buffer and it would be easiest to implement it fully in C++. As an example you can look at `RegExp.prototype.ToString`, which is also fully implemented in C++ (https://crsrc.org/c/v8/src/builtins/builtins-regexp.cc;drc\u003de8cccbad183b8113cbdaeb9ee3526ee5462c3d02;l\u003d19)\n\nSince your questions above are targeted towards Torque, I think they are obsolete? Just to provide a general answer to (2): These operations are so simple that they are almost always inlined directly in code dealing with them (as they most of the time apply to a buffer and the buffer is specific to the particular implementation). Just to give an example, JSON Serialization: https://crsrc.org/c/v8/src/json/json-stringifier.cc;drc\u003db51e17308652e8b5c9bc9b571bb9d4a4b8052980;l\u003d1379\n\nIf your goal was to learn more about Torque with this contribution, this is unfortunately not the right project for it.",
+      "parentUuid": "992e499d_e4661160",
+      "revId": "ac6ba755c648379aa3d7dfb1ac1ff79e643f83fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
