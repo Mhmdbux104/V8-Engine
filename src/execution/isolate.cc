@@ -7399,6 +7399,13 @@ void Isolate::InitializeBuiltinJSDispatchTable() {
             code->parameter_count());
     DCHECK(!GetProcessWideJSDispatchTable()->HasCode(handle));
     GetProcessWideJSDispatchTable()->SetCode(handle, code);
+    // Since these are the first entries we create we are guaranteed to get the
+    // first handles in the first usable segment, i.e., segment 1.
+    // These statically computed builtins are used in builtins.
+    CHECK_EQ((handle >> kJSDispatchHandleShift) -
+                 JSDispatchTable::kEntriesPerSegment,
+             idx);
+    static_assert(JSDispatchTable::kReadOnlySpaceOffsetsArePredictable);
     builtin_dispatch_table()[idx] = handle;
   }
 #endif
