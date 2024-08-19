@@ -32,12 +32,19 @@ namespace internal {
  */
 template <typename Entry, size_t size>
 class V8_EXPORT_PRIVATE SegmentedTable {
- public:
  protected:
   static constexpr bool kIsWriteProtected = Entry::IsWriteProtected;
   static constexpr int kEntrySize = sizeof(Entry);
+
+#ifdef V8_TARGET_ARCH_64_BIT
+  // On 64 bit, we use a large address space reservation for the table memory.
+  static constexpr bool kUseContiguousMemory = true;
   static constexpr size_t kReservationSize = size;
   static constexpr size_t kMaxCapacity = kReservationSize / kEntrySize;
+#else
+  // On 32 bit, segments are individually mapped.
+  static constexpr bool kUseContiguousMemory = false;
+#endif
 
   // For managing the table's backing memory, the table is partitioned into
   // segments of this size. Segments can then be allocated and freed using the
