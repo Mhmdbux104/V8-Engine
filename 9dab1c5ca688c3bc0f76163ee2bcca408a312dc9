@@ -16,6 +16,24 @@
       "message": "I don\u0027t understand why this test failed so far, either with the lambda or without.  \nIf it still does, it may be a bug with CSS and we have to see it.",
       "revId": "9dab1c5ca688c3bc0f76163ee2bcca408a312dc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab7eba3_8668c8b2",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-19T07:30:01Z",
+      "side": 0,
+      "message": "It failed without the lambda because it relies on there not being any live handles to the `h` function, so that its weakref can get cleaned up and we can test that it is re-compiled and replaced correctly. Without the lambda, the C++ scope containing the HandleScope stays \"alive\" (i.e. we\u0027re not manipulating the stack pointer up and down at the start and end of the scope), so despite the HandleScope closing, there\u0027s a `h` DirectHandle still on the stack somewhere. With the forced non-inline lambda, I\u0027m now explicitly killing the machine stack that contains that stale DirectHandle.",
+      "parentUuid": "6fb88d3f_ded09cdf",
+      "revId": "9dab1c5ca688c3bc0f76163ee2bcca408a312dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
