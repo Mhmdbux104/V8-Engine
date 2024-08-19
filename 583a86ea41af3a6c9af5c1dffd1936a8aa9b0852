@@ -34,6 +34,41 @@
       "parentUuid": "9aa45d10_4dc99398",
       "revId": "583a86ea41af3a6c9af5c1dffd1936a8aa9b0852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c31c527_942701a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-19T15:59:00Z",
+      "side": 1,
+      "message": "Ack.\n\nFYI if you use gerrit UI to create a reland (there is a link on the right side of the CL title to do that), most of the stuff gets handled automatically (CL description etc).\n\nPlease still add a one-liner to the commit message what was changed since revert (i.e. just stating that `GetCaseIndependentLetters` would return unexpected characters would be enough).",
+      "parentUuid": "26ce63df_48353dcd",
+      "revId": "583a86ea41af3a6c9af5c1dffd1936a8aa9b0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b7fb15d_5902a62a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-19T15:59:00Z",
+      "side": 1,
+      "message": "LGTM % comment.",
+      "revId": "583a86ea41af3a6c9af5c1dffd1936a8aa9b0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
