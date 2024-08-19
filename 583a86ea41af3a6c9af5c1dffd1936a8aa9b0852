@@ -16,6 +16,24 @@
       "message": "Where there changes since the revert?\nUsually we do the following:\n1) Upload the reland without any changes\n2) Apply patches (this makes it way easier to review, as we only need to look at the diff from the initial upload to the latest PS)\n3) Describe what was changes since the revert in the commit message.",
       "revId": "583a86ea41af3a6c9af5c1dffd1936a8aa9b0852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ce63df_48353dcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2024-08-19T15:48:05Z",
+      "side": 1,
+      "message": "The changes since the revert are patch set 4.\n\nI had forgotten that git cl upload squashes the git commits from your own machine, so I had to back out the changes since the revert so I could reapply them to make them easy to see.\n\nExplanation of the changes since the revert are at https://issues.chromium.org/issues/355460997",
+      "parentUuid": "9aa45d10_4dc99398",
+      "revId": "583a86ea41af3a6c9af5c1dffd1936a8aa9b0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
