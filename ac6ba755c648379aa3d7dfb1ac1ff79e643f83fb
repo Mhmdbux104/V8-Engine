@@ -34,6 +34,24 @@
       "parentUuid": "287a80e9_6cfefd01",
       "revId": "ac6ba755c648379aa3d7dfb1ac1ff79e643f83fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "992e499d_e4661160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528120
+      },
+      "writtenOn": "2024-08-19T08:57:26Z",
+      "side": 1,
+      "message": "@pthier@chromium.org\n\nI found that my comment was accidentally marked as \"resolved\", but I still have questions I would like to ask.\n\nFYI: I\u0027m new to V8 / Torque so it may be a waste of your time. Now I\u0027m learning Chromium contributions in order to keep committing as part of my work. I read all the available documentation that I can get, and searching existing .tq codebases, but it\u0027s not clear for me how I should handle strings \u003c-\u003e code points in Torque, and how I separate implementation between Torque \u0026 C++.\nAny comments are welcome, and will help me to learn more.",
+      "parentUuid": "ded887c5_7fb3fb04",
+      "revId": "ac6ba755c648379aa3d7dfb1ac1ff79e643f83fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
