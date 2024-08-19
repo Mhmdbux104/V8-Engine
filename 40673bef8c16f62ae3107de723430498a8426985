@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba70e2b_02381267",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-19T15:54:00Z",
+      "side": 1,
+      "message": "LGTM from my side, but I\u0027ll leave the +1 to Michi.",
+      "revId": "40673bef8c16f62ae3107de723430498a8426985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
