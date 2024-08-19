@@ -70,6 +70,24 @@
       "parentUuid": "992e499d_e4661160",
       "revId": "ac6ba755c648379aa3d7dfb1ac1ff79e643f83fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88a70f4_0ee64851",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528120
+      },
+      "writtenOn": "2024-08-19T11:19:53Z",
+      "side": 1,
+      "message": "\u003e RegExp.Escape essentially only operates on a character buffer and it would be easiest to implement it fully in C++. \n\nThis is the guideline what I needed.\nI\u0027ll fully re-write this in C++, thanks for teaching me!",
+      "parentUuid": "d630517f_47b7fed9",
+      "revId": "ac6ba755c648379aa3d7dfb1ac1ff79e643f83fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
