@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed1eec3e_716f8baf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-19T17:40:37Z",
+      "side": 1,
+      "message": "This CL is ready for review. Thanks",
+      "revId": "b7f7cdcd2b6cb3adac355a200dff3659b3a3675c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31bbc89a_b83dd4e3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2715,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-19T17:40:37Z",
+      "side": 1,
+      "message": "The alternative way is to update `current_disposable_stack` in the scope.",
+      "range": {
+        "startLine": 2712,
+        "startChar": 8,
+        "endLine": 2715,
+        "endChar": 60
+      },
+      "revId": "b7f7cdcd2b6cb3adac355a200dff3659b3a3675c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
