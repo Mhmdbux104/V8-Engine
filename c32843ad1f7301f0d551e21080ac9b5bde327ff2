@@ -63,6 +63,30 @@
       },
       "revId": "c32843ad1f7301f0d551e21080ac9b5bde327ff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926b2833_cac768d2",
+        "filename": "src/maglev/x64/maglev-assembler-x64-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-19T06:31:15Z",
+      "side": 1,
+      "message": "Ah, I see, we have a slight terminology mismatch here -- the \"near `jmp`\" here is distinct from a \"`jmp` with `Label::kNear`\", where the latter is an 8-bit jump. Probably we should have called the latter `Label::kShort`, but that ship has sailed -- can you rename this to something unambiguous, e.g. `kIntraSegmentJmpSize` or similar?",
+      "parentUuid": "4f300483_7fb0cb88",
+      "range": {
+        "startLine": 1196,
+        "startChar": 19,
+        "endLine": 1196,
+        "endChar": 36
+      },
+      "revId": "c32843ad1f7301f0d551e21080ac9b5bde327ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
