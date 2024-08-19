@@ -69,6 +69,46 @@
       "message": "LGTM % comment.",
       "revId": "583a86ea41af3a6c9af5c1dffd1936a8aa9b0852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4e5aad_762ffa01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-08-19T20:51:54Z",
+      "side": 1,
+      "message": "drive by comments, otherwise Rubberstamp LGTM",
+      "revId": "583a86ea41af3a6c9af5c1dffd1936a8aa9b0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "319636ce_28d5f073",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-08-19T20:51:54Z",
+      "side": 1,
+      "message": "```suggestion\n    CHECK_IMPLIES(one_byte, chars[0] \u003c\u003d String::kMaxOneByteCharCodeU);\n```",
+      "range": {
+        "startLine": 883,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 65
+      },
+      "revId": "583a86ea41af3a6c9af5c1dffd1936a8aa9b0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
