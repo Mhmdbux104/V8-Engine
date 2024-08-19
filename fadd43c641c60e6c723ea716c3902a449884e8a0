@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfbbc184_8ae48977",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-19T08:10:08Z",
+      "side": 1,
+      "message": "this is strange. what is this for? shouldn\u0027t we actually think about these situations and handle them accordingly where InterruptBudgetFor returns something else?",
+      "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d513811_5db7d8ef",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-19T08:10:08Z",
+      "side": 1,
+      "message": "so basically this is:\n```\nint current_invocation_budget \u003d function-\u003eraw_feedback_cell()-\u003einterrupt_budget() /\n   bytecode_length;\nreturn current_invocation_budget \u003e invocation_count_for_deoptimized_maglevved_code_early-invocation_count_for_turbofan\n```\n\nNever write `if (x \u003c a) { return false;} else {return true;}` This is super convoluted and just `return x\u003e\u003d a;`\n\nPlease consult https://testing.googleblog.com/2018/05/code-health-understanding-code-in-review.html and the style guide https://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++.md on how to structure your code.",
+      "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e49277dd_56f60637",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-19T08:10:08Z",
+      "side": 1,
+      "message": "No, this is not what I meant. There should be 1 flag. I don\u0027t see why we need two.\n\nThe should be as simple as:\n\nif deoptimization happended before x budget spent, then the budget should be x",
+      "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
