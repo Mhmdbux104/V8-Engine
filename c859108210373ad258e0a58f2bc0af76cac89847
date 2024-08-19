@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "03a7f10f_883bea09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-08-19T19:43:53Z",
+      "side": 1,
+      "message": "That reminded me to recheck, and it looks like libc++ implements this now, yay. I\u0027ve written cxx@chromium.org a mail proposing we allow this in Chromium. I don\u0027t know how V8 decides on allowed C++20 features vs. how Chromium does, though.",
+      "parentUuid": "dcf704f6_a0f0c1a0",
+      "range": {
+        "startLine": 12,
+        "startChar": 48,
+        "endLine": 12,
+        "endChar": 50
+      },
+      "revId": "c859108210373ad258e0a58f2bc0af76cac89847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4629cc88_2c599059",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2024-08-13T08:07:18Z",
       "side": 1,
       "message": "This should not be public",
+      "range": {
+        "startLine": 82,
+        "startChar": 27,
+        "endLine": 82,
+        "endChar": 44
+      },
+      "revId": "c859108210373ad258e0a58f2bc0af76cac89847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0edd5a7_aa914568",
+        "filename": "include/v8-traced-handle.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-08-19T19:43:53Z",
+      "side": 1,
+      "message": "Can you say more? Making this public was one of the main points of the change -- it seems like compared to the old `friend` solution, this improves safety, clarifies the actual public API, and simplifies the code.",
+      "parentUuid": "24f1f727_63c5e253",
       "range": {
         "startLine": 82,
         "startChar": 27,
