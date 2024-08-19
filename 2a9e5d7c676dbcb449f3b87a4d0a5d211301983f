@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22014b1b_4a88e7bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-19T14:25:42Z",
+      "side": 1,
+      "message": "Thanks! Yes I know, this is just a first step towards making sure we always have a Code object. That\u0027s why the corresponding CHECK in JSFunctionVerify is still optional.",
+      "parentUuid": "cde5263e_d87e485a",
+      "revId": "2a9e5d7c676dbcb449f3b87a4d0a5d211301983f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98e6d786_f45b1f6d",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-08-16T07:46:28Z",
       "side": 1,
       "message": "can this be an enum to make it clearer what it means in the macro list?",
+      "range": {
+        "startLine": 2180,
+        "startChar": 39,
+        "endLine": 2180,
+        "endChar": 44
+      },
+      "revId": "2a9e5d7c676dbcb449f3b87a4d0a5d211301983f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad5e767_a1f0b269",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2180,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-19T14:25:42Z",
+      "side": 1,
+      "message": "I switched these to `kDontAdapt` and `kAdapt` now, and I\u0027ll try to switch more places that currently use true/false to use these instead in a separate CL.",
+      "parentUuid": "98e6d786_f45b1f6d",
       "range": {
         "startLine": 2180,
         "startChar": 39,
