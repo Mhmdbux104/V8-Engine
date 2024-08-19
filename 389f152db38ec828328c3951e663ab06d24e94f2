@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04d0b21c_bedfe166",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-08-19T22:05:21Z",
+      "side": 1,
+      "message": "FWIW, I\u0027m OK with either route.\n\nI have a lot of local changes I\u0027m gradually splitting and landing. Landing this now would get it out of my immediate queue and reduce the merge delta for me to process, and then I can clean up the excess #ifs once they can no longer be triggered. However, the majority of my changes do not depend on this one, so I can go some amount of time without landing it and not actually be blocked. Going a month+ would be a long time for me, but if this is a matter of waiting \u003c2 weeks, I could probably do that.",
+      "parentUuid": "35c460fa_6cd7e36f",
+      "revId": "389f152db38ec828328c3951e663ab06d24e94f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01a71690_2a509428",
         "filename": "include/v8-internal.h",
         "patchSetId": 6
