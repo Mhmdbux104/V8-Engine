@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6bd68ac_2eb21f03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-19T08:20:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4133eba3_2625b222",
+      "revId": "63a960355a9109cef6958809ad54d4bb1524b92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d21ca008_625f3a25",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "121fb9f6_93a47fdb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-19T08:20:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d21ca008_625f3a25",
+      "revId": "63a960355a9109cef6958809ad54d4bb1524b92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb589467_31d77782",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-08-19T07:28:51Z",
       "side": 1,
       "message": "*guided optimization is applied to...",
+      "revId": "63a960355a9109cef6958809ad54d4bb1524b92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f119245_7b9346b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-19T08:20:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb589467_31d77782",
       "revId": "63a960355a9109cef6958809ad54d4bb1524b92a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +136,24 @@
       "writtenOn": "2024-08-19T07:28:51Z",
       "side": 1,
       "message": "thank.\n\nps, for pinpoints accuracy it\u0027s better to run 1 job with 64 iterations than two with 30...",
+      "revId": "63a960355a9109cef6958809ad54d4bb1524b92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf38173_8cdf71a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-19T08:20:46Z",
+      "side": 1,
+      "message": "Thanks, I got it.\nI forgot to remove unnecessary ````function-\u003ehas_feedback_vector()```` in Patchset 1, so I deployed the 2nd pinpoint job after removing ````function-\u003ehas_feedback_vector()```` (Patchset 2).",
+      "parentUuid": "e1d92000_66cf07c6",
       "revId": "63a960355a9109cef6958809ad54d4bb1524b92a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
