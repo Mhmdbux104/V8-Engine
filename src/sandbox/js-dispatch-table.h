@@ -206,6 +206,8 @@ class V8_EXPORT_PRIVATE JSDispatchTable
                           Space* ro_space);
 #endif  // DEBUG
 
+  static constexpr bool kReadOnlySpaceOffsetsArePredictable = true;
+
  private:
   static void CheckInitialization(bool is_initializing) {
 #ifdef DEBUG
