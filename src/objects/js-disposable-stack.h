@@ -74,11 +74,11 @@ class JSDisposableStackBase
       Isolate* isolate, Handle<Object> value, DisposeMethodHint hint);
   static MaybeHandle<Object> DisposeResources(
       Isolate* isolate, DirectHandle<JSDisposableStackBase> disposable_stack,
-      MaybeHandle<Object> maybe_error,
+      MaybeHandle<Object> maybe_continuation_error,
       DisposableStackResourcesType resources_type);
-  static Handle<JSReceiver> DisposeResourcesAwaitPoint(
+  static Tagged<Object> HandleErrorInDisposal(
       Isolate* isolate, DirectHandle<JSDisposableStackBase> disposable_stack,
-      int length, MaybeHandle<Object> result, MaybeHandle<Object> maybe_error);
+      DirectHandle<Object> current_error);
 
   TQ_OBJECT_CONSTRUCTORS(JSDisposableStackBase)
 };
