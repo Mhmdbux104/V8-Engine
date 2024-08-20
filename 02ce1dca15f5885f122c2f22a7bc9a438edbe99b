@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c41cd340_c971c986",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-20T18:45:30Z",
+      "side": 1,
+      "message": "By the `DCHECK` thing I meant:\n\n1. Add `DCHECK(isolate-\u003eis_catchable_by_javascript(*current_error))` to the top of this function.\n2. For every caller, ensure that if the error isn\u0027t cathchable, don\u0027t call `HandleErrorInDisposal`. Instead, deal with it directly in the caller.",
+      "parentUuid": "4e63fac9_887d62d9",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 14
+      },
+      "revId": "02ce1dca15f5885f122c2f22a7bc9a438edbe99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2060ef42_615acb46",
         "filename": "src/objects/js-disposable-stack.cc",
         "patchSetId": 23

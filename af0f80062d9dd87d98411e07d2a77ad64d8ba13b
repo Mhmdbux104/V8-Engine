@@ -16,6 +16,74 @@
       "message": "Thanks for the comments Shu. I left two comments unresolved and asked some clarifying follow-up questions on them.",
       "revId": "af0f80062d9dd87d98411e07d2a77ad64d8ba13b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf46302_9f95feca",
+        "filename": "src/builtins/builtins-disposable-stack.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-20T18:45:30Z",
+      "side": 1,
+      "message": "Ooh good catch. Can `disposable_stack-\u003eerror()` ever be set, actually?",
+      "revId": "af0f80062d9dd87d98411e07d2a77ad64d8ba13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46f00087_77f3fd7d",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-20T18:45:30Z",
+      "side": 1,
+      "message": "Now that we have special hole values that distinguish different uses, let\u0027s do `uninitialized_value()` for this slot everywhere instead of the generic hole value.",
+      "revId": "af0f80062d9dd87d98411e07d2a77ad64d8ba13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8ad0c3_dd4784bc",
+        "filename": "src/objects/js-disposable-stack.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-20T18:45:30Z",
+      "side": 1,
+      "message": "Does `Object|Hole` work? If so that\u0027d be better.",
+      "revId": "af0f80062d9dd87d98411e07d2a77ad64d8ba13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3e6c12_42fd8933",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/await-using-dispose-method-throws-after-await.js",
+        "patchSetId": 25
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-20T18:45:30Z",
+      "side": 1,
+      "message": "```suggestion\n      async [Symbol.asyncDispose]() {\n```",
+      "revId": "af0f80062d9dd87d98411e07d2a77ad64d8ba13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
