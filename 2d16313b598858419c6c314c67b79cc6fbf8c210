@@ -16,6 +16,23 @@
       "message": "ptal.\n\nFix in https://chromium-review.googlesource.com/c/v8/v8/+/5797178/1..2",
       "revId": "2d16313b598858419c6c314c67b79cc6fbf8c210",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5675faf9_5c1a2d52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-20T14:29:08Z",
+      "side": 1,
+      "message": "thanks, lgtm",
+      "revId": "2d16313b598858419c6c314c67b79cc6fbf8c210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
