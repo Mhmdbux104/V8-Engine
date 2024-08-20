@@ -4171,9 +4171,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
 #ifdef V8_ENABLE_LEAPTIERING
   // Load a builtin's handle into the JSDispatchTable.
-  TNode<JSDispatchHandleT> LoadBuiltinDispatchHandle(Builtin builtin);
-  TNode<JSDispatchHandleT> LoadBuiltinDispatchHandle(RootIndex idx);
-  TNode<JSDispatchHandleT> LoadBuiltinDispatchHandle(TNode<Smi> builtin_id);
+  TNode<JSDispatchHandleT> GetBuiltinDispatchHandle(
+      JSBuiltinDispatchHandleRoot::Idx dispatch_root_idx);
+  inline TNode<JSDispatchHandleT> GetBuiltinDispatchHandle(RootIndex idx) {
+    return GetBuiltinDispatchHandle(JSBuiltinDispatchHandleRoot::to_idx(idx));
+  }
 
   // Load a Code object from the JSDispatchTable.
   TNode<Code> ResolveJSDispatchHandle(TNode<JSDispatchHandleT> dispatch_handle);
@@ -4201,7 +4203,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return AllocateFunctionWithContext(
         UncheckedCast<SharedFunctionInfo>(LoadRoot(function)),
 #ifdef V8_ENABLE_LEAPTIERING
-        LoadBuiltinDispatchHandle(function),
+        GetBuiltinDispatchHandle(function),
 #endif
         context);
   }

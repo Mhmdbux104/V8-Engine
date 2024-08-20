@@ -91,7 +91,10 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
 
     // Returns whether this space is currently empty.
     // The caller must lock the mutex.
-    bool is_empty() { return num_segments() == 0; }
+    bool is_empty() {
+      base::MutexGuard guard(&mutex_);
+      return num_segments() == 0;
+    }
 
     // Returns the current capacity of this space.
     // The capacity of a space is the total number of entries it can contain.

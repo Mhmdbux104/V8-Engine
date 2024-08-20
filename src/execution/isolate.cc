@@ -7383,6 +7383,10 @@ void DefaultWasmAsyncResolvePromiseCallback(
 
 void Isolate::InitializeBuiltinJSDispatchTable() {
 #ifdef V8_ENABLE_LEAPTIERING
+  bool initialize_dispatch_cells =
+      read_only_heap()->js_dispatch_table_space()->is_empty();
+  DCHECK_IMPLIES(initialize_dispatch_cells,
+                 ReadOnlyHeap::IsReadOnlySpaceShared());
   for (JSBuiltinDispatchHandleRoot::Idx idx =
            JSBuiltinDispatchHandleRoot::kFirst;
        idx < JSBuiltinDispatchHandleRoot::kEnd;
@@ -7391,15 +7395,24 @@ void Isolate::InitializeBuiltinJSDispatchTable() {
     Builtin builtin = JSBuiltinDispatchHandleRoot::to_builtin(idx);
     Tagged<Code> code = builtins_.code(builtin);
     DCHECK(code->entrypoint_tag() == CodeEntrypointTag::kJSEntrypointTag);
-    // TODO(olivf, 40931165): It might be more robust to get the static
-    // parameter count of this builtin.
-    JSDispatchHandle handle =
-        GetProcessWideJSDispatchTable()->AllocateAndInitializeEntry(
-            read_only_heap()->js_dispatch_table_space(),
-            code->parameter_count());
-    DCHECK(!GetProcessWideJSDispatchTable()->HasCode(handle));
-    GetProcessWideJSDispatchTable()->SetCode(handle, code);
-    builtin_dispatch_table()[idx] = handle;
+    JSDispatchHandle handle = builtin_dispatch_handle(builtin);
+    if (initialize_dispatch_cells) {
+      // TODO(olivf, 40931165): It might be more robust to get the static
+      // parameter count of this builtin.
+      int parameter_count = code->parameter_count();
+      // Ensure the allocated handle is as predicted.
+      CHECK_EQ(
+          handle,
+          GetProcessWideJSDispatchTable()->AllocateAndInitializeEntry(
+              read_only_heap()->js_dispatch_table_space(), parameter_count));
+      DCHECK(!GetProcessWideJSDispatchTable()->HasCode(handle));
+      GetProcessWideJSDispatchTable()->SetCode(handle, code);
+    } else {
+      DCHECK(ReadOnlyHeap::IsReadOnlySpaceShared());
+      DCHECK(Builtins::IsIsolateIndependent(builtin));
+      DCHECK(GetProcessWideJSDispatchTable()->HasCode(handle));
+      CHECK_EQ(GetProcessWideJSDispatchTable()->GetCode(handle), code);
+    }
   }
 #endif
 }
