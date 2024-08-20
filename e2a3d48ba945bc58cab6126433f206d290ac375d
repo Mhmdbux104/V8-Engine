@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec678639_d83be076",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-20T09:06:09Z",
+      "side": 1,
+      "message": "lgtm % comments on how we plan to remove this again.",
+      "revId": "e2a3d48ba945bc58cab6126433f206d290ac375d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e75801_b8a24c7f",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-20T09:06:09Z",
+      "side": 1,
+      "message": "Let\u0027s say explicitly that this is experimental and that we plan on removing the parameter again.",
+      "range": {
+        "startLine": 143,
+        "startChar": 30,
+        "endLine": 143,
+        "endChar": 33
+      },
+      "revId": "e2a3d48ba945bc58cab6126433f206d290ac375d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d00b8ac_be5cc520",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-20T09:06:09Z",
+      "side": 1,
+      "message": "It also merges all compactible spaces into a single compactible space.",
+      "range": {
+        "startLine": 144,
+        "startChar": 70,
+        "endLine": 144,
+        "endChar": 71
+      },
+      "revId": "e2a3d48ba945bc58cab6126433f206d290ac375d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c27ec67a_fe54f22a",
@@ -48,6 +111,47 @@
           ]
         }
       ],
+      "revId": "e2a3d48ba945bc58cab6126433f206d290ac375d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c418237_d5b782a7",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-20T09:06:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c27ec67a_fe54f22a",
+      "range": {
+        "startLine": 148,
+        "startChar": 60,
+        "endLine": 148,
+        "endChar": 64
+      },
+      "revId": "e2a3d48ba945bc58cab6126433f206d290ac375d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcfdbe4e_427ad029",
+        "filename": "src/heap/cppgc/raw-heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-20T09:06:09Z",
+      "side": 1,
+      "message": "Let\u0027s say that this dispatch is removed after the experiment again.",
       "revId": "e2a3d48ba945bc58cab6126433f206d290ac375d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
