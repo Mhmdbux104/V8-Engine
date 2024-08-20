@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e1a082_5debd607",
+        "filename": "src/heap/base/incremental-marking-schedule.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-20T11:27:24Z",
+      "side": 0,
+      "message": "TIL\n\n`return type \u0027const IncrementalMarkingSchedule::StepInfo\u0027 is \u0027const\u0027-qualified at the top level, which may reduce code readability without improving const correctness`",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 7
+      },
+      "revId": "ec252ec98695b8fb64c6dd07c3a6e5f287e4ade1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
