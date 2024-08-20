@@ -1261,8 +1261,16 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   Address* builtin_entry_table() { return isolate_data_.builtin_entry_table(); }
 #ifdef V8_ENABLE_LEAPTIERING
-  V8_INLINE JSDispatchHandle* builtin_dispatch_table() {
-    return isolate_data_.builtin_dispatch_table();
+  V8_INLINE JSDispatchHandle
+  builtin_dispatch_handle(JSBuiltinDispatchHandleRoot::Idx idx) {
+    // Since these are the first entries we create we are guaranteed to get the
+    // first handles in the first usable segment, i.e., segment 1.
+    // These statically computed handles are used in builtins.
+    return JSDispatchTable::GetHandleForEntryAt(1, idx);
+  }
+  V8_INLINE JSDispatchHandle builtin_dispatch_handle(Builtin builtin) {
+    return builtin_dispatch_handle(
+        JSBuiltinDispatchHandleRoot::to_idx(builtin));
   }
 #endif
   V8_INLINE Address* builtin_table() { return isolate_data_.builtin_table(); }
