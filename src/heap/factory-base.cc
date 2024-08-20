@@ -181,7 +181,10 @@ Handle<TrustedFixedArray> FactoryBase<Impl>::NewTrustedFixedArray(
 
   // TODO(saelo): Move this check to TrustedFixedArray::New once we have a RO
   // trusted space.
-  if (length == 0) return empty_trusted_fixed_array();
+  // TODO(358918874): Have a shared empty_trusted_fixed_array object
+  if (allocation == AllocationType::kTrusted && length == 0) {
+    return empty_trusted_fixed_array();
+  }
   return TrustedFixedArray::New(isolate(), length, allocation);
 }
 
