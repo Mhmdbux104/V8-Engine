@@ -2075,6 +2075,8 @@ void Heap::StartIncrementalMarkingIfAllocationLimitIsReached(
           ExecutionAccess access(isolate());
           isolate()->stack_guard()->RequestStartIncrementalMarking();
           if (auto* job = incremental_marking()->incremental_marking_job()) {
+            // TODO(crbug.com/361124432): This should always start at high
+            // priority.
             job->ScheduleTask();
           }
         }
@@ -5926,8 +5928,10 @@ void Heap::InitializeHashSeed() {
           kInt64Size);
 }
 
-std::shared_ptr<v8::TaskRunner> Heap::GetForegroundTaskRunner() const {
-  return task_runner_;
+std::shared_ptr<v8::TaskRunner> Heap::GetForegroundTaskRunner(
+    TaskPriority priority) const {
+  return V8::GetCurrentPlatform()->GetForegroundTaskRunner(
+      reinterpret_cast<v8::Isolate*>(isolate()), priority);
 }
 
 // static
