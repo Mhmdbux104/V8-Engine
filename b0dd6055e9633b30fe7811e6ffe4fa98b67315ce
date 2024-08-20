@@ -39,6 +39,30 @@
       },
       "revId": "b0dd6055e9633b30fe7811e6ffe4fa98b67315ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50ce9e2b_6cc5c3fc",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-20T12:11:53Z",
+      "side": 1,
+      "message": "Rather `std::vector\u003cMapAndHandler\u003e` is unsafe...",
+      "parentUuid": "4f7edd6f_7fdd5501",
+      "range": {
+        "startLine": 2459,
+        "startChar": 16,
+        "endLine": 2459,
+        "endChar": 29
+      },
+      "revId": "b0dd6055e9633b30fe7811e6ffe4fa98b67315ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
