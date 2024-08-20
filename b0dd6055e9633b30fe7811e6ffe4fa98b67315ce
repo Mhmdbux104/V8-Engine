@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "577a5b8e_2ec6a6e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-20T12:11:31Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "b0dd6055e9633b30fe7811e6ffe4fa98b67315ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f7edd6f_7fdd5501",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-20T12:11:31Z",
+      "side": 1,
+      "message": "`MapAndHandler` is unsafe for CSS but that\u0027s something for another day...",
+      "range": {
+        "startLine": 2459,
+        "startChar": 16,
+        "endLine": 2459,
+        "endChar": 29
+      },
+      "revId": "b0dd6055e9633b30fe7811e6ffe4fa98b67315ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
