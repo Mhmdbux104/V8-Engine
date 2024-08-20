@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "835cf931_4b11c234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2024-08-20T14:17:28Z",
+      "side": 1,
+      "message": "Adding Leszek for the deletion in unicode.h.",
+      "revId": "9dc9652e61c048739c783dc9ddc222bcd07cef12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
