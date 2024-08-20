@@ -16,6 +16,103 @@
       "message": "ptal",
       "revId": "1995aaa4add86392d3ec814fb608bdbff132bc9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fff2a22_cecee19e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-20T13:22:29Z",
+      "side": 1,
+      "message": "Overall looks good. I think it could be a bit nicer if we\n1. Move the builtin handles into the zeroth segment. Then we don\u0027t need to remember which segment they are located in and what it\u0027s index is\n2. Potentially pre-reserve the entries in the zeroth segment when initializing the table\n\nBug maybe we should just keep that as a TODO for now? There are some things to figure out, for example if we want to keep that segment read-only, and if so, how we are going to initialize the entries (I guess by temporarily making it writable again).",
+      "revId": "1995aaa4add86392d3ec814fb608bdbff132bc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e6a7c4_09e2c348",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-20T13:22:29Z",
+      "side": 1,
+      "message": "I wonder if it would be a bit nicer if we made the table aware of builtins and for example made this `GetHandleForBuiltin(idx)` and then only the table needs to know about which space contains the builtin entries and do the corresponding arithmetic. No strong opinion though",
+      "revId": "1995aaa4add86392d3ec814fb608bdbff132bc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3c4858_6ec4b543",
+        "filename": "src/sandbox/js-dispatch-table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-20T13:22:29Z",
+      "side": 1,
+      "message": "Maybe leave a TODO here that we\u0027ll eventually probably want to use the zeroth segment for this. Then we also don\u0027t need to pass in a Space maybe?",
+      "revId": "1995aaa4add86392d3ec814fb608bdbff132bc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d788a6_2b246d26",
+        "filename": "src/sandbox/js-dispatch-table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-20T13:22:29Z",
+      "side": 1,
+      "message": "Would it be possible to reserve the entries at table creation time instead? Or maybe for now it needs to be at creation time of the read-only space?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 27
+      },
+      "revId": "1995aaa4add86392d3ec814fb608bdbff132bc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b839614_3a076518",
+        "filename": "src/sandbox/js-dispatch-table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-20T13:22:29Z",
+      "side": 1,
+      "message": "While you\u0027re here, can you remove this comment? This is implemented now",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 59
+      },
+      "revId": "1995aaa4add86392d3ec814fb608bdbff132bc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
