@@ -126,6 +126,7 @@ class StackHandler {
   IF_WASM(V, C_WASM_ENTRY, CWasmEntryFrame)                               \
   IF_WASM(V, WASM_EXIT, WasmExitFrame)                                    \
   IF_WASM(V, WASM_LIFTOFF_SETUP, WasmLiftoffSetupFrame)                   \
+  IF_WASM(V, WASM_EVACUATED, WasmEvacuatedFrame)                          \
   V(INTERPRETED, InterpretedFrame)                                        \
   V(BASELINE, BaselineFrame)                                              \
   V(MAGLEV, MaglevFrame)                                                  \
@@ -252,7 +253,7 @@ class StackFrame {
   bool is_turbofan() const { return type() == TURBOFAN; }
 #if V8_ENABLE_WEBASSEMBLY
   bool is_wasm() const {
-    return this->type() == WASM
+    return this->type() == WASM || this->type() == WASM_EVACUATED
 #ifdef V8_ENABLE_DRUMBRAKE
            || this->type() == WASM_INTERPRETER_ENTRY
 #endif  // V8_ENABLE_DRUMBRAKE
@@ -1283,6 +1284,17 @@ class WasmFrame : public TypedFrame {
  private:
   friend class StackFrameIteratorBase;
   Tagged<WasmModuleObject> module_object() const;
+};
+
+class WasmEvacuatedFrame : public WasmFrame {
+ public:
+  Type type() const override { return WASM_EVACUATED; }
+
+ protected:
+  inline explicit WasmEvacuatedFrame(StackFrameIteratorBase* iterator);
+
+ private:
+  friend class StackFrameIteratorBase;
 };
 
 class WasmExitFrame : public WasmFrame {
