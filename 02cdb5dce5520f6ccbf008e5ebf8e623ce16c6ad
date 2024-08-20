@@ -16,6 +16,23 @@
       "message": "Could you please take a look?😊",
       "revId": "02cdb5dce5520f6ccbf008e5ebf8e623ce16c6ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a37479_08611e47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-20T16:38:57Z",
+      "side": 1,
+      "message": "LGTM, can you also comment our findings (large input size leading to stack overflow in module generation) on the bug so this is shared with the reporter as well as anyone else following that bug?\n\nThanks a lot for looking into this!",
+      "revId": "02cdb5dce5520f6ccbf008e5ebf8e623ce16c6ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
