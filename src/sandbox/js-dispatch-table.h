@@ -162,6 +162,13 @@ class V8_EXPORT_PRIVATE JSDispatchTable
   JSDispatchHandle AllocateAndInitializeEntry(Space* space,
                                               uint16_t parameter_count);
 
+  inline static JSDispatchHandle GetHandleForEntryAt(int segment, int index) {
+    static_assert(JSDispatchTable::kReadOnlySpaceOffsetsArePredictable);
+    return static_cast<JSDispatchHandle>(
+               index + segment * JSDispatchTable::kEntriesPerSegment)
+           << kJSDispatchHandleShift;
+  }
+
   // Marks the specified entry as alive.
   //
   // This method is atomic and can be called from background threads.
@@ -205,6 +212,8 @@ class V8_EXPORT_PRIVATE JSDispatchTable
   inline void VerifyEntry(JSDispatchHandle handle, Space* space,
                           Space* ro_space);
 #endif  // DEBUG
+
+  static constexpr bool kReadOnlySpaceOffsetsArePredictable = true;
 
  private:
   static void CheckInitialization(bool is_initializing) {
