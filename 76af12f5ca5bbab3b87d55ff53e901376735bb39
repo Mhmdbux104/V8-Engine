@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "27b93493_a30eca54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-08-20T19:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40c4391b_59408364",
+      "revId": "76af12f5ca5bbab3b87d55ff53e901376735bb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "807a0efb_60d29d3f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -48,6 +66,30 @@
       "writtenOn": "2024-08-20T18:43:51Z",
       "side": 1,
       "message": "I think this is fine for all but one callsite: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;l\u003d2090;drc\u003d82dff63dbf9db05e9274e11d9128af7b9f51ceaa;bpv\u003d1;bpt\u003d1\n\nHere we reached the hard limit and should start but cannot do so from a backgrond thread, so we just schedule a task.\n\nI am not sure this needs to be fixed here with a parameter but we should at least leave a TODO at the callsite that this may need changing.",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 40
+      },
+      "revId": "76af12f5ca5bbab3b87d55ff53e901376735bb39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d868478_e38d28ba",
+        "filename": "src/heap/incremental-marking-job.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-08-20T19:18:09Z",
+      "side": 1,
+      "message": "I added a TODO. Probably we\u0027d add an optional priority param to ScheduleTask?",
+      "parentUuid": "45fcf155_bd0d1fc6",
       "range": {
         "startLine": 55,
         "startChar": 28,
