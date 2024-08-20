@@ -85,6 +85,23 @@
       "parentUuid": "8771dafd_3bb8bf51",
       "revId": "5cd84b27fc65b7536ac2a1a70e322309fa600f92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa1ea8a_72caaf9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-20T15:26:51Z",
+      "side": 1,
+      "message": "LGTM, sorry for the delay in reviewing.",
+      "revId": "5cd84b27fc65b7536ac2a1a70e322309fa600f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
