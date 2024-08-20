@@ -55,6 +55,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52496ea9_3e9677b8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 2699,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-20T22:59:46Z",
+      "side": 1,
+      "message": "You want to keep this outer one, so once the entire BuildTryFinally finishes, all the registers it used is reclaimed.\n\nThe structure I had in mind was:\n\n```\nRegisterAllocationScope outer_scope(this);\n\n...\n\n  if (has_await_using) {\n    { // Note the nested block\n      RegisterAllocationScope inner_scope(this);\n      args \u003d NewRegisterList(4); // inner_scope applies here\n      ...\n    } // At this point inner_scope goes out of scope, and\n      // the 4 registers are reclaimed\n    BuildTryCatch(\n      [\u0026]() { ... }\n      [\u0026]() {Register) {\n        args \u003d NewRegisterList(2); // outer_scope applies here\n      });\n  } else {\n    args \u003d NewRegisterList(4); // outer_scope applies here\n  }\n```\n\nBasically, you want a `RegisterAllocationScope` apply to the smallest scope where some set of registers is needed to be live, so you don\u0027t end up keeping too many virtual registers alive.",
+      "revId": "af0f80062d9dd87d98411e07d2a77ad64d8ba13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46f00087_77f3fd7d",
         "filename": "src/objects/js-disposable-stack.cc",
         "patchSetId": 25

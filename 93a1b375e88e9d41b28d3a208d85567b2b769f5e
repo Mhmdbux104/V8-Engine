@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6752bdf_9b1c4610",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-20T22:59:46Z",
+      "side": 1,
+      "message": "lgtm % remaining comments addressed",
+      "revId": "93a1b375e88e9d41b28d3a208d85567b2b769f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15abb2ba_c3d91875",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2756,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-20T22:59:46Z",
+      "side": 1,
+      "message": "With the outer one restored you don\u0027t need this inner one in the `else` branch.",
+      "revId": "93a1b375e88e9d41b28d3a208d85567b2b769f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16bb1d5e_0ce6d106",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-20T22:59:46Z",
+      "side": 1,
+      "message": "You still have to `return isolate-\u003eThrow(*exception)`, it\u0027s insufficient to return the termination exception itself.",
+      "revId": "93a1b375e88e9d41b28d3a208d85567b2b769f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
