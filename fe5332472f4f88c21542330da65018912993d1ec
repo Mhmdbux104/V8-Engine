@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9175f21_2c4d1ea3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7384,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-20T12:58:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bb12404_3e9750ad",
+      "range": {
+        "startLine": 7384,
+        "startChar": 0,
+        "endLine": 7384,
+        "endChar": 50
+      },
+      "revId": "fe5332472f4f88c21542330da65018912993d1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f79f86d5_82d31c04",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-08-20T11:30:09Z",
       "side": 1,
       "message": "Nit: is there another way to figure out if the table is already initialized? It\u0027s probably ok to use `is_empty()`, but it was so far only meant to be used internally by the table itself (hence requiring that the caller holds the mutex, like the other helper functions around it)",
+      "range": {
+        "startLine": 7387,
+        "startChar": 0,
+        "endLine": 7387,
+        "endChar": 62
+      },
+      "revId": "fe5332472f4f88c21542330da65018912993d1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f37053b_cc36624f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7387,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-20T12:58:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f79f86d5_82d31c04",
       "range": {
         "startLine": 7387,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70048321_bfd4d89b",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-20T12:58:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55e320f4_d037a46b",
+      "range": {
+        "startLine": 1269,
+        "startChar": 48,
+        "endLine": 1269,
+        "endChar": 49
+      },
+      "revId": "fe5332472f4f88c21542330da65018912993d1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd4ac7be_0a4e4f33",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-08-20T11:30:09Z",
       "side": 1,
       "message": "I guess this comment is now outdated?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 38
+      },
+      "revId": "fe5332472f4f88c21542330da65018912993d1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5139b69e_5a0fa39e",
+        "filename": "src/sandbox/external-entity-table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-20T12:58:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd4ac7be_0a4e4f33",
       "range": {
         "startLine": 93,
         "startChar": 0,
