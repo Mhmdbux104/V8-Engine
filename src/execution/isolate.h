@@ -1359,6 +1359,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return wasm_code_look_up_cache_;
   }
   wasm::WasmOrphanedGlobalHandle* NewWasmOrphanedGlobalHandle();
+
   wasm::StackPool& stack_pool() { return stack_pool_; }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
