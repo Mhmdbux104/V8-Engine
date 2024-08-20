@@ -49,6 +49,24 @@ JSDispatchHandle JSDispatchTable::AllocateAndInitializeEntry(
   return IndexToHandle(index);
 }
 
+void JSDispatchTable::EnsureNextEntryWithStaticHandle(
+    Space* space, JSDispatchHandle handle, Tagged<Code> code,
+    uint16_t parameter_count) {
+  DCHECK(space->BelongsTo(this));
+  // Ensure we have capacity to allocate.
+  EnsureHasCapacity(space);
+  uint32_t index = HandleToIndex(handle);
+  uint32_t next_index = AllocateEntryBelow(space, index + 1);
+  CHECK(next_index == 0 || next_index == index);
+  if (at(index).IsFreelistEntry()) {
+    CFIMetadataWriteScope write_scope("JSDispatchTable initialize");
+    at(index).MakeJSDispatchEntry(code.address(), code->instruction_start(),
+                                  parameter_count, space->allocate_black());
+  }
+  CHECK_EQ(at(index).GetCodePointer(), code.ptr());
+  CHECK_EQ(at(index).GetParameterCount(), parameter_count);
+}
+
 bool JSDispatchTable::HasCode(JSDispatchHandle handle) {
   uint32_t index = HandleToIndex(handle);
   Address ptr = at(index).GetCodePointer();

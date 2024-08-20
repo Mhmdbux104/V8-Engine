@@ -7389,17 +7389,16 @@ void Isolate::InitializeBuiltinJSDispatchTable() {
        idx = static_cast<JSBuiltinDispatchHandleRoot::Idx>(
            static_cast<int>(idx) + 1)) {
     Builtin builtin = JSBuiltinDispatchHandleRoot::to_builtin(idx);
+    DCHECK(Builtins::IsIsolateIndependent(builtin));
     Tagged<Code> code = builtins_.code(builtin);
     DCHECK(code->entrypoint_tag() == CodeEntrypointTag::kJSEntrypointTag);
+    JSDispatchHandle handle = builtin_dispatch_handle(builtin);
     // TODO(olivf, 40931165): It might be more robust to get the static
     // parameter count of this builtin.
-    JSDispatchHandle handle =
-        GetProcessWideJSDispatchTable()->AllocateAndInitializeEntry(
-            read_only_heap()->js_dispatch_table_space(),
-            code->parameter_count());
-    DCHECK(!GetProcessWideJSDispatchTable()->HasCode(handle));
-    GetProcessWideJSDispatchTable()->SetCode(handle, code);
-    builtin_dispatch_table()[idx] = handle;
+    int parameter_count = code->parameter_count();
+    GetProcessWideJSDispatchTable()->EnsureNextEntryWithStaticHandle(
+        read_only_heap_->js_dispatch_table_space(), handle, code,
+        parameter_count);
   }
 #endif
 }
