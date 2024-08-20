@@ -22,6 +22,30 @@
       },
       "revId": "79f3f1276efa17a6172a0923dd13436ad8337a86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60455d64_540b9ba8",
+        "filename": "src/maglev/maglev-ir-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-20T13:48:06Z",
+      "side": 0,
+      "message": "Good idea. I\u0027ll see what I can do in a follow up.\n\nIt is only save to call it if we know this is the last object and this frame contains this last object.",
+      "parentUuid": "856d2195_22c4cbe9",
+      "range": {
+        "startLine": 120,
+        "startChar": 21,
+        "endLine": 120,
+        "endChar": 27
+      },
+      "revId": "79f3f1276efa17a6172a0923dd13436ad8337a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
