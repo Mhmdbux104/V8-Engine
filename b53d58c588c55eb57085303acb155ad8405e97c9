@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe02405_538a67c8",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-20T08:55:15Z",
+      "side": 0,
+      "message": "Why is this block (and the related helpers) removed? The \"delaying\" here is unrelated to \"delayed tasks\".\n\n`CurrentTimeToTask()` referes to the time it already takes to run the currently scheduled task which can also be a regular task.",
+      "range": {
+        "startLine": 650,
+        "startChar": 33,
+        "endLine": 650,
+        "endChar": 50
+      },
+      "revId": "b53d58c588c55eb57085303acb155ad8405e97c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
