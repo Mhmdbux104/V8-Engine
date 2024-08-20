@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2f9e47_a1ae7f60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-20T18:11:32Z",
+      "side": 1,
+      "message": "Thanks for the comments Shu. I left two comments unresolved and asked some clarifying follow-up questions on them.",
+      "revId": "af0f80062d9dd87d98411e07d2a77ad64d8ba13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

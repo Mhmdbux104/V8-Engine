@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db23946c_3336cf28",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-20T18:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aee55938_ad0465ab",
+      "range": {
+        "startLine": 2712,
+        "startChar": 17,
+        "endLine": 2712,
+        "endChar": 43
+      },
+      "revId": "b7f7cdcd2b6cb3adac355a200dff3659b3a3675c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31bbc89a_b83dd4e3",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-08-19T17:40:37Z",
       "side": 1,
       "message": "The alternative way is to update `current_disposable_stack` in the scope.",
+      "range": {
+        "startLine": 2712,
+        "startChar": 8,
+        "endLine": 2715,
+        "endChar": 60
+      },
+      "revId": "b7f7cdcd2b6cb3adac355a200dff3659b3a3675c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "799bc858_6197242d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2715,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-20T18:11:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "31bbc89a_b83dd4e3",
       "range": {
         "startLine": 2712,
         "startChar": 8,
@@ -83,6 +131,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdec1b3d_5f6ac247",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2729,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-20T18:11:32Z",
+      "side": 1,
+      "message": "I didn\u0027t do that initially because the `length` of the `RegisterList`s are not the same. If we want to use the same list, then we pass extra arguments to `HandleExceptionsInDisposeDisposableStack` which doesn\u0027t seem right to me.",
+      "parentUuid": "6715f1ba_5b8056c4",
+      "revId": "b7f7cdcd2b6cb3adac355a200dff3659b3a3675c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bdd6d6b_6beee535",
         "filename": "src/objects/js-disposable-stack-inl.h",
         "patchSetId": 21
@@ -94,6 +160,24 @@
       "writtenOn": "2024-08-19T20:49:09Z",
       "side": 1,
       "message": "This doesn\u0027t seem right as it\u0027s setting the error every time a new disposable resource is added to the stack. Did you mean it to add this to the factory method?",
+      "revId": "b7f7cdcd2b6cb3adac355a200dff3659b3a3675c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd719237_c0e60b64",
+        "filename": "src/objects/js-disposable-stack-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-20T18:11:32Z",
+      "side": 1,
+      "message": "Yes, that\u0027s a good catch. I meant to put it inside `InitializeJSDisposableStackBase` method.",
+      "parentUuid": "8bdd6d6b_6beee535",
       "revId": "b7f7cdcd2b6cb3adac355a200dff3659b3a3675c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28b09bb_2a8a8c2d",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-20T18:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "252a4648_cc9b500e",
+      "revId": "b7f7cdcd2b6cb3adac355a200dff3659b3a3675c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17050005_cd08cc2e",
@@ -128,6 +230,24 @@
       "writtenOn": "2024-08-19T20:49:09Z",
       "side": 1,
       "message": "Using undefined as the \"no error\" value means you can\u0027t distinguish between the \"no error\" state and the \"user threw undefined\" state. You should either use a hole value (since user code can\u0027t construct hole values), or keep a bit in `status` that say if there is an error or not.",
+      "revId": "b7f7cdcd2b6cb3adac355a200dff3659b3a3675c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa02fc8d_1c649da4",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-20T18:11:32Z",
+      "side": 1,
+      "message": "Ah, I forgot about that. Done. i also added one test to cover this case.",
+      "parentUuid": "17050005_cd08cc2e",
       "revId": "b7f7cdcd2b6cb3adac355a200dff3659b3a3675c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
