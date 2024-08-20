@@ -110,6 +110,30 @@
       },
       "revId": "c859108210373ad258e0a58f2bc0af76cac89847",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d92369_79af5e0e",
+        "filename": "include/v8-traced-handle.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-20T08:51:46Z",
+      "side": 1,
+      "message": "The API is used by embedders of V8. We try to ensure that we don\u0027t expose any footguns. \n\nThere\u0027s no world in which embedders should ever get the slot of such a reference in a thread-safe way. The accessor here is only used internally by the garbage collector (and exposes an `internal` type that embedders should not rely on).",
+      "parentUuid": "e0edd5a7_aa914568",
+      "range": {
+        "startLine": 82,
+        "startChar": 27,
+        "endLine": 82,
+        "endChar": 44
+      },
+      "revId": "c859108210373ad258e0a58f2bc0af76cac89847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
