@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "432bfbc2_faf6c440",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-20T07:30:58Z",
+      "side": 1,
+      "message": "Then let\u0027s land as-is and clean up later, I can\u0027t promise that we can immediately drop gcc on the 13.0 cut date.",
+      "parentUuid": "04d0b21c_bedfe166",
+      "revId": "389f152db38ec828328c3951e663ab06d24e94f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01a71690_2a509428",
         "filename": "include/v8-internal.h",
         "patchSetId": 6
