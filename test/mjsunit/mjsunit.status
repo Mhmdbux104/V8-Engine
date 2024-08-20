@@ -564,6 +564,7 @@
   # --experimental-wasm-stack-switching
   'regress/wasm/regress-v8-14471': [SKIP],
   'wasm/stack-switching*': [SKIP],
+  'wasm/growable-stacks': [SKIP],
 
   # --experimental-wasm-stringref
   'regress/wasm/regress-324475066': [SKIP],
@@ -2131,6 +2132,7 @@
   'wasm/stack-switching-conditional': [SKIP],
   'wasm/stack-switching-export': [SKIP],
   'wasm/stack-switching-generic-wrapper': [SKIP],
+  'wasm/growable-stacks': [SKIP],
   'regress/wasm/regress-v8-14471': [SKIP],
   'compiler/regress-347724915': [SKIP],
 
@@ -2288,6 +2290,12 @@
   'regress/wasm/regress-336852356': [SKIP],
   'regress/wasm/regress-336358915': [SKIP]
 }],  # (arch != x64 and arch != arm64 and arch != ia32 and arch != arm)
+
+##############################################################################
+['(arch != arm64) or (simulator_run and conservative_stack_scanning)', {
+  # Growable stacks are only supported on arm64.
+  'wasm/growable-stacks': [SKIP]
+}],  # (arch != arm64)
 
 ##############################################################################
 ['arch != x64 and arch != arm64 and arch != loong64 and arch != mips64', {

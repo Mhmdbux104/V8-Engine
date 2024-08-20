@@ -330,6 +330,9 @@ inline BuiltinFrame::BuiltinFrame(StackFrameIteratorBase* iterator)
 inline WasmFrame::WasmFrame(StackFrameIteratorBase* iterator)
     : TypedFrame(iterator) {}
 
+inline WasmEvacuatedFrame::WasmEvacuatedFrame(StackFrameIteratorBase* iterator)
+    : WasmFrame(iterator) {}
+
 inline WasmExitFrame::WasmExitFrame(StackFrameIteratorBase* iterator)
     : WasmFrame(iterator) {}
 
@@ -437,7 +440,7 @@ inline bool StackFrameIteratorForProfiler::IsValidFrameType(
          type == StackFrame::API_CALLBACK_EXIT ||
 #if V8_ENABLE_WEBASSEMBLY
          type == StackFrame::WASM || type == StackFrame::WASM_TO_JS ||
-         type == StackFrame::JS_TO_WASM ||
+         type == StackFrame::JS_TO_WASM || type == StackFrame::WASM_EVACUATED ||
 #if V8_ENABLE_DRUMBRAKE
          type == StackFrame::WASM_INTERPRETER_ENTRY ||
 #endif  // V8_ENABLE_DRUMBRAKE
