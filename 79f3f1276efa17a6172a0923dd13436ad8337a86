@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "856d2195_22c4cbe9",
+        "filename": "src/maglev/maglev-ir-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-20T13:38:36Z",
+      "side": 0,
+      "message": "how often is this safe to call without using `virtual_objects.FindAllocatedWith(alloc)`? Could we make it private + friend the FindAllocatedWith method, to avoid accidental misuse?",
+      "range": {
+        "startLine": 120,
+        "startChar": 21,
+        "endLine": 120,
+        "endChar": 27
+      },
+      "revId": "79f3f1276efa17a6172a0923dd13436ad8337a86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
