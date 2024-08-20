@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f9a21f_4b2e0fc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-20T08:10:06Z",
+      "side": 1,
+      "message": "Just a reminder, I think it\u0027s appropriate time to flip the unlikely of https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/tiering-manager.cc;l\u003d178?q\u003dtiering-manager.cc",
+      "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfbbc184_8ae48977",
@@ -48,6 +65,24 @@
       "writtenOn": "2024-08-19T08:10:08Z",
       "side": 1,
       "message": "No, this is not what I meant. There should be 1 flag. I don\u0027t see why we need two.\n\nThe should be as simple as:\n\nif deoptimization happended before x budget spent, then the budget should be x",
+      "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c875e7b_c9507d59",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-20T08:10:06Z",
+      "side": 1,
+      "message": "Is x ***total*** spent invocation budget?\nWe reset budget when ic change or state change. Do you mean add a member to feedback vector for calculating total spent invocation budget?",
+      "parentUuid": "e49277dd_56f60637",
       "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
