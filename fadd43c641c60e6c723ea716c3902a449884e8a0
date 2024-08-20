@@ -85,6 +85,24 @@
       "parentUuid": "e49277dd_56f60637",
       "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8090f16_e8ddedcd",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-20T10:21:56Z",
+      "side": 1,
+      "message": "\u003e Is x total spent invocation budget?\n\nYes.\n\n\u003e We reset budget when ic change or state change. Do you mean add a member to feedback vector for calculating total spent invocation budget?\n\nThat is true. But we can probably assume that this did not happen as it is infrequent enough.\n\nMy main point is I do not understand why we need two flags. Maybe you need to better explain what your intended behavior of the tierup is here.",
+      "parentUuid": "9c875e7b_c9507d59",
+      "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
