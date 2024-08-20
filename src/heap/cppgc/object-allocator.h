@@ -68,8 +68,7 @@ class V8_EXPORT_PRIVATE ObjectAllocator final : public cppgc::AllocationHandle {
 
   // Returns the initially tried SpaceType to allocate an object of |size| bytes
   // on. Returns the largest regular object size bucket for large objects.
-  inline static RawHeap::RegularSpaceType GetInitialSpaceIndexForSize(
-      size_t size);
+  inline NormalPageSpace& GetInitialSpaceForSize(size_t size) const;
 
   inline void* AllocateObjectOnSpace(NormalPageSpace&, size_t, GCInfoIndex);
   inline void* AllocateObjectOnSpace(NormalPageSpace&, size_t, AlignVal,
@@ -116,9 +115,7 @@ void* ObjectAllocator::AllocateObject(size_t size, GCInfoIndex gcinfo) {
 #endif  // V8_ENABLE_ALLOCATION_TIMEOUT
   const size_t allocation_size =
       RoundUp<kAllocationGranularity>(size + sizeof(HeapObjectHeader));
-  const RawHeap::RegularSpaceType type =
-      GetInitialSpaceIndexForSize(allocation_size);
-  return AllocateObjectOnSpace(NormalPageSpace::From(*raw_heap_.Space(type)),
+  return AllocateObjectOnSpace(GetInitialSpaceForSize(allocation_size),
                                allocation_size, gcinfo);
 }
 
@@ -130,9 +127,7 @@ void* ObjectAllocator::AllocateObject(size_t size, AlignVal alignment,
 #endif  // V8_ENABLE_ALLOCATION_TIMEOUT
   const size_t allocation_size =
       RoundUp<kAllocationGranularity>(size + sizeof(HeapObjectHeader));
-  const RawHeap::RegularSpaceType type =
-      GetInitialSpaceIndexForSize(allocation_size);
-  return AllocateObjectOnSpace(NormalPageSpace::From(*raw_heap_.Space(type)),
+  return AllocateObjectOnSpace(GetInitialSpaceForSize(allocation_size),
                                allocation_size, alignment, gcinfo);
 }
 
@@ -163,17 +158,27 @@ void* ObjectAllocator::AllocateObject(size_t size, AlignVal alignment,
       allocation_size, alignment, gcinfo);
 }
 
-// static
-RawHeap::RegularSpaceType ObjectAllocator::GetInitialSpaceIndexForSize(
-    size_t size) {
+NormalPageSpace& ObjectAllocator::GetInitialSpaceForSize(size_t size) const {
   static_assert(kSmallestSpaceSize == 32,
                 "should be half the next larger size");
-  if (size < 64) {
-    if (size < kSmallestSpaceSize) return RawHeap::RegularSpaceType::kNormal1;
-    return RawHeap::RegularSpaceType::kNormal2;
+  if (internal::SingleNormalSpaceFlag::Get()) {
+    return NormalPageSpace::From(*raw_heap_.Space(
+        RawHeap::RegularSpaceWithSingleNormalSpaceType::kNormal1));
   }
-  if (size < 128) return RawHeap::RegularSpaceType::kNormal3;
-  return RawHeap::RegularSpaceType::kNormal4;
+  if (size < 64) {
+    if (size < kSmallestSpaceSize) {
+      return NormalPageSpace::From(
+          *raw_heap_.Space(RawHeap::RegularSpaceType::kNormal1));
+    }
+    return NormalPageSpace::From(
+        *raw_heap_.Space(RawHeap::RegularSpaceType::kNormal2));
+  }
+  if (size < 128) {
+    return NormalPageSpace::From(
+        *raw_heap_.Space(RawHeap::RegularSpaceType::kNormal3));
+  }
+  return NormalPageSpace::From(
+      *raw_heap_.Space(RawHeap::RegularSpaceType::kNormal4));
 }
 
 void* ObjectAllocator::OutOfLineAllocate(NormalPageSpace& space, size_t size,

@@ -22,6 +22,9 @@
 namespace cppgc {
 namespace internal {
 
+alignas(api_constants::kCachelineSize)
+    SingleNormalSpaceFlag::Flag SingleNormalSpaceFlag::g_flag_ = {false};
+
 namespace {
 
 PageAllocator* g_page_allocator = nullptr;
@@ -87,8 +90,8 @@ TracingController* Platform::GetTracingController() {
   return tracing_controller.get();
 }
 
-void InitializeProcess(PageAllocator* page_allocator,
-                       size_t desired_heap_size) {
+void InitializeProcess(PageAllocator* page_allocator, size_t desired_heap_size,
+                       bool single_normal_space) {
 #if defined(V8_USE_ADDRESS_SANITIZER) && defined(V8_HOST_ARCH_64_BIT)
   // Retrieve asan's internal shadow memory granularity and check that Oilpan's
   // object alignment/sizes are multiple of this granularity. This is needed to
@@ -109,6 +112,8 @@ void InitializeProcess(PageAllocator* page_allocator,
 #endif  // defined(CPPGC_CAGED_HEAP)
   internal::g_page_allocator = &allocator;
 }
+
+void EnableSingleNormalSpace() { internal::SingleNormalSpaceFlag::Enable(); }
 
 void ShutdownProcess() { internal::g_page_allocator = nullptr; }
 
