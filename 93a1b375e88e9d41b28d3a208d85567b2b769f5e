@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89afe28d_8b7eb906",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 2756,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-20T23:46:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15abb2ba_c3d91875",
+      "revId": "93a1b375e88e9d41b28d3a208d85567b2b769f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16bb1d5e_0ce6d106",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-08-20T22:59:46Z",
       "side": 1,
       "message": "You still have to `return isolate-\u003eThrow(*exception)`, it\u0027s insufficient to return the termination exception itself.",
+      "revId": "93a1b375e88e9d41b28d3a208d85567b2b769f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f9b0c6_9e550efa",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-20T23:46:03Z",
+      "side": 1,
+      "message": "Okay sure. I looked at similar situation like the code below and thought that is enough: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/runtime/runtime-scopes.cc;l\u003d743?q\u003druntime-scope\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "parentUuid": "16bb1d5e_0ce6d106",
       "revId": "93a1b375e88e9d41b28d3a208d85567b2b769f5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a0948f1_891b24cf",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 2699,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-20T23:46:03Z",
+      "side": 1,
+      "message": "Got it. Thanks for the explanation.",
+      "parentUuid": "52496ea9_3e9677b8",
+      "revId": "af0f80062d9dd87d98411e07d2a77ad64d8ba13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46f00087_77f3fd7d",
