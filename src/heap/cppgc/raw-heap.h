@@ -12,12 +12,14 @@
 #include "include/cppgc/heap.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
+#include "src/heap/cppgc/platform.h"
 
 namespace cppgc {
 namespace internal {
 
 class HeapBase;
 class BaseSpace;
+class LargePageSpace;
 
 // RawHeap is responsible for space management.
 class V8_EXPORT_PRIVATE RawHeap final {
@@ -40,8 +42,18 @@ class V8_EXPORT_PRIVATE RawHeap final {
     kLarge,
   };
 
+  enum class SingleNormalSpaceType : uint8_t {
+    kNormal1,
+    kNormalFinalizable1,
+    kLarge,
+    kCompactable1,
+  };
+
   static constexpr size_t kNumberOfRegularSpaces =
       static_cast<size_t>(RegularSpaceType::kLarge) + 1;
+
+  static constexpr size_t kNumberOfSpacesWithSingleNormalSpace =
+      static_cast<size_t>(SingleNormalSpaceType::kLarge) + 1;
 
   using Spaces = std::vector<std::unique_ptr<BaseSpace>>;
   using iterator = Spaces::iterator;
@@ -61,12 +73,10 @@ class V8_EXPORT_PRIVATE RawHeap final {
   iterator end() { return spaces_.end(); }
   const_iterator end() const { return spaces_.end(); }
 
-  iterator custom_begin() { return std::next(begin(), kNumberOfRegularSpaces); }
-  iterator custom_end() { return end(); }
-
   size_t size() const { return spaces_.size(); }
 
   BaseSpace* Space(RegularSpaceType type) {
+    DCHECK(!internal::SingleNormalSpaceFlag::Get());
     const size_t index = static_cast<size_t>(type);
     DCHECK_GT(kNumberOfRegularSpaces, index);
     return Space(index);
@@ -75,12 +85,25 @@ class V8_EXPORT_PRIVATE RawHeap final {
     return const_cast<RawHeap&>(*this).Space(space);
   }
 
+  BaseSpace* Space(SingleNormalSpaceType type) {
+    DCHECK(internal::SingleNormalSpaceFlag::Get());
+    const size_t index = static_cast<size_t>(type);
+    DCHECK_GT(kNumberOfSpacesWithSingleNormalSpace, index);
+    return Space(index);
+  }
+  const BaseSpace* Space(SingleNormalSpaceType space) const {
+    return const_cast<RawHeap&>(*this).Space(space);
+  }
+
   BaseSpace* CustomSpace(CustomSpaceIndex space_index) {
     return Space(SpaceIndexForCustomSpace(space_index));
   }
+
   const BaseSpace* CustomSpace(CustomSpaceIndex space_index) const {
     return const_cast<RawHeap&>(*this).CustomSpace(space_index);
   }
+
+  LargePageSpace& GetLargePageSpace();
 
   HeapBase* heap() { return main_heap_; }
   const HeapBase* heap() const { return main_heap_; }
@@ -88,6 +111,13 @@ class V8_EXPORT_PRIVATE RawHeap final {
  private:
   size_t SpaceIndexForCustomSpace(CustomSpaceIndex space_index) const {
     DCHECK_LT(space_index.value, spaces_.size() - kNumberOfRegularSpaces);
+    if (internal::SingleNormalSpaceFlag::Get()) {
+      if (is_provided_custom_space_compactible_[space_index.value]) {
+        return static_cast<size_t>(SingleNormalSpaceType::kCompactable1);
+      } else {
+        return static_cast<size_t>(RegularSpaceType::kNormal1);
+      }
+    }
     return kNumberOfRegularSpaces + space_index.value;
   }
 
@@ -103,6 +133,11 @@ class V8_EXPORT_PRIVATE RawHeap final {
 
   HeapBase* main_heap_;
   Spaces spaces_;
+  // The vector is used to keep track if the provided custom spaces are
+  // compactible. |SpaceIndexForCustomSpace()| then uses it to dispatch between
+  // compacted and non-compacted spaces. This dispatch will be removed once the
+  // single-normal-space-experiment is done.
+  std::vector<bool> is_provided_custom_space_compactible_;
 };
 
 }  // namespace internal

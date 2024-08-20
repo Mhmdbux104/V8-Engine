@@ -22,6 +22,9 @@
 namespace cppgc {
 namespace internal {
 
+alignas(api_constants::kCachelineSize)
+    SingleNormalSpaceFlag::Flag SingleNormalSpaceFlag::g_flag_ = {false};
+
 namespace {
 
 PageAllocator* g_page_allocator = nullptr;
@@ -108,6 +111,13 @@ void InitializeProcess(PageAllocator* page_allocator,
   internal::CagedHeap::InitializeIfNeeded(allocator, desired_heap_size);
 #endif  // defined(CPPGC_CAGED_HEAP)
   internal::g_page_allocator = &allocator;
+
+  // TODO: Remove.
+  EnableExperimentalSingleNormalSpace();
+}
+
+void EnableExperimentalSingleNormalSpace() {
+  internal::SingleNormalSpaceFlag::Enable();
 }
 
 void ShutdownProcess() { internal::g_page_allocator = nullptr; }

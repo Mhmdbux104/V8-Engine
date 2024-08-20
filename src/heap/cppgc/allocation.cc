@@ -34,38 +34,40 @@ static_assert(api_constants::kMaxSupportedAlignment >=
 // fast path.
 // static
 CPPGC_FORCE_ALWAYS_INLINE void* MakeGarbageCollectedTraitInternal::Allocate(
-    cppgc::AllocationHandle& handle, size_t size, GCInfoIndex index) {
-  return static_cast<ObjectAllocator&>(handle).AllocateObject(size, index);
-}
-
-// Using CPPGC_FORCE_ALWAYS_INLINE to guide LTO for inlining the allocation
-// fast path.
-// static
-CPPGC_FORCE_ALWAYS_INLINE void* MakeGarbageCollectedTraitInternal::Allocate(
-    cppgc::AllocationHandle& handle, size_t size, AlignVal alignment,
+    cppgc::AllocationHandle& handle, size_t size, bool has_finalizer,
     GCInfoIndex index) {
-  return static_cast<ObjectAllocator&>(handle).AllocateObject(size, alignment,
-                                                              index);
+  return static_cast<ObjectAllocator&>(handle).AllocateObject(
+      size, has_finalizer, index);
 }
 
 // Using CPPGC_FORCE_ALWAYS_INLINE to guide LTO for inlining the allocation
 // fast path.
 // static
 CPPGC_FORCE_ALWAYS_INLINE void* MakeGarbageCollectedTraitInternal::Allocate(
-    cppgc::AllocationHandle& handle, size_t size, GCInfoIndex index,
-    CustomSpaceIndex space_index) {
-  return static_cast<ObjectAllocator&>(handle).AllocateObject(size, index,
-                                                              space_index);
+    cppgc::AllocationHandle& handle, size_t size, bool has_finalizer,
+    AlignVal alignment, GCInfoIndex index) {
+  return static_cast<ObjectAllocator&>(handle).AllocateObject(
+      size, alignment, has_finalizer, index);
 }
 
 // Using CPPGC_FORCE_ALWAYS_INLINE to guide LTO for inlining the allocation
 // fast path.
 // static
 CPPGC_FORCE_ALWAYS_INLINE void* MakeGarbageCollectedTraitInternal::Allocate(
-    cppgc::AllocationHandle& handle, size_t size, AlignVal alignment,
+    cppgc::AllocationHandle& handle, size_t size, bool has_finalizer,
     GCInfoIndex index, CustomSpaceIndex space_index) {
   return static_cast<ObjectAllocator&>(handle).AllocateObject(
-      size, alignment, index, space_index);
+      size, has_finalizer, index, space_index);
+}
+
+// Using CPPGC_FORCE_ALWAYS_INLINE to guide LTO for inlining the allocation
+// fast path.
+// static
+CPPGC_FORCE_ALWAYS_INLINE void* MakeGarbageCollectedTraitInternal::Allocate(
+    cppgc::AllocationHandle& handle, size_t size, bool has_finalizer,
+    AlignVal alignment, GCInfoIndex index, CustomSpaceIndex space_index) {
+  return static_cast<ObjectAllocator&>(handle).AllocateObject(
+      size, alignment, has_finalizer, index, space_index);
 }
 
 }  // namespace internal

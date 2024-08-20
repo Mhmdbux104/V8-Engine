@@ -80,6 +80,7 @@ class MakeGarbageCollectedTraitInternal {
           "objects with non-default (i.e. word-sized) alignment.");
       return MakeGarbageCollectedTraitInternal::Allocate(
           handle, size, static_cast<AlignVal>(alignment),
+          FinalizerTrait<GCInfoType>::HasFinalizer(),
           internal::GCInfoTrait<GCInfoType>::Index(), CustomSpace::kSpaceIndex);
     }
   };
@@ -92,7 +93,8 @@ class MakeGarbageCollectedTraitInternal {
       final {
     static void* Invoke(AllocationHandle& handle, size_t size) {
       return MakeGarbageCollectedTraitInternal::Allocate(
-          handle, size, internal::GCInfoTrait<GCInfoType>::Index());
+          handle, size, FinalizerTrait<GCInfoType>::HasFinalizer(),
+          internal::GCInfoTrait<GCInfoType>::Index());
     }
   };
 
@@ -102,6 +104,7 @@ class MakeGarbageCollectedTraitInternal {
     static void* Invoke(AllocationHandle& handle, size_t size) {
       return MakeGarbageCollectedTraitInternal::Allocate(
           handle, size, static_cast<AlignVal>(alignment),
+          FinalizerTrait<GCInfoType>::HasFinalizer(),
           internal::GCInfoTrait<GCInfoType>::Index());
     }
   };
@@ -115,20 +118,20 @@ class MakeGarbageCollectedTraitInternal {
       static_assert(std::is_base_of<CustomSpaceBase, CustomSpace>::value,
                     "Custom space must inherit from CustomSpaceBase.");
       return MakeGarbageCollectedTraitInternal::Allocate(
-          handle, size, internal::GCInfoTrait<GCInfoType>::Index(),
-          CustomSpace::kSpaceIndex);
+          handle, size, FinalizerTrait<GCInfoType>::HasFinalizer(),
+          internal::GCInfoTrait<GCInfoType>::Index(), CustomSpace::kSpaceIndex);
     }
   };
 
  private:
   V8_EXPORT static void* CPPGC_DEFAULT_ALIGNED
-  Allocate(cppgc::AllocationHandle&, size_t, GCInfoIndex);
+  Allocate(cppgc::AllocationHandle&, size_t, bool, GCInfoIndex);
   V8_EXPORT static void* CPPGC_DOUBLE_WORD_ALIGNED
-  Allocate(cppgc::AllocationHandle&, size_t, AlignVal, GCInfoIndex);
-  V8_EXPORT static void* CPPGC_DEFAULT_ALIGNED
-  Allocate(cppgc::AllocationHandle&, size_t, GCInfoIndex, CustomSpaceIndex);
+  Allocate(cppgc::AllocationHandle&, size_t, bool, AlignVal, GCInfoIndex);
+  V8_EXPORT static void* CPPGC_DEFAULT_ALIGNED Allocate(
+      cppgc::AllocationHandle&, size_t, bool, GCInfoIndex, CustomSpaceIndex);
   V8_EXPORT static void* CPPGC_DOUBLE_WORD_ALIGNED
-  Allocate(cppgc::AllocationHandle&, size_t, AlignVal, GCInfoIndex,
+  Allocate(cppgc::AllocationHandle&, size_t, bool, AlignVal, GCInfoIndex,
            CustomSpaceIndex);
 
   friend class HeapObjectHeader;
