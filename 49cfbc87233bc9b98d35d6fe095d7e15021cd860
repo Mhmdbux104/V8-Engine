@@ -16,6 +16,24 @@
       "message": "Hi Tao, since I still struggled with reading and improving your CL description (I am not a native speaker either) I used AI to help rewrite it. I would suggest that you try to incorporate that into your workflow.\n\nHere is what I got back after only a few prompts:\n\n\n[tiering] Apply PGO to JSFunctions with empty feedback vectors on creation\n\nThe problem is that the code for profile_guided_optimization_for_empty_feedback_vector is not executed after feedback vector creation.\n\nThis can be reproduced in scenarios like:\n\nJSFunctionBuilder::Build()\nJSFunction::EnsureFeedbackVector()\nCompiler::PostInstantiation()\nJSFunction::InitializeFeedbackCell()\nif (function-\u003ehas_feedback_vector())\nreturn;\nprofile_guided_optimization_for_empty_feedback_vector\n\nThe solution is to apply profile-guided optimization to all JSFunction instances with empty feedback vectors as soon as the vector is created.\n\nThis results in an increased number of compiled functions when running Speedometer3:\n\nMaglev compilation: ~26% increase (590 -\u003e 743)\nTurbofan compilation: ~56% increase (90 -\u003e 141)",
       "revId": "49cfbc87233bc9b98d35d6fe095d7e15021cd860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "728bc452_f9313cc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-20T01:41:48Z",
+      "side": 1,
+      "message": "Sorry for the bad CL description, and thanks for your good suggestion, I\u0027ll try to incorporate AI into my workflow.",
+      "parentUuid": "6316f68a_a3a2daf7",
+      "revId": "49cfbc87233bc9b98d35d6fe095d7e15021cd860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
