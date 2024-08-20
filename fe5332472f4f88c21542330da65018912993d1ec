@@ -16,6 +16,115 @@
       "message": "ptal",
       "revId": "fe5332472f4f88c21542330da65018912993d1ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef19ef8_6f0112b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-20T11:30:09Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "fe5332472f4f88c21542330da65018912993d1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb12404_3e9750ad",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7384,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-20T11:30:09Z",
+      "side": 1,
+      "message": "Can this function be invoked concurrently? It looks like one of the tests is failing here.",
+      "range": {
+        "startLine": 7384,
+        "startChar": 0,
+        "endLine": 7384,
+        "endChar": 50
+      },
+      "revId": "fe5332472f4f88c21542330da65018912993d1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f79f86d5_82d31c04",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7387,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-20T11:30:09Z",
+      "side": 1,
+      "message": "Nit: is there another way to figure out if the table is already initialized? It\u0027s probably ok to use `is_empty()`, but it was so far only meant to be used internally by the table itself (hence requiring that the caller holds the mutex, like the other helper functions around it)",
+      "range": {
+        "startLine": 7387,
+        "startChar": 0,
+        "endLine": 7387,
+        "endChar": 62
+      },
+      "revId": "fe5332472f4f88c21542330da65018912993d1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e320f4_d037a46b",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-20T11:30:09Z",
+      "side": 1,
+      "message": "Nit: maybe this could be a constant (maybe just in this function)? I guess if we ever reuse the 0th segment for the read-only entries (as we do for the ExternalPointerTable), we would need to change it here, too",
+      "range": {
+        "startLine": 1269,
+        "startChar": 48,
+        "endLine": 1269,
+        "endChar": 49
+      },
+      "revId": "fe5332472f4f88c21542330da65018912993d1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd4ac7be_0a4e4f33",
+        "filename": "src/sandbox/external-entity-table.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-20T11:30:09Z",
+      "side": 1,
+      "message": "I guess this comment is now outdated?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 38
+      },
+      "revId": "fe5332472f4f88c21542330da65018912993d1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
