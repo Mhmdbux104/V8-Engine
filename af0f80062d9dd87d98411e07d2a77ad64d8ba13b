@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "544d0c25_dc4fc0a3",
+        "filename": "src/builtins/builtins-disposable-stack.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-20T22:42:11Z",
+      "side": 1,
+      "message": "mmm wait a minute. That\u0027s a very good question. If `disposable_stack-\u003eerror()` has any value other than hole, it means that it is diposed/disposing. We cannot move its content at the middle of disposal or after it is disposed. That means, in this line `disposable_stack-\u003eerror()` is always the hole. I have changed this part. Thanks for the question.",
+      "parentUuid": "3bf46302_9f95feca",
+      "revId": "af0f80062d9dd87d98411e07d2a77ad64d8ba13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46f00087_77f3fd7d",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-08-20T18:45:30Z",
       "side": 1,
       "message": "Now that we have special hole values that distinguish different uses, let\u0027s do `uninitialized_value()` for this slot everywhere instead of the generic hole value.",
+      "revId": "af0f80062d9dd87d98411e07d2a77ad64d8ba13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c850be53_7520db2a",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-20T22:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46f00087_77f3fd7d",
       "revId": "af0f80062d9dd87d98411e07d2a77ad64d8ba13b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c45412_d487189b",
+        "filename": "src/objects/js-disposable-stack.tq",
+        "patchSetId": 25
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-20T22:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b8ad0c3_dd4784bc",
+      "revId": "af0f80062d9dd87d98411e07d2a77ad64d8ba13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c3e6c12_42fd8933",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-08-20T18:45:30Z",
       "side": 1,
       "message": "```suggestion\n      async [Symbol.asyncDispose]() {\n```",
+      "revId": "af0f80062d9dd87d98411e07d2a77ad64d8ba13b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f20cfe_440efc9e",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/await-using-dispose-method-throws-after-await.js",
+        "patchSetId": 25
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-20T22:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c3e6c12_42fd8933",
       "revId": "af0f80062d9dd87d98411e07d2a77ad64d8ba13b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
