@@ -140,9 +140,12 @@ class V8_EXPORT Platform {
  *   for the heap, in bytes. Actual size will be clamped to minimum and maximum
  *   values based on compile-time settings and may be rounded up. If this
  *   parameter is zero, a default value will be used.
+ * \param single_normal_space The flag that specifies that all normal
+ *   non-compactable allocations are allocated within the single space.
  */
 V8_EXPORT void InitializeProcess(PageAllocator* page_allocator = nullptr,
-                                 size_t desired_heap_size = 0);
+                                 size_t desired_heap_size = 0,
+                                 bool single_normal_space = true);
 
 /**
  * Must be called after destroying the last used heap. Some process-global
