@@ -16,6 +16,92 @@
       "message": "PTAL, I\u0027ll add more owners if required, thank you.",
       "revId": "72236bb33a4bee9c135759c1422a9279f2f71ca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e07e9c7_3c080c8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-21T12:14:03Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "72236bb33a4bee9c135759c1422a9279f2f71ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c51d10_e956dd2b",
+        "filename": "include/v8config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-21T12:14:03Z",
+      "side": 1,
+      "message": "Are you sure this (and/or the `__BYTE_ORDER__` check in line 988) is enough for ppc64\u0027s needs, and you don\u0027t need any `#elif V8_TARGET_ARCH_PPC64 ...`?",
+      "range": {
+        "startLine": 978,
+        "startChar": 0,
+        "endLine": 978,
+        "endChar": 50
+      },
+      "revId": "72236bb33a4bee9c135759c1422a9279f2f71ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a01ba0_c03905c5",
+        "filename": "src/wasm/wasm-linkage.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-21T12:14:03Z",
+      "side": 1,
+      "message": "nit: outdated",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 11
+      },
+      "revId": "72236bb33a4bee9c135759c1422a9279f2f71ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d6b768f_71a20d42",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-21T12:14:03Z",
+      "side": 1,
+      "message": "nit: `\u003d\u003d ppc64`",
+      "range": {
+        "startLine": 1701,
+        "startChar": 93,
+        "endLine": 1701,
+        "endChar": 103
+      },
+      "revId": "72236bb33a4bee9c135759c1422a9279f2f71ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
