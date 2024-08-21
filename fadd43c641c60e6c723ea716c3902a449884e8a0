@@ -157,6 +157,24 @@
       "parentUuid": "ff0ab22a_a0d5e6f0",
       "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "387149ba_4f8250fb",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-21T06:41:20Z",
+      "side": 1,
+      "message": "ok, so if I understand you correctly, you do not want to measure 1-4.\n\nBasically, we measure `z`, which is only the budget from step (5). Then if this is smaller than `flag` you want to set the learned invocation count to something else than `flag`, where that something else is a value that is supposed to be bigger then an upper bound for what it takes to go through steps 1-5.\n\nSo that final invocation budget for delayed tierup could be roughly estimated by\n`invocation_count_for_maglev + minimum_invocations_after_ic_update + flag`.",
+      "parentUuid": "2cd8adf1_b7e38262",
+      "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
