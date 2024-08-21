@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0c81dd_e7665224",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-08-21T17:24:09Z",
+      "side": 1,
+      "message": "Hi Leszek,\n\nWould you please help review the remaining files when you have a chance, thank you.",
+      "revId": "1d6b04478b40e094bc591832db0b426bed72a9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
