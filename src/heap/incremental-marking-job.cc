@@ -43,28 +43,30 @@ class IncrementalMarkingJob::Task final : public CancelableTask {
   const StackState stack_state_;
 };
 
-IncrementalMarkingJob::IncrementalMarkingJob(Heap* heap)
-    : heap_(heap), foreground_task_runner_(heap->GetForegroundTaskRunner()) {
+IncrementalMarkingJob::IncrementalMarkingJob(Heap* heap) : heap_(heap) {
   CHECK(v8_flags.incremental_marking_task);
 }
 
-void IncrementalMarkingJob::ScheduleTask() {
+void IncrementalMarkingJob::ScheduleTask(TaskPriority priority) {
   base::MutexGuard guard(&mutex_);
 
   if (pending_task_ || heap_->IsTearingDown()) {
     return;
   }
 
+  IncrementalMarking* incremental_marking = heap_->incremental_marking();
+  std::shared_ptr<v8::TaskRunner> task_runner =
+      heap_->GetForegroundTaskRunner(priority);
   const bool non_nestable_tasks_enabled =
-      foreground_task_runner_->NonNestableTasksEnabled();
+      task_runner->NonNestableTasksEnabled();
   auto task = std::make_unique<Task>(heap_->isolate(), this,
                                      non_nestable_tasks_enabled
                                          ? StackState::kNoHeapPointers
                                          : StackState::kMayContainHeapPointers);
   if (non_nestable_tasks_enabled) {
-    foreground_task_runner_->PostNonNestableTask(std::move(task));
+    task_runner->PostNonNestableTask(std::move(task));
   } else {
-    foreground_task_runner_->PostTask(std::move(task));
+    task_runner->PostTask(std::move(task));
   }
 
   pending_task_ = true;
