@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cfe0b07_ac4c20f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-21T08:43:33Z",
+      "side": 1,
+      "message": "ok, thanks for the thorough review. ptal again.\n\nSince your last review I:\n* Use a pre-allocate, then initialize strategy as you suggested\n* Actually move the entries to the read only segment\n* Use a mutex to initialize the table, instead of letting the isolates race for it",
+      "revId": "52213a79df37e63a8b6458b609ec60558f3ea300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
