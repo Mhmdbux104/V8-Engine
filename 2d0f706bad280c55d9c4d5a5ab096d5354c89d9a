@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9795f8_3674c9da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-21T08:35:29Z",
+      "side": 1,
+      "message": "PTAL, let me know if you have questions/concerns about this design.\nNote that this refactoring does not include the actual fix, I will send it separately.",
+      "revId": "2d0f706bad280c55d9c4d5a5ab096d5354c89d9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
