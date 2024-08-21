@@ -79,6 +79,8 @@ uint32_t JSDispatchEntry::GetNextFreelistEntryIndex() const {
 
 void JSDispatchEntry::Mark() {
   Address old_value = encoded_word_.load(std::memory_order_relaxed);
+  // To ensure we do not try to write read-only space.
+  if (old_value & kMarkingBit) return;
   Address new_value = old_value | kMarkingBit;
 
   // We don't need to perform the CAS in a loop since it can only fail if a new
