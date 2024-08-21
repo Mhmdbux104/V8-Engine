@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76b38cb_fba07063",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-21T13:41:33Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "9b322ce067208fdb8a216cf61e3b0b9bf298ffa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7858c182_d7f7e093",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-21T13:41:33Z",
+      "side": 1,
+      "message": "Just a new overload that takes directly the assembler instead of getting there from a Reducer (because the InstanceCache doesn\u0027t know any reducer).",
+      "revId": "9b322ce067208fdb8a216cf61e3b0b9bf298ffa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b619fa4c_07d54834",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5482,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-21T13:41:33Z",
+      "side": 1,
+      "message": "😭",
+      "revId": "9b322ce067208fdb8a216cf61e3b0b9bf298ffa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
