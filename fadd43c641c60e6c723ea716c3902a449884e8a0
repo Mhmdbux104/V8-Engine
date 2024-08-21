@@ -211,6 +211,24 @@
       "parentUuid": "a9e5542f_e46d6b16",
       "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e3a527_a00a7d93",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-21T07:22:33Z",
+      "side": 1,
+      "message": "\u003e The general sequence of tierup to Maglev\n\nI know the sequence. That is why I said \"supposed to be bigger then an upper bound for what it takes to go through steps 1-5\".\n\nI.e., we want some value that is typically large enough to not cause the same deopt in the guided phase. This means we compute an estimate for that count based on the heuristics which are used in steps 1-5. That\u0027s why I insist, we should not pull yet another flag out of our hat and instead compute it from first principles, i.e., from the heuristic tunables that comprise steps 1-5. The main contributing factors are `minimum_invocations_after_ic_update`, `invocation_count_for_maglev` and your new flag. Sure there are more, but this is the main part.",
+      "parentUuid": "570fecc4_d57cc14d",
+      "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
