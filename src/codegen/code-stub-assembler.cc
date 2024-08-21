@@ -16943,7 +16943,7 @@ TNode<JSDispatchHandleT> CodeStubAssembler::LoadBuiltinDispatchHandle(
   static_assert(Isolate::kBuiltinDispatchHandlesAreStatic);
   DCHECK_LT(dispatch_root_idx, JSBuiltinDispatchHandleRoot::Idx::kCount);
   return ReinterpretCast<JSDispatchHandleT>(
-      Int32Constant(isolate()->builtin_dispatch_handle(dispatch_root_idx)));
+      Uint32Constant(isolate()->builtin_dispatch_handle(dispatch_root_idx)));
 }
 #endif  // V8_ENABLE_LEAPTIERING
 
@@ -17124,16 +17124,26 @@ TNode<BoolT> CodeStubAssembler::IsMarkedForDeoptimization(TNode<Code> code) {
       LoadObjectField<Int32T>(code, Code::kFlagsOffset));
 }
 
-TNode<JSFunction> CodeStubAssembler::AllocateFunctionWithContext(
-    TNode<SharedFunctionInfo> shared_info,
-#ifdef V8_ENABLE_LEAPTIERING
-    TNode<JSDispatchHandleT> dispatch_handle,
-#endif
-    TNode<Context> context) {
-  const TNode<Code> code = GetSharedFunctionInfoCode(shared_info);
-  const TNode<Map> map = CAST(
-      LoadContextElement(LoadNativeContext(context),
-                         Context::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX));
+TNode<JSFunction> CodeStubAssembler::AllocateRootFunctionWithContext(
+    RootIndex function, TNode<Context> context,
+    std::optional<TNode<NativeContext>> maybe_native_context) {
+  DCHECK(v8::internal::IsSharedFunctionInfo(
+      isolate()->root(function).GetHeapObject()));
+  const TNode<SharedFunctionInfo> shared_info =
+      UncheckedCast<SharedFunctionInfo>(LoadRoot(function));
+  // For the native closures that are initialized here
+  // we know that their SharedFunctionInfo::function_data(kAcquireLoad) slot
+  // contains a builtin index (as Smi), so there's no need to use
+  // CodeStubAssembler::GetSharedFunctionInfoCode().
+  DCHECK(v8::internal::Cast<SharedFunctionInfo>(
+             isolate()->root(function).GetHeapObject())
+             ->HasBuiltinId());
+  const TNode<Smi> builtin_id = LoadSharedFunctionInfoBuiltinId(shared_info);
+  const TNode<Code> code = LoadBuiltin(builtin_id);
+  const TNode<NativeContext> native_context =
+      maybe_native_context ? *maybe_native_context : LoadNativeContext(context);
+  const TNode<Map> map = CAST(LoadContextElement(
+      native_context, Context::STRICT_FUNCTION_WITHOUT_PROTOTYPE_MAP_INDEX));
   const TNode<HeapObject> fun = Allocate(JSFunction::kSizeWithoutPrototype);
   static_assert(JSFunction::kSizeWithoutPrototype ==
                 (7 + V8_ENABLE_LEAPTIERING_BOOL) * kTaggedSize);
@@ -17149,6 +17159,8 @@ TNode<JSFunction> CodeStubAssembler::AllocateFunctionWithContext(
   StoreObjectFieldNoWriteBarrier(fun, JSFunction::kContextOffset, context);
   StoreCodePointerFieldNoWriteBarrier(fun, JSFunction::kCodeOffset, code);
 #ifdef V8_ENABLE_LEAPTIERING
+  const TNode<JSDispatchHandleT> dispatch_handle =
+      LoadBuiltinDispatchHandle(function);
   CSA_DCHECK(this, TaggedEqual(code, ResolveJSDispatchHandle(dispatch_handle)));
   StoreObjectFieldNoWriteBarrier(fun, JSFunction::kDispatchHandleOffset,
                                  dispatch_handle);
