@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0e29428_20cef0ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T22:34:07Z",
+      "side": 1,
+      "message": "Interestingly I also can\u0027t delete them. The error message is mysterious:\n\nError 404: Reviewer v8-ppc-ports@googlegroups.com doesn\u0027t exist in the change, hence can\u0027t delete it",
+      "parentUuid": "818f4f51_5811bfd8",
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "611e1d13_c79f243d",
         "filename": "src/objects/literal-objects.cc",
         "patchSetId": 11
