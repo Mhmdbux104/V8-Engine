@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74eefe40_4ab8a694",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-21T11:24:41Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "aa87503bb0e4b52ae405a1dd4362e4920a355c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33856156_2aa52601",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-21T11:24:41Z",
+      "side": 1,
+      "message": "I\u0027m assuming we don\u0027t want to replace these since they require a separate flag.",
+      "range": {
+        "startLine": 611,
+        "startChar": 2,
+        "endLine": 611,
+        "endChar": 13
+      },
+      "revId": "aa87503bb0e4b52ae405a1dd4362e4920a355c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
