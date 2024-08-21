@@ -222,5 +222,4 @@ TEST_F(MaglevAssemblerTest, TryTruncateDoubleToInt32TooSmall) {
 }  // namespace maglev
 }  // namespace internal
 }  // namespace v8
-
 #endif  // V8_ENABLE_MAGLEV
