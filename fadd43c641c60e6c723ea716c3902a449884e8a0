@@ -175,6 +175,24 @@
       "parentUuid": "2cd8adf1_b7e38262",
       "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e5542f_e46d6b16",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-21T07:14:06Z",
+      "side": 1,
+      "message": "Yes.\nBut the invocation budget for delayed tierup could be roughly estimated by\n````\ninvocation_count_for_feedback_allocation + x + minimum_invocations_after_ic_update + y + flag\n````\nWe pay the cost of invocation_count_for_feedback_allocation only in the 1st run.\ninvocation_count_for_maglev won\u0027t be entirely spent in the most cases, minimum_invocations_after_ic_update does.\nThe general sequence of tierup to Maglev\n````\n1. Reset to invocation_count_for_maglev (400) after allocating feedback vector\n2. Once ic update, reset to minimum_invocations_after_ic_update (500)\n3. Request maglev after interrupt budget underflow\n4. Start to maglev compile on the next invocation\n5. Execute maglevved code on the next invocation after finish maglev compilation.\n````",
+      "parentUuid": "387149ba_4f8250fb",
+      "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
