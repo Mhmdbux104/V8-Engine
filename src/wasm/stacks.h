@@ -48,8 +48,14 @@ class StackMemory {
   static StackMemory* GetCurrentStackView(Isolate* isolate);
 
   ~StackMemory();
-  void* jslimit() const { return limit_ + kJSLimitOffsetKB * KB; }
-  Address base() const { return reinterpret_cast<Address>(limit_ + size_); }
+  void* jslimit() const {
+    return (active_segment_ ? active_segment_->limit_ : limit_) +
+           kJSLimitOffsetKB * KB;
+  }
+  Address base() const {
+    return active_segment_ ? active_segment_->base()
+                           : reinterpret_cast<Address>(limit_ + size_);
+  }
   JumpBuffer* jmpbuf() { return &jmpbuf_; }
   bool Contains(Address addr) {
     return reinterpret_cast<Address>(jslimit()) <= addr && addr < base();
@@ -58,6 +64,36 @@ class StackMemory {
   bool IsActive() { return jmpbuf_.state == JumpBuffer::Active; }
   void set_index(size_t index) { index_ = index; }
   size_t index() { return index_; }
+  size_t used_size() {
+    size_t size = first_segment_->size_;
+    auto segment = first_segment_;
+    while (segment != active_segment_) {
+      segment = segment->next_segment_;
+      size += segment->size_;
+    }
+    return size;
+  }
+  Address old_fp() { return active_segment_->old_fp; }
+  bool Grow(Address current_fp);
+  Address Shrink();
+
+  class StackSegment {
+   public:
+    Address base() const { return reinterpret_cast<Address>(limit_ + size_); }
+
+   private:
+    explicit StackSegment(size_t size);
+    ~StackSegment();
+    uint8_t* limit_;
+    size_t size_;
+
+    // References to segments of segmented stack
+    StackSegment* next_segment_ = nullptr;
+    StackSegment* prev_segment_ = nullptr;
+    Address old_fp = 0;
+
+    friend class StackMemory;
+  };
 
   struct StackSwitchInfo {
     // Source FP and target SP of the frame that switched to the central stack.
@@ -102,6 +138,8 @@ class StackMemory {
   // return_switch()).
   size_t index_;
   std::optional<StackSwitchInfo> stack_switch_info_;
+  StackSegment* first_segment_ = nullptr;
+  StackSegment* active_segment_ = nullptr;
 };
 
 // A pool of "finished" stacks, i.e. stacks whose last frame have returned and
