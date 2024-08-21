@@ -103,6 +103,24 @@
       "parentUuid": "9c875e7b_c9507d59",
       "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29eff7af_6cd7d46c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-21T03:51:03Z",
+      "side": 1,
+      "message": "Reset budget has definitely happened before deoptimization.\nMy intended behavior:\n  if deoptimize maglevved code early in profile phase, delay maglev for avoiding one maglev optimization and one deoptimization in guide phase.\n\nLet me list the detail steps.\nIn the 1st run (profile phase):\nTiering:\n````\nIgnition -\u003e Sparkplug -\u003e Maglev -\u003e deoptimization -\u003e Maglev\n````\nThe total spent invocation budget before deoptimization include:\n````\n1. invocation_count_for_feedback_allocation (8)\n2. invocation count before last ic update (x)\n3. minimum_invocations_after_ic_update （500）\n4. invocation count before starting to compile (y, we trigger optimization compilation when next time invocate js function)\n5. z (invocation_count_for_turbofan (5000) - current_budget / bytecode_length)\n````\nWe need a flag to judge whether deoptimize maglevved code early according to the condition ````if (z \u003c flag)````.\n\nIn the later run (guide phase):\nTiering:\n````\nSparkplug -\u003e Maglev\n````\nWe need a flag to set invocation count for maglev with delay which should be greater than the total spent invocation budget.",
+      "parentUuid": "d8090f16_e8ddedcd",
+      "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
