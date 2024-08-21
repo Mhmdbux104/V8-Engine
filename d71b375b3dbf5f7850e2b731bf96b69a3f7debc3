@@ -33,6 +33,46 @@
       "message": "+ptal Anton at heap/*",
       "revId": "d71b375b3dbf5f7850e2b731bf96b69a3f7debc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54851d5c_e32261a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-21T15:01:22Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "d71b375b3dbf5f7850e2b731bf96b69a3f7debc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4ee25e_4164100a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 17154,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-21T15:01:22Z",
+      "side": 1,
+      "message": "This is a bit outdated as that field no longer really exists. Maybe just \"we know that their SharedFunctionInfo contains a builtin index (HasBuiltinId())...\"",
+      "range": {
+        "startLine": 17154,
+        "startChar": 24,
+        "endLine": 17154,
+        "endChar": 71
+      },
+      "revId": "d71b375b3dbf5f7850e2b731bf96b69a3f7debc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
