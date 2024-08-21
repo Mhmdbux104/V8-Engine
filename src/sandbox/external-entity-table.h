@@ -157,6 +157,9 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
   ExternalEntityTable(const ExternalEntityTable&) = delete;
   ExternalEntityTable& operator=(const ExternalEntityTable&) = delete;
 
+  // Ensures there is free space to allocate.
+  FreelistHead EnsureHasCapacity(Space* space);
+
   // Allocates a new entry in the given space and return its index.
   //
   // If there are no free entries, then this will extend the space by
