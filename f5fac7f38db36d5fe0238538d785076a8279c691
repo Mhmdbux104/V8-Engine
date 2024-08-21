@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dcbcf78_b84d6efc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2024-08-21T02:53:57Z",
+      "side": 1,
+      "message": "Hi Igor, this is a change for enabling AVX-VNNI-INT8 in V8, to speed up application using Wasm relaxed simd integer dot product operation. More details at https://docs.google.com/document/d/1-4wJKgdh-p5dDhcC4aiz-qQ5iiVnHVLp_mIXCyPMKy0/edit#heading\u003dh.msawut5yvnv0. PTAL, thanks!",
+      "revId": "f5fac7f38db36d5fe0238538d785076a8279c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
