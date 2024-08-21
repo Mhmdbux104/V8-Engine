@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb41aa05_a578c8ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T22:32:43Z",
+      "side": 1,
+      "message": "Nit: 80-character column.",
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "818f4f51_5811bfd8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 11
@@ -14,6 +31,137 @@
       "writtenOn": "2024-08-13T17:58:11Z",
       "side": 1,
       "message": "@syg@chromium.org The change is rebased and ready for review. Also, I accidentally added v8-mips-ports and v8-ppc-port to cc with a bad rebase and I don\u0027t have permissions to delete them. Would you mind removing them?",
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9b7e02_fe76970e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T22:32:43Z",
+      "side": 1,
+      "message": "lgtm, mostly nits.",
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611e1d13_c79f243d",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T22:32:43Z",
+      "side": 1,
+      "message": "Let\u0027s make this a `switch` so we get exhaustiveness checking on the enum.",
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a597583e_a04d9981",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T22:32:43Z",
+      "side": 1,
+      "message": "```suggestion\n          AccessorComponent component \u003d ToAccessorComponent(value_kind);\n```",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 62
+      },
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c667c110_6e5c3cb3",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 5288,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T22:32:43Z",
+      "side": 1,
+      "message": "Please add a comment on where the private auto accessors are handled.",
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e10d212_c34ed3cd",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3267,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T22:32:43Z",
+      "side": 1,
+      "message": "Thanks for refactoring this.",
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "832b7cca_c1a595ed",
+        "filename": "test/mjsunit/decorators/auto-accessors-reparsing.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T22:32:43Z",
+      "side": 1,
+      "message": "Is the only relevant thing to throw? If so, something direct like `(() \u003d\u003e { throw whatever; })()` might be more readable.",
+      "range": {
+        "startLine": 12,
+        "startChar": 17,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a98186_39841a76",
+        "filename": "test/test262/local-tests/test/staging/decorators/public-auto-accessor.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T22:32:43Z",
+      "side": 1,
+      "message": "Are there any tests that test that the property descriptors of the auto-accessors? I.e. that they actually create accessors.",
       "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
