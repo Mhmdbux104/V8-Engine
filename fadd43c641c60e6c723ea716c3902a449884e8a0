@@ -229,6 +229,24 @@
       "parentUuid": "570fecc4_d57cc14d",
       "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2f709cc_23966842",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-21T07:50:15Z",
+      "side": 1,
+      "message": "````x```` is spent invocation budget between allocate feedback and the last ic update, we calculated ````x```` in TieringManager::NotifyICChanged(), and conditionally change state ````if (x \u003e invocation_count_for_early_optimization) set non_early_optimization````.\n````y```` is spent invocation budget between request maglev compilation and start to maglev compile, please refer to step 4.\nYes, ````invocation_count_for_allocation_feedback````, ````x```` and ````y```` are not main part.\n\n````minimum_invocations_after_ic_update```` is the main part, but ````invocation_count_for_maglev```` is not main part, because ````invocation_count_for_maglev```` won\u0027t be entirely spent in the most cases, ````minimum_invocations_after_ic_update```` does.\n\nThe invocation budget for delayed tierup could be roughly estimated by\n````\nminimum_invocations_after_ic_update + flag\n````",
+      "parentUuid": "570fecc4_d57cc14d",
+      "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
