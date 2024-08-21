@@ -1,0 +1,294 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1446bf_bef30547",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T19:07:26Z",
+      "side": 1,
+      "message": "Looks pretty good to me. There\u0027re many comments but they\u0027re mostly small nits.",
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06841af1_4b3c3ed2",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T19:07:26Z",
+      "side": 1,
+      "message": "Drive-by cleanup: while you\u0027re here, could you also please change mentions of assertion to attribute?",
+      "range": {
+        "startLine": 744,
+        "startChar": 18,
+        "endLine": 744,
+        "endChar": 31
+      },
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ec47425_a423046e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T19:07:26Z",
+      "side": 1,
+      "message": "```suggestion\n    // If no type is asserted, check for the extension. Otherwise default to JS.\n```\n\nNit: comment isn\u0027t accurate, since for Wasm it\u0027s looking for the extension, not defaulting.",
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e9373d6_3af9c7f1",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T19:07:26Z",
+      "side": 1,
+      "message": "There are many occurrences of `it \u003d some_map.find(); CHECK(it !\u003d some_map.end())` now. Mind refactoring into a helper function?",
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfde92c0_6e71ed38",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T19:07:26Z",
+      "side": 1,
+      "message": "Nit: `module_source_it`?",
+      "range": {
+        "startLine": 1121,
+        "startChar": 7,
+        "endLine": 1121,
+        "endChar": 16
+      },
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd8e0eff_9ffe2e22",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T19:07:26Z",
+      "side": 1,
+      "message": "Let\u0027s do a `switch` here for exhaustibility checking.",
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d035fc6_b0e0d6f9",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T19:07:26Z",
+      "side": 1,
+      "message": "Why does `ModuleTypeFromImportSpecifierAndAttributes` take the unnormalized specifier? Path normalization doesn\u0027t affect the extension.",
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fef72ef_7fac2f14",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T19:07:26Z",
+      "side": 1,
+      "message": "`switch` please.",
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5613bb4c_f13f26eb",
+        "filename": "src/objects/module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T19:07:26Z",
+      "side": 1,
+      "message": "WDYT about making this as narrow as possible until more source-phase modules are supported?\n```suggestion\n             IsWasmModuleObject(*descendant, isolate));\n```",
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d107f588_7b65c8ff",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T19:07:26Z",
+      "side": 1,
+      "message": "Please use a `switch` here so we get exhaustiveness checking in the future if more phases are added.",
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c64c4b5_7a292539",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T19:07:26Z",
+      "side": 1,
+      "message": "Nit: the formatting is making steps look indented wrt the previous step, could you please reformat?",
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e02eee1_729cdd38",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T19:07:26Z",
+      "side": 1,
+      "message": "Ditto here on `switch`.",
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3041b34f_74f6aa32",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T19:07:26Z",
+      "side": 1,
+      "message": "Ditto here, WDYT about making the type as narrow as possible until more source-phase modules are supported?",
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e1d2b2_059283bf",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T19:07:26Z",
+      "side": 1,
+      "message": "```suggestion\n  DirectHandle\u003cFixedArray\u003e module_requests(module-\u003einfo()-\u003emodule_requests(),\n```",
+      "range": {
+        "startLine": 558,
+        "startChar": 0,
+        "endLine": 558,
+        "endChar": 2
+      },
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b78d63_10570677",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T19:07:26Z",
+      "side": 1,
+      "message": "Since you\u0027re just checking the phase here, no need to make a new `Handle`. You can inline `Cast\u003cModuleRequest\u003e(module_requests-\u003eget(i))-\u003ephase()`.",
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd2c2ca_14a6a7ed",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-21T19:07:26Z",
+      "side": 1,
+      "message": "Since you\u0027re just checking the phase here, no need to make a new `Handle`. You can inline `Cast\u003cModuleRequest\u003e(module_requests-\u003eget(i))-\u003ephase()`.",
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
