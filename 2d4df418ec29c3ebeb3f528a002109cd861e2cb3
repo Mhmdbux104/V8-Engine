@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "953d2cbd_11cf06a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-21T20:14:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f88ee4a_1d0861c0",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 63
+      },
+      "revId": "2d4df418ec29c3ebeb3f528a002109cd861e2cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "70528ffd_5a396130",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -130,6 +154,54 @@
       "side": 1,
       "message": "You\u0027re fixing a performance regression here as well as changing the performance characteristics by adding a new optimization (or in this case the same optimization for different instructions). If one of the two cases produce a new performance regression or a stability issue or anything similar, it might become much more difficult to bisect etc. I propose to split this into 2 CLs and use this one for fixing the performance regression and uploading a new CL for the word binops.\n\nFor the new CL please also add the adapted unit test we have for the float binops (https://chromium-review.googlesource.com/c/v8/v8/+/5666630/8/test/mjsunit/wasm/memory64.js).",
       "parentUuid": "7873ec7e_8868a579",
+      "range": {
+        "startLine": 2173,
+        "startChar": 5,
+        "endLine": 2173,
+        "endChar": 44
+      },
+      "revId": "2d4df418ec29c3ebeb3f528a002109cd861e2cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c3bae19_ab8f740a",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2173,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-21T20:14:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e5b7445_80b04b69",
+      "range": {
+        "startLine": 2173,
+        "startChar": 5,
+        "endLine": 2173,
+        "endChar": 44
+      },
+      "revId": "2d4df418ec29c3ebeb3f528a002109cd861e2cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e967aa5_9cf7ac33",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2173,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-21T20:14:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e5b7445_80b04b69",
       "range": {
         "startLine": 2173,
         "startChar": 5,
