@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "305d0b9e_780d76c0",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-21T12:53:17Z",
+      "side": 1,
+      "message": "Ack, I had overlooked that both `iterator_-\u003ewasm_stack() !\u003d nullptr` and `iterator_-\u003ewasm_stack()-\u003estack_switch_info().has_value()` need to be checked separately anyway. Fine to keep what you have then.",
+      "parentUuid": "c5b17d62_ce844676",
+      "range": {
+        "startLine": 1711,
+        "startChar": 52,
+        "endLine": 1711,
+        "endChar": 70
+      },
+      "revId": "e7590fd4b436a7c5bb834c9479ce16c9966631e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "304c046c_69a07295",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "I added some diagrams and comments, I hope that it helps.",
       "parentUuid": "304c046c_69a07295",
+      "range": {
+        "startLine": 1727,
+        "startChar": 52,
+        "endLine": 1727,
+        "endChar": 56
+      },
+      "revId": "e7590fd4b436a7c5bb834c9479ce16c9966631e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de2f81a8_9cd5cd6f",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-21T12:53:17Z",
+      "side": 1,
+      "message": "Thanks! The diagram is great.",
+      "parentUuid": "d8667c2c_3bbb63d4",
       "range": {
         "startLine": 1727,
         "startChar": 52,
@@ -206,6 +254,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3032aaf6_5bbb31c7",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-21T12:53:17Z",
+      "side": 1,
+      "message": "OK, I\u0027m fine with the names `source_fp` and `target_sp`; the additional comments make it clear enough.\n\nI agree with the concern about `central_stack_limit`; my suggestion reflected the rather unhelpful fact that existing code in frames.cc in several places uses the terms \"foo_base\" as \"lowest address of the foo range\" and \"foo_limit\" as \"highest address of the foo range\", whereas when we say \"the stack limit\" in most other contexts, we mean the lowest allowed address (and, less frequently, we even use `stack_base` to mean \"highest address of the stack range\"). Arguably we should make the naming in frames.cc more consistent with the rest of V8, but that\u0027s a separate cleanup :-)",
+      "parentUuid": "6a67a075_8e2a924b",
+      "range": {
+        "startLine": 63,
+        "startChar": 14,
+        "endLine": 63,
+        "endChar": 64
+      },
+      "revId": "e7590fd4b436a7c5bb834c9479ce16c9966631e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0cb3368_2f637110",
@@ -290,6 +362,30 @@
       "side": 1,
       "message": "I would rephrase it by saying that there is an inherent ambiguity in calling it \"sp\" because there is an \"old sp\" and a \"new sp\", and I hope I resolved that ambiguity by renaming it to \"target sp\".\nI can see how it could be viewed differently though. I would also be happy with calling it \"central_stack_sp\" for example if you think the current naming is still too ambiguous.",
       "parentUuid": "13b56e85_e37b6ef9",
+      "range": {
+        "startLine": 1136,
+        "startChar": 12,
+        "endLine": 1136,
+        "endChar": 28
+      },
+      "revId": "e7590fd4b436a7c5bb834c9479ce16c9966631e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de10291e_e4aebe9b",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-21T12:53:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "41f271b6_0453bd5e",
       "range": {
         "startLine": 1136,
         "startChar": 12,
