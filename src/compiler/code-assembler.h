@@ -27,6 +27,7 @@
 #include "src/objects/object-type.h"
 #include "src/objects/objects.h"
 #include "src/runtime/runtime.h"
+#include "src/wasm/wasm-builtin-list.h"
 #include "src/zone/zone-containers.h"
 
 namespace v8 {
@@ -1267,11 +1268,34 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   // builtin.
   //
 
+  Builtin builtin();
+
+  // If the current code is running on a secondary stack, move the stack pointer
+  // to the central stack (but not the frame pointer) and adjust the stack
+  // limit. Returns the old stack pointer, or nullptr if no switch was
+  // performed.
+  TNode<RawPtrT> SwitchToTheCentralStackIfNeeded();
+  TNode<RawPtrT> SwitchToTheCentralStack();
+  // Switch the SP back to the secondary stack after switching to the central
+  // stack.
+  void SwitchFromTheCentralStack(TNode<RawPtrT> old_sp);
+
   template <typename T = Object, class... TArgs>
   TNode<T> CallBuiltin(Builtin id, TNode<Object> context, TArgs... args) {
+    TNode<RawPtrT> old_sp;
+    bool maybe_needs_switch = wasm::BuiltinLookup::IsWasmBuiltinId(builtin()) &&
+                              !wasm::BuiltinLookup::IsWasmBuiltinId(id);
+    if (maybe_needs_switch) {
+      old_sp = SwitchToTheCentralStackIfNeeded();
+    }
     Callable callable = Builtins::CallableFor(isolate(), id);
     TNode<Code> target = HeapConstantNoHole(callable.code());
-    return CallStub<T>(callable.descriptor(), target, context, args...);
+    TNode<T> call =
+        CallStub<T>(callable.descriptor(), target, context, args...);
+    if (maybe_needs_switch) {
+      SwitchFromTheCentralStack(old_sp);
+    }
+    return call;
   }
 
   template <class... TArgs>
