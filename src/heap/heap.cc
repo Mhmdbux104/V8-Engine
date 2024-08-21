@@ -2075,7 +2075,7 @@ void Heap::StartIncrementalMarkingIfAllocationLimitIsReached(
           ExecutionAccess access(isolate());
           isolate()->stack_guard()->RequestStartIncrementalMarking();
           if (auto* job = incremental_marking()->incremental_marking_job()) {
-            job->ScheduleTask();
+            job->ScheduleTask(TaskPriority::kUserVisible);
           }
         }
         break;
