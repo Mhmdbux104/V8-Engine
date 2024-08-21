@@ -182,6 +182,30 @@
       },
       "revId": "c859108210373ad258e0a58f2bc0af76cac89847",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466c2a1b_3abe4135",
+        "filename": "include/v8-traced-handle.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-21T21:52:20Z",
+      "side": 1,
+      "message": "The pattern of using friends and not exposing `internal` types is well used all over the place of the API. We definitely don\u0027t want to make it easy for `internal` types to leak so they should not be on public APIs.\n\nI think we should stick to this well established patterns.",
+      "parentUuid": "7a731bee_cd158575",
+      "range": {
+        "startLine": 82,
+        "startChar": 27,
+        "endLine": 82,
+        "endChar": 44
+      },
+      "revId": "c859108210373ad258e0a58f2bc0af76cac89847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
