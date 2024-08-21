@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5b17d62_ce844676",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-21T12:33:02Z",
+      "side": 1,
+      "message": "Your suggestion seems to be missing the check that the optional is not empty, did you mean:\n\n    FullObjectSlot parameters_limit(\n        type \u003d\u003d WASM_TO_JS \u0026\u0026 iterator_-\u003ewasm_stack() !\u003d nullptr\n          \u0026\u0026 iterator_-\u003ewasm_stack()-\u003estack_switch_info().has_value()\n            ? iterator_-\u003ewasm_stack()-\u003estack_switch_info()-\u003esp\n            : frame_header_base.address() - spill_slot_space);\n\n?\nThere\u0027s a bit of a repetition there so I find it less convincing.",
+      "parentUuid": "89fd9325_761de355",
+      "range": {
+        "startLine": 1711,
+        "startChar": 52,
+        "endLine": 1711,
+        "endChar": 70
+      },
+      "revId": "e7590fd4b436a7c5bb834c9479ce16c9966631e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "304c046c_69a07295",
         "filename": "src/execution/frames.cc",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2024-08-21T11:02:10Z",
       "side": 1,
       "message": "So in case of stack switching, this returns the lowest address used for a parameter _on the central stack_?\nWe\u0027re iterating from `parameters_base` to `parameters_limit` right below, so it\u0027s important that they\u0027re both computed to point into the same stack. I would appreciate some comments and/or renamings; as it stands, we\u0027re iterating from `sp()` to `maybe_stack_switch-\u003esp`, and it\u0027s not obvious that that\u0027s the correct behavior (especially in light of the comment on `StackSwitchInfo::sp`; see also my comment there).",
+      "range": {
+        "startLine": 1727,
+        "startChar": 52,
+        "endLine": 1727,
+        "endChar": 56
+      },
+      "revId": "e7590fd4b436a7c5bb834c9479ce16c9966631e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8667c2c_3bbb63d4",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-21T12:33:02Z",
+      "side": 1,
+      "message": "I added some diagrams and comments, I hope that it helps.",
+      "parentUuid": "304c046c_69a07295",
       "range": {
         "startLine": 1727,
         "startChar": 52,
@@ -77,6 +125,30 @@
       "writtenOn": "2024-08-21T11:02:10Z",
       "side": 1,
       "message": "Both comments above (inlining suggestion for `maybe_stack_switch`, and clarification request for `-\u003esp`/`sp()`) apply in this section as well.",
+      "range": {
+        "startLine": 1954,
+        "startChar": 52,
+        "endLine": 1954,
+        "endChar": 70
+      },
+      "revId": "e7590fd4b436a7c5bb834c9479ce16c9966631e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5e6873_6985c64d",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-21T12:33:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "570eb528_ad8dcb16",
       "range": {
         "startLine": 1954,
         "startChar": 52,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a67a075_8e2a924b",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-21T12:33:02Z",
+      "side": 1,
+      "message": "Your understanding seems correct, but I strongly reject the `central_stack_limit` suggestion, because this is not the actual stack limit (in the sense of stack checks / stack overflow). This is only the address of the end/beginning of a different segment in the central stack area.\n\nI think `sp` makes sense with the full context of how the stack-switch works: the wasm-to-js wrapper is effectively split across the two stacks during its full execution, with the FP pointing in the secondary stack and the SP pointing in the central stack.\n\nIn any case I agree that this can be confusing, I renamed it to `source_fp` and `target_sp`. In the context of a stack-switch, I hope it makes it clear that they are in different stacks, but I\u0027m open to other suggestions (see also replies below).",
+      "parentUuid": "0628d60f_f9b14a81",
+      "range": {
+        "startLine": 63,
+        "startChar": 14,
+        "endLine": 63,
+        "endChar": 64
+      },
+      "revId": "e7590fd4b436a7c5bb834c9479ce16c9966631e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0cb3368_2f637110",
         "filename": "src/wasm/wasm-external-refs.cc",
         "patchSetId": 3
@@ -123,6 +219,30 @@
       "writtenOn": "2024-08-21T11:02:10Z",
       "side": 1,
       "message": "This is one snippet that seems to contradict the comment in `stacks.h:63`: this value is *not* the `SP of the frame that switched to the central stack`.",
+      "range": {
+        "startLine": 1033,
+        "startChar": 35,
+        "endLine": 1033,
+        "endChar": 70
+      },
+      "revId": "e7590fd4b436a7c5bb834c9479ce16c9966631e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f17360_01183e92",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-21T12:33:02Z",
+      "side": 1,
+      "message": "See rationale above: it is the value of the SP register during the execution of the wasm-to-js code. So in this sense it is in fact the SP of that frame, even though it is not in the same stack as its FP.",
+      "parentUuid": "d0cb3368_2f637110",
       "range": {
         "startLine": 1033,
         "startChar": 35,
@@ -146,6 +266,30 @@
       "writtenOn": "2024-08-21T11:02:10Z",
       "side": 1,
       "message": "This is another snippet that seems to contradict the comment from `stacks.h:63`: the value stored on the C++ side is the `central_stack_sp`, whereas the switching frame\u0027s SP is loaded as `old_sp` below (and, funkily enough, persisted across the back-and-forth stack switching by having the register allocator spill it to the suspended stack and restore it from there).",
+      "range": {
+        "startLine": 1136,
+        "startChar": 12,
+        "endLine": 1136,
+        "endChar": 28
+      },
+      "revId": "e7590fd4b436a7c5bb834c9479ce16c9966631e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f271b6_0453bd5e",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-21T12:33:02Z",
+      "side": 1,
+      "message": "I would rephrase it by saying that there is an inherent ambiguity in calling it \"sp\" because there is an \"old sp\" and a \"new sp\", and I hope I resolved that ambiguity by renaming it to \"target sp\".\nI can see how it could be viewed differently though. I would also be happy with calling it \"central_stack_sp\" for example if you think the current naming is still too ambiguous.",
+      "parentUuid": "13b56e85_e37b6ef9",
       "range": {
         "startLine": 1136,
         "startChar": 12,
