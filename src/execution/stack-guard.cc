@@ -91,9 +91,7 @@ void StackGuard::AdjustStackLimitForSimulator() {
   // If the current limits are special (e.g. due to a pending interrupt) then
   // leave them alone.
   uintptr_t jslimit = SimulatorStack::JsLimitFromCLimit(isolate_, climit);
-  if (thread_local_.jslimit() == thread_local_.real_jslimit_) {
-    thread_local_.set_jslimit(jslimit);
-  }
+  SetStackLimitInternal(access, climit, jslimit);
 }
 
 void StackGuard::PushInterruptsScope(InterruptsScope* scope) {
