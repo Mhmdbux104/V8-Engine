@@ -139,6 +139,24 @@
       "parentUuid": "29eff7af_6cd7d46c",
       "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd8adf1_b7e38262",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-21T06:19:01Z",
+      "side": 1,
+      "message": "Sorry for the unclear description.\n````\n5. invocation count before deoptimization (z \u003d invocation_count_for_turbofan (5000) - current_budget / bytecode_length)\n````\nz is spent invocation budget between start to maglev compile and deoptimization.\nWe reset invocation budget to invocation_count_for_turbofan (5000) at the same with start to maglev compile.",
+      "parentUuid": "ff0ab22a_a0d5e6f0",
+      "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
