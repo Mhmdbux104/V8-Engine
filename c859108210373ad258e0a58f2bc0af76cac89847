@@ -158,6 +158,30 @@
       },
       "revId": "c859108210373ad258e0a58f2bc0af76cac89847",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a731bee_cd158575",
+        "filename": "include/v8-traced-handle.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-08-21T17:35:19Z",
+      "side": 1,
+      "message": "Couldn\u0027t embedders just use the \"declare an instance of the friend class\" hack the existing callers are doing, though? If it\u0027s really important to prevent access, maybe we should change to PassKeys and/or friend the specific existing calling classes.\n\n(I\u0027m also wondering if, if this is less about \"prevent access\" and more just about making sure people don\u0027t accidentally do silly things, returning the `internal::` type is sufficient to make this inconvenient and obviously unsuitable for public use. Or maybe moving the accessor class into this header, but putting it inside the `internal` namespace. Or something. Maybe I\u0027m overthinking all this; private methods accessed externally and friendship are code smells to me.)",
+      "parentUuid": "a1d92369_79af5e0e",
+      "range": {
+        "startLine": 82,
+        "startChar": 27,
+        "endLine": 82,
+        "endChar": 44
+      },
+      "revId": "c859108210373ad258e0a58f2bc0af76cac89847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
