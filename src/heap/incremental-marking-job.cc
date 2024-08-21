@@ -43,7 +43,12 @@ class IncrementalMarkingJob::Task final : public CancelableTask {
   const StackState stack_state_;
 };
 
-IncrementalMarkingJob::IncrementalMarkingJob(Heap* heap) : heap_(heap) {
+IncrementalMarkingJob::IncrementalMarkingJob(Heap* heap)
+    : heap_(heap),
+      user_blocking_task_runner_(
+          heap->GetForegroundTaskRunner(TaskPriority::kUserBlocking)),
+      user_visible_task_runner_(
+          heap->GetForegroundTaskRunner(TaskPriority::kUserVisible)) {
   CHECK(v8_flags.incremental_marking_task);
 }
 
@@ -54,8 +59,13 @@ void IncrementalMarkingJob::ScheduleTask(TaskPriority priority) {
     return;
   }
 
-  std::shared_ptr<v8::TaskRunner> task_runner =
-      heap_->GetForegroundTaskRunner(priority);
+  IncrementalMarking* incremental_marking = heap_->incremental_marking();
+  v8::TaskRunner* task_runner =
+      v8_flags.incremental_marking_start_user_visible &&
+              incremental_marking->IsStopped() &&
+              priority != TaskPriority::kUserBlocking
+          ? user_visible_task_runner_.get()
+          : user_blocking_task_runner_.get();
   const bool non_nestable_tasks_enabled =
       task_runner->NonNestableTasksEnabled();
   auto task = std::make_unique<Task>(heap_->isolate(), this,
