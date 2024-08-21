@@ -16,6 +16,23 @@
       "message": "Stephen, it looks like the last change reset the vote. Could you take a look again?",
       "revId": "12ba078e472f8a646e53e9336c7453051b2dbc64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24bc1695_f405946f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-08-21T14:34:02Z",
+      "side": 1,
+      "message": "Thanks for reviews!",
+      "revId": "12ba078e472f8a646e53e9336c7453051b2dbc64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
