@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a0683eed_f5db6a56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-21T13:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b95bfb7_35d16443",
+      "revId": "aa87503bb0e4b52ae405a1dd4362e4920a355c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "74eefe40_4ab8a694",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -65,6 +83,30 @@
       "writtenOn": "2024-08-21T11:37:09Z",
       "side": 1,
       "message": "Here and below in this function: `CHECK_IMPLIES()`",
+      "range": {
+        "startLine": 514,
+        "startChar": 26,
+        "endLine": 514,
+        "endChar": 31
+      },
+      "revId": "aa87503bb0e4b52ae405a1dd4362e4920a355c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50eacf06_33313c65",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-21T13:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e30875a2_4eca7762",
       "range": {
         "startLine": 514,
         "startChar": 26,
@@ -135,6 +177,30 @@
       "writtenOn": "2024-08-21T11:37:09Z",
       "side": 1,
       "message": "CHECK_IMPLIES",
+      "range": {
+        "startLine": 725,
+        "startChar": 4,
+        "endLine": 725,
+        "endChar": 9
+      },
+      "revId": "aa87503bb0e4b52ae405a1dd4362e4920a355c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2979ec_3cbbf8a0",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-21T13:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fafe95c0_fea75a48",
       "range": {
         "startLine": 725,
         "startChar": 4,
