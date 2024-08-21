@@ -51,41 +51,69 @@ TEST_F(PageTest, SpaceIndexing) {
 
 TEST_F(PageTest, PredefinedSpaces) {
   using SpaceType = RawHeap::RegularSpaceType;
+  static constexpr auto kSingleNormalSpace =
+      RawHeap::RegularSpaceWithSingleNormalSpaceType::kNormal1;
   RawHeap& heap = GetRawHeap();
   {
     auto* gced = MakeGarbageCollected<GCed<1>>(GetAllocationHandle());
     BaseSpace& space = NormalPage::FromPayload(gced)->space();
-    EXPECT_EQ(heap.Space(SpaceType::kNormal1), &space);
+    if (internal::SingleNormalSpaceFlag::Get()) {
+      EXPECT_EQ(heap.Space(kSingleNormalSpace), &space);
+    } else {
+      EXPECT_EQ(heap.Space(SpaceType::kNormal1), &space);
+    }
     EXPECT_EQ(0u, space.index());
     EXPECT_FALSE(space.is_large());
   }
   {
     auto* gced = MakeGarbageCollected<GCed<32>>(GetAllocationHandle());
     BaseSpace& space = NormalPage::FromPayload(gced)->space();
-    EXPECT_EQ(heap.Space(SpaceType::kNormal2), &space);
-    EXPECT_EQ(1u, space.index());
+    if (internal::SingleNormalSpaceFlag::Get()) {
+      EXPECT_EQ(heap.Space(kSingleNormalSpace), &space);
+      EXPECT_EQ(0u, space.index());
+    } else {
+      EXPECT_EQ(heap.Space(SpaceType::kNormal2), &space);
+      EXPECT_EQ(1u, space.index());
+    }
     EXPECT_FALSE(space.is_large());
   }
   {
     auto* gced = MakeGarbageCollected<GCed<64>>(GetAllocationHandle());
     BaseSpace& space = NormalPage::FromPayload(gced)->space();
-    EXPECT_EQ(heap.Space(SpaceType::kNormal3), &space);
-    EXPECT_EQ(2u, space.index());
+    if (internal::SingleNormalSpaceFlag::Get()) {
+      EXPECT_EQ(heap.Space(kSingleNormalSpace), &space);
+      EXPECT_EQ(0u, space.index());
+    } else {
+      EXPECT_EQ(heap.Space(SpaceType::kNormal3), &space);
+      EXPECT_EQ(2u, space.index());
+    }
     EXPECT_FALSE(space.is_large());
   }
   {
     auto* gced = MakeGarbageCollected<GCed<128>>(GetAllocationHandle());
     BaseSpace& space = NormalPage::FromPayload(gced)->space();
-    EXPECT_EQ(heap.Space(SpaceType::kNormal4), &space);
-    EXPECT_EQ(3u, space.index());
+    if (internal::SingleNormalSpaceFlag::Get()) {
+      EXPECT_EQ(heap.Space(kSingleNormalSpace), &space);
+      EXPECT_EQ(0u, space.index());
+    } else {
+      EXPECT_EQ(heap.Space(SpaceType::kNormal4), &space);
+      EXPECT_EQ(3u, space.index());
+    }
     EXPECT_FALSE(space.is_large());
   }
   {
     auto* gced = MakeGarbageCollected<GCed<2 * kLargeObjectSizeThreshold>>(
         GetAllocationHandle());
     BaseSpace& space = NormalPage::FromPayload(gced)->space();
-    EXPECT_EQ(heap.Space(SpaceType::kLarge), &space);
-    EXPECT_EQ(4u, space.index());
+    if (internal::SingleNormalSpaceFlag::Get()) {
+      EXPECT_EQ(
+          heap.Space(RawHeap::RegularSpaceWithSingleNormalSpaceType::kLarge),
+          &space);
+      EXPECT_EQ(1u, space.index());
+    } else {
+      EXPECT_EQ(heap.Space(SpaceType::kLarge), &space);
+      EXPECT_EQ(4u, space.index());
+    }
     EXPECT_TRUE(space.is_large());
   }
 }

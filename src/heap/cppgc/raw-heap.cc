@@ -16,16 +16,37 @@ RawHeap::RawHeap(
     HeapBase* heap,
     const std::vector<std::unique_ptr<CustomSpaceBase>>& custom_spaces)
     : main_heap_(heap) {
-  size_t i = 0;
-  for (; i < static_cast<size_t>(RegularSpaceType::kLarge); ++i) {
-    spaces_.push_back(std::make_unique<NormalPageSpace>(this, i, false));
-  }
-  spaces_.push_back(std::make_unique<LargePageSpace>(
-      this, static_cast<size_t>(RegularSpaceType::kLarge)));
-  DCHECK_EQ(kNumberOfRegularSpaces, spaces_.size());
-  for (size_t j = 0; j < custom_spaces.size(); j++) {
+  if (internal::SingleNormalSpaceFlag::Get()) {
     spaces_.push_back(std::make_unique<NormalPageSpace>(
-        this, kNumberOfRegularSpaces + j, custom_spaces[j]->IsCompactable()));
+        this,
+        static_cast<size_t>(RegularSpaceTypeWithSingleNormalSpace::kNormal1),
+        false));
+    spaces_.push_back(std::make_unique<NormalPageSpace>(
+        this,
+        static_cast<size_t>(
+            RegularSpaceTypeWithSingleNormalSpace::kNormalFinalizable1),
+        false));
+    spaces_.push_back(std::make_unique<LargePageSpace>(
+        this,
+        static_cast<size_t>(RegularSpaceTypeWithSingleNormalSpace::kLarge)));
+    DCHECK_EQ(kNumberOfRegularSpacesWithSingleNormalSpace, spaces_.size());
+    for (size_t i = 0; i < custom_spaces.size(); i++) {
+      spaces_.push_back(std::make_unique<NormalPageSpace>(
+          this, kNumberOfRegularSpacesWithSingleNormalSpace + i,
+          custom_spaces[i]->IsCompactable()));
+    }
+  } else {
+    for (size_t i = 0; i < static_cast<size_t>(RegularSpaceType::kLarge); ++i) {
+      spaces_.push_back(std::make_unique<NormalPageSpace>(this, i, false));
+    }
+    spaces_.push_back(std::make_unique<LargePageSpace>(
+        this, static_cast<size_t>(RegularSpaceType::kLarge)));
+    DCHECK_EQ(kNumberOfRegularSpaces, spaces_.size());
+
+    for (size_t i = 0; i < custom_spaces.size(); i++) {
+      spaces_.push_back(std::make_unique<NormalPageSpace>(
+          this, kNumberOfRegularSpaces + i, custom_spaces[i]->IsCompactable()));
+    }
   }
 }
 

@@ -142,8 +142,7 @@ void* ObjectAllocator::OutOfLineAllocateImpl(NormalPageSpace& space,
 
   // If this allocation is big enough, allocate a large object.
   if (size >= kLargeObjectSizeThreshold) {
-    auto& large_space = LargePageSpace::From(
-        *raw_heap_.Space(RawHeap::RegularSpaceType::kLarge));
+    auto& large_space = LargePageSpace::From(*raw_heap_.GetLargePageSpace());
     // LargePage has a natural alignment that already satisfies
     // `kMaxSupportedAlignment`.
     void* result = TryAllocateLargeObject(page_backend_, large_space,

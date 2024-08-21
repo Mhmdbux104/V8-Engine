@@ -12,12 +12,14 @@
 #include "include/cppgc/heap.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
+#include "src/heap/cppgc/platform.h"
 
 namespace cppgc {
 namespace internal {
 
 class HeapBase;
 class BaseSpace;
+class LargePageSpace;
 
 // RawHeap is responsible for space management.
 class V8_EXPORT_PRIVATE RawHeap final {
@@ -40,8 +42,17 @@ class V8_EXPORT_PRIVATE RawHeap final {
     kLarge,
   };
 
+  enum class RegularSpaceTypeWithSingleNormalSpace : uint8_t {
+    kNormal1,
+    kNormalFinalizable1,
+    kLarge,
+  };
+
   static constexpr size_t kNumberOfRegularSpaces =
       static_cast<size_t>(RegularSpaceType::kLarge) + 1;
+
+  static constexpr size_t kNumberOfRegularSpacesWithSingleNormalSpace =
+      static_cast<size_t>(RegularSpaceTypeWithSingleNormalSpace::kLarge) + 1;
 
   using Spaces = std::vector<std::unique_ptr<BaseSpace>>;
   using iterator = Spaces::iterator;
@@ -61,12 +72,10 @@ class V8_EXPORT_PRIVATE RawHeap final {
   iterator end() { return spaces_.end(); }
   const_iterator end() const { return spaces_.end(); }
 
-  iterator custom_begin() { return std::next(begin(), kNumberOfRegularSpaces); }
-  iterator custom_end() { return end(); }
-
   size_t size() const { return spaces_.size(); }
 
   BaseSpace* Space(RegularSpaceType type) {
+    DCHECK(!internal::SingleNormalSpaceFlag::Get());
     const size_t index = static_cast<size_t>(type);
     DCHECK_GT(kNumberOfRegularSpaces, index);
     return Space(index);
@@ -75,11 +84,30 @@ class V8_EXPORT_PRIVATE RawHeap final {
     return const_cast<RawHeap&>(*this).Space(space);
   }
 
+  BaseSpace* Space(RegularSpaceTypeWithSingleNormalSpace type) {
+    DCHECK(internal::SingleNormalSpaceFlag::Get());
+    const size_t index = static_cast<size_t>(type);
+    DCHECK_GT(kNumberOfRegularSpacesWithSingleNormalSpace, index);
+    return Space(index);
+  }
+  const BaseSpace* Space(RegularSpaceTypeWithSingleNormalSpace space) const {
+    return const_cast<RawHeap&>(*this).Space(space);
+  }
+
   BaseSpace* CustomSpace(CustomSpaceIndex space_index) {
     return Space(SpaceIndexForCustomSpace(space_index));
   }
+
   const BaseSpace* CustomSpace(CustomSpaceIndex space_index) const {
     return const_cast<RawHeap&>(*this).CustomSpace(space_index);
+  }
+
+  BaseSpace* GetLargePageSpace() {
+    if (internal::SingleNormalSpaceFlag::Get()) {
+      return Space(RawHeap::RegularSpaceTypeWithSingleNormalSpace::kLarge);
+    } else {
+      return Space(RawHeap::RegularSpaceType::kLarge);
+    }
   }
 
   HeapBase* heap() { return main_heap_; }
@@ -87,6 +115,11 @@ class V8_EXPORT_PRIVATE RawHeap final {
 
  private:
   size_t SpaceIndexForCustomSpace(CustomSpaceIndex space_index) const {
+    if (internal::SingleNormalSpaceFlag::Get()) {
+      DCHECK_LT(space_index.value,
+                spaces_.size() - kNumberOfRegularSpacesWithSingleNormalSpace);
+      return kNumberOfRegularSpacesWithSingleNormalSpace + space_index.value;
+    }
     DCHECK_LT(space_index.value, spaces_.size() - kNumberOfRegularSpaces);
     return kNumberOfRegularSpaces + space_index.value;
   }
