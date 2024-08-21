@@ -272,6 +272,7 @@ class WasmFrameConstants : public TypedFrameConstants {
   static constexpr int kProtectedInstructionReturnAddressOffset = 1;
 };
 
+<<<<<<< HEAD   (e6286d Version 12.8.374.21)
 class WasmImportWrapperFrameConstants : public WasmFrameConstants {
  public:
   // FP-relative.
@@ -281,6 +282,31 @@ class WasmImportWrapperFrameConstants : public WasmFrameConstants {
       TYPED_FRAME_PUSHED_VALUE_OFFSET(2);
   DEFINE_TYPED_FRAME_SIZES(3);
 };
+=======
+#if V8_ENABLE_DRUMBRAKE
+class WasmInterpreterFrameConstants : public WasmFrameConstants {};
+
+// Fixed frame slots shared by the interpreter wasm-to-js wrapper.
+class WasmToJSInterpreterFrameConstants : public TypedFrameConstants {
+ public:
+  // This slot contains the number of slots at the top of the frame that need to
+  // be scanned by the GC.
+  static constexpr int kGCScanSlotCountOffset =
+      TYPED_FRAME_PUSHED_VALUE_OFFSET(0);
+
+  // The stack pointer at the moment of the JS function call.
+  static constexpr int kGCSPOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(1);
+};
+
+class WasmInterpreterCWasmEntryConstants : public TypedFrameConstants {
+ public:
+  // FP-relative:
+  static constexpr int kCEntryFPOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(0);
+  static constexpr int kSPFPOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(1);
+  DEFINE_TYPED_FRAME_SIZES(2);
+};
+#endif  // V8_ENABLE_DRUMBRAKE
+>>>>>>> CHANGE (241912 [wasm] Refactor central stack switches)
 
 class WasmExitFrameConstants : public WasmFrameConstants {
  public:
@@ -366,8 +392,6 @@ class WasmToJSWrapperConstants {
  public:
   // FP-relative.
   static constexpr size_t kSignatureOffset = 2 * kSystemPointerSize;
-  static constexpr size_t kCentralStackSPOffset = 3 * kSystemPointerSize;
-  static constexpr size_t kSecondaryStackLimitOffset = 4 * kSystemPointerSize;
 };
 #endif  // V8_ENABLE_WEBASSEMBLY
 
