@@ -16,6 +16,103 @@
       "message": "ok, thanks for the thorough review. ptal again.\n\nSince your last review I:\n* Use a pre-allocate, then initialize strategy as you suggested\n* Actually move the entries to the read only segment\n* Use a mutex to initialize the table, instead of letting the isolates race for it",
       "revId": "52213a79df37e63a8b6458b609ec60558f3ea300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "462f3c1c_c1b895d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-21T09:36:49Z",
+      "side": 1,
+      "message": "Nice, yeah this looks like a good approach!",
+      "revId": "52213a79df37e63a8b6458b609ec60558f3ea300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c765399a_a64d4460",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 7397,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-21T09:36:49Z",
+      "side": 1,
+      "message": "Nit: elsewhere, we abbreviate to `jdt`, but fine either way.",
+      "revId": "52213a79df37e63a8b6458b609ec60558f3ea300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cbd0f01_30148b89",
+        "filename": "src/heap/read-only-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-21T09:36:49Z",
+      "side": 1,
+      "message": "Nit: maybe this could be called `kCount`? Either way should be fine though",
+      "revId": "52213a79df37e63a8b6458b609ec60558f3ea300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1de6f72_4e308001",
+        "filename": "src/sandbox/external-entity-table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-21T09:36:49Z",
+      "side": 1,
+      "message": "Is this still needed? From what I can tell it\u0027s no longer used",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 47
+      },
+      "revId": "52213a79df37e63a8b6458b609ec60558f3ea300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081d567d_91ad8246",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-21T09:36:49Z",
+      "side": 1,
+      "message": "In `void JSDispatchTable::Mark(JSDispatchHandle handle)` we already check for the null handle. Maybe there we could just check if the entry is in the RO segment instead?",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 38
+      },
+      "revId": "52213a79df37e63a8b6458b609ec60558f3ea300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
