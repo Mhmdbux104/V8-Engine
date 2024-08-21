@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4d0ec3_825b794d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-21T14:24:11Z",
+      "side": 1,
+      "message": "LGTM. I didn\u0027t expect this to be *so much simpler* 😊\n\nAnd I think you can even drop a bit more code, see comments.",
+      "revId": "9b322ce067208fdb8a216cf61e3b0b9bf298ffa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7858c182_d7f7e093",
@@ -31,6 +48,93 @@
       "writtenOn": "2024-08-21T13:41:33Z",
       "side": 1,
       "message": "Just a new overload that takes directly the assembler instead of getting there from a Reducer (because the InstanceCache doesn\u0027t know any reducer).",
+      "revId": "9b322ce067208fdb8a216cf61e3b0b9bf298ffa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "787f4073_fa7af6e5",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-21T14:24:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7858c182_d7f7e093",
+      "revId": "9b322ce067208fdb8a216cf61e3b0b9bf298ffa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e16a4286_9757fb6e",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-21T14:24:11Z",
+      "side": 1,
+      "message": "For symmetry, add `DCHECK_NE(index_, graph_-\u003eBeginIndex());` here?",
+      "range": {
+        "startLine": 900,
+        "startChar": 23,
+        "endLine": 900,
+        "endChar": 35
+      },
+      "revId": "9b322ce067208fdb8a216cf61e3b0b9bf298ffa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c56b84_e2b60a8b",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5401,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-21T14:24:11Z",
+      "side": 1,
+      "message": "AFAICT these are just as dead as `set_mutable_field_value`, and then probably `num_mutable_fields_` and `memory_*_index_` can go as well.",
+      "range": {
+        "startLine": 5388,
+        "startChar": 4,
+        "endLine": 5401,
+        "endChar": 5
+      },
+      "revId": "9b322ce067208fdb8a216cf61e3b0b9bf298ffa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd82a6e5_35fe8dc3",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5453,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-21T14:24:11Z",
+      "side": 1,
+      "message": "No more! 😊",
+      "range": {
+        "startLine": 5453,
+        "startChar": 29,
+        "endLine": 5453,
+        "endChar": 67
+      },
       "revId": "9b322ce067208fdb8a216cf61e3b0b9bf298ffa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
