@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "357dc6c0_79a8acce",
+        "filename": "include/v8config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-08-21T13:14:44Z",
+      "side": 1,
+      "message": "I\u0027ve removed defined(__BIG_ENDIAN__) and added V8_TARGET_ARCH_PPC64 with an explicit check for AIX.",
+      "parentUuid": "e8c51d10_e956dd2b",
+      "range": {
+        "startLine": 978,
+        "startChar": 0,
+        "endLine": 978,
+        "endChar": 50
+      },
+      "revId": "72236bb33a4bee9c135759c1422a9279f2f71ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27a01ba0_c03905c5",
         "filename": "src/wasm/wasm-linkage.h",
         "patchSetId": 6
