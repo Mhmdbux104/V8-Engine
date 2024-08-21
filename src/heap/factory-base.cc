@@ -598,9 +598,9 @@ Handle<SharedFunctionInfo> FactoryBase<Impl>::NewSharedFunctionInfo(
   raw->CalculateConstructAsBuiltin();
   raw->set_kind(kind);
 
-#ifdef VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) raw->SharedFunctionInfoVerify(isolate());
-#endif  // VERIFY_HEAP
+#endif  //  defined(DEBUG) && defined(VERIFY_HEAP)
   return shared;
 }
 
@@ -1139,9 +1139,9 @@ Handle<SharedFunctionInfo> FactoryBase<Impl>::NewSharedFunctionInfo(
 
   DisallowGarbageCollection no_gc;
   shared->Init(read_only_roots(), isolate()->GetAndIncNextUniqueSfiId());
-#ifdef VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) shared->SharedFunctionInfoVerify(isolate());
-#endif  // VERIFY_HEAP
+#endif  //  defined(DEBUG) && defined(VERIFY_HEAP)
 
   return handle(shared, isolate());
 }

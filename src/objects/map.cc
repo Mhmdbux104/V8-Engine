@@ -1272,9 +1272,9 @@ Handle<Map> Map::Normalize(Isolate* isolate, Handle<Map> fast_map,
                                                      : *new_prototype,
                              mode)
                        .ToHandle(&new_map)) {
-#ifdef VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
     if (v8_flags.verify_heap) new_map->DictionaryMapVerify(isolate);
-#endif
+#endif  // defined(DEBUG) && defined(VERIFY_HEAP)
 #ifdef ENABLE_SLOW_DCHECKS
     if (v8_flags.enable_slow_asserts) {
       // The cached map should match newly created normalized map bit-by-bit,
@@ -1361,9 +1361,9 @@ Handle<Map> Map::CopyNormalized(Isolate* isolate, Handle<Map> map,
     raw->set_construction_counter(kNoSlackTracking);
   }
 
-#ifdef VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) result->DictionaryMapVerify(isolate);
-#endif
+#endif  // defined(DEBUG) && defined(VERIFY_HEAP)
 
   return result;
 }

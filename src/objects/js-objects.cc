@@ -3531,11 +3531,11 @@ void JSObject::MigrateInstance(Isolate* isolate,
   if (v8_flags.trace_migration) {
     object->PrintInstanceMigration(stdout, *original_map, *map);
   }
-#if VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) {
     object->JSObjectVerify(isolate);
   }
-#endif
+#endif  //  defined(DEBUG) && defined(VERIFY_HEAP)
 }
 
 // static
@@ -3551,11 +3551,11 @@ bool JSObject::TryMigrateInstance(Isolate* isolate,
   if (v8_flags.trace_migration && *original_map != object->map()) {
     object->PrintInstanceMigration(stdout, *original_map, object->map());
   }
-#if VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) {
     object->JSObjectVerify(isolate);
   }
-#endif
+#endif  //  defined(DEBUG) && defined(VERIFY_HEAP)
   return true;
 }
 

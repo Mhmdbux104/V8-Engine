@@ -1338,6 +1338,7 @@ void HeapObject::set_map(Tagged<Map> value, MemoryOrder order,
   // background threads.
   DCHECK_IMPLIES(mode != VerificationMode::kSafeMapTransition,
                  !LocalHeap::Current());
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap && !value.is_null()) {
     Heap* heap = GetHeapFromWritableObject(*this);
     if (mode == VerificationMode::kSafeMapTransition) {
@@ -1347,6 +1348,7 @@ void HeapObject::set_map(Tagged<Map> value, MemoryOrder order,
       HeapVerifier::VerifyObjectLayoutChange(heap, *this, value);
     }
   }
+#endif  // defined(DEBUG) && defined(VERIFY_HEAP)
   set_map_word(value, order);
   Heap::NotifyObjectLayoutChangeDone(*this);
 #ifndef V8_DISABLE_WRITE_BARRIERS

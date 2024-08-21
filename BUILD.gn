@@ -45,7 +45,7 @@ declare_args() {
   v8_etw_guid = ""
 
   # Sets -DVERIFY_HEAP.
-  v8_enable_verify_heap = ""
+  v8_enable_verify_heap = true
 
   # Sets -DVERIFY_PREDICTABLE
   v8_enable_verify_predictable = false

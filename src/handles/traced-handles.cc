@@ -196,11 +196,11 @@ void TracedHandles::Copy(const TracedNode& from_node, Address** to) {
              TracedReferenceStoreMode::kAssigningStore,
              TracedReferenceHandling::kDefault);
   SetSlotThreadSafe(to, o.location());
-#ifdef VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) {
     Object::ObjectVerify(Tagged<Object>(**to), isolate_);
   }
-#endif  // VERIFY_HEAP
+#endif  //  defined(DEBUG) && defined(VERIFY_HEAP)
 }
 
 void TracedHandles::Move(TracedNode& from_node, Address** from, Address** to) {

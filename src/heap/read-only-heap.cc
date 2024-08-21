@@ -170,12 +170,12 @@ void ReadOnlyHeap::OnCreateHeapObjectsComplete(Isolate* isolate) {
 
   InitFromIsolate(isolate);
 
-#ifdef VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) {
     HeapVerifier::VerifyReadOnlyHeap(isolate->heap());
     HeapVerifier::VerifyHeap(isolate->heap());
   }
-#endif
+#endif  //  defined(DEBUG) && defined(VERIFY_HEAP)
 }
 
 // Only for compressed spaces

@@ -596,9 +596,9 @@ void Context::VerifyExtensionSlot(Tagged<HeapObject> extension) {
 
 void Context::set_extension(Tagged<HeapObject> object, WriteBarrierMode mode) {
   DCHECK(scope_info()->HasContextExtensionSlot());
-#ifdef VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) VerifyExtensionSlot(object);
-#endif
+#endif  //  defined(DEBUG) && defined(VERIFY_HEAP)
   set(EXTENSION_INDEX, object, mode);
 }
 

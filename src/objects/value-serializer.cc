@@ -1559,7 +1559,7 @@ MaybeHandle<Object> ValueDeserializer::ReadObject() {
       v8_flags.verify_heap) {
     Object::ObjectVerify(*object, isolate_);
   }
-#endif
+#endif  // defined(DEBUG) && defined(VERIFY_HEAP)
 
   return result;
 }

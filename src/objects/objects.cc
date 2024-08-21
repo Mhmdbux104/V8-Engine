@@ -2564,11 +2564,11 @@ Maybe<bool> Object::SetDataProperty(LookupIterator* it, Handle<Object> value) {
     it->WriteDataValue(to_assign, false);
   }
 
-#if VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) {
     receiver->HeapObjectVerify(isolate);
   }
-#endif
+#endif  // defined(DEBUG) && defined(VERIFY_HEAP)
   return Just(true);
 }
 
@@ -2658,11 +2658,11 @@ Maybe<bool> Object::TransitionAndWriteDataProperty(
   // Write the property value.
   it->WriteDataValue(value, true);
 
-#if VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) {
     receiver->HeapObjectVerify(it->isolate());
   }
-#endif
+#endif  // defined(DEBUG) && defined(VERIFY_HEAP)
 
   return Just(true);
 }

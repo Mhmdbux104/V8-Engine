@@ -224,11 +224,11 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
       // parameter.
       istream->Finalize(*code, *reloc_info, code_desc_, isolate_->heap());
 
-#ifdef VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
       if (v8_flags.verify_heap) {
         HeapObject::VerifyCodePointer(isolate_, raw_istream);
       }
-#endif
+#endif  //  defined(DEBUG) && defined(VERIFY_HEAP)
     }
   }
 
@@ -1057,9 +1057,9 @@ Handle<String> Factory::NewCopiedSubstring(DirectHandle<String> str, int begin,
 
 Handle<String> Factory::NewProperSubString(Handle<String> str, int begin,
                                            int end) {
-#if VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) str->StringVerify(isolate());
-#endif
+#endif  //  defined(DEBUG) && defined(VERIFY_HEAP)
   DCHECK(begin > 0 || end < str->length());
 
   str = String::Flatten(isolate(), str);

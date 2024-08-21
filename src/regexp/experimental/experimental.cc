@@ -45,9 +45,9 @@ bool ExperimentalRegExp::IsCompiled(DirectHandle<IrRegExpData> re_data,
                                     Isolate* isolate) {
   DCHECK(v8_flags.enable_experimental_regexp_engine);
   DCHECK_EQ(re_data->type_tag(), RegExpData::Type::EXPERIMENTAL);
-#ifdef VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) re_data->IrRegExpDataVerify(isolate);
-#endif
+#endif  // defined(DEBUG) && defined(VERIFY_HEAP)
 
   static constexpr bool kIsLatin1 = true;
   return re_data->has_bytecode(kIsLatin1);
@@ -112,9 +112,9 @@ bool ExperimentalRegExp::Compile(Isolate* isolate,
                                  DirectHandle<IrRegExpData> re_data) {
   DCHECK(v8_flags.enable_experimental_regexp_engine);
   DCHECK_EQ(re_data->type_tag(), RegExpData::Type::EXPERIMENTAL);
-#ifdef VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) re_data->IrRegExpDataVerify(isolate);
-#endif
+#endif  // defined(DEBUG) && defined(VERIFY_HEAP)
 
   DirectHandle<String> source(re_data->source(), isolate);
   if (v8_flags.trace_experimental_regexp_engine) {
@@ -220,9 +220,9 @@ MaybeHandle<Object> ExperimentalRegExp::Exec(
     Handle<RegExpMatchInfo> last_match_info, RegExp::ExecQuirks exec_quirks) {
   DCHECK(v8_flags.enable_experimental_regexp_engine);
   DCHECK_EQ(regexp_data->type_tag(), RegExpData::Type::EXPERIMENTAL);
-#ifdef VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) regexp_data->IrRegExpDataVerify(isolate);
-#endif
+#endif  // defined(DEBUG) && defined(VERIFY_HEAP)
 
   if (!IsCompiled(regexp_data, isolate) && !Compile(isolate, regexp_data)) {
     DCHECK(isolate->has_exception());

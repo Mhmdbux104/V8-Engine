@@ -579,11 +579,11 @@ void LookupIterator::ReconfigureDataProperty(Handle<Object> value,
 
   WriteDataValue(value, true);
 
-#if VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) {
     holder->HeapObjectVerify(isolate());
   }
-#endif
+#endif  // defined(DEBUG) && defined(VERIFY_HEAP)
 }
 
 // Can only be called when the receiver is a JSObject, or when the name is a
@@ -827,11 +827,11 @@ void LookupIterator::TransitionToAccessorProperty(
 
   TransitionToAccessorPair(pair, attributes);
 
-#if VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) {
     receiver->JSObjectVerify(isolate());
   }
-#endif
+#endif  //  defined(DEBUG) && defined(VERIFY_HEAP)
 }
 
 void LookupIterator::TransitionToAccessorPair(Handle<Object> pair,

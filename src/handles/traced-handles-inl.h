@@ -125,11 +125,11 @@ FullObjectSlot TracedHandles::Create(
   if (needs_black_allocation) {
     WriteBarrier::MarkingFromGlobalHandle(object);
   }
-#ifdef VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (i::v8_flags.verify_heap) {
     Object::ObjectVerify(*result_slot, isolate_);
   }
-#endif  // VERIFY_HEAP
+#endif  //  defined(DEBUG) && defined(VERIFY_HEAP)
   return result_slot;
 }
 

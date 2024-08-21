@@ -809,11 +809,11 @@ namespace api_internal {
 i::Address* GlobalizeReference(i::Isolate* i_isolate, i::Address value) {
   API_RCS_SCOPE(i_isolate, Persistent, New);
   i::Handle<i::Object> result = i_isolate->global_handles()->Create(value);
-#ifdef VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (i::v8_flags.verify_heap) {
     i::Object::ObjectVerify(i::Tagged<i::Object>(value), i_isolate);
   }
-#endif  // VERIFY_HEAP
+#endif  //  defined(DEBUG) && defined(VERIFY_HEAP)
   return result.location();
 }
 

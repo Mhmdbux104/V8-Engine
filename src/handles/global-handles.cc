@@ -638,11 +638,11 @@ Handle<Object> GlobalHandles::CopyGlobal(Address* location) {
   DCHECK_NOT_NULL(location);
   GlobalHandles* global_handles =
       Node::FromLocation(location)->global_handles();
-#ifdef VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) {
     Object::ObjectVerify(Tagged<Object>(*location), global_handles->isolate());
   }
-#endif  // VERIFY_HEAP
+#endif  //  defined(DEBUG) && defined(VERIFY_HEAP)
   return global_handles->Create(*location);
 }
 

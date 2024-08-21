@@ -437,11 +437,11 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
     }
   }
 
-#ifdef VERIFY_HEAP
+#if defined(DEBUG) && defined(VERIFY_HEAP)
   if (v8_flags.verify_heap) {
     Object::ObjectVerify(value, isolate);
   }
-#endif
+#endif  //  defined(DEBUG) && defined(VERIFY_HEAP)
 
   // Update the pending exception flag and return the value.
   bool has_exception = IsException(value, isolate);
