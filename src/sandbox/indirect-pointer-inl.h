@@ -7,10 +7,12 @@
 
 #include "include/v8-internal.h"
 #include "src/base/atomic-utils.h"
+#include "src/heap/memory-chunk.h"
 #include "src/sandbox/code-pointer-table-inl.h"
 #include "src/sandbox/indirect-pointer.h"
 #include "src/sandbox/isolate-inl.h"
 #include "src/sandbox/trusted-pointer-table-inl.h"
+#include "src/sandbox/trusted-pointer-table.h"
 
 namespace v8 {
 namespace internal {
@@ -31,9 +33,17 @@ V8_INLINE void InitSelfIndirectPointerField(Address field_address,
     handle = GetProcessWideCodePointerTable()->AllocateAndInitializeEntry(
         space, host.address(), kNullAddress, kDefaultCodeEntrypointTag);
   } else {
-    TrustedPointerTable::Space* space = isolate.GetTrustedPointerTableSpace();
-    handle = isolate.GetTrustedPointerTable().AllocateAndInitializeEntry(
-        space, host.ptr(), tag);
+    bool host_in_shared_space =
+        MemoryChunk::FromHeapObject(host)->InWritableSharedSpace();
+    IsolateForSandbox isolate_for_allocation =
+        host_in_shared_space ? isolate.GetSharedSpaceIsolate() : isolate;
+    TrustedPointerTable::Space* space =
+        isolate_for_allocation.GetTrustedPointerTableSpace();
+    handle = isolate_for_allocation.GetTrustedPointerTable()
+                 .AllocateAndInitializeEntry(space, host.ptr(), tag);
+    if (host_in_shared_space) {
+      handle = TrustedPointerTable::TagHandleAsInSharedObject(handle);
+    }
   }
 
   // Use a Release_Store to ensure that the store of the pointer into the table
@@ -90,7 +100,13 @@ V8_INLINE Tagged<Object> ReadIndirectPointerField(Address field_address,
   } else if constexpr (tag == kCodeIndirectPointerTag) {
     return ResolveCodePointerHandle(handle);
   } else {
-    return ResolveTrustedPointerHandle<tag>(handle, isolate);
+    bool host_in_shared_space =
+        TrustedPointerTable::IsHandleInSharedObject(handle);
+    DCHECK_EQ(host_in_shared_space,
+              MemoryChunk::FromAddress(field_address)->InWritableSharedSpace());
+    return ResolveTrustedPointerHandle<tag>(
+        handle,
+        host_in_shared_space ? isolate.GetSharedSpaceIsolate() : isolate);
   }
 #else
   UNREACHABLE();
