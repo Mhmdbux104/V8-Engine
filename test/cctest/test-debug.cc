@@ -4861,7 +4861,7 @@ TEST(DebugEvaluateImportMetaInScript) {
 
 static v8::MaybeLocal<v8::Module> UnexpectedModuleResolveCallback(
     v8::Local<v8::Context> context, v8::Local<v8::String> specifier,
-    v8::Local<v8::FixedArray> import_assertions,
+    v8::Local<v8::FixedArray> import_attributes,
     v8::Local<v8::Module> referrer) {
   CHECK_WITH_MSG(false, "Unexpected call to resolve callback");
 }
