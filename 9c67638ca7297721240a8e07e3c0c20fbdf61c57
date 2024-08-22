@@ -152,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53411fe2_6a6f8e88",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T16:02:42Z",
+      "side": 1,
+      "message": "Sorry, I had missed you removed it. This is fine then.",
+      "parentUuid": "e62984db_4aac3d98",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 62
+      },
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c667c110_6e5c3cb3",
@@ -259,6 +283,30 @@
       "side": 1,
       "message": "The error above doesn\u0027t trigger the reparsing, but spread args errors do. I simplified the code to `(()\u003d\u003e{})(1, ...y)` and added a comment.",
       "parentUuid": "832b7cca_c1a595ed",
+      "range": {
+        "startLine": 12,
+        "startChar": 17,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3456aedd_a6cce171",
+        "filename": "test/mjsunit/decorators/auto-accessors-reparsing.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T16:02:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "14141bc2_121e6a10",
       "range": {
         "startLine": 12,
         "startChar": 17,
