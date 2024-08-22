@@ -1652,6 +1652,8 @@ void BytecodeGenerator::GenerateBytecodeBody() {
               !IsAsyncGeneratorFunction(function_kind())) ||
              IsModuleWithTopLevelAwait(function_kind())) {
     GenerateAsyncFunctionBody();
+  } else if (IsAsyncGeneratorFunction(function_kind())) {
+    GenerateAsyncGeneratorFunctionBody();
   } else {
     GenerateBodyStatements();
   }
@@ -1820,6 +1822,54 @@ void BytecodeGenerator::GenerateAsyncFunctionBody() {
             .CallRuntime(Runtime::kInlineAsyncFunctionReject, args);
         // TODO(358404372): Should this return have a statement position?
         // Without one it is not possible to apply a debugger breakpoint.
+        BuildReturn(kNoSourcePosition);
+      },
+      catch_prediction());
+}
+
+void BytecodeGenerator::GenerateAsyncGeneratorFunctionBody() {
+  DCHECK(IsAsyncGeneratorFunction(function_kind()));
+  set_catch_prediction(HandlerTable::ASYNC_AWAIT);
+
+  // For ES2017 Async Generators, we produce:
+  //
+  // try {
+  //   InitialYield;
+  //   ...body...;
+  //   // fall through to the implicit return after the try-finally
+  // } catch (.catch) {
+  //   %AsyncGeneratorReject(generator, .catch);
+  // } finally {
+  //   %_GeneratorClose(generator);
+  // }
+  //
+  // - InitialYield yields the actual generator object.
+  // - Any return statement inside the body will have its argument wrapped
+  //   in an iterator result object with a "done" property set to `true`.
+  // - If the generator terminates for whatever reason, we must close it.
+  //   Hence the finally clause.
+  // - BytecodeGenerator performs special handling for ReturnStatements in
+  //   async generator functions, resolving the appropriate Promise with an
+  //   "done" iterator result object containing a Promise-unwrapped value.
+
+  BuildTryFinally(
+      [&]() {
+        BuildTryCatch(
+            [&]() { GenerateBodyStatements(); },
+            [&](Register context) {
+              RegisterList args = register_allocator()->NewRegisterList(2);
+              builder()
+                  ->MoveRegister(generator_object(), args[0])
+                  .StoreAccumulatorInRegister(args[1])  // exception
+                  .CallRuntime(Runtime::kInlineAsyncGeneratorReject, args);
+            },
+            catch_prediction());
+      },
+      [&](Register body_continuation_token, Register body_continuation_result) {
+        Register arg = register_allocator()->NewRegister();
+        builder()
+            ->MoveRegister(generator_object(), arg)
+            .CallRuntime(Runtime::kInlineGeneratorClose, arg);
         BuildReturn(kNoSourcePosition);
       },
       catch_prediction());

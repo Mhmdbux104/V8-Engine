@@ -2237,50 +2237,52 @@ void Parser::ParseAndRewriteAsyncGeneratorFunctionBody(
     try_block = factory()->NewBlock(false, statements);
   }
 
-  // For AsyncGenerators, a top-level catch block will reject the Promise.
-  Scope* catch_scope = NewHiddenCatchScope();
+  // // For AsyncGenerators, a top-level catch block will reject the Promise.
+  // Scope* catch_scope = NewHiddenCatchScope();
 
-  Block* catch_block;
-  {
-    ScopedPtrList<Expression> reject_args(pointer_buffer());
-    reject_args.Add(factory()->NewVariableProxy(
-        function_state_->scope()->generator_object_var()));
-    reject_args.Add(factory()->NewVariableProxy(catch_scope->catch_variable()));
+  // Block* catch_block;
+  // {
+  //   ScopedPtrList<Expression> reject_args(pointer_buffer());
+  //   reject_args.Add(factory()->NewVariableProxy(
+  //       function_state_->scope()->generator_object_var()));
+  //   reject_args.Add(factory()->NewVariableProxy(catch_scope->catch_variable()));
 
-    Expression* reject_call = factory()->NewCallRuntime(
-        Runtime::kInlineAsyncGeneratorReject, reject_args, kNoSourcePosition);
-    catch_block = IgnoreCompletion(factory()->NewReturnStatement(
-        reject_call, kNoSourcePosition, kNoSourcePosition));
-  }
+  //   Expression* reject_call = factory()->NewCallRuntime(
+  //       Runtime::kInlineAsyncGeneratorReject, reject_args,
+  //       kNoSourcePosition);
+  //   catch_block = IgnoreCompletion(factory()->NewReturnStatement(
+  //       reject_call, kNoSourcePosition, kNoSourcePosition));
+  // }
 
-  {
-    ScopedPtrList<Statement> statements(pointer_buffer());
-    TryStatement* try_catch = factory()->NewTryCatchStatementForAsyncAwait(
-        try_block, catch_scope, catch_block, kNoSourcePosition);
-    statements.Add(try_catch);
-    try_block = factory()->NewBlock(false, statements);
-  }
+  // {
+  //   ScopedPtrList<Statement> statements(pointer_buffer());
+  //   TryStatement* try_catch = factory()->NewTryCatchStatementForAsyncAwait(
+  //       try_block, catch_scope, catch_block, kNoSourcePosition);
+  //   statements.Add(try_catch);
+  //   try_block = factory()->NewBlock(false, statements);
+  // }
 
-  Expression* close_call;
-  {
-    ScopedPtrList<Expression> close_args(pointer_buffer());
-    VariableProxy* call_proxy = factory()->NewVariableProxy(
-        function_state_->scope()->generator_object_var());
-    close_args.Add(call_proxy);
-    close_call = factory()->NewCallRuntime(Runtime::kInlineGeneratorClose,
-                                           close_args, kNoSourcePosition);
-  }
+  // Expression* close_call;
+  // {
+  //   ScopedPtrList<Expression> close_args(pointer_buffer());
+  //   VariableProxy* call_proxy = factory()->NewVariableProxy(
+  //       function_state_->scope()->generator_object_var());
+  //   close_args.Add(call_proxy);
+  //   close_call = factory()->NewCallRuntime(Runtime::kInlineGeneratorClose,
+  //                                          close_args, kNoSourcePosition);
+  // }
 
-  Block* finally_block;
-  {
-    ScopedPtrList<Statement> statements(pointer_buffer());
-    statements.Add(
-        factory()->NewExpressionStatement(close_call, kNoSourcePosition));
-    finally_block = factory()->NewBlock(false, statements);
-  }
+  // Block* finally_block;
+  // {
+  //   ScopedPtrList<Statement> statements(pointer_buffer());
+  //   statements.Add(
+  //       factory()->NewExpressionStatement(close_call, kNoSourcePosition));
+  //   finally_block = factory()->NewBlock(false, statements);
+  // }
 
-  body->Add(factory()->NewTryFinallyStatement(try_block, finally_block,
-                                              kNoSourcePosition));
+  // body->Add(factory()->NewTryFinallyStatement(try_block, finally_block,
+  //                                             kNoSourcePosition));
+  body->Add(try_block);
 }
 
 void Parser::DeclareFunctionNameVar(const AstRawString* function_name,
