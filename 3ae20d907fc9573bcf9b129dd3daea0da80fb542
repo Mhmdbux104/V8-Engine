@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5522b6a2_d35a46e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T21:07:53Z",
+      "side": 1,
+      "message": "Please tag this as [top-level-await]",
+      "revId": "3ae20d907fc9573bcf9b129dd3daea0da80fb542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f42450d3_784b7c10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T21:07:53Z",
+      "side": 1,
+      "message": "Please remove this line since turns out that `CHECK` was for the public enum, which collapses both states into `kEvaluated`.",
+      "revId": "3ae20d907fc9573bcf9b129dd3daea0da80fb542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de7db85a_602785de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T21:07:53Z",
+      "side": 1,
+      "message": "Please also file an issue and add a `Bug:` here.",
+      "revId": "3ae20d907fc9573bcf9b129dd3daea0da80fb542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e77f44_b3580f3b",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T21:07:53Z",
+      "side": 1,
+      "message": "Thanks for finding this. Please add a test for this.",
+      "revId": "3ae20d907fc9573bcf9b129dd3daea0da80fb542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
