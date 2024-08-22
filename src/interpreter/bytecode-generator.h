@@ -202,6 +202,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void GenerateBaseConstructorBody();
   void GenerateDerivedConstructorBody();
   void GenerateAsyncFunctionBody();
+  void GenerateAsyncGeneratorFunctionBody();
 
   void GenerateBodyPrologue();
   void GenerateBodyStatements();
