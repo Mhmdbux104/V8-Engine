@@ -118,7 +118,7 @@ namespace internal {
   T(ImportAssertDeprecated,                                                    \
     "'assert' is deprecated in import statements and support will be removed " \
     "in %; use 'with' instead")                                                \
-  T(ImportAssertionDuplicateKey, "Import assertion has duplicate key '%'")     \
+  T(ImportAttributeDuplicateKey, "Import attribute has duplicate key '%'")     \
   T(ImportCallNotNewExpression, "Cannot use new with import")                  \
   T(ImportOutsideModule, "Cannot use import statement outside a module")       \
   T(ImportMetaOutsideModule, "Cannot use 'import.meta' outside a module")      \
@@ -175,7 +175,7 @@ namespace internal {
     "Cannot set properties of % (setting '%')")                                \
   T(NonObjectImportArgument,                                                   \
     "The second argument to import() must be an object")                       \
-  T(NonStringImportAssertionValue, "Import assertion value must be a string")  \
+  T(NonStringImportAttributeValue, "Import attribute value must be a string")  \
   T(NoSetterInCallback, "Cannot set property % of % which has only a getter")  \
   T(NotAnIterator, "% is not an iterator")                                     \
   T(PromiseNewTargetUndefined,                                                 \
