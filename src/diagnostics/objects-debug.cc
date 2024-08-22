@@ -1259,8 +1259,40 @@ void JSFunction::JSFunctionVerify(Isolate* isolate) {
   // FeedbackCell, unless the FeedbackCell has no entry.
   JSDispatchHandle feedback_cell_handle =
       raw_feedback_cell(isolate)->dispatch_handle();
-  CHECK(feedback_cell_handle == kNullJSDispatchHandle ||
-        feedback_cell_handle == handle);
+  CHECK_EQ(raw_feedback_cell(isolate) == isolate->heap()->many_closures_cell(),
+           feedback_cell_handle == kNullJSDispatchHandle);
+  if (GetProcessWideJSDispatchTable()->HasCode(handle)) {
+    Tagged<Code> code = GetProcessWideJSDispatchTable()->GetCode(handle);
+    CHECK(code->parameter_count() == kDontAdaptArgumentsSentinel ||
+          code->parameter_count() == parameter_count);
+    if (code->is_context_specialized()) {
+      // This function is context specialized. It must have its own dispatch
+      // handle. The canonical handle must exist and be different.
+      CHECK_NE(feedback_cell_handle, handle);
+    } else {
+      // This function is not context specialized. Then we should either use the
+      // canonical dispatch handle. Except for builtins, which use the
+      // many_closures_cell (see check above).
+      // Also, after code flushing this js function can point to the CompileLazy
+      // builtin, which will unify the dispatch handles on the next UpdateCode.
+      if (feedback_cell_handle != kNullJSDispatchHandle) {
+        if (code->kind() != CodeKind::BUILTIN ||
+            code != *BUILTIN_CODE(isolate, CompileLazy)) {
+          if (feedback_cell_handle != handle) {
+            std::cout << GetProcessWideJSDispatchTable()->GetEntryAddress(
+                             handle)
+                      << "\n";
+          }
+          CHECK_EQ(feedback_cell_handle, handle);
+        }
+      }
+    }
+    if (feedback_cell_handle != kNullJSDispatchHandle) {
+      CHECK(!GetProcessWideJSDispatchTable()
+                 ->GetCode(feedback_cell_handle)
+                 ->is_context_specialized());
+    }
+  }
 #endif  // V8_ENABLE_LEAPTIERING
 
   Handle<JSFunction> function(*this, isolate);

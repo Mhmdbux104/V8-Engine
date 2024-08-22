@@ -334,7 +334,7 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitJSFunction(
   VisitPointer(js_function, js_function->RawField(JSFunction::kCodeOffset));
 #endif  // V8_ENABLE_SANDBOX
 #ifdef V8_ENABLE_LEAPTIERING
-  JSDispatchHandle handle = js_function->Relaxed_ReadField<JSDispatchHandle>(
+  JSDispatchHandle handle = js_function->ReadField<JSDispatchHandle>(
       JSFunction::kDispatchHandleOffset);
   if (GetProcessWideJSDispatchTable()->HasCode(handle)) {
     Tagged<HeapObject> obj = GetProcessWideJSDispatchTable()->GetCode(handle);
