@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "698e9562_8b5a5012",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-22T01:34:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "611e1d13_c79f243d",
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a597583e_a04d9981",
@@ -100,6 +118,30 @@
       "writtenOn": "2024-08-21T22:32:43Z",
       "side": 1,
       "message": "```suggestion\n          AccessorComponent component \u003d ToAccessorComponent(value_kind);\n```",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 62
+      },
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62984db_4aac3d98",
+        "filename": "src/objects/literal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-22T01:34:01Z",
+      "side": 1,
+      "message": "I deleted `ToAccessorComponent` because every other usage was deleted. But I can add it back for readability if you prefer it.",
+      "parentUuid": "a597583e_a04d9981",
       "range": {
         "startLine": 383,
         "startChar": 0,
@@ -127,6 +169,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fd2c1d_9327dba6",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 5288,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-22T01:34:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c667c110_6e5c3cb3",
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e10d212_c34ed3cd",
@@ -140,6 +200,24 @@
       "writtenOn": "2024-08-21T22:32:43Z",
       "side": 1,
       "message": "Thanks for refactoring this.",
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e48e31_8bb04fe0",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3267,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-22T01:34:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0e10d212_c34ed3cd",
       "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -169,6 +247,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14141bc2_121e6a10",
+        "filename": "test/mjsunit/decorators/auto-accessors-reparsing.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-22T01:34:01Z",
+      "side": 1,
+      "message": "The error above doesn\u0027t trigger the reparsing, but spread args errors do. I simplified the code to `(()\u003d\u003e{})(1, ...y)` and added a comment.",
+      "parentUuid": "832b7cca_c1a595ed",
+      "range": {
+        "startLine": 12,
+        "startChar": 17,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31a98186_39841a76",
         "filename": "test/test262/local-tests/test/staging/decorators/public-auto-accessor.js",
         "patchSetId": 11
@@ -180,6 +282,24 @@
       "writtenOn": "2024-08-21T22:32:43Z",
       "side": 1,
       "message": "Are there any tests that test that the property descriptors of the auto-accessors? I.e. that they actually create accessors.",
+      "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6d5b176_0d3738f9",
+        "filename": "test/test262/local-tests/test/staging/decorators/public-auto-accessor.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-22T01:34:01Z",
+      "side": 1,
+      "message": "No, good catch. Added some.",
+      "parentUuid": "31a98186_39841a76",
       "revId": "9c67638ca7297721240a8e07e3c0c20fbdf61c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

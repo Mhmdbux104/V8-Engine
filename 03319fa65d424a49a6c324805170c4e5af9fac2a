@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf0e57a8_36c8904d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-08-22T01:34:01Z",
+      "side": 1,
+      "message": "Addressed Shu\u0027s feedback. @seth.brenith@microsoft.com could you refresh your vote?",
+      "revId": "03319fa65d424a49a6c324805170c4e5af9fac2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
