@@ -2064,7 +2064,7 @@ DEFINE_BOOL_READONLY(verify_heap, false,
                      "verify heap pointers before and after GC")
 #endif
 DEFINE_BOOL(move_object_start, true, "enable moving of object starts")
-DEFINE_BOOL(memory_reducer, true, "use memory reducer")
+DEFINE_BOOL(memory_reducer, false, "use memory reducer")
 DEFINE_BOOL(memory_reducer_favors_memory, true,
             "memory reducer runs GC with ReduceMemoryFootprint flag")
 DEFINE_BOOL(memory_reducer_for_small_heaps, true,
@@ -2187,6 +2187,10 @@ DEFINE_BOOL(memory_balancer, false,
             "use membalancer, "
             "a new heap limit balancing algorithm")
 DEFINE_FLOAT(memory_balancer_c_value, 3e-10,
+             "c value for membalancer. "
+             "A special constant to balance between memory and space tradeoff. "
+             "The smaller the more memory it uses.")
+DEFINE_FLOAT(memory_balancer_k_value, 100,
              "c value for membalancer. "
              "A special constant to balance between memory and space tradeoff. "
              "The smaller the more memory it uses.")
