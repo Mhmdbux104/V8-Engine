@@ -16,6 +16,24 @@
       "message": "We need to merge the CL to branch 6668. But when I clicked the `Cherry Pick` button in this page, I couldn\u0027t find the destination branch by entering \"refs/branch-heads/6668\" or \"refs/branch-heads/12.9\". Could you please help me with this?",
       "revId": "e0a1822435cb8c0a22fa0e6b7ff84212141e1988",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "053551b1_0f8b6071",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-22T08:20:53Z",
+      "side": 1,
+      "message": "I can handle the merge for you.",
+      "parentUuid": "8b378deb_6997a871",
+      "revId": "e0a1822435cb8c0a22fa0e6b7ff84212141e1988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
