@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "5085e33edbbf7f0942f425f57714f72ec3b0dc88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f051c02_222c5b35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-22T10:18:18Z",
+      "side": 1,
+      "message": "LGTM with a nit (which, IIUC, you may be addressing in your next CL anyway, so feel free to leave it as is for now).",
+      "revId": "5085e33edbbf7f0942f425f57714f72ec3b0dc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b5ebbc_9e20c3fc",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3791,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-22T10:18:18Z",
+      "side": 1,
+      "message": "`\"implicit arg\"`\n\nSame thing on all other platforms. (On x64, you\u0027re changing this to \"data\" below; I think \"implicit arg\" is clearer especially because line 3786 is so close by.)",
+      "range": {
+        "startLine": 3791,
+        "startChar": 35,
+        "endLine": 3791,
+        "endChar": 43
+      },
+      "revId": "5085e33edbbf7f0942f425f57714f72ec3b0dc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f76e22a_29be70b1",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3900,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-22T10:18:18Z",
+      "side": 1,
+      "message": "I think at this point it might actually be accurate that it\u0027s always an instance.",
+      "range": {
+        "startLine": 3900,
+        "startChar": 9,
+        "endLine": 3900,
+        "endChar": 22
+      },
+      "revId": "5085e33edbbf7f0942f425f57714f72ec3b0dc88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
