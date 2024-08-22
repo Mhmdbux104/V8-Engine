@@ -327,6 +327,24 @@ void RegExpBytecodeGenerator::CheckBitInTable(Handle<ByteArray> table,
   }
 }
 
+void RegExpBytecodeGenerator::SkipUntilBitInTable(
+    int cp_offset, Handle<ByteArray> table, Handle<ByteArray> nibble_table,
+    int advance_by) {
+  Label cont;
+  Emit(BC_SKIP_UNTIL_BIT_IN_TABLE, cp_offset);
+  Emit32(advance_by);
+  for (int i = 0; i < kTableSize; i += kBitsPerByte) {
+    int byte = 0;
+    for (int j = 0; j < kBitsPerByte; j++) {
+      if (table->get(i + j) != 0) byte |= 1 << j;
+    }
+    Emit8(byte);
+  }
+  EmitOrLink(&cont);
+  EmitOrLink(&cont);
+  Bind(&cont);
+}
+
 void RegExpBytecodeGenerator::CheckNotBackReference(int start_reg,
                                                     bool read_backward,
                                                     Label* on_not_equal) {
