@@ -3149,7 +3149,15 @@ void MacroAssembler::JumpCodeObject(Register code_object, CodeEntrypointTag tag,
 
 void MacroAssembler::CallJSFunction(Register function_object) {
   static_assert(kJavaScriptCallCodeStartRegister == rcx, "ABI mismatch");
-#ifdef V8_ENABLE_SANDBOX
+#ifdef V8_ENABLE_LEAPTIERING
+  LoadAddress(kScratchRegister, ExternalReference::js_dispatch_table_address());
+  movl(rcx, FieldOperand(function_object, JSFunction::kDispatchHandleOffset));
+  shrl(rcx, Immediate(kJSDispatchHandleShift));
+  shll(rcx, Immediate(kJSDispatchTableEntrySizeLog2));
+  movq(rcx, Operand(kScratchRegister, rcx, times_1,
+                    JSDispatchEntry::kEntrypointOffset));
+  call(rcx);
+#elif V8_ENABLE_SANDBOX
   // When the sandbox is enabled, we can directly fetch the entrypoint pointer
   // from the code pointer table instead of going through the Code object. In
   // this way, we avoid one memory load on this code path.
