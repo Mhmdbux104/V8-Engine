@@ -33,6 +33,24 @@
       "message": "Why is there a goto immediately before its label?",
       "revId": "7985a258a89fc55c203e0cf3cdc66bd73d0dc4f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8619de14_fc411502",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-22T17:05:53Z",
+      "side": 1,
+      "message": "Because there\u0027s also a `GotoIf` in line 1178. This is a common pattern: we translate the pseudocode\n```\nif (some_condition) {\n  /* handle some_condition */\n}\n```\ninto:\n```\nGotoIf(!some_condition, \u0026label);\n/* handle some_condition */\nGoto(\u0026label);\nBind(\u0026label);\n```\n\nIn more technical terms, this is how we create the CFG, aka the basic block structure. The `CodeAssembler` can only emit instructions into the current block. Binding a label opens a new block; that\u0027s only allowed when there is no current block. `GotoIf` is a shortcut that ends the current block and gives it two successors, one of which is the label, the other is a new block. `Goto` ends the current block, giving it a single successor, which is the specified label.",
+      "parentUuid": "f3e592f9_f3cff439",
+      "revId": "7985a258a89fc55c203e0cf3cdc66bd73d0dc4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
