@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e12381b4_f377abbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-08-22T16:51:04Z",
+      "side": 1,
+      "message": "Curious about something..",
+      "revId": "7985a258a89fc55c203e0cf3cdc66bd73d0dc4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e592f9_f3cff439",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-08-22T16:51:04Z",
+      "side": 1,
+      "message": "Why is there a goto immediately before its label?",
+      "revId": "7985a258a89fc55c203e0cf3cdc66bd73d0dc4f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
