@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4da44778_a29c293f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T21:14:27Z",
+      "side": 1,
+      "message": "Retracted, I misread the compile error.",
+      "parentUuid": "f42450d3_784b7c10",
+      "revId": "3ae20d907fc9573bcf9b129dd3daea0da80fb542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de7db85a_602785de",
