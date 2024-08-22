@@ -6523,7 +6523,7 @@ void Simulator::VisitNEONPerm(Instruction* instr) {
 
 void Simulator::DoSwitchStackLimit(Instruction* instr) {
   const int64_t stack_limit = xreg(16);
-  stack_limit_ = static_cast<uintptr_t>(stack_limit);
+  stack_limit_ = static_cast<uintptr_t>(stack_limit - kAdditionalStackMargin);
 }
 
 void Simulator::DoPrintf(Instruction* instr) {
