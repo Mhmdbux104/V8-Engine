@@ -16,6 +16,23 @@
       "message": "Thanks for the review, CL updated.",
       "revId": "4d01722589a67c23ffbfa7cb19bf134d70e6c9f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28949231_db15fdd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-22T08:13:18Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "4d01722589a67c23ffbfa7cb19bf134d70e6c9f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
