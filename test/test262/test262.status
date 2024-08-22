@@ -1119,6 +1119,14 @@
   'language/module-code/source-phase-import/import-source-binding-name-2': [FAIL],
   'language/module-code/source-phase-import/import-source-newlines': [FAIL],
 
+  # Import assertions is removed in favor of import attributes. Tests will be
+  # removed upstream once deemed web compatible.
+  #
+  # b/40643756
+  'language/expressions/dynamic-import/import-assertions/*': [SKIP],
+  'language/import/import-assertions/*': [SKIP],
+  'language/module-code/import-assertions/*': [SKIP],
+
   ######################## NEEDS INVESTIGATION ###########################
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=7833
