@@ -1372,6 +1372,7 @@ class Heap final {
   }
 
   size_t EmbedderAllocationCounter() const;
+  size_t ExternalAllocationCounter() const;
 
   // This should be used only for testing.
   void set_old_generation_allocation_counter_at_last_gc(size_t new_value) {
@@ -2341,6 +2342,7 @@ class Heap final {
   // account for the bytes allocated since the last GC, use the
   // OldGenerationAllocationCounter() function.
   size_t old_generation_allocation_counter_at_last_gc_ = 0;
+  size_t external_allocation_counter_at_last_gc_ = 0;
 
   // The size of objects in old generation after the last MarkCompact GC.
   size_t old_generation_size_at_last_gc_{0};
