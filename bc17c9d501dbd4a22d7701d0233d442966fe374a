@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e75556_c09a7f74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-08-22T13:34:10Z",
+      "side": 1,
+      "message": "Hi Thibaud, assuming this needs to be skipped on such platforms?",
+      "revId": "bc17c9d501dbd4a22d7701d0233d442966fe374a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
