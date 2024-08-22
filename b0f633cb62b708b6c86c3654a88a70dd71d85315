@@ -39,6 +39,250 @@
       },
       "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba0e4ae5_9b6c4fa8",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T23:54:10Z",
+      "side": 1,
+      "message": "I think you should `DCHECK(isolate-\u003eis_catchable_by_javascript(*rejection_error))` here, because I don\u0027t think uncatchable exceptions can be propagated asynchronously. Like, you must conceptually catch an error first before rejecting a promise with it and triggering the onRejected handler. But uncatchable exceptions are uncatchable, so that shouldn\u0027t be possible.",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b450a49a_eef48a70",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T23:54:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t apply anymore because I don\u0027t think you need to return at all here, but as an FYI: returning `{}` from builtins don\u0027t signal exception, you have to return the `exception()` RO root, which is what `isolate-\u003eThrow()` does. So, if you were returning, this should be `return isolate-\u003eThrow(*rejection_error)`.",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1f4aae_e61600d5",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T23:54:10Z",
+      "side": 1,
+      "message": "`DCHECK_EQ(*target, ...)`",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1039aa26_0204a45b",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T23:54:10Z",
+      "side": 1,
+      "message": "Nit: conceptually this call is part of step 4 below, so should go below the comment.",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eccf9018_e19824c5",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T23:54:10Z",
+      "side": 1,
+      "message": "Nit: weird step formatting",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01602efd_11a5afd3",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T23:54:10Z",
+      "side": 1,
+      "message": "Need to set the error as well?",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a439b89f_c449bc2d",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T23:54:10Z",
+      "side": 1,
+      "message": "Ditto here on error?",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56319108_f95cca18",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T23:54:10Z",
+      "side": 1,
+      "message": "Just making sure: this is not yet implemented, right?",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "370d266d_65c61975",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T23:54:10Z",
+      "side": 1,
+      "message": "I found the the method name and the class it\u0027s in confusing.\n\n1. Can this live on `JSAsyncDisposableStack` instead of the base class?\n\n2. This is doing one iteration of the disposal loop for the prototype `disposeAsync` prototype method, right? Maybe `NextDisposeAsyncIteration`?",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce467b1_5afd3580",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T23:54:10Z",
+      "side": 1,
+      "message": "Nit: `outer_promise` would be clearer.",
+      "range": {
+        "startLine": 153,
+        "startChar": 22,
+        "endLine": 153,
+        "endChar": 29
+      },
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0637d8_c7c042eb",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T23:54:10Z",
+      "side": 1,
+      "message": "Is this `while (true)` needed? Looks like the two `break` statements below can be `return promise`.",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14313bda_dde6e2fe",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T23:54:10Z",
+      "side": 1,
+      "message": "I don\u0027t understand why this `IsUndefined` is here.",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a68523b4_f16a2fbe",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T23:54:10Z",
+      "side": 1,
+      "message": "I\u0027m confused by this comment for step 8. The below code isn\u0027t doing this step, is it?",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82dd3b8_2482ce88",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T23:54:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right to me, because the prototype `disposeAsync` method calls this and return its return value. That method should always return the outer promise, and in this case it would return a different promise.\n\nI think this method should be `void`.",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -505,6 +505,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d201323_62bfca84",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T23:54:10Z",
+      "side": 1,
+      "message": "How would it work? I don\u0027t see how you would use it from the bytecode.",
+      "parentUuid": "2f088ec2_0effe5e4",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b0268eb_4b2072de",
         "filename": "src/objects/js-disposable-stack.cc",
         "patchSetId": 11
@@ -551,6 +569,24 @@
       "writtenOn": "2024-08-22T21:29:45Z",
       "side": 1,
       "message": "We resolved this comment in our in-person meeting.",
+      "parentUuid": "3cf6884f_6cfb47da",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79adec16_111263da",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-22T23:54:10Z",
+      "side": 1,
+      "message": "Acknowledged, I misread.",
       "parentUuid": "3cf6884f_6cfb47da",
       "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
