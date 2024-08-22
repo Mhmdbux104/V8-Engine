@@ -20,6 +20,7 @@
 #include "src/objects/instance-type-inl.h"
 #include "src/objects/map-updater.h"
 #include "src/objects/shared-function-info-inl.h"
+#include "src/sandbox/js-dispatch-table-inl.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -80,10 +81,50 @@ Tagged<Code> JSFunction::code(IsolateForSandbox isolate) const {
   return ReadCodePointerField(kCodeOffset, isolate);
 }
 
+void JSFunction::UpdateCode(Isolate* isolate, Tagged<Code> value,
+                            WriteBarrierMode mode) {
+  DisallowGarbageCollection no_gc;
+#ifdef V8_ENABLE_LEAPTIERING
+  JSDispatchHandle canonical_handle = raw_feedback_cell()->dispatch_handle();
+  auto jdt = GetProcessWideJSDispatchTable();
+  if (!value->is_context_specialized()) {
+    if (canonical_handle != kNullJSDispatchHandle &&
+        dispatch_handle() != canonical_handle) {
+      // If this function is being de-specialized. Revert to the canonical
+      // dispatch handle.
+      DCHECK_IMPLIES(jdt->HasCode(dispatch_handle()),
+                     jdt->GetCode(dispatch_handle())->is_context_specialized());
+      set_dispatch_handle(canonical_handle);
+      CONDITIONAL_JS_DISPATCH_HANDLE_WRITE_BARRIER(*this, canonical_handle,
+                                                   mode);
+    }
+  } else {
+    // For specialized code we allocate their own dispatch entry, which is
+    // different from the one in the dispatch cell.
+    // TODO(olivf): In case we have a NoClosuresFeedbackCell we could steal the
+    // existing dispatch entry and install a yet to be implemented shared lazy
+    // updating dispatch entry on the feedback cell.
+    DCHECK_NE(canonical_handle, kNullJSDispatchHandle);
+    DCHECK(value->is_context_specialized());
+    DCHECK(jdt->HasCode(canonical_handle));
+    if (dispatch_handle() != canonical_handle) {
+      return set_code(value, mode);
+    }
+    JSDispatchHandle specialized_handle = jdt->AllocateAndInitializeEntry(
+        isolate->heap()->js_dispatch_table_space(),
+        jdt->GetParameterCount(dispatch_handle()));
+    set_dispatch_handle(specialized_handle);
+    CONDITIONAL_JS_DISPATCH_HANDLE_WRITE_BARRIER(*this, specialized_handle,
+                                                 mode);
+  }
+#endif  // V8_ENABLE_LEAPTIERING
+
+  set_code(value, mode);
+}
+
 void JSFunction::set_code(Tagged<Code> value, WriteBarrierMode mode) {
   WriteCodePointerField(kCodeOffset, value);
   CONDITIONAL_CODE_POINTER_WRITE_BARRIER(*this, kCodeOffset, value, mode);
-
 #ifdef V8_ENABLE_LEAPTIERING
   DCHECK_NE(dispatch_handle(), kNullJSDispatchHandle);
   GetProcessWideJSDispatchTable()->SetCode(dispatch_handle(), value);
@@ -140,7 +181,9 @@ void JSFunction::initialize_dispatch_handle(IsolateForSandbox isolate,
 void JSFunction::clear_dispatch_handle() {
   WriteField<JSDispatchHandle>(kDispatchHandleOffset, kNullJSDispatchHandle);
 }
-
+void JSFunction::set_dispatch_handle(JSDispatchHandle handle) {
+  WriteField<JSDispatchHandle>(kDispatchHandleOffset, handle);
+}
 JSDispatchHandle JSFunction::dispatch_handle() {
   return ReadField<JSDispatchHandle>(kDispatchHandleOffset);
 }

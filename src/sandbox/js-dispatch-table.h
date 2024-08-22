@@ -148,6 +148,7 @@ class V8_EXPORT_PRIVATE JSDispatchTable
   // BytecodeArray in the entries. At that point, this could be changed to
   // return a Tagged<Union<Code, BytecodeArray>>.
   Tagged<Code> GetCode(JSDispatchHandle handle);
+  inline void* GetEntryAddress(JSDispatchHandle handle);
 
   // Returns the address of the Code object stored in the specified entry.
   inline Address GetCodeAddress(JSDispatchHandle handle);

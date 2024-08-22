@@ -123,7 +123,11 @@ class JSFunction : public TorqueGeneratedJSFunction<
   // optimized code object, or when reading from the background thread.
   // Storing a builtin doesn't require release semantics because these objects
   // are fully initialized.
-  DECL_CODE_POINTER_ACCESSORS(code)
+  DECL_TRUSTED_POINTER_GETTERS(code, Code)
+
+  inline void UpdateCode(
+      Isolate* isolate, Tagged<Code> code,
+      WriteBarrierMode mode = WriteBarrierMode::UPDATE_WRITE_BARRIER);
 
   // Returns the raw content of the Code field. When reading from a background
   // thread, the code field may still be uninitialized, in which case the field
@@ -145,6 +149,7 @@ class JSFunction : public TorqueGeneratedJSFunction<
                                          uint16_t parameter_count);
   inline void clear_dispatch_handle();
   inline JSDispatchHandle dispatch_handle();
+  inline void set_dispatch_handle(JSDispatchHandle handle);
 #endif  // V8_ENABLE_LEAPTIERING
 
   // The predicates for querying code kinds related to this function have
@@ -377,6 +382,9 @@ class JSFunction : public TorqueGeneratedJSFunction<
   // JSFunction doesn't have a fixed header size:
   // Hide TorqueGeneratedClass::kHeaderSize to avoid confusion.
   static const int kHeaderSize;
+
+  // External clients use UpdateCode instead.
+  DECL_TRUSTED_POINTER_SETTERS(code, Code)
 
   // Hide generated accessors; custom accessors are called "shared".
   DECL_ACCESSORS(shared_function_info, Tagged<SharedFunctionInfo>)
