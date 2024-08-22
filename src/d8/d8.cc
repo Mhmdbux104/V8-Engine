@@ -736,18 +736,18 @@ class ModuleEmbedderData {
       Local<Context> context, Local<FixedArray> import_attributes,
       bool hasPositions) {
     Isolate* isolate = context->GetIsolate();
-    const int kV8AssertionEntrySize = hasPositions ? 3 : 2;
+    const int kV8AttributeEntrySize = hasPositions ? 3 : 2;
     for (int i = 0; i < import_attributes->Length();
-         i += kV8AssertionEntrySize) {
-      Local<String> v8_assertion_key =
+         i += kV8AttributeEntrySize) {
+      Local<String> v8_attribute_key =
           import_attributes->Get(context, i).As<v8::String>();
-      std::string assertion_key = ToSTLString(isolate, v8_assertion_key);
+      std::string attribute_key = ToSTLString(isolate, v8_attribute_key);
 
-      if (assertion_key == "type") {
-        Local<String> v8_assertion_value =
+      if (attribute_key == "type") {
+        Local<String> v8_attribute_value =
             import_attributes->Get(context, i + 1).As<String>();
-        std::string assertion_value = ToSTLString(isolate, v8_assertion_value);
-        if (assertion_value == "json") {
+        std::string attribute_value = ToSTLString(isolate, v8_attribute_value);
+        if (attribute_value == "json") {
           return ModuleType::kJSON;
         } else {
           // JSON is currently the only supported non-JS type

@@ -1523,7 +1523,7 @@ ImportAttributes* Parser::ParseImportWithOrAssertClause() {
         attribute_key, std::make_pair(attribute_value, location)));
     if (!result.second) {
       // It is a syntax error if two WithEntries have the same key.
-      ReportMessageAt(location, MessageTemplate::kImportAssertionDuplicateKey,
+      ReportMessageAt(location, MessageTemplate::kImportAttributeDuplicateKey,
                       attribute_key);
       break;
     }

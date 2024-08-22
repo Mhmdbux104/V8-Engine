@@ -32,14 +32,14 @@ bool SourceTextModuleDescriptor::ModuleRequestComparer::operator()(
   for (; lhsIt != lhs->import_attributes()->cend() &&
          rhsIt != rhs->import_attributes()->cend();
        ++lhsIt, ++rhsIt) {
-    if (int assertion_key_comparison =
+    if (int attribute_key_comparison =
             AstRawString::Compare(lhsIt->first, rhsIt->first)) {
-      return assertion_key_comparison < 0;
+      return attribute_key_comparison < 0;
     }
 
-    if (int assertion_value_comparison =
+    if (int attribute_value_comparison =
             AstRawString::Compare(lhsIt->second.first, rhsIt->second.first)) {
-      return assertion_value_comparison < 0;
+      return attribute_value_comparison < 0;
     }
   }
 
