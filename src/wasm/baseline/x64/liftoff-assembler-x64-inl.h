@@ -233,7 +233,7 @@ void LiftoffAssembler::AlignFrameSize() {
 
 void LiftoffAssembler::PatchPrepareStackFrame(
     int offset, SafepointTableBuilder* safepoint_table_builder,
-    bool feedback_vector_slot) {
+    bool feedback_vector_slot, size_t stack_param_slots) {
   // The frame_size includes the frame marker and the instance slot. Both are
   // pushed as part of frame construction, so we don't need to allocate memory
   // for them anymore.
@@ -345,6 +345,10 @@ void LiftoffAssembler::CheckTierUp(int declared_func_index, int budget_used,
   subl(Operand{budget_array, offset}, Immediate(budget_used));
   j(negative, ool_label);
 }
+
+Register LiftoffAssembler::LoadOldFP() { return rbp; }
+
+void LiftoffAssembler::CheckStackShrink() { UNIMPLEMENTED(); }
 
 void LiftoffAssembler::LoadConstant(LiftoffRegister reg, WasmValue value) {
   switch (value.type().kind()) {
@@ -946,8 +950,8 @@ void LiftoffAssembler::LoadCallerFrameSlot(LiftoffRegister dst,
 
 void LiftoffAssembler::StoreCallerFrameSlot(LiftoffRegister src,
                                             uint32_t caller_slot_idx,
-                                            ValueKind kind) {
-  Operand dst(rbp, kSystemPointerSize * (caller_slot_idx + 1));
+                                            ValueKind kind, Register fp_reg) {
+  Operand dst(fp_reg, kSystemPointerSize * (caller_slot_idx + 1));
   liftoff::StoreToMemory(this, dst, src, kind);
 }
 
