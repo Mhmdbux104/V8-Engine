@@ -33,6 +33,23 @@
       "message": "gdeepti: Ping",
       "revId": "6f36c2e622efca972dae182cff5dcbdb9ccc587d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8ba666_914eeb7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2024-08-22T22:35:29Z",
+      "side": 1,
+      "message": "Thanks for the cleanup!",
+      "revId": "6f36c2e622efca972dae182cff5dcbdb9ccc587d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
