@@ -4334,6 +4334,12 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   __ jmp(edi);
 }
 
+#if V8_ENABLE_WEBASSEMBLY
+void Builtins::Generate_WasmHandleStackOverflow(MacroAssembler* masm) {
+  __ int3();  // Unused on this architecture.
+}
+#endif  // V8_ENABLE_WEBASSEMBLY
+
 void Builtins::Generate_DoubleToI(MacroAssembler* masm) {
   Label check_negative, process_64_bits, done;
 
