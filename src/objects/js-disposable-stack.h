@@ -11,6 +11,7 @@
 #include "src/objects/contexts.h"
 #include "src/objects/heap-object.h"
 #include "src/objects/js-objects.h"
+#include "src/objects/js-promise.h"
 #include "torque-generated/bit-fields.h"
 
 // Has to be the last include (doesn't have include guards):
@@ -52,11 +53,13 @@ class JSDisposableStackBase
   DEFINE_TORQUE_GENERATED_DISPOSABLE_STACK_STATUS()
   inline DisposableStackState state() const;
   inline void set_state(DisposableStackState value);
+  DECL_BOOLEAN_ACCESSORS(needsAwait)
+  DECL_BOOLEAN_ACCESSORS(hasAwaited)
   DECL_INT_ACCESSORS(length)
 
   enum class AsyncDisposableStackContextSlots {
     kStack = Context::MIN_CONTEXT_SLOTS,
-    kError,
+    kOuterPromise,
     kLength,
   };
 
@@ -80,6 +83,10 @@ class JSDisposableStackBase
   static void HandleErrorInDisposal(
       Isolate* isolate, DirectHandle<JSDisposableStackBase> disposable_stack,
       Handle<Object> current_error);
+  static Handle<Object> AsyncDisposeonAsyncDisposableStack(
+      Isolate* isolate,
+      DirectHandle<JSDisposableStackBase> async_disposable_stack,
+      Handle<JSPromise> promise);
 
   TQ_OBJECT_CONSTRUCTORS(JSDisposableStackBase)
 };
