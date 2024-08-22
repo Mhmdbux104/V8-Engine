@@ -49,7 +49,7 @@ import('modules-skip-1.json', { assert: { a: 7 }}).then(
 
 const argumentNotObjectError = 'The second argument to import() must be an object';
 const assertOptionNotObjectError = 'The \'assert\' option must be an object';
-const attributeValueNotStringError = 'Import assertion value must be a string';
+const attributeValueNotStringError = 'Import attribute value must be a string';
 
 assertEquals(argumentNotObjectError, result1);
 assertEquals(argumentNotObjectError, result2);
