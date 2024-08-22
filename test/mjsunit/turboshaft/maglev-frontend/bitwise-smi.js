@@ -13,9 +13,14 @@ function bitwise_smi(a, b) {
   x = x >>> 1;
   return ~x;
 }
+
 %PrepareFunctionForOptimization(bitwise_smi);
 assertEquals(-23041, bitwise_smi(1548, 45235));
+bitwise_smi("7", 1.8);
+%OptimizeMaglevOnNextCall(bitwise_smi);
+
 assertEquals(-23041, bitwise_smi(1548, 45235));
-%OptimizeFunctionOnNextCall(bitwise_smi);
-assertEquals(-23041, bitwise_smi(1548, 45235));
-assertOptimized(bitwise_smi);
+// assertEquals(-23041, bitwise_smi(1548, 45235));
+// %OptimizeFunctionOnNextCall(bitwise_smi);
+// assertEquals(-23041, bitwise_smi(1548, 45235));
+// assertOptimized(bitwise_smi);

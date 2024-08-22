@@ -364,7 +364,8 @@ class MachineOptimizationReducer : public Next {
       // Try to constant-fold Word constant -> Tagged (Smi).
       if (cst->IsIntegral() && to == RegisterRepresentation::Tagged()) {
         if (Smi::IsValid(cst->integral())) {
-          return __ SmiConstant(static_cast<intptr_t>(cst->integral()));
+          return __ SmiConstant(
+              i::Tagged<Smi>(static_cast<intptr_t>(cst->integral())));
         }
       }
       // Try to constant-fold Smi -> Untagged.
