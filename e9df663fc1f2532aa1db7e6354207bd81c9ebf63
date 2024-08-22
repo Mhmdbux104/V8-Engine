@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "00df1305_272af284",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-22T10:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d47240c_3981ce7d",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "e9df663fc1f2532aa1db7e6354207bd81c9ebf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ba4968ae_6dce7973",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81370247_36a8b7b6",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-22T10:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "588d5bf1_83b51965",
+      "range": {
+        "startLine": 1269,
+        "startChar": 2,
+        "endLine": 1272,
+        "endChar": 4
+      },
+      "revId": "e9df663fc1f2532aa1db7e6354207bd81c9ebf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5b7a483_186d4d4c",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-08-22T10:39:42Z",
       "side": 1,
       "message": "nit: unnecessary, the `DCHECK_*` macros only emit code in `DEBUG` mode anyway.",
+      "range": {
+        "startLine": 2429,
+        "startChar": 25,
+        "endLine": 2429,
+        "endChar": 34
+      },
+      "revId": "e9df663fc1f2532aa1db7e6354207bd81c9ebf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea2fa1c_cafbf324",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2429,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-22T10:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5b7a483_186d4d4c",
       "range": {
         "startLine": 2429,
         "startChar": 25,
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9786ee_1668aa51",
+        "filename": "test/mjsunit/regress/wasm/regress-349640002.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-22T10:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21de6566_40c6a1b4",
+      "range": {
+        "startLine": 14,
+        "startChar": 80,
+        "endLine": 14,
+        "endChar": 88
+      },
+      "revId": "e9df663fc1f2532aa1db7e6354207bd81c9ebf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ac7b1f1_d05817ad",
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef50700_f70cfabb",
+        "filename": "test/mjsunit/regress/wasm/regress-349640002.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-22T10:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ac7b1f1_d05817ad",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 24,
+        "endChar": 56
+      },
+      "revId": "e9df663fc1f2532aa1db7e6354207bd81c9ebf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "397450e7_5d82db9e",
@@ -163,6 +283,30 @@
       "writtenOn": "2024-08-22T10:39:42Z",
       "side": 1,
       "message": "nit: while it\u0027s not the primary purpose of this test, I\u0027d wrap this in `assertEquals(97, ...)` on general principle, to ensure/document that the code was actually executed and produced the right result.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 7
+      },
+      "revId": "e9df663fc1f2532aa1db7e6354207bd81c9ebf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa112489_aefb050d",
+        "filename": "test/mjsunit/regress/wasm/regress-349640002.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-22T10:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "397450e7_5d82db9e",
       "range": {
         "startLine": 35,
         "startChar": 0,
