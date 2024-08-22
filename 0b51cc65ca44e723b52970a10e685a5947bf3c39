@@ -397,6 +397,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c38680b_e368caae",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-22T21:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5424a4c5_9d381812",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6edd38e_a5bf3c57",
@@ -469,6 +487,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f088ec2_0effe5e4",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-22T21:29:45Z",
+      "side": 1,
+      "message": "Now, it\u0027s the time to add the fix for PR#219 (avoid unnecessary awaits on nullish values). In the current version, we need to check/update `needsAwait` and `hasAwaited` in two places: 1) in bytecode generator (call to runtime) aftare `Await` for syntax case (`await using`), and 2) in `AsyncDisposableStackOnFulfilled` for async disposable stack case. \nWhat I am thinking about is why not using `AsyncDisposeonAsyncDisposableStack` (the loop) for `await using` case as well? What\u0027s the advantage of having `Await(result)` in the byte code generator? Based on my knowledge, it is better to re-use  `AsyncDisposeonAsyncDisposableStack` (with a changed name) and remove `Await` from bytecode generator. The only thing I am a little bit unsure about it is how to make/handle an outer promise in bytecode generator. What do you think?",
+      "parentUuid": "85ea339a_266d4282",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b0268eb_4b2072de",
         "filename": "src/objects/js-disposable-stack.cc",
         "patchSetId": 11
@@ -498,6 +534,24 @@
       "side": 1,
       "message": "I don\u0027t understand your question. I guess the point of having this `DCHECK_NE` is to not await on SyncDisposableStack disposal. Does that make sense?",
       "parentUuid": "7b0268eb_4b2072de",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5788edf9_e36a6eba",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-22T21:29:45Z",
+      "side": 1,
+      "message": "We resolved this comment in our in-person meeting.",
+      "parentUuid": "3cf6884f_6cfb47da",
       "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

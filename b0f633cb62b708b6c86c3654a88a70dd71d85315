@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99548d41_a84e3faf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-22T21:29:45Z",
+      "side": 1,
+      "message": "This CL is ready for another review. I also added two comments/questions on the CL.",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c38409_0b0544bb",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-22T21:29:45Z",
+      "side": 1,
+      "message": "We don\u0027t need the return value of this method here and below. I feel that not handling the return value is not correct, but creating a Handle\u003cObject\u003e variable and get the return value also does not feel correct. I can\u0027t decide which one is better.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 69
+      },
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
