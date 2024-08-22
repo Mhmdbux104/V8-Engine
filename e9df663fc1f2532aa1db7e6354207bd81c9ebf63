@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d47240c_3981ce7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-22T10:39:42Z",
+      "side": 1,
+      "message": "The preferred term is \"allowlist\".",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "e9df663fc1f2532aa1db7e6354207bd81c9ebf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ba4968ae_6dce7973",
@@ -14,6 +37,138 @@
       "writtenOn": "2024-08-22T08:45:53Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "e9df663fc1f2532aa1db7e6354207bd81c9ebf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85787391_11722e37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-22T10:39:42Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "e9df663fc1f2532aa1db7e6354207bd81c9ebf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588d5bf1_83b51965",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-22T10:39:42Z",
+      "side": 1,
+      "message": "nit: this comment should stay next to `CallBuiltin()`, i.e. please move it to line 1285.",
+      "range": {
+        "startLine": 1269,
+        "startChar": 2,
+        "endLine": 1272,
+        "endChar": 4
+      },
+      "revId": "e9df663fc1f2532aa1db7e6354207bd81c9ebf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b7a483_186d4d4c",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2429,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-22T10:39:42Z",
+      "side": 1,
+      "message": "nit: unnecessary, the `DCHECK_*` macros only emit code in `DEBUG` mode anyway.",
+      "range": {
+        "startLine": 2429,
+        "startChar": 25,
+        "endLine": 2429,
+        "endChar": 34
+      },
+      "revId": "e9df663fc1f2532aa1db7e6354207bd81c9ebf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21de6566_40c6a1b4",
+        "filename": "test/mjsunit/regress/wasm/regress-349640002.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-22T10:39:42Z",
+      "side": 1,
+      "message": "nit: 80col please",
+      "range": {
+        "startLine": 14,
+        "startChar": 80,
+        "endLine": 14,
+        "endChar": 88
+      },
+      "revId": "e9df663fc1f2532aa1db7e6354207bd81c9ebf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac7b1f1_d05817ad",
+        "filename": "test/mjsunit/regress/wasm/regress-349640002.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-22T10:39:42Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need these.",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 24,
+        "endChar": 56
+      },
+      "revId": "e9df663fc1f2532aa1db7e6354207bd81c9ebf63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "397450e7_5d82db9e",
+        "filename": "test/mjsunit/regress/wasm/regress-349640002.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-22T10:39:42Z",
+      "side": 1,
+      "message": "nit: while it\u0027s not the primary purpose of this test, I\u0027d wrap this in `assertEquals(97, ...)` on general principle, to ensure/document that the code was actually executed and produced the right result.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 7
+      },
       "revId": "e9df663fc1f2532aa1db7e6354207bd81c9ebf63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
