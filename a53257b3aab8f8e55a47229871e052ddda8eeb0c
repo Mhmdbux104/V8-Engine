@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b9df71_51dbdca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-08-23T16:21:34Z",
+      "side": 1,
+      "message": "Andrew/Joey, could you take a look and (assuming your +1) submit this change as I don\u0027t have permissions on this branch?\n\nCurrently, all members of v8-autoroll have submit permissions inherited from their v8-committers membership. Within the scope of b/356276877, we are removing service accounts from the committer list, and require them to keep the submit permission.",
+      "revId": "a53257b3aab8f8e55a47229871e052ddda8eeb0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
