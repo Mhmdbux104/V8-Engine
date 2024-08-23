@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc1df5f7_c74fd470",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-23T07:48:49Z",
+      "side": 1,
+      "message": "I deployed a new JetStream2 pinpoint test based on the new chrome version, https://pinpoint-dot-chromeperf.appspot.com/job/122b6ca4210000, the large regression of earley-boyer disappeared, does other regression need to be investigated?\nBTW, the new deployed Speedometer3 pinpoint test based on the new chrome version shows more improvement (Score +0.8%), https://pinpoint-dot-chromeperf.appspot.com/job/173e4774210000",
+      "parentUuid": "c4126bc5_e5db56fd",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f79528bc_1c3d9f14",
         "filename": "src/deoptimizer/deoptimizer.cc",
         "patchSetId": 6
@@ -348,6 +366,24 @@
       "side": 1,
       "message": "Sorry, I missed the below 4.\nThe total invocation count before deoptimizing maglevved code early is\n````1. invocation_count_for_feedback_allocation (8)````\n+\n````2. invocation count before last ic update (variable)````\n+\n````3. minimum_invocations_after_ic_update （500）````\n+\n````4. invocation count before starting to compile (variable, we trigger optimization compilation when next time invocate js function)````\n+\n````5. invocation_count_for_deoptimized_maglevved_code_early (600)````",
       "parentUuid": "67ed8b1f_2e752802",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd8b474d_00df2de9",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-08-23T07:48:49Z",
+      "side": 1,
+      "message": "Should we still not set ````additive_invocation_count * bytecode_length````?",
+      "parentUuid": "23725a1f_94bb8508",
       "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
