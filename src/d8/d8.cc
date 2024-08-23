@@ -31,6 +31,7 @@
 #include "include/v8-json.h"
 #include "include/v8-locker.h"
 #include "include/v8-profiler.h"
+#include "include/v8-traced-handle.h"
 #include "include/v8-wasm.h"
 #include "src/api/api-inl.h"
 #include "src/base/cpu.h"
@@ -1268,17 +1269,23 @@ struct DynamicImportData {
 };
 
 namespace {
-struct ModuleResolutionData {
-  ModuleResolutionData(Isolate* isolate_, Local<Value> module_namespace_,
-                       Local<Promise::Resolver> resolver_)
-      : isolate(isolate_) {
-    module_namespace.Reset(isolate, module_namespace_);
-    resolver.Reset(isolate, resolver_);
+
+class ModuleResolutionData
+    : public cppgc::GarbageCollected<ModuleResolutionData> {
+ public:
+  ModuleResolutionData(Isolate* isolate, Local<Value> module_namespace,
+                       Local<Promise::Resolver> resolver) {
+    this->module_namespace.Reset(isolate, module_namespace);
+    this->resolver.Reset(isolate, resolver);
   }
 
-  Isolate* isolate;
-  Global<Value> module_namespace;
-  Global<Promise::Resolver> resolver;
+  void Trace(cppgc::Visitor* visitor) const {
+    visitor->Trace(module_namespace);
+    visitor->Trace(resolver);
+  }
+
+  TracedReference<Value> module_namespace;
+  TracedReference<Promise::Resolver> resolver;
 };
 
 }  // namespace
@@ -1286,10 +1293,11 @@ struct ModuleResolutionData {
 void Shell::ModuleResolutionSuccessCallback(
     const FunctionCallbackInfo<Value>& info) {
   DCHECK(i::ValidateCallbackInfo(info));
-  std::unique_ptr<ModuleResolutionData> module_resolution_data(
+  Isolate* isolate(info.GetIsolate());
+  ModuleResolutionData* module_resolution_data =
       static_cast<ModuleResolutionData*>(
-          info.Data().As<v8::External>()->Value()));
-  Isolate* isolate(module_resolution_data->isolate);
+          Object::Unwrap<CppHeapPointerTag::kDefaultTag>(
+              isolate, info.Data().As<Object>()));
   HandleScope handle_scope(isolate);
 
   Local<Promise::Resolver> resolver(
@@ -1307,10 +1315,11 @@ void Shell::ModuleResolutionSuccessCallback(
 void Shell::ModuleResolutionFailureCallback(
     const FunctionCallbackInfo<Value>& info) {
   DCHECK(i::ValidateCallbackInfo(info));
-  std::unique_ptr<ModuleResolutionData> module_resolution_data(
+  Isolate* isolate(info.GetIsolate());
+  ModuleResolutionData* module_resolution_data =
       static_cast<ModuleResolutionData*>(
-          info.Data().As<v8::External>()->Value()));
-  Isolate* isolate(module_resolution_data->isolate);
+          Object::Unwrap<CppHeapPointerTag::kDefaultTag>(
+              isolate, info.Data().As<Object>()));
   HandleScope handle_scope(isolate);
 
   Local<Promise::Resolver> resolver(
@@ -1494,8 +1503,15 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
   // Setup callbacks, and then chain them to the result promise.
   // ModuleResolutionData will be deleted by the callbacks.
   auto module_resolution_data =
-      new ModuleResolutionData(isolate, module_namespace, resolver);
-  Local<v8::External> edata = External::New(isolate, module_resolution_data);
+      cppgc::MakeGarbageCollected<ModuleResolutionData>(
+          isolate->GetCppHeap()->GetAllocationHandle(), isolate,
+          module_namespace, resolver);
+  Local<Object> edata = FunctionTemplate::New(isolate)
+                            ->InstanceTemplate()
+                            ->NewInstance(realm)
+                            .ToLocalChecked();
+  Object::Wrap<CppHeapPointerTag::kDefaultTag>(isolate, edata,
+                                               module_resolution_data);
   Local<Function> callback_success;
   CHECK(Function::New(realm, ModuleResolutionSuccessCallback, edata)
             .ToLocal(&callback_success));
@@ -6224,6 +6240,7 @@ int Shell::Main(int argc, char* argv[]) {
     V8::SetFlagsFromString("--redirect-code-traces-to=code.asm");
   }
   v8::V8::InitializePlatform(g_platform.get());
+  cppgc::InitializeProcess(g_platform->GetPageAllocator());
 
   // Disable flag freezing if we are producing a code cache, because for that we
   // modify v8_flags.hash_seed (below).
@@ -6272,6 +6289,10 @@ int Shell::Main(int argc, char* argv[]) {
   create_params.constraints.ConfigureDefaults(
       base::SysInfo::AmountOfPhysicalMemory(),
       base::SysInfo::AmountOfVirtualMemory());
+
+  create_params.cpp_heap =
+      v8::CppHeap::Create(i::V8::GetCurrentPlatform(), CppHeapCreateParams{{}})
+          .release();
 
   Shell::counter_map_ = new CounterMap();
   if (options.dump_counters || options.dump_counters_nvp ||
