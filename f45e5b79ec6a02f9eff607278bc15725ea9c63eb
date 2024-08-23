@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb43dfd0_5f15606c",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-23T21:41:30Z",
+      "side": 1,
+      "message": "Typo above: PerformPromiseThen is the core logic of Promise.prototype.then, but it doesn\u0027t do any *allocation*.",
+      "parentUuid": "a1672082_3c160d7b",
+      "revId": "f45e5b79ec6a02f9eff607278bc15725ea9c63eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8754f2f_cd0a69e0",
         "filename": "src/objects/js-disposable-stack.cc",
         "patchSetId": 19
