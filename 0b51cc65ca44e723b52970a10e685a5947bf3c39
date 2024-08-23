@@ -557,6 +557,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d1e8c2_3750e36e",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-23T18:22:23Z",
+      "side": 1,
+      "message": "Yeah, as I mentioned in my comment above that\u0027s the confusing part for me too. Okay then. I\u0027ll keep it as it is.",
+      "parentUuid": "15e995d2_2847382b",
+      "revId": "0b51cc65ca44e723b52970a10e685a5947bf3c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b0268eb_4b2072de",
