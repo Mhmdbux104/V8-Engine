@@ -33,6 +33,23 @@
       "message": "It looks like CQ doesn\u0027t run for this branch, I will try submitting it",
       "revId": "4dbb6cc9320763c503680809066541bbf816f5e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd5b7a0_90d51abf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2024-08-23T22:29:21Z",
+      "side": 1,
+      "message": "I don\u0027t have the permission. Andreas/Thibaud, could you please submit this CL bypassing the CQ?",
+      "revId": "4dbb6cc9320763c503680809066541bbf816f5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
