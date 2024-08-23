@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f60da2_51841180",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-23T18:01:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b0c38409_0b0544bb",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 69
+      },
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba0e4ae5_9b6c4fa8",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-08-22T23:54:10Z",
       "side": 1,
       "message": "I think you should `DCHECK(isolate-\u003eis_catchable_by_javascript(*rejection_error))` here, because I don\u0027t think uncatchable exceptions can be propagated asynchronously. Like, you must conceptually catch an error first before rejecting a promise with it and triggering the onRejected handler. But uncatchable exceptions are uncatchable, so that shouldn\u0027t be possible.",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c8f07f_b954ff27",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-23T18:01:04Z",
+      "side": 1,
+      "message": "Yes, that makes sense. Done",
+      "parentUuid": "ba0e4ae5_9b6c4fa8",
       "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4288fe7c_25156541",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-23T18:01:04Z",
+      "side": 1,
+      "message": "Got it. Thanks.",
+      "parentUuid": "b450a49a_eef48a70",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e1f4aae_e61600d5",
@@ -88,6 +148,24 @@
       "writtenOn": "2024-08-22T23:54:10Z",
       "side": 1,
       "message": "`DCHECK_EQ(*target, ...)`",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b29aa6f5_46198765",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-23T18:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e1f4aae_e61600d5",
       "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bf6937a_3e2c81f5",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-23T18:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1039aa26_0204a45b",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eccf9018_e19824c5",
@@ -122,6 +218,24 @@
       "writtenOn": "2024-08-22T23:54:10Z",
       "side": 1,
       "message": "Nit: weird step formatting",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d7eb7f_04c96ee0",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-23T18:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eccf9018_e19824c5",
       "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00977cb4_2f5db318",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-23T18:01:04Z",
+      "side": 1,
+      "message": "Yes, good catch. Done",
+      "parentUuid": "01602efd_11a5afd3",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a439b89f_c449bc2d",
@@ -156,6 +288,24 @@
       "writtenOn": "2024-08-22T23:54:10Z",
       "side": 1,
       "message": "Ditto here on error?",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4131adfe_a4488d4d",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-23T18:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a439b89f_c449bc2d",
       "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +327,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf94a91_1dd5af0b",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-23T18:01:04Z",
+      "side": 1,
+      "message": "Right. This part is still left.",
+      "parentUuid": "56319108_f95cca18",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "370d266d_65c61975",
@@ -190,6 +358,24 @@
       "writtenOn": "2024-08-22T23:54:10Z",
       "side": 1,
       "message": "I found the the method name and the class it\u0027s in confusing.\n\n1. Can this live on `JSAsyncDisposableStack` instead of the base class?\n\n2. This is doing one iteration of the disposal loop for the prototype `disposeAsync` prototype method, right? Maybe `NextDisposeAsyncIteration`?",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9992e05_5e568b2c",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-23T18:01:04Z",
+      "side": 1,
+      "message": "Agreed with both points. Done",
+      "parentUuid": "370d266d_65c61975",
       "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -217,6 +403,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d2dea84_10d1ed0a",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-23T18:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ce467b1_5afd3580",
+      "range": {
+        "startLine": 153,
+        "startChar": 22,
+        "endLine": 153,
+        "endChar": 29
+      },
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f0637d8_c7c042eb",
@@ -230,6 +440,24 @@
       "writtenOn": "2024-08-22T23:54:10Z",
       "side": 1,
       "message": "Is this `while (true)` needed? Looks like the two `break` statements below can be `return promise`.",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec1030d_21d868e7",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-23T18:01:04Z",
+      "side": 1,
+      "message": "That\u0027s right. I have missed that.",
+      "parentUuid": "3f0637d8_c7c042eb",
       "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -253,6 +481,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62b8e1f8_d022db0c",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-23T18:01:04Z",
+      "side": 1,
+      "message": "When the result is undefined, that means the disposal is finished so we resolve the `outer_promise` and return it.",
+      "parentUuid": "14313bda_dde6e2fe",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a68523b4_f16a2fbe",
         "filename": "src/objects/js-disposable-stack.cc",
         "patchSetId": 18
@@ -264,6 +510,24 @@
       "writtenOn": "2024-08-22T23:54:10Z",
       "side": 1,
       "message": "I\u0027m confused by this comment for step 8. The below code isn\u0027t doing this step, is it?",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87410ca5_8359613c",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-23T18:01:04Z",
+      "side": 1,
+      "message": "Moved some comments around. Thanks",
+      "parentUuid": "a68523b4_f16a2fbe",
       "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -281,6 +545,24 @@
       "writtenOn": "2024-08-22T23:54:10Z",
       "side": 1,
       "message": "This doesn\u0027t seem right to me, because the prototype `disposeAsync` method calls this and return its return value. That method should always return the outer promise, and in this case it would return a different promise.\n\nI think this method should be `void`.",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9d3769_aeba31c0",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-23T18:01:04Z",
+      "side": 1,
+      "message": "Makes sense. Done.",
+      "parentUuid": "d82dd3b8_2482ce88",
       "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
