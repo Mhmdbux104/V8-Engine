@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9bef1f_362907ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-23T12:10:33Z",
+      "side": 1,
+      "message": "Nice! Cc Oli, this is maybe how we can use the JSDispatchTable then also on 32-bit",
+      "revId": "b21f8d9f02eff576bafaf09258ef583081936404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
