@@ -16,6 +16,47 @@
       "message": "PTAL",
       "revId": "472ba5e67decd52d77822ea543b177de344f5025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0efdbac1_1576cffe",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1510,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-23T22:56:41Z",
+      "side": 1,
+      "message": "Just a note:\n\nThe `std::totally_ordered(_with)\u003c\u003e` concept only checks the syntactic requirements (all the six operators are present) and cannot check that the actual semantic requirement of total ordering is met (famous `std::totally_ordered\u003cfloat\u003e \u003d\u003d true`). So I think it will always return true here.\n\nWe cannot generally infer the comparison category if the iterator being wrapped is not `std::three_way_comparable` (e.g. pre-C++20), so I don\u0027t know how to do it better. Boost seems to just return `std::strong_ordering` for `IteratorInterface` if `std::three_way_comparable` is not modelled:\nhttps://github.com/boostorg/stl_interfaces/blob/develop/include/boost/stl_interfaces/iterator_interface.hpp#L1056",
+      "range": {
+        "startLine": 1510,
+        "startChar": 25,
+        "endLine": 1510,
+        "endChar": 75
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f89b5002_91003c54",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/v8-internal.h",
+              "range": {
+                "startLine": 1512,
+                "startChar": 0,
+                "endLine": 1512,
+                "endChar": 0
+              },
+              "replacement": "        // Note: `std::totally_ordered_with` only checks that the six operators\n        // are present, not that they are consistent with each other.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "472ba5e67decd52d77822ea543b177de344f5025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

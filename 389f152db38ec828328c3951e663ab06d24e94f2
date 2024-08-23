@@ -161,6 +161,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b94e2b35_908db0e5",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-23T22:56:41Z",
+      "side": 1,
+      "message": "thanks for checking the details. I assumed defining defaulted homogeneous comparisons in the presence of templated ones would be consistent with defining defaulted copy/move ctors (or just leaving them synthesized), which can be beneficial, as they could keep types trivially-copyable. There is no such benefit for comparisons though.",
+      "parentUuid": "8a3322c2_8d6e0472",
+      "revId": "389f152db38ec828328c3951e663ab06d24e94f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fb90e0d_473cafff",
@@ -236,6 +254,30 @@
       "side": 1,
       "message": "Agree that this is too strong in the generic case.\n\nYour suggested fix doesn\u0027t always compile, since not all wrapped iterator types are three-way-comparable (pointers and STL iterators are, but custom iterator classes that don\u0027t define their own `\u003c\u003d\u003e` aren\u0027t). However, I don\u0027t need to specify a trailing return type; I can return `auto` and use constexpr if to decide what comparison category to use.",
       "parentUuid": "9fb90e0d_473cafff",
+      "range": {
+        "startLine": 1501,
+        "startChar": 12,
+        "endLine": 1501,
+        "endChar": 32
+      },
+      "revId": "389f152db38ec828328c3951e663ab06d24e94f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9853d5_e950e596",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-23T22:56:41Z",
+      "side": 1,
+      "message": "sounds good, thanks.",
+      "parentUuid": "53cbd81f_ede971ed",
       "range": {
         "startLine": 1501,
         "startChar": 12,
