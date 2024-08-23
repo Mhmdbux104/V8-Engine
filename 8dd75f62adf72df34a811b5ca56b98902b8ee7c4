@@ -16,6 +16,23 @@
       "message": "ptal.\n\nI saw like 4 crash signatures in dcheck canaries that I want to catch with this.",
       "revId": "8dd75f62adf72df34a811b5ca56b98902b8ee7c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "077fa543_da6c9f8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-08-23T14:09:13Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8dd75f62adf72df34a811b5ca56b98902b8ee7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
