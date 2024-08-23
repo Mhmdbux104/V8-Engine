@@ -16,6 +16,23 @@
       "message": "alright. thanks for sticking with it.",
       "revId": "65e66d62c373ef3379dc866b10b8b044ea6b84f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4f97a98_9ecfafa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-08-23T10:22:01Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "65e66d62c373ef3379dc866b10b8b044ea6b84f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
