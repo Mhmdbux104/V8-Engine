@@ -3563,6 +3563,12 @@ Tagged<Object> GetCloneTargetMap(Isolate* isolate, DirectHandle<Map> source_map,
       }
     }
   }
+  // TODO(olivf): The following is to narrow down some crashes in the dcheck
+  // just below.
+  if (result.IsHeapObject()) {
+    CHECK_NE(GetCloneModeForMap(source_map, false, isolate),
+             FastCloneObjectMode::kNotSupported);
+  }
 #ifdef DEBUG
   FastCloneObjectMode clone_mode =
       GetCloneModeForMap(source_map, false, isolate);
