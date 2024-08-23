@@ -33,6 +33,23 @@
       "message": "mlippautz: Friendly ping",
       "revId": "f7181e02af5e07244652e21d81d731ee2fedfae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7a4dcac_a93928cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-23T19:27:05Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "f7181e02af5e07244652e21d81d731ee2fedfae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
