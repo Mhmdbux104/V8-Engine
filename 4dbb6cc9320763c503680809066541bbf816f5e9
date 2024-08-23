@@ -16,6 +16,23 @@
       "message": "Sorry for the noise, adding another owner because we need 2 votes",
       "revId": "4dbb6cc9320763c503680809066541bbf816f5e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52301734_285c46ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2024-08-23T22:27:13Z",
+      "side": 1,
+      "message": "It looks like CQ doesn\u0027t run for this branch, I will try submitting it",
+      "revId": "4dbb6cc9320763c503680809066541bbf816f5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
