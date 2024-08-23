@@ -1,0 +1,947 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "911db243_b4225262",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4724,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "`the Wasm instance data`\n(Or drop the comment; it doesn\u0027t provide any additional information anyway, the next two lines of code say the same thing.)",
+      "range": {
+        "startLine": 4724,
+        "startChar": 31,
+        "endLine": 4724,
+        "endChar": 49
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb53a29e_712fc8c1",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4728,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "Leftover?",
+      "range": {
+        "startLine": 4728,
+        "startChar": 13,
+        "endLine": 4728,
+        "endChar": 23
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae823a1_7f7896b2",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "What does `refSlotsSize` mean?\n\nIf I\u0027m reading the call site right, the actual value we\u0027ll see here is the size (in bytes) of all incoming stack parameters to the function that called this builtin. So why `ref...`, why not `param...`?\n\nEven with such a renaming, I would appreciate a comment, because it\u0027s not obvious why a stack guard would have to care about stack parameters -- also, _whose_ parameters? So something like:\n```\n// {paramSlotsSize} is the size of the incoming stack parameters of the\n// currently-executing function, which have to be copied along with its\n// stack frame if the stack needs to be grown.`\n```",
+      "range": {
+        "startLine": 457,
+        "startChar": 31,
+        "endLine": 457,
+        "endChar": 43
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "182add09_bf7ae7e4",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "You can use operator syntax, i.e. `LoadParentFramePointer() + refSlotsSize`",
+      "range": {
+        "startLine": 459,
+        "startChar": 6,
+        "endLine": 459,
+        "endChar": 15
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcbaf9eb_7e9e945d",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "Please extend this comment to explain why having a separate frame type for this is useful. Especially since the code in `frames{.h, -inl.h, .cc}` behaves exactly the same for `WasmFrame` and `WasmEvacuatedFrame`, it\u0027s not obvious why we have the distinction. (After spending a few hours reviewing the rest of this CL, I think I\u0027ve figured it out... the reason is pretty well hidden though.)\n\nAlso, \"evacuated\" might not be the best name, because it\u0027s ambiguous: consider the sentences \"the building was evacuated\" and \"we have been evacuated from the building\". I first thought of the former meaning, so I expected to find this type on the abandoned memory region that initially held parts of a frame that turned out to be too large for it; only later did I realize that you\u0027re using it with the second meaning, i.e. annotating the stack frame contents that have been copied. So perhaps `WASM_SEGMENT_START` would be a more descriptive name?",
+      "range": {
+        "startLine": 1289,
+        "startChar": 0,
+        "endLine": 1289,
+        "endChar": 55
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02d0fe4_79f2b205",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "Types matter, please spell them out.\n\n(Using `auto` is okay in a few special cases, see https://google.github.io/styleguide/cppguide.html#Type_deduction; the canonical example is avoiding the pretty verbose iterator types of many std::* containers.)",
+      "range": {
+        "startLine": 424,
+        "startChar": 2,
+        "endLine": 424,
+        "endChar": 6
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c40e5a4d_bd08d314",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "Isn\u0027t this also a form of \"unimplemented\"? Why isn\u0027t it using `UNIMPLEMENTED()`?",
+      "range": {
+        "startLine": 656,
+        "startChar": 41,
+        "endLine": 656,
+        "endChar": 51
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a5b5e6_00e3c240",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "It might be useful to also put a `// TODO(42202153)` comment here, so you can find all places you need to get back to by grepping for the tracking bug number.",
+      "range": {
+        "startLine": 658,
+        "startChar": 44,
+        "endLine": 658,
+        "endChar": 57
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad3075e_4f7447ed",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "I dislike that \"fp\" means \"floating-point\" or \"frame pointer\" depending on context (see e.g. `reg.fp()` or `LiftoffRegList fp_regs` elsewhere in this file); reading assembly is hard enough even without having to decipher overloaded abbreviations. Please spell it out. The `_reg` part of the name is much less useful because we have a type anyway; so I\u0027d say `frame_pointer` (as the expanded version of \"fp\") or `frame_base` (as you call it elsewhere in this CL) would be good names.\n\nThe same applies to `LoadOldFP`: `LoadOldFramePointer` would be better because it\u0027s clearer.",
+      "range": {
+        "startLine": 1485,
+        "startChar": 69,
+        "endLine": 1485,
+        "endChar": 75
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0bef868_b80a76e4",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "You\u0027re not using this reg list to pin registers, so better names would be something like `saved`, or `spilled`, or `to_save`, or `to_spill`.",
+      "range": {
+        "startLine": 395,
+        "startChar": 19,
+        "endLine": 395,
+        "endChar": 25
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b255db_10f7f24a",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "Same naming comment here.",
+      "range": {
+        "startLine": 526,
+        "startChar": 17,
+        "endLine": 526,
+        "endChar": 23
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "437baa5f_ea9926bd",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 1278,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "same as ARM: `frame_base` or similar",
+      "range": {
+        "startLine": 1278,
+        "startChar": 69,
+        "endLine": 1278,
+        "endChar": 75
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d440ce_2ee2b61b",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "`frame_base` (or similar)",
+      "range": {
+        "startLine": 1256,
+        "startChar": 69,
+        "endLine": 1256,
+        "endChar": 75
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756e72a4_8aa6d5c4",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "I think this comment should stay next to line 994.",
+      "range": {
+        "startLine": 988,
+        "startChar": 2,
+        "endLine": 988,
+        "endChar": 34
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f20b7a3a_1d341bf7",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "We usually use \"pinned\" lists rather than manually incrementing and decrementing register use counts. Would it work to create `LiftoffRegList pinned{old_frame_pointer};` here, and then use that in line 1006 `LoadToRegister(slot, pinned);`?",
+      "range": {
+        "startLine": 992,
+        "startChar": 17,
+        "endLine": 992,
+        "endChar": 25
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc57fbe4_5114f035",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "`frame_base` (or similar)",
+      "range": {
+        "startLine": 782,
+        "startChar": 55,
+        "endLine": 782,
+        "endChar": 57
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085d4396_cd3c380b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "nit: to separate concerns and avoid duplication, I\u0027d pull this logic out of the object literal, i.e. between lines 565 and 566 insert:\n```\n  Builtin stack_guard \u003d Builtin::kWasmStackGuard;\n#if V8_TARGET_ARCH_ARM64\n  if (v8_flags.experimental_wasm_growable_stacks) {\n    stack_guard \u003d Builtins::kWasmGrowableStackGuard;\n  }\n#endif\n```\nand then simply refer to `stack_guard` here.\n\nAlso, why is this using an `#ifdef` in addition to the flag, whereas other parts of this CL that would crash on unimplemented architectures are only guarded by the flag?",
+      "range": {
+        "startLine": 569,
+        "startChar": 0,
+        "endLine": 575,
+        "endChar": 6
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f59f3e_4fe1bbc0",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "Considering that `limit_` and `size_` are now a copy of `first_segment_`\u0027s fields of the same names, decommitting this range twice seems suboptimal?",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 56
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993736c5_35bc73d9",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "The check is unnecessary, `delete nullptr;` is safe.",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14797820_f49dd305",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "Leftover?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 62
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70a6cfe_5f7271f9",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "nit: just inline this on the next line, i.e. `size_ \u003d RoundUp(size, ...)`",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec59eee4_34b46f6d",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "If this can fail in line 24/25, then it can fail here too, and we should handle that case (same way as there).",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc6dd03d_c4dbd9f3",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "The `nullptr` check is unnecessary.\n\nThe chained `delete` call causes actual recursion, so somewhat ironically this could crash when it runs out of stack space for very long lists (or very close-to-the-limit stacks) 😄\n\nProbably the segment lists remain short enough in practice for that not to be an issue, but perhaps we should at least have a TODO to refactor this eventually to make it more robust? We\u0027d have to change this destructor to only be responsible for one segment, and then have an external loop that deletes segments iteratively.",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 21
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b100e3d_0c36faa3",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "Hard-coding this value isn\u0027t as good as using `allocator-\u003eAllocatePageSize()`, as you\u0027re doing elsewhere.\n\nIf you don\u0027t want to fetch the allocator here, you could restructure the code by moving this check into the same function that does the allocation, so that couldn\u0027t be the constructor any more because it needs to return `nullptr` on failure, so you could introduce a static factory function `StackSegment::New(size_t requested_size)`.\n\n(In fact, I\u0027m surprised that this even works right now. Haven\u0027t you been testing this patch on Apple Silicon? Doesn\u0027t that use 16KB as the OS page size?)",
+      "range": {
+        "startLine": 80,
+        "startChar": 19,
+        "endLine": 80,
+        "endChar": 25
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "195206b1_b6e546d7",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "nit: Capitalization and punctuation, please.",
+      "range": {
+        "startLine": 81,
+        "startChar": 9,
+        "endLine": 81,
+        "endChar": 43
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbee7715_58261b6a",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "nit: to simplify, use `PrintF(\"... %zu ...\")`, then you can drop this cast.\n\nSame in line 95/96.",
+      "range": {
+        "startLine": 84,
+        "startChar": 15,
+        "endLine": 84,
+        "endChar": 32
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70cff1d0_d094782f",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "Since `stack-\u003esize_` is never updated after being initialized in the constructor (line 43 above), that means the pool is now counting only the sizes of the respective first segments. That doesn\u0027t seem great.\n\nI would suggest to:\n- either drop `StackMemory::size_`, and recompute it every time (with the new `used_size()` helper this CL is adding), \n- or update `StackMemory::size_` in `StackMemory::Grow` and `...::Shrink`to be the sum of the currently used segments, and drop `StackMemory::used_size()` because on-the-fly summation is then no longer necessary.\n\nI\u0027m leaning slightly towards the latter option, but I\u0027ll leave it up to you.",
+      "range": {
+        "startLine": 129,
+        "startChar": 14,
+        "endLine": 129,
+        "endChar": 26
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5993c5e9_d0e1754a",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "This should probably be made aware of segments as well.",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 49
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5b9d44_febdc997",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "We should consistently use `Address`, not a wild mix of `Address` (e.g. line 55), `void*` (e.g. here), and `uint8_t*` (e.g. line 87). That can be a separate cleanup though; I can see that existing code is already inconsistent in this regard.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 7
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b4bc5c9_00d8a72d",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "To avoid surprises, please add a comment explaining that `frame_size` is often bigger than the distance between `current_sp` and `current_fp`, because it accounts for incoming parameters on the stack as well.\n(Otherwise I would ask why we need to pass all three values, when it seems that any two of them would be enough, and the third could be computed from that.)",
+      "range": {
+        "startLine": 1056,
+        "startChar": 62,
+        "endLine": 1056,
+        "endChar": 72
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66364094_98e7d7f0",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "Capitalization and punctuation please:\n`If there is no parent, then the current stack is the main isolate stack.`\n\nSame thing twice more below.",
+      "range": {
+        "startLine": 1064,
+        "startChar": 7,
+        "endLine": 1064,
+        "endChar": 68
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890a665c_7cdaf16b",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "This works as long as there are no pointers in that stack region that are pointing at other slots in the same region, as such pointers would need to be updated to point at the new addresses of their targets.\nHow can we guarantee that we don\u0027t and won\u0027t ever have such pointers?",
+      "range": {
+        "startLine": 1076,
+        "startChar": 4,
+        "endLine": 1076,
+        "endChar": 15
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1b2b5dd_8a994d5d",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 21
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "What does the simulator have to do with it?\n\n(It\u0027s plausible that conservative stack scanning will need to be taught how to deal with segmented stacks.)",
+      "range": {
+        "startLine": 2172,
+        "startChar": 22,
+        "endLine": 2172,
+        "endChar": 35
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57e08214_3b263240",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "nit: please consistently use semicolons at line ends (where applicable).\n\nAlso, why `1 * 1024` instead of just `1024`?",
+      "range": {
+        "startLine": 14,
+        "startChar": 31,
+        "endLine": 14,
+        "endChar": 35
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "badb6889_be6d94db",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "`recurse deeper` (because the block commented as \"then\" below deals with recursion, not with returning)",
+      "range": {
+        "startLine": 27,
+        "startChar": 19,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6681f5_fe163820",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "This belongs in the \"decrement global\" block.",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a2f6ae8_f645a813",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "For the record, I\u0027m not a fan of making tests as clever as possible. Tests should be as simple as possible. This isn\u0027t _quite_ reaching the threshold where I\u0027d ask you to spend time to change it, but for any future test cases you write, please remember to optimize for simplicity, not for \"ohhh, there is this neat JavaScript trick I could use here!\".\n\n(For example, one way to simplify would be to define this snippet up front:\n```\nlet get_all_locals \u003d [];\nfor (let i \u003d 0; i \u003c numArgs; i++) {\n  get_all_locals.push(kExprLocalGet, i);\n}\n```\nand then using `...get_all_locals,` in the six places where you need that sequence.)",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 51
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20588d02_9e299cbb",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "Pro tip for next time:\n```\nlet deep_calc \u003d builder.addFunction(\"deep_calc\", sig);\ndeep_calc.addBody([\n  ...\n  kExprCallFunction, deep_calc.index,\n  ...\n  ]);\n```\nmakes this more readable, and more robust towards editing. Same for imports (where you don\u0027t need `.index` because `addImport` already returns the index).",
+      "range": {
+        "startLine": 36,
+        "startChar": 25,
+        "endLine": 36,
+        "endChar": 26
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73cea8ee_d1e88981",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "`Reset the recursion budget.`",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9fbad8e_28df9421",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "How do 512 locals of type i32 accomplish this goal?",
+      "range": {
+        "startLine": 141,
+        "startChar": 30,
+        "endLine": 141,
+        "endChar": 61
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "007943de_7148b091",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-23T16:07:13Z",
+      "side": 1,
+      "message": "Could make sense to add `--stack-size\u003d100` to the `// Flags:` list to make this test finish more quickly. (And possibly tune the recursion depths above to still fit into such a limit, I haven\u0027t checked.)",
+      "range": {
+        "startLine": 193,
+        "startChar": 10,
+        "endLine": 193,
+        "endChar": 27
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
