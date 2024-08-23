@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aadb271_a2956cfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-23T12:44:50Z",
+      "side": 1,
+      "message": "Nit: ensures",
+      "revId": "f32918160748e9e4c2c598b0e5a5ad0489553bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

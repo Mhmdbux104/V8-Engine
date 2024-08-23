@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea202e9d_1a8be6a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-23T12:44:50Z",
+      "side": 1,
+      "message": "Wow, nice!",
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6efa0d41_f38243be",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4316,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-23T12:44:50Z",
+      "side": 1,
+      "message": "In the future, this would return the code from the function\u0027s dispatch table entry, is that correct?",
+      "range": {
+        "startLine": 4316,
+        "startChar": 0,
+        "endLine": 4316,
+        "endChar": 51
+      },
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d8a6f23_9ced14a8",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4317,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-23T12:44:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure I follow this logic, maybe add a short comment? Why don\u0027t we always dispose the current code if \"restore_function_code\" is true?",
+      "range": {
+        "startLine": 4317,
+        "startChar": 0,
+        "endLine": 4317,
+        "endChar": 80
+      },
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4f9f8b_7f010a96",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-23T12:44:50Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed, we have `CHECK(jdt-\u003eHasCode(handle));` above",
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d4bba9_b4f1a740",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-23T12:44:50Z",
+      "side": 1,
+      "message": "Nit: you can use `jdt` here",
+      "range": {
+        "startLine": 1265,
+        "startChar": 24,
+        "endLine": 1265,
+        "endChar": 53
+      },
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6603e9ec_51cbb21f",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-23T12:44:50Z",
+      "side": 1,
+      "message": "Nit: this CHECK is now duplicated?",
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59eab6a6_519e581e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3422,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-23T12:44:50Z",
+      "side": 1,
+      "message": "Ah yeah, probably we should be able to DCHECK that? I can also give it a try in a separate CL, let me know what you prefer.",
+      "range": {
+        "startLine": 3422,
+        "startChar": 0,
+        "endLine": 3422,
+        "endChar": 69
+      },
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5122b8fa_a037989a",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-23T12:44:50Z",
+      "side": 1,
+      "message": "Nit: maybe it\u0027d be slightly easier to reason about if the inversion wasn\u0027t here (so the branches would be flipped)",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 38
+      },
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b08c5b_a57e0312",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-23T12:44:50Z",
+      "side": 1,
+      "message": "Maybe this could be a `bool has_context_specialized_dispatch_entry`, but either seems fine",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 45
+      },
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18fa2d1b_a72d0734",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-23T12:44:50Z",
+      "side": 1,
+      "message": "This could also be `has_context_specialized_dispatch_entry` then I think?",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 45
+      },
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5d184a_80ec8611",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-23T12:44:50Z",
+      "side": 1,
+      "message": "Here and above, can this just be `isolate` to save some heap reads?",
+      "range": {
+        "startLine": 387,
+        "startChar": 29,
+        "endLine": 387,
+        "endChar": 41
+      },
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f11439_b7f09903",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-23T12:44:50Z",
+      "side": 1,
+      "message": "What is this used for/will be used for?",
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
