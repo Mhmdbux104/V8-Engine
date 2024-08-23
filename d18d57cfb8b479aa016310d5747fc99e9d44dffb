@@ -159,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21aecab6_107fd898",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-23T08:35:57Z",
+      "side": 1,
+      "message": "I think we can tolerate it. looking good.",
+      "parentUuid": "bc1df5f7_c74fd470",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f79528bc_1c3d9f14",
@@ -384,6 +402,24 @@
       "side": 1,
       "message": "Should we still not set ````additive_invocation_count * bytecode_length````?",
       "parentUuid": "23725a1f_94bb8508",
+      "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62097d63_481326e0",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-23T08:35:57Z",
+      "side": 1,
+      "message": "sure, current version looks good.",
+      "parentUuid": "fd8b474d_00df2de9",
       "revId": "d18d57cfb8b479aa016310d5747fc99e9d44dffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

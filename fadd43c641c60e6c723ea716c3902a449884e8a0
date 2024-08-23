@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ea812c_fbf43a27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-23T08:35:57Z",
+      "side": 1,
+      "message": "Misse you submit that as a separate CL?",
+      "parentUuid": "67f9a21f_4b2e0fc2",
+      "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfbbc184_8ae48977",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc56766_3a33e176",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-23T08:35:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a632dc99_9a11e1b9",
+      "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d513811_5db7d8ef",
@@ -84,6 +120,24 @@
       "side": 1,
       "message": "Thanks for your guidance, I refined this part according to your guidance.",
       "parentUuid": "4d513811_5db7d8ef",
+      "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7353d907_68d9282b",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-23T08:35:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "947c6c94_7e9feb59",
       "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -298,6 +352,24 @@
       "writtenOn": "2024-08-23T07:48:49Z",
       "side": 1,
       "message": "I changed back to add one flag, and set invocation budget for delayed tierup to ````minimum_invocations_after_ic_update + flag````.",
+      "parentUuid": "c2f709cc_23966842",
+      "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a067fff0_873d17f7",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-23T08:35:57Z",
+      "side": 1,
+      "message": "let\u0027s do `max(minimum_invocations_after_ic_update, invocation_count_for_maglev) + flag`",
       "parentUuid": "c2f709cc_23966842",
       "revId": "fadd43c641c60e6c723ea716c3902a449884e8a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

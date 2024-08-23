@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02b0c039_530c81ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-23T08:35:57Z",
+      "side": 1,
+      "message": "thanks for the cleanup. this is looking hugely better now. almost there, just some minor suggestions.",
+      "revId": "9903505045f7eb4d24b7298e3665508a629bb5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e6b2acc_4bac7c2b",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-23T08:35:57Z",
+      "side": 1,
+      "message": "```suggestion\n          return (std::max(v8_flags.invocation_count_for_maglev, v8_flags.minimum_invocations_after_ic_update) +\n```",
+      "revId": "9903505045f7eb4d24b7298e3665508a629bb5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee2381e_e6250933",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-23T08:35:57Z",
+      "side": 1,
+      "message": "please remove the default case.\n\nif we ever add a new CachedTieringDecision, then we want a compiler warning that we need to add a new case here. thus, explicitly list all the other cases here.",
+      "revId": "9903505045f7eb4d24b7298e3665508a629bb5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd0ef4d7_fb56cf7e",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-23T08:35:57Z",
+      "side": 1,
+      "message": "as above.",
+      "revId": "9903505045f7eb4d24b7298e3665508a629bb5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
