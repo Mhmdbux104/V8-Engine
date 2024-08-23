@@ -31,6 +31,9 @@ Address JSDispatchEntry::GetEntrypoint() const {
   return entrypoint_.load(std::memory_order_relaxed);
 }
 
+void* JSDispatchTable::GetEntryAddress(JSDispatchHandle handle) {
+  return &at(HandleToIndex(handle)).encoded_word_;
+}
 Address JSDispatchEntry::GetCodePointer() const {
   DCHECK(!IsFreelistEntry());
   // The pointer tag bit (LSB) of the object pointer is used as marking bit,
