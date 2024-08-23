@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "534def6f_5bf0814c",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4724,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "911db243_b4225262",
+      "range": {
+        "startLine": 4724,
+        "startChar": 31,
+        "endLine": 4724,
+        "endChar": 49
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb53a29e_712fc8c1",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "Leftover?",
+      "range": {
+        "startLine": 4728,
+        "startChar": 13,
+        "endLine": 4728,
+        "endChar": 23
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d926a06_25378c19",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4728,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb53a29e_712fc8c1",
       "range": {
         "startLine": 4728,
         "startChar": 13,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91fc390c_dd4dbde0",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fae823a1_7f7896b2",
+      "range": {
+        "startLine": 457,
+        "startChar": 31,
+        "endLine": 457,
+        "endChar": 43
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "182add09_bf7ae7e4",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "You can use operator syntax, i.e. `LoadParentFramePointer() + refSlotsSize`",
+      "range": {
+        "startLine": 459,
+        "startChar": 6,
+        "endLine": 459,
+        "endChar": 15
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992c8095_ad06441c",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 21
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "182add09_bf7ae7e4",
       "range": {
         "startLine": 459,
         "startChar": 6,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "885b0e88_76476b42",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcbaf9eb_7e9e945d",
+      "range": {
+        "startLine": 1289,
+        "startChar": 0,
+        "endLine": 1289,
+        "endChar": 55
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c02d0fe4_79f2b205",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "Types matter, please spell them out.\n\n(Using `auto` is okay in a few special cases, see https://google.github.io/styleguide/cppguide.html#Type_deduction; the canonical example is avoiding the pretty verbose iterator types of many std::* containers.)",
+      "range": {
+        "startLine": 424,
+        "startChar": 2,
+        "endLine": 424,
+        "endChar": 6
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c5c0cff_0c4e1ffc",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c02d0fe4_79f2b205",
       "range": {
         "startLine": 424,
         "startChar": 2,
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbc527e3_6376c23e",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Yes and no.\nI call `LiftoffAssembler::LoadOldFP` for all platforms in `LiftoffAssembler::MoveToReturnLocationsMultiReturn`(liftoff-assembler.cc) so it should return fp even for platforms without growable stack support.",
+      "parentUuid": "c40e5a4d_bd08d314",
+      "range": {
+        "startLine": 656,
+        "startChar": 41,
+        "endLine": 656,
+        "endChar": 51
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47a5b5e6_00e3c240",
         "filename": "src/wasm/baseline/arm/liftoff-assembler-arm-inl.h",
         "patchSetId": 21
@@ -175,6 +343,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "It might be useful to also put a `// TODO(42202153)` comment here, so you can find all places you need to get back to by grepping for the tracking bug number.",
+      "range": {
+        "startLine": 658,
+        "startChar": 44,
+        "endLine": 658,
+        "endChar": 57
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f81c6ec_b3c107b1",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47a5b5e6_00e3c240",
       "range": {
         "startLine": 658,
         "startChar": 44,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0946dea3_d026c55f",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad3075e_4f7447ed",
+      "range": {
+        "startLine": 1485,
+        "startChar": 69,
+        "endLine": 1485,
+        "endChar": 75
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0bef868_b80a76e4",
@@ -221,6 +437,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "You\u0027re not using this reg list to pin registers, so better names would be something like `saved`, or `spilled`, or `to_save`, or `to_spill`.",
+      "range": {
+        "startLine": 395,
+        "startChar": 19,
+        "endLine": 395,
+        "endChar": 25
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ccb10b_9176b17e",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0bef868_b80a76e4",
       "range": {
         "startLine": 395,
         "startChar": 19,
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34633ed9_70d921a1",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19b255db_10f7f24a",
+      "range": {
+        "startLine": 526,
+        "startChar": 17,
+        "endLine": 526,
+        "endChar": 23
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "437baa5f_ea9926bd",
@@ -267,6 +531,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "same as ARM: `frame_base` or similar",
+      "range": {
+        "startLine": 1278,
+        "startChar": 69,
+        "endLine": 1278,
+        "endChar": 75
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45544a5d_51dc4be9",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 1278,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "437baa5f_ea9926bd",
       "range": {
         "startLine": 1278,
         "startChar": 69,
@@ -300,6 +588,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40438cae_f63cd3af",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78d440ce_2ee2b61b",
+      "range": {
+        "startLine": 1256,
+        "startChar": 69,
+        "endLine": 1256,
+        "endChar": 75
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "756e72a4_8aa6d5c4",
@@ -313,6 +625,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "I think this comment should stay next to line 994.",
+      "range": {
+        "startLine": 988,
+        "startChar": 2,
+        "endLine": 988,
+        "endChar": 34
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b496dee_25eddca5",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "756e72a4_8aa6d5c4",
       "range": {
         "startLine": 988,
         "startChar": 2,
@@ -348,6 +684,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e2e79cd_9a7335ba",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "I implemented it like that initially. But as soon as `old_fp` can be `fp` in case when `!v8_flags.experimental_wasm_growable_stacks` it causes an issue - `fp` cannot be wrapped in `LiftoffRegister` helper(DCHECK inside constructor fires). Also, `LoadI64HalfIntoRegister` calls `GetUnusedRegister` without taking `pinned` list and should be refactored to work appropriately.\nDo you think it worth efforts?",
+      "parentUuid": "f20b7a3a_1d341bf7",
+      "range": {
+        "startLine": 992,
+        "startChar": 17,
+        "endLine": 992,
+        "endChar": 25
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc57fbe4_5114f035",
         "filename": "src/wasm/baseline/liftoff-assembler.h",
         "patchSetId": 21
@@ -359,6 +719,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "`frame_base` (or similar)",
+      "range": {
+        "startLine": 782,
+        "startChar": 55,
+        "endLine": 782,
+        "endChar": 57
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96dd7323_46da4587",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc57fbe4_5114f035",
       "range": {
         "startLine": 782,
         "startChar": 55,
@@ -392,6 +776,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "835bc42c_27f72834",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "It is a leftover. I added features flag later and made bulk changes.",
+      "parentUuid": "085d4396_cd3c380b",
+      "range": {
+        "startLine": 569,
+        "startChar": 0,
+        "endLine": 575,
+        "endChar": 6
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0f59f3e_4fe1bbc0",
@@ -405,6 +813,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "Considering that `limit_` and `size_` are now a copy of `first_segment_`\u0027s fields of the same names, decommitting this range twice seems suboptimal?",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 56
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a497c78_8d35022e",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0f59f3e_4fe1bbc0",
       "range": {
         "startLine": 24,
         "startChar": 28,
@@ -438,6 +870,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c094e8_7cbf450d",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "993736c5_35bc73d9",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14797820_f49dd305",
@@ -451,6 +907,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "Leftover?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 62
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b050e6b7_7ef41a6c",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14797820_f49dd305",
       "range": {
         "startLine": 33,
         "startChar": 2,
@@ -484,6 +964,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7988d732_daf34abe",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d70a6cfe_5f7271f9",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec59eee4_34b46f6d",
@@ -497,6 +1001,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "If this can fail in line 24/25, then it can fail here too, and we should handle that case (same way as there).",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c9be1c_29f09b99",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec59eee4_34b46f6d",
       "range": {
         "startLine": 68,
         "startChar": 2,
@@ -530,6 +1058,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c2b6133_16fa68c7",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc6dd03d_c4dbd9f3",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 21
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b100e3d_0c36faa3",
@@ -543,6 +1095,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "Hard-coding this value isn\u0027t as good as using `allocator-\u003eAllocatePageSize()`, as you\u0027re doing elsewhere.\n\nIf you don\u0027t want to fetch the allocator here, you could restructure the code by moving this check into the same function that does the allocation, so that couldn\u0027t be the constructor any more because it needs to return `nullptr` on failure, so you could introduce a static factory function `StackSegment::New(size_t requested_size)`.\n\n(In fact, I\u0027m surprised that this even works right now. Haven\u0027t you been testing this patch on Apple Silicon? Doesn\u0027t that use 16KB as the OS page size?)",
+      "range": {
+        "startLine": 80,
+        "startChar": 19,
+        "endLine": 80,
+        "endChar": 25
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4168d92a_2c699d49",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Good catch. I test it on M1 but usually last stack segment is way bigger than 16kb so it is never an issue on practice. Changed to use allocator-\u003eAllocatePageSize()",
+      "parentUuid": "7b100e3d_0c36faa3",
       "range": {
         "startLine": 80,
         "startChar": 19,
@@ -576,6 +1152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fad7aee_bf26fc1c",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "195206b1_b6e546d7",
+      "range": {
+        "startLine": 81,
+        "startChar": 9,
+        "endLine": 81,
+        "endChar": 43
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbee7715_58261b6a",
@@ -589,6 +1189,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "nit: to simplify, use `PrintF(\"... %zu ...\")`, then you can drop this cast.\n\nSame in line 95/96.",
+      "range": {
+        "startLine": 84,
+        "startChar": 15,
+        "endLine": 84,
+        "endChar": 32
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d826fabe_47f23ab7",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbee7715_58261b6a",
       "range": {
         "startLine": 84,
         "startChar": 15,
@@ -622,6 +1246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf32601_f0eff648",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70cff1d0_d094782f",
+      "range": {
+        "startLine": 129,
+        "startChar": 14,
+        "endLine": 129,
+        "endChar": 26
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5993c5e9_d0e1754a",
@@ -635,6 +1283,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "This should probably be made aware of segments as well.",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 49
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa8e76a_18a30af1",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5993c5e9_d0e1754a",
       "range": {
         "startLine": 135,
         "startChar": 2,
@@ -691,6 +1363,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6b8977_a8efe940",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b4bc5c9_00d8a72d",
+      "range": {
+        "startLine": 1056,
+        "startChar": 62,
+        "endLine": 1056,
+        "endChar": 72
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66364094_98e7d7f0",
@@ -704,6 +1400,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "Capitalization and punctuation please:\n`If there is no parent, then the current stack is the main isolate stack.`\n\nSame thing twice more below.",
+      "range": {
+        "startLine": 1064,
+        "startChar": 7,
+        "endLine": 1064,
+        "endChar": 68
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "163c46a2_2e9e2285",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66364094_98e7d7f0",
       "range": {
         "startLine": 1064,
         "startChar": 7,
@@ -739,6 +1459,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c69511b5_bb179cf7",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Probably we can add a debug guarded code scanning `current_sp` to `current_sp + frame_size` area and checking for values(tagged or not) inside the range",
+      "parentUuid": "890a665c_7cdaf16b",
+      "range": {
+        "startLine": 1076,
+        "startChar": 4,
+        "endLine": 1076,
+        "endChar": 15
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1b2b5dd_8a994d5d",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 21
@@ -750,6 +1494,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "What does the simulator have to do with it?\n\n(It\u0027s plausible that conservative stack scanning will need to be taught how to deal with segmented stacks.)",
+      "range": {
+        "startLine": 2172,
+        "startChar": 22,
+        "endLine": 2172,
+        "endChar": 35
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d08ab96_fd134c33",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 21
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1b2b5dd_8a994d5d",
       "range": {
         "startLine": 2172,
         "startChar": 22,
@@ -783,6 +1551,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43863906_0fc67e44",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "I played with depth of the stack for a while and it is a leftover.",
+      "parentUuid": "57e08214_3b263240",
+      "range": {
+        "startLine": 14,
+        "startChar": 31,
+        "endLine": 14,
+        "endChar": 35
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "badb6889_be6d94db",
@@ -806,6 +1598,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5d4069_d49ecca2",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "badb6889_be6d94db",
+      "range": {
+        "startLine": 27,
+        "startChar": 19,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be6681f5_fe163820",
@@ -819,6 +1635,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "This belongs in the \"decrement global\" block.",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca8454c_4e41cc43",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be6681f5_fe163820",
       "range": {
         "startLine": 28,
         "startChar": 6,
@@ -898,6 +1738,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "351efea0_0d03af14",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73cea8ee_d1e88981",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9fbad8e_28df9421",
@@ -921,6 +1785,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f65f50_bc131b06",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Ooops, it supposed to be i64 to be 4kb. But luckily Liftoff allocates full uniform slot(8 bytes on arm64) per variable anyway so it worked.\nFixed, thanks!",
+      "parentUuid": "a9fbad8e_28df9421",
+      "range": {
+        "startLine": 141,
+        "startChar": 30,
+        "endLine": 141,
+        "endChar": 61
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "007943de_7148b091",
@@ -934,6 +1822,30 @@
       "writtenOn": "2024-08-23T16:07:13Z",
       "side": 1,
       "message": "Could make sense to add `--stack-size\u003d100` to the `// Flags:` list to make this test finish more quickly. (And possibly tune the recursion depths above to still fit into such a limit, I haven\u0027t checked.)",
+      "range": {
+        "startLine": 193,
+        "startChar": 10,
+        "endLine": 193,
+        "endChar": 27
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea093cb5_834d2d9a",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-23T21:56:42Z",
+      "side": 1,
+      "message": "Currently, we append `kJSLimitOffsetKB` when a stack is created and under debug flag it 80kb(it will be changed in the separate CLs). So smallest stack allocatable is ~100kb now. But I want it grow at least twice during test code, so upper limit should be 100 + 200 + (something \u003e page size). Set it to 320 to make tests faster for now.",
+      "parentUuid": "007943de_7148b091",
       "range": {
         "startLine": 193,
         "startChar": 10,
