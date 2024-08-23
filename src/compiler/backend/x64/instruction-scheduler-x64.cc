@@ -19,6 +19,8 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64Add32:
     case kX64And:
     case kX64And32:
+    case kX64Bextr:
+    case kX64Bextr32:
     case kX64Cmp:
     case kX64Cmp32:
     case kX64Cmp16:

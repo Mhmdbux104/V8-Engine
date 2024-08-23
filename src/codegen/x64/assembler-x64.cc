@@ -86,6 +86,7 @@ bool CpuFeatures::SupportsWasmSimd128() {
 
 void CpuFeatures::ProbeImpl(bool cross_compile) {
   // Only use statically determined features for cross compile (snapshot).
+  SetSupported(BMI1);
   if (cross_compile) return;
 
 #if V8_HOST_ARCH_IA32 || V8_HOST_ARCH_X64
@@ -368,6 +369,9 @@ Assembler::Assembler(const AssemblerOptions& options,
   }
   if (CpuFeatures::IsSupported(SSSE3)) {
     EnableCpuFeature(SSE3);
+  }
+  if (CpuFeatures::IsSupported(BMI1)) {
+    EnableCpuFeature(BMI1);
   }
 
 #if defined(V8_OS_WIN_X64)

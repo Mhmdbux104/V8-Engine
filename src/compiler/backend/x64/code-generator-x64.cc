@@ -1915,6 +1915,27 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kX64And:
       ASSEMBLE_BINOP(andq);
       break;
+    case kX64Bextr: {
+      Register scratch0 = kScratchRegister;
+      __ movl(scratch0, i.InputImmediate(1));
+      if (HasRegisterInput(instr, 0)) {
+        __ bextrq(i.OutputRegister(), i.InputRegister(0), scratch0);
+      } else {
+        __ bextrq(i.OutputRegister(), i.InputOperand(0), scratch0);
+      }
+      break;
+    }
+    case kX64Bextr32: {
+      Register scratch0 = kScratchRegister;
+      __ movl(scratch0, i.InputImmediate(1));
+      if (HasRegisterInput(instr, 0)) {
+        __ bextrl(i.OutputRegister(), i.InputRegister(0), scratch0);
+      } else {
+        __ bextrl(i.OutputRegister(), i.InputOperand(0), scratch0);
+      }
+      break;
+    }
+
     case kX64Cmp8:
       if (ShouldAlignForJCCErratum(instr, FirstMacroFusionInstKind::kCmp)) {
         ASSEMBLE_COMPARE(aligned_cmpb, aligned_testb);

@@ -96,6 +96,8 @@ namespace compiler {
   V(X64Add32)                                        \
   V(X64And)                                          \
   V(X64And32)                                        \
+  V(X64Bextr)                                        \
+  V(X64Bextr32)                                      \
   V(X64Cmp)                                          \
   V(X64Cmp32)                                        \
   V(X64Cmp16)                                        \

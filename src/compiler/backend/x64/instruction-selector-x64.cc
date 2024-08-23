@@ -2234,11 +2234,50 @@ static void VisitBinop(InstructionSelectorT<Adapter>* selector,
   VisitBinop(selector, node, opcode, &cont);
 }
 
+bool IsWord32Shr(InstructionSelectorT<TurbofanAdapter>*, Node* node) {
+  return node->opcode() == IrOpcode::kWord32Shr;
+}
+bool IsWord32Shr(InstructionSelectorT<TurboshaftAdapter>* selector,
+                 turboshaft::OpIndex node) {
+  const turboshaft::Operation& op = selector->Get(node);
+  return op.Is<turboshaft::Opmask::kWord32ShiftRightLogical>();
+}
+
 template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitWord32And(node_t node) {
   X64OperandGeneratorT<Adapter> g(this);
   auto binop = this->word_binop_view(node);
   if (auto c = GetWord32Constant(this, binop.right())) {
+    auto left = binop.left();
+    if (IsSupported(BMI1) && IsWord32Shr(this, left) &&
+        this->CanCover(node, left)) {
+      uint32_t mask = *c;
+      uint32_t mask_width = base::bits::CountPopulation(mask);
+      uint32_t mask_msb = base::bits::CountLeadingZeros32(mask);
+      if ((mask_width != 0) && (mask_width != 32) &&
+          (mask_msb + mask_width == 32)) {
+        // The mask must be contiguous, and occupy the least-significant bits.
+        DCHECK_EQ(0u, base::bits::CountTrailingZeros32(mask));
+
+        // Select Bextr for And(Shr(x, imm), mask) where the mask is in the
+        // least significant bits.
+        node_t shr = left;
+        if (auto shift = GetWord32Constant(this, this->input_at(shr, 1))) {
+          // Any shift value can match; int32 shifts use `value % 32`.
+          int start = *shift & 0x1F;
+
+          if (start + mask_width <= 32) {
+            // Bextr uses the second input operand as control. Bit 7:0 of the
+            // operand specifies the starting bit of the bit extraction. Bit
+            // 15:8 of the operand specifies the length of the bits to extract.
+            int control = mask_width << 8 | start;
+            Emit(kX64Bextr32, g.DefineAsRegister(node),
+                 g.Use(this->input_at(shr, 0)), g.UseImmediate(control));
+            return;
+          }
+        }
+      }
+    }
     if (*c == 0xFF) {
       if (this->is_load(binop.left())) {
         LoadRepresentation load_rep =
@@ -2289,11 +2328,53 @@ std::optional<uint64_t> TryGetRightWordConstant(
   return std::nullopt;
 }
 
+bool IsWord64Shr(InstructionSelectorT<TurbofanAdapter>*, Node* node) {
+  return node->opcode() == IrOpcode::kWord64Shr;
+}
+bool IsWord64Shr(InstructionSelectorT<TurboshaftAdapter>* selector,
+                 turboshaft::OpIndex node) {
+  using namespace turboshaft;
+  const Operation& op = selector->Get(node);
+  return op.Is<Opmask::kWord64ShiftRightLogical>();
+}
+
 template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitWord64And(node_t node) {
   X64OperandGeneratorT<Adapter> g(this);
   if (std::optional<uint64_t> constant = TryGetRightWordConstant(this, node)) {
     auto left = this->input_at(node, 0);
+    if (IsSupported(BMI1) && IsWord64Shr(this, left) &&
+        this->CanCover(node, left)) {
+      uint64_t mask = *constant;
+      uint32_t mask_width = base::bits::CountPopulation(mask);
+      uint32_t mask_msb = base::bits::CountLeadingZeros64(mask);
+      if ((mask_width != 0) && (mask_width != 64) &&
+          (mask_msb + mask_width == 64)) {
+        // The mask must be contiguous, and occupy the least-significant bits.
+        DCHECK_EQ(0u, base::bits::CountTrailingZeros64(mask));
+
+        // Select Bextr for And(Shr(x, imm), mask) where the mask is in the
+        // least significant bits.
+        node_t shr = left;
+        if (std::optional<uint64_t> shift =
+                TryGetRightWordConstant(this, shr)) {
+          // Any shift value can match; int64 shifts use `value % 64`.
+          int start = static_cast<int>(*shift & 0x3F);
+
+          if (start + mask_width <= 64) {
+            // Bextr use the second input operand as control. Bit 7:0 of the
+            // operand specifies the starting bit of the bit extraction. Bit
+            // 15:8 of the operand specifies the length of the bits to extract.
+            int control = mask_width << 8 | start;
+            Emit(start + mask_width <= 32 ? kX64Bextr32 : kX64Bextr,
+                 g.DefineAsRegister(node), g.Use(this->input_at(shr, 0)),
+                 g.UseImmediate(control));
+            return;
+          }
+        }
+        // Other cases fall through to the normal And operation.
+      }
+    }
     if (*constant == 0xFF) {
       Emit(kX64Movzxbq, g.DefineAsRegister(node), g.Use(left));
       return;
