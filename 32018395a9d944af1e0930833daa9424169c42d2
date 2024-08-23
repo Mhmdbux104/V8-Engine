@@ -39,6 +39,30 @@
       },
       "revId": "32018395a9d944af1e0930833daa9424169c42d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0cbbd9_92a844e7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3866,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-08-23T14:19:13Z",
+      "side": 1,
+      "message": "The signal is being deprecated, but this is based on Isolate::priority.\nIt might be better to be explicit and check priority directly.",
+      "parentUuid": "4ac720ab_fd634247",
+      "range": {
+        "startLine": 3866,
+        "startChar": 50,
+        "endLine": 3866,
+        "endChar": 65
+      },
+      "revId": "32018395a9d944af1e0930833daa9424169c42d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
