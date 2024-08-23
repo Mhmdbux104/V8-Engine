@@ -16,6 +16,24 @@
       "message": "had to change this to fix ASAN, the code assumed that a module promise would always resolve or reject.",
       "revId": "7e5f34d1c1dfde9855b90d3f3767504be6e2fdae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ef5268_f79af11a",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-23T20:48:26Z",
+      "side": 0,
+      "message": "Can you link me to the ASAN failure? I don\u0027t understand the problem here.",
+      "parentUuid": "95ddb1ce_03fb82ff",
+      "revId": "7e5f34d1c1dfde9855b90d3f3767504be6e2fdae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

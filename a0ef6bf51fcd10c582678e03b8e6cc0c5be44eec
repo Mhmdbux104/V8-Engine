@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b31e911a_6137d38a",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-23T20:48:26Z",
+      "side": 1,
+      "message": "I think this is actually wrong, and the dcheck you hit was due to this bug [1], and this masks that. Please wait for that CL to land first, thanks!\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/5809490",
+      "revId": "a0ef6bf51fcd10c582678e03b8e6cc0c5be44eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
