@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6da05ea_f89140ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-23T10:20:53Z",
+      "side": 1,
+      "message": "PTAL, just a small cleanup.\nFor context, this is unused since this change:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/5512754",
+      "revId": "337859e4bcdacf63d1619e104a28a7415ad66788",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
