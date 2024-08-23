@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ddb1ce_03fb82ff",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-08-23T16:31:02Z",
+      "side": 0,
+      "message": "had to change this to fix ASAN, the code assumed that a module promise would always resolve or reject.",
+      "revId": "7e5f34d1c1dfde9855b90d3f3767504be6e2fdae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
