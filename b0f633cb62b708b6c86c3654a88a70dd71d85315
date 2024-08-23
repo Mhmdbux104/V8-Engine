@@ -497,6 +497,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd87f1d_d4c35d79",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-23T21:41:01Z",
+      "side": 1,
+      "message": "Oh duh, I forgot and thought this was checking for the return value of the disposal method. Sorry about that.",
+      "parentUuid": "62b8e1f8_d022db0c",
+      "revId": "b0f633cb62b708b6c86c3654a88a70dd71d85315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a68523b4_f16a2fbe",

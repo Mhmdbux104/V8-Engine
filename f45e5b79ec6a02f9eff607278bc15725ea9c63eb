@@ -16,6 +16,57 @@
       "message": "Thanks for the comments. I left some comments unresolved.",
       "revId": "f45e5b79ec6a02f9eff607278bc15725ea9c63eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68bce320_30f710cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-23T21:41:01Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f45e5b79ec6a02f9eff607278bc15725ea9c63eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1672082_3c160d7b",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-23T21:41:01Z",
+      "side": 1,
+      "message": "Ugh I just realized this. So, the spec for this loop uses the Await macro, which uses PerformPromiseThen. I just realized that `promise_then` is Promise.prototype.then, which is different than PerformPromiseThen because it allocates a new promise. PerformPromiseThen is the core logic of Promise.prototype.then, but it doesn\u0027t do any logic.\n\nThe problem with using `promise_then` here is that that allocation is observable because of `Symbol.species` (and would call user code), which we don\u0027t want.\n\nWhat we need to do is to create a wrapper function we can call for `Builtin::kPerformPromiseThen`.\n\nPlease add a TODO here to fix in a followup, it\u0027s a localized thing and it\u0027d be good to land this large CL.",
+      "revId": "f45e5b79ec6a02f9eff607278bc15725ea9c63eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8754f2f_cd0a69e0",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-23T21:41:01Z",
+      "side": 1,
+      "message": "You can use `undefined_value_handle()` for cases like this.",
+      "revId": "f45e5b79ec6a02f9eff607278bc15725ea9c63eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
