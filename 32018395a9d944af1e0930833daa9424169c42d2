@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "32018395a9d944af1e0930833daa9424169c42d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ac720ab_fd634247",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3866,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-23T07:38:00Z",
+      "side": 1,
+      "message": "Why are you using the old signal here? Wouldn\u0027t this prevent us from deprecating it?",
+      "range": {
+        "startLine": 3866,
+        "startChar": 50,
+        "endLine": 3866,
+        "endChar": 65
+      },
+      "revId": "32018395a9d944af1e0930833daa9424169c42d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
