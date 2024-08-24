@@ -67,6 +67,23 @@
       "message": "Adding bikineev@ as a second reviewer; a s non-committer I need two signoffs to land.\n\n(As posted in Slack #v8, I think this is irritating and I\u0027ve written enough V8 CLs to be nominated for committership; see link there for my full CL list and feel free to nom me if you agree.)",
       "revId": "f7181e02af5e07244652e21d81d731ee2fedfae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0801ec4_1da5bb95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-24T08:17:53Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "f7181e02af5e07244652e21d81d731ee2fedfae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
