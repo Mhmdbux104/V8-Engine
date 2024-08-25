@@ -18,13 +18,16 @@ import time
 
 BASE_PATH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP_DIR = os.path.join(BASE_PATH, 'workdir', 'app_dir')
-FUZZ_EXE = os.path.join(BASE_PATH, 'workdir', 'fuzzer', 'ochang_js_fuzzer')
+FUZZ_EXE = os.path.join(BASE_PATH, 'workdir', 'fuzzer2', 'main.py')
 INPUT_DIR = os.path.join(BASE_PATH, 'workdir', 'input')
 TEST_CASES = os.path.join(BASE_PATH, 'workdir', 'output')
 
-COUNT = 64
-FUZZ = ('FUZZ_MODE=foozzie APP_NAME=d8 APP_DIR=%s %s -o %%s -n %s -i %s > %%s'
-        % (APP_DIR, FUZZ_EXE, COUNT, INPUT_DIR))
+COUNT = 300
+#FUZZ = ('FUZZ_MODE=foozzie APP_NAME=d8 APP_DIR=%s %s -o %%s -n %s -i %s > %%s'
+#        % (APP_DIR, FUZZ_EXE, COUNT, INPUT_DIR))
+
+FUZZ = ('APP_DIR=%s python3 %s -o %%s -n %s > %%s'
+        % (APP_DIR, FUZZ_EXE, COUNT))
 
 assert(len(sys.argv) > 1)
 dir_number = int(sys.argv[1])
