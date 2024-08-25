@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3af99c_41920eec",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-25T22:34:37Z",
+      "side": 1,
+      "message": "Samuel, I guess it\u0027s fine to be relaxed since it\u0027s run in the atomic pause (and mutexes a locked above)?",
+      "range": {
+        "startLine": 129,
+        "startChar": 58,
+        "endLine": 129,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "aa528eb2_331d53fb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/sandbox/external-pointer-table.cc",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "    from_space-\u003efreelist_head_.store(empty_freelist, std::memory_order_relaxed);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "22d86d4771ddabed57ca75cd9245ccc369cd2e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
