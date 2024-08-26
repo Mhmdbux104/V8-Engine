@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f0d8d60_53960cb2",
+        "filename": "src/wasm/wasm-code-pointer-table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-26T13:39:29Z",
+      "side": 1,
+      "message": "Does this work correctly? SweepSegments does `threshold \u003d kEntriesPerSegment;` if the threshold is lower than kEntriesPerSegment, and IIUC, then nothing may happen if not enough entries are free",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "0fd0a41ce097eb9ea254fa6346f9de6a70ba4346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c52046_7c53265c",
+        "filename": "src/wasm/wasm-code-pointer-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-26T13:39:29Z",
+      "side": 1,
+      "message": "Nit: double space",
+      "range": {
+        "startLine": 92,
+        "startChar": 37,
+        "endLine": 92,
+        "endChar": 39
+      },
+      "revId": "0fd0a41ce097eb9ea254fa6346f9de6a70ba4346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
