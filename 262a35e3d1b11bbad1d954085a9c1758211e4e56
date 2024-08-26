@@ -16,6 +16,23 @@
       "message": "ptal, there\u0027s no significan movement on Finch visible anymore. All the regressions are fixed and we can default-enable it.",
       "revId": "262a35e3d1b11bbad1d954085a9c1758211e4e56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b694ec9_ae7203fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-26T10:11:44Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "262a35e3d1b11bbad1d954085a9c1758211e4e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
