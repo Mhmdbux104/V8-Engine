@@ -6,6 +6,7 @@
 
 #include "src/ast/ast-source-ranges.h"
 #include "src/ast/ast.h"
+#include "src/base/logging.h"
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/execution/local-isolate.h"
@@ -181,7 +182,10 @@ Handle<TrustedFixedArray> FactoryBase<Impl>::NewTrustedFixedArray(
 
   // TODO(saelo): Move this check to TrustedFixedArray::New once we have a RO
   // trusted space.
-  if (length == 0) return empty_trusted_fixed_array();
+  // TODO(358918874): Have a shared empty_trusted_fixed_array object
+  if (allocation == AllocationType::kTrusted && length == 0) {
+    return empty_trusted_fixed_array();
+  }
   return TrustedFixedArray::New(isolate(), length, allocation);
 }
 
@@ -294,7 +298,9 @@ Handle<ByteArray> FactoryBase<Impl>::NewByteArray(int length,
 template <typename Impl>
 Handle<TrustedByteArray> FactoryBase<Impl>::NewTrustedByteArray(
     int length, AllocationType allocation_type) {
-  if (length == 0) return empty_trusted_byte_array();
+  if (allocation_type == AllocationType::kTrusted && length == 0) {
+    return empty_trusted_byte_array();
+  }
   return TrustedByteArray::New(isolate(), length, allocation_type);
 }
 
@@ -334,6 +340,20 @@ FactoryBase<Impl>::NewDeoptimizationFrameTranslation(int length) {
   return Cast<DeoptimizationFrameTranslation>(NewTrustedByteArray(length));
 }
 
+namespace {
+AllocationType GetAllocationTypeForBytecodeWrapper(
+    AllocationType bytecode_array_allocation_type) {
+  switch (bytecode_array_allocation_type) {
+    case AllocationType::kTrusted:
+      return AllocationType::kOld;
+    case AllocationType::kSharedTrusted:
+      return AllocationType::kSharedOld;
+    default:
+      UNREACHABLE();
+  }
+}
+}  // namespace
+
 template <typename Impl>
 Handle<BytecodeArray> FactoryBase<Impl>::NewBytecodeArray(
     int length, const uint8_t* raw_bytecodes, int frame_size,
@@ -346,7 +366,8 @@ Handle<BytecodeArray> FactoryBase<Impl>::NewBytecodeArray(
     FATAL("Fatal JavaScript invalid size error %d", length);
     UNREACHABLE();
   }
-  DirectHandle<BytecodeWrapper> wrapper = NewBytecodeWrapper();
+  DirectHandle<BytecodeWrapper> wrapper =
+      NewBytecodeWrapper(GetAllocationTypeForBytecodeWrapper(allocation));
   int size = BytecodeArray::SizeFor(length);
   Tagged<HeapObject> result = AllocateRawWithImmortalMap(
       size, allocation, read_only_roots().bytecode_array_map());
