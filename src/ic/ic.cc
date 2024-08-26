@@ -3252,11 +3252,13 @@ enum class FastCloneObjectMode {
   kNotSupported,
 };
 
+template <bool ENSURE_CLONABLE = false>
 FastCloneObjectMode GetCloneModeForMap(DirectHandle<Map> map,
                                        bool null_proto_literal,
                                        Isolate* isolate) {
   DisallowGarbageCollection no_gc;
   if (!IsJSObjectMap(*map)) {
+    CHECK(!ENSURE_CLONABLE);
     // Everything that produces the empty object literal can be supported since
     // we have a special case for that.
     if (null_proto_literal) return FastCloneObjectMode::kNotSupported;
@@ -3268,14 +3270,17 @@ FastCloneObjectMode GetCloneModeForMap(DirectHandle<Map> map,
   ElementsKind elements_kind = map->elements_kind();
   if (!IsSmiOrObjectElementsKind(elements_kind) &&
       !IsAnyNonextensibleElementsKind(elements_kind)) {
+    CHECK(!ENSURE_CLONABLE);
     return FastCloneObjectMode::kNotSupported;
   }
   if (!map->OnlyHasSimpleProperties()) {
+    CHECK(!ENSURE_CLONABLE);
     return FastCloneObjectMode::kNotSupported;
   }
 
   // TODO(olivf): Think about cases where cross-context copies are safe.
   if (*map->map()->native_context() != *isolate->native_context()) {
+    CHECK(!ENSURE_CLONABLE);
     return FastCloneObjectMode::kNotSupported;
   }
 
@@ -3300,8 +3305,16 @@ FastCloneObjectMode GetCloneModeForMap(DirectHandle<Map> map,
   for (InternalIndex i : map->IterateOwnDescriptors()) {
     PropertyDetails details = descriptors->GetDetails(i);
     Tagged<Name> key = descriptors->GetKey(i);
-    if (details.kind() != PropertyKind::kData || !details.IsEnumerable() ||
-        key->IsPrivateName()) {
+    if (details.kind() != PropertyKind::kData) {
+      CHECK(!ENSURE_CLONABLE);
+      return FastCloneObjectMode::kNotSupported;
+    }
+    if (!details.IsEnumerable()) {
+      CHECK(!ENSURE_CLONABLE);
+      return FastCloneObjectMode::kNotSupported;
+    }
+    if (key->IsPrivateName()) {
+      CHECK(!ENSURE_CLONABLE);
       return FastCloneObjectMode::kNotSupported;
     }
     if (!details.IsConfigurable() || details.IsReadOnly()) {
@@ -3565,10 +3578,7 @@ Tagged<Object> GetCloneTargetMap(Isolate* isolate, DirectHandle<Map> source_map,
   }
   if (result.IsHeapObject()) {
     // TODO(olivf): Temporary check to investigate crash reports.
-    FastCloneObjectMode clone_mode =
-        GetCloneModeForMap(source_map, false, isolate);
-    CHECK(clone_mode == FastCloneObjectMode::kIdenticalMap ||
-          clone_mode == FastCloneObjectMode::kDifferentMap);
+    GetCloneModeForMap<true>(source_map, false, isolate);
   }
 #ifdef DEBUG
   FastCloneObjectMode clone_mode =
@@ -3641,6 +3651,9 @@ void SetCloneTargetMap(Isolate* isolate, Handle<Map> source_map,
   }
   DCHECK_EQ(GetCloneTargetMap<kind>(isolate, source_map, override_map),
             *new_target_map);
+
+  // TODO(olivf): Temporary check to investigate crash reports.
+  GetCloneModeForMap<true>(source_map, false, isolate);
 }
 
 template <SideStepTransition::Kind kind>
