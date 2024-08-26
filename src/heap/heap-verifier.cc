@@ -33,6 +33,9 @@
 #include "src/objects/maybe-object.h"
 #include "src/objects/slots-inl.h"
 #include "src/objects/string-table.h"
+#include "src/sandbox/indirect-pointer-tag.h"
+#include "src/sandbox/trusted-pointer-table.h"
+#include "v8-internal.h"
 
 #ifdef VERIFY_HEAP
 namespace v8 {
@@ -82,6 +85,9 @@ class VerifyPointersVisitor : public ObjectVisitorWithCageBases,
                          OffHeapObjectSlot start,
                          OffHeapObjectSlot end) override;
   void VisitMapPointer(Tagged<HeapObject> host) override;
+
+  void VisitTrustedPointerTableEntry(Tagged<HeapObject> host,
+                                     IndirectPointerSlot slot) override;
 
  protected:
   V8_INLINE void VerifyHeapObjectImpl(Tagged<HeapObject> heap_object);
@@ -135,6 +141,19 @@ void VerifyPointersVisitor::VisitRootPointers(Root root,
 
 void VerifyPointersVisitor::VisitMapPointer(Tagged<HeapObject> host) {
   VerifyHeapObjectImpl(host->map(cage_base()));
+}
+
+void VerifyPointersVisitor::VisitTrustedPointerTableEntry(
+    Tagged<HeapObject> host, IndirectPointerSlot slot) {
+#ifdef V8_ENABLE_SANDBOX
+  TrustedPointerHandle handle = slot.Relaxed_LoadHandle();
+  IndirectPointerTag tag = slot.tag();
+  if (tag == kCodeIndirectPointerTag) return;
+  if (tag == kUnknownIndirectPointerTag && handle & kCodePointerHandleMarker)
+    return;
+  CHECK_IMPLIES(MemoryChunk::FromHeapObject(host)->InWritableSharedSpace(),
+                TrustedPointerTable::IsHandleInSharedObject(handle));
+#endif  // V8_ENABLE_SANDBOX
 }
 
 void VerifyPointersVisitor::VerifyHeapObjectImpl(
@@ -372,6 +391,18 @@ void HeapVerification::Verify() {
   VerifySpace(shared_trusted_lo_space());
 
   isolate()->string_table()->VerifyIfOwnedBy(isolate());
+
+#ifdef V8_ENABLE_SANDBOX
+  if (isolate()->is_shared_space_isolate()) {
+    isolate()->shared_trusted_pointer_table().IterateActiveEntriesIn(
+        heap()->shared_trusted_pointer_space(),
+        [](TrustedPointerHandle handle, Address content) {
+          Tagged<HeapObject> heap_obj =
+              Cast<HeapObject>(Tagged<Object>(content));
+          CHECK(MemoryChunk::FromHeapObject(heap_obj)->InWritableSharedSpace());
+        });
+  }
+#endif  // V8_ENABLE_SANDBOX
 
 #if DEBUG
   heap()->VerifyCommittedPhysicalMemory();

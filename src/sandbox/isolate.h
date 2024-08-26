@@ -44,6 +44,8 @@ class V8_EXPORT_PRIVATE IsolateForSandbox final {
   inline TrustedPointerTable& GetTrustedPointerTable();
   inline TrustedPointerTable::Space* GetTrustedPointerTableSpace();
 
+  inline TrustedPointerTable& GetSharedTrustedPointerTable();
+  inline TrustedPointerTable::Space* GetSharedTrustedPointerTableSpace();
 #endif  // V8_ENABLE_SANDBOX
 
  private:

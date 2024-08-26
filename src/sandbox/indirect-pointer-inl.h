@@ -7,10 +7,13 @@
 
 #include "include/v8-internal.h"
 #include "src/base/atomic-utils.h"
+#include "src/base/logging.h"
+#include "src/heap/memory-chunk.h"
 #include "src/sandbox/code-pointer-table-inl.h"
 #include "src/sandbox/indirect-pointer.h"
 #include "src/sandbox/isolate-inl.h"
 #include "src/sandbox/trusted-pointer-table-inl.h"
+#include "src/sandbox/trusted-pointer-table.h"
 
 namespace v8 {
 namespace internal {
@@ -31,9 +34,19 @@ V8_INLINE void InitSelfIndirectPointerField(Address field_address,
     handle = GetProcessWideCodePointerTable()->AllocateAndInitializeEntry(
         space, host.address(), kNullAddress, kDefaultCodeEntrypointTag);
   } else {
-    TrustedPointerTable::Space* space = isolate.GetTrustedPointerTableSpace();
-    handle = isolate.GetTrustedPointerTable().AllocateAndInitializeEntry(
-        space, host.ptr(), tag);
+    bool host_in_shared_space =
+        MemoryChunk::FromHeapObject(host)->InWritableSharedSpace();
+    TrustedPointerTable& table = host_in_shared_space
+                                     ? isolate.GetSharedTrustedPointerTable()
+                                     : isolate.GetTrustedPointerTable();
+    TrustedPointerTable::Space* space =
+        host_in_shared_space ? isolate.GetSharedTrustedPointerTableSpace()
+                             : isolate.GetTrustedPointerTableSpace();
+    handle = table.AllocateAndInitializeEntry(space, host.ptr(), tag);
+    if (host_in_shared_space) {
+      DCHECK_NOT_NULL(&isolate.GetSharedTrustedPointerTable());
+      handle = TrustedPointerTable::TagHandleAsInSharedObject(handle);
+    }
   }
 
   // Use a Release_Store to ensure that the store of the pointer into the table
@@ -51,7 +64,10 @@ namespace {
 template <IndirectPointerTag tag>
 V8_INLINE Tagged<Object> ResolveTrustedPointerHandle(
     IndirectPointerHandle handle, IsolateForSandbox isolate) {
-  const TrustedPointerTable& table = isolate.GetTrustedPointerTable();
+  bool use_shared_table = TrustedPointerTable::IsHandleInSharedObject(handle);
+  const TrustedPointerTable& table =
+      use_shared_table ? isolate.GetSharedTrustedPointerTable()
+                       : isolate.GetTrustedPointerTable();
   return Tagged<Object>(table.Get(handle, tag));
 }
 

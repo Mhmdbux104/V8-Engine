@@ -427,7 +427,10 @@ Tagged<Object> IndirectPointerSlot::ResolveHandle(
 Tagged<Object> IndirectPointerSlot::ResolveTrustedPointerHandle(
     IndirectPointerHandle handle, IsolateForSandbox isolate) const {
   DCHECK_NE(handle, kNullIndirectPointerHandle);
-  const TrustedPointerTable& table = isolate.GetTrustedPointerTable();
+  const TrustedPointerTable& table =
+      TrustedPointerTable::IsHandleInSharedObject(handle)
+          ? isolate.GetSharedTrustedPointerTable()
+          : isolate.GetTrustedPointerTable();
   return Tagged<Object>(table.Get(handle, tag_));
 }
 
