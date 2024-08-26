@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84b58cf3_8f8fe924",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-26T12:02:49Z",
+      "side": 1,
+      "message": "Caching this pointer here makes it easier to access the right table in generated code.",
+      "range": {
+        "startLine": 429,
+        "startChar": 23,
+        "endLine": 429,
+        "endChar": 52
+      },
+      "revId": "6de6470389bdb55a2a6121311a983fdf85dc65b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
