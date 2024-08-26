@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_MARKING_VISITOR_INL_H_
 #define V8_HEAP_MARKING_VISITOR_INL_H_
 
+#include "src/base/logging.h"
 #include "src/common/globals.h"
 #include "src/heap/ephemeron-remembered-set.h"
 #include "src/heap/marking-state-inl.h"
@@ -834,8 +835,18 @@ void FullMarkingVisitorBase<ConcreteVisitor>::MarkPointerTableEntry(
     CodePointerTable::Space* space = this->heap_->code_pointer_space();
     table->Mark(space, handle);
   } else {
-    TrustedPointerTable* table = this->trusted_pointer_table_;
-    TrustedPointerTable::Space* space = this->heap_->trusted_pointer_space();
+    bool host_in_shared_space =
+        TrustedPointerTable::IsHandleInSharedObject(handle);
+    DCHECK_EQ(host_in_shared_space,
+              MemoryChunk::FromHeapObject(host)->InWritableSharedSpace());
+    DCHECK_IMPLIES(host_in_shared_space,
+                   this->heap_->isolate()->is_shared_space_isolate());
+    TrustedPointerTable* table = host_in_shared_space
+                                     ? this->shared_trusted_pointer_table_
+                                     : this->trusted_pointer_table_;
+    TrustedPointerTable::Space* space =
+        host_in_shared_space ? this->heap_->shared_trusted_pointer_space()
+                             : this->heap_->trusted_pointer_space();
     table->Mark(space, handle);
   }
 #else
