@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9292b53_f9a9f4f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-08-26T13:21:26Z",
+      "side": 1,
+      "message": "@nicohartmann@chromium.org, thanks for fixing this. I was trying to find a workaround for the issue, but I see that you already have a solution!",
+      "revId": "d7f76d2af071b00b1507cd3b1e542352d4c3b471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4b4e863_ea0c03a8",
