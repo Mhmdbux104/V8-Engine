@@ -36,12 +36,9 @@ namespace internal {
 
 using VersionTest = ::testing::Test;
 
-void SetVersion(int major, int minor, int build, int patch,
-                const char* embedder, bool candidate, const char* soname) {
-  Version::major_ = major;
-  Version::minor_ = minor;
-  Version::build_ = build;
-  Version::patch_ = patch;
+void SetVersion(const std::vector<int> parts, const char* embedder,
+                bool candidate, const char* soname) {
+  Version::parts_ = parts;
   Version::embedder_ = embedder;
   Version::candidate_ = candidate;
   Version::soname_ = soname;
@@ -55,7 +52,8 @@ static void CheckVersion(int major, int minor, int build, int patch,
   static v8::base::EmbeddedVector<char, 128> soname_str;
 
   // Test version without specific SONAME.
-  SetVersion(major, minor, build, patch, embedder, candidate, "");
+  SetVersion(std::vector<int>({major, minor, build, patch}), embedder,
+             candidate, "");
   Version::GetString(version_str);
   CHECK_EQ(0, strcmp(expected_version_string, version_str.begin()));
   Version::GetSONAME(soname_str);
@@ -63,7 +61,8 @@ static void CheckVersion(int major, int minor, int build, int patch,
 
   // Test version with specific SONAME.
   const char* soname = "libv8.so.1";
-  SetVersion(major, minor, build, patch, embedder, candidate, soname);
+  SetVersion(std::vector<int>({major, minor, build, patch}), embedder,
+             candidate, soname);
   Version::GetString(version_str);
   CHECK_EQ(0, strcmp(expected_version_string, version_str.begin()));
   Version::GetSONAME(soname_str);

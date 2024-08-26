@@ -439,9 +439,8 @@ TEST_F(LogTest, LogVersion) {
     logger.StopLogging();
 
     v8::base::EmbeddedVector<char, 100> line_buffer;
-    v8::base::SNPrintF(line_buffer, "%d,%d,%d,%d,%d", i::Version::GetMajor(),
-                       i::Version::GetMinor(), i::Version::GetBuild(),
-                       i::Version::GetPatch(), i::Version::IsCandidate());
+    v8::base::SNPrintF(line_buffer, "%s,%d", i::Version::GetVersion(),
+                       i::Version::IsCandidate());
     CHECK(
         logger.ContainsLine({"v8-version,", std::string(line_buffer.begin())}));
   }
