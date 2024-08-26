@@ -806,6 +806,16 @@ class Heap final {
     return &trusted_pointer_space_;
   }
 
+#if defined(DEBUG) || defined(VERIFY_HEAP)
+  TrustedPointerTable::Space& owned_shared_trusted_pointer_space() {
+    return owned_shared_trusted_pointer_space_;
+  }
+#endif  // defined(DEBUG) || defined(VERIFY_HEAP)
+
+  TrustedPointerTable::Space* shared_trusted_pointer_space() {
+    return shared_trusted_pointer_space_;
+  }
+
   CodePointerTable::Space* code_pointer_space() { return &code_pointer_space_; }
 
 #endif  // V8_ENABLE_SANDBOX
@@ -2177,6 +2187,12 @@ class Heap final {
 #ifdef V8_ENABLE_SANDBOX
   // Likewise, but for the trusted pointer table.
   TrustedPointerTable::Space trusted_pointer_space_;
+
+  // Likewise, but for the shared trusted pointer table.
+  TrustedPointerTable::Space owned_shared_trusted_pointer_space_;
+  // Points to the space of the shared space isolate's heap, which is the one
+  // that should be used for actual allocations.
+  TrustedPointerTable::Space* shared_trusted_pointer_space_ = nullptr;
 
   // The space in the process-wide code pointer table managed by this heap.
   CodePointerTable::Space code_pointer_space_;

@@ -59,6 +59,15 @@ TrustedPointerTable::Space* IsolateForSandbox::GetTrustedPointerTableSpace() {
   return isolate_->heap()->trusted_pointer_space();
 }
 
+TrustedPointerTable& IsolateForSandbox::GetSharedTrustedPointerTable() {
+  return isolate_->shared_trusted_pointer_table();
+}
+
+TrustedPointerTable::Space*
+IsolateForSandbox::GetSharedTrustedPointerTableSpace() {
+  return isolate_->heap()->shared_trusted_pointer_space();
+}
+
 #endif  // V8_ENABLE_SANDBOX
 
 #ifdef V8_ENABLE_LEAPTIERING

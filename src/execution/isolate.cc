@@ -110,6 +110,7 @@
 #include "src/roots/roots.h"
 #include "src/roots/static-roots.h"
 #include "src/sandbox/js-dispatch-table-inl.h"
+#include "src/sandbox/trusted-pointer-table.h"
 #include "src/snapshot/embedded/embedded-data-inl.h"
 #include "src/snapshot/embedded/embedded-file-writer-interface.h"
 #include "src/snapshot/read-only-deserializer.h"
@@ -4130,6 +4131,14 @@ void Isolate::CheckIsolateLayout() {
   CHECK_EQ(static_cast<int>(
                OFFSET_OF(Isolate, isolate_data_.trusted_pointer_table_)),
            Internals::kIsolateTrustedPointerTableOffset);
+
+  CHECK_EQ(static_cast<int>(OFFSET_OF(
+               Isolate, isolate_data_.owned_shared_trusted_pointer_table_)),
+           Internals::kIsolateOwnedSharedTrustedPointerTableOffset);
+
+  CHECK_EQ(static_cast<int>(
+               OFFSET_OF(Isolate, isolate_data_.shared_trusted_pointer_table_)),
+           Internals::kIsolateSharedTrustedPointerTableOffset);
 #endif
   CHECK_EQ(static_cast<int>(
                OFFSET_OF(Isolate, isolate_data_.api_callback_thunk_argument_)),
@@ -4426,6 +4435,18 @@ void Isolate::Deinit() {
 #ifdef V8_ENABLE_SANDBOX
   trusted_pointer_table().TearDownSpace(heap()->trusted_pointer_space());
   trusted_pointer_table().TearDown();
+
+  // For isolates other than the shared space isolate, the shared trusted
+  // pointer space should not be initialized and thus doesn't belong to any
+  // table.
+  DCHECK_IMPLIES(!is_shared_space_isolate(),
+                 heap()->owned_shared_trusted_pointer_space().BelongsTo(
+                     TrustedPointerTable::Space::kNotOwned));
+  if (is_shared_space_isolate()) {
+    shared_trusted_pointer_table().TearDownSpace(
+        heap()->shared_trusted_pointer_space());
+    shared_trusted_pointer_table().TearDown();
+  }
 
   GetProcessWideCodePointerTable()->TearDownSpace(heap()->code_pointer_space());
 #endif  // V8_ENABLE_SANDBOX
@@ -5260,8 +5281,11 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
   Isolate* use_shared_space_isolate = nullptr;
 
-  if (HasFlagThatRequiresSharedHeap()) {
-    if (process_wide_shared_space_isolate_) {
+  const bool requires_shared_heap = HasFlagThatRequiresSharedHeap();
+  const bool has_shared_space_isolate = process_wide_shared_space_isolate_;
+  if (requires_shared_heap) {
+    if (has_shared_space_isolate) {
+      DCHECK_NE(this, process_wide_shared_space_isolate_);
       owns_shareable_data_ = false;
       use_shared_space_isolate = process_wide_shared_space_isolate_;
     } else {
@@ -5271,6 +5295,31 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
       DCHECK(owns_shareable_data_);
     }
   }
+#ifdef V8_ENABLE_SANDBOX
+  DCHECK_NULL(isolate_data_.shared_trusted_pointer_table_);
+  DCHECK_NULL(heap_.shared_trusted_pointer_space_);
+  if (requires_shared_heap) {
+    if (has_shared_space_isolate) {
+      DCHECK_NE(this, process_wide_shared_space_isolate_);
+      DCHECK_NOT_NULL(use_shared_space_isolate->isolate_data_
+                          .shared_trusted_pointer_table_);
+      isolate_data_.shared_trusted_pointer_table_ =
+          use_shared_space_isolate->isolate_data_.shared_trusted_pointer_table_;
+      DCHECK_NOT_NULL(
+          use_shared_space_isolate->heap_.shared_trusted_pointer_space_);
+      heap_.shared_trusted_pointer_space_ =
+          use_shared_space_isolate->heap_.shared_trusted_pointer_space_;
+    } else {
+      DCHECK_EQ(this, process_wide_shared_space_isolate_);
+      isolate_data_.shared_trusted_pointer_table_ =
+          &isolate_data_.owned_shared_trusted_pointer_table_;
+      heap_.shared_trusted_pointer_space_ =
+          &heap_.owned_shared_trusted_pointer_space_;
+    }
+    DCHECK_NOT_NULL(isolate_data_.shared_trusted_pointer_table_);
+    DCHECK_NOT_NULL(heap_.shared_trusted_pointer_space_);
+  }
+#endif  // V8_ENABLE_SANDBOX
 
   CHECK_IMPLIES(is_shared_space_isolate_, V8_CAN_CREATE_SHARED_HEAP_BOOL);
 
@@ -5409,6 +5458,12 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 #ifdef V8_ENABLE_SANDBOX
     trusted_pointer_table().Initialize();
     trusted_pointer_table().InitializeSpace(heap()->trusted_pointer_space());
+
+    if (is_shared_space_isolate()) {
+      shared_trusted_pointer_table().Initialize();
+      shared_trusted_pointer_table().InitializeSpace(
+          heap()->shared_trusted_pointer_space());
+    }
 #endif  // V8_ENABLE_SANDBOX
   }
   ReadOnlyHeap::SetUp(this, read_only_snapshot_data, can_rehash);
