@@ -2000,9 +2000,18 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   //  -- sp[0] : thisArg
   // -----------------------------------
 
-  // 2. We don't need to check explicitly for callable receiver here,
-  // since that's the first thing the Call/CallWithArrayLike builtins
-  // will do.
+  // 2. Check if receiver has a [[Call]] internal method.
+  Label non_callable;
+  Register map = t1;
+  {
+    Register flags = t1;
+
+    __ LoadMap(map, receiver);
+    __ Lbu(flags, FieldMemOperand(map, Map::kBitFieldOffset));
+    map = no_reg;
+    __ And(flags, flags, Operand(Map::Bits1::IsCallableBit::kMask));
+    __ Branch(&non_callable, eq, flags, Operand(zero_reg));
+  }
 
   // 3. Tail call with no arguments if argArray is null or undefined.
   Label no_arguments;
@@ -2020,6 +2029,14 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
     DCHECK(receiver == a1);
     __ TailCallBuiltin(Builtins::Call());
   }
+  __ bind(&non_callable);
+  {
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    __ Push(receiver);
+    __ LoadRoot(t1, RootIndex::kFunction_prototype_apply_string);
+    __ Push(t1);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
+  }
 }
 
 // static
@@ -2029,7 +2046,20 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
     __ Pop(a1);
   }
 
-  // 2. Make sure we have at least one argument.
+  // 2. Check if receiver has a [[Call]] internal method.
+  Label non_callable;
+  Register map = t1;
+  {
+    Register flags = t1;
+
+    __ LoadMap(map, a1);
+    __ Lbu(flags, FieldMemOperand(map, Map::kBitFieldOffset));
+    map = no_reg;
+    __ And(flags, flags, Operand(Map::Bits1::IsCallableBit::kMask));
+    __ Branch(&non_callable, eq, flags, Operand(zero_reg));
+  }
+
+  // 3. Make sure we have at least one argument.
   // a0: actual number of arguments
   {
     Label done;
@@ -2039,11 +2069,19 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
     __ bind(&done);
   }
 
-  // 3. Adjust the actual number of arguments.
+  // 4. Adjust the actual number of arguments.
   __ daddiu(a0, a0, -1);
 
-  // 4. Call the callable.
+  // 5. Call the callable.
   __ TailCallBuiltin(Builtins::Call());
+  __ bind(&non_callable);
+  {
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    __ Push(a1);
+    __ LoadRoot(t1, RootIndex::kFunction_prototype_call_string);
+    __ Push(t1);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
+  }
 }
 
 void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
