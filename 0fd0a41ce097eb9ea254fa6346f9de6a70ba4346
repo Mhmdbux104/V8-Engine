@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03825d38_f42d8e37",
+        "filename": "src/wasm/wasm-code-pointer-table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-08-26T13:57:16Z",
+      "side": 1,
+      "message": "The table should be empty at this point, so if there\u0027s a segment left, then all the entries of that segment need to be in the freelist and the freelist size needs to be a multiple of kEntriesPerSegment.",
+      "parentUuid": "7f0d8d60_53960cb2",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "0fd0a41ce097eb9ea254fa6346f9de6a70ba4346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6c52046_7c53265c",
         "filename": "src/wasm/wasm-code-pointer-table.h",
         "patchSetId": 10
