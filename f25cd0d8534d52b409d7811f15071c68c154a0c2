@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "137f95b6_ce2e6181",
+        "filename": "test/mjsunit/harmony/async-disposable-stack-dispose-tick-count.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-26T18:40:11Z",
+      "side": 1,
+      "message": "At first it was `0,43,1,42,2,44,3` and the test was passing. I checked the test a couple of time when I was applying comments. Now, it seems that there is one extra tick after `disposeAsync()`. I don\u0027t know it is caused by which change. The extra tick could be for fulfilling the `outer_promise` but I am not sure. What do you think?",
+      "range": {
+        "startLine": 38,
+        "startChar": 14,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "f25cd0d8534d52b409d7811f15071c68c154a0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
