@@ -238,7 +238,10 @@ class V8_EXPORT_PRIVATE JSDispatchTable
 #endif
   }
 
-  static JSDispatchTable* instance_nocheck();
+  static inline JSDispatchTable* instance_nocheck() {
+    static base::LeakyObject<JSDispatchTable> instance;
+    return instance.get();
+  }
 
   inline uint32_t HandleToIndex(JSDispatchHandle handle) const;
   inline JSDispatchHandle IndexToHandle(uint32_t index) const;
