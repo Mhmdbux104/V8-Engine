@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a9a6b6_124b2eb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-08-26T16:49:58Z",
+      "side": 1,
+      "message": "reasonably convinced 😊",
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86818199_14817f05",
@@ -59,6 +76,29 @@
         "startChar": 0,
         "endLine": 344,
         "endChar": 20
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c41bcd7a_a8bd4906",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2928,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-08-26T16:49:58Z",
+      "side": 1,
+      "message": "I see some vectorization potential here as well 😄",
+      "range": {
+        "startLine": 2917,
+        "startChar": 0,
+        "endLine": 2928,
+        "endChar": 5
       },
       "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -128,6 +168,29 @@
         "startChar": 26,
         "endLine": 396,
         "endChar": 27
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b34b32_603c88a9",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-08-26T16:49:58Z",
+      "side": 1,
+      "message": "Should this be based of kSize (128) somehow?",
+      "range": {
+        "startLine": 619,
+        "startChar": 39,
+        "endLine": 619,
+        "endChar": 41
       },
       "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
