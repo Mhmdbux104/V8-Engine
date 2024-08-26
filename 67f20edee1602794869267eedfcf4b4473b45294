@@ -33,6 +33,24 @@
       "message": "here\u0027s a positive about .golden files -- an improvement like this is immediately reflected in the CL",
       "revId": "67f20edee1602794869267eedfcf4b4473b45294",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6baa5149_255079da",
+        "filename": "test/unittests/interpreter/bytecode_expectations/AsyncModules.golden",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-26T14:19:14Z",
+      "side": 1,
+      "message": "Very true. Gotta say did make me feel good about the CL.",
+      "parentUuid": "3e4cea6c_fee32018",
+      "revId": "67f20edee1602794869267eedfcf4b4473b45294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
