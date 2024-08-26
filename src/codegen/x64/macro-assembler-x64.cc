@@ -606,16 +606,31 @@ void MacroAssembler::ResolveIndirectPointerHandle(Register destination,
   }
 }
 
+void MacroAssembler::GetTrustedPointerTableForHandle(Register destination,
+                                                     Register handle) {
+  Label trusted_pointer_handle_not_in_shared_object, done;
+  testl(handle, Immediate(kTrustedHandleInSharedObjectMarker));
+  j(zero, &trusted_pointer_handle_not_in_shared_object, Label::kNear);
+  movq(destination,
+       Operand{kRootRegister,
+               IsolateData::shared_trusted_pointer_table_offset()});
+  movq(destination, Operand{destination, 0});
+  jmp(&done, Label::kNear);
+  bind(&trusted_pointer_handle_not_in_shared_object);
+  movq(destination,
+       Operand{kRootRegister, IsolateData::trusted_pointer_table_offset()});
+  bind(&done);
+}
+
 void MacroAssembler::ResolveTrustedPointerHandle(Register destination,
                                                  Register handle,
                                                  IndirectPointerTag tag) {
   DCHECK_NE(tag, kCodeIndirectPointerTag);
   DCHECK(!AreAliased(handle, destination));
+  GetTrustedPointerTableForHandle(destination, handle);
   shrl(handle, Immediate(kTrustedPointerHandleShift));
   static_assert(kTrustedPointerTableEntrySize == 8);
   DCHECK(root_array_available_);
-  movq(destination,
-       Operand{kRootRegister, IsolateData::trusted_pointer_table_offset()});
   movq(destination, Operand{destination, handle, times_8, 0});
   // Untag the pointer and remove the marking bit in one operation.
   Register tag_reg = handle;

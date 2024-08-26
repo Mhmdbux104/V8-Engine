@@ -321,6 +321,23 @@ void MacroAssembler::ResolveIndirectPointerHandle(Register destination,
   }
 }
 
+void MacroAssembler::GetTrustedPointerTableForHandle(Register destination,
+                                                     Register handle) {
+  Label trusted_pointer_handle_not_in_shared_object, done;
+  And(destination, handle, kTrustedHandleInSharedObjectMarker);
+  Branch(&trusted_pointer_handle_not_in_shared_object, eq, destination,
+         Operand(zero_reg));
+  Ld_d(destination,
+       MemOperand(kRootRegister,
+                  IsolateData::shared_trusted_pointer_table_offset()));
+  Ld_d(destination, MemOperand(destination, 0));
+  Branch(&done);
+  bind(&trusted_pointer_handle_not_in_shared_object);
+  Ld_d(destination,
+       MemOperand(kRootRegister, IsolateData::trusted_pointer_table_offset()));
+  bind(&done);
+}
+
 void MacroAssembler::ResolveTrustedPointerHandle(Register destination,
                                                  Register handle,
                                                  IndirectPointerTag tag) {
@@ -329,8 +346,7 @@ void MacroAssembler::ResolveTrustedPointerHandle(Register destination,
 
   DCHECK(root_array_available_);
   Register table = destination;
-  Ld_d(table,
-       MemOperand(kRootRegister, IsolateData::trusted_pointer_table_offset()));
+  GetTrustedPointerTableForHandle(table, handle);
   srli_d(handle, handle, kTrustedPointerHandleShift);
   Alsl_d(destination, handle, table, kTrustedPointerTableEntrySizeLog2);
   Ld_d(destination, MemOperand(destination, 0));

@@ -1898,6 +1898,14 @@ TNode<BoolT> CodeStubAssembler::IsTrustedPointerHandle(
                      Int32Constant(0));
 }
 
+TNode<BoolT> CodeStubAssembler::IsTrustedPointerHandleInSharedObject(
+    TNode<IndirectPointerHandleT> handle) {
+  CSA_DCHECK(this, IsTrustedPointerHandle(handle));
+  return Word32NotEqual(
+      Word32And(handle, Int32Constant(kTrustedHandleInSharedObjectMarker)),
+      Int32Constant(0));
+}
+
 TNode<TrustedObject> CodeStubAssembler::ResolveIndirectPointerHandle(
     TNode<IndirectPointerHandleT> handle, IndirectPointerTag tag) {
   // The tag implies which pointer table to use.
@@ -1948,10 +1956,24 @@ TNode<Code> CodeStubAssembler::ResolveCodePointerHandle(
   return CAST(BitcastWordToTagged(value));
 }
 
+TNode<RawPtrT> CodeStubAssembler::GetTrustedPointerTableForHandle(
+    TNode<IndirectPointerHandleT> handle) {
+  return Select<RawPtrT>(
+      IsTrustedPointerHandleInSharedObject(handle),
+      [this] {
+        return ExternalConstant(
+            ExternalReference::shared_trusted_pointer_table_base_address(
+                isolate()));
+      },
+      [this] {
+        return ExternalConstant(
+            ExternalReference::trusted_pointer_table_base_address(isolate()));
+      });
+}
+
 TNode<TrustedObject> CodeStubAssembler::ResolveTrustedPointerHandle(
     TNode<IndirectPointerHandleT> handle, IndirectPointerTag tag) {
-  TNode<RawPtrT> table = ExternalConstant(
-      ExternalReference::trusted_pointer_table_base_address(isolate()));
+  TNode<RawPtrT> table = GetTrustedPointerTableForHandle(handle);
   TNode<Uint32T> index =
       Word32Shr(handle, Uint32Constant(kTrustedPointerHandleShift));
   // We're using a 32-bit shift here to reduce code size, but for that we need

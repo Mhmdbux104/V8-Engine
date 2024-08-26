@@ -960,6 +960,22 @@ void MacroAssembler::ResolveIndirectPointerHandle(Register destination,
   }
 }
 
+void MacroAssembler::GetTrustedPointerTableBaseAddressForHandle(
+    Register destination, Register handle, Register scratch) {
+  Label trusted_pointer_handle_not_in_shared_object, done;
+  mov(scratch, Operand(kTrustedHandleInSharedObjectMarker));
+  AndU64(scratch, handle, scratch, SetRC);
+  beq(&trusted_pointer_handle_not_in_shared_object, cr0);
+  Move(destination,
+       ExternalReference::shared_trusted_pointer_table_base_address(isolate()));
+  mov(destination, MemOperand(destination, 0));
+  b(&done);
+  bind(&trusted_pointer_handle_not_in_shared_object);
+  Move(destination,
+       ExternalReference::trusted_pointer_table_base_address(isolate()));
+  bind(&done);
+}
+
 void MacroAssembler::ResolveTrustedPointerHandle(Register destination,
                                                  Register handle,
                                                  IndirectPointerTag tag,
@@ -969,7 +985,7 @@ void MacroAssembler::ResolveTrustedPointerHandle(Register destination,
 
   CHECK(root_array_available_);
   Register table = destination;
-  Move(table, ExternalReference::trusted_pointer_table_base_address(isolate()));
+  GetTrustedPointerTableBaseAddressForHandle(table, handle, scratch);
   ShiftRightU64(handle, handle, Operand(kTrustedPointerHandleShift));
   ShiftLeftU64(handle, handle, Operand(kTrustedPointerTableEntrySizeLog2));
   LoadU64(destination, MemOperand(table, handle), scratch);
