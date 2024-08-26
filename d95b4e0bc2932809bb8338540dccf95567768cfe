@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ca0119_34f1d6d9",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-26T23:24:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10415b65_3b44b91a",
+      "revId": "d95b4e0bc2932809bb8338540dccf95567768cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93b56388_93a2249c",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-08-26T22:47:04Z",
       "side": 1,
       "message": "This call should propagate uncatchable exceptions.",
+      "revId": "d95b4e0bc2932809bb8338540dccf95567768cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a42bb1f9_7f928f6e",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-26T23:24:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93b56388_93a2249c",
       "revId": "d95b4e0bc2932809bb8338540dccf95567768cfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e636b0e_b6335cd3",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-26T23:24:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a357fd4_2f760b05",
+      "revId": "d95b4e0bc2932809bb8338540dccf95567768cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c94c82e3_d264fd2d",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-08-26T22:47:04Z",
       "side": 1,
       "message": "See above comment about `Maybe\u003cbool\u003e` return.",
+      "revId": "d95b4e0bc2932809bb8338540dccf95567768cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3c294e_1eb143e9",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-26T23:24:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c94c82e3_d264fd2d",
       "revId": "d95b4e0bc2932809bb8338540dccf95567768cfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
