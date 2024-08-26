@@ -50,6 +50,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b146fd2_74a5cd78",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-26T08:18:32Z",
+      "side": 1,
+      "message": "The logic here will constrain us to never promote to black-allocated pages, because we cannot look up the headers there. In that sense it may restrict us in future.\n\nWhat would aborting involve? I don\u0027t think we must evacuate for performance here.",
+      "parentUuid": "cb894c8f_7c7e133e",
+      "range": {
+        "startLine": 505,
+        "startChar": 45,
+        "endLine": 505,
+        "endChar": 71
+      },
+      "revId": "22d86d4771ddabed57ca75cd9245ccc369cd2e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619667ab_f4cd87dc",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-26T08:18:32Z",
+      "side": 1,
+      "message": "Let\u0027s add a `CHECK()` that the page is not black allocated.",
+      "revId": "22d86d4771ddabed57ca75cd9245ccc369cd2e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e3af99c_41920eec",
         "filename": "src/sandbox/external-pointer-table.cc",
         "patchSetId": 1
