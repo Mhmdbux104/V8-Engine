@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c07a0d_4635d3f5",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 6530,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-26T10:24:21Z",
+      "side": 1,
+      "message": "`yielding`",
+      "range": {
+        "startLine": 6530,
+        "startChar": 64,
+        "endLine": 6530,
+        "endChar": 72
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "607525d9_32dbc719",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-26T10:24:21Z",
+      "side": 1,
+      "message": "This notation is fine; but just in case you were unaware, it is entirely common to use a bug number instead of a username, especially for TODOs that are clearly related to an effort being tracked by a tracking bug. (As one example of many, see the occurrences of `TODO(14034)` belonging to crbug.com/v8/14034.)",
+      "range": {
+        "startLine": 659,
+        "startChar": 2,
+        "endLine": 659,
+        "endChar": 28
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe516ef_53da55a3",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-26T10:24:21Z",
+      "side": 1,
+      "message": "You\u0027ve marked my earlier comment as \"done\", but haven\u0027t actually renamed this.",
+      "range": {
+        "startLine": 1280,
+        "startChar": 69,
+        "endLine": 1280,
+        "endChar": 75
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9cbd0eb_478b5e84",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-26T10:24:21Z",
+      "side": 1,
+      "message": "`used_size()` should be the same as `size_` now, right? And that value should never be bigger than `size_limit`, right? So I think you can replace this `std::min` expression with just `size_`, and drop the implementation of `used_size()` (which is then dead code).",
+      "range": {
+        "startLine": 70,
+        "startChar": 39,
+        "endLine": 70,
+        "endChar": 72
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf9751c7_3f59b4f0",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-26T10:24:21Z",
+      "side": 1,
+      "message": "I don\u0027t see any callers of this? Did you mean to use it in `StackPool::Add`?",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25523089_da26a486",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-26T10:24:21Z",
+      "side": 1,
+      "message": "You mean `kWasmI64, 512`.",
+      "range": {
+        "startLine": 219,
+        "startChar": 17,
+        "endLine": 219,
+        "endChar": 35
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

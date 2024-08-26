@@ -330,6 +330,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ab7d1e_b0c67833",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm-inl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-26T10:24:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fbc527e3_6376c23e",
+      "range": {
+        "startLine": 656,
+        "startChar": 41,
+        "endLine": 656,
+        "endChar": 51
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47a5b5e6_00e3c240",
@@ -696,6 +720,30 @@
       "side": 1,
       "message": "I implemented it like that initially. But as soon as `old_fp` can be `fp` in case when `!v8_flags.experimental_wasm_growable_stacks` it causes an issue - `fp` cannot be wrapped in `LiftoffRegister` helper(DCHECK inside constructor fires). Also, `LoadI64HalfIntoRegister` calls `GetUnusedRegister` without taking `pinned` list and should be refactored to work appropriately.\nDo you think it worth efforts?",
       "parentUuid": "f20b7a3a_1d341bf7",
+      "range": {
+        "startLine": 992,
+        "startChar": 17,
+        "endLine": 992,
+        "endChar": 25
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba69354d_adf1177f",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-26T10:24:21Z",
+      "side": 1,
+      "message": "Having discussed this with Clemens offline, we shouldn\u0027t leave it as is. Pinning and `inc_used` are not the same; in particular, we might still try to spill a register that\u0027s marked as used but not pinned, which wouldn\u0027t work here.\nFor the first issue, it\u0027s probably enough to perform the addition to a pinned set conditionally, i.e.:\n```\nLiftoffRegList pinned;\nif (v8_flags...stacks) {\n  // On all platforms that implement growable stacks, `old_fp` is\n  // guaranteed to be in the set of Liftoff cache registers.\n  pinned \u003d pinned.set(LiftoffRegister(old_fp));\n}\n```\nAnd for the second issue: yes, adding a `pinned` list to `LoadI64HalfIntoRegister` is worth the effort (and shouldn\u0027t be hard). We tend to implement such infrastructure the first time we need it.",
+      "parentUuid": "5e2e79cd_9a7335ba",
       "range": {
         "startLine": 992,
         "startChar": 17,
@@ -1483,6 +1531,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "323ca227_f9029828",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-26T10:24:21Z",
+      "side": 1,
+      "message": "Looking at the values themselves can\u0027t possibly be enough: there could always be innocent `i64` or `f64` values whose bits randomly happen to match the range in question.\n(For comparison, that\u0027s why \"conservative stack scanning\" is called \"conservative\": it also needs to account for the possibility that numeric values happen to look like tagged pointers, and it must deal with this by _not moving_ any objects that are possibly-referenced this way, because if the value was just a number, then of course the GC couldn\u0027t be allowed to change its value.)\nI suspect that we will have to rely on \"soft reasoning\", i.e. basically just saying \"we think this is safe\". We should at least document the reasoning in a comment though. Stack growing can only happen when the stack check at a function entry fails, right? So at that time, only parameters and (parts of) the fixed frame header are on the stack, and none of those values can possibly be pointers referencing each other.\nI would appreciate some form of stronger guarantee, but I can\u0027t think of any approach to accomplish that.",
+      "parentUuid": "c69511b5_bb179cf7",
+      "range": {
+        "startLine": 1076,
+        "startChar": 4,
+        "endLine": 1076,
+        "endChar": 15
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1b2b5dd_8a994d5d",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 21
@@ -1846,6 +1918,30 @@
       "side": 1,
       "message": "Currently, we append `kJSLimitOffsetKB` when a stack is created and under debug flag it 80kb(it will be changed in the separate CLs). So smallest stack allocatable is ~100kb now. But I want it grow at least twice during test code, so upper limit should be 100 + 200 + (something \u003e page size). Set it to 320 to make tests faster for now.",
       "parentUuid": "007943de_7148b091",
+      "range": {
+        "startLine": 193,
+        "startChar": 10,
+        "endLine": 193,
+        "endChar": 27
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a1e728_fc2e7e18",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-26T10:24:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ea093cb5_834d2d9a",
       "range": {
         "startLine": 193,
         "startChar": 10,
