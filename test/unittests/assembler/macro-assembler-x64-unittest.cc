@@ -38,6 +38,7 @@
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/simulator.h"
 #include "src/heap/factory.h"
+#include "src/numbers/conversions.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/smi.h"
 #include "src/utils/ostreams.h"
@@ -135,6 +136,7 @@ using F12 = int(uint8_t*, uint16_t*);
 using F13 = int(float*, int32_t*);
 using F14 = int(uint16_t*, int16_t*);
 using F15 = int(uint16_t*, uint16_t*);
+using F16 = int(double*, uint16_t*);
 
 #define __ masm->
 
@@ -2398,6 +2400,63 @@ TEST_F(MacroAssemblerX64Test, I16x8TruncF16x8U) {
     for (int i = 0; i < 8; i++) {
       CHECK_EQ(output[i], convert_to_uint(fp16_ieee_to_fp32_value(input[i])));
     }
+  }
+}
+
+TEST_F(MacroAssemblerX64Test, Cvtpd2ph) {
+  if (!CpuFeatures::IsSupported(F16C) || !CpuFeatures::IsSupported(AVX)) {
+    return;
+  }
+
+  Isolate* isolate = i_isolate();
+  HandleScope handles(isolate);
+  auto buffer = AllocateAssemblerBuffer();
+  MacroAssembler assembler(isolate, v8::internal::CodeObjectRequired::kYes,
+                           buffer->CreateView());
+
+  MacroAssembler* masm = &assembler;
+
+  __ set_root_array_available(false);
+
+  const XMMRegister dst = xmm0;
+  const XMMRegister src = xmm1;
+  const Register tmp = r8;
+
+  CpuFeatureScope f16c_scope(masm, F16C);
+  CpuFeatureScope avx_scope(masm, AVX);
+
+  __ vmovsd(src, Operand(kCArgRegs[0], 0));
+  __ Cvtpd2ph(dst, src, tmp);
+  __ vmovss(Operand(kCArgRegs[1], 0), dst);
+  __ ret(0);
+
+  CodeDesc desc;
+  __ GetCode(i_isolate(), &desc);
+
+  PrintCode(isolate, desc);
+
+  buffer->MakeExecutable();
+  auto f = GeneratedCode<F16>::FromBuffer(i_isolate(), buffer->start());
+
+  std::vector<double> test_cases = {
+      // // Float16 subnormal numbers.
+      2.9802322387695312e-8, 2.980232238769532e-8, 8.940696716308592e-8,
+      8.940696716308594e-8, 0.000060945749282836914, 0.00006094574928283692,
+      0.0000610053539276123, 0.000061005353927612305,
+      // Float16 normal numbers.
+      0.000061035154431010596, 0.00006103515625, 0.0000610649585723877,
+      0.00006106495857238771, 0.00006112456321716307, -999.75,
+      // Underflow to zero.
+      2.980232594040899e-8, 2.9802322387695312e-8, 2.9802320611338473e-8,
+      // Overflow to infinity.
+      65536, 65520, 65504};
+  double input;
+  uint16_t output[2];
+
+  for (const auto& val : test_cases) {
+    input = val;
+    f.Call(&input, output);
+    CHECK_EQ(output[0], DoubleToFloat16(val));
   }
 }
 
