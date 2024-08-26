@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d14cf84_924292fc",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-26T07:16:32Z",
+      "side": 1,
+      "message": "Would aborting involve similar cleanup logic as we already have created the evacuation entries?\n\nI am still on the fence whether we should actually fix up the entries and support this case or \"just\" abort (which likely involves removing such entries).",
+      "range": {
+        "startLine": 505,
+        "startChar": 45,
+        "endLine": 505,
+        "endChar": 71
+      },
+      "revId": "22d86d4771ddabed57ca75cd9245ccc369cd2e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e3af99c_41920eec",
         "filename": "src/sandbox/external-pointer-table.cc",
         "patchSetId": 1
