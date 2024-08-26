@@ -2984,10 +2984,12 @@ bool Compiler::Compile(Isolate* isolate, Handle<JSFunction> function,
             .ToHandle(&maybe_code)) {
       code = maybe_code;
     }
+
+    function->UpdateJSCode(isolate, *code);
+  } else {
+    function->UpdateNotSpecializedJSCode(*code);
   }
 
-  // Install code on closure.
-  function->set_code(*code);
   // Install a feedback vector if necessary.
   if (code->kind() == CodeKind::BASELINE) {
     JSFunction::EnsureFeedbackVector(isolate, function, is_compiled_scope);
@@ -3066,7 +3068,7 @@ bool Compiler::CompileBaseline(Isolate* isolate,
 
   Tagged<Code> baseline_code = shared->baseline_code(kAcquireLoad);
   DCHECK_EQ(baseline_code->kind(), CodeKind::BASELINE);
-  function->set_code(baseline_code);
+  function->UpdateNotSpecializedJSCode(baseline_code);
   return true;
 }
 
@@ -3111,7 +3113,7 @@ void Compiler::CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
   Handle<Code> code;
   if (GetOrCompileOptimized(isolate, function, mode, code_kind)
           .ToHandle(&code)) {
-    function->set_code(*code);
+    function->UpdateJSCode(isolate, *code);
   }
 
 #ifdef DEBUG
@@ -4313,7 +4315,7 @@ void Compiler::DisposeTurbofanCompilationJob(Isolate* isolate,
   DirectHandle<JSFunction> function = job->compilation_info()->closure();
   ResetTieringState(isolate, *function, job->compilation_info()->osr_offset());
   if (restore_function_code) {
-    function->set_code(function->shared()->GetCode(isolate));
+    function->UpdateNotSpecializedJSCode(function->shared()->GetCode(isolate));
   }
 }
 
@@ -4360,7 +4362,12 @@ void Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
           CompilerTracer::TraceOptimizeOSRFinished(isolate, function,
                                                    osr_offset);
         } else {
-          function->set_code(*compilation_info->code());
+          if (job->compilation_info()->function_context_specializing()) {
+            function->UpdateSpecializedJSCode(isolate,
+                                              *compilation_info->code());
+          } else {
+            function->UpdateNotSpecializedJSCode(*compilation_info->code());
+          }
         }
       }
       return;
@@ -4374,7 +4381,7 @@ void Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
   if (V8_LIKELY(use_result)) {
     ResetTieringState(isolate, *function, osr_offset);
     if (!IsOSR(osr_offset)) {
-      function->set_code(shared->GetCode(isolate));
+      function->UpdateNotSpecializedJSCode(shared->GetCode(isolate));
     }
   }
 }
@@ -4410,7 +4417,11 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
 
     Handle<Code> code = job->code().ToHandleChecked();
     if (!job->is_osr()) {
-      job->function()->set_code(*code);
+      if (job->specialize_to_function_context()) {
+        job->function()->UpdateSpecializedJSCode(isolate, *code);
+      } else {
+        job->function()->UpdateNotSpecializedJSCode(*code);
+      }
     }
 
     DCHECK(code->is_maglevved());
@@ -4456,8 +4467,9 @@ void Compiler::PostInstantiation(Isolate* isolate,
         // Caching of optimized code enabled and optimized code found.
         DCHECK(!code->marked_for_deoptimization());
         DCHECK(function->shared()->is_compiled());
-
-        function->set_code(code);
+        // TODO(olivf): In leaptiering we should check that the code in the
+        // dispatch table is already up-to-date here.
+        function->UpdateNotSpecializedJSCode(code);
       }
     }
 

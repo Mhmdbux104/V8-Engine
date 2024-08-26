@@ -1323,7 +1323,8 @@ void MergePointInterpreterFrameState::ReducePhiPredecessorCount(unsigned num) {
   for (Phi* phi : phis_) {
     phi->reduce_input_count(num);
     if (predecessors_so_far_ == predecessor_count_ - 1 &&
-        predecessor_count_ > 1 && phi->is_loop_phi()) {
+        predecessor_count_ > 1 && phi->is_loop_phi() &&
+        phi->merge_state() == this) {
       phi->promote_post_loop_type();
     }
   }
