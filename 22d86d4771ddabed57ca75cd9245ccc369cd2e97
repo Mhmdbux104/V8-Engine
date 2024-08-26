@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85600a17_b364217b",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-26T09:02:20Z",
+      "side": 1,
+      "message": "I think aborting would involve one of\n\n1. Iterating over the table and clobbering all evacuation entries, or\n\n2. Marking compaction as aborted, e.g. in the `CompactionResult` struct (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/external-pointer-table.cc;l\u003d155;drc\u003d82dff63dbf9db05e9274e11d9128af7b9f51ceaa) and then cleaning up evacuation entries when sweeping the table (I guess simply by adding them to the freelist). This would require some more bookkeeping, but no additional iteration over the table.",
+      "parentUuid": "1b146fd2_74a5cd78",
+      "range": {
+        "startLine": 505,
+        "startChar": 45,
+        "endLine": 505,
+        "endChar": 71
+      },
+      "revId": "22d86d4771ddabed57ca75cd9245ccc369cd2e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "619667ab_f4cd87dc",
         "filename": "src/heap/incremental-marking.cc",
         "patchSetId": 1
@@ -126,6 +150,30 @@
           ]
         }
       ],
+      "revId": "22d86d4771ddabed57ca75cd9245ccc369cd2e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be9dab01_fdae42ab",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-26T09:02:20Z",
+      "side": 1,
+      "message": "Ah, yeah I think that should be fine.",
+      "parentUuid": "8e3af99c_41920eec",
+      "range": {
+        "startLine": 129,
+        "startChar": 58,
+        "endLine": 129,
+        "endChar": 78
+      },
       "revId": "22d86d4771ddabed57ca75cd9245ccc369cd2e97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
