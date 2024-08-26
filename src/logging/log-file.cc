@@ -64,9 +64,7 @@ LogFile::LogFile(V8FileLogger* logger, std::string file_name)
 void LogFile::WriteLogHeader() {
   LogFile::MessageBuilder msg(this);
   LogSeparator kNext = LogSeparator::kSeparator;
-  msg << "v8-version" << kNext << Version::GetMajor() << kNext
-      << Version::GetMinor() << kNext << Version::GetBuild() << kNext
-      << Version::GetPatch();
+  msg << "v8-version" << kNext << Version::GetVersion();
   if (strlen(Version::GetEmbedder()) != 0) {
     msg << kNext << Version::GetEmbedder();
   }
