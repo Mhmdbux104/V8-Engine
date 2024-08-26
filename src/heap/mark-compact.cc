@@ -87,6 +87,7 @@
 #include "src/objects/string-forwarding-table-inl.h"
 #include "src/objects/transitions-inl.h"
 #include "src/objects/visitors.h"
+#include "src/sandbox/trusted-pointer-table.h"
 #include "src/snapshot/shared-heap-serializer.h"
 #include "src/tasks/cancelable-task.h"
 #include "src/tracing/tracing-category-observer.h"
@@ -1957,6 +1958,8 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
       &shared_table, shared_space);
   heap->external_string_table_.IterateAll(&external_string_visitor);
 
+  DCHECK(client->heap()->owned_shared_trusted_pointer_space_.BelongsTo(
+      TrustedPointerTable::Space::kNotOwned));
   TrustedPointerTable* const tpt = &client->trusted_pointer_table();
   tpt->IterateActiveEntriesIn(
       client->heap()->trusted_pointer_space(),
@@ -3024,6 +3027,15 @@ void MarkCompactCollector::ClearNonLiveReferences() {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_SWEEP_TRUSTED_POINTER_TABLE);
     isolate->trusted_pointer_table().Sweep(heap_->trusted_pointer_space(),
                                            isolate->counters());
+
+    bool isolate_is_shared_space_isolate = isolate->is_shared_space_isolate();
+    DCHECK_IMPLIES(!isolate_is_shared_space_isolate,
+                   heap()->owned_shared_trusted_pointer_space_.BelongsTo(
+                       TrustedPointerTable::Space::kNotOwned));
+    if (isolate_is_shared_space_isolate) {
+      isolate->shared_trusted_pointer_table().Sweep(
+          heap_->shared_trusted_pointer_space(), isolate->counters());
+    }
   }
 
   {
@@ -3199,7 +3211,12 @@ void MarkCompactCollector::FlushBytecodeFromSFI(
 
 #ifdef V8_ENABLE_SANDBOX
   // Zap the old entry in the trusted pointer table.
-  TrustedPointerTable& table = heap_->isolate()->trusted_pointer_table();
+  bool is_shared_bytecode_array =
+      MemoryChunk::FromHeapObject(bytecode_array)->InWritableSharedSpace();
+  TrustedPointerTable& table =
+      is_shared_bytecode_array
+          ? heap_->isolate()->shared_trusted_pointer_table()
+          : heap_->isolate()->trusted_pointer_table();
   IndirectPointerSlot self_indirect_pointer_slot =
       bytecode_array->RawIndirectPointerField(
           BytecodeArray::kSelfIndirectPointerOffset,
@@ -3261,7 +3278,9 @@ void MarkCompactCollector::FlushBytecodeFromSFI(
 
 #ifdef V8_ENABLE_SANDBOX
   // Mark the new entry in the trusted pointer table as alive.
-  TrustedPointerTable::Space* space = heap_->trusted_pointer_space();
+  TrustedPointerTable::Space* space =
+      is_shared_bytecode_array ? heap_->shared_trusted_pointer_space()
+                               : heap_->trusted_pointer_space();
   table.Mark(space, self_indirect_pointer_slot.Relaxed_LoadHandle());
 #endif
 
@@ -5506,6 +5525,8 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
   }
 
 #ifdef V8_ENABLE_SANDBOX
+  DCHECK(client->heap()->owned_shared_trusted_pointer_space_.BelongsTo(
+      TrustedPointerTable::Space::kNotOwned));
   TrustedPointerTable* const tpt = &client->trusted_pointer_table();
   tpt->IterateActiveEntriesIn(
       client->heap()->trusted_pointer_space(),
@@ -5550,6 +5571,23 @@ void MarkCompactCollector::UpdatePointersInPointerTables() {
           tpt->Set(handle, relocated_object.ptr(), tag);
         }
       });
+
+  if (heap_->isolate()->is_shared_space_isolate()) {
+    TrustedPointerTable* const stpt =
+        &heap_->isolate()->shared_trusted_pointer_table();
+    stpt->IterateActiveEntriesIn(
+        heap_->shared_trusted_pointer_space(),
+        [&](TrustedPointerHandle handle, Address content) {
+          Tagged<ExposedTrustedObject> relocated_object =
+              process_entry(content);
+          if (!relocated_object.is_null()) {
+            DCHECK_EQ(handle, relocated_object->self_indirect_pointer_handle());
+            auto instance_type = relocated_object->map()->instance_type();
+            auto tag = IndirectPointerTagFromInstanceType(instance_type);
+            stpt->Set(handle, relocated_object.ptr(), tag);
+          }
+        });
+  }
 
   CodePointerTable* const cpt = GetProcessWideCodePointerTable();
   cpt->IterateActiveEntriesIn(
