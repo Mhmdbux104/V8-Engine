@@ -122,27 +122,68 @@ class LoopOptimizationProcessor {
     return ProcessResult::kContinue;
   }
 
-  ProcessResult Process(CheckMaps* maps, const ProcessingState& state) {
+  ProcessResult ProcessCheck1(Node* check, const ProcessingState& state) {
     DCHECK(loop_effects);
+    DCHECK_EQ(check->input_count(), 1);
     // Conservatively not hoist map checks if we ever deoptimized this function
     // to avoid deopt loops.
     if (was_deoptimized) return ProcessResult::kContinue;
-    ValueNode* object = maps->receiver_input().node();
+    ValueNode* object = check->input(0).node();
     if (IsLoopPhi(object)) {
       return ProcessResult::kContinue;
     }
-    if (!loop_effects->unstable_aspects_cleared && CanHoist(maps)) {
+    if (!loop_effects->unstable_aspects_cleared && CanHoist(check)) {
       if (auto j = current_block->predecessor_at(0)
                        ->control_node()
                        ->TryCast<CheckpointedJump>()) {
-        maps->SetEagerDeoptInfo(zone, j->eager_deopt_info()->top_frame(),
-                                maps->eager_deopt_info()->feedback_to_update());
+        check->SetEagerDeoptInfo(
+            zone, j->eager_deopt_info()->top_frame(),
+            check->eager_deopt_info()->feedback_to_update());
       } else {
         return ProcessResult::kContinue;
       }
       return ProcessResult::kHoist;
     }
     return ProcessResult::kContinue;
+  }
+
+  ProcessResult Process(CheckMaps* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckSmi* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckString* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckedSmiUntag* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckValue* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckInt32Condition* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckNumber* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckHeapObject* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckedNumberOrOddballToFloat64* check,
+                        ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckedObjectToIndex* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckInstanceType* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckedInternalizedString* check,
+                        ProcessingState& state) {
+    return ProcessCheck1(check, state);
   }
 
   template <typename NodeT>
