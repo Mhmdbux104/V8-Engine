@@ -2283,9 +2283,17 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   //  -- sp[0] : thisArg
   // -----------------------------------
 
-  // 2. We don't need to check explicitly for callable receiver here,
-  // since that's the first thing the Call/CallWithArrayLike builtins
-  // will do.
+  // 2. Check if receiver has a [[Call]] internal method.
+  Register map = r6;
+  Label non_callable;
+  {
+    __ LoadMap(map, r3);
+    Register flags = r6;
+    __ LoadU8(flags, FieldMemOperand(map, Map::kBitFieldOffset));
+    map = no_reg;
+    __ TestBit(flags, Map::Bits1::IsCallableBit::kShift);
+    __ beq(&non_callable);
+  }
 
   // 3. Tail call with no arguments if argArray is null or undefined.
   Label no_arguments;
@@ -2302,12 +2310,33 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
     __ mov(r2, Operand(JSParameterCount(0)));
     __ TailCallBuiltin(Builtins::Call());
   }
+  __ bind(&non_callable);
+  {
+    FrameAndConstantPoolScope scope(masm, StackFrame::INTERNAL);
+    __ Push(r3);
+    __ LoadRoot(r2, RootIndex::kFunction_prototype_call_string);
+    __ Push(r2);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
+    __ Trap();  // Unreachable.
+  }
 }
 
 // static
 void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   // 1. Get the callable to call (passed as receiver) from the stack.
   __ Pop(r3);
+
+  // 2. Check if receiver has a [[Call]] internal method.
+  Register map = r6;
+  Label non_callable;
+  {
+    __ LoadMap(map, r3);
+    Register flags = r6;
+    __ LoadU8(flags, FieldMemOperand(map, Map::kBitFieldOffset));
+    map = no_reg;
+    __ TestBit(flags, Map::Bits1::IsCallableBit::kShift);
+    __ beq(&non_callable);
+  }
 
   // 2. Make sure we have at least one argument.
   // r2: actual number of arguments
@@ -2325,6 +2354,16 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
 
   // 4. Call the callable.
   __ TailCallBuiltin(Builtins::Call());
+
+  __ bind(&non_callable);
+  {
+    FrameAndConstantPoolScope scope(masm, StackFrame::INTERNAL);
+    __ Push(r3);
+    __ LoadRoot(r2, RootIndex::kFunction_prototype_call_string);
+    __ Push(r2);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
+    __ Trap();  // Unreachable.
+  }
 }
 
 void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
