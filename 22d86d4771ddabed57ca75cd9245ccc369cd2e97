@@ -113,6 +113,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "737cb4c5_fac9826d",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-26T13:23:23Z",
+      "side": 1,
+      "message": "we don\u0027t have this flag yet (the CL not submitted). I\u0027ll add a todo.",
+      "parentUuid": "619667ab_f4cd87dc",
+      "revId": "22d86d4771ddabed57ca75cd9245ccc369cd2e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e3af99c_41920eec",
@@ -168,6 +186,30 @@
       "side": 1,
       "message": "Ah, yeah I think that should be fine.",
       "parentUuid": "8e3af99c_41920eec",
+      "range": {
+        "startLine": 129,
+        "startChar": 58,
+        "endLine": 129,
+        "endChar": 78
+      },
+      "revId": "22d86d4771ddabed57ca75cd9245ccc369cd2e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad126fa6_d675da04",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-26T13:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be9dab01_fdae42ab",
       "range": {
         "startLine": 129,
         "startChar": 58,
