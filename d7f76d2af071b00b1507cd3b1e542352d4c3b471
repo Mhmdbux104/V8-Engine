@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cda34db_ca069807",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-26T14:50:11Z",
+      "side": 1,
+      "message": "Did you plan on tagging me in your comment? 😊\n\nIf you were looking for a workaround, was this a known issue? Do we have any other report outside of the fuzzer finding?\n(Just asking because I\u0027m a bit unhappy that the wasm-deopt fuzzer is the only thing I\u0027m aware of that flushed out the issue as everything else on our side seems to gracefully ignore the existence of the new Turboshaft ISel for wasm. I plan on landing another CL to change that by making it the default when using `--turboshaft-wasm`.)",
+      "parentUuid": "b9292b53_f9a9f4f3",
+      "revId": "d7f76d2af071b00b1507cd3b1e542352d4c3b471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4b4e863_ea0c03a8",
