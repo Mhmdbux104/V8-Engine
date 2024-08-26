@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c802d561_829c587d",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-26T18:07:47Z",
+      "side": 1,
+      "message": "I see. There is a `PerformPromiseThen` method (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-atomics-synchronization.cc;l\u003d27) and it is also use `promise_then` behind the scene. I saw that and I thought we should do the same thing. I added a TODO here.",
+      "parentUuid": "bb43dfd0_5f15606c",
+      "revId": "f45e5b79ec6a02f9eff607278bc15725ea9c63eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8754f2f_cd0a69e0",
@@ -83,6 +101,24 @@
       "writtenOn": "2024-08-23T21:41:01Z",
       "side": 1,
       "message": "You can use `undefined_value_handle()` for cases like this.",
+      "revId": "f45e5b79ec6a02f9eff607278bc15725ea9c63eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d08178a2_8113664f",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-26T18:07:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8754f2f_cd0a69e0",
       "revId": "f45e5b79ec6a02f9eff607278bc15725ea9c63eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8181e86d_26280787",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-08-26T18:07:47Z",
+      "side": 1,
+      "message": "This CL is not fixing PR#219 anymore. I will add it in a follow up CL.",
+      "revId": "53a0a547ccb403048df1d7eb0cdbf93c7faceceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
