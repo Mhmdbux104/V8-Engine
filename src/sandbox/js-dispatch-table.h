@@ -147,7 +147,7 @@ class V8_EXPORT_PRIVATE JSDispatchTable
   // TODO(saelo): in the future, we might store either a Code or a
   // BytecodeArray in the entries. At that point, this could be changed to
   // return a Tagged<Union<Code, BytecodeArray>>.
-  Tagged<Code> GetCode(JSDispatchHandle handle);
+  inline Tagged<Code> GetCode(JSDispatchHandle handle);
 
   // Returns the address of the Code object stored in the specified entry.
   inline Address GetCodeAddress(JSDispatchHandle handle);
@@ -158,7 +158,7 @@ class V8_EXPORT_PRIVATE JSDispatchTable
   // Updates the entry referenced by the given handle to the given Code and its
   // entrypoint. The code must be compatible with the specified entry. In
   // particular, the two must use the same parameter count.
-  void SetCode(JSDispatchHandle handle, Tagged<Code> new_code);
+  inline void SetCode(JSDispatchHandle handle, Tagged<Code> new_code);
   // TODO(saelo): once every entry of the table has a Code object, many calls
   // to this function can probably be deleted.
   bool HasCode(JSDispatchHandle handle);
@@ -166,8 +166,12 @@ class V8_EXPORT_PRIVATE JSDispatchTable
   // Allocates a new entry in the table and initialize it.
   //
   // This method is atomic and can be called from background threads.
-  JSDispatchHandle AllocateAndInitializeEntry(Space* space,
-                                              uint16_t parameter_count);
+  inline JSDispatchHandle AllocateAndInitializeEntry(Space* space,
+                                                     uint16_t parameter_count);
+  inline JSDispatchHandle AllocateAndInitializeEntry(Space* space,
+                                                     uint16_t parameter_count,
+                                                     Tagged<Code> code,
+                                                     Address instruction_start);
 
   // The following methods are used to pre allocate entries and then initialize
   // them later.
@@ -238,7 +242,10 @@ class V8_EXPORT_PRIVATE JSDispatchTable
 #endif
   }
 
-  static JSDispatchTable* instance_nocheck();
+  static inline JSDispatchTable* instance_nocheck() {
+    static base::LeakyObject<JSDispatchTable> instance;
+    return instance.get();
+  }
 
   inline uint32_t HandleToIndex(JSDispatchHandle handle) const;
   inline JSDispatchHandle IndexToHandle(uint32_t index) const;
