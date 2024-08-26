@@ -33,6 +33,23 @@
       "message": "+bikineev@ for second +1",
       "revId": "4d8781127bbd2a272c9922b44d8cdac6a0bddaf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3901f352_9fe9498a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-26T21:17:16Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "4d8781127bbd2a272c9922b44d8cdac6a0bddaf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
