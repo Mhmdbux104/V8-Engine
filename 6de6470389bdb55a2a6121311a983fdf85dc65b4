@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b923d606_7ec9306c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-26T13:06:00Z",
+      "side": 1,
+      "message": "Nit: handles",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 10
+      },
+      "revId": "6de6470389bdb55a2a6121311a983fdf85dc65b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d7ae3d4_4516dc38",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-26T13:06:00Z",
+      "side": 1,
+      "message": "Nit: kTrustedHandleInSharedObjectMarker (capital S), but see below, I\u0027m not sure this is the right way to go",
+      "range": {
+        "startLine": 787,
+        "startChar": 19,
+        "endLine": 787,
+        "endChar": 53
+      },
+      "revId": "6de6470389bdb55a2a6121311a983fdf85dc65b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4dee9e2_d57faa1b",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3792,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-26T13:06:00Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we can select the table based on the tag. Right now this way of resolving the handle adds runtime cost IIUC (the compare+branch to select the table). Also I\u0027m not entirely sure that this is always safe to do. An attacker can arbitrarily modify handles (as they are inside the sandbox) and so can make a shared handle look non-shared and vice versa. If we have code that expects a non-shared TrustedObject X but receives a shared TrustedObject X, that could be problematic maybe?\n\nOTOH, if we can make the shared/non-shared distinction based on the tag (i.e. \"Tag X is always shared, Tag Y is never shared\") then we don\u0027t have any runtime overhead and we cannot get into the situation described above as type X would always be shared (or never). This would be similar to how we currently handle shared external strings: https://source.chromium.org/chromium/chromium/src/+/main:v8/include/v8-internal.h;l\u003d651;drc\u003da9777d919551975bd1208221a8ba8c012c03bc56",
+      "range": {
+        "startLine": 3792,
+        "startChar": 0,
+        "endLine": 3792,
+        "endChar": 49
+      },
+      "revId": "6de6470389bdb55a2a6121311a983fdf85dc65b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84b58cf3_8f8fe924",
         "filename": "src/execution/isolate-data.h",
         "patchSetId": 18
