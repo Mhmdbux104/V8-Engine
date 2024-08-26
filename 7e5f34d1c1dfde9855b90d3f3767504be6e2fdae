@@ -70,6 +70,24 @@
       "parentUuid": "1515f184_0e6c975f",
       "revId": "7e5f34d1c1dfde9855b90d3f3767504be6e2fdae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b319b6a6_59f77c8b",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-08-26T18:18:14Z",
+      "side": 0,
+      "message": "This specific test case is fixed I think but in general it\u0027s still wrong to assume that all module promises will settle, right?",
+      "parentUuid": "704e7f4a_f9eafc37",
+      "revId": "7e5f34d1c1dfde9855b90d3f3767504be6e2fdae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
