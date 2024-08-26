@@ -2044,9 +2044,20 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   //  -- sp[0] : thisArg
   // -----------------------------------
 
-  // 2. We don't need to check explicitly for callable receiver here,
-  // since that's the first thing the Call/CallWithArrayLike builtins
-  // will do.
+  // 2. Check if receiver has a [[Call]] internal method.
+
+  Label non_callable;
+  Register target = a1;
+  Register map = t1;
+
+  __ LoadMap(map, receiver);
+  {
+    Register flags = t1;
+    __ Ld_bu(flags, FieldMemOperand(map, Map::kBitFieldOffset));
+    map = no_reg;
+    __ And(flags, flags, Operand(Map::Bits1::IsCallableBit::kMask));
+    __ Branch(&non_callable, eq, flags, Operand(zero_reg));
+  }
 
   // 3. Tail call with no arguments if argArray is null or undefined.
   Label no_arguments;
@@ -2066,12 +2077,33 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
     DCHECK(receiver == a1);
     __ TailCallBuiltin(Builtins::Call());
   }
+  // 3. Call to something that is not callable.
+  __ bind(&non_callable);
+  {
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    __ Push(receiver);
+    __ LoadRoot(t1, RootIndex::kFunction_prototype_apply_string);
+    __ Push(t1);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
+  }
 }
 
 // static
 void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   // 1. Get the callable to call (passed as receiver) from the stack.
   { __ Pop(a1); }
+  // 2. Check if receiver has a [[Call]] internal method.
+  Label non_callable;
+  Register target = a1;
+  Register map = t1;
+  __ LoadMap(map, a1);
+  {
+    Register flags = t1;
+    __ Ld_bu(flags, FieldMemOperand(map, Map::kBitFieldOffset));
+    map = no_reg;
+    __ And(flags, flags, Operand(Map::Bits1::IsCallableBit::kMask));
+    __ Branch(&non_callable, eq, flags, Operand(zero_reg));
+  }
 
   // 2. Make sure we have at least one argument.
   // a0: actual number of arguments
@@ -2088,6 +2120,15 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
 
   // 4. Call the callable.
   __ TailCallBuiltin(Builtins::Call());
+
+  __ bind(&non_callable);
+  {
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    __ Push(a1);
+    __ LoadRoot(t1, RootIndex::kFunction_prototype_call_string);
+    __ Push(t1);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
+  }
 }
 
 void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
