@@ -78,7 +78,7 @@ Tagged<AbstractCode> JSFunction::abstract_code(IsolateT* isolate) {
 int JSFunction::length() { return shared()->length(); }
 
 Tagged<Code> JSFunction::code(IsolateForSandbox isolate) const {
-  return ReadCodePointerField(kCodeOffset, isolate);
+  return GetProcessWideJSDispatchTable()->GetCode(dispatch_handle());
 }
 
 void JSFunction::UpdateCode(Isolate* isolate, Tagged<Code> value,
@@ -186,7 +186,7 @@ void JSFunction::clear_dispatch_handle() {
 void JSFunction::set_dispatch_handle(JSDispatchHandle handle) {
   Relaxed_WriteField<JSDispatchHandle>(kDispatchHandleOffset, handle);
 }
-JSDispatchHandle JSFunction::dispatch_handle() {
+JSDispatchHandle JSFunction::dispatch_handle() const {
   return Relaxed_ReadField<JSDispatchHandle>(kDispatchHandleOffset);
 }
 #endif  // V8_ENABLE_LEAPTIERING
