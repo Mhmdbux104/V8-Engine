@@ -63,6 +63,30 @@
       },
       "revId": "32018395a9d944af1e0930833daa9424169c42d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "911183cb_47266eab",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3866,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-26T08:29:48Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s check priority directly and not reintroduce the dependency on the deprecated signal here.",
+      "parentUuid": "5c0cbbd9_92a844e7",
+      "range": {
+        "startLine": 3866,
+        "startChar": 50,
+        "endLine": 3866,
+        "endChar": 65
+      },
+      "revId": "32018395a9d944af1e0930833daa9424169c42d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
