@@ -73,6 +73,8 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
   //   (each Isolate owns one space)
   struct Space {
    public:
+    static constexpr void* kNotOwned = nullptr;
+
     Space() = default;
     Space(const Space&) = delete;
     Space& operator=(const Space&) = delete;
@@ -106,20 +108,20 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
       return is_internal_read_only_space_;
     }
 
-#ifdef DEBUG
+#if defined(DEBUG) || defined(VERIFY_HEAP)
     // Check whether this space belongs to the given external entity table.
     bool BelongsTo(const void* table) const { return owning_table_ == table; }
-#endif  // DEBUG
+#endif  // defined(DEBUG) || defined(VERIFY_HEAP)
 
    protected:
     friend class ExternalEntityTable<Entry, size>;
 
-#ifdef DEBUG
+#if defined(DEBUG) || defined(VERIFY_HEAP)
     // In debug builds we keep track of which table a space belongs to to be
     // able to insert additional DCHECKs that verify that spaces are always used
     // with the correct table.
-    std::atomic<void*> owning_table_ = nullptr;
-#endif
+    std::atomic<void*> owning_table_ = kNotOwned;
+#endif  // defined(DEBUG) || defined(VERIFY_HEAP)
 
     // The freelist used by this space.
     // This contains both the index of the first entry in the freelist and the

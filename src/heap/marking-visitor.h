@@ -74,7 +74,11 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
 #endif  // V8_COMPRESS_POINTERS
 #ifdef V8_ENABLE_SANDBOX
         ,
-        trusted_pointer_table_(&heap->isolate()->trusted_pointer_table())
+        trusted_pointer_table_(&heap->isolate()->trusted_pointer_table()),
+        shared_trusted_pointer_table_(
+            heap->isolate()->is_shared_space_isolate()
+                ? &heap->isolate()->shared_trusted_pointer_table()
+                : nullptr)
 #endif  // V8_ENABLE_SANDBOX
   {
   }
@@ -222,6 +226,7 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
 #endif  // V8_COMPRESS_POINTERS
 #ifdef V8_ENABLE_SANDBOX
   TrustedPointerTable* const trusted_pointer_table_;
+  TrustedPointerTable* const shared_trusted_pointer_table_;
 #endif  // V8_ENABLE_SANDBOX
 };
 
