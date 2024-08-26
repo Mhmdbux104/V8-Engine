@@ -156,9 +156,12 @@ struct JSBuiltinDispatchHandleRoot {
 #endif  // V8_COMPRESS_POINTERS
 
 #ifdef V8_ENABLE_SANDBOX
-#define ISOLATE_DATA_FIELDS_SANDBOX(V)                      \
-  V(TrustedCageBase, kSystemPointerSize, trusted_cage_base) \
-  V(TrustedPointerTable, TrustedPointerTable::kSize, trusted_pointer_table)
+#define ISOLATE_DATA_FIELDS_SANDBOX(V)                                      \
+  V(TrustedCageBase, kSystemPointerSize, trusted_cage_base)                 \
+  V(TrustedPointerTable, TrustedPointerTable::kSize, trusted_pointer_table) \
+  V(OwnedSharedTrustedPointerTable, TrustedPointerTable::kSize,             \
+    owned_shared_trusted_pointer_table)                                     \
+  V(SharedTrustedPointerTable, kSystemPointerSize, shared_trusted_pointer_table)
 #else
 #define ISOLATE_DATA_FIELDS_SANDBOX(V)
 #endif  // V8_ENABLE_SANDBOX
@@ -441,6 +444,8 @@ class IsolateData final {
   const Address trusted_cage_base_;
 
   TrustedPointerTable trusted_pointer_table_;
+  TrustedPointerTable owned_shared_trusted_pointer_table_;
+  TrustedPointerTable* shared_trusted_pointer_table_ = nullptr;
 #endif  // V8_ENABLE_SANDBOX
 
   // This is a storage for an additional argument for the Api callback thunk

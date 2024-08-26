@@ -1084,6 +1084,12 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
                                    IndirectPointerTag tag,
                                    Register scratch = no_reg);
 
+  // Retrieve the trusted pointer table base address for the given handle based
+  // on whether it resides in a shared or unshared object.
+  void GetTrustedPointerTableBaseAddressForHandle(Register destination,
+                                                  Register handle,
+                                                  Register scratch);
+
   // Retrieve the Code object referenced by the given code pointer handle.
   void ResolveCodePointerHandle(Register destination, Register handle,
                                 Register scratch = no_reg);

@@ -783,6 +783,9 @@ constexpr CodePointerHandle kNullCodePointerHandle = kNullIndirectPointerHandle;
 // trusted pointer handle. This way, the correct table to resolve the handle
 // can be determined even in the absence of a type tag.
 constexpr uint32_t kCodePointerHandleMarker = 0x1;
+
+constexpr uint32_t kTrustedHandleInsharedObjectMarker = 0x2;
+
 static_assert(kCodePointerHandleShift > 0);
 static_assert(kTrustedPointerHandleShift > 0);
 
@@ -947,8 +950,12 @@ class Internals {
       kIsolateCppHeapPointerTableOffset + kExternalPointerTableSize;
   static const int kIsolateTrustedPointerTableOffset =
       kIsolateTrustedCageBaseOffset + kApiSystemPointerSize;
-  static const int kIsolateApiCallbackThunkArgumentOffset =
+  static const int kIsolateOwnedSharedTrustedPointerTableOffset =
       kIsolateTrustedPointerTableOffset + kTrustedPointerTableSize;
+  static const int kIsolateSharedTrustedPointerTableOffset =
+      kIsolateOwnedSharedTrustedPointerTableOffset + kTrustedPointerTableSize;
+  static const int kIsolateApiCallbackThunkArgumentOffset =
+      kIsolateSharedTrustedPointerTableOffset + kApiSystemPointerSize;
 #else
   static const int kIsolateApiCallbackThunkArgumentOffset =
       kIsolateCppHeapPointerTableOffset + kExternalPointerTableSize;

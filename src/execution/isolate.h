@@ -20,6 +20,7 @@
 #include "include/v8-isolate.h"
 #include "include/v8-metrics.h"
 #include "include/v8-snapshot.h"
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/platform-posix.h"
@@ -2128,6 +2129,24 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   Address trusted_pointer_table_base_address() const {
     return isolate_data_.trusted_pointer_table_.base_address();
+  }
+
+  TrustedPointerTable& shared_trusted_pointer_table() {
+    DCHECK_NOT_NULL(isolate_data_.shared_trusted_pointer_table_);
+    return *isolate_data_.shared_trusted_pointer_table_;
+  }
+
+  const TrustedPointerTable& shared_trusted_pointer_table() const {
+    DCHECK_NOT_NULL(isolate_data_.shared_trusted_pointer_table_);
+    return *isolate_data_.shared_trusted_pointer_table_;
+  }
+
+  Address shared_trusted_pointer_table_base_address() const {
+    auto* shared_trusted_pointer_table =
+        isolate_data_.shared_trusted_pointer_table_;
+    return shared_trusted_pointer_table
+               ? shared_trusted_pointer_table->base_address()
+               : kNullAddress;
   }
 #endif  // V8_ENABLE_SANDBOX
 
