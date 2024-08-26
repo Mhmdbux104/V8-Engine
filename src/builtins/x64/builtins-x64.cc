@@ -2068,9 +2068,15 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   //  -- rsp[8]  : thisArg
   // -----------------------------------
 
-  // 2. We don't need to check explicitly for callable receiver here,
-  // since that's the first thing the Call/CallWithArrayLike builtins
-  // will do.
+  // 2. Check if target has a [[Call]] internal method.
+  Label non_callable;
+  {
+    Register map = rcx;
+    __ LoadMap(map, rdi);
+    __ testb(FieldOperand(map, Map::kBitFieldOffset),
+             Immediate(Map::Bits1::IsCallableBit::kMask));
+    __ j(zero, &non_callable, Label::kNear);
+  }
 
   // 3. Tail call with no arguments if argArray is null or undefined.
   Label no_arguments;
@@ -2087,6 +2093,14 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   {
     __ Move(rax, JSParameterCount(0));
     __ TailCallBuiltin(Builtins::Call());
+  }
+  __ bind(&non_callable);
+  {
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    __ LoadRoot(rcx, RootIndex::kFunction_prototype_apply_string);
+    __ Push(rdx);
+    __ Push(rcx);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
   }
 }
 
@@ -2107,11 +2121,21 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
     __ movq(rdi, args.GetReceiverOperand());
   }
 
-  // 2. Save the return address and drop the callable.
+  // 2. Check if target has a [[Call]] internal method.
+  Label non_callable;
+  {
+    Register map = rcx;
+    __ LoadMap(map, rdi);
+    __ testb(FieldOperand(map, Map::kBitFieldOffset),
+             Immediate(Map::Bits1::IsCallableBit::kMask));
+    __ j(zero, &non_callable, Label::kNear);
+  }
+
+  // 3. Save the return address and drop the callable.
   __ PopReturnAddressTo(rbx);
   __ Pop(kScratchRegister);
 
-  // 3. Make sure we have at least one argument.
+  // 4. Make sure we have at least one argument.
   {
     Label done;
     __ cmpq(rax, Immediate(JSParameterCount(0)));
@@ -2121,7 +2145,7 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
     __ bind(&done);
   }
 
-  // 4. Push back the return address one slot down on the stack (overwriting the
+  // 5. Push back the return address one slot down on the stack (overwriting the
   // original callable), making the original first argument the new receiver.
   __ PushReturnAddressFrom(rbx);
   __ decq(rax);  // One fewer argument (first argument is new receiver).
@@ -2130,6 +2154,15 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   // Since we did not create a frame for Function.prototype.call() yet,
   // we use a normal Call builtin here.
   __ TailCallBuiltin(Builtins::Call());
+
+  __ bind(&non_callable);
+  {
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    __ LoadRoot(rcx, RootIndex::kFunction_prototype_call_string);
+    __ Push(rdx);
+    __ Push(rcx);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
+  }
 }
 
 void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
