@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3a145ad_f9eae985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-26T20:59:42Z",
+      "side": 1,
+      "message": "lgtm % comment, thanks!",
+      "revId": "72fbebe1f0e634d9f7eecab1e9044efd5b7f7b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdeab81d_3c23338c",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-26T20:59:42Z",
+      "side": 1,
+      "message": "Please make an `enum class` for these slots for readability instead of `0` and `1`.",
+      "revId": "72fbebe1f0e634d9f7eecab1e9044efd5b7f7b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
