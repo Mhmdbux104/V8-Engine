@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10415b65_3b44b91a",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-26T22:47:04Z",
+      "side": 1,
+      "message": "This call should propagate uncatchable exceptions. If you take the suggestion below for `NextDisposeAsyncIteration` to return `Maybe\u003cbool\u003e`, this would be `MAYBE_RETURN(NextDisposeAsyncIteration(...), ReadOnlyRoots(isolate).exception());`",
+      "revId": "d95b4e0bc2932809bb8338540dccf95567768cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93b56388_93a2249c",
+        "filename": "src/builtins/builtins-async-disposable-stack.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-26T22:47:04Z",
+      "side": 1,
+      "message": "This call should propagate uncatchable exceptions.",
+      "revId": "d95b4e0bc2932809bb8338540dccf95567768cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a357fd4_2f760b05",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-26T22:47:04Z",
+      "side": 1,
+      "message": "Since the only way this method can throw is for an uncatchable exception, the return type is probably best as a `Maybe\u003cbool\u003e`.",
+      "revId": "d95b4e0bc2932809bb8338540dccf95567768cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94c82e3_d264fd2d",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-26T22:47:04Z",
+      "side": 1,
+      "message": "See above comment about `Maybe\u003cbool\u003e` return.",
+      "revId": "d95b4e0bc2932809bb8338540dccf95567768cfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

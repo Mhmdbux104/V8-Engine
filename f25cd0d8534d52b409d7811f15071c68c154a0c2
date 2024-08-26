@@ -22,6 +22,30 @@
       },
       "revId": "f25cd0d8534d52b409d7811f15071c68c154a0c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd42489_4046468a",
+        "filename": "test/mjsunit/harmony/async-disposable-stack-dispose-tick-count.js",
+        "patchSetId": 22
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-26T22:47:04Z",
+      "side": 1,
+      "message": "We reasoned this through in chat and the extra tick is expected (the extra tick is for returning from the `disposeAsync` method and resolving its promise.",
+      "parentUuid": "137f95b6_ce2e6181",
+      "range": {
+        "startLine": 38,
+        "startChar": 14,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "f25cd0d8534d52b409d7811f15071c68c154a0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
