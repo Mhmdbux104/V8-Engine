@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86719201_cc318ff8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-26T14:32:58Z",
+      "side": 1,
+      "message": "You mentioned that you had updated an old design doc for growable stacks to match this implementation, could you link it in the commit message?",
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8413e68d_502a79b1",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-26T14:32:58Z",
+      "side": 1,
+      "message": "nit: \"(...) and growable stacks.\"\nAnd maybe move the comment on a separate line since it doesn\u0027t fit in one line anymore.\nSame thing in pointer-authentication-dummy.h.",
+      "range": {
+        "startLine": 158,
+        "startChar": 57,
+        "endLine": 158,
+        "endChar": 72
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ed9a6c_eb0a9c88",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 6528,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-26T14:32:58Z",
+      "side": 1,
+      "message": "nit: resets",
+      "range": {
+        "startLine": 6528,
+        "startChar": 38,
+        "endLine": 6528,
+        "endChar": 43
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38c07a0d_4635d3f5",
@@ -19,6 +82,29 @@
         "startChar": 64,
         "endLine": 6530,
         "endChar": 72
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f112acf_d71bd9bd",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-26T14:32:58Z",
+      "side": 1,
+      "message": "I find this comment hard to parse because of the lack of punctuation, suggestion: \"It requires special handling on return. To indicate that, the WASM frame type is replaced by WASM_SEGMENT_START.\"",
+      "range": {
+        "startLine": 1291,
+        "startChar": 0,
+        "endLine": 1293,
+        "endChar": 0
       },
       "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -72,6 +158,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2ff1cb5_1d12f353",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-26T14:32:58Z",
+      "side": 1,
+      "message": "This would easily be solved by looping over the segments from the StackMemory, rather than calling the destructors recursively, wouldn\u0027t it?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9cbd0eb_478b5e84",
         "filename": "src/wasm/stacks.cc",
         "patchSetId": 24
@@ -95,6 +204,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbd278ec_4e3cd03b",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-26T14:32:58Z",
+      "side": 1,
+      "message": "This would only return true if the address is in the active segment now, is this intended?",
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf9751c7_3f59b4f0",
         "filename": "src/wasm/stacks.h",
         "patchSetId": 24
@@ -111,6 +237,92 @@
         "startChar": 9,
         "endLine": 76,
         "endChar": 23
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d1a0a1_48bef6e2",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-26T14:32:58Z",
+      "side": 1,
+      "message": "typo, also please add a comma or \"then\" to make the sentence easier to parse: If (...), current stack (...)\".",
+      "range": {
+        "startLine": 1065,
+        "startChar": 7,
+        "endLine": 1065,
+        "endChar": 9
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33902aa9_0a3b457b",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-26T14:32:58Z",
+      "side": 1,
+      "message": "nit: stacks",
+      "range": {
+        "startLine": 69,
+        "startChar": 31,
+        "endLine": 69,
+        "endChar": 36
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc57dcf_0df1959f",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 24
+      },
+      "lineNbr": 2139,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-26T14:32:58Z",
+      "side": 1,
+      "message": "Your test doesn\u0027t look like it uses \"SimulateNewspaceFull\", do you really need to skip it here?",
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36827fb_32524d3d",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 24
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-26T14:32:58Z",
+      "side": 1,
+      "message": "Stack-switching should be compatible with conservative stack scanning by now. I noticed that the main tests are also still disabled under css but I think that\u0027s a mistake.\nI guess that\u0027s a separate issue though, we can keep it here and try to re-enable it for all tests in a follow-up CL.",
+      "range": {
+        "startLine": 2172,
+        "startChar": 21,
+        "endLine": 2172,
+        "endChar": 48
       },
       "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
