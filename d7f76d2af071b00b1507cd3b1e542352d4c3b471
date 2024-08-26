@@ -16,6 +16,29 @@
       "message": "@nicohartmann@chromium.org: PTAL.\n@paolosev@microsoft.com, @clemensb@chromium.org: FYI, as you\u0027re the owners of the original change / tracking bug.",
       "revId": "d7f76d2af071b00b1507cd3b1e542352d4c3b471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b4e863_ea0c03a8",
+        "filename": "test/mjsunit/regress/wasm/regress-361611472.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-26T12:38:15Z",
+      "side": 1,
+      "message": "Note that even without wasm-gc instructions the ISel code was wrong as it didn\u0027t provide the correct byte offset into the wasm mdoule.",
+      "range": {
+        "startLine": 35,
+        "startChar": 61,
+        "endLine": 35,
+        "endChar": 65
+      },
+      "revId": "d7f76d2af071b00b1507cd3b1e542352d4c3b471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
