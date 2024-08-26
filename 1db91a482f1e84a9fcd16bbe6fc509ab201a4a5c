@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2552eba3_fc6bd892",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-26T15:19:21Z",
+      "side": 1,
+      "message": "I haven\u0027t updated the doc yet, but after rereading it it 90% still actual in conceptual things only small implementation details are missed. The doc is added to the commit message and will be updated as well.",
+      "parentUuid": "86719201_cc318ff8",
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8413e68d_502a79b1",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-08-26T14:32:58Z",
       "side": 1,
       "message": "nit: \"(...) and growable stacks.\"\nAnd maybe move the comment on a separate line since it doesn\u0027t fit in one line anymore.\nSame thing in pointer-authentication-dummy.h.",
+      "range": {
+        "startLine": 158,
+        "startChar": 57,
+        "endLine": 158,
+        "endChar": 72
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fdde82_95552fe2",
+        "filename": "src/execution/arm64/pointer-authentication-arm64.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-26T15:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8413e68d_502a79b1",
       "range": {
         "startLine": 158,
         "startChar": 57,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45039a64_ffa0260c",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 6528,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-26T15:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19ed9a6c_eb0a9c88",
+      "range": {
+        "startLine": 6528,
+        "startChar": 38,
+        "endLine": 6528,
+        "endChar": 43
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38c07a0d_4635d3f5",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebd363a_1573ed46",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 6530,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-26T15:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38c07a0d_4635d3f5",
+      "range": {
+        "startLine": 6530,
+        "startChar": 64,
+        "endLine": 6530,
+        "endChar": 72
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f112acf_d71bd9bd",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-08-26T14:32:58Z",
       "side": 1,
       "message": "I find this comment hard to parse because of the lack of punctuation, suggestion: \"It requires special handling on return. To indicate that, the WASM frame type is replaced by WASM_SEGMENT_START.\"",
+      "range": {
+        "startLine": 1291,
+        "startChar": 0,
+        "endLine": 1293,
+        "endChar": 0
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf50c7b_bc69c53e",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-26T15:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f112acf_d71bd9bd",
       "range": {
         "startLine": 1291,
         "startChar": 0,
@@ -156,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "500f8991_bff3fe4b",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-26T15:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fe516ef_53da55a3",
+      "range": {
+        "startLine": 1280,
+        "startChar": 69,
+        "endLine": 1280,
+        "endChar": 75
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2ff1cb5_1d12f353",
@@ -169,6 +307,30 @@
       "writtenOn": "2024-08-26T14:32:58Z",
       "side": 1,
       "message": "This would easily be solved by looping over the segments from the StackMemory, rather than calling the destructors recursively, wouldn\u0027t it?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22ebed5c_0d67eafe",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-26T15:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2ff1cb5_1d12f353",
       "range": {
         "startLine": 59,
         "startChar": 0,
@@ -202,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "268de160_0f4a5c50",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-26T15:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9cbd0eb_478b5e84",
+      "range": {
+        "startLine": 70,
+        "startChar": 39,
+        "endLine": 70,
+        "endChar": 72
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbd278ec_4e3cd03b",
@@ -219,6 +405,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d042085_49d0a941",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-26T15:19:21Z",
+      "side": 1,
+      "message": "Overlooked to update it. Fixed!",
+      "parentUuid": "cbd278ec_4e3cd03b",
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf9751c7_3f59b4f0",
@@ -232,6 +436,30 @@
       "writtenOn": "2024-08-26T10:24:21Z",
       "side": 1,
       "message": "I don\u0027t see any callers of this? Did you mean to use it in `StackPool::Add`?",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1db4006_e23dbbda",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-26T15:19:21Z",
+      "side": 1,
+      "message": "Yes! And I remember using it. Weird. Fixed, nice catch!",
+      "parentUuid": "bf9751c7_3f59b4f0",
       "range": {
         "startLine": 76,
         "startChar": 9,
@@ -265,6 +493,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57891ce5_2c8bfb6e",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-26T15:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19d1a0a1_48bef6e2",
+      "range": {
+        "startLine": 1065,
+        "startChar": 7,
+        "endLine": 1065,
+        "endChar": 9
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33902aa9_0a3b457b",
@@ -288,6 +540,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e3df3a_20fc8fd5",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-26T15:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33902aa9_0a3b457b",
+      "range": {
+        "startLine": 69,
+        "startChar": 31,
+        "endLine": 69,
+        "endChar": 36
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cc57dcf_0df1959f",
@@ -301,6 +577,24 @@
       "writtenOn": "2024-08-26T14:32:58Z",
       "side": 1,
       "message": "Your test doesn\u0027t look like it uses \"SimulateNewspaceFull\", do you really need to skip it here?",
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65c1aed3_d2db4d54",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 24
+      },
+      "lineNbr": 2139,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-26T15:19:21Z",
+      "side": 1,
+      "message": "I copied conditions from stack-switching.js assuming if it doesn\u0027t work for jspi it won\u0027t work for growable stacks. Removed here.",
+      "parentUuid": "8cc57dcf_0df1959f",
       "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -341,6 +635,30 @@
       "writtenOn": "2024-08-26T10:24:21Z",
       "side": 1,
       "message": "You mean `kWasmI64, 512`.",
+      "range": {
+        "startLine": 219,
+        "startChar": 17,
+        "endLine": 219,
+        "endChar": 35
+      },
+      "revId": "1db91a482f1e84a9fcd16bbe6fc509ab201a4a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a831d968_3ceabd02",
+        "filename": "test/mjsunit/wasm/growable-stacks.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-26T15:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25523089_da26a486",
       "range": {
         "startLine": 219,
         "startChar": 17,

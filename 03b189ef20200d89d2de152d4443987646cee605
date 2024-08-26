@@ -754,6 +754,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df67269f_cb5ee147",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-26T15:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba69354d_adf1177f",
+      "range": {
+        "startLine": 992,
+        "startChar": 17,
+        "endLine": 992,
+        "endChar": 25
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc57fbe4_5114f035",
@@ -1543,6 +1567,30 @@
       "side": 1,
       "message": "Looking at the values themselves can\u0027t possibly be enough: there could always be innocent `i64` or `f64` values whose bits randomly happen to match the range in question.\n(For comparison, that\u0027s why \"conservative stack scanning\" is called \"conservative\": it also needs to account for the possibility that numeric values happen to look like tagged pointers, and it must deal with this by _not moving_ any objects that are possibly-referenced this way, because if the value was just a number, then of course the GC couldn\u0027t be allowed to change its value.)\nI suspect that we will have to rely on \"soft reasoning\", i.e. basically just saying \"we think this is safe\". We should at least document the reasoning in a comment though. Stack growing can only happen when the stack check at a function entry fails, right? So at that time, only parameters and (parts of) the fixed frame header are on the stack, and none of those values can possibly be pointers referencing each other.\nI would appreciate some form of stronger guarantee, but I can\u0027t think of any approach to accomplish that.",
       "parentUuid": "c69511b5_bb179cf7",
+      "range": {
+        "startLine": 1076,
+        "startChar": 4,
+        "endLine": 1076,
+        "endChar": 15
+      },
+      "revId": "03b189ef20200d89d2de152d4443987646cee605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5b9745f_079e540d",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-26T15:19:21Z",
+      "side": 1,
+      "message": "Yes, area scanning will be extremely conservative check, but maybe it is fine for a debug check.\nAnyway, a comment was added.",
+      "parentUuid": "323ca227_f9029828",
       "range": {
         "startLine": 1076,
         "startChar": 4,
