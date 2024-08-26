@@ -956,6 +956,16 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // handle or a code pointer handle.
   TNode<BoolT> IsTrustedPointerHandle(TNode<IndirectPointerHandleT> handle);
 
+  // Determines whether the given trusted pointer handle is resides in a shared
+  // object or not.
+  TNode<BoolT> IsTrustedPointerHandleInSharedObject(
+      TNode<IndirectPointerHandleT> handle);
+
+  // Choooses the appropriate trusted pointer table for resolving a trusted
+  // pointer handle.
+  TNode<RawPtrT> GetTrustedPointerTableForHandle(
+      TNode<IndirectPointerHandleT> handle);
+
   // Retrieve the heap object referenced by the given indirect pointer handle,
   // which can either be a trusted pointer handle or a code pointer handle.
   TNode<TrustedObject> ResolveIndirectPointerHandle(
