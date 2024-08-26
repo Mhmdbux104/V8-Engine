@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb894c8f_7c7e133e",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-26T08:07:25Z",
+      "side": 1,
+      "message": "\u003e Would aborting involve similar cleanup logic as we already have created the evacuation entries?\n\nYes, we would still have to iterate and invalidate all the evacuation entries allocated before the Scavenger. That\u0027s why I decided to support the full updating logic.",
+      "parentUuid": "5d14cf84_924292fc",
+      "range": {
+        "startLine": 505,
+        "startChar": 45,
+        "endLine": 505,
+        "endChar": 71
+      },
+      "revId": "22d86d4771ddabed57ca75cd9245ccc369cd2e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e3af99c_41920eec",
         "filename": "src/sandbox/external-pointer-table.cc",
         "patchSetId": 1
