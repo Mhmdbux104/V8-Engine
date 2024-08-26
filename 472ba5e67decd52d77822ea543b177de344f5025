@@ -57,6 +57,30 @@
       ],
       "revId": "472ba5e67decd52d77822ea543b177de344f5025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91532715_1da7b86a",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1510,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-08-26T14:56:19Z",
+      "side": 1,
+      "message": "Acknowledged. I noticed this in local testing, and it felt unfortunate (IMO, at least std::totally_ordered should have been specialized for is_floating_point to return false). But like you I don\u0027t have a better answer. In practice, it seems unlikely to matter.",
+      "parentUuid": "0efdbac1_1576cffe",
+      "range": {
+        "startLine": 1510,
+        "startChar": 25,
+        "endLine": 1510,
+        "endChar": 75
+      },
+      "revId": "472ba5e67decd52d77822ea543b177de344f5025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
