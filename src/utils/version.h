@@ -6,8 +6,10 @@
 #define V8_UTILS_VERSION_H_
 
 #include <cstdint>
+#include <vector>
 
 #include "src/base/functional.h"
+#include "src/base/vector.h"
 
 namespace v8 {
 
@@ -20,16 +22,11 @@ namespace internal {
 
 class V8_EXPORT Version {
  public:
-  // Return the various version components.
-  static int GetMajor() { return major_; }
-  static int GetMinor() { return minor_; }
-  static int GetBuild() { return build_; }
-  static int GetPatch() { return patch_; }
   static const char* GetEmbedder() { return embedder_; }
   static bool IsCandidate() { return candidate_; }
   static uint32_t Hash() {
     return static_cast<uint32_t>(
-        base::hash_combine(major_, minor_, build_, patch_));
+        base::hash_range(parts_.begin(), parts_.end()));
   }
 
   // Calculate the V8 version string.
@@ -41,18 +38,15 @@ class V8_EXPORT Version {
   static const char* GetVersion() { return version_string_; }
 
  private:
-  // NOTE: can't make these really const because of test-version.cc.
-  static int major_;
-  static int minor_;
-  static int build_;
-  static int patch_;
+  // NOTE: can't make this const because of test-version.cc.
+  [[clang::always_destroy]] static std::vector<int> parts_;
   static const char* embedder_;
   static bool candidate_;
   static const char* soname_;
   static const char* version_string_;
 
   // In test-version.cc.
-  friend void SetVersion(int major, int minor, int build, int patch,
+  friend void SetVersion(const std::vector<int> parts,
                          const char* embedder, bool candidate,
                          const char* soname);
 };
