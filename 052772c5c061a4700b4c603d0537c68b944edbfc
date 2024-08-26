@@ -135,6 +135,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56205429_aac914f2",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-08-26T07:14:13Z",
+      "side": 1,
+      "message": "Maybe adding something like this `bitmask[i] \u003d hi_nibble_lookup_mask[hi_nibbles[i] \u0026 0x7f] \u0026 ...` would help a tiny bit (also ok if not)",
+      "range": {
+        "startLine": 670,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 58
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0662c22_51ac59da",
         "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
         "patchSetId": 2
