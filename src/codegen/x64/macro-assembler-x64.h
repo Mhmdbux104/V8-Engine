@@ -803,6 +803,10 @@ class V8_EXPORT_PRIVATE MacroAssembler
   void ResolveTrustedPointerHandle(Register destination, Register handle,
                                    IndirectPointerTag tag);
 
+  // Retrieve the trusted pointer table for the given handle based on whether it
+  // resides in a shared or unshared object.
+  void GetTrustedPointerTableForHandle(Register destination, Register handle);
+
   // Retrieve the Code object referenced by the given code pointer handle.
   void ResolveCodePointerHandle(Register destination, Register handle);
 
