@@ -2132,9 +2132,13 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   //  -- esp[4] : thisArg
   // -----------------------------------
 
-  // 2. We don't need to check explicitly for callable receiver here,
-  // since that's the first thing the Call/CallWithArrayLike builtins
-  // will do.
+  // 2. Check if receiver has a [[Call]] internal method.
+  Label non_callable;
+  Register map = ecx;
+  __ LoadMap(map, edi);
+  __ test_b(FieldOperand(map, Map::kBitFieldOffset),
+            Immediate(Map::Bits1::IsCallableBit::kMask));
+  __ j(zero, &non_callable);
 
   // 3. Tail call with no arguments if argArray is null or undefined.
   Label no_arguments;
@@ -2150,6 +2154,16 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   {
     __ Move(eax, JSParameterCount(0));
     __ TailCallBuiltin(Builtins::Call());
+  }
+
+  __ bind(&non_callable);
+  {
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    __ Push(edi);
+    __ LoadRoot(ecx, RootIndex::kFunction_prototype_apply_string);
+    __ Push(ecx);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
+    __ Trap();  // Unreachable.
   }
 }
 
@@ -2174,7 +2188,15 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   __ PopReturnAddressTo(edx);
   __ Pop(ecx);
 
-  // 3. Make sure we have at least one argument.
+  // 3. Check if receiver has a [[Call]] internal method.
+  Label non_callable;
+  Register map = ecx;
+  __ LoadMap(map, edi);
+  __ test_b(FieldOperand(map, Map::kBitFieldOffset),
+            Immediate(Map::Bits1::IsCallableBit::kMask));
+  __ j(zero, &non_callable);
+
+  // 4. Make sure we have at least one argument.
   {
     Label done;
     __ cmp(eax, Immediate(JSParameterCount(0)));
@@ -2184,13 +2206,23 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
     __ bind(&done);
   }
 
-  // 4. Push back the return address one slot down on the stack (overwriting the
+  // 5. Push back the return address one slot down on the stack (overwriting the
   // original callable), making the original first argument the new receiver.
   __ PushReturnAddressFrom(edx);
   __ dec(eax);  // One fewer argument (first argument is new receiver).
 
-  // 5. Call the callable.
+  // 6. Call the callable.
   __ TailCallBuiltin(Builtins::Call());
+
+  __ bind(&non_callable);
+  {
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    __ Push(edi);
+    __ LoadRoot(ecx, RootIndex::kFunction_prototype_call_string);
+    __ Push(ecx);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
+    __ Trap();  // Unreachable.
+  }
 }
 
 void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
