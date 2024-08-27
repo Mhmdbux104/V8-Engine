@@ -52,6 +52,24 @@
       "parentUuid": "281f6a53_00051250",
       "revId": "43ba1fcbe34ac6d222853e388f218928ab29fbc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4c122a_9004eb4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-27T10:13:52Z",
+      "side": 1,
+      "message": "\u003e Samuel added it in https://crrev.com/c/4707785 for indirect function tables. Those have since then been further hardened and now use the special `WasmDispatchTable`.\n\nyay!",
+      "parentUuid": "3c412c76_7ea6aceb",
+      "revId": "43ba1fcbe34ac6d222853e388f218928ab29fbc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
