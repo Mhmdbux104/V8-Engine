@@ -136,7 +136,7 @@ void JSFunction::set_code(Tagged<Code> value, WriteBarrierMode mode) {
 
 Tagged<Code> JSFunction::code(IsolateForSandbox isolate,
                               AcquireLoadTag tag) const {
-  return ReadCodePointerField(kCodeOffset, isolate);
+  return GetProcessWideJSDispatchTable()->GetCode(dispatch_handle(tag));
 }
 
 void JSFunction::set_code(Tagged<Code> value, ReleaseStoreTag,
@@ -156,7 +156,9 @@ void JSFunction::set_code(Tagged<Code> value, ReleaseStoreTag,
 }
 
 Tagged<Object> JSFunction::raw_code(IsolateForSandbox isolate) const {
-#ifdef V8_ENABLE_SANDBOX
+#if V8_ENABLE_LEAPTIERING
+  return GetProcessWideJSDispatchTable()->GetCode(dispatch_handle());
+#elif V8_ENABLE_SANDBOX
   return RawIndirectPointerField(kCodeOffset, kCodeIndirectPointerTag)
       .Relaxed_Load(isolate);
 #else
@@ -166,7 +168,9 @@ Tagged<Object> JSFunction::raw_code(IsolateForSandbox isolate) const {
 
 Tagged<Object> JSFunction::raw_code(IsolateForSandbox isolate,
                                     AcquireLoadTag tag) const {
-#ifdef V8_ENABLE_SANDBOX
+#if V8_ENABLE_LEAPTIERING
+  return GetProcessWideJSDispatchTable()->GetCode(dispatch_handle(tag));
+#elif V8_ENABLE_SANDBOX
   return RawIndirectPointerField(kCodeOffset, kCodeIndirectPointerTag)
       .Acquire_Load(isolate);
 #else
@@ -188,6 +192,9 @@ void JSFunction::set_dispatch_handle(JSDispatchHandle handle) {
 }
 JSDispatchHandle JSFunction::dispatch_handle() const {
   return Relaxed_ReadField<JSDispatchHandle>(kDispatchHandleOffset);
+}
+JSDispatchHandle JSFunction::dispatch_handle(AcquireLoadTag tag) const {
+  return Acquire_ReadField<JSDispatchHandle>(kDispatchHandleOffset);
 }
 #endif  // V8_ENABLE_LEAPTIERING
 

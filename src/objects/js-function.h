@@ -149,6 +149,7 @@ class JSFunction : public TorqueGeneratedJSFunction<
                                          uint16_t parameter_count);
   inline void clear_dispatch_handle();
   inline JSDispatchHandle dispatch_handle() const;
+  inline JSDispatchHandle dispatch_handle(AcquireLoadTag) const;
   inline void set_dispatch_handle(JSDispatchHandle handle);
 #endif  // V8_ENABLE_LEAPTIERING
 
