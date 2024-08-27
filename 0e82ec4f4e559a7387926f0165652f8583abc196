@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0370769_0b0568e2",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4316,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-27T11:46:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6efa0d41_f38243be",
+      "range": {
+        "startLine": 4316,
+        "startChar": 0,
+        "endLine": 4316,
+        "endChar": 51
+      },
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d8a6f23_9ced14a8",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-08-23T12:44:50Z",
       "side": 1,
       "message": "I\u0027m not sure I follow this logic, maybe add a short comment? Why don\u0027t we always dispose the current code if \"restore_function_code\" is true?",
+      "range": {
+        "startLine": 4317,
+        "startChar": 0,
+        "endLine": 4317,
+        "endChar": 80
+      },
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "123769e0_c83e15c8",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4317,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-27T11:46:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d8a6f23_9ced14a8",
       "range": {
         "startLine": 4317,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8171073_3e904cfb",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-27T11:46:30Z",
+      "side": 1,
+      "message": "ah yeah, that is new :)",
+      "parentUuid": "dd4f9f8b_7f010a96",
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2d4bba9_b4f1a740",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-08-23T12:44:50Z",
       "side": 1,
       "message": "Nit: you can use `jdt` here",
+      "range": {
+        "startLine": 1265,
+        "startChar": 24,
+        "endLine": 1265,
+        "endChar": 53
+      },
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f8c875_b3ae3381",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-27T11:46:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2d4bba9_b4f1a740",
       "range": {
         "startLine": 1265,
         "startChar": 24,
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96dfeea2_3341f3a7",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-27T11:46:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6603e9ec_51cbb21f",
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59eab6a6_519e581e",
@@ -134,6 +242,30 @@
       "writtenOn": "2024-08-23T12:44:50Z",
       "side": 1,
       "message": "Ah yeah, probably we should be able to DCHECK that? I can also give it a try in a separate CL, let me know what you prefer.",
+      "range": {
+        "startLine": 3422,
+        "startChar": 0,
+        "endLine": 3422,
+        "endChar": 69
+      },
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "551f4f17_eed5b5e8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3422,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-27T11:46:30Z",
+      "side": 1,
+      "message": "actually it fails for some reason. so let\u0027s figure that out separately.",
+      "parentUuid": "59eab6a6_519e581e",
       "range": {
         "startLine": 3422,
         "startChar": 0,
@@ -167,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbfe718_ac3614d1",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-27T11:46:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5122b8fa_a037989a",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 38
+      },
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02b08c5b_a57e0312",
@@ -180,6 +336,30 @@
       "writtenOn": "2024-08-23T12:44:50Z",
       "side": 1,
       "message": "Maybe this could be a `bool has_context_specialized_dispatch_entry`, but either seems fine",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 45
+      },
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "893527b2_cb3973e9",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-27T11:46:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02b08c5b_a57e0312",
       "range": {
         "startLine": 91,
         "startChar": 8,
@@ -213,6 +393,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "246aa5ed_672557bf",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-27T11:46:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18fa2d1b_a72d0734",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 45
+      },
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b5d184a_80ec8611",
@@ -236,6 +440,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b47e116_31227854",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-27T11:46:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5d184a_80ec8611",
+      "range": {
+        "startLine": 387,
+        "startChar": 29,
+        "endLine": 387,
+        "endChar": 41
+      },
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9f11439_b7f09903",
@@ -249,6 +477,24 @@
       "writtenOn": "2024-08-23T12:44:50Z",
       "side": 1,
       "message": "What is this used for/will be used for?",
+      "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f904325c_d6ea461d",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-27T11:46:30Z",
+      "side": 1,
+      "message": "forgot to remove. was for debugging.",
+      "parentUuid": "d9f11439_b7f09903",
       "revId": "0e82ec4f4e559a7387926f0165652f8583abc196",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
