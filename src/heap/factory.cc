@@ -4685,12 +4685,21 @@ Handle<JSFunction> Factory::JSFunctionBuilder::BuildRaw(
     // code->parameter_count() here instead, but not all Code objects know
     // their parameter count yet.
     function->initialize_dispatch_handle(
-        isolate, sfi_->internal_formal_parameter_count_with_receiver());
+        isolate, sfi_->internal_formal_parameter_count_with_receiver(), *code,
+        code->instruction_start());
   } else {
-    function->set_dispatch_handle(feedback_cell->dispatch_handle());
+    JSDispatchHandle handle = feedback_cell->dispatch_handle();
+    JSDispatchTable* jdt = GetProcessWideJSDispatchTable();
+    // Ensure we are not tiering down.
+    if (code->kind() >= jdt->GetCode(handle)->kind()) {
+      jdt->SetCode(handle, *code);
+    }
+    function->set_dispatch_handle(handle);
   }
+  function->set_code_pointer_only(*code);
+#else
+  function->UpdateCode(*code, mode);
 #endif  // V8_ENABLE_LEAPTIERING
-  function->set_code(*code, kReleaseStore, mode);
   if (function->has_prototype_slot()) {
     function->set_prototype_or_initial_map(
         ReadOnlyRoots(isolate).the_hole_value(), kReleaseStore,
