@@ -2038,7 +2038,7 @@ int AddExportWrapperUnits(Isolate* isolate, NativeModule* native_module,
     if (exp.kind != kExternalFunction) continue;
     auto& function = module->functions[exp.index];
     uint32_t canonical_type_index =
-        module->isorecursive_canonical_type_ids[function.sig_index];
+        module->canonical_sig_id(function.sig_index);
     if (static_cast<int>(canonical_type_index) <
         isolate->heap()->js_to_wasm_wrappers()->length()) {
       Tagged<MaybeObject> existing_wrapper =
@@ -4580,9 +4580,8 @@ void CompileJsToWasmWrappers(Isolate* isolate, const WasmModule* module) {
         !function.imported &&
         CanUseGenericJsToWasmWrapper(module, function.sig);
     if (use_generic_wrapper) continue;  // Nothing to compile.
-    uint32_t canonical_type_index =
-        module->isorecursive_canonical_type_ids[function.sig_index];
-    int wrapper_index = canonical_type_index;
+    uint32_t canonical_sig_index = module->canonical_sig_id(function.sig_index);
+    int wrapper_index = canonical_sig_index;
     Tagged<MaybeObject> existing_wrapper =
         isolate->heap()->js_to_wasm_wrappers()->Get(wrapper_index);
     if (existing_wrapper.IsStrongOrWeak() &&
@@ -4591,11 +4590,11 @@ void CompileJsToWasmWrappers(Isolate* isolate, const WasmModule* module) {
       continue;
     }
 
-    const auto [it, inserted] = set.insert(canonical_type_index);
+    const auto [it, inserted] = set.insert(canonical_sig_index);
     if (!inserted) continue;  // Compilation already triggered.
     auto unit = std::make_unique<JSToWasmWrapperCompilationUnit>(
-        isolate, function.sig, canonical_type_index, module, enabled_features);
-    compilation_units.emplace_back(canonical_type_index, std::move(unit));
+        isolate, function.sig, canonical_sig_index, module, enabled_features);
+    compilation_units.emplace_back(canonical_sig_index, std::move(unit));
   }
 
   if (compilation_units.empty()) return;

@@ -483,7 +483,7 @@ bool FunctionSigMatchesTable(uint32_t canonical_sig_id,
   // (2) Most function types are expected to be final, so they can be compared
   //     cheaply by canonicalized index equality.
   uint32_t canonical_table_type =
-      module->isorecursive_canonical_type_ids[table_type.ref_index()];
+      module->canonical_sig_id(table_type.ref_index());
   if (V8_LIKELY(canonical_sig_id == canonical_table_type)) return true;
   // (3) In the remaining cases, perform the full subtype check.
   return wasm::GetWasmEngine()->type_canonicalizer()->IsCanonicalSubtype(
@@ -528,8 +528,7 @@ void WasmTableObject::UpdateDispatchTables(
 #endif  // V8_ENABLE_DRUMBRAKE
 
   const WasmModule* target_module = target_instance_data->module();
-  uint32_t canonical_sig_id =
-      target_module->isorecursive_canonical_type_ids[func->sig_index];
+  uint32_t canonical_sig_id = target_module->canonical_sig_id(func->sig_index);
 
   for (int i = 0, len = uses->length(); i < len; i += TableUses::kNumElements) {
     int table_index = Cast<Smi>(uses->get(i + TableUses::kIndexOffset)).value();
@@ -1657,8 +1656,7 @@ Handle<WasmFuncRef> WasmTrustedInstanceData::GetOrCreateFuncRef(
     auto import_data = Cast<WasmImportData>(implicit_arg);
     const wasm::WellKnownImportsList& preknown_imports =
         module->type_feedback.well_known_imports;
-    uint32_t canonical_type_index =
-        module->isorecursive_canonical_type_ids[sig_index];
+    uint32_t canonical_type_index = module->canonical_sig_id(sig_index);
     auto callable =
         handle<JSReceiver>(Cast<JSReceiver>(import_data->callable()), isolate);
     wasm::ResolvedWasmImport resolved(trusted_instance_data, function_index,
@@ -1746,10 +1744,9 @@ Handle<JSFunction> WasmInternalFunction::GetOrCreateExternal(
                           isolate);
   const WasmModule* module = instance_data->module();
   const WasmFunction& function = module->functions[internal->function_index()];
-  uint32_t canonical_sig_index =
-      module->isorecursive_canonical_type_ids[function.sig_index];
-  isolate->heap()->EnsureWasmCanonicalRttsSize(canonical_sig_index + 1);
-  int wrapper_index = canonical_sig_index;
+  uint32_t canonical_sig_id = module->canonical_sig_id(function.sig_index);
+  isolate->heap()->EnsureWasmCanonicalRttsSize(canonical_sig_id + 1);
+  int wrapper_index = canonical_sig_id;
 
   Tagged<MaybeObject> entry =
       isolate->heap()->js_to_wasm_wrappers()->Get(wrapper_index);
@@ -1773,7 +1770,7 @@ Handle<JSFunction> WasmInternalFunction::GetOrCreateExternal(
     // this signature. We compile it and store the wrapper in the module for
     // later use.
     wrapper_code = wasm::JSToWasmWrapperCompilationUnit::CompileJSToWasmWrapper(
-        isolate, function.sig, canonical_sig_index, module);
+        isolate, function.sig, canonical_sig_id, module);
   }
   if (!wrapper_code->is_builtin()) {
     // Store the wrapper in the isolate, or make its reference weak now that we
@@ -2480,12 +2477,11 @@ Handle<WasmExportedFunction> WasmExportedFunction::New(
           ? wasm::kPromise
           : wasm::kNoPromise;
   uint32_t sig_index = module->functions[func_index].sig_index;
-  uint32_t canonical_type_index =
-      module->isorecursive_canonical_type_ids[sig_index];
+  uint32_t canonical_sig_id = module->canonical_sig_id(sig_index);
   DirectHandle<WasmExportedFunctionData> function_data =
       factory->NewWasmExportedFunctionData(
           export_wrapper, instance_data, func_ref, internal_function, sig,
-          canonical_type_index, v8_flags.wasm_wrapper_tiering_budget, promise);
+          canonical_sig_id, v8_flags.wasm_wrapper_tiering_budget, promise);
 
 #if V8_ENABLE_DRUMBRAKE
   if (v8_flags.wasm_jitless) {
