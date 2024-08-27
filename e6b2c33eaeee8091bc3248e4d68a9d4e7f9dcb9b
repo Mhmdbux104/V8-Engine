@@ -16,6 +16,52 @@
       "message": "I\u0027m not owning most of the files and typically don\u0027t do source reviews.",
       "revId": "e6b2c33eaeee8091bc3248e4d68a9d4e7f9dcb9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc443292_eadebfda",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-08-27T08:03:19Z",
+      "side": 1,
+      "message": "I\u0027d probably introduce a shared little helper for this and also use it in `Generate_Call`",
+      "range": {
+        "startLine": 2076,
+        "startChar": 0,
+        "endLine": 2077,
+        "endChar": 57
+      },
+      "revId": "e6b2c33eaeee8091bc3248e4d68a9d4e7f9dcb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a94ec895_2f4555cf",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-08-27T08:03:19Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure this is the right place to check for this performance wise. Have you measure the impact of this? (likely Function.prototype.apply is not really on the hot path)",
+      "range": {
+        "startLine": 2072,
+        "startChar": 0,
+        "endLine": 2080,
+        "endChar": 0
+      },
+      "revId": "e6b2c33eaeee8091bc3248e4d68a9d4e7f9dcb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
