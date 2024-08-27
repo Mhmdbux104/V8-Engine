@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4d1566_85817100",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1949,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-27T08:44:34Z",
+      "side": 1,
+      "message": "No, they\u0027ll both happily live in the cache, the key is only used for lookups; lifetimes are managed by refcounting. Added that to the comment.",
+      "parentUuid": "f5ca6a91_5e06c655",
+      "range": {
+        "startLine": 1948,
+        "startChar": 9,
+        "endLine": 1949,
+        "endChar": 17
+      },
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0efe574_5cd489f6",
@@ -94,6 +118,30 @@
       "writtenOn": "2024-08-14T13:22:57Z",
       "side": 1,
       "message": "Why is it safe to do this here, doesn\u0027t that mean that there is a point in time between us \"acquiring\" the `WasmCode*` and us increasing the ref count at which another thread could decrease the refcount and the code could be destroyed? Or is it safe because even if the ref_count goes to zero, we don\u0027t destroy it but put it into the dead code list and only after a gc on the main thread, the `WasmCode` is collected?",
+      "range": {
+        "startLine": 2017,
+        "startChar": 6,
+        "endLine": 2017,
+        "endChar": 26
+      },
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e87d284_917e138a",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-27T08:44:34Z",
+      "side": 1,
+      "message": "I think you\u0027ve spotted a bug! For newly compiled wrappers, it\u0027s safe because of the `code_ref_scope`, but for existing wrappers retrieved from the cache, there is indeed a short unsafe time window between the `MaybeGet` call and this `IncRef`. Fixed by creating `code_ref_scope` earlier.",
+      "parentUuid": "b0efe574_5cd489f6",
       "range": {
         "startLine": 2017,
         "startChar": 6,
@@ -150,6 +198,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0abca5ed_15315c02",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1434,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-27T08:44:34Z",
+      "side": 1,
+      "message": "As discussed offline: we could add such a smart pointer, it would simplify some pieces of code, but wouldn\u0027t entirely replace the need to do manual refcounting in other places (specifically, dispatch tables). I\u0027ve added a TODO to record the idea.",
+      "parentUuid": "fa90cf6c_fd6568e9",
+      "range": {
+        "startLine": 1434,
+        "startChar": 47,
+        "endLine": 1434,
+        "endChar": 77
+      },
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b3db9e7_f1fa122f",
@@ -163,6 +235,30 @@
       "writtenOn": "2024-08-14T13:22:57Z",
       "side": 1,
       "message": "Nit: I think I\u0027d prefer copying the comment and adapting it. IDEs will show this comment when hovering over a use and in those cases a \"Same\" doesn\u0027t help much. 😊",
+      "range": {
+        "startLine": 292,
+        "startChar": 5,
+        "endLine": 292,
+        "endChar": 9
+      },
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "428451bd_10061fff",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-27T08:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b3db9e7_f1fa122f",
       "range": {
         "startLine": 292,
         "startChar": 5,
@@ -196,6 +292,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1879d6a4_f79ee626",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-27T08:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beccb287_51d9ea4b",
+      "range": {
+        "startLine": 142,
+        "startChar": 34,
+        "endLine": 142,
+        "endChar": 65
+      },
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ba18973_70d0f8f5",
@@ -219,6 +339,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af7d2e00_00d7dd15",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-27T08:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ba18973_70d0f8f5",
+      "range": {
+        "startLine": 62,
+        "startChar": 22,
+        "endLine": 62,
+        "endChar": 38
+      },
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "076dbcb9_07096121",
@@ -232,6 +376,30 @@
       "writtenOn": "2024-08-14T13:22:57Z",
       "side": 1,
       "message": "This performs two keyed lookups if the entry doesn\u0027t exist yet.\nI guess we could use `try_emplace` instead, e.g.:\n```suggestion\n  auto [it, inserted] \u003d wrappers_.try_emplace(code, 1);\n  if (!inserted) {\n    it-\u003esecond++;\n  }\n```\n(Or just `emplace`, I don\u0027t think we care about materializing the pair if it doesn\u0027t insert.)",
+      "range": {
+        "startLine": 2116,
+        "startChar": 0,
+        "endLine": 2122,
+        "endChar": 3
+      },
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f867a4ae_09005259",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-27T08:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "076dbcb9_07096121",
       "range": {
         "startLine": 2116,
         "startChar": 0,
