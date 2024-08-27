@@ -412,6 +412,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c2142e14_c0ee79c3",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-27T10:53:00Z",
+      "side": 1,
+      "message": "Oh, yes, you\u0027re right, I accidentally dropped the `IncRef()` in my suggestion. 😭",
+      "parentUuid": "f867a4ae_09005259",
+      "range": {
+        "startLine": 2116,
+        "startChar": 0,
+        "endLine": 2122,
+        "endChar": 3
+      },
+      "revId": "c94da4464ebd75eb4c26e353146d8515804d1e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c8bb9156_bd4409b7",
         "filename": "test/cctest/wasm/test-wasm-import-wrapper-cache.cc",
         "patchSetId": 1
