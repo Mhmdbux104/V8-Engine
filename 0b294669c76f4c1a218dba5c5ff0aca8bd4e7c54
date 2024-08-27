@@ -22,6 +22,30 @@
       },
       "revId": "0b294669c76f4c1a218dba5c5ff0aca8bd4e7c54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e43de67_11df6511",
+        "filename": "test/cctest/wasm/wasm-simd-utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-27T15:01:10Z",
+      "side": 1,
+      "message": "I think, some proper cleanups would be:\n1) pass the isolate as an argument `CcTest::InitIsolateOnce()` seems like the test case should call that.\n2) `handler` should be `std::move`d into the `WasmRevecVerifier` instead of copying it (no need to even create the local variable I guess, that would also avoid having to move it explicitly).\n3) `SKIP_TEST_IF_NO_TURBOSHAFT;` should be moved to the test cases as well, here we could do a `DCHECK` that the turboshaft flag is set instead.\n\nMaybe I\u0027ll upload a follow-up once this has landed but maybe I also want to get some other work done...",
+      "parentUuid": "eba69c5d_1238d670",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 13
+      },
+      "revId": "0b294669c76f4c1a218dba5c5ff0aca8bd4e7c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
