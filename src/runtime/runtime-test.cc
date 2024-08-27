@@ -369,11 +369,11 @@ Tagged<Object> OptimizeFunctionOnNextCall(RuntimeArguments& args,
   // function has.
   if (!function->is_compiled(isolate)) {
     DCHECK(function->shared()->HasBytecodeArray());
-    Tagged<Code> code = *BUILTIN_CODE(isolate, InterpreterEntryTrampoline);
     if (function->shared()->HasBaselineCode()) {
-      code = function->shared()->baseline_code(kAcquireLoad);
+      function->UpdateCode(function->shared()->baseline_code(kAcquireLoad));
+    } else {
+      function->UpdateCode(isolate, Builtin::kInterpreterEntryTrampoline);
     }
-    function->set_code(code);
   }
 
   TraceManualRecompile(*function, target_kind, concurrency_mode);
@@ -463,7 +463,7 @@ RUNTIME_FUNCTION(Runtime_BenchMaglev) {
   PrintF("Maglev compile time: %g ms!\n",
          timer.Elapsed().InMillisecondsF() / count);
 
-  function->set_code(*code);
+  function->UpdateMaybeContextSpecializedCode(isolate, *code);
 
   return ReadOnlyRoots(isolate).undefined_value();
 }
@@ -1520,7 +1520,7 @@ RUNTIME_FUNCTION(Runtime_DisassembleFunction) {
   Handle<JSFunction> func = args.at<JSFunction>(0);
   IsCompiledScope is_compiled_scope;
   if (!func->is_compiled(isolate) && func->HasAvailableOptimizedCode(isolate)) {
-    func->set_code(func->feedback_vector()->optimized_code(isolate));
+    func->UpdateCode(func->feedback_vector()->optimized_code(isolate));
   }
   CHECK(func->shared()->is_compiled() ||
         Compiler::Compile(isolate, func, Compiler::KEEP_EXCEPTION,
