@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f296ce02_7cacb047",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2024-08-27T16:56:45Z",
+      "side": 1,
+      "message": "The number of failed mjsunit tests (debug Maglev-riscv):\n```\n$ ( ROOT_DIR\u003d.  ;  python ${ROOT_DIR}/tools/run-tests.py --exit-after-n-failures\u003d0 --outdir\u003dout/riscv64.clang.debug --progress\u003dverbose --slow-tests-cutoff\u003d999999999999 json-tests-results\u003d${ROOT_DIR}/json-tests-results-dir -j 4  mjsunit )\n\n```\nreduced due to the proposed patch from:\n```\n...\n\u003d\u003d\u003d 861 tests failed\n\u003d\u003d\u003d\n\u003e\u003e\u003e 7408 base tests produced 6919 (93%) non-filtered tests\n\u003e\u003e\u003e 6919 tests ran\n\n```\nto\n```\n...\n\u003d\u003d\u003d 499 tests failed\n\u003d\u003d\u003d\n\u003e\u003e\u003e 7408 base tests produced 6919 (93%) non-filtered tests\n\u003e\u003e\u003e 6919 tests ran\n\n```",
+      "parentUuid": "8d60b891_f50db099",
+      "revId": "81d3c700314a67119fa5ca9835b2b20d5aa34047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d86cb2b_7c87ebf2",
