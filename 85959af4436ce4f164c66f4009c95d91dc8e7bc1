@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1379a732_5ae7722c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-27T13:56:02Z",
+      "side": 1,
+      "message": "PTAL. I was not able to verify that this fixes the linked regression, but in any case this builtin does not get called from wasm anymore AFAICT so it should not be in this list.",
+      "revId": "85959af4436ce4f164c66f4009c95d91dc8e7bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
