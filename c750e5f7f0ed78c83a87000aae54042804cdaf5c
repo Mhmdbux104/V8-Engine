@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3621b9b_9cff2780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-27T17:34:32Z",
+      "side": 1,
+      "message": "Lock order inversion should now be fixed too, but I need a fresh LGTM. Redirecting to Matthias.",
+      "revId": "c750e5f7f0ed78c83a87000aae54042804cdaf5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
