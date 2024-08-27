@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6826ca57_19b36226",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2024-08-27T12:46:39Z",
+      "side": 1,
+      "message": "Thank you, Victor - the description has been updated.",
+      "parentUuid": "c9e068d1_993b7446",
+      "revId": "81d3c700314a67119fa5ca9835b2b20d5aa34047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d86cb2b_7c87ebf2",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa4ebe48_9c0a1cc8",
+        "filename": "src/maglev/maglev-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2024-08-27T12:46:39Z",
+      "side": 1,
+      "message": "In that particular case it is unlikely, but please see the description for my intentions.",
+      "parentUuid": "8d86cb2b_7c87ebf2",
+      "range": {
+        "startLine": 380,
+        "startChar": 6,
+        "endLine": 380,
+        "endChar": 48
+      },
+      "revId": "81d3c700314a67119fa5ca9835b2b20d5aa34047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abcd1684_2fa70fc9",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-08-27T08:25:36Z",
       "side": 1,
       "message": "What\u0027s the difference?",
+      "range": {
+        "startLine": 6203,
+        "startChar": 35,
+        "endLine": 6203,
+        "endChar": 51
+      },
+      "revId": "81d3c700314a67119fa5ca9835b2b20d5aa34047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd2ba9c9_d9a49e77",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6203,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2024-08-27T12:46:39Z",
+      "side": 1,
+      "message": "The change is cosmetic here and I am just trying to remove unneeded local which is used only once.",
+      "parentUuid": "abcd1684_2fa70fc9",
       "range": {
         "startLine": 6203,
         "startChar": 35,
