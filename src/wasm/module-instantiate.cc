@@ -1861,10 +1861,9 @@ bool InstanceBuilder::ProcessImportedFunction(
   auto js_receiver = Cast<JSReceiver>(value);
   const FunctionSig* expected_sig = module_->functions[func_index].sig;
   uint32_t sig_index = module_->functions[func_index].sig_index;
-  uint32_t canonical_type_index =
-      module_->isorecursive_canonical_type_ids[sig_index];
+  uint32_t canonical_sig_index = module_->canonical_sig_id(sig_index);
   ResolvedWasmImport resolved(trusted_instance_data, func_index, js_receiver,
-                              expected_sig, canonical_type_index,
+                              expected_sig, canonical_sig_index,
                               preknown_import);
   if (resolved.well_known_status() != WellKnownImport::kGeneric &&
       v8_flags.trace_wasm_inlining) {
@@ -1910,17 +1909,16 @@ bool InstanceBuilder::ProcessImportedFunction(
       WasmImportWrapperCache* cache = native_module->import_wrapper_cache();
       // TODO(jkummerow): Consider precompiling CapiCallWrappers in parallel,
       // just like other import wrappers.
-      uint32_t canonical_type_index =
-          module_->isorecursive_canonical_type_ids
-              [module_->functions[func_index].sig_index];
-      WasmCode* wasm_code = cache->MaybeGet(kind, canonical_type_index,
+      uint32_t canonical_sig_index =
+          module_->canonical_sig_id(module_->functions[func_index].sig_index);
+      WasmCode* wasm_code = cache->MaybeGet(kind, canonical_sig_index,
                                             expected_arity, kNoSuspend);
       if (wasm_code == nullptr) {
         WasmCodeRefScope code_ref_scope;
         WasmImportWrapperCache::ModificationScope cache_scope(cache);
         wasm_code =
             compiler::CompileWasmCapiCallWrapper(native_module, expected_sig);
-        WasmImportWrapperCache::CacheKey key(kind, canonical_type_index,
+        WasmImportWrapperCache::CacheKey key(kind, canonical_sig_index,
                                              expected_arity, kNoSuspend);
         cache_scope[key] = wasm_code;
         wasm_code->IncRef();
@@ -1964,23 +1962,22 @@ bool InstanceBuilder::ProcessImportedFunction(
       }
 
       NativeModule* native_module = trusted_instance_data->native_module();
-      uint32_t canonical_type_index =
-          module_->isorecursive_canonical_type_ids
-              [module_->functions[func_index].sig_index];
+      uint32_t canonical_sig_index =
+          module_->canonical_sig_id(module_->functions[func_index].sig_index);
       WasmCode* wasm_code = native_module->import_wrapper_cache()->MaybeGet(
-          kind, canonical_type_index, expected_arity, resolved.suspend());
+          kind, canonical_sig_index, expected_arity, resolved.suspend());
       if (!v8_flags.wasm_jitless && wasm_code == nullptr) {
         WasmImportWrapperCache::ModificationScope cache_scope(
             native_module->import_wrapper_cache());
         // Now that we have the lock (in the form of the cache_scope), check
         // again whether another thread has just created the wrapper.
         WasmImportWrapperCache::CacheKey key(
-            kind, canonical_type_index, expected_arity, resolved.suspend());
+            kind, canonical_sig_index, expected_arity, resolved.suspend());
         wasm_code = cache_scope[key];
         if (wasm_code == nullptr) {
           wasm_code = CompileImportWrapper(native_module, isolate_->counters(),
                                            kind, expected_sig,
-                                           canonical_type_index, expected_arity,
+                                           canonical_sig_index, expected_arity,
                                            resolved.suspend(), &cache_scope);
           if (native_module->log_code()) {
             GetWasmEngine()->LogCode({&wasm_code, 1});
@@ -2066,7 +2063,7 @@ bool InstanceBuilder::InitializeImportedIndirectFunctionTable(
     }
 
     uint32_t canonical_sig_index =
-        target_module->isorecursive_canonical_type_ids[function.sig_index];
+        target_module->canonical_sig_id(function.sig_index);
 #if !V8_ENABLE_DRUMBRAKE
     SBXCHECK(FunctionSigMatchesTable(
         canonical_sig_index, trusted_instance_data->module(), table_index));
@@ -2407,9 +2404,8 @@ int InstanceBuilder::ProcessImports(
           return -1;
         }
         Handle<WasmTagObject> imported_tag = Cast<WasmTagObject>(value);
-        if (!imported_tag->MatchesSignature(
-                module_->isorecursive_canonical_type_ids
-                    [module_->tags[import.index].sig_index])) {
+        if (!imported_tag->MatchesSignature(module_->canonical_sig_id(
+                module_->tags[import.index].sig_index))) {
           thrower_->LinkError(
               "%s: imported tag does not match the expected type",
               ImportName(index).c_str());
@@ -2747,7 +2743,7 @@ void InstanceBuilder::ProcessExports(
                   trusted_instance_data->tags_table()->get(exp.index)),
               isolate_);
           uint32_t canonical_sig_index =
-              module_->isorecursive_canonical_type_ids[tag.sig_index];
+              module_->canonical_sig_id(tag.sig_index);
           // TODO(42204563): Support shared tags.
           wrapper = WasmTagObject::New(isolate_, tag.sig, canonical_sig_index,
                                        tag_object, trusted_instance_data);
