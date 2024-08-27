@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab7bc7fe_4875d1d2",
+        "filename": "src/maglev/maglev-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2024-08-27T16:27:36Z",
+      "side": 1,
+      "message": "here.",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 47
+      },
+      "revId": "e5fa40e13e5452e41dfe4828b410cb762ae89c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a480a05_42202a74",
+        "filename": "src/maglev/maglev-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2024-08-27T16:27:36Z",
+      "side": 1,
+      "message": "here",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 39
+      },
+      "revId": "e5fa40e13e5452e41dfe4828b410cb762ae89c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "330d9694_23f60607",
         "filename": "src/maglev/maglev-assembler.cc",
         "patchSetId": 1
@@ -31,6 +77,30 @@
       "writtenOn": "2024-08-27T08:27:32Z",
       "side": 1,
       "message": "Shouldn\u0027t this be dealt in TestInt32AndJumpIfAllClear(MemOperand) ?",
+      "range": {
+        "startLine": 422,
+        "startChar": 6,
+        "endLine": 423,
+        "endChar": 32
+      },
+      "revId": "e5fa40e13e5452e41dfe4828b410cb762ae89c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7743c370_b6337a76",
+        "filename": "src/maglev/maglev-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2024-08-27T16:27:36Z",
+      "side": 1,
+      "message": "TestInt32AndJumpIfAllClear(MemOperand) loads a 4-byte int and does the compare. In this case, the bit field is 1 byte. If we load 4 bytes, LE will work but BE won\u0027t work. Please take a look at other TestInt32AndJumpIfAllClear calls.",
+      "parentUuid": "330d9694_23f60607",
       "range": {
         "startLine": 422,
         "startChar": 6,
