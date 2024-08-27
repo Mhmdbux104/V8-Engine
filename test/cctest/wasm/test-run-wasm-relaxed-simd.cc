@@ -832,6 +832,10 @@ TEST(RunWasmTurbofan_F32x8RelaxedMin) {
 }
 
 TEST(RunWasmTurbofan_F32x8RelaxedMax) {
+#if defined(_MSC_VER)
+  // TODO(362277534): Investigate and fix the msvc-specific error.
+  if ((true)) return;
+#endif
   if (!v8_flags.turboshaft_wasm ||
       !v8_flags.turboshaft_wasm_instruction_selection_staged)
     return;

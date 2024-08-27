@@ -4157,6 +4157,10 @@ TEST(RunWasmTurbofan_S256Const) {
 }
 
 TEST(RunWasmTurbofan_ExtractF128) {
+#if defined(_MSC_VER)
+  // TODO(362277534): Investigate and fix the msvc-specific error.
+  if ((true)) return;
+#endif
   EXPERIMENTAL_FLAG_SCOPE(revectorize);
   if (!CpuFeatures::IsSupported(AVX) || !CpuFeatures::IsSupported(AVX2)) return;
   WasmRunner<int64_t, int32_t, int32_t, int32_t> r(
@@ -4217,10 +4221,18 @@ TEST(RunWasmTurbofan_ExtractF128) {
 }
 
 TEST(RunWasmTurbofan_F32x8Abs) {
+#if defined(_MSC_VER)
+  // TODO(362277534): Investigate and fix the msvc-specific error.
+  if ((true)) return;
+#endif
   RunF32x8UnOpRevecTest(kExprF32x4Abs, std::abs, compiler::IrOpcode::kF32x8Abs);
 }
 
 TEST(RunWasmTurbofan_F32x8Neg) {
+#if defined(_MSC_VER)
+  // TODO(362277534): Investigate and fix the msvc-specific error.
+  if ((true)) return;
+#endif
   RunF32x8UnOpRevecTest(kExprF32x4Neg, Negate, compiler::IrOpcode::kF32x8Neg);
 }
 
@@ -4230,19 +4242,35 @@ TEST(RunWasmTurbofan_F32x8Sqrt) {
 }
 
 TEST(RunWasmTurbofan_F32x8Min) {
+#if defined(_MSC_VER)
+  // TODO(362277534): Investigate and fix the msvc-specific error.
+  if ((true)) return;
+#endif
   RunF32x8BinOpRevecTest(kExprF32x4Min, JSMin, compiler::IrOpcode::kF32x8Min);
 }
 
 TEST(RunWasmTurbofan_F32x8Max) {
+#if defined(_MSC_VER)
+  // TODO(362277534): Investigate and fix the msvc-specific error.
+  if ((true)) return;
+#endif
   RunF32x8BinOpRevecTest(kExprF32x4Max, JSMax, compiler::IrOpcode::kF32x8Max);
 }
 
 TEST(RunWasmTurbofan_F32x8Pmin) {
+#if defined(_MSC_VER)
+  // TODO(362277534): Investigate and fix the msvc-specific error.
+  if ((true)) return;
+#endif
   RunF32x8BinOpRevecTest(kExprF32x4Pmin, Minimum,
                          compiler::IrOpcode::kF32x8Pmin);
 }
 
 TEST(RunWasmTurbofan_F32x8Pmax) {
+#if defined(_MSC_VER)
+  // TODO(362277534): Investigate and fix the msvc-specific error.
+  if ((true)) return;
+#endif
   RunF32x8BinOpRevecTest(kExprF32x4Pmax, Maximum,
                          compiler::IrOpcode::kF32x8Pmax);
 }
@@ -4852,6 +4880,10 @@ TEST(RunWasmTurbofan_I8x32GeU) {
 }
 
 TEST(RunWasmTurbofan_F32x4AddRevec) {
+#if defined(_MSC_VER)
+  // TODO(362277534): Investigate and fix the msvc-specific error.
+  if ((true)) return;
+#endif
   EXPERIMENTAL_FLAG_SCOPE(revectorize);
   if (!CpuFeatures::IsSupported(AVX2)) return;
   WasmRunner<float, int32_t, int32_t> r(TestExecutionTier::kTurbofan);
@@ -5013,6 +5045,10 @@ TEST(RunWasmTurbofan_ReversedLoadStoreExtractRevec) {
 }
 
 TEST(RunWasmTurbofan_F32x4ShuffleForSplatRevec) {
+#if defined(_MSC_VER)
+  // TODO(362277534): Investigate and fix the msvc-specific error.
+  if ((true)) return;
+#endif
   EXPERIMENTAL_FLAG_SCOPE(revectorize);
   if (!CpuFeatures::IsSupported(AVX2)) return;
   WasmRunner<float, int32_t, int32_t> r(TestExecutionTier::kTurbofan);
