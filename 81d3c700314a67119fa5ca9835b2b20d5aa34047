@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d60b891_f50db099",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2024-08-27T13:02:48Z",
+      "side": 1,
+      "message": "I\u0027ll provide more details about reduced number of test failures in debug mode later.",
+      "parentUuid": "6826ca57_19b36226",
+      "revId": "81d3c700314a67119fa5ca9835b2b20d5aa34047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d86cb2b_7c87ebf2",
