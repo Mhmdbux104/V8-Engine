@@ -78,7 +78,7 @@ Tagged<AbstractCode> JSFunction::abstract_code(IsolateT* isolate) {
 int JSFunction::length() { return shared()->length(); }
 
 Tagged<Code> JSFunction::code(IsolateForSandbox isolate) const {
-  return ReadCodePointerField(kCodeOffset, isolate);
+  return GetProcessWideJSDispatchTable()->GetCode(dispatch_handle());
 }
 
 void JSFunction::UpdateMaybeContextSpecializedCode(Isolate* isolate,
@@ -175,11 +175,17 @@ void JSFunction::UpdateCode(Tagged<Code> value, WriteBarrierMode mode) {
 
 Tagged<Code> JSFunction::code(IsolateForSandbox isolate,
                               AcquireLoadTag tag) const {
+#ifdef V8_ENABLE_LEAPTIERING
+  return GetProcessWideJSDispatchTable()->GetCode(dispatch_handle(tag));
+#else
   return ReadCodePointerField(kCodeOffset, isolate);
+#endif
 }
 
 Tagged<Object> JSFunction::raw_code(IsolateForSandbox isolate) const {
-#ifdef V8_ENABLE_SANDBOX
+#if V8_ENABLE_LEAPTIERING
+  return GetProcessWideJSDispatchTable()->GetCode(dispatch_handle());
+#elif V8_ENABLE_SANDBOX
   return RawIndirectPointerField(kCodeOffset, kCodeIndirectPointerTag)
       .Relaxed_Load(isolate);
 #else
@@ -189,7 +195,9 @@ Tagged<Object> JSFunction::raw_code(IsolateForSandbox isolate) const {
 
 Tagged<Object> JSFunction::raw_code(IsolateForSandbox isolate,
                                     AcquireLoadTag tag) const {
-#ifdef V8_ENABLE_SANDBOX
+#if V8_ENABLE_LEAPTIERING
+  return GetProcessWideJSDispatchTable()->GetCode(dispatch_handle(tag));
+#elif V8_ENABLE_SANDBOX
   return RawIndirectPointerField(kCodeOffset, kCodeIndirectPointerTag)
       .Acquire_Load(isolate);
 #else
@@ -217,9 +225,14 @@ void JSFunction::clear_dispatch_handle() {
 void JSFunction::set_dispatch_handle(JSDispatchHandle handle) {
   Relaxed_WriteField<JSDispatchHandle>(kDispatchHandleOffset, handle);
 }
-JSDispatchHandle JSFunction::dispatch_handle() {
+JSDispatchHandle JSFunction::dispatch_handle() const {
   return Relaxed_ReadField<JSDispatchHandle>(kDispatchHandleOffset);
 }
+
+JSDispatchHandle JSFunction::dispatch_handle(AcquireLoadTag tag) const {
+  return Acquire_ReadField<JSDispatchHandle>(kDispatchHandleOffset);
+}
+
 void JSFunction::set_code_pointer_only(Tagged<Code> value,
                                        WriteBarrierMode mode) {
   DisallowGarbageCollection no_gc;

@@ -215,8 +215,9 @@ RUNTIME_FUNCTION(Runtime_InstantiateAsmJs) {
     isolate->counters()->asmjs_instantiate_result()->AddSample(
         kAsmJsInstantiateFail);
 
-    // Remove wasm data, mark as broken for asm->wasm, replace function code
-    // with UncompiledData, and return a smi 0 to indicate failure.
+    // Remove wasm data, mark as broken for asm->wasm, replace AsmWasmData on
+    // the SFI with UncompiledData and set entrypoint to CompileLazy builtin,
+    // and return a smi 0 to indicate failure.
     SharedFunctionInfo::DiscardCompiled(isolate, shared);
   }
   shared->set_is_asm_wasm_broken(true);
