@@ -39,6 +39,30 @@
       },
       "revId": "1740d3c83dac2ae99c124bfd6a9d476b5e5d6477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5383ff6e_66b80ae6",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-27T16:52:02Z",
+      "side": 1,
+      "message": "I think more comments will explain whats going on here better. Added more comments.",
+      "parentUuid": "096f7924_6bfae262",
+      "range": {
+        "startLine": 1638,
+        "startChar": 0,
+        "endLine": 1639,
+        "endChar": 31
+      },
+      "revId": "1740d3c83dac2ae99c124bfd6a9d476b5e5d6477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
