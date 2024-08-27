@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bba0e9d_c2737042",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-27T16:38:24Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "1740d3c83dac2ae99c124bfd6a9d476b5e5d6477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096f7924_6bfae262",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-27T16:38:24Z",
+      "side": 1,
+      "message": "These constants too?",
+      "range": {
+        "startLine": 1638,
+        "startChar": 0,
+        "endLine": 1639,
+        "endChar": 31
+      },
+      "revId": "1740d3c83dac2ae99c124bfd6a9d476b5e5d6477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
