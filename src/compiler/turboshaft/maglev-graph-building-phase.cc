@@ -2374,6 +2374,15 @@ class GraphBuilder {
     SetMap(node, Map(node->object_input()));
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::CheckNotMegaTransitionFailed* node,
+                                const maglev::ProcessingState& state) {
+    GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
+    __ DeoptimizeIf(RootEqual(node->object_input(),
+                              RootIndex::kmega_transition_failed_symbol),
+                    frame_state, DeoptimizeReason::kNotATransitioningStore,
+                    node->eager_deopt_info()->feedback_to_update());
+    return maglev::ProcessResult::kContinue;
+  }
 
   maglev::ProcessResult Process(maglev::CheckConstTrackingLetCellTagged* node,
                                 const maglev::ProcessingState& state) {

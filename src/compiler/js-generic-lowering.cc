@@ -246,7 +246,8 @@ bool ShouldUseMegamorphicAccessBuiltin(FeedbackSource const& source,
   if (feedback.kind() == ProcessedFeedback::kElementAccess) {
     return feedback.AsElementAccess().transition_groups().empty();
   } else if (feedback.kind() == ProcessedFeedback::kNamedAccess) {
-    return feedback.AsNamedAccess().maps().empty();
+    return !feedback.AsNamedAccess().IsStoreTransition() &&
+           feedback.AsNamedAccess().maps().empty();
   } else if (feedback.kind() == ProcessedFeedback::kInsufficient) {
     return false;
   }

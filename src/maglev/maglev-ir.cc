@@ -3385,6 +3385,16 @@ void CheckNotHole::GenerateCode(MaglevAssembler* masm,
   __ EmitEagerDeoptIf(kEqual, DeoptimizeReason::kHole, this);
 }
 
+void CheckNotMegaTransitionFailed::SetValueLocationConstraints() {
+  UseRegister(object_input());
+}
+void CheckNotMegaTransitionFailed::GenerateCode(MaglevAssembler* masm,
+                                                const ProcessingState& state) {
+  __ CompareRoot(ToRegister(object_input()),
+                 RootIndex::kmega_transition_failed_symbol);
+  __ EmitEagerDeoptIf(kEqual, DeoptimizeReason::kNotATransitioningStore, this);
+}
+
 void ConvertHoleToUndefined::SetValueLocationConstraints() {
   UseRegister(object_input());
   DefineSameAsFirst(this);
