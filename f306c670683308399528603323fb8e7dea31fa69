@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "324f54c8_c578d180",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-27T09:49:02Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ve seen those, not sure if they are related or caused by a different issue.\n\nReducing complexity is the ultimate goal we should strive for. The ideal scenario would be that the Scavenger with the larger young generation size wouldn\u0027t manifest any regressions without interleaved GCs and would let us get rid of them entirely.",
+      "parentUuid": "e087b376_4a658b9b",
+      "revId": "f306c670683308399528603323fb8e7dea31fa69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e9bf8ac_a6e1d179",
