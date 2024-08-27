@@ -2010,6 +2010,34 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
     return exception;
   };
 
+<<<<<<< HEAD   (6becda Version 12.0.267.35)
+=======
+#if V8_ENABLE_WEBASSEMBLY
+  auto HandleStackSwitch = [&](StackFrameIterator& iter) {
+    if (iter.wasm_stack() == nullptr) return;
+    auto switch_info = iter.wasm_stack()->stack_switch_info();
+    if (!switch_info.has_value()) return;
+    Tagged<Object> suspender_obj = root(RootIndex::kActiveSuspender);
+    if (!IsUndefined(suspender_obj)) {
+      // If the wasm-to-js wrapper was on a secondary stack and switched
+      // to the central stack, handle the implicit switch back.
+      if (switch_info->source_fp == iter.frame()->fp()) {
+        thread_local_top()->is_on_central_stack_flag_ = false;
+        stack_guard()->SetStackLimitForStackSwitching(
+            reinterpret_cast<uintptr_t>(iter.wasm_stack()->jslimit()));
+        iter.wasm_stack()->clear_stack_switch_info();
+      }
+    }
+  };
+
+  Tagged<Object> maybe_continuation = root(RootIndex::kActiveContinuation);
+  Tagged<WasmContinuationObject> continuation;
+  if (!IsUndefined(maybe_continuation)) {
+    continuation = Cast<WasmContinuationObject>(maybe_continuation);
+  }
+#endif
+
+>>>>>>> CHANGE (9495e7 [wasm] Don't catch uncatchable exceptions in the JSPI wrappe)
   // Special handling of termination exceptions, uncatchable by JavaScript and
   // Wasm code, we unwind the handlers until the top ENTRY handler is found.
   bool catchable_by_js = is_catchable_by_javascript(exception);
@@ -2037,6 +2065,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
   // over the stack and dispatching according to the frame type.
   for (StackFrameIterator iter(this);; iter.Advance(), visited_frames++) {
 #if V8_ENABLE_WEBASSEMBLY
+<<<<<<< HEAD   (6becda Version 12.0.267.35)
     if (v8_flags.experimental_wasm_stack_switching &&
         iter.frame()->type() == StackFrame::STACK_SWITCH) {
       Tagged<Code> code =
@@ -2048,6 +2077,28 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
       return FoundHandler(Context(), instruction_start, handler_offset,
                           kNullAddress, iter.frame()->sp(), iter.frame()->fp(),
                           visited_frames);
+=======
+    if (iter.frame()->type() == StackFrame::STACK_SWITCH) {
+      if (catchable_by_js) {
+        Tagged<Code> code =
+            builtins()->code(Builtin::kWasmReturnPromiseOnSuspendAsm);
+        HandlerTable table(code);
+        Address instruction_start =
+            code->InstructionStart(this, iter.frame()->pc());
+        int handler_offset = table.LookupReturn(0);
+        return FoundHandler(Context(), instruction_start, handler_offset,
+                            kNullAddress, iter.frame()->sp(),
+                            iter.frame()->fp(), visited_frames);
+      } else {
+        // We reached the base of the wasm stack. Follow the chain of
+        // continuations to find the parent stack and reset the iterator.
+        DCHECK(!continuation.is_null());
+        continuation = Cast<WasmContinuationObject>(continuation->parent());
+        wasm::StackMemory* stack =
+            reinterpret_cast<wasm::StackMemory*>(continuation->stack());
+        iter.Reset(thread_local_top(), stack);
+      }
+>>>>>>> CHANGE (9495e7 [wasm] Don't catch uncatchable exceptions in the JSPI wrappe)
     }
 #endif
     // Handler must exist.
