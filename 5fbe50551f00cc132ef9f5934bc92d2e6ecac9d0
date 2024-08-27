@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb5b559_d5d132a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-27T11:59:38Z",
+      "side": 1,
+      "message": "LGTM with a question.",
+      "revId": "5fbe50551f00cc132ef9f5934bc92d2e6ecac9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a0c958_435e1d9c",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-27T11:59:38Z",
+      "side": 1,
+      "message": "Why is the `std::min` necessary? Do you expect that `size_ \u003e size_limit` can happen (which would seem like a bug), or is this just defensive programming?",
+      "range": {
+        "startLine": 72,
+        "startChar": 39,
+        "endLine": 72,
+        "endChar": 47
+      },
+      "revId": "5fbe50551f00cc132ef9f5934bc92d2e6ecac9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
