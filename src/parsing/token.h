@@ -199,6 +199,7 @@ namespace internal {
   K(kExtends, "extends", 0)                                                   \
   K(kImport, "import", 0)                                                     \
   T(kPrivateName, nullptr, 0)                                                 \
+  T(kAt, "@", 0)                                                              \
                                                                               \
   /* Illegal token - not able to scan. */                                     \
   T(kIllegal, "ILLEGAL", 0)                                                   \

@@ -160,6 +160,7 @@ constexpr Token::Value GetOneCharToken(char c) {
       c == '\'' ? Token::kString :
       c == '`' ? Token::kTemplateSpan :
       c == '\\' ? Token::kIdentifier :
+      c == '@' ? Token::kAt :
       // Whitespace or line terminator
       c == ' ' ? Token::kWhitespace :
       c == '\t' ? Token::kWhitespace :
@@ -365,6 +366,7 @@ V8_INLINE Token::Value Scanner::ScanSingleToken() {
         case Token::kSemicolon:
         case Token::kComma:
         case Token::kBitNot:
+        case Token::kAt:
         case Token::kIllegal:
           // One character tokens.
           return Select(token);
