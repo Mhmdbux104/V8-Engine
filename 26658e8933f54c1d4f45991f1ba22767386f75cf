@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7a26485_95f44a97",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1613,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-27T15:47:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edc84e50_c1d7aa11",
+      "revId": "26658e8933f54c1d4f45991f1ba22767386f75cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a30a612_b5088ac1",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-08-27T00:09:34Z",
       "side": 1,
       "message": "Leftover commented out line?",
+      "revId": "26658e8933f54c1d4f45991f1ba22767386f75cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae37df52_c186a0c5",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-27T15:47:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a30a612_b5088ac1",
       "revId": "26658e8933f54c1d4f45991f1ba22767386f75cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f376f3_cab80ae2",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1626,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-27T15:47:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70b4b610_b8dcdb2c",
+      "revId": "26658e8933f54c1d4f45991f1ba22767386f75cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db9a079b_92755f8a",
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6602fafd_1dc4785c",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-27T15:47:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db9a079b_92755f8a",
+      "revId": "26658e8933f54c1d4f45991f1ba22767386f75cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02883bac_c128fa58",
@@ -116,6 +188,24 @@
       "writtenOn": "2024-08-27T00:09:34Z",
       "side": 1,
       "message": "Please sync this list with https://github.com/tc39/test262/blob/main/harness/byteConversionValues.js#L55-L69 which has more detailed comments for the edge cases.",
+      "revId": "26658e8933f54c1d4f45991f1ba22767386f75cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64972633_244e88ad",
+        "filename": "test/unittests/assembler/macro-assembler-x64-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2452,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-27T15:47:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02883bac_c128fa58",
       "revId": "26658e8933f54c1d4f45991f1ba22767386f75cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
