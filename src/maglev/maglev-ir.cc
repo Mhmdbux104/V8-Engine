@@ -1284,8 +1284,6 @@ void AllocateElementsArray::GenerateCode(MaglevAssembler* masm,
   Register length = ToRegister(length_input());
   Register elements = ToRegister(result());
   Label allocate_elements, done;
-  MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register scratch = temps.Acquire();
   // Be sure to save the length in the register snapshot.
   RegisterSnapshot snapshot = register_snapshot();
   snapshot.live_registers.set(length);
@@ -1303,7 +1301,8 @@ void AllocateElementsArray::GenerateCode(MaglevAssembler* masm,
       __ GetDeoptLabel(this,
                        DeoptimizeReason::kGreaterThanMaxFastElementArray));
   {
-    Register size_in_bytes = scratch;
+    MaglevAssembler::TemporaryRegisterScope temps(masm);
+    Register size_in_bytes = temps.Acquire();
     __ Move(size_in_bytes, length);
     __ ShiftLeft(size_in_bytes, kTaggedSizeLog2);
     __ AddInt32(size_in_bytes, FixedArray::kHeaderSize);
@@ -1311,7 +1310,8 @@ void AllocateElementsArray::GenerateCode(MaglevAssembler* masm,
     __ SetMapAsRoot(elements, RootIndex::kFixedArrayMap);
   }
   {
-    Register smi_length = scratch;
+    MaglevAssembler::TemporaryRegisterScope temps(masm);
+    Register smi_length = temps.Acquire();
     __ UncheckedSmiTagInt32(smi_length, length);
     __ StoreTaggedFieldNoWriteBarrier(elements, FixedArray::kLengthOffset,
                                       smi_length);
@@ -1320,7 +1320,8 @@ void AllocateElementsArray::GenerateCode(MaglevAssembler* masm,
   // Initialize the array with holes.
   {
     Label loop;
-    Register the_hole = scratch;
+    MaglevAssembler::TemporaryRegisterScope temps(masm);
+    Register the_hole = temps.Acquire();
     __ LoadTaggedRoot(the_hole, RootIndex::kTheHoleValue);
     __ bind(&loop);
     __ DecrementInt32(length);
@@ -1952,7 +1953,6 @@ void CheckMapsWithMigration::GenerateCode(MaglevAssembler* masm,
   // intersection is empty.
   DCHECK(!maps().is_empty());
 
-  MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register object = ToRegister(receiver_input());
 
   bool maps_include_heap_number = compiler::AnyMapIsHeapNumber(maps());
@@ -2041,7 +2041,6 @@ void MigrateMapIfNeeded::SetValueLocationConstraints() {
 
 void MigrateMapIfNeeded::GenerateCode(MaglevAssembler* masm,
                                       const ProcessingState& state) {
-  MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register object = ToRegister(object_input());
   Register map = ToRegister(map_input());
   DCHECK_EQ(map, ToRegister(result()));
@@ -2299,9 +2298,9 @@ void LoadDoubleField::SetValueLocationConstraints() {
 void LoadDoubleField::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register tmp = temps.Acquire();
   Register object = ToRegister(object_input());
   __ AssertNotSmi(object);
+  Register tmp = temps.Acquire();
   __ LoadTaggedField(tmp, object, offset());
   __ AssertNotSmi(tmp);
   __ LoadHeapNumberValue(ToDoubleRegister(result()), tmp);
@@ -2954,12 +2953,12 @@ template <typename NodeT, typename Function, typename... Args>
 void EmitPolymorphicAccesses(MaglevAssembler* masm, NodeT* node,
                              Register object, Function&& f, Args&&... args) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register object_map = temps.Acquire();
   Label done;
   Label is_number;
   Label* deopt = __ GetDeoptLabel(node, DeoptimizeReason::kWrongMap);
 
   __ JumpIfSmi(object, &is_number);
+  Register object_map = temps.Acquire();
   __ LoadMap(object_map, object);
 
   for (const PolymorphicAccessInfo& access_info : node->access_infos()) {
@@ -4681,8 +4680,6 @@ void StringEqual::GenerateCode(MaglevAssembler* masm,
   Label done, if_equal, if_not_equal;
   Register left = ToRegister(lhs());
   Register right = ToRegister(rhs());
-  MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register left_length = temps.Acquire();
   Register right_length = D::GetRegisterParameter(D::kLength);
 
   __ CmpTagged(left, right);
@@ -4691,6 +4688,8 @@ void StringEqual::GenerateCode(MaglevAssembler* masm,
             // near jump.
             v8_flags.debug_code ? Label::kFar : Label::kNear);
 
+  MaglevAssembler::TemporaryRegisterScope temps(masm);
+  Register left_length = temps.Acquire();
   __ StringLength(left_length, left);
   __ StringLength(right_length, right);
   __ CompareInt32AndJumpIf(left_length, right_length, kNotEqual, &if_not_equal,
@@ -5266,13 +5265,13 @@ void CheckedInternalizedString::SetValueLocationConstraints() {
 void CheckedInternalizedString::GenerateCode(MaglevAssembler* masm,
                                              const ProcessingState& state) {
   Register object = ToRegister(object_input());
-  MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register instance_type = temps.AcquireScratch();
   if (check_type() == CheckType::kOmitHeapObjectCheck) {
     __ AssertNotSmi(object);
   } else {
     __ EmitEagerDeoptIfSmi(this, object, DeoptimizeReason::kWrongMap);
   }
+  MaglevAssembler::TemporaryRegisterScope temps(masm);
+  Register instance_type = temps.AcquireScratch();
   __ LoadInstanceType(instance_type, object);
   __ RecordComment("Test IsInternalizedString");
   // Go to the slow path if this is a non-string, or a non-internalised string.
@@ -5481,10 +5480,10 @@ void CallSelf::SetValueLocationConstraints() {
 
 void CallSelf::GenerateCode(MaglevAssembler* masm,
                             const ProcessingState& state) {
-  MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register scratch = temps.Acquire();
   int actual_parameter_count = num_args() + 1;
   if (actual_parameter_count < expected_parameter_count_) {
+    MaglevAssembler::TemporaryRegisterScope temps(masm);
+    Register scratch = temps.Acquire();
     int number_of_undefineds =
         expected_parameter_count_ - actual_parameter_count;
     __ LoadRoot(scratch, RootIndex::kUndefinedValue);
@@ -6080,10 +6079,9 @@ void StoreDoubleField::GenerateCode(MaglevAssembler* masm,
   Register object = ToRegister(object_input());
   DoubleRegister value = ToDoubleRegister(value_input());
 
+  __ AssertNotSmi(object);
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register tmp = temps.AcquireScratch();
-
-  __ AssertNotSmi(object);
   __ LoadTaggedField(tmp, object, offset());
   __ AssertNotSmi(tmp);
   __ StoreFloat64(FieldMemOperand(tmp, offsetof(HeapNumber, value_)), value);
@@ -6145,13 +6143,13 @@ void TransitionElementsKind::SetValueLocationConstraints() {
 
 void TransitionElementsKind::GenerateCode(MaglevAssembler* masm,
                                           const ProcessingState& state) {
-  MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register object = ToRegister(object_input());
-  Register map = temps.Acquire();
 
   ZoneLabelRef done(masm);
 
   __ JumpIfSmi(object, *done, Label::kNear);
+  MaglevAssembler::TemporaryRegisterScope temps(masm);
+  Register map = temps.Acquire();
   __ LoadMapForCompare(map, object);
   GenerateTransitionElementsKind(masm, this, object, map,
                                  base::VectorOf(transition_sources_),
@@ -6170,7 +6168,6 @@ void TransitionElementsKindOrCheckMap::SetValueLocationConstraints() {
 
 void TransitionElementsKindOrCheckMap::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register object = ToRegister(object_input());
 
   ZoneLabelRef done(masm);
@@ -6181,6 +6178,7 @@ void TransitionElementsKindOrCheckMap::GenerateCode(
     __ EmitEagerDeoptIfSmi(this, object, DeoptimizeReason::kWrongMap);
   }
 
+  MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register map = temps.Acquire();
   __ LoadMapForCompare(map, object);
   __ CompareTaggedAndJumpIf(map, transition_target_.object(), kEqual, *done);
@@ -6202,8 +6200,7 @@ void CheckTypedArrayNotDetached::GenerateCode(MaglevAssembler* masm,
                                               const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register object = ToRegister(object_input());
-  Register scratch = temps.Acquire();
-  __ DeoptIfBufferDetached(object, scratch, this);
+  __ DeoptIfBufferDetached(object, temps.Acquire(), this);
 }
 
 void GetContinuationPreservedEmbedderData::SetValueLocationConstraints() {
@@ -6213,7 +6210,6 @@ void GetContinuationPreservedEmbedderData::SetValueLocationConstraints() {
 void GetContinuationPreservedEmbedderData::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   Register result = ToRegister(this->result());
-  MaglevAssembler::TemporaryRegisterScope temps(masm);
   MemOperand reference = __ ExternalReferenceAsOperand(
       IsolateFieldId::kContinuationPreservedEmbedderData);
   __ Move(result, reference);
@@ -6226,7 +6222,6 @@ void SetContinuationPreservedEmbedderData::SetValueLocationConstraints() {
 void SetContinuationPreservedEmbedderData::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   Register data = ToRegister(data_input());
-  MaglevAssembler::TemporaryRegisterScope temps(masm);
   MemOperand reference = __ ExternalReferenceAsOperand(
       IsolateFieldId::kContinuationPreservedEmbedderData);
   __ Move(reference, data);
@@ -6240,15 +6235,12 @@ void GenerateTypedArrayLoad(MaglevAssembler* masm, NodeT* node, Register object,
                             ElementsKind kind) {
   __ AssertNotSmi(object);
   if (v8_flags.debug_code) {
-    MaglevAssembler::TemporaryRegisterScope temps(masm);
     __ AssertObjectType(object, JS_TYPED_ARRAY_TYPE,
                         AbortReason::kUnexpectedValue);
   }
 
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register scratch = temps.Acquire();
-
-  Register data_pointer = scratch;
+  Register data_pointer = temps.Acquire();
   __ BuildTypedArrayDataPointer(data_pointer, object);
 
   int element_size = ElementsKindSize(kind);
@@ -6286,15 +6278,12 @@ void GenerateTypedArrayStore(MaglevAssembler* masm, NodeT* node,
                              ElementsKind kind) {
   __ AssertNotSmi(object);
   if (v8_flags.debug_code) {
-    MaglevAssembler::TemporaryRegisterScope temps(masm);
     __ AssertObjectType(object, JS_TYPED_ARRAY_TYPE,
                         AbortReason::kUnexpectedValue);
   }
 
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register scratch = temps.Acquire();
-
-  Register data_pointer = scratch;
+  Register data_pointer = temps.Acquire();
   __ BuildTypedArrayDataPointer(data_pointer, object);
 
   int element_size = ElementsKindSize(kind);
@@ -6727,10 +6716,9 @@ void TestUndetectable::GenerateCode(MaglevAssembler* masm,
   Register object = ToRegister(value());
   Register return_value = ToRegister(result());
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register scratch = temps.Acquire();
 
   Label return_false, done;
-  __ JumpIfNotUndetectable(object, scratch, check_type(), &return_false,
+  __ JumpIfNotUndetectable(object, temps.Acquire(), check_type(), &return_false,
                            Label::kNear);
 
   __ LoadRoot(return_value, RootIndex::kTrueValue);
@@ -6772,8 +6760,6 @@ void Switch::SetValueLocationConstraints() {
   set_temporaries_needed(1);
 }
 void Switch::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
-  MaglevAssembler::TemporaryRegisterScope temps(masm);
-  Register scratch = temps.Acquire();
   std::unique_ptr<Label*[]> labels = std::make_unique<Label*[]>(size());
   for (int i = 0; i < size(); i++) {
     BasicBlock* block = (targets())[i].block_ptr();
@@ -6785,7 +6771,8 @@ void Switch::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   // usually manipulates/creates 32-bit integers. We thus sign-extend {val} to
   // 64-bit to have the correct value for negative numbers.
   __ SignExtend32To64Bits(val, val);
-  __ Switch(scratch, val, value_base(), labels.get(), size());
+  MaglevAssembler::TemporaryRegisterScope temps(masm);
+  __ Switch(temps.Acquire(), val, value_base(), labels.get(), size());
   if (has_fallthrough()) {
     // If we jump-thread the fallthrough, it's not necessarily the next block.
     if (fallthrough() != state.next_block()) {
