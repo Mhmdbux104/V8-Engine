@@ -24,6 +24,7 @@
 #include "src/init/bootstrapper.h"
 #include "src/libsampler/sampler.h"
 #include "src/objects/elements.h"
+#include "src/objects/js-number-format.h"
 #include "src/objects/objects-inl.h"
 #include "src/profiler/heap-profiler.h"
 #include "src/sandbox/hardware-support.h"
@@ -248,6 +249,8 @@ void V8::Initialize() {
 #endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
 
   AdvanceStartupState(V8StartupState::kV8Initialized);
+
+  JSNumberFormat::GetAvailableLocales();
 }
 
 #undef DISABLE_FLAG
