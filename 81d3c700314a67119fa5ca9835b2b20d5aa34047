@@ -101,6 +101,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84651f2c_95db949c",
+        "filename": "src/maglev/maglev-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2024-08-27T16:45:47Z",
+      "side": 1,
+      "message": "Hello, JumpIfSmi on risc-v needs a scratch",
+      "parentUuid": "fa4ebe48_9c0a1cc8",
+      "range": {
+        "startLine": 380,
+        "startChar": 6,
+        "endLine": 380,
+        "endChar": 48
+      },
+      "revId": "81d3c700314a67119fa5ca9835b2b20d5aa34047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abcd1684_2fa70fc9",
