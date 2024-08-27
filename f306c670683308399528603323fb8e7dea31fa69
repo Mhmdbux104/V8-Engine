@@ -188,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0514e542_275c9c3c",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-27T09:25:22Z",
+      "side": 1,
+      "message": "Good point, thanks. Duplicated the dcheck for the original object, if dead.",
+      "parentUuid": "936ee804_638577ae",
+      "range": {
+        "startLine": 546,
+        "startChar": 8,
+        "endLine": 546,
+        "endChar": 11
+      },
+      "revId": "f306c670683308399528603323fb8e7dea31fa69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b323883_dfd6ac54",
