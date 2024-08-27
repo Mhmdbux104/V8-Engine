@@ -31,6 +31,7 @@
 #include "include/v8-json.h"
 #include "include/v8-locker.h"
 #include "include/v8-profiler.h"
+#include "include/v8-traced-handle.h"
 #include "include/v8-wasm.h"
 #include "src/api/api-inl.h"
 #include "src/base/cpu.h"
@@ -1270,9 +1271,22 @@ struct DynamicImportData {
 
 namespace {
 
-enum ModuleResolutionDataIndex : uint32_t {
-  kResolver = 0,
-  kNamespace = 1,
+class ModuleResolutionData
+    : public cppgc::GarbageCollected<ModuleResolutionData> {
+ public:
+  ModuleResolutionData(Isolate* isolate, Local<Value> module_namespace,
+                       Local<Promise::Resolver> resolver) {
+    this->module_namespace.Reset(isolate, module_namespace);
+    this->resolver.Reset(isolate, resolver);
+  }
+
+  void Trace(cppgc::Visitor* visitor) const {
+    visitor->Trace(module_namespace);
+    visitor->Trace(resolver);
+  }
+
+  TracedReference<Value> module_namespace;
+  TracedReference<Promise::Resolver> resolver;
 };
 
 }  // namespace
@@ -1282,17 +1296,16 @@ void Shell::ModuleResolutionSuccessCallback(
   DCHECK(i::ValidateCallbackInfo(info));
   Isolate* isolate(info.GetIsolate());
   HandleScope handle_scope(isolate);
-  Local<Array> module_resolution_data(info.Data().As<Array>());
-  Local<Context> context(isolate->GetCurrentContext());
+
+  ModuleResolutionData* module_resolution_data =
+      static_cast<ModuleResolutionData*>(
+          Object::Unwrap<CppHeapPointerTag::kDefaultTag>(
+              isolate, info.Data().As<Object>()));
 
   Local<Promise::Resolver> resolver(
-      module_resolution_data->Get(context, ModuleResolutionDataIndex::kResolver)
-          .ToLocalChecked()
-          .As<Promise::Resolver>());
+      module_resolution_data->resolver.Get(isolate));
   Local<Value> module_namespace(
-      module_resolution_data
-          ->Get(context, ModuleResolutionDataIndex::kNamespace)
-          .ToLocalChecked());
+      module_resolution_data->module_namespace.Get(isolate));
 
   PerIsolateData* data = PerIsolateData::Get(isolate);
   Local<Context> realm = data->realms_[data->realm_current_].Get(isolate);
@@ -1306,13 +1319,14 @@ void Shell::ModuleResolutionFailureCallback(
   DCHECK(i::ValidateCallbackInfo(info));
   Isolate* isolate(info.GetIsolate());
   HandleScope handle_scope(isolate);
-  Local<Array> module_resolution_data(info.Data().As<Array>());
-  Local<Context> context(isolate->GetCurrentContext());
+
+  ModuleResolutionData* module_resolution_data =
+      static_cast<ModuleResolutionData*>(
+          Object::Unwrap<CppHeapPointerTag::kDefaultTag>(
+              isolate, info.Data().As<Object>()));
 
   Local<Promise::Resolver> resolver(
-      module_resolution_data->Get(context, ModuleResolutionDataIndex::kResolver)
-          .ToLocalChecked()
-          .As<Promise::Resolver>());
+      module_resolution_data->resolver.Get(isolate));
 
   PerIsolateData* data = PerIsolateData::Get(isolate);
   Local<Context> realm = data->realms_[data->realm_current_].Get(isolate);
@@ -1490,20 +1504,21 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
   Local<Promise> result_promise = result.As<Promise>();
 
   // Setup callbacks, and then chain them to the result promise.
-  Local<Array> module_resolution_data = v8::Array::New(isolate);
-  module_resolution_data
-      ->Set(realm, ModuleResolutionDataIndex::kResolver, resolver)
-      .ToChecked();
-  module_resolution_data
-      ->Set(realm, ModuleResolutionDataIndex::kNamespace, module_namespace)
-      .ToChecked();
+  auto module_resolution_data =
+      cppgc::MakeGarbageCollected<ModuleResolutionData>(
+          isolate->GetCppHeap()->GetAllocationHandle(), isolate,
+          module_namespace, resolver);
+  Local<Object> edata = FunctionTemplate::New(isolate)
+                            ->InstanceTemplate()
+                            ->NewInstance(realm)
+                            .ToLocalChecked();
+  Object::Wrap<CppHeapPointerTag::kDefaultTag>(isolate, edata,
+                                               module_resolution_data);
   Local<Function> callback_success;
-  CHECK(Function::New(realm, ModuleResolutionSuccessCallback,
-                      module_resolution_data)
+  CHECK(Function::New(realm, ModuleResolutionSuccessCallback, edata)
             .ToLocal(&callback_success));
   Local<Function> callback_failure;
-  CHECK(Function::New(realm, ModuleResolutionFailureCallback,
-                      module_resolution_data)
+  CHECK(Function::New(realm, ModuleResolutionFailureCallback, edata)
             .ToLocal(&callback_failure));
   result_promise->Then(realm, callback_success, callback_failure)
       .ToLocalChecked();
@@ -4741,6 +4756,9 @@ SourceGroup::IsolateThread::IsolateThread(SourceGroup* group)
 void SourceGroup::ExecuteInThread() {
   Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = Shell::array_buffer_allocator;
+  create_params.cpp_heap =
+      v8::CppHeap::Create(i::V8::GetCurrentPlatform(), CppHeapCreateParams{{}})
+          .release();
   Isolate* isolate = Isolate::New(create_params);
 
   {
@@ -5027,6 +5045,9 @@ Worker* Worker::GetCurrentWorker() { return current_worker_; }
 void Worker::ExecuteInThread() {
   Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = Shell::array_buffer_allocator;
+  create_params.cpp_heap =
+      v8::CppHeap::Create(i::V8::GetCurrentPlatform(), CppHeapCreateParams{{}})
+          .release();
   isolate_ = Isolate::New(create_params);
 
   // Make the Worker instance available to the whole thread.
@@ -6227,6 +6248,7 @@ int Shell::Main(int argc, char* argv[]) {
     V8::SetFlagsFromString("--redirect-code-traces-to=code.asm");
   }
   v8::V8::InitializePlatform(g_platform.get());
+  cppgc::InitializeProcess(g_platform->GetPageAllocator());
 
   // Disable flag freezing if we are producing a code cache, because for that we
   // modify v8_flags.hash_seed (below).
@@ -6283,6 +6305,10 @@ int Shell::Main(int argc, char* argv[]) {
     create_params.create_histogram_callback = CreateHistogram;
     create_params.add_histogram_sample_callback = AddHistogramSample;
   }
+
+  create_params.cpp_heap =
+      v8::CppHeap::Create(i::V8::GetCurrentPlatform(), CppHeapCreateParams{{}})
+          .release();
 
 #if V8_ENABLE_WEBASSEMBLY
   if (V8_TRAP_HANDLER_SUPPORTED && options.wasm_trap_handler) {
@@ -6385,6 +6411,10 @@ int Shell::Main(int argc, char* argv[]) {
               Isolate::CreateParams create_params2;
               create_params2.array_buffer_allocator =
                   Shell::array_buffer_allocator;
+              create_params2.cpp_heap =
+                  v8::CppHeap::Create(i::V8::GetCurrentPlatform(),
+                                      CppHeapCreateParams{{}})
+                      .release();
               // Use a different hash seed.
               i::v8_flags.hash_seed = i::v8_flags.hash_seed ^ 1337;
               Isolate* isolate2 = Isolate::New(create_params2);
@@ -6492,6 +6522,8 @@ int Shell::Main(int argc, char* argv[]) {
     CollectGarbage(isolate);
   }
   OnExit(isolate, true);
+
+  cppgc::ShutdownProcess();
 
   // Delete the platform explicitly here to write the tracing output to the
   // tracing file.
