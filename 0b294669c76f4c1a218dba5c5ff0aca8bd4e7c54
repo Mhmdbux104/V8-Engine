@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba69c5d_1238d670",
+        "filename": "test/cctest/wasm/wasm-simd-utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-08-27T14:38:54Z",
+      "side": 1,
+      "message": "totally unimportant nit: could be `DCHECK_NULL`",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 13
+      },
+      "revId": "0b294669c76f4c1a218dba5c5ff0aca8bd4e7c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
