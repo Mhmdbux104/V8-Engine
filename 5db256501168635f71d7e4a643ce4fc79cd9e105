@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7110a223_effdb688",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-27T16:19:42Z",
+      "side": 1,
+      "message": "git cl messed up my last commit (see version 28). Please reapprove.",
+      "revId": "5db256501168635f71d7e4a643ce4fc79cd9e105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

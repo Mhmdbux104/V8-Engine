@@ -56,6 +56,30 @@
       },
       "revId": "5fbe50551f00cc132ef9f5934bc92d2e6ecac9d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc12f0ff_b8acb3f4",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-08-27T16:19:42Z",
+      "side": 1,
+      "message": "I cannot remember why I did it. Probably defensive programming. Removed.",
+      "parentUuid": "c1a0c958_435e1d9c",
+      "range": {
+        "startLine": 72,
+        "startChar": 39,
+        "endLine": 72,
+        "endChar": 47
+      },
+      "revId": "5fbe50551f00cc132ef9f5934bc92d2e6ecac9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
