@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "167035fe_21afccb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-27T12:59:57Z",
+      "side": 1,
+      "message": "LGTM, but I have a high-level design question that I would like to get the answer to before we port this to all architectures/tiers.\nI left a comment in the design doc, but repeating here for visibility: we manage to switch to the central stack without copying the frame in wasm-to-js wrappers (and now in some wasm builtins too), and I don\u0027t really see what prevents us from doing the same thing for growable stacks.\nThe rationale in the design doc is that this would break SP-relative frame operands, but this is a rare occurrence, and we do have a mechanism to force all frame operands to be FP-relative for the wasm-to-js case.",
+      "revId": "5fbe50551f00cc132ef9f5934bc92d2e6ecac9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1a0c958_435e1d9c",
