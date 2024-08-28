@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74794e2b_d181fcc1",
+        "filename": "src/regexp/regexp-bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-28T14:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86818199_14817f05",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 3
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42249a09_f6646e70",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-08-26T16:29:42Z",
       "side": 1,
       "message": "is this on purpose twice?",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 20
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b125be7_30e7dd89",
+        "filename": "src/regexp/regexp-bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-28T14:18:30Z",
+      "side": 1,
+      "message": "Yes. The last two parameters for `BC_SKIP_UNTIL_BIT_IN_TABLE` are `goto_when_match` and `goto_on_failure`. Here in both cases we just continue with the next instruction.",
+      "parentUuid": "42249a09_f6646e70",
       "range": {
         "startLine": 344,
         "startChar": 0,
@@ -127,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49fc691f_41f5ab7e",
+        "filename": "src/regexp/regexp-macro-assembler-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-28T14:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c6f6acb_e34788d1",
+      "range": {
+        "startLine": 389,
+        "startChar": 24,
+        "endLine": 389,
+        "endChar": 25
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b824440_c81fd3e9",
@@ -150,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "830799e5_e3ccbece",
+        "filename": "src/regexp/regexp-macro-assembler-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-28T14:18:30Z",
+      "side": 1,
+      "message": "Added `kRows` + some `static_assert`s",
+      "parentUuid": "4b824440_c81fd3e9",
+      "range": {
+        "startLine": 393,
+        "startChar": 24,
+        "endLine": 393,
+        "endChar": 26
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0827aaf6_0babe52b",
@@ -163,6 +259,30 @@
       "writtenOn": "2024-08-22T13:43:07Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 396,
+        "startChar": 26,
+        "endLine": 396,
+        "endChar": 27
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f83e5765_a3af1b75",
+        "filename": "src/regexp/regexp-macro-assembler-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-28T14:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0827aaf6_0babe52b",
       "range": {
         "startLine": 396,
         "startChar": 26,
@@ -198,6 +318,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34573f5a_85ef0b5c",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-28T14:18:30Z",
+      "side": 1,
+      "message": "No. This is architecture specific. SSE supports vector sizes of 128 bit (16 byte). With `AVX` we would get a vector size of 32 and with `AVX-512` 64. I.e. we could handle more chars in a vector with other extensions. Doesn\u0027t seem worth it though (at least at the moment).",
+      "parentUuid": "52b34b32_603c88a9",
+      "range": {
+        "startLine": 619,
+        "startChar": 39,
+        "endLine": 619,
+        "endChar": 41
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62ef94a4_2e5a6a61",
         "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
         "patchSetId": 2
@@ -209,6 +353,30 @@
       "writtenOn": "2024-08-26T16:29:42Z",
       "side": 1,
       "message": "I\u0027ve now learned `VBROADCASTSS` with 32bit values might nice here... AVX only :P",
+      "range": {
+        "startLine": 629,
+        "startChar": 2,
+        "endLine": 631,
+        "endChar": 41
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd9012e_695645b9",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-28T14:18:30Z",
+      "side": 1,
+      "message": "Yeah I didn\u0027t want to sprinkle AVX all over the place. (I actually used `VBROADCAST` in my initial prototype before relying only on SSSE3). I only used AVX in one place where we can actually save a full instruction. Here we could save a micro-op. Not sure if that\u0027s worth it.",
+      "parentUuid": "62ef94a4_2e5a6a61",
       "range": {
         "startLine": 629,
         "startChar": 2,
@@ -242,6 +410,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e982de31_1c85225f",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-28T14:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f4649fb_e955506d",
+      "range": {
+        "startLine": 633,
+        "startChar": 17,
+        "endLine": 633,
+        "endChar": 35
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bac3b98_c732d38f",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-28T14:18:30Z",
+      "side": 1,
+      "message": "Dropped on purpose. The upper half is not needed.",
+      "range": {
+        "startLine": 635,
+        "startChar": 7,
+        "endLine": 635,
+        "endChar": 14
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56f7bb54_b3f44324",
@@ -255,6 +470,30 @@
       "writtenOn": "2024-08-22T14:57:25Z",
       "side": 1,
       "message": "nit: add comment `// row \u003d nibble_table[lo_nibble]`",
+      "range": {
+        "startLine": 663,
+        "startChar": 0,
+        "endLine": 663,
+        "endChar": 45
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ddad61_12f693ab",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-28T14:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56f7bb54_b3f44324",
       "range": {
         "startLine": 663,
         "startChar": 0,
@@ -288,6 +527,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4675c62e_14e8cac0",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-28T14:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56205429_aac914f2",
+      "range": {
+        "startLine": 670,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 58
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0662c22_51ac59da",
@@ -301,6 +564,24 @@
       "writtenOn": "2024-08-22T14:57:25Z",
       "side": 1,
       "message": "`//  bit_set \u003d\u003d result \u0026 0x80`",
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa8db08_41533142",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-28T14:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0662c22_51ac59da",
       "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
