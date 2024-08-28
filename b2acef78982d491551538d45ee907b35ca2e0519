@@ -16,6 +16,23 @@
       "message": "PTAL again (PS2-PS5)\nThis should be the final version % comments.",
       "revId": "b2acef78982d491551538d45ee907b35ca2e0519",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2234dedb_d9c0fad4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-08-28T14:20:15Z",
+      "side": 1,
+      "message": "Anton, as the SIMD expert can you please check the simd part (regexp-macro-assembler-arm64.cc / regexp-macro-assembler-x64.cc) if you know of any tricks/better instructions to use?",
+      "revId": "b2acef78982d491551538d45ee907b35ca2e0519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
