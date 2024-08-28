@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48fff67_ae32b97a",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4715,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-28T13:43:55Z",
+      "side": 1,
+      "message": "let\u0027s use is_builtin() here, since it can also happen that the dispatch table still contains interpreter entry but we have baseline code from the sfi.",
+      "revId": "1d81c5bbc0b2f7a997406563851ad24bab4bb24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b87ce0_93750005",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-28T13:43:55Z",
+      "side": 1,
+      "message": "maybe invert the order of checks and move the above test inside the branch. ShouldFlushBaselineCode is probably faster.",
+      "revId": "1d81c5bbc0b2f7a997406563851ad24bab4bb24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09e73db_c373c871",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-28T13:43:55Z",
+      "side": 1,
+      "message": "could we maybe have `GetMaybeCode()` so we don\u0027t need to lookup the handle twice?",
+      "revId": "1d81c5bbc0b2f7a997406563851ad24bab4bb24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
