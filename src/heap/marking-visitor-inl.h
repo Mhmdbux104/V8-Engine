@@ -318,7 +318,25 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitJSDispatchTableEntry(
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitJSFunction(
     Tagged<Map> map, Tagged<JSFunction> js_function) {
-  if (ShouldFlushBaselineCode(js_function)) {
+#ifdef V8_ENABLE_LEAPTIERING
+  // Temporary workaround for Leaptiering: if the "old" code in the
+  // JSFunction::code field and the "new" code in the dispatch table are not
+  // the same, then we cannot flush as we may incorrectly end up flushing
+  // non-Baseline code. This workaround will be removed once the
+  // JSFunction::code field is removed in the V8_ENABLE_LEAPTIERING case.
+  Tagged<Object> own_code =
+      js_function
+          ->RawIndirectPointerField(JSFunction::kCodeOffset,
+                                    kCodeIndirectPointerTag)
+          .Acquire_Load(heap_->isolate());
+  Tagged<Object> dispatch_code =
+      js_function->raw_code(heap_->isolate(), kAcquireLoad);
+  bool may_flush_code = own_code.SafeEquals(dispatch_code);
+#else
+  bool may_flush_code = true;
+#endif  // V8_ENABLE_LEAPTIERING
+
+  if (may_flush_code && ShouldFlushBaselineCode(js_function)) {
     DCHECK(IsBaselineCodeFlushingEnabled(code_flush_mode_));
     local_weak_objects_->baseline_flushing_candidates_local.Push(js_function);
     return Base::VisitJSFunction(map, js_function);
