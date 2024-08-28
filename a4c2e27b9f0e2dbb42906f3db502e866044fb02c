@@ -16,6 +16,23 @@
       "message": "@syg@chromium.org @seth.brenith@microsoft.com PTAL.",
       "revId": "a4c2e27b9f0e2dbb42906f3db502e866044fb02c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53fd8827_e51a809c",
+        "filename": "test/test262/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-28T17:36:49Z",
+      "side": 1,
+      "message": "I don\u0027t really know either Windows or Python. What does shell\u003dTrue do here?",
+      "revId": "a4c2e27b9f0e2dbb42906f3db502e866044fb02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
