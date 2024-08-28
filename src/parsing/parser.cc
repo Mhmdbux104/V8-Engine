@@ -1285,8 +1285,14 @@ Statement* Parser::ParseModuleItem() {
 
   Token::Value next = peek();
 
+  DecoratorListT decorators = nullptr;
+  if (v8_flags.js_decorators && next == Token::kAt) {
+    decorators = ParseTopLevelDecoratorList();
+    next = peek();
+  }
+
   if (next == Token::kExport) {
-    return ParseExportDeclaration();
+    return ParseExportDeclaration(decorators);
   }
 
   if (next == Token::kImport) {
@@ -1299,7 +1305,7 @@ Statement* Parser::ParseModuleItem() {
     }
   }
 
-  return ParseStatementListItem();
+  return ParseStatementListItem(decorators);
 }
 
 void Parser::ParseModuleItemList(ScopedPtrList<Statement>* body) {
@@ -1670,13 +1676,17 @@ void Parser::ParseImportDeclaration() {
   }
 }
 
-Statement* Parser::ParseExportDefault() {
+Statement* Parser::ParseExportDefault(DecoratorListT decorators) {
   //  Supports the following productions, starting after the 'default' token:
   //    'export' 'default' HoistableDeclaration
   //    'export' 'default' ClassDeclaration
   //    'export' 'default' AssignmentExpression[In] ';'
 
+  // If decorators is not null, `ParseTopLevelDecorators` already checked that
+  // the decorator syntax is valid.
+
   Expect(Token::kDefault);
+  DCHECK_IMPLIES(decorators, peek() == Token::kClass);
   Scanner::Location default_loc = scanner()->location();
 
   ZonePtrList<const AstRawString> local_names(1, zone());
@@ -1686,9 +1696,15 @@ Statement* Parser::ParseExportDefault() {
       result = ParseHoistableDeclaration(&local_names, true);
       break;
 
+    case Token::kAt:
+      if (!v8_flags.js_decorators) {
+        impl()->ReportUnexpectedToken(peek());
+        return nullptr;
+      }
+      decorators = ParseClassDecoratorList();
+      [[fallthrough]];
     case Token::kClass:
-      Consume(Token::kClass);
-      result = ParseClassDeclaration(&local_names, true);
+      result = ParseClassDeclaration(&local_names, decorators, true);
       break;
 
     case Token::kAsync:
@@ -1791,7 +1807,7 @@ void Parser::ParseExportStar() {
   module()->AddExport(local_name, export_name, export_name_loc, zone());
 }
 
-Statement* Parser::ParseExportDeclaration() {
+Statement* Parser::ParseExportDeclaration(DecoratorListT decorators) {
   // ExportDeclaration:
   //    'export' '*' 'from' ModuleSpecifier ';'
   //    'export' '*' 'from' ModuleSpecifier [no LineTerminator here]
@@ -1807,18 +1823,19 @@ Statement* Parser::ParseExportDeclaration() {
   //        AssertClause)? ';'
   //    'export' VariableStatement
   //    'export' Declaration
+  //    DecoratorList opt 'export' Declaration
   //    'export' 'default' ... (handled in ParseExportDefault)
+  //    DecoratorList opt 'export' 'default' ... (handled in ParseExportDefault)
   //
   // ModuleExportName :
   //   StringLiteral
-
   Expect(Token::kExport);
   Statement* result = nullptr;
   ZonePtrList<const AstRawString> names(1, zone());
   Scanner::Location loc = scanner()->peek_location();
   switch (peek()) {
     case Token::kDefault:
-      return ParseExportDefault();
+      return ParseExportDefault(decorators);
 
     case Token::kMul:
       ParseExportStar();
@@ -1883,9 +1900,15 @@ Statement* Parser::ParseExportDeclaration() {
       result = ParseHoistableDeclaration(&names, false);
       break;
 
+    case Token::kAt:
+      if (!v8_flags.js_decorators || decorators) {
+        ReportUnexpectedToken(scanner()->current_token());
+        return nullptr;
+      }
+      decorators = ParseClassDecoratorList();
+      [[fallthrough]];
     case Token::kClass:
-      Consume(Token::kClass);
-      result = ParseClassDeclaration(&names, false);
+      result = ParseClassDeclaration(&names, decorators, false);
       break;
 
     case Token::kVar:
@@ -3441,7 +3464,8 @@ Expression* Parser::RewriteClassLiteral(ClassScope* block_scope,
   ClassLiteral* class_literal = factory()->NewClassLiteral(
       block_scope, class_info->extends, class_info->constructor,
       class_info->public_members, class_info->private_members,
-      static_initializer, instance_members_initializer_function, pos, end_pos,
+      static_initializer, instance_members_initializer_function,
+      class_info->decorator_list, pos, end_pos,
       class_info->has_static_computed_names, class_info->is_anonymous,
       class_info->home_object_variable,
       class_info->static_home_object_variable);
