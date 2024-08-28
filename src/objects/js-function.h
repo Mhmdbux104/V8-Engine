@@ -158,7 +158,8 @@ class JSFunction : public TorqueGeneratedJSFunction<
                                          uint16_t parameter_count,
                                          Tagged<Code> code, Address entrypoint);
   inline void clear_dispatch_handle();
-  inline JSDispatchHandle dispatch_handle();
+  inline JSDispatchHandle dispatch_handle() const;
+  inline JSDispatchHandle dispatch_handle(AcquireLoadTag) const;
   inline void set_dispatch_handle(JSDispatchHandle handle);
 
   inline void set_code_pointer_only(
