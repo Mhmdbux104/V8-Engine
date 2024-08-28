@@ -198,6 +198,30 @@
       },
       "revId": "e5fa40e13e5452e41dfe4828b410cb762ae89c36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeda25e7_45b61d2b",
+        "filename": "src/maglev/maglev-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2024-08-28T14:40:29Z",
+      "side": 1,
+      "message": "Yes I think it\u0027s a fantastic idea. I will land this as it and upload another CL for creating TestUint8AndJumpIfAllClear and TestUint8AndJumpIfAnySet and cleanup all the calls, which is much bigger change than this.",
+      "parentUuid": "b1df1ae2_be346ad6",
+      "range": {
+        "startLine": 422,
+        "startChar": 6,
+        "endLine": 423,
+        "endChar": 32
+      },
+      "revId": "e5fa40e13e5452e41dfe4828b410cb762ae89c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
