@@ -378,6 +378,32 @@ class WeakCallbackJobTask final : public cppgc::JobTask {
   LivenessBroker& broker_;
 };
 
+class WeakPersistentJobTask final : public cppgc::JobTask {
+ public:
+  WeakPersistentJobTask(MarkerBase* marker,
+                        RootMarkingVisitor* root_marking_visitor)
+      : marker_(marker),
+        root_marking_visitor_(root_marking_visitor),
+        pending_(marker->heap().GetWeakPersistentRegion().NodesInUse() > 0) {}
+
+  void Run(JobDelegate* delegate) override {
+    StatsCollector::EnabledConcurrentScope stats_scope(
+        marker_->heap().stats_collector(),
+        StatsCollector::kConcurrentWeakPersistent);
+    marker_->heap().GetWeakPersistentRegion().Iterate(*root_marking_visitor_);
+    pending_ = false;
+  }
+
+  size_t GetMaxConcurrency(size_t worker_count) const override {
+    return std::min(static_cast<size_t>(1), (pending_ ? 1 : 0) + worker_count);
+  }
+
+ private:
+  MarkerBase* marker_;
+  RootMarkingVisitor* root_marking_visitor_;
+  bool pending_;
+};
+
 void MarkerBase::ProcessWeakness() {
   DCHECK_EQ(MarkingConfig::MarkingType::kAtomic, config_.marking_type);
 
@@ -393,10 +419,12 @@ void MarkerBase::ProcessWeakness() {
   heap().GetWeakCrossThreadPersistentRegion().Iterate(root_marking_visitor);
   g_process_mutex.Pointer()->Unlock();
 
-  // Launch the parallel job before anything else to provide the maximum time
-  // slice for processing.
+  // Launch two parallel jobs before anything else to provide the maximum time
+  // slice for processing: one for weak callbacks and one for same-thread weak
+  // persistents.
   LivenessBroker broker = LivenessBrokerFactory::Create();
   std::unique_ptr<cppgc::JobHandle> job_handle{nullptr};
+  std::unique_ptr<cppgc::JobHandle> second_job_handle{nullptr};
   if (heap().marking_support() ==
       cppgc::Heap::MarkingType::kIncrementalAndConcurrent) {
     job_handle = platform_->PostJob(
@@ -404,10 +432,10 @@ void MarkerBase::ProcessWeakness() {
         std::make_unique<WeakCallbackJobTask>(
             this, marking_worklists_.parallel_weak_callback_worklist(),
             broker));
+    second_job_handle = platform_->PostJob(
+        cppgc::TaskPriority::kUserBlocking,
+        std::make_unique<WeakPersistentJobTask>(this, &root_marking_visitor));
   }
-
-  // Process same-thread roots.
-  heap().GetWeakPersistentRegion().Iterate(root_marking_visitor);
 
   // Call weak callbacks on objects that may now be pointing to dead objects.
 #if defined(CPPGC_YOUNG_GENERATION)
@@ -466,6 +494,12 @@ void MarkerBase::ProcessWeakness() {
     while (local.Pop(&item)) {
       item.callback(broker, item.parameter);
     }
+  }
+
+  if (second_job_handle) {
+    second_job_handle->Join();
+  } else {
+    heap().GetWeakPersistentRegion().Iterate(root_marking_visitor);
   }
 
   // Weak callbacks should not add any new objects for marking.
