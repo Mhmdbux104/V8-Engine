@@ -67,6 +67,7 @@ struct JSDispatchEntry {
   inline bool IsMarked() const;
 
   static constexpr uint32_t kObjectPointerShift = 16;
+  static constexpr uint32_t kEntrypointOffset = 8;
 
  private:
   friend class JSDispatchTable;
