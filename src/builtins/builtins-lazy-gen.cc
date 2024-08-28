@@ -61,6 +61,10 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
 
   BIND(&may_have_optimized_code);
   {
+#ifdef V8_ENABLE_LEAPTIERING
+    // This case is only required when leaptiering is not active.
+    Goto(&fallthrough);
+#else
     Label heal_optimized_code_slot(this);
     TNode<MaybeObject> maybe_optimized_code_entry = LoadMaybeWeakObjectField(
         feedback_vector, FeedbackVector::kMaybeOptimizedCodeOffset);
@@ -87,6 +91,7 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
     // state and re-enter the closure's code.
     BIND(&heal_optimized_code_slot);
     GenerateTailCallToReturnedCode(Runtime::kHealOptimizedCodeSlot, function);
+#endif  // V8_ENABLE_LEAPTIERING
   }
 
   // Fall-through if the optimized code cell is clear and the tiering state is
@@ -114,7 +119,9 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
 
   CSA_DCHECK(this, TaggedNotEqual(sfi_code, HeapConstantNoHole(BUILTIN_CODE(
                                                 isolate(), CompileLazy))));
+#ifndef V8_ENABLE_LEAPTIERING
   StoreCodePointerField(function, JSFunction::kCodeOffset, sfi_code);
+#endif  // V8_ENABLE_LEAPTIERING
 
   Label maybe_use_sfi_code(this);
   // If there is no feedback, don't check for optimized code.
@@ -182,8 +189,10 @@ TF_BUILTIN(CompileLazyDeoptimizedCode, LazyBuiltinsAssembler) {
   auto function = Parameter<JSFunction>(Descriptor::kTarget);
 
   TNode<Code> code = HeapConstantNoHole(BUILTIN_CODE(isolate(), CompileLazy));
+#ifndef V8_ENABLE_LEAPTIERING
   // Set the code slot inside the JSFunction to CompileLazy.
   StoreCodePointerField(function, JSFunction::kCodeOffset, code);
+#endif  // V8_ENABLE_LEAPTIERING
   GenerateTailCallToJSCode(code, function);
 }
 
