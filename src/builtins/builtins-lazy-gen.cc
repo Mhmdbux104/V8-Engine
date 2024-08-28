@@ -40,11 +40,19 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
       LoadObjectField<Uint16T>(feedback_vector, FeedbackVector::kFlagsOffset);
 
   // Fall through if no optimization trigger or optimized code.
-  GotoIfNot(
-      IsSetWord32(flags, FeedbackVector::kFlagsHasAnyOptimizedCode |
-                             FeedbackVector::kFlagsTieringStateIsAnyRequested |
-                             FeedbackVector::kFlagsLogNextExecution),
-      &fallthrough);
+#ifdef V8_ENABLE_LEAPTIERING
+  // If leaptiering is enabled, we don't need to check for
+  // kFlagsHasAnyOptimizedCode as we don't need to tier up lazily.
+  constexpr uint32_t kFlagsToTest =
+      FeedbackVector::kFlagsTieringStateIsAnyRequested |
+      FeedbackVector::kFlagsLogNextExecution;
+#else
+  constexpr uint32_t kFlagsToTest =
+      FeedbackVector::kFlagsHasAnyOptimizedCode |
+      FeedbackVector::kFlagsTieringStateIsAnyRequested |
+      FeedbackVector::kFlagsLogNextExecution;
+#endif
+  GotoIfNot(IsSetWord32(flags, kFlagsToTest), &fallthrough);
 
   GotoIfNot(
       IsSetWord32(flags, FeedbackVector::kFlagsTieringStateIsAnyRequested),
@@ -53,12 +61,18 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
 
   BIND(&maybe_needs_logging);
   {
+#ifdef V8_ENABLE_LEAPTIERING
+    CSA_DCHECK(this,
+               IsSetWord32(flags, FeedbackVector::kFlagsLogNextExecution));
+#else
     GotoIfNot(IsSetWord32(flags, FeedbackVector::kFlagsLogNextExecution),
               &may_have_optimized_code);
+#endif
     GenerateTailCallToReturnedCode(Runtime::kFunctionLogNextExecution,
                                    function);
   }
 
+#ifndef V8_ENABLE_LEAPTIERING
   BIND(&may_have_optimized_code);
   {
     Label heal_optimized_code_slot(this);
@@ -88,6 +102,7 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
     BIND(&heal_optimized_code_slot);
     GenerateTailCallToReturnedCode(Runtime::kHealOptimizedCodeSlot, function);
   }
+#endif  // V8_ENABLE_LEAPTIERING
 
   // Fall-through if the optimized code cell is clear and the tiering state is
   // kNone.
@@ -114,7 +129,9 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
 
   CSA_DCHECK(this, TaggedNotEqual(sfi_code, HeapConstantNoHole(BUILTIN_CODE(
                                                 isolate(), CompileLazy))));
+#ifndef V8_ENABLE_LEAPTIERING
   StoreCodePointerField(function, JSFunction::kCodeOffset, sfi_code);
+#endif  // V8_ENABLE_LEAPTIERING
 
   Label maybe_use_sfi_code(this);
   // If there is no feedback, don't check for optimized code.
@@ -125,8 +142,6 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
   CSA_DCHECK(this, IsFeedbackVector(feedback_cell_value));
 
   // Is there a tiering state or optimized code in the feedback vector?
-  // TODO(olivf, 42204201): Skip this with leaptiering once calls go through the
-  // dispatch table.
   MaybeTailCallOptimizedCodeSlot(function, CAST(feedback_cell_value));
   Goto(&maybe_use_sfi_code);
 
@@ -166,6 +181,13 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
   Goto(&tailcall_code);
 
   BIND(&tailcall_code);
+#ifdef V8_ENABLE_LEAPTIERING
+  // If leaptiering is enabled, the function's dispatch entry may still contain
+  // the CompileLazy builtin at this point. As such, we should update the entry
+  // to the SFI's code here.
+  CallRuntime(Runtime::kInstallSFICode,
+              Parameter<Context>(Descriptor::kContext), function);
+#endif  // V8_ENABLE_LEAPTIERING
   GenerateTailCallToJSCode(code.value(), function);
 
   BIND(&compile_function);
@@ -182,8 +204,10 @@ TF_BUILTIN(CompileLazyDeoptimizedCode, LazyBuiltinsAssembler) {
   auto function = Parameter<JSFunction>(Descriptor::kTarget);
 
   TNode<Code> code = HeapConstantNoHole(BUILTIN_CODE(isolate(), CompileLazy));
+#ifndef V8_ENABLE_LEAPTIERING
   // Set the code slot inside the JSFunction to CompileLazy.
   StoreCodePointerField(function, JSFunction::kCodeOffset, code);
+#endif  // V8_ENABLE_LEAPTIERING
   GenerateTailCallToJSCode(code, function);
 }
 
