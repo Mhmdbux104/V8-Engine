@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b531a99d_e8c72cb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-08-28T11:47:13Z",
+      "side": 1,
+      "message": "Hey, this is a fixed version of RO patch. I\u0027ve implemented access for ro heap for shared-cage and multi-cage differently to improve performance and fix the perf test failure.",
+      "revId": "115364284cececbe0786f72838c6b8e779106cb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
