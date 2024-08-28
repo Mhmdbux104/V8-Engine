@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b6b492a_3612bd3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-28T09:20:13Z",
+      "side": 1,
+      "message": "We discussed that we eventually want to allow Oilpan internally. This is not ready for prime time yet. Mainly, we want to allow it globally (and not just d8) and we haven\u0027t gotten around to fixingt he lifetimes of heaps for Blink yet.",
+      "revId": "8765dcee583faad8f2c1a096e13b8a82171dec0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
