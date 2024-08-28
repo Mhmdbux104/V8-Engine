@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c348b4be_c1f06a28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2024-08-28T15:47:06Z",
+      "side": 1,
+      "message": "Please take a look. This is the follow up CL for https://chromium-review.googlesource.com/c/v8/v8/+/5813663",
+      "revId": "4c495cb7150f1aa4117e9fb2c7f53f3839264677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
