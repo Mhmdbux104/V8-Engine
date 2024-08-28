@@ -97,9 +97,6 @@ void JSFunction::UpdateContextSpecializedCode(Isolate* isolate,
   DisallowGarbageCollection no_gc;
   DCHECK(value->is_context_specialized());
 
-  WriteCodePointerField(kCodeOffset, value);
-  CONDITIONAL_CODE_POINTER_WRITE_BARRIER(*this, kCodeOffset, value, mode);
-
 #ifdef V8_ENABLE_LEAPTIERING
   JSDispatchHandle handle = dispatch_handle();
   JSDispatchHandle canonical_handle = raw_feedback_cell()->dispatch_handle();
@@ -125,6 +122,9 @@ void JSFunction::UpdateContextSpecializedCode(Isolate* isolate,
     CONDITIONAL_JS_DISPATCH_HANDLE_WRITE_BARRIER(*this, specialized_handle,
                                                  mode);
   }
+#else
+  WriteCodePointerField(kCodeOffset, value);
+  CONDITIONAL_CODE_POINTER_WRITE_BARRIER(*this, kCodeOffset, value, mode);
 #endif  // V8_ENABLE_LEAPTIERING
 
   if (V8_UNLIKELY(v8_flags.log_function_events && has_feedback_vector())) {
@@ -135,9 +135,6 @@ void JSFunction::UpdateContextSpecializedCode(Isolate* isolate,
 void JSFunction::UpdateCode(Tagged<Code> value, WriteBarrierMode mode) {
   DisallowGarbageCollection no_gc;
   DCHECK(!value->is_context_specialized());
-
-  WriteCodePointerField(kCodeOffset, value);
-  CONDITIONAL_CODE_POINTER_WRITE_BARRIER(*this, kCodeOffset, value, mode);
 
 #ifdef V8_ENABLE_LEAPTIERING
   JSDispatchHandle canonical_handle = raw_feedback_cell()->dispatch_handle();
@@ -167,6 +164,9 @@ void JSFunction::UpdateCode(Tagged<Code> value, WriteBarrierMode mode) {
     jdt->SetCode(handle, value);
     CONDITIONAL_JS_DISPATCH_HANDLE_WRITE_BARRIER(*this, handle, mode);
   }
+#else
+  WriteCodePointerField(kCodeOffset, value);
+  CONDITIONAL_CODE_POINTER_WRITE_BARRIER(*this, kCodeOffset, value, mode);
 #endif  // V8_ENABLE_LEAPTIERING
 
   if (V8_UNLIKELY(v8_flags.log_function_events && has_feedback_vector())) {
@@ -232,13 +232,6 @@ JSDispatchHandle JSFunction::dispatch_handle() const {
 
 JSDispatchHandle JSFunction::dispatch_handle(AcquireLoadTag tag) const {
   return Acquire_ReadField<JSDispatchHandle>(kDispatchHandleOffset);
-}
-
-void JSFunction::set_code_pointer_only(Tagged<Code> value,
-                                       WriteBarrierMode mode) {
-  DisallowGarbageCollection no_gc;
-  WriteCodePointerField(kCodeOffset, value);
-  CONDITIONAL_CODE_POINTER_WRITE_BARRIER(*this, kCodeOffset, value, mode);
 }
 #endif  // V8_ENABLE_LEAPTIERING
 

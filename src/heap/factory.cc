@@ -4717,7 +4717,6 @@ Handle<JSFunction> Factory::JSFunctionBuilder::BuildRaw(
     }
     function->set_dispatch_handle(handle);
   }
-  function->set_code_pointer_only(*code);
 #else
   function->UpdateCode(*code, mode);
 #endif  // V8_ENABLE_LEAPTIERING
