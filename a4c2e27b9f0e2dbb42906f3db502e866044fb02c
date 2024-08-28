@@ -104,6 +104,24 @@
       "parentUuid": "e517d420_a94c124d",
       "revId": "a4c2e27b9f0e2dbb42906f3db502e866044fb02c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9824b001_8c3acca7",
+        "filename": "test/test262/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-28T19:03:23Z",
+      "side": 1,
+      "message": "Then I don\u0027t really get why passing shell\u003dTrue would make a difference on Windows, but, ¯\\_(ツ)_/¯ if it works it works.",
+      "parentUuid": "32e31af0_0577b782",
+      "revId": "a4c2e27b9f0e2dbb42906f3db502e866044fb02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
