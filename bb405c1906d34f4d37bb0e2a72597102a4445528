@@ -33,6 +33,24 @@
       "message": "kFlagsHasAnyOptimizedCode does not have to be checked with leaptiering",
       "revId": "bb405c1906d34f4d37bb0e2a72597102a4445528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "513cb53c_de9652f4",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-28T18:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e00f2937_f26faadc",
+      "revId": "bb405c1906d34f4d37bb0e2a72597102a4445528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

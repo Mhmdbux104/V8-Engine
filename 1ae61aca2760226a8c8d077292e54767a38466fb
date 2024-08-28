@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0785737_e906230f",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-28T18:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4307037e_2f8693c0",
+      "revId": "1ae61aca2760226a8c8d077292e54767a38466fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "451f38f3_53e77162",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-08-28T15:47:21Z",
       "side": 1,
       "message": "Remove this comment. Apparently we still need to check the tiering state for now.",
+      "revId": "1ae61aca2760226a8c8d077292e54767a38466fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16684849_8b792e67",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-28T18:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "451f38f3_53e77162",
       "revId": "1ae61aca2760226a8c8d077292e54767a38466fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db02d7a_11e1d57d",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-28T18:07:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ba8c8cc1_cc9309b9",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 20
+      },
+      "revId": "1ae61aca2760226a8c8d077292e54767a38466fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "661507a6_c02a2ec2",
@@ -112,6 +172,24 @@
       "writtenOn": "2024-08-28T15:47:21Z",
       "side": 1,
       "message": "I think along this path we now fail to update the CompileLazy builtin with the InterpreterEntry builtin. This will cause us to always additionally go through this builtin.\n\nSo maybe we should instead have a variant of kInstallBaselineCode, which is kInstallSFICode and makes sure that the dispatch entry is updated.",
+      "revId": "1ae61aca2760226a8c8d077292e54767a38466fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfbd9d20_ccba43f2",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-28T18:07:33Z",
+      "side": 1,
+      "message": "Right, good point, you mean something like this?",
+      "parentUuid": "661507a6_c02a2ec2",
       "revId": "1ae61aca2760226a8c8d077292e54767a38466fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
