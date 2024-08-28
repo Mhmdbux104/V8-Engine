@@ -78,7 +78,10 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
 
     // Optimized code is good, get it into the closure and link the closure into
     // the optimized functions list, then tail call the optimized code.
+#ifndef V8_ENABLE_LEAPTIERING
+    // TODO(saelo): do we need to do something here in the leaptiering case?
     StoreCodePointerField(function, JSFunction::kCodeOffset, optimized_code);
+#endif  // V8_ENABLE_LEAPTIERING
     Comment("MaybeTailCallOptimizedCodeSlot:: GenerateTailCallToJSCode");
     GenerateTailCallToJSCode(optimized_code, function);
 
@@ -114,7 +117,9 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
 
   CSA_DCHECK(this, TaggedNotEqual(sfi_code, HeapConstantNoHole(BUILTIN_CODE(
                                                 isolate(), CompileLazy))));
+#ifndef V8_ENABLE_LEAPTIERING
   StoreCodePointerField(function, JSFunction::kCodeOffset, sfi_code);
+#endif  // V8_ENABLE_LEAPTIERING
 
   Label maybe_use_sfi_code(this);
   // If there is no feedback, don't check for optimized code.
@@ -182,8 +187,10 @@ TF_BUILTIN(CompileLazyDeoptimizedCode, LazyBuiltinsAssembler) {
   auto function = Parameter<JSFunction>(Descriptor::kTarget);
 
   TNode<Code> code = HeapConstantNoHole(BUILTIN_CODE(isolate(), CompileLazy));
+#ifndef V8_ENABLE_LEAPTIERING
   // Set the code slot inside the JSFunction to CompileLazy.
   StoreCodePointerField(function, JSFunction::kCodeOffset, code);
+#endif  // V8_ENABLE_LEAPTIERING
   GenerateTailCallToJSCode(code, function);
 }
 
