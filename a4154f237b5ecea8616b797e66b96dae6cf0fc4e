@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61941f8_5f5f2aff",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 4708,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-28T08:31:20Z",
+      "side": 1,
+      "message": "Is this required? I think by now every entry has Code. Feel free to leave it though, I\u0027ll anyway do a cleanup of the `HasCode` callers soon.",
+      "range": {
+        "startLine": 4708,
+        "startChar": 0,
+        "endLine": 4708,
+        "endChar": 32
+      },
+      "revId": "a4154f237b5ecea8616b797e66b96dae6cf0fc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
