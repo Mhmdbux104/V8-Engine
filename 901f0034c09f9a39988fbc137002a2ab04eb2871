@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c3e27e_cf18a215",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4699,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-28T08:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9c78364_1b73a09b",
+      "range": {
+        "startLine": 4690,
+        "startChar": 0,
+        "endLine": 4699,
+        "endChar": 41
+      },
+      "revId": "901f0034c09f9a39988fbc137002a2ab04eb2871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c0e0a47_5a06deda",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c5c9e6_dc48dae2",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-28T08:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c0e0a47_5a06deda",
+      "revId": "901f0034c09f9a39988fbc137002a2ab04eb2871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46b49e10_52fefd3c",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-08-27T14:11:42Z",
       "side": 1,
       "message": "How expensive is this as a CHECK? I would assume that `new_code-\u003eparameter_count()` will often already be loaded, or at least that the Code object is in some cache. It is a critical CHECK for the sandbox security model, so if we can\u0027t have it here, we need to really make sure that this function isn\u0027t used inappropriately. Maybe we should set up some sort of static code analysis to guarantee this property otherwise.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 57
+      },
+      "revId": "901f0034c09f9a39988fbc137002a2ab04eb2871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df762388_ca4d33fd",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-28T08:13:20Z",
+      "side": 1,
+      "message": "let\u0027s just check it.",
+      "parentUuid": "46b49e10_52fefd3c",
       "range": {
         "startLine": 93,
         "startChar": 0,

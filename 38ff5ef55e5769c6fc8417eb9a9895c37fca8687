@@ -22,6 +22,30 @@
       },
       "revId": "38ff5ef55e5769c6fc8417eb9a9895c37fca8687",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89087100_f3d3f6ed",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-28T08:13:20Z",
+      "side": 1,
+      "message": "I thought about it but it kinda leaks implementation details... UpdateContextSpecializedCode is used in a fairly contained selection of files compared to UpdateCode, which is used all over the place. Also once leaptiering is enabled only compiler.cc will ever need to set context specialized code.",
+      "parentUuid": "9f210582_d8bdc90a",
+      "range": {
+        "startLine": 134,
+        "startChar": 17,
+        "endLine": 134,
+        "endChar": 27
+      },
+      "revId": "38ff5ef55e5769c6fc8417eb9a9895c37fca8687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
