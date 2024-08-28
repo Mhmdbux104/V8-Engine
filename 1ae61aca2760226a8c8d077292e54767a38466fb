@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d74c5b_8f6571ef",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-28T15:37:19Z",
+      "side": 1,
+      "message": "Should we try this instead of the changes to compiler.cc and to MaybeTailCallOptimizedCodeSlot above?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 20
+      },
+      "revId": "1ae61aca2760226a8c8d077292e54767a38466fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
