@@ -1161,8 +1161,12 @@ void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
   ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(optimized_code, closure, scratch1, slot_address));
   DCHECK_EQ(closure, kJSFunctionRegister);
+#ifdef V8_ENABLE_LEAPTIERING
+  int3();
+#else
   // Store the optimized code in the closure.
   AssertCode(optimized_code);
+
   StoreCodePointerField(FieldOperand(closure, JSFunction::kCodeOffset),
                         optimized_code);
 
@@ -1173,6 +1177,7 @@ void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
   RecordWriteField(closure, JSFunction::kCodeOffset, value, slot_address,
                    SaveFPRegsMode::kIgnore, SmiCheck::kOmit,
                    SlotDescriptor::ForCodePointerSlot());
+#endif  // V8_ENABLE_LEAPTIERING
 }
 
 // Read off the flags in the feedback vector and check if there
