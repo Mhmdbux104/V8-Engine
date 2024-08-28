@@ -1101,8 +1101,7 @@ class Platform {
    * TODO(chromium:1448758): Deprecate once |GetForegroundTaskRunner(Isolate*,
    * TaskPriority)| is ready.
    */
-  virtual std::shared_ptr<v8::TaskRunner> GetForegroundTaskRunner(
-      Isolate* isolate) {
+  std::shared_ptr<v8::TaskRunner> GetForegroundTaskRunner(Isolate* isolate) {
     return GetForegroundTaskRunner(isolate, TaskPriority::kUserBlocking);
   }
 
