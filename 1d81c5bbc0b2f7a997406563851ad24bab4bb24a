@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a91b892_fda1153c",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4715,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-28T15:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c48fff67_ae32b97a",
+      "revId": "1d81c5bbc0b2f7a997406563851ad24bab4bb24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99b87ce0_93750005",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68128dd9_5c9fe475",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-28T15:20:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "99b87ce0_93750005",
+      "revId": "1d81c5bbc0b2f7a997406563851ad24bab4bb24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e09e73db_c373c871",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-08-28T13:43:55Z",
       "side": 1,
       "message": "could we maybe have `GetMaybeCode()` so we don\u0027t need to lookup the handle twice?",
+      "revId": "1d81c5bbc0b2f7a997406563851ad24bab4bb24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f4157e4_e04ba820",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-28T15:20:38Z",
+      "side": 1,
+      "message": "Made it an inline method now and left a comment. I might want to remove `HasCode` anyway later on",
+      "parentUuid": "e09e73db_c373c871",
       "revId": "1d81c5bbc0b2f7a997406563851ad24bab4bb24a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
