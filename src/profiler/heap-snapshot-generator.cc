@@ -1447,8 +1447,11 @@ void V8HeapExplorer::ExtractJSObjectReferences(HeapEntry* entry,
     TagObject(js_fun->context(), "(context)");
     SetInternalReference(entry, "context", js_fun->context(),
                          JSFunction::kContextOffset);
+#ifndef V8_ENABLE_LEAPTIERING
     SetInternalReference(entry, "code", js_fun->code(isolate),
                          JSFunction::kCodeOffset);
+    // TODO(saelo): implement this for the leaptiering case.
+#endif  // V8_ENABLE_LEAPTIERING
   } else if (IsJSGlobalObject(obj)) {
     Tagged<JSGlobalObject> global_obj = Cast<JSGlobalObject>(obj);
     SetInternalReference(entry, "global_proxy", global_obj->global_proxy(),
