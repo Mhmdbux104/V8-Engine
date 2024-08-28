@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c827a60_6aba4843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-08-28T12:58:43Z",
+      "side": 1,
+      "message": "I feel like this is the wrong way to solve this issue. Otherwise we never know where to put the temporary scope.\n\nIf you need scratch registers for JumpIfSmi, maybe we should reserve 1 or 2 registers to MacroAssembler functions.\n\nSimilar to what arm64 does here: \nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm64/macro-assembler-arm64.cc;drc\u003d82dff63dbf9db05e9274e11d9128af7b9f51ceaa;l\u003d41\n\narm does here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/arm/maglev-assembler-arm-inl.h;drc\u003def365dafc4c974ddf66f8eb79a13d06b56cf678d;l\u003d52\n\nx64 uses the kScratchRegister.\n\nThese are removed from Maglev register allocator and safe to use in the MacroAssembler.\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/maglev-assembler.h;drc\u003d82dff63dbf9db05e9274e11d9128af7b9f51ceaa;l\u003d106",
+      "revId": "8e54cf5e5f4bd54ae6f5456ccdf88ea2114f1e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
