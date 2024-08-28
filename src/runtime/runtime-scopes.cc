@@ -339,6 +339,28 @@ RUNTIME_FUNCTION(Runtime_HandleExceptionsInDisposeDisposableStack) {
   return *disposable_stack;
 }
 
+RUNTIME_FUNCTION(Runtime_SetNeedsAwaitToFalseInAsyncDisposableStack) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+
+  DirectHandle<JSDisposableStackBase> disposable_stack =
+      args.at<JSDisposableStackBase>(0);
+
+  disposable_stack->set_needsAwait(false);
+  return *disposable_stack;
+}
+
+RUNTIME_FUNCTION(Runtime_SetHasAwaitedToTrueInAsyncDisposableStack) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+
+  DirectHandle<JSDisposableStackBase> disposable_stack =
+      args.at<JSDisposableStackBase>(0);
+
+  disposable_stack->set_hasAwaited(true);
+  return *disposable_stack;
+}
+
 namespace {
 
 Tagged<Object> DeclareEvalHelper(Isolate* isolate, Handle<String> name,

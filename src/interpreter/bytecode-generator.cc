@@ -2739,7 +2739,33 @@ void BytecodeGenerator::BuildDisposeScope(WrappedFunc wrapped_func,
 
           builder()->LoadAccumulatorWithRegister(result_register);
           BuildTryCatch(
-              [&]() { BuildAwait(); },
+              [&]() {
+                BuildAwait();
+
+                BytecodeLabel unchanged_needs_await;
+                builder()
+                    ->LoadBoolean(true)
+                    .CompareReference(result_register)
+                    .JumpIfFalse(ToBooleanMode::kAlreadyBoolean,
+                                 &unchanged_needs_await)
+                    .CallRuntime(
+                        Runtime::kSetNeedsAwaitToFalseInAsyncDisposableStack,
+                        disposable_stack_register)
+                    .StoreAccumulatorInRegister(disposable_stack_register)
+                    .Bind(&unchanged_needs_await);
+
+                BytecodeLabel unchanged_has_awaited;
+                builder()
+                    ->LoadBoolean(true)
+                    .CompareReference(result_register)
+                    .JumpIfTrue(ToBooleanMode::kAlreadyBoolean,
+                                &unchanged_has_awaited)
+                    .CallRuntime(
+                        Runtime::kSetHasAwaitedToTrueInAsyncDisposableStack,
+                        disposable_stack_register)
+                    .StoreAccumulatorInRegister(disposable_stack_register)
+                    .Bind(&unchanged_has_awaited);
+              },
               [&](Register context) {
                 RegisterList args = register_allocator()->NewRegisterList(2);
                 builder()

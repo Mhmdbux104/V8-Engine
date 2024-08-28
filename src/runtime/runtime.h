@@ -351,9 +351,11 @@ namespace internal {
   F(OptimizeObjectForAddingMultipleProperties, 2, 1)                   \
   F(SetDataProperties, 2, 1)                                           \
   F(SetFunctionName, 2, 1)                                             \
+  F(SetHasAwaitedToTrueInAsyncDisposableStack, 1, 1)                   \
   F(SetKeyedProperty, 3, 1)                                            \
   F(DefineObjectOwnProperty, 3, 1)                                     \
   F(SetNamedProperty, 3, 1)                                            \
+  F(SetNeedsAwaitToFalseInAsyncDisposableStack, 1, 1)                  \
   F(SetOwnPropertyIgnoreAttributes, 4, 1)                              \
   F(ShrinkNameDictionary, 1, 1)                                        \
   F(ShrinkSwissNameDictionary, 1, 1)                                   \
