@@ -4705,7 +4705,14 @@ Handle<JSFunction> Factory::JSFunctionBuilder::BuildRaw(
     // closures with optimized code installed.
     JSDispatchHandle handle = feedback_cell->dispatch_handle();
     JSDispatchTable* jdt = GetProcessWideJSDispatchTable();
-    if (!jdt->HasCode(handle)) {
+    // The test for the CompileLazy builtin is currently likely only required
+    // for things like the GC extension, which by default have CompileLazy as
+    // code in their dispatch entry, but should never end up in the CompileLazy
+    // builtin. TODO(saelo): we could avoid this if we could directly set their
+    // initial code to the right builtin when creating the
+    // ClosureFeedbackCellArray.
+    if (!jdt->HasCode(handle) ||
+        jdt->GetCode(handle).SafeEquals(*BUILTIN_CODE(isolate_, CompileLazy))) {
       jdt->SetCode(handle, *code);
     }
     function->set_dispatch_handle(handle);
