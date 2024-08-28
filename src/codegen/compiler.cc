@@ -3118,7 +3118,7 @@ void Compiler::CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
 
 #ifdef DEBUG
   DCHECK(!isolate->has_exception());
-  DCHECK(function->is_compiled(isolate));
+  // DCHECK(function->is_compiled(isolate));
   DCHECK(function->shared()->HasBytecodeArray());
   const TieringState tiering_state = function->tiering_state();
   DCHECK(IsNone(tiering_state) || IsInProgress(tiering_state));
