@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9fea77b_e83b453f",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 11245,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-08-28T18:51:46Z",
+      "side": 0,
+      "message": "The removed portions are the builder versions on older branches.",
+      "revId": "4cd839fc84d8c7d5a76a5790f1dc9588c51d3800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

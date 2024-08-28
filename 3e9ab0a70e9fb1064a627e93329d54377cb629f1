@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b42fba88_8f0cf280",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-08-28T18:51:46Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "3e9ab0a70e9fb1064a627e93329d54377cb629f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c24fd012_8ebe93d2",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-08-28T18:51:46Z",
+      "side": 1,
+      "message": "These are the only relevant pieces from the generated files.",
+      "range": {
+        "startLine": 455,
+        "startChar": 13,
+        "endLine": 457,
+        "endChar": 16
+      },
+      "revId": "3e9ab0a70e9fb1064a627e93329d54377cb629f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9df32cc_51ffbfc3",
+        "filename": "lib/builders.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-08-28T18:51:46Z",
+      "side": 1,
+      "message": "It\u0027s not so beautifully handled yet. I don\u0027t know if starlark has a way of a deep dict update... i.e. merge subdicts. This code now handles the case that reclient properties also set a flag in $build/v8.",
+      "range": {
+        "startLine": 43,
+        "startChar": 45,
+        "endLine": 43,
+        "endChar": 55
+      },
+      "revId": "3e9ab0a70e9fb1064a627e93329d54377cb629f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
