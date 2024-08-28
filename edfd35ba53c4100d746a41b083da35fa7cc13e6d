@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da08fc3_b6a09db6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-28T14:53:15Z",
+      "side": 1,
+      "message": "It\u0027s generally nice to link public documents from open source commits.",
+      "range": {
+        "startLine": 14,
+        "startChar": 16,
+        "endLine": 14,
+        "endChar": 43
+      },
+      "revId": "edfd35ba53c4100d746a41b083da35fa7cc13e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e12ec7_cf2be6d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-28T14:53:15Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "edfd35ba53c4100d746a41b083da35fa7cc13e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee73d1d_bcfc6228",
+        "filename": "src/wasm/wasm-code-pointer-table-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-28T14:53:15Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "edfd35ba53c4100d746a41b083da35fa7cc13e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab2401b_4e828be7",
+        "filename": "src/wasm/wasm-code-pointer-table.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-28T14:53:15Z",
+      "side": 1,
+      "message": "If you hard-require this in the header, you get it in the .cc file for free 😊",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "edfd35ba53c4100d746a41b083da35fa7cc13e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf37fd6_cfb7018c",
+        "filename": "src/wasm/wasm-code-pointer-table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-28T14:53:15Z",
+      "side": 1,
+      "message": "Why not hard-require this? In many other files we do:\n```\n#if !V8_ENABLE_WEBASSEMBLY\n#error This header should only be included if WebAssembly is enabled.\n#endif  // !V8_ENABLE_WEBASSEMBLY\n```",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "edfd35ba53c4100d746a41b083da35fa7cc13e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c24cd1e_2c907d06",
+        "filename": "src/wasm/wasm-code-pointer-table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-28T14:53:15Z",
+      "side": 1,
+      "message": "nit: nowadays you can shorten this to `namespace v8::internal {`.\n\nSame in the other files.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "edfd35ba53c4100d746a41b083da35fa7cc13e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f393364_361689aa",
+        "filename": "src/wasm/wasm-code-pointer-table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-28T14:53:15Z",
+      "side": 1,
+      "message": "`be`",
+      "range": {
+        "startLine": 20,
+        "startChar": 64,
+        "endLine": 20,
+        "endChar": 66
+      },
+      "revId": "edfd35ba53c4100d746a41b083da35fa7cc13e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c88ec4_66342a4c",
+        "filename": "src/wasm/wasm-code-pointer-table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-28T14:53:15Z",
+      "side": 1,
+      "message": "Is there a particular reason why all of this file isn\u0027t in the `wasm` namespace? I don\u0027t feel strongly about it, but most of `src/wasm/` is in `v8::internal::wasm::`.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "edfd35ba53c4100d746a41b083da35fa7cc13e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbfdb8f1_ac2f8600",
+        "filename": "src/wasm/wasm-code-pointer-table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-28T14:53:15Z",
+      "side": 1,
+      "message": "Naming nit: I\u0027m more used to seeing such a version called \"Locked\", expressing \"you must already have locked it\". Existing example (simplified):\n```\nNativeModule::PublishCode(codes) {\n  MutexGuard lock(mutex_);\n  PublishCodeLocked(codes);\n}\nNativeModule::PublishCodeLocked(codes) {\n  mutex_.AssertHeld();\n  // ...\n}\n```",
+      "range": {
+        "startLine": 83,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "edfd35ba53c4100d746a41b083da35fa7cc13e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e485f2b6_a05e305d",
+        "filename": "src/wasm/wasm-code-pointer-table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-28T14:53:15Z",
+      "side": 1,
+      "message": "How about making it take a `WriteScope\u0026` parameter as an additional argument to make it impossible to forget this?",
+      "range": {
+        "startLine": 83,
+        "startChar": 52,
+        "endLine": 84,
+        "endChar": 35
+      },
+      "revId": "edfd35ba53c4100d746a41b083da35fa7cc13e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d3f12a_d8eeaaa1",
+        "filename": "src/wasm/wasm-code-pointer-table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-28T14:53:15Z",
+      "side": 1,
+      "message": "If you want, you can also integrate this with `GlobalWasmState`. I don\u0027t feel strongly about it either way.",
+      "range": {
+        "startLine": 143,
+        "startChar": 40,
+        "endLine": 143,
+        "endChar": 74
+      },
+      "revId": "edfd35ba53c4100d746a41b083da35fa7cc13e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b494fe2b_e9bef1a0",
+        "filename": "test/unittests/wasm/wasm-code-pointer-table-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-28T14:53:15Z",
+      "side": 1,
+      "message": "Leftover?",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "revId": "edfd35ba53c4100d746a41b083da35fa7cc13e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
