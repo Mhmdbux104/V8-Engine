@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba8c8cc1_cc9309b9",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-28T15:50:04Z",
+      "side": 1,
+      "message": "hmm, I think it\u0027s actually needed because it does all the tiering state and function flag handling...",
+      "parentUuid": "a9d74c5b_8f6571ef",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 20
+      },
+      "revId": "1ae61aca2760226a8c8d077292e54767a38466fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "661507a6_c02a2ec2",
         "filename": "src/builtins/builtins-lazy-gen.cc",
         "patchSetId": 25
