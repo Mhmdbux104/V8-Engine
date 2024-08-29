@@ -372,6 +372,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "277e3bc8_30aca9f1",
+        "filename": "src/wasm/wasm-code-pointer-table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-29T09:00:14Z",
+      "side": 1,
+      "message": "Hm, yeah, I see...\n\nPerhaps `SetEntrypoint_MakeWritable` and `SetEntrypoint_IsWritable`? (I like using underscores to separate \"two-level\" names of functions where one part is the operation and the other part is the variant, but I realize that it\u0027s a bit unconventional.)\n`SetEntrypointWithWriteScope` is nicely unambiguous too. I also won\u0027t block the original `SetEntrypointUnlocked` idea if you like that option best.",
+      "parentUuid": "89b756dc_5e6b79a6",
+      "range": {
+        "startLine": 83,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "edfd35ba53c4100d746a41b083da35fa7cc13e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e485f2b6_a05e305d",
         "filename": "src/wasm/wasm-code-pointer-table.h",
         "patchSetId": 11
