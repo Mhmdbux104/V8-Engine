@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bf0313e_7ccfa5b5",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-29T08:55:42Z",
+      "side": 1,
+      "message": "we already check for this at `GotoIf(IsUndefined(feedback_cell_value), \u0026compile_function);`, not?",
+      "parentUuid": "eb61e995_b5b44a02",
+      "revId": "4031e0f96e9ca2c1de9f0c0a53439e04c8617f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3ed1232_83046fb5",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 27
