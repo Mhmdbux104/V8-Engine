@@ -31,14 +31,18 @@ class LoopOptimizationProcessor {
   void PostPhiProcessing() {}
 
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
-    current_block = block;
-    if (current_block->is_loop()) {
-      loop_effects = current_block->state()->loop_effects();
-      if (loop_effects) return BlockProcessResult::kContinue;
-    } else {
-      // TODO(olivf): Some dominance analysis would allow us to keep loop
-      // effects longer than just the first block of the loop.
-      loop_effects = nullptr;
+    current_loop = nullptr;
+    loop_effects = nullptr;
+    BasicBlock* cur = current_loop;
+    while (cur && !cur->is_loop()) {
+      cur = cur->dominator();
+    }
+    if (cur && cur->is_loop()) {
+      loop_effects = cur->state()->loop_effects();
+      if (loop_effects) {
+        current_loop = cur;
+        return BlockProcessResult::kContinue;
+      }
     }
     return BlockProcessResult::kSkip;
   }
@@ -46,7 +50,7 @@ class LoopOptimizationProcessor {
   bool IsLoopPhi(Node* input) {
     DCHECK(current_block->is_loop());
     if (auto phi = input->TryCast<Phi>()) {
-      if (phi->is_loop_phi() && phi->merge_state() == current_block->state()) {
+      if (phi->is_loop_phi() && phi->merge_state() == current_loop->state()) {
         return true;
       }
     }
@@ -64,13 +68,19 @@ class LoopOptimizationProcessor {
     // * No hoisting over checks (done eagerly by clearing loop_effects).
     // TODO(olivf): We should enforce loops having a unique entry block at graph
     // building time.
-    if (current_block->predecessor_count() != 2) return false;
-    BasicBlock* loop_entry = current_block->predecessor_at(0);
+    if (current_loop->predecessor_count() != 2) return false;
+    BasicBlock* loop_entry = current_loop->predecessor_at(0);
     if (loop_entry->successors().size() != 1) {
       return false;
     }
     if (IsConstantNode(input->opcode())) return true;
-    return input->owner() != current_block;
+    BasicBlock* find = input->owner();
+    // TODO(olivf): Make this fast.
+    while (find) {
+      find = find->dominator();
+      if (find == loop_entry) return false;
+    }
+    return true;
   }
 
   ProcessResult Process(LoadTaggedFieldForContextSlot* ltf,
@@ -122,27 +132,68 @@ class LoopOptimizationProcessor {
     return ProcessResult::kContinue;
   }
 
-  ProcessResult Process(CheckMaps* maps, const ProcessingState& state) {
+  ProcessResult ProcessCheck1(Node* check, const ProcessingState& state) {
     DCHECK(loop_effects);
+    DCHECK_EQ(check->input_count(), 1);
     // Conservatively not hoist map checks if we ever deoptimized this function
     // to avoid deopt loops.
     if (was_deoptimized) return ProcessResult::kContinue;
-    ValueNode* object = maps->receiver_input().node();
+    ValueNode* object = check->input(0).node();
     if (IsLoopPhi(object)) {
       return ProcessResult::kContinue;
     }
-    if (!loop_effects->unstable_aspects_cleared && CanHoist(maps)) {
-      if (auto j = current_block->predecessor_at(0)
+    if (!loop_effects->unstable_aspects_cleared && CanHoist(check)) {
+      if (auto j = current_loop->predecessor_at(0)
                        ->control_node()
                        ->TryCast<CheckpointedJump>()) {
-        maps->SetEagerDeoptInfo(zone, j->eager_deopt_info()->top_frame(),
-                                maps->eager_deopt_info()->feedback_to_update());
+        check->SetEagerDeoptInfo(
+            zone, j->eager_deopt_info()->top_frame(),
+            check->eager_deopt_info()->feedback_to_update());
       } else {
         return ProcessResult::kContinue;
       }
       return ProcessResult::kHoist;
     }
     return ProcessResult::kContinue;
+  }
+
+  ProcessResult Process(CheckMaps* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckSmi* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckString* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckedSmiUntag* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckValue* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckInt32Condition* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckNumber* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckHeapObject* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckedNumberOrOddballToFloat64* check,
+                        ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckedObjectToIndex* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckInstanceType* check, ProcessingState& state) {
+    return ProcessCheck1(check, state);
+  }
+  ProcessResult Process(CheckedInternalizedString* check,
+                        ProcessingState& state) {
+    return ProcessCheck1(check, state);
   }
 
   template <typename NodeT>
@@ -158,8 +209,8 @@ class LoopOptimizationProcessor {
   void PostProcessGraph(Graph* graph) {}
 
   Zone* zone;
-  BasicBlock* current_block;
-  const LoopEffects* loop_effects;
+  BasicBlock* current_loop;
+  const LoopEffects* loop_effects = nullptr;
   bool was_deoptimized;
 };
 
