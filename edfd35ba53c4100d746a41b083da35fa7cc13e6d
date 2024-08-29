@@ -348,6 +348,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89b756dc_5e6b79a6",
+        "filename": "src/wasm/wasm-code-pointer-table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-08-29T07:42:56Z",
+      "side": 1,
+      "message": "Yeah, this is the same pattern, just that the locking operation in your example is to making the page writable, which I called unlocking the page.\nMaybe there\u0027s a better word than unlocked to avoid the confusion?\nE.g.:\n* SetEntrypointWithWriteScope\n* SetEntrypointUnprotected",
+      "parentUuid": "fbfdb8f1_ac2f8600",
+      "range": {
+        "startLine": 83,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "edfd35ba53c4100d746a41b083da35fa7cc13e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e485f2b6_a05e305d",
         "filename": "src/wasm/wasm-code-pointer-table.h",
         "patchSetId": 11
