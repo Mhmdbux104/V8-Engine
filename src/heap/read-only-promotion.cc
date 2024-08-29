@@ -68,15 +68,13 @@ class Committee final {
                              accepted_subgraph.end());
     }
 
-    // Return promotees as a sorted list. Note that sorting uses object
-    // addresses; the list order is deterministic only if heap layout
-    // itself is deterministic (see v8_flags.predictable).
-    // We must use full pointer comparison here as some objects may be located
-    // in trusted space, outside of the main pointer compression cage.
+    // Return promotees as unsorted vector. Note that while absolute addresses
+    // may change (because of e.g. OS allocation of pages being
+    // non-deterministic), the relative order of objects will be deterministic
+    // as the Heap keeps pages in a list and using `HeapObjectIterator` will
+    // always walk this list deterministically.
     std::vector<Tagged<HeapObject>> promotees{promo_accepted_.begin(),
                                               promo_accepted_.end()};
-    std::sort(promotees.begin(), promotees.end(), Object::FullPtrComparer());
-
     return promotees;
   }
 
