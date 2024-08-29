@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a36a38_1d430d43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-29T14:12:04Z",
+      "side": 1,
+      "message": "PTAL.\n\nReviewers\u0027 guidance: I recommend starting with `wasm-objects.h`.",
+      "revId": "591d4700e6886088218203c88b3e1a775606bc04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
