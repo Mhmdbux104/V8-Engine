@@ -16,6 +16,212 @@
       "message": "still lgtm",
       "revId": "69e44d89d442b3a5506320fc214adf18d2b9f8bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d483ff05_83e35528",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-29T11:36:28Z",
+      "side": 1,
+      "message": "Surprisingly small CL for such a big change!",
+      "revId": "69e44d89d442b3a5506320fc214adf18d2b9f8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c259f66_cfe4769a",
+        "filename": "BUILD.gn",
+        "patchSetId": 31
+      },
+      "lineNbr": 2723,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-29T11:36:28Z",
+      "side": 1,
+      "message": "note for a future reader: discussed offline that it\u0027s not feasible to have this as a runtime flag, because we\u0027d need low-level flag checks and keeping old vs new code synchronized would be fragile",
+      "range": {
+        "startLine": 2723,
+        "startChar": 2,
+        "endLine": 2723,
+        "endChar": 17
+      },
+      "revId": "69e44d89d442b3a5506320fc214adf18d2b9f8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8815a26_0b2b9af1",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-29T11:36:28Z",
+      "side": 1,
+      "message": "will we be able to get rid of these too at some point? If yes, please add a TODO",
+      "range": {
+        "startLine": 66,
+        "startChar": 39,
+        "endLine": 66,
+        "endChar": 71
+      },
+      "revId": "69e44d89d442b3a5506320fc214adf18d2b9f8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac0ff56_48215d70",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-29T11:36:28Z",
+      "side": 1,
+      "message": "nit: enable_if_t (and _v for the ::value ones)",
+      "range": {
+        "startLine": 280,
+        "startChar": 26,
+        "endLine": 280,
+        "endChar": 35
+      },
+      "revId": "69e44d89d442b3a5506320fc214adf18d2b9f8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f79f57f_0b9bc593",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-29T11:36:28Z",
+      "side": 1,
+      "message": "nit: spelling",
+      "range": {
+        "startLine": 212,
+        "startChar": 18,
+        "endLine": 212,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5e423841_0b4427f7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/objects/js-function-inl.h",
+              "range": {
+                "startLine": 194,
+                "startChar": 0,
+                "endLine": 195,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(saelo): consider adding a MaybeGetCode method instead.\n"
+            },
+            {
+              "path": "src/objects/js-function-inl.h",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "  // TODO(saelo): consider adding a MaybeGetCode method instead.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "69e44d89d442b3a5506320fc214adf18d2b9f8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01077630_45c2feaf",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-29T11:36:28Z",
+      "side": 1,
+      "message": "when is there no code? please document.",
+      "range": {
+        "startLine": 214,
+        "startChar": 4,
+        "endLine": 214,
+        "endChar": 23
+      },
+      "revId": "69e44d89d442b3a5506320fc214adf18d2b9f8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518d0591_9daf0fab",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-29T11:36:28Z",
+      "side": 1,
+      "message": "also here",
+      "range": {
+        "startLine": 326,
+        "startChar": 24,
+        "endLine": 326,
+        "endChar": 33
+      },
+      "revId": "69e44d89d442b3a5506320fc214adf18d2b9f8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32af0d52_91b0b53d",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-29T11:36:28Z",
+      "side": 1,
+      "message": "can we make this a `Union\u003cJSFunction,FeedbackCell\u003e`?",
+      "range": {
+        "startLine": 1247,
+        "startChar": 40,
+        "endLine": 1247,
+        "endChar": 50
+      },
+      "revId": "69e44d89d442b3a5506320fc214adf18d2b9f8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
