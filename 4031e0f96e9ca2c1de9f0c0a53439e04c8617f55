@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb61e995_b5b44a02",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-29T08:53:02Z",
+      "side": 1,
+      "message": "Ok, nice, that\u0027ll simplify things again a bit more. Just to double check, why don\u0027t we need the `CreateAndAttachFeedbackVector` that install baseline will potentially do?",
+      "parentUuid": "74c36794_fc2f3a72",
+      "revId": "4031e0f96e9ca2c1de9f0c0a53439e04c8617f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3ed1232_83046fb5",
         "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
         "patchSetId": 27
@@ -65,6 +83,24 @@
       "writtenOn": "2024-08-28T21:52:45Z",
       "side": 1,
       "message": "I think by if-defing out the call in OptimizeCodeOrTailCallOptimizedCodeSlot (see main comment) we can actually just do `CHECK(!V8_ENABLE_LEAPTIERING_BOOL)` here",
+      "revId": "4031e0f96e9ca2c1de9f0c0a53439e04c8617f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd0de2fe_b4c6fe9d",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-29T08:53:02Z",
+      "side": 1,
+      "message": "The function is then unused, so it\u0027s entirely behind `#ifndef V8_ENABLE_LEAPTIERING` now",
+      "parentUuid": "e3ed1232_83046fb5",
       "revId": "4031e0f96e9ca2c1de9f0c0a53439e04c8617f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
