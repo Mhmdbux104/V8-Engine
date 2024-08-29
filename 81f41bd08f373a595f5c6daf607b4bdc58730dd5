@@ -16,6 +16,373 @@
       "message": "PTAL, thanks",
       "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe29630_9ae02323",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "LGTM with a bunch of comments and clarifying questions. 😊",
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0873ce_bbe3aff4",
+        "filename": "src/builtins/builtins-number-tsa.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "Why is this not `__ Parameter`? Is this not an assembler function? (Does it emit an extra `--debug-code` type check?)",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 29
+      },
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d1b7034_fef29189",
+        "filename": "src/builtins/builtins-number-tsa.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "I know this is in line with CSA but would it be possible (outside of this change) to derive the type from the descriptor? It doesn\u0027t seem to have any type information, does it? It would certainly be nice if we could do something like `Parameter\u003cDescriptor, Descriptor::kContext\u003e()` that would just return a `V\u003cContext\u003e` in this case based on the signature of this builtin.",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 63
+      },
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7333707_8903cf12",
+        "filename": "src/builtins/builtins-number-tsa.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "Not sure how easy that would be, so it might be a good temporary solution to move this into one of the assemblers as a helper, e.g. `UpdateFeedbackOnException(catch_block)` or something similar?",
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13bd1ca2_150286e2",
+        "filename": "src/builtins/builtins-utils-gen.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "Why do we need a `catch_block` here as well as in the builtins-specific code (i.e. the\n```\n  Block* catch_block \u003d __ NewBlock();\n  CatchScope catch_scope(Asm(), catch_block);\n```\nin the BitwiseNot)?",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 41
+      },
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f7daeb_a907aaaf",
+        "filename": "src/builtins/number-builtins-reducer-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "IIRC in Turboshaft we could just use `__ Bind(label)` and if it doesn\u0027t bind (when it doesn\u0027t have a predecessor) then it will just not do anything on the statements below trying to emit instructions.\nIs there a reason why this doesn\u0027t work this way for builtins?\n\nAlso: For a built-in, there isn\u0027t any magic surrounding code, so the behavior should be fairly deterministic, so in which cases could the `BIND` fail then?",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee81d8a_39760c14",
+        "filename": "src/builtins/number-builtins-reducer-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "Nit: I\u0027d assume that something like this would be nicer but not sure if `__ CombineFeedback` supports an OpIndex:\n```\nV\u003cWord32\u003e new_feedback \u003d __ Select\u003cWord32\u003e(__ IsSmi(temp),\n  BinaryOperationFeedback::kSignedSmall, BinaryOperationFeedback::kNumber));\n__ CombineFeedback(new_feedback);\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 7
+      },
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cbac6fb_64bb7a66",
+        "filename": "src/builtins/number-builtins-reducer-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "`bigint_value`?",
+      "range": {
+        "startLine": 41,
+        "startChar": 24,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0908192_63591d8f",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "Nit: Also add a code comment here similar to the store?",
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0a4c9e_6b03ff14",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "Nit `\u003d feedback_`, so we emit one less operation?",
+      "range": {
+        "startLine": 269,
+        "startChar": 29,
+        "endLine": 269,
+        "endChar": 60
+      },
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a03900_2310c66a",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "Nit: Do the same as above?",
+      "range": {
+        "startLine": 279,
+        "startChar": 29,
+        "endLine": 279,
+        "endChar": 60
+      },
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f97c2a_0df35c6d",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "Nit: In Turboshaft we tried to be more explicit on operation names, should we call this `SmiBitwiseOr`?",
+      "range": {
+        "startLine": 327,
+        "startChar": 9,
+        "endLine": 327,
+        "endChar": 14
+      },
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f92a32d_24d02da7",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "What\u0027s the advantage of re-exposing this? Why would I prefer to use `IsUndefined` over `__ IsUndefined`? Follow-up: Isn\u0027t there a huge risk, that we\u0027ll see both variants in builtins as they can be used interchangeably?",
+      "range": {
+        "startLine": 346,
+        "startChar": 2,
+        "endLine": 348,
+        "endChar": 3
+      },
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fbe25a3_4a619464",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "Doesn\u0027t this do the same as you did in the `BitwiseNot` manually? Can we already remove it in the builtin?",
+      "range": {
+        "startLine": 411,
+        "startChar": 7,
+        "endLine": 411,
+        "endChar": 17
+      },
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef04fb14_07f90f32",
+        "filename": "src/codegen/turboshaft-builtins-assembler-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "Nice simplification!",
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db76979_d18f1ded",
+        "filename": "src/compiler/turboshaft/define-assembler-macros.inc",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "Nit: In this case we don\u0027t require a `;` after the macro invocation, while in line 26 we require it. We might want to use the `do { ...} while(false)` just for the sake of preventing annoying compiler errors in non-slow-dcheck-enabled builds.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef5a87d_eb0ea02c",
+        "filename": "src/interpreter/interpreter-generator-tsa.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-29T12:53:48Z",
+      "side": 1,
+      "message": "Is it strictly necessary to do this at the same time as converting the built-in to Turboshaft or could you have a turboshaft builtin but the interpreter still using the Turbofan codegen? (I\u0027m having difficulties bringing the interpreter generator changes in connection with the builtin TSA that is used at mksnapshot time.)",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 80
+      },
+      "revId": "81f41bd08f373a595f5c6daf607b4bdc58730dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
