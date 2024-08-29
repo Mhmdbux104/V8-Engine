@@ -16,6 +16,57 @@
       "message": "PTAL.\n\nReviewers\u0027 guidance: I recommend starting with `wasm-objects.h`.",
       "revId": "591d4700e6886088218203c88b3e1a775606bc04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71ac2ebd_97d6aa42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-08-29T14:41:20Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "591d4700e6886088218203c88b3e1a775606bc04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901b9f74_e5f35ff1",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2156,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-08-29T14:41:20Z",
+      "side": 1,
+      "message": "We should validate this via `DCHECK_NULL(wasm::GetWasmImportWrapperCache()-\u003eFindWrapper(call_target))`;.",
+      "revId": "591d4700e6886088218203c88b3e1a775606bc04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "205ce89e_bf73c9a8",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2161,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-08-29T14:41:20Z",
+      "side": 1,
+      "message": "We have three places that perform a cache lookup, and in the end we always want to have an entry in the cache.\n\nWhat about\n1) Doing the lookup before the if (`wasm::WasmCode*\u0026 cache_slot \u003d lookup_cache_[call_target];`),\n2) here: `DCHECK(cache_slot \u003d\u003d nullptr || cache_slot \u003d\u003d code);`,\n3) using `cache_slot \u003d\u003d nullptr` for \"didn\u0027t exist before\", below, and\n4) `cache_slot \u003d code` for updates?",
+      "revId": "591d4700e6886088218203c88b3e1a775606bc04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
