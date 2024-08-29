@@ -1139,6 +1139,27 @@ class JSIteratorResult : public JSObject {
   OBJECT_CONSTRUCTORS(JSIteratorResult, JSObject);
 };
 
+class JSClassDecoratorContextObject : public JSObject {
+ public:
+  DECL_ACCESSORS(kind, Tagged<Object>)
+  DECL_ACCESSORS(name, Tagged<Object>)
+  DECL_ACCESSORS(addInitializer, Tagged<Object>)
+
+  // Layout description.
+#define JS_CLASS_DECORATOR_CONTEXT_OBJECT_FIELDS(V) \
+  V(kKindOffset, kTaggedSize)                       \
+  V(kNameOffset, kTaggedSize)                       \
+  V(kAddInitializerOffset, kTaggedSize)             \
+  /* Total size. */                                 \
+  V(kSize, 0)
+
+  DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize,
+                                JS_CLASS_DECORATOR_CONTEXT_OBJECT_FIELDS)
+#undef JS_CLASS_DECORATOR_CONTEXT_OBJECT_FIELDS
+
+  OBJECT_CONSTRUCTORS(JSClassDecoratorContextObject, JSObject);
+};
+
 // JSGlobalProxy's prototype must be a JSGlobalObject or null,
 // and the prototype is hidden. JSGlobalProxy always delegates
 // property accesses to its prototype if the prototype is not null.

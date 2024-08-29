@@ -3521,6 +3521,23 @@ Handle<JSAsyncFromSyncIterator> Factory::NewJSAsyncFromSyncIterator(
   return iterator;
 }
 
+Handle<JSClassDecoratorContextObject> Factory::NewJSClassDecoratorContextObject(
+    DirectHandle<String> name,
+    DirectHandle<JSFunction> add_initializer_function) {
+  DirectHandle<Map> map(
+      isolate()->native_context()->js_class_decorator_context_object_map(),
+      isolate());
+  Handle<JSClassDecoratorContextObject> context_object =
+      Cast<JSClassDecoratorContextObject>(
+          NewJSObjectFromMap(map, AllocationType::kYoung));
+  DisallowGarbageCollection no_gc;
+  Tagged<JSClassDecoratorContextObject> raw = *context_object;
+  raw->set_kind(*class_string(), SKIP_WRITE_BARRIER);
+  raw->set_name(*name, SKIP_WRITE_BARRIER);
+  raw->set_addInitializer(*add_initializer_function, SKIP_WRITE_BARRIER);
+  return context_object;
+}
+
 Handle<JSMap> Factory::NewJSMap() {
   DirectHandle<Map> map(isolate()->native_context()->js_map_map(), isolate());
   Handle<JSMap> js_map = Cast<JSMap>(NewJSObjectFromMap(map));

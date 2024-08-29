@@ -288,6 +288,9 @@ template <>
 struct CastTraits<FreshlyAllocatedBigInt> : public CastTraits<BigInt> {};
 template <>
 struct CastTraits<JSIteratorResult> : public CastTraits<JSObject> {};
+template <>
+struct CastTraits<JSClassDecoratorContextObject> : public CastTraits<JSObject> {
+};
 
 template <>
 struct CastTraits<DeoptimizationFrameTranslation>

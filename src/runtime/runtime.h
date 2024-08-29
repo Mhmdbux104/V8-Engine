@@ -90,12 +90,14 @@ namespace internal {
   F(ThrowSuperNotCalled, 0, 1)                    \
   F(ThrowUnsupportedSuperError, 0, 1)
 
-#define FOR_EACH_INTRINSIC_CLASSES(F, I)    \
-  FOR_EACH_THROWING_INTRINSIC_CLASSES(F, I) \
-  F(DefineClass, -1 /* >= 3 */, 1)          \
-  F(LoadFromSuper, 3, 1)                    \
-  F(LoadKeyedFromSuper, 3, 1)               \
-  F(StoreKeyedToSuper, 4, 1)                \
+#define FOR_EACH_INTRINSIC_CLASSES(F, I)     \
+  FOR_EACH_THROWING_INTRINSIC_CLASSES(F, I)  \
+  F(DefineClass, -1 /* >= 3 */, 1)           \
+  F(ApplyDecoratorsToClassDefinition, -1, 1) \
+  F(LoadFromSuper, 3, 1)                     \
+  F(LoadKeyedFromSuper, 3, 1)                \
+  F(RunExtraInitializers, 2, 1)              \
+  F(StoreKeyedToSuper, 4, 1)                 \
   F(StoreToSuper, 4, 1)
 
 #define FOR_EACH_INTRINSIC_COLLECTIONS(F, I) \
