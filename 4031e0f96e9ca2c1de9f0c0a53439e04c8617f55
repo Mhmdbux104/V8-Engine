@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afea6cc3_5b30a28a",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-29T09:08:05Z",
+      "side": 1,
+      "message": "Ah right, nevermind, we must have a FeedbackVector at this point, so that\u0027s not necessary.",
+      "parentUuid": "2bf0313e_7ccfa5b5",
+      "revId": "4031e0f96e9ca2c1de9f0c0a53439e04c8617f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3ed1232_83046fb5",
