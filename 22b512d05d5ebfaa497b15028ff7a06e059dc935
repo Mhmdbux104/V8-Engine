@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "635ed099_0c197121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-08-29T14:50:09Z",
+      "side": 1,
+      "message": "PTAL; this is unchanged, only rebased, but PS4 had the wrong parent commit, so the diff was huge and caused all votes to be dropped. PS5 is pretty identical to PS3 again.",
+      "revId": "22b512d05d5ebfaa497b15028ff7a06e059dc935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
