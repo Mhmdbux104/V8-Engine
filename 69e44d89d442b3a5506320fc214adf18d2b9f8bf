@@ -105,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b38c0d02_be2d159b",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-29T12:06:27Z",
+      "side": 1,
+      "message": "Left a TODO now.",
+      "parentUuid": "eb65689c_bc5652b8",
+      "range": {
+        "startLine": 66,
+        "startChar": 39,
+        "endLine": 66,
+        "endChar": 71
+      },
+      "revId": "69e44d89d442b3a5506320fc214adf18d2b9f8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ac0ff56_48215d70",
@@ -118,6 +142,30 @@
       "writtenOn": "2024-08-29T11:36:28Z",
       "side": 1,
       "message": "nit: enable_if_t (and _v for the ::value ones)",
+      "range": {
+        "startLine": 280,
+        "startChar": 26,
+        "endLine": 280,
+        "endChar": 35
+      },
+      "revId": "69e44d89d442b3a5506320fc214adf18d2b9f8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6869c9d6_9b5d1308",
+        "filename": "src/objects/heap-object.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-29T12:06:27Z",
+      "side": 1,
+      "message": "Hm right, but this is the case for all routines around here as well. Should I try to change all of them instead in a follow-up CL?",
+      "parentUuid": "6ac0ff56_48215d70",
       "range": {
         "startLine": 280,
         "startChar": 26,
@@ -179,6 +227,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce30d35_e0f9ffb6",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-29T12:06:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f79f57f_0b9bc593",
+      "range": {
+        "startLine": 212,
+        "startChar": 18,
+        "endLine": 212,
+        "endChar": 27
+      },
+      "revId": "69e44d89d442b3a5506320fc214adf18d2b9f8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01077630_45c2feaf",
@@ -192,6 +264,30 @@
       "writtenOn": "2024-08-29T11:36:28Z",
       "side": 1,
       "message": "when is there no code? please document.",
+      "range": {
+        "startLine": 214,
+        "startChar": 4,
+        "endLine": 214,
+        "endChar": 23
+      },
+      "revId": "69e44d89d442b3a5506320fc214adf18d2b9f8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bfa1afb_299fa975",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-29T12:06:27Z",
+      "side": 1,
+      "message": "Done. I plan to remove `HasCode` in the future, then I\u0027ll switch this to a `MaybeGetCode`",
+      "parentUuid": "01077630_45c2feaf",
       "range": {
         "startLine": 214,
         "startChar": 4,
@@ -225,6 +321,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b8e254_e5e4a122",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-29T12:06:27Z",
+      "side": 1,
+      "message": "Same here, maybe a follow-up for the other routines around here as well?",
+      "parentUuid": "518d0591_9daf0fab",
+      "range": {
+        "startLine": 326,
+        "startChar": 24,
+        "endLine": 326,
+        "endChar": 33
+      },
+      "revId": "69e44d89d442b3a5506320fc214adf18d2b9f8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32af0d52_91b0b53d",
@@ -238,6 +358,30 @@
       "writtenOn": "2024-08-29T11:36:28Z",
       "side": 1,
       "message": "can we make this a `Union\u003cJSFunction,FeedbackCell\u003e`?",
+      "range": {
+        "startLine": 1247,
+        "startChar": 40,
+        "endLine": 1247,
+        "endChar": 50
+      },
+      "revId": "69e44d89d442b3a5506320fc214adf18d2b9f8bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00bcf6b2_e200ee26",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1247,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-29T12:06:27Z",
+      "side": 1,
+      "message": "Hm so we cannot change it just here since the method overrides another one. I think right now we expect the host to always be one of these two types. If you think it\u0027d be useful to express that through such a union type, I can give that a try in a follow-up CL.",
+      "parentUuid": "32af0d52_91b0b53d",
       "range": {
         "startLine": 1247,
         "startChar": 40,
