@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75287621_355c0f6a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2156,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-29T15:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "901b9f74_e5f35ff1",
+      "revId": "591d4700e6886088218203c88b3e1a775606bc04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "205ce89e_bf73c9a8",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-08-29T14:41:20Z",
       "side": 1,
       "message": "We have three places that perform a cache lookup, and in the end we always want to have an entry in the cache.\n\nWhat about\n1) Doing the lookup before the if (`wasm::WasmCode*\u0026 cache_slot \u003d lookup_cache_[call_target];`),\n2) here: `DCHECK(cache_slot \u003d\u003d nullptr || cache_slot \u003d\u003d code);`,\n3) using `cache_slot \u003d\u003d nullptr` for \"didn\u0027t exist before\", below, and\n4) `cache_slot \u003d code` for updates?",
+      "revId": "591d4700e6886088218203c88b3e1a775606bc04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143eef9c_c5af878a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2161,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-29T15:15:54Z",
+      "side": 1,
+      "message": "There is a difference between \"we have a cache entry, and its value is `nullptr`\" and \"we have no cache entry\": in the former case, we know it\u0027s not a wrapper, in the latter case we know nothing. `cache_slot \u003d\u003d nullptr` wouldn\u0027t allow me to distinguish these cases, would it?\n\nI\u0027ve extended the comment to clarify this distinction.",
+      "parentUuid": "205ce89e_bf73c9a8",
       "revId": "591d4700e6886088218203c88b3e1a775606bc04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
