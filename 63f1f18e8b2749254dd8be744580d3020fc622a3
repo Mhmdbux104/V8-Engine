@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b5ef28_21997e46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-29T16:33:49Z",
+      "side": 1,
+      "message": "The merge request is in https://g-issues.chromium.org/issues/361611791",
+      "revId": "63f1f18e8b2749254dd8be744580d3020fc622a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
