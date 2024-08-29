@@ -761,6 +761,11 @@ ImportCallKind ResolvedWasmImport::ComputeKind(
   if (well_known_status_ == WellKnownImport::kLinkError) {
     return ImportCallKind::kLinkError;
   }
+  // TODO(jkummerow): It would be nice to return {kJSFunctionArityMatch} here
+  // whenever {well_known_status_ != kGeneric}, so that the generic wrapper
+  // can be used instead of a compiled wrapper; but that requires adding
+  // support for calling bound functions to the generic wrapper first.
+
   // For JavaScript calls, determine whether the target has an arity match.
   if (IsJSFunction(*callable_)) {
     auto function = Cast<JSFunction>(callable_);
@@ -1862,10 +1867,9 @@ bool InstanceBuilder::ProcessImportedFunction(
   auto js_receiver = Cast<JSReceiver>(value);
   const FunctionSig* expected_sig = module_->functions[func_index].sig;
   uint32_t sig_index = module_->functions[func_index].sig_index;
-  uint32_t canonical_type_index =
-      module_->isorecursive_canonical_type_ids[sig_index];
+  uint32_t canonical_sig_index = module_->canonical_sig_id(sig_index);
   ResolvedWasmImport resolved(trusted_instance_data, func_index, js_receiver,
-                              expected_sig, canonical_type_index,
+                              expected_sig, canonical_sig_index,
                               preknown_import);
   if (resolved.well_known_status() != WellKnownImport::kGeneric &&
       v8_flags.trace_wasm_inlining) {
@@ -1909,20 +1913,24 @@ bool InstanceBuilder::ProcessImportedFunction(
       NativeModule* native_module = trusted_instance_data->native_module();
       int expected_arity = static_cast<int>(expected_sig->parameter_count());
       WasmImportWrapperCache* cache = GetWasmImportWrapperCache();
-      uint32_t canonical_type_index =
-          module_->isorecursive_canonical_type_ids
-              [module_->functions[func_index].sig_index];
+      uint32_t canonical_sig_id =
+          module_->canonical_sig_id(module_->functions[func_index].sig_index);
       WasmCodeRefScope code_ref_scope;
-      WasmCode* wasm_code = cache->MaybeGet(kind, canonical_type_index,
-                                            expected_arity, kNoSuspend);
+      WasmCode* wasm_code =
+          cache->MaybeGet(kind, canonical_sig_id, expected_arity, kNoSuspend);
       if (wasm_code == nullptr) {
-        WasmImportWrapperCache::ModificationScope cache_scope(cache);
-        WasmCompilationResult result =
-            compiler::CompileWasmCapiCallWrapper(native_module, expected_sig);
-        WasmImportWrapperCache::CacheKey key(kind, canonical_type_index,
-                                             expected_arity, kNoSuspend);
-        wasm_code = cache_scope.AddWrapper(key, std::move(result),
-                                           WasmCode::Kind::kWasmToCapiWrapper);
+        {
+          WasmImportWrapperCache::ModificationScope cache_scope(cache);
+          WasmCompilationResult result =
+              compiler::CompileWasmCapiCallWrapper(native_module, expected_sig);
+          WasmImportWrapperCache::CacheKey key(kind, canonical_sig_index,
+                                               expected_arity, kNoSuspend);
+          wasm_code = cache_scope.AddWrapper(
+              key, std::move(result), WasmCode::Kind::kWasmToCapiWrapper);
+        }
+        // To avoid lock order inversion, code printing must happen after the
+        // end of the {cache_scope}.
+        wasm_code->MaybePrint();
         isolate_->counters()->wasm_generated_code_size()->Increment(
             wasm_code->instructions().length());
         isolate_->counters()->wasm_reloc_size()->Increment(
@@ -1949,11 +1957,17 @@ bool InstanceBuilder::ProcessImportedFunction(
       // determined by refcounting.
       WasmCompilationResult result = compiler::CompileWasmJSFastCallWrapper(
           native_module, expected_sig, js_receiver);
-      WasmImportWrapperCache::ModificationScope cache_scope(
-          GetWasmImportWrapperCache());
-      WasmImportWrapperCache::CacheKey dummy_key(kind, 0, 0, kNoSuspend);
-      WasmCode* wasm_code = cache_scope.AddWrapper(
-          dummy_key, std::move(result), WasmCode::Kind::kWasmToJsWrapper);
+      WasmCode* wasm_code;
+      {
+        WasmImportWrapperCache::ModificationScope cache_scope(
+            GetWasmImportWrapperCache());
+        WasmImportWrapperCache::CacheKey dummy_key(kind, 0, 0, kNoSuspend);
+        wasm_code = cache_scope.AddWrapper(dummy_key, std::move(result),
+                                           WasmCode::Kind::kWasmToJsWrapper);
+      }
+      // To avoid lock order inversion, code printing must happen after the
+      // end of the {cache_scope}.
+      wasm_code->MaybePrint();
       imported_entry.SetCompiledWasmToJs(isolate_, js_receiver, wasm_code,
                                          kNoSuspend, expected_sig);
       break;
@@ -1981,12 +1995,11 @@ bool InstanceBuilder::ProcessImportedFunction(
             shared->internal_formal_parameter_count_without_receiver();
       }
 
-      uint32_t canonical_type_index =
-          module_->isorecursive_canonical_type_ids
-              [module_->functions[func_index].sig_index];
+      uint32_t canonical_sig_id =
+          module_->canonical_sig_id(module_->functions[func_index].sig_index);
       WasmImportWrapperCache* cache = GetWasmImportWrapperCache();
       WasmCodeRefScope code_ref_scope;
-      WasmCode* wasm_code = cache->MaybeGet(kind, canonical_type_index,
+      WasmCode* wasm_code = cache->MaybeGet(kind, canonical_sig_id,
                                             expected_arity, resolved.suspend());
       if (!wasm_code) {
         // This should be a very rare fallback case. We expect that the
@@ -1997,15 +2010,24 @@ bool InstanceBuilder::ProcessImportedFunction(
         WasmCompilationResult result = compiler::CompileWasmImportCallWrapper(
             &env, kind, expected_sig, source_positions, expected_arity,
             resolved.suspend());
-        WasmImportWrapperCache::ModificationScope cache_scope(cache);
-        WasmImportWrapperCache::CacheKey key(
-            kind, canonical_type_index, expected_arity, resolved.suspend());
-        // Now that we have the lock (in the form of the cache_scope), check
-        // again whether another thread has just created the wrapper.
-        wasm_code = cache_scope[key];
-        if (!wasm_code) {
-          wasm_code = cache_scope.AddWrapper(key, std::move(result),
-                                             WasmCode::Kind::kWasmToJsWrapper);
+        bool code_is_new = false;
+        {
+          WasmImportWrapperCache::ModificationScope cache_scope(cache);
+          WasmImportWrapperCache::CacheKey key(
+              kind, canonical_sig_id, expected_arity, resolved.suspend());
+          // Now that we have the lock (in the form of the cache_scope), check
+          // again whether another thread has just created the wrapper.
+          wasm_code = cache_scope[key];
+          if (!wasm_code) {
+            wasm_code = cache_scope.AddWrapper(
+                key, std::move(result), WasmCode::Kind::kWasmToJsWrapper);
+            code_is_new = true;
+          }
+        }
+        if (code_is_new) {
+          // To avoid lock order inversion, code printing must happen after the
+          // end of the {cache_scope}.
+          wasm_code->MaybePrint();
           isolate_->counters()->wasm_generated_code_size()->Increment(
               wasm_code->instructions().length());
           isolate_->counters()->wasm_reloc_size()->Increment(
@@ -2095,7 +2117,7 @@ bool InstanceBuilder::InitializeImportedIndirectFunctionTable(
     }
 
     uint32_t canonical_sig_index =
-        target_module->isorecursive_canonical_type_ids[function.sig_index];
+        target_module->canonical_sig_id(function.sig_index);
 #if !V8_ENABLE_DRUMBRAKE
     SBXCHECK(FunctionSigMatchesTable(
         canonical_sig_index, trusted_instance_data->module(), table_index));
@@ -2436,9 +2458,8 @@ int InstanceBuilder::ProcessImports(
           return -1;
         }
         Handle<WasmTagObject> imported_tag = Cast<WasmTagObject>(value);
-        if (!imported_tag->MatchesSignature(
-                module_->isorecursive_canonical_type_ids
-                    [module_->tags[import.index].sig_index])) {
+        if (!imported_tag->MatchesSignature(module_->canonical_sig_id(
+                module_->tags[import.index].sig_index))) {
           thrower_->LinkError(
               "%s: imported tag does not match the expected type",
               ImportName(index).c_str());
@@ -2776,7 +2797,7 @@ void InstanceBuilder::ProcessExports(
                   trusted_instance_data->tags_table()->get(exp.index)),
               isolate_);
           uint32_t canonical_sig_index =
-              module_->isorecursive_canonical_type_ids[tag.sig_index];
+              module_->canonical_sig_id(tag.sig_index);
           // TODO(42204563): Support shared tags.
           wrapper = WasmTagObject::New(isolate_, tag.sig, canonical_sig_index,
                                        tag_object, trusted_instance_data);
