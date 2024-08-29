@@ -394,6 +394,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e1ca07_a5ebe076",
+        "filename": "src/wasm/wasm-code-pointer-table.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-08-29T09:04:46Z",
+      "side": 1,
+      "message": "I went with SetEntrypointWithWriteScope",
+      "parentUuid": "277e3bc8_30aca9f1",
+      "range": {
+        "startLine": 83,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "edfd35ba53c4100d746a41b083da35fa7cc13e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e485f2b6_a05e305d",
