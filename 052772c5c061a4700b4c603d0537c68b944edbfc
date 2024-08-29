@@ -131,6 +131,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7efdf27a_9170ddc1",
+        "filename": "src/regexp/regexp-bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-08-29T15:28:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6b125be7_30e7dd89",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 20
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c41bcd7a_a8bd4906",
         "filename": "src/regexp/regexp-compiler.cc",
         "patchSetId": 2
@@ -340,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "884035d1_d5d2d5ee",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-08-29T15:28:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "34573f5a_85ef0b5c",
+      "range": {
+        "startLine": 619,
+        "startChar": 39,
+        "endLine": 619,
+        "endChar": 41
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62ef94a4_2e5a6a61",
@@ -377,6 +425,30 @@
       "side": 1,
       "message": "Yeah I didn\u0027t want to sprinkle AVX all over the place. (I actually used `VBROADCAST` in my initial prototype before relying only on SSSE3). I only used AVX in one place where we can actually save a full instruction. Here we could save a micro-op. Not sure if that\u0027s worth it.",
       "parentUuid": "62ef94a4_2e5a6a61",
+      "range": {
+        "startLine": 629,
+        "startChar": 2,
+        "endLine": 631,
+        "endChar": 41
+      },
+      "revId": "052772c5c061a4700b4c603d0537c68b944edbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c138d4_27bc1bca",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-08-29T15:28:42Z",
+      "side": 1,
+      "message": "makes sense 😊",
+      "parentUuid": "efd9012e_695645b9",
       "range": {
         "startLine": 629,
         "startChar": 2,
