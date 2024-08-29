@@ -16,6 +16,29 @@
       "message": "PTAL.",
       "revId": "422a0c7926409328cbf5dd8648b08953945fbe35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379b37e7_c1720338",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-29T17:25:19Z",
+      "side": 1,
+      "message": "any clue what reason (b) might have been? It\u0027s been a great mystery ever since the PPC port was upstreamed into this repository: https://codereview.chromium.org/866843003/diff/40001/src/base/platform/platform-posix.cc",
+      "range": {
+        "startLine": 358,
+        "startChar": 7,
+        "endLine": 358,
+        "endChar": 60
+      },
+      "revId": "422a0c7926409328cbf5dd8648b08953945fbe35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
