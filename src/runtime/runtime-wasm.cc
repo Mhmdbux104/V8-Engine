@@ -414,6 +414,7 @@ RUNTIME_FUNCTION(Runtime_WasmAllocateFeedbackVector) {
 }
 
 namespace {
+<<<<<<< HEAD   (6becda Version 12.0.267.35)
 void ReplaceWrapper(Isolate* isolate, Handle<WasmInstanceObject> instance,
                     int function_index, Handle<Code> wrapper_code) {
   Handle<WasmInternalFunction> internal =
@@ -423,6 +424,19 @@ void ReplaceWrapper(Isolate* isolate, Handle<WasmInstanceObject> instance,
   Handle<JSFunction> exported_function =
       WasmInternalFunction::GetOrCreateExternal(internal);
   exported_function->set_code(*wrapper_code);
+=======
+void ReplaceJSToWasmWrapper(
+    Isolate* isolate,
+    DirectHandle<WasmTrustedInstanceData> trusted_instance_data,
+    int function_index, DirectHandle<Code> wrapper_code) {
+  Tagged<WasmFuncRef> func_ref;
+  CHECK(trusted_instance_data->try_get_func_ref(function_index, &func_ref));
+  Tagged<JSFunction> external_function;
+  CHECK(func_ref->internal(isolate)->try_get_external(&external_function));
+  if (external_function->shared()->HasWasmJSFunctionData()) return;
+  CHECK(external_function->shared()->HasWasmExportedFunctionData());
+  external_function->UpdateCode(*wrapper_code);
+>>>>>>> CHANGE (7860c9 [wasm] Skip WasmJSFunctions in js-to-wasm wrapper tier-up)
   Tagged<WasmExportedFunctionData> function_data =
       exported_function->shared()->wasm_exported_function_data();
   function_data->set_wrapper_code(*wrapper_code);
