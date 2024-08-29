@@ -544,6 +544,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4374fef9_0b955cdb",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-29T16:05:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5199c86e_8a93c76c",
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edd2c2ca_14a6a7ed",
@@ -557,6 +575,24 @@
       "writtenOn": "2024-08-21T19:07:26Z",
       "side": 1,
       "message": "Since you\u0027re just checking the phase here, no need to make a new `Handle`. You can inline `Cast\u003cModuleRequest\u003e(module_requests-\u003eget(i))-\u003ephase()`.",
+      "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50190b66_3072ba5b",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-08-29T16:05:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "edd2c2ca_14a6a7ed",
       "revId": "cbae9d260a2184bd0a00b063682c235d2068bae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
