@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "584d87ff_45b06af8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-29T09:28:27Z",
+      "side": 1,
+      "message": "lgtm % comments\n\nawesome job. can\u0027t wait",
+      "revId": "4a7bce8146807d1684242d49d44294a68967311d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae5963bb_3c094c5a",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-29T09:28:27Z",
+      "side": 1,
+      "message": "can you add a comment that it is installed bellow. otherwise it might be a bit confusing.",
+      "revId": "4a7bce8146807d1684242d49d44294a68967311d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f1011b5_3f571676",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-29T09:28:27Z",
+      "side": 1,
+      "message": "not needed anymore.",
+      "revId": "4a7bce8146807d1684242d49d44294a68967311d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b82010f_f008e15e",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-29T09:28:27Z",
+      "side": 1,
+      "message": "I wonder if this should be lifted out to feedback-vector.h so we we can de-duplicate this code between the architectures.",
+      "revId": "4a7bce8146807d1684242d49d44294a68967311d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
