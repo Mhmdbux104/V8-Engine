@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff94a3a_a6216e4f",
+        "filename": "BUILD.gn",
+        "patchSetId": 28
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07e5d4d5_85255aed",
+      "range": {
+        "startLine": 498,
+        "startChar": 2,
+        "endLine": 498,
+        "endChar": 63
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d79b2253_122327dd",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-07T12:08:40Z",
       "side": 1,
       "message": "Wouldn\u0027t you need to free the shared space LABs of client isolates as well?",
+      "range": {
+        "startLine": 3715,
+        "startChar": 2,
+        "endLine": 3715,
+        "endChar": 11
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7017213c_bbb28998",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3715,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "We do this when we start incremental marking for shared-space isolate (incremental-marking.cc:365).",
+      "parentUuid": "d79b2253_122327dd",
       "range": {
         "startLine": 3715,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3d7524_7ae086db",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ac6b4cb_458b5387",
+      "range": {
+        "startLine": 1751,
+        "startChar": 54,
+        "endLine": 1751,
+        "endChar": 75
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf277c23_fedcf6c1",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-08-07T12:08:40Z",
       "side": 1,
       "message": "I think there is another issue that is not yet addressed. This only covers Scanveges on the main thread. You could iirc get a Scavenge on a background thread, that may also promote objects to shared space. If that happens while incremental marking is active on the main thread, you will have the same problem again, wouldn\u0027t you?",
+      "range": {
+        "startLine": 403,
+        "startChar": 19,
+        "endLine": 403,
+        "endChar": 42
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "465458ee_4e97b56d",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "Should be fixed now with the compaction space for shared allocations.",
+      "parentUuid": "cf277c23_fedcf6c1",
       "range": {
         "startLine": 403,
         "startChar": 19,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4199069a_6c2ddbaf",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5364595_f2157fa7",
+      "range": {
+        "startLine": 404,
+        "startChar": 6,
+        "endLine": 404,
+        "endChar": 40
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7d96bb1_4ade02fb",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-08-07T12:08:40Z",
       "side": 1,
       "message": "What is the diff between this method and `StartBlackAllocation`? It\u0027s currently unclear to me why they need to be separate.",
+      "range": {
+        "startLine": 428,
+        "startChar": 25,
+        "endLine": 428,
+        "endChar": 46
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc994507_588b7b19",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "Actually, they must be the same, i.e, we still need to reset the freelist after promotion (since it may allocate on non-black pages). Thanks, fixed.",
+      "parentUuid": "b7d96bb1_4ade02fb",
       "range": {
         "startLine": 428,
         "startChar": 25,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1688005_7fe13c16",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "We have the invariant that no objects on black allocated pages are marked before we fix the marking bits (`MarkingHelper::ShouldMarkObject` guards against this). We keep, however, the old-to-shared remembered set, so we don\u0027t clear the POINTERS_TO_HERE_ARE_INTERESTING_FLAG for the shared pages.\n\nThe previous PS was actually not checking `ShouldMarkObject` when we iterated OLD_TO_SHARED when collecting the shared heap. I fixed it now, so removing this DCHECK works fine on tests. We have the invariant now that nothing is marked on a black page.",
+      "parentUuid": "21e68a06_f9678379",
+      "range": {
+        "startLine": 971,
+        "startChar": 21,
+        "endLine": 971,
+        "endChar": 37
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c38a531b_84a588f1",
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af3a2d51_1853d093",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "Done (the function is removed).",
+      "parentUuid": "c38a531b_84a588f1",
+      "range": {
+        "startLine": 985,
+        "startChar": 9,
+        "endLine": 985,
+        "endChar": 25
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa21d67d_e5be384a",
@@ -198,6 +390,30 @@
       "writtenOn": "2024-08-07T12:08:40Z",
       "side": 1,
       "message": "Add a bug number",
+      "range": {
+        "startLine": 986,
+        "startChar": 9,
+        "endLine": 986,
+        "endChar": 13
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc199d82_f107ca0e",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "Done (tghe function is removed).",
+      "parentUuid": "fa21d67d_e5be384a",
       "range": {
         "startLine": 986,
         "startChar": 9,
@@ -233,6 +449,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "769e6645_99cdee05",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "In the world with inlined mark-bits we want to avoid (or wont be able) to look into the bitmap, so I think that the pattern should stay uniform.",
+      "parentUuid": "4fe504bc_f483c374",
+      "range": {
+        "startLine": 138,
+        "startChar": 29,
+        "endLine": 138,
+        "endChar": 55
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac8d7840_cfd2377e",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 28
@@ -244,6 +484,30 @@
       "writtenOn": "2024-08-07T12:08:40Z",
       "side": 1,
       "message": "Can this be part of stopping incremental marking when entering the atomic pause?",
+      "range": {
+        "startLine": 2531,
+        "startChar": 36,
+        "endLine": 2531,
+        "endChar": 60
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b93479d_a2131937",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2531,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "Good point, done",
+      "parentUuid": "ac8d7840_cfd2377e",
       "range": {
         "startLine": 2531,
         "startChar": 36,
@@ -277,6 +541,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f650a77_9e68f538",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3533,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "We have on-stack Tagged\u003cMap\u003e (not a Handle), which I assume GCMole doesn\u0027t like. I\u0027ve added a comment.",
+      "parentUuid": "cfe5de93_7c0e53b2",
+      "range": {
+        "startLine": 3533,
+        "startChar": 2,
+        "endLine": 3533,
+        "endChar": 15
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5dc2d0d_6f81674e",
@@ -290,6 +578,30 @@
       "writtenOn": "2024-08-07T12:08:40Z",
       "side": 1,
       "message": "Let\u0027s split to\n```\n} else {\n  Tagged\u003cMap\u003e target \u003d TransitionsAccessor::GetTargetFromRaw(raw_target);\n  if (...\n```\nto make it more readable.",
+      "range": {
+        "startLine": 3550,
+        "startChar": 27,
+        "endLine": 3550,
+        "endChar": 33
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11009eeb_3930155c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3550,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5dc2d0d_6f81674e",
       "range": {
         "startLine": 3550,
         "startChar": 27,
@@ -323,6 +635,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f870d65b_b968e0f8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 4843,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "597a794a_76527303",
+      "range": {
+        "startLine": 4843,
+        "startChar": 0,
+        "endLine": 4843,
+        "endChar": 52
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20f4d715_e546dd61",
@@ -336,6 +672,30 @@
       "writtenOn": "2024-08-07T12:08:40Z",
       "side": 1,
       "message": "This is redundant, no? If the flag was set, you would have cleared it in line 5865 above.",
+      "range": {
+        "startLine": 5868,
+        "startChar": 8,
+        "endLine": 5868,
+        "endChar": 66
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0d006e_4aa3f990",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 5868,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "oops, indeed 😊",
+      "parentUuid": "20f4d715_e546dd61",
       "range": {
         "startLine": 5868,
         "startChar": 8,
@@ -369,6 +729,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5293a355_37bc7dc0",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "There is generally not a problem, but it\u0027s nice to have the invariant, e.g. to avoid double accounting or check that we never miss `ShouldMarkObject`).",
+      "parentUuid": "83edaea3_915d4201",
+      "range": {
+        "startLine": 170,
+        "startChar": 7,
+        "endLine": 171,
+        "endChar": 13
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "426f1a69_bcb65d1a",
@@ -392,6 +776,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23473ab_e57fa24e",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "426f1a69_bcb65d1a",
+      "range": {
+        "startLine": 57,
+        "startChar": 36,
+        "endLine": 57,
+        "endChar": 55
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd89d40c_d2a2b6cb",
@@ -405,6 +813,30 @@
       "writtenOn": "2024-08-07T12:08:40Z",
       "side": 1,
       "message": "99% of `process_live_object` is for handling free blocks on the page. A black allocated page should not have any. I think it would be cleaner/simpler to not use `process_live_object` in this case.\nYou also don\u0027t need to update `live_bytes` for each object, since you can just set it to the page\u0027s allocated size.",
+      "range": {
+        "startLine": 1095,
+        "startChar": 6,
+        "endLine": 1095,
+        "endChar": 25
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eeb1036_81f42dc1",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "Since we anyway (for now) have `v8_flags.black_allocated_pages` XOR `v8_flags.sticky_mark_bits`, there is no need to fix up the mark bits. I reworked the CL so that we never pass the black allocated pages to the sweeper.",
+      "parentUuid": "fd89d40c_d2a2b6cb",
       "range": {
         "startLine": 1095,
         "startChar": 6,
@@ -461,6 +893,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22dc301d_7db2f747",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf20d353_0909f4ba",
+      "range": {
+        "startLine": 1385,
+        "startChar": 0,
+        "endLine": 1385,
+        "endChar": 21
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbbd8fa7_1b91a81c",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de5a5ada_1de8868a",
+      "range": {
+        "startLine": 1385,
+        "startChar": 31,
+        "endLine": 1385,
+        "endChar": 50
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a8c299b_08937207",
@@ -474,6 +954,30 @@
       "writtenOn": "2024-08-07T12:08:40Z",
       "side": 1,
       "message": "In this case the array would be on a large page, would\u0027t we shrink the page if the array is trimmed?",
+      "range": {
+        "startLine": 6221,
+        "startChar": 19,
+        "endLine": 6221,
+        "endChar": 33
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "333f4270_e4f93c56",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 6221,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T11:36:42Z",
+      "side": 1,
+      "message": "I don\u0027t see any logic to do that, but it sholdn\u0027t anyway affect the BLACK_ALLOCATED flag?",
+      "parentUuid": "5a8c299b_08937207",
       "range": {
         "startLine": 6221,
         "startChar": 19,
