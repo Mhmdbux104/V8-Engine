@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "174e7417_60da3b8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-29T13:51:18Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "ef0ef3c4bd115d147113542fa8a76930bc166ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e10e616_4b9fd4bd",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-08-29T13:51:18Z",
+      "side": 1,
+      "message": "Note: this is still required for two of the tests in this file (Regress13231 and SuspendCallRef), not because JSPI depends on it, but to check the interaction of the two features.",
+      "revId": "ef0ef3c4bd115d147113542fa8a76930bc166ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
