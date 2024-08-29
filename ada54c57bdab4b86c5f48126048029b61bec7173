@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "513b7bc8_9919a729",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-08-29T13:10:42Z",
+      "side": 1,
+      "message": "PTAL. The build https://ci.chromium.org/ui/p/v8/builders/try/v8_android_arm_verify_deterministic_dbg/b8738266482142833409/infra ran on this CL and captured the stdout. Can be seen e.g. here:\nhttps://cas-viewer.appspot.com/projects/chromium-swarm/instances/default_instance/blobs/05faa1e0b966bb34df39c0c5fb7d71ba2df75ea952f107eff9cb2aafd1028fca/1670/tree\n\nNote that the logs indeed differ when the snapshots differ. But they even differ some more...",
+      "revId": "ada54c57bdab4b86c5f48126048029b61bec7173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
