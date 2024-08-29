@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "995905a5_31a7056a",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-29T10:42:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae5963bb_3c094c5a",
+      "revId": "4a7bce8146807d1684242d49d44294a68967311d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f1011b5_3f571676",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "597f8f01_3bd94a80",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-29T10:42:26Z",
+      "side": 1,
+      "message": "Ah yes!",
+      "parentUuid": "7f1011b5_3f571676",
+      "revId": "4a7bce8146807d1684242d49d44294a68967311d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b82010f_f008e15e",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-08-29T09:28:27Z",
       "side": 1,
       "message": "I wonder if this should be lifted out to feedback-vector.h so we we can de-duplicate this code between the architectures.",
+      "revId": "4a7bce8146807d1684242d49d44294a68967311d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf16f8c_950736a6",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-29T10:42:26Z",
+      "side": 1,
+      "message": "How about this? I\u0027m now also using it from LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot",
+      "parentUuid": "4b82010f_f008e15e",
       "revId": "4a7bce8146807d1684242d49d44294a68967311d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
