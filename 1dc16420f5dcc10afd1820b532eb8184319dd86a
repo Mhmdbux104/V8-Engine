@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53137aca_a7b18a49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-08-29T09:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00b8c82a_beba9c6d",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "1dc16420f5dcc10afd1820b532eb8184319dd86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db543315_3e33ad6b",
@@ -77,6 +101,24 @@
       "writtenOn": "2024-08-29T06:39:43Z",
       "side": 1,
       "message": "Note that the job is never executed if `NodesInUse() \u003d\u003d 0`.  \nThis does not re-organize the free list.  \nIf we want to keep the old behaviour, we can set `pending_ \u003d true` here.",
+      "revId": "1dc16420f5dcc10afd1820b532eb8184319dd86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfe14c6_1b3c6553",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-08-29T09:39:43Z",
+      "side": 1,
+      "message": "I reverted this to the old behaviour, for always re-organizing the free list.",
+      "parentUuid": "4f16562b_ceff22e5",
       "revId": "1dc16420f5dcc10afd1820b532eb8184319dd86a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
