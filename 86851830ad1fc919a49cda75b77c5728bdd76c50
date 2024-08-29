@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da47cdd7_0d9d5836",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-29T18:56:36Z",
+      "side": 1,
+      "message": "This isn\u0027t necessary. Up to you whether you want to land it anyway.",
+      "revId": "86851830ad1fc919a49cda75b77c5728bdd76c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e325d3_05762f6f",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-29T18:56:36Z",
+      "side": 1,
+      "message": "This was the line that mattered. Since this line isn\u0027t changing in this patch, landing this backmerge isn\u0027t necessary. (But it also doesn\u0027t hurt.)",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 61
+      },
+      "revId": "86851830ad1fc919a49cda75b77c5728bdd76c50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
