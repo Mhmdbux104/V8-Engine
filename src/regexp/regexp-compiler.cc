@@ -2958,12 +2958,15 @@ int BoyerMooreLookahead::FindBestInterval(int max_number_of_chars,
 // nibble_table is only used for SIMD variants and encodes the same information
 // as boolean_skip_table but in only 128 bits. It contains 16 bytes where the
 // index into the table represent low nibbles of a character, and the stored
-// byte is a bitset representing matching high nibbles. E.g. to store the
-// character 'b' (0x62) in the nibble table, we set the 6th bit in row 2.
+// byte is either one of the following:
+// - If low nibbles are unique, a bitset representing matching high nibbles.
+// E.g. to store the character 'b' (0x62), we set the 6th bit in row 2.
+// - If low nibbles are not unique, the character itself.
+// E.g. to store the character 'b' (0x62), the second row has the value 0x62.
 int BoyerMooreLookahead::GetSkipTable(
     int min_lookahead, int max_lookahead,
     DirectHandle<ByteArray> boolean_skip_table,
-    DirectHandle<ByteArray> nibble_table) {
+    DirectHandle<ByteArray> nibble_table, bool* lo_nibbles_unique) {
   const int kSkipArrayEntry = 0;
   const int kDontSkipArrayEntry = 1;
 
@@ -2971,6 +2974,8 @@ int BoyerMooreLookahead::GetSkipTable(
               boolean_skip_table->length());
   if (!nibble_table.is_null()) {
     std::memset(nibble_table->begin(), 0, nibble_table->length());
+    DCHECK_NOT_NULL(lo_nibbles_unique);
+    *lo_nibbles_unique = true;
   }
 
   for (int i = max_lookahead; i >= min_lookahead; i--) {
@@ -2982,13 +2987,30 @@ int BoyerMooreLookahead::GetSkipTable(
       DCHECK(bitset[j]);  // Sanity check.
       boolean_skip_table->set(j, kDontSkipArrayEntry);
       if (!nibble_table.is_null()) {
-        int lo_nibble = j & 0x0f;
-        int hi_nibble = (j >> 4) & 0x07;
-        int row = nibble_table->get(lo_nibble);
+        DCHECK_NOT_NULL(lo_nibbles_unique);
+        uint8_t lo_nibble = j & 0x0f;
+        uint8_t hi_nibble = (j >> 4) & 0x07;
+        uint8_t row = nibble_table->get(lo_nibble);
+        *lo_nibbles_unique &= row == 0;
         row |= 1 << hi_nibble;
         nibble_table->set(lo_nibble, row);
       }
       bitset.reset(j);
+    }
+  }
+
+  if (lo_nibbles_unique != nullptr && *lo_nibbles_unique) {
+    // Replace bitmask of high nibbles with actual values.
+    for (int i = 0; i < RegExpMacroAssembler::kNibbleTableRows; i++) {
+      uint8_t row = nibble_table->get(i);
+      uint8_t high_nibble = base::bits::CountTrailingZeros(row);
+      if (high_nibble < kBitsPerByte) {
+        uint8_t val = high_nibble << 4 | i;
+        DCHECK_LE(val, 0x7f);
+        nibble_table->set(i, val);
+      } else {
+        DCHECK_EQ(row, 0);
+      }
     }
   }
 
@@ -2999,6 +3021,7 @@ int BoyerMooreLookahead::GetSkipTable(
 // See comment above on the implementation of GetSkipTable.
 void BoyerMooreLookahead::EmitSkipInstructions(RegExpMacroAssembler* masm) {
   const int kSize = RegExpMacroAssembler::kTableSize;
+  const int kRows = RegExpMacroAssembler::kNibbleTableRows;
 
   int min_lookahead = 0;
   int max_lookahead = 0;
@@ -3055,18 +3078,18 @@ void BoyerMooreLookahead::EmitSkipInstructions(RegExpMacroAssembler* masm) {
   Handle<ByteArray> boolean_skip_table =
       factory->NewByteArray(kSize, AllocationType::kOld);
   Handle<ByteArray> nibble_table;
+  bool lo_nibbles_unique;
   if (v8_flags.regexp_simd) {
     // The current implementation is tailored specifically for 128-bit tables.
-    DCHECK_EQ(kSize, 128);
-    nibble_table =
-        factory->NewByteArray(kSize / kBitsPerByte, AllocationType::kOld);
+    static_assert(kSize == 128);
+    nibble_table = factory->NewByteArray(kRows, AllocationType::kOld);
   }
-  int skip_distance = GetSkipTable(min_lookahead, max_lookahead,
-                                   boolean_skip_table, nibble_table);
+  int skip_distance =
+      GetSkipTable(min_lookahead, max_lookahead, boolean_skip_table,
+                   nibble_table, &lo_nibbles_unique);
   DCHECK_NE(0, skip_distance);
-
   masm->SkipUntilBitInTable(max_lookahead, boolean_skip_table, nibble_table,
-                            skip_distance);
+                            skip_distance, lo_nibbles_unique);
 }
 
 /* Code generation for choice nodes.

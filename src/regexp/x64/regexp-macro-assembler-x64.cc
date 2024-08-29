@@ -603,7 +603,8 @@ void RegExpMacroAssemblerX64::CheckBitInTable(
 
 void RegExpMacroAssemblerX64::SkipUntilBitInTable(
     int cp_offset, Handle<ByteArray> table,
-    Handle<ByteArray> nibble_table_array, int advance_by) {
+    Handle<ByteArray> nibble_table_array, int advance_by,
+    bool lo_nibbles_unique) {
   Label cont, scalar_repeat;
 
   // To use the SIMD variant we require SSSE3 as there is no shuffle equivalent
@@ -622,7 +623,6 @@ void RegExpMacroAssemblerX64::SkipUntilBitInTable(
     // Fallback to scalar version if there are less than kCharsPerVector chars
     // left in the subject.
     CheckPosition(cp_offset + kCharsPerVector, &scalar);
-
     // Load table and mask constants.
     // For a description of the table layout, check the comment on
     // BoyerMooreLookahead::GetSkipTable in regexp-compiler.cc.
@@ -633,9 +633,12 @@ void RegExpMacroAssemblerX64::SkipUntilBitInTable(
     __ Move(r11, 0x0f0f0f0f'0f0f0f0f);
     __ movq(nibble_mask, r11);
     __ Movddup(nibble_mask, nibble_mask);
-    XMMRegister hi_nibble_lookup_mask = xmm3;
-    __ Move(r11, 0x80402010'08040201);
-    __ movq(hi_nibble_lookup_mask, r11);
+    XMMRegister hi_nibble_lookup_mask = no_dreg;
+    if (!lo_nibbles_unique) {
+      hi_nibble_lookup_mask = xmm3;
+      __ Move(r11, 0x80402010'08040201);
+      __ movq(hi_nibble_lookup_mask, r11);
+    }
 
     Bind(&simd_repeat);
     // Load next characters into vector.
@@ -651,29 +654,38 @@ void RegExpMacroAssemblerX64::SkipUntilBitInTable(
       __ Movdqa(lo_nibbles, nibble_mask);
       __ Andps(lo_nibbles, lo_nibbles, input_vec);
     }
-    // Extract high nibbles.
-    // hi_nibbles = (input >> 4) & 0x0f
-    __ Psrlw(input_vec, uint8_t{4});
-    XMMRegister hi_nibbles = ReassignRegister(input_vec);
-    __ Andps(hi_nibbles, hi_nibbles, nibble_mask);
+    XMMRegister hi_nibbles = no_dreg;
+    if (!lo_nibbles_unique) {
+      // Extract high nibbles.
+      // hi_nibbles = (input >> 4) & 0x0f
+      __ Psrlw(input_vec, uint8_t{4});
+      hi_nibbles = ReassignRegister(input_vec);
+      __ Andps(hi_nibbles, hi_nibbles, nibble_mask);
+    }
 
     // Get rows of nibbles table based on low nibbles.
     // row = nibble_table[lo_nibbles]
     XMMRegister row = xmm6;
     __ Pshufb(row, nibble_table, lo_nibbles);
 
-    // Check if high nibble is set in row.
-    // bitmask = 1 << (hi_nibbles & 0x7)
-    //         = hi_nibbles_lookup_mask[hi_nibbles] & 0x7
-    // Note: The hi_nibbles & 0x7 part is implicitly executed, as pshufb sets
-    // the result byte to zero if bit 7 is set in the source byte.
-    XMMRegister bitmask = xmm7;
-    __ Pshufb(bitmask, hi_nibble_lookup_mask, hi_nibbles);
-
-    // result = row & bitmask == bitmask
+    // If low nibbles are unique, row contains the character we are looking for.
+    // Otherwise it is a bitmask representing matching high nibbles.
     XMMRegister result = ReassignRegister(row);
-    __ Andps(result, result, bitmask);
-    __ Pcmpeqb(result, result, bitmask);
+    if (lo_nibbles_unique) {
+      __ Pcmpeqb(result, result, input_vec);
+    } else {
+      // Check if high nibble is set in row.
+      // bitmask = 1 << (hi_nibbles & 0x7)
+      //         = hi_nibbles_lookup_mask[hi_nibbles] & 0x7
+      // Note: The hi_nibbles & 0x7 part is implicitly executed, as pshufb sets
+      // the result byte to zero if bit 7 is set in the source byte.
+      XMMRegister bitmask = xmm7;
+      __ Pshufb(bitmask, hi_nibble_lookup_mask, hi_nibbles);
+
+      // result = row & bitmask == bitmask
+      __ Andps(result, result, bitmask);
+      __ Pcmpeqb(result, result, bitmask);
+    }
 
     // Check if any bit is set.
     // Copy the most significant bit of each result byte to r11.
