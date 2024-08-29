@@ -3,6 +3,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00b8c82a_beba9c6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T08:38:10Z",
+      "side": 1,
+      "message": "It was a bit misleading to me, as I assumed that the CL parallelizes clearing in multiple threads in the fork-join manner (similar to parallel marking). I think something like \"Make clearing of weak persistents concurrent (with ...)\" would be slightly clearer.",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "1dc16420f5dcc10afd1820b532eb8184319dd86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db543315_3e33ad6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T08:38:10Z",
+      "side": 1,
+      "message": "Can you check the effect of the change on Pinpoint (Speedometer3)? I\u0027m slightly concerned that task-creation/synchronization may introduce slight overhead.",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "1dc16420f5dcc10afd1820b532eb8184319dd86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf45ffa9_c15ee403",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-29T08:38:10Z",
+      "side": 1,
+      "message": "Generally lgtm % a couple of nits/questions.",
+      "revId": "1dc16420f5dcc10afd1820b532eb8184319dd86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f16562b_ceff22e5",
         "filename": "src/heap/cppgc/marker.cc",
         "patchSetId": 3
