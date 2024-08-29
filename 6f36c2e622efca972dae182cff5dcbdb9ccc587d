@@ -101,6 +101,23 @@
       "message": "Deferring this to a wasm owner. Clemens PTAL.",
       "revId": "6f36c2e622efca972dae182cff5dcbdb9ccc587d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7aeb0c_90b6652c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-08-29T09:38:35Z",
+      "side": 1,
+      "message": "Ah, yes, the implementation was initially shared with the Wasm interpreter, which we then removed.\nThis is a debugging-only feature which is not much used, so the exact printing is not too relevant.\n\nThanks for improving this, LGTM.",
+      "revId": "6f36c2e622efca972dae182cff5dcbdb9ccc587d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
