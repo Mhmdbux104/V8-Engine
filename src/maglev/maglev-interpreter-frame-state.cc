@@ -657,6 +657,39 @@ void MergePointInterpreterFrameState::InitializeWithBasicBlock(
   for (Phi* phi : phis_) {
     phi->set_owner(block);
   }
+  block->set_dominator(dominator_);
+}
+
+void MergePointInterpreterFrameState::FindDominator() {
+  DCHECK_EQ(predecessors_so_far(), predecessor_count());
+  DCHECK_NULL(dominator_);
+  std::unordered_set<BasicBlock*> dom;
+  std::list<BasicBlock*> todo;
+  for (int i = 0; i < predecessor_count(); ++i) {
+    todo.push_back(predecessors_[i]);
+  }
+  while (!todo.empty()) {
+    // TODO(olivf): Is this correct? How to do this fast?
+    BasicBlock* cur = todo.front();
+    DCHECK_NOT_NULL(cur);
+    todo.pop_front();
+    if (dom.count(cur)) {
+      dominator_ = cur;
+      break;
+    }
+    dom.insert(cur);
+    if (cur->dominator()) {
+      todo.push_back(cur->dominator());
+    } else {
+      if ((!cur->is_merge_block() && !cur->predecessor()) ||
+          (cur->is_merge_block() && cur->predecessor_count() == 0)) {
+        // entry block
+        dominator_ = cur;
+        break;
+      }
+      // else its ourselves.
+    }
+  }
 }
 
 void MergePointInterpreterFrameState::Merge(
@@ -681,6 +714,9 @@ void MergePointInterpreterFrameState::Merge(
 
   predecessors_so_far_++;
   DCHECK_LE(predecessors_so_far_, predecessor_count_);
+  if (predecessors_so_far_ == predecessor_count_) {
+    FindDominator();
+  }
 }
 
 void MergePointInterpreterFrameState::MergeLoop(
@@ -730,6 +766,10 @@ void MergePointInterpreterFrameState::MergeLoop(
   //    created for inlining is destructed. LoopInfo would then become a stale
   //    pointer.
   ClearLoopInfo();
+
+  if (predecessors_so_far_ == predecessor_count_) {
+    FindDominator();
+  }
 }
 
 bool MergePointInterpreterFrameState::TryMergeLoop(
@@ -804,6 +844,10 @@ bool MergePointInterpreterFrameState::TryMergeLoop(
   predecessors_so_far_++;
   DCHECK_EQ(predecessors_so_far_, predecessor_count_);
   ClearLoopInfo();
+
+  if (predecessors_so_far_ == predecessor_count_) {
+    FindDominator();
+  }
   return true;
 }
 

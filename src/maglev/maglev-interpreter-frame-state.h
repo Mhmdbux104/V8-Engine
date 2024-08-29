@@ -1050,6 +1050,8 @@ class MergePointInterpreterFrameState {
     return result;
   }
 
+  void FindDominator();
+
   int merge_offset_;
 
   int predecessor_count_;
@@ -1057,6 +1059,7 @@ class MergePointInterpreterFrameState {
 
   uint32_t bitfield_;
 
+  BasicBlock* dominator_ = nullptr;
   BasicBlock** predecessors_;
 
   Phi::List phis_;
