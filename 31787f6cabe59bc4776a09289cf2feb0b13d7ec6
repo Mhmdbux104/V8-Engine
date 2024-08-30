@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d78b1ea_0701b04d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-30T10:28:40Z",
+      "side": 1,
+      "message": "Hey Erik!",
+      "revId": "31787f6cabe59bc4776a09289cf2feb0b13d7ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1629678_9aed87c5",
+        "filename": "src/heap/cppgc/memory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-08-30T10:28:40Z",
+      "side": 1,
+      "message": "This should do a `msmet()`? How is this passing the bots? :)",
+      "range": {
+        "startLine": 73,
+        "startChar": 15,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "31787f6cabe59bc4776a09289cf2feb0b13d7ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
