@@ -246,7 +246,11 @@ class TrapHandlerTest : public TestWithIsolate,
     RemoveVectoredExceptionHandler(g_registered_handler);
     g_registered_handler = nullptr;
     g_test_handler_executed = true;
+#if V8_HOST_ARCH_ARM64
+    exception->ContextRecord->Pc = g_recovery_address;
+#else   // V8_HOST_ARCH_ARM64
     exception->ContextRecord->Rip = g_recovery_address;
+#endif  // V8_HOST_ARCH_ARM64
     return EXCEPTION_CONTINUE_EXECUTION;
   }
 #endif
