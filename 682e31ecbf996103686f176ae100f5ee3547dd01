@@ -16,6 +16,23 @@
       "message": "I don\u0027t think this is our issue, but let\u0027s fix it either way.",
       "revId": "682e31ecbf996103686f176ae100f5ee3547dd01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9861bc49_9d0b8ac6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-08-30T08:36:45Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "682e31ecbf996103686f176ae100f5ee3547dd01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
