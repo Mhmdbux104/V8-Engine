@@ -3410,20 +3410,33 @@ void MarkCompactCollector::ClearFlushedJsFunctions() {
   }
 
 #ifdef V8_ENABLE_LEAPTIERING
-  JSDispatchTable* const jdt = GetProcessWideJSDispatchTable();
-  jdt->IterateActiveEntriesIn(
-      heap_->js_dispatch_table_space(), [&](JSDispatchHandle handle) {
-        if (!jdt->HasCode(handle)) return;
-        Tagged<Code> code = jdt->GetCode(handle);
-        if (!InReadOnlySpace(code) && !marking_state_->IsMarked(code)) {
-          // Baseline flushing: if the Code object is no longer alive, it must
-          // have been flushed and so we replace it with the CompileLazy
-          // builtin. Once we use leaptiering on all platforms, we can probably
-          // simplify the other code related to baseline flushing.
-          // TODO(olivf): Should we check that this is baseline code?
-          jdt->SetCode(handle, *BUILTIN_CODE(heap_->isolate(), CompileLazy));
-        }
-      });
+  {
+    // TODO(olivf): This should be done together with sweeping the table.
+    CFIMetadataWriteScope write_scope("JSDispatchTable code flushing");
+    JSDispatchTable* const jdt = GetProcessWideJSDispatchTable();
+    const Address compile_lazy =
+        (*BUILTIN_CODE(heap_->isolate(), CompileLazy)).ptr();
+    const Address compile_lazy_instructions =
+        BUILTIN_CODE(heap_->isolate(), CompileLazy)->instruction_start();
+    jdt->UnsafeIterateActiveEntriesIn(
+        heap_->js_dispatch_table_space(), [&](JSDispatchEntry& entry) {
+          DCHECK(!entry.IsFreelistEntry());
+          // Prevent re-marking through updating.
+          if (!entry.IsMarked()) return;
+          Address content = entry.GetCodePointer();
+          if (content == kNullAddress) return;
+          auto code = Cast<Code>(Tagged<Object>(content));
+          if (!InReadOnlySpace(code) && !marking_state_->IsMarked(code)) {
+            // Baseline flushing: if the Code object is no longer alive, it must
+            // have been flushed and so we replace it with the CompileLazy
+            // builtin. Once we use leaptiering on all platforms, we can
+            // probably simplify the other code related to baseline flushing.
+            DCHECK_EQ(code->kind(), CodeKind::BASELINE);
+            entry.SetCodeAndEntrypointPointer(compile_lazy,
+                                              compile_lazy_instructions);
+          }
+        });
+  }
 #endif  // V8_ENABLE_LEAPTIERING
 }
 
@@ -5530,7 +5543,7 @@ void MarkCompactCollector::UpdatePointersInPointerTables() {
 #ifdef V8_ENABLE_SANDBOX
   // Process an entry of a pointer table, returning either the relocated object
   // or a null pointer if the object wasn't relocated.
-  auto process_entry = [&](Address content) -> Tagged<ExposedTrustedObject> {
+  auto process_entry = [](Address content) -> Tagged<ExposedTrustedObject> {
     Tagged<HeapObject> heap_obj = Cast<HeapObject>(Tagged<Object>(content));
     MapWord map_word = heap_obj->map_word(kRelaxedLoad);
     if (!map_word.IsForwardingAddress()) return {};
@@ -5566,22 +5579,34 @@ void MarkCompactCollector::UpdatePointersInPointerTables() {
 #endif  // V8_ENABLE_SANDBOX
 
 #ifdef V8_ENABLE_LEAPTIERING
-  JSDispatchTable* const jdt = GetProcessWideJSDispatchTable();
-  jdt->IterateActiveEntriesIn(
-      heap_->js_dispatch_table_space(), [&](JSDispatchHandle handle) {
-        if (!jdt->HasCode(handle)) return;
-        Address content = jdt->GetCodeAddress(handle);
-        Tagged<TrustedObject> relocated_object = process_entry(content);
-        if (!relocated_object.is_null()) {
-          CHECK(IsCode(relocated_object));
-          jdt->SetCode(handle, Cast<Code>(relocated_object));
-        } else {
-          // We still need to do SetCode because the InstructionStream object
-          // (to which a pointer is stored in the table) may have moved.
-          // TODO(saelo): can we be smarter here?
-          jdt->SetCode(handle, Cast<Code>(Tagged<Object>(content)));
-        }
-      });
+  {
+    // TODO(olivf): This should be done together with sweeping the table.
+    CFIMetadataWriteScope write_scope("JSDispatchTable sweep");
+    JSDispatchTable* const jdt = GetProcessWideJSDispatchTable();
+    jdt->UnsafeIterateActiveEntriesIn(
+        heap_->js_dispatch_table_space(), [&](JSDispatchEntry& entry) {
+          DCHECK(!entry.IsFreelistEntry());
+          Address content = entry.GetCodePointer();
+          if (content == kNullAddress) return;
+          Tagged<TrustedObject> relocated_object = process_entry(content);
+          if (!relocated_object.is_null()) {
+            CHECK(IsCode(relocated_object));
+            Tagged<Code> relocated_code = Cast<Code>(relocated_object);
+            CHECK(relocated_code->parameter_count() ==
+                      kDontAdaptArgumentsSentinel ||
+                  relocated_code->parameter_count() ==
+                      entry.GetParameterCount());
+            entry.SetCodeAndEntrypointPointer(
+                relocated_code.ptr(), relocated_code->instruction_start());
+          } else {
+            // We still need to do SetCode because the InstructionStream object
+            // (to which a pointer is stored in the table) may have moved.
+            // TODO(saelo): can we be smarter here?
+            entry.SetEntrypointPointer(
+                Cast<Code>(Tagged<Object>(content))->instruction_start());
+          }
+        });
+  }
 #endif  // V8_ENABLE_LEAPTIERING
 }
 
