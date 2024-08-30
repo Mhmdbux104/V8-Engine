@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c582b59_238a29db",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3792,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-08-30T08:37:55Z",
+      "side": 1,
+      "message": "+1 to distinguishing based on the IndirectPointerTag",
+      "parentUuid": "e324616a_7cffcae0",
+      "range": {
+        "startLine": 3792,
+        "startChar": 0,
+        "endLine": 3792,
+        "endChar": 49
+      },
+      "revId": "6de6470389bdb55a2a6121311a983fdf85dc65b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84b58cf3_8f8fe924",
         "filename": "src/execution/isolate-data.h",
         "patchSetId": 18
