@@ -244,7 +244,10 @@ class V8_EXPORT_PRIVATE PagedSpaceBase
 
   // Merges {other} into the current space. Note that this modifies {other},
   // e.g., removes its bump pointer area and resets statistics.
-  void MergeCompactionSpace(CompactionSpace* other);
+  // {from_client_heap} indicates whether the compaction space was allocated on
+  // a client isolate. This can only be true when merging from the shared
+  // compaction space allocated on a client isolate to the main isolate.
+  void MergeCompactionSpace(CompactionSpace* other, bool from_client_heap);
 
   // Refills the free list from the corresponding free list filled by the
   // sweeper.
