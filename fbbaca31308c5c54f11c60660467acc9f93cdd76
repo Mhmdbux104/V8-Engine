@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25926909_76ccebcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-08-30T10:52:35Z",
+      "side": 1,
+      "message": "LGTM! I already like it way more than the CSA. 😊",
+      "revId": "fbbaca31308c5c54f11c60660467acc9f93cdd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
