@@ -39,6 +39,30 @@
       },
       "revId": "31787f6cabe59bc4776a09289cf2feb0b13d7ec6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1ceb33_da673d59",
+        "filename": "src/heap/cppgc/memory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2024-08-30T12:13:58Z",
+      "side": 1,
+      "message": "Fixed the missing memset.",
+      "parentUuid": "b1629678_9aed87c5",
+      "range": {
+        "startLine": 73,
+        "startChar": 15,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "31787f6cabe59bc4776a09289cf2feb0b13d7ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
