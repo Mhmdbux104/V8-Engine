@@ -5548,10 +5548,10 @@ Heap::IncrementalMarkingLimit Heap::IncrementalMarkingLimitReached() {
     return IncrementalMarkingLimit::kNoLimit;
   }
   if (old_generation_space_available == 0) {
-    return IncrementalMarkingLimit::kHardLimit;
+    return IncrementalMarkingLimit::kSoftLimit;
   }
   if (global_memory_available == 0) {
-    return IncrementalMarkingLimit::kHardLimit;
+    return IncrementalMarkingLimit::kSoftLimit;
   }
   return IncrementalMarkingLimit::kSoftLimit;
 }
