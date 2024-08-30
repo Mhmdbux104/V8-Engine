@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5196286_95670f51",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3715,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-30T16:18:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7017213c_bbb28998",
+      "range": {
+        "startLine": 3715,
+        "startChar": 2,
+        "endLine": 3715,
+        "endChar": 11
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ac6b4cb_458b5387",
@@ -473,6 +497,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5b48a0f_95ac0cd0",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-30T16:18:40Z",
+      "side": 1,
+      "message": "I don\u0027t understand why inline markbits would be a problem for large pages. There\u0027s still only a single object so getting to that object\u0027s markbit should be easy. What am I missing?\nAlso, which bitmap are you referring to? With inline markbits there would be no marking bitmap.",
+      "parentUuid": "769e6645_99cdee05",
+      "range": {
+        "startLine": 138,
+        "startChar": 29,
+        "endLine": 138,
+        "endChar": 55
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac8d7840_cfd2377e",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 28
@@ -837,6 +885,30 @@
       "side": 1,
       "message": "Since we anyway (for now) have `v8_flags.black_allocated_pages` XOR `v8_flags.sticky_mark_bits`, there is no need to fix up the mark bits. I reworked the CL so that we never pass the black allocated pages to the sweeper.",
       "parentUuid": "fd89d40c_d2a2b6cb",
+      "range": {
+        "startLine": 1095,
+        "startChar": 6,
+        "endLine": 1095,
+        "endChar": 25
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8339bba9_7bf92bdb",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-30T16:18:40Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "5eeb1036_81f42dc1",
       "range": {
         "startLine": 1095,
         "startChar": 6,

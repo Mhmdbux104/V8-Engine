@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e56351_edb5517f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 5847,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-30T16:18:40Z",
+      "side": 1,
+      "message": "Let\u0027s DCHECK also that the marking bitmap is empty (the bitmap already has a `IsClean()` method).",
+      "range": {
+        "startLine": 5847,
+        "startChar": 6,
+        "endLine": 5847,
+        "endChar": 15
+      },
+      "revId": "1aea1a7640aae6fbbdf92b8316b4a8c6302e4df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ceeee49_f5ead4f1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 5852,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-08-30T16:18:40Z",
+      "side": 1,
+      "message": "The reason this works is because you assume no sticky markbits for now and after the GC all objects are unmarked, right?\nOtherwise, you would need the sweeper to fix up the markbits",
+      "range": {
+        "startLine": 5852,
+        "startChar": 18,
+        "endLine": 5852,
+        "endChar": 35
+      },
+      "revId": "1aea1a7640aae6fbbdf92b8316b4a8c6302e4df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
