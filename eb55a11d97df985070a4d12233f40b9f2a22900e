@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03068dbd_e67a2204",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-30T10:28:49Z",
+      "side": 1,
+      "message": "Let\u0027s maybe add 363177568 here, I think that should fix that bug",
+      "revId": "eb55a11d97df985070a4d12233f40b9f2a22900e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1288691c_87f6179b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-30T10:28:49Z",
+      "side": 1,
+      "message": "Great, thanks!",
+      "revId": "eb55a11d97df985070a4d12233f40b9f2a22900e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3355a807_c23a0d32",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-30T10:28:49Z",
+      "side": 1,
+      "message": "Nit: can this happen outside of the new block, something like:\n```\nDirectHandle\u003cSharedFunctionInfo\u003e sfi \u003d function-\u003eshared();\nDCHECK(sfi-\u003eis_compiled());\nDirectHandle\u003cCode\u003e sfi_code \u003d sfi-\u003eGetCode(isolate);\nif (V8_UNLIKELY(sfi_code-\u003ekind() \u003d\u003d CodeKind::BASELINE \u0026\u0026 !function-\u003ehas_feedback_vector())) {\n      IsCompiledScope is_compiled_scope(function-\u003eshared(), isolate);\n      // ...\n}\nfunction-\u003eUpdateCode(sfi_code);\n```\n\nFine either way though",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 53
+      },
+      "revId": "eb55a11d97df985070a4d12233f40b9f2a22900e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c060faa0_71a7d55b",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-08-30T10:28:49Z",
+      "side": 1,
+      "message": "Should we add a short comment here to explain that we need to create a feedback vector if this is the first time we\u0027re installing baseline code?",
+      "range": {
+        "startLine": 118,
+        "startChar": 14,
+        "endLine": 118,
+        "endChar": 43
+      },
+      "revId": "eb55a11d97df985070a4d12233f40b9f2a22900e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
