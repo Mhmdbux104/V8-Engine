@@ -119,8 +119,14 @@ bool TryHandleWasmTrap(EXCEPTION_POINTERS* exception) {
 
   TH_DCHECK(gLandingPad != 0);
   // Tell the caller to return to the landing pad.
+#if V8_HOST_ARCH_ARM64
+  exception->ContextRecord->Pc = gLandingPad;
+  exception->ContextRecord->x16 = fault_addr;
+#else   // V8_HOST_ARCH_ARM64
+  // X64
   exception->ContextRecord->Rip = gLandingPad;
   exception->ContextRecord->R10 = fault_addr;
+#endif  // V8_HOST_ARCH_ARM64
 #endif
   // We will return to wasm code, so restore the g_thread_in_wasm_code flag.
   g_thread_in_wasm_code = true;
