@@ -415,7 +415,8 @@ class Heap final {
 
   void NotifyOldGenerationExpansion(LocalHeap* local_heap,
                                     AllocationSpace space,
-                                    MutablePageMetadata* chunk);
+                                    MutablePageMetadata* chunk,
+                                    bool from_client_heap = false);
 
   inline Address* NewSpaceAllocationTopAddress();
   inline Address* NewSpaceAllocationLimitAddress();
