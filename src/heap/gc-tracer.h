@@ -331,7 +331,8 @@ class V8_EXPORT_PRIVATE GCTracer {
   // Sample and accumulate bytes allocated since the last GC.
   void SampleAllocation(base::TimeTicks current, size_t new_space_counter_bytes,
                         size_t old_generation_counter_bytes,
-                        size_t embedder_counter_bytes);
+                        size_t embedder_counter_bytes,
+                        size_t external_counter_bytes);
 
   void AddCompactionEvent(double duration, size_t live_bytes_compacted);
 
@@ -351,7 +352,9 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   // Compute the average embedder speed in bytes/millisecond.
   // Returns a conservative value if no events have been recorded.
-  double EmbedderSpeedInBytesPerMillisecond() const;
+  double EmbedderMarkingSpeedInBytesPerMillisecond() const;
+
+  double UnifiedGCSpeedInBytesPerMillisecond() const;
 
   // Average estimaged young generation speed in bytes/millisecond. This factors
   // in concurrency and assumes that the level of concurrency provided by the
@@ -377,7 +380,7 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   // Compute the overall mark compact speed including incremental steps
   // and the final mark-compact step.
-  double CombinedMarkCompactSpeedInBytesPerMillisecond();
+  double OldGenerationSpeedInBytesPerMillisecond() const;
 
   // Allocation throughput in the new space in bytes/millisecond.
   // Returns 0 if no allocation events have been recorded.
@@ -401,6 +404,8 @@ class V8_EXPORT_PRIVATE GCTracer {
   // Returns 0 if no allocation events have been recorded.
   double AllocationThroughputInBytesPerMillisecond(
       std::optional<base::TimeDelta> selected_duration) const;
+
+  double UnifiedAllocationThroughputInBytesPerMillisecond() const;
 
   // Allocation throughput in heap in bytes/milliseconds in the last
   // kThroughputTimeFrameMs seconds.
@@ -446,7 +451,7 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   void RecordGCPhasesHistograms(RecordGCPhasesInfo::Mode mode);
 
-  void RecordEmbedderSpeed(size_t bytes, double duration);
+  void RecordEmbedderMarkingSpeed(size_t bytes, base::TimeDelta duration);
 
   // Returns the average time between scheduling and invocation of an
   // incremental marking task.
@@ -529,7 +534,7 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   std::optional<base::TimeDelta> average_time_to_incremental_marking_task_;
 
-  double recorded_embedder_speed_ = 0.0;
+  ::heap::base::BytesAndDuration recorded_embedder_marking_;
 
   // This is not the general last marking start time as it's only updated when
   // we reach the minimum threshold for code flushing which is 1 sec.
@@ -545,6 +550,7 @@ class V8_EXPORT_PRIVATE GCTracer {
   size_t new_space_allocation_counter_bytes_ = 0;
   size_t old_generation_allocation_counter_bytes_ = 0;
   size_t embedder_allocation_counter_bytes_ = 0;
+  size_t external_allocation_counter_bytes_ = 0;
 
   double combined_mark_compact_speed_cache_ = 0.0;
 
@@ -558,13 +564,24 @@ class V8_EXPORT_PRIVATE GCTracer {
   base::TimeTicks previous_mark_compact_end_time_;
   base::TimeDelta total_duration_since_last_mark_compact_;
 
-  BytesAndDurationBuffer recorded_minor_gcs_total_;
   BytesAndDurationBuffer recorded_compactions_;
   BytesAndDurationBuffer recorded_incremental_mark_compacts_;
   BytesAndDurationBuffer recorded_mark_compacts_;
-  BytesAndDurationBuffer recorded_new_generation_allocations_;
-  BytesAndDurationBuffer recorded_old_generation_allocations_;
-  BytesAndDurationBuffer recorded_embedder_generation_allocations_;
+  ::heap::base::BytesAndDuration recorded_major_total_;
+
+  static constexpr base::TimeDelta kSmoothedAllocationSpeedDecayRate =
+      v8::base::TimeDelta::FromMilliseconds(100);
+
+  ::heap::base::SmoothedBytesAndDuration smoothed_new_generation_allocations_{
+      kSmoothedAllocationSpeedDecayRate};
+  ::heap::base::SmoothedBytesAndDuration smoothed_old_generation_allocations_{
+      kSmoothedAllocationSpeedDecayRate};
+  ::heap::base::SmoothedBytesAndDuration
+      smoothed_embedder_generation_allocations_{
+          kSmoothedAllocationSpeedDecayRate};
+  ::heap::base::SmoothedBytesAndDuration smoothed_external_allocations_{
+      kSmoothedAllocationSpeedDecayRate};
+
   // Estimate for young generation speed. Based on walltime and concurrency
   // estimates.
   BytesAndDurationBuffer recorded_minor_gc_per_thread_;
