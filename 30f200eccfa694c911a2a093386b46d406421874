@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77fc4ef8_04831c8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-08-30T18:22:53Z",
+      "side": 1,
+      "message": "Hi Nico, \n\nhttps://crrev.com/c/5823192 has turned turboshaft-csa on and pntr compressed builds are failing again on s390x, but I think I found out the reason;\n\n- `IsAnyTagged`is returning true here and we do a load32 and compare32 instead of a load64 and compare32:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/s390/instruction-selector-s390.cc;l\u003d254\n\n- loaded_rep() is returning `MachineType::TaggedPointer` even if it\u0027s uncompressed because of this line:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/representations.h;l\u003d773\n\nEssentially it\u0027s returning `TaggedSigned()` whether data is compressed or not which is problem on big endian.\n\nWhat is MachineType and what is it\u0027s difference with MemoryRepresentation and RegisterRepresentation? There are a number of ways to fix this either on s390 or on TS backend, which method would you suggest?",
+      "revId": "30f200eccfa694c911a2a093386b46d406421874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aca7ac95_47a03c99",
