@@ -43,6 +43,7 @@ struct JSDispatchEntry {
 
   inline void SetCodeAndEntrypointPointer(Address new_object,
                                           Address new_entrypoint);
+  inline void SetEntrypointPointer(Address new_entrypoint);
 
   // Make this entry a freelist entry, containing the index of the next entry
   // on the freelist.
@@ -217,6 +218,13 @@ class V8_EXPORT_PRIVATE JSDispatchTable
   // receive the handle of that entry.
   template <typename Callback>
   void IterateActiveEntriesIn(Space* space, Callback callback);
+
+  // Iterate over marked raw entries in the given space.
+  //
+  // DANGER: Callers beware that security guaranties (only code with matching
+  // parameter count must be installed) is your responsability.
+  template <typename Callback>
+  void UnsafeIterateActiveEntriesIn(Space* space, Callback callback);
 
   // The base address of this table, for use in JIT compilers.
   Address base_address() const { return base(); }

@@ -119,6 +119,12 @@ void JSDispatchEntry::SetCodeAndEntrypointPointer(Address new_object,
   entrypoint_.store(new_entrypoint, std::memory_order_relaxed);
 }
 
+void JSDispatchEntry::SetEntrypointPointer(Address new_entrypoint) {
+  DCHECK_EQ(Cast<Code>(Tagged<Object>(GetCodePointer()))->instruction_start(),
+            new_entrypoint);
+  entrypoint_.store(new_entrypoint, std::memory_order_relaxed);
+}
+
 void JSDispatchEntry::MakeFreelistEntry(uint32_t next_entry_index) {
   Address payload = kFreeEntryTag | next_entry_index;
   entrypoint_.store(payload, std::memory_order_relaxed);
@@ -207,6 +213,20 @@ void JSDispatchTable::IterateActiveEntriesIn(Space* space, Callback callback) {
   IterateEntriesIn(space, [&](uint32_t index) {
     if (!at(index).IsFreelistEntry()) {
       callback(IndexToHandle(index));
+    }
+  });
+}
+
+template <typename Callback>
+void JSDispatchTable::UnsafeIterateActiveEntriesIn(Space* space,
+                                                   Callback callback) {
+  IterateEntriesIn(space, [&](uint32_t index) {
+    JSDispatchEntry& e = at(index);
+    // TODO(olivf): This would be faster if the freelist check would only look
+    // at the encoded_word_, since that one is typically what is used in the
+    // callback.
+    if (!e.IsFreelistEntry()) {
+      callback(e);
     }
   });
 }
