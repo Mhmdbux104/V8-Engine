@@ -66,20 +66,23 @@ void EvacuationAllocator::Finalize() {
   }
 
   old_space_allocator()->FreeLinearAllocationArea();
-  heap_->old_space()->MergeCompactionSpace(compaction_spaces_.Get(OLD_SPACE));
+  heap_->old_space()->MergeCompactionSpace(compaction_spaces_.Get(OLD_SPACE),
+                                           false);
 
   code_space_allocator()->FreeLinearAllocationArea();
-  heap_->code_space()->MergeCompactionSpace(compaction_spaces_.Get(CODE_SPACE));
+  heap_->code_space()->MergeCompactionSpace(compaction_spaces_.Get(CODE_SPACE),
+                                            false);
 
   if (shared_space_allocator_) {
+    const bool from_client = !heap_->isolate()->is_shared_space_isolate();
     shared_space_allocator_->FreeLinearAllocationArea();
     heap_->shared_allocation_space()->MergeCompactionSpace(
-        compaction_spaces_.Get(SHARED_SPACE));
+        compaction_spaces_.Get(SHARED_SPACE), from_client);
   }
 
   trusted_space_allocator()->FreeLinearAllocationArea();
   heap_->trusted_space()->MergeCompactionSpace(
-      compaction_spaces_.Get(TRUSTED_SPACE));
+      compaction_spaces_.Get(TRUSTED_SPACE), false);
 }
 
 }  // namespace internal

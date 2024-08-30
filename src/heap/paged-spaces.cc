@@ -99,9 +99,11 @@ void PagedSpaceBase::TearDown() {
   accounting_stats_.Clear();
 }
 
-void PagedSpaceBase::MergeCompactionSpace(CompactionSpace* other) {
+void PagedSpaceBase::MergeCompactionSpace(CompactionSpace* other,
+                                          bool from_client_heap) {
   base::MutexGuard guard(mutex());
 
+  DCHECK_IMPLIES(from_client_heap, other->identity() == SHARED_SPACE);
   DCHECK_NE(NEW_SPACE, identity());
   DCHECK_NE(NEW_SPACE, other->identity());
 
@@ -129,7 +131,7 @@ void PagedSpaceBase::MergeCompactionSpace(CompactionSpace* other) {
   }
   for (auto p : other->GetNewPages()) {
     heap()->NotifyOldGenerationExpansion(heap()->main_thread_local_heap(),
-                                         identity(), p);
+                                         identity(), p, from_client_heap);
   }
 
   DCHECK_EQ(0u, other->Size());
