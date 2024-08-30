@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ecdf4fe_c97e0e57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-08-30T17:24:20Z",
+      "side": 1,
+      "message": "PTAL.\n\nThis is much smaller than it looks: the big new test is just moving existing code. I created that part of the patch by copying the existing test, and then deleting the respective parts of both files that belonged in the other.\nWe could split the `-invalid.js` test similarly, but I didn\u0027t think it was worth the churn.",
+      "revId": "162fd3e80868625a42d08b159853e5b18c0dcee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
