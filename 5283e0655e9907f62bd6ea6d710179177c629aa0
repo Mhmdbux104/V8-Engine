@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b8c3914_22b1351c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-30T15:02:45Z",
+      "side": 1,
+      "message": "I reworked the CL a bit so that the CompactionSpace is aware now if it works across heaps. There is no need to have extra param for MergeCompactionSpace. It\u0027ll also help to fix issue in the black allocation CL.",
+      "revId": "5283e0655e9907f62bd6ea6d710179177c629aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "deba7596_4cea7e54",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-08-30T14:21:57Z",
       "side": 1,
       "message": "Can you use an enum for this instead of a bool (here and in `MergeCompactionSpace`)? I find all the `false` scattered in the code confusing since it\u0027s unclear what they mean.",
+      "range": {
+        "startLine": 419,
+        "startChar": 36,
+        "endLine": 419,
+        "endChar": 57
+      },
+      "revId": "5283e0655e9907f62bd6ea6d710179177c629aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c49f5f_dbb0e05a",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-08-30T15:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deba7596_4cea7e54",
       "range": {
         "startLine": 419,
         "startChar": 36,
