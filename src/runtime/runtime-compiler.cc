@@ -105,6 +105,14 @@ RUNTIME_FUNCTION(Runtime_InstallSFICode) {
   Tagged<SharedFunctionInfo> sfi = function->shared();
   DCHECK(sfi->is_compiled());
   Tagged<Code> sfi_code = sfi->GetCode(isolate);
+  if (sfi_code->kind() == CodeKind::BUILTIN &&
+      !function->has_feedback_vector()) {
+    IsCompiledScope is_compiled_scope(*sfi, isolate);
+    DCHECK(!function->HasAvailableOptimizedCode(isolate));
+    DCHECK(!function->has_feedback_vector());
+    JSFunction::CreateAndAttachFeedbackVector(isolate, function,
+                                              &is_compiled_scope);
+  }
   function->UpdateCode(sfi_code);
   return sfi_code;
 }
