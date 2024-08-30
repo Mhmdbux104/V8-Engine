@@ -39,6 +39,30 @@
       },
       "revId": "422a0c7926409328cbf5dd8648b08953945fbe35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aee0209_a7ad8fc3",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-08-30T11:58:23Z",
+      "side": 1,
+      "message": "I did follow up with our AIX team and they mentioned that (b) could have been referring to the rest of the comment at line 360.\n\nI\u0027ll reformat the comment in a separate CL to remove the ambiguity.",
+      "parentUuid": "379b37e7_c1720338",
+      "range": {
+        "startLine": 358,
+        "startChar": 7,
+        "endLine": 358,
+        "endChar": 60
+      },
+      "revId": "422a0c7926409328cbf5dd8648b08953945fbe35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
