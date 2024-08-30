@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7326cfd9_0099f5f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-30T10:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03068dbd_e67a2204",
+      "revId": "eb55a11d97df985070a4d12233f40b9f2a22900e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1288691c_87f6179b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07822c3_166e9f05",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-30T10:40:36Z",
+      "side": 1,
+      "message": "I wrote it this way so I don\u0027t have to create a handle in the fast case. The block is for the variable to go out of scope to not accidentally use it later. Adding no-gc to make it explicit.",
+      "parentUuid": "3355a807_c23a0d32",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 53
+      },
+      "revId": "eb55a11d97df985070a4d12233f40b9f2a22900e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c060faa0_71a7d55b",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-08-30T10:28:49Z",
       "side": 1,
       "message": "Should we add a short comment here to explain that we need to create a feedback vector if this is the first time we\u0027re installing baseline code?",
+      "range": {
+        "startLine": 118,
+        "startChar": 14,
+        "endLine": 118,
+        "endChar": 43
+      },
+      "revId": "eb55a11d97df985070a4d12233f40b9f2a22900e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f2d017b_1af0ccf7",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-08-30T10:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c060faa0_71a7d55b",
       "range": {
         "startLine": 118,
         "startChar": 14,
