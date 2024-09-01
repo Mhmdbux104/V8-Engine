@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91c9eda8_4b5dbec4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-09-01T11:05:29Z",
+      "side": 1,
+      "message": "I\u0027ve uploaded a POC code on Patchset 7 for an alternative implementation of x64.\nI guess this one may resolve performance concerns. Can you give me some feedback about this direction? If it is okay, I\u0027ll rewrite other architectures.",
+      "parentUuid": "bc443292_eadebfda",
+      "range": {
+        "startLine": 2076,
+        "startChar": 0,
+        "endLine": 2077,
+        "endChar": 57
+      },
+      "revId": "e6b2c33eaeee8091bc3248e4d68a9d4e7f9dcb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a94ec895_2f4555cf",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 6
