@@ -204,6 +204,33 @@ Address Builtins::EntryOf(Builtin builtin, Isolate* isolate) {
   return isolate->builtin_entry_table()[Builtins::ToInt(builtin)];
 }
 
+namespace {
+
+template <Builtin builtin>
+static consteval size_t WasmBuiltinHandleArrayIndex() {
+  size_t index;
+  if constexpr (builtin == Builtin::kWasmToOnHeapWasmToJsTrampoline) {
+    index = 0;
+  } else if constexpr (builtin == Builtin::kWasmToJsWrapperInvalidSig) {
+    index = 1;
+  } else {
+    static_assert(builtin == Builtin::kWasmToJsWrapperAsm);
+    index = 2;
+  }
+  static_assert(Builtins::kWasmIndirectlyCallableBuiltins[index] == builtin);
+  return index;
+}
+
+}  // namespace
+
+// static
+template <Builtin builtin>
+wasm::WasmCodePointerTable::Handle Builtins::WasmBuiltinHandleOf(
+    Isolate* isolate) {
+  return isolate
+      ->wasm_builtin_code_handles()[WasmBuiltinHandleArrayIndex<builtin>()];
+}
+
 // static
 constexpr bool Builtins::IsJSEntryVariant(Builtin builtin) {
   switch (builtin) {
