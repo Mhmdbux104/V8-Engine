@@ -1562,6 +1562,10 @@ void Deoptimizer::DoComputeOutputFrames() {
       }
     }
     function_->reset_tiering_state();
+    if (v8_flags.profile_guided_optimization) {
+      function_->shared()->set_cached_tiering_decision(
+          CachedTieringDecision::kNormal);
+    }
     function_->SetInterruptBudget(isolate_, CodeKind::INTERPRETED_FUNCTION);
     function_->feedback_vector()->set_was_once_deoptimized();
   }

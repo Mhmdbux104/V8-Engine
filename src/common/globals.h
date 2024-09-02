@@ -2400,6 +2400,7 @@ enum class CachedTieringDecision : int32_t {
   kDelayMaglev,
   kEarlyMaglev,
   kEarlyTurbofan,
+  kTurbofanSkipMaglev,
   kNormal,
 };
 
