@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "704547b0_2096d182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-02T13:01:36Z",
+      "side": 1,
+      "message": "That looks very suspicious indeed. `MachineType` is just a `MachineRepresentation` added with a semantic that describes how the value is to be interpreted. Both are TurboFan concepts and are somewhat replaced by Turboshaft\u0027s `RegisterRepresentation` and `MemoryRepresentation` (although not 1 to 1). In the backend the old one is still used that\u0027s why we eventually convert it.\n\nI think the `IsAnyTagged()` predicate is not correct here in the 32 bit case, because it does check for uncompressed tagged values (which should not fit into 32 bits) and this has been incorrect already before my change. My guess is, that this case was actually never hit because, because before my change we should (almost?) always have only compressed tagged values here. So instead of `IsAnyTagged` you should check for `IsAnyCompressed` here. Maybe you also want to add a `DCHECK_EQ(ElementSizeInBits(rep), 32)` here (and `64` for the other case).",
+      "parentUuid": "77fc4ef8_04831c8e",
+      "revId": "30f200eccfa694c911a2a093386b46d406421874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aca7ac95_47a03c99",
@@ -192,6 +210,24 @@
       "side": 1,
       "message": "Hi Nico, I think you replied to my outdated comment, could you please take a look at my comment form Aug 30?",
       "parentUuid": "b07cf48d_ed8e39b7",
+      "revId": "30f200eccfa694c911a2a093386b46d406421874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a8525f7_50af3c38",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-02T13:01:36Z",
+      "side": 1,
+      "message": "Oh I\u0027m sorry.",
+      "parentUuid": "91c2ab39_94ad7a68",
       "revId": "30f200eccfa694c911a2a093386b46d406421874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
