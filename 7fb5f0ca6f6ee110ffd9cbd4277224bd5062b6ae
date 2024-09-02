@@ -39,6 +39,30 @@
       },
       "revId": "7fb5f0ca6f6ee110ffd9cbd4277224bd5062b6ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a4752b_84b08621",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-09-02T18:24:30Z",
+      "side": 1,
+      "message": "This is the configuration that should be come default. I tried it, and at the moment this configuration should work. I think we should leave the value like this, because I don\u0027t think we will ever change the value here.\nIf tests are failing, then I guess we have to change the value.",
+      "parentUuid": "16a7bf35_f198becd",
+      "range": {
+        "startLine": 564,
+        "startChar": 5,
+        "endLine": 564,
+        "endChar": 32
+      },
+      "revId": "7fb5f0ca6f6ee110ffd9cbd4277224bd5062b6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
