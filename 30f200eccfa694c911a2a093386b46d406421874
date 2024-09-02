@@ -158,6 +158,24 @@
       "parentUuid": "20b00c26_2f6c2e33",
       "revId": "30f200eccfa694c911a2a093386b46d406421874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b07cf48d_ed8e39b7",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-02T12:18:34Z",
+      "side": 1,
+      "message": "I don\u0027t think we can say that. Emitting the `BitcastWordPtrToTagged(\u003cuntagged-load\u003e)` is an unsafe pattern in Turboshaft, because our LoadElimination could deduplicate the two untagged loads of the same field (assuming that it cannot be changed by any GC happening in between) which may leave the second use an outdated dangling pointer. Of course this might only trigger issues if you run a test where there is such a case, which might be rare, but we have seen actual crashes with this. So we cannot assume that things are just correct by not doing this handling here.\n\nLet\u0027s do this: Can you please find a simple as possible test that fails with this change and run it with `--trace-turbo` and send me the `.json` files produced by that. If I have that, I might be able to take a closer look into that in the next days.",
+      "parentUuid": "7df51052_39854eb8",
+      "revId": "30f200eccfa694c911a2a093386b46d406421874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
