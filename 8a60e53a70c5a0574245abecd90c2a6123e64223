@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3428eda_79523834",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-09-02T11:26:21Z",
+      "side": 1,
+      "message": "PTAL! I\u0027m not sure how useful that builder still is since we also run various tests in Fuzzilli, but I guess it also doesn\u0027t hurt to have it",
+      "revId": "8a60e53a70c5a0574245abecd90c2a6123e64223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
