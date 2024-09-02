@@ -176,6 +176,24 @@
       "parentUuid": "7df51052_39854eb8",
       "revId": "30f200eccfa694c911a2a093386b46d406421874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91c2ab39_94ad7a68",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-09-02T12:36:13Z",
+      "side": 1,
+      "message": "Hi Nico, I think you replied to my outdated comment, could you please take a look at my comment form Aug 30?",
+      "parentUuid": "b07cf48d_ed8e39b7",
+      "revId": "30f200eccfa694c911a2a093386b46d406421874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
