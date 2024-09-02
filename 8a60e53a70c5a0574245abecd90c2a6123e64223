@@ -16,6 +16,23 @@
       "message": "PTAL! I\u0027m not sure how useful that builder still is since we also run various tests in Fuzzilli, but I guess it also doesn\u0027t hurt to have it",
       "revId": "8a60e53a70c5a0574245abecd90c2a6123e64223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04cb5e44_cae828c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-02T11:39:41Z",
+      "side": 1,
+      "message": "LGTM, I mainly looked at the main.cc since the libreprl is just a version update.",
+      "revId": "8a60e53a70c5a0574245abecd90c2a6123e64223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
