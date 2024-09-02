@@ -3730,8 +3730,15 @@ AllocationBlock* GetAllocation(ValueNode* object) {
 bool MaglevGraphBuilder::CanElideWriteBarrier(ValueNode* object,
                                               ValueNode* value) {
   if (value->Is<RootConstant>()) return true;
+<<<<<<< HEAD   (ba3100 Version 12.6.228.32)
   if (value->Is<SmiConstant>()) return true;
   if (CheckType(value, NodeType::kSmi)) return true;
+=======
+  if (CheckType(value, NodeType::kSmi)) {
+    RecordUseReprHintIfPhi(value, UseRepresentation::kTagged);
+    return true;
+  }
+>>>>>>> CHANGE (165dd8 [maglev] Record phi use as smi when eliding a write barrier)
 
   // No need for a write barrier if both object and value are part of the same
   // folded young allocation.
