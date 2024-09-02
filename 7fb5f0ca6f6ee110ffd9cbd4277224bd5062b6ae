@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "7fb5f0ca6f6ee110ffd9cbd4277224bd5062b6ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16a7bf35_f198becd",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-09-02T13:31:22Z",
+      "side": 1,
+      "message": "Nit: probably best to set it to false, since it was again disabled.",
+      "range": {
+        "startLine": 564,
+        "startChar": 5,
+        "endLine": 564,
+        "endChar": 32
+      },
+      "revId": "7fb5f0ca6f6ee110ffd9cbd4277224bd5062b6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
