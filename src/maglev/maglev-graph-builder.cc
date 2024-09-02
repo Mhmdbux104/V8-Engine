@@ -3806,10 +3806,15 @@ bool MaglevGraphBuilder::EnsureType(ValueNode* node, NodeType type,
   NodeInfo* known_info = GetOrCreateInfoFor(node);
   if (old_type) *old_type = known_info->type();
   if (NodeTypeIs(known_info->type(), type)) return true;
-  known_info->CombineType(type);
-  if (auto phi = node->TryCast<Phi>()) {
+  if (Phi* phi = node->TryCast<Phi>()) {
+    if (phi->is_unmerged_loop_phi()) {
+      // We must be currently inside the loop, therefore we cannot ensure that
+      // the type of the Phi, since we are missing the backedge information.
+      return false;
+    }
     known_info->CombineType(phi->type());
   }
+  known_info->CombineType(type);
   return false;
 }
 
