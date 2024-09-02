@@ -90,6 +90,7 @@ ALL_VARIANT_FLAGS = {
     # Google3 variants.
     "google3_icu": [[]],
     "google3_noicu": [[]],
+    "no_memory_protection_keys": [["--no-memory-protection-keys"]],
 }
 
 # Note these are specifically for the case when Turbofan is either fully
