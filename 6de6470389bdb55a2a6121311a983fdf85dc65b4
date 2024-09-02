@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be09a2e8_e124df1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-02T11:53:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b923d606_7ec9306c",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 10
+      },
+      "revId": "6de6470389bdb55a2a6121311a983fdf85dc65b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d7ae3d4_4516dc38",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-26T13:06:00Z",
       "side": 1,
       "message": "Nit: kTrustedHandleInSharedObjectMarker (capital S), but see below, I\u0027m not sure this is the right way to go",
+      "range": {
+        "startLine": 787,
+        "startChar": 19,
+        "endLine": 787,
+        "endChar": 53
+      },
+      "revId": "6de6470389bdb55a2a6121311a983fdf85dc65b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "659bcddd_d3c74c79",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-02T11:53:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d7ae3d4_4516dc38",
       "range": {
         "startLine": 787,
         "startChar": 19,
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "+1 to distinguishing based on the IndirectPointerTag",
       "parentUuid": "e324616a_7cffcae0",
+      "range": {
+        "startLine": 3792,
+        "startChar": 0,
+        "endLine": 3792,
+        "endChar": 49
+      },
+      "revId": "6de6470389bdb55a2a6121311a983fdf85dc65b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4460db8_e8eca2ff",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3792,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-02T11:53:48Z",
+      "side": 1,
+      "message": "I\u0027ve been looking into this on and off. We can certainly use a similar approach as that used for external pointers and use tags to mark handles (note that the tag would depend on the location of handle/slot, not that of the trusted object).\nI\u0027ll finish updating the CL and upload a new patchset later.\n\nHowever, I\u0027m not sure wasm folks are aligned on this and I\u0027m not 100% sure it will work with how they expect to use shared trusted objects. Sepcifically, I was looking at crrev.com/c/5720728 where Manos is dynamically choosing for the same type whether it would be allocated in the shared or non-shared trusted spaces. It appears that CL assumes that, when reading trusted pointers, they wouldn\u0027t necessarily know whether the slot is in the shared or non-shared spaces, meaning hardcoding a tag (without reading page flags for each object) would be problematic.\n\nI think we should have an offline discussion to align on whether sharedness is always known, memory model, etc.",
+      "parentUuid": "1c582b59_238a29db",
       "range": {
         "startLine": 3792,
         "startChar": 0,
