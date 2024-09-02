@@ -206,6 +206,7 @@ int InterruptBudgetFor(std::optional<CodeKind> code_kind,
                            v8_flags.minimum_invocations_after_ic_update) +
                   v8_flags.invocation_count_for_maglev_with_delay) *
                  bytecode_length;
+        case CachedTieringDecision::kEarlyMaglevPending:
         case CachedTieringDecision::kEarlyMaglev:
         case CachedTieringDecision::kEarlyTurbofan:
           return v8_flags.invocation_count_for_early_optimization *
@@ -217,6 +218,13 @@ int InterruptBudgetFor(std::optional<CodeKind> code_kind,
       }
     }
     return v8_flags.invocation_count_for_maglev * bytecode_length;
+  }
+  // kEarlyMaglev implies the function has not been tiered up to Turbofan, we
+  // delay turbofan compilation in this case.
+  if (cached_tiering_decision == CachedTieringDecision::kEarlyMaglev) {
+    return v8_flags
+               .invocation_count_for_turbofan_if_profile_guided_non_turbofan *
+           bytecode_length;
   }
   return v8_flags.invocation_count_for_turbofan * bytecode_length;
 }
@@ -425,6 +433,7 @@ namespace {
 bool ShouldResetInterruptBudgetByICChange(
     CachedTieringDecision cached_tiering_decision) {
   switch (cached_tiering_decision) {
+    case CachedTieringDecision::kEarlyMaglevPending:
     case CachedTieringDecision::kEarlyMaglev:
     case CachedTieringDecision::kEarlyTurbofan:
       return false;
