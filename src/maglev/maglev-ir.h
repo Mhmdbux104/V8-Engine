@@ -1873,6 +1873,7 @@ class NodeBase : public ZoneObject {
   }
 
   inline void change_input(int index, ValueNode* node);
+  inline void set_or_change_input(int index, ValueNode* node);
 
   void change_representation(ValueRepresentation new_repr) {
     DCHECK_EQ(opcode(), Opcode::kPhi);
@@ -2535,6 +2536,14 @@ inline void NodeBase::change_input(int index, ValueNode* node) {
   input(index) = Input(nullptr);
 #endif
   set_input(index, node);
+}
+
+inline void NodeBase::set_or_change_input(int index, ValueNode* node) {
+  if (input(index).node() == nullptr) {
+    set_input(index, node);
+  } else {
+    change_input(index, node);
+  }
 }
 
 template <>
