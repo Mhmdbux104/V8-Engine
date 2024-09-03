@@ -16,6 +16,23 @@
       "message": "PTAL, this is a follow-up to:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/5817264\n\nwhich was incomplete.",
       "revId": "04404c1961394b4667736ed98f3c0c59068b81b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f62ce1_09d61a5c",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3767,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-03T08:42:14Z",
+      "side": 1,
+      "message": "Can we add a DCHECK that `stack_ptr.get()` equals `stack`?\nEdit: I see that\u0027s it\u0027s kind of redundant with the `SLOW_DCHECK` below, but maybe still worth it to document that assumption and for runs without slow dchecks enabled.",
+      "revId": "04404c1961394b4667736ed98f3c0c59068b81b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
