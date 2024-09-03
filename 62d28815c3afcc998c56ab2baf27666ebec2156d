@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e5c545_9006b6f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-03T14:58:05Z",
+      "side": 1,
+      "message": "lgtm, thanks for fix.",
+      "revId": "62d28815c3afcc998c56ab2baf27666ebec2156d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b03d3b_ca8bf956",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-03T14:58:05Z",
+      "side": 1,
+      "message": "Looks like you don\u0027t need a HandleScope here since you don\u0027t create any handles. Maybe a `DisallowGarbageAllocation no_gc` instead?",
+      "revId": "62d28815c3afcc998c56ab2baf27666ebec2156d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
