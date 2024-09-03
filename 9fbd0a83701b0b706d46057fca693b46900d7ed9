@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40b4808d_4eef9825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-03T09:12:42Z",
+      "side": 1,
+      "message": "The flag didn\u0027t work for a long time and nobody seemed to have noticed. So as option 4) we could just remove the flag completely.",
+      "parentUuid": "be4c48a3_dfb8b4c6",
+      "revId": "9fbd0a83701b0b706d46057fca693b46900d7ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b5da539_590f6398",
         "filename": "tools/testrunner/local/variants.py",
         "patchSetId": 5
