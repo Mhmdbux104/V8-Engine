@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b861beb4_35cdcf8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-03T08:01:14Z",
+      "side": 1,
+      "message": "PTAL, this is a follow-up to:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/5817264\n\nwhich was incomplete.",
+      "revId": "04404c1961394b4667736ed98f3c0c59068b81b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a13cc62_3a047f3b",
+        "filename": "src/wasm/stacks.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-03T08:01:14Z",
+      "side": 0,
+      "message": "Note that the unwinding code itself is still running on the stack that we are retiring, which is why we cannot zap it immediately.\nIn a separate patch I will try to restore the zapping, at least for the non-exceptional case.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 6
+      },
+      "revId": "6c1b81cc32b43d84e6370f9776d7b50c806eec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
