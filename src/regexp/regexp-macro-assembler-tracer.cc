@@ -373,7 +373,7 @@ void RegExpMacroAssemblerTracer::CheckBitInTable(
 
 void RegExpMacroAssemblerTracer::SkipUntilBitInTable(
     int cp_offset, Handle<ByteArray> table, Handle<ByteArray> nibble_table,
-    int advance_by) {
+    int advance_by, bool lo_nibbles_unique) {
   PrintF("SkipUntilBitInTable(cp_offset=%d, advance_by=%d\n  ", cp_offset,
          advance_by);
   for (int i = 0; i < kTableSize; i++) {
@@ -382,27 +382,36 @@ void RegExpMacroAssemblerTracer::SkipUntilBitInTable(
       PrintF("\n  ");
     }
   }
-  static_assert(kTableSize == 128);
-  static constexpr int kRows = 16;
-  static_assert(kRows * kBitsPerByte == kTableSize);
   if (!nibble_table.is_null()) {
-    PrintF("\n");
-    PrintF("  +----------------\n");
-    PrintF("  |");
-    for (int j = 0; j < kBitsPerByte; j++) {
-      PrintF(" %x", j);
-    }
-    PrintF("\n--+----------------");
-    for (int i = 0; i < kRows; i++) {
-      int r = nibble_table->get(i);
-      PrintF("\n%x |", i);
+    PrintF("\n  ");
+    if (lo_nibbles_unique) {
+      for (int i = 0; i < kNibbleTableRows; i++) {
+        int r = nibble_table->get(i);
+        if (r == 0) {
+          PrintF(" .");
+        } else {
+          PrintF("%02x", r);
+        }
+      }
+    } else {
+      PrintF("+----------------\n");
+      PrintF("  |");
       for (int j = 0; j < kBitsPerByte; j++) {
-        PrintF(" %c", (r & (1 << j)) == 0 ? '.' : 'X');
+        PrintF(" %x", j);
+      }
+      PrintF("\n--+----------------");
+      for (int i = 0; i < kNibbleTableRows; i++) {
+        int r = nibble_table->get(i);
+        PrintF("\n%x |", i);
+        for (int j = 0; j < kBitsPerByte; j++) {
+          PrintF(" %c", (r & (1 << j)) == 0 ? '.' : 'X');
+        }
       }
     }
   }
   PrintF(");\n");
-  assembler_->SkipUntilBitInTable(cp_offset, table, nibble_table, advance_by);
+  assembler_->SkipUntilBitInTable(cp_offset, table, nibble_table, advance_by,
+                                  lo_nibbles_unique);
 }
 
 void RegExpMacroAssemblerTracer::CheckNotBackReference(int start_reg,

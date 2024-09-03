@@ -1575,6 +1575,11 @@ TNode<JSArray> RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(
     const TNode<Object> last_match_info = LoadContextElement(
         native_context, Context::REGEXP_LAST_MATCH_INFO_INDEX);
 
+    /*
+    TNode<Object> substr = CallBuiltin(Builtin::kSubString, context, string,
+                                       next_search_from, string_length);
+    Print("split on ", substr);
+    */
     const TNode<HeapObject> match_indices_ho = RegExpExecInternal(
         context, regexp, string, next_search_from, CAST(last_match_info),
         RegExp::ExecQuirks::kTreatMatchAtEndAsFailure);
