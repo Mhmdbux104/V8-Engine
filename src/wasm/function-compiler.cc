@@ -276,6 +276,20 @@ Handle<Code> JSToWasmWrapperCompilationUnit::Finalize() {
     PROFILE(isolate_, CodeCreateEvent(LogEventListener::CodeTag::kStub,
                                       Cast<AbstractCode>(code), name));
   }
+#ifdef DEBUG
+  // We should only compile wrappers that were not in the cache before.
+  Tagged<MaybeObject> previous_wrapper =
+      isolate_->heap()->js_to_wasm_wrappers()->get(canonical_sig_index_);
+  DCHECK(previous_wrapper.IsCleared() ||
+         (previous_wrapper.IsStrong() &&
+          IsUndefined(previous_wrapper.GetHeapObjectAssumeStrong())));
+#endif
+  isolate_->heap()->js_to_wasm_wrappers()->Set(canonical_sig_index_,
+                                               MakeWeak(code->wrapper()));
+  Counters* counters = isolate_->counters();
+  counters->wasm_generated_code_size()->Increment(code->body_size());
+  counters->wasm_reloc_size()->Increment(code->relocation_size());
+  counters->wasm_compiled_export_wrapper()->Increment(1);
   return code;
 }
 
