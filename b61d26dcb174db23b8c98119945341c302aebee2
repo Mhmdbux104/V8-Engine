@@ -16,6 +16,74 @@
       "message": "lgtm",
       "revId": "b61d26dcb174db23b8c98119945341c302aebee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b0f642_b50d036b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-03T15:21:02Z",
+      "side": 1,
+      "message": "LGTM with some comments.",
+      "revId": "b61d26dcb174db23b8c98119945341c302aebee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae205332_e2d25b87",
+        "filename": "src/builtins/builtins-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-03T15:21:02Z",
+      "side": 1,
+      "message": "Can this not be implemented by iterating the list of builtins?\n\nLike:\n\n    for (size_t index \u003d 0; index \u003c kNumWasmIndirectlyCallableBuiltins; ++index) {  \n       if (Builtins::kWasmIndirectlyCallableBuiltins[index] \u003d\u003d builtin) {\n         return index;\n       }\n     }\n     static_assert(false,\n                   \"Requested builtin missing from \"\n                   \"Builtins::kWasmIndirectlyCallableBuiltins\");",
+      "revId": "b61d26dcb174db23b8c98119945341c302aebee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc4b058_ede381fd",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-03T15:21:02Z",
+      "side": 1,
+      "message": "nit: We switched from `typedef` to `using` some time ago, and it generally reads nicer.",
+      "revId": "b61d26dcb174db23b8c98119945341c302aebee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d1e6e26_6ee25c9e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4081,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-03T15:21:02Z",
+      "side": 1,
+      "message": "I am not quite sure what the current status of shared builtins (via readonly space) is. If that\u0027s a configuration that\u0027s enabled for the majority of users we could have a global entry for every builtin and skip the per-isolate entries.",
+      "revId": "b61d26dcb174db23b8c98119945341c302aebee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
