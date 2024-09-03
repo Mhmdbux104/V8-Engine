@@ -33,6 +33,24 @@
       "message": "Looks like you don\u0027t need a HandleScope here since you don\u0027t create any handles. Maybe a `DisallowGarbageAllocation no_gc` instead?",
       "revId": "62d28815c3afcc998c56ab2baf27666ebec2156d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1e74a2_4fc03c85",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-09-03T20:32:25Z",
+      "side": 1,
+      "message": "My gut also told me that I should remove this `HandleScope` but it turned out that `isolate-\u003enative_context()` creates a handle.",
+      "parentUuid": "67b03d3b_ca8bf956",
+      "revId": "62d28815c3afcc998c56ab2baf27666ebec2156d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
