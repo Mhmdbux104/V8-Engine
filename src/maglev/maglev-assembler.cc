@@ -163,9 +163,6 @@ void MaglevAssembler::EnsureWritableFastElements(
 void MaglevAssembler::ToBoolean(Register value, CheckType check_type,
                                 ZoneLabelRef is_true, ZoneLabelRef is_false,
                                 bool fallthrough_when_true) {
-  TemporaryRegisterScope temps(this);
-  Register map = temps.AcquireScratch();
-
   if (check_type == CheckType::kCheckHeapObject) {
     // Check if {{value}} is Smi.
     Condition is_smi = CheckSmi(value);
@@ -226,6 +223,9 @@ void MaglevAssembler::ToBoolean(Register value, CheckType check_type,
     JumpIfRoot(value, RootIndex::kNullValue, *is_false);
   }
 #endif
+
+  TemporaryRegisterScope temps(this);
+  Register map = temps.AcquireScratch();
 
   LoadMap(map, value);
 
@@ -377,9 +377,9 @@ void MaglevAssembler::TestTypeOf(
   switch (literal) {
     case LiteralFlag::kNumber: {
       MaglevAssembler::TemporaryRegisterScope temps(this);
-      Register scratch = temps.AcquireScratch();
       JumpIfSmi(object, is_true, true_distance);
-      CompareMapWithRoot(object, RootIndex::kHeapNumberMap, scratch);
+      CompareMapWithRoot(object, RootIndex::kHeapNumberMap,
+                         temps.AcquireScratch());
       Branch(kEqual, is_true, true_distance, fallthrough_when_true, is_false,
              false_distance, fallthrough_when_false);
       return;
@@ -413,12 +413,12 @@ void MaglevAssembler::TestTypeOf(
     }
     case LiteralFlag::kUndefined: {
       MaglevAssembler::TemporaryRegisterScope temps(this);
-      Register map = temps.AcquireScratch();
       // Make sure `object` isn't a valid temp here, since we re-use it.
       DCHECK(!temps.Available().has(object));
       JumpIfSmi(object, is_false, false_distance);
       // Check it has the undetectable bit set and it is not null.
-      LoadMap(map, object);
+      Register scratch = temps.AcquireScratch();
+      LoadMap(scratch, object);
       TestUint8AndJumpIfAllClear(FieldMemOperand(map, Map::kBitFieldOffset),
                                  Map::Bits1::IsUndetectableBit::kMask, is_false,
                                  false_distance);
@@ -429,9 +429,9 @@ void MaglevAssembler::TestTypeOf(
     }
     case LiteralFlag::kFunction: {
       MaglevAssembler::TemporaryRegisterScope temps(this);
-      Register scratch = temps.AcquireScratch();
       JumpIfSmi(object, is_false, false_distance);
       // Check if callable bit is set and not undetectable.
+      Register scratch = temps.AcquireScratch();
       LoadMap(scratch, object);
       Branch(IsCallableAndNotUndetectable(scratch, scratch), is_true,
              true_distance, fallthrough_when_true, is_false, false_distance,
@@ -440,11 +440,11 @@ void MaglevAssembler::TestTypeOf(
     }
     case LiteralFlag::kObject: {
       MaglevAssembler::TemporaryRegisterScope temps(this);
-      Register scratch = temps.AcquireScratch();
       JumpIfSmi(object, is_false, false_distance);
       // If the object is null then return true.
       JumpIfRoot(object, RootIndex::kNullValue, is_true, true_distance);
       // Check if the object is a receiver type,
+      Register scratch = temps.AcquireScratch();
       LoadMap(scratch, object);
       CompareInstanceType(scratch, FIRST_JS_RECEIVER_TYPE);
       JumpIf(kLessThan, is_false, false_distance);
@@ -541,8 +541,7 @@ void MaglevAssembler::CheckAndEmitDeferredWriteBarrier(
   }
 
   MaglevAssembler::TemporaryRegisterScope temp(this);
-  Register scratch = temp.AcquireScratch();
-  CheckPageFlag(object, scratch,
+  CheckPageFlag(object, temp.AcquireScratch(),
                 MemoryChunk::kPointersFromHereAreInterestingMask, kNotEqual,
                 deferred_write_barrier);
   bind(*done);
