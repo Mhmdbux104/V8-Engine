@@ -87,6 +87,7 @@ ALL_VARIANT_FLAGS = {
     "instruction_scheduling": [["--turbo-instruction-scheduling"]],
     "stress_instruction_scheduling": [["--turbo-stress-instruction-scheduling"]
                                      ],
+    "no_memory_protection_keys": [["--no-memory-protection-keys"]],
     # Google3 variants.
     "google3_icu": [[]],
     "google3_noicu": [[]],
