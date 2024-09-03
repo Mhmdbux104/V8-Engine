@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de719ecc_038a987c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-03T07:51:46Z",
+      "side": 1,
+      "message": "I had to squash the two CLs where I introduced the test variant and checking the flag only at startup.",
+      "revId": "2ffccbe6364c6880e49cb33a5389193b569af0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
