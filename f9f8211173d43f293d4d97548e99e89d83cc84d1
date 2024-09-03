@@ -16,6 +16,23 @@
       "message": "Just a minor issue I stumbled upon. PTAL.",
       "revId": "f9f8211173d43f293d4d97548e99e89d83cc84d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c888fa9_0b408876",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-09-03T15:57:19Z",
+      "side": 1,
+      "message": "Ah nice, thanks!",
+      "revId": "f9f8211173d43f293d4d97548e99e89d83cc84d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
