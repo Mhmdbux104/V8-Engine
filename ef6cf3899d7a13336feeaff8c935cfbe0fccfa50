@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe23d931_5a2b124d",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2316,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-03T13:08:56Z",
+      "side": 0,
+      "message": "This method seems to be called from multiple places with RO values.\nWould be nice to either bottleneck the write barrier mode there or add a write barrier mode argument + (D)CHECKs.",
+      "range": {
+        "startLine": 2316,
+        "startChar": 7,
+        "endLine": 2316,
+        "endChar": 29
+      },
+      "revId": "ef6cf3899d7a13336feeaff8c935cfbe0fccfa50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
