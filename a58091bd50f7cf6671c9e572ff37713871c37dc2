@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf57aa1_f8b348be",
+        "filename": "src/common/code-memory-access-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-09-03T07:08:43Z",
+      "side": 1,
+      "message": "Nit: maybe this could be wrapped into a helper function (e.g. `PkeyIsAvailable`) or the the key could be a `kNoMemoryProtectionKey` constant (e.g. `-1`) if it doesn\u0027t exist",
+      "range": {
+        "startLine": 238,
+        "startChar": 26,
+        "endLine": 238,
+        "endChar": 37
+      },
+      "revId": "a58091bd50f7cf6671c9e572ff37713871c37dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
