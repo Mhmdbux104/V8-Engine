@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fdbea3b_f97dd1fb",
+        "filename": "src/builtins/builtins-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-03T15:57:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae205332_e2d25b87",
+      "revId": "b61d26dcb174db23b8c98119945341c302aebee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbc4b058_ede381fd",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf29d4ac_ee174e75",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-03T15:57:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbc4b058_ede381fd",
+      "revId": "b61d26dcb174db23b8c98119945341c302aebee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d1e6e26_6ee25c9e",
@@ -82,6 +118,24 @@
       "writtenOn": "2024-09-03T15:21:02Z",
       "side": 1,
       "message": "I am not quite sure what the current status of shared builtins (via readonly space) is. If that\u0027s a configuration that\u0027s enabled for the majority of users we could have a global entry for every builtin and skip the per-isolate entries.",
+      "revId": "b61d26dcb174db23b8c98119945341c302aebee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1d5b17c_81cdd6e1",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4081,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-03T15:57:38Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure if this works in the case where we fail at mapping the code cage close to the binary and fall back to remapping the builtins.\nI added a TODO for now and will investigate in a follow up.",
+      "parentUuid": "0d1e6e26_6ee25c9e",
       "revId": "b61d26dcb174db23b8c98119945341c302aebee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
