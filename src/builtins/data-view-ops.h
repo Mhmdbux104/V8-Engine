@@ -34,10 +34,12 @@ constexpr const char* ToString(DataViewOp op) {
     return "DataView.prototype.get" #Name; \
   case DataViewOp::kSet##Name:             \
     return "DataView.prototype.set" #Name;
-    DATAVIEW_OP_LIST(V)
+  DATAVIEW_OP_LIST(V)
 #undef V
-    case DataViewOp::kByteLength:
-      return "get DataView.prototype.byteLength";
+  case DataViewOp::kByteLength:
+    return "get DataView.prototype.byteLength";
+  default:
+    UNREACHABLE();
   }
 }
 
