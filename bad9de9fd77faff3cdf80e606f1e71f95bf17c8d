@@ -49,6 +49,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0bbe5d61_592c63c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-09-03T08:05:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be84de77_39784151",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "bad9de9fd77faff3cdf80e606f1e71f95bf17c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa435780_cbd79123",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-09-03T08:05:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8c4ccda_160cc7c8",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 6
+      },
+      "revId": "bad9de9fd77faff3cdf80e606f1e71f95bf17c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "595fe5aa_856effa4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -94,6 +142,30 @@
       "writtenOn": "2024-09-03T07:58:27Z",
       "side": 1,
       "message": "Please fix the file-name (`s/\u003d/-/`)",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "bad9de9fd77faff3cdf80e606f1e71f95bf17c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea55e6c_f4f43d89",
+        "filename": "test/mjsunit/maglev/regress\u003d363783495.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-09-03T08:05:02Z",
+      "side": 1,
+      "message": "Oops... typo! 😊",
+      "parentUuid": "e8a5f2a1_82f686a7",
       "range": {
         "startLine": 1,
         "startChar": 3,
