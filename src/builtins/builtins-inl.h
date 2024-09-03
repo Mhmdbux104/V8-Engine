@@ -217,6 +217,31 @@ constexpr bool Builtins::IsJSEntryVariant(Builtin builtin) {
   UNREACHABLE();
 }
 
+#ifdef V8_ENABLE_WEBASSEMBLY
+
+// static
+template <Builtin builtin>
+constexpr size_t Builtins::WasmBuiltinHandleArrayIndex() {
+  for (size_t index = 0; index < kNumWasmIndirectlyCallableBuiltins; ++index) {
+    if (Builtins::kWasmIndirectlyCallableBuiltins[index] == builtin) {
+      return index;
+    }
+  }
+  static_assert(false,
+                "Requested builtin missing from "
+                "Builtins::kWasmIndirectlyCallableBuiltins");
+}
+
+// static
+template <Builtin builtin>
+wasm::WasmCodePointerTable::Handle Builtins::WasmBuiltinHandleOf(
+    Isolate* isolate) {
+  return isolate
+      ->wasm_builtin_code_handles()[WasmBuiltinHandleArrayIndex<builtin>()];
+}
+
+#endif  // V8_ENABLE_WEBASSEMBLY
+
 }  // namespace internal
 }  // namespace v8
 
