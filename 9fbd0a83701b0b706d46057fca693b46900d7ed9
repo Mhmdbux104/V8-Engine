@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89b0c73_9a42c417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-03T08:34:27Z",
+      "side": 1,
+      "message": "LGTM with one comment.\n+Michael for potential impact on test execution time on some bots.",
+      "revId": "9fbd0a83701b0b706d46057fca693b46900d7ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b5da539_590f6398",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-03T08:34:27Z",
+      "side": 1,
+      "message": "Why is this in the \"Google3 variants\" bucket?",
+      "revId": "9fbd0a83701b0b706d46057fca693b46900d7ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
