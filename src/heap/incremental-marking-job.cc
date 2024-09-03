@@ -60,12 +60,14 @@ void IncrementalMarkingJob::ScheduleTask(TaskPriority priority) {
   }
 
   IncrementalMarking* incremental_marking = heap_->incremental_marking();
-  v8::TaskRunner* task_runner =
-      v8_flags.incremental_marking_start_user_visible &&
-              incremental_marking->IsStopped() &&
-              (priority != TaskPriority::kUserBlocking)
-          ? user_visible_task_runner_.get()
-          : user_blocking_task_runner_.get();
+  v8::TaskRunner* task_runner = v8_flags.incremental_marking_user_visible
+                                    ? user_visible_task_runner_.get()
+                                    : user_blocking_task_runner_.get();
+  if (v8_flags.incremental_marking_start_user_visible &&
+      incremental_marking->IsStopped() &&
+      (priority != TaskPriority::kUserBlocking)) {
+    task_runner = user_visible_task_runner_.get();
+  }
   const bool non_nestable_tasks_enabled =
       task_runner->NonNestableTasksEnabled();
   auto task = std::make_unique<Task>(heap_->isolate(), this,
