@@ -34,6 +34,24 @@
       "parentUuid": "9c827a60_6aba4843",
       "revId": "8e54cf5e5f4bd54ae6f5456ccdf88ea2114f1e26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3fbd16_47bcb7d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-09-03T11:20:52Z",
+      "side": 1,
+      "message": "I understand the patch does not contradict any widely-used engineering practices. However, I don\u0027t see a clear benefit for it either. And I am concerned it introduces a potential footgun for RISC-V.\n\nSemantically, acquiring a register before or after a macro call (that doesn\u0027t use the scratch register) shouldn\u0027t matter. This change could lead to unexpected RISC-V bot failures if future modifications touch these functions or introduce new code that uses this pattern.\n\nPlease consider the long-term maintainability of the RISC-V code and doing what I suggested, The register pressure for Maglev code is not _that_ important. There are many nodes (like call nodes or even deopting nodes) that will spill almost everything anyways.",
+      "parentUuid": "fedc091f_6a64f99c",
+      "revId": "8e54cf5e5f4bd54ae6f5456ccdf88ea2114f1e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
