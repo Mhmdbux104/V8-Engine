@@ -1974,6 +1974,10 @@ DEFINE_BOOL(incremental_marking_bailout_when_ahead_of_schedule, true,
 DEFINE_BOOL(incremental_marking_task, true, "use tasks for incremental marking")
 DEFINE_BOOL(incremental_marking_start_user_visible, false,
             "Starts incremental marking with kUserVisible priority.")
+DEFINE_BOOL(incremental_marking_user_visible, false,
+            "Runs incremental marking with kUserVisible priority.")
+DEFINE_IMPLICATION(incremental_marking_user_visible,
+                   incremental_marking_start_user_visible)
 DEFINE_INT(incremental_marking_soft_trigger, 0,
            "threshold for starting incremental marking via a task in percent "
            "of available space: limit - size")
