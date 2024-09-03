@@ -52,12 +52,13 @@ TEST(ResourceConstraints, ConfigureDefaults) {
   const size_t GB = static_cast<size_t>(i::GB);
   const size_t pm = i::Heap::kPointerMultiplier;
   const size_t hlm = i::Heap::kHeapLimitMultiplier;
+  internal::v8_flags.scavenger_max_new_space_capacity_mb = 128;
   v8::ResourceConstraints constraints;
   constraints.ConfigureDefaults(2u * GB, 0u);
   ASSERT_EQ(512u * hlm * MB, constraints.max_old_generation_size_in_bytes());
   ASSERT_EQ(0u, constraints.initial_old_generation_size_in_bytes());
   ASSERT_EQ(internal::v8_flags.minor_ms ? 2 * i::Heap::DefaultMaxSemiSpaceSize()
-                                        : 3 * 4 * pm * MB,
+                                        : 3 * 16 * pm * MB,
             constraints.max_young_generation_size_in_bytes());
   ASSERT_EQ(0u, constraints.initial_young_generation_size_in_bytes());
 }

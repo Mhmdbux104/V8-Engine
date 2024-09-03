@@ -4934,7 +4934,7 @@ size_t Heap::DefaultMaxSemiSpaceSize() {
 size_t Heap::OldGenerationToSemiSpaceRatio() {
   DCHECK(!v8_flags.minor_ms);
   static constexpr size_t kOldGenerationToSemiSpaceRatio =
-      128 * kHeapLimitMultiplier / kPointerMultiplier;
+      32 * kHeapLimitMultiplier / kPointerMultiplier;
   return kOldGenerationToSemiSpaceRatio;
 }
 
