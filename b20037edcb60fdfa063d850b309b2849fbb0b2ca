@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "187faeae_9c89867e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-03T12:43:33Z",
+      "side": 1,
+      "message": "The main thing I am wondering for the mark-compact.cc change is whether there\u0027s a `ShouldMarkObject()` check missing for ephemerons somewhere.",
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636494f0_c560d7e0",
+        "filename": "BUILD.gn",
+        "patchSetId": 32
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-03T12:43:33Z",
+      "side": 1,
+      "message": "Can you add what\u0027s missing?",
+      "range": {
+        "startLine": 745,
+        "startChar": 10,
+        "endLine": 745,
+        "endChar": 15
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861c433a_0ab374b3",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-03T12:43:33Z",
+      "side": 1,
+      "message": "Is this path here used for Scavenger? If so, I think it would blow up the old generation.",
+      "range": {
+        "startLine": 712,
+        "startChar": 16,
+        "endLine": 712,
+        "endChar": 37
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9860dd72_dc57a0f7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-03T12:43:33Z",
+      "side": 1,
+      "message": "This can be landed indepentently, right?",
+      "range": {
+        "startLine": 1042,
+        "startChar": 8,
+        "endLine": 1042,
+        "endChar": 21
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d009c16f_4cc60f65",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-03T12:43:33Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 1072,
+        "startChar": 12,
+        "endLine": 1072,
+        "endChar": 25
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aede8173_35888f28",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-03T12:43:33Z",
+      "side": 1,
+      "message": "This can already land as well?",
+      "range": {
+        "startLine": 1167,
+        "startChar": 8,
+        "endLine": 1167,
+        "endChar": 21
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348aa8ae_52c569d3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1775,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-03T12:43:33Z",
+      "side": 1,
+      "message": "These two cases could also check against `MarkingHelper::LivenessMode::kAlwaysLive` and already land on TOT.",
+      "range": {
+        "startLine": 1773,
+        "startChar": 1,
+        "endLine": 1775,
+        "endChar": 17
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88f8186_feb6444c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-03T12:43:33Z",
+      "side": 1,
+      "message": "I guess this could also use `MarkingHelper::LivenessMode::kAlwaysLive`?",
+      "range": {
+        "startLine": 1794,
+        "startChar": 2,
+        "endLine": 1795,
+        "endChar": 17
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff77bb5_6dc61fde",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-03T12:43:33Z",
+      "side": 1,
+      "message": "This cosmetic change (great one though) can also land already.",
+      "range": {
+        "startLine": 1870,
+        "startChar": 8,
+        "endLine": 1870,
+        "endChar": 19
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1dd8863_fe85d3a1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-03T12:43:33Z",
+      "side": 1,
+      "message": "This means we have enqueued a value on a black allocated page. Are we missing a `ShouldMarkObject()` check on the caller side?",
+      "range": {
+        "startLine": 2097,
+        "startChar": 24,
+        "endLine": 2097,
+        "endChar": 39
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27098358_c77a6b9e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-03T12:43:33Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "range": {
+        "startLine": 2126,
+        "startChar": 11,
+        "endLine": 2126,
+        "endChar": 24
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d98000_1e13547b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2281,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-03T12:43:33Z",
+      "side": 1,
+      "message": "Similarly here (bascially all the ephemeron parts): Why is key enqueued in first place if it\u0027s black allocated or in RO space?",
+      "range": {
+        "startLine": 2281,
+        "startChar": 7,
+        "endLine": 2281,
+        "endChar": 20
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

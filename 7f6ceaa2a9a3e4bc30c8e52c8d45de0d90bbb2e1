@@ -521,6 +521,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58b9c88c_cf996eca",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-03T12:43:33Z",
+      "side": 1,
+      "message": "We always have a hook for old LO objects as we have to allocate in C++. Wouldn\u0027t it help performance treat these objects special here? We reduce pressure from fixing up markbits (which arguably is simple for these objects) and ensure that they are immediately treated like regular marked objects.\n\n(I think we can move ahead either way for now.)",
+      "parentUuid": "a5b48a0f_95ac0cd0",
+      "range": {
+        "startLine": 138,
+        "startChar": 29,
+        "endLine": 138,
+        "endChar": 55
+      },
+      "revId": "7f6ceaa2a9a3e4bc30c8e52c8d45de0d90bbb2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac8d7840_cfd2377e",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 28
