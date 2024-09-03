@@ -51,6 +51,24 @@
       "parentUuid": "67b03d3b_ca8bf956",
       "revId": "62d28815c3afcc998c56ab2baf27666ebec2156d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da02b30_192b385e",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-03T20:34:28Z",
+      "side": 1,
+      "message": "Ah, okay. Well, since you have `Tagged\u003cJSFunction\u003e` on stack, I\u0027d still prefer a `DisallowGarbageAllocation no_gc` for the same duration.",
+      "parentUuid": "0d1e74a2_4fc03c85",
+      "revId": "62d28815c3afcc998c56ab2baf27666ebec2156d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
