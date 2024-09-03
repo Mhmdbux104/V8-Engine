@@ -48,6 +48,76 @@ StackMemory::StackMemory(uint8_t* limit, size_t size)
   id_ = 0;
 }
 
+<<<<<<< HEAD   (0aeb56 Version 12.9.202.15)
+=======
+StackMemory::StackSegment::StackSegment(size_t size) {
+  PageAllocator* allocator = GetPlatformPageAllocator();
+  size_ = RoundUp(size, allocator->AllocatePageSize());
+  limit_ = static_cast<uint8_t*>(
+      allocator->AllocatePages(nullptr, size_, allocator->AllocatePageSize(),
+                               PageAllocator::kReadWrite));
+}
+
+StackMemory::StackSegment::~StackSegment() {
+  PageAllocator* allocator = GetPlatformPageAllocator();
+  if (!allocator->DecommitPages(limit_, size_)) {
+    V8::FatalProcessOutOfMemory(nullptr, "Decommit stack memory");
+  }
+}
+
+bool StackMemory::Grow(Address current_fp) {
+  DCHECK(owned_);
+  if (active_segment_->next_segment_ != nullptr) {
+    active_segment_ = active_segment_->next_segment_;
+  } else {
+    const size_t size_limit = v8_flags.stack_size * KB;
+    PageAllocator* allocator = GetPlatformPageAllocator();
+    auto page_size = allocator->AllocatePageSize();
+    size_t room_to_grow = RoundDown(size_limit - size_, page_size);
+    size_t new_size = std::min(2 * active_segment_->size_, room_to_grow);
+    if (new_size < page_size) {
+      // We cannot grow less than page size.
+      if (v8_flags.trace_wasm_stack_switching) {
+        PrintF("Stack #%d reached the grow limit %zu bytes\n", id_, size_limit);
+      }
+      return false;
+    }
+    auto new_segment = new StackSegment(new_size);
+    new_segment->prev_segment_ = active_segment_;
+    active_segment_->next_segment_ = new_segment;
+    active_segment_ = new_segment;
+  }
+  active_segment_->old_fp = current_fp;
+  size_ += active_segment_->size_;
+  if (v8_flags.trace_wasm_stack_switching) {
+    PrintF("Grow stack #%d by %zu bytes (limit: %p, base: %p)\n", id_,
+           active_segment_->size_, active_segment_->limit_,
+           active_segment_->limit_ + active_segment_->size_);
+  }
+  return true;
+}
+
+Address StackMemory::Shrink() {
+  DCHECK(owned_);
+  DCHECK_NE(active_segment_->prev_segment_, nullptr);
+  Address old_fp = active_segment_->old_fp;
+  size_ -= active_segment_->size_;
+  active_segment_->old_fp = 0;
+  active_segment_ = active_segment_->prev_segment_;
+  if (v8_flags.trace_wasm_stack_switching) {
+    PrintF("Shrink stack #%d (limit: %p, base: %p)\n", id_,
+           active_segment_->limit_,
+           active_segment_->limit_ + active_segment_->size_);
+  }
+  return old_fp;
+}
+
+void StackMemory::Reset() {
+  active_segment_ = first_segment_;
+  size_ = active_segment_->size_;
+}
+
+>>>>>>> CHANGE (650844 [wasm][jspi] Fix stack unwinding at stack boundary)
 std::unique_ptr<StackMemory> StackPool::GetOrAllocate() {
   std::unique_ptr<StackMemory> stack;
   if (freelist_.empty()) {
