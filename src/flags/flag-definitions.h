@@ -2699,6 +2699,8 @@ DEFINE_BOOL_READONLY(
     regexp_simd, false,
     "enable SIMD for regexp jit code (not supported for this architecture)")
 #endif  // V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
+DEFINE_BOOL(regexp_simd_opt, true, "test")
+DEFINE_BOOL(regexp_simd_single_table, true, "test")
 
 DEFINE_BOOL(trace_read_only_promotion, false,
             "trace the read-only promotion pass")

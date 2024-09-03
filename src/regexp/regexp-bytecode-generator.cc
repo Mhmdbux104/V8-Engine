@@ -333,7 +333,7 @@ void RegExpBytecodeGenerator::CheckBitInTable(Handle<ByteArray> table,
 
 void RegExpBytecodeGenerator::SkipUntilBitInTable(
     int cp_offset, Handle<ByteArray> table, Handle<ByteArray> nibble_table,
-    int advance_by) {
+    int advance_by, bool lo_nibbles_unique) {
   Label cont;
   Emit(BC_SKIP_UNTIL_BIT_IN_TABLE, cp_offset);
   Emit32(advance_by);
