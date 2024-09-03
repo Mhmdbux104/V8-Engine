@@ -50,6 +50,24 @@
       "message": "Can we add a DCHECK that `stack_ptr.get()` equals `stack`?\nEdit: I see that\u0027s it\u0027s kind of redundant with the `SLOW_DCHECK` below, but maybe still worth it to document that assumption and for runs without slow dchecks enabled.",
       "revId": "04404c1961394b4667736ed98f3c0c59068b81b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95b4b3c_e1012240",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3767,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-03T10:02:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2f62ce1_09d61a5c",
+      "revId": "04404c1961394b4667736ed98f3c0c59068b81b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
