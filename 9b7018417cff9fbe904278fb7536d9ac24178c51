@@ -16,6 +16,24 @@
       "message": "Hi Roger, I uploaded some small changes in PS3 to fix the build failures.\nAlso please note that this fix turned out to be incomplete, I am currently preparing a follow-up here:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/5831369",
       "revId": "9b7018417cff9fbe904278fb7536d9ac24178c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "332c7089_953c3feb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2024-09-03T14:03:09Z",
+      "side": 1,
+      "message": "sorry, I didn\u0027t see your comment and ended up pushing a new patchset. Thanks for fixing it, I will revert it to your changes",
+      "parentUuid": "e7c590c2_77e0a2fb",
+      "revId": "9b7018417cff9fbe904278fb7536d9ac24178c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
