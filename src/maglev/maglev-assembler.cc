@@ -164,7 +164,6 @@ void MaglevAssembler::ToBoolean(Register value, CheckType check_type,
                                 ZoneLabelRef is_true, ZoneLabelRef is_false,
                                 bool fallthrough_when_true) {
   TemporaryRegisterScope temps(this);
-  Register map = temps.AcquireScratch();
 
   if (check_type == CheckType::kCheckHeapObject) {
     // Check if {{value}} is Smi.
@@ -227,6 +226,7 @@ void MaglevAssembler::ToBoolean(Register value, CheckType check_type,
   }
 #endif
 
+  Register map = temps.AcquireScratch();
   LoadMap(map, value);
 
   if (!compilation_info()
@@ -377,8 +377,8 @@ void MaglevAssembler::TestTypeOf(
   switch (literal) {
     case LiteralFlag::kNumber: {
       MaglevAssembler::TemporaryRegisterScope temps(this);
-      Register scratch = temps.AcquireScratch();
       JumpIfSmi(object, is_true, true_distance);
+      Register scratch = temps.AcquireScratch();
       CompareMapWithRoot(object, RootIndex::kHeapNumberMap, scratch);
       Branch(kEqual, is_true, true_distance, fallthrough_when_true, is_false,
              false_distance, fallthrough_when_false);
@@ -413,10 +413,10 @@ void MaglevAssembler::TestTypeOf(
     }
     case LiteralFlag::kUndefined: {
       MaglevAssembler::TemporaryRegisterScope temps(this);
-      Register map = temps.AcquireScratch();
       // Make sure `object` isn't a valid temp here, since we re-use it.
       DCHECK(!temps.Available().has(object));
       JumpIfSmi(object, is_false, false_distance);
+      Register map = temps.AcquireScratch();
       // Check it has the undetectable bit set and it is not null.
       LoadMap(map, object);
       TestUint8AndJumpIfAllClear(FieldMemOperand(map, Map::kBitFieldOffset),
@@ -429,8 +429,8 @@ void MaglevAssembler::TestTypeOf(
     }
     case LiteralFlag::kFunction: {
       MaglevAssembler::TemporaryRegisterScope temps(this);
-      Register scratch = temps.AcquireScratch();
       JumpIfSmi(object, is_false, false_distance);
+      Register scratch = temps.AcquireScratch();
       // Check if callable bit is set and not undetectable.
       LoadMap(scratch, object);
       Branch(IsCallableAndNotUndetectable(scratch, scratch), is_true,
@@ -440,10 +440,10 @@ void MaglevAssembler::TestTypeOf(
     }
     case LiteralFlag::kObject: {
       MaglevAssembler::TemporaryRegisterScope temps(this);
-      Register scratch = temps.AcquireScratch();
       JumpIfSmi(object, is_false, false_distance);
       // If the object is null then return true.
       JumpIfRoot(object, RootIndex::kNullValue, is_true, true_distance);
+      Register scratch = temps.AcquireScratch();
       // Check if the object is a receiver type,
       LoadMap(scratch, object);
       CompareInstanceType(scratch, FIRST_JS_RECEIVER_TYPE);

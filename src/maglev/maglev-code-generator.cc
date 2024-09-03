@@ -887,8 +887,6 @@ class MaglevCodeGeneratingNodeProcessor {
     int predecessor_id = state.block()->predecessor_id();
 
     MaglevAssembler::TemporaryRegisterScope temps(masm_);
-    Register scratch = temps.AcquireScratch();
-    DoubleRegister double_scratch = temps.AcquireScratchDouble();
 
     // TODO(leszeks): Move these to fields, to allow their data structure
     // allocations to be reused. Will need some sort of state resetting.
@@ -967,6 +965,7 @@ class MaglevCodeGeneratingNodeProcessor {
           }
         });
 
+    Register scratch = temps.AcquireScratch();
     register_moves.EmitMoves(scratch);
 
     __ RecordComment("--   Double gap moves:");
@@ -991,6 +990,7 @@ class MaglevCodeGeneratingNodeProcessor {
           }
         });
 
+    DoubleRegister double_scratch = temps.AcquireScratchDouble();
     double_register_moves.EmitMoves(double_scratch);
   }
 
