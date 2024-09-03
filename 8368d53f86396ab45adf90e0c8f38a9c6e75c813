@@ -16,6 +16,259 @@
       "message": "PTAL",
       "revId": "8368d53f86396ab45adf90e0c8f38a9c6e75c813",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad5f9be_4fdd3cd8",
+        "filename": "src/compiler/fast-api-calls.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-03T09:48:31Z",
+      "side": 1,
+      "message": "nit: This should now be obsolete.",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 11
+      },
+      "revId": "8368d53f86396ab45adf90e0c8f38a9c6e75c813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dfd21aa_72907218",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2066,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-03T09:48:31Z",
+      "side": 1,
+      "message": "If we know the return type of the functions, we should add this into the typer instead of relying on the restriction type here. This will also enable more precise types downstream.",
+      "range": {
+        "startLine": 2066,
+        "startChar": 4,
+        "endLine": 2066,
+        "endChar": 79
+      },
+      "revId": "8368d53f86396ab45adf90e0c8f38a9c6e75c813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc73289f_d529f1c1",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2090,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-03T09:48:31Z",
+      "side": 1,
+      "message": "Do we know that the result is in this range?",
+      "range": {
+        "startLine": 2090,
+        "startChar": 21,
+        "endLine": 2090,
+        "endChar": 46
+      },
+      "revId": "8368d53f86396ab45adf90e0c8f38a9c6e75c813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bfb62b2_765c22ef",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2108,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-03T09:48:31Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 2108,
+        "startChar": 21,
+        "endLine": 2108,
+        "endChar": 54
+      },
+      "revId": "8368d53f86396ab45adf90e0c8f38a9c6e75c813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37d0338_8edb85cd",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-03T09:48:31Z",
+      "side": 1,
+      "message": "The reason we cannot add `FastApiCall` into the `TURBOSHAFT_THROWING_STATIC_OUTPUTS_OPERATIONS_LIST` below is because of the static output reps?",
+      "range": {
+        "startLine": 1282,
+        "startChar": 2,
+        "endLine": 1282,
+        "endChar": 30
+      },
+      "revId": "8368d53f86396ab45adf90e0c8f38a9c6e75c813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e001e37_6281b99e",
+        "filename": "src/compiler/turboshaft/fast-api-call-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-03T09:48:31Z",
+      "side": 1,
+      "message": "This statement is unreachable",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 47
+      },
+      "revId": "8368d53f86396ab45adf90e0c8f38a9c6e75c813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05321e5c_bd82afbb",
+        "filename": "src/compiler/turboshaft/fast-api-call-lowering-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-03T09:48:31Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we rely on the bool to be only `0` and `1`. In that case it would be necessary to compare to 0 here instead. Can you please verify.",
+      "range": {
+        "startLine": 531,
+        "startChar": 43,
+        "endLine": 531,
+        "endChar": 66
+      },
+      "revId": "8368d53f86396ab45adf90e0c8f38a9c6e75c813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1b6dd1_8bd9cafa",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2008,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-03T09:48:31Z",
+      "side": 1,
+      "message": "It seems unnecessary to emit a goto here if we are already unconditionally unreachable.",
+      "range": {
+        "startLine": 2008,
+        "startChar": 12,
+        "endLine": 2008,
+        "endChar": 47
+      },
+      "revId": "8368d53f86396ab45adf90e0c8f38a9c6e75c813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5da4e94_47e42b64",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-03T09:48:31Z",
+      "side": 1,
+      "message": "what\u0027s that? We already zone-allocated the vector above. The operation should take the `base::Value` by value as that\u0027s only a view anyway.",
+      "range": {
+        "startLine": 2051,
+        "startChar": 9,
+        "endLine": 2052,
+        "endChar": 24
+      },
+      "revId": "8368d53f86396ab45adf90e0c8f38a9c6e75c813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4aec7a3_fabdad1f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6256,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-03T09:48:31Z",
+      "side": 1,
+      "message": "this seems wrong",
+      "range": {
+        "startLine": 6256,
+        "startChar": 50,
+        "endLine": 6256,
+        "endChar": 51
+      },
+      "revId": "8368d53f86396ab45adf90e0c8f38a9c6e75c813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de52ddd_eca40dc2",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6265,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-03T09:48:31Z",
+      "side": 1,
+      "message": "why don\u0027t we return the `out_reps` here?",
+      "range": {
+        "startLine": 6265,
+        "startChar": 74,
+        "endLine": 6265,
+        "endChar": 76
+      },
+      "revId": "8368d53f86396ab45adf90e0c8f38a9c6e75c813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
