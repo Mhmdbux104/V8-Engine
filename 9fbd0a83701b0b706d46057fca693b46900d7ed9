@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be4c48a3_dfb8b4c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-03T08:55:25Z",
+      "side": 1,
+      "message": "Like this, it will indeed have quite a resource cost. Lately, since we\u0027re not adding any machines, we should first see if we can somehow solve this with the resources we have.\n\n1) We could merge this variant with any of the existing variants if you think the part it tests is sufficiently orthogonal to something a different variant does. E.g. always_sparkplug_and_stress_regexp_jit is such an example.\n\n2) Instead of the (still large) extra set, only hand-pick 1-2 bots to run this explicitly (in builders.pyl).\n\n3) If it should run as own variant, I\u0027d check if all tests everywhere need to run like this or if particular test suites or subsets of tests suites are enough. E.g. no_wasm_traps is an example: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/webkit/webkit.status;l\u003d121?q\u003dwebkit.status - but it\u0027s a bit more work and finetuning.",
+      "parentUuid": "e89b0c73_9a42c417",
+      "revId": "9fbd0a83701b0b706d46057fca693b46900d7ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b5da539_590f6398",
         "filename": "tools/testrunner/local/variants.py",
         "patchSetId": 5
@@ -48,6 +66,24 @@
       "writtenOn": "2024-09-03T08:50:15Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "4b5da539_590f6398",
+      "revId": "9fbd0a83701b0b706d46057fca693b46900d7ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8932b7a3_dfda4b2e",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-03T08:55:25Z",
+      "side": 1,
+      "message": "Maybe move it up after no_lfa in this wannabe-alpha-sorted list.",
       "parentUuid": "4b5da539_590f6398",
       "revId": "9fbd0a83701b0b706d46057fca693b46900d7ed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
