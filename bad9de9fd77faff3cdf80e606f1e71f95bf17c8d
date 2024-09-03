@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "be84de77_39784151",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-03T07:58:27Z",
+      "side": 1,
+      "message": "nit: Maybe spell out `Virtual Objects` the first time. I had to look at the code to understand what you mean 😊",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "bad9de9fd77faff3cdf80e606f1e71f95bf17c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c4ccda_160cc7c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-03T07:58:27Z",
+      "side": 1,
+      "message": "nit: `equal`",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 6
+      },
+      "revId": "bad9de9fd77faff3cdf80e606f1e71f95bf17c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "595fe5aa_856effa4",
@@ -14,6 +60,46 @@
       "writtenOn": "2024-09-03T07:49:35Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "bad9de9fd77faff3cdf80e606f1e71f95bf17c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f09205ae_7eaebdda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-03T07:58:27Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "bad9de9fd77faff3cdf80e606f1e71f95bf17c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a5f2a1_82f686a7",
+        "filename": "test/mjsunit/maglev/regress\u003d363783495.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-03T07:58:27Z",
+      "side": 1,
+      "message": "Please fix the file-name (`s/\u003d/-/`)",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
       "revId": "bad9de9fd77faff3cdf80e606f1e71f95bf17c8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
