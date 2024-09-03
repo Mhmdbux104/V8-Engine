@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d116bedf_a359ce74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-03T12:11:18Z",
+      "side": 1,
+      "message": "LGTM, but please wait for Michael\u0027s review as well (I am not sure what the `ADDITIONAL_VARIANTS` set is for).",
+      "revId": "bbaf82a8ad211878f6cfbc12300fdd5bdc746b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
