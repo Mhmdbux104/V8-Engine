@@ -250,7 +250,9 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   // threshold, i.e. a call site that is only hit once every N
   // invocations of the caller.
   if (candidate.frequency.IsKnown() &&
-      candidate.frequency.value() < v8_flags.min_inlining_frequency) {
+      (candidate.frequency.value() / v8_flags.min_inlining_frequency ||
+       candidate.frequency.value() / candidate.total_size <
+           v8_flags.min_inlining_frequency_per_bytecode_size)) {
     return NoChange();
   }
 

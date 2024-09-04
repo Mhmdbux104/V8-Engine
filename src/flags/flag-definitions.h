@@ -597,6 +597,8 @@ DEFINE_WEAK_VALUE_IMPLICATION(turbofan, max_maglev_inlined_bytecode_size, 100)
 DEFINE_WEAK_VALUE_IMPLICATION(turbofan,
                               max_maglev_inlined_bytecode_size_cumulative, 920)
 DEFINE_WEAK_VALUE_IMPLICATION(turbofan, min_maglev_inlining_frequency, 0.95)
+DEFINE_INT(maglev_inline_turbofanned_candidate_weight, 2,
+           "Maglev inline turbofanned candidate weight")
 DEFINE_BOOL(maglev_reuse_stack_slots, true,
             "reuse stack slots in the maglev optimizing compiler")
 DEFINE_BOOL(maglev_untagged_phis, true,
@@ -1235,6 +1237,8 @@ DEFINE_INT(max_optimized_bytecode_size, 60 * KB,
            "be considered for turbofan optimization; too high values may cause "
            "the compiler to hit (release) assertions")
 DEFINE_FLOAT(min_inlining_frequency, 0.15, "minimum frequency for inlining")
+DEFINE_FLOAT(min_inlining_frequency_per_bytecode_size, 0.003,
+             "minimum frequency per bytecode size for inlining")
 DEFINE_BOOL(polymorphic_inlining, true, "polymorphic inlining")
 DEFINE_BOOL(stress_inline, false,
             "set high thresholds for inlining to inline as much as possible")
