@@ -546,7 +546,7 @@ void RegExpMacroAssemblerMIPS::CheckBitInTable(
 
 void RegExpMacroAssemblerMIPS::SkipUntilBitInTable(
     int cp_offset, Handle<ByteArray> table, Handle<ByteArray> nibble_table,
-    int advance_by) {
+    int advance_by, bool lo_nibbles_unique) {
   // TODO(pthier): Optimize. Table can be loaded outside of the loop.
   Label cont, again;
   Bind(&again);

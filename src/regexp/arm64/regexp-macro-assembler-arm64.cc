@@ -640,12 +640,12 @@ void RegExpMacroAssemblerARM64::CheckBitInTable(
 
 void RegExpMacroAssemblerARM64::SkipUntilBitInTable(
     int cp_offset, Handle<ByteArray> table,
-    Handle<ByteArray> nibble_table_array, int advance_by) {
+    Handle<ByteArray> nibble_table_array, int advance_by,
+    bool lo_nibbles_unique) {
   Label cont, scalar_repeat;
 
   const bool use_simd = SkipUntilBitInTableUseSimd(advance_by);
   if (use_simd) {
-    DCHECK(!nibble_table_array.is_null());
     Label simd_repeat, found, scalar;
     static constexpr int kVectorSize = 16;
     const int kCharsPerVector = kVectorSize / char_size();
@@ -661,15 +661,30 @@ void RegExpMacroAssemblerARM64::SkipUntilBitInTable(
     // For a description of the table layout, check the comment on
     // BoyerMooreLookahead::GetSkipTable in regexp-compiler.cc.
     VRegister nibble_table = v0;
-    __ Mov(x8, Operand(nibble_table_array));
-    __ Add(x8, x8, ByteArray::kHeaderSize - kHeapObjectTag);
-    __ Ld1(nibble_table.V16B(), MemOperand(x8));
+    if (v8_flags.regexp_simd_single_table) {
+      const int kNibbleTableOffset =
+          RegExpMacroAssembler::kTableSize +
+          (lo_nibbles_unique ? RegExpMacroAssembler::kNibbleTableRows : 0);
+      __ Mov(x8, Operand(table));
+      __ Add(x8, x8,
+             ByteArray::kHeaderSize - kHeapObjectTag + kNibbleTableOffset);
+      __ Ld1(nibble_table.V16B(), MemOperand(x8));
+
+    } else {
+      DCHECK(!nibble_table_array.is_null());
+      __ Mov(x8, Operand(nibble_table_array));
+      __ Add(x8, x8, ByteArray::kHeaderSize - kHeapObjectTag);
+      __ Ld1(nibble_table.V16B(), MemOperand(x8));
+    }
     VRegister nibble_mask = v1;
     const uint64_t nibble_mask_imm = 0x0f0f0f0f'0f0f0f0f;
     __ Movi(nibble_mask.V16B(), nibble_mask_imm, nibble_mask_imm);
-    VRegister hi_nibble_lookup_mask = v2;
-    const uint64_t hi_nibble_mask_imm = 0x80402010'08040201;
-    __ Movi(hi_nibble_lookup_mask.V1D(), hi_nibble_mask_imm);
+    VRegister hi_nibble_lookup_mask = VRegister::no_reg();
+    if (!lo_nibbles_unique) {
+      hi_nibble_lookup_mask = v2;
+      const uint64_t hi_nibble_mask_imm = 0x80402010'08040201;
+      __ Movi(hi_nibble_lookup_mask.V1D(), hi_nibble_mask_imm);
+    }
 
     Bind(&simd_repeat);
     // Load next characters into vector.
@@ -682,28 +697,33 @@ void RegExpMacroAssemblerARM64::SkipUntilBitInTable(
     // lo_nibbles = input & 0x0f
     VRegister lo_nibbles = v4;
     __ And(lo_nibbles.V16B(), nibble_mask.V16B(), input_vec.V16B());
-    // Extract high nibbles.
-    // hi_nibbles = (input >> 4) & 0x0f
-    VRegister hi_nibbles = v5;
-    __ Ushr(hi_nibbles.V16B(), input_vec.V16B(), 4);
-    __ And(hi_nibbles.V16B(), hi_nibbles.V16B(), nibble_mask.V16B());
 
     // Get rows of nibbles table based on low nibbles.
     // row = nibble_table[lo_nibbles]
     VRegister row = v6;
     __ Tbl(row.V16B(), nibble_table.V16B(), lo_nibbles.V16B());
 
-    // Check if high nibble is set in row.
-    // bitmask = 1 << (hi_nibbles & 0x7)
-    //         = hi_nibbles_lookup_mask[hi_nibbles] & 0x7
-    // Note: The hi_nibbles & 0x7 part is implicitly executed, as tbl sets
-    // the result byte to zero if the lookup index is out of range.
-    VRegister bitmask = v7;
-    __ Tbl(bitmask.V16B(), hi_nibble_lookup_mask.V16B(), hi_nibbles.V16B());
-
-    // result = row & bitmask != 0
+    // If low nibbles are unique, row contains the character we are looking for.
+    // Otherwise it is a bitmask representing matching high nibbles.
     VRegister result = ReassignRegister(lo_nibbles);
-    __ Cmtst(result.V16B(), row.V16B(), bitmask.V16B());
+    if (lo_nibbles_unique) {
+      __ Cmeq(result.V16B(), row.V16B(), input_vec.V16B());
+    } else {
+      // Extract high nibbles.
+      // hi_nibbles = (input >> 4) & 0x0f
+      VRegister hi_nibbles = v5;
+      __ Ushr(hi_nibbles.V16B(), input_vec.V16B(), 4);
+      __ And(hi_nibbles.V16B(), hi_nibbles.V16B(), nibble_mask.V16B());
+
+      // Check if high nibble is set in row.
+      // bitmask = 1 << (hi_nibbles & 0x7)
+      //         = hi_nibbles_lookup_mask[hi_nibbles] & 0x7
+      // Note: The hi_nibbles & 0x7 part is implicitly executed, as tbl sets
+      // the result byte to zero if the lookup index is out of range.
+      VRegister bitmask = v7;
+      __ Tbl(bitmask.V16B(), hi_nibble_lookup_mask.V16B(), hi_nibbles.V16B());
+      __ Cmtst(result.V16B(), row.V16B(), bitmask.V16B());
+    }
 
     // Narrow the result to 64 bit.
     __ Shrn(result.V8B(), result.V8H(), 4);
