@@ -16,6 +16,24 @@
       "message": "Hello Leszek, would you please review this?",
       "revId": "78fd56e7310916ec315129df6291d35f9a0dc81c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f8ce833_e0c9b137",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2024-09-04T16:25:11Z",
+      "side": 1,
+      "message": "Hello Leszek, the calculation for load_size on big endian is very confusing and it really didn\u0027t optimize anything due to the fact that the load is most of the time within a cache line boundary.",
+      "parentUuid": "748ccd38_1373aeeb",
+      "revId": "78fd56e7310916ec315129df6291d35f9a0dc81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
