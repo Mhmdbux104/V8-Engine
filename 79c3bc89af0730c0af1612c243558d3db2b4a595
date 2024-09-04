@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "79c3bc89af0730c0af1612c243558d3db2b4a595",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce187a6_0c519639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-09-04T12:05:31Z",
+      "side": 1,
+      "message": "Thanks for adding this!",
+      "revId": "79c3bc89af0730c0af1612c243558d3db2b4a595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb0f847e_d226024f",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-09-04T12:05:31Z",
+      "side": 1,
+      "message": "Just asking: why is this memory64 related test separately? Should we place it next to the others?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 37
+      },
+      "revId": "79c3bc89af0730c0af1612c243558d3db2b4a595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
