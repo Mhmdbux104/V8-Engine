@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "4ab1298602cb82622ce05d93da3db31f62a0b407",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83cecd3_526860b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-09-04T13:41:25Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "4ab1298602cb82622ce05d93da3db31f62a0b407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51688ef5_8c0142a4",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3632,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-09-04T13:41:25Z",
+      "side": 1,
+      "message": "Nit: Maybe add a TODO to elide this check if we are sure it is not a static root. Similar to SmiCheck.",
+      "range": {
+        "startLine": 3627,
+        "startChar": 0,
+        "endLine": 3632,
+        "endChar": 31
+      },
+      "revId": "4ab1298602cb82622ce05d93da3db31f62a0b407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
