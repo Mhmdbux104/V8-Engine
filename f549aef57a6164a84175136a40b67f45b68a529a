@@ -16,6 +16,23 @@
       "message": "Relanding as-is, PTAL. The test expectations have been updated on the Chrome side.",
       "revId": "f549aef57a6164a84175136a40b67f45b68a529a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72fdd036_c2642b62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-04T15:05:36Z",
+      "side": 1,
+      "message": "LGTM. Maybe wait a few hours (or a day) before landing this. I am not sure if our blink integration bots use ToT or some older LKGR version.",
+      "revId": "f549aef57a6164a84175136a40b67f45b68a529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
