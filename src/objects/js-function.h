@@ -153,10 +153,8 @@ class JSFunction : public TorqueGeneratedJSFunction<
 #ifdef V8_ENABLE_LEAPTIERING
   // TODO(olivf): This ShouldBeCamelCase.
   inline void initialize_dispatch_handle(IsolateForSandbox isolate,
-                                         uint16_t parameter_count);
-  inline void initialize_dispatch_handle(IsolateForSandbox isolate,
                                          uint16_t parameter_count,
-                                         Tagged<Code> code, Address entrypoint);
+                                         Tagged<Code> code);
   inline void clear_dispatch_handle();
   inline JSDispatchHandle dispatch_handle() const;
   inline JSDispatchHandle dispatch_handle(AcquireLoadTag) const;
