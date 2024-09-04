@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2479f572_1fb4ee3c",
+        "filename": "src/builtins/builtins-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-04T09:37:54Z",
+      "side": 1,
+      "message": "Looks like gcc and msvc don\u0027t like this :(. I\u0027ll restore the previous version again.",
+      "parentUuid": "0fdbea3b_f97dd1fb",
+      "revId": "b61d26dcb174db23b8c98119945341c302aebee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbc4b058_ede381fd",
         "filename": "src/builtins/builtins.h",
         "patchSetId": 8
