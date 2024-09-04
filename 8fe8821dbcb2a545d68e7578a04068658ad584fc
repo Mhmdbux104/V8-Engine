@@ -16,6 +16,23 @@
       "message": "Looks like this is a version that all bots like. PTAL.",
       "revId": "8fe8821dbcb2a545d68e7578a04068658ad584fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c761779a_df88016e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-04T14:57:04Z",
+      "side": 1,
+      "message": "Very nice!",
+      "revId": "8fe8821dbcb2a545d68e7578a04068658ad584fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
