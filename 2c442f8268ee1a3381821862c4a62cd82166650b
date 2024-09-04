@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f9a1dab_16bdbe27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-04T17:31:52Z",
+      "side": 1,
+      "message": "With every CL it gets (hopefully) nicer :) \n\nPTAL.",
+      "revId": "2c442f8268ee1a3381821862c4a62cd82166650b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
