@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c600ab_4183ddf4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-04T14:52:23Z",
+      "side": 1,
+      "message": "Too late, but for next time: you probably meant 42204615.",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 13
+      },
+      "revId": "8b1017f685a9cbd1abd9900a1c87ee9fe6b68fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
