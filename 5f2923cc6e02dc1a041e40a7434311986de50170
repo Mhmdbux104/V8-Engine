@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7303b363_0f6b31d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-04T10:27:34Z",
+      "side": 1,
+      "message": "LGTM! Just a couple of nits.",
+      "revId": "5f2923cc6e02dc1a041e40a7434311986de50170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f43a9f2_3bb0c2ce",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-04T10:27:34Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "5f2923cc6e02dc1a041e40a7434311986de50170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d339b0b_329a9e84",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-04T10:27:34Z",
+      "side": 1,
+      "message": "`WasmFrameConstants::kFrameTypeOffset`?",
+      "range": {
+        "startLine": 1000,
+        "startChar": 54,
+        "endLine": 1000,
+        "endChar": 73
+      },
+      "revId": "5f2923cc6e02dc1a041e40a7434311986de50170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
