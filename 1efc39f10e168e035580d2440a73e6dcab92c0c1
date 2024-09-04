@@ -33,6 +33,91 @@
       "message": "heap lgtm. Please wait for Daniel :)",
       "revId": "1efc39f10e168e035580d2440a73e6dcab92c0c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffeb27cd_18af6136",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-04T11:21:41Z",
+      "side": 1,
+      "message": "LGTM with minor questions to freshen up my understanding.",
+      "revId": "1efc39f10e168e035580d2440a73e6dcab92c0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f3f358_a8f49819",
+        "filename": "src/heap/heap-verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-04T11:21:41Z",
+      "side": 1,
+      "message": "Totally optional nit. I find it easier to follow if the arms trivially match the possible cases of the data and avoid negations, i.e., like classical pattern matching. WDYT about:\n```\nif (maybe_rtt.IsStrong()) {\n  CHECK(IsUndefined(maybe_rtt.GetHeapObjectAssumeStrong()));\n} else if (maybe_rtt.IsCleared()) {\n  // All fine.\n} else {\n  CHECK(maybe_rtt.IsWeak());\n  CHECK(IsMap(maybe_rtt.GetHeapObjectAssumeWeak()));\n}\n```\nIf you agree, also change below, if not, just leave it 😊",
+      "revId": "1efc39f10e168e035580d2440a73e6dcab92c0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7626748e_3c47a18d",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-04T11:21:41Z",
+      "side": 1,
+      "message": "Background question: What\u0027s the implication of this \"abandoning the tier-up\"? Is the intuition behind this that the start function gets called only once, so it never makes sense to compile a wrapper for it? If that\u0027s the only reason, couldn\u0027t we get rid of this special case/early return and assume our tiering heuristics just take care of it? (Basically, wondering if we can reduce the number of special cases/handle this more uniformly, since the `unused_func_ref` is anyway not required later on.)",
+      "revId": "1efc39f10e168e035580d2440a73e6dcab92c0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4caf2e59_dd996f5a",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-04T11:21:41Z",
+      "side": 1,
+      "message": "Apparently `new_wrapper_code` cannot move, but why?",
+      "revId": "1efc39f10e168e035580d2440a73e6dcab92c0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25141230_5144f87e",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-04T11:21:41Z",
+      "side": 1,
+      "message": "To double check my understanding: You want the generic wrapper so that you can test we don\u0027t have any compiled wrappers before the first call to main, right? Couldn\u0027t you also check that before instantiation (which is when wrappers are compiled eagerly without the generic wrapper) and make the test work without the generic wrapper? (I am not saying it\u0027s better, just to make sure that the generic wrapper isn\u0027t strictly required here.)",
+      "revId": "1efc39f10e168e035580d2440a73e6dcab92c0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
