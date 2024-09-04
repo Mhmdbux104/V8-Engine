@@ -13,7 +13,26 @@ void WasmCodePointerTable::Initialize() { Base::Initialize(); }
 
 void WasmCodePointerTable::TearDown() {
   SweepSegments(0);
-  DCHECK(freelist_head_.load().is_empty());
+#ifdef DEBUG
+  FreelistHead freelist = freelist_head_.load();
+  if (!freelist.is_empty()) {
+    std::vector<uint32_t> freelist_entries = FreelistToVector(freelist);
+    std::sort(freelist_entries.begin(), freelist_entries.end());
+    PrintF("freelist size: 0x%lx\n", freelist_entries.size());
+    auto it = freelist_entries.begin();
+    for (size_t i = 0; i < kEntriesPerSegment; i++) {
+      if (it != freelist_entries.end()) {
+        CHECK_GE(*it % kEntriesPerSegment, i);
+      }
+      if (it == freelist_entries.end() || *it % kEntriesPerSegment != i) {
+        PrintF("Missing element: 0x%lx\n", i);
+      } else {
+        it++;
+      }
+    }
+  }
+  CHECK(freelist.is_empty());
+#endif
   Base::TearDown();
 }
 
