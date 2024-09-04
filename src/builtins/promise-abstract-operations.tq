@@ -488,6 +488,15 @@ transitioning macro PerformPromiseThenImpl(
   promise.SetHasHandler();
 }
 
+transitioning javascript builtin PerformPromiseThenFunction(
+    js-implicit context: NativeContext, receiver: JSAny)(onFulfilled: JSAny,
+    onRejected: JSAny): JSAny {
+  PerformPromiseThenImpl(
+      UnsafeCast<JSPromise>(receiver), UnsafeCast<Callable>(onFulfilled),
+      UnsafeCast<Callable>(onRejected), Undefined);
+  return Undefined;
+}
+
 // https://tc39.es/ecma262/#sec-performpromisethen
 transitioning builtin PerformPromiseThen(
     implicit context: Context)(promise: JSPromise,
