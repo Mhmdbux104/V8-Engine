@@ -537,7 +537,7 @@ class WeakFixedArray
   static inline Handle<WeakFixedArray> New(
       IsolateT* isolate, int capacity,
       AllocationType allocation = AllocationType::kYoung,
-      MaybeHandle<Object> initial_value = {});
+      MaybeHandle<MaybeObject> initial_value = {});
 
   DECL_PRINTER(WeakFixedArray)
   DECL_VERIFIER(WeakFixedArray)
