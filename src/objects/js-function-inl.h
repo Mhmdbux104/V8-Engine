@@ -113,7 +113,7 @@ void JSFunction::UpdateContextSpecializedCode(Isolate* isolate,
   } else {
     JSDispatchHandle specialized_handle = jdt->AllocateAndInitializeEntry(
         isolate->heap()->js_dispatch_table_space(), value->parameter_count(),
-        value, value->instruction_start());
+        value);
     set_dispatch_handle(specialized_handle);
     CONDITIONAL_JS_DISPATCH_HANDLE_WRITE_BARRIER(*this, specialized_handle,
                                                  mode);
@@ -232,16 +232,10 @@ Tagged<Object> JSFunction::raw_code(IsolateForSandbox isolate,
 
 #ifdef V8_ENABLE_LEAPTIERING
 void JSFunction::initialize_dispatch_handle(IsolateForSandbox isolate,
-                                            uint16_t parameter_count) {
-  InitJSDispatchHandleField(kDispatchHandleOffset, isolate, parameter_count);
-}
-
-void JSFunction::initialize_dispatch_handle(IsolateForSandbox isolate,
                                             uint16_t parameter_count,
-                                            Tagged<Code> code,
-                                            Address entrypoint) {
+                                            Tagged<Code> code) {
   InitJSDispatchHandleField(kDispatchHandleOffset, isolate, parameter_count,
-                            code, entrypoint);
+                            code);
 }
 
 void JSFunction::clear_dispatch_handle() {
