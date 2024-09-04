@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87a5f100_6fe8f8d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-04T14:56:38Z",
+      "side": 1,
+      "message": "Relanding as-is, PTAL. The test expectations have been updated on the Chrome side.",
+      "revId": "f549aef57a6164a84175136a40b67f45b68a529a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
