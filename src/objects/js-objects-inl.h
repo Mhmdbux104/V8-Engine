@@ -52,6 +52,9 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(JSGlobalProxy)
 JSIteratorResult::JSIteratorResult(Address ptr) : JSObject(ptr) {}
 JSClassDecoratorContextObject::JSClassDecoratorContextObject(Address ptr)
     : JSObject(ptr) {}
+JSClassElementDecoratorContextObject::JSClassElementDecoratorContextObject(
+    Address ptr)
+    : JSObject(ptr) {}
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSMessageObject)
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSPrimitiveWrapper)
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSStringIterator)
@@ -1013,6 +1016,19 @@ ACCESSORS(JSIteratorResult, done, Tagged<Object>, kDoneOffset)
 ACCESSORS(JSClassDecoratorContextObject, kind, Tagged<Object>, kKindOffset)
 ACCESSORS(JSClassDecoratorContextObject, name, Tagged<Object>, kNameOffset)
 ACCESSORS(JSClassDecoratorContextObject, addInitializer, Tagged<Object>,
+          kAddInitializerOffset)
+
+ACCESSORS(JSClassElementDecoratorContextObject, kind, Tagged<Object>,
+          kKindOffset)
+ACCESSORS(JSClassElementDecoratorContextObject, access, Tagged<Object>,
+          kAccessOffset)
+ACCESSORS(JSClassElementDecoratorContextObject, is_static, Tagged<Object>,
+          kIsStaticOffset)
+ACCESSORS(JSClassElementDecoratorContextObject, is_private, Tagged<Object>,
+          kIsPrivateOffset)
+ACCESSORS(JSClassElementDecoratorContextObject, name, Tagged<Object>,
+          kNameOffset)
+ACCESSORS(JSClassElementDecoratorContextObject, add_initializer, Tagged<Object>,
           kAddInitializerOffset)
 
 // If the fast-case backing storage takes up much more memory than a dictionary

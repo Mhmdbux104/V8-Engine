@@ -2509,6 +2509,28 @@ class DecoratorInfo : public ZoneObject {
   VariableProxy* initializer_lists_proxy() const {
     return initializer_lists_proxy_;
   }
+  void SetAccessFunctions(FunctionLiteral* get_function,
+                          FunctionLiteral* set_function,
+                          FunctionLiteral* has_function) {
+    DCHECK_NOT_NULL(get_function);
+    DCHECK_NOT_NULL(set_function);
+    DCHECK_NOT_NULL(has_function);
+    get_function_ = get_function;
+    set_function_ = set_function;
+    has_function_ = has_function;
+  }
+  FunctionLiteral* get_function() const {
+    DCHECK_NOT_NULL(get_function_);
+    return get_function_;
+  }
+  FunctionLiteral* set_function() const {
+    DCHECK_NOT_NULL(set_function_);
+    return set_function_;
+  }
+  FunctionLiteral* has_function() const {
+    DCHECK_NOT_NULL(has_function_);
+    return has_function_;
+  }
 
  private:
   friend class AstNodeFactory;
@@ -2517,10 +2539,16 @@ class DecoratorInfo : public ZoneObject {
   DecoratorInfo(ZonePtrList<Expression>* decorator_list,
                 VariableProxy* initializer_lists_proxy)
       : decorator_list_(decorator_list),
-        initializer_lists_proxy_(initializer_lists_proxy) {}
+        initializer_lists_proxy_(initializer_lists_proxy),
+        get_function_(nullptr),
+        set_function_(nullptr),
+        has_function_(nullptr) {}
 
   ZonePtrList<Expression>* decorator_list_;
   VariableProxy* initializer_lists_proxy_;
+  FunctionLiteral* get_function_;
+  FunctionLiteral* set_function_;
+  FunctionLiteral* has_function_;
 };
 
 // Property is used for passing information
@@ -2536,6 +2564,8 @@ class ClassLiteralProperty final : public LiteralProperty {
   bool is_private() const { return is_private_; }
 
   bool is_auto_accessor() const { return kind() == AUTO_ACCESSOR; }
+
+  bool is_field() const { return kind() == FIELD; }
 
   void set_computed_name_proxy(VariableProxy* proxy) {
     DCHECK_EQ(FIELD, kind());
@@ -2622,6 +2652,8 @@ class ClassLiteralStaticElement final : public ZoneObject {
     DCHECK(kind() == STATIC_BLOCK);
     return static_block_;
   }
+
+  bool is_property() const { return kind() == PROPERTY; }
 
  private:
   friend class AstNodeFactory;
@@ -2735,6 +2767,13 @@ class ClassLiteral final : public Expression {
   Variable* static_home_object() const { return static_home_object_; }
 
   ZonePtrList<Expression>* decorator_list() const { return decorator_list_; }
+
+  ZonePtrList<StaticElement>* static_elements() const {
+    return static_initializer_->body()
+        ->at(0)
+        ->AsInitializeClassStaticElementsStatement()
+        ->elements();
+  }
 
  private:
   friend class AstNodeFactory;

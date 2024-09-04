@@ -5926,6 +5926,13 @@ void Genesis::InitializeGlobal_js_decorators() {
                                            factory()->addInitializer_string()};
   DirectHandle<Map> map = CreateLiteralObjectMapFromCache(isolate(), fields);
   native_context()->set_js_class_decorator_context_object_map(*map);
+
+  std::array<DirectHandle<Name>, 6> class_elements_fields = {
+      factory()->kind_string(),   factory()->access_string(),
+      factory()->static_string(), factory()->private_string(),
+      factory()->name_string(),   factory()->addInitializer_string()};
+  map = CreateLiteralObjectMapFromCache(isolate(), class_elements_fields);
+  native_context()->set_js_class_element_decorator_context_object_map(*map);
 }
 
 void Genesis::InitializeGlobal_js_source_phase_imports() {
