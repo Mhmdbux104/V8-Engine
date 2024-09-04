@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be66eff7_a71d06d9",
+        "filename": "src/builtins/builtins-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-04T14:52:39Z",
+      "side": 1,
+      "message": "Looks like GCC and MSVC don\u0027t like a `static_assert(false)`, even if all callers exit the code before.\nI rewrote it to always use a computed value in the static_assert. See https://crrev.com/c/5836878",
+      "parentUuid": "46b343de_26a4dfe4",
+      "revId": "b61d26dcb174db23b8c98119945341c302aebee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbc4b058_ede381fd",
