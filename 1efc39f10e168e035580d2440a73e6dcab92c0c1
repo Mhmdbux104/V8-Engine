@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "494a8332_3f6e5ab6",
+        "filename": "src/heap/heap-verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-04T15:07:50Z",
+      "side": 1,
+      "message": "I don\u0027t like empty blocks, but I refactored it to avoid negations.\n\nOne thing that I had in mind (even though I should probably just ignore this) is that `IsWeak()` is implemented as `IsWeakOrCleared() \u0026\u0026 !IsCleared()`, so if we already know that it\u0027s not strong (hence weak or cleared), using `!IsCleared()` is cheaper.\nBut since this code is for heap verification it does not need to be as fast as possible.",
+      "parentUuid": "22f3f358_a8f49819",
+      "revId": "1efc39f10e168e035580d2440a73e6dcab92c0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7626748e_3c47a18d",
@@ -82,6 +100,24 @@
       "writtenOn": "2024-09-04T11:21:41Z",
       "side": 1,
       "message": "Background question: What\u0027s the implication of this \"abandoning the tier-up\"? Is the intuition behind this that the start function gets called only once, so it never makes sense to compile a wrapper for it? If that\u0027s the only reason, couldn\u0027t we get rid of this special case/early return and assume our tiering heuristics just take care of it? (Basically, wondering if we can reduce the number of special cases/handle this more uniformly, since the `unused_func_ref` is anyway not required later on.)",
+      "revId": "1efc39f10e168e035580d2440a73e6dcab92c0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5c8356_269a89a0",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-04T15:07:50Z",
+      "side": 1,
+      "message": "I just checked, and I think this is there such that `ReplaceJSToWasmWrapper` can assume to always find a func_ref for the function index.\n\nI am not sure why we would even trigger tier-up for the startup function, maybe this only happens in weird scenarios like `--wasm-wrapper-tiering-budget\u003d1`, but I hostly don\u0027t know. There might be room for further cleanup there.\n\nEdit: I tried commenting this out, and nothing fails. I\u0027ll upload a follow-up to just remove it and include Andreas on that CL.",
+      "parentUuid": "7626748e_3c47a18d",
       "revId": "1efc39f10e168e035580d2440a73e6dcab92c0c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2837c2_62645710",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-04T15:07:50Z",
+      "side": 1,
+      "message": "After this point there won\u0027t be any GC any more, because the only allocations happen inside `CompileJSToWasmWrapper`.",
+      "parentUuid": "4caf2e59_dd996f5a",
+      "revId": "1efc39f10e168e035580d2440a73e6dcab92c0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25141230_5144f87e",
@@ -116,6 +170,24 @@
       "writtenOn": "2024-09-04T11:21:41Z",
       "side": 1,
       "message": "To double check my understanding: You want the generic wrapper so that you can test we don\u0027t have any compiled wrappers before the first call to main, right? Couldn\u0027t you also check that before instantiation (which is when wrappers are compiled eagerly without the generic wrapper) and make the test work without the generic wrapper? (I am not saying it\u0027s better, just to make sure that the generic wrapper isn\u0027t strictly required here.)",
+      "revId": "1efc39f10e168e035580d2440a73e6dcab92c0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "961bd10f_05e41299",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-04T15:07:50Z",
+      "side": 1,
+      "message": "I just copied this from other tests, because I though it makes writing the test easier (we can make more assumptions). But I tried, and we can easily adapt the CHECKs in the test to account for that. So we don\u0027t force any flag value any more.\n\nThanks for the suggestion!",
+      "parentUuid": "25141230_5144f87e",
       "revId": "1efc39f10e168e035580d2440a73e6dcab92c0c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
