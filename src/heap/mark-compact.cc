@@ -3438,11 +3438,15 @@ void MarkCompactCollector::ClearFlushedJsFunctions() {
           // code. However, in that case we probably do want to delete the
           // optimized code, so that is working as intended. It does mean,
           // however, that we cannot DCHECK here that we only see baseline code.
-          DCHECK(code->kind() == CodeKind::FOR_TESTING ||
-                 code->kind() == CodeKind::BASELINE ||
-                 code->kind() == CodeKind::MAGLEV ||
-                 code->kind() == CodeKind::TURBOFAN);
-          jdt->SetCode(handle, *BUILTIN_CODE(heap_->isolate(), CompileLazy));
+          if (code->kind() == CodeKind::FOR_TESTING ||
+              code->kind() == CodeKind::BASELINE ||
+              code->kind() == CodeKind::MAGLEV ||
+              code->kind() == CodeKind::TURBOFAN) {
+            // TODO(saelo): turn the above condition into a DCHECK instead.
+            jdt->SetCode(handle, *BUILTIN_CODE(heap_->isolate(), CompileLazy));
+          } else {
+            jdt->SetCode(handle, *BUILTIN_CODE(heap_->isolate(), Illegal));
+          }
         }
       });
 #endif  // V8_ENABLE_LEAPTIERING
