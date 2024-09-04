@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36b8f714_ccefb5f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-04T16:09:38Z",
+      "side": 1,
+      "message": "Andreas, PTAL. Daniel asked in another CL why we have that check, and I didn\u0027t know, and it seems like we can just remove it.",
+      "revId": "2ad401a973f6b970d48bf9b3831427a66ec3dbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
