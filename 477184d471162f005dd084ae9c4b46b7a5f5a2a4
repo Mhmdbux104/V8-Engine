@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a012e3_868fd253",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-04T14:40:17Z",
+      "side": 1,
+      "message": "LGTM with minor comments and a question.",
+      "revId": "477184d471162f005dd084ae9c4b46b7a5f5a2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b039e9_1dff0b3d",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-04T14:40:17Z",
+      "side": 1,
+      "message": "Isn\u0027t the logic just \"allocate a code pointer handle for all anonymous code except jump tables\"? If so, can we encode this a bit shorter?",
+      "range": {
+        "startLine": 544,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 3
+      },
+      "revId": "477184d471162f005dd084ae9c4b46b7a5f5a2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "625a92c4_61ece908",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-04T14:40:17Z",
+      "side": 1,
+      "message": "Just a question: Do we expect to get this memory back eventually, by loading the instruction start from the code pointer table instead of storing it here?",
+      "revId": "477184d471162f005dd084ae9c4b46b7a5f5a2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ac9b4e_11e8298e",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-04T14:40:17Z",
+      "side": 1,
+      "message": "Similar to `code_table_` above, this is only initialized once and never grows, right? If so, we should use `std::unique_ptr\u003cWasmCodePointerTable::Handle[]\u003e`, which is a single pointer instead of 3, and never over-allocates.",
+      "revId": "477184d471162f005dd084ae9c4b46b7a5f5a2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
