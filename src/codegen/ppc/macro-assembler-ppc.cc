@@ -728,14 +728,21 @@ void MacroAssembler::LoadTaggedSignedField(Register destination,
   }
 }
 
-void MacroAssembler::RecordWriteField(Register object, int offset,
-                                      Register value, Register slot_address,
-                                      LinkRegisterStatus lr_status,
-                                      SaveFPRegsMode save_fp,
-                                      SmiCheck smi_check, SlotDescriptor slot) {
+void MacroAssembler::RecordWriteField(
+    Register object, int offset, Register value, Register slot_address,
+    LinkRegisterStatus lr_status, SaveFPRegsMode save_fp, SmiCheck smi_check,
+    ReadOnlyCheck ro_check, SlotDescriptor slot) {
   // First, check if a write barrier is even needed. The tests below
   // catch stores of Smis.
   Label done;
+
+#if V8_STATIC_ROOTS_BOOL
+  if (ro_check == ReadOnlyCheck::kInline) {
+    // Quick check for Read-only and small Smi values.
+    static_assert(StaticReadOnlyRoot::kLastAllocatedRoot < kRegularPageSize);
+    JumpIfLessThan(value, kRegularPageSize, &done);
+  }
+#endif  // V8_STATIC_ROOTS_BOOL
 
   // Skip barrier if writing a smi.
   if (smi_check == SmiCheck::kInline) {
@@ -756,7 +763,7 @@ void MacroAssembler::RecordWriteField(Register object, int offset,
   }
 
   RecordWrite(object, slot_address, value, lr_status, save_fp, SmiCheck::kOmit,
-              slot);
+              ReadOnlyCheck::kOmit, slot);
 
   bind(&done);
 
@@ -1132,7 +1139,7 @@ void MacroAssembler::CallRecordWriteStub(Register object, Register slot_address,
 void MacroAssembler::RecordWrite(Register object, Register slot_address,
                                  Register value, LinkRegisterStatus lr_status,
                                  SaveFPRegsMode fp_mode, SmiCheck smi_check,
-                                 SlotDescriptor slot) {
+                                 ReadOnlyCheck ro_check, SlotDescriptor slot) {
   ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(object, value, slot_address));
   if (v8_flags.debug_code) {
@@ -1161,6 +1168,14 @@ void MacroAssembler::RecordWrite(Register object, Register slot_address,
   // First, check if a write barrier is even needed. The tests below
   // catch stores of smis and stores into the young generation.
   Label done;
+
+#if V8_STATIC_ROOTS_BOOL
+  if (ro_check == ReadOnlyCheck::kInline) {
+    // Quick check for Read-only and small Smi values.
+    static_assert(StaticReadOnlyRoot::kLastAllocatedRoot < kRegularPageSize);
+    JumpIfLessThan(value, kRegularPageSize, &done);
+  }
+#endif  // V8_STATIC_ROOTS_BOOL
 
   if (smi_check == SmiCheck::kInline) {
     JumpIfSmi(value, &done);
@@ -2283,7 +2298,7 @@ void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
 
   RecordWriteField(closure, JSFunction::kCodeOffset, value, slot_address,
                    kLRHasNotBeenSaved, SaveFPRegsMode::kIgnore, SmiCheck::kOmit,
-                   SlotDescriptor::ForCodePointerSlot());
+                   ReadOnlyCheck::kOmit, SlotDescriptor::ForCodePointerSlot());
 }
 
 void MacroAssembler::GenerateTailCallToReturnedCode(

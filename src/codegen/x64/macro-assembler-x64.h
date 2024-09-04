@@ -876,6 +876,7 @@ class V8_EXPORT_PRIVATE MacroAssembler
   void RecordWriteField(
       Register object, int offset, Register value, Register slot_address,
       SaveFPRegsMode save_fp, SmiCheck smi_check = SmiCheck::kInline,
+      ReadOnlyCheck ro_check = ReadOnlyCheck::kInline,
       SlotDescriptor slot = SlotDescriptor::ForDirectPointerSlot());
 
   // For page containing |object| mark region covering |address|
@@ -886,6 +887,7 @@ class V8_EXPORT_PRIVATE MacroAssembler
   void RecordWrite(
       Register object, Register slot_address, Register value,
       SaveFPRegsMode save_fp, SmiCheck smi_check = SmiCheck::kInline,
+      ReadOnlyCheck ro_check = ReadOnlyCheck::kInline,
       SlotDescriptor slot = SlotDescriptor::ForDirectPointerSlot());
 
   // Allocates an EXIT/BUILTIN_EXIT/API_CALLBACK_EXIT frame with given number

@@ -1885,14 +1885,16 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
   void RecordWriteField(Register object, int offset, Register value,
                         Register slot_address, LinkRegisterStatus lr_status,
                         SaveFPRegsMode save_fp,
-                        SmiCheck smi_check = SmiCheck::kInline);
+                        SmiCheck smi_check = SmiCheck::kInline,
+                        ReadOnlyCheck ro_check = ReadOnlyCheck::kInline);
 
   // For a given |object| notify the garbage collector that the slot |address|
   // has been written.  |value| is the object being stored. The value and
   // address registers are clobbered by the operation.
   void RecordWrite(Register object, Register slot_address, Register value,
                    LinkRegisterStatus lr_status, SaveFPRegsMode save_fp,
-                   SmiCheck smi_check = SmiCheck::kInline);
+                   SmiCheck smi_check = SmiCheck::kInline,
+                   ReadOnlyCheck ro_check = ReadOnlyCheck::kInline);
 
   void TestCodeIsMarkedForDeoptimization(Register code, Register scratch);
   Operand ClearedValue() const;
