@@ -65,7 +65,7 @@
 #include "src/objects/js-segment-iterator.h"
 #include "src/objects/js-segmenter.h"
 #include "src/objects/js-segments.h"
-#endif  // V8_INTL_SUPPORT
+#endif  // V8_INTL_SUPPORTf
 #include "src/codegen/script-details.h"
 #include "src/objects/js-raw-json.h"
 #include "src/objects/js-shared-array.h"
@@ -3271,6 +3271,13 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     DirectHandle<JSFunction> promise_then = InstallFunctionWithBuiltinId(
         isolate_, prototype, "then", Builtin::kPromisePrototypeThen, 2, kAdapt);
     native_context()->set_promise_then(*promise_then);
+
+    DirectHandle<JSFunction> perform_promise_then =
+        InstallFunctionWithBuiltinId(isolate_, prototype, "performPromiseThen",
+                                     Builtin::kPerformPromiseThenFunction, 4,
+                                     kAdapt);
+
+    native_context()->set_perform_promise_then(*perform_promise_then);
 
     InstallFunctionWithBuiltinId(isolate_, prototype, "catch",
                                  Builtin::kPromisePrototypeCatch, 1, kAdapt);
