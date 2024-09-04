@@ -6085,12 +6085,14 @@ const ::heap::base::Stack& Heap::stack() const {
 
 void Heap::StartTearDown() {
   if (owning_cpp_heap_) {
-    // Release the pointer. The non-owning pointer is still set which allows
+    // Move the pointer. The non-owning pointer is still set which allows
     // DetachCppHeap() to work properly.
-    auto* cpp_heap = owning_cpp_heap_.release();
+    std::unique_ptr<CppHeap> cpp_heap = std::move(owning_cpp_heap_);
     DetachCppHeap();
-    // Termination will free up all managed C++ memory and invoke destructors.
+    // Termination will free up all managed C++ memory.
     cpp_heap->Terminate();
+    // Explicitly run destructors.
+    cpp_heap.reset();
   }
 
   // Finish any ongoing sweeping to avoid stray background tasks still accessing
