@@ -38,6 +38,7 @@ class BitField final {
   // without using a shift count of x in the computation.
   static constexpr int kShift = shift;
   static constexpr int kSize = size;
+  static constexpr int kBaseTypeSize = sizeof(BaseType);
   static constexpr U kMask = ((U{1} << kShift) << kSize) - (U{1} << kShift);
   static constexpr int kLastUsedBit = kShift + kSize - 1;
   static constexpr U kNumValues = U{1} << kSize;
