@@ -2730,7 +2730,7 @@ void Scope::AllocateScopeInfosRecursively(
   // Allocate ScopeInfos for inner scopes.
   for (Scope* scope = inner_scope_; scope != nullptr; scope = scope->sibling_) {
 #ifdef DEBUG
-    if (!scope->is_hidden_catch_scope()) {
+    if (!scope->is_hidden_catch_scope() && !scope->is_hidden()) {
       DCHECK_GT(scope->UniqueIdInScript(), UniqueIdInScript());
       DCHECK_IMPLIES(
           scope->sibling_ && !scope->sibling_->is_hidden_catch_scope(),

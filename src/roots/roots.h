@@ -368,6 +368,7 @@ class RootVisitor;
     AsyncDisposableStackOnRejectedSharedFun)                                   \
   V(SharedFunctionInfo, async_dispose_from_sync_dispose_shared_fun,            \
     AsyncDisposeFromSyncDisposeSharedFun)                                      \
+  V(SharedFunctionInfo, add_initializer_sfi, AddInitializerSFI)                \
   BUILTINS_WITH_SFI_ROOTS_LIST(V)                                              \
   TRUSTED_ROOT_LIST(V)
 

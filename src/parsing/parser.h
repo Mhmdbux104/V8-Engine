@@ -107,6 +107,7 @@ struct ParserTypes<Parser> {
   using ClassLiteralStaticElement = ClassLiteral::StaticElement*;
   using ClassPropertyList = ZonePtrList<ClassLiteral::Property>*;
   using ClassStaticElementList = ZonePtrList<ClassLiteral::StaticElement>*;
+  using DecoratorList = ZonePtrList<v8::internal::Expression>*;
   using Expression = v8::internal::Expression*;
   using ExpressionList = ScopedPtrList<v8::internal::Expression>;
   using FormalParameters = ParserFormalParameters;
@@ -277,8 +278,8 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   Statement* ParseModuleItem();
   const AstRawString* ParseModuleSpecifier();
   void ParseImportDeclaration();
-  Statement* ParseExportDeclaration();
-  Statement* ParseExportDefault();
+  Statement* ParseExportDeclaration(DecoratorListT decorators);
+  Statement* ParseExportDefault(DecoratorListT decorators);
   void ParseExportStar();
   struct ExportClauseData {
     const AstRawString* export_name;
@@ -354,13 +355,15 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                                  const AstRawString* property_name,
                                  ClassLiteralProperty* property,
                                  ClassLiteralProperty::Kind kind,
-                                 bool is_static, ClassInfo* class_info);
+                                 bool is_static, ClassInfo* class_info,
+                                 bool is_decorated);
   void DeclarePublicClassMethod(const AstRawString* class_name,
                                 ClassLiteralProperty* property,
                                 bool is_constructor, ClassInfo* class_info);
   void DeclarePublicClassField(ClassScope* scope,
                                ClassLiteralProperty* property, bool is_static,
-                               bool is_computed_name, ClassInfo* class_info);
+                               bool is_computed_name, ClassInfo* class_info,
+                               bool is_decorated);
   void DeclareClassProperty(ClassScope* scope, const AstRawString* class_name,
                             ClassLiteralProperty* property, bool is_constructor,
                             ClassInfo* class_info);
@@ -452,10 +455,32 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                                         ClassInfo* class_info,
                                         const AstRawString* name,
                                         bool is_static, int pos);
+
+  DecoratorInfo* NewDecoratorInfo(ClassScope* scope, ClassInfo* class_info,
+                                  DecoratorListT decorator_list,
+                                  bool is_static);
+
+  // Makes a synthetic get function that closes around a property name:
+  // function get(obj) {obj.name}
+  FunctionLiteral* MakeDecoratorAccessGet(Expression* property_name, int pos);
+
+  // Makes a synthetic get function that closes around a property name:
+  // function set(obj, value) {obj.name = value}
+  FunctionLiteral* MakeDecoratorAccessSet(Expression* property_name, int pos);
+
+  // Makes a synthetic get function that closes around a property name:
+  // function set(obj) {name in object}
+  FunctionLiteral* MakeDecoratorAccessHas(Expression* property_name, int pos);
+
   ClassLiteralProperty* NewClassLiteralPropertyWithAccessorInfo(
       ClassScope* scope, ClassInfo* class_info, const AstRawString* name,
-      Expression* key, Expression* value, bool is_static, bool is_computed_name,
-      bool is_private, int pos);
+      Expression* key, Expression* value, DecoratorListT decorator_list,
+      bool is_static, bool is_computed_name, bool is_private, int pos);
+
+  ClassLiteralProperty* NewFieldClassLiteralProperty(
+      ClassScope* scope, ClassInfo* class_info, const AstRawString* name,
+      Expression* key, Expression* value, DecoratorListT decorator_list,
+      bool is_static, bool is_computed_name, bool is_private);
 
   // Skip over a lazy function, either using cached data if we have it, or
   // by parsing the function with PreParser. Consumes the ending }.
@@ -754,6 +779,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   }
   V8_INLINE static std::nullptr_t NullStatement() { return nullptr; }
   V8_INLINE static std::nullptr_t NullBlock() { return nullptr; }
+  V8_INLINE static std::nullptr_t NullDecoratorList() { return nullptr; }
   Expression* FailureExpression() { return factory()->FailureExpression(); }
 
   template <typename T>
@@ -849,6 +875,11 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   V8_INLINE ZonePtrList<ClassLiteral::StaticElement>* NewClassStaticElementList(
       int size) const {
     return zone()->New<ZonePtrList<ClassLiteral::StaticElement>>(size, zone());
+  }
+
+  V8_INLINE DecoratorListT
+  NewDecoratorList(const ScopedPtrList<Expression>& decorators, int pos) {
+    return factory()->NewDecoratorList(decorators, pos);
   }
 
   Expression* NewV8Intrinsic(const AstRawString* name,

@@ -149,7 +149,7 @@ AutoAccessorInfo* Parser::NewAutoAccessorInfo(ClassScope* scope,
       CreateSyntheticContextVariableProxy(
           scope, class_info,
           AutoAccessorVariableName(ast_value_factory(),
-                                   class_info->autoaccessor_count++),
+                                   class_info->synthetic_var_count++),
           is_static);
   // The property value position will match the beginning of the "accessor"
   // keyword, which can be the same as the start of the parent class scope, use
@@ -162,14 +162,158 @@ AutoAccessorInfo* Parser::NewAutoAccessorInfo(ClassScope* scope,
                                         accessor_storage_name_proxy);
 }
 
+DecoratorInfo* Parser::NewDecoratorInfo(ClassScope* scope,
+                                        ClassInfo* class_info,
+                                        DecoratorListT decorator_list,
+                                        bool is_static) {
+  VariableProxy* decorator_lists_proxy = CreateSyntheticContextVariableProxy(
+      scope, class_info,
+      InitializerListsVariableName(ast_value_factory(),
+                                   class_info->synthetic_var_count++),
+      is_static);
+  return factory()->NewDecoratorInfo(decorator_list, decorator_lists_proxy);
+}
+
+FunctionLiteral* Parser::MakeDecoratorAccessGet(Expression* property_name,
+                                                int pos) {
+  ScopedPtrList<Statement> body(pointer_buffer());
+  DeclarationScope* function_scope =
+      NewFunctionScope(FunctionKind::kNormalFunction);
+  SetLanguageMode(function_scope, LanguageMode::kStrict);
+  function_scope->set_is_hidden();
+  function_scope->set_start_position(pos);
+  function_scope->set_end_position(pos);
+  VariableProxy* parameter_proxy = factory()->NewVariableProxy(
+      function_scope->DeclareParameter(ast_value_factory()->empty_string(),
+                                       VariableMode::kTemporary, false, false,
+                                       ast_value_factory(), pos),
+      pos);
+  {
+    FunctionState function_state(&function_state_, &scope_, function_scope);
+    VariableProxy* temporary = factory()->NewVariableProxy(
+        NewTemporary(ast_value_factory()->dot_result_string()),
+        kNoSourcePosition);
+    Expression* value = factory()->NewProperty(parameter_proxy, property_name,
+                                               kNoSourcePosition);
+    body.Add(factory()->NewExpressionStatement(
+        factory()->NewAssignment(Token::kAssign, temporary, value,
+                                 kNoSourcePosition),
+        kNoSourcePosition));
+    body.Add(factory()->NewReturnStatement(temporary, kNoSourcePosition));
+  }
+  // TODO(42202709): Enable lazy compilation by adding custom handling in
+  //                 `Parser::DoParseFunction`.
+  FunctionLiteral* get_function = factory()->NewFunctionLiteral(
+      nullptr, function_scope, body, 0, 0, 0,
+      FunctionLiteral::kNoDuplicateParameters,
+      FunctionSyntaxKind::kAccessorOrMethod,
+      FunctionLiteral::kShouldEagerCompile, pos, true, GetNextInfoId());
+  SetFunctionName(get_function, ast_value_factory()->get_string(), nullptr);
+  return get_function;
+}
+
+FunctionLiteral* Parser::MakeDecoratorAccessSet(Expression* property_name,
+                                                int pos) {
+  ScopedPtrList<Statement> body(pointer_buffer());
+  DeclarationScope* function_scope =
+      NewFunctionScope(FunctionKind::kNormalFunction);
+  SetLanguageMode(function_scope, LanguageMode::kStrict);
+  function_scope->set_is_hidden();
+  function_scope->set_start_position(pos);
+  function_scope->set_end_position(pos);
+  VariableProxy* object_proxy = factory()->NewVariableProxy(
+      function_scope->DeclareParameter(ast_value_factory()->object_string(),
+                                       VariableMode::kTemporary, false, false,
+                                       ast_value_factory(), kNoSourcePosition),
+      pos);
+  VariableProxy* value_proxy = factory()->NewVariableProxy(
+      function_scope->DeclareParameter(ast_value_factory()->value_string(),
+                                       VariableMode::kTemporary, false, false,
+                                       ast_value_factory(), kNoSourcePosition),
+      pos);
+
+  {
+    FunctionState function_state(&function_state_, &scope_, function_scope);
+    Expression* lhs = factory()->NewProperty(object_proxy, property_name, pos);
+    body.Add(factory()->NewExpressionStatement(
+        factory()->NewAssignment(Token::kAssign, lhs, value_proxy,
+                                 kNoSourcePosition),
+        kNoSourcePosition));
+  }
+  // TODO(42202709): Enable lazy compilation by adding custom handling in
+  //                 `Parser::DoParseFunction`.
+  FunctionLiteral* set_function = factory()->NewFunctionLiteral(
+      nullptr, function_scope, body, 0, 0, 0,
+      FunctionLiteral::kNoDuplicateParameters,
+      FunctionSyntaxKind::kAccessorOrMethod,
+      FunctionLiteral::kShouldEagerCompile, pos, true, GetNextInfoId());
+  SetFunctionName(set_function, ast_value_factory()->set_string(), nullptr);
+  return set_function;
+}
+
+FunctionLiteral* Parser::MakeDecoratorAccessHas(Expression* property_name,
+                                                int pos) {
+  ScopedPtrList<Statement> body(pointer_buffer());
+  DeclarationScope* function_scope =
+      NewFunctionScope(FunctionKind::kNormalFunction);
+  SetLanguageMode(function_scope, LanguageMode::kStrict);
+  function_scope->set_is_hidden();
+  function_scope->set_start_position(pos);
+  function_scope->set_end_position(pos);
+  VariableProxy* object_proxy = factory()->NewVariableProxy(
+      function_scope->DeclareParameter(ast_value_factory()->empty_string(),
+                                       VariableMode::kTemporary, false, false,
+                                       ast_value_factory(), kNoSourcePosition),
+      pos);
+  {
+    FunctionState function_state(&function_state_, &scope_, function_scope);
+    VariableProxy* result = factory()->NewVariableProxy(
+        NewTemporary(ast_value_factory()->dot_result_string()), pos);
+    Expression* value = factory()->NewCompareOperation(
+        Token::kIn, property_name, object_proxy, kNoSourcePosition);
+    body.Add(factory()->NewExpressionStatement(
+        factory()->NewAssignment(Token::kAssign, result, value,
+                                 kNoSourcePosition),
+        kNoSourcePosition));
+    body.Add(factory()->NewReturnStatement(result, pos));
+  }
+  // TODO(42202709): Enable lazy compilation by adding custom handling in
+  //                 `Parser::DoParseFunction`.
+  FunctionLiteral* has_function = factory()->NewFunctionLiteral(
+      nullptr, function_scope, body, 0, 0, 0,
+      FunctionLiteral::kNoDuplicateParameters,
+      FunctionSyntaxKind::kAccessorOrMethod,
+      FunctionLiteral::kShouldEagerCompile, pos, true, GetNextInfoId());
+  SetFunctionName(has_function, ast_value_factory()->has_string(), nullptr);
+  return has_function;
+}
+
 ClassLiteralProperty* Parser::NewClassLiteralPropertyWithAccessorInfo(
     ClassScope* scope, ClassInfo* class_info, const AstRawString* name,
-    Expression* key, Expression* value, bool is_static, bool is_computed_name,
-    bool is_private, int pos) {
+    Expression* key, Expression* value, DecoratorListT decorator_list,
+    bool is_static, bool is_computed_name, bool is_private, int pos) {
   AutoAccessorInfo* accessor_info =
       NewAutoAccessorInfo(scope, class_info, name, is_static, pos);
+
+  DecoratorInfo* decorator_info =
+      !decorator_list
+          ? nullptr
+          : NewDecoratorInfo(scope, class_info, decorator_list, is_static);
+  return factory()->NewClassLiteralProperty(key, value, accessor_info,
+                                            decorator_info, is_static,
+                                            is_computed_name, is_private);
+}
+
+ClassLiteralProperty* Parser::NewFieldClassLiteralProperty(
+    ClassScope* scope, ClassInfo* class_info, const AstRawString* name,
+    Expression* key, Expression* value, DecoratorListT decorator_list,
+    bool is_static, bool is_computed_name, bool is_private) {
+  DecoratorInfo* decorator_info =
+      !decorator_list
+          ? nullptr
+          : NewDecoratorInfo(scope, class_info, decorator_list, is_static);
   return factory()->NewClassLiteralProperty(
-      key, value, accessor_info, is_static, is_computed_name, is_private);
+      key, value, decorator_info, is_static, is_computed_name, is_private);
 }
 
 void Parser::ReportUnexpectedTokenAt(Scanner::Location location,
@@ -1285,8 +1429,14 @@ Statement* Parser::ParseModuleItem() {
 
   Token::Value next = peek();
 
+  DecoratorListT decorators = nullptr;
+  if (v8_flags.js_decorators && next == Token::kAt) {
+    decorators = ParseTopLevelDecoratorList();
+    next = peek();
+  }
+
   if (next == Token::kExport) {
-    return ParseExportDeclaration();
+    return ParseExportDeclaration(decorators);
   }
 
   if (next == Token::kImport) {
@@ -1299,7 +1449,7 @@ Statement* Parser::ParseModuleItem() {
     }
   }
 
-  return ParseStatementListItem();
+  return ParseStatementListItem(decorators);
 }
 
 void Parser::ParseModuleItemList(ScopedPtrList<Statement>* body) {
@@ -1670,13 +1820,17 @@ void Parser::ParseImportDeclaration() {
   }
 }
 
-Statement* Parser::ParseExportDefault() {
+Statement* Parser::ParseExportDefault(DecoratorListT decorators) {
   //  Supports the following productions, starting after the 'default' token:
   //    'export' 'default' HoistableDeclaration
   //    'export' 'default' ClassDeclaration
   //    'export' 'default' AssignmentExpression[In] ';'
 
+  // If decorators is not null, `ParseTopLevelDecorators` already checked that
+  // the decorator syntax is valid.
+
   Expect(Token::kDefault);
+  DCHECK_IMPLIES(decorators, peek() == Token::kClass);
   Scanner::Location default_loc = scanner()->location();
 
   ZonePtrList<const AstRawString> local_names(1, zone());
@@ -1686,9 +1840,15 @@ Statement* Parser::ParseExportDefault() {
       result = ParseHoistableDeclaration(&local_names, true);
       break;
 
+    case Token::kAt:
+      if (!v8_flags.js_decorators) {
+        impl()->ReportUnexpectedToken(peek());
+        return nullptr;
+      }
+      decorators = ParseClassDecoratorList();
+      [[fallthrough]];
     case Token::kClass:
-      Consume(Token::kClass);
-      result = ParseClassDeclaration(&local_names, true);
+      result = ParseClassDeclaration(&local_names, decorators, true);
       break;
 
     case Token::kAsync:
@@ -1791,7 +1951,7 @@ void Parser::ParseExportStar() {
   module()->AddExport(local_name, export_name, export_name_loc, zone());
 }
 
-Statement* Parser::ParseExportDeclaration() {
+Statement* Parser::ParseExportDeclaration(DecoratorListT decorators) {
   // ExportDeclaration:
   //    'export' '*' 'from' ModuleSpecifier ';'
   //    'export' '*' 'from' ModuleSpecifier [no LineTerminator here]
@@ -1807,18 +1967,20 @@ Statement* Parser::ParseExportDeclaration() {
   //        AssertClause)? ';'
   //    'export' VariableStatement
   //    'export' Declaration
+  //    DecoratorListT opt 'export' Declaration
   //    'export' 'default' ... (handled in ParseExportDefault)
+  //    DecoratorListT opt 'export' 'default' ... (handled in
+  //    ParseExportDefault)
   //
   // ModuleExportName :
   //   StringLiteral
-
   Expect(Token::kExport);
   Statement* result = nullptr;
   ZonePtrList<const AstRawString> names(1, zone());
   Scanner::Location loc = scanner()->peek_location();
   switch (peek()) {
     case Token::kDefault:
-      return ParseExportDefault();
+      return ParseExportDefault(decorators);
 
     case Token::kMul:
       ParseExportStar();
@@ -1883,9 +2045,15 @@ Statement* Parser::ParseExportDeclaration() {
       result = ParseHoistableDeclaration(&names, false);
       break;
 
+    case Token::kAt:
+      if (!v8_flags.js_decorators || decorators) {
+        ReportUnexpectedToken(scanner()->current_token());
+        return nullptr;
+      }
+      decorators = ParseClassDecoratorList();
+      [[fallthrough]];
     case Token::kClass:
-      Consume(Token::kClass);
-      result = ParseClassDeclaration(&names, false);
+      result = ParseClassDeclaration(&names, decorators, false);
       break;
 
     case Token::kVar:
@@ -3281,9 +3449,9 @@ void Parser::AddInstanceFieldOrStaticElement(ClassLiteralProperty* property,
 void Parser::DeclarePublicClassField(ClassScope* scope,
                                      ClassLiteralProperty* property,
                                      bool is_static, bool is_computed_name,
-                                     ClassInfo* class_info) {
+                                     ClassInfo* class_info, bool is_decorated) {
   AddInstanceFieldOrStaticElement(property, class_info, is_static);
-
+  Expression* property_name;
   if (is_computed_name) {
     // We create a synthetic variable name here so that scope
     // analysis doesn't dedupe the vars.
@@ -3293,6 +3461,20 @@ void Parser::DeclarePublicClassField(ClassScope* scope,
         CreateSyntheticContextVariableProxy(scope, class_info, name, is_static);
     property->set_computed_name_proxy(proxy);
     class_info->public_members->Add(property, zone());
+    property_name = proxy;
+  } else {
+    property_name = property->key();
+  }
+
+  if (is_decorated) {
+    FunctionLiteral* get_function =
+        MakeDecoratorAccessGet(property_name, property->key()->position() + 1);
+    FunctionLiteral* set_function =
+        MakeDecoratorAccessSet(property_name, property->key()->position() + 2);
+    FunctionLiteral* has_function =
+        MakeDecoratorAccessHas(property_name, property->key()->position() + 3);
+    property->decorator_info()->SetAccessFunctions(get_function, set_function,
+                                                   has_function);
   }
 }
 
@@ -3300,7 +3482,8 @@ void Parser::DeclarePrivateClassMember(ClassScope* scope,
                                        const AstRawString* property_name,
                                        ClassLiteralProperty* property,
                                        ClassLiteralProperty::Kind kind,
-                                       bool is_static, ClassInfo* class_info) {
+                                       bool is_static, ClassInfo* class_info,
+                                       bool is_decorated) {
   if (kind == ClassLiteralProperty::Kind::FIELD ||
       kind == ClassLiteralProperty::Kind::AUTO_ACCESSOR) {
     AddInstanceFieldOrStaticElement(property, class_info, is_static);
@@ -3324,6 +3507,16 @@ void Parser::DeclarePrivateClassMember(ClassScope* scope,
     proxy->var()->set_initializer_position(pos);
   }
   property->SetPrivateNameProxy(proxy);
+  if (is_decorated) {
+    FunctionLiteral* get_function =
+        MakeDecoratorAccessGet(proxy, property->key()->position() + 1);
+    FunctionLiteral* set_function =
+        MakeDecoratorAccessSet(proxy, property->key()->position() + 2);
+    FunctionLiteral* has_function =
+        MakeDecoratorAccessHas(proxy, property->key()->position() + 3);
+    property->decorator_info()->SetAccessFunctions(get_function, set_function,
+                                                   has_function);
+  }
 }
 
 // This method declares a property of the given class.  It updates the
@@ -3441,7 +3634,8 @@ Expression* Parser::RewriteClassLiteral(ClassScope* block_scope,
   ClassLiteral* class_literal = factory()->NewClassLiteral(
       block_scope, class_info->extends, class_info->constructor,
       class_info->public_members, class_info->private_members,
-      static_initializer, instance_members_initializer_function, pos, end_pos,
+      static_initializer, instance_members_initializer_function,
+      class_info->decorator_list, pos, end_pos,
       class_info->has_static_computed_names, class_info->is_anonymous,
       class_info->home_object_variable,
       class_info->static_home_object_variable);

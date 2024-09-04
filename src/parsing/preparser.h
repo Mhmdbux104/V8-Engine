@@ -450,6 +450,18 @@ class PreParserBlock : public PreParserStatement {
   Scope* scope_;
 };
 
+class PreParseDecoratorList {
+ public:
+  PreParseDecoratorList() : is_null_(false) {}
+  bool IsNull() const { return is_null_; }
+  static PreParseDecoratorList Null() { return PreParseDecoratorList(true); }
+
+ private:
+  explicit PreParseDecoratorList(bool is_null) : is_null_(is_null) {}
+
+  bool is_null_;
+};
+
 class PreParserFactory {
  public:
   explicit PreParserFactory(AstValueFactory* ast_value_factory, Zone* zone)
@@ -479,12 +491,11 @@ class PreParserFactory {
                                       int first_spread_index, int pos) {
     return PreParserExpression::ArrayLiteral();
   }
-  PreParserExpression NewClassLiteralProperty(const PreParserExpression& key,
-                                              const PreParserExpression& value,
-                                              ClassLiteralProperty::Kind kind,
-                                              bool is_static,
-                                              bool is_computed_name,
-                                              bool is_private) {
+  PreParserExpression NewClassLiteralProperty(
+      const PreParserExpression& key, const PreParserExpression& value,
+      const PreParseDecoratorList& decorator_list,
+      ClassLiteralProperty::Kind kind, bool is_static, bool is_computed_name,
+      bool is_private) {
     return PreParserExpression::Default();
   }
   PreParserExpression NewObjectLiteralProperty(const PreParserExpression& key,
@@ -802,6 +813,7 @@ struct ParserTypes<PreParser> {
   // Return types for traversing functions.
   using ClassLiteralProperty = PreParserExpression;
   using ClassLiteralStaticElement = PreParserExpression;
+  using DecoratorList = PreParseDecoratorList;
   using Expression = PreParserExpression;
   using FunctionLiteral = PreParserExpression;
   using ObjectLiteralProperty = PreParserExpression;
@@ -1126,7 +1138,8 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE void DeclarePublicClassField(ClassScope* scope,
                                          const PreParserExpression& property,
                                          bool is_static, bool is_computed_name,
-                                         ClassInfo* class_info) {
+                                         ClassInfo* class_info,
+                                         bool is_decorated) {
     if (is_computed_name) {
       bool was_added;
       DeclareVariableName(
@@ -1134,12 +1147,19 @@ class PreParser : public ParserBase<PreParser> {
                                  class_info->computed_field_count),
           VariableMode::kConst, scope, &was_added);
     }
+    FunctionKind function_kind = is_static
+                                     ? FunctionKind::kGetterFunction
+                                     : FunctionKind::kStaticGetterFunction;
+    AddSyntheticFunctionDeclaration(function_kind, property.position() + 1);
+    function_kind = is_static ? FunctionKind::kSetterFunction
+                              : FunctionKind::kStaticSetterFunction;
+    AddSyntheticFunctionDeclaration(function_kind, property.position() + 2);
   }
 
   V8_INLINE void DeclarePrivateClassMember(
       ClassScope* scope, const PreParserIdentifier& property_name,
       const PreParserExpression& property, ClassLiteralProperty::Kind kind,
-      bool is_static, ClassInfo* class_info) {
+      bool is_static, ClassInfo* class_info, bool is_decorated) {
     bool was_added;
 
     DeclarePrivateVariableName(
@@ -1151,6 +1171,13 @@ class PreParser : public ParserBase<PreParser> {
       ReportMessageAt(loc, MessageTemplate::kVarRedeclaration,
                       property_name.string_);
     }
+    FunctionKind function_kind = is_static
+                                     ? FunctionKind::kGetterFunction
+                                     : FunctionKind::kStaticGetterFunction;
+    AddSyntheticFunctionDeclaration(function_kind, property.position() + 1);
+    function_kind = is_static ? FunctionKind::kSetterFunction
+                              : FunctionKind::kStaticSetterFunction;
+    AddSyntheticFunctionDeclaration(function_kind, property.position() + 2);
   }
 
   V8_INLINE void AddClassStaticBlock(PreParserBlock block,
@@ -1400,6 +1427,9 @@ class PreParser : public ParserBase<PreParser> {
     return PreParserStatement::Null();
   }
   V8_INLINE static PreParserBlock NullBlock() { return PreParserBlock::Null(); }
+  V8_INLINE static PreParseDecoratorList NullDecoratorList() {
+    return PreParseDecoratorList::Null();
+  }
 
   template <typename T>
   V8_INLINE static bool IsNull(T subject) {
@@ -1517,13 +1547,14 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE PreParserExpression NewClassLiteralPropertyWithAccessorInfo(
       ClassScope* scope, ClassInfo* class_info, const PreParserIdentifier& name,
       const PreParserExpression& key, const PreParserExpression& value,
-      bool is_static, bool is_computed_name, bool is_private, int pos) {
+      const PreParseDecoratorList& decorator_list, bool is_static,
+      bool is_computed_name, bool is_private, int pos) {
     // Declare the accessor storage name variable and generated getter and
     // setter.
     bool was_added;
     DeclareVariableName(
         AutoAccessorVariableName(ast_value_factory(),
-                                 class_info->autoaccessor_count++),
+                                 class_info->synthetic_var_count++),
         VariableMode::kConst, scope, &was_added);
     DCHECK(was_added);
     FunctionKind kind = is_static ? FunctionKind::kGetterFunction
@@ -1532,15 +1563,44 @@ class PreParser : public ParserBase<PreParser> {
     kind = is_static ? FunctionKind::kSetterFunction
                      : FunctionKind::kStaticSetterFunction;
     AddSyntheticFunctionDeclaration(kind, pos + 2);
+
+    if (!decorator_list.IsNull()) {
+      DeclareVariableName(
+          InitializerListsVariableName(ast_value_factory(),
+                                       class_info->synthetic_var_count++),
+          VariableMode::kConst, scope, &was_added);
+      DCHECK(was_added);
+    }
     return factory()->NewClassLiteralProperty(
-        key, value, ClassLiteralProperty::Kind::AUTO_ACCESSOR, is_static,
-        is_computed_name, is_private);
+        key, value, decorator_list, ClassLiteralProperty::Kind::AUTO_ACCESSOR,
+        is_static, is_computed_name, is_private);
+  }
+
+  V8_INLINE PreParserExpression NewFieldClassLiteralProperty(
+      ClassScope* scope, ClassInfo* class_info, const PreParserIdentifier& name,
+      const PreParserExpression& key, const PreParserExpression& value,
+      const PreParseDecoratorList& decorator_list, bool is_static,
+      bool is_computed_name, bool is_private) {
+    if (!decorator_list.IsNull()) {
+      bool was_added;
+      DeclareVariableName(
+          InitializerListsVariableName(ast_value_factory(),
+                                       class_info->synthetic_var_count++),
+          VariableMode::kConst, scope, &was_added);
+      DCHECK(was_added);
+    }
+    return PreParserExpression::Default();
   }
 
   V8_INLINE PreParserExpression
   NewV8Intrinsic(const PreParserIdentifier& name,
                  const PreParserExpressionList& arguments, int pos) {
     return PreParserExpression::Default();
+  }
+
+  V8_INLINE PreParseDecoratorList
+  NewDecoratorList(const PreParserExpressionList& decorators, int pos) {
+    return PreParseDecoratorList();
   }
 
   V8_INLINE PreParserStatement

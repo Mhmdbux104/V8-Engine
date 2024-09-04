@@ -7,6 +7,7 @@
 #include <limits>
 
 #include "src/builtins/accessors.h"
+#include "src/builtins/builtins-decorators.h"
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
 #include "src/execution/arguments-inl.h"
@@ -653,6 +654,26 @@ MaybeHandle<Object> DefineClass(
   return prototype;
 }
 
+DirectHandle<JSFunction> CreateAddInitializerFunction(
+    Isolate* isolate, DirectHandle<ArrayList> extra_class_initializers) {
+  Factory* factory = isolate->factory();
+  Handle<Context> add_initializer_context = factory->NewBuiltinContext(
+      isolate->native_context(),
+      DecoratorsBuiltins::AddInitializerContextSlots::kContextLength);
+  add_initializer_context->set(DecoratorsBuiltins::AddInitializerContextSlots::
+                                   kExtraInitializersContextSlot,
+                               *extra_class_initializers);
+  DirectHandle<SharedFunctionInfo> add_initializer_info(
+      isolate->heap()->add_initializer_sfi(), isolate);
+  DirectHandle<JSFunction> add_initializer_function =
+      Factory::JSFunctionBuilder{isolate, add_initializer_info,
+                                 add_initializer_context}
+          .set_map(isolate->strict_function_without_prototype_map())
+          .set_allocation_type(AllocationType::kYoung)
+          .Build();
+  return add_initializer_function;
+}
+
 }  // namespace
 
 RUNTIME_FUNCTION(Runtime_DefineClass) {
@@ -667,6 +688,127 @@ RUNTIME_FUNCTION(Runtime_DefineClass) {
   RETURN_RESULT_OR_FAILURE(
       isolate,
       DefineClass(isolate, class_boilerplate, super_class, constructor, args));
+}
+
+RUNTIME_FUNCTION(Runtime_RunExtraInitializers) {
+  HandleScope scope(isolate);
+  Handle<Object> constructor = args.at<Object>(0);
+  DirectHandle<ClassBoilerplate> class_boilerplate =
+      args.at<ClassBoilerplate>(1);
+  DirectHandle<ArrayList> extra_class_initializers(
+      class_boilerplate->extra_class_initializers(), isolate);
+  int length = extra_class_initializers->length();
+  for (int i = 0; i < length; i++) {
+    Handle<Object> initializer(extra_class_initializers->get(i), isolate);
+    if (!IsCallable(*initializer)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewTypeError(MessageTemplate::kCalledNonCallable, initializer));
+    }
+    RETURN_FAILURE_ON_EXCEPTION(
+        isolate,
+        Execution::Call(isolate, initializer, constructor, 0, nullptr));
+  }
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_ApplyDecoratorsToClassDefinition) {
+  HandleScope scope(isolate);
+  Handle<Object> constructor = args.at<Object>(0);
+  DirectHandle<ClassBoilerplate> class_boilerplate =
+      args.at<ClassBoilerplate>(1);
+  Handle<String> class_name =
+      JSFunction::GetName(isolate, Cast<JSFunction>(constructor));
+  int length = args.length();
+  DirectHandle<ArrayList> extra_class_initializers(
+      class_boilerplate->extra_class_initializers(), isolate);
+  for (int i = 2; i < length; i++) {
+    DirectHandle<JSFunction> add_initializer_function =
+        CreateAddInitializerFunction(isolate, extra_class_initializers);
+    Handle<JSObject> decorator_context_object =
+        isolate->factory()->NewJSClassDecoratorContextObject(
+            class_name, add_initializer_function);
+    Handle<Object> decorator = args.at(i);
+    if (!IsCallable(*decorator)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewTypeError(MessageTemplate::kCalledNonCallable, decorator));
+    }
+    Handle<Object> args[2] = {constructor, decorator_context_object};
+    Handle<Object> new_constructor;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, new_constructor,
+        Execution::Call(isolate, decorator, decorator, 2, args));
+    if (IsCallable(*new_constructor)) {
+      constructor = new_constructor;
+    } else if (!IsUndefined(*new_constructor)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewTypeError(MessageTemplate::kCalledNonCallable, new_constructor));
+    }
+    extra_class_initializers =
+        direct_handle(Cast<ArrayList>(add_initializer_function->context()->get(
+                          DecoratorsBuiltins::AddInitializerContextSlots::
+                              kExtraInitializersContextSlot)),
+                      isolate);
+    // Set decorationState.[[Finished]] to true.
+    add_initializer_function->set_context(*isolate->native_context(),
+                                          kReleaseStore);
+  }
+  class_boilerplate->set_extra_class_initializers(*extra_class_initializers);
+  return *constructor;
+}
+
+RUNTIME_FUNCTION(Runtime_ApplyDecoratorsToFieldDefinition) {
+  HandleScope scope(isolate);
+  DirectHandle<String> field_name = args.at<String>(0);
+  DirectHandle<Boolean> is_static = args.at<Boolean>(1);
+  DirectHandle<Boolean> is_private = args.at<Boolean>(2);
+  [[maybe_unused]] DirectHandle<JSFunction> get = args.at<JSFunction>(3);
+  [[maybe_unused]] DirectHandle<JSFunction> set = args.at<JSFunction>(4);
+  [[maybe_unused]] DirectHandle<JSFunction> has_function =
+      args.at<JSFunction>(5);
+  DirectHandle<ArrayList> initializers = isolate->factory()->NewArrayList(0);
+  DirectHandle<ArrayList> extra_initializers =
+      isolate->factory()->NewArrayList(0);
+  for (int i = 6; i < args.length(); i++) {
+    Handle<Object> decorator = args.at(i);
+    if (!IsCallable(*decorator)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewTypeError(MessageTemplate::kCalledNonCallable, decorator));
+    }
+    DirectHandle<JSFunction> add_initializer_function =
+        CreateAddInitializerFunction(isolate, extra_initializers);
+    DirectHandle<JSClassElementDecoratorContextObject>
+        decorator_context_object =
+            isolate->factory()->NewJSClassElementDecoratorContextObject(
+                isolate->factory()->field_string(), get, is_static, is_private,
+                field_name, add_initializer_function);
+    DirectHandle<Object> args[2] = {isolate->factory()->undefined_value(),
+                                    decorator_context_object};
+    DirectHandle<Object> initializer;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, initializer,
+        Execution::Call(isolate, decorator, decorator, 2, args));
+    if (!IsCallable(*initializer) && !IsUndefined(*initializer)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewTypeError(MessageTemplate::kCalledNonCallable, initializer));
+    }
+    initializers = ArrayList::Add(isolate, initializers, initializer);
+    extra_initializers =
+        direct_handle(Cast<ArrayList>(add_initializer_function->context()->get(
+                          DecoratorsBuiltins::AddInitializerContextSlots::
+                              kExtraInitializersContextSlot)),
+                      isolate);
+    // Set decorationState.[[Finished]] to true.
+    add_initializer_function->set_context(*isolate->native_context(),
+                                          kReleaseStore);
+  }
+  DirectHandle<Tuple2> initializer_lists = isolate->factory()->NewTuple2(
+      initializers, extra_initializers, AllocationType::kYoung);
+  return *initializer_lists;
 }
 
 namespace {

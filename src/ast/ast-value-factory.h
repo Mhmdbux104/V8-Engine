@@ -260,7 +260,9 @@ using AstRawStringMap =
   F(eval, "eval")                                  \
   F(from, "from")                                  \
   F(function, "function")                          \
+  F(get, "get")                                    \
   F(get_space, "get ")                             \
+  F(has, "has")                                    \
   F(length, "length")                              \
   F(let, "let")                                    \
   F(meta, "meta")                                  \
@@ -274,6 +276,7 @@ using AstRawStringMap =
   F(prototype, "prototype")                        \
   F(return, "return")                              \
   F(set_space, "set ")                             \
+  F(set, "set")                                    \
   F(source, "source")                              \
   F(string, "string")                              \
   F(symbol, "symbol")                              \
