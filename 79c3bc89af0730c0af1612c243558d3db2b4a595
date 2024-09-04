@@ -56,6 +56,30 @@
       },
       "revId": "79c3bc89af0730c0af1612c243558d3db2b4a595",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0db6c56_2b7eff53",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-04T13:15:00Z",
+      "side": 1,
+      "message": "Hm, I kept it here because there\u0027s already a reason listed. For the others we don\u0027t know the reason.\nThat said, it\u0027s unclear if the reason is still correct after the rebase :) \n\nSo I moved it now down to the others to investigate.",
+      "parentUuid": "cb0f847e_d226024f",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 37
+      },
+      "revId": "79c3bc89af0730c0af1612c243558d3db2b4a595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
