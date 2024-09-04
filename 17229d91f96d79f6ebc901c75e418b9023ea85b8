@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340f63f8_0a686f71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-09-04T07:13:51Z",
+      "side": 1,
+      "message": "I am not sure this merge is needed. \n\nThe regression happened in M128: https://chromium-review.googlesource.com/c/v8/v8/+/5691730\n\nPrior to that, we were calling GetTaggedValue before calling CanElideWriteBarrier, which would register the phi use.",
+      "revId": "17229d91f96d79f6ebc901c75e418b9023ea85b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
