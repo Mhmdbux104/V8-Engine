@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "372e40c3_09555b7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-04T12:57:11Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8d91bed446d4bbab625c6f229b6d7dcb64bf858d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba186b6a_985fdfda",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-04T12:57:11Z",
+      "side": 1,
+      "message": "I am not sure we should phrase it like that here because we don\u0027t want witness objects for write barriers. Each write should work individually.",
+      "range": {
+        "startLine": 150,
+        "startChar": 44,
+        "endLine": 150,
+        "endChar": 48
+      },
+      "revId": "8d91bed446d4bbab625c6f229b6d7dcb64bf858d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79e5d6ac_64e7daac",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-04T12:57:11Z",
+      "side": 1,
+      "message": "I think this may be the broken path: We reuse a handle that is possibly not black allocated and write it on an object (`host`) that was maybe black allocated.",
+      "range": {
+        "startLine": 1305,
+        "startChar": 4,
+        "endLine": 1305,
+        "endChar": 10
+      },
+      "revId": "8d91bed446d4bbab625c6f229b6d7dcb64bf858d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
