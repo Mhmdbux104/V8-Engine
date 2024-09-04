@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78bbc154_2ab3b5d8",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-09-04T13:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f43a9f2_3bb0c2ce",
+      "revId": "5f2923cc6e02dc1a041e40a7434311986de50170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d339b0b_329a9e84",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-09-04T10:27:34Z",
       "side": 1,
       "message": "`WasmFrameConstants::kFrameTypeOffset`?",
+      "range": {
+        "startLine": 1000,
+        "startChar": 54,
+        "endLine": 1000,
+        "endChar": 73
+      },
+      "revId": "5f2923cc6e02dc1a041e40a7434311986de50170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "813da106_dcb491ea",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-09-04T13:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d339b0b_329a9e84",
       "range": {
         "startLine": 1000,
         "startChar": 54,
