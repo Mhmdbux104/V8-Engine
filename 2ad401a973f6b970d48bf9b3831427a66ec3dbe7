@@ -16,6 +16,24 @@
       "message": "Andreas, PTAL. Daniel asked in another CL why we have that check, and I didn\u0027t know, and it seems like we can just remove it.",
       "revId": "2ad401a973f6b970d48bf9b3831427a66ec3dbe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8cc18cc_70a2abbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-04T18:49:36Z",
+      "side": 1,
+      "message": "This looks good to me, but I\u0027m definitely not very familiar with this part of the code base, so waiting for Andreas\u0027 +1 :)",
+      "parentUuid": "36b8f714_ccefb5f7",
+      "revId": "2ad401a973f6b970d48bf9b3831427a66ec3dbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
