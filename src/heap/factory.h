@@ -834,6 +834,18 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       DirectHandle<String> name,
       DirectHandle<JSFunction> add_initializer_function);
 
+  Handle<JSClassElementDecoratorContextObject>
+  NewJSClassElementDecoratorContextObject(
+      DirectHandle<String> kind,
+      DirectHandle<JSDecoratorAccessObject> decorator_access_object,
+      Handle<Boolean> is_static, Handle<Boolean> is_private,
+      DirectHandle<String> name,
+      DirectHandle<JSFunction> add_initializer_function);
+
+  Handle<JSDecoratorAccessObject> NewJSDecoratorAccessObject(
+      DirectHandle<JSFunction> get, DirectHandle<JSFunction> set,
+      DirectHandle<JSFunction> has);
+
   Handle<JSMap> NewJSMap();
   Handle<JSSet> NewJSSet();
 

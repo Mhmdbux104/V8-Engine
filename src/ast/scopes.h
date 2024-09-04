@@ -344,6 +344,10 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     return is_hidden() && scope_type() == CATCH_SCOPE;
   }
 
+  bool is_hidden_function_scope() const {
+    return is_hidden() && scope_type() == FUNCTION_SCOPE;
+  }
+
   void ForceContextAllocationForParameters() {
     DCHECK(!already_resolved_);
     force_context_allocation_for_parameters_ = true;

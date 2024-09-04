@@ -3538,6 +3538,43 @@ Handle<JSClassDecoratorContextObject> Factory::NewJSClassDecoratorContextObject(
   return context_object;
 }
 
+Handle<JSClassElementDecoratorContextObject>
+Factory::NewJSClassElementDecoratorContextObject(
+    DirectHandle<String> kind,
+    Handle<JSDecoratorAccessObject> decorator_access_object,
+    Handle<Boolean> is_static, Handle<Boolean> is_private,
+    DirectHandle<String> name,
+    DirectHandle<JSFunction> add_initializer_function) {
+  DirectHandle<Map> map(isolate()
+                            ->native_context()
+                            ->js_class_element_decorator_context_object_map(),
+                        isolate());
+  Handle<JSClassElementDecoratorContextObject> context_object =
+      Cast<JSClassElementDecoratorContextObject>(
+          NewJSObjectFromMap(map, AllocationType::kYoung));
+  DisallowGarbageCollection no_gc;
+  context_object->set_kind(*kind);
+  context_object->set_access(*decorator_access_object);
+  context_object->set_is_static(*is_static);
+  context_object->set_is_private(*is_private);
+  context_object->set_name(*name);
+  context_object->set_add_initializer(*add_initializer_function);
+  return context_object;
+}
+
+Handle<JSDecoratorAccessObject> Factory::NewJSDecoratorAccessObject(
+    DirectHandle<JSFunction> get, DirectHandle<JSFunction> set,
+    DirectHandle<JSFunction> has) {
+  DirectHandle<Map> map(
+      isolate()->native_context()->js_decorator_access_object_map(), isolate());
+  Handle<JSDecoratorAccessObject> access_object = Cast<JSDecoratorAccessObject>(
+      NewJSObjectFromMap(map, AllocationType::kYoung));
+  access_object->set_get(*get, SKIP_WRITE_BARRIER);
+  access_object->set_set(*set, SKIP_WRITE_BARRIER);
+  access_object->set_has(*has, SKIP_WRITE_BARRIER);
+  return access_object;
+}
+
 Handle<JSMap> Factory::NewJSMap() {
   DirectHandle<Map> map(isolate()->native_context()->js_map_map(), isolate());
   Handle<JSMap> js_map = Cast<JSMap>(NewJSObjectFromMap(map));
