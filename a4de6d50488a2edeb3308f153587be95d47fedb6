@@ -54,6 +54,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e1cef55c_b81113c3",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-09-05T21:17:42Z",
+      "side": 1,
+      "message": "That makes sense. done",
+      "parentUuid": "9080824a_d0220d11",
+      "revId": "a4de6d50488a2edeb3308f153587be95d47fedb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f4d02711_962868e9",
         "filename": "src/objects/js-disposable-stack.cc",
         "patchSetId": 9
@@ -88,6 +106,24 @@
       "writtenOn": "2024-09-05T20:28:09Z",
       "side": 1,
       "message": "While this test and the `undefined` test below look correct to me, I don\u0027t understand what these are supposed to be testing. Why synchronously push 2 values to an array?",
+      "revId": "a4de6d50488a2edeb3308f153587be95d47fedb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f8afed_4875c797",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/async-disposable-stack-use-null.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-09-05T21:17:42Z",
+      "side": 1,
+      "message": "That is a valid question. I added these tests because at first, the code was crashing when `null` or `undefined` were used with `use`. So my original goal was to make sure these values are acceptable values to be used with the AsyncDisposableStack. Pushing values synchronously has no points, I agree with you. I am going to change this test and the next test to be just one test and move one of the pushes after `disposeAsync`. It may makes more sense then. Because in that case, I am testing the `use` and `disposeAsync` are not crashing when these values are used.\nAfter some thinking, I think the mjsunit tests are the correct way to test the added behavior to the code in this cl. I can delete all the tests262 tests here. What do you think about that?",
+      "parentUuid": "9335db7f_76127d04",
       "revId": "a4de6d50488a2edeb3308f153587be95d47fedb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
