@@ -276,6 +276,12 @@ void MainAllocator::UnmarkLinearAllocationArea() {
   }
 }
 
+void MainAllocator::FreeLinearAllocationAreaAndResetFreeList() {
+  FreeLinearAllocationArea();
+  PagedSpaceBase* main_space = space_heap()->paged_space(identity());
+  main_space->ResetFreeList();
+}
+
 void MainAllocator::MoveOriginalTopForward() {
   DCHECK(SupportsPendingAllocation());
   base::SharedMutexGuard<base::kExclusive> guard(
@@ -676,7 +682,9 @@ bool PagedSpaceAllocatorPolicy::RefillLab(int size_in_bytes,
     return false;
   }
 
-  // Sweeping is still in progress.
+  // Sweeping is still in progress. The sweeper doesn't work with black
+  // allocated pages, so it's fine for the compaction space to refill the
+  // freelist from just swept pages.
   if (space_heap()->sweeping_in_progress()) {
     // First try to refill the free-list, concurrent sweeper threads
     // may have freed some objects in the meantime.
@@ -697,10 +705,12 @@ bool PagedSpaceAllocatorPolicy::RefillLab(int size_in_bytes,
     }
   }
 
-  if (space_->is_compaction_space()) {
+  // If there is not enough memory in the compaction space left, try to steal
+  // a page from the corresponding "regular" page space. Don't do this though
+  // when black allocated pages are enabled, because we don't want to compact to
+  // black allocated pages.
+  if (!v8_flags.black_allocated_pages && space_->is_compaction_space()) {
     DCHECK_NE(NEW_SPACE, allocator_->identity());
-    // If there is not enough memory in the compaction space left, try to steal
-    // a page from the corresponding "regular" page space.
     PagedSpaceBase* main_space =
         space_heap()->paged_space(allocator_->identity());
     PageMetadata* page = main_space->RemovePageSafe(size_in_bytes);
@@ -786,6 +796,7 @@ void PagedSpaceAllocatorPolicy::SetLinearAllocationArea(Address top,
                                                         Address limit,
                                                         Address end) {
   allocator_->ResetLab(top, limit, end);
+  if (v8_flags.black_allocated_pages) return;
   if (top != kNullAddress && top != limit) {
     PageMetadata* page = PageMetadata::FromAllocationAreaAddress(top);
     if (allocator_->IsBlackAllocationEnabled()) {
@@ -901,9 +912,12 @@ void PagedSpaceAllocatorPolicy::FreeLinearAllocationAreaUnsynchronized() {
 
   allocator_->AdvanceAllocationObservers();
 
-  if (current_top != current_limit && allocator_->IsBlackAllocationEnabled()) {
-    PageMetadata::FromAddress(current_top)
-        ->DestroyBlackArea(current_top, current_limit);
+  if (!v8_flags.black_allocated_pages) {
+    if (current_top != current_limit &&
+        allocator_->IsBlackAllocationEnabled()) {
+      PageMetadata::FromAddress(current_top)
+          ->DestroyBlackArea(current_top, current_limit);
+    }
   }
 
   allocator_->ResetLab(kNullAddress, kNullAddress, kNullAddress);
