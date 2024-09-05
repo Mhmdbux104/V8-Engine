@@ -129,6 +129,30 @@
       },
       "revId": "2ad401a973f6b970d48bf9b3831427a66ec3dbe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f875e8_95720c4a",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-09-05T09:05:12Z",
+      "side": 1,
+      "message": "Ah, this check was actually [really old](https://chromium-review.googlesource.com/c/v8/v8/+/2517698), and probably became irrelevant through various refactorings.\n\nBut what is the issue with checking this assumption with a `CHECK`?",
+      "parentUuid": "b8b23f56_29d18249",
+      "range": {
+        "startLine": 546,
+        "startChar": 29,
+        "endLine": 547,
+        "endChar": 15
+      },
+      "revId": "2ad401a973f6b970d48bf9b3831427a66ec3dbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
