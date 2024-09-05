@@ -103,6 +103,30 @@
       },
       "revId": "24a11729ba6e8ea3d4b02e5f1b81becbde00fcef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c729f91f_6f1fd671",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mjsunit/test_load.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1551842
+      },
+      "writtenOn": "2024-09-05T09:45:30Z",
+      "side": 1,
+      "message": "Amazing, thanks!\nAs a small nit: you could rename the file to fake-wasm-module-builder.js, as that was the thing that threw me off but its fine like this too.",
+      "parentUuid": "cfa91b94_2f7f5167",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 60
+      },
+      "revId": "24a11729ba6e8ea3d4b02e5f1b81becbde00fcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
