@@ -126,6 +126,24 @@
       "parentUuid": "9335db7f_76127d04",
       "revId": "a4de6d50488a2edeb3308f153587be95d47fedb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "318fd8a1_9881c9e0",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/async-disposable-stack-use-null.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-05T21:19:31Z",
+      "side": 1,
+      "message": "That sgtm.",
+      "parentUuid": "67f8afed_4875c797",
+      "revId": "a4de6d50488a2edeb3308f153587be95d47fedb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
