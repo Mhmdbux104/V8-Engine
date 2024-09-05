@@ -16,6 +16,80 @@
       "message": "Shu, this CL is ready for review. Thanks!",
       "revId": "a4de6d50488a2edeb3308f153587be95d47fedb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3c065a_896c53ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-05T20:28:09Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "a4de6d50488a2edeb3308f153587be95d47fedb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9080824a_d0220d11",
+        "filename": "src/builtins/promise-abstract-operations.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-05T20:28:09Z",
+      "side": 1,
+      "message": "I think these `UnsafeCast`s mean we\u0027re one bug away from a possible security issue. Since this will be called from C++, which won\u0027t have compile-time typechecks for the arguments, it\u0027ll be easy for the C++ caller to get this wrong. Let\u0027s do `Cast\u003cT\u003e otherwise unreachable`.",
+      "revId": "a4de6d50488a2edeb3308f153587be95d47fedb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d02711_962868e9",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-05T20:28:09Z",
+      "side": 1,
+      "message": "amazing name",
+      "range": {
+        "startLine": 85,
+        "startChar": 13,
+        "endLine": 85,
+        "endChar": 48
+      },
+      "revId": "a4de6d50488a2edeb3308f153587be95d47fedb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9335db7f_76127d04",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/async-disposable-stack-use-null.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-05T20:28:09Z",
+      "side": 1,
+      "message": "While this test and the `undefined` test below look correct to me, I don\u0027t understand what these are supposed to be testing. Why synchronously push 2 values to an array?",
+      "revId": "a4de6d50488a2edeb3308f153587be95d47fedb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
