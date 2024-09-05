@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a081baf9_b319b291",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-05T08:34:27Z",
+      "side": 1,
+      "message": "That makes sense, how about adding a `// TODO(364591622): Initialize the whole FixedArray with ClearedValue once that is supported, get rid of the MemSet.` to record this in the code?",
+      "parentUuid": "c0c529ea_31e8093b",
+      "revId": "2c442f8268ee1a3381821862c4a62cd82166650b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dbb9a45_367e2e64",
         "filename": "src/wasm/canonical-types.cc",
         "patchSetId": 2
