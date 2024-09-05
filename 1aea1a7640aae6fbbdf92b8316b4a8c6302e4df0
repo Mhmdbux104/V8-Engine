@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "405d1c57_f754882b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 5847,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-05T14:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16e56351_edb5517f",
+      "range": {
+        "startLine": 5847,
+        "startChar": 6,
+        "endLine": 5847,
+        "endChar": 15
+      },
+      "revId": "1aea1a7640aae6fbbdf92b8316b4a8c6302e4df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ceeee49_f5ead4f1",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-30T16:18:40Z",
       "side": 1,
       "message": "The reason this works is because you assume no sticky markbits for now and after the GC all objects are unmarked, right?\nOtherwise, you would need the sweeper to fix up the markbits",
+      "range": {
+        "startLine": 5852,
+        "startChar": 18,
+        "endLine": 5852,
+        "endChar": 35
+      },
+      "revId": "1aea1a7640aae6fbbdf92b8316b4a8c6302e4df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8be6f25_293f3e3f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 5852,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-05T14:13:52Z",
+      "side": 1,
+      "message": "\u003e The reason this works is because you assume no sticky markbits for now and after the GC all objects are unmarked, right?\n\nYes.\n\n\u003e Otherwise, you would need the sweeper to fix up the markbits\n\nWith sticky mark-bits we would have to fix the markbits either in the atomic pause or in the sweeper. In the sweeper will be trickier though, since it\u0027ll require us to reset the BLACK_ALLOCATED flag from the concurrent thread, which will likely force us to introduce an atomic `concurrent_flags_`).",
+      "parentUuid": "1ceeee49_f5ead4f1",
       "range": {
         "startLine": 5852,
         "startChar": 18,
