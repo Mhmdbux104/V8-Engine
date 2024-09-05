@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5b6985_0a086d02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-05T13:35:56Z",
+      "side": 1,
+      "message": "Thanks for the feedback, Jakob.\n\nI addressed your comments in the WIP follow-up: https://chromium-review.googlesource.com/c/v8/v8/+/5823351/6..7",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e43d63d9_e62e7fad",
@@ -31,6 +48,24 @@
       "writtenOn": "2024-09-05T09:27:48Z",
       "side": 1,
       "message": "DCHECK that nibble_table is null here on all unsupported platforms?",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3a0a83d_7e58adc9",
+        "filename": "src/regexp/ia32/regexp-macro-assembler-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-05T13:35:56Z",
+      "side": 1,
+      "message": "`nibble_table` will likely be removed in the follow-up.\nInstead I am going to allocate more space in `table` and add the extra 16 byte there. Pending final evaluations, but seems to be more efficient.",
+      "parentUuid": "e43d63d9_e62e7fad",
       "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "679dad5f_474ec94d",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2987,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-05T13:35:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6aa11a5_5008a2a8",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbd5468f_188c3fa2",
@@ -65,6 +118,24 @@
       "writtenOn": "2024-09-05T09:27:48Z",
       "side": 1,
       "message": "Perhaps preserve/document the connection between skip_distance and the GetSkipTable impl here with a DCHECK_EQ.",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17e657e_6ea80f83",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3067,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-05T13:35:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbd5468f_188c3fa2",
       "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "095b53a8_5eb4841d",
+        "filename": "src/regexp/regexp-compiler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-05T13:35:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30f13718_99362921",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb1e440a_1d42b841",
@@ -99,6 +188,24 @@
       "writtenOn": "2024-09-05T09:27:48Z",
       "side": 1,
       "message": "Could you please add some high level documentation of the algorithms here? Thanks :)",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e0ab7cd_c72db7ca",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-05T13:35:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb1e440a_1d42b841",
       "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +229,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1762fe4c_02bbdd1d",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-05T13:35:56Z",
+      "side": 1,
+      "message": "As mentioned above, `nibble_table` will likely be removed in a follow-up.",
+      "parentUuid": "a7047f77_799e79f8",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97ca311c_447395c5",
         "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
         "patchSetId": 14
@@ -139,6 +264,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e0e205e_2477dbbb",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-05T13:35:56Z",
+      "side": 1,
+      "message": "No. Maybe I should add a comment, that it\u0027s not `kSize / kBitsPerByte` since Camillo asked basically the same 😄\n\n`kVectorSize` is the architecture/simd extension specific simd vector register size. I could rename it to `kSIMDVectorSize` if you think that clarifies things?",
+      "parentUuid": "97ca311c_447395c5",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93c8f599_d53e9aab",
         "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
         "patchSetId": 14
@@ -150,6 +293,24 @@
       "writtenOn": "2024-09-05T09:27:48Z",
       "side": 1,
       "message": "Hm.. the second condition is always true. This seems unlikely to change. Should we turn the `if` into a DCHECK?\n\nAlternatively: the andq isn\u0027t needed if we\u0027re loading 1-byte chars, is it? Can the MSB ever be set (assuming the string data isn\u0027t corrupted)? If not, we can change the condition to just `if (mode_ !\u003d LATIN1)`.",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b10eb92_cd4f6be5",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-05T13:35:56Z",
+      "side": 1,
+      "message": "The `andq` is needed. Extended ASCII characters (0x80 - 0xff) are still one-byte, but not supported here.\n\nTurned the `if` into a `DCHECK`.",
+      "parentUuid": "93c8f599_d53e9aab",
       "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +351,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f6e3146_0df053a7",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-05T13:35:56Z",
+      "side": 1,
+      "message": "Added `CheckBitInTableImpl()`. I guess this is what you were suggesting?",
+      "parentUuid": "93b1e97c_39ae49b5",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baed6b95_10754b16",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-05T13:35:56Z",
+      "side": 1,
+      "message": "No? `index` is `rbx` and `current_character()` is `rdx`.\nFor particular cases I looked at we could re-use/overwrite `rdx` here, but I wasn\u0027t sure if this is correct in general and considered the investigation out of scope.\n\nChanging to `Move` stgtm anyways.",
+      "parentUuid": "6b2baafb_c32bb326",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64c54a19_0ace71bc",
         "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
         "patchSetId": 14
@@ -201,6 +398,24 @@
       "writtenOn": "2024-09-05T09:27:48Z",
       "side": 1,
       "message": "nit: I feel like this name could be clarified. Maybe it\u0027s just me, but I don\u0027t immediately understand that this is a predicate function. What about `UseSimdForSkipUntilBitInTable`?",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e22f647d_fd0d7ea8",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-05T13:35:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64c54a19_0ace71bc",
       "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
