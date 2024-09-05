@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f74ce9_5e0966aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-05T09:27:48Z",
+      "side": 1,
+      "message": "Nice change! I\u0027ve been reading this to catch up, and have some minor comments below. Note I only looked at the x64 port.",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e43d63d9_e62e7fad",
+        "filename": "src/regexp/ia32/regexp-macro-assembler-ia32.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-05T09:27:48Z",
+      "side": 1,
+      "message": "DCHECK that nibble_table is null here on all unsupported platforms?",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6aa11a5_5008a2a8",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2987,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-05T09:27:48Z",
+      "side": 1,
+      "message": "Could you comment why the mask is not 0x0f here?",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd5468f_188c3fa2",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3067,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-05T09:27:48Z",
+      "side": 1,
+      "message": "Perhaps preserve/document the connection between skip_distance and the GetSkipTable impl here with a DCHECK_EQ.",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f13718_99362921",
+        "filename": "src/regexp/regexp-compiler.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-05T09:27:48Z",
+      "side": 1,
+      "message": "nit: I only found only one callsite, if so we could remove the default value.",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb1e440a_1d42b841",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-05T09:27:48Z",
+      "side": 1,
+      "message": "Could you please add some high level documentation of the algorithms here? Thanks :)",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7047f77_799e79f8",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-05T09:27:48Z",
+      "side": 1,
+      "message": "nit: `DCHECK_EQ(use_simd, !nibble_table_array.is_null())` outside the branch.",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ca311c_447395c5",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-05T09:27:48Z",
+      "side": 1,
+      "message": "Is this `kSize / kBitsPerByte`?",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c8f599_d53e9aab",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-05T09:27:48Z",
+      "side": 1,
+      "message": "Hm.. the second condition is always true. This seems unlikely to change. Should we turn the `if` into a DCHECK?\n\nAlternatively: the andq isn\u0027t needed if we\u0027re loading 1-byte chars, is it? Can the MSB ever be set (assuming the string data isn\u0027t corrupted)? If not, we can change the condition to just `if (mode_ !\u003d LATIN1)`.",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b2baafb_c32bb326",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-05T09:27:48Z",
+      "side": 1,
+      "message": "`index \u003d\u003d current_character()` so this movq is unneeded (we could also update CheckBitInTable to use Move instead of movq which handles this case of src\u003d\u003ddst).",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93b1e97c_39ae49b5",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-05T09:27:48Z",
+      "side": 1,
+      "message": "Wdyt about slightly changing CheckBitInTable to take a register instead of the table Handle? There\u0027s only a few other callsites to update, and then we wouldn\u0027t need this duplicate implementation. Currently it\u0027s very hard to tell that this code is actually CheckBitInTable.",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c54a19_0ace71bc",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-05T09:27:48Z",
+      "side": 1,
+      "message": "nit: I feel like this name could be clarified. Maybe it\u0027s just me, but I don\u0027t immediately understand that this is a predicate function. What about `UseSimdForSkipUntilBitInTable`?",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
