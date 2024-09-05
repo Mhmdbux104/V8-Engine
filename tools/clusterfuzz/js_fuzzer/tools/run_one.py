@@ -52,7 +52,7 @@ def run(fuzz_file, flag_file):
   """Executes the differential-fuzzing harness foozzie with one fuzz test."""
   with open(flag_file) as f:
     flags = f.read().split(' ')
-  args = [FOOZZIE, '--random-seed=%d' % random_seed()] + flags + [fuzz_file]
+  args = [FOOZZIE, '--random-seed=%d' % random_seed(), '--skip-smoke-tests'] + flags + [fuzz_file]
   cmd = ' '.join(args)
   try:
     output = subprocess.check_output(cmd, stderr=subprocess.PIPE, shell=True)
@@ -88,6 +88,7 @@ for fuzz_file, flag_file in list_tests():
     continue
   if '# V8 correctness - C-R-A-S-H' in output:
     count_crash += 1
+    failures.append({'source': '', 'configs': '', 'command': cmd})
     continue
   count_failure += 1
   failures.append(failure_state(cmd, output))
