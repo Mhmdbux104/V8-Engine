@@ -81,6 +81,30 @@
       },
       "revId": "2ad401a973f6b970d48bf9b3831427a66ec3dbe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b89ae34_4d90f4a4",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-05T08:56:14Z",
+      "side": 1,
+      "message": "Do I understand correctly: The only benefit of resolving that TODO would be avoiding one wrapper compilation (in a non-production configuration) and saving a tiny bit of memory, but the cost is less uniformity and more manual code required when invoking the start function? Then let\u0027s drop the TODO and land this here.",
+      "parentUuid": "b8b23f56_29d18249",
+      "range": {
+        "startLine": 546,
+        "startChar": 29,
+        "endLine": 547,
+        "endChar": 15
+      },
+      "revId": "2ad401a973f6b970d48bf9b3831427a66ec3dbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
