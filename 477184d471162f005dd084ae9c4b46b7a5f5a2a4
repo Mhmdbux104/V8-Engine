@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a8cc75b_ff602c9a",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-05T15:25:26Z",
+      "side": 1,
+      "message": "Yeah, I think I prefer the most readable version for now. Feel free to add DCHECKs if that makes you more comfortable.",
+      "parentUuid": "6d9cfdf2_445c9562",
+      "range": {
+        "startLine": 544,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 3
+      },
+      "revId": "477184d471162f005dd084ae9c4b46b7a5f5a2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "625a92c4_61ece908",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 6
@@ -149,6 +173,24 @@
       "side": 1,
       "message": "I uploaded a version with an extra size field, ptal",
       "parentUuid": "42d938ef_3bbffc0a",
+      "revId": "477184d471162f005dd084ae9c4b46b7a5f5a2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a87e306_e28bf3ea",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-05T15:25:26Z",
+      "side": 1,
+      "message": "Ack, that\u0027s better for now, and then we should look into getting rid of this testing-only code. I can look into after my vacation.",
+      "parentUuid": "9d192a3c_ca5fa44a",
       "revId": "477184d471162f005dd084ae9c4b46b7a5f5a2a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
