@@ -52,6 +52,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f445bf_423ea321",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-05T13:48:11Z",
+      "side": 1,
+      "message": "baseline/ and interpreter/ LGTM with comments from a person who sees the TS code for the first time",
+      "revId": "b5af2b1f9f640ff635f0f9b1a6f491f846959e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27271192_bd7aba9a",
+        "filename": "src/builtins/number-builtins-reducer-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-05T13:48:11Z",
+      "side": 1,
+      "message": "Please consider using the CSA style to wrap block bodies into C++ blocks: {}. Given that in TSA the BIND macro also declares value it might make sense to put the BIND into the block.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "b5af2b1f9f640ff635f0f9b1a6f491f846959e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "596eaa65_de1866ce",
@@ -71,6 +111,110 @@
         "endLine": 44,
         "endChar": 64
       },
+      "revId": "b5af2b1f9f640ff635f0f9b1a6f491f846959e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf3b769_a043b5b4",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-05T13:48:11Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "596eaa65_de1866ce",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 64
+      },
+      "revId": "b5af2b1f9f640ff635f0f9b1a6f491f846959e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53a9fe81_17bc5a4f",
+        "filename": "src/interpreter/interpreter-generator-tsa.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-05T13:48:11Z",
+      "side": 1,
+      "message": "Suggestion for follow-up work: having LoadOffHeap(address, offset) might make the code more readable.",
+      "range": {
+        "startLine": 102,
+        "startChar": 25,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "b5af2b1f9f640ff635f0f9b1a6f491f846959e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c3d0128_825dc586",
+        "filename": "src/interpreter/interpreter-generator-tsa.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-05T13:48:11Z",
+      "side": 1,
+      "message": "Nit: I think `TimesSystemPointerSize()` was a nice helper.",
+      "revId": "b5af2b1f9f640ff635f0f9b1a6f491f846959e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76002bfe_b2357184",
+        "filename": "src/interpreter/interpreter-generator-tsa.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-05T13:48:11Z",
+      "side": 1,
+      "message": "Suggestion for follow-up work: Do you have plans to make the representation deducible from the resulting `V\u003cT\u003e`? In CSA it makes the code more readable.",
+      "range": {
+        "startLine": 106,
+        "startChar": 32,
+        "endLine": 106,
+        "endChar": 63
+      },
+      "revId": "b5af2b1f9f640ff635f0f9b1a6f491f846959e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc11ab7b_0a53416e",
+        "filename": "src/interpreter/interpreter-generator-tsa.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-05T13:48:11Z",
+      "side": 1,
+      "message": "FYI: IIRC, as some point we decided to duplicate `CSA::UpdateFeedback()` calls instead of doing it once at the end in order to reduce register pressure and improve code quality.",
       "revId": "b5af2b1f9f640ff635f0f9b1a6f491f846959e22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
