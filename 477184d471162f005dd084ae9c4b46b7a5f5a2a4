@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d9cfdf2_445c9562",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-05T09:35:22Z",
+      "side": 1,
+      "message": "I went for a switch to make sure that any new kinds added in the future would have to specify if they need a handle. AFAICT, worst case would be that we allocate a handle that we don\u0027t need, so I can also change it to make it shorter if you prefer.",
+      "parentUuid": "11b039e9_1dff0b3d",
+      "range": {
+        "startLine": 544,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 3
+      },
+      "revId": "477184d471162f005dd084ae9c4b46b7a5f5a2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "625a92c4_61ece908",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 6
@@ -54,6 +78,24 @@
       "writtenOn": "2024-09-04T14:40:17Z",
       "side": 1,
       "message": "Just a question: Do we expect to get this memory back eventually, by loading the instruction start from the code pointer table instead of storing it here?",
+      "revId": "477184d471162f005dd084ae9c4b46b7a5f5a2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc849b0_d0529aaf",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-05T09:35:22Z",
+      "side": 1,
+      "message": "I\u0027m not sure. For non-anonymous function, the table entry can point to a different version of this function. If we don\u0027t need the handle in non-anonymous functions, we could use a union of the entry/handle.",
+      "parentUuid": "625a92c4_61ece908",
       "revId": "477184d471162f005dd084ae9c4b46b7a5f5a2a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +113,24 @@
       "writtenOn": "2024-09-04T14:40:17Z",
       "side": 1,
       "message": "Similar to `code_table_` above, this is only initialized once and never grows, right? If so, we should use `std::unique_ptr\u003cWasmCodePointerTable::Handle[]\u003e`, which is a single pointer instead of 3, and never over-allocates.",
+      "revId": "477184d471162f005dd084ae9c4b46b7a5f5a2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d938ef_3bbffc0a",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-05T09:35:22Z",
+      "side": 1,
+      "message": "The issue I ran into with this is that `ReserveCodeTableForTesting()` creates an array that is larger than num_declared_functions. So I need to store at least the size of the array to free the entries again later. So still smaller than the 3 pointers.\nDo you have another idea how to approach the testing case?",
+      "parentUuid": "b1ac9b4e_11e8298e",
       "revId": "477184d471162f005dd084ae9c4b46b7a5f5a2a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
