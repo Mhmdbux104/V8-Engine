@@ -34,6 +34,29 @@
       "parentUuid": "36b8f714_ccefb5f7",
       "revId": "2ad401a973f6b970d48bf9b3831427a66ec3dbe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb124af_77d0339d",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-09-05T08:44:35Z",
+      "side": 1,
+      "message": "This can happen with `--wasm-wrapper-tiering-budget\u003d1`. However, since [this TODO](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-instantiate.cc;l\u003d1488;drc\u003d0b7bec8e20326bf1a9016a4a48ca1c900d4fe8ef) has not been addressed yet, a `func_ref` exists for the start function anyways.",
+      "range": {
+        "startLine": 546,
+        "startChar": 29,
+        "endLine": 547,
+        "endChar": 15
+      },
+      "revId": "2ad401a973f6b970d48bf9b3831427a66ec3dbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
