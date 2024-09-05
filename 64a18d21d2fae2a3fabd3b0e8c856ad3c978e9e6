@@ -16,6 +16,23 @@
       "message": "PTAL (lost Victors +1 after applying a fix)",
       "revId": "64a18d21d2fae2a3fabd3b0e8c856ad3c978e9e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f57147c_32a45fcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-05T10:21:21Z",
+      "side": 1,
+      "message": "rubberstamp LGTM",
+      "revId": "64a18d21d2fae2a3fabd3b0e8c856ad3c978e9e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
