@@ -449,7 +449,7 @@ if (cppgc_enable_verify_heap == "") {
   cppgc_enable_verify_heap = v8_enable_debugging_features || v8_dcheck_always_on
 }
 if (v8_enable_verify_heap == "") {
-  v8_enable_verify_heap = v8_enable_debugging_features
+  v8_enable_verify_heap = true
 }
 if (v8_enable_object_print == "") {
   v8_enable_object_print = v8_enable_debugging_features
