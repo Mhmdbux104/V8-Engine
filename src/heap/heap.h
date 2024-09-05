@@ -2461,6 +2461,8 @@ class Heap final {
   friend class Scavenger;
   friend class ScavengerCollector;
   friend class ScheduleMinorGCTaskObserver;
+  friend class SemiSpaceNewSpace;
+  friend class SemiSpaceNewSpaceAllocatorPolicy;
   friend class StressConcurrentAllocationObserver;
   friend class Space;
   friend class SpaceWithLinearArea;
