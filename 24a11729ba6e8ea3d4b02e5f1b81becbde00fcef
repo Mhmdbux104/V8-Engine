@@ -56,6 +56,29 @@
       },
       "revId": "24a11729ba6e8ea3d4b02e5f1b81becbde00fcef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24faef17_f02e0680",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mjsunit/test_load.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1551842
+      },
+      "writtenOn": "2024-09-05T09:36:41Z",
+      "side": 1,
+      "message": "So how does this work? Will this load the fakeWasmModuleBuilder only for this test?\nFor some test cases we do in fact need the actual wasm-module-builder.js.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 60
+      },
+      "revId": "24a11729ba6e8ea3d4b02e5f1b81becbde00fcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
