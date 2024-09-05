@@ -105,6 +105,30 @@
       },
       "revId": "2ad401a973f6b970d48bf9b3831427a66ec3dbe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d0dc0e6_e3f4e937",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-05T09:00:14Z",
+      "side": 1,
+      "message": "That TODO is not really something we plan to do, more a documentation that the are aware that allocating the external function is not really necessary. We have lots of those, and I don\u0027t think it\u0027s worth rewriting them into something other than a TODO.",
+      "parentUuid": "8b89ae34_4d90f4a4",
+      "range": {
+        "startLine": 546,
+        "startChar": 29,
+        "endLine": 547,
+        "endChar": 15
+      },
+      "revId": "2ad401a973f6b970d48bf9b3831427a66ec3dbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
