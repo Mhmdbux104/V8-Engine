@@ -133,6 +133,24 @@
       "parentUuid": "b1ac9b4e_11e8298e",
       "revId": "477184d471162f005dd084ae9c4b46b7a5f5a2a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d192a3c_ca5fa44a",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-05T10:08:43Z",
+      "side": 1,
+      "message": "I uploaded a version with an extra size field, ptal",
+      "parentUuid": "42d938ef_3bbffc0a",
+      "revId": "477184d471162f005dd084ae9c4b46b7a5f5a2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
