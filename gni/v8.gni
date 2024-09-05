@@ -42,7 +42,7 @@ declare_args() {
 
   # Turns on all V8 debug features. Enables running V8 in a pseudo debug mode
   # within a release Chrome.
-  v8_enable_debugging_features = is_debug
+  v8_enable_debugging_features = true
 
   # Enable ECMAScript Internationalization API. Enabling this feature will
   # add a dependency on the ICU library.
@@ -205,6 +205,8 @@ if (build_with_chromium) {
 if (v8_enable_builtins_optimization == "") {
   v8_enable_builtins_optimization = build_with_chromium && chrome_pgo_phase == 2
 }
+
+v8_enable_builtins_optimization = false
 
 # TODO(jgruber): Move v8_jitless from BUILD.gn here as these
 # all depend on each other and really should be derived from
