@@ -16,6 +16,40 @@
       "message": "Nikos, PTAL.",
       "revId": "a64b6bd0db79b522d1c6dff4f4af0596c9b0cca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e989b2_35394fb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-09-05T06:37:09Z",
+      "side": 1,
+      "message": "LGTM.\n\nThis test should indeed disable CSS when invoking a GC, as it assumes that the GC will reclaim all possible garbage.",
+      "revId": "a64b6bd0db79b522d1c6dff4f4af0596c9b0cca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "792b58d9_5611e817",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-09-05T06:37:09Z",
+      "side": 1,
+      "message": "nit: It may be preferable to introduce a block statement here and restrict this scope to lines 450-452, to show that it is just the `Cleanup()` method that requires it. See e.g. [here][1].\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/heap/test-heap.cc;drc\u003d77007b632ab6f79393aa599f3b62f2778300c389;l\u003d1124",
+      "revId": "a64b6bd0db79b522d1c6dff4f4af0596c9b0cca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
