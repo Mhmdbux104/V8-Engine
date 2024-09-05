@@ -79,6 +79,30 @@
       },
       "revId": "24a11729ba6e8ea3d4b02e5f1b81becbde00fcef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfa91b94_2f7f5167",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mjsunit/test_load.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-05T09:40:34Z",
+      "side": 1,
+      "message": "It tries to load and inline whatever path is requested, relative to the v8 root. E.g. \"test/mjsunit/wasm/wasm-module-builder.js\" can be found during fuzzing as it\u0027s resolved to the v8 directory, which is fully present in the fuzzer input archive.\n\nIn prod, the root is the v8 directory. The testing here sets the root to the test_data directory.",
+      "parentUuid": "24faef17_f02e0680",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 60
+      },
+      "revId": "24a11729ba6e8ea3d4b02e5f1b81becbde00fcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
