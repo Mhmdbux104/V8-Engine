@@ -22,6 +22,30 @@
       },
       "revId": "440d9da072bece5aae768ad01e932df760e7f586",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d821409_63681b58",
+        "filename": "src/objects/js-promise.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-05T13:59:46Z",
+      "side": 1,
+      "message": "With the workaround in place I think we can increase the field width.",
+      "parentUuid": "9aa8591f_af15869b",
+      "range": {
+        "startLine": 9,
+        "startChar": 25,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "440d9da072bece5aae768ad01e932df760e7f586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
