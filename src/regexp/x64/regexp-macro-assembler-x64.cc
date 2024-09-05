@@ -590,25 +590,40 @@ void RegExpMacroAssemblerX64::CheckBitInTable(
     Handle<ByteArray> table,
     Label* on_bit_set) {
   __ Move(rax, table);
-  Register index = current_character();
-  if (mode_ != LATIN1 || kTableMask != String::kMaxOneByteCharCode) {
-    __ movq(rbx, current_character());
-    __ andq(rbx, Immediate(kTableMask));
-    index = rbx;
-  }
-  __ cmpb(FieldOperand(rax, index, times_1, ByteArray::kHeaderSize),
+  CheckBitInTableImpl(rax, on_bit_set);
+}
+
+void RegExpMacroAssemblerX64::CheckBitInTableImpl(Register table,
+                                                  Label* on_bit_set) {
+  // If this check should ever not hold anymore, we can probably get rid of
+  // masking the index in Latin1-mode.
+  DCHECK_NE(kTableMask, String::kMaxOneByteCharCode);
+  Register index = rbx;
+  __ Move(index, current_character());
+  __ andq(index, Immediate(kTableMask));
+  __ cmpb(FieldOperand(table, index, times_1, ByteArray::kHeaderSize),
           Immediate(0));
   BranchOrBacktrack(not_equal, on_bit_set);
 }
 
+// Skip characters until we find a character that is in the boyer-moore skip
+// table.
+// This is implemented as both a scalar and a vectorized version.
+// The scalar version uses a 128 byte table of interesting characters.
+// The vectorized version uses a 16 byte nibble table (see
+// BoyerMooreLookahead::GetSkipTable in regexp-compiler.cc for details).
+// We use two separate tables since the vectorized version (which requires the
+// 16 byte table due to limitations of SIMD vector size) can always fallback
+// to the scalar version and the lookup in the 128 byte table is more efficient
+// in that case.
 void RegExpMacroAssemblerX64::SkipUntilBitInTable(
     int cp_offset, Handle<ByteArray> table,
-    Handle<ByteArray> nibble_table_array, int advance_by) {
+    Handle<ByteArray> nibble_table_array, int advance_by,
+    bool lo_nibbles_unique) {
   Label cont, scalar_repeat;
 
-  const bool use_simd = SkipUntilBitInTableUseSimd(advance_by);
+  const bool use_simd = UseSimdForSkipUntilBitInTable(advance_by);
   if (use_simd) {
-    DCHECK(!nibble_table_array.is_null());
     Label simd_repeat, found, scalar;
     static constexpr int kVectorSize = 16;
     const int kCharsPerVector = kVectorSize / char_size();
@@ -624,15 +639,28 @@ void RegExpMacroAssemblerX64::SkipUntilBitInTable(
     // For a description of the table layout, check the comment on
     // BoyerMooreLookahead::GetSkipTable in regexp-compiler.cc.
     XMMRegister nibble_table = xmm1;
-    __ Move(r11, nibble_table_array);
-    __ Movdqu(nibble_table, FieldOperand(r11, ByteArray::kHeaderSize));
+    if (v8_flags.regexp_simd_single_table) {
+      const int kNibbleTableOffset =
+          RegExpMacroAssembler::kTableSize +
+          (lo_nibbles_unique ? RegExpMacroAssembler::kNibbleTableRows : 0);
+      __ Move(r11, table);
+      __ Movdqu(nibble_table,
+                FieldOperand(r11, ByteArray::kHeaderSize + kNibbleTableOffset));
+    } else {
+      DCHECK(!nibble_table_array.is_null());
+      __ Move(r11, nibble_table_array);
+      __ Movdqu(nibble_table, FieldOperand(r11, ByteArray::kHeaderSize));
+    }
     XMMRegister nibble_mask = xmm2;
     __ Move(r11, 0x0f0f0f0f'0f0f0f0f);
     __ movq(nibble_mask, r11);
     __ Movddup(nibble_mask, nibble_mask);
-    XMMRegister hi_nibble_lookup_mask = xmm3;
-    __ Move(r11, 0x80402010'08040201);
-    __ movq(hi_nibble_lookup_mask, r11);
+    XMMRegister hi_nibble_lookup_mask = no_dreg;
+    if (!lo_nibbles_unique) {
+      hi_nibble_lookup_mask = xmm3;
+      __ Move(r11, 0x80402010'08040201);
+      __ movq(hi_nibble_lookup_mask, r11);
+    }
 
     Bind(&simd_repeat);
     // Load next characters into vector.
@@ -648,29 +676,38 @@ void RegExpMacroAssemblerX64::SkipUntilBitInTable(
       __ Movdqa(lo_nibbles, nibble_mask);
       __ Andps(lo_nibbles, lo_nibbles, input_vec);
     }
-    // Extract high nibbles.
-    // hi_nibbles = (input >> 4) & 0x0f
-    __ Psrlw(input_vec, uint8_t{4});
-    XMMRegister hi_nibbles = ReassignRegister(input_vec);
-    __ Andps(hi_nibbles, hi_nibbles, nibble_mask);
+    XMMRegister hi_nibbles = no_dreg;
+    if (!lo_nibbles_unique) {
+      // Extract high nibbles.
+      // hi_nibbles = (input >> 4) & 0x0f
+      __ Psrlw(input_vec, uint8_t{4});
+      hi_nibbles = ReassignRegister(input_vec);
+      __ Andps(hi_nibbles, hi_nibbles, nibble_mask);
+    }
 
     // Get rows of nibbles table based on low nibbles.
     // row = nibble_table[lo_nibbles]
     XMMRegister row = xmm6;
     __ Pshufb(row, nibble_table, lo_nibbles);
 
-    // Check if high nibble is set in row.
-    // bitmask = 1 << (hi_nibbles & 0x7)
-    //         = hi_nibbles_lookup_mask[hi_nibbles] & 0x7
-    // Note: The hi_nibbles & 0x7 part is implicitly executed, as pshufb sets
-    // the result byte to zero if bit 7 is set in the source byte.
-    XMMRegister bitmask = xmm7;
-    __ Pshufb(bitmask, hi_nibble_lookup_mask, hi_nibbles);
-
-    // result = row & bitmask == bitmask
+    // If low nibbles are unique, row contains the character we are looking for.
+    // Otherwise it is a bitmask representing matching high nibbles.
     XMMRegister result = ReassignRegister(row);
-    __ Andps(result, result, bitmask);
-    __ Pcmpeqb(result, result, bitmask);
+    if (lo_nibbles_unique) {
+      __ Pcmpeqb(result, result, input_vec);
+    } else {
+      // Check if high nibble is set in row.
+      // bitmask = 1 << (hi_nibbles & 0x7)
+      //         = hi_nibbles_lookup_mask[hi_nibbles] & 0x7
+      // Note: The hi_nibbles & 0x7 part is implicitly executed, as pshufb sets
+      // the result byte to zero if bit 7 is set in the source byte.
+      XMMRegister bitmask = xmm7;
+      __ Pshufb(bitmask, hi_nibble_lookup_mask, hi_nibbles);
+
+      // result = row & bitmask == bitmask
+      __ Andps(result, result, bitmask);
+      __ Pcmpeqb(result, result, bitmask);
+    }
 
     // Check if any bit is set.
     // Copy the most significant bit of each result byte to r11.
@@ -706,22 +743,14 @@ void RegExpMacroAssemblerX64::SkipUntilBitInTable(
   Bind(&scalar_repeat);
   CheckPosition(cp_offset, &cont);
   LoadCurrentCharacterUnchecked(cp_offset, 1);
-  Register index = current_character();
-  if (mode_ != LATIN1 || kTableMask != String::kMaxOneByteCharCode) {
-    index = rbx;
-    __ movq(index, current_character());
-    __ andq(index, Immediate(kTableMask));
-  }
-  __ cmpb(FieldOperand(table_reg, index, times_1, ByteArray::kHeaderSize),
-          Immediate(0));
-  __ j(not_equal, &cont);
+  CheckBitInTableImpl(table_reg, &cont);
   AdvanceCurrentPosition(advance_by);
   __ jmp(&scalar_repeat);
 
   __ bind(&cont);
 }
 
-bool RegExpMacroAssemblerX64::SkipUntilBitInTableUseSimd(int advance_by) {
+bool RegExpMacroAssemblerX64::UseSimdForSkipUntilBitInTable(int advance_by) {
   // To use the SIMD variant we require SSSE3 as there is no shuffle equivalent
   // in older extensions.
   // In addition we only use SIMD instead of the scalar version if we advance by

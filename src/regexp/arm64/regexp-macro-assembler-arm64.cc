@@ -628,24 +628,39 @@ void RegExpMacroAssemblerARM64::CheckBitInTable(
     Handle<ByteArray> table,
     Label* on_bit_set) {
   __ Mov(x11, Operand(table));
-  if ((mode_ != LATIN1) || (kTableMask != String::kMaxOneByteCharCode)) {
-    __ And(w10, current_character(), kTableMask);
-    __ Add(w10, w10, ByteArray::kHeaderSize - kHeapObjectTag);
-  } else {
-    __ Add(w10, current_character(), ByteArray::kHeaderSize - kHeapObjectTag);
-  }
-  __ Ldrb(w11, MemOperand(x11, w10, UXTW));
-  CompareAndBranchOrBacktrack(w11, 0, ne, on_bit_set);
+  CheckBitInTableImpl(x11, on_bit_set);
 }
 
+void RegExpMacroAssemblerARM64::CheckBitInTableImpl(Register table,
+                                                    Label* on_bit_set) {
+  Register index = w10;
+  // If this check should ever not hold anymore, we can probably get rid of
+  // masking the index in Latin1-mode.
+  DCHECK_NE(kTableMask, String::kMaxOneByteCharCode);
+  __ And(index, current_character(), kTableMask);
+  __ Add(index, index, ByteArray::kHeaderSize - kHeapObjectTag);
+  Register found_in_table = w11;
+  __ Ldrb(found_in_table, MemOperand(table, index, UXTW));
+  CompareAndBranchOrBacktrack(found_in_table, 0, ne, on_bit_set);
+}
+// Skip characters until we find a character that is in the boyer-moore skip
+// table.
+// This is implemented as both a scalar and a vectorized version.
+// The scalar version uses a 128 byte table of interesting characters.
+// The vectorized version uses a 16 byte nibble table (see
+// BoyerMooreLookahead::GetSkipTable in regexp-compiler.cc for details).
+// We use two separate tables since the vectorized version (which requires the
+// 16 byte table due to limitations of SIMD vector size) can always fallback
+// to the scalar version and the lookup in the 128 byte table is more efficient
+// in that case.
 void RegExpMacroAssemblerARM64::SkipUntilBitInTable(
     int cp_offset, Handle<ByteArray> table,
-    Handle<ByteArray> nibble_table_array, int advance_by) {
+    Handle<ByteArray> nibble_table_array, int advance_by,
+    bool lo_nibbles_unique) {
   Label cont, scalar_repeat;
 
-  const bool use_simd = SkipUntilBitInTableUseSimd(advance_by);
+  const bool use_simd = UseSimdForSkipUntilBitInTable(advance_by);
   if (use_simd) {
-    DCHECK(!nibble_table_array.is_null());
     Label simd_repeat, found, scalar;
     static constexpr int kVectorSize = 16;
     const int kCharsPerVector = kVectorSize / char_size();
@@ -661,15 +676,30 @@ void RegExpMacroAssemblerARM64::SkipUntilBitInTable(
     // For a description of the table layout, check the comment on
     // BoyerMooreLookahead::GetSkipTable in regexp-compiler.cc.
     VRegister nibble_table = v0;
-    __ Mov(x8, Operand(nibble_table_array));
-    __ Add(x8, x8, ByteArray::kHeaderSize - kHeapObjectTag);
-    __ Ld1(nibble_table.V16B(), MemOperand(x8));
+    if (v8_flags.regexp_simd_single_table) {
+      const int kNibbleTableOffset =
+          RegExpMacroAssembler::kTableSize +
+          (lo_nibbles_unique ? RegExpMacroAssembler::kNibbleTableRows : 0);
+      __ Mov(x8, Operand(table));
+      __ Add(x8, x8,
+             ByteArray::kHeaderSize - kHeapObjectTag + kNibbleTableOffset);
+      __ Ld1(nibble_table.V16B(), MemOperand(x8));
+
+    } else {
+      DCHECK(!nibble_table_array.is_null());
+      __ Mov(x8, Operand(nibble_table_array));
+      __ Add(x8, x8, ByteArray::kHeaderSize - kHeapObjectTag);
+      __ Ld1(nibble_table.V16B(), MemOperand(x8));
+    }
     VRegister nibble_mask = v1;
     const uint64_t nibble_mask_imm = 0x0f0f0f0f'0f0f0f0f;
     __ Movi(nibble_mask.V16B(), nibble_mask_imm, nibble_mask_imm);
-    VRegister hi_nibble_lookup_mask = v2;
-    const uint64_t hi_nibble_mask_imm = 0x80402010'08040201;
-    __ Movi(hi_nibble_lookup_mask.V1D(), hi_nibble_mask_imm);
+    VRegister hi_nibble_lookup_mask = VRegister::no_reg();
+    if (!lo_nibbles_unique) {
+      hi_nibble_lookup_mask = v2;
+      const uint64_t hi_nibble_mask_imm = 0x80402010'08040201;
+      __ Movi(hi_nibble_lookup_mask.V1D(), hi_nibble_mask_imm);
+    }
 
     Bind(&simd_repeat);
     // Load next characters into vector.
@@ -682,28 +712,33 @@ void RegExpMacroAssemblerARM64::SkipUntilBitInTable(
     // lo_nibbles = input & 0x0f
     VRegister lo_nibbles = v4;
     __ And(lo_nibbles.V16B(), nibble_mask.V16B(), input_vec.V16B());
-    // Extract high nibbles.
-    // hi_nibbles = (input >> 4) & 0x0f
-    VRegister hi_nibbles = v5;
-    __ Ushr(hi_nibbles.V16B(), input_vec.V16B(), 4);
-    __ And(hi_nibbles.V16B(), hi_nibbles.V16B(), nibble_mask.V16B());
 
     // Get rows of nibbles table based on low nibbles.
     // row = nibble_table[lo_nibbles]
     VRegister row = v6;
     __ Tbl(row.V16B(), nibble_table.V16B(), lo_nibbles.V16B());
 
-    // Check if high nibble is set in row.
-    // bitmask = 1 << (hi_nibbles & 0x7)
-    //         = hi_nibbles_lookup_mask[hi_nibbles] & 0x7
-    // Note: The hi_nibbles & 0x7 part is implicitly executed, as tbl sets
-    // the result byte to zero if the lookup index is out of range.
-    VRegister bitmask = v7;
-    __ Tbl(bitmask.V16B(), hi_nibble_lookup_mask.V16B(), hi_nibbles.V16B());
-
-    // result = row & bitmask != 0
+    // If low nibbles are unique, row contains the character we are looking for.
+    // Otherwise it is a bitmask representing matching high nibbles.
     VRegister result = ReassignRegister(lo_nibbles);
-    __ Cmtst(result.V16B(), row.V16B(), bitmask.V16B());
+    if (lo_nibbles_unique) {
+      __ Cmeq(result.V16B(), row.V16B(), input_vec.V16B());
+    } else {
+      // Extract high nibbles.
+      // hi_nibbles = (input >> 4) & 0x0f
+      VRegister hi_nibbles = v5;
+      __ Ushr(hi_nibbles.V16B(), input_vec.V16B(), 4);
+      __ And(hi_nibbles.V16B(), hi_nibbles.V16B(), nibble_mask.V16B());
+
+      // Check if high nibble is set in row.
+      // bitmask = 1 << (hi_nibbles & 0x7)
+      //         = hi_nibbles_lookup_mask[hi_nibbles] & 0x7
+      // Note: The hi_nibbles & 0x7 part is implicitly executed, as tbl sets
+      // the result byte to zero if the lookup index is out of range.
+      VRegister bitmask = v7;
+      __ Tbl(bitmask.V16B(), hi_nibble_lookup_mask.V16B(), hi_nibbles.V16B());
+      __ Cmtst(result.V16B(), row.V16B(), bitmask.V16B());
+    }
 
     // Narrow the result to 64 bit.
     __ Shrn(result.V8B(), result.V8H(), 4);
@@ -740,23 +775,14 @@ void RegExpMacroAssemblerARM64::SkipUntilBitInTable(
   Bind(&scalar_repeat);
   CheckPosition(cp_offset, &cont);
   LoadCurrentCharacterUnchecked(cp_offset, 1);
-  Register index = w10;
-  if ((mode_ != LATIN1) || (kTableMask != String::kMaxOneByteCharCode)) {
-    __ And(index, current_character(), kTableMask);
-    __ Add(index, index, ByteArray::kHeaderSize - kHeapObjectTag);
-  } else {
-    __ Add(index, current_character(), ByteArray::kHeaderSize - kHeapObjectTag);
-  }
-  Register found_in_table = w11;
-  __ Ldrb(found_in_table, MemOperand(table_reg, index, UXTW));
-  __ Cbnz(found_in_table, &cont);
+  CheckBitInTableImpl(table_reg, &cont);
   AdvanceCurrentPosition(advance_by);
   __ B(&scalar_repeat);
 
   Bind(&cont);
 }
 
-bool RegExpMacroAssemblerARM64::SkipUntilBitInTableUseSimd(int advance_by) {
+bool RegExpMacroAssemblerARM64::UseSimdForSkipUntilBitInTable(int advance_by) {
   // We only use SIMD instead of the scalar version if we advance by 1 byte
   // in each iteration. For higher values the scalar version performs better.
   return v8_flags.regexp_simd && advance_by * char_size() == 1;

@@ -2958,21 +2958,41 @@ int BoyerMooreLookahead::FindBestInterval(int max_number_of_chars,
 // nibble_table is only used for SIMD variants and encodes the same information
 // as boolean_skip_table but in only 128 bits. It contains 16 bytes where the
 // index into the table represent low nibbles of a character, and the stored
-// byte is a bitset representing matching high nibbles. E.g. to store the
-// character 'b' (0x62) in the nibble table, we set the 6th bit in row 2.
+// byte is either one of the following:
+// - If low nibbles are unique, a bitset representing matching high nibbles.
+// E.g. to store the character 'b' (0x62), we set the 6th bit in row 2.
+// - If low nibbles are not unique, the character itself.
+// E.g. to store the character 'b' (0x62), the second row has the value 0x62.
 int BoyerMooreLookahead::GetSkipTable(
     int min_lookahead, int max_lookahead,
     DirectHandle<ByteArray> boolean_skip_table,
-    DirectHandle<ByteArray> nibble_table) {
+    DirectHandle<ByteArray> nibble_table, bool* lo_nibbles_unique) {
   const int kSkipArrayEntry = 0;
   const int kDontSkipArrayEntry = 1;
 
   std::memset(boolean_skip_table->begin(), kSkipArrayEntry,
               boolean_skip_table->length());
-  const bool fill_nibble_table = !nibble_table.is_null();
+  const int skip = max_lookahead + 1 - min_lookahead;
+  const bool use_simd =
+      compiler_->macro_assembler()->UseSimdForSkipUntilBitInTable(skip);
+  const bool fill_nibble_table = use_simd && !nibble_table.is_null();
+  const bool add_nibbles_to_table =
+      use_simd && v8_flags.regexp_simd_single_table;
+  if (use_simd) {
+    DCHECK_NE(fill_nibble_table, add_nibbles_to_table);
+  }
   if (fill_nibble_table) {
     std::memset(nibble_table->begin(), 0, nibble_table->length());
+    DCHECK_NOT_NULL(lo_nibbles_unique);
+    *lo_nibbles_unique = true;
+  } else if (add_nibbles_to_table) {
+    DCHECK_NOT_NULL(lo_nibbles_unique);
+    *lo_nibbles_unique = true;
   }
+
+  constexpr int kNibbleBitmaskOffset = RegExpMacroAssembler::kTableSize;
+  constexpr int kNibbleCharOffset =
+      kNibbleBitmaskOffset + RegExpMacroAssembler::kNibbleTableRows;
 
   for (int i = max_lookahead; i >= min_lookahead; i--) {
     BoyerMoorePositionInfo::Bitset bitset = bitmaps_->at(i)->raw_bitset();
@@ -2982,24 +3002,53 @@ int BoyerMooreLookahead::GetSkipTable(
     while ((j = BitsetFirstSetBit(bitset)) != -1) {
       DCHECK(bitset[j]);  // Sanity check.
       boolean_skip_table->set(j, kDontSkipArrayEntry);
-      if (fill_nibble_table) {
-        int lo_nibble = j & 0x0f;
-        int hi_nibble = (j >> 4) & 0x07;
-        int row = nibble_table->get(lo_nibble);
+      if (fill_nibble_table || add_nibbles_to_table) {
+        uint8_t lo_nibble = j & 0x0f;
+        // We only support characters up to 0x7f, so mask out unsupported high
+        // nibbles.
+        uint8_t hi_nibble = (j >> 4) & 0x07;
+        uint8_t row;
+        if (fill_nibble_table) {
+          row = nibble_table->get(lo_nibble);
+        } else {
+          row = boolean_skip_table->get(kNibbleBitmaskOffset + lo_nibble);
+        }
+        *lo_nibbles_unique &= row == 0;
         row |= 1 << hi_nibble;
-        nibble_table->set(lo_nibble, row);
+        if (fill_nibble_table) {
+          nibble_table->set(lo_nibble, row);
+        } else {
+          DCHECK(add_nibbles_to_table);
+          boolean_skip_table->set(kNibbleBitmaskOffset + lo_nibble, row);
+          boolean_skip_table->set(kNibbleCharOffset + lo_nibble, j);
+        }
       }
       bitset.reset(j);
     }
   }
 
-  const int skip = max_lookahead + 1 - min_lookahead;
+  if (fill_nibble_table || add_nibbles_to_table)
+    *lo_nibbles_unique &= v8_flags.regexp_simd_opt;
+  if (fill_nibble_table && *lo_nibbles_unique) {
+    // Replace bitmask of high nibbles with actual values.
+    for (int i = 0; i < RegExpMacroAssembler::kNibbleTableRows; i++) {
+      uint8_t row = nibble_table->get(i);
+      if (row != 0) {
+        uint8_t high_nibble = base::bits::CountTrailingZerosNonZero(row);
+        uint8_t val = high_nibble << 4 | i;
+        DCHECK_LE(val, 0x7f);
+        nibble_table->set(i, val);
+      }
+    }
+  }
+
   return skip;
 }
 
 // See comment above on the implementation of GetSkipTable.
 void BoyerMooreLookahead::EmitSkipInstructions(RegExpMacroAssembler* masm) {
   const int kSize = RegExpMacroAssembler::kTableSize;
+  const int kRows = RegExpMacroAssembler::kNibbleTableRows;
 
   int min_lookahead = 0;
   int max_lookahead = 0;
@@ -3052,22 +3101,29 @@ void BoyerMooreLookahead::EmitSkipInstructions(RegExpMacroAssembler* masm) {
     return;
   }
 
-  Factory* factory = masm->isolate()->factory();
-  Handle<ByteArray> boolean_skip_table =
-      factory->NewByteArray(kSize, AllocationType::kOld);
-  Handle<ByteArray> nibble_table;
   const int skip_distance = max_lookahead + 1 - min_lookahead;
-  if (masm->SkipUntilBitInTableUseSimd(skip_distance)) {
-    // The current implementation is tailored specifically for 128-bit tables.
-    static_assert(kSize == 128);
-    nibble_table =
-        factory->NewByteArray(kSize / kBitsPerByte, AllocationType::kOld);
-  }
-  GetSkipTable(min_lookahead, max_lookahead, boolean_skip_table, nibble_table);
   DCHECK_NE(0, skip_distance);
-
+  const bool use_simd = masm->UseSimdForSkipUntilBitInTable(skip_distance);
+  Factory* factory = masm->isolate()->factory();
+  Handle<ByteArray> boolean_skip_table;
+  Handle<ByteArray> nibble_table;
+  if (v8_flags.regexp_simd_single_table) {
+    const int size = kSize + (use_simd ? 2 * kRows : 0);
+    boolean_skip_table = factory->NewByteArray(size, AllocationType::kOld);
+  } else {
+    boolean_skip_table = factory->NewByteArray(kSize, AllocationType::kOld);
+    if (use_simd) {
+      nibble_table = factory->NewByteArray(kRows, AllocationType::kOld);
+    }
+  }
+  bool lo_nibbles_unique;
+  const int skip_table_distance =
+      GetSkipTable(min_lookahead, max_lookahead, boolean_skip_table,
+                   nibble_table, &lo_nibbles_unique);
+  USE(skip_table_distance);
+  DCHECK_EQ(skip_distance, skip_table_distance);
   masm->SkipUntilBitInTable(max_lookahead, boolean_skip_table, nibble_table,
-                            skip_distance);
+                            skip_distance, lo_nibbles_unique);
 }
 
 /* Code generation for choice nodes.

@@ -38,6 +38,8 @@ class RegExpMacroAssembler {
   static constexpr int kTableSizeBits = 7;
   static constexpr int kTableSize = 1 << kTableSizeBits;
   static constexpr int kTableMask = kTableSize - 1;
+  static constexpr int kNibbleTableRows = 16;
+  static_assert(kNibbleTableRows * kBitsPerByte == kTableSize);
 
   static constexpr int kUseCharactersValue = -1;
 
@@ -110,8 +112,8 @@ class RegExpMacroAssembler {
 
   virtual void SkipUntilBitInTable(int cp_offset, Handle<ByteArray> table,
                                    Handle<ByteArray> nibble_table,
-                                   int advance_by) = 0;
-  virtual bool SkipUntilBitInTableUseSimd(int advance_by) { return false; }
+                                   int advance_by, bool lo_nibbles_unique) = 0;
+  virtual bool UseSimdForSkipUntilBitInTable(int advance_by) { return false; }
 
   // Checks whether the given offset from the current position is before
   // the end of the string.  May overwrite the current character.
