@@ -177,6 +177,30 @@
       },
       "revId": "2ad401a973f6b970d48bf9b3831427a66ec3dbe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10bbacb6_ac67f480",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-09-05T10:40:44Z",
+      "side": 1,
+      "message": "Sure, remove it.",
+      "parentUuid": "50703969_be9b77e3",
+      "range": {
+        "startLine": 546,
+        "startChar": 29,
+        "endLine": 547,
+        "endChar": 15
+      },
+      "revId": "2ad401a973f6b970d48bf9b3831427a66ec3dbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
