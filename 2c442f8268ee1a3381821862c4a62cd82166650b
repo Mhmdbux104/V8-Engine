@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c95ac5_96c7da4c",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-05T08:47:27Z",
+      "side": 1,
+      "message": "Yes, I just read up on the discussion some more: We won\u0027t support this any time soon due to performance costs. Thanks!",
+      "parentUuid": "a081baf9_b319b291",
+      "revId": "2c442f8268ee1a3381821862c4a62cd82166650b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dbb9a45_367e2e64",
