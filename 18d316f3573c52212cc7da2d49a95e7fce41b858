@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dbbddf3_fd42ad90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-06T08:33:30Z",
+      "side": 1,
+      "message": "Thanks, this code is not used for us in production. \n\nAs I said multiple times: It\u0027s probably too early for Node/Deno or anybody else to rely on it.",
+      "revId": "18d316f3573c52212cc7da2d49a95e7fce41b858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe8f0889_bbee7df3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6095,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-06T08:33:30Z",
+      "side": 1,
+      "message": "This is not necesarry with the scoping of `unique_ptr` in here.",
+      "range": {
+        "startLine": 6095,
+        "startChar": 13,
+        "endLine": 6095,
+        "endChar": 18
+      },
+      "revId": "18d316f3573c52212cc7da2d49a95e7fce41b858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
