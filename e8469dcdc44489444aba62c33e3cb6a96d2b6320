@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c654a8b_2baee4ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-06T07:10:24Z",
+      "side": 1,
+      "message": "So the issue is solely about duplicates, right?\n\n(I couldn\u0027t see any other difference that could have happened with my CL.)",
+      "range": {
+        "startLine": 13,
+        "startChar": 29,
+        "endLine": 13,
+        "endChar": 39
+      },
+      "revId": "e8469dcdc44489444aba62c33e3cb6a96d2b6320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "769981a5_b74d879d",
@@ -14,6 +37,23 @@
       "writtenOn": "2024-09-05T11:00:04Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "e8469dcdc44489444aba62c33e3cb6a96d2b6320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df7b151_bc4e78ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-06T07:10:24Z",
+      "side": 1,
+      "message": "lgtm % question",
       "revId": "e8469dcdc44489444aba62c33e3cb6a96d2b6320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
