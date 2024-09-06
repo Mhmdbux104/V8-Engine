@@ -129,10 +129,10 @@ class GraphVisitor : public OutputGraphAssembler<GraphVisitor<AfterNext>,
     Finalize();
   }
 
-  void Bind(Block* block) {
-    Next::Bind(block);
-    block->SetOrigin(current_input_block());
-  }
+  //  void Bind(Block* block) {
+  //    Next::Bind(block);
+  //    block->SetOrigin(current_input_block());
+  //  }
 
   void Finalize() {
     // Updating the source_positions.

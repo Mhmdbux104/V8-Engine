@@ -6,6 +6,7 @@
 
 #include "src/compiler/turboshaft/copying-phase.h"
 #include "src/compiler/turboshaft/simplified-lowering-reducer.h"
+#include "src/handles/handles-inl.h"
 
 namespace v8::internal::compiler::turboshaft {
 
