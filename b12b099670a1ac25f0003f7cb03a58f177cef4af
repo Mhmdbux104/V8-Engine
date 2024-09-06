@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93013cb_3146b3eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-09-06T15:34:09Z",
+      "side": 1,
+      "message": "jgruber@: Second CR+1 since I\u0027m not a committer",
+      "revId": "b12b099670a1ac25f0003f7cb03a58f177cef4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
