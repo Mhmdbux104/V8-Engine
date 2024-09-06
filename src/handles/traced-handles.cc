@@ -362,11 +362,11 @@ void TracedHandles::ResetYoungDeadNodes(
 
 namespace {
 void ComputeWeaknessForYoungObject(
-    EmbedderRootsHandler* handler, TracedNode* node,
+    Isolate* isolate, EmbedderRootsHandler* handler, TracedNode* node,
     bool should_call_is_root_for_default_traced_reference) {
   DCHECK(!node->is_weak());
   bool is_unmodified_api_object =
-      JSObject::IsUnmodifiedApiObject(node->location());
+      JSObject::IsUnmodifiedApiObject(isolate, node->location());
   if (is_unmodified_api_object) {
     FullObjectSlot slot = node->location();
     START_ALLOW_USE_DEPRECATED();
@@ -402,7 +402,8 @@ void TracedHandles::ComputeWeaknessForYoungObjects() {
       if (!node->is_in_young_list()) continue;
       DCHECK(node->is_in_use());
       ComputeWeaknessForYoungObject(
-          handler, node, should_call_is_root_for_default_traced_reference);
+          isolate_, handler, node,
+          should_call_is_root_for_default_traced_reference);
     }
   }
 }

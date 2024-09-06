@@ -266,6 +266,23 @@ void JSObject::initialize_elements() {
   set_elements(elements, SKIP_WRITE_BARRIER);
 }
 
+// static
+bool JSObject::HasElements(Isolate* isolate, Tagged<JSObject> object) {
+#if V8_STATIC_ROOTS_BOOL
+  CompressedObjectSlot raw_elements_slot(object->address() +
+                                         JSObject::kElementsOffset);
+  const Tagged_t raw_elements = *raw_elements_slot.location();
+  return raw_elements == StaticReadOnlyRoot::kEmptyFixedArray ||
+         raw_elements == StaticReadOnlyRoot::kEmptyByteArray ||
+         raw_elements == StaticReadOnlyRoot::kEmptySlowElementDictionary;
+#else   // !V8_STATIC_ROOTS_BOOL
+  Tagged<FixedArrayBase> elements = object->elements();
+  return elements == ReadOnlyRoots(isolate).empty_fixed_array() ||
+         elements == ReadOnlyRoots(isolate).empty_byte_array() ||
+         elements == ReadOnlyRoots(isolate).empty_slow_element_dictionary();
+#endif  // !V8_STATIC_ROOTS_BOOL
+}
+
 DEF_GETTER(JSObject, GetIndexedInterceptor, Tagged<InterceptorInfo>) {
   return map(cage_base)->GetIndexedInterceptor(cage_base);
 }
