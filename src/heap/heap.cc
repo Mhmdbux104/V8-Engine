@@ -364,12 +364,22 @@ size_t Heap::MaxOldGenerationSize(uint64_t physical_memory) {
   // Increase the heap size from 2GB to 4GB for 64-bit systems with physical
   // memory at least 16GB. The theshold is set to 15GB to accomodate for some
   // memory being reserved by the hardware.
-#ifdef V8_HOST_ARCH_64_BIT
+  //
+  // Don't increase the heap size on Android. As of 2024, Android devices with
+  // 16GiB of RAM exist, but they don't behave well when a single renderer uses
+  // more than 8GiB. There are several reasons for this:
+  // - Reserved memory for speicific application (camera, or IA) can reach
+  //  several GiB
+  // - Devices typically run several apps at a time
+  // - No (or very limited) swap.
+  //
+  // As a result, keep the default limit even on high memory devices.
+#if defined(V8_HOST_ARCH_64_BIT) && !defined(V8_OS_ANDROID)
   if ((physical_memory / GB) >= 15) {
     DCHECK_EQ(max_size / GB, 2u);
     max_size *= 2;
   }
-#endif  // V8_HOST_ARCH_64_BIT
+#endif  // defined(V8_HOST_ARCH_64_BIT) && !defined(V8_OS_ANDROID)
   return std::min(max_size, AllocatorLimitOnMaxOldGenerationSize());
 }
 
