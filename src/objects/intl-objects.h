@@ -320,14 +320,6 @@ class Intl {
       const std::vector<std::string>& requested_locales, MatcherOption options,
       const std::set<std::string>& relevant_extension_keys);
 
-  // A helper template to implement the GetAvailableLocales
-  // Usage in src/objects/js-XXX.cc
-  // const std::set<std::string>& JSXxx::GetAvailableLocales() {
-  //   static base::LazyInstance<Intl::AvailableLocales<icu::YYY>>::type
-  //       available_locales = LAZY_INSTANCE_INITIALIZER;
-  //   return available_locales.Pointer()->Get();
-  // }
-
   struct SkipResourceCheck {
     static const char* key() { return nullptr; }
     static const char* path() { return nullptr; }
