@@ -35,13 +35,16 @@ TracedNode::TracedNode(IndexType index, IndexType next_free_index)
   DCHECK(!is_droppable());
 }
 
-void TracedNode::Release(Address zap_value) {
+TracedNode::IndexType TracedNode::Release(Address zap_value,
+                                          IndexType next_free) {
   DCHECK(is_in_use());
+  clear_markbit();
   // Clear all flags.
   flags_ = 0;
-  clear_markbit();
   set_raw_object(zap_value);
+  set_next_free(next_free);
   DCHECK(IsMetadataCleared());
+  return index();
 }
 
 // static
@@ -86,12 +89,10 @@ const TracedNodeBlock& TracedNodeBlock::From(const TracedNode& node) {
   return From(const_cast<TracedNode&>(node));
 }
 
-void TracedNodeBlock::FreeNode(TracedNode* node, Address zap_value) {
+V8_INLINE void TracedNodeBlock::FreeNode(TracedNode* node, Address zap_value) {
   DCHECK(node->is_in_use());
-  node->Release(zap_value);
+  first_free_node_ = node->Release(zap_value, first_free_node_);
   DCHECK(!node->is_in_use());
-  node->set_next_free(first_free_node_);
-  first_free_node_ = node->index();
   used_--;
 }
 
@@ -120,20 +121,20 @@ void TracedHandles::RefillUsableNodeBlocks() {
 
 void TracedHandles::FreeNode(TracedNode* node, Address zap_value) {
   auto& block = TracedNodeBlock::From(*node);
-  if (V8_UNLIKELY(block.IsFull())) {
+  block.FreeNode(node, zap_value);
+  DCHECK_NE(block.HasExactlyOneFreeItem(), block.IsEmpty());
+  if (V8_UNLIKELY(block.HasExactlyOneFreeItem())) {
     DCHECK(!usable_blocks_.ContainsSlow(&block));
     usable_blocks_.PushFront(&block);
-  }
-  block.FreeNode(node, zap_value);
-  if (block.IsEmpty()) {
+  } else if (V8_UNLIKELY(block.IsEmpty())) {
+    if (block.InYoungList()) {
+      block.SetInYoungList(false);
+      young_blocks_.Remove(&block);
+    }
     usable_blocks_.Remove(&block);
     blocks_.Remove(&block);
-    if (block.InYoungList()) {
-      young_blocks_.Remove(&block);
-      block.SetInYoungList(false);
-    }
-    num_blocks_--;
     empty_blocks_.push_back(&block);
+    num_blocks_--;
   }
   used_nodes_--;
 }
@@ -159,18 +160,15 @@ TracedHandles::~TracedHandles() {
 void TracedHandles::Destroy(TracedNodeBlock& node_block, TracedNode& node) {
   DCHECK_IMPLIES(is_marking_, !is_sweeping_on_mutator_thread_);
   DCHECK_IMPLIES(is_sweeping_on_mutator_thread_, !is_marking_);
-
-  // If sweeping on the mutator thread is running then the handle destruction
-  // may be a result of a Reset() call from a destructor. The node will be
-  // reclaimed on the next cycle.
-  //
-  // This allows v8::TracedReference::Reset() calls from destructors on
-  // objects that may be used from stack and heap.
-  if (is_sweeping_on_mutator_thread_) {
+  if (V8_UNLIKELY(is_sweeping_on_mutator_thread_)) {
+    // If sweeping on the mutator thread is running then the handle destruction
+    // may be a result of a Reset() call from a destructor. The node will be
+    // reclaimed on the next cycle.
+    //
+    // This allows v8::TracedReference::Reset() calls from destructors on
+    // objects that may be used from stack and heap.
     return;
-  }
-
-  if (is_marking_) {
+  } else if (V8_UNLIKELY(is_marking_)) {
     // Incremental/concurrent marking is running. This also covers the scavenge
     // case which prohibits eagerly reclaiming nodes when marking is on during a
     // scavenge.
@@ -362,11 +360,11 @@ void TracedHandles::ResetYoungDeadNodes(
 
 namespace {
 void ComputeWeaknessForYoungObject(
-    EmbedderRootsHandler* handler, TracedNode* node,
+    Isolate* isolate, EmbedderRootsHandler* handler, TracedNode* node,
     bool should_call_is_root_for_default_traced_reference) {
   DCHECK(!node->is_weak());
   bool is_unmodified_api_object =
-      JSObject::IsUnmodifiedApiObject(node->location());
+      JSObject::IsUnmodifiedApiObject(isolate, node->location());
   if (is_unmodified_api_object) {
     FullObjectSlot slot = node->location();
     START_ALLOW_USE_DEPRECATED();
@@ -402,7 +400,8 @@ void TracedHandles::ComputeWeaknessForYoungObjects() {
       if (!node->is_in_young_list()) continue;
       DCHECK(node->is_in_use());
       ComputeWeaknessForYoungObject(
-          handler, node, should_call_is_root_for_default_traced_reference);
+          isolate_, handler, node,
+          should_call_is_root_for_default_traced_reference);
     }
   }
 }

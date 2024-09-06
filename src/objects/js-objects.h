@@ -296,6 +296,7 @@ class JSReceiver : public TorqueGeneratedJSReceiver<JSReceiver, HeapObject> {
   // Retrieves a permanent object identity hash code. The undefined value might
   // be returned in case no hash was created yet.
   V8_EXPORT_PRIVATE Tagged<Object> GetIdentityHash();
+  static bool ContainsHash(Isolate* isolate, Tagged<JSReceiver> receiver);
 
   // Retrieves a permanent object identity hash code. May create and store a
   // hash code if needed and none exists.
@@ -340,7 +341,7 @@ class JSReceiver : public TorqueGeneratedJSReceiver<JSReceiver, HeapObject> {
 // caching.
 class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
  public:
-  static bool IsUnmodifiedApiObject(FullObjectSlot o);
+  static bool IsUnmodifiedApiObject(Isolate* isolate, FullObjectSlot o);
 
   V8_EXPORT_PRIVATE static V8_WARN_UNUSED_RESULT MaybeHandle<JSObject> New(
       Handle<JSFunction> constructor, Handle<JSReceiver> new_target,
@@ -369,6 +370,8 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
                                   AcquireLoadTag tag) const = delete;
   void set_elements(Tagged<FixedArrayBase> value, ReleaseStoreTag tag,
                     WriteBarrierMode mode = UPDATE_WRITE_BARRIER) = delete;
+
+  static inline bool HasElements(Isolate* isolate, Tagged<JSObject> object);
 
   inline void initialize_elements();
   static inline void SetMapAndElements(DirectHandle<JSObject> object,

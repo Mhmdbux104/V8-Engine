@@ -88,7 +88,7 @@ class TracedNode final {
                                    bool needs_young_bit_update,
                                    bool needs_black_allocation,
                                    bool has_old_host, bool is_droppable);
-  void Release(Address zap_value);
+  IndexType Release(Address zap_value, IndexType next_free);
 
  private:
   using IsInUse = base::BitField8<bool, 0, 1>;
@@ -230,6 +230,7 @@ class TracedNodeBlock final {
   Iterator end() { return Iterator(this, capacity_); }
 
   bool IsFull() const { return used_ == capacity_; }
+  bool HasExactlyOneFreeItem() const { return used_ == capacity_ - 1; }
   bool IsEmpty() const { return used_ == 0; }
 
   size_t size_bytes() const {
@@ -335,17 +336,17 @@ class V8_EXPORT_PRIVATE TracedHandles final {
   void Move(TracedNode& from_node, Address** from, Address** to);
 
   TracedNodeBlock::OverallList blocks_;
-  size_t num_blocks_ = 0;
   TracedNodeBlock::UsableList usable_blocks_;
   TracedNodeBlock::YoungList young_blocks_;
   // Fully empty blocks that are neither referenced from any stale references in
   // destructors nor from young nodes.
   std::vector<TracedNodeBlock*> empty_blocks_;
   Isolate* isolate_;
-  bool is_marking_ = false;
-  bool is_sweeping_on_mutator_thread_ = false;
   size_t used_nodes_ = 0;
   size_t block_size_bytes_ = 0;
+  size_t num_blocks_ = 0;
+  bool is_marking_ = false;
+  bool is_sweeping_on_mutator_thread_ = false;
 };
 
 }  // namespace v8::internal

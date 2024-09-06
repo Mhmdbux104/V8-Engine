@@ -843,6 +843,27 @@ Tagged<Object> JSReceiver::GetIdentityHash() {
 }
 
 // static
+bool JSReceiver::ContainsHash(Isolate* isolate, Tagged<JSReceiver> receiver) {
+  DisallowGarbageCollection no_gc;
+#if V8_STATIC_ROOTS_BOOL
+  CompressedObjectSlot raw_properties_or_hash_slot(
+      receiver->address() + JSReceiver::kPropertiesOrHashOffset);
+  Tagged_t raw_properties_or_hash = *raw_properties_or_hash_slot.location();
+  if (raw_properties_or_hash == StaticReadOnlyRoot::kEmptyFixedArray) {
+    return false;
+  }
+#else   // !V8_STATIC_ROOTS_BOOL
+  Tagged<Object> properties = receiver->raw_properties_or_hash();
+  if (properties == ReadOnlyRoots(isolate).empty_fixed_array()) {
+    return false;
+  }
+#endif  // !V8_STATIC_ROOTS_BOOL
+
+  const int hash = GetIdentityHashHelper(receiver);
+  return hash != PropertyArray::kNoHashSentinel;
+}
+
+// static
 Tagged<Smi> JSReceiver::CreateIdentityHash(Isolate* isolate,
                                            Tagged<JSReceiver> key) {
   DisallowGarbageCollection no_gc;
@@ -3003,22 +3024,36 @@ void JSObject::PrintInstanceMigration(FILE* file, Tagged<Map> original_map,
 }
 
 // static
-bool JSObject::IsUnmodifiedApiObject(FullObjectSlot o) {
+bool JSObject::IsUnmodifiedApiObject(Isolate* isolate, FullObjectSlot o) {
+  // We cannot cheaply check whether an object is unmodified. Instead we have to
+  // check an exhaustive list of conditions that indicate that the object was
+  // modifid.
   Tagged<Object> object = *o;
-  if (IsSmi(object)) return false;
-  Tagged<HeapObject> heap_object = Cast<HeapObject>(object);
-  Tagged<Map> map = heap_object->map();
-  if (!InstanceTypeChecker::IsJSObject(map)) return false;
-  if (!JSObject::IsDroppableApiObject(map)) return false;
-  Tagged<Object> maybe_constructor = map->GetConstructor();
-  if (!IsJSFunction(maybe_constructor)) return false;
+  if (IsSmi(object)) {
+    return false;
+  }
+  Tagged<Map> map = Cast<HeapObject>(object)->map();
+  if (!JSObject::IsDroppableApiObject(map)) {
+    return false;
+  }
   Tagged<JSObject> js_object = Cast<JSObject>(object);
-  if (js_object->elements()->length() != 0) return false;
-  // Check that the object is not a key in a WeakMap (over-approximation).
-  if (!IsUndefined(js_object->GetIdentityHash())) return false;
-
+  if (!JSObject::HasElements(isolate, js_object)) {
+    return false;
+  }
+  // Check that the object is not a key in a WeakMap by checking for a hash
+  // (over-approximation).
+  if (JSReceiver::ContainsHash(isolate, Cast<JSReceiver>(js_object))) {
+    return false;
+  }
+  Tagged<Object> maybe_constructor = map->GetConstructor();
+  if (!IsJSFunction(maybe_constructor)) {
+    return false;
+  }
   Tagged<JSFunction> constructor = Cast<JSFunction>(maybe_constructor);
-  return constructor->initial_map() == map;
+  if (constructor->initial_map() != map) {
+    return false;
+  }
+  return true;
 }
 
 // static
