@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0854cd94_ca47d030",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-09-06T09:08:14Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "4e9fe11a71b2296bd160ea9c88986904528d2089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f8b7f4b_15be82f4",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-09-06T09:08:14Z",
+      "side": 1,
+      "message": "nittiest nit that you can ignore: \"memory\" so it matches the style",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 12
+      },
+      "revId": "4e9fe11a71b2296bd160ea9c88986904528d2089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
