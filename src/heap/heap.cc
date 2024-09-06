@@ -5032,6 +5032,7 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
   {
     initial_semispace_size_ = DefaultMinSemiSpaceSize();
     if (!v8_flags.optimize_for_size) {
+      DCHECK_EQ(max_semi_space_size_, DefaultMaxSemiSpaceSize());
       // Start with at least 1*MB semi-space on machines with a lot of memory.
       initial_semispace_size_ =
           std::max(initial_semispace_size_, static_cast<size_t>(1 * MB));
