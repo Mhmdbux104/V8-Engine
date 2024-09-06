@@ -32,4 +32,29 @@ transitioning javascript builtin AddInitializer(
       ArrayListAdd(extraInitializers, initializer);
   return Undefined;
 }
+
+extern enum AddInitializerJSContextSlots extends intptr
+    constexpr 'DecoratorsBuiltins::AddInitializerContextSlots' {
+  kExtraInitializersContextSlot: Slot<Context, JSArray>,
+  kContextLength
+}
+
+transitioning javascript builtin AddInitializerJS(
+    js-implicit context: Context, receiver: JSAny)(initializer: JSAny): JSAny {
+  // We use the function's context to implement the decorationState.[[Finished]]
+  // record. The function starts with a custom function context which is
+  // replaced when the native context after decoration.
+  // If decorationState.[[Finished]] is true, throw a TypeError exception
+  if (Is<NativeContext>(context)) {
+    ThrowTypeError(MessageTemplate::kInvalidDecoratorAddInitializer);
+  }
+  if (!Is<Callable>(initializer)) {
+    ThrowCalledNonCallable(initializer);
+  }
+  const extraInitializers = *ContextSlot(
+      context, AddInitializerJSContextSlots::kExtraInitializersContextSlot);
+  FastCreateDataProperty(
+      extraInitializers, extraInitializers.length, initializer);
+  return Undefined;
+}
 }  // namespace decorators

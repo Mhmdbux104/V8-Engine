@@ -368,6 +368,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   void VisitCallSuper(Call* call);
   void BuildInstanceInitializationAfterSuperCall(Register this_function,
                                                  Register instance);
+  void BuildCallExtraInitializers(VariableProxy* array_proxy,
+                                  Register receiver);
   void BuildInvalidPropertyAccess(MessageTemplate tmpl, Property* property);
   void BuildPrivateBrandCheck(Property* property, Register object);
   void BuildPrivateMethodIn(Variable* private_name,
@@ -380,6 +382,7 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
                                    Register value);
   void BuildPrivateMethods(ClassLiteral* expr, bool is_static,
                            Register home_object);
+  void BuildApplyClassElementDecorator(ClassLiteral::Property* property);
   void BuildClassProperty(ClassLiteral::Property* property);
   void BuildClassLiteral(ClassLiteral* expr, Register name,
                          RegisterList decorators);

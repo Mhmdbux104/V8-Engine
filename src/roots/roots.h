@@ -369,6 +369,7 @@ class RootVisitor;
   V(SharedFunctionInfo, async_dispose_from_sync_dispose_shared_fun,            \
     AsyncDisposeFromSyncDisposeSharedFun)                                      \
   V(SharedFunctionInfo, add_initializer_sfi, AddInitializerSFI)                \
+  V(SharedFunctionInfo, add_initializer_js_sfi, AddInitializerJSSFI)           \
   BUILTINS_WITH_SFI_ROOTS_LIST(V)                                              \
   TRUSTED_ROOT_LIST(V)
 

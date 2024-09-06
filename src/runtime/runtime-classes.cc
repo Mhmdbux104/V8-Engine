@@ -674,6 +674,26 @@ DirectHandle<JSFunction> CreateAddInitializerFunction(
   return add_initializer_function;
 }
 
+DirectHandle<JSFunction> CreateAddInitializerFunctionJS(
+    Isolate* isolate, DirectHandle<JSArray> extra_class_initializers) {
+  Factory* factory = isolate->factory();
+  Handle<Context> add_initializer_context = factory->NewBuiltinContext(
+      isolate->native_context(),
+      DecoratorsBuiltins::AddInitializerContextSlots::kContextLength);
+  add_initializer_context->set(DecoratorsBuiltins::AddInitializerContextSlots::
+                                   kExtraInitializersContextSlot,
+                               *extra_class_initializers);
+  DirectHandle<SharedFunctionInfo> add_initializer_info(
+      isolate->heap()->add_initializer_js_sfi(), isolate);
+  DirectHandle<JSFunction> add_initializer_function =
+      Factory::JSFunctionBuilder{isolate, add_initializer_info,
+                                 add_initializer_context}
+          .set_map(isolate->strict_function_without_prototype_map())
+          .set_allocation_type(AllocationType::kYoung)
+          .Build();
+  return add_initializer_function;
+}
+
 }  // namespace
 
 RUNTIME_FUNCTION(Runtime_DefineClass) {
@@ -757,6 +777,53 @@ RUNTIME_FUNCTION(Runtime_ApplyDecoratorsToClassDefinition) {
   }
   class_boilerplate->set_extra_class_initializers(*extra_class_initializers);
   return *constructor;
+}
+
+RUNTIME_FUNCTION(Runtime_ApplyDecoratorsToFieldDefinition) {
+  HandleScope scope(isolate);
+  DirectHandle<String> field_name = args.at<String>(0);
+  DirectHandle<Boolean> is_static = args.at<Boolean>(1);
+  DirectHandle<Boolean> is_private = args.at<Boolean>(2);
+  DirectHandle<JSFunction> get = args.at<JSFunction>(3);
+  DirectHandle<JSFunction> set = args.at<JSFunction>(4);
+  DirectHandle<JSFunction> has = args.at<JSFunction>(5);
+  DirectHandle<ArrayList> initializers = isolate->factory()->NewArrayList(0);
+  DirectHandle<JSArray> extra_initializers = isolate->factory()->NewJSArray(0);
+  for (int i = 6; i < args.length(); i++) {
+    Handle<Object> decorator = args.at(i);
+    if (!IsCallable(*decorator)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewTypeError(MessageTemplate::kCalledNonCallable, decorator));
+    }
+    Handle<JSDecoratorAccessObject> decorator_access_object =
+        isolate->factory()->NewJSDecoratorAccessObject(get, set, has);
+    DirectHandle<JSFunction> add_initializer_function =
+        CreateAddInitializerFunctionJS(isolate, extra_initializers);
+    DirectHandle<JSClassElementDecoratorContextObject>
+        decorator_context_object =
+            isolate->factory()->NewJSClassElementDecoratorContextObject(
+                isolate->factory()->field_string(), decorator_access_object,
+                is_static, is_private, field_name, add_initializer_function);
+    DirectHandle<Object> args[2] = {isolate->factory()->undefined_value(),
+                                    decorator_context_object};
+    DirectHandle<Object> initializer;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, initializer,
+        Execution::Call(isolate, decorator, decorator, 2, args));
+    if (!IsCallable(*initializer) && !IsUndefined(*initializer)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewTypeError(MessageTemplate::kCalledNonCallable, initializer));
+    }
+    initializers = ArrayList::Add(isolate, initializers, initializer);
+    // Set decorationState.[[Finished]] to true.
+    add_initializer_function->set_context(*isolate->native_context(),
+                                          kReleaseStore);
+  }
+  // DirectHandle<Tuple2> initializer_lists = isolate->factory()->NewTuple2(
+  //     initializers, extra_initializers, AllocationType::kYoung);
+  return *extra_initializers;
 }
 
 namespace {

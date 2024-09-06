@@ -1610,6 +1610,8 @@ void Heap::CreateInitialMutableObjects() {
     Handle<SharedFunctionInfo> info =
         CreateSharedFunctionInfo(isolate_, Builtin::kAddInitializer, 1);
     set_add_initializer_sfi(*info);
+    info = CreateSharedFunctionInfo(isolate_, Builtin::kAddInitializerJS, 1);
+    set_add_initializer_js_sfi(*info);
   }
 
   // Trusted roots:

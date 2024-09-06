@@ -1138,7 +1138,8 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE void DeclarePublicClassField(ClassScope* scope,
                                          const PreParserExpression& property,
                                          bool is_static, bool is_computed_name,
-                                         ClassInfo* class_info) {
+                                         ClassInfo* class_info,
+                                         bool is_decorated) {
     if (is_computed_name) {
       bool was_added;
       DeclareVariableName(
@@ -1146,12 +1147,19 @@ class PreParser : public ParserBase<PreParser> {
                                  class_info->computed_field_count),
           VariableMode::kConst, scope, &was_added);
     }
+    FunctionKind function_kind = is_static
+                                     ? FunctionKind::kGetterFunction
+                                     : FunctionKind::kStaticGetterFunction;
+    AddSyntheticFunctionDeclaration(function_kind, property.position() + 1);
+    function_kind = is_static ? FunctionKind::kSetterFunction
+                              : FunctionKind::kStaticSetterFunction;
+    AddSyntheticFunctionDeclaration(function_kind, property.position() + 2);
   }
 
   V8_INLINE void DeclarePrivateClassMember(
       ClassScope* scope, const PreParserIdentifier& property_name,
       const PreParserExpression& property, ClassLiteralProperty::Kind kind,
-      bool is_static, ClassInfo* class_info) {
+      bool is_static, ClassInfo* class_info, bool is_decorated) {
     bool was_added;
 
     DeclarePrivateVariableName(
@@ -1163,6 +1171,13 @@ class PreParser : public ParserBase<PreParser> {
       ReportMessageAt(loc, MessageTemplate::kVarRedeclaration,
                       property_name.string_);
     }
+    FunctionKind function_kind = is_static
+                                     ? FunctionKind::kGetterFunction
+                                     : FunctionKind::kStaticGetterFunction;
+    AddSyntheticFunctionDeclaration(function_kind, property.position() + 1);
+    function_kind = is_static ? FunctionKind::kSetterFunction
+                              : FunctionKind::kStaticSetterFunction;
+    AddSyntheticFunctionDeclaration(function_kind, property.position() + 2);
   }
 
   V8_INLINE void AddClassStaticBlock(PreParserBlock block,

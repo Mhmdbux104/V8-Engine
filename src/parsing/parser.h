@@ -355,13 +355,15 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                                  const AstRawString* property_name,
                                  ClassLiteralProperty* property,
                                  ClassLiteralProperty::Kind kind,
-                                 bool is_static, ClassInfo* class_info);
+                                 bool is_static, ClassInfo* class_info,
+                                 bool is_decorated);
   void DeclarePublicClassMethod(const AstRawString* class_name,
                                 ClassLiteralProperty* property,
                                 bool is_constructor, ClassInfo* class_info);
   void DeclarePublicClassField(ClassScope* scope,
                                ClassLiteralProperty* property, bool is_static,
-                               bool is_computed_name, ClassInfo* class_info);
+                               bool is_computed_name, ClassInfo* class_info,
+                               bool is_decorated);
   void DeclareClassProperty(ClassScope* scope, const AstRawString* class_name,
                             ClassLiteralProperty* property, bool is_constructor,
                             ClassInfo* class_info);
@@ -457,6 +459,16 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   DecoratorInfo* NewDecoratorInfo(ClassScope* scope, ClassInfo* class_info,
                                   DecoratorListT decorator_list,
                                   bool is_static);
+
+  // Makes a synthetic get or has function that closes around a property name:
+  // function get(obj) {obj.name}
+  // function has(obj) {name in obj}
+  FunctionLiteral* MakeDecoratorAccessGetOrHas(Expression* property_name,
+                                               Token::Value op);
+
+  // Makes a synthetic get function that closes around a property name:
+  // function set(obj, value) {obj.name = value}
+  FunctionLiteral* MakeDecoratorAccessSet(Expression* property_name);
 
   ClassLiteralProperty* NewClassLiteralPropertyWithAccessorInfo(
       ClassScope* scope, ClassInfo* class_info, const AstRawString* name,

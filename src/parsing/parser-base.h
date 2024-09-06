@@ -673,11 +673,11 @@ class ParserBase {
           position(PropertyPosition::kClassLiteral),
           function_flags(ParseFunctionFlag::kIsNormal),
           kind(ParsePropertyKind::kNotSet),
-          decorator_list(parser->impl()->NullExpression()),
           is_computed_name(false),
           is_private(false),
           is_static(false),
-          is_rest(false) {}
+          is_rest(false),
+          is_decorated(false) {}
 
     bool ParsePropertyKindFromToken(Token::Value token) {
       // This returns true, setting the property kind, iff the given token is
@@ -715,11 +715,11 @@ class ParserBase {
     PropertyPosition position;
     ParseFunctionFlags function_flags;
     ParsePropertyKind kind;
-    ExpressionT decorator_list;
     bool is_computed_name;
     bool is_private;
     bool is_static;
     bool is_rest;
+    bool is_decorated;
   };
 
   void DeclareLabel(ZonePtrList<const AstRawString>** labels,
@@ -2652,6 +2652,7 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
   DecoratorListT decorator_list = impl()->NullDecoratorList();
   if (v8_flags.js_decorators && peek() == Token::kAt) {
     decorator_list = ParseDecoratorList();
+    prop_info->is_decorated = true;
   }
 
   Token::Value name_token = peek();
@@ -5383,9 +5384,9 @@ void ParserBase<Impl>::ParseClassLiteralBody(ClassInfo& class_info,
       class_info.has_static_private_methods_or_accessors |=
           (prop_info.is_static && !is_field);
 
-      impl()->DeclarePrivateClassMember(scope()->AsClassScope(), prop_info.name,
-                                        property, property_kind,
-                                        prop_info.is_static, &class_info);
+      impl()->DeclarePrivateClassMember(
+          scope()->AsClassScope(), prop_info.name, property, property_kind,
+          prop_info.is_static, &class_info, prop_info.is_decorated);
       impl()->InferFunctionName();
       continue;
     }
@@ -5401,9 +5402,9 @@ void ParserBase<Impl>::ParseClassLiteralBody(ClassInfo& class_info,
         class_scope = scope()->AsClassScope();
       }
 
-      impl()->DeclarePublicClassField(class_scope, property,
-                                      prop_info.is_static,
-                                      prop_info.is_computed_name, &class_info);
+      impl()->DeclarePublicClassField(
+          class_scope, property, prop_info.is_static,
+          prop_info.is_computed_name, &class_info, prop_info.is_decorated);
       impl()->InferFunctionName();
       continue;
     }

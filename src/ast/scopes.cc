@@ -2695,7 +2695,7 @@ void Scope::AllocateScopeInfosRecursively(
   DCHECK(scope_info_.is_null());
   MaybeHandle<ScopeInfo> next_outer_scope = outer_scope;
 
-  auto it = is_hidden_catch_scope()
+  auto it = (is_hidden_catch_scope() || is_hidden_function_scope())
                 ? scope_infos_to_reuse.end()
                 : scope_infos_to_reuse.find(UniqueIdInScript());
   if (it != scope_infos_to_reuse.end()) {
@@ -2730,7 +2730,7 @@ void Scope::AllocateScopeInfosRecursively(
   // Allocate ScopeInfos for inner scopes.
   for (Scope* scope = inner_scope_; scope != nullptr; scope = scope->sibling_) {
 #ifdef DEBUG
-    if (!scope->is_hidden_catch_scope()) {
+    if (!scope->is_hidden_catch_scope() && !scope->is_hidden()) {
       DCHECK_GT(scope->UniqueIdInScript(), UniqueIdInScript());
       DCHECK_IMPLIES(
           scope->sibling_ && !scope->sibling_->is_hidden_catch_scope(),
