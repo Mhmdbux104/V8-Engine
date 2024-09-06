@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "addbd7aa_4338e702",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-06T12:48:53Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "3254a6aaf09c9d96c758d88412a0a7e4db0d3a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "188cbfcb_31b131d9",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5598,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-06T12:48:53Z",
+      "side": 1,
+      "message": "nit: how about moving `code_object_was_relocated` up and using it as bool in the ternary for `code \u003d`?",
+      "range": {
+        "startLine": 5598,
+        "startChar": 13,
+        "endLine": 5598,
+        "endChar": 38
+      },
+      "revId": "3254a6aaf09c9d96c758d88412a0a7e4db0d3a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
