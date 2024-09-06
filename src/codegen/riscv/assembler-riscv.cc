@@ -592,10 +592,17 @@ void Assembler::target_at_put(int pos, int target_pos, bool is_internal) {
     case AUIPC: {
       Instr instr_auipc = instr;
       Instr instr_I = instr_at(pos + 4);
+      Instruction* instruction_I = Instruction::At(buffer_start_ + pos + 4);
       DCHECK(IsJalr(instr_I) || IsAddi(instr_I));
 
       intptr_t offset = target_pos - pos;
-      if (is_int21(offset) && IsJalr(instr_I)) {
+      if (is_int21(offset) && IsJalr(instr_I) &&
+          (instruction->RdValue() == instruction_I->Rs1Value()) &&
+          (instruction_I->RdValue() == zero_reg.code())) {
+        if (v8_flags.riscv_debug) {
+          disassembleInstr(buffer_start_ + pos);
+          disassembleInstr(buffer_start_ + pos + 4);
+        }
         DEBUG_PRINTF("\ttarget_at_put: Relpace by JAL pos:(%d) \n", pos);
         DCHECK(is_int21(offset) && ((offset & 1) == 0));
         Instr instr = JAL;
@@ -610,7 +617,8 @@ void Assembler::target_at_put(int pos, int target_pos, bool is_internal) {
         int32_t Hi20 = (((int32_t)offset + 0x800) >> 12);
         int32_t Lo12 = (int32_t)offset << 20 >> 20;
 
-        SetAuipcOffset(Hi20, instr_auipc);
+        instr_auipc =
+            (instr_auipc & ~kImm31_12Mask) | ((Hi20 & kImm19_0Mask) << 12);
         instr_at_put(pos, instr_auipc);
 
         const int kImm31_20Mask = ((1 << 12) - 1) << 20;
@@ -2231,6 +2239,5 @@ int Assembler::GeneralLiCount(int64_t imm, bool is_get_temp_reg) {
 
 RegList Assembler::DefaultTmpList() { return {t3, t5}; }
 DoubleRegList Assembler::DefaultFPTmpList() { return {kScratchDoubleReg}; }
-
 }  // namespace internal
 }  // namespace v8
