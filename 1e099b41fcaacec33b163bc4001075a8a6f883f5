@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6920dcb1_41c9942b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-09-06T15:33:05Z",
+      "side": 1,
+      "message": "leszeks@: OWNERS\nmathias@: Non-committer verbal LGTM to indicate agreement",
+      "revId": "1e099b41fcaacec33b163bc4001075a8a6f883f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
