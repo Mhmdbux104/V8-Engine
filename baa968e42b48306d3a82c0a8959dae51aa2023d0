@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5424f29a_20033253",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-07T23:14:58Z",
+      "side": 1,
+      "message": "As discussed, I\u0027ll split the CL (the one that would introduce more MarkingHelper bottlenecks and the main one).",
+      "revId": "baa968e42b48306d3a82c0a8959dae51aa2023d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

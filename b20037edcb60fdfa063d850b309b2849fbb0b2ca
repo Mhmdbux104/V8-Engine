@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a10ce0_65c3353e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-07T23:14:58Z",
+      "side": 1,
+      "message": "I added a check into VisitEphemeronHashTable. The reason it worked was because we revisited the ephemerons with key pointed to BLACK_ALLOCATED pages in the atomic pause. As discussed offline, the checks in the atomic pause are still needed, in case the mutator overwrites the value in a WeakMap.",
+      "parentUuid": "187faeae_9c89867e",
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "636494f0_c560d7e0",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-03T12:43:33Z",
       "side": 1,
       "message": "Can you add what\u0027s missing?",
+      "range": {
+        "startLine": 745,
+        "startChar": 10,
+        "endLine": 745,
+        "endChar": 15
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9b0d74_74b4d462",
+        "filename": "BUILD.gn",
+        "patchSetId": 32
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-07T23:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "636494f0_c560d7e0",
       "range": {
         "startLine": 745,
         "startChar": 10,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e840c5_f5f22abe",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-07T23:14:58Z",
+      "side": 1,
+      "message": "It is. As discussed, I guard it now only for interleaved scavenger.",
+      "parentUuid": "861c433a_0ab374b3",
+      "range": {
+        "startLine": 712,
+        "startChar": 16,
+        "endLine": 712,
+        "endChar": 37
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9860dd72_dc57a0f7",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-09-03T12:43:33Z",
       "side": 1,
       "message": "This can be landed indepentently, right?",
+      "range": {
+        "startLine": 1042,
+        "startChar": 8,
+        "endLine": 1042,
+        "endChar": 21
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16445d7_bf848fbf",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-07T23:14:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9860dd72_dc57a0f7",
       "range": {
         "startLine": 1042,
         "startChar": 8,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b151870a_2ebc6d84",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-07T23:14:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d009c16f_4cc60f65",
+      "range": {
+        "startLine": 1072,
+        "startChar": 12,
+        "endLine": 1072,
+        "endChar": 25
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aede8173_35888f28",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-09-03T12:43:33Z",
       "side": 1,
       "message": "This can already land as well?",
+      "range": {
+        "startLine": 1167,
+        "startChar": 8,
+        "endLine": 1167,
+        "endChar": 21
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beef6d57_08ab46b4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-07T23:14:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "aede8173_35888f28",
       "range": {
         "startLine": 1167,
         "startChar": 8,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e13b6d_365fdc8a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1775,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-07T23:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "348aa8ae_52c569d3",
+      "range": {
+        "startLine": 1773,
+        "startChar": 1,
+        "endLine": 1775,
+        "endChar": 17
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b88f8186_feb6444c",
@@ -169,6 +331,30 @@
       "writtenOn": "2024-09-03T12:43:33Z",
       "side": 1,
       "message": "I guess this could also use `MarkingHelper::LivenessMode::kAlwaysLive`?",
+      "range": {
+        "startLine": 1794,
+        "startChar": 2,
+        "endLine": 1795,
+        "endChar": 17
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9d50d9_2cd3ec32",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-07T23:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b88f8186_feb6444c",
       "range": {
         "startLine": 1794,
         "startChar": 2,
@@ -202,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1888039_c9888579",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-07T23:14:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bff77bb5_6dc61fde",
+      "range": {
+        "startLine": 1870,
+        "startChar": 8,
+        "endLine": 1870,
+        "endChar": 19
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1dd8863_fe85d3a1",
@@ -215,6 +425,30 @@
       "writtenOn": "2024-09-03T12:43:33Z",
       "side": 1,
       "message": "This means we have enqueued a value on a black allocated page. Are we missing a `ShouldMarkObject()` check on the caller side?",
+      "range": {
+        "startLine": 2097,
+        "startChar": 24,
+        "endLine": 2097,
+        "endChar": 39
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eccea33d_1e7bce8b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-07T23:14:58Z",
+      "side": 1,
+      "message": "As discussed offline, the mutator can update the value to point to an object in a black allocated page, so we probably have to recheck it again the AP.",
+      "parentUuid": "a1dd8863_fe85d3a1",
       "range": {
         "startLine": 2097,
         "startChar": 24,
@@ -248,6 +482,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a595be5f_55036d08",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-07T23:14:58Z",
+      "side": 1,
+      "message": "As above",
+      "parentUuid": "27098358_c77a6b9e",
+      "range": {
+        "startLine": 2126,
+        "startChar": 11,
+        "endLine": 2126,
+        "endChar": 24
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5d98000_1e13547b",
@@ -261,6 +519,30 @@
       "writtenOn": "2024-09-03T12:43:33Z",
       "side": 1,
       "message": "Similarly here (bascially all the ephemeron parts): Why is key enqueued in first place if it\u0027s black allocated or in RO space?",
+      "range": {
+        "startLine": 2281,
+        "startChar": 7,
+        "endLine": 2281,
+        "endChar": 20
+      },
+      "revId": "b20037edcb60fdfa063d850b309b2849fbb0b2ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da0c7c3_2b16c3e8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2281,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-07T23:14:58Z",
+      "side": 1,
+      "message": "(answered above).",
+      "parentUuid": "f5d98000_1e13547b",
       "range": {
         "startLine": 2281,
         "startChar": 7,
