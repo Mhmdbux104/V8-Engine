@@ -544,14 +544,13 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitFixedArrayWithProgressBar(
     if (end < size) {
       // The object can be pushed back onto the marking worklist only after
       // progress bar was updated.
-#ifdef DEBUG
       const auto target_worklist =
           MarkingHelper::ShouldMarkObject(heap_, object);
-      DCHECK(target_worklist);
-      DCHECK_EQ(target_worklist.value(),
-                MarkingHelper::WorklistTarget::kRegular);
-#endif  // DEBUG
-      local_marking_worklists_->Push(object);
+      if (target_worklist) {
+        DCHECK_EQ(target_worklist.value(),
+                  MarkingHelper::WorklistTarget::kRegular);
+        local_marking_worklists_->Push(object);
+      }
     }
   }
   return end - start;
@@ -603,7 +602,8 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
     // WeakMaps and WeakSets and therefore cannot be ephemeron keys. See also
     // MarkCompactCollector::ProcessEphemeron.
     DCHECK(!InWritableSharedSpace(key));
-    if (InReadOnlySpace(key) ||
+    if ((MarkingHelper::GetLivenessMode(heap_, key) ==
+         MarkingHelper::LivenessMode::kAlwaysLive) ||
         concrete_visitor()->marking_state()->IsMarked(key)) {
       VisitPointer(table, value_slot);
     } else {
@@ -642,7 +642,8 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitJSWeakRef(
     SynchronizePageAccess(target);
     concrete_visitor()->AddWeakReferenceForReferenceSummarizer(weak_ref,
                                                                target);
-    if (InReadOnlySpace(target) ||
+    if ((MarkingHelper::GetLivenessMode(heap_, target) ==
+         MarkingHelper::LivenessMode::kAlwaysLive) ||
         concrete_visitor()->marking_state()->IsMarked(target)) {
       // Record the slot inside the JSWeakRef, since the VisitJSWeakRef above
       // didn't visit it.
@@ -664,9 +665,11 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitWeakCell(
   Tagged<HeapObject> unregister_token = weak_cell->relaxed_unregister_token();
   SynchronizePageAccess(target);
   SynchronizePageAccess(unregister_token);
-  if ((InReadOnlySpace(target) ||
+  if (((MarkingHelper::GetLivenessMode(heap_, target) ==
+        MarkingHelper::LivenessMode::kAlwaysLive) ||
        concrete_visitor()->marking_state()->IsMarked(target)) &&
-      (InReadOnlySpace(unregister_token) ||
+      ((MarkingHelper::GetLivenessMode(heap_, unregister_token) ==
+        MarkingHelper::LivenessMode::kAlwaysLive) ||
        concrete_visitor()->marking_state()->IsMarked(unregister_token))) {
     // Record the slots inside the WeakCell, since its IterateBody doesn't visit
     // it.
@@ -771,8 +774,13 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorsForMap(
   // Normal processing of descriptor arrays through the pointers iteration that
   // follows this call:
   // - Array in read only space;
+  // - Array in a black allocated page;
   // - StrongDescriptor array;
   if (InReadOnlySpace(descriptors) || IsStrongDescriptorArray(descriptors)) {
+    return;
+  }
+
+  if (v8_flags.black_allocated_pages && InBlackAllocatedPage(descriptors)) {
     return;
   }
 
