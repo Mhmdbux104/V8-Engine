@@ -603,7 +603,8 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
     // WeakMaps and WeakSets and therefore cannot be ephemeron keys. See also
     // MarkCompactCollector::ProcessEphemeron.
     DCHECK(!InWritableSharedSpace(key));
-    if (InReadOnlySpace(key) ||
+    if ((MarkingHelper::GetLivenessMode(heap_, key) ==
+         MarkingHelper::LivenessMode::kAlwaysLive) ||
         concrete_visitor()->marking_state()->IsMarked(key)) {
       VisitPointer(table, value_slot);
     } else {
@@ -642,7 +643,8 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitJSWeakRef(
     SynchronizePageAccess(target);
     concrete_visitor()->AddWeakReferenceForReferenceSummarizer(weak_ref,
                                                                target);
-    if (InReadOnlySpace(target) ||
+    if ((MarkingHelper::GetLivenessMode(heap_, target) ==
+         MarkingHelper::LivenessMode::kAlwaysLive) ||
         concrete_visitor()->marking_state()->IsMarked(target)) {
       // Record the slot inside the JSWeakRef, since the VisitJSWeakRef above
       // didn't visit it.
@@ -664,9 +666,11 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitWeakCell(
   Tagged<HeapObject> unregister_token = weak_cell->relaxed_unregister_token();
   SynchronizePageAccess(target);
   SynchronizePageAccess(unregister_token);
-  if ((InReadOnlySpace(target) ||
+  if (((MarkingHelper::GetLivenessMode(heap_, target) ==
+        MarkingHelper::LivenessMode::kAlwaysLive) ||
        concrete_visitor()->marking_state()->IsMarked(target)) &&
-      (InReadOnlySpace(unregister_token) ||
+      ((MarkingHelper::GetLivenessMode(heap_, unregister_token) ==
+        MarkingHelper::LivenessMode::kAlwaysLive) ||
        concrete_visitor()->marking_state()->IsMarked(unregister_token))) {
     // Record the slots inside the WeakCell, since its IterateBody doesn't visit
     // it.
