@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e702eddf_5c1645ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-09-09T09:00:19Z",
+      "side": 1,
+      "message": "PTAL. This will still update the write barrier on repeated writes of a RO object, so it needs some further work, but it\u0027s a decent start IMO.",
+      "revId": "8c0b7ade23e7dcb8b3b1da0378d681051db9ee43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
