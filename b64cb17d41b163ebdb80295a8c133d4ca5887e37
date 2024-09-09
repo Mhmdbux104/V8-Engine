@@ -33,6 +33,23 @@
       "message": "I don\u0027t have voting rights with either my @chromium or @google here, but LGTM",
       "revId": "b64cb17d41b163ebdb80295a8c133d4ca5887e37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33180d70_ded773a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-09T19:32:44Z",
+      "side": 1,
+      "message": "Leszek, can you stamp? We fixed the hash and made it recognizable.",
+      "revId": "b64cb17d41b163ebdb80295a8c133d4ca5887e37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
