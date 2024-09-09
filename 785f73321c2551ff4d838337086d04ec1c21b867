@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38da4502_96ea340d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-09-09T15:10:12Z",
+      "side": 1,
+      "message": "PTAL, this and the other CL should remove most RO value write barriers",
+      "revId": "785f73321c2551ff4d838337086d04ec1c21b867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
