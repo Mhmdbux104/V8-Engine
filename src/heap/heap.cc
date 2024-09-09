@@ -7413,11 +7413,16 @@ bool Heap::PageFlagsAreConsistent(Tagged<HeapObject> object) {
            chunk->IsMarking());
 
   if (!v8_flags.sticky_mark_bits) {
-    AllocationSpace identity = metadata->owner()->identity();
+    if (metadata->owner() == nullptr) {
+      CHECK(chunk->InReadOnlySpace());
+      CHECK(!metadata->IsWritable());
+    } else {
+      AllocationSpace identity = metadata->owner()->identity();
 
-    // Generation consistency.
-    CHECK_EQ(identity == NEW_SPACE || identity == NEW_LO_SPACE,
-             chunk->InYoungGeneration());
+      // Generation consistency.
+      CHECK_EQ(identity == NEW_SPACE || identity == NEW_LO_SPACE,
+               chunk->InYoungGeneration());
+    }
   }
 
   // Marking consistency.
