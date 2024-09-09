@@ -92,6 +92,30 @@
       ],
       "revId": "78fd56e7310916ec315129df6291d35f9a0dc81c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89595fda_1c9dde9d",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2024-09-09T12:23:59Z",
+      "side": 1,
+      "message": "That\u0027s what I did initially, but compiler is giving this: \"error: missing \u0027typename\u0027 prior to dependent type name \u0027BitField\u003cint, 0, 10\u003e::BaseType\u0027\"",
+      "parentUuid": "2e7a2f0d_014eb0e3",
+      "range": {
+        "startLine": 203,
+        "startChar": 37,
+        "endLine": 203,
+        "endChar": 60
+      },
+      "revId": "78fd56e7310916ec315129df6291d35f9a0dc81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
