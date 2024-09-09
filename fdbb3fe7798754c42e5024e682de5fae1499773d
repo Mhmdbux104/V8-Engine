@@ -51,6 +51,23 @@
       "parentUuid": "a105c687_214731d8",
       "revId": "fdbb3fe7798754c42e5024e682de5fae1499773d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8bffaa1_2a257921",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-09-09T16:51:37Z",
+      "side": 1,
+      "message": "alexschulze: Friendly ping",
+      "revId": "fdbb3fe7798754c42e5024e682de5fae1499773d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
