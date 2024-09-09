@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ee86c36_14cd31ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-09T08:53:10Z",
+      "side": 1,
+      "message": "Please remove this part and mention the flag name `--js-promise-withresolvers`.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "766198664162b106a9a238af5ecb895d613bcf30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f40cd086_55058d0b",
@@ -31,6 +54,23 @@
       "writtenOn": "2024-09-09T07:49:19Z",
       "side": 1,
       "message": "I\u0027m not a relevant reviewer for this. Removing myself.",
+      "revId": "766198664162b106a9a238af5ecb895d613bcf30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f18507_ca5d9422",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-09T08:53:10Z",
+      "side": 1,
+      "message": "Removed irrelevant reviewers - syg@ is the right one for this change.\nLGTM from my side with a nit",
       "revId": "766198664162b106a9a238af5ecb895d613bcf30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
