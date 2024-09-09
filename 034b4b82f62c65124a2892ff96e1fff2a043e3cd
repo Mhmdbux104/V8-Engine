@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7800fcd2_d26a314b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-09T19:04:25Z",
+      "side": 1,
+      "message": "@adamk@chromium.org: PTAL. This might be causing issues on reverts / Waterfall rotation in general, so Francis should probably be a `COMMON_OWNER` when being part of the waterfall gardener rotation.",
+      "revId": "034b4b82f62c65124a2892ff96e1fff2a043e3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
