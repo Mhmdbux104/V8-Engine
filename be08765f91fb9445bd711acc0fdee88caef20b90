@@ -16,6 +16,23 @@
       "message": "hpayer@: Second CR+1 since I am not a committer",
       "revId": "be08765f91fb9445bd711acc0fdee88caef20b90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebce4a6_17566901",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-09-09T16:51:03Z",
+      "side": 1,
+      "message": "hpayer: Friendly ping",
+      "revId": "be08765f91fb9445bd711acc0fdee88caef20b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
