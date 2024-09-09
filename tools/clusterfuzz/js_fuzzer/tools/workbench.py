@@ -27,7 +27,7 @@ import os
 import subprocess
 import sys
 
-PROCESSES = cpu_count()
+PROCESSES = 4 #cpu_count()
 BASE_PATH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEST_CASES = os.path.join(BASE_PATH, 'workdir', 'output')
 FUZZ_ONE = os.path.join(BASE_PATH, 'tools', 'fuzz_one.py')
@@ -42,7 +42,7 @@ else:
   os.mkdir(TEST_CASES)
 
 # Use ~40000 for 24 hours of fuzzing on a modern work station.
-RUNS = 8
+RUNS = 4
 if len(sys.argv) > 1:
   RUNS = int(sys.argv[1])
 
