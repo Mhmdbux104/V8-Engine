@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf18a798_ec6bf974",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2024-09-09T14:58:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "04f48994_37c8d08d",
+      "revId": "cbcb5b0c1c746127ecfe7e54d375f20d36496b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b9c1065_7a0b2a2a",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-09-09T14:51:42Z",
       "side": 1,
       "message": "```suggestion\n                                 Builtin::kPromiseWithResolvers, 0, kAdapt);\n```",
+      "range": {
+        "startLine": 3268,
+        "startChar": 65,
+        "endLine": 3268,
+        "endChar": 66
+      },
+      "revId": "cbcb5b0c1c746127ecfe7e54d375f20d36496b65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf595cfa_426ca5c6",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3268,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2024-09-09T14:58:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9b9c1065_7a0b2a2a",
       "range": {
         "startLine": 3268,
         "startChar": 65,
