@@ -179,6 +179,14 @@ void Heap::SetFunctionsMarkedForManualOptimization(Tagged<Object> hash_table) {
       hash_table.ptr();
 }
 
+#if V8_ENABLE_WEBASSEMBLY
+void Heap::SetWasmCanonicalRttsAndJSToWasmWrappers(
+    Tagged<WeakFixedArray> rtts, Tagged<WeakFixedArray> js_to_wasm_wrappers) {
+  set_wasm_canonical_rtts(rtts);
+  set_js_to_wasm_wrappers(js_to_wasm_wrappers);
+}
+#endif  // V8_ENABLE_WEBASSEMBLY
+
 PagedSpace* Heap::paged_space(int idx) const {
   DCHECK(idx == OLD_SPACE || idx == CODE_SPACE || idx == SHARED_SPACE ||
          idx == TRUSTED_SPACE || idx == SHARED_TRUSTED_SPACE);

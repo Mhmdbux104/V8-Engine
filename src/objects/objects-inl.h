@@ -293,11 +293,10 @@ template <>
 struct CastTraits<DeoptimizationFrameTranslation>
     : public CastTraits<TrustedByteArray> {};
 
-template <class T,
-          typename std::enable_if<(std::is_arithmetic<T>::value ||
-                                   std::is_enum<T>::value) &&
-                                      !std::is_floating_point<T>::value,
-                                  int>::type>
+template <class T, typename std::enable_if_t<
+                       (std::is_arithmetic_v<T> ||
+                        std::is_enum_v<T>)&&!std::is_floating_point_v<T>,
+                       int>>
 T HeapObject::Relaxed_ReadField(size_t offset) const {
   // Pointer compression causes types larger than kTaggedSize to be
   // unaligned. Atomic loads must be aligned.
@@ -307,11 +306,10 @@ T HeapObject::Relaxed_ReadField(size_t offset) const {
       reinterpret_cast<AtomicT*>(field_address(offset))));
 }
 
-template <class T,
-          typename std::enable_if<(std::is_arithmetic<T>::value ||
-                                   std::is_enum<T>::value) &&
-                                      !std::is_floating_point<T>::value,
-                                  int>::type>
+template <class T, typename std::enable_if_t<
+                       (std::is_arithmetic_v<T> ||
+                        std::is_enum_v<T>)&&!std::is_floating_point_v<T>,
+                       int>>
 void HeapObject::Relaxed_WriteField(size_t offset, T value) {
   // Pointer compression causes types larger than kTaggedSize to be
   // unaligned. Atomic stores must be aligned.
@@ -322,11 +320,10 @@ void HeapObject::Relaxed_WriteField(size_t offset, T value) {
       static_cast<AtomicT>(value));
 }
 
-template <class T,
-          typename std::enable_if<(std::is_arithmetic<T>::value ||
-                                   std::is_enum<T>::value) &&
-                                      !std::is_floating_point<T>::value,
-                                  int>::type>
+template <class T, typename std::enable_if_t<
+                       (std::is_arithmetic_v<T> ||
+                        std::is_enum_v<T>)&&!std::is_floating_point_v<T>,
+                       int>>
 T HeapObject::Acquire_ReadField(size_t offset) const {
   // Pointer compression causes types larger than kTaggedSize to be
   // unaligned. Atomic loads must be aligned.
@@ -1089,43 +1086,24 @@ void HeapObject::WriteCodeEntrypointViaCodePointerField(size_t offset,
   i::WriteCodeEntrypointViaCodePointerField(field_address(offset), value, tag);
 }
 
-void HeapObject::InitJSDispatchHandleField(size_t offset,
-                                           IsolateForSandbox isolate,
-                                           uint16_t parameter_count) {
+void HeapObject::AllocateAndInstallJSDispatchHandle(size_t offset,
+                                                    IsolateForSandbox isolate,
+                                                    uint16_t parameter_count,
+                                                    Tagged<Code> code,
+                                                    WriteBarrierMode mode) {
 #ifdef V8_ENABLE_LEAPTIERING
   JSDispatchTable* jdt = GetProcessWideJSDispatchTable();
   JSDispatchTable::Space* space =
       isolate.GetJSDispatchTableSpaceFor(field_address(offset));
   JSDispatchHandle handle =
-      jdt->AllocateAndInitializeEntry(space, parameter_count);
+      jdt->AllocateAndInitializeEntry(space, parameter_count, code);
 
   // Use a Release_Store to ensure that the store of the pointer into the table
   // is not reordered after the store of the handle. Otherwise, other threads
   // may access an uninitialized table entry and crash.
   auto location = reinterpret_cast<JSDispatchHandle*>(field_address(offset));
   base::AsAtomic32::Release_Store(location, handle);
-#else
-  UNREACHABLE();
-#endif  // V8_ENABLE_LEAPTIERING
-}
-
-void HeapObject::InitJSDispatchHandleField(size_t offset,
-                                           IsolateForSandbox isolate,
-                                           uint16_t parameter_count,
-                                           Tagged<Code> code,
-                                           Address entrypoint) {
-#ifdef V8_ENABLE_LEAPTIERING
-  JSDispatchTable* jdt = GetProcessWideJSDispatchTable();
-  JSDispatchTable::Space* space =
-      isolate.GetJSDispatchTableSpaceFor(field_address(offset));
-  JSDispatchHandle handle =
-      jdt->AllocateAndInitializeEntry(space, parameter_count, code, entrypoint);
-
-  // Use a Release_Store to ensure that the store of the pointer into the table
-  // is not reordered after the store of the handle. Otherwise, other threads
-  // may access an uninitialized table entry and crash.
-  auto location = reinterpret_cast<JSDispatchHandle*>(field_address(offset));
-  base::AsAtomic32::Release_Store(location, handle);
+  CONDITIONAL_JS_DISPATCH_HANDLE_WRITE_BARRIER(*this, handle, mode);
 #else
   UNREACHABLE();
 #endif  // V8_ENABLE_LEAPTIERING

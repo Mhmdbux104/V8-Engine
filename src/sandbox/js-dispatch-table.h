@@ -164,9 +164,6 @@ class V8_EXPORT_PRIVATE JSDispatchTable
   // entrypoint. The code must be compatible with the specified entry. In
   // particular, the two must use the same parameter count.
   inline void SetCode(JSDispatchHandle handle, Tagged<Code> new_code);
-  // TODO(saelo): once every entry of the table has a Code object, many calls
-  // to this function can probably be deleted.
-  inline bool HasCode(JSDispatchHandle handle);
 
   // Allocates a new entry in the table and initialize it.
   //
@@ -175,8 +172,7 @@ class V8_EXPORT_PRIVATE JSDispatchTable
                                                      uint16_t parameter_count);
   inline JSDispatchHandle AllocateAndInitializeEntry(Space* space,
                                                      uint16_t parameter_count,
-                                                     Tagged<Code> code,
-                                                     Address instruction_start);
+                                                     Tagged<Code> code);
 
   // The following methods are used to pre allocate entries and then initialize
   // them later.
@@ -217,6 +213,9 @@ class V8_EXPORT_PRIVATE JSDispatchTable
   // receive the handle of that entry.
   template <typename Callback>
   void IterateActiveEntriesIn(Space* space, Callback callback);
+
+  template <typename Callback>
+  void IterateMarkedEntriesIn(Space* space, Callback callback);
 
   // The base address of this table, for use in JIT compilers.
   Address base_address() const { return base(); }

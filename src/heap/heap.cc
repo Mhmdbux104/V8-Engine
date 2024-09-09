@@ -364,12 +364,12 @@ size_t Heap::MaxOldGenerationSize(uint64_t physical_memory) {
   // Increase the heap size from 2GB to 4GB for 64-bit systems with physical
   // memory at least 16GB. The theshold is set to 15GB to accomodate for some
   // memory being reserved by the hardware.
-  constexpr bool x64_bit = Heap::kHeapLimitMultiplier >= 2;
-  if (v8_flags.huge_max_old_generation_size && x64_bit &&
-      (physical_memory / GB) >= 15) {
+#ifdef V8_HOST_ARCH_64_BIT
+  if ((physical_memory / GB) >= 15) {
     DCHECK_EQ(max_size / GB, 2u);
     max_size *= 2;
   }
+#endif  // V8_HOST_ARCH_64_BIT
   return std::min(max_size, AllocatorLimitOnMaxOldGenerationSize());
 }
 
@@ -1078,10 +1078,10 @@ void Heap::GarbageCollectionPrologue(
 void Heap::GarbageCollectionPrologueInSafepoint() {
   TRACE_GC(tracer(), GCTracer::Scope::HEAP_PROLOGUE_SAFEPOINT);
   gc_count_++;
+  new_space_allocation_counter_ = NewSpaceAllocationCounter();
 
   DCHECK_EQ(ResizeNewSpaceMode::kNone, resize_new_space_mode_);
   if (new_space_) {
-    UpdateNewSpaceAllocationCounter();
     if (!v8_flags.minor_ms) {
       resize_new_space_mode_ = ShouldResizeNewSpace();
       // Pretenuring heuristics require that new space grows before pretenuring
@@ -1089,16 +1089,11 @@ void Heap::GarbageCollectionPrologueInSafepoint() {
       if (resize_new_space_mode_ == ResizeNewSpaceMode::kGrow) {
         ExpandNewSpaceSize();
       }
-      SemiSpaceNewSpace::From(new_space_)->ResetParkedAllocationBuffers();
     }
   }
 }
 
-void Heap::UpdateNewSpaceAllocationCounter() {
-  new_space_allocation_counter_ = NewSpaceAllocationCounter();
-}
-
-size_t Heap::NewSpaceAllocationCounter() {
+size_t Heap::NewSpaceAllocationCounter() const {
   size_t counter = new_space_allocation_counter_;
   if (new_space_) {
     DCHECK(!allocator()->new_space_allocator()->IsLabValid());
@@ -2201,37 +2196,6 @@ void Heap::CheckCollectionRequested() {
                     GarbageCollectionReason::kBackgroundAllocationFailure,
                     current_gc_callback_flags_);
 }
-
-#if V8_ENABLE_WEBASSEMBLY
-void Heap::EnsureWasmCanonicalRttsSize(int length) {
-  HandleScope scope(isolate());
-
-  Handle<WeakArrayList> current_rtts = handle(wasm_canonical_rtts(), isolate_);
-  if (length <= current_rtts->length()) return;
-  DirectHandle<WeakArrayList> new_rtts = WeakArrayList::EnsureSpace(
-      isolate(), current_rtts, length, AllocationType::kOld);
-  new_rtts->set_length(length);
-  set_wasm_canonical_rtts(*new_rtts);
-
-  // Wrappers are indexed by canonical rtt length, and an additional boolean
-  // storing whether the corresponding function is imported or not.
-  int required_wrapper_length = 2 * length;
-  Handle<WeakArrayList> current_wrappers =
-      handle(js_to_wasm_wrappers(), isolate_);
-  if (required_wrapper_length <= current_wrappers->length()) return;
-  DirectHandle<WeakArrayList> new_wrappers =
-      WeakArrayList::EnsureSpace(isolate(), current_wrappers,
-                                 required_wrapper_length, AllocationType::kOld);
-  new_wrappers->set_length(required_wrapper_length);
-  set_js_to_wasm_wrappers(*new_wrappers);
-}
-
-void Heap::ClearWasmCanonicalRttsForTesting() {
-  ReadOnlyRoots roots(this);
-  set_wasm_canonical_rtts(roots.empty_weak_array_list());
-  set_js_to_wasm_wrappers(roots.empty_weak_array_list());
-}
-#endif
 
 void Heap::UpdateSurvivalStatistics(int start_new_space_size) {
   if (start_new_space_size == 0) return;
@@ -4964,8 +4928,14 @@ size_t Heap::DefaultMaxSemiSpaceSize() {
 // static
 size_t Heap::OldGenerationToSemiSpaceRatio() {
   DCHECK(!v8_flags.minor_ms);
-  static constexpr size_t kOldGenerationToSemiSpaceRatio =
-      128 * kHeapLimitMultiplier / kPointerMultiplier;
+  // Compute a ration such that when old gen max capacity is set to the highest
+  // supported value, young gen max capacity would also be set to the max.
+  static size_t kMaxOldGenSizeToMaxYoungGenSizeRatio =
+      V8HeapTrait::kMaxSize /
+      (v8_flags.scavenger_max_new_space_capacity_mb * MB);
+  static size_t kOldGenerationToSemiSpaceRatio =
+      kMaxOldGenSizeToMaxYoungGenSizeRatio * kHeapLimitMultiplier /
+      kPointerMultiplier;
   return kOldGenerationToSemiSpaceRatio;
 }
 
@@ -5056,11 +5026,12 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
   // Initialize initial_semispace_size_.
   {
     initial_semispace_size_ = DefaultMinSemiSpaceSize();
-    if (max_semi_space_size_ == DefaultMaxSemiSpaceSize()) {
+    if (!v8_flags.optimize_for_size) {
       // Start with at least 1*MB semi-space on machines with a lot of memory.
       initial_semispace_size_ =
           std::max(initial_semispace_size_, static_cast<size_t>(1 * MB));
     }
+    DCHECK_GE(initial_semispace_size_, DefaultMinSemiSpaceSize());
     if (constraints.initial_young_generation_size_in_bytes() > 0) {
       initial_semispace_size_ = SemiSpaceSizeFromYoungGenerationSize(
           constraints.initial_young_generation_size_in_bytes());
@@ -6034,9 +6005,10 @@ void Heap::NotifyBootstrapComplete() {
   }
 }
 
-void Heap::NotifyOldGenerationExpansion(LocalHeap* local_heap,
-                                        AllocationSpace space,
-                                        MutablePageMetadata* chunk_metadata) {
+void Heap::NotifyOldGenerationExpansion(
+    LocalHeap* local_heap, AllocationSpace space,
+    MutablePageMetadata* chunk_metadata,
+    OldGenerationExpansionNotificationOrigin notification_origin) {
   // Pages created during bootstrapping may contain immortal immovable objects.
   if (!deserialization_complete()) {
     DCHECK_NE(NEW_SPACE, chunk_metadata->owner()->identity());
@@ -6046,11 +6018,15 @@ void Heap::NotifyOldGenerationExpansion(LocalHeap* local_heap,
     isolate()->AddCodeMemoryChunk(chunk_metadata);
   }
 
+  // Don't notify MemoryReducer when calling from client heap as otherwise not
+  // thread safe.
   const size_t kMemoryReducerActivationThreshold = 1 * MB;
   if (local_heap->is_main_thread_for(this) && memory_reducer() != nullptr &&
       old_generation_capacity_after_bootstrap_ && ms_count_ == 0 &&
       OldGenerationCapacity() >= old_generation_capacity_after_bootstrap_ +
                                      kMemoryReducerActivationThreshold &&
+      (notification_origin ==
+       OldGenerationExpansionNotificationOrigin::kFromSameHeap) &&
       v8_flags.memory_reducer_for_small_heaps) {
     memory_reducer()->NotifyPossibleGarbage();
   }

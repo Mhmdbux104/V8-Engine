@@ -2459,7 +2459,8 @@ template("run_mksnapshot") {
       # output when verifying snapshot determinism for debugging.
       args += [
         "--redirect-stdout",
-        rebase_path("$root_out_dir/mksnapshot_output${suffix}.log", root_build_dir),
+        rebase_path("$root_out_dir/mksnapshot_output${suffix}.log",
+                    root_build_dir),
       ]
       data += [ "$root_out_dir/mksnapshot_output${suffix}.log" ]
     }
@@ -2489,7 +2490,7 @@ template("run_mksnapshot") {
 
     if (v8_verify_deterministic_mksnapshot) {
       # Flags that help debugging snapshot determinism.
-      args += ["--trace-read-only-promotion"]
+      args += [ "--trace-read-only-promotion" ]
     }
 
     if (v8_log_builtins_block_count_input != "") {
@@ -2747,6 +2748,8 @@ action("v8_dump_build_config") {
   # This lists all build-time switches consumed by the test framework. All
   # switches can be used automatically in the status files as is - no
   # further files need to be modified.
+  # However, the switch also has to be entered in `build_config_content` in
+  # `bazel/defs.bzl` so that the switch also works for tests triggered by bazel.
   #
   # Naming conventions: Keep switch names short and remove unnecessary
   # qualifiers. Drop v8_enable_, v8_, is_ where possible.
@@ -2813,6 +2816,9 @@ action("v8_dump_build_config") {
     "verify_predictable=$v8_enable_verify_predictable",
     "memory_corruption_api=$v8_enable_memory_corruption_api",
     "leaptiering=$use_leaptiering",
+
+    # Please add new switches also in `build_config_content` in `bazel/defs.bzl`
+    # so that the switches also work for tests triggered by bazel.
   ]
 }
 
@@ -5724,6 +5730,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/runtime/runtime-test.cc",
     "src/runtime/runtime-trace.cc",
     "src/runtime/runtime-typedarray.cc",
+    "src/runtime/runtime-utils.cc",
     "src/runtime/runtime-weak-refs.cc",
     "src/runtime/runtime.cc",
     "src/sandbox/code-pointer-table.cc",

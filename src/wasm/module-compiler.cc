@@ -1890,12 +1890,6 @@ WasmError ValidateAndSetBuiltinImports(const WasmModule* module,
 
 namespace {
 
-void RecordStats(Tagged<Code> code, Counters* counters) {
-  if (!code->has_instruction_stream()) return;
-  counters->wasm_generated_code_size()->Increment(code->body_size());
-  counters->wasm_reloc_size()->Increment(code->relocation_size());
-}
-
 enum CompilationExecutionResult : int8_t { kNoMoreUnits, kYield };
 
 const char* GetCompilationEventName(const WasmCompilationUnit& unit,
@@ -2041,8 +2035,8 @@ int AddExportWrapperUnits(Isolate* isolate, NativeModule* native_module,
     if (static_cast<int>(canonical_sig_id) <
         isolate->heap()->js_to_wasm_wrappers()->length()) {
       Tagged<MaybeObject> existing_wrapper =
-          isolate->heap()->js_to_wasm_wrappers()->Get(canonical_sig_id);
-      if (existing_wrapper.IsStrongOrWeak() &&
+          isolate->heap()->js_to_wasm_wrappers()->get(canonical_sig_id);
+      if (!existing_wrapper.IsCleared() &&
           !IsUndefined(existing_wrapper.GetHeapObject())) {
         DCHECK(IsCodeWrapper(existing_wrapper.GetHeapObject()));
         // Skip wrapper compilation as the wrapper is already cached.
@@ -4057,18 +4051,18 @@ void CompilationStateImpl::FinalizeJSToWasmWrappers(Isolate* isolate,
                "wasm.FinalizeJSToWasmWrappers", "wrappers",
                js_to_wasm_wrapper_units_.size());
 
-  isolate->heap()->EnsureWasmCanonicalRttsSize(module->MaxCanonicalTypeIndex() +
-                                               1);
+  TypeCanonicalizer::PrepareForCanonicalTypeId(isolate,
+                                               module->MaxCanonicalTypeIndex());
   for (auto& unit : js_to_wasm_wrapper_units_) {
     DCHECK_EQ(isolate, unit.isolate());
-    DirectHandle<Code> code = unit.Finalize();
+    [[maybe_unused]] DirectHandle<Code> code = unit.Finalize();
     // Each JSToWasmWrapperCompilationUnit compiles an actual wrappers and never
     // returns the generic builtin.
     DCHECK(!code->is_builtin());
-    uint32_t index = unit.canonical_sig_index();
-    isolate->heap()->js_to_wasm_wrappers()->Set(index, code->wrapper());
-    RecordStats(*code, isolate->counters());
-    isolate->counters()->wasm_compiled_export_wrapper()->Increment(1);
+    // The compilation unit should have added the code to the per-isolate cache.
+    DCHECK_EQ(MakeWeak(code->wrapper()),
+              isolate->heap()->js_to_wasm_wrappers()->get(
+                  unit.canonical_sig_index()));
   }
   // Clearing needs to hold the mutex to avoid racing with
   // {EstimateCurrentMemoryConsumption}.
@@ -4344,6 +4338,8 @@ void CompilationStateImpl::PublishDetectedFeaturesAfterCompilation(
       {WasmDetectedFeature::multi_memory, Feature::kWasmMultiMemory},
       {WasmDetectedFeature::gc, Feature::kWasmGC},
       {WasmDetectedFeature::imported_strings, Feature::kWasmImportedStrings},
+      {WasmDetectedFeature::imported_strings_utf8,
+       Feature::kWasmImportedStringsUtf8},
       {WasmDetectedFeature::return_call, Feature::kWasmReturnCall},
       {WasmDetectedFeature::extended_const, Feature::kWasmExtendedConst},
       {WasmDetectedFeature::relaxed_simd, Feature::kWasmRelaxedSimd},
@@ -4561,8 +4557,8 @@ class CompileJSToWasmWrapperJob final : public BaseCompileJSToWasmWrapperJob {
 void CompileJsToWasmWrappers(Isolate* isolate, const WasmModule* module) {
   TRACE_EVENT0("v8.wasm", "wasm.CompileJsToWasmWrappers");
 
-  isolate->heap()->EnsureWasmCanonicalRttsSize(module->MaxCanonicalTypeIndex() +
-                                               1);
+  TypeCanonicalizer::PrepareForCanonicalTypeId(isolate,
+                                               module->MaxCanonicalTypeIndex());
 
   JSToWasmWrapperSet set;
   JSToWasmWrapperUnitVector compilation_units;
@@ -4581,8 +4577,8 @@ void CompileJsToWasmWrappers(Isolate* isolate, const WasmModule* module) {
     uint32_t canonical_sig_id = module->canonical_sig_id(function.sig_index);
     int wrapper_index = canonical_sig_id;
     Tagged<MaybeObject> existing_wrapper =
-        isolate->heap()->js_to_wasm_wrappers()->Get(wrapper_index);
-    if (existing_wrapper.IsStrongOrWeak() &&
+        isolate->heap()->js_to_wasm_wrappers()->get(wrapper_index);
+    if (!existing_wrapper.IsCleared() &&
         !IsUndefined(existing_wrapper.GetHeapObject())) {
       DCHECK(IsCodeWrapper(existing_wrapper.GetHeapObject()));
       continue;
@@ -4615,17 +4611,14 @@ void CompileJsToWasmWrappers(Isolate* isolate, const WasmModule* module) {
   }
 
   // Finalize compilation jobs on the main thread.
-  for (auto& pair : compilation_units) {
-    uint32_t key = pair.first;
-    JSToWasmWrapperCompilationUnit* unit = pair.second.get();
+  for (auto& [canonical_sig_id, unit] : compilation_units) {
     DCHECK_EQ(isolate, unit->isolate());
-    DirectHandle<Code> code = unit->Finalize();
-    DCHECK(!code->is_builtin() || v8_flags.wasm_jitless);
+    [[maybe_unused]] DirectHandle<Code> code = unit->Finalize();
     if (v8_flags.wasm_jitless) continue;
-    isolate->heap()->js_to_wasm_wrappers()->Set(key, code->wrapper());
-    // Do not increase code stats for non-jitted wrappers.
-    RecordStats(*code, isolate->counters());
-    isolate->counters()->wasm_compiled_export_wrapper()->Increment(1);
+    DCHECK(!code->is_builtin());
+    // Each unit should have installed the code in the per-isolate cache.
+    DCHECK_EQ(MakeWeak(code->wrapper()),
+              isolate->heap()->js_to_wasm_wrappers()->get(canonical_sig_id));
   }
 }
 

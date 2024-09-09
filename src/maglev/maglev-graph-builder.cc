@@ -262,14 +262,6 @@ class CallArguments {
 
   ConvertReceiverMode receiver_mode() const { return receiver_mode_; }
 
-  void Truncate(size_t new_args_count) {
-    if (new_args_count >= count()) return;
-    size_t args_to_pop = count() - new_args_count;
-    for (size_t i = 0; i < args_to_pop; i++) {
-      args_.pop_back();
-    }
-  }
-
   void PopArrayLikeArgument() {
     DCHECK_EQ(mode_, kWithArrayLike);
     DCHECK_GT(count(), 0);
@@ -4307,7 +4299,10 @@ AllocationBlock* GetAllocation(ValueNode* object) {
 bool MaglevGraphBuilder::CanElideWriteBarrier(ValueNode* object,
                                               ValueNode* value) {
   if (value->Is<RootConstant>()) return true;
-  if (CheckType(value, NodeType::kSmi)) return true;
+  if (CheckType(value, NodeType::kSmi)) {
+    RecordUseReprHintIfPhi(value, UseRepresentation::kTagged);
+    return true;
+  }
 
   // No need for a write barrier if both object and value are part of the same
   // folded young allocation.
@@ -5828,8 +5823,6 @@ ReduceResult MaglevGraphBuilder::TryBuildElementAccess(
       object_info && object_info->possible_maps_are_known()
           ? feedback.Refine(broker(), object_info->possible_maps())
           : feedback;
-
-  // TODO(victorgomes): Add fast path for loading from HeapConstant.
 
   if (refined_feedback.HasOnlyStringMaps(broker())) {
     return TryBuildElementAccessOnString(object, index_object, keyed_mode);
@@ -10174,20 +10167,6 @@ ReduceResult MaglevGraphBuilder::TryBuildAndAllocateJSGeneratorObject(
 }
 
 namespace {
-std::optional<int> TryGetArrayContructorLength(CallArguments& args) {
-  if (args.count() != 1) return {};
-  ValueNode* length = args[0];
-  switch (args[0]->opcode()) {
-    case Opcode::kSmiConstant:
-      return length->Cast<SmiConstant>()->value().value();
-    case Opcode::kInt32Constant:
-      return length->Cast<Int32Constant>()->value();
-    case Opcode::kUint32Constant:
-      return length->Cast<Uint32Constant>()->value();
-    default:
-      return {};
-  }
-}
 
 compiler::OptionalMapRef GetArrayConstructorInitialMap(
     compiler::JSHeapBroker* broker, compiler::JSFunctionRef array_function,
@@ -10227,7 +10206,10 @@ ReduceResult MaglevGraphBuilder::TryReduceConstructArrayConstructor(
   if (IsDoubleElementsKind(elements_kind)) return ReduceResult::Fail();
   DCHECK(IsFastElementsKind(elements_kind));
 
-  std::optional<int> maybe_length = TryGetArrayContructorLength(args);
+  std::optional<int> maybe_length;
+  if (args.count() == 1) {
+    maybe_length = TryGetInt32Constant(args[0]);
+  }
   compiler::OptionalMapRef maybe_initial_map = GetArrayConstructorInitialMap(
       broker(), array_function, elements_kind, args.count(), maybe_length);
   if (!maybe_initial_map.has_value()) return ReduceResult::Fail();
@@ -10300,7 +10282,8 @@ ReduceResult MaglevGraphBuilder::TryReduceConstructArrayConstructor(
 
 ReduceResult MaglevGraphBuilder::TryReduceConstructBuiltin(
     compiler::JSFunctionRef builtin,
-    compiler::SharedFunctionInfoRef shared_function_info, CallArguments& args) {
+    compiler::SharedFunctionInfoRef shared_function_info, ValueNode* target,
+    CallArguments& args) {
   // TODO(victorgomes): specialize more known constants builtin targets.
   switch (shared_function_info.builtin_id()) {
     case Builtin::kArrayConstructor: {
@@ -10311,6 +10294,7 @@ ReduceResult MaglevGraphBuilder::TryReduceConstructBuiltin(
       // If no value is passed, we can immediately lower to a simple
       // constructor.
       if (args.count() == 0) {
+        RETURN_IF_ABORT(BuildCheckValue(target, builtin));
         ValueNode* result = BuildInlinedAllocation(CreateJSConstructor(builtin),
                                                    AllocationType::kYoung);
         // TODO(leszeks): Don't eagerly clear the raw allocation, have the
@@ -10440,8 +10424,8 @@ ReduceResult MaglevGraphBuilder::TryReduceConstruct(
   }
 
   if (shared_function_info.HasBuiltinId()) {
-    RETURN_IF_DONE(
-        TryReduceConstructBuiltin(function, shared_function_info, args));
+    RETURN_IF_DONE(TryReduceConstructBuiltin(function, shared_function_info,
+                                             target, args));
   }
 
   if (shared_function_info.construct_as_builtin()) {

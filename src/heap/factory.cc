@@ -2313,13 +2313,16 @@ Tagged<Map> Factory::InitializeMap(Tagged<Map> map, InstanceType type,
                           SKIP_WRITE_BARRIER);
   map->set_raw_transitions(Smi::zero(), SKIP_WRITE_BARRIER);
   map->SetInObjectUnusedPropertyFields(inobject_properties);
-  map->SetInstanceDescriptors(isolate(), roots.empty_descriptor_array(), 0);
+  map->SetInstanceDescriptors(isolate(), roots.empty_descriptor_array(), 0,
+                              SKIP_WRITE_BARRIER);
   // Must be called only after |instance_type| and |instance_size| are set.
   map->set_visitor_id(Map::GetVisitorId(map));
   DCHECK(!map->is_in_retained_map_list());
   map->clear_padding();
   map->set_elements_kind(elements_kind);
-  if (v8_flags.log_maps) LOG(isolate(), MapCreate(map));
+  if (V8_UNLIKELY(v8_flags.log_maps)) {
+    LOG(isolate(), MapCreate(map));
+  }
   return map;
 }
 
@@ -4694,9 +4697,8 @@ Handle<JSFunction> Factory::JSFunctionBuilder::BuildRaw(
     // TODO(saelo): in the future, we probably want to use
     // code->parameter_count() here instead, but not all Code objects know
     // their parameter count yet.
-    function->initialize_dispatch_handle(
-        isolate, sfi_->internal_formal_parameter_count_with_receiver(), *code,
-        code->instruction_start());
+    function->allocate_dispatch_handle(
+        isolate, sfi_->internal_formal_parameter_count_with_receiver(), *code);
   } else {
     // TODO(olivf, 42204201): Here we are explicitly not updating (only
     // potentially initializing) the code. Worst case the dispatch handle still
@@ -4708,10 +4710,10 @@ Handle<JSFunction> Factory::JSFunctionBuilder::BuildRaw(
     // TODO(olivf): We should go through the cases where this is still needed
     // and maybe find some alternative to initialize it correctly from the
     // beginning.
-    if (!jdt->HasCode(handle) || jdt->GetCode(handle)->is_builtin()) {
+    if (jdt->GetCode(handle)->is_builtin()) {
       jdt->SetCode(handle, *code);
     }
-    function->set_dispatch_handle(handle);
+    function->set_dispatch_handle(handle, mode);
   }
 #else
   function->UpdateCode(*code, mode);

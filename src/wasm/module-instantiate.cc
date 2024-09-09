@@ -70,7 +70,8 @@ Handle<Map> CreateStructMap(Isolate* isolate, const WasmModule* module,
       inobject_properties);
   map->set_wasm_type_info(*type_info);
   map->SetInstanceDescriptors(isolate,
-                              *isolate->factory()->empty_descriptor_array(), 0);
+                              *isolate->factory()->empty_descriptor_array(), 0,
+                              SKIP_WRITE_BARRIER);
   map->set_is_extensible(false);
   const int real_instance_size = WasmStruct::Size(type);
   WasmStruct::EncodeInstanceSizeInMap(real_instance_size, *map);
@@ -94,7 +95,8 @@ Handle<Map> CreateArrayMap(Isolate* isolate, const WasmModule* module,
       inobject_properties);
   map->set_wasm_type_info(*type_info);
   map->SetInstanceDescriptors(isolate,
-                              *isolate->factory()->empty_descriptor_array(), 0);
+                              *isolate->factory()->empty_descriptor_array(), 0,
+                              SKIP_WRITE_BARRIER);
   map->set_is_extensible(false);
   WasmArray::EncodeElementSizeInMap(type->element_type().value_kind_size(),
                                     *map);
@@ -111,19 +113,18 @@ void CreateMapForType(Isolate* isolate, const WasmModule* module,
   // Recursive calls for supertypes may already have created this map.
   if (IsMap(maybe_shared_maps->get(type_index))) return;
 
-  DirectHandle<WeakArrayList> canonical_rtts;
   uint32_t canonical_type_index =
       module->isorecursive_canonical_type_ids[type_index];
 
   // Try to find the canonical map for this type in the isolate store.
-  canonical_rtts =
+  DirectHandle<WeakFixedArray> canonical_rtts =
       direct_handle(isolate->heap()->wasm_canonical_rtts(), isolate);
   DCHECK_GT(static_cast<uint32_t>(canonical_rtts->length()),
             canonical_type_index);
   Tagged<MaybeObject> maybe_canonical_map =
-      canonical_rtts->Get(canonical_type_index);
-  if (maybe_canonical_map.IsStrongOrWeak() &&
-      IsMap(maybe_canonical_map.GetHeapObject())) {
+      canonical_rtts->get(canonical_type_index);
+  if (!maybe_canonical_map.IsCleared() &&
+      !IsUndefined(maybe_canonical_map.GetHeapObject())) {
     maybe_shared_maps->set(type_index, maybe_canonical_map.GetHeapObject());
     return;
   }
@@ -156,7 +157,7 @@ void CreateMapForType(Isolate* isolate, const WasmModule* module,
       map = CreateFuncRefMap(isolate, rtt_parent);
       break;
   }
-  canonical_rtts->Set(canonical_type_index, MakeWeak(*map));
+  canonical_rtts->set(canonical_type_index, MakeWeak(*map));
   maybe_shared_maps->set(type_index, *map);
 }
 
@@ -1319,8 +1320,8 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   if (!module_->isorecursive_canonical_type_ids.empty()) {
     // Make sure all canonical indices have been set.
     DCHECK_NE(module_->MaxCanonicalTypeIndex(), kNoSuperType);
-    isolate_->heap()->EnsureWasmCanonicalRttsSize(
-        module_->MaxCanonicalTypeIndex() + 1);
+    TypeCanonicalizer::PrepareForCanonicalTypeId(
+        isolate_, module_->MaxCanonicalTypeIndex());
   }
   Handle<FixedArray> non_shared_maps = isolate_->factory()->NewFixedArray(
       static_cast<int>(module_->types.size()));
@@ -2356,7 +2357,7 @@ bool InstanceBuilder::ProcessImportedGlobal(
     if (!wasm::JSToWasmObject(isolate_, module_, value, global.type,
                               &error_message)
              .ToHandle(&wasm_value)) {
-      thrower_->LinkError("%s: %s", ImportName(global_index).c_str(),
+      thrower_->LinkError("%s: %s", ImportName(import_index).c_str(),
                           error_message);
       return false;
     }

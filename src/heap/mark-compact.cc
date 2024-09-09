@@ -92,6 +92,10 @@
 #include "src/tracing/tracing-category-observer.h"
 #include "src/utils/utils-inl.h"
 
+#ifdef V8_ENABLE_WEBASSEMBLY
+#include "src/wasm/wasm-code-pointer-table.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -3034,6 +3038,14 @@ void MarkCompactCollector::ClearNonLiveReferences() {
   }
 #endif  // V8_ENABLE_SANDBOX
 
+#ifdef V8_ENABLE_WEBASSEMBLY
+  {
+    TRACE_GC(heap_->tracer(),
+             GCTracer::Scope::MC_SWEEP_WASM_CODE_POINTER_TABLE);
+    wasm::GetProcessWideWasmCodePointerTable()->SweepSegments();
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
+
 #ifdef V8_ENABLE_LEAPTIERING
   {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_SWEEP_JS_DISPATCH_TABLE);
@@ -3411,16 +3423,24 @@ void MarkCompactCollector::ClearFlushedJsFunctions() {
 
 #ifdef V8_ENABLE_LEAPTIERING
   JSDispatchTable* const jdt = GetProcessWideJSDispatchTable();
-  jdt->IterateActiveEntriesIn(
+  jdt->IterateMarkedEntriesIn(
       heap_->js_dispatch_table_space(), [&](JSDispatchHandle handle) {
-        if (!jdt->HasCode(handle)) return;
         Tagged<Code> code = jdt->GetCode(handle);
         if (!InReadOnlySpace(code) && !marking_state_->IsMarked(code)) {
           // Baseline flushing: if the Code object is no longer alive, it must
           // have been flushed and so we replace it with the CompileLazy
           // builtin. Once we use leaptiering on all platforms, we can probably
           // simplify the other code related to baseline flushing.
-          // TODO(olivf): Should we check that this is baseline code?
+
+          // Currently, we can also see optimized code here. This happens when a
+          // FeedbackCell for which no JSFunctions remain references optimized
+          // code. However, in that case we probably do want to delete the
+          // optimized code, so that is working as intended. It does mean,
+          // however, that we cannot DCHECK here that we only see baseline code.
+          DCHECK(code->kind() == CodeKind::FOR_TESTING ||
+                 code->kind() == CodeKind::BASELINE ||
+                 code->kind() == CodeKind::MAGLEV ||
+                 code->kind() == CodeKind::TURBOFAN);
           jdt->SetCode(handle, *BUILTIN_CODE(heap_->isolate(), CompileLazy));
         }
       });
@@ -5569,17 +5589,17 @@ void MarkCompactCollector::UpdatePointersInPointerTables() {
   JSDispatchTable* const jdt = GetProcessWideJSDispatchTable();
   jdt->IterateActiveEntriesIn(
       heap_->js_dispatch_table_space(), [&](JSDispatchHandle handle) {
-        if (!jdt->HasCode(handle)) return;
-        Address content = jdt->GetCodeAddress(handle);
-        Tagged<TrustedObject> relocated_object = process_entry(content);
-        if (!relocated_object.is_null()) {
-          CHECK(IsCode(relocated_object));
-          jdt->SetCode(handle, Cast<Code>(relocated_object));
-        } else {
-          // We still need to do SetCode because the InstructionStream object
-          // (to which a pointer is stored in the table) may have moved.
-          // TODO(saelo): can we be smarter here?
-          jdt->SetCode(handle, Cast<Code>(Tagged<Object>(content)));
+        Address code_address = jdt->GetCodeAddress(handle);
+        Address entrypoint_address = jdt->GetEntrypoint(handle);
+        Tagged<TrustedObject> relocated_code = process_entry(code_address);
+        bool code_object_was_relocated = !relocated_code.is_null();
+        Tagged<Code> code = Cast<Code>(code_object_was_relocated
+                                           ? relocated_code
+                                           : Tagged<Object>(code_address));
+        bool instruction_stream_was_relocated =
+            code->instruction_start() != entrypoint_address;
+        if (code_object_was_relocated || instruction_stream_was_relocated) {
+          jdt->SetCode(handle, code);
         }
       });
 #endif  // V8_ENABLE_LEAPTIERING
