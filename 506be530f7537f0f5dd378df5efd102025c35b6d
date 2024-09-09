@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1181e2_8f220e9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-09T08:52:18Z",
+      "side": 1,
+      "message": "PTAL. Leszek, could you review this as current tree gardener? All other infra folks are OOO.",
+      "revId": "506be530f7537f0f5dd378df5efd102025c35b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef42e823_9dfd4819",
+        "filename": "tools/mb/mb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-09T08:52:18Z",
+      "side": 1,
+      "message": "Copied from https://source.chromium.org/chromium/chromium/src/+/main:tools/mb/mb.py;l\u003d1185;drc\u003da1bbd5e06448ddde3be370e33cab4e9bfe15c016",
+      "revId": "506be530f7537f0f5dd378df5efd102025c35b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "effc1808_9eee602b",
+        "filename": "tools/mb/mb.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-09T08:52:18Z",
+      "side": 1,
+      "message": "Copied from https://source.chromium.org/chromium/chromium/src/+/main:tools/mb/mb.py;l\u003d1285;drc\u003da1bbd5e06448ddde3be370e33cab4e9bfe15c016",
+      "revId": "506be530f7537f0f5dd378df5efd102025c35b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34fd31f8_12a5527f",
+        "filename": "tools/mb/mb_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-09T08:52:18Z",
+      "side": 1,
+      "message": "This works in most of the changes from https://crrev.com/c/1476563 (+ tiny adaptions from ToT) to make test pass.",
+      "revId": "506be530f7537f0f5dd378df5efd102025c35b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
