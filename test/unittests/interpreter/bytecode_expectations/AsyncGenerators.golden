@@ -13,7 +13,7 @@ snippet: "
 "
 frame size: 9
 parameter count: 1
-bytecode array length: 131
+bytecode array length: 133
 bytecodes: [
                 B(SwitchOnGeneratorState), R(0), U8(0), U8(1),
                 B(Mov), R(closure), R(1),
@@ -67,7 +67,8 @@ bytecodes: [
                 B(Star3),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorClose), R(0), U8(1),
                 B(Ldar), R(1),
-                B(SwitchOnSmiNoFeedback), U8(5), U8(3), I8(0),
+                B(SwitchOnSmiNoFeedback), U8(5), U8(2), I8(0),
+                B(Jump), U8(21),
                 B(Ldar), R(3),
                 B(SetPendingMessage),
                 B(Ldar), R(2),
@@ -87,9 +88,8 @@ constant pool: [
   Smi [10],
   Smi [7],
   SCOPE_INFO_TYPE,
-  Smi [4],
-  Smi [10],
-  Smi [23],
+  Smi [6],
+  Smi [12],
 ]
 handlers: [
   [20, 93, 93],
@@ -103,7 +103,7 @@ snippet: "
 "
 frame size: 9
 parameter count: 1
-bytecode array length: 173
+bytecode array length: 175
 bytecodes: [
                 B(SwitchOnGeneratorState), R(0), U8(0), U8(2),
                 B(Mov), R(closure), R(1),
@@ -174,7 +174,8 @@ bytecodes: [
                 B(Star3),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorClose), R(0), U8(1),
                 B(Ldar), R(1),
-                B(SwitchOnSmiNoFeedback), U8(9), U8(3), I8(0),
+                B(SwitchOnSmiNoFeedback), U8(9), U8(2), I8(0),
+                B(Jump), U8(21),
                 B(Ldar), R(3),
                 B(SetPendingMessage),
                 B(Ldar), R(2),
@@ -198,9 +199,8 @@ constant pool: [
   Smi [10],
   Smi [7],
   SCOPE_INFO_TYPE,
-  Smi [4],
-  Smi [10],
-  Smi [23],
+  Smi [6],
+  Smi [12],
 ]
 handlers: [
   [20, 135, 135],
@@ -214,7 +214,7 @@ snippet: "
 "
 frame size: 19
 parameter count: 1
-bytecode array length: 311
+bytecode array length: 313
 bytecodes: [
                 B(SwitchOnGeneratorState), R(0), U8(0), U8(2),
                 B(Mov), R(closure), R(4),
@@ -349,7 +349,8 @@ bytecodes: [
                 B(Star6),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorClose), R(0), U8(1),
                 B(Ldar), R(4),
-                B(SwitchOnSmiNoFeedback), U8(16), U8(3), I8(0),
+                B(SwitchOnSmiNoFeedback), U8(16), U8(2), I8(0),
+                B(Jump), U8(21),
                 B(Ldar), R(6),
                 B(SetPendingMessage),
                 B(Ldar), R(5),
@@ -380,9 +381,8 @@ constant pool: [
   Smi [6],
   Smi [12],
   SCOPE_INFO_TYPE,
-  Smi [4],
-  Smi [10],
-  Smi [23],
+  Smi [6],
+  Smi [12],
 ]
 handlers: [
   [20, 273, 273],
@@ -399,7 +399,7 @@ snippet: "
 "
 frame size: 18
 parameter count: 1
-bytecode array length: 425
+bytecode array length: 427
 bytecodes: [
                 B(SwitchOnGeneratorState), R(0), U8(0), U8(5),
                 B(Mov), R(closure), R(1),
@@ -569,7 +569,8 @@ bytecodes: [
                 B(Star3),
                 B(InvokeIntrinsic), U8(Runtime::k_GeneratorClose), R(0), U8(1),
                 B(Ldar), R(1),
-                B(SwitchOnSmiNoFeedback), U8(20), U8(3), I8(0),
+                B(SwitchOnSmiNoFeedback), U8(20), U8(2), I8(0),
+                B(Jump), U8(21),
                 B(Ldar), R(3),
                 B(SetPendingMessage),
                 B(Ldar), R(2),
@@ -604,9 +605,8 @@ constant pool: [
   INTERNALIZED_ONE_BYTE_STRING_TYPE ["value"],
   SCOPE_INFO_TYPE,
   Smi [338],
-  Smi [4],
-  Smi [10],
-  Smi [23],
+  Smi [6],
+  Smi [12],
 ]
 handlers: [
   [20, 387, 387],
