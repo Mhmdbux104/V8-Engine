@@ -841,11 +841,12 @@ int Deserializer<IsolateT>::ReadRepeatedObject(SlotAccessor slot_accessor,
   CHECK_LE(2, repeat_count);
 
   Handle<HeapObject> heap_object = ReadObject();
+  DisallowGarbageCollection no_gc;
+  WriteBarrierMode mode = heap_object->GetWriteBarrierMode(no_gc);
   DCHECK(!Heap::InYoungGeneration(*heap_object));
   for (int i = 0; i < repeat_count; i++) {
     // TODO(leszeks): Use a ranged barrier here.
-    slot_accessor.Write(heap_object, HeapObjectReferenceType::STRONG, i,
-                        UPDATE_WRITE_BARRIER);
+    slot_accessor.Write(heap_object, HeapObjectReferenceType::STRONG, i, mode);
   }
   return repeat_count;
 }
