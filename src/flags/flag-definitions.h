@@ -1921,7 +1921,7 @@ DEFINE_BOOL(gc_global, false, "always perform global GCs")
 DEFINE_INT(random_gc_interval, 0,
            "Collect garbage after random(0, X) V8 allocations. It overrides "
            "gc_interval.")
-DEFINE_INT(gc_interval, -1, "garbage collect after <n> allocations")
+DEFINE_INT(gc_interval, 100, "garbage collect after <n> allocations")
 DEFINE_INT(cppgc_random_gc_interval, 0,
            "Collect garbage after random(0, X) cppgc allocations.")
 
