@@ -116,6 +116,30 @@
       },
       "revId": "78fd56e7310916ec315129df6291d35f9a0dc81c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "567439a7_715e3239",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-09-09T12:31:14Z",
+      "side": 1,
+      "message": "`sizeof(typename BitField::BaseType)` then? Otherwise, this is fine.",
+      "parentUuid": "89595fda_1c9dde9d",
+      "range": {
+        "startLine": 203,
+        "startChar": 37,
+        "endLine": 203,
+        "endChar": 60
+      },
+      "revId": "78fd56e7310916ec315129df6291d35f9a0dc81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
