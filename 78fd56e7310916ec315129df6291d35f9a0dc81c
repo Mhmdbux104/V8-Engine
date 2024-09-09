@@ -34,6 +34,64 @@
       "parentUuid": "748ccd38_1373aeeb",
       "revId": "78fd56e7310916ec315129df6291d35f9a0dc81c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "272a37fc_5502c27d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-09-09T09:28:01Z",
+      "side": 1,
+      "message": "yeah fair enough, it\u0027s rare that this would be a beneficial optimisation.",
+      "revId": "78fd56e7310916ec315129df6291d35f9a0dc81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7a2f0d_014eb0e3",
+        "filename": "src/maglev/maglev-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-09-09T09:28:01Z",
+      "side": 1,
+      "message": "how about inlining `sizeof(BitField::BaseType)` here, instead of adding a new constant to BitField?",
+      "range": {
+        "startLine": 203,
+        "startChar": 37,
+        "endLine": 203,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bb5c75cc_ef8f6c53",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-assembler.h",
+              "range": {
+                "startLine": 203,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": "    static constexpr int load_size \u003d sizeof(BitField::BaseType);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "78fd56e7310916ec315129df6291d35f9a0dc81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
