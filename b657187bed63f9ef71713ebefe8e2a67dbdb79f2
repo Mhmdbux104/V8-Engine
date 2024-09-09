@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23693368_33970cc9",
+        "filename": "src/heap/mark-sweep-utilities.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-09T10:45:31Z",
+      "side": 1,
+      "message": "`IsMarkedOrAlwaysLive()`?",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 21
+      },
+      "revId": "b657187bed63f9ef71713ebefe8e2a67dbdb79f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9583b544_556a8fea",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-09T10:45:31Z",
+      "side": 1,
+      "message": "`IsMarkedOrAlwaysLive()`",
+      "range": {
+        "startLine": 606,
+        "startChar": 9,
+        "endLine": 608,
+        "endChar": 58
+      },
+      "revId": "b657187bed63f9ef71713ebefe8e2a67dbdb79f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d798812_25c29601",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-09T10:45:31Z",
+      "side": 1,
+      "message": "`IsMarkedOrAlwaysLive()`",
+      "range": {
+        "startLine": 646,
+        "startChar": 9,
+        "endLine": 648,
+        "endChar": 61
+      },
+      "revId": "b657187bed63f9ef71713ebefe8e2a67dbdb79f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303921c7_cecea708",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-09T10:45:31Z",
+      "side": 1,
+      "message": "`IsMarkedOrAlwaysLive()`?",
+      "range": {
+        "startLine": 669,
+        "startChar": 8,
+        "endLine": 671,
+        "endChar": 60
+      },
+      "revId": "b657187bed63f9ef71713ebefe8e2a67dbdb79f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27596bbf_9f61b641",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-09T10:45:31Z",
+      "side": 1,
+      "message": "`IsMarkedOrAlwaysLive()`?",
+      "range": {
+        "startLine": 672,
+        "startChar": 8,
+        "endLine": 674,
+        "endChar": 70
+      },
+      "revId": "b657187bed63f9ef71713ebefe8e2a67dbdb79f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91e07165_e9fb6a03",
+        "filename": "src/heap/marking.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-09T10:45:31Z",
+      "side": 1,
+      "message": "Comment is wrong.",
+      "range": {
+        "startLine": 310,
+        "startChar": 5,
+        "endLine": 310,
+        "endChar": 12
+      },
+      "revId": "b657187bed63f9ef71713ebefe8e2a67dbdb79f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
