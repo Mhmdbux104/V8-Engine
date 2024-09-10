@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "849b22ba_668cb19f",
+        "filename": "src/builtins/number-builtins-reducer-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-10T09:30:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27271192_bd7aba9a",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "b5af2b1f9f640ff635f0f9b1a6f491f846959e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "596eaa65_de1866ce",
@@ -139,6 +163,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "884af10d_2542ed26",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-10T09:30:37Z",
+      "side": 1,
+      "message": "Done and renamed `V_TS` to `V_TSA` to make it more obvious that this is the TSA (Turboshaft Assembler) variant.",
+      "parentUuid": "faf3b769_a043b5b4",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 64
+      },
+      "revId": "b5af2b1f9f640ff635f0f9b1a6f491f846959e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53a9fe81_17bc5a4f",
@@ -152,6 +200,30 @@
       "writtenOn": "2024-09-05T13:48:11Z",
       "side": 1,
       "message": "Suggestion for follow-up work: having LoadOffHeap(address, offset) might make the code more readable.",
+      "range": {
+        "startLine": 102,
+        "startChar": 25,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "b5af2b1f9f640ff635f0f9b1a6f491f846959e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f6a8bda_578bdb9e",
+        "filename": "src/interpreter/interpreter-generator-tsa.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-10T09:30:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53a9fe81_17bc5a4f",
       "range": {
         "startLine": 102,
         "startChar": 25,
@@ -179,6 +251,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5b1b59_8ea2ced3",
+        "filename": "src/interpreter/interpreter-generator-tsa.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-10T09:30:37Z",
+      "side": 1,
+      "message": "This is now obsolete with the other change.",
+      "parentUuid": "1c3d0128_825dc586",
+      "revId": "b5af2b1f9f640ff635f0f9b1a6f491f846959e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76002bfe_b2357184",
@@ -202,6 +292,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2e14ec_ea8efae1",
+        "filename": "src/interpreter/interpreter-generator-tsa.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-10T09:30:37Z",
+      "side": 1,
+      "message": "We could do that, I think.",
+      "parentUuid": "76002bfe_b2357184",
+      "range": {
+        "startLine": 106,
+        "startChar": 32,
+        "endLine": 106,
+        "endChar": 63
+      },
+      "revId": "b5af2b1f9f640ff635f0f9b1a6f491f846959e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc11ab7b_0a53416e",
@@ -215,6 +329,24 @@
       "writtenOn": "2024-09-05T13:48:11Z",
       "side": 1,
       "message": "FYI: IIRC, as some point we decided to duplicate `CSA::UpdateFeedback()` calls instead of doing it once at the end in order to reduce register pressure and improve code quality.",
+      "revId": "b5af2b1f9f640ff635f0f9b1a6f491f846959e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43c5b55_24986a9d",
+        "filename": "src/interpreter/interpreter-generator-tsa.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-10T09:30:37Z",
+      "side": 1,
+      "message": "The primary reason for having this bottleneck in the end is that we can automatically handle exceptions. We used to have a number of deopt loops in Turbofan because feedback was not properly updated before calls that could throw. This was an attempt to solve this by having this emitted automatically.\n\nWhat we can do (in a follow up maybe): Additional `UpdateFeedback` calls in the middle of the builtin are allowed anyway, but we should be able to detect if the state may have changed since then and only generate the final `UpdateFeedback` if necessary. This would mean we have a default way to handle this but can still explicitly add feedback update where we see necessary/beneficial.",
+      "parentUuid": "dc11ab7b_0a53416e",
       "revId": "b5af2b1f9f640ff635f0f9b1a6f491f846959e22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
