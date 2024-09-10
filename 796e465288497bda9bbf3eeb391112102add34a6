@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a86b90_98daaa4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-10T17:51:58Z",
+      "side": 1,
+      "message": "lgtm if this is a perf fluke on JetStream (I think we can try landing)",
+      "revId": "796e465288497bda9bbf3eeb391112102add34a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7ce93f1_74a4a7d7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-10T17:51:58Z",
+      "side": 1,
+      "message": "`ShouldMarkObject()`?",
+      "range": {
+        "startLine": 1995,
+        "startChar": 15,
+        "endLine": 1995,
+        "endChar": 35
+      },
+      "revId": "796e465288497bda9bbf3eeb391112102add34a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96155fcd_4b9accb7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 5828,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-10T17:51:58Z",
+      "side": 1,
+      "message": "What happens with the free list in this case?",
+      "range": {
+        "startLine": 5828,
+        "startChar": 5,
+        "endLine": 5828,
+        "endChar": 6
+      },
+      "revId": "796e465288497bda9bbf3eeb391112102add34a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf9d92e_3ccbf998",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 5830,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-10T17:51:58Z",
+      "side": 1,
+      "message": "I am thinking of a utility method where we could put this. Maybe this should be \"swept\" synchronously by just doing what you do here?",
+      "range": {
+        "startLine": 5830,
+        "startChar": 10,
+        "endLine": 5830,
+        "endChar": 11
+      },
+      "revId": "796e465288497bda9bbf3eeb391112102add34a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
