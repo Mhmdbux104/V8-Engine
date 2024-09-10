@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76cebccd_9d08d8fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-10T11:13:11Z",
+      "side": 1,
+      "message": "Thanks for the review.",
+      "revId": "e670f61684d5849a265c3f1e95c6e373821342b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fc8263d_2f7a55c4",
@@ -48,6 +65,30 @@
       "writtenOn": "2024-09-10T10:23:45Z",
       "side": 1,
       "message": "Even though you plan on extending this to the `StackFrameIterator`, maybe we should check other uses if they require similar fixes?\nWhat about e.g. `WasmEngine::ReportLiveCodeFromStackForGC`?",
+      "range": {
+        "startLine": 359,
+        "startChar": 9,
+        "endLine": 359,
+        "endChar": 27
+      },
+      "revId": "e670f61684d5849a265c3f1e95c6e373821342b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3078b62c_923012bc",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-10T11:13:11Z",
+      "side": 1,
+      "message": "Ack, I\u0027ll check other call sites, but this is indeed why I want to move this logic inside the stack walker itself.\n\nThe wasm code GC is fine, it iterates all stacks here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-engine.cc;drc\u003d8e948282d37c0e119e3102236878d6f4d5052c16;l\u003d1756",
+      "parentUuid": "4fc8263d_2f7a55c4",
       "range": {
         "startLine": 359,
         "startChar": 9,
