@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "921b954b_a82050ca",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-09-10T23:39:22Z",
+      "side": 1,
+      "message": "Sorry, forgot to delete that. This was something I tried first.",
+      "parentUuid": "1edf04aa_468a6c1c",
+      "revId": "05cd9f26676f1abd5dcab2c182ec17166030dc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "287362d9_d8a6fb18",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-09-10T23:10:14Z",
       "side": 1,
       "message": "This is incorrect, because `kSmiMaxValue` differs between 4-bit (where Smis are 31bit) and 8-bit tagging schemes (where Smis are 32bit), so this isn\u0027t a reliable range comparison.\n\nSince this is the slow path anyway, I think the simpler thing of `Convert\u003cNumber\u003e(thisSize) \u003c otherRec.size` is better.",
+      "revId": "05cd9f26676f1abd5dcab2c182ec17166030dc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b52a497d_3e9afc22",
+        "filename": "src/builtins/set-difference.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-09-10T23:39:22Z",
+      "side": 1,
+      "message": "I missed the difference. Thanks for clarification.",
+      "parentUuid": "287362d9_d8a6fb18",
       "revId": "05cd9f26676f1abd5dcab2c182ec17166030dc63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
