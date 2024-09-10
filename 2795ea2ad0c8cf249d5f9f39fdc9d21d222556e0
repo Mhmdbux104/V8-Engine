@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c86532f_f4b9eec5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-10T19:02:51Z",
+      "side": 1,
+      "message": "I think this part is stale since `EvictFreeListItems` is no longer a bottleneck but instead replaces `DropFreeListCategories` entirely. Please update the CL description accordingly.",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "2795ea2ad0c8cf249d5f9f39fdc9d21d222556e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2a64eafa_9d825b42",
@@ -14,6 +37,23 @@
       "writtenOn": "2024-09-10T16:13:29Z",
       "side": 1,
       "message": "lgtm but please wait for Omer",
+      "revId": "2795ea2ad0c8cf249d5f9f39fdc9d21d222556e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e597bafc_411eb12c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-10T19:02:51Z",
+      "side": 1,
+      "message": "lgtm",
       "revId": "2795ea2ad0c8cf249d5f9f39fdc9d21d222556e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
