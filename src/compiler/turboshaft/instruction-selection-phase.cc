@@ -297,6 +297,7 @@ void PropagateDeferred(Graph& graph) {
 
 void ProfileApplicationPhase::Run(PipelineData* data, Zone* temp_zone,
                                   const ProfileDataFromFile* profile) {
+#if 0
   Graph& graph = data->graph();
   for (auto& op : graph.AllOperations()) {
     if (BranchOp* branch = op.TryCast<BranchOp>()) {
@@ -309,6 +310,7 @@ void ProfileApplicationPhase::Run(PipelineData* data, Zone* temp_zone,
       }
     }
   }
+#endif
 }
 
 void SpecialRPOSchedulingPhase::Run(PipelineData* data, Zone* temp_zone) {
