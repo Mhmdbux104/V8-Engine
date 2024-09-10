@@ -1684,6 +1684,8 @@ void BytecodeGenerator::GenerateBytecodeBody() {
               !IsAsyncGeneratorFunction(function_kind())) ||
              IsModuleWithTopLevelAwait(function_kind())) {
     GenerateAsyncFunctionBody();
+  } else if (IsAsyncGeneratorFunction(function_kind())) {
+    GenerateAsyncGeneratorFunctionBody();
   } else {
     GenerateBodyStatements();
   }
@@ -1857,6 +1859,62 @@ void BytecodeGenerator::GenerateAsyncFunctionBody() {
       catch_prediction());
 }
 
+void BytecodeGenerator::GenerateAsyncGeneratorFunctionBody() {
+  DCHECK(IsAsyncGeneratorFunction(function_kind()));
+  set_catch_prediction(HandlerTable::ASYNC_AWAIT);
+
+  // For ES2017 Async Generators, we produce:
+  //
+  // try {
+  //   InitialYield;
+  //   ...body...;
+  //   // fall through to the implicit return after the try-finally
+  // } catch (.catch) {
+  //   %AsyncGeneratorReject(generator, .catch);
+  // } finally {
+  //   %_GeneratorClose(generator);
+  // }
+  //
+  // - InitialYield yields the actual generator object.
+  // - Any return statement inside the body will have its argument wrapped
+  //   in an iterator result object with a "done" property set to `true`.
+  // - If the generator terminates for whatever reason, we must close it.
+  //   Hence the finally clause.
+  // - BytecodeGenerator performs special handling for ReturnStatements in
+  //   async generator functions, resolving the appropriate Promise with an
+  //   "done" iterator result object containing a Promise-unwrapped value.
+  ZonePtrList<Statement>* statements = info()->literal()->body();
+  Statement* stmt = statements->at(0);
+  if (stmt->IsBlock()) {
+    Block* block = static_cast<Block*>(stmt);
+    if (block->is_initialization_block_for_parameters()) {
+      Visit(stmt);
+    }
+  }
+
+  BuildTryFinally(
+      [&]() {
+        BuildTryCatch(
+            [&]() { GenerateBodyStatements(); },
+            [&](Register context) {
+              RegisterList args = register_allocator()->NewRegisterList(2);
+              builder()
+                  ->MoveRegister(generator_object(), args[0])
+                  .StoreAccumulatorInRegister(args[1])  // exception
+                  .CallRuntime(Runtime::kInlineAsyncGeneratorReject, args);
+              execution_control()->ReturnAccumulator(kNoSourcePosition);
+            },
+            catch_prediction());
+      },
+      [&](Register body_continuation_token, Register body_continuation_result) {
+        Register arg = register_allocator()->NewRegister();
+        builder()
+            ->MoveRegister(generator_object(), arg)
+            .CallRuntime(Runtime::kInlineGeneratorClose, arg);
+      },
+      catch_prediction());
+}
+
 void BytecodeGenerator::GenerateBodyStatements() {
   GenerateBodyStatementsWithoutImplicitFinalReturn();
 
@@ -1870,8 +1928,7 @@ void BytecodeGenerator::GenerateBodyStatements() {
     const int pos = info()->literal()->return_position();
     // TODO(358404372): Handle AsyncGeneratorFunction as well once its AST
     // rewrite is removed from the parser.
-    if ((IsAsyncFunction(function_kind()) &&
-         !IsAsyncGeneratorFunction(function_kind())) ||
+    if (IsAsyncFunction(function_kind()) ||
         IsModuleWithTopLevelAwait(function_kind())) {
       execution_control()->AsyncReturnAccumulator(pos);
     } else {
