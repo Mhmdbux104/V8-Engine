@@ -36,8 +36,10 @@ let $boom = builder.addFunction("boom", $sig_v_l)
 
 // Prepare corruption utilities.
 const kHeapObjectTag = 1;
-const kJSFunctionSFIOffset = 16;
-const kSharedFunctionInfoTrustedDataOffset = 4;
+const kJSFunctionType = Sandbox.getInstanceTypeIdFor('JS_FUNCTION_TYPE');
+const kSharedFunctionInfoType = Sandbox.getInstanceTypeIdFor('SHARED_FUNCTION_INFO_TYPE');
+const kJSFunctionSFIOffset = Sandbox.getFieldOffset(kJSFunctionType, 'shared_function_info');
+const kSharedFunctionInfoTrustedDataOffset = Sandbox.getFieldOffset(kSharedFunctionInfoType, 'trusted_data');
 
 let memory = new DataView(new Sandbox.MemoryView(0, 0x100000000));
 function getPtr(obj) {
