@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "b455fc0aefa503f0bedae8f39967ef059d8040a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d002fd83_98e8050a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5712,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-09-10T09:01:35Z",
+      "side": 1,
+      "message": "please document why we don\u0027t do this for all platforms (the alignment thing you explained offline).",
+      "range": {
+        "startLine": 5712,
+        "startChar": 7,
+        "endLine": 5712,
+        "endChar": 27
+      },
+      "revId": "b455fc0aefa503f0bedae8f39967ef059d8040a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
