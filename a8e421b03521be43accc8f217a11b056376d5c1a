@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d74eedc6_b47f0577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-10T12:41:22Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "a8e421b03521be43accc8f217a11b056376d5c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "705927b4_bcf27898",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 6373,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-10T12:41:22Z",
+      "side": 1,
+      "message": "nit: Maybe add a `DCHECK` to verify that.",
+      "range": {
+        "startLine": 6373,
+        "startChar": 4,
+        "endLine": 6373,
+        "endChar": 34
+      },
+      "revId": "a8e421b03521be43accc8f217a11b056376d5c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
