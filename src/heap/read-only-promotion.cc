@@ -81,6 +81,7 @@ class Committee final {
       promo_accepted_.insert(accepted_subgraph.begin(),
                              accepted_subgraph.end());
     }
+    CHECK_EQ(promotees.size(), promo_accepted_.size());
 
     return promotees;
   }
