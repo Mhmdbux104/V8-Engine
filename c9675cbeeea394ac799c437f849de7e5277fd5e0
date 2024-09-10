@@ -70,6 +70,30 @@
       },
       "revId": "c9675cbeeea394ac799c437f849de7e5277fd5e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0483a999_bee73dd7",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-10T18:56:16Z",
+      "side": 1,
+      "message": "I see. Why would that be better?",
+      "parentUuid": "f3084fc7_f18a14a1",
+      "range": {
+        "startLine": 197,
+        "startChar": 9,
+        "endLine": 197,
+        "endChar": 43
+      },
+      "revId": "c9675cbeeea394ac799c437f849de7e5277fd5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
