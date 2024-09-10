@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1050bee6_55e691a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-10T23:43:31Z",
+      "side": 1,
+      "message": "lgtm % removing superfluous `Convert\u003cNumber\u003e`",
+      "revId": "33ad63666e16519dfaa7e8e7f983acd6f6f3745e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f4b5c5f_707d3046",
+        "filename": "src/builtins/set-difference.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-10T23:43:31Z",
+      "side": 1,
+      "message": "Isn\u0027t `otherRec.size` already a `Number`?",
+      "range": {
+        "startLine": 89,
+        "startChar": 37,
+        "endLine": 89,
+        "endChar": 53
+      },
+      "revId": "33ad63666e16519dfaa7e8e7f983acd6f6f3745e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
