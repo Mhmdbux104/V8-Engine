@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6deaa0fe_c706c7da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-10T10:39:40Z",
+      "side": 1,
+      "message": "lgtm with nits and suggestions",
+      "revId": "c79c9c15fd8fd0a0269b162a816ca1bcbb12afa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3088faa_0b014231",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2874,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-10T10:39:40Z",
+      "side": 1,
+      "message": "Suggestion for follow-up work: we should move this field to `IsolateData` so that we can avoid one indirection on the way to the value via external reference table.",
+      "revId": "c79c9c15fd8fd0a0269b162a816ca1bcbb12afa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77757b9f_f7650428",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2913,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-10T10:39:40Z",
+      "side": 1,
+      "message": "Suggestion for follow-up work: we can extract this block to a separate builtin(s) to reduce the generated code size and streamline the execution path.",
+      "revId": "c79c9c15fd8fd0a0269b162a816ca1bcbb12afa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9868b4b_9ecc6ad4",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3970,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-10T10:39:40Z",
+      "side": 1,
+      "message": "Instead of Mov above you could have used `dispatch_handle` here.",
+      "range": {
+        "startLine": 3970,
+        "startChar": 27,
+        "endLine": 3970,
+        "endChar": 38
+      },
+      "revId": "c79c9c15fd8fd0a0269b162a816ca1bcbb12afa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "913739fe_9bc89c42",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3986,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-10T10:39:40Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 3986,
+        "startChar": 27,
+        "endLine": 3986,
+        "endChar": 38
+      },
+      "revId": "c79c9c15fd8fd0a0269b162a816ca1bcbb12afa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
