@@ -716,6 +716,7 @@ void ResourceConstraints::ConfigureDefaultsFromHeapSize(
 
 void ResourceConstraints::ConfigureDefaults(uint64_t physical_memory,
                                             uint64_t virtual_memory_limit) {
+  CHECK((physical_memory == 16ULL * i::GB) || (physical_memory == 8ULL * i::GB));
   size_t heap_size = i::Heap::HeapSizeFromPhysicalMemory(physical_memory);
   size_t young_generation, old_generation;
   i::Heap::GenerationSizesFromHeapSize(heap_size, &young_generation,
