@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6109953_dd909cb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-10T04:43:27Z",
+      "side": 1,
+      "message": "Heh I had something similar going at https://chromium-review.googlesource.com/c/v8/v8/+/5837107, but based on an object space check instead of explicitly passing the write barrier mode. That\u0027d also catch non-RORef serialization cases (e.g. hot object, etc.). The downside is, it only works in static roots builds. Do you have preferences?",
+      "revId": "2026af13c6828cac36ec3aff5d7d657dd449a05c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
