@@ -320,6 +320,30 @@ void SandboxGetInstanceTypeIdOfObjectAt(
   SandboxGetInstanceTypeIdOfImpl(info, &GetArgumentObjectPassedAsAddress);
 }
 
+// Sandbox.getInstanceTypeIdFor(String) -> Number
+void SandboxGetInstanceTypeIdFor(
+    const v8::FunctionCallbackInfo<v8::Value>& info) {
+  DCHECK(ValidateCallbackInfo(info));
+  v8::Isolate* isolate = info.GetIsolate();
+
+  v8::String::Utf8Value type_name(isolate, info[0]);
+  if (!*type_name) {
+    isolate->ThrowError("First argument must be a string");
+    return;
+  }
+
+  auto& all_types = SandboxTesting::GetInstanceTypeMap();
+  if (all_types.find(*type_name) == all_types.end()) {
+    isolate->ThrowError(
+        "Unknown type name. If needed, add it in "
+        "SandboxTesting::GetInstanceTypeMap");
+    return;
+  }
+
+  InstanceType type_id = all_types[*type_name];
+  info.GetReturnValue().Set(type_id);
+}
+
 // Obtain the offset of a field in an object.
 //
 // This can be used to obtain the offsets of internal object fields in order to
@@ -333,12 +357,23 @@ void SandboxGetFieldOffsetImpl(
     ArgumentObjectExtractorFunction getArgumentObject) {
   DCHECK(ValidateCallbackInfo(info));
   v8::Isolate* isolate = info.GetIsolate();
+  Local<v8::Context> context = isolate->GetCurrentContext();
 
-  Tagged<HeapObject> obj;
-  if (!getArgumentObject(info, &obj)) {
-    return;
+  InstanceType instance_type;
+  if (info[0]->IsInt32()) {
+    int raw_type = info[0]->Int32Value(context).FromMaybe(-1);
+    if (raw_type < FIRST_TYPE || raw_type > LAST_TYPE) {
+      isolate->ThrowError("Invalid instance type");
+      return;
+    }
+    instance_type = static_cast<InstanceType>(raw_type);
+  } else {
+    Tagged<HeapObject> obj;
+    if (!getArgumentObject(info, &obj)) {
+      return;
+    }
+    instance_type = Cast<HeapObject>(*obj)->map()->instance_type();
   }
-  InstanceType instance_type = Cast<HeapObject>(*obj)->map()->instance_type();
 
   v8::String::Utf8Value field_name(isolate, info[1]);
   if (!*field_name) {
@@ -478,6 +513,8 @@ void SandboxTesting::InstallMemoryCorruptionApiIfEnabled(Isolate* isolate) {
                   "getInstanceTypeIdOf", 1);
   InstallFunction(isolate, sandbox, SandboxGetInstanceTypeIdOfObjectAt,
                   "getInstanceTypeIdOfObjectAt", 1);
+  InstallFunction(isolate, sandbox, SandboxGetInstanceTypeIdFor,
+                  "getInstanceTypeIdFor", 1);
   InstallFunction(isolate, sandbox, SandboxGetFieldOffsetOf, "getFieldOffsetOf",
                   2);
   InstallFunction(isolate, sandbox, SandboxGetFieldOffsetOfObjectAt,
@@ -819,6 +856,23 @@ bool SandboxTesting::IsInsideTargetPage(Address faultaddr) {
                                  target_page_base() + target_page_size());
 }
 
+SandboxTesting::InstanceTypeMap& SandboxTesting::GetInstanceTypeMap() {
+  // This mechanism is currently very crude and needs to be manually maintained
+  // and extended (e.g. when adding a js test for the sandbox). In the future,
+  // it would be nice to somehow automatically generate this map from the
+  // object definitions and also support the class inheritance hierarchy.
+  static base::LeakyObject<InstanceTypeMap> g_known_instance_types;
+  auto& types = *g_known_instance_types.get();
+  bool is_initialized = types.size() != 0;
+  if (!is_initialized) {
+    types["JS_FUNCTION_TYPE"] = JS_FUNCTION_TYPE;
+    types["JS_ARRAY_TYPE"] = JS_ARRAY_TYPE;
+    types["SLICED_ONE_BYTE_STRING_TYPE"] = SLICED_ONE_BYTE_STRING_TYPE;
+    types["WASM_TABLE_OBJECT_TYPE"] = WASM_TABLE_OBJECT_TYPE;
+  }
+  return types;
+}
+
 SandboxTesting::FieldOffsetMap& SandboxTesting::GetFieldOffsetMap() {
   // This mechanism is currently very crude and needs to be manually maintained
   // and extended (e.g. when adding a js test for the sandbox). In the future,
@@ -831,6 +885,8 @@ SandboxTesting::FieldOffsetMap& SandboxTesting::GetFieldOffsetMap() {
     fields[JS_ARRAY_TYPE]["length"] = JSArray::kLengthOffset;
     fields[SLICED_ONE_BYTE_STRING_TYPE]["parent"] =
         offsetof(SlicedString, parent_);
+    fields[WASM_TABLE_OBJECT_TYPE]["raw_type"] =
+        WasmTableObject::kRawTypeOffset;
   }
   return fields;
 }
