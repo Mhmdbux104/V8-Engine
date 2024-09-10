@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c79126e6_997be0a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-10T06:55:36Z",
+      "side": 1,
+      "message": "Ah right, because you keep a `accepted_subgraph_list` now.",
+      "parentUuid": "b5951103_c7ae175e",
+      "range": {
+        "startLine": 13,
+        "startChar": 29,
+        "endLine": 13,
+        "endChar": 39
+      },
+      "revId": "e8469dcdc44489444aba62c33e3cb6a96d2b6320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "769981a5_b74d879d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -78,6 +102,23 @@
       "writtenOn": "2024-09-06T07:10:24Z",
       "side": 1,
       "message": "lgtm % question",
+      "revId": "e8469dcdc44489444aba62c33e3cb6a96d2b6320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20cedf0_99e04b56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-10T06:55:36Z",
+      "side": 1,
+      "message": "Thanks a lot!",
       "revId": "e8469dcdc44489444aba62c33e3cb6a96d2b6320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
