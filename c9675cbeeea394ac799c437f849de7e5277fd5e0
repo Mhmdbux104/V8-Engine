@@ -118,6 +118,30 @@
       },
       "revId": "c9675cbeeea394ac799c437f849de7e5277fd5e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99865467_bfa21cad",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-10T19:14:52Z",
+      "side": 1,
+      "message": "Right, I didn\u0027t think of that.\nDownside on the other hand is that updating committed memory is code shared across all spaces, so each call to `AccountCommitted` and `AccountUncommitted` is a non-relaxed atomic call. I don\u0027t think we should split the code, but I guess the cost of the atomic operations shouldn\u0027t be too noticeable if you still prefer to change it.",
+      "parentUuid": "8f46a3f8_fadbb7fa",
+      "range": {
+        "startLine": 197,
+        "startChar": 9,
+        "endLine": 197,
+        "endChar": 43
+      },
+      "revId": "c9675cbeeea394ac799c437f849de7e5277fd5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
