@@ -253,6 +253,14 @@ void FeedbackVector::set_interrupt_budget_reset_by_ic_change(bool value) {
   set_flags(InterruptBudgetResetByIcChangeBit::update(flags(), value));
 }
 
+bool FeedbackVector::guide_tiering() const {
+  return GuideTieringBit::decode(flags());
+}
+
+void FeedbackVector::set_guide_tiering(bool value) {
+  set_flags(GuideTieringBit::update(flags(), value));
+}
+
 bool FeedbackVector::was_once_deoptimized() const {
   return invocation_count_before_stable(kRelaxedLoad) ==
          kInvocationCountBeforeStableDeoptSentinel;
