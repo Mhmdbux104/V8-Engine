@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d18ef1_f5169f1e",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-10T08:27:40Z",
+      "side": 0,
+      "message": "The alignment padding is taken care of by `EnterExitFrame` machinery, so it\u0027s not necessary to mention it here. Moreover, having it here makes V8 to add two wasted words to the frame (this one and alignment padding once the `EnterExitFrame` reserves a slot for PC).",
+      "revId": "495a26b0acbfdfface8d414bd9f9d57932d84b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
