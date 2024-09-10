@@ -245,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f42626fd_8327d1b1",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-10T04:37:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1762fe4c_02bbdd1d",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97ca311c_447395c5",
@@ -280,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e17d3a04_bbf52d7b",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-10T04:37:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7e0e205e_2477dbbb",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93c8f599_d53e9aab",
@@ -311,6 +347,24 @@
       "side": 1,
       "message": "The `andq` is needed. Extended ASCII characters (0x80 - 0xff) are still one-byte, but not supported here.\n\nTurned the `if` into a `DCHECK`.",
       "parentUuid": "93c8f599_d53e9aab",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac1f088_01242dff",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-10T04:37:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7b10eb92_cd4f6be5",
       "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -381,6 +435,42 @@
       "side": 1,
       "message": "No? `index` is `rbx` and `current_character()` is `rdx`.\nFor particular cases I looked at we could re-use/overwrite `rdx` here, but I wasn\u0027t sure if this is correct in general and considered the investigation out of scope.\n\nChanging to `Move` stgtm anyways.",
       "parentUuid": "6b2baafb_c32bb326",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09e7a37_97615819",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-10T04:37:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3f6e3146_0df053a7",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3093fd3a_43dd6ed1",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-10T04:37:48Z",
+      "side": 1,
+      "message": "Ah of course, I misread.. my mistake :)",
+      "parentUuid": "baed6b95_10754b16",
       "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
