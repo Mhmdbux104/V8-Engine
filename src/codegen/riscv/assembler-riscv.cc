@@ -494,6 +494,16 @@ int Assembler::target_at(int pos, bool is_internal) {
   return instr | (imm20 & kImm20Mask);
 }
 
+static inline Instr SetJalrOffsetToJalOffset(int32_t offset, Instr instr) {
+  DCHECK(Assembler::IsJalr(instr));
+  DCHECK_EQ(offset & 1, 0);
+  DCHECK(is_intn(offset, Assembler::kJumpOffsetBits));
+
+  instr |= JAL;
+
+  return SetJalOffset(0, offset, instr);
+}
+
 [[nodiscard]] static inline ShortInstr SetCJalOffset(int32_t pos,
                                                      int32_t target_pos,
                                                      Instr instr) {
@@ -697,6 +707,7 @@ void Assembler::bind_to(Label* L, int pos) {
     next(L, is_internal);  // Call next before overwriting link with target
                            // at fixup_pos.
     Instr instr = instr_at(fixup_pos);
+    Instr instr1 = instr_at(fixup_pos + kInstrSize);
     DEBUG_PRINTF("\tfixup: %d to %d\n", fixup_pos, dist);
     if (is_internal) {
       target_at_put(fixup_pos, pos, is_internal);
@@ -725,6 +736,10 @@ void Assembler::bind_to(Label* L, int pos) {
           fixup_pos = trampoline_pos;
         }
         target_at_put(fixup_pos, pos, false);
+      } else if (IsAuipc(instr) && IsJalr(instr1) &&
+                 is_intn(dist, Assembler::kJumpOffsetBits) && (dist & 1) == 0) {
+        instr_at_put(fixup_pos, SetJalrOffsetToJalOffset(dist, instr1));
+        instr_at_put(fixup_pos + kInstrSize, kNopByte);
       } else {
         target_at_put(fixup_pos, pos, false);
       }
