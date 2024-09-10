@@ -16,6 +16,24 @@
       "message": "Change lgtm, though you may need to disable the wpt tests for the blink bot failures and enable again when V8 rolls into chromium.",
       "revId": "5f4bf3102b21e3deb53fd1e198f6ef6dcb38e18d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81d6998_d7330b14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-09-10T23:17:34Z",
+      "side": 1,
+      "message": "Thanks for the review! Indeed I\u0027ve already disabled this test in https://crrev.com/c/5852072, and will re-enable/remove the old expectations after this rolls.",
+      "parentUuid": "aec420c0_92a249e3",
+      "revId": "5f4bf3102b21e3deb53fd1e198f6ef6dcb38e18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
