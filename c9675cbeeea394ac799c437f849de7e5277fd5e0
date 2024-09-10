@@ -22,6 +22,30 @@
       },
       "revId": "c9675cbeeea394ac799c437f849de7e5277fd5e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2632ecb3_d166a64c",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-10T18:43:35Z",
+      "side": 1,
+      "message": "`RewindPages` only decrements the committed physical memory, but that\u0027s a different counter. It doesn\u0027t currently decrement the committed memory counter that\u0027s updated by `AccountCommitted`.",
+      "parentUuid": "09280f9d_13bb114d",
+      "range": {
+        "startLine": 197,
+        "startChar": 9,
+        "endLine": 197,
+        "endChar": 43
+      },
+      "revId": "c9675cbeeea394ac799c437f849de7e5277fd5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
