@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70378ad_283af8fe",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-10T14:32:19Z",
+      "side": 1,
+      "message": "Let me ask the obvious question: Do we not always want `DropFreeListCategories()` instead of `EvictFreeListItems()` in all callers?",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "2611885d0d61bd2a3da7be66700c2e8d38e41b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
