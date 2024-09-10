@@ -183,6 +183,30 @@
       },
       "revId": "c9675cbeeea394ac799c437f849de7e5277fd5e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de67a509_0df93c01",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-10T21:24:28Z",
+      "side": 1,
+      "message": "I implemented it and it\u0027s a bit more than just changing this one location.\nI\u0027m landing this CL as is and I split this change to a followup CL in crrev.com/c/5850980.",
+      "parentUuid": "a60bdea6_f4c25a3e",
+      "range": {
+        "startLine": 197,
+        "startChar": 9,
+        "endLine": 197,
+        "endChar": 43
+      },
+      "revId": "c9675cbeeea394ac799c437f849de7e5277fd5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
