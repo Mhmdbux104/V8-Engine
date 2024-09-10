@@ -84,7 +84,7 @@ extern class SharedFunctionInfo extends HeapObject {
   // value kDontAdaptArgumentsSentinel to indicate that arguments are passed
   // unaltered).
   // In contrast to [length], formal_parameter_count includes the receiver.
-  formal_parameter_count: uint16;
+  @ifnot(V8_ENABLE_SANDBOX) formal_parameter_count: uint16;
   function_token_offset: uint16;
   // [expected_nof_properties]: Expected number of properties for the
   // function. The value is only reliable when the function has been compiled.
