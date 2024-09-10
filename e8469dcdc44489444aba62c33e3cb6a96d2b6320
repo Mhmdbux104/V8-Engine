@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5951103_c7ae175e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-10T06:46:46Z",
+      "side": 1,
+      "message": "No, it is also about the \u0027subgraph accepted/rejected at once\u0027 part. For example, the sequence\n\n```\nDeterminePromotees\n// loop iteration 0\n  visit o0  // local accept\n  accept subgraph\n// promo list \u003d {o0};\n// loop iteration 1\n  visit o1  // local accept\n  visit o2  // local accept\n  visit o3  // local reject\n  reject subgraph\n```\n\nshould result in `promo list \u003d {o0}`, while afaict with your recent change, `promotees` would contain `{o0, o1,o2}`. Did I miss something?",
+      "parentUuid": "8c654a8b_2baee4ac",
+      "range": {
+        "startLine": 13,
+        "startChar": 29,
+        "endLine": 13,
+        "endChar": 39
+      },
+      "revId": "e8469dcdc44489444aba62c33e3cb6a96d2b6320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "769981a5_b74d879d",
