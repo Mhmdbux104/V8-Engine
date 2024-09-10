@@ -16,6 +16,23 @@
       "message": "PTAL, this and the other CL should remove most RO value write barriers",
       "revId": "785f73321c2551ff4d838337086d04ec1c21b867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b931ddc4_09d58118",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-10T06:07:13Z",
+      "side": 1,
+      "message": "DCHECK(RootsTable::IsReadOnly(root_index))",
+      "revId": "785f73321c2551ff4d838337086d04ec1c21b867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
