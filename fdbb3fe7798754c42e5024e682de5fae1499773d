@@ -85,6 +85,23 @@
       "message": "Changing reviewer to dlehmann@ since alexschulze@ is OOO.",
       "revId": "fdbb3fe7798754c42e5024e682de5fae1499773d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fbabed8_51da0847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-10T08:33:14Z",
+      "side": 1,
+      "message": "I am not familiar with the locale/i18n code, adding reviewer ftang@ since he is the original author of that code according to git blame.\n\nFrom what I understand, this document belongs to the class `AvailableLocales` below (the empty lines obscure this a bit) and is supposed to be a mini-tutorial/template on how to use it. That makes sense to me, although the comment could maybe be rephrased.",
+      "revId": "fdbb3fe7798754c42e5024e682de5fae1499773d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
