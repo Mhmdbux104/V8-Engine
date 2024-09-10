@@ -331,6 +331,12 @@ void CodeGenerator::AssembleCode() {
 
     masm()->bind(GetLabel(current_block_));
 
+#ifdef V8_ENABLE_CONTROL_FLOW_INTEGRITY
+    if (block->IsSwitchTarget()) {
+      masm()->JumpTarget();
+    }
+#endif
+
     if (block->must_construct_frame()) {
       AssembleConstructFrame();
       // We need to setup the root register after we assemble the prologue, to
