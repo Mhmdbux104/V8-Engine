@@ -16,6 +16,23 @@
       "message": "liviurau: Friendly ping",
       "revId": "f637cc672ed00e6f910d89312d0ccd24bdc3b744",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c636de_ec8cbb33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-09-10T16:30:11Z",
+      "side": 1,
+      "message": "liviurau: Ping",
+      "revId": "f637cc672ed00e6f910d89312d0ccd24bdc3b744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
