@@ -36,6 +36,13 @@
 namespace v8 {
 namespace internal {
 
+namespace {
+void DropFreeListCategories(PageMetadata* page, FreeList* free_list) {
+  const size_t wasted = free_list->EvictFreeListItems(page);
+  page->add_wasted_memory(wasted);
+}
+}  // namespace
+
 // ----------------------------------------------------------------------------
 // PagedSpaceObjectIterator
 
@@ -278,7 +285,7 @@ size_t PagedSpaceBase::ShrinkPageToHighWaterMark(PageMetadata* page) {
 
 void PagedSpaceBase::ResetFreeList() {
   for (PageMetadata* page : *this) {
-    free_list_->EvictFreeListItems(page);
+    DropFreeListCategories(page, free_list_.get());
   }
   DCHECK(free_list_->IsEmpty());
   DCHECK_EQ(0, free_list_->Available());
@@ -551,20 +558,6 @@ size_t PagedSpaceBase::RelinkFreeListCategories(PageMetadata* page) {
                      page->AvailableInFreeListFromAllocatedBytes());
   return added;
 }
-
-namespace {
-
-void DropFreeListCategories(PageMetadata* page, FreeList* free_list) {
-  size_t previously_available = 0;
-  page->ForAllFreeListCategories(
-      [free_list, &previously_available](FreeListCategory* category) {
-        previously_available += category->available();
-        category->Reset(free_list);
-      });
-  page->add_wasted_memory(previously_available);
-}
-
-}  // namespace
 
 void PagedSpaceBase::RefillFreeList() {
   // Any PagedSpace might invoke RefillFreeList.
