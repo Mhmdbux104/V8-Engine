@@ -94,6 +94,30 @@
       },
       "revId": "c9675cbeeea394ac799c437f849de7e5277fd5e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f46a3f8_fadbb7fa",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-10T19:01:53Z",
+      "side": 1,
+      "message": "Because we then don\u0027t have 2 versions of `AllocateFreshPage()` but just one? :)",
+      "parentUuid": "0483a999_bee73dd7",
+      "range": {
+        "startLine": 197,
+        "startChar": 9,
+        "endLine": 197,
+        "endChar": 43
+      },
+      "revId": "c9675cbeeea394ac799c437f849de7e5277fd5e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
