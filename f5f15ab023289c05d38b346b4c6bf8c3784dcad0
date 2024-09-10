@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "64010c1b_65019f5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-10T11:23:54Z",
+      "side": 1,
+      "message": "Let\u0027s add a bug here for reworking growing towards eliminating overlapping GCs.",
+      "revId": "f5f15ab023289c05d38b346b4c6bf8c3784dcad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "77c04d15_ff13980f",
@@ -14,6 +31,115 @@
       "writtenOn": "2024-09-10T10:41:58Z",
       "side": 1,
       "message": "ptal",
+      "revId": "f5f15ab023289c05d38b346b4c6bf8c3784dcad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4274c0f7_00929741",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-10T11:23:54Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "f5f15ab023289c05d38b346b4c6bf8c3784dcad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c2b217_a6265a41",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-10T11:23:54Z",
+      "side": 1,
+      "message": "Merge the condition?",
+      "range": {
+        "startLine": 368,
+        "startChar": 4,
+        "endLine": 368,
+        "endChar": 6
+      },
+      "revId": "f5f15ab023289c05d38b346b4c6bf8c3784dcad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ee4226_a047a0f2",
+        "filename": "src/heap/large-spaces.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-10T11:23:54Z",
+      "side": 1,
+      "message": "super-nit (here and anywhere code is changed): I do add braces these days when reworking code. If an eventual rewrite happens this will be unaffected by that.",
+      "range": {
+        "startLine": 368,
+        "startChar": 36,
+        "endLine": 368,
+        "endChar": 37
+      },
+      "revId": "f5f15ab023289c05d38b346b4c6bf8c3784dcad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "999c1c5a_815cd421",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-10T11:23:54Z",
+      "side": 1,
+      "message": "Same here?",
+      "range": {
+        "startLine": 462,
+        "startChar": 4,
+        "endLine": 462,
+        "endChar": 6
+      },
+      "revId": "f5f15ab023289c05d38b346b4c6bf8c3784dcad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4e8f6e_605e15d5",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-10T11:23:54Z",
+      "side": 1,
+      "message": "`AllocateFreshPageWithoutAccounting()`?",
+      "range": {
+        "startLine": 207,
+        "startChar": 16,
+        "endLine": 207,
+        "endChar": 37
+      },
       "revId": "f5f15ab023289c05d38b346b4c6bf8c3784dcad0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
