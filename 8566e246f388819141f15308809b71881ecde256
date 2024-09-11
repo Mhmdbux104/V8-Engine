@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "046de435_ba889619",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-11T15:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b610499c_46dc9628",
+      "range": {
+        "startLine": 11,
+        "startChar": 54,
+        "endLine": 11,
+        "endChar": 63
+      },
+      "revId": "8566e246f388819141f15308809b71881ecde256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4e017b6_6facd682",
@@ -72,6 +96,30 @@
       "writtenOn": "2024-09-11T15:23:50Z",
       "side": 1,
       "message": "Lets make this a `CHECK()` here so that we immediately know when this changes.",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "8566e246f388819141f15308809b71881ecde256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0569083_0285af51",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-11T15:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e04b049e_5e041dc3",
       "range": {
         "startLine": 70,
         "startChar": 6,
