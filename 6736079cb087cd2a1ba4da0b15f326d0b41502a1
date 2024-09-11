@@ -39,6 +39,30 @@
       },
       "revId": "6736079cb087cd2a1ba4da0b15f326d0b41502a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a81b4a_dff55e92",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-11T09:08:06Z",
+      "side": 1,
+      "message": "Just clarifying the code metadata layout - these platforms don\u0027t have a constant pool section, and don\u0027t have a builtin jump table info section.",
+      "parentUuid": "e151a933_f53ffdfd",
+      "range": {
+        "startLine": 592,
+        "startChar": 1,
+        "endLine": 592,
+        "endChar": 53
+      },
+      "revId": "6736079cb087cd2a1ba4da0b15f326d0b41502a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
