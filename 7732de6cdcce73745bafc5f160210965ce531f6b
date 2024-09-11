@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97722ce7_b9776328",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2024-09-11T06:56:25Z",
+      "side": 1,
+      "message": "fahadmansoor@ and clemensb@: I updated the original CL to apply it into M120 LTS branch. Could you please check if the change is valid? Please let me know if the CL doesn\u0027t need to be back-merged to M120(Based on Oct 2023) branch.",
+      "revId": "7732de6cdcce73745bafc5f160210965ce531f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
