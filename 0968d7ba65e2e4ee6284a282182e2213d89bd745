@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29a8e1cf_540a70bb",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-11T07:56:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5079d4c_05065ab6",
+      "range": {
+        "startLine": 1258,
+        "startChar": 11,
+        "endLine": 1258,
+        "endChar": 20
+      },
+      "revId": "0968d7ba65e2e4ee6284a282182e2213d89bd745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32bd90fe_30f8eba5",
@@ -95,6 +119,30 @@
       "side": 1,
       "message": "I\u0027m fine with either approach.",
       "parentUuid": "32bd90fe_30f8eba5",
+      "range": {
+        "startLine": 1260,
+        "startChar": 2,
+        "endLine": 1260,
+        "endChar": 16
+      },
+      "revId": "0968d7ba65e2e4ee6284a282182e2213d89bd745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66dd6ae_bf61dabc",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-11T07:56:59Z",
+      "side": 1,
+      "message": "- I moved an `collector \u003d\u003d MC` block from above to here because its contents may as well set here.\n- I moved the `ShouldReduceMemory()` into that block.\n- I left the `DCHECK()` in place which we can remove when we remove the separate phases.",
+      "parentUuid": "2fb1035b_a07581a3",
       "range": {
         "startLine": 1260,
         "startChar": 2,
