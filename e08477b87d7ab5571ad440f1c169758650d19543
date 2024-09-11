@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "127626ff_85eefe5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-11T09:10:11Z",
+      "side": 1,
+      "message": "Ack, could you please add something like this to the commit msg? Thanks!",
+      "parentUuid": "66e99f14_35b34347",
+      "revId": "e08477b87d7ab5571ad440f1c169758650d19543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "10f9c679_54ab077a",
