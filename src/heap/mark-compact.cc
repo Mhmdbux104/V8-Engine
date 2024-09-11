@@ -1086,74 +1086,6 @@ class InternalizedStringTableCleaner final : public RootVisitor {
   int pointers_removed_ = 0;
 };
 
-#ifdef V8_ENABLE_SANDBOX
-class MarkExternalPointerFromExternalStringTable : public RootVisitor {
- public:
-  explicit MarkExternalPointerFromExternalStringTable(
-      ExternalPointerTable* shared_table, ExternalPointerTable::Space* space)
-      : visitor(shared_table, space) {}
-
-  void VisitRootPointers(Root root, const char* description,
-                         FullObjectSlot start, FullObjectSlot end) override {
-    // Visit all HeapObject pointers in [start, end).
-    for (FullObjectSlot p = start; p < end; ++p) {
-      Tagged<Object> o = *p;
-      if (IsHeapObject(o)) {
-        Tagged<HeapObject> heap_object = Cast<HeapObject>(o);
-        if (IsExternalString(heap_object)) {
-          Tagged<ExternalString> string = Cast<ExternalString>(heap_object);
-          string->VisitExternalPointers(&visitor);
-        } else {
-          // The original external string may have been internalized.
-          DCHECK(IsThinString(o));
-        }
-      }
-    }
-  }
-
- private:
-  class MarkExternalPointerTableVisitor : public ObjectVisitor {
-   public:
-    explicit MarkExternalPointerTableVisitor(ExternalPointerTable* table,
-                                             ExternalPointerTable::Space* space)
-        : table_(table), space_(space) {}
-    void VisitExternalPointer(Tagged<HeapObject> host,
-                              ExternalPointerSlot slot) override {
-      DCHECK_NE(slot.tag(), kExternalPointerNullTag);
-      DCHECK(IsSharedExternalPointerType(slot.tag()));
-      ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
-      table_->Mark(space_, handle, slot.address());
-    }
-    void VisitPointers(Tagged<HeapObject> host, ObjectSlot start,
-                       ObjectSlot end) override {
-      UNREACHABLE();
-    }
-    void VisitPointers(Tagged<HeapObject> host, MaybeObjectSlot start,
-                       MaybeObjectSlot end) override {
-      UNREACHABLE();
-    }
-    void VisitInstructionStreamPointer(Tagged<Code> host,
-                                       InstructionStreamSlot slot) override {
-      UNREACHABLE();
-    }
-    void VisitCodeTarget(Tagged<InstructionStream> host,
-                         RelocInfo* rinfo) override {
-      UNREACHABLE();
-    }
-    void VisitEmbeddedPointer(Tagged<InstructionStream> host,
-                              RelocInfo* rinfo) override {
-      UNREACHABLE();
-    }
-
-   private:
-    ExternalPointerTable* table_;
-    ExternalPointerTable::Space* space_;
-  };
-
-  MarkExternalPointerTableVisitor visitor;
-};
-#endif
-
 // Implementation of WeakObjectRetainer for mark compact GCs. All marked objects
 // are retained.
 class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
@@ -1950,30 +1882,6 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
       chunk->ReleaseSlotSet(TRUSTED_TO_SHARED_TRUSTED);
     }
   }
-
-#ifdef V8_ENABLE_SANDBOX
-  DCHECK(IsSharedExternalPointerType(kExternalStringResourceTag));
-  DCHECK(IsSharedExternalPointerType(kExternalStringResourceDataTag));
-  // All ExternalString resources are stored in the shared external pointer
-  // table. Mark entries from client heaps.
-  ExternalPointerTable& shared_table = client->shared_external_pointer_table();
-  ExternalPointerTable::Space* shared_space =
-      client->shared_external_pointer_space();
-  MarkExternalPointerFromExternalStringTable external_string_visitor(
-      &shared_table, shared_space);
-  client_heap->external_string_table_.IterateAll(&external_string_visitor);
-
-  TrustedPointerTable* const tpt = &client->trusted_pointer_table();
-  tpt->IterateActiveEntriesIn(
-      client->heap()->trusted_pointer_space(),
-      [collector = this](TrustedPointerHandle handle, Address content) {
-        Tagged<HeapObject> heap_obj = Cast<HeapObject>(Tagged<Object>(content));
-        DCHECK(IsExposedTrustedObject(heap_obj));
-        if (!InWritableSharedSpace(heap_obj)) return;
-        collector->MarkRootObject(Root::kClientHeap, heap_obj,
-                                  MarkingHelper::WorklistTarget::kRegular);
-      });
-#endif  // V8_ENABLE_SANDBOX
 }
 
 bool MarkCompactCollector::MarkTransitiveClosureUntilFixpoint() {
@@ -5554,24 +5462,6 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
     if (typed_slot_count == 0 || chunk->InYoungGeneration())
       page->ReleaseTypedSlotSet(OLD_TO_SHARED);
   }
-
-#ifdef V8_ENABLE_SANDBOX
-  TrustedPointerTable* const tpt = &client->trusted_pointer_table();
-  tpt->IterateActiveEntriesIn(
-      client->heap()->trusted_pointer_space(),
-      [tpt](TrustedPointerHandle handle, Address content) {
-        Tagged<HeapObject> heap_obj = Cast<HeapObject>(Tagged<Object>(content));
-        MapWord map_word = heap_obj->map_word(kRelaxedLoad);
-        if (!map_word.IsForwardingAddress()) return;
-        Tagged<HeapObject> relocated_object =
-            map_word.ToForwardingAddress(heap_obj);
-        DCHECK(IsExposedTrustedObject(relocated_object));
-        DCHECK(InWritableSharedSpace(relocated_object));
-        auto instance_type = relocated_object->map()->instance_type();
-        auto tag = IndirectPointerTagFromInstanceType(instance_type);
-        tpt->Set(handle, relocated_object.ptr(), tag);
-      });
-#endif  // V8_ENABLE_SANDBOX
 }
 
 void MarkCompactCollector::UpdatePointersInPointerTables() {
