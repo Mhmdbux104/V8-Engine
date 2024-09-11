@@ -39,6 +39,30 @@
       },
       "revId": "33ad63666e16519dfaa7e8e7f983acd6f6f3745e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9bb8b6f_622ed92b",
+        "filename": "src/builtins/set-difference.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-09-11T00:06:32Z",
+      "side": 1,
+      "message": "Yes, it is. Fixed that",
+      "parentUuid": "9f4b5c5f_707d3046",
+      "range": {
+        "startLine": 89,
+        "startChar": 37,
+        "endLine": 89,
+        "endChar": 53
+      },
+      "revId": "33ad63666e16519dfaa7e8e7f983acd6f6f3745e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
