@@ -102,6 +102,23 @@
       "message": "I am not familiar with the locale/i18n code, adding reviewer ftang@ since he is the original author of that code according to git blame.\n\nFrom what I understand, this document belongs to the class `AvailableLocales` below (the empty lines obscure this a bit) and is supposed to be a mini-tutorial/template on how to use it. That makes sense to me, although the comment could maybe be rephrased.",
       "revId": "fdbb3fe7798754c42e5024e682de5fae1499773d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e823ffff_32cd50e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-09-11T21:43:00Z",
+      "side": 1,
+      "message": "ftang: Friendly ping",
+      "revId": "fdbb3fe7798754c42e5024e682de5fae1499773d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
