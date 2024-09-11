@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ddd9fc1_73022da2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-11T12:02:20Z",
+      "side": 1,
+      "message": "PTAL. I didn\u0027t add a test because we don\u0027t have a test runner that calls mksnapshot in specific ways.",
+      "revId": "1f783ccdb59611a3bd1bc7a32c5863a4d0fd0d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
