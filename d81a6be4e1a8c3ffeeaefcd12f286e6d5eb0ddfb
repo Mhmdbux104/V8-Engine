@@ -33,6 +33,23 @@
       "message": "dmercadier: Second CR+1 since I need two votes as a non-committer",
       "revId": "d81a6be4e1a8c3ffeeaefcd12f286e6d5eb0ddfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4faaee9b_4e193229",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-09-11T21:43:16Z",
+      "side": 1,
+      "message": "dmercadier: Friendly ping",
+      "revId": "d81a6be4e1a8c3ffeeaefcd12f286e6d5eb0ddfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
