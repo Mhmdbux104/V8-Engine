@@ -16,6 +16,24 @@
       "message": "fahadmansoor@ and clemensb@: I updated the original CL to apply it into M120 LTS branch. Could you please check if the change is valid? Please let me know if the CL doesn\u0027t need to be back-merged to M120(Based on Oct 2023) branch.",
       "revId": "7732de6cdcce73745bafc5f160210965ce531f6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f45d9620_f9dda855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-11T09:01:27Z",
+      "side": 1,
+      "message": "Merging is not necessary, this bug cannot be reproduced in 120 because it requires using the generic wrapper for re-exported imports, which was only added in 128. And it could not be exploited anyway because it requires the type reflection feature, which was only enabled as part of the JSPI OT in 123.",
+      "parentUuid": "97722ce7_b9776328",
+      "revId": "7732de6cdcce73745bafc5f160210965ce531f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
