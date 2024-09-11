@@ -5118,6 +5118,12 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
   }
 
   configured_ = true;
+  CHECK_EQ(max_semi_space_size_, DefaultMaxSemiSpaceSize());
+  CHECK_EQ(max_semi_space_size_,
+           (v8_flags.minor_ms ? v8_flags.minor_ms_max_new_space_capacity_mb
+                              : v8_flags.scavenger_max_new_space_capacity_mb) *
+               MB);
+  CHECK_EQ(initial_semispace_size_, 1 * MB);
 }
 
 void Heap::AddToRingBuffer(const char* string) {
